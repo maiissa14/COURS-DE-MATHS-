@@ -11,5 +11,5 @@
 6. **Plan** `travail/plan.md` : sommaire au format exact `I. Titre` / `  A. Titre` / `    1. Titre` (parties en début de ligne ; chaque point a un titre court). Ordre : celui du programme, sinon progression logique. Remplis la colonne « place » de chaque ligne (`III.B.2`).
 7. **Notations** `notations.md` : à partir des lettres relevées dans les extraits (sans relire les sources), tableau de la base commune ; fixe une lettre par rôle et par contexte, renomme les variantes ; prévois les changements locaux annoncés dans `decisions.md`.
 8. **Contrôles par script** : `python3 prompts/outils/couverture.py M C` (rien ne doit manquer) et `python3 prompts/outils/controle.py M C` (collisions de notations ; les « manquantes » sont normales à ce stade). Corrige.
-9. `python3 prompts/outils/squelette.py M C "<Titre du chapitre>" N`, puis `python3 prompts/outils/passages.py M C <partie>` pour chaque partie du plan. Commit + push sur `cours/M-C`.
+9. `python3 prompts/outils/squelette.py M C "<Titre du chapitre>" N`, puis `python3 prompts/outils/passages.py M C <partie>` pour chaque partie du plan. Commit + push sur `main`.
 10. Réponse (10 lignes) : parties du plan avec nombre de lignes chacune (aide à choisir l'effort des fils de rédaction), nombre de contradictions, de notions hors programme, de passages illisibles. Ne rédige rien d'autre.

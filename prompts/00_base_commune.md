@@ -9,7 +9,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 - `cours/M/C/` : livrable (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…, puis `signalements.md`, `notations.md`, `recoupement.md`).
 - `cours/M/C/travail/` : intermédiaires (`extraits/`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
-- Branche `cours/M-C` (une par chapitre) ; une seule PR à la fin. Commits petits, seulement tes fichiers.
+- **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
 ## Règles de fond
 1. **Fidélité** : tu transcris ce qui est dans les sources. Tu n'inventes rien, tu ne vérifies pas les calculs, tu ne corriges pas. Réécrire un énoncé ne change JAMAIS le sens et n'ajoute ni ne retire aucune information ; compare à l'original ; en cas de doute, garde l'original et signale-le.
