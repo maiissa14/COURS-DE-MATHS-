@@ -17,6 +17,7 @@ Message type : « Suis le prompt `prompts/<fichier>` . Matière : maths. Chapitr
 | 4 | `3_redaction.md` (un fil par partie du plan, en parallèle) | Écrit la partie : énoncés, preuves, exemples, méthodes | Sonnet 5.5, moyen |
 | 5 | `3b_correction.md` (un seul fil, après toutes les parties) | Corrige, de façon tracée, les erreurs des manuels signalées ; écrit `corrections.md` (avant/après, source) | Sonnet 5.5, moyen |
 | 6 | `4_controle.md` | Vérifie par script (rien d'oublié, notations, compilation), termine | Sonnet 5.5, bas |
+| 7 | `5_resume.md` (lecture seule, tout à la fin) | Explique simplement tout ce que disent `signalements.md` et `corrections.md`, sans rien omettre | Haiku 5.5, bas |
 
 Tu n'as rien à valider en cours de route. À la fin, tu reçois un résumé (contradictions, passages illisibles, liste de ce qui a été corrigé) ; tout est déjà sur `main` ; le PDF se génère dans Overleaf (mise en page à relire par toi).
 
