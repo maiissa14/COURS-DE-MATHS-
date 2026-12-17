@@ -1,0 +1,79 @@
+\section{Compléments (hors programme)}
+
+Cette partie, hors programme PTSI, regroupe deux compléments : l'évaluation d'un polynôme en une matrice carrée, avec la notion de polynôme annulateur, et quelques remarques sur l'anneau $\mathbb{F}_p[X]$.
+
+\textbf{Dans cette partie, on note} $M$ une matrice carrée de $\mathcal{M}_n(\K)$ (la lettre $A$, réservée aux polynômes, n'est pas employée pour les matrices) ; $\Pi$ désigne un polynôme annulateur de $M$.
+
+\subsection{Polynômes annulateurs d'une matrice carrée}
+
+\subsubsection{Polynôme en une matrice, polynôme annulateur}
+
+\begin{defn}{Polynôme en une matrice}{polmat}
+Soit $M\in\mathcal{M}_n(\K)$. Pour tout $P=\displaystyle\sum_{k=0}^{+\infty}a_kX^k\in\K[X]$, on pose $P(M)=\displaystyle\sum_{k=0}^{+\infty}a_kM^k$. Le résultat de cette \textbf{évaluation en $M$} est une matrice carrée et non pas un polynôme, mais on dit que cette matrice carrée est un \textbf{polynôme en $M$}. L'ensemble des polynômes en $M$ est noté $\K[M]$.
+\end{defn}
+
+\begin{encadre}{Mise en garde}
+Évalué en $M$, le polynôme constant $1$ se change en $I_n$. Par exemple, si $P=X^2+3$, alors $P(M)=M^2+3I_n$.
+\end{encadre}
+
+\begin{defn}{Polynôme annulateur d'une matrice carrée}{annul}
+Soit $M\in\mathcal{M}_n(\K)$. On appelle \textbf{polynôme annulateur} de $M$ tout polynôme $P\in\K[X]$ pour lequel $P(M)=0$.
+\end{defn}
+
+\begin{encadre}{Remarque}
+On dit aussi que $M$ \textbf{annule} $P$, mais jamais que $M$ est « racine de $P$ ». Les racines sont définitivement des éléments de $\K$.
+\end{encadre}
+\renvoiexemple{annulex}{polynômes annulateurs de deux matrices}
+
+\subsubsection{Deux remarques sur les polynômes annulateurs}
+
+\begin{thm}{Deux remarques sur les polynômes annulateurs}{annulrem}
+Soit $M\in\mathcal{M}_n(\K)$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Si $M$ possède un polynôme annulateur de degré $d$, tout polynôme en $M$ est combinaison linéaire des puissances $I_n,M,M^2,\dots,M^{d-1}$.
+\item Si $M$ possède un polynôme annulateur dont le coefficient constant est non nul, alors $M$ est inversible.
+\end{enumerate}
+\end{thm}
+\principe{(i) division euclidienne de $P$ par le polynôme annulateur, puis évaluation en $M$ ; (ii) isoler le terme constant dans la relation $\Pi(M)=0$ et factoriser par $M$.}
+\renvoipreuve{annulrem}
+
+\begin{encadre}{Remarque}
+Les polynômes annulateurs d'une matrice carrée servent aussi à calculer ses puissances. Deux mots d'ordre en la matière : division euclidienne et racines.
+\end{encadre}
+\renvoiexemple{invmat}{inverse d'une matrice}
+\renvoiexemple{puismat}{puissances d'une matrice}
+
+\subsection{Quelques remarques sur l'anneau \texorpdfstring{$\mathbb{F}_p[X]$}{Fp[X]}}
+
+Dans cette sous-partie, $p$ est un nombre premier fixé une fois pour toutes.
+
+\subsubsection{Résultats conservés, résultats qui tombent}
+
+\begin{encadre}{Remarque}
+On a construit $\K[X]$ pour $\K\in\{\R,\C\}$, mais n'importe quel corps aurait fait l'affaire en réalité. Pour tout corps $\K$, l'anneau $\K[X]$ est commutatif intègre et les résultats suivants sont conservés :
+\begin{itemize}[nosep]
+\item le théorème de la division euclidienne ;
+\item le théorème de factorisation par les racines ;
+\item le théorème de rigidité ;
+\item le théorème d'interpolation de Lagrange.
+\end{itemize}
+Certains phénomènes dépendent tout de même de $\K$. On peut se demander jusqu'où $\mathbb{F}_p[X]=\big(\Z/p\Z\big)[X]$ ressemble à $\R[X]$ et $\C[X]$.
+\end{encadre}
+\renvoiexemple{F3ex}{calculs dans $\mathbb{F}_3[X]$}
+
+\begin{encadre}{Mise en garde}
+La dérivation pose problème dans $\mathbb{F}_p[X]$. Par exemple, $(X^p)'=pX^{p-1}=0$ alors que $X^p$ n'est pas constant. Il n'est donc pas vrai que $\deg(P')=\deg(P)-1$ pour tout $P\in\mathbb{F}_p[X]$ non constant. La formule de Taylor tombe également, et avec elle la possibilité de calculer les multiplicités à partir des polynômes dérivés. En effet, $p$ divise $k!$ pour tout $k\ge p$, donc $k!=0$ et on ne peut pas diviser par $0$.
+\end{encadre}
+\renvoiexemple{XpX}{$X^p-X=\prod_{x\in\mathbb{F}_p}(X-x)$}
+
+\subsubsection{Toute fonction de \texorpdfstring{$\mathbb{F}_p$}{Fp} dans \texorpdfstring{$\mathbb{F}_p$}{Fp} est polynomiale}
+
+\begin{encadre}{Remarque}
+Les fonctions de $\R$ dans $\R$ ne sont pas toutes polynomiales, mais au moins, tout polynôme peut être identifié à la fonction polynomiale qui lui est associée. Sur $\mathbb{F}_p$, c'est l'inverse : toute fonction est polynomiale, mais le théorème d'identification tombe. Par exemple, les polynômes $X^p$ et $X$ sont distincts, mais $x^p=x$ pour tout $x\in\mathbb{F}_p$ d'après le petit théorème de Fermat.
+\end{encadre}
+
+\begin{thm}{Toute fonction est polynomiale}{Fppoly}
+Le morphisme d'anneaux $P\mapsto\widetilde{P}$ est surjectif de $\mathbb{F}_p[X]$ sur $\mathbb{F}_p^{\mathbb{F}_p}$. En d'autres termes, toute fonction de $\mathbb{F}_p$ dans $\mathbb{F}_p$ est polynomiale.
+\end{thm}
+\principe{interpolation de Lagrange aux points $0,\dots,p-1$.}
+\renvoipreuve{Fppoly}

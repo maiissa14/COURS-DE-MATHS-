@@ -1,0 +1,65 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+\preuve{Unicité du quotient (remarque de II.A.1)}{uniqC}
+Supposons $B\ne0$ et $A=BC_1=BC_2$. Alors $(C_1-C_2)B=0$ et, par intégrité de $\K[X]$, $C_1-C_2=0$, donc $C_1=C_2$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:divdeg}}{divdeg}
+Si $B\mid A$ et $A\ne0$, il existe un polynôme $C$ non nul tel que $A=BC$, et donc $\deg(A)=\deg(B)+\deg(C)\ge\deg(B)$. Le second point est la contraposée du premier.
+\finpreuve
+
+\preuve{Théorème~\ref{e:antisym}}{antisym}
+Si $A=\lambda B$ pour un certain $\lambda\in\K^*$, alors $B=\frac{1}{\lambda}A$, donc $A\mid B$ et $B\mid A$. Réciproquement, faisons l'hypothèse que $A\mid B$ et $B\mid A$. Ainsi, $A=BP$ et $B=AQ$ pour certains $P,Q\in\K[X]$, donc $B=B(PQ)$.
+\begin{itemize}[nosep]
+\item Si $B=0$, alors $A=BP=0$, donc $A=\lambda B$ pour $\lambda=1$.
+\item Si $B\ne0$, alors $PQ=1$ par intégrité de $\K[X]$, donc $\deg(P)+\deg(Q)=0$, donc $\deg(P)=\deg(Q)=0$ car $\deg(P)$ et $\deg(Q)$ appartiennent à $\N\sqcup\{-\infty\}$. Ainsi, $P$ est une constante non nulle $\lambda$ et $A=\lambda B$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:diveucl} (première preuve)}{diveucl}
+\textit{Unicité.} Soient $(Q_1,R_1)\in\K[X]^2$ et $(Q_2,R_2)\in\K[X]^2$ tels que $A=BQ_1+R_1$ avec $\deg(R_1)<\deg(B)$ et $A=BQ_2+R_2$ avec $\deg(R_2)<\deg(B)$. On a alors $(Q_1-Q_2)B=R_2-R_1$. Les hypothèses sur $R_1$ et $R_2$ entraînent $\deg(R_2-R_1)<\deg(B)$. Par ailleurs, $\deg(R_2-R_1)=\deg\big((Q_1-Q_2)B\big)=\deg(Q_1-Q_2)+\deg(B)$. En retranchant $\deg(B)$ (qui est un entier car $B\ne0$), on obtient $\deg(Q_1-Q_2)<0$, donc $Q_1-Q_2=0$, d'où l'on tire $Q_1=Q_2$, puis $R_1=R_2$.
+
+\textit{Existence.} Notons $m=\deg(B)$. On peut donc écrire $B=\sum_{k=0}^{m}b_kX^k$, avec $b_m\ne0$. Si $m=0$, le polynôme $B$ est constant non nul, donc il suffit de poser $Q=b_0^{-1}A$ et $R=0$. Dans la suite, on suppose donc $m\in\N^*$ et l'on démontre par récurrence sur $n\in\N^*$ la propriété $H_n$ : « pour tout polynôme $A$ de $\K_{n-1}[X]$, il existe un couple $(Q,R)\in\K[X]^2$ tel que $A=BQ+R$ et $\deg(R)<m$ ».
+\begin{itemize}[nosep]
+\item La propriété $H_n$ est vraie pour tout entier $n\le m$, car si $\deg(A)<m$, il suffit de prendre $R=A$ et $Q=0$.
+\item Supposons $H_n$ pour un certain $n\ge m$, et démontrons $H_{n+1}$. Soit $A\in\K_n[X]$. On peut écrire $A=\sum_{k=0}^{n}a_kX^k$ et alors le polynôme
+\[A_1=A-a_nb_m^{-1}X^{n-m}B\tag{a}\]
+appartient à $\K_{n-1}[X]$. On peut donc lui appliquer l'hypothèse de récurrence : il existe un couple $(Q_1,R)$ tel que
+\[A_1=BQ_1+R\quad\text{avec}\quad\deg(R)<m.\tag{b}\]
+En posant $Q=Q_1+a_nb_m^{-1}X^{n-m}$ et en utilisant (a) et (b), on obtient $A=BQ+R$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:diveucl} (deuxième preuve)}{diveucl2}
+\textit{Unicité.} Supposons qu'il existe des polynômes $Q_1,Q_2,R_1,R_2$ de $\K[X]$ tels que $A=BQ_1+R_1$ avec $\deg(R_1)<\deg(B)$ et $A=BQ_2+R_2$ avec $\deg(R_2)<\deg(B)$ ; alors on a $B(Q_1-Q_2)=R_2-R_1$, ce qui entraîne que $\deg(R_2-R_1)\ge\deg(B)$. Or, par hypothèse, $\deg(R_2-R_1)<\deg(B)$, donc $Q_1-Q_2=0$, c'est-à-dire $Q_1=Q_2$, et par suite $R_1=R_2$.
+
+\textit{Existence.} Posons $B=b_0+\dots+b_mX^m$ un polynôme de degré $m\in\N$. On remarque que si $m=0$, alors il suffit de choisir $Q=A/b_0\in\K[X]$ et $R=0$ pour avoir $A=BQ+R$ et $\deg(R)<\deg(B)$. Supposons pour toute la suite que $m\in\N^*$. Soit $n\in\N$ ; notons $\mathcal{P}(n)$ la propriété : « pour tout polynôme $A\in\K[X]$ de degré $n$, il existe $Q,R\in\K[X]$ tels que $A=BQ+R$ et $\deg(R)<\deg(B)$ ».
+\begin{itemize}[nosep]
+\item \textit{Initialisation :} si $\deg(A)=0$, alors $A$ est une constante ; on pose $Q=0$ et $R=A$. On a bien $A=BQ+R$ et $\deg(R)=\deg(A)<\deg(B)=m$, ce qui assure que $\mathcal{P}(0)$ est vraie. On a aussi $\mathcal{P}(1),\dots,\mathcal{P}(m-1)$ vraies, car $\deg(R)=\deg(A)<\deg(B)$.
+\item \textit{Hypothèse de récurrence :} supposons que, pour un entier donné $n\ge m$, la propriété $\mathcal{P}(n)$ est vraie.
+\item \textit{Hérédité :} soit $A=a_{n+1}X^{n+1}+a_nX^n+\dots+a_0$ avec $a_{n+1}\ne0$. Posons $A_1=A-\dfrac{a_{n+1}}{b_m}X^{n+1-m}B$ (c'est-à-dire que l'on a éliminé le monôme $a_{n+1}X^{n+1}$ de $A$). Sachant que $\deg(A_1)\le n$, d'après l'hypothèse de récurrence appliquée à $A_1$, il existe $Q_1,R_1\in\K[X]$ tels que $A_1=BQ_1+R_1$ et $\deg(R_1)<\deg(B)$. Il vient donc :
+\[A=B\Big(\frac{a_{n+1}}{b_m}X^{n+1-m}+Q_1\Big)+R_1.\]
+Ainsi $Q=\dfrac{a_{n+1}}{b_m}X^{n+1-m}+Q_1$ et $R=R_1$, avec $\deg(R)<\deg(B)$, conviennent.
+\item \textit{Conclusion :} d'après le principe de récurrence, la propriété $\mathcal{P}(n)$ est vraie pour tout $n\in\N$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:diveucl} (troisième preuve)}{diveucl3}
+\textit{Existence.} Toute partie non vide de $\N\cup\{-\infty\}$ possède un plus petit élément. Notons $b$ le degré de $B$ et $\beta$ son coefficient dominant. L'ensemble $D=\big\{\deg(A-BK)\ :\ K\in\K[X]\big\}$ est une partie non vide de $\N\cup\{-\infty\}$, donc possède un plus petit élément $r$. Notons $Q\in\K[X]$ un polynôme pour lequel $\deg(A-BQ)=r$, puis posons $R=A-BQ$. Est-il vrai que $\deg(R)<\deg(B)$ ? Par l'absurde, supposons $r\ge b$ et notons $\rho$ le coefficient dominant de $R$. Alors $\deg\Big(R-\dfrac{\rho}{\beta}X^{r-b}B\Big)<r$, car la soustraction de $\dfrac{\rho}{\beta}X^{r-b}B$ tue le terme dominant $\rho X^r$ de $R$. Pourtant, $\deg\Big(R-\dfrac{\rho}{\beta}X^{r-b}B\Big)=\deg(A-BK)\in D$ pour $K=Q+\dfrac{\rho}{\beta}X^{r-b}$, donc la minimalité de $r$ est contredite, et $r<b$ comme voulu.
+
+\textit{Unicité.} Soient $(Q_1,R_1)$ et $(Q_2,R_2)$ deux couples de division euclidienne de $A$ par $B$. Si $Q_1\ne Q_2$, alors $\deg(Q_1-Q_2)\ge0$, donc :
+\[\deg(B)\le\deg(B)+\deg(Q_1-Q_2)\le\deg\big(B(Q_1-Q_2)\big)=\deg(R_1-R_2)\le\max\big(\deg(R_1),\deg(R_2)\big)<\deg(B),\]
+ce qui est une contradiction. Ainsi $Q_1=Q_2$, donc $R_1=A-BQ_1=A-BQ_2=R_2$.
+\finpreuve
+
+\preuve{Proposition~\ref{e:divreste}}{divreste}
+Soient $A,B\in\K[X]$ avec $B\ne0$.
+\begin{itemize}[nosep]
+\item Si le reste de la division euclidienne de $A$ par $B$ est nul, il existe $Q\in\K[X]$ tel que $A=BQ$, donc $B$ divise $A$.
+\item Réciproquement, si $B$ divise $A$, il existe un polynôme $Q$ tel que $A=BQ$, et l'unicité de la division euclidienne prouve que $Q$ et $0$ sont respectivement les quotient et reste de la division euclidienne de $A$ par $B$, puisque $\deg(0)=-\infty<\deg(B)\in\N$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:divRC}}{divRC}
+On peut effectuer a priori deux divisions euclidiennes de $B$ par $A$, une dans $\R[X]$ et une dans $\C[X]$. Cela dit, la division euclidienne dans $\R[X]$ est aussi une division euclidienne dans $\C[X]$, donc, par unicité de la division euclidienne dans $\C[X]$, les deux divisions euclidiennes coïncident, et le résultat en découle.
+\finpreuve

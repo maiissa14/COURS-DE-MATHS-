@@ -1,0 +1,44 @@
+\partieannexe{IV}{Dérivation}
+
+\begin{methode}{Calculer les dérivées successives d'un polynôme}{derivsuccM}
+\seraccrocheA{IV.B.1}
+\Pour calculer les dérivées successives d'un polynôme $P$, on peut, suivant les cas :
+\begin{enumerate}[nosep]
+\item appliquer la formule pour la dérivée $r$-ième de $P$ (proposition~\ref{e:derivcoef}) ;
+\item dériver terme à terme ;
+\item utiliser la formule de Leibniz si $P$ est présenté sous la forme d'un produit ;
+\item conjecturer une expression pour la dérivée $n$-ième et la démontrer par récurrence.
+\end{enumerate}
+\end{methode}
+
+\begin{methode}{Déterminer l'ordre de multiplicité d'une racine}{ordreM}
+\seraccrocheA{IV.C.1}
+\Pour déterminer l'ordre d'une racine $\alpha\in\K$ d'un polynôme non nul $P\in\K[X]$, on utilise la définition ou une caractérisation :
+\begin{enumerate}[nosep]
+\item si $P$ est écrit sous forme factorisée, on cherche la plus grande puissance de $(X-\alpha)$ qui divise le polynôme $P$ : $\alpha$ est racine d'ordre $r$ s'il existe $Q\in\K[X]$ tel que $P=Q\times(X-\alpha)^r$ et $Q(\alpha)\ne0$ ;
+\item si $P$ est écrit sous forme développée, il est plus naturel de s'intéresser aux évaluations en $\alpha$ des polynômes dérivés successifs de $P$ : $\alpha$ est racine d'ordre $r$ si $P(\alpha)=P'(\alpha)=\dots=P^{(r-1)}(\alpha)=0$ et $P^{(r)}(\alpha)\ne0$ ;
+\item pour démontrer que $\alpha$ est racine d'ordre (au moins) $r$, on peut montrer que les dérivées successives de $P$ évaluées en $\alpha$ sont toutes nulles jusqu'à la $(r-1)$-ième.
+\end{enumerate}
+\end{methode}
+
+\begin{methode}{Calculer le reste de la division euclidienne de $A$ par $B$}{resteM}
+\seraccrocheA{IV.C.2}
+\Pour calculer le reste $R$ de la division euclidienne de $A$ par $B$ lorsque les coefficients ne sont pas explicites :
+\begin{enumerate}[nosep]
+\item si $\deg(B)=p$, on sait que $\deg(R)\le p-1$ ; on doit donc déterminer les $p$ coefficients de $R$, et pour cela il faut $p$ équations ;
+\item pour obtenir ces équations, évaluer la relation $A=B\times Q+R$ aux points $\alpha$ qui annulent $B$ ;
+\item s'il en manque, c'est que $B$ a des racines multiples : on peut alors dériver la relation $A=B\times Q+R$ et évaluer en $\alpha$ pour obtenir plus d'équations.
+\end{enumerate}
+\textit{Point d'attention.} Le reste peut ainsi être calculé à partir des racines de $B$. Pour $B=(X-2)^3(X+3)$, la division s'écrit $A=(X-2)^3(X+3)Q+aX^3+bX^2+cX+d$ pour certains $Q\in\R[X]$ et $a,b,c,d\in\R$. On n'obtient que deux équations linéaires en évaluant en $2$ et $-3$, alors qu'il en faut quatre pour calculer $a$, $b$, $c$ et $d$, mais la multiplicité de $2$ dans $B$ cache deux équations supplémentaires. Pour les faire surgir, on dérive : le réel $2$ est de multiplicité au moins $3$ dans $BQ=(X-2)^3(X+3)Q$, donc au moins $2$ dans $(BQ)'$ et au moins $1$ dans $(BQ)''$. Deux nouvelles équations en découlent : $A'(2)=12a+4b+c$ et $A''(2)=12a+2b$, et on conclut en résolvant un système linéaire $4\times4$.
+\end{methode}
+
+\begin{methode}{Montrer que $Q$ divise $P$ lorsque $Q$ est scindé}{divscinde}
+\seraccrocheA{IV.C.2}
+\Pour montrer que $Q$ divise $P$ :
+\begin{enumerate}[nosep]
+\item lorsque $Q$ est scindé, $Q=\prod_{k=1}^{p}(X-\alpha_k)^{m_k}$, les $\alpha_k$ étant deux à deux distincts, il suffit de vérifier que $\alpha_1,\dots,\alpha_p$ sont racines de $P$ de multiplicités supérieures à $m_1,\dots,m_p$ respectivement ; le théorème de caractérisation de la multiplicité permet alors de conclure que $Q\mid P$ ;
+\item en particulier, pour montrer que $(X-\alpha)^k(X-\beta)\mid P$, où $k\in\N^*$ (et $\alpha\ne\beta$), il suffit de prouver que $P(\beta)=0$ et $P(\alpha)=P'(\alpha)=\dots=P^{(k-1)}(\alpha)=0$ ;
+\item si les décompositions primaires (en facteurs irréductibles) de $P$ et $Q$ sont connues, il suffit de vérifier que tout facteur irréductible de $Q$ apparaît dans la décomposition de $P$ avec un exposant supérieur.
+\end{enumerate}
+\textit{Point d'attention.} En particulier, pour établir qu'un polynôme irréductible dans $\R[X]$ divise $P$, on montre que les racines complexes de ce polynôme irréductible sont aussi racines de $P$.
+\end{methode}

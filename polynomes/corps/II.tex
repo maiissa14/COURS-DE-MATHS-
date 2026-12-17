@@ -1,0 +1,103 @@
+\section{Divisibilité et division euclidienne}
+
+Le fait de pouvoir factoriser des expressions polynomiales permet d'introduire un vocabulaire similaire à celui des entiers (diviseurs, multiples, quotient, reste, division euclidienne), avec quelques nuances : cette partie étudie la divisibilité dans $\K[X]$ et le théorème de la division euclidienne, que $\K[X]$ partage avec $\Z$.
+
+\subsection{Divisibilité dans \texorpdfstring{$\K[X]$}{K[X]}}
+
+\subsubsection{Diviseurs, multiples}
+
+\begin{defn}{Divisibilité}{divise}
+Soient $A,B\in\K[X]$. On dit que $B$ \textbf{divise} $A$, et l'on note $B\mid A$, lorsqu'il existe $C\in\K[X]$ tel que $A=BC$. On dit aussi que $B$ est un \textbf{diviseur} de $A$, que $A$ est \textbf{divisible} par $B$, ou que $A$ est un \textbf{multiple} de $B$.
+
+Variante : certains manuels imposent en outre $B$ non nul dans cette définition (« Soient $A,B\in\K[X]$ avec $B\ne0$ »).
+\end{defn}
+\renvoiexemple{divex}{un exemple de divisibilité}
+
+\begin{encadre}{Remarque}
+\begin{itemize}[nosep]
+\item Si $B=0$ et $B\mid A$, alors $A=0$ et $C$ est quelconque ; mais on ne dira pas que $0$ est un diviseur de $0$ (pour les manuels qui imposent $B\ne0$).
+\item Si $B\ne0$ et $A=BC$, alors $C$ est unique (preuve : voir page~\pageref{pr:uniqC}).
+\item Si $B$ divise $A$, alors pour tout $\lambda\in\K^*$, $\lambda B$ divise $A$.
+\end{itemize}
+\end{encadre}
+
+\begin{propriete}{Divisibilité et degré}{divdeg}
+Soient $A,B\in\K[X]$ tels que $B\mid A$.
+\begin{itemize}[nosep]
+\item Si $A\ne0$, alors $\deg(B)\le\deg(A)$.
+\item Contraposée : si $\deg(B)>\deg(A)$, alors $A=0$.
+\end{itemize}
+\end{propriete}
+\principe{il existe un polynôme $C$ non nul tel que $A=BC$, et $\deg(A)=\deg(B)+\deg(C)$.}
+\renvoipreuve{divdeg}
+
+\begin{propriete}{Réflexivité, transitivité, combinaisons linéaires et produits}{divprop}
+Soient $A,B,C,D\in\K[X]$.
+\begin{itemize}[nosep]
+\item Réflexivité : $A\mid A$.
+\item Transitivité : $(A\mid B\ \text{et}\ B\mid C)\Longrightarrow A\mid C$.
+\item Combinaisons linéaires : si $D\mid A$ et $D\mid B$, alors $\forall(U,V)\in\K[X]^2,\ D\mid AU+BV$.
+\item Produits : si $A\mid B$ et $C\mid D$, alors $AC\mid BD$ ; en particulier, $A^k\mid B^k$ pour tout $k\in\N$.
+\end{itemize}
+\end{propriete}
+
+\subsubsection{Polynômes associés}
+
+\begin{defn}{Polynômes associés}{associes}
+Soient $A,B\in\K[X]$. On dit que $A$ et $B$ sont \textbf{associés} lorsqu'il existe $\lambda\in\K^*$ tel que $A=\lambda B$.
+\end{defn}
+
+\begin{thm}{Défaut d'antisymétrie de la divisibilité}{antisym}
+Soient $A,B\in\K[X]$. Alors : $\big(A\mid B\ \text{et}\ B\mid A\big)\iff\exists\lambda\in\K^*,\ A=\lambda B$, c'est-à-dire si et seulement si $A$ et $B$ sont associés. La relation de divisibilité est donc réflexive et transitive sur $\K[X]$, mais pas antisymétrique.
+\end{thm}
+\principe{si $A=\lambda B$ avec $\lambda\ne0$, alors $B=\frac1\lambda A$. Réciproquement, $A=BP$ et $B=AQ$ donnent $B=B(PQ)$ ; si $B=0$, alors $A=0$ ; sinon, $PQ=1$ par intégrité, donc $\deg(P)=\deg(Q)=0$ et $P$ est une constante non nulle.}
+\renvoipreuve{antisym}
+
+\begin{encadre}{Remarque}
+Si les polynômes $A$ et $B$ sont unitaires, alors $(A\mid B$ et $B\mid A)\Longrightarrow A=B$. La relation $\mid$ est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls de $\K[X]$.
+\end{encadre}
+
+\subsection{Division euclidienne}
+
+\subsubsection{Théorème de la division euclidienne}
+
+\begin{thm}{Division euclidienne}{diveucl}
+Soient $A,B\in\K[X]$ avec $B\ne0$. Il existe un unique couple $(Q,R)\in\K[X]\times\K[X]$ tel que :
+\[A=BQ+R\qquad\text{et}\qquad\deg(R)<\deg(B).\]
+On appelle $A$ le \textbf{dividende}, $B$ le \textbf{diviseur}, $Q$ le \textbf{quotient} et $R$ le \textbf{reste} de la division euclidienne de $A$ par $B$.
+\end{thm}
+\principe{pour l'unicité, on suppose que $(Q_1,R_1)$ et $(Q_2,R_2)$ conviennent et on étudie $\deg(R_2-R_1)=\deg(Q_1-Q_2)+\deg(B)$, qui doit être $<\deg(B)$. L'existence se démontre par récurrence sur le degré de $A$ en « suivant » l'algorithme (on élimine le terme dominant de $A$ en lui retranchant un monôme fois $B$), ou par l'absurde à partir du plus petit élément de $\{\deg(A-BK)\ :\ K\in\K[X]\}$.}
+\renvoipreuve{diveucl}
+
+\begin{encadre}{Remarque}
+\begin{itemize}[nosep]
+\item La condition $\deg(R)<\deg(B)$ signifie $R=0$ ou $0\le\deg(R)<\deg(B)$. Autrement dit, si l'on note $\deg(B)=b\in\N$, alors $R\in\K_{b-1}[X]$.
+\item On pratique la division euclidienne des polynômes comme celle des entiers : le théorème précédent, identique à celui démontré dans $\Z$, ouvre deux chemins d'étude de $\K[X]$ : la piste arithmétique (PGCD, relation de Bézout, lemme d'Euclide, factorisation irréductible) et celle des racines, très spécifique aux polynômes, suivie ici.
+\end{itemize}
+\end{encadre}
+
+\begin{prop}{Divisibilité et reste}{divreste}
+Soient $A,B\in\K[X]$ avec $B\ne0$. Alors $B$ divise $A$ si et seulement si le reste de la division euclidienne de $A$ par $B$ est nul.
+\end{prop}
+\principe{si le reste est nul, $A=BQ$ ; réciproquement, si $A=BQ$, l'unicité de la division euclidienne montre que $(Q,0)$ est le couple (quotient, reste), puisque $\deg(0)=-\infty<\deg(B)$.}
+\renvoipreuve{divreste}
+
+\begin{thm}{Divisibilité dans $\C[X]$ de polynômes réels}{divRC}
+Soient $A,B\in\R[X]$ (à coefficients réels), avec $A\ne0$. Alors $A$ divise $B$ dans $\C[X]$ si et seulement si $A$ divise $B$ dans $\R[X]$.
+\end{thm}
+\principe{la division euclidienne de $B$ par $A$ dans $\R[X]$ est aussi une division euclidienne dans $\C[X]$ ; par unicité, les deux divisions coïncident.}
+\renvoipreuve{divRC}
+
+\begin{encadre}{Remarque}
+Telle qu'elle est définie, la notion de divisibilité aurait pu dépendre du corps $\K$ ; le théorème précédent montre que non.
+\end{encadre}
+
+\subsubsection{Algorithme de la division euclidienne}
+
+On peut effectuer une division euclidienne en la « posant », comme pour une division d'entiers.
+\renvoimethode{algodiv}{poser une division euclidienne}
+\renvoiexemple{div1}{division de $2X^5-3X^4+3X^3+5X+1$ par $X^2+2$}
+\renvoiexemple{div2}{division de $X^4-5X^3+6X-2$ par $X^2-2$}
+\renvoiexemple{div3}{division de $2X^4+7X^3+11X^2+9X-2$ par $X^2+2X+3$}
+\renvoimethode{divparreste}{montrer que $B$ divise $A$ par la division euclidienne}
+\renvoimethode{hornerdiv}{division par $X-\alpha$ par l'algorithme de Horner}

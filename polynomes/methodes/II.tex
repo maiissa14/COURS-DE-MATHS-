@@ -1,0 +1,33 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+\begin{methode}{Poser une division euclidienne}{algodiv}
+\seraccrocheA{II.B.2}
+\Pour effectuer la division euclidienne de $A\in\K[X]$ par $B\in\K[X]\setminus\{0\}$, on applique l'algorithme qui a permis de prouver l'existence de $Q$ et $R$ tels que $A=BQ+R$ et $\deg(R)<\deg(B)$. Le principe est la construction progressive des monômes $cX^r$ du quotient tels que le monôme de plus haut degré de $cX^r\times B$ soit égal au monôme de plus haut degré du dividende.
+\begin{enumerate}[nosep]
+\item Écrire les polynômes $A$ et $B$ dans l'ordre des puissances décroissantes et poser la division sous la forme
+$\begin{array}{c|c}A&B\\\cline{2-2}&Q\end{array}$ ; on fera bien attention à laisser des espaces lorsqu'une puissance de $X$ manque dans le dividende.
+\item Comme dans le cas des entiers, trouver les termes du quotient un à un (monôme par monôme), en partant des termes de plus haut degré : choisir le monôme $cX^r$ de telle sorte que $cX^rB$ et $A$ aient le même degré et le même coefficient dominant.
+\item Se ramener ainsi à la division euclidienne de $A-cX^rB$ (qui est de degré strictement inférieur à celui de $A$) par $B$, et ainsi de suite jusqu'à aboutir à un polynôme de degré strictement inférieur à celui de $B$ : c'est le reste.
+\end{enumerate}
+\end{methode}
+
+\begin{methode}{Montrer que $B$ divise $A$ par la division euclidienne}{divparreste}
+\seraccrocheA{II.B.2}
+\Pour démontrer qu'un polynôme $A$ est divisible par un polynôme $B$ non nul, on peut effectuer la division euclidienne de $A$ par $B$ et montrer que le reste est nul.
+\end{methode}
+
+\begin{methode}{Division par $X-\alpha$ : algorithme de Horner (ou de Ruffini)}{hornerdiv}
+\seraccrocheA{II.B.2}
+\Pour effectuer la division euclidienne d'un polynôme $P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0$ par un polynôme $X-\alpha$, on utilise l'algorithme de Horner. On sait que le reste vaut $P(\alpha)$ (proposition~\ref{e:restealpha}) ; cherchons le quotient $Q=q_{n-1}X^{n-1}+q_{n-2}X^{n-2}+\dots+q_1X+q_0$, avec $\deg(Q)=n-1$.
+\begin{enumerate}[nosep]
+\item Écrire $P=(X-\alpha)Q+P(\alpha)$, soit
+$a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0=q_{n-1}X^n+(q_{n-2}-\alpha q_{n-1})X^{n-1}+\dots+(q_0-\alpha q_1)X+P(\alpha)-q_0\alpha$.
+\item Identifier les coefficients de même degré : $q_{n-1}=a_n$ ; $q_{k-1}-\alpha q_k=a_k$, soit $q_{k-1}=a_k+q_k\alpha$, pour $0<k<n$ ; $P(\alpha)-q_0\alpha=a_0$, soit $P(\alpha)=a_0+q_0\alpha$.
+\item Ainsi, les $n$ valeurs de la suite $(q_k)_{0\le k\le n-1}$ sont les $n$ valeurs calculées par l'algorithme de Horner, que l'on présente dans le tableau suivant (chaque flèche signifie « multiplier par $\alpha$ et ajouter au coefficient de la colonne suivante ») :
+{\small\[\begin{array}{l|c|c|c|c|c|c}
+\text{Coef. de } P&a_n&a_{n-1}&\cdots&a_2&a_1&a_0\\\hline
+\text{Coef. de } Q&q_{n-1}=a_n&q_{n-2}=a_{n-1}+q_{n-1}\alpha&\cdots&q_1=a_2+q_2\alpha&q_0=a_1+q_1\alpha&P(\alpha)=a_0+q_0\alpha
+\end{array}\]}
+La dernière case est le reste $P(\alpha)$.
+\end{enumerate}
+\end{methode}

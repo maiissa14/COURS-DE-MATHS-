@@ -1,0 +1,123 @@
+\partieannexe{VI}{Décomposition en éléments simples de certaines fonctions rationnelles}
+
+\exemple{Fonctions rationnelles}{fonctratex}
+\begin{itemize}[nosep]
+\item La fonction $f:\R\setminus\{-2,1\}\to\R,\ x\mapsto\dfrac{x^3+x^2-1}{(x-1)(x+2)}$ est une fonction rationnelle.
+\item La fonction $f:\C\setminus\{i\}\to\C,\ z\mapsto\dfrac{1}{z-i}$ est une fonction rationnelle.
+\item Toute fonction polynomiale est en particulier une fonction rationnelle.
+\item Tout couple $(P,Q)\in\K[X]^2$ avec $Q\ne0$ permet de définir naturellement une fonction rationnelle sur $\K\setminus\{x\in\K\ :\ Q(x)=0\}$ par $f(x)=\dfrac{P(x)}{Q(x)}$.
+\end{itemize}
+
+\exemple{Partie entière de $x\mapsto\frac{x^5}{x^2+x+1}$}{partentex}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x^5}{x^2+x+1}$ définie sur $\R$. La fonction $f$ est de la forme $x\mapsto\dfrac{P(x)}{Q(x)}$ avec $P=X^5$ et $Q=X^2+X+1$. La division euclidienne de $P$ par $Q$ s'écrit :
+\[P=(X^3-X^2+1)Q-(X+1).\]
+Ainsi, la partie entière de $f$ est $X^3-X^2+1$, et l'on a :
+\[\forall x\in\R,\qquad f(x)=x^3-x^2+1-\frac{x+1}{x^2+x+1}.\]
+
+\exemple{DES de $x\mapsto\frac{x^3-2x+7}{x^2+x-2}$}{ex22}
+Considérons la fonction rationnelle :
+\[f:x\mapsto\frac{x^3-2x+7}{x^2+x-2}=\frac{P(x)}{Q(x)}\qquad\text{avec}\qquad P=X^3-2X+7\quad\text{et}\quad Q=X^2+X-2.\]
+\begin{itemize}[nosep]
+\item La partie entière de $f$, quotient dans la division euclidienne de $P$ par $Q$, vaut $X-1$.
+\item On a $Q=(X-1)(X+2)$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Ainsi, le théorème~\ref{e:DESsimple} assure qu'il existe $(a,b)\in\R^2$ tel que :
+\[\forall x\in\R\setminus\{-2,1\},\qquad f(x)=x-1+\frac{a}{x-1}+\frac{b}{x+2}.\]
+Pour trouver $a$ et $b$, utilisons la formule $\lambda_k=\frac{P(\alpha_k)}{Q_k(\alpha_k)}$ (méthode~M\ref{me:polesimple}) :
+\[a=\frac{1^3-2\times1+7}{1+2}=2\qquad\text{et}\qquad b=\frac{(-2)^3-2\times(-2)+7}{-2-1}=-1.\]
+La décomposition en éléments simples de $f$ est donc :
+\[\forall x\in\R\setminus\{-2,1\},\qquad f(x)=x-1+\frac{2}{x-1}-\frac{1}{x+2}.\]
+
+\exemple{DES de $z\mapsto\frac{1}{z^3-1}$}{ex23}
+Considérons la fonction rationnelle $f:z\mapsto\dfrac{1}{z^3-1}$ définie sur $\C\setminus\{1,j,\overline{j}\}$. On a $f(z)=\dfrac{P(z)}{Q(z)}$ avec $P=1$ et $Q=X^3-1$.
+\begin{itemize}[nosep]
+\item Puisque $\deg(P)=0$ et $\deg(Q)=3$, on a $\deg(P)<\deg(Q)$ et la partie entière de $f$ est nulle.
+\item Le polynôme $Q$ admet $3$ racines distinctes : $1$, $j$ et $\overline{j}$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Le théorème~\ref{e:DESsimple} assure l'existence de $(a,b,c)\in\C^3$ tel que :
+\[\forall z\in\C\setminus\{1,j,\overline{j}\},\qquad f(z)=\frac{a}{z-1}+\frac{b}{z-j}+\frac{c}{z-\overline{j}}.\]
+Puisque $Q=X^3-1$, on a $Q'=3X^2$, ce qui donne :
+\[a=\frac{P(1)}{Q'(1)}=\frac13\ ;\qquad b=\frac{P(j)}{Q'(j)}=\frac{1}{3j^2}=\frac{j}{3}\qquad\text{et}\qquad c=\frac{P(\overline{j})}{Q'(\overline{j})}=\frac{1}{3\overline{j}^2}=\overline{b}.\]
+On obtient la décomposition en éléments simples suivante :
+\[\forall z\in\C\setminus\{1,j,\overline{j}\},\qquad f(z)=\frac13\left(\frac{1}{z-1}+\frac{j}{z-j}+\frac{\overline{j}}{z-\overline{j}}\right).\]
+
+\exemple{DES de $x\mapsto\frac{Q'(x)}{Q(x)}$}{ex24}
+Soit $Q=\displaystyle\prod_{k=1}^{p}(X-\alpha_k)$, où $\alpha_1,\dots,\alpha_p$ sont des scalaires distincts ($p\ge1$). Alors on a :
+\[\forall x\in\K\setminus\{\alpha_1,\dots,\alpha_p\},\qquad\frac{Q'(x)}{Q(x)}=\sum_{k=1}^{p}\frac{1}{x-\alpha_k}.\]
+En effet, le théorème~\ref{e:DESsimple} s'applique et donne :
+\[\forall x\in\K\setminus\{\alpha_1,\dots,\alpha_p\},\qquad\frac{Q'(x)}{Q(x)}=\sum_{k=1}^{p}\frac{\lambda_k}{x-\alpha_k}\qquad\text{avec}\qquad\forall k\in\intn{1}{p},\quad\lambda_k=\frac{Q'(\alpha_k)}{Q'(\alpha_k)}=1.\]
+
+\exemple{DES de $\frac{X^2+2X+5}{X^2-3X+2}$}{exL2DES}
+Déterminons la DES de la fraction $F(X)=\dfrac{X^2+2X+5}{X^2-3X+2}$ (méthode~M\ref{me:DESgen}).
+\begin{enumerate}[label=\arabic*/,nosep]
+\item Un calcul rapide montre que $E(X)=1$, puisque $X^2+2X+5=1\times(X^2-3X+2)+5X+7$.
+\item $X^2-3X+2=(X-1)(X-2)$.
+\item On a donc $F(X)=\dfrac{X^2+2X+5}{(X-1)(X-2)}=1+\dfrac{\lambda_1}{X-1}+\dfrac{\lambda_2}{X-2}$.
+\item On détermine $\lambda_1$ et $\lambda_2$ :
+\[(X-1)F(X)=\frac{X^2+2X+5}{X-2}\ \xrightarrow{X=1}\ \lambda_1=-8\ ;\qquad(X-2)F(X)=\frac{X^2+2X+5}{X-1}\ \xrightarrow{X=2}\ \lambda_2=13.\]
+\end{enumerate}
+Finalement : $F(X)=1-\dfrac{8}{X-1}+\dfrac{13}{X-2}$.
+
+\exemple{Une primitive de $x\mapsto\frac{x^3-2x+7}{x^2+x-2}$ sur $]-2,1[$}{ex25}
+Reprenons la fonction rationnelle $f:x\mapsto\dfrac{x^3-2x+7}{x^2+x-2}$, définie sur $\R\setminus\{-2,1\}$, dont on a obtenu précédemment la décomposition en éléments simples (voir l'exemple page~\pageref{ex:ex22}) :
+\[\forall x\in\R\setminus\{-2,1\},\qquad f(x)=x-1+\frac{2}{x-1}-\frac{1}{x+2}.\]
+Déterminons une primitive de $f$ sur l'intervalle $]-2,1[$. Des primitives sur $]-2,1[$ des fonctions $x\mapsto\frac{1}{x-1}$ et $x\mapsto\frac{1}{x+2}$ sont respectivement $x\mapsto\ln|x-1|$ et $x\mapsto\ln|x+2|$. On en déduit une primitive de $f$ sur $]-2,1[$ :
+\[F:x\mapsto\frac{x^2}{2}-x+2\ln|x-1|-\ln|x+2|,\]
+ou encore, puisque l'on travaille sur l'intervalle $]-2,1[$ :
+\[F:x\mapsto\frac{x^2}{2}-x+2\ln(1-x)-\ln(x+2).\]
+
+\exemple{Dérivée $n$-ième de $x\mapsto\frac{x^3-2x+7}{x^2+x-2}$}{ex26}
+Avec la même fonction $f$, déterminons, pour $n\ge2$, l'expression de la dérivée $n$-ième de $f$. Les dérivées $n$-ièmes des fonctions $x\mapsto\frac{1}{x-1}$ et $x\mapsto\frac{1}{x+2}$ sont respectivement :
+\[x\mapsto\frac{(-1)^nn!}{(x-1)^{n+1}}\qquad\text{et}\qquad x\mapsto\frac{(-1)^nn!}{(x+2)^{n+1}}.\]
+La fonction polynomiale $x\mapsto x-1$ ayant toutes ses dérivées nulles à partir de l'ordre $2$, on obtient l'expression suivante pour la dérivée $n$-ième de $f$ pour $n\ge2$ :
+\[f^{(n)}(x)=(-1)^nn!\left(\frac{2}{(x-1)^{n+1}}-\frac{1}{(x+2)^{n+1}}\right).\]
+
+\exemple{DES de $x\mapsto\frac{x+1}{x^3-1}$ (forme admise)}{ex27}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x+1}{x^3-1}=\dfrac{x+1}{(x-1)(x^2+x+1)}$, définie sur $\R\setminus\{1\}$. Admettons qu'il existe trois réels $a$, $b$ et $c$ tels que :
+\[\forall x\in\R\setminus\{1\},\qquad f(x)=\frac{a}{x-1}+\frac{bx+c}{x^2+x+1}.\qquad(\ast)\]
+\begin{itemize}[nosep]
+\item En multipliant la relation $(\ast)$ par $x-1$, on obtient, pour tout $x\in\R\setminus\{1\}$ :
+\[(x-1)f(x)=\frac{x+1}{x^2+x+1}=a+(x-1)\frac{bx+c}{x^2+x+1}.\]
+En passant à la limite quand $x\to1$, il vient $a=\dfrac23$.
+\item En multipliant $(\ast)$ par $x$, on obtient, pour tout $x\in\R\setminus\{1\}$ :
+\[\frac{x(x+1)}{x^3-1}=\frac{ax}{x-1}+\frac{(bx+c)x}{x^2+x+1}.\]
+En passant à la limite quand $x\to+\infty$, on obtient $0=a+b$, donc $b=-\dfrac23$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\ast)$ en $x=0$ : $-1=-a+c$, i.e.\ $c=a-1=-\dfrac13$.
+\end{itemize}
+On obtient :
+\[\forall x\in\R\setminus\{1\},\qquad f(x)=\frac13\left(\frac{2}{x-1}-\frac{2x+1}{x^2+x+1}\right).\]
+
+\exemple{DES de $x\mapsto\frac{x^2+2}{x(x-1)^3}$ (forme admise)}{ex28}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x^2+2}{x(x-1)^3}$ définie sur $\R\setminus\{0,1\}$. Admettons qu'il existe quatre réels $a$, $b$, $c$ et $d$ tels que :
+\[\forall x\in\R\setminus\{0,1\},\qquad f(x)=\frac{a}{x}+\frac{b}{x-1}+\frac{c}{(x-1)^2}+\frac{d}{(x-1)^3}.\qquad(\ast)\]
+\begin{itemize}[nosep]
+\item Les coefficients $a$ et $d$ se déterminent comme le coefficient $a$ de l'exemple précédent :
+\begin{itemize}[nosep]
+\item en multipliant par $x$ puis en passant à la limite quand $x\to0$, on obtient $a=-2$ ;
+\item en multipliant par $(x-1)^3$ puis en passant à la limite quand $x\to1$, on obtient $d=3$.
+\end{itemize}
+\item En multipliant par $x$ puis en passant à la limite quand $x\to+\infty$, on obtient $0=a+b$, donc $b=2$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\ast)$ en $-1$ :
+\[\frac38=-a-\frac b2+\frac c4-\frac d8,\]
+ce qui donne $c=-1$.
+\end{itemize}
+On a donc obtenu :
+\[\forall x\in\R\setminus\{0,1\},\qquad f(x)=\frac{-2}{x}+\frac{2}{x-1}-\frac{1}{(x-1)^2}+\frac{3}{(x-1)^3}.\]
+
+\exemple{DES de $\frac{X^2+X-1}{X(X-1)^2(X^2+1)}$ dans $\R(X)$}{exL2DES2}
+Décomposons $F(X)=\dfrac{X^2+X-1}{X(X-1)^2(X^2+1)}$ en éléments simples dans $\R(X)$.
+\begin{enumerate}[label=\arabic*/,nosep]
+\item Comme le degré du dénominateur est strictement supérieur à celui du numérateur, la partie entière de $F$ est nulle.
+\item $Q(X)=X(X-1)^2(X^2+1)$ est décomposé en produit de polynômes irréductibles de $\R[X]$ ; il y a un facteur irréductible de degré $2$.
+\item On admet que la DES dans $\R(X)$ s'écrit :
+\[F(X)=\frac{a_0}{X}+\frac{b_0}{(X-1)^2}+\frac{b_1}{X-1}+\frac{c_0+d_0X}{X^2+1}.\]
+\item On détermine les coefficients :
+\begin{itemize}[nosep]
+\item $XF(X)=\dfrac{X^2+X-1}{(X-1)^2(X^2+1)}\ \xrightarrow{X=0}\ a_0=-1$ ;
+\item $(X-1)^2F(X)=\dfrac{X^2+X-1}{X(X^2+1)}\ \xrightarrow{X=1}\ b_0=\dfrac12$ ;
+\item $(X^2+1)F(X)=\dfrac{X^2+X-1}{X(X-1)^2}\ \xrightarrow{X=i}\ c_0+d_0i=\dfrac{i-2}{2}$, d'où l'on tire $c_0=-1$, $d_0=\dfrac12$ ;
+\item $XF(X)=\dfrac{X^2+X-1}{(X-1)^2(X^2+1)}\ \xrightarrow{X\to+\infty}\ a_0+b_1+d_0=0$, d'où l'on tire finalement $b_1=\dfrac12$.
+\end{itemize}
+\end{enumerate}
+En définitive, on a :
+\[F(X)=-\frac1X+\frac{1}{2(X-1)^2}+\frac{1}{2(X-1)}+\frac{X-2}{2(X^2+1)}.\]

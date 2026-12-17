@@ -1,0 +1,145 @@
+\partieannexe{IV}{Dérivation}
+
+\preuve{Proposition~\ref{e:degderive}}{degderive}
+\begin{itemize}[nosep]
+\item Supposons $\deg(P)=n$, avec $n\ge1$. On écrit alors $P=\sum_{k=0}^{n}a_kX^k$ avec $a_n\ne0$. Comme $P'=\sum_{k=1}^{n}ka_kX^{k-1}$ avec $na_n\ne0$, on en déduit que $P'\ne0$ et $\deg(P')=n-1$.
+\item Si $P$ est un polynôme constant, alors il est immédiat par définition que $P'=0$.
+\end{itemize}
+\finpreuve
+
+\preuve{Proposition~\ref{e:linderiv}}{linderiv}
+On note $A=\sum_{k=0}^{+\infty}a_kX^k$ et $B=\sum_{k=0}^{+\infty}b_kX^k$. On a alors :
+\begin{itemize}[nosep]
+\item $\lambda A+\mu B=\sum_{k=0}^{+\infty}(\lambda a_k+\mu b_k)X^k$, donc $(\lambda A+\mu B)'=\sum_{k=1}^{+\infty}k(\lambda a_k+\mu b_k)X^{k-1}$ ;
+\item $A'=\sum_{k=1}^{+\infty}ka_kX^{k-1}$ et $B'=\sum_{k=1}^{+\infty}kb_kX^{k-1}$, d'où $\lambda A'+\mu B'=\sum_{k=1}^{+\infty}k(\lambda a_k+\mu b_k)X^{k-1}$.
+\end{itemize}
+\finpreuve
+
+\preuve{Proposition~\ref{e:derivprod} (première preuve)}{derivprod}
+\begin{itemize}[nosep]
+\item Soit $(p,q)\in\N^2$. Vérifions la formule dans le cas $A=X^p$ et $B=X^q$.
+\begin{itemize}[nosep]
+\item Si $p=0$, on a $(AB)'=B'$ et $A'B+AB'=0\cdot B+1\cdot B'=B'$, donc la formule est correcte. Il en va de même si $q=0$.
+\item Supposons $(p,q)\in(\N^*)^2$. On a alors $(AB)'=\big(X^{p+q}\big)'=(p+q)X^{p+q-1}$ et $A'B+AB'=pX^{p-1}X^q+X^pqX^{q-1}=(p+q)X^{p+q-1}$.
+\end{itemize}
+\item Notons $A=\sum_{k=0}^{n}a_kX^k$ et $B=\sum_{\ell=0}^{m}b_\ell X^\ell$, avec $(n,m)\in\N^2$. On a, par linéarité de la dérivation (proposition~\ref{e:linderiv}) :
+\[(AB)'=\Big(\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_kb_\ell X^kX^\ell\Big)'=\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_kb_\ell\big(X^kX^\ell\big)'.\]
+En appliquant le premier point de la démonstration, il vient :
+\begin{align*}
+(AB)'&=\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_kb_\ell\Big(\big(X^k\big)'X^\ell+X^k\big(X^\ell\big)'\Big)
+=\Big(\sum_{k=0}^{n}a_k\big(X^k\big)'\Big)\Big(\sum_{\ell=0}^{m}b_\ell X^\ell\Big)+\Big(\sum_{k=0}^{n}a_kX^k\Big)\Big(\sum_{\ell=0}^{m}b_\ell\big(X^\ell\big)'\Big)\\
+&=A'B+AB'.
+\end{align*}
+\end{itemize}
+\finpreuve
+
+\preuve{Proposition~\ref{e:derivprod} (deuxième preuve)}{derivprod2}
+Introduisons les coefficients de $A$ et $B$ : $A=\sum_{k=0}^{+\infty}a_kX^k$ et $B=\sum_{k=0}^{+\infty}b_kX^k$. Soit $k\in\N$. Le coefficient de degré $k$ de $(AB)'$ vaut $(k+1)\sum_{i=0}^{k+1}a_ib_{k+1-i}$, et celui de $A'B+AB'$ vaut $\sum_{j=0}^{k}(j+1)a_{j+1}b_{k-j}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}$. Ces coefficients sont égaux car :
+\begin{align*}
+\sum_{j=0}^{k}(j+1)a_{j+1}b_{k-j}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}
+&\overset{i=j+1}{=}\sum_{i=1}^{k+1}ia_ib_{k+1-i}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}\\
+&=\sum_{i=0}^{k+1}ia_ib_{k+1-i}+\sum_{i=0}^{k+1}a_i(k-i+1)b_{k-i+1}\\
+&=\sum_{i=0}^{k+1}\big(ia_ib_{k+1-i}+a_i(k-i+1)b_{k+1-i}\big)=(k+1)\sum_{i=0}^{k+1}a_ib_{k+1-i}.
+\end{align*}
+\finpreuve
+
+\preuve{Proposition~\ref{e:derivcompo}}{derivcompo}
+Par récurrence à partir de la relation précédente, $(Q^k)'=kQ'Q^{k-1}$ pour tout $k\in\N$ ; donc, en notant $P=\sum_{k=0}^{+\infty}a_kX^k$ :
+\[(P\circ Q)'=\sum_{k=0}^{+\infty}a_k\big(Q^k\big)'=Q'\sum_{k=0}^{+\infty}ka_kQ^{k-1}=Q'\times P'\circ Q.\]
+\finpreuve
+
+\preuve{Proposition~\ref{e:linsucc}}{linsucc}
+Par récurrence sur $r$, en utilisant la proposition~\ref{e:linderiv}.
+\finpreuve
+
+\preuve{Proposition~\ref{e:degsucc} (première preuve)}{degsucc}
+\begin{itemize}[nosep]
+\item Supposons $P=\sum_{k=0}^{n}a_kX^k$ avec $\deg(P)=n\ge r$. On a donc $a_n\ne0$. La proposition~\ref{e:linsucc} et le calcul de $(X^k)^{(r)}$ montrent qu'alors
+\[P^{(r)}=\sum_{k=r}^{n}k(k-1)\cdots(k-r+1)a_kX^{k-r},\]
+avec $n(n-1)\cdots(n-r+1)a_n\ne0$, d'où l'on déduit $P^{(r)}\ne0$ et $\deg\big(P^{(r)}\big)=n-r$.
+\item Si $\deg(P)<r$, tous les $X^k$ apparaissant dans la somme définissant $P$ ont un polynôme dérivé d'ordre $r$ nul, donc, d'après la proposition~\ref{e:linsucc}, $P^{(r)}=0$.
+\end{itemize}
+\finpreuve
+
+\preuve{Proposition~\ref{e:degsucc} (deuxième preuve)}{degsucc2}
+Posons $d=\deg(P)$. Si $d\le0$, alors $P'=0$. Si au contraire $d\ge1$, alors $P'=\sum_{k=0}^{d}ka_kX^{k-1}$ avec $da_d\ne0$, donc $\deg(P')=d-1$. Pour les dérivées suivantes : récurrence.
+\finpreuve
+
+\preuve{Proposition~\ref{e:leibniz}}{leibniz}
+Par récurrence sur $r$, à partir de $(PQ)'=P'Q+PQ'$ et de la relation de Pascal, comme dans la démonstration de la formule de Leibniz pour les fonctions de classe $\mathcal{C}^r$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:taylor} (première preuve)}{taylor}
+\begin{itemize}[nosep]
+\item Soit $p\in\N$. Montrons la formule de Taylor pour $X^p$. On a, notamment grâce à la formule du binôme :
+\begin{align*}\sum_{k=0}^{+\infty}\frac{\big(X^p\big)^{(k)}(\alpha)}{k!}(X-\alpha)^k&=\sum_{k=0}^{p}\frac{p(p-1)\cdots(p-k+1)\alpha^{p-k}}{k!}(X-\alpha)^k\\&=\sum_{k=0}^{p}\binom{p}{k}(X-\alpha)^k\alpha^{p-k}=\big((X-\alpha)+\alpha\big)^p=X^p.\end{align*}
+\item Soit maintenant $P\in\K[X]$, que l'on écrit $P=\sum_{p=0}^{n}a_pX^p$, avec $n\in\N$. On a alors :
+\[\sum_{k=0}^{+\infty}\frac{P^{(k)}(\alpha)}{k!}(X-\alpha)^k=\sum_{k=0}^{+\infty}\sum_{p=0}^{n}a_p\frac{\big(X^p\big)^{(k)}(\alpha)}{k!}(X-\alpha)^k=\sum_{p=0}^{n}a_p\sum_{k=0}^{+\infty}\frac{\big(X^p\big)^{(k)}(\alpha)}{k!}(X-\alpha)^k=\sum_{p=0}^{n}a_pX^p=P,\]
+en utilisant le premier point, et en n'oubliant pas que la somme portant sur $k$ est, malgré les apparences, une somme finie.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:taylor} (deuxième preuve)}{taylor2}
+\begin{itemize}[nosep]
+\item Soit $P=\sum_{i=0}^{n}a_iX^i$. Pour tout $k\in\intn{0}{n}$, on a :
+\[P^{(k)}=\sum_{i=0}^{n}a_i\big(X^i\big)^{(k)}=\sum_{i=k}^{n}a_i\frac{i!}{(i-k)!}X^{i-k},\]
+car $\big(X^i\big)^{(k)}=0$ si $i<k$. En écrivant $P^{(k)}=a_kk!+X\displaystyle\sum_{i=k+1}^{n}a_i\frac{i!}{(i-k)!}X^{i-k-1}$, puis en évaluant ce polynôme en $0$, on obtient $a_k=\dfrac{P^{(k)}(0)}{k!}$. On vient donc de démontrer la formule de Taylor en $0$ : $P=\sum_{k=0}^{n}\frac{P^{(k)}(0)}{k!}X^k$.
+\item Démontrons maintenant cette même formule de Taylor en $\alpha$. Considérons le polynôme $Q=P(X+\alpha)$, qui a le même degré que le polynôme $P$ ; d'après ce qui précède, $Q=\sum_{k=0}^{\deg(Q)}\frac{Q^{(k)}(0)}{k!}X^k$. Or $Q^{(k)}(0)=P^{(k)}(\alpha)$, alors $P(X+\alpha)=\sum_{k=0}^{\deg(P)}\frac{P^{(k)}(\alpha)}{k!}X^k$, et en remplaçant l'indéterminée $X$ par $X-\alpha$, il vient : $P=\sum_{k=0}^{\deg(P)}\frac{P^{(k)}(\alpha)}{k!}(X-\alpha)^k$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:taylor} (troisième preuve)}{taylor3}
+\textit{Cas où $\alpha=0$.} En notant $P=\sum_{i=0}^{+\infty}a_iX^i$, dérivons $k$ fois pour tout $k\in\N$ : $P^{(k)}=\sum_{i=k}^{+\infty}a_i\frac{i!}{(i-k)!}X^{i-k}$, puis évaluons en $0$ : $P^{(k)}(0)=a_kk!$. Aussitôt, $a_k=\dfrac{P^{(k)}(0)}{k!}$, donc $P=\sum_{k=0}^{+\infty}\frac{P^{(k)}(0)}{k!}X^k$.
+
+\textit{Cas général.} Posons $Q=P(X+\alpha)$. Pour tout $k\in\N$ : $Q^{(k)}=P^{(k)}(X+\alpha)$, donc
+\[Q=\sum_{k=0}^{+\infty}\frac{Q^{(k)}(0)}{k!}X^k=\sum_{k=0}^{+\infty}\frac{P^{(k)}(\alpha)}{k!}X^k,\]
+et on compose à droite par $X-\alpha$ pour terminer.
+\finpreuve
+
+\preuve{Proposition~\ref{e:multderiv}}{multderiv}
+Soit $\alpha$ une racine d'ordre $r$ du polynôme non constant $P$. On peut écrire $P=(X-\alpha)^rQ$ avec $Q(\alpha)\ne0$. Alors, en dérivant la relation précédente, on obtient
+\[P'=(X-\alpha)^{r-1}\big(rQ+(X-\alpha)Q'\big)=(X-\alpha)^{r-1}Q_1,\]
+avec $Q_1(\alpha)=rQ(\alpha)\ne0$ puisque $r\ge1$ et $Q(\alpha)\ne0$. Cela prouve le résultat.
+\finpreuve
+
+\preuve{Proposition~\ref{e:ordremoins}}{ordremoins}
+(i) $\Rightarrow$ (ii). Soit $\alpha$ une racine d'ordre au moins $r$ de $P$. À l'aide de la proposition~\ref{e:multderiv} et par une récurrence finie, on obtient que, pour tout $k\in\intn{0}{r}$, le scalaire $\alpha$ est racine d'ordre au moins $r-k$ de $P^{(k)}$. Donc $\alpha$ est racine des polynômes $P,P',\dots,P^{(r-1)}$.
+
+(ii) $\Rightarrow$ (i). Supposons (ii). La formule de Taylor permet d'écrire $P=\sum_{k=0}^{+\infty}\frac{P^{(k)}(\alpha)}{k!}(X-\alpha)^k$. Puisque $\forall k\in\intn{0}{r-1},\ P^{(k)}(\alpha)=0$, on a :
+\[P=\sum_{k=r}^{+\infty}\frac{P^{(k)}(\alpha)}{k!}(X-\alpha)^k=(X-\alpha)^r\sum_{k=r}^{+\infty}\frac{P^{(k)}(\alpha)}{k!}(X-\alpha)^{k-r}.\]
+Par suite, $P$ est divisible par $(X-\alpha)^r$, donc $\alpha$ est racine d'ordre au moins $r$ de $P$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:caracmult} (première preuve)}{caracmult}
+On utilise la proposition~\ref{e:ordremoins}, en sachant que « $\alpha$ est racine de $P$ d'ordre $r$ » signifie que $\alpha$ est racine d'ordre au moins $r$, mais pas d'ordre au moins $r+1$. (L'équivalence (i) $\Leftrightarrow$ (ii) est la proposition~\ref{e:ordrefact}.)
+\finpreuve
+
+\preuve{Théorème~\ref{e:caracmult} (deuxième preuve)}{caracmult2}
+(i) $\Rightarrow$ (ii). Par définition, $(X-\alpha)^r$ divise $P$ : cela signifie qu'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^rQ$. Si $Q(\alpha)=0$, cela entraînerait, d'après la caractérisation des racines, que $(X-\alpha)\mid Q$ et par suite que $(X-\alpha)^{r+1}$ divise $P$, ce qui est contraire à l'hypothèse. Donc $Q(\alpha)\ne0$.
+
+(ii) $\Rightarrow$ (iii). D'après le théorème de la division euclidienne de $P$ par $(X-\alpha)^r$, il existe un unique couple de polynômes $(Q,R)\in\K[X]^2$ tel que $P=(X-\alpha)^rQ+R$ et $\deg(R)<r$. D'autre part, la formule de Taylor appliquée à $P$ en $\alpha$ donne, avec $n=\deg(P)$ :
+\[P=P(\alpha)+\dots+\frac{P^{(r-1)}(\alpha)}{(r-1)!}(X-\alpha)^{r-1}+(X-\alpha)^r\sum_{i=r}^{n}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^{i-r}.\]
+En invoquant l'unicité de $Q$ et $R$ dans la division euclidienne de $P$ par $(X-\alpha)^r$, on en déduit que
+\[R=P(\alpha)+P'(\alpha)(X-\alpha)+\dots+\frac{P^{(r-1)}(\alpha)}{(r-1)!}(X-\alpha)^{r-1}\]
+et
+\[Q=\frac{P^{(r)}(\alpha)}{r!}+\frac{P^{(r+1)}(\alpha)}{(r+1)!}(X-\alpha)+\dots+\frac{P^{(n)}(\alpha)}{n!}(X-\alpha)^{n-r}.\]
+Par hypothèse, $P=(X-\alpha)^rQ$, donc $R=0$ et par conséquent $P(\alpha)=0$, $P'(\alpha)=0$, …, $P^{(r-1)}(\alpha)=0$. Toujours par hypothèse, $Q(\alpha)\ne0$, d'où $P^{(r)}(\alpha)\ne0$.
+
+(iii) $\Rightarrow$ (i). La formule de Taylor appliquée à $P$ en $\alpha$ donne
+\[P=(X-\alpha)^r\sum_{i=r}^{n}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^{i-r}=(X-\alpha)^rQ,\]
+avec
+\[Q=\frac{P^{(r)}(\alpha)}{r!}+\frac{P^{(r+1)}(\alpha)}{(r+1)!}(X-\alpha)+\dots+\frac{P^{(n)}(\alpha)}{n!}(X-\alpha)^{n-r}\]
+et $n=\deg(P)$. Donc $(X-\alpha)^r$ divise $P$. Sachant que $P^{(r)}(\alpha)\ne0$, alors $Q(\alpha)\ne0$, ce qui signifie que $Q$ n'est pas divisible par $X-\alpha$. On conclut donc que $(X-\alpha)^{r+1}$ ne divise pas $P$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:caracmult} (troisième preuve)}{caracmult3}
+On suppose $P$ non nul ; soit $r\in\N$. Montrons d'abord l'équivalence « $\alpha$ est de multiplicité au moins $r$ dans $P$ $\iff$ $\forall i\in\intn{0}{r-1},\ P^{(i)}(\alpha)=0$ » ; le résultat sur la dérivation en découle directement. L'air de rien, la formule de Taylor fournit facilement la division euclidienne de $P$ par $(X-\alpha)^r$ :
+\[P\overset{\text{Taylor}}{=}\sum_{i=0}^{+\infty}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^i=(X-\alpha)^r\sum_{i=r}^{+\infty}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^{i-r}+\underbrace{\sum_{i=0}^{r-1}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^i}_{\text{degré strictement inférieur à }r}.\]
+On en tire les équivalences suivantes :
+\begin{align*}
+\alpha\ \text{est de multiplicité au moins $r$ dans $P$}&\iff(X-\alpha)^r\ \text{divise}\ P\iff\sum_{i=0}^{r-1}\frac{P^{(i)}(\alpha)}{i!}(X-\alpha)^i=0\\
+&\iff\sum_{i=0}^{r-1}\frac{P^{(i)}(\alpha)}{i!}X^i=0\quad\text{(après composition à droite par $X+\alpha$)}\\
+&\iff\forall i\in\intn{0}{r-1},\ P^{(i)}(\alpha)=0.
+\end{align*}
+A fortiori : $\alpha$ est de multiplicité au moins $r+1$ dans $P$ $\iff\forall i\in\intn{0}{r},\ P^{(i)}(\alpha)=0$ ; donc $\alpha$ est de multiplicité exactement $r$ si et seulement si $P^{(i)}(\alpha)=0$ pour tout $i\in\intn{0}{r-1}$ mais $P^{(r)}(\alpha)\ne0$.
+\finpreuve
