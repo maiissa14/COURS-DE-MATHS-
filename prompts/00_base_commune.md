@@ -21,6 +21,9 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 7. **Hors programme (voulu)** : une notion absente du programme officiel du niveau N (ou signalée hors programme par une source) est GARDÉE (exhaustivité). Le lecteur la marque `HP` dans la colonne « décision » ; le cours porte, à côté du titre de la définition, du théorème, de la propriété, de la remarque, de la méthode… la courte mention « (hors programme PTSI) » ou « (hors programme PT) » (selon N), jamais en silence ni en note de bas de page.
 8. **Figures** : en TikZ si possible, sinon indiquer source et page à l'endroit de la figure et dans les signalements.
 
+## Confidentialité
+Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt. Jamais d'e-mail ni d'autre information personnelle dans les fichiers, messages de commit ou descriptions de PR. Git : `git config user.name Claude` et `git config user.email noreply@anthropic.com` (jamais l'e-mail de l'utilisateur).
+
 ## Format du tableau `recoupement.md`
 `| id | notion | nature | sources | place | décision | items |` ; items = ids des extraits (`L1.12,L2.4`, vide s'il n'y a pas d'extraits) ; id = R1, R2… ; sources = `L1:p3,L2:p4-5` (clé:pages) ; place = `III.B.2` ; décision = « garder L1 », « mixte », « contradiction C3 », « fusion avec R7 »… Pas de colonne « statut » : l'avancement se lit dans le cours (balises).
 Dans les fichiers `.tex`, chaque notion traitée porte la balise `% [R12]` (ou `% [R12,R13]` si fusion) juste avant. Le contrôle compare balises et tableau par script.
