@@ -1,0 +1,15 @@
+\partieannexe{I}{L'ensemble $\K[X]$ des polynômes à une indéterminée}
+
+\exemple{Écriture de la somme et du produit}{ecrsom}
+Étant donné deux polynômes $A$ et $B$, écrire $A=\sum_{k=0}^{+\infty}a_kX^k$ et $B=\sum_{k=0}^{+\infty}b_kX^k$ peut se révéler pratique pour écrire leur somme et leur produit :
+\[A+B=\sum_{k=0}^{+\infty}(a_k+b_k)X^k\qquad\text{et}\qquad AB=\sum_{k=0}^{+\infty}c_kX^k\quad\text{avec}\quad c_k=\sum_{j=0}^{k}a_jb_{k-j}=\sum_{\substack{0\le i,j\le k\\ i+j=k}}a_ib_j.\]
+
+\exemple{Formule de Vandermonde par identification}{vandermonde}
+Pour tous $a,b,n\in\N$ : $\displaystyle\binom{a+b}{n}=\sum_{k=0}^{n}\binom{a}{k}\binom{b}{n-k}$ (formule de Vandermonde). En particulier, $\displaystyle\binom{2n}{n}=\sum_{k=0}^{n}\binom{n}{k}^2$ pour $a=b=n$. (Ces formules ont déjà été prouvées par double comptage au chapitre « Dénombrement ».)
+
+\rubrique{Démonstration.}
+\[\sum_{k=0}^{a+b}\binom{a+b}{k}X^k=(X+1)^{a+b}=(X+1)^a(X+1)^b=\sum_{i=0}^{a}\binom{a}{i}X^i\times\sum_{j=0}^{b}\binom{b}{j}X^j.\]
+Or que vaut le coefficient de degré $n$ des deux côtés de cette identité ? Il vaut $\displaystyle\binom{a+b}{n}$ à gauche et $\displaystyle\sum_{i=0}^{n}\binom{a}{i}\binom{b}{n-i}$ à droite par définition du produit de deux polynômes.
+
+\exemple{Degré et coefficient dominant}{degex}
+$7X^3+2X^2-X+5$ a pour degré $3$ et coefficient dominant $7$, tandis que $X^2+3X-1$ est unitaire.

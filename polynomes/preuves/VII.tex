@@ -1,0 +1,15 @@
+\partieannexe{VII}{Compléments (hors programme)}
+
+\preuve{Théorème~\ref{e:annulrem}}{annulrem}
+Faisons l'hypothèse que $M$ possède un polynôme annulateur $\Pi=a_dX^d+\dots+a_1X+a_0$ avec $a_0,\dots,a_{d-1}\in\C$ et $a_d\in\C^*$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Soit $P\in\C[X]$. Par division euclidienne, $P=\Pi Q+R$ pour certains $Q\in\C[X]$ et $R\in\C_{d-1}[X]$, donc après évaluation en $M$ : $P(M)=\Pi(M)Q(M)+R(M)=R(M)$, donc $P(M)$ est combinaison linéaire de $I_n,M,\dots,M^{d-1}$.
+\item Si $a_0\ne0$, alors :
+\[-a_0I_n=\sum_{k=1}^{d}a_kM^k=M\times\left(\sum_{k=1}^{d}a_kM^{k-1}\right)=\left(\sum_{k=1}^{d}a_kM^{k-1}\right)\times M,\]
+donc $M$ est inversible d'inverse $-\dfrac{1}{a_0}\displaystyle\sum_{k=1}^{d}a_kM^{k-1}$.
+\end{enumerate}
+\finpreuve
+
+\preuve{Théorème~\ref{e:Fppoly}}{Fppoly}
+Notons $L_0,\dots,L_{p-1}$ les polynômes de Lagrange de $0,\dots,p-1$. Toute fonction $f:\mathbb{F}_p\to\mathbb{F}_p$ coïncide avec la fonction polynomiale $\widetilde{P}$ si l'on note $P$ le polynôme $f(0)L_0+\dots+f(p-1)L_{p-1}$.
+\finpreuve
