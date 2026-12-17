@@ -15,9 +15,10 @@ Message type : « Suis le prompt `prompts/<fichier>` . Matière : maths. Chapitr
 | 2 | `2a_extraction.md` (un fil par source, en parallèle, **seulement si le chapitre est long**) | Résume chaque source en liste de notions, énoncés recopiés | Sonnet 5.5, moyen |
 | 3 | `2b_lecteur.md` | Étape clé : tableau des notions, plan, notations, décisions (contradictions, hors programme), squelette du cours. N'écrit pas le cours | Opus 5.5, élevé |
 | 4 | `3_redaction.md` (un fil par partie du plan, en parallèle) | Écrit la partie : énoncés, preuves, exemples, méthodes | Sonnet 5.5, moyen |
-| 5 | `4_controle.md` | Vérifie par script (rien d'oublié, notations, compilation), termine | Sonnet 5.5, bas |
+| 5 | `3b_correction.md` (un seul fil, après toutes les parties) | Corrige, de façon tracée, les erreurs des manuels signalées ; écrit `corrections.md` (avant/après, source) | Sonnet 5.5, moyen |
+| 6 | `4_controle.md` | Vérifie par script (rien d'oublié, notations, compilation), termine | Sonnet 5.5, bas |
 
-Tu n'as rien à valider en cours de route. À la fin, tu reçois un résumé (contradictions, passages illisibles) ; tout est déjà sur `main` ; le PDF se génère dans Overleaf (mise en page à relire par toi).
+Tu n'as rien à valider en cours de route. À la fin, tu reçois un résumé (contradictions, passages illisibles, liste de ce qui a été corrigé) ; tout est déjà sur `main` ; le PDF se génère dans Overleaf (mise en page à relire par toi).
 
 ## 3. Règles voulues
 Notions hors programme gardées et marquées « (hors programme PTSI/PT) » ; contradictions : deux versions gardées avec mention de la version officielle ; aucun changement de sens ; style de `polynomes/main.tex` (le chapitre de référence `polynomes/` doit être présent sur `main`, les scripts le copient).

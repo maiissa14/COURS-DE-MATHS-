@@ -12,7 +12,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
 ## Règles de fond
-1. **Fidélité** : tu transcris ce qui est dans les sources. Tu n'inventes rien, tu ne vérifies pas les calculs, tu ne corriges pas. Réécrire un énoncé ne change JAMAIS le sens et n'ajoute ni ne retire aucune information ; compare à l'original ; en cas de doute, garde l'original et signale-le.
+1. **Fidélité** : tu transcris ce qui est dans les sources. Tu n'inventes rien, tu ne vérifies pas les calculs, tu ne corriges rien toi-même : une erreur ou incohérence repérée est recopiée telle quelle et signalée au format `ERREUR` (voir ci-dessous) ; seul l'agent 3b corrige, de façon tracée. Réécrire un énoncé ne change JAMAIS le sens et n'ajoute ni ne retire aucune information ; compare à l'original ; en cas de doute, garde l'original et signale-le.
 2. **Fusion** : ne fusionne deux lignes du tableau que si elles énoncent exactement la même propriété. Définition, corollaire, théorème différents = lignes séparées. Doute = ne pas fusionner.
 3. **Contradiction réelle** entre sources : garde les deux versions dans le cours et ajoute une courte mention indiquant laquelle est la version du programme officiel. Différence de pure forme : garde la forme la plus complète.
 4. **Notations** (`notations.md`) : tableau `| contexte | rôle | notation | variantes renommées |`. Jamais deux objets avec la même lettre dans des contextes qui se recoupent (« global » recoupe tout), jamais un objet avec deux lettres. Tout changement local est annoncé dans le cours (« Dans la suite, on note… ») et signalé.
@@ -23,6 +23,9 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 
 ## Confidentialité
 Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt. Jamais d'e-mail ni d'autre information personnelle dans les fichiers, messages de commit ou descriptions de PR. Git : `git config user.name Claude` et `git config user.email noreply@anthropic.com` (jamais l'e-mail de l'utilisateur).
+
+## Format `ERREUR` (signalements)
+Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichier .tex | source+page | texte actuel | correction proposée | indice dans la source`. Exemple : énoncé sur X³−3X+4 mais preuve sur X³−2X+5.
 
 ## Format du tableau `recoupement.md`
 `| id | notion | nature | sources | place | décision | items |` ; items = ids des extraits (`L1.12,L2.4`, vide s'il n'y a pas d'extraits) ; id = R1, R2… ; sources = `L1:p3,L2:p4-5` (clé:pages) ; place = `III.B.2` ; décision = « garder L1 », « mixte », « contradiction C3 », « fusion avec R7 »… Pas de colonne « statut » : l'avancement se lit dans le cours (balises).
