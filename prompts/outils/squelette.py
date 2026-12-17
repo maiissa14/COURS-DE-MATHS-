@@ -32,4 +32,5 @@ for d in ("corps", "preuves", "exemples", "methodes"):
             open(f, "w").write("")
 if not os.path.exists(f"{T}/attendus.tex"):
     open(f"{T}/attendus.tex", "w").write("")
+open(f"{T}/.gitignore", "w").write("*.aux\n*.toc\n*.out\n*.log\n*.pdf\n*.synctex.gz\ntravail/test_*\n")
 print("parties :", " ".join(parts))

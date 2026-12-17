@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contrôle final d'un chapitre. Usage : python3 controle.py MATIERE CHAPITRE [--compiler]
 Vérifie : couverture du tableau (balises % [R12]), lignes « à faire », collisions de notations,
-paquets/commandes interdits, puis (avec --compiler) XeLaTeX 2 passes et recherche des « ?? ».
+paquets/commandes interdits, puis (avec --compiler) XeLaTeX 3 passes (dossier vide) et recherche des « ?? ».
 Fusionne signalements/*.md en signalements.md. Écrit travail/rapport_controle.md."""
 import re, sys, glob, subprocess, os
 M, C = sys.argv[1:3]
@@ -50,20 +50,38 @@ if parts:
         o.write(f"# Signalements : {C}\n\n")
         for p in parts: o.write(f"## Partie {os.path.basename(p)[:-3]}\n\n" + open(p, encoding="utf-8").read() + "\n")
     rap.append(f"signalements.md fusionné ({len(parts)} fichiers)")
-# 5. compilation
-if "--compiler" in sys.argv:
-    for k in (1, 2):
-        r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=T, capture_output=True, text=True)
-        if r.returncode:
-            err = [l for l in r.stdout.splitlines() if l.startswith("!")][:5]
-            rap.append(f"ÉCHEC compilation passe {k} : {err}"); break
-    else:
-        log = open(f"{T}/main.log", encoding="utf-8", errors="ignore").read()
-        rap.append(f"Références indéfinies : {len(re.findall('undefined', log))}")
-        txt = subprocess.run(["pdftotext", f"{T}/main.pdf", "-"], capture_output=True, text=True).stdout
-        rap.append(f"« ?? » dans le PDF : {txt.count('??')}")
-        for e in glob.glob(f"{T}/main.*"):
-            if not e.endswith((".tex",)): os.remove(e)   # le PDF n'est pas livré
+# 4b. fichiers auxiliaires interdits, balises équilibrées, formules dans les titres
+for e in glob.glob(f"{T}/main.*") + glob.glob(f"{T}/*/*.aux"):
+    if not e.endswith(".tex"): rap.append(f"FICHIER AUXILIAIRE À RETIRER DU DÉPÔT : {e}")
+for f in tex() + [f"{T}/attendus.tex"]:
+    if not os.path.exists(f): continue
+    t = re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())
+    deb, fin = re.findall(r"\\begin\{(\w+\*?)\}", t), re.findall(r"\\end\{(\w+\*?)\}", t)
+    for env in set(deb) | set(fin):
+        if deb.count(env) != fin.count(env): rap.append(f"{f} : \\begin/\\end déséquilibrés pour « {env} » (boîte ouverte dans un fichier et fermée dans un autre ?)")
+    for m in re.finditer(r"\\(?:begin\{(?:defn|thm|prop|propriete|corol|lemme|methode|encadre|programme)\}|section\*?|subsection\*?|subsubsection\*?|caption)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", t):
+        if "$" in m.group(1) and "texorpdfstring" not in m.group(1) and "\\protect" not in m.group(1):
+            rap.append(f"{f} : formule dans un titre sans \\texorpdfstring : {m.group(1)[:50]}")
+# 5. compilation propre : dossier vide, 3 passes, seules les lignes d'erreur sont lues
+if "--compiler" in sys.argv and not __import__("shutil").which("xelatex"):
+    rap.append("xelatex introuvable : compilation non faite")
+elif "--compiler" in sys.argv:
+    import tempfile, shutil
+    with tempfile.TemporaryDirectory() as d:
+        w = os.path.join(d, "c"); shutil.copytree(T, w, ignore=shutil.ignore_patterns("travail", "main.aux", "main.toc", "main.out", "main.log", "main.pdf"))
+        bad = re.compile(r"^! |:\d+: |Too deeply nested|Runaway|Emergency stop|Undefined control|LaTeX Error", re.M)
+        for k in (1, 2, 3):
+            r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "main.tex"], cwd=w, capture_output=True, text=True)
+            err = [l[:160] for l in r.stdout.splitlines() if bad.search(l)][:6]
+            if r.returncode or err:
+                rap.append(f"ÉCHEC compilation passe {k} (livrable refusé) : " + " || ".join(err)); break
+        else:
+            log = open(f"{w}/main.log", encoding="utf-8", errors="ignore").read()
+            n = len(re.findall(r"undefined references|Reference .* undefined|Citation .* undefined", log, re.I))
+            rap.append(f"Références indéfinies : {n}")
+            txt = subprocess.run(["pdftotext", f"{w}/main.pdf", "-"], capture_output=True, text=True).stdout
+            rap.append(f"« ?? » dans le PDF : {txt.count('??')}")
+            rap.append("Compilation 3 passes : OK")
 rapport = "\n".join(rap)
 open(f"{T}/travail/rapport_controle.md", "w", encoding="utf-8").write(rapport + "\n")
 print(rapport)

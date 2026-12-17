@@ -32,7 +32,8 @@ Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichi
 Dans les fichiers `.tex`, chaque notion traitée porte la balise `% [R12]` (ou `% [R12,R13]` si fusion) juste avant. Le contrôle compare balises et tableau par script.
 
 ## Livrable et compilation
-LaTeX uniquement, pas de PDF. Noir, blanc et gris. XeLaTeX + polyglossia (`\setdefaultlanguage{french}`), jamais `lmodern` ni `babel`. Le style de `polynomes/main.tex` (chapitre de référence) est prioritaire : on ne le modifie pas. Pas de contrôle de mise en page (fait par l'utilisateur dans Overleaf). N'affiche jamais de code `.tex` dans la conversation.
+LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, jamais `main.aux/.toc/.out/.log/.pdf` (des auxiliaires périmés provoquent des erreurs ; `.gitignore` fourni par le squelette).
+**LaTeX robuste** (compatible TeX Live récents) : aucune formule `$…$` ni macro fragile dans un argument de titre (titre de boîte tcolorbox, `\section`, `\caption`) ; sinon `\texorpdfstring{$…$}{texte}` ou `\protect`, ou sortir le titre de l'argument. Un environnement s'ouvre et se ferme dans le même fichier. Macros mathématiques nouvelles avec `\ensuremath`. Noir, blanc et gris. XeLaTeX + polyglossia (`\setdefaultlanguage{french}`), jamais `lmodern` ni `babel`. Le style de `polynomes/main.tex` (chapitre de référence) est prioritaire : on ne le modifie pas. Pas de contrôle de mise en page (fait par l'utilisateur dans Overleaf). N'affiche jamais de code `.tex` dans la conversation.
 
 ## Économie
-Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. Réponse finale : 10 lignes maximum.
+Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
