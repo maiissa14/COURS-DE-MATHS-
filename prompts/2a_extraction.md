@@ -60,5 +60,5 @@ Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichi
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.
+- **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `/mnt/project-files/programme_N.md`.
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.

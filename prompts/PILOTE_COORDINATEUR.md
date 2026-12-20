@@ -27,7 +27,7 @@ Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envo
 
 Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 = PT ou L2, 1/2 = les deux (la page de garde écrit « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 »).
 
-1. **Conversion** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Fichiers : L1 = <pdf> (<titre>, pages <a-b>), L2 = … ; programme = <pdf du programme>. »
+1. **Conversion** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Fichiers : L1 = <pdf> (<titre>, pages <a-b>), L2 = … (les programmes sont déjà convertis : `programme_1.md`, `programme_2.md` dans les fichiers du projet). »
 2. **Extraction** (si besoin) : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2a_extraction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Source : L<k>. »
 3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
 4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
