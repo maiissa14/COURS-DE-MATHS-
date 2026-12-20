@@ -1,6 +1,6 @@
 # Pilote du coordinateur : générer le cours d'un chapitre
 
-Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envoyer. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents/` : il n'a besoin de rien d'autre.
+Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envoyer. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents_allege/` : il n'a besoin de rien d'autre.
 
 ## Règles du coordinateur
 1. **Ne rien lancer sans l'accord de l'utilisatrice.** Avant chaque fil, annonce-lui en une ligne lequel tu vas lancer et attends son « oui ».
@@ -25,15 +25,15 @@ Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envo
 
 ## Messages courts à envoyer
 
-Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 = PT ou L2.
+Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 = PT ou L2, 1/2 = les deux (la page de garde écrit « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 »).
 
-1. **Conversion** : « Suis le prompt `/mnt/project-files/prompts_agents/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Fichiers : L1 = <pdf> (<titre>, pages <a-b>), L2 = … ; programme = <pdf du programme>. »
-2. **Extraction** (si besoin) : « Suis le prompt `/mnt/project-files/prompts_agents/2a_extraction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Source : L<k>. »
-3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
-4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
-5. **Correction** : « Suis le prompt `/mnt/project-files/prompts_agents/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-6. **Contrôle** : « Suis le prompt `/mnt/project-files/prompts_agents/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-7. **Résumé** : « Suis le prompt `/mnt/project-files/prompts_agents/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
+1. **Conversion** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Fichiers : L1 = <pdf> (<titre>, pages <a-b>), L2 = … ; programme = <pdf du programme>. »
+2. **Extraction** (si besoin) : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2a_extraction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Source : L<k>. »
+3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
+4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
+5. **Correction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+6. **Contrôle** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+7. **Résumé** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
 Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).

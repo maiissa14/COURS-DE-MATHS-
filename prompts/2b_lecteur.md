@@ -75,7 +75,7 @@ LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, ja
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.
+- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `sources/maths/programme_1.md` (PTSI) et/ou `programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.
 - **Énoncés rigoureux** (seule exception à la copie conforme, sans changer le sens) : pour chaque définition, propriété, théorème, corollaire, lemme :
   1. Plusieurs sources : énoncé mixte réunissant toutes les hypothèses explicites, sans en perdre.

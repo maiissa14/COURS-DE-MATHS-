@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Crée main.tex et les fichiers \\input vides d'un chapitre à partir du style de référence.
-Usage : python3 squelette.py MATIERE CHAPITRE "Titre du chapitre" NIVEAU [MODELE_main.tex]
+Usage : python3 squelette.py MATIERE CHAPITRE "Titre du chapitre" NIVEAU (1, 2 ou 1/2) [MODELE_main.tex]
 Les parties sont lues dans cours/M/C/travail/plan.md (lignes « I. Titre » en début de ligne).
 Modèle par défaut : polynomes/main.tex (style de référence)."""
 import re, sys, os
@@ -14,7 +14,9 @@ mat = M.capitalize()
 pre = pre.replace("Polynômes", titre).replace("Mathématiques", mat)
 corps = src.split(r"\begin{document}")[1]
 deb = corps.split("% ---------- Corps du cours")[0].replace("Polynômes", titre).replace("Mathématiques", mat)
-deb = re.sub(r"Niveau : \S+", f"Niveau : {niv}", deb)
+if niv not in ("1", "2", "1/2"):
+    sys.exit("NIVEAU doit valoir 1 (PTSI), 2 (PT) ou 1/2")
+deb = re.sub(r"Niveau\s*:?\s*[\d/]+", lambda _: f"Niveau {niv}", deb)
 out = pre + "\\begin{document}" + deb + "% ---------- Corps du cours ----------\n"
 for i, p in enumerate(parts):
     out += ("\\clearpage\n" if i else "") + f"\\input{{corps/{p}}}\n"
