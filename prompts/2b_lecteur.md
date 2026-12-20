@@ -9,7 +9,7 @@ Tu es l'agent 2b : lecteur. Ce fichier est **autonome** : tout ce que tu dois sa
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Opus 5.5, effort élevé.** Étape décisive : tableau, plan et notations déterminent tout le reste. **Entrées** : `sources/M/C/fichiers.md` ; `cours/M/C/travail/extraits/*.md` (ou, si l'agent 2a n'a pas servi, les `sources/M/C/L*.md`) ; le programme officiel, **seulement la section du chapitre** (via `sources/M/programme_N.index.md`). **Sorties** (dans `cours/M/C/`) : `recoupement.md`, `travail/plan.md`, `notations.md`, `travail/decisions.md`, `travail/programme_chapitre.md`, `main.tex` + fichiers vides, `travail/passages/<partie>.md`. Tu ne rédiges aucune partie du cours.
+**Modèle : Opus 5.5, effort moyen.** Étape décisive : tableau, plan et notations déterminent tout le reste. **Entrées** : `sources/M/C/fichiers.md` ; `cours/M/C/travail/extraits/*.md` (ou, si l'agent 2a n'a pas servi, les `sources/M/C/L*.md`) ; le programme officiel, **seulement la section du chapitre** (via `sources/M/programme_N.index.md`). **Sorties** (dans `cours/M/C/`) : `recoupement.md`, `travail/plan.md`, `notations.md`, `travail/decisions.md`, `travail/programme_chapitre.md`, `main.tex` + fichiers vides, `travail/passages/<partie>.md`. Tu ne rédiges aucune partie du cours.
 
 ### Marche à suivre
 1. Lis la section du programme du chapitre ; recopie-la telle quelle dans `programme_chapitre.md` (elle servira aux attendus et à désigner la version officielle).

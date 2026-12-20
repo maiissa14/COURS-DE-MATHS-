@@ -17,7 +17,7 @@ Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envo
 |---|---|---|---|
 | 1 | `1_conversion.md` | toujours en premier | Sonnet 5.5, bas |
 | 2 | `2a_extraction.md` | seulement si les sources dépassent ~40 pages ; un fil par source, l'un après l'autre | Sonnet 5.5, moyen |
-| 3 | `2b_lecteur.md` | après la conversion (et les extractions) | Opus 5.5, élevé |
+| 3 | `2b_lecteur.md` | après la conversion (et les extractions) | Opus 5.5, moyen |
 | 4 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.5, moyen (élevé si partie très dense) |
 | 5 | `3b_correction.md` | une fois, après toutes les parties | Sonnet 5.5, moyen |
 | 6 | `4_controle.md` | après la correction | Sonnet 5.5, bas |
