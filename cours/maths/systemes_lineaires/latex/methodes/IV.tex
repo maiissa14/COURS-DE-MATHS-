@@ -1,0 +1,102 @@
+\partieannexe{IV}{Algorithme du pivot de Gauss}
+
+% [R50]
+\begin{methode}{Algorithme du pivot de Gauss, présentation générale}{R50}
+\seraccrocheA{IV.A}
+\Pour résoudre un système linéaire $(S)$ à $n$ équations et $p$ inconnues :
+\begin{enumerate}
+\item Si tous les coefficients devant $x_1$ sont nuls, alors l'inconnue $x_1$ n'intervient pas dans l'écriture du système. On résout alors le système $(\tilde S)$, qui a la même écriture que $(S)$, mais que l'on voit comme un système à seulement $p-1$ inconnues qui sont $x_2,\dots,x_p$. Les solutions de $(S)$ sont alors les $p$-listes $(x_1,x_2,\dots,x_p)$ avec $x_1\in\K$ et $(x_2,\dots,x_p)$ solution de $(\tilde S)$.
+\item Si au moins l'un des coefficients devant $x_1$ est non nul, on en choisit un, que l'on appelle pivot. En notant $i_0$ l'indice de la ligne où se trouve le pivot choisi et en réalisant l'échange de lignes $L_{i_0}\leftrightarrow L_1$, on obtient un système équivalent à $(S)$ où le pivot choisi est le coefficient devant $x_1$ à la première ligne :
+\[\left\{\begin{aligned}
+\tilde a_{1,1}x_1+\tilde a_{1,2}x_2+\cdots+\tilde a_{1,p}x_p&=\tilde b_1\\
+\tilde a_{2,1}x_1+\tilde a_{2,2}x_2+\cdots+\tilde a_{2,p}x_p&=\tilde b_2\\
+&\ \ \vdots\\
+\tilde a_{n,1}x_1+\tilde a_{n,2}x_2+\cdots+\tilde a_{n,p}x_p&=\tilde b_n
+\end{aligned}\right.\]
+\item On utilise la première ligne pour éliminer l'inconnue $x_1$ dans les autres. Plus précisément, en réalisant les transvections suivantes (peu importe l'ordre) :
+\[\forall i\in\intn{2}{n},\quad L_i\leftarrow L_i-\frac{\tilde a_{i,1}}{\tilde a_{1,1}}L_1,\]
+on obtient un système équivalent à $(S)$ de la forme ci-dessous :
+\[\left\{\begin{aligned}
+\hat a_{1,1}x_1+\hat a_{1,2}x_2+\cdots+\hat a_{1,p}x_p&=\hat b_1\\
+\hat a_{2,2}x_2+\cdots+\hat a_{2,p}x_p&=\hat b_2\\
+&\ \ \vdots\\
+\hat a_{n,2}x_2+\cdots+\hat a_{n,p}x_p&=\hat b_n
+\end{aligned}\right.\]
+\item Dans le système obtenu, on voit apparaître une équation linéaire
+\[(E)\ :\ \hat a_{1,1}x_1+\cdots+\hat a_{1,p}x_p=\hat b_1,\]
+et un système à $p-1$ inconnues formé par les $n-1$ dernières lignes :
+\[(\hat S)\ :\ \left\{\begin{aligned}
+\hat a_{2,2}x_2+\cdots+\hat a_{2,p}x_p&=\hat b_2\\
+&\ \ \vdots\\
+\hat a_{n,2}x_2+\cdots+\hat a_{n,p}x_p&=\hat b_n
+\end{aligned}\right.\]
+La résolution du système $(\hat S)$ mène alors à la résolution du système $(S)$. En effet, une $p$-liste $(x_1,\dots,x_p)$ est solution de $(S)$ si, et seulement si, on a à la fois les deux propriétés suivantes : $(x_2,\dots,x_p)$ est solution de $(\hat S)$ ; $(x_1,\dots,x_p)$ est solution de $(E)$. Plus précisément, comme $\hat a_{1,1}$ est non nul, à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$ qui est la $p$-liste suivante :
+\[\left(\frac{1}{\hat a_{1,1}}\bigl(\hat b_1-\hat a_{1,2}x_2-\cdots-\hat a_{1,p}x_p\bigr),\,x_2,\dots,x_p\right).\tag{$*$}\]
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-listes de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(S)$.
+\item Il s'agit désormais de résoudre le système $(\hat S)$ : pour ce faire, on peut itérer le processus précédent.
+\end{enumerate}
+\end{methode}
+
+% [R51]
+\begin{methode}{Comment échelonner un système d'équations linéaires (pivot total)}{R51}
+\seraccrocheA{IV.A}
+Soit $(S)$ un système de $n$ équations à $p$ inconnues, à coefficients non tous nuls :
+\[(S)\quad\left\{\begin{aligned}
+a_{1,1}x_1+a_{1,2}x_2+\cdots+a_{1,p}x_p&=b_1 &&(L_1)\\
+a_{2,1}x_1+a_{2,2}x_2+\cdots+a_{2,p}x_p&=b_2 &&(L_2)\\
+&\ \ \vdots\\
+a_{n,1}x_1+a_{n,2}x_2+\cdots+a_{n,p}x_p&=b_n &&(L_n)
+\end{aligned}\right.\]
+La méthode du pivot de Gauss permet dans tous les cas de ramener la résolution du système $(S)$ à celle d'un système échelonné $(S_e)$.
+
+\Pour échelonner $(S)$ à l'aide de la méthode du pivot (total) de Gauss :
+\begin{enumerate}
+\item On commence par repérer un coefficient non nul, appelé \textbf{pivot}. Un tel pivot $(a_{i,j})$ existe par hypothèse.
+\item Par échange de lignes et éventuellement permutation des inconnues, on ramène le pivot en première position. On a ainsi obtenu l'équivalence (avec $a_{1,1}^{(1)}\neq0$)
+\[(S)\iff\left\{\begin{aligned}
+\mathbf{a_{1,1}^{(1)}}x_1+a_{1,2}^{(1)}x_2+\cdots+a_{1,p}^{(1)}x_p&=b_1^{(1)} &&(L_1)\\
+\boxed{\begin{aligned}
+a_{2,1}^{(1)}x_1+a_{2,2}^{(1)}x_2+\cdots+a_{2,p}^{(1)}x_p&=b_2^{(1)}\\
+&\ \ \vdots\\
+a_{n,1}^{(1)}x_1+a_{n,2}^{(1)}x_2+\cdots+a_{n,p}^{(1)}x_p&=b_n^{(1)}
+\end{aligned}} &&(S^{(1)})
+\end{aligned}\right.\]
+\item On échelonne le système en \textbf{éliminant} l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot. Par exemple, on peut effectuer pour $i\in\intn{2}{n}$ l'opération élémentaire $L_i\leftarrow L_i-\dfrac{a_{i_1}^{(1)}}{a_{1,1}^{(1)}}L_1$. On se ramène ainsi à un système du type :
+\[(S)\iff\left\{\begin{aligned}
+\mathbf{a_{1,1}^{(1)}}x_1+a_{1,2}^{(1)}x_2+\cdots+a_{1,p}^{(1)}x_p&=b_1^{(1)} &&(L_1)\\
+\boxed{\begin{aligned}
+a_{2,2}^{(2)}x_2+\cdots+a_{2,p}^{(2)}x_p&=b_2^{(2)}\\
+&\ \ \vdots\\
+a_{n,2}^{(2)}x_2+\cdots+a_{n,p}^{(2)}x_p&=b_n^{(2)}
+\end{aligned}} &&(S^{(2)})
+\end{aligned}\right.\]
+\item Deux cas se présentent :
+\begin{itemize}
+\item si le système $S^{(2)}$ a tous ses coefficients nuls, le système est échelonné ;
+\item sinon, on applique la procédure ci-dessus, à partir de $1$, au système $(S^{(2)})$ et ainsi de suite\dots
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R53]
+\begin{methode}{Méthode du pivot sur un exemple : forme échelonnée, forme échelonnée réduite, solutions}{R53}
+\seraccrocheA{IV.B}
+La méthode du pivot de Gauss permet de trouver les solutions de n'importe quel système linéaire. Il s'agit d'une description précise d'une suite d'opérations à effectuer, qui dépendent de la situation et d'un ordre précis. Ce processus aboutit toujours à un système échelonné puis réduit, qui conduit immédiatement aux solutions du système.
+
+\Pour résoudre un système linéaire :
+\begin{enumerate}
+\item \emph{Partie A. Passage à une forme échelonnée.} Il faut d'abord que le premier coefficient de la première ligne soit non nul ; sinon, on échange deux lignes par une opération élémentaire (par exemple $L_1\leftrightarrow L_2$). Lorsqu'il y a un coefficient $1$ devant le $x_1$ de la première ligne, on dit que l'on a un pivot en position $(1,1)$ (première ligne, première colonne). Ce pivot sert de base pour éliminer tous les autres termes sur la même colonne, par des opérations élémentaires du type $L_i\leftarrow L_i+L_1$. On fait apparaître $1$ au coefficient du pivot suivant, en position $(2,2)$ (deuxième ligne, deuxième colonne), par exemple en changeant le signe de la ligne ($L_2\leftarrow -L_2$). On fait ensuite disparaître le terme en $x_2$ des lignes suivantes, puis on fait apparaître un coefficient $1$ pour le pivot de la position $(3,3)$, et ainsi de suite. Le système est alors sous forme échelonnée.
+\item \emph{Partie B. Passage à une forme réduite.} Pour mettre le système sous forme échelonnée réduite, on ajoute à une ligne des multiples adéquats des lignes situées au-dessous d'elle, en allant du bas à droite vers le haut à gauche : on fait apparaître des $0$ colonne par colonne, en utilisant le pivot de la ligne correspondante.
+\item \emph{Partie C. Solutions.} Le système sous forme échelonnée réduite est très simple à résoudre. On choisit des variables libres, et l'on exprime les autres inconnues en fonction de celles-ci ; on obtient ainsi toutes les solutions du système.
+\end{enumerate}
+\end{methode}
+
+% [R55]
+\begin{methode}{Comment résoudre un système d'équations linéaires}{R55}
+\seraccrocheA{IV.B}
+Des opérations élémentaires évidentes sur les lignes permettent-elles de trouver un système équivalent beaucoup plus simple ? Sinon, dans tous les cas, la résolution de $(S)$ s'effectue en deux étapes :
+\begin{enumerate}
+\item La \textbf{méthode du pivot de Gauss} (méthode~M\ref{me:R51}) permet de se ramener par opérations élémentaires sur les lignes à un système échelonné, $(S)$.
+\item On résout alors $(S)$ à l'aide de la méthode~M\ref{me:R47}.
+\end{enumerate}
+\end{methode}

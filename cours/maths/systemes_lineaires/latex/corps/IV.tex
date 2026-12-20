@@ -1,0 +1,67 @@
+\section{Algorithme du pivot de Gauss}
+
+Cette partie présente l'algorithme du pivot de Gauss, qui ramène tout système linéaire à un système échelonné, puis sa mise en œuvre pratique et une conséquence pour les systèmes homogènes.
+
+\subsection{Présentation générale}
+
+% [R49]
+\begin{thm}{Algorithme du pivot de Gauss}{R49}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues, à coefficients dans $\K$. Alors $(S)$ est équivalent à un système échelonné.
+\end{thm}
+
+% [R50]
+\begin{encadre}{Remarque}
+Version du programme officiel pour l'algorithme du pivot de Gauss : « en termes d'opérations élémentaires, toute technicité est exclue ».
+\end{encadre}
+
+Dans la suite de cette partie, on note, pour la présentation générale du pivot : $i_0$ l'indice de la ligne du pivot choisi ; $\tilde a_{i,j}$, $\tilde b_i$ les coefficients après l'échange de lignes ; $\hat a_{i,j}$, $\hat b_i$ les coefficients après les transvections ; $(\tilde S)$ le système obtenu lorsque l'inconnue $x_1$ n'intervient pas ; $(E)$ la première équation après élimination ; $(\hat S)$ le système formé par les $n-1$ dernières lignes. Pour la méthode du pivot total, on note $a_{i,j}^{(k)}$, $b_i^{(k)}$ les coefficients à l'étape $k$, $(S^{(k)})$ le sous-système à l'étape $k$ et $(S_e)$ le système échelonné obtenu.
+
+% [R50]
+\renvoimethode{R50}{Algorithme du pivot de Gauss, présentation générale}
+
+% [R51]
+\renvoimethode{R51}{Échelonner un système par le pivot total de Gauss}
+
+\subsection{Mise en œuvre pratique}
+
+% [R52]
+\begin{encadre}{Remarque}
+En pratique :
+\begin{enumerate}
+\item on n'effectue une permutation des inconnues que lorsque c'est indispensable ;
+\item il peut être commode d'encadrer les pivots successifs (dans les exemples, ils sont indiqués en gras) ;
+\item on arrête l'algorithme de Gauss dès qu'apparaît une équation auxiliaire incompatible.
+\end{enumerate}
+\end{encadre}
+
+% [R53]
+\renvoimethode{R53}{Méthode du pivot sur un exemple : forme échelonnée, forme échelonnée réduite, solutions}
+
+% [R54]
+\renvoiexemple{R54}{système $3\times4$ traité par les parties A, B, C}
+
+% [R55]
+\renvoimethode{R55}{Résoudre un système d'équations linéaires}
+
+% [R56]
+\renvoiexemple{R56}{système de 4 équations à 3 inconnues résolu par le pivot}
+
+% [R57]
+\begin{encadre}{Remarque}
+Dans certains cas, il peut se révéler plus efficace de ne pas suivre scrupuleusement la méthode du pivot de Gauss lors de la résolution d'un système linéaire, en raisonnant éventuellement par analyse-synthèse.
+\end{encadre}
+
+% [R58]
+\renvoiexemple{R58}{mini-exercices : systèmes échelonnés, opération réciproque, pivot, paramètres}
+
+\subsection{Conséquence pour les systèmes homogènes}
+
+% [R59]
+\begin{thm}{Systèmes homogènes avec plus d'inconnues que d'équations}{R59}
+Soit $(S)$ un système homogène de $n$ équations linéaires à $p$ inconnues, à coefficients dans $\K$. On suppose que $p>n$. Alors $(S)$ a une infinité de solutions.
+\end{thm}
+\principe{on se ramène par le pivot de Gauss à un système échelonné réduit, ce qui implique le résultat.}
+\renvoipreuve{R59}
+
+% [R60]
+\renvoiexemple{R60}{système homogène $4\times5$, ensemble infini de solutions}
