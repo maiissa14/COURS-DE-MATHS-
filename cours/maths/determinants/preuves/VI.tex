@@ -1,0 +1,174 @@
+\partieannexe{VI}{Compléments (hors programme PTSI et PT)}
+
+% [R230]
+\preuve{Théorème~\ref{e:R230}}{R230}
+(i) Soit $(u_1,\dots,u_n)$ une famille liée de $E$, avec, disons, $u_k=\sum_{i\neq k}\lambda_iu_i$ pour un certain $k\in\intn{1}{n}$ et certains scalaires $\lambda_i$. Alors, par $n$-linéarité :
+\[\varphi(u_1,\dots,u_n)=\sum_{i\neq k}\lambda_i\,\varphi(\dots,u_{k-1},u_i,u_{k+1},\dots)=0,\]
+car $u_i$ figure deux fois dans chaque terme.
+
+(ii) Soient $u_1,\dots,u_n\in E$ et $(\lambda_i)_{i\neq k}$ des scalaires. Seule la $k$-ème variable est explicitée :
+\[\varphi\Big(\dots,u_k+\sum_{i\neq k}\lambda_iu_i,\dots\Big)=\varphi(\dots,u_k,\dots)+\sum_{i\neq k}\lambda_i\,\varphi(\dots,u_i,\dots)=\varphi(\dots,u_k,\dots),\]
+car $u_i$ figure deux fois dans chaque terme de la somme.
+
+(iii) Seules les $i$-ème et $j$-ème variables sont explicitées. Par $n$-linéarité et caractère alterné de $\varphi$ :
+\begin{align*}\varphi(\dots,u_i+u_j,\dots,u_i+u_j,\dots)&=\varphi(\dots,u_i,\dots,u_i,\dots)+\varphi(\dots,u_i,\dots,u_j,\dots)\\&\quad+\varphi(\dots,u_j,\dots,u_i,\dots)+\varphi(\dots,u_j,\dots,u_j,\dots).\end{align*}
+Le membre de gauche, ainsi que le premier et le dernier terme du membre de droite, sont nuls. Donc $\varphi(\dots,u_j,\dots,u_i,\dots)=-\varphi(\dots,u_i,\dots,u_j,\dots)$.
+\finpreuve
+
+% [R233]
+\preuve{Théorème~\ref{e:R233}}{R233}
+Résultat déjà prouvé (remarque~R231 et théorème~\ref{e:R240}) : pour toute famille $(u_1,\dots,u_n)$ de matrice $(a_{i,j})$ dans $\mathcal{B}$,
+\[\varphi(u_1,\dots,u_n)=\Big(\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}\Big)\varphi(e_1,\dots,e_n)=\det_{\mathcal{B}}(u_1,\dots,u_n)\,\varphi(\mathcal{B}).\]
+\finpreuve
+
+% [R235]
+\preuve{Théorème~\ref{e:R235}}{R235}
+Sachant que $\mathfrak{S}_n$ est engendré par ses cycles, il suffit de montrer que tout cycle est un produit de transpositions. Or pour tous $x_1,\dots,x_p\in\intn{1}{n}$ distincts : $(x_1\ \dots\ x_p)=(x_1\ x_2)(x_2\ x_3)\cdots(x_{p-1}\ x_p)$. La constance de la parité du nombre de transpositions est établie avec la signature (théorème~\ref{e:R237}).
+\finpreuve
+
+% [R237]
+\preuve{Définition~\ref{e:R237}}{R237}
+\begin{itemize}[nosep]
+\item Notons $\mathcal{P}$ l'ensemble des paires $\{i,j\}$ d'entiers distincts de $\intn{1}{n}$, et, pour toute permutation $\sigma\in\mathfrak{S}_n$, $\mu_\sigma$ l'application $\{i,j\}\mapsto\{\sigma(i),\sigma(j)\}$ de $\mathcal{P}$ dans $\mathcal{P}$, bijective de réciproque $\mu_{\sigma^{-1}}$. Cette bijectivité autorise le changement d'indice $\{u,v\}=\mu_\sigma(\{i,j\})$ : $\prod_{\{i,j\}\in\mathcal{P}}|\sigma(j)-\sigma(i)|=\prod_{\{u,v\}\in\mathcal{P}}|v-u|=\prod_{\{i,j\}\in\mathcal{P}}|j-i|$. Ainsi, le produit $\varepsilon(\sigma)=\prod_{\{i,j\}\in\mathcal{P}}\dfrac{\sigma(j)-\sigma(i)}{j-i}$ vaut $\pm1$.
+\item Montrons que $\varepsilon$ est un morphisme de groupes. Pour tous $\sigma,\sigma'\in\mathfrak{S}_n$ :
+\[\varepsilon(\sigma\sigma')=\prod_{\{i,j\}}\frac{\sigma\sigma'(j)-\sigma\sigma'(i)}{j-i}=\prod_{\{i,j\}}\frac{\sigma\sigma'(j)-\sigma\sigma'(i)}{\sigma'(j)-\sigma'(i)}\times\prod_{\{i,j\}}\frac{\sigma'(j)-\sigma'(i)}{j-i}=\varepsilon(\sigma)\varepsilon(\sigma'),\]
+via le changement d'indice $\{u,v\}=\mu_{\sigma'}(\{i,j\})$ dans le premier produit.
+\item Soit $\tau=(a\ b)$ une transposition avec $a<b$. Pour montrer que $\varepsilon(\tau)=-1$, on passe en revue les termes du produit qui définit $\varepsilon(\tau)$. Si $\{i,j\}$ ne contient ni $a$ ni $b$, alors $\frac{\tau(j)-\tau(i)}{j-i}=\frac{j-i}{j-i}=1$. Pour tout $i\in\intn{1}{n}$ distinct de $a$ et $b$, on regroupe les termes d'indices $\{i,a\}$ et $\{i,b\}$ : leur contribution au produit vaut $\frac{\tau(a)-\tau(i)}{a-i}\times\frac{\tau(b)-\tau(i)}{b-i}=\frac{b-i}{a-i}\times\frac{a-i}{b-i}=1$. Pour finir, le terme d'indice $\{a,b\}$ vaut $-1$ car $\frac{\tau(b)-\tau(a)}{b-a}=\frac{a-b}{b-a}=-1$. Finalement, $\varepsilon(\tau)=-1$ par produit.
+\item Unicité : soient $\eta$ et $\eta'$ deux morphismes de groupes de $\mathfrak{S}_n$ dans $\{\pm1\}$ qui envoient toute transposition sur $-1$. Pour tout $\sigma\in\mathfrak{S}_n$, $\sigma=\tau_1\cdots\tau_p$ pour certaines transpositions, donc $\eta(\sigma)=\eta(\tau_1)\cdots\eta(\tau_p)=(-1)^p=\eta'(\tau_1)\cdots\eta'(\tau_p)=\eta'(\sigma)$. Donc $\eta=\eta'$.
+\end{itemize}
+\finpreuve
+
+% [R239]
+\preuve{Théorème~\ref{e:R239}}{R239}
+Pour tous $x_1,\dots,x_p\in\intn{1}{n}$ distincts, $(x_1\ \dots\ x_p)=(x_1\ x_2)(x_2\ x_3)\cdots(x_{p-1}\ x_p)$ et cette décomposition fait intervenir $p-1$ transpositions, donc $\varepsilon((x_1\ \dots\ x_p))=(-1)^{p-1}$.
+\finpreuve
+
+% [R240]
+\preuve{Théorème~\ref{e:R240}}{R240}
+Soient $u_1,\dots,u_n\in E$ et $\sigma\in\mathfrak{S}_n$. Si $\sigma$ est une transposition, le résultat est vrai par antisymétrie : $\varphi(u_{\sigma(1)},\dots,u_{\sigma(n)})=-\varphi(u_1,\dots,u_n)=\varepsilon(\sigma)\varphi(u_1,\dots,u_n)$. Dans le cas général, $\sigma=\tau_1\cdots\tau_p$ pour certaines transpositions, donc :
+\begin{align*}\varphi(u_{\sigma(1)},\dots,u_{\sigma(n)})&=\varepsilon(\tau_p)\varphi(u_{\tau_1\cdots\tau_{p-1}(1)},\dots,u_{\tau_1\cdots\tau_{p-1}(n)})\\&=\varepsilon(\tau_{p-1})\varepsilon(\tau_p)\varphi(u_{\tau_1\cdots\tau_{p-2}(1)},\dots,u_{\tau_1\cdots\tau_{p-2}(n)})\\&=\varepsilon(\tau_1)\cdots\varepsilon(\tau_p)\varphi(u_1,\dots,u_n)=\varepsilon(\tau_1\cdots\tau_p)\varphi(u_1,\dots,u_n)=\varepsilon(\sigma)\varphi(u_1,\dots,u_n).\end{align*}
+\finpreuve
+
+% [R241]
+\preuve{Théorème~\ref{e:R241} (en caractéristique différente de $2$)}{R241}
+La multilinéarité est laissée au lecteur (comme dans la source).
+
+\textit{Caractère alterné.} On suppose, pour simplifier, que $\K$ n'est pas de caractéristique $2$, c'est-à-dire que $2\neq0$ dans $\K$. Soient $u_1,\dots,u_n\in E$ avec $u_k=u_l$ pour certains $k\neq l$ de $\intn{1}{n}$ ; posons $\tau=(k\ l)$. Dans le calcul suivant, on effectue le changement d'indice $j=\tau(i)$ associé à la bijection $\tau$, puis le changement d'indice $\theta=\sigma\tau^{-1}$ associé à la bijection $\sigma\mapsto\sigma\tau^{-1}$ de $\mathfrak{S}_n$ sur lui-même :
+\begin{align*}\det_{\mathcal{B}}(u_1,\dots,u_n)&=\det_{\mathcal{B}}(u_{\tau(1)},\dots,u_{\tau(n)})=\sum_{\sigma}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),\tau(i)}=\sum_{\sigma}\varepsilon(\sigma)\prod_{j=1}^{n}a_{\sigma\tau^{-1}(j),j}\\&=\sum_{\theta}\varepsilon(\theta\tau)\prod_{j=1}^{n}a_{\theta(j),j}=\varepsilon(\tau)\sum_{\theta}\varepsilon(\theta)\prod_{j=1}^{n}a_{\theta(j),j}=-\det_{\mathcal{B}}(u_1,\dots,u_n),\end{align*}
+donc $\det_{\mathcal{B}}(u_1,\dots,u_n)=0$ car $2\neq0$.
+
+\textit{Calcul de $\det_{\mathcal{B}}(\mathcal{B})$.} Sachant que $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B})=I_n=(b_{i,j})$, $\prod_{i=1}^{n}b_{\sigma(i),i}=0$ pour tout $\sigma\in\mathfrak{S}_n\setminus\{\mathrm{Id}\}$ car l'un des termes de ce produit au moins est nul. Par conséquent $\det_{\mathcal{B}}(\mathcal{B})=\sum_\sigma\varepsilon(\sigma)\prod_{i}b_{\sigma(i),i}=\varepsilon(\mathrm{Id})\prod_{i=1}^{n}b_{i,i}=1$.
+\finpreuve
+
+% [R242]
+\preuve{Définition~\ref{e:R242} (lien entre déterminant d'une matrice et d'une famille)}{R242}
+Les colonnes de $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ sont exactement les coordonnées des vecteurs de $\mathcal{F}$ dans $\mathcal{B}$ et les deux déterminants sont définis par la même formule.
+\finpreuve
+
+% [R244]
+\preuve{Théorème~\ref{e:R244}}{R244}
+Dans cette preuve, on note $A^{(1)}$ et $A^{(2)}$ les matrices (notées $A'$ et $A''$ dans la source) et $a^{(1)}_{n,j}$, $a^{(2)}_{n,j}$ leurs coefficients. La preuve se fait par récurrence sur l'ordre des matrices.
+
+\textit{Initialisation.} Dans le cas $n=1$, il est évident que toutes les propriétés souhaitées sont satisfaites.
+
+\textit{Hérédité.} Supposons que l'application $\det:\mathcal{M}_{n-1}(\K)\to\K$ soit définie et satisfasse les propriétés (linéarité par rapport à chaque colonne, nullité si deux colonnes sont identiques, valeur $1$ en l'identité). Pour faciliter l'exposition, la preuve est faite pour $i=n$. Soit $A=(a_{i,j})=(C_1\ \cdots\ C_n)$ où $C_j$ est la $j$-ème colonne de $A$. On note $\overline{C_j}$ la colonne à $n-1$ éléments, égale à $C_j$ privée de son dernier coefficient.
+\begin{itemize}[nosep]
+\item \emph{Linéarité.} Il s'agit de vérifier que $A\mapsto\det A=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{n,2}+\cdots+(-1)^{n+n}a_{n,n}\det A_{n,n}$ est linéaire par rapport à chaque colonne. On le prouve pour la dernière colonne : $\det(C_1,\dots,C_{n-1},\lambda C_n'+\mu C_n'')=\lambda\det(C_1,\dots,C_{n-1},C_n')+\mu\det(C_1,\dots,C_{n-1},C_n'')$. Notons $A$, $A^{(1)}$, $A^{(2)}$ les matrices $(C_1\ \cdots\ C_{n-1}\ \ \lambda C_n'+\mu C_n'')$, $(C_1\ \cdots\ C_{n-1}\ \ C_n')$ et $(C_1\ \cdots\ C_{n-1}\ \ C_n'')$, et $A_{n,j}$, $A^{(1)}_{n,j}$, $A^{(2)}_{n,j}$ les sous-matrices extraites en enlevant la $n$-ème ligne et la $j$-ème colonne. En comparant les matrices, on constate que $a_{n,j}=a^{(1)}_{n,j}=a^{(2)}_{n,j}$ si $j<n$ tandis que $a_{n,n}=\lambda a^{(1)}_{n,n}+\mu a^{(2)}_{n,n}$. De même, $A_{n,n}=A^{(1)}_{n,n}=A^{(2)}_{n,n}=(\overline{C_1}\ \cdots\ \overline{C_{n-1}})$ puisque la $n$-ème colonne est enlevée. Par contre, pour $j<n$, $A_{n,j}$, $A^{(1)}_{n,j}$, $A^{(2)}_{n,j}$ ont leurs $n-2$ premières colonnes identiques et diffèrent par la dernière. Comme ce sont des déterminants de taille $n-1$, on peut utiliser l'hypothèse de récurrence : $\det A_{n,j}=\lambda\det A^{(1)}_{n,j}+\mu\det A^{(2)}_{n,j}$. Finalement, en mettant de côté dans la somme le $n$-ème terme :
+\begin{align*}\det A&=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{1,2}+\cdots+(-1)^{n+n}a_{n,n}\det A_{n,n}\\&=\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}\det A_{n,j}+(-1)^{2n}a_{n,n}\det A_{n,n}\\&=\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}\big(\lambda\det A^{(1)}_{n,j}+\mu\det A^{(2)}_{n,j}\big)+(-1)^{2n}\big(\lambda a^{(1)}_{n,n}+\mu a^{(2)}_{n,n}\big)\det A_{n,n}\\&=\lambda\sum_{j=1}^{n}(-1)^{n+j}a^{(1)}_{n,j}\det A^{(1)}_{n,j}+\mu\sum_{j=1}^{n}(-1)^{n+j}a^{(2)}_{n,j}\det A^{(2)}_{n,j}=\lambda\det A^{(1)}+\mu\det A^{(2)}.\end{align*}
+% ERREUR R244 : « det A_{1,2} » au lieu de « det A_{n,2} » dans la première ligne ci-dessus (recopié tel quel)
+La démonstration est similaire pour les autres colonnes (on peut aussi utiliser la propriété de nullité ci-dessous).
+\item \emph{Nullité si deux colonnes sont identiques.} Supposons $C_r=C_s$ pour $r<s$. Si $k$ est différent de $r$ et de $s$, la matrice $A_{n,k}$ possède encore deux colonnes identiques $\overline{C_r}$ et $\overline{C_s}$. Par hypothèse de récurrence, $\det A_{n,k}=0$. Par conséquent,
+\[\det A=(-1)^{n+r}\det A_{n,r}+(-1)^{n+s}\det A_{n,s}.\]
+% ERREUR R244 : les facteurs a_{n,r} et a_{n,s} sont omis dans la formule ci-dessus et dans la suivante (recopié tel quel)
+Or $A_{n,r}$ et $A_{n,s}$ possèdent les mêmes colonnes : $A_{n,r}=(\overline{C_1}\ \cdots\ \overline{C_{r-1}}\ \overline{C_{r+1}}\ \cdots\ \overline{C_s}\ \cdots\ \overline{C_n})$ et $A_{n,s}=(\overline{C_1}\ \cdots\ \overline{C_r}\ \cdots\ \overline{C_{s-1}}\ \overline{C_{s+1}}\ \cdots\ \overline{C_n})$, car $\overline{C_r}=\overline{C_s}$. Pour passer de $A_{n,s}$ à $A_{n,r}$, il faut faire $s-r-1$ échanges de colonnes $\overline{C_j}\leftrightarrow\overline{C_{j+1}}$ successifs, qui par hypothèse de récurrence changent le signe par $(-1)^{s-r-1}$ : $\det A_{n,s}=(-1)^{s-r-1}\det A_{n,r}$. On conclut que
+\[\det A=\big((-1)^{n+r}+(-1)^{n+2s-r-1}\big)\det A_{n,r}=0.\]
+\item \emph{Valeur en $I_n$.} Pour la matrice identité $I_n$, les coefficients $a_{i,j}$ sont tels que $a_{i,j}=1$ si $i=j$ et $a_{i,j}=0$ si $i\neq j$. Donc $\det I_n=(-1)^{n+n}\det(I_n)_{n,n}$. Or la matrice obtenue à partir de l'identité en supprimant la dernière ligne et la dernière colonne est $I_{n-1}$. Par hypothèse de récurrence, $\det I_{n-1}=1$. On en déduit $\det I_n=1$.
+\end{itemize}
+\textit{Conclusion.} Le principe de récurrence termine la preuve du théorème d'existence du déterminant.
+\finpreuve
+
+% [R246]
+\preuve{Théorème~\ref{e:R246}}{R246}
+$\det_{\mathcal{B}}$ est une forme $n$-linéaire alternée de $E^n$ et $\det_{\mathcal{B}'}$ engendre la droite vectorielle des formes $n$-linéaires alternées de $E^n$ (théorème~\ref{e:R233}), donc $\det_{\mathcal{B}}=\det_{\mathcal{B}}(\mathcal{B}')\det_{\mathcal{B}'}$. Pour conclure, on évalue en $\mathcal{F}$.
+\finpreuve
+
+% [R247]
+\preuve{Propriété~\ref{e:R247}}{R247}
+Si $\mathcal{F}$ est une base de $E$, la formule de changement de base (théorème~\ref{e:R246}) donne $\det_{\mathcal{B}}(\mathcal{F})\det_{\mathcal{F}}(\mathcal{B})=\det_{\mathcal{B}}(\mathcal{B})=1$, donc $\det_{\mathcal{B}}(\mathcal{F})$ est non nul, d'inverse $\det_{\mathcal{F}}(\mathcal{B})$.
+\finpreuve
+
+% [R249]
+\preuve{Définition~\ref{e:R249}}{R249}
+Soient $\mathcal{B}$, $\mathcal{B}'$ et $\mathcal{B}''$ trois bases de $E$.
+\begin{itemize}[nosep]
+\item Réflexivité : $\det_{\mathcal{B}}(\mathcal{B})=1>0$.
+\item Symétrie : si $\mathcal{B}'$ a la même orientation que $\mathcal{B}$, alors $\det_{\mathcal{B}}(\mathcal{B}')>0$, donc $\det_{\mathcal{B}'}(\mathcal{B})=\frac{1}{\det_{\mathcal{B}}(\mathcal{B}')}>0$, autrement dit $\mathcal{B}$ a la même orientation que $\mathcal{B}'$.
+\item Transitivité : si $\mathcal{B}'$ a la même orientation que $\mathcal{B}$ et si $\mathcal{B}''$ a la même que $\mathcal{B}'$, alors $\det_{\mathcal{B}}(\mathcal{B}')>0$ et $\det_{\mathcal{B}'}(\mathcal{B}'')>0$, donc $\det_{\mathcal{B}}(\mathcal{B}'')=\det_{\mathcal{B}}(\mathcal{B}')\det_{\mathcal{B}'}(\mathcal{B}'')>0$, donc $\mathcal{B}''$ a la même orientation que $\mathcal{B}$.
+\item Deux classes d'équivalence : il s'agit de montrer que si $\mathcal{B}$ n'a pas la même orientation que $\mathcal{B}'$ et $\mathcal{B}''$, alors $\mathcal{B}'$ et $\mathcal{B}''$ ont la même orientation. Or, si $\det_{\mathcal{B}}(\mathcal{B}')<0$ et $\det_{\mathcal{B}}(\mathcal{B}'')<0$, alors $\mathcal{B}'$ et $\mathcal{B}''$ ont la même orientation car $\det_{\mathcal{B}'}(\mathcal{B}'')=\det_{\mathcal{B}'}(\mathcal{B})\det_{\mathcal{B}}(\mathcal{B}'')=\frac{\det_{\mathcal{B}}(\mathcal{B}'')}{\det_{\mathcal{B}}(\mathcal{B}')}>0$.
+\end{itemize}
+\finpreuve
+
+% [R251]
+\preuve{Théorème~\ref{e:R251}}{R251}
+Montrons seulement que $A\,\mathrm{Com}(A)^{\top}=\det(A)I_n$, c'est-à-dire que $\sum_{k=1}^{n}a_{i,k}(-1)^{j+k}\Delta_{j,k}$ vaut $\det(A)$ si $i=j$ et $0$ sinon, pour tous $i,j\in\intn{1}{n}$.
+\begin{itemize}[nosep]
+\item Pour $i=j$, le résultat n'est qu'un développement par rapport à la $i$-ème ligne.
+\item Pour $i\neq j$, remplaçons dans $A$ la $j$-ème ligne par la $i$-ème et notons $B$ la matrice obtenue. Les $i$-ème et $j$-ème lignes de $B$ sont égales, donc $\det(B)=0$. Développons par ailleurs $\det(B)$ par rapport à sa $j$-ème ligne. Les mineurs $\Delta_{j,k}(A)$ de $A$ et $\Delta_{j,k}(B)$ de $B$ associés à cette ligne étant égaux : $\sum_{k=1}^{n}(-1)^{j+k}a_{i,k}\Delta_{j,k}(A)=\sum_{k=1}^{n}(-1)^{j+k}b_{j,k}\Delta_{j,k}(B)=\det(B)=0$.
+\end{itemize}
+\finpreuve
+
+% [R252]
+\preuve{Théorème~\ref{e:R252}}{R252}
+D'après le lemme~\ref{e:R253}, $A\,C^{\top}=(\det A)I_n$. Comme $A$ est inversible, $\det A\neq0$ (théorème~\ref{e:R111}), donc $A^{-1}=\frac{1}{\det A}C^{\top}$.
+\finpreuve
+
+% [R253]
+\preuve{Lemme~\ref{e:R253}}{R253}
+Le terme de position $(i,j)$ dans $AC^{\top}$ est $\sum_k a_{i,k}(-1)^{j+k}\Delta_{j,k}$ ; si $i=j$, le résultat découle de la formule de développement par rapport à la ligne $i$. Pour le cas $i\neq j$, imaginons que l'on remplace $A$ par une matrice $B=(b_{k,l})$ identique, si ce n'est que la ligne $L_j$ est remplacée par la ligne $L_i$, autrement dit $b_{j,k}=a_{i,k}$ pour tout $k$. Comme $B$ possède deux lignes identiques, son déterminant est nul. La formule de développement pour la ligne $j$ de $B$ donne
+\[0=\det B=\sum_k b_{j,k}(-1)^{j+k}\Delta_{j,k}(B)=\sum_k a_{i,k}(-1)^{j+k}\Delta_{j,k}(B).\]
+Or $\Delta_{j,k}(B)$ se calcule à partir de la matrice extraite $B_{j,k}$, qui ne contient que les éléments de $B$ sur les lignes différentes de $j$ et colonnes différentes de $k$. Mais, sur les lignes différentes de $j$, $B$ est identique à $A$, donc $\Delta_{j,k}(B)=\Delta_{j,k}(A)$. On conclut que $\sum_k a_{i,k}(-1)^{j+k}\Delta_{j,k}=0$. Finalement, $AC^{\top}=(\det A)I_n$ (matrice diagonale dont tous les coefficients diagonaux valent $\det A$) et, en particulier, si $\det A\neq0$, c'est-à-dire si $A$ est inversible, $A^{-1}=\frac{1}{\det A}C^{\top}$.
+\finpreuve
+
+% [R257]
+\preuve{Théorème~\ref{e:R257}}{R257}
+Nous avons supposé $\det A\neq0$. Donc $A$ est inversible et $X=A^{-1}B$ est l'unique solution du système. D'autre part, $A^{-1}=\frac{1}{\det A}\mathrm{Com}(A)^{\top}$ (théorème~\ref{e:R251}), donc $X=\frac{1}{\det A}\mathrm{Com}(A)^{\top}B$. En développant, pour tout $i\in\intn{1}{n}$ :
+\[x_i=\frac{1}{\det A}\sum_{k=1}^{n}(-1)^{k+i}\Delta_{k,i}\,b_k=\frac{(-1)^{1+i}\Delta_{1,i}b_1+\cdots+(-1)^{n+i}\Delta_{n,i}b_n}{\det A}.\]
+Mais $b_1(-1)^{1+i}\Delta_{1,i}+\cdots+b_n(-1)^{n+i}\Delta_{n,i}$ est le développement en cofacteurs de $\det A_i$ par rapport à sa $i$-ème colonne. Donc $x_i=\dfrac{\det A_i}{\det A}$.
+\finpreuve
+
+% [R263]
+\preuve{Théorème~\ref{e:R263}}{R263}
+La preuve est celle du théorème~\ref{e:R266} : la source la présente comme une version améliorée de ce théorème et de sa preuve.
+\finpreuve
+
+% [R265]
+\preuve{Proposition~\ref{e:R265}}{R265}
+Les mineurs de $A^{\top}$ sont obtenus à partir des mineurs de $A$ par transposition. Comme les déterminants d'une matrice et de sa transposée sont égaux, la proposition découle de la caractérisation du rang d'une matrice à l'aide des mineurs (théorème~\ref{e:R263}).
+\finpreuve
+
+% [R266]
+\preuve{Théorème~\ref{e:R266}}{R266}
+\textit{Sens direct.} Supposons d'abord que la famille $\mathcal{F}=(u_1,\dots,u_p)$ soit libre.
+\begin{itemize}[nosep]
+\item Si $p=n$, le résultat est une conséquence du théorème~\ref{e:R193}.
+\item Si $p<n$, on peut appliquer le théorème de la base incomplète à la famille $\mathcal{F}$ et à la base $\mathcal{B}=(e_1,\dots,e_n)$ ; quitte à renuméroter les vecteurs de $\mathcal{B}$, on peut supposer que $\mathcal{B}'=(u_1,\dots,u_p,e_{p+1},\dots,e_n)$ est une base de $E$ (cette renumérotation change l'ordre des $e_i$, autrement dit échange les lignes de la matrice $A$, ce qui n'a pas d'impact sur ses mineurs ; on appelle encore $\mathcal{B}$ la base renumérotée). La matrice de passage $P$ de $\mathcal{B}$ vers $\mathcal{B}'$ contient les composantes des vecteurs $(u_1,\dots,u_p,e_{p+1},\dots,e_n)$ par rapport à la base renumérotée :
+\[P=\begin{pmatrix}a_{1,1}&\cdots&a_{1,p}&0&\cdots&0\\\vdots&&\vdots&\vdots&&\vdots\\a_{p,1}&\cdots&a_{p,p}&0&\cdots&0\\a_{p+1,1}&\cdots&a_{p+1,p}&1&\cdots&0\\\vdots&&\vdots&&\ddots&\\a_{n,1}&\cdots&a_{n,p}&0&\cdots&1\end{pmatrix}.\]
+Le déterminant $\det P$ est non nul puisque les vecteurs $(u_1,\dots,u_p,e_{p+1},\dots,e_n)$ forment une base de $E$. Or ce déterminant se calcule en développant par rapport aux dernières colonnes autant de fois que nécessaire (soit $n-p$ fois), et l'on trouve $\det P=\begin{vmatrix}a_{1,1}&\cdots&a_{1,p}\\\vdots&&\vdots\\a_{p,1}&\cdots&a_{p,p}\end{vmatrix}$. Le mineur $\begin{vmatrix}a_{1,1}&\cdots&a_{1,p}\\\vdots&&\vdots\\a_{p,1}&\cdots&a_{p,p}\end{vmatrix}$ est donc non nul.
+\end{itemize}
+\textit{Réciproque.} Supposons que le mineur correspondant aux lignes $i_1,i_2,\dots,i_p$ soit non nul. Autrement dit, la matrice $M=(a_{i_k,j})_{1\le k,j\le p}$ satisfait $\det M\neq0$. Supposons aussi $\lambda_1u_1+\cdots+\lambda_pu_p=0$. En exprimant chaque $u_j$ dans la base $(e_1,\dots,e_n)$, on voit aisément que cette relation équivaut au système suivant à $n$ lignes et $p$ inconnues : $a_{i,1}\lambda_1+\cdots+a_{i,p}\lambda_p=0$ pour $i\in\intn{1}{n}$. Ce qui implique, en ne retenant que les lignes $i_1,\dots,i_p$ : $a_{i_k,1}\lambda_1+\cdots+a_{i_k,p}\lambda_p=0$ pour $k\in\intn{1}{p}$, ce qui s'écrit matriciellement $M\,(\lambda_1,\dots,\lambda_p)^{\top}=0$. Comme $M$ est inversible (car $\det M\neq0$), cela implique $\lambda_1=\cdots=\lambda_p=0$. Ce qui montre l'indépendance des $u_j$.
+\finpreuve
+
+% [R268]
+\preuve{Théorème~\ref{e:R268}}{R268}
+\begin{enumerate}[nosep,label=(\roman*)]
+\item La matrice $XI_n-A$ a pour coefficient $(i,j)$ le polynôme $X-a_{i,i}$ si $i=j$ et $-a_{i,j}$ sinon. Donc $\chi_A=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}(XI_n-A)_{\sigma(i),i}$ est un polynôme de degré au plus $n$. Dans cette somme, le terme associé à une permutation $\sigma$ est de degré $n$ si et seulement si $\sigma(i)=i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire $\sigma=\mathrm{Id}$, et le terme en question vaut $\prod_{i=1}^{n}(X-a_{i,i})$. Le résultat en découle.
+\item Pour tout $\lambda\in\K$ : $\lambda$ est racine de $\chi_A\iff\chi_A(\lambda)=0\iff\det(\lambda I_n-A)=0\iff A-\lambda I_n$ n'est pas inversible $\iff\mathrm{Ker}(A-\lambda I_n)\neq\{0\}\iff\lambda$ est valeur propre de $A$.
+\item Soient $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, alors $B=P^{-1}AP$ pour une certaine matrice $P\in GL_n(\mathbb{C})$ (source L6, recopié tel quel), donc $\chi_B(X)=\det(XI_n-P^{-1}AP)=\det(P^{-1}(XI_n-A)P)=\det(P)^{-1}\det(XI_n-A)\det(P)=\chi_A(X)$.
+% ERREUR R268 : GL_n(C) au lieu de GL_n(K) (recopié tel quel)
+\end{enumerate}
+\finpreuve
+
+% [R270]
+\preuve{Théorème~\ref{e:R270}}{R270}
+Pour toutes bases $\mathcal{B}$ et $\mathcal{B}'$ de $E$, $\mathrm{Mat}_{\mathcal{B}}(f)$ et $\mathrm{Mat}_{\mathcal{B}'}(f)$ sont semblables dans $\mathcal{M}_n(\K)$, donc $XI_n-\mathrm{Mat}_{\mathcal{B}}(f)$ et $XI_n-\mathrm{Mat}_{\mathcal{B}'}(f)$ le sont dans $\mathcal{M}_n(\K(X))$ avec la même matrice de passage, donc $\det(XI_n-\mathrm{Mat}_{\mathcal{B}}(f))=\det(XI_n-\mathrm{Mat}_{\mathcal{B}'}(f))$. (La suite de la preuve, sur la page suivante de la source, n'est pas fournie ; voir signalements.)
+\finpreuve

@@ -1,0 +1,95 @@
+\partieannexe{V}{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+% [R187]
+\exemple{Déterminant de la base dans elle-même}{R187}
+Comme $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B})=I_n$, on a $\det_{\mathcal{B}}(\mathcal{B})=1$.
+
+% [R188]
+\exemple{Déterminant d'une matrice et de ses colonnes}{R188}
+Si l'on note $\mathcal{B}$ la base canonique de $\K^n$ et $C_1,\dots,C_n$ les colonnes d'une matrice $A$, on a évidemment $\det A=\det_{\mathcal{B}}(C_1,\dots,C_n)$.
+
+% [R189]
+\exemple{Une famille de $\mathbb{R}^2$ dans deux bases}{R189}
+Soit $u=\begin{pmatrix}1\\2\end{pmatrix}$ et $v=\begin{pmatrix}-1\\2\end{pmatrix}$ deux vecteurs de $\mathbb{R}^2$, dont la base canonique est notée $\mathcal{B}=(e_1,e_2)$. Notons $\mathcal{B}'=(u,v)$. Calculer le déterminant de la famille $(u,v)$ dans la base $\mathcal{B}$, puis dans la base $\mathcal{B}'$.
+
+\textit{Correction non lisible dans la source (manuscrite) ; voir signalements.}
+
+% [R190]
+\exemple{Exercice dans $\mathbb{R}^2$}{R190}
+Dans $\mathbb{R}^2$, on considère $u_1=(-1,2)$, $u_2=(1,1)$, $v_1=(3,1)$ et $v_2=(2,-3)$. Montrer que $\mathcal{B}=(u_1,u_2)$ est une base de $\mathbb{R}^2$ et calculer $\det_{\mathcal{B}}(v_1,v_2)$.
+
+\textit{Sans correction dans la source.}
+
+% [R196]
+\exemple{Bases et familles liées de $\mathbb{R}^3$}{R196}
+\textit{Exemple 2.3 (« très important »).} Soit $E=\mathbb{R}^3$ et $\mathcal{B}=(e_1,e_2,e_3)$ une base. Justifier que la famille $\mathcal{F}=(e_1+e_3,\ e_2+e_3,\ -e_1+e_2+e_3)$ est une base de $E$.
+
+\textit{Exemple 2.4.} Soit $E=\mathbb{R}^3$, $u=\begin{pmatrix}1\\2\\1\end{pmatrix}$, $v=\begin{pmatrix}-1\\0\\1\end{pmatrix}$ et $w=\begin{pmatrix}3\\4\\1\end{pmatrix}$. Justifier que la famille $(u,v,w)$ est liée.
+
+\textit{Correction non lisible dans la source (manuscrite) ; voir signalements.}
+
+% [R197]
+\exemple{Valeurs de $a$, $b$ pour lesquelles trois vecteurs forment une base}{R197}
+Pour quelles valeurs de $a,b\in\mathbb{R}$ les vecteurs $\begin{pmatrix}0\\a\\b\end{pmatrix}$, $\begin{pmatrix}a\\b\\0\end{pmatrix}$, $\begin{pmatrix}b\\0\\a\end{pmatrix}$ forment-ils une base de $\mathbb{R}^3$ ?
+
+\rubrique{Solution.} Il suffit de calculer le déterminant
+\[\begin{vmatrix}0&a&b\\a&b&0\\b&0&a\end{vmatrix}=-a^3-b^3.\]
+Conclusion : si $a^3\neq-b^3$, alors les trois vecteurs forment une base de $\mathbb{R}^3$. Si $a^3=-b^3$, alors les trois vecteurs sont liés.
+
+Exercice : montrer que $a^3+b^3=0$ si et seulement si $a=-b$ (\textit{sans correction dans la source}).
+
+% [R198]
+\exemple{Exercice : famille engendrant $\mathbb{R}^3$}{R198}
+Soit $u_1=(1,1,m)$, $u_2=(1,m,1)$, $u_3=(m,1,1)$, $\mathcal{F}=(u_1,u_2,u_3)$ et $H=\mathrm{Vect}(\mathcal{F})$. Pour quelles valeurs de $m$ a-t-on $H=\mathbb{R}^3$ ? Préciser $H$ si ce n'est pas le cas.
+
+\textit{Sans correction dans la source.}
+
+% [R199]
+\exemple{Exercice : base de $\mathbb{R}_2[X]$}{R199}
+Trouver l'ensemble des polynômes $P$ tels que $(X^2+1,\ X^2+X,\ P)$ soit une base de $\mathbb{R}_2[X]$.
+
+\textit{Sans correction dans la source.}
+
+% [R200]
+\exemple{Mini-exercices}{R200}
+\begin{enumerate}[nosep]
+\item Résoudre ce système linéaire, en fonction du paramètre $t\in\mathbb{R}$ : $\begin{cases}ty+z=1\\2x+ty=2\\-y+tz=3\end{cases}$
+\item Pour quelles valeurs de $a,b\in\mathbb{R}$ les vecteurs $\begin{pmatrix}a\\1\\b\end{pmatrix}$, $\begin{pmatrix}2a\\1\\b\end{pmatrix}$, $\begin{pmatrix}3a\\1\\-2b\end{pmatrix}$ forment-ils une base de $\mathbb{R}^3$ ?
+\item Calculer le rang de la matrice suivante selon les paramètres $a,b\in\mathbb{R}$ (question qui se rattache à VI.E) : $\begin{pmatrix}1&2&b\\0&a&1\\1&0&2\\1&2&1\end{pmatrix}$.
+\end{enumerate}
+\textit{Sans correction dans la source.}
+
+% [R211]
+\exemple{Déterminant d'une homothétie}{R211}
+Si $h\in\mathcal{L}(E)$ est une homothétie de rapport $\lambda$, en notant $\mathcal{B}$ une base de $E$, on a $\mathrm{Mat}_{\mathcal{B}}(h)=\lambda I_n$, donc $\det h=\det(\lambda I_n)=\lambda^n$.
+
+% [R212]
+\exemple{Endomorphisme qui décale les vecteurs d'une base}{R212}
+Soit $\mathcal{B}=(e_1,\dots,e_n)$ une base de $E$. L'endomorphisme $f$ de $E$ défini par $\forall i\in\intn{1}{n-1},\ f(e_i)=e_{i+1}$ et $f(e_n)=e_1$ a pour matrice dans la base $\mathcal{B}$ :
+\[A=\begin{pmatrix}0&0&0&\cdots&0&1\\1&0&0&\cdots&0&0\\0&1&0&\cdots&0&0\\\vdots&&\ddots&\ddots&&\vdots\\0&\cdots&\cdots&0&1&0\end{pmatrix}.\]
+En échangeant la dernière colonne (qui vaut $e_1$) avec la colonne précédente, puis en réitérant de proche en proche, en échangeant successivement cette même colonne avec sa précédente jusqu'à obtenir $I_n$, on obtient $\det A=(-1)^{n-1}\det I_n=(-1)^{n-1}$. On en déduit que $\det f=(-1)^{n-1}$.
+
+% [R213]
+\exemple{Déterminant de la transposition sur $\mathcal{M}_2(\mathbb{R})$}{R213}
+Soit l'application $f:\mathcal{M}_2(\mathbb{R})\to\mathcal{M}_2(\mathbb{R})$, $M\mapsto M^{\top}$. Calculer $\det(f)$.
+
+\textit{Sans correction lisible dans la source.}
+
+% [R219]
+\exemple{Dimension paire}{R219}
+On suppose que $E$ est un $\mathbb{R}$-espace vectoriel de dimension finie $n$ et qu'il existe $f\in\mathcal{L}(E)$ tel que $f^2=-\mathrm{Id}_E$. Alors, par passage au déterminant, $\det(f)^2=\det(f^2)=\det(-\mathrm{Id}_E)=(-1)^n$, donc $n=\dim E$ est un entier pair puisque $\det(f)^2$ est un réel positif.
+
+% [R224]
+\exemple{Un automorphisme de $\mathbb{R}_n[X]$}{R224}
+Soit $n$ un entier naturel. On définit l'application $f:P(X)\mapsto X^n\cdot P\!\left(\frac1X\right)$ sur $E=\mathbb{R}_n[X]$. Montrons que $f$ est un automorphisme de $E$. On vérifierait tout d'abord que la formule proposée est encore un polynôme de degré inférieur ou égal à $n$ et que $f$ est linéaire. La matrice $A$ représentant $f$ selon la base canonique $\mathcal{B}=(1,X,\dots,X^n)$ de $\mathbb{R}_n[X]$ est la matrice de $\mathcal{M}_{n+1}(\mathbb{R})$ ne comportant que des $1$ sur l'anti-diagonale (de la première ligne, dernière colonne, à la dernière ligne, première colonne) et des zéros ailleurs. On pose $D_{n+1}$ son déterminant. Par développement par rapport à la dernière colonne,
+\[D_{n+1}=(-1)^{n+2}D_n=(-1)^nD_n.\]
+De fil en aiguille, on aboutit à
+\[D_{n+1}=(-1)^n(-1)^{n-1}D_{n-1}=\cdots=(-1)^{\frac{n(n+1)}{2}}.\]
+% ERREUR R224 : le facteur D_1 = 1 est omis dans la chaîne ci-dessus (recopiée telle quelle)
+En particulier, $\det(f)$ est non nul : d'après le théorème~\ref{e:R222}, $f$ est un automorphisme de $E$.
+
+% [R225]
+\exemple{Exercice : automorphisme de $\mathbb{R}_3[X]$}{R225}
+Soit $f$ définie sur $\mathbb{R}[X]$ par $f(P)=P(X+1)-P'$. Montrer que $f$ induit un automorphisme de $\mathbb{R}_3[X]$.
+
+\textit{Sans correction dans la source.}

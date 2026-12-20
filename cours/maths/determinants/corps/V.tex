@@ -1,0 +1,266 @@
+\section{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+On étend la notion de déterminant à une famille de $n$ vecteurs d'un espace vectoriel de dimension $n$, relativement à une base, puis à un endomorphisme. Dans toute cette partie, $E$ désigne un $\K$-espace vectoriel de dimension finie $n\ge1$. Dans la suite, on note $\mathcal{F}=(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$ (notée $(x_1,\dots,x_n)$, $X$, $(a_1,\dots,a_n)$ ou $(v_1,\dots,v_n)$ dans les sources), et $f$, $g$ des endomorphismes de $E$.
+
+\subsection{Déterminant d'une famille de vecteurs dans une base}
+
+\subsubsection{Définition}
+
+% [R183]
+\begin{defn}{Déterminant d'une famille de vecteurs dans une base}{R183}
+Soit $\mathcal{B}$ une base de $E$ et soit $\mathcal{F}=(u_1,\dots,u_n)\in E^n$. On appelle \textbf{déterminant de la famille $\mathcal{F}$ dans la base $\mathcal{B}$}, noté $\det_{\mathcal{B}}(u_1,\dots,u_n)$, le déterminant de la matrice $\mathrm{Mat}_{\mathcal{B}}(u_1,\dots,u_n)$.
+\end{defn}
+\renvoiexemple{R187}{déterminant de la base dans elle-même}
+\renvoiexemple{R188}{déterminant d'une matrice et de ses colonnes}
+\renvoiexemple{R189}{déterminant d'une famille de $\mathbb{R}^2$ dans deux bases}
+\renvoiexemple{R190}{exercice dans $\mathbb{R}^2$}
+
+Le lien avec la définition de $\det_{\mathcal{B}}$ par la formule explicite est donné en VI.B.2 (théorème~\ref{e:R241} et définition~\ref{e:R242}, hors programme PTSI et PT).
+
+% [R184]
+\begin{encadre}{Remarque}
+Si, pour tout $j\in\intn{1}{n}$, $(a_{1,j},\dots,a_{n,j})$ sont les coordonnées de $u_j$ dans $\mathcal{B}$, alors $\det_{\mathcal{B}}(u_1,\dots,u_n)$ est le déterminant des coordonnées des $u_j$ rangées en colonnes :
+\[\det_{\mathcal{B}}(u_1,\dots,u_n)=\begin{vmatrix}a_{1,1}&\cdots&a_{1,n}\\\vdots&\ddots&\vdots\\a_{n,1}&\cdots&a_{n,n}\end{vmatrix}.\]
+\end{encadre}
+
+% [R185]
+\begin{encadre}{Mise en garde}
+D'une part, le déterminant d'une famille de vecteurs dépend de la base choisie. D'autre part, il n'est défini que pour une famille de $n$ vecteurs, $n$ étant la dimension de $E$.
+\end{encadre}
+
+% [R186]
+\begin{thm}{Déterminants en dimensions 2 et 3}{R186}
+Dans la suite, pour une famille $(u_1,\dots,u_n)$ de $E$, on note $(a_{1,j},\dots,a_{n,j})$ les coordonnées de $u_j$ dans la base $\mathcal{B}$ (ces vecteurs sont notés $x$, $y$, $z$ dans la source).
+\begin{itemize}[nosep]
+\item Si $\dim E=2$ : $\det_{\mathcal{B}}(u_1,u_2)=a_{1,1}a_{2,2}-a_{2,1}a_{1,2}$, quantité que l'on note aussi $\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{2,1}&a_{2,2}\end{vmatrix}$.
+\item Si $\dim E=3$ : $\det_{\mathcal{B}}(u_1,u_2,u_3)=(a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3})-(a_{3,1}a_{2,2}a_{1,3}+a_{2,1}a_{1,2}a_{3,3}+a_{1,1}a_{3,2}a_{2,3})$ (règle de Sarrus ; première parenthèse : « diagonales descendantes », seconde : « diagonales montantes »), quantité que l'on note aussi $\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}$.
+\end{itemize}
+\end{thm}
+\principe{écrire le déterminant par la formule explicite sur $\mathfrak{S}_2$ puis sur $\mathfrak{S}_3$ et regrouper les termes selon les permutations (démonstration par le groupe symétrique, hors programme PTSI et PT).}
+\renvoipreuve{R186}
+
+\subsubsection{Propriétés}
+
+% [R191]
+\begin{prop}{Ajout d'une combinaison linéaire}{R191}
+Soit $(u_1,\dots,u_n)\in E^n$. Le scalaire $\det_{\mathcal{B}}(u_1,\dots,u_n)$ est inchangé si l'on ajoute à l'un des vecteurs une combinaison linéaire des autres.
+\end{prop}
+
+% [R192]
+\begin{propriete}{Propriétés de \texorpdfstring{$\det_{\mathcal{B}}$}{det_B}}{R192}
+Soit $\mathcal{B}$ une base de $E$. On retrouve les mêmes propriétés que pour le déterminant d'une matrice carrée :
+\begin{itemize}[nosep]
+\item $\det_{\mathcal{B}}(u_1,\dots,u_n)$ est linéaire par rapport à chaque vecteur $u_i$ ;
+\item $\det_{\mathcal{B}}(u_1,\dots,u_n)$ est nul si deux vecteurs parmi les $u_i$ sont égaux ;
+\item $\det_{\mathcal{B}}(u_1,\dots,u_n)$ est changé en son opposé si l'on échange deux vecteurs de la famille.
+\end{itemize}
+\end{propriete}
+
+\subsubsection{Caractérisation des bases}
+
+% [R193]
+\begin{thm}{Caractérisation des bases}{R193}
+Soit $\mathcal{B}$ une base de $E$ et soit $\mathcal{F}=(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. La famille $\mathcal{F}$ est une base de $E$ si et seulement si $\det_{\mathcal{B}}(u_1,\dots,u_n)\neq0$.
+\end{thm}
+\principe{$\mathcal{F}$ est une base si et seulement si $\mathrm{rg}(\mathcal{F})=n$, si et seulement si la matrice $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ est inversible, si et seulement si son déterminant est non nul.}
+\renvoipreuve{R193}
+\renvoiexemple{R196}{une famille de $\mathbb{R}^3$ qui est une base, une autre qui est liée}
+\renvoiexemple{R200}{mini-exercices : système à paramètre, base de $\mathbb{R}^3$, rang}
+
+% [R194]
+\begin{thm}{Caractérisation des familles liées ou libres}{R194}
+Soit $\mathcal{B}$ une base de $E$ et soit $\mathcal{F}=(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. Alors :
+\begin{itemize}[nosep]
+\item $\mathcal{F}$ est liée si et seulement si $\det_{\mathcal{B}}(u_1,\dots,u_n)=0$ ;
+\item $\mathcal{F}$ est libre si et seulement si $\det_{\mathcal{B}}(u_1,\dots,u_n)\neq0$.
+\end{itemize}
+Par conséquent, puisque $\dim E=n$, les assertions suivantes sont équivalentes : $\mathcal{F}$ est libre ; $\mathcal{F}$ est une base de $E$ ; $\det_{\mathcal{B}}(u_1,\dots,u_n)\neq0$.
+\end{thm}
+\principe{$\mathcal{F}$ est libre si et seulement si $\mathrm{rg}(\mathcal{F})=n$, si et seulement si $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ est inversible ; le cas des familles liées s'obtient par contraposition.}
+\renvoipreuve{R194}
+\renvoiexemple{R198}{valeurs de $m$ pour lesquelles une famille de $\mathbb{R}^3$ engendre $\mathbb{R}^3$}
+\renvoiexemple{R199}{polynômes complétant une base de $\mathbb{R}_2[X]$}
+
+% [R195]
+\begin{corol}{Bases de \texorpdfstring{$\mathbb{R}^n$}{R^n}}{R195}
+Une famille de $n$ vecteurs de $\mathbb{R}^n$, de coordonnées $(a_{1,j},\dots,a_{n,j})$ pour $j\in\intn{1}{n}$, forme une base de $\mathbb{R}^n$ si et seulement si $\det(a_{i,j})\neq0$.
+\end{corol}
+\renvoiexemple{R197}{valeurs de $a$, $b$ pour lesquelles trois vecteurs forment une base de $\mathbb{R}^3$}
+
+\subsubsection{Aires et volumes orientés}
+
+% [R201]
+\begin{encadre}{Interprétation géométrique}
+Soit $\mathcal{B}$ la base canonique de $E$.
+\begin{itemize}[nosep]
+\item Si $E=\mathbb{R}^2$, $\mathcal{B}=(e_1,e_2)$ : pour tout $(u_1,u_2)\in E^2$, $\det_{\mathcal{B}}(u_1,u_2)$ est l'aire algébrique du parallélogramme engendré par $u_1$ et $u_2$. Cette aire est comptée positivement si $(u_1,u_2)$ est directe, négativement sinon. L'aire du carré engendré par $\mathcal{B}$ vaut $1$. En notant $\mathcal{A}$ l'aire géométrique du parallélogramme engendré par $u_1$ et $u_2$, et $\theta\in\,]-\pi,\pi]$ l'angle permettant de passer de $u_1$ à $u_2$, l'aire algébrique vaut $+\mathcal{A}$ si $\theta\in[0,\pi]$ et $-\mathcal{A}$ si $\theta\in\,]-\pi,0[$. On retrouve que $(u_1,u_2)$ est une base si et seulement si $u_1$ et $u_2$ ne sont pas colinéaires, si et seulement si le parallélogramme est non aplati, si et seulement si son aire géométrique est non nulle, si et seulement si $\det_{\mathcal{B}}(u_1,u_2)\neq0$.
+\item Si $E=\mathbb{R}^3$ : pour tout $(u_1,u_2,u_3)\in E^3$, $\det_{\mathcal{B}}(u_1,u_2,u_3)$ est le volume algébrique du parallélépipède engendré par $u_1$, $u_2$ et $u_3$. On retrouve que $(u_1,u_2,u_3)$ est une base si et seulement si ces vecteurs ne sont pas coplanaires, si et seulement si le parallélépipède est non aplati, si et seulement si son volume géométrique $\mathcal{V}$ est non nul, si et seulement si $\det_{\mathcal{B}}(u_1,u_2,u_3)\neq0$.
+\end{itemize}
+\end{encadre}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0)--(2.4,0) node[right]{$u_1$};
+\draw[->] (0,0)--(1.2,1.6) node[above]{$u_2$};
+\draw (2.4,0)--(3.6,1.6)--(1.2,1.6);
+\node at (1.8,0.7) {$+\mathcal{A}$};
+\begin{scope}[xshift=6cm]
+\draw[->] (0,0)--(2.4,0) node[right]{$u_1$};
+\draw[->] (0,0)--(1.2,-1.6) node[below]{$u_2$};
+\draw (2.4,0)--(3.6,-1.6)--(1.2,-1.6);
+\node at (1.8,-0.7) {$-\mathcal{A}$};
+\end{scope}
+\begin{scope}[xshift=12cm]
+\draw[->] (0,0)--(2,0) node[right]{$u_1$};
+\draw[->] (0,0)--(0.8,1.2) node[above]{$u_2$};
+\draw[->] (0,0)--(0,2) node[above]{$u_3$};
+\draw (2,0)--(2.8,1.2)--(0.8,1.2) (0,2)--(2,2)--(2.8,3.2)--(0.8,3.2)--cycle (2,0)--(2,2) (2.8,1.2)--(2.8,3.2) (0.8,1.2)--(0.8,3.2);
+\node at (1.4,1.6) {$+\mathcal{V}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+% [R202]
+\begin{encadre}{Aires et volumes orientés par rapport à une base}
+Une unité d'aire orientée dans le plan est un parallélogramme orienté, c'est-à-dire une base directe $\mathcal{B}=(e_1,e_2)$ ; une unité de volume orienté dans l'espace est un parallélépipède orienté, c'est-à-dire une base directe $\mathcal{B}=(e_1,e_2,e_3)$. On note $\det_{\mathcal{B}}(u_1,u_2)$ l'aire orientée du parallélogramme engendré par $(u_1,u_2)$ et $\det_{\mathcal{B}}(u_1,u_2,u_3)$ le volume orienté du parallélépipède engendré par $(u_1,u_2,u_3)$, par rapport à l'unité que constitue $\mathcal{B}$. En particulier, $\det_{\mathcal{B}}(\mathcal{B})=1$. L'aire (resp. le volume) est comptée positivement pour une base directe, négativement pour une base indirecte ; par exemple, dans le plan, $\det_{\mathcal{B}}(e_2,e_1)=-\det_{\mathcal{B}}(\mathcal{B})=-1$ car $(e_2,e_1)$ est indirecte. D'autres exemples : $\det_{\mathcal{B}}(2u,2v,2w)=2^3\det_{\mathcal{B}}(u,v,w)$ et $\det_{\mathcal{B}}(u+u',v)=\det_{\mathcal{B}}(u,v)+\det_{\mathcal{B}}(u',v)$.
+
+Ces figures permettent de comprendre quelques propriétés :
+\begin{itemize}[nosep]
+\item \emph{Caractérisation des bases} : $(u,v)$ est une base du plan si et seulement si $\det_{\mathcal{B}}(u,v)\neq0$ ; $(u,v,w)$ est une base de l'espace si et seulement si $\det_{\mathcal{B}}(u,v,w)\neq0$. La colinéarité de deux vecteurs est caractérisée par le caractère aplati du parallélogramme qu'ils engendrent (même principe dans l'espace).
+\item \emph{Alternée} : $\det_{\mathcal{B}}(u,u)=0$ dans le plan et $\det_{\mathcal{B}}(u,v,w)=0$ dans l'espace dès que deux des vecteurs sont égaux ; on dit que l'application $\det_{\mathcal{B}}$ est alternée.
+\item \emph{Antisymétrie} : le signe de $\det_{\mathcal{B}}(u,v)$ et de $\det_{\mathcal{B}}(u,v,w)$ est changé chaque fois qu'on permute deux vecteurs.
+\item \emph{Multilinéarité} : l'application $\det_{\mathcal{B}}$ est linéaire par rapport à chacune de ses variables.
+\item \emph{Caractérisation de l'orientation} : $(u,v)$ est une base directe du plan si et seulement si $\det_{\mathcal{B}}(u,v)>0$ ; $(u,v,w)$ est une base directe de l'espace si et seulement si $\det_{\mathcal{B}}(u,v,w)>0$.
+\end{itemize}
+Figure à extraire : source L6, page 1 (aires et volumes orientés, exemples de calcul).
+\end{encadre}
+
+% [R203]
+\begin{encadre}{Aire d'un parallélogramme}
+Notons $\mathcal{B}$ la base canonique de $\mathbb{R}^2$. Le petit carré élémentaire qu'elle engendre est d'aire orientée $1$ ; on s'attend donc à ce que $\det_{\mathcal{B}}$ soit une mesure de l'aire orientée des parallélogrammes au sens le plus intuitif. L'aire d'un parallélogramme peut être calculée comme un produit « base $\times$ hauteur ».
+
+Figure à extraire : source L6, page 6 (aires de parallélogrammes et valeurs des déterminants correspondants).
+\end{encadre}
+
+\subsection{Déterminant d'un endomorphisme}
+
+\subsubsection{Définition}
+
+% [R204]
+\begin{prop}{Indépendance vis-à-vis de la base}{R204}
+Soit $f\in\mathcal{L}(E)$. Le déterminant de la matrice de $f$ dans une base de $E$ ne dépend pas de la base choisie : si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$, $\det\mathrm{Mat}_{\mathcal{B}}(f)=\det\mathrm{Mat}_{\mathcal{B}'}(f)$.
+\end{prop}
+\principe{les matrices de $f$ dans deux bases sont semblables (formule de changement de base), et deux matrices semblables ont le même déterminant.}
+\renvoipreuve{R204}
+
+% [R206]
+\begin{encadre}{Motivation}
+Un endomorphisme multiplie les aires orientées par le déterminant de sa matrice. Par exemple, dans $\mathbb{R}^2$ de base canonique $\mathcal{B}$, soit $f$ défini par $f(x,y)=(x+y,\,y-x)$, de matrice $\mathrm{Mat}_{\mathcal{B}}(f)=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$. Pour $u_1=(2,1)$ et $u_2=(-1,1)$ : $\mathrm{Mat}_{\mathcal{B}}(u_1,u_2)=\begin{pmatrix}2&-1\\1&1\end{pmatrix}$ et $\mathrm{Mat}_{\mathcal{B}}(f(u_1),f(u_2))=\mathrm{Mat}_{\mathcal{B}}(f)\times\mathrm{Mat}_{\mathcal{B}}(u_1,u_2)=\begin{pmatrix}3&0\\-1&2\end{pmatrix}$. L'égalité s'écrit $\det_{\mathcal{B}}(f(u_1),f(u_2))=\det(\mathrm{Mat}_{\mathcal{B}}(f))\times\det_{\mathcal{B}}(u_1,u_2)$, soit $6=2\times3$ : $f$ multiplie toutes les aires orientées par $\det(\mathrm{Mat}_{\mathcal{B}}(f))=2$. C'est ce facteur $2$ que l'on appelle le déterminant de $f$.
+
+Figure à extraire : source L6, page 12.
+\end{encadre}
+
+% [R205]
+\begin{defn}{Déterminant d'un endomorphisme}{R205}
+Soit $f\in\mathcal{L}(E)$. On appelle \textbf{déterminant de l'endomorphisme $f$}, noté $\det f$, le déterminant de la matrice de $f$ dans n'importe quelle base de $E$ : pour toute base $\mathcal{B}$ de $E$, $\det f=\det\mathrm{Mat}_{\mathcal{B}}(f)$.
+\end{defn}
+\renvoiexemple{R211}{déterminant d'une homothétie}
+\renvoiexemple{R212}{déterminant d'un endomorphisme qui décale les vecteurs d'une base}
+\renvoiexemple{R213}{déterminant de la transposition sur $\mathcal{M}_2(\mathbb{R})$}
+
+% [R207]
+\begin{encadre}{Remarque}
+Si $\mathcal{B}=(e_1,\dots,e_n)$, on a aussi $\det f=\det_{\mathcal{B}}\big(f(e_1),\dots,f(e_n)\big)$.
+\end{encadre}
+
+% [R208]
+\begin{encadre}{Mise en garde}
+Seul le déterminant d'un endomorphisme est ainsi défini. De plus, le déterminant d'une famille de vecteurs était relatif à une base, mais ce n'est plus le cas pour celui d'un endomorphisme.
+\end{encadre}
+
+% [R214]
+\begin{encadre}{Remarque}
+Pour calculer le déterminant d'un endomorphisme, on se ramène de façon quasi systématique à un calcul de déterminant matriciel.
+\end{encadre}
+
+% [R209]
+\begin{thm}{Endomorphisme canoniquement associé à une matrice}{R209}
+Soit $A\in\mathcal{M}_n(\K)$. Si $f_A$ désigne l'endomorphisme de $\K^n$ canoniquement associé à $A$, alors $\det(f_A)=\det(A)$.
+\end{thm}
+\principe{$A$ est la matrice de $f_A$ dans la base canonique, donc $\det f_A$ est le déterminant de la famille des colonnes de $A$ dans cette base.}
+\renvoipreuve{R209}
+
+% [R210]
+\begin{propriete}{Déterminant de l'identité}{R210}
+$\det(\mathrm{Id}_E)=1$.
+\end{propriete}
+\principe{$\mathrm{Id}_E$ a pour matrice $I_n$ dans n'importe quelle base de $E$.}
+\renvoipreuve{R210}
+
+\subsubsection{Propriétés}
+
+% [R215]
+\begin{propriete}{Déterminant d'une composée}{R215}
+Soit $(f,g)\in\mathcal{L}(E)^2$. Alors $\det(f\circ g)=\det f\,\det g$.
+\end{propriete}
+\principe{considérer les matrices de $f$ et $g$ dans une base $\mathcal{B}$ de $E$ : la matrice de $f\circ g$ est le produit, et le déterminant d'un produit est le produit des déterminants.}
+\renvoipreuve{R215}
+
+% [R216]
+\begin{encadre}{Remarque}
+$\det(f\circ g)=\det(g\circ f)$, même si, en général, $f\circ g\neq g\circ f$.
+\end{encadre}
+
+% [R217]
+\begin{propriete}{Déterminant de \texorpdfstring{$\lambda f$}{lambda f}}{R217}
+Soit $f\in\mathcal{L}(E)$ et $\lambda\in\K$. Alors $\det(\lambda f)=\lambda^n\det f$.
+\end{propriete}
+\principe{la matrice de $\lambda f$ dans une base $\mathcal{B}$ est $\lambda A$ avec $A=\mathrm{Mat}_{\mathcal{B}}(f)$, et $\det(\lambda A)=\lambda^n\det A$ par linéarité par rapport aux colonnes.}
+\renvoipreuve{R217}
+\renvoiexemple{R219}{si $f^2=-\mathrm{Id}_E$ alors la dimension est paire}
+
+% [R218]
+\begin{thm}{Effet d'un endomorphisme sur un déterminant de famille}{R218}
+Soit $f\in\mathcal{L}(E)$. Pour toute base $\mathcal{B}$ de $E$ et toute famille $\mathcal{F}=(u_1,\dots,u_n)$ de $n$ vecteurs de $E$, en notant $f(\mathcal{F})=(f(u_1),\dots,f(u_n))$ : $\det_{\mathcal{B}}(f(\mathcal{F}))=\det(f)\det_{\mathcal{B}}(\mathcal{F})$.
+\end{thm}
+\principe{$\mathrm{Mat}_{\mathcal{B}}(f(\mathcal{F}))=\mathrm{Mat}_{\mathcal{B}}(f)\,\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$, puis déterminant d'un produit.}
+\renvoipreuve{R218}
+
+% [R220]
+\begin{encadre}{Mise en garde}
+Le déterminant n'est pas linéaire. % ERREUR R220 : signe \neq perdu dans la source ; recopié tel quel (voir signalements)
+En général, si $\lambda,\mu\in\K$ : $\det(\lambda f+\mu g)=\lambda\det(f)+\mu\det(g)$.
+\end{encadre}
+
+% [R221]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+D'après les propriétés précédentes et le théorème~\ref{e:R222}, la restriction de $\det$ à $GL(E)$ est un morphisme de groupes de $GL(E)$ dans $\K^*$.
+\end{encadre}
+
+\subsubsection{Caractérisation des automorphismes}
+
+% [R222]
+\begin{thm}{Caractérisation des automorphismes}{R222}
+Soit $f\in\mathcal{L}(E)$. L'endomorphisme $f$ est un automorphisme de $E$ si et seulement si $\det f\neq0$. Dans ce cas, $\det(f^{-1})=\dfrac{1}{\det f}=(\det f)^{-1}$.
+
+Version de la source L4, recopiée telle quelle : « $f\in GL(E)$ est un automorphisme si et seulement si $\det(f)\neq0$ ».
+\end{thm}
+\principe{$f$ est bijectif si et seulement si sa matrice dans une base est inversible, c'est-à-dire de déterminant non nul ; pour l'inverse, $\det f\det f^{-1}=\det\mathrm{Id}_E=1$.}
+\renvoipreuve{R222}
+\renvoimethode{R223}{montrer qu'une matrice est inversible ou qu'un endomorphisme est un automorphisme}
+\renvoiexemple{R224}{une application de $\mathbb{R}_n[X]$ qui est un automorphisme}
+\renvoiexemple{R225}{exercice : automorphisme induit sur $\mathbb{R}_3[X]$}
+
+\subsubsection{Synthèse}
+
+% [R226]
+\begin{thm}{Théorème de synthèse}{R226}
+Soit $\mathcal{B}=(e_1,\dots,e_n)$ une base de $E$, $f\in\mathcal{L}(E)$ et $A$ sa matrice représentative dans la base $\mathcal{B}$. Les assertions suivantes sont équivalentes :
+\begin{itemize}[nosep]
+\item $f$ est bijective ;
+\item $A$ est inversible ;
+\item $\mathrm{rg}(A)=n$ ;
+\item $\det(A)=\det(f)\neq0$ ;
+\item $(f(e_1),\dots,f(e_n))$ est une base de $E$ ;
+\item $\det_{\mathcal{B}}(f(e_1),\dots,f(e_n))\neq0$.
+\end{itemize}
+\end{thm}
