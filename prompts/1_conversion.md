@@ -23,7 +23,7 @@ Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout 
 Tu es le seul agent autorisé à ouvrir les PDF, et seulement ceux de la liste du lancement.
 
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
-1. **CorTeX et TikZ** : dans `main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
+1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.
 3. **Équations longues** : mets-les dans `aligned` pour qu'elles ne dépassent pas la marge.
 4. **Ne pas toucher** aux `\label{...}` et ne pas « corriger » les espaces avant `:` `;` `?` (ce sont de faux avertissements).
@@ -38,13 +38,13 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 - `sources/M/C/fichiers.md` : liste des sources (clé L1, L2… | nom du PDF | titre | pages utiles). Seule référence des fichiers du chapitre.
 - `sources/M/C/L1.md`, `L2.md`… : textes convertis, une balise `<!-- p. N -->` avant chaque page (N = page du PDF).
 - `sources/M/programme_N.md` + `sources/M/programme_N.index.md` : programme officiel converti une fois pour toutes (index = chapitre → pages).
-- `cours/M/C/travail/` : intermédiaires (`extraits/`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
 ### Règles de fond
 1. **Fidélité** : tu transcris ce qui est dans les sources. Tu n'inventes rien, tu ne vérifies pas les calculs, tu ne corriges rien toi-même : une erreur ou incohérence repérée est recopiée telle quelle et signalée au format `ERREUR` (voir ci-dessous) ; seul l'agent 3b corrige, de façon tracée. Réécrire un énoncé ne change JAMAIS le sens et n'ajoute ni ne retire aucune information ; compare à l'original ; en cas de doute, garde l'original et signale-le.
-5. **Aucune validation humaine en cours de route** : tu décides seul selon ces règles, tu notes la décision dans `decisions.md` ou `signalements`. Seul un résumé final est présenté.
+5. **Aucune validation humaine en cours de route** : tu décides seul selon ces règles, tu notes la décision dans `travail/decisions.md` ou `signalements`. Seul un résumé final est présenté.
 6. **Signalements** (contradictions, passages illisibles ou incomplets, énoncés complétés, exemples sans correction, figures à extraire, écarts de style) : consignés au fil de l'eau, présentés une seule fois à la fin.
 7. **Hors programme (voulu)** : une notion absente du programme officiel du niveau N (ou signalée hors programme par une source) est GARDÉE (exhaustivité). Le lecteur la marque `HP` dans la colonne « décision » ; le cours porte, à côté du titre de la définition, du théorème, de la propriété, de la remarque, de la méthode… la courte mention « (hors programme PTSI) » ou « (hors programme PT) » (selon N), jamais en silence ni en note de bas de page.
 

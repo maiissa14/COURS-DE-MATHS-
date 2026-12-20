@@ -2,25 +2,25 @@
 
 Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
-> **TU LIS : les lignes ERREUR de `travail/signalements/*.md`, les fichiers `.tex` désignés par ces lignes, `notations.md`, `decisions.md` (et la page de source citée si besoin).**
+> **TU LIS : les lignes ERREUR de `travail/signalements/*.md`, les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md` (et la page de source citée si besoin).**
 > **TU NE LIS PAS : les PDF, les sources entières, les parties entières, les autres chapitres, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
 
 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.5, effort moyen.** Un seul fil, après la fin de TOUTES les parties (agent 3), avant le contrôle (agent 4) : ainsi la compilation finale ne se fait qu'une fois, sur le texte corrigé. **Entrées** : `cours/M/C/travail/signalements/*.md` (lignes `ERREUR` uniquement), les fichiers `.tex` désignés par ces lignes, `notations.md`, `decisions.md`. Tu ne relis ni les sources entières ni les parties entières : seulement l'endroit de chaque erreur (grep de la balise `% [Rn]`) et, au besoin, la page de source citée dans `sources/M/C/`. **Sorties** : fichiers `.tex` corrigés, `cours/M/C/corrections.md`.
+**Modèle : Sonnet 5.5, effort moyen.** Un seul fil, après la fin de TOUTES les parties (agent 3), avant le contrôle (agent 4) : ainsi la compilation finale ne se fait qu'une fois, sur le texte corrigé. **Entrées** : `cours/M/C/travail/signalements/*.md` (lignes `ERREUR` uniquement), les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md`. Tu ne relis ni les sources entières ni les parties entières : seulement l'endroit de chaque erreur (grep de la balise `% [Rn]`) et, au besoin, la page de source citée dans `sources/M/C/`. **Sorties** : fichiers `.tex` corrigés, `cours/M/C/travail/corrections.md`.
 
 ### Marche à suivre
 1. Liste toutes les lignes `ERREUR` (`grep -h "^ERREUR"`). Pour chacune, lis l'endroit concerné.
 2. **Corrige** seulement si l'erreur est établie par la source elle-même (lettre ou exposant incohérent avec le tableau ou la conclusion voisine, coquille de signe ou d'indice, nom d'objet erroné, hypothèse contredite par la preuve de la même source) et si la correction est minimale. Applique-la dans le `.tex` ; ne touche à rien d'autre.
 3. **Ne corrige pas** si la vérité mathématique n'est pas établie par la source, ou si la correction changerait le sens d'un énoncé : laisse le texte, classe la ligne « non corrigée » avec la raison.
 4. Une correction ne change jamais silencieusement le sens : toute correction d'un énoncé (définition, propriété, théorème…) est marquée dans le cours par la courte mention « (corrigé par rapport à la source) ».
-5. Écris `corrections.md` : tableau `| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |`, puis section « Signalées non corrigées » (même colonnes, raison du refus). L'original reste ainsi consultable.
+5. Écris `travail/corrections.md` : tableau `| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |`, puis section « Signalées non corrigées » (même colonnes, raison du refus). L'original reste ainsi consultable.
 6. Contrôle syntaxe : aucune compilation ; tes modifications sont des remplacements ponctuels. Commit + push de tes fichiers sur `main` (`git pull --rebase origin main` avant). Réponse : nombre de corrections, nombre de non corrigées.
 
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
-1. **CorTeX et TikZ** : dans `main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
+1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.
 3. **Équations longues** : mets-les dans `aligned` pour qu'elles ne dépassent pas la marge.
 4. **Ne pas toucher** aux `\label{...}` et ne pas « corriger » les espaces avant `:` `;` `?` (ce sont de faux avertissements).
@@ -34,15 +34,15 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 ### Arborescence (dépôt)
 - `sources/M/C/fichiers.md` : liste des sources (clé L1, L2… | nom du PDF | titre | pages utiles). Seule référence des fichiers du chapitre.
 - `sources/M/C/L1.md`, `L2.md`… : textes convertis, une balise `<!-- p. N -->` avant chaque page (N = page du PDF).
-- `cours/M/C/` : livrable (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…, puis `signalements.md`, `notations.md`, `recoupement.md`).
-- `cours/M/C/travail/` : intermédiaires (`extraits/`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/latex/` : le cours seul, ce qui compile et ce qu'on envoie sur Overleaf (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
 ### Règles de fond
 1. **Fidélité** : tu transcris ce qui est dans les sources. Tu n'inventes rien, tu ne vérifies pas les calculs, tu ne corriges rien toi-même : une erreur ou incohérence repérée est recopiée telle quelle et signalée au format `ERREUR` (voir ci-dessous) ; seul l'agent 3b corrige, de façon tracée. Réécrire un énoncé ne change JAMAIS le sens et n'ajoute ni ne retire aucune information ; compare à l'original ; en cas de doute, garde l'original et signale-le.
 3. **Contradiction réelle** entre sources : garde les deux versions dans le cours et ajoute une courte mention indiquant laquelle est la version du programme officiel. Différence de pure forme : garde la forme la plus complète.
-4. **Notations** (`notations.md`) : tableau `| contexte | rôle | notation | variantes renommées |`. Jamais deux objets avec la même lettre dans des contextes qui se recoupent (« global » recoupe tout), jamais un objet avec deux lettres. Tout changement local est annoncé dans le cours (« Dans la suite, on note… ») et signalé.
-5. **Aucune validation humaine en cours de route** : tu décides seul selon ces règles, tu notes la décision dans `decisions.md` ou `signalements`. Seul un résumé final est présenté.
+4. **Notations** (`travail/notations.md`) : tableau `| contexte | rôle | notation | variantes renommées |`. Jamais deux objets avec la même lettre dans des contextes qui se recoupent (« global » recoupe tout), jamais un objet avec deux lettres. Tout changement local est annoncé dans le cours (« Dans la suite, on note… ») et signalé.
+5. **Aucune validation humaine en cours de route** : tu décides seul selon ces règles, tu notes la décision dans `travail/decisions.md` ou `signalements`. Seul un résumé final est présenté.
 6. **Signalements** (contradictions, passages illisibles ou incomplets, énoncés complétés, exemples sans correction, figures à extraire, écarts de style) : consignés au fil de l'eau, présentés une seule fois à la fin.
 7. **Hors programme (voulu)** : une notion absente du programme officiel du niveau N (ou signalée hors programme par une source) est GARDÉE (exhaustivité). Le lecteur la marque `HP` dans la colonne « décision » ; le cours porte, à côté du titre de la définition, du théorème, de la propriété, de la remarque, de la méthode… la courte mention « (hors programme PTSI) » ou « (hors programme PT) » (selon N), jamais en silence ni en note de bas de page.
 8. **Figures** : ne dessine AUCUNE figure en TikZ. À l'endroit exact où la figure doit aller, écris un texte « Figure à extraire : source, page, légende » avec la balise `% [Rn]`, et signale-la dans les signalements (`FIGURE | fichier .tex | Rn | point du plan | après quelle phrase ou quel énoncé | source+page | légende`).
@@ -53,7 +53,7 @@ Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt.
 ### Format `ERREUR` (signalements)
 Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichier .tex | source+page | texte actuel | correction proposée | indice dans la source`. Exemple : énoncé sur X³−3X+4 mais preuve sur X³−2X+5.
 
-### Format du tableau `recoupement.md`
+### Format du tableau `travail/recoupement.md`
 `| id | notion | nature | sources | place | décision | items |` ; items = ids des extraits (`L1.12,L2.4`, vide s'il n'y a pas d'extraits) ; id = R1, R2… ; sources = `L1:p3,L2:p4-5` (clé:pages) ; place = `III.B.2` ; décision = « garder L1 », « mixte », « contradiction C3 », « fusion avec R7 »… Pas de colonne « statut » : l'avancement se lit dans le cours (balises).
 Dans les fichiers `.tex`, chaque notion traitée porte la balise `% [R12]` (ou `% [R12,R13]` si fusion) juste avant. Le contrôle compare balises et tableau par script.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crée main.tex et les fichiers \\input vides d'un chapitre à partir du style de référence.
+"""Crée latex/main.tex et les fichiers \\input vides d'un chapitre (dans cours/M/C/latex/) à partir du style de référence.
 Usage : python3 squelette.py MATIERE CHAPITRE "Titre du chapitre" NIVEAU (1, 2 ou 1/2) [MODELE_main.tex]
 Les parties sont lues dans cours/M/C/travail/plan.md (lignes « I. Titre » en début de ligne).
 Modèle par défaut : polynomes/main.tex (style de référence)."""
@@ -7,6 +7,7 @@ import re, sys, os
 M, C, titre, niv = sys.argv[1:5]
 modele = sys.argv[5] if len(sys.argv) > 5 else "polynomes/main.tex"
 T = f"cours/{M}/{C}"
+L = f"{T}/latex"
 src = open(modele, encoding="utf-8").read()
 pre = src.split(r"\begin{document}")[0]
 parts = [m.group(1) for m in re.finditer(r"^([IVX]+)\. ", open(f"{T}/travail/plan.md", encoding="utf-8").read(), re.M)]
@@ -24,15 +25,17 @@ for lettre, nom, d in (("A", "Démonstrations complètes", "preuves"), ("B", "Ex
     out += f"\\clearpage\n\\section*{{Annexe {lettre} : {nom}}}\n\\addcontentsline{{toc}}{{section}}{{Annexe {lettre} : {nom}}}\n"
     out += "".join(f"\\input{{{d}/{p}}}\n" for p in parts)
 out += "\\end{document}\n"
-os.makedirs(T, exist_ok=True)
-open(f"{T}/main.tex", "w", encoding="utf-8").write(out)
+os.makedirs(L, exist_ok=True)
+open(f"{L}/main.tex", "w", encoding="utf-8").write(out)
 for d in ("corps", "preuves", "exemples", "methodes"):
-    os.makedirs(f"{T}/{d}", exist_ok=True)
+    os.makedirs(f"{L}/{d}", exist_ok=True)
     for p in parts:
-        f = f"{T}/{d}/{p}.tex"
+        f = f"{L}/{d}/{p}.tex"
         if not os.path.exists(f):
             open(f, "w").write("")
-if not os.path.exists(f"{T}/attendus.tex"):
-    open(f"{T}/attendus.tex", "w").write("")
-open(f"{T}/.gitignore", "w").write("*.aux\n*.toc\n*.out\n*.log\n*.pdf\n*.synctex.gz\ntravail/test_*\n")
+if not os.path.exists(f"{L}/attendus.tex"):
+    open(f"{L}/attendus.tex", "w").write("")
+open(f"{L}/.gitignore", "w").write("*.aux\n*.toc\n*.out\n*.log\n*.pdf\n*.synctex.gz\n")
+os.makedirs(f"{T}/travail", exist_ok=True)
+open(f"{T}/travail/.gitignore", "w").write("test_*\n")
 print("parties :", " ".join(parts))

@@ -9,20 +9,20 @@ Tu es l'agent 4 : contrôle final. Ce fichier est **autonome** : tout ce que tu 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.5, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `signalements.md`, `travail/rapport_controle.md` (aucune PR : tout est déjà sur `main`).
+**Modèle : Sonnet 5.5, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md` (aucune PR : tout est déjà sur `main`).
 
 ### Marche à suivre
 1. `python3 prompts/outils/controle.py M C --compiler` : tu ne lis que sa sortie (quelques lignes), jamais le `.log`. Il vérifie (couverture du tableau, « à faire », paquets/sauts de page interdits, collisions de notations, signalements fusionnés, compilation XeLaTeX en 3 passes dans un dossier vide, avec refus du livrable à la moindre erreur, recherche des « ?? », équilibre des `\begin/\end`, formules dans les titres, fichiers auxiliaires). Le PDF n'est pas conservé. En cas d'erreur, n'ouvre que les lignes `fichier:ligne` indiquées.
 2. Lignes MANQUANTES : n'écris pas la notion toi-même ; liste-les et indique la partie à relancer (agent 3). **Mode économique : tu ne corriges RIEN.** Lance le script UNE seule fois, ne relance pas, et rapporte seulement : la PREMIÈRE erreur de compilation (`fichier:ligne` et message), les lignes MANQUANTES, les collisions de notation et le nombre de « ?? ». L'utilisatrice décidera quoi corriger.
 3. Aucun contrôle de mise en page (fait par l'utilisateur dans Overleaf).
 4. Commit + push sur `main` (`git pull --rebase origin main` avant), sans branche ni PR.
-5. Réponse finale à l'utilisateur, 10 lignes maximum : nombre de corrections faites et lien vers `corrections.md` (avant/après, source), puis toutes les contradictions entre sources et tous les passages illisibles ou incomplets (le détail est dans `signalements.md`), nombre de notions et de notions hors programme.
+5. Réponse finale à l'utilisateur, 10 lignes maximum : nombre de corrections faites et lien vers `travail/corrections.md` (avant/après, source), puis toutes les contradictions entre sources et tous les passages illisibles ou incomplets (le détail est dans `travail/signalements.md`), nombre de notions et de notions hors programme.
 
 ### Points d'attention pour ton rôle
-Avant de lancer `controle.py`, vérifie par `grep` que `main.tex` contient la ligne de la règle apprise 1 juste après `\begin{document}` ; sinon ajoute-la (correction mécanique). À chaque essai, ne traite que la première erreur signalée (règle apprise 5).
+Avant de lancer `controle.py`, vérifie par `grep` que `latex/main.tex` contient la ligne de la règle apprise 1 juste après `\begin{document}` ; sinon ajoute-la (correction mécanique). À chaque essai, ne traite que la première erreur signalée (règle apprise 5).
 
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
-1. **CorTeX et TikZ** : dans `main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
+1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.
 3. **Équations longues** : mets-les dans `aligned` pour qu'elles ne dépassent pas la marge.
 4. **Ne pas toucher** aux `\label{...}` et ne pas « corriger » les espaces avant `:` `;` `?` (ce sont de faux avertissements).
@@ -33,8 +33,8 @@ Avant de lancer `controle.py`, vérifie par `grep` que `main.tex` contient la li
 ## 3. Règles communes (identiques pour tous les agents)
 
 ### Arborescence (dépôt)
-- `cours/M/C/` : livrable (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…, puis `signalements.md`, `notations.md`, `recoupement.md`).
-- `cours/M/C/travail/` : intermédiaires (`extraits/`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/latex/` : le cours seul, ce qui compile et ce qu'on envoie sur Overleaf (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 

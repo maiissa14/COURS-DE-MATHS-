@@ -2,16 +2,18 @@
 """Contrôle final d'un chapitre. Usage : python3 controle.py MATIERE CHAPITRE [--compiler]
 Vérifie : couverture du tableau (balises % [R12]), lignes « à faire », collisions de notations,
 paquets/commandes interdits, puis (avec --compiler) XeLaTeX 3 passes (dossier vide) et recherche des « ?? ».
-Fusionne signalements/*.md en signalements.md. Écrit travail/rapport_controle.md."""
+Fusionne travail/signalements/*.md en travail/signalements.md. Écrit travail/rapport_controle.md.
+Compile depuis cours/M/C/latex/ (le cours seul) ; tout le reste est dans cours/M/C/travail/."""
 import re, sys, glob, subprocess, os
 M, C = sys.argv[1:3]
 T = f"cours/{M}/{C}"
+L, W = f"{T}/latex", f"{T}/travail"
 rap = []
 def tex(sub=("corps", "preuves", "exemples", "methodes")):
-    return [f for d in sub for f in sorted(glob.glob(f"{T}/{d}/*.tex"))]
+    return [f for d in sub for f in sorted(glob.glob(f"{L}/{d}/*.tex"))]
 # 1. couverture
 ids = {}
-for l in open(f"{T}/travail/recoupement.md", encoding="utf-8"):
+for l in open(f"{W}/recoupement.md", encoding="utf-8"):
     c = [x.strip() for x in l.strip().strip("|").split("|")]
     if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
         ids[c[0]] = c[2]
@@ -24,7 +26,7 @@ inc = sorted(vus - set(ids))
 rap.append(f"Lignes du tableau : {len(ids)} ; traitées : {len(ids)-len(manq)} ; MANQUANTES : {' '.join(manq) or 'aucune'}")
 if inc: rap.append(f"Balises inconnues : {' '.join(inc)}")
 # 2. à faire / interdits
-for f in tex() + [f"{T}/attendus.tex", f"{T}/main.tex"]:
+for f in tex() + [f"{L}/attendus.tex", f"{L}/main.tex"]:
     if not os.path.exists(f): continue
     t = open(f, encoding="utf-8").read()
     for n, l in enumerate(t.splitlines(), 1):
@@ -33,7 +35,7 @@ for f in tex() + [f"{T}/attendus.tex", f"{T}/main.tex"]:
         if "/corps/" in f and re.search(r"\\(newpage|clearpage|pagebreak)", l): rap.append(f"{f}:{n} saut de page interdit")
 # 3. collisions de notations
 rows = []
-for l in open(f"{T}/travail/notations.md", encoding="utf-8"):
+for l in open(f"{W}/notations.md", encoding="utf-8"):
     c = [x.strip() for x in l.strip().strip("|").split("|")]
     if len(c) >= 3 and c[0] not in ("contexte", "") and not set(c[0]) <= set("-: "):
         rows.append(c[:3])
@@ -44,16 +46,16 @@ for i, (c1, r1, n1) in enumerate(rows):
             if n1 == n2 and r1 != r2: rap.append(f"COLLISION : « {n1} » = « {r1} » ({c1}) et « {r2} » ({c2})")
             if r1 == r2 and n1 != n2: rap.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
 # 4. signalements
-parts = sorted(glob.glob(f"{T}/travail/signalements/*.md"))
+parts = sorted(glob.glob(f"{W}/signalements/*.md"))
 if parts:
-    with open(f"{T}/signalements.md", "w", encoding="utf-8") as o:
+    with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:
         o.write(f"# Signalements : {C}\n\n")
         for p in parts: o.write(f"## Partie {os.path.basename(p)[:-3]}\n\n" + open(p, encoding="utf-8").read() + "\n")
     rap.append(f"signalements.md fusionné ({len(parts)} fichiers)")
 # 4b. fichiers auxiliaires interdits, balises équilibrées, formules dans les titres
-for e in glob.glob(f"{T}/main.*") + glob.glob(f"{T}/*/*.aux"):
+for e in glob.glob(f"{L}/main.*") + glob.glob(f"{L}/*/*.aux"):
     if not e.endswith(".tex"): rap.append(f"FICHIER AUXILIAIRE À RETIRER DU DÉPÔT : {e}")
-for f in tex() + [f"{T}/attendus.tex"]:
+for f in tex() + [f"{L}/attendus.tex"]:
     if not os.path.exists(f): continue
     t = re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())
     deb, fin = re.findall(r"\\begin\{(\w+\*?)\}", t), re.findall(r"\\end\{(\w+\*?)\}", t)
@@ -68,7 +70,7 @@ if "--compiler" in sys.argv and not __import__("shutil").which("xelatex"):
 elif "--compiler" in sys.argv:
     import tempfile, shutil
     with tempfile.TemporaryDirectory() as d:
-        w = os.path.join(d, "c"); shutil.copytree(T, w, ignore=shutil.ignore_patterns("travail", "main.aux", "main.toc", "main.out", "main.log", "main.pdf"))
+        w = os.path.join(d, "c"); shutil.copytree(L, w, ignore=shutil.ignore_patterns("main.aux", "main.toc", "main.out", "main.log", "main.pdf"))
         bad = re.compile(r"^! |:\d+: |Too deeply nested|Runaway|Emergency stop|Undefined control|LaTeX Error", re.M)
         for k in (1, 2, 3):
             r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "main.tex"], cwd=w, capture_output=True, text=True)
@@ -83,5 +85,5 @@ elif "--compiler" in sys.argv:
             rap.append(f"« ?? » dans le PDF : {txt.count('??')}")
             rap.append("Compilation 3 passes : OK")
 rapport = "\n".join(rap)
-open(f"{T}/travail/rapport_controle.md", "w", encoding="utf-8").write(rapport + "\n")
+open(f"{W}/rapport_controle.md", "w", encoding="utf-8").write(rapport + "\n")
 print(rapport)

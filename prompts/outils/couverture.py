@@ -7,7 +7,7 @@ import re, sys, glob, os
 M, C = sys.argv[1:3]
 T, S = f"cours/{M}/{C}", f"sources/{M}/{C}"
 cites, items = set(), set()
-for l in open(f"{T}/recoupement.md", encoding="utf-8"):
+for l in open(f"{T}/travail/recoupement.md", encoding="utf-8"):
     c = [x.strip() for x in l.strip().strip("|").split("|")]
     if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
         for key, pg in re.findall(r"(\w+):p?(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)", c[3]):
