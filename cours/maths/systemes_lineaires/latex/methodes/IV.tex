@@ -32,7 +32,7 @@ et un système à $p-1$ inconnues formé par les $n-1$ dernières lignes :
 \end{aligned}\right.\]
 La résolution du système $(\hat S)$ mène alors à la résolution du système $(S)$. En effet, une $p$-liste $(x_1,\dots,x_p)$ est solution de $(S)$ si, et seulement si, on a à la fois les deux propriétés suivantes : $(x_2,\dots,x_p)$ est solution de $(\hat S)$ ; $(x_1,\dots,x_p)$ est solution de $(E)$. Plus précisément, comme $\hat a_{1,1}$ est non nul, à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$ qui est la $p$-liste suivante :
 \[\left(\frac{1}{\hat a_{1,1}}\bigl(\hat b_1-\hat a_{1,2}x_2-\cdots-\hat a_{1,p}x_p\bigr),\,x_2,\dots,x_p\right).\tag{$*$}\]
-L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-listes de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(S)$.
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-listes de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(\hat S)$ (corrigé par rapport à la source).
 \item Il s'agit désormais de résoudre le système $(\hat S)$ : pour ce faire, on peut itérer le processus précédent.
 \end{enumerate}
 \end{methode}
@@ -61,7 +61,7 @@ a_{2,1}^{(1)}x_1+a_{2,2}^{(1)}x_2+\cdots+a_{2,p}^{(1)}x_p&=b_2^{(1)}\\
 a_{n,1}^{(1)}x_1+a_{n,2}^{(1)}x_2+\cdots+a_{n,p}^{(1)}x_p&=b_n^{(1)}
 \end{aligned}} &&(S^{(1)})
 \end{aligned}\right.\]
-\item On échelonne le système en \textbf{éliminant} l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot. Par exemple, on peut effectuer pour $i\in\intn{2}{n}$ l'opération élémentaire $L_i\leftarrow L_i-\dfrac{a_{i_1}^{(1)}}{a_{1,1}^{(1)}}L_1$. On se ramène ainsi à un système du type :
+\item On échelonne le système en \textbf{éliminant} l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot. Par exemple, on peut effectuer pour $i\in\intn{2}{n}$ l'opération élémentaire $L_i\leftarrow L_i-\dfrac{a_{i,1}^{(1)}}{a_{1,1}^{(1)}}L_1$ (corrigé par rapport à la source). On se ramène ainsi à un système du type :
 \[(S)\iff\left\{\begin{aligned}
 \mathbf{a_{1,1}^{(1)}}x_1+a_{1,2}^{(1)}x_2+\cdots+a_{1,p}^{(1)}x_p&=b_1^{(1)} &&(L_1)\\
 \boxed{\begin{aligned}
@@ -96,7 +96,7 @@ La méthode du pivot de Gauss permet de trouver les solutions de n'importe quel 
 \seraccrocheA{IV.B}
 Des opérations élémentaires évidentes sur les lignes permettent-elles de trouver un système équivalent beaucoup plus simple ? Sinon, dans tous les cas, la résolution de $(S)$ s'effectue en deux étapes :
 \begin{enumerate}
-\item La \textbf{méthode du pivot de Gauss} (méthode~M\ref{me:R51}) permet de se ramener par opérations élémentaires sur les lignes à un système échelonné, $(S)$.
+\item La \textbf{méthode du pivot de Gauss} (méthode~M\ref{me:R51}) permet de se ramener par opérations élémentaires sur les lignes à un système échelonné, $(S_e)$ (corrigé par rapport à la source).
 \item On résout alors $(S)$ à l'aide de la méthode~M\ref{me:R47}.
 \end{enumerate}
 \end{methode}
