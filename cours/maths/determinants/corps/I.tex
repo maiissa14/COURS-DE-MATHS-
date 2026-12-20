@@ -1,0 +1,346 @@
+\section{Déterminants en dimensions 2 et 3}
+
+Cette partie introduit le déterminant dans les cas les plus concrets : celui de deux vecteurs du plan, de trois vecteurs de l'espace, puis celui d'une matrice carrée de taille $2$ ou $3$. Elle fait le lien avec le produit mixte, l'aire et le volume orientés.
+
+\subsection{Dans le plan}
+
+\subsubsection{Définition géométrique}
+
+% [R1]
+\begin{encadre}{Un peu d'histoire}
+Les systèmes linéaires sont à l'origine de la notion de déterminant. C'est dans l'objectif de définir l'intersection de courbes algébriques qu'en 1748, le mathématicien écossais Colin Maclaurin résout explicitement des systèmes de deux ou trois équations. Il tente de donner une formule de résolution générale dans laquelle apparaît ce qu'on appelle, depuis Cauchy, un déterminant. Deux ans plus tard, Gabriel Cramer retrouve ces formules dans le cas plus général de $n$ équations. Les premières études détaillées sur les déterminants sont l'œuvre d'Alexandre Vandermonde et de Pierre-Simon Laplace qui, dans les années 1770, ont l'idée d'introduire des développements par rapport à une ligne ou une colonne. Cauchy, au début du siècle suivant, démontre les théorèmes généraux de cette théorie. Les déterminants prennent alors tout à fait leur place dans la formalisation de l'algèbre linéaire.
+\end{encadre}
+
+% [R2]
+\begin{encadre}{Un peu d'histoire (suite)}
+L'Italien Girolamo Cardano (1501-1576), connu en français sous le nom de Cardan, a joué un rôle important dans l'histoire des mathématiques en posant les bases de la théorie des équations cubiques. Bien qu'il n'ait pas directement développé la notion de déterminant telle qu'elle est connue aujourd'hui, ses travaux ont contribué à l'émergence de méthodes pour résoudre des systèmes d'équations linéaires, ce qui a ensuite ouvert la voie à l'étude systématique des déterminants. Les idées de Cardan sur les solutions d'équations polynomiales ont contribué à l'élaboration de l'algèbre moderne, où la compréhension des systèmes linéaires et des matrices est cruciale. Les mathématiciens qui ont suivi, comme Leibniz et Cramer, ont formalisé la notion de déterminant pour les matrices de dimensions plus grandes.
+\end{encadre}
+
+% [R3]
+\begin{encadre}{Citation}
+« M. Fourier avait l'opinion que le but principal des mathématiques était l'utilité publique et l'explication des phénomènes naturels ; mais un philosophe comme lui aurait dû savoir que le but unique de la science, c'est l'honneur de l'esprit humain, et que sous ce titre, une question de nombres vaut autant qu'une question du système du monde. » \textemdash\ Charles Gustave Jacobi (1830)
+\end{encadre}
+
+% [R4]
+\begin{encadre}{Introduction}
+Le déterminant est un nombre que l'on associe à $n$ vecteurs de $\R^n$. Il correspond au volume du parallélépipède engendré par ces $n$ vecteurs. On peut aussi définir le déterminant d'une matrice $A$. Le déterminant permet de savoir si une matrice est inversible ou pas et, de façon plus générale, joue un rôle important dans le calcul matriciel et la résolution de systèmes linéaires.
+\end{encadre}
+
+% [R5]
+\begin{encadre}{Visée pratique}
+Les déterminants ayant été introduits en dimensions $2$ et $3$ dans le cadre de la géométrie, on rappelle les définitions et propriétés essentielles sans s'étendre sur la démonstration de certains résultats. Ce chapitre a une visée pratique, un de ses objectifs étant d'apprendre à calculer des déterminants, sans excès de technicité, à l'aide d'opérations élémentaires ou au moyen de développements par rapport à une ligne ou une colonne.
+\end{encadre}
+
+% [R6]
+\begin{encadre}{Objectifs}
+\textit{Les incontournables.} Montrer plus facilement qu'un endomorphisme ou une matrice carrée est inversible ; calculer des déterminants grâce à la notion de multilinéarité, grâce à des manipulations sur des lignes ou des colonnes, grâce à des développements par rapport à des lignes ou des colonnes.
+
+\textit{Et plus si affinités.} Utiliser les fonctions polynomiales pour résoudre des problèmes de déterminants ; calculer les volumes en dimension $n$.
+\end{encadre}
+
+% [R7]
+\begin{encadre}{Cadre du chapitre}
+Dans tout le chapitre, $\K$ désigne $\R$ ou $\C$ et $n$ est un entier naturel non nul ($n\geqslant 2$ pour la théorie générale). On note $\mathcal{M}_n(\K)$ l'ensemble des matrices carrées de taille $n$ à coefficients dans $\K$.
+\end{encadre}
+
+% [R8]
+\begin{encadre}{Cadre général (hors programme PTSI et PT)}
+Certains textes se placent dans un corps commutatif $\K$ quelconque (en pratique, $\R$ ou $\C$). Le programme fixe $\K=\R$ ou $\K=\C$ ; le cadre d'un corps quelconque est donc hors programme. Une preuve de l'un de ces textes suppose le corps de caractéristique différente de $2$, c'est-à-dire $2\neq 0$ dans $\K$ (voir la contradiction C1 en II.A.2), ce qui est le cas pour $\R$ et $\C$.
+\end{encadre}
+
+% [R9]
+\begin{defn}{Déterminant de deux vecteurs}{R9}
+Le plan euclidien est muni d'une base orthonormée directe $(\vec\imath,\vec\jmath)$ ; tout vecteur $\vec u\in\R^2$ s'écrit de manière unique $\vec u=x\vec\imath+y\vec\jmath$. On appelle \textbf{déterminant} de deux vecteurs $\vec u$ et $\vec v$ le nombre
+\[\det(\vec u,\vec v)=\begin{cases}\|\vec u\|\,\|\vec v\|\sin\theta&\text{si }\vec u\neq\vec 0\text{ et }\vec v\neq\vec 0,\\ 0&\text{si }\vec u=\vec 0\text{ ou }\vec v=\vec 0,\end{cases}\]
+où $\theta$ désigne une mesure de l'angle orienté $(\vec u,\vec v)$.
+\end{defn}
+\renvoiexemple{R10}{déterminants de $\vec\imath$ et $\vec\jmath$}
+
+% [R11]
+\begin{defn}{Produit mixte de deux vecteurs}{R11}
+On appelle \textbf{produit mixte} des vecteurs $\vec u$ et $\vec v$ le déterminant $\det(\vec u,\vec v)$ ; on le note $[\vec u,\vec v]$.
+\end{defn}
+
+% [R12]
+\begin{encadre}{Interprétation géométrique}
+Le nombre $\det(\vec u,\vec v)$ est l'aire orientée (algébrique) du parallélogramme engendré par les vecteurs $\vec u$ et $\vec v$. L'aire orientée du parallélogramme est nulle si et seulement s'il est aplati.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->,thick] (0,0) -- (3,0.4) node[below right] {$\vec u$};
+\draw[->,thick] (0,0) -- (1,2) node[above left] {$\vec v$};
+\draw[dashed] (3,0.4) -- (4,2.4) -- (1,2);
+\draw (0.55,0.07) arc (8:63:0.55);
+\node at (0.85,0.45) {$\theta$};
+\end{tikzpicture}
+\end{center}
+\end{encadre}
+\renvoiexemple{R10}{déterminants de $\vec\imath$ et $\vec\jmath$}
+
+% [R13]
+\subsubsection{Propriétés}
+
+\begin{propriete}{Nullité du déterminant de deux vecteurs}{R13}
+Soient $\vec u,\vec v\in\R^2$. On a $\det(\vec u,\vec v)=0$ si et seulement si $\vec u$ et $\vec v$ sont colinéaires (le parallélogramme engendré est alors aplati).
+\end{propriete}
+
+% [R14]
+\begin{thm}{Déterminant de deux vecteurs et bases de $\R^2$}{R14}
+Soient $\vec u,\vec v\in\R^2$. La famille $(\vec u,\vec v)$ est libre dans $\R^2$ si et seulement si $\det(\vec u,\vec v)\neq 0$. Par conséquent, $(\vec u,\vec v)$ est une base de $\R^2$ si et seulement si $\det(\vec u,\vec v)\neq 0$.
+\end{thm}
+
+% [R15]
+\begin{prop}{Bilinéarité et antisymétrie}{R15}
+Soient $\vec u,\vec v,\vec w\in\R^2$ et $\lambda\in\R$. Le déterminant est bilinéaire :
+\begin{itemize}[nosep]
+\item linéaire à gauche : $\det(\lambda\vec u+\vec v,\vec w)=\lambda\det(\vec u,\vec w)+\det(\vec v,\vec w)$ ;
+\item linéaire à droite : $\det(\vec u,\lambda\vec v+\vec w)=\lambda\det(\vec u,\vec v)+\det(\vec u,\vec w)$.
+\end{itemize}
+Il est antisymétrique : $\det(\vec v,\vec u)=-\det(\vec u,\vec v)$.
+\end{prop}
+\principe{on écrit les vecteurs par leurs coordonnées dans la base orthonormée directe, on calcule $\det(\lambda\vec u+\vec v,\vec w)$ avec la formule du déterminant $2\times2$ des coordonnées, puis on regroupe les termes ; la linéarité à droite s'obtient de même et l'antisymétrie par échange des colonnes de coordonnées.}
+\renvoipreuve{R15}
+\renvoiexemple{R10}{déterminants de $\vec\imath$ et $\vec\jmath$}
+
+\subsubsection{Expression dans une base orthonormée directe}
+
+% [R16]
+\begin{thm}{Expression du déterminant dans une base orthonormée directe}{R16}
+Dans une base orthonormée directe $(\vec\imath,\vec\jmath)$ de $\R^2$, le déterminant des vecteurs $\vec u=x\vec\imath+y\vec\jmath$ et $\vec v=x'\vec\imath+y'\vec\jmath$ se calcule ainsi :
+\[\det(\vec u,\vec v)=\begin{vmatrix}x&x'\\y&y'\end{vmatrix}=xy'-yx'.\]
+\end{thm}
+\principe{on développe $\det(x\vec\imath+y\vec\jmath,\,x'\vec\imath+y'\vec\jmath)$ par bilinéarité en quatre termes, puis on utilise $\det(\vec\imath,\vec\imath)=\det(\vec\jmath,\vec\jmath)=0$, $\det(\vec\jmath,\vec\imath)=-\det(\vec\imath,\vec\jmath)$ et $\det(\vec\imath,\vec\jmath)=1$.}
+\renvoipreuve{R16}
+
+\subsection{Dans l'espace}
+
+\subsubsection{Produit vectoriel et produit mixte}
+
+% [R17]
+\begin{defn}{Produit vectoriel (rappel)}{R17}
+L'espace euclidien est muni d'une base orthonormée directe $(\vec\imath,\vec\jmath,\vec k)$. Le \textbf{produit vectoriel} $\vec u\wedge\vec v$ de deux vecteurs non colinéaires est le vecteur tel que :
+\begin{itemize}[nosep]
+\item sa norme est $\|\vec u\wedge\vec v\|=\|\vec u\|\,\|\vec v\|\,|\sin(\vec u,\vec v)|=\mathcal{A}$, l'aire non orientée du parallélogramme engendré par $\vec u$ et $\vec v$ ;
+\item il est orthogonal au plan $\mathrm{Vect}(\vec u,\vec v)$ ;
+\item $(\vec u,\vec v,\vec u\wedge\vec v)$ est une base directe.
+\end{itemize}
+Si $\vec n_1$ est de norme $1$ et directement orthogonal au plan $(\vec u,\vec v)$, on a donc $\vec u\wedge\vec v=\|\vec u\|\,\|\vec v\|\,|\sin(\vec u,\vec v)|\,\vec n_1$. Si $\vec u$ et $\vec v$ sont colinéaires, on définit $\vec u\wedge\vec v=\vec 0$.
+\end{defn}
+
+% [R18]
+\begin{defn}{Déterminant et produit mixte de trois vecteurs}{R18}
+Soient $\vec u,\vec v,\vec w$ trois vecteurs de $\R^3$. On note $\det(\vec u,\vec v,\vec w)$ le \textbf{produit mixte}
+\[[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v)\cdot\vec w.\]
+\end{defn}
+
+% [R19]
+\begin{encadre}{Interprétation géométrique}
+En notant $\varphi$ l'angle formé par les vecteurs $\vec w$ et $\vec u\wedge\vec v$, $\mathcal{A}$ l'aire non orientée du parallélogramme engendré par $\vec u$ et $\vec v$ et $h$ la hauteur du parallélépipède, on a
+\[[\vec u,\vec v,\vec w]=\mathcal{A}\,\|\vec n_1\|\,\|\vec w\|\cos\varphi=\mathcal{A}\,\|\vec w\|\cos\varphi=\mathcal{A}h=\mathcal{V},\]
+où $\mathcal{V}$ est l'aire orientée du parallélépipède engendré par les vecteurs $\vec u,\vec v,\vec w$.
+% ERREUR R19 : « aire orientée » recopié tel quel (voir signalements) ; lire « volume orienté ».
+Le nombre $\mathcal{V}$ est nul si et seulement si les vecteurs $\vec u,\vec v,\vec w$ sont coplanaires : le parallélépipède est alors aplati. Le produit mixte est le volume orienté (algébrique) du parallélépipède engendré par $\vec u,\vec v,\vec w$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);
+\coordinate (U) at (3,0);
+\coordinate (V) at (1,1.2);
+\coordinate (W) at (0.4,2.4);
+\draw[->,thick] (O) -- (U) node[below right] {$\vec u$};
+\draw[->,thick] (O) -- (V) node[right] {$\vec v$};
+\draw[->,thick] (O) -- (W) node[above] {$\vec w$};
+\draw[dashed] (3,0) -- (4,1.2) -- (1,1.2);
+\draw[dashed] (0.4,2.4) -- (3.4,2.4) -- (3,0);
+\draw[dashed] (3.4,2.4) -- (4.4,3.6) -- (1.4,3.6) -- (0.4,2.4);
+\draw[dashed] (1,1.2) -- (1.4,3.6);
+\draw[dashed] (4,1.2) -- (4.4,3.6);
+\end{tikzpicture}
+\end{center}
+\end{encadre}
+
+\subsubsection{Propriétés}
+
+% [R20]
+\begin{thm}{Déterminant de trois vecteurs et bases de $\R^3$}{R20}
+Soient $\vec u,\vec v,\vec w\in\R^3$. La famille $(\vec u,\vec v,\vec w)$ est libre dans $\R^3$ si et seulement si $\det(\vec u,\vec v,\vec w)\neq 0$. Par conséquent, $(\vec u,\vec v,\vec w)$ est une base de $\R^3$ si et seulement si $\det(\vec u,\vec v)\neq 0$.
+% ERREUR R20 : coquille « det(u,v) » recopiée telle quelle (voir signalements) ; lire « det(u,v,w) ».
+\end{thm}
+
+% [R21]
+\begin{prop}{Trilinéarité et antisymétrie du produit mixte}{R21}
+Le déterminant de trois vecteurs est :
+\begin{itemize}[nosep]
+\item trilinéaire : l'application est linéaire par rapport à chacune des variables ;
+\item antisymétrique : échanger deux vecteurs a pour effet de multiplier le déterminant par $-1$.
+\end{itemize}
+\end{prop}
+\renvoiexemple{R22}{trilinéarité et antisymétrie}
+
+\subsubsection{Expression dans une base orthonormée directe}
+
+% [R23]
+\begin{thm}{Expression du produit mixte dans une base orthonormée directe}{R23}
+Dans une base orthonormée directe $(\vec\imath,\vec\jmath,\vec k)$ de $\R^3$, le déterminant des vecteurs $\vec u=x\vec\imath+y\vec\jmath+z\vec k$, $\vec v=x'\vec\imath+y'\vec\jmath+z'\vec k$ et $\vec w=x''\vec\imath+y''\vec\jmath+z''\vec k$ se calcule ainsi :
+\begin{align*}
+\det(\vec u,\vec v,\vec w)=\begin{vmatrix}x&x'&x''\\y&y'&y''\\z&z'&z''\end{vmatrix}&=x(y'z''-z'y'')-x'(yz''-zy'')+x''(yz'-zy')\\
+&=xy'z''+x'y''z+x''yz'-x''y'z-y''z'x-z''x'y.
+\end{align*}
+\end{thm}
+
+\subsection{Matrices de taille 2 ou 3}
+
+\subsubsection{Matrices de taille 2}
+
+% [R24]
+\begin{defn}{Déterminant d'une matrice de taille 2 (cadre réel)}{R24}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\R)$ une matrice carrée. On appelle \textbf{déterminant} de la matrice $A$ le nombre noté $\det(A)$ :
+\[\det(A)=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.\]
+\end{defn}
+\renvoiexemple{R29}{déterminants de $I_2$ et d'une matrice triangulaire}
+
+% [R25]
+\begin{prop}{Déterminant d'une matrice de taille 2}{R25}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\K)$. Alors $\det(A)=ad-bc$ (conséquence du théorème fondamental, théorème~\ref{e:R63}).
+\end{prop}
+\principe{on vérifie que l'application $A\mapsto ad-bc$ satisfait les trois propriétés du théorème fondamental (linéarité par rapport à chacune des colonnes, antisymétrie, valeur $1$ en $I_2$) ; l'unicité donne alors le résultat.}
+\renvoipreuve{R25}
+\renvoiexemple{R30}{déterminant de $\begin{pmatrix}1&2\\3&4\end{pmatrix}$}
+
+% [R26]
+\begin{thm}{Déterminant d'une matrice de taille 2 (théorème-définition)}{R26}
+Il existe une unique application $\det:\mathcal{M}_2(\K)\to\K$ vérifiant, pour toutes colonnes $C_1,C_2,C_3\in\mathcal{M}_{2,1}(\K)$ et tout scalaire $\lambda\in\K$ :
+\begin{enumerate}[nosep]
+\item $\det(C_1+\lambda C_3\mid C_2)=\det(C_1\mid C_2)+\lambda\det(C_3\mid C_2)$ et $\det(C_1\mid C_2+\lambda C_3)=\det(C_1\mid C_2)+\lambda\det(C_1\mid C_3)$ (bilinéaire) ;
+\item $\det(C_2\mid C_1)=-\det(C_1\mid C_2)$ (antisymétrique) ;
+\item $\det(I_2)=1$.
+\end{enumerate}
+Pour $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\K)$, $\det(A)$ est appelé déterminant de $A$, et l'on a $\det(A)=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$.
+\end{thm}
+
+% [R27]
+\begin{encadre}{Remarque}
+Le nombre $\det(A)$ est le déterminant des vecteurs $\vec u=a\vec\imath+c\vec\jmath$ et $\vec v=b\vec\imath+d\vec\jmath$, c'est-à-dire des vecteurs colonnes $C_1=\begin{pmatrix}a\\c\end{pmatrix}$ et $C_2=\begin{pmatrix}b\\d\end{pmatrix}$ de $A$ : $\det(A)=\det(C_1\mid C_2)$. Les propriétés de bilinéarité et d'antisymétrie sont donc également vérifiées pour les déterminants de matrices. On retrouve que l'échange de deux colonnes a pour effet de multiplier le déterminant par $-1$ :
+\[\det(C_1\mid C_2)=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc=-(bc-ad)=-\begin{vmatrix}b&a\\d&c\end{vmatrix}=-\det(C_2\mid C_1).\]
+\end{encadre}
+
+% [R28]
+\begin{encadre}{Remarque}
+Le déterminant d'une matrice de taille $2$ est le produit des termes de la diagonale principale moins le produit des termes de l'autre diagonale.
+
+\textit{Figure à extraire : L5, p.~1 (schéma des deux diagonales, signe $+$ pour la diagonale principale et signe $-$ pour l'autre).}
+\end{encadre}
+
+% [R31]
+\begin{thm}{Inversibilité d'une matrice de taille 2}{R31}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\R)$. La matrice $A$ est inversible si et seulement si $\det(A)=ad-bc\neq 0$.
+\end{thm}
+\principe{première preuve : $A$ est inversible si et seulement si l'endomorphisme canoniquement associé est surjectif, c'est-à-dire si la famille des colonnes est libre, donc si et seulement si le déterminant des colonnes est non nul ; seconde preuve : on multiplie $A$ par $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ et l'on obtient $(ad-bc)I_2$.}
+\renvoipreuve{R31}
+
+% [R32]
+\begin{thm}{Inverse d'une matrice de taille 2 (hors programme PTSI et PT)}{R32}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\K)$. La matrice $A$ est inversible si et seulement si $\det(A)=ad-bc\neq 0$. Dans ce cas,
+\[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.\]
+\end{thm}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Cette formule est « très utile » : si $ad-bc\neq 0$, la matrice $A$ est inversible et son inverse est donné par la formule ci-dessus. C'est aussi, en taille $2$, un exemple de la formule d'inversion par la comatrice (voir la partie VI). Le programme demande plutôt de calculer l'inverse par opérations élémentaires.
+\end{encadre}
+
+\subsubsection{Matrices de taille 3, règle de Sarrus}
+
+% [R33]
+\begin{defn}{Déterminant d'une matrice de taille 3 (cadre réel)}{R33}
+Soit $A=\begin{pmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{pmatrix}\in\mathcal{M}_3(\R)$. On appelle \textbf{déterminant} de la matrice $A$ le nombre $\det(A)$ :
+\[\det(A)=\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}+a_{1,2}a_{2,3}a_{3,1}+a_{1,3}a_{2,1}a_{3,2}-a_{1,3}a_{2,2}a_{3,1}-a_{2,3}a_{3,2}a_{1,1}-a_{3,3}a_{1,2}a_{2,1}.\]
+\end{defn}
+
+% [R34]
+\begin{prop}{Déterminant d'une matrice de taille 3}{R34}
+Soit $A=(a_{i,j})\in\mathcal{M}_3(\K)$. Alors
+\[\det(A)=a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3}-a_{3,1}a_{2,2}a_{1,3}-a_{1,1}a_{3,2}a_{2,3}-a_{2,1}a_{1,2}a_{3,3}.\]
+\end{prop}
+\principe{on vérifie que l'application $A\mapsto$ (second membre) est linéaire par rapport à chacune des colonnes, antisymétrique, et vaut $1$ en $I_3$ ; l'unicité du théorème fondamental (théorème~\ref{e:R63}) donne alors le résultat.}
+\renvoipreuve{R34}
+
+% [R35]
+\begin{thm}{Déterminant d'une matrice de taille 3 (théorème-définition)}{R35}
+Il existe une unique application $\det:\mathcal{M}_3(\K)\to\K$ qui vérifie :
+\begin{enumerate}[nosep]
+\item $\det$ est linéaire par rapport à chacune des colonnes de sa variable (trilinéaire) ;
+\item en échangeant deux colonnes, on change le signe de la valeur de $\det$ (antisymétrique) ;
+\item $\det(I_3)=1$.
+\end{enumerate}
+Pour $A=(a_{i,j})\in\mathcal{M}_3(\K)$, $\det(A)$ est appelé déterminant de $A$, et l'on a
+\[\det(A)=\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}+a_{1,2}a_{2,3}a_{3,1}+a_{1,3}a_{2,1}a_{3,2}-a_{1,3}a_{2,2}a_{3,1}-a_{1,2}a_{2,1}a_{3,3}-a_{1,1}a_{2,3}a_{3,2}.\]
+\end{thm}
+
+% [R36]
+\begin{encadre}{Remarque}
+Là encore, $\det(A)$ est le déterminant des vecteurs colonnes de la matrice $A$ ; on le note souvent $\det(C_1\mid C_2\mid C_3)$.
+\end{encadre}
+\renvoiexemple{R37}{déterminant de $I_3$}
+
+% [R38]
+\begin{encadre}{Règle de Sarrus}
+Cette formule peut se retrouver à l'aide de la règle dite de Sarrus : voir les méthodes pour les deux variantes (recopie de deux lignes ou de deux colonnes).
+\end{encadre}
+\renvoimethode{R38}{règle de Sarrus par les lignes}
+\renvoimethode{R39}{règle de Sarrus par les colonnes}
+
+% [R40]
+\begin{encadre}{Mise en garde}
+La règle de Sarrus n'est pas généralisable à des matrices de taille différente de $3$ (par exemple de taille supérieure à $3$). D'autres méthodes, qui s'appliquent aux matrices carrées de toute taille et donc aussi aux matrices de taille $3$, sont étudiées dans la suite.
+\end{encadre}
+\renvoiexemple{R41}{calcul d'un déterminant $3\times3$ par la règle de Sarrus}
+\renvoiexemple{R42}{déterminants $3\times3$ triangulaires}
+\renvoiexemple{R43}{déterminants d'une matrice $2\times2$ et d'une matrice $3\times3$}
+
+% [R44]
+\begin{thm}{Inversibilité d'une matrice de taille 3}{R44}
+Soit $A\in\mathcal{M}_3(\R)$. La matrice $A$ est inversible si et seulement si $\det(A)\neq 0$.
+\end{thm}
+
+\subsubsection{Interprétation géométrique}
+
+% [R45]
+\begin{encadre}{Interprétation géométrique dans le plan (cas réel)}
+Munissons le plan d'une base orthonormée directe $(\vec\imath,\vec\jmath)$. Si les colonnes d'une matrice $A\in\mathcal{M}_2(\R)$ non nulle sont les coordonnées respectives de deux vecteurs $\vec u(x,y)$ et $\vec v(x',y')$, alors
+\[\det(A)=[\vec u,\vec v]=\begin{vmatrix}x&x'\\y&y'\end{vmatrix}=\|\vec u\|\,\|\vec v\|\sin\theta .\]
+Ainsi $\det(A)$ est l'aire algébrique (orientée) du parallélogramme engendré par ces deux vecteurs : cette aire est positive si la famille $(\vec u,\vec v)$ est directe, négative sinon. En particulier, $\det(I_2)=1$ est l'aire du carré unité engendré par les vecteurs $\vec\imath$ et $\vec\jmath$.
+\end{encadre}
+\renvoiexemple{R52}{aire d'un parallélogramme et angle orienté}
+
+% [R46]
+\begin{encadre}{Interprétation géométrique dans l'espace (cas réel)}
+Munissons l'espace d'une base orthonormée directe $(\vec\imath,\vec\jmath,\vec k)$. Si les colonnes d'une matrice $A\in\mathcal{M}_3(\R)$ non nulle sont les coordonnées respectives de trois vecteurs $\vec u(x,y,z)$, $\vec v(x',y',z')$ et $\vec w(x'',y'',z'')$, alors
+\[\det(A)=[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v)\cdot\vec w=\begin{vmatrix}x&x'&x''\\y&y'&y''\\z&z'&z''\end{vmatrix},\]
+où $\|\vec u\wedge\vec v\|=\|\vec u\|\,\|\vec v\|\,|\sin\theta|$. Ainsi $\det(A)$ est le volume algébrique (orienté) du parallélépipède engendré par ces trois vecteurs : ce volume est positif si la famille $(\vec u,\vec v,\vec w)$ est directe, négatif sinon, et sa valeur absolue est le volume du parallélépipède. En particulier, $\det(I_3)=1$ est le volume du cube unité engendré par les vecteurs $\vec\imath$, $\vec\jmath$ et $\vec k$.
+\end{encadre}
+\renvoiexemple{R53}{volume d'un parallélépipède et distance d'un point à un plan}
+
+% [R47]
+\begin{encadre}{Remarque}
+Pour $A\in\mathcal{M}_2(\K)$, la valeur absolue $|\det(A)|$ correspond à l'aire du parallélogramme construit sur les vecteurs représentés par les colonnes de $A$ ; le déterminant d'une matrice de $\mathcal{M}_2(\K)$ correspond au produit mixte de deux vecteurs dans le plan. Pour $A\in\mathcal{M}_3(\K)$, $|\det(A)|$ correspond au volume du parallélépipède construit sur les vecteurs représentés par les colonnes de $A$ ; le déterminant d'une matrice de $\mathcal{M}_3(\K)$ correspond au produit mixte de trois vecteurs dans l'espace.
+\end{encadre}
+
+% [R50]
+\begin{encadre}{Unités d'aire et de volume}
+On prend comme unité d'aire dans $\R^2$ l'aire du carré unité dont les côtés sont les vecteurs de la base canonique $\begin{pmatrix}1\\0\end{pmatrix}$, $\begin{pmatrix}0\\1\end{pmatrix}$, et comme unité de volume dans $\R^3$ le volume du cube unité.
+\end{encadre}
+
+% [R48]
+\begin{prop}{Aire d'un parallélogramme}{R48}
+Soient $\vec u(x,y)$ et $\vec v(x',y')$ deux vecteurs du plan $\R^2$. L'aire du parallélogramme engendré par $\vec u$ et $\vec v$ est donnée par la valeur absolue du déterminant :
+\[\mathcal{A}=\left|\det(\vec u,\vec v)\right|=\left|\det\begin{pmatrix}x&x'\\y&y'\end{pmatrix}\right|.\]
+\end{prop}
+\principe{on se ramène par des opérations qui ne changent ni l'aire ni le déterminant (remplacer $\vec v$ par $\vec v-\lambda\vec u$, puis $\vec u$ par un vecteur horizontal) à un rectangle de côtés parallèles aux axes, pour lequel l'aire $|xy'|$ et le déterminant $xy'$ se comparent directement ; le cas de vecteurs colinéaires est celui d'un parallélogramme aplati.}
+\renvoipreuve{R48}
+
+% [R49]
+\begin{prop}{Volume d'un parallélépipède}{R49}
+Soient $\vec u,\vec v,\vec w$ trois vecteurs de l'espace $\R^3$ définissant un parallélépipède. Le volume du parallélépipède est donné par la valeur absolue du déterminant : $\mathcal{V}=\left|\det(\vec u,\vec v,\vec w)\right|$.
+\end{prop}
+\renvoipreuve{R49}
+
+\renvoiexemple{R51}{mini-exercices sur les déterminants, l'aire et le volume}

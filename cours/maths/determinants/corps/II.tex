@@ -1,0 +1,266 @@
+\section{Déterminant d'une matrice carrée}
+
+Cette partie définit le déterminant d'une matrice carrée de taille $n$ par ses propriétés caractéristiques (linéarité par rapport aux colonnes, antisymétrie, valeur $1$ en $I_n$), puis en déduit ses premières propriétés, son comportement vis-à-vis des opérations élémentaires sur les colonnes et le calcul du déterminant d'une matrice triangulaire.
+
+\subsection{Définition}
+
+\subsubsection{Linéarité par rapport aux colonnes, antisymétrie}
+
+% [R54]
+\begin{encadre}{Notation}
+Soit $A\in\mathcal{M}_n(\K)$. Si $(C_1,\dots,C_n)$ est la famille des colonnes de $A$, la matrice $A$ est notée $(C_1\mid\cdots\mid C_n)$.
+\end{encadre}
+
+\begin{encadre}{Changement de notation}
+Dans la suite, on note $\varphi$ (et non $f$, lettre réservée aux endomorphismes) une application de $\mathcal{M}_n(\K)$ dans $\K$.
+\end{encadre}
+
+% [R55]
+\begin{defn}{Linéarité par rapport aux colonnes}{R55}
+On dit qu'une application $\varphi:\mathcal{M}_n(\K)\to\K$ est \textbf{linéaire par rapport à chacune des colonnes} de sa variable lorsque, pour toute matrice $A=(C_1\mid\cdots\mid C_n)\in\mathcal{M}_n(\K)$ et pour tout $j\in\intn{1}{n}$, l'application
+\[\K^n\to\K,\quad C\mapsto\varphi(C_1\mid\cdots\mid C\mid\cdots\mid C_n)\quad(C\text{ en }j\text{-ème place})\]
+est linéaire. Cette linéarité est appelée \textbf{linéarité par rapport à la $j$-ème colonne}.
+\end{defn}
+\renvoiexemple{R56}{linéarité par rapport à une colonne}
+
+% [R57]
+\begin{encadre}{Remarque}
+La linéarité par rapport à la $j$-ème colonne s'écrit : pour tous $\lambda,\mu\in\K$ et toutes colonnes $C_j,C_j'$,
+\[\varphi(C_1\mid\cdots\mid\lambda C_j+\mu C_j'\mid\cdots\mid C_n)=\lambda\,\varphi(C_1\mid\cdots\mid C_j\mid\cdots\mid C_n)+\mu\,\varphi(C_1\mid\cdots\mid C_j'\mid\cdots\mid C_n).\]
+Autrement dit, pour tout couple $(\lambda,\mu)\in\K^2$, pour toute matrice $A=(a_{i,j})\in\mathcal{M}_n(\K)$ et $B=(b_{i,1})\in\mathcal{M}_{n,1}(\K)$, on a la linéarité par rapport à la première ligne :
+% ERREUR R57 : « première ligne » recopié tel quel (voir signalements) ; lire « première colonne ».
+\[\begin{vmatrix}\lambda a_{1,1}+\mu b_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\\lambda a_{n,1}+\mu b_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}=\lambda\begin{vmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}+\mu\begin{vmatrix}b_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\b_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}.\]
+\end{encadre}
+\renvoiexemple{R58}{linéarité sur la deuxième colonne}
+\renvoiexemple{R59}{mise en facteur et linéarité sur la troisième colonne}
+
+% [R60]
+\begin{defn}{Antisymétrie par rapport aux colonnes}{R60}
+On dit qu'une application $\varphi:\mathcal{M}_n(\K)\to\K$ est \textbf{antisymétrique par rapport aux colonnes} de sa variable lorsque, pour toute matrice $A\in\mathcal{M}_n(\K)$, on a $\varphi(B)=-\varphi(A)$ pour toute matrice $B$ obtenue à partir de $A$ en échangeant deux colonnes ; autrement dit, l'échange de deux colonnes a pour effet de multiplier la valeur de $\varphi$ par $-1$.
+\end{defn}
+
+% [R61]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+On dit aussi que le déterminant est une forme $n$-linéaire (multilinéaire), ou encore une forme $n$-linéaire alternée : ce vocabulaire des formes multilinéaires alternées est hors programme.
+\end{encadre}
+
+\subsubsection{Théorème fondamental}
+
+% [R62]
+\begin{encadre}{Remarque}
+Il s'agit plutôt d'un théorème que d'une définition : la définition du déterminant est trop compliquée à donner, car il faudrait définir auparavant des objets mathématiques qui ne sont pas au programme.
+\end{encadre}
+
+% [R63]
+\begin{thm}{Théorème fondamental (admis)}{R63}
+Soit $n$ un entier naturel non nul ($n\geqslant2$ pour la théorie générale). Il existe une unique application, notée $\det$ et appelée \textbf{déterminant}, $\det:\mathcal{M}_n(\K)\to\K$, vérifiant les trois propriétés suivantes :
+\begin{enumerate}[nosep,label=\roman*.]
+\item $\det$ est linéaire par rapport à chacune des colonnes de sa variable ;
+\item $\det$ est antisymétrique par rapport aux colonnes de sa variable ;
+\item $\det(I_n)=1$.
+\end{enumerate}
+\end{thm}
+\begin{encadre}{Version du programme officiel (contradiction C1)}
+Cette caractérisation par l'antisymétrie est celle du programme officiel PTSI et PT. La démonstration de ce théorème pour $n\geqslant4$ et la notion générale de forme multilinéaire sont hors programme. Pour $n\in\{2,3\}$, on fait le lien avec le produit mixte de deux ou trois vecteurs. Pour $n=2$ et $n=3$, voir les théorèmes~\ref{e:R26} et~\ref{e:R35}.
+\end{encadre}
+
+% [R64]
+\begin{thm}{Théorème fondamental, version avec colonnes identiques (contradiction C1)}{R64}
+Il existe une unique application de $\mathcal{M}_n(\K)$ dans $\K$, appelée déterminant, telle que :
+\begin{enumerate}[nosep,label=(\roman*)]
+\item le déterminant est linéaire par rapport à chaque vecteur colonne, les autres étant fixés ;
+\item si une matrice $A$ a deux colonnes identiques, alors son déterminant est nul ;
+\item le déterminant de la matrice identité $I_n$ vaut $1$.
+\end{enumerate}
+\end{thm}
+\begin{encadre}{Version du programme officiel}
+Cette version diffère de la précédente par la propriété (ii) : la version du programme officiel (PTSI et PT) est celle du théorème~\ref{e:R63} (antisymétrie). Les deux propriétés sont reliées par la propriété~\ref{e:R74} (l'antisymétrie entraîne la nullité en cas de colonnes égales, ce qui utilise $2\neq0$ dans $\K$, vrai pour $\R$ et $\C$) et par la propriété~\ref{e:R88} (réciproque). L'existence est établie dans la partie VI.B.3 ; l'unicité est admise.
+\end{encadre}
+
+\subsubsection{Notations}
+
+% [R65]
+\begin{encadre}{Notation}
+Si $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$, le déterminant de $A$ se note $\det(A)$, ou encore par le tableau de ses coefficients entre barres verticales :
+\[\det(A)=\begin{vmatrix}a_{1,1}&\cdots&a_{1,j}&\cdots&a_{1,n}\\\vdots&&\vdots&&\vdots\\a_{i,1}&\cdots&a_{i,j}&\cdots&a_{i,n}\\\vdots&&\vdots&&\vdots\\a_{n,1}&\cdots&a_{n,j}&\cdots&a_{n,n}\end{vmatrix}.\]
+\end{encadre}
+
+% [R66]
+\begin{encadre}{Notation}
+Si $C_1,\dots,C_n$ sont les colonnes de $A$, on écrit aussi $\det(A)=\det(C_1,\dots,C_n)$.
+\end{encadre}
+
+\subsection{Premières propriétés}
+
+\subsubsection{Matrices diagonales, matrice identité}
+
+% [R67]
+\begin{propriete}{Déterminant d'une matrice diagonale}{R67}
+Le déterminant d'une matrice diagonale est égal au produit des coefficients de sa diagonale : si $A=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\in\mathcal{M}_n(\K)$, alors $\det(A)=\displaystyle\prod_{i=1}^{n}\lambda_i$.
+\end{propriete}
+\principe{on utilise la linéarité successivement par rapport à chacune des colonnes, jusqu'à obtenir $\lambda_1\cdots\lambda_n\det(I_n)$.}
+\renvoipreuve{R67}
+\renvoiexemple{R68}{déterminant diagonal $3\times3$}
+\renvoiexemple{R69}{$\det(\lambda I_n)$ et matrice de taille $1$}
+
+% [R70]
+\begin{propriete}{Déterminants de la matrice nulle et de la matrice identité}{R70}
+On a $\det(0_n)=0$ et $\det(I_n)=1$.
+\end{propriete}
+\begin{encadre}{Remarque}
+La nullité de $\det(0_n)$ résulte de la propriété (ii) de la version du théorème~\ref{e:R64} et $\det(I_n)=1$ de la propriété (iii).
+\end{encadre}
+\renvoiexemple{R71}{déterminants de matrices anti-diagonales de $1$}
+\renvoiexemple{R72}{déterminants de $I_n$, de $\lambda I_n$ et de la matrice anti-diagonale}
+
+\subsubsection{Colonnes nulles, égales ou liées}
+
+% [R73]
+\begin{propriete}{Colonne nulle}{R73}
+Soit $A\in\mathcal{M}_n(\K)$. Si l'une des colonnes de $A$ est nulle, alors $\det(A)=0$.
+\end{propriete}
+\principe{c'est une conséquence directe de la linéarité par rapport à cette colonne : l'image du vecteur nul vaut $0$.}
+\renvoipreuve{R73}
+
+% [R74]
+\begin{propriete}{Colonnes égales}{R74}
+Le déterminant d'une matrice ayant deux colonnes égales est nul.
+\end{propriete}
+\principe{échanger les deux colonnes égales ne modifie pas la matrice, mais change le déterminant en son opposé par antisymétrie ; donc $\det(A)=-\det(A)$ et $\det(A)=0$.}
+\renvoipreuve{R74}
+
+% [R75]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+On dit que le déterminant est alterné (vocabulaire des formes multilinéaires alternées).
+\end{encadre}
+
+% [R76]
+\begin{propriete}{Colonne combinaison linéaire des autres}{R76}
+Soit $A\in\mathcal{M}_n(\K)$. Si une colonne de $A$ est combinaison linéaire des autres colonnes, alors $\det(A)=0$.
+\end{propriete}
+\principe{on retranche à cette colonne la combinaison linéaire des autres colonnes, ce qui ne change pas le déterminant et fait apparaître une colonne nulle ; l'idée est aussi de développer par linéarité en déterminants à deux colonnes identiques.}
+\renvoipreuve{R76}
+\renvoiexemple{R78}{trois déterminants nuls sans calcul}
+
+% [R77]
+\begin{propriete}{Colonnes liées}{R77}
+Le déterminant d'une matrice dont les colonnes sont liées est nul.
+\end{propriete}
+\principe{une colonne est combinaison linéaire des autres ; par linéarité, le déterminant est la somme de déterminants de matrices ayant deux colonnes identiques, donc nuls.}
+\renvoipreuve{R77}
+
+\subsubsection{Déterminant de $\lambda A$}
+
+% [R79]
+\begin{propriete}{Déterminant de $\lambda A$}{R79}
+Pour toute matrice $A\in\mathcal{M}_n(\K)$ et tout $\lambda\in\K$, on a $\det(\lambda A)=\lambda^n\det(A)$.
+\end{propriete}
+\principe{on factorise $\lambda$ dans chacune des $n$ colonnes de $\lambda A$ par linéarité par rapport à chaque colonne.}
+\renvoipreuve{R79}
+\renvoiexemple{R80}{$\det(3I_2)$ et $\det(2I_3)$}
+
+% [R81]
+\begin{encadre}{Mise en garde}
+On n'a aucune formule générale pour $\det(A+B)$.
+\end{encadre}
+
+% [R82]
+\begin{encadre}{Mise en garde}
+Le déterminant n'est pas linéaire. En général, pour $\lambda,\mu\in\K$ : $\det(\lambda A+\mu B)=\lambda\det(A)+\mu\det(B)$.
+% ERREUR R82 : le symbole ≠ a été perdu à la conversion ; texte recopié tel quel (voir signalements).
+\end{encadre}
+\renvoiexemple{R83}{mini-exercices sur $\det(-I_n)$ et $\det(\lambda A)$}
+
+\subsection{Opérations élémentaires sur les colonnes}
+
+\subsubsection{Effet des opérations élémentaires}
+
+% [R84]
+\begin{propriete}{Transvection}{R84}
+Soit $A\in\mathcal{M}_n(\K)$. L'opération élémentaire $C_j\leftarrow C_j+\lambda C_k$ ($k\neq j$, $\lambda\in\K$) ne change pas le déterminant.
+\end{propriete}
+\principe{par linéarité par rapport à la $j$-ème colonne, le déterminant de la nouvelle matrice est $\det(A)$ plus $\lambda$ fois le déterminant d'une matrice ayant deux colonnes identiques, qui est nul.}
+\renvoipreuve{R84}
+
+% [R85]
+\begin{propriete}{Ajout d'une combinaison linéaire}{R85}
+Ajouter à une colonne une combinaison linéaire des autres colonnes ne change pas le déterminant : pour $j\in\intn{1}{n}$ et $\lambda_i\in\K$, l'opération $C_j\leftarrow C_j+\sum_{i\neq j}\lambda_iC_i$ conserve le déterminant.
+\end{propriete}
+\renvoiexemple{R83}{mini-exercices : invariance par ajout d'une combinaison linéaire}
+
+% [R86]
+\begin{propriete}{Multiplication d'une colonne par un scalaire}{R86}
+Multiplier une colonne par un scalaire $\lambda\in\K$ multiplie le déterminant par $\lambda$ : $\det(C_1,\dots,\lambda C_j,\dots,C_n)=\lambda\det(C_1,\dots,C_j,\dots,C_n)$.
+\end{propriete}
+\principe{c'est la linéarité par rapport à la $j$-ème colonne.}
+\renvoipreuve{R86}
+
+% [R87]
+\begin{propriete}{Dilatation}{R87}
+L'opération élémentaire de dilatation $C_j\leftarrow\lambda C_j$, avec $\lambda\neq0$, multiplie le déterminant par $\lambda$ : si $B$ est obtenue à partir de $A$ par cette opération, alors $\det(B)=\lambda\det(A)$, c'est-à-dire $\det(A)=\frac{1}{\lambda}\det(B)$.
+\end{propriete}
+
+% [R88]
+\begin{propriete}{Échange de deux colonnes}{R88}
+Échanger deux colonnes change le déterminant en son opposé.
+\end{propriete}
+\principe{avec la définition par l'antisymétrie, c'est la propriété (ii) ; avec la définition par les colonnes identiques, on développe par linéarité le déterminant de la matrice dont les colonnes $i$ et $j$ sont remplacées par $C_i+C_j$ (deux colonnes égales).}
+\renvoipreuve{R88}
+
+% [R89]
+\begin{encadre}{Méthode de manipulation des lignes et colonnes}
+Ces règles de calcul sont rassemblées dans une méthode (annexe C) ; comme le déterminant d'une matrice est égal à celui de sa transposée, les mêmes règles ont lieu pour les lignes.
+\end{encadre}
+\renvoimethode{R89}{manipuler les lignes ou colonnes d'un déterminant}
+
+% [R90]
+\begin{encadre}{Remarque}
+En pratique, on ne multiplie presque jamais une colonne par un réel $\lambda\neq1$.
+\end{encadre}
+\renvoiexemple{R91}{déterminants obtenus après des opérations sur les colonnes}
+\renvoiexemple{R92}{effet d'opérations sur les colonnes de déterminants $2\times2$}
+
+\subsubsection{Matrices équivalentes par colonnes}
+
+% [R93]
+\begin{propriete}{Matrices équivalentes par colonnes}{R93}
+Soient $A$ et $B$ deux matrices équivalentes par colonnes. Alors $\det(A)=0$ si et seulement si $\det(B)=0$.
+\end{propriete}
+\begin{encadre}{Explication}
+On passe d'une matrice à l'autre par opérations élémentaires, chacune ne changeant rien, ou multipliant le déterminant par $-1$ ou par $\lambda$ non nul.
+\end{encadre}
+\renvoiexemple{R94}{calcul de déterminants par l'algorithme de Gauss-Jordan sur les colonnes}
+
+\subsection{Matrices triangulaires}
+
+\subsubsection{Matrices triangulaires}
+
+% [R95]
+\begin{thm}{Déterminant d'une matrice triangulaire}{R95}
+Le déterminant d'une matrice triangulaire (supérieure ou inférieure) $A=(a_{i,j})\in\mathcal{M}_n(\K)$ est égal au produit de ses coefficients diagonaux : $\det(A)=\displaystyle\prod_{i=1}^{n}a_{i,i}$.
+\end{thm}
+\principe{on se ramène au cas triangulaire supérieur par transposition ; on factorise $a_{1,1}$ par linéarité sur la première colonne, on annule la première ligne par des opérations $C_j\leftarrow C_j-a_{1,j}C_1$, et l'on recommence colonne par colonne jusqu'à $\prod a_{i,i}\det(I_n)$.}
+\renvoipreuve{R95}
+\renvoiexemple{R97}{déterminant triangulaire $3\times3$}
+
+% [R96]
+\begin{encadre}{Remarque}
+La transposée d'une matrice triangulaire supérieure est triangulaire inférieure ; le résultat pour les matrices triangulaires inférieures s'en déduit.
+\end{encadre}
+
+\subsubsection{Matrices triangulaires par blocs}
+
+% [R98]
+\begin{thm}{Déterminant d'une matrice triangulaire par blocs (hors programme PTSI et PT)}{R98}
+Soient $A_1\in\mathcal{M}_{p_1}(\K),\dots,A_r\in\mathcal{M}_{p_r}(\K)$. Le déterminant d'une matrice triangulaire par blocs, de blocs diagonaux $A_1,\dots,A_r$, est le produit des déterminants de ses blocs diagonaux :
+\[\begin{vmatrix}A_1&\star&\star\\&\ddots&\star\\0&&A_r\end{vmatrix}=\det(A_1)\cdots\det(A_r).\]
+En particulier, pour $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_{p,q}(\K)$ et $C\in\mathcal{M}_q(\K)$, on a $\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det(A)\det(C)$ (« à savoir »).
+\end{thm}
+\renvoipreuve{R98}
+\renvoiexemple{R100}{déterminant $4\times4$ triangulaire par blocs}
+
+% [R99]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+En général, $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}\neq\det(A)\det(D)-\det(B)\det(C)$, même pour des blocs carrés.
+\end{encadre}
+\renvoiexemple{R101}{déterminant $5\times5$ triangulaire par blocs}

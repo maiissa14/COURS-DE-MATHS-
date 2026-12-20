@@ -1,0 +1,15 @@
+\partieannexe{II}{Déterminant d'une matrice carrée}
+
+% [R89]
+\begin{methode}{Manipuler les lignes ou les colonnes d'un déterminant}{R89}
+\seraccrocheA{II.C.1}
+Soit $A\in\mathcal{M}_n(\K)$ ; on note $C_1,\dots,C_n$ ses colonnes et $\det(A)=\det(C_1,\dots,C_n)$. La définition de l'application $A\mapsto\det(A)$ comme forme $n$-linéaire alternée sur les colonnes de $A$ (vocabulaire hors programme PTSI et PT) conduit aux règles de calcul suivantes :
+\begin{enumerate}[nosep]
+\item lorsqu'on ajoute à $C_j$ une combinaison d'autres colonnes, le déterminant est inchangé : $\det(C_1,\dots,C_j+\sum_{i\neq j}\lambda_iC_i,\dots,C_n)=\det(C_1,\dots,C_j,\dots,C_n)$ ;
+\item si $C_j=C_j'+C_j''$, le déterminant de $A$ est la somme des deux déterminants obtenus : $\det(C_1,\dots,C_j'+C_j'',\dots,C_n)=\det(C_1,\dots,C_j',\dots,C_n)+\det(C_1,\dots,C_j'',\dots,C_n)$ ;
+\item lorsqu'on échange deux colonnes $C_i\leftrightarrow C_j$, le déterminant change de signe ;
+\item lorsqu'on multiplie \emph{une} colonne par $\lambda\in\K$, $\det(A)$ est multiplié par $\lambda$ : $\det(C_1,\dots,\lambda C_j,\dots,C_n)=\lambda\det(C_1,\dots,C_j,\dots,C_n)$ ;
+\item lorsqu'on multiplie \emph{toutes} les colonnes par $\lambda\in\K$, $\det(A)$ est multiplié par $\lambda^n$.
+\end{enumerate}
+Comme le déterminant d'une matrice carrée est égal à celui de sa transposée, les mêmes règles de calcul ont lieu pour les lignes de $A$. Au moyen d'opérations élémentaires, on peut donc faire apparaître un maximum de zéros sur une colonne $C_j$ ou une ligne $L_i$ de la matrice $A$ : ces manipulations changent les coefficients de la matrice $A$ mais le déterminant reste identique (pour la première règle).
+\end{methode}
