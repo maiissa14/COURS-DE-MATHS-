@@ -27,7 +27,7 @@ est linéaire. Cette linéarité est appelée \textbf{linéarité par rapport à
 \begin{encadre}{Remarque}
 La linéarité par rapport à la $j$-ème colonne s'écrit : pour tous $\lambda,\mu\in\K$ et toutes colonnes $C_j,C_j'$,
 \[\varphi(C_1\mid\cdots\mid\lambda C_j+\mu C_j'\mid\cdots\mid C_n)=\lambda\,\varphi(C_1\mid\cdots\mid C_j\mid\cdots\mid C_n)+\mu\,\varphi(C_1\mid\cdots\mid C_j'\mid\cdots\mid C_n).\]
-Par exemple, pour la première colonne, avec $A=(a_{i,j})\in\mathcal{M}_n(\K)$ et $B=(b_{i,1})\in\mathcal{M}_{n,1}(\K)$, c'est-à-dire pour la linéarité par rapport à la première ligne (la première colonne dans le cas d'une application linéaire par rapport aux colonnes) :
+Autrement dit, pour tout couple $(\lambda,\mu)\in\K^2$, pour toute matrice $A=(a_{i,j})\in\mathcal{M}_n(\K)$ et $B=(b_{i,1})\in\mathcal{M}_{n,1}(\K)$, on a la linéarité par rapport à la première ligne :
 % ERREUR R57 : « première ligne » recopié tel quel (voir signalements) ; lire « première colonne ».
 \[\begin{vmatrix}\lambda a_{1,1}+\mu b_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\\lambda a_{n,1}+\mu b_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}=\lambda\begin{vmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}+\mu\begin{vmatrix}b_{1,1}&a_{1,2}&\cdots&a_{1,n}\\\vdots&\vdots&&\vdots\\b_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}.\]
 \end{encadre}
