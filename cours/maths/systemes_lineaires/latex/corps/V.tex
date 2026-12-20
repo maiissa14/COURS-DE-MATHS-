@@ -1,0 +1,59 @@
+\section{Systèmes de Cramer}
+
+Cette partie définit les systèmes de Cramer, donne leurs caractérisations, puis traite le cas des systèmes de deux équations à deux inconnues.
+
+\subsection{Définition et caractérisations}
+
+% [R61]
+\begin{defn}{Système de Cramer}{R61}
+Soit $n\in\N^*$. On dit qu'un système $(S)$ de $n$ équations linéaires à $n$ inconnues est un \textbf{système de Cramer} lorsque $(S)$ possède une unique solution.
+\end{defn}
+
+\begin{encadre}{Remarque}
+Formulation du programme officiel : on appelle système de Cramer un système $AX=B$ où $A$ est une matrice carrée inversible.
+\end{encadre}
+
+% [R62]
+\begin{prop}{Caractérisation par un système triangulaire}{R62}
+Soit $(S)$ un système de $n$ équations à $n$ inconnues. Alors $(S)$ est de Cramer si et seulement si $(S)$ est équivalent à un système triangulaire dont les coefficients diagonaux sont tous non nuls.
+\end{prop}
+
+% [R63]
+\begin{thm}{Caractérisation par le système homogène associé}{R63}
+Soit $(S)$ un système de $n$ équations linéaires à $n$ inconnues. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $(S)$ possède une unique solution, c'est-à-dire $(S)$ est de Cramer ;
+\item $(S_0)$ possède une unique solution.
+\end{enumerate}
+\end{thm}
+
+\subsection{Systèmes de deux équations à deux inconnues}
+
+Dans la suite de cette partie, on note $a$, $b$, $c$, $d$ les coefficients et $e$, $f$ les seconds membres d'un système de deux équations à deux inconnues (lettres sans indices réservées à ce point).
+
+% [R64]
+\begin{thm}{Formules de Cramer, deux équations à deux inconnues (hors programme PTSI)}{R64}
+Soient $a,b,c,d,e,f\in\K$ et $(S)$ le système $\left\{\begin{array}{rcl} ax+by&=&e\\ cx+dy&=&f\end{array}\right.$ d'inconnues $x,y$. On suppose que $ad-bc\neq 0$. Alors $(S)$ possède une unique solution $(x,y)$, donnée par
+\[x=\frac{\begin{vmatrix} e&b\\ f&d\end{vmatrix}}{\begin{vmatrix} a&b\\ c&d\end{vmatrix}},\qquad y=\frac{\begin{vmatrix} a&e\\ c&f\end{vmatrix}}{\begin{vmatrix} a&b\\ c&d\end{vmatrix}},\]
+où $\begin{vmatrix} a&b\\ c&d\end{vmatrix}=ad-bc$ désigne le déterminant.
+\end{thm}
+
+\begin{encadre}{Remarque}
+Le dénominateur est le même déterminant pour les deux coordonnées ; il est donc non nul. Pour le numérateur de $x$, on remplace la première colonne par le second membre ; pour le numérateur de $y$, on remplace la seconde colonne par le second membre.
+\end{encadre}
+
+% [R65]
+\renvoiexemple{R65}{Système à paramètre résolu par les formules de Cramer}
+
+% [R66]
+\begin{propriete}{Résolution par inversion de matrice, deux équations à deux inconnues (hors programme PTSI)}{R66}
+Soient $a,b,c,d,e,f\in\K$. Le système $\left\{\begin{array}{rcl} ax+by&=&e\\ cx+dy&=&f\end{array}\right.$ est équivalent à $AX=B$, où $A=\begin{pmatrix} a&b\\ c&d\end{pmatrix}$, $X=\begin{pmatrix} x\\ y\end{pmatrix}$ et $B=\begin{pmatrix} e\\ f\end{pmatrix}$. Si $ad-bc\neq 0$, alors la matrice $A$ est inversible, d'inverse
+\[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix} d&-b\\ -c&a\end{pmatrix},\]
+et l'unique solution du système est donnée par $X=A^{-1}B$.
+\end{propriete}
+
+% [R67]
+\renvoiexemple{R67}{Système à paramètre résolu par inversion de matrice}
+
+% [R26]
+\renvoiexemple{R26}{Mini-exercices sur les droites, la méthode de Cramer, l'inverse et un paramètre}
