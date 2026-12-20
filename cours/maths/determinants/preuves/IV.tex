@@ -1,0 +1,39 @@
+\partieannexe{IV}{Calcul des déterminants}
+
+% [R138]
+\preuve{Proposition~\ref{e:R138}}{R138}
+\begin{itemize}[nosep]
+\item Considérons l'application $\varphi:B\mapsto\det\begin{pmatrix}B&\ast\\0&1\end{pmatrix}$ définie sur $\mathcal{M}_{n-1}(\K)$. L'application $\varphi$ est évidemment linéaire et antisymétrique par rapport aux colonnes. Par ailleurs, $\varphi(I_{n-1})=1$ d'après l'exemple de la page~\pageref{ex:R114}. D'après la caractérisation du déterminant (théorème~\ref{e:R63}), pour tout $B\in\mathcal{M}_{n-1}(\K)$, on a $\varphi(B)=\det B$.
+\item Par linéarité du déterminant par rapport à la dernière ligne puis par application du point précédent, on a :
+\[\det\begin{pmatrix}A'&\ast\\0&a_{n,n}\end{pmatrix}=a_{n,n}\det\begin{pmatrix}A'&\ast\\0&1\end{pmatrix}=a_{n,n}\varphi(A')=a_{n,n}\det A'.\]
+\end{itemize}
+\finpreuve
+
+% [R139]
+\preuve{Corollaire~\ref{e:R139}}{R139}
+C'est une conséquence directe de la proposition~\ref{e:R138} et de la conservation du déterminant par transposition.
+\finpreuve
+
+% [R136]
+\preuve{Théorème~\ref{e:R136} (première preuve)}{R136}
+Dans cette preuve, on note $(C_1\mid\cdots\mid C_n)$ la matrice dont les colonnes sont $C_1,\dots,C_n$. Notons $(e_i)_{1\leq i\leq n}$ la base canonique de $\K^n$ et $C_1,\dots,C_n$ les colonnes de $A$. Fixons $j\in\intn{1}{n}$. Puisque $C_j=\sum_{i=1}^{n}a_{i,j}e_i$, la linéarité du déterminant par rapport à la $j$-ème colonne donne :
+\[\det A=\det\Big(C_1\mid\cdots\mid C_{j-1}\mid\sum_{i=1}^{n}a_{i,j}e_i\mid C_{j+1}\mid\cdots\mid C_n\Big)=\sum_{i=1}^{n}a_{i,j}\det(C_1\mid\cdots\mid C_{j-1}\mid e_i\mid C_{j+1}\mid\cdots\mid C_n).\]
+Pour conclure, prouvons que, pour tout $i\in\intn{1}{n}$, $\det(C_1\mid\cdots\mid C_{j-1}\mid e_i\mid C_{j+1}\mid\cdots\mid C_n)=(-1)^{i+j}\Delta_{i,j}$. Fixons $i\in\intn{1}{n}$. En effectuant les échanges suivants entre colonnes successives : $C_k\leftrightarrow C_{k+1}$ pour $k$ allant de $j$ à $n-1$, on obtient
+\[\det(C_1\mid\cdots\mid C_{j-1}\mid e_i\mid C_{j+1}\mid\cdots\mid C_n)=(-1)^{n-j}\det(C_1\mid\cdots\mid C_{j-1}\mid C_{j+1}\mid\cdots\mid C_n\mid e_i).\]
+En effectuant alors les échanges suivants entre lignes successives : $L_k\leftrightarrow L_{k+1}$ pour $k$ allant de $i$ à $n-1$, on obtient $(-1)^{n-j}(-1)^{n-i}\det B=(-1)^{i+j}\det B$, avec $B\in\mathcal{M}_n(\K)$ de la forme
+\[B=\begin{pmatrix}&&&0\\&A_{i,j}&&\vdots\\&&&0\\\ast&\cdots&\ast&1\end{pmatrix}.\]
+On a alors, d'après le corollaire~\ref{e:R139}, $\det B=\det A_{i,j}=\Delta_{i,j}$, d'où le résultat. Le développement par rapport à une ligne s'obtient en appliquant ce résultat à la transposée de $A$.
+\finpreuve
+
+
+\preuve{Théorème~\ref{e:R136} (deuxième preuve)}{R136c}
+La formule de développement suivant une ligne a été démontrée lors de la démonstration de l'existence du déterminant (théorème~\ref{e:R244}). Comme $\det A=\det A^{\top}$, on en déduit la formule de développement par rapport à une colonne.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R136} (troisième preuve)}{R136d}
+Notons $(E_1,\dots,E_n)$ la base canonique de $\K^n$. Pour tous $A\in\mathcal{M}_n(\K)$ et $j\in\intn{1}{n}$, par $n$-linéarité :
+\[\det(A)=\det\Big(\dots,C_{j-1},\sum_{i=1}^{n}a_{i,j}E_i,C_{j+1},\dots\Big)=\sum_{i=1}^{n}a_{i,j}\det(\dots,C_{j-1},E_i,C_{j+1},\dots).\]
+On échange la $j$-ème colonne avec la $(j-1)$-ème, puis la $(j-1)$-ème avec la $(j-2)$-ème, etc. Au total, $j-1$ échanges de colonnes, d'où le facteur $(-1)^{j-1}$ : le déterminant précédent vaut $(-1)^{j-1}$ fois le déterminant de la matrice dont la première colonne est $E_i$ suivie des autres colonnes de $A$. On fait de même sur les lignes ($i-1$ échanges, d'où $(-1)^{i-1}$), de sorte que $\det(A)=\sum_{i=1}^{n}(-1)^{i-1}(-1)^{j-1}a_{i,j}\det\begin{pmatrix}1&\ast\\0&A_{i,j}\end{pmatrix}$. La matrice obtenue est triangulaire par blocs, donc $\det\begin{pmatrix}1&\ast\\0&A_{i,j}\end{pmatrix}=\Delta_{i,j}$ et
+\[\det(A)=\sum_{i=1}^{n}(-1)^{i+j}a_{i,j}\Delta_{i,j}.\]
+On procède de même sur les lignes.
+\finpreuve
