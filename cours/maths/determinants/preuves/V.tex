@@ -1,0 +1,70 @@
+\partieannexe{V}{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+% [R186]
+\preuve{Théorème~\ref{e:R186}}{R186}
+On utilise la définition de $\det_{\mathcal{B}}$ par la formule explicite (VI.B.2, hors programme PTSI et PT) : $\det_{\mathcal{B}}(\mathcal{F})=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}$.
+
+Dimension $2$ : $\mathfrak{S}_2=\{\mathrm{Id},(1\ 2)\}$ avec $\varepsilon(\mathrm{Id})=1$ et $\varepsilon((1\ 2))=-1$, donc $\det_{\mathcal{B}}(u_1,u_2)=a_{1,1}a_{2,2}-a_{2,1}a_{1,2}$.
+
+Dimension $3$ : $\mathfrak{S}_3=\{\mathrm{Id},(1\ 2\ 3),(1\ 3\ 2),(1\ 3),(1\ 2),(2\ 3)\}$, les trois premières permutations étant de signature $1$ et les trois dernières de signature $-1$. Donc
+\[\det_{\mathcal{B}}(u_1,u_2,u_3)=a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3}-a_{3,1}a_{2,2}a_{1,3}-a_{2,1}a_{1,2}a_{3,3}-a_{1,1}a_{3,2}a_{2,3}.\]
+\finpreuve
+
+% [R193]
+\preuve{Théorème~\ref{e:R193}}{R193}
+\textit{Première preuve.} Une famille $\mathcal{F}$ de $n$ vecteurs de $E$ est une base de $E$ si et seulement si la matrice $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ est inversible, c'est-à-dire si et seulement si $\det\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})\neq0$, ce qui conclut.
+
+\textit{Deuxième preuve.} La famille $\mathcal{F}$ est libre si et seulement si $\dim\mathrm{Vect}(\mathcal{F})=n$, si et seulement si $\mathrm{rg}(\mathcal{F})=n$, si et seulement si $\mathrm{rg}(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))=n$, si et seulement si $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ est inversible. Comme $\dim E=n$, $\mathcal{F}$ est libre si et seulement si c'est une base. En conclusion, $\mathcal{F}$ est une base si et seulement si $\det(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))\neq0$.
+
+\textit{Troisième preuve.} $(u_1,\dots,u_n)$ forme une base si et seulement si $\mathrm{rg}(u_1,\dots,u_n)=n$, si et seulement si $\mathrm{rg}A=n$ (où $A$ est la matrice dont la $j$-ème colonne est formée des coordonnées de $u_j$ dans $\mathcal{B}$), si et seulement si $A$ est inversible, si et seulement si $\det A\neq0$.
+
+\textit{Quatrième preuve (utilise les formes multilinéaires alternées, hors programme PTSI et PT).} Si $\mathcal{F}$ est une base de $E$, alors $\det_{\mathcal{B}}(\mathcal{F})\det_{\mathcal{F}}(\mathcal{B})=\det_{\mathcal{B}}(\mathcal{B})=1$ (théorème~\ref{e:R246}), donc $\det_{\mathcal{B}}(\mathcal{F})$ est non nul, d'inverse $\det_{\mathcal{F}}(\mathcal{B})$. Pour la réciproque, raisonnons par contraposition. Si $\mathcal{F}$ n'est pas une base de $E$, alors $\mathcal{F}$ est liée (car de cardinal $n$ en dimension $n$) ; or $\det_{\mathcal{B}}$ est $n$-linéaire alternée, donc $\det_{\mathcal{B}}(\mathcal{F})=0$.
+\finpreuve
+
+% [R194]
+\preuve{Théorème~\ref{e:R194}}{R194}
+La famille $\mathcal{F}$ est libre $\iff\dim\mathrm{Vect}(\mathcal{F})=n\iff\mathrm{rg}(\mathcal{F})=n$. De plus, $\mathcal{F}$ est libre $\iff\mathrm{rg}(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))=n\iff\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ est inversible. En conclusion, $\mathcal{F}$ est libre si et seulement si $\det(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))\neq0$. La caractérisation d'une famille liée s'obtient par contraposition.
+\finpreuve
+
+% [R204]
+\preuve{Proposition~\ref{e:R204}}{R204}
+\textit{Première preuve.} Soit $P$ la matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$. On note respectivement $A$ et $B$ les matrices de $f$ dans $\mathcal{B}$ et $\mathcal{B}'$. Elles sont liées par la relation $B=P^{-1}AP$ ; d'après le théorème~\ref{e:R118}, elles ont le même déterminant. Le déterminant de la matrice de $f$ dans une base de $E$ ne dépend donc pas du choix de cette base.
+
+\textit{Deuxième preuve.} Avec les mêmes notations, $A=PBP^{-1}$, et les matrices semblables $A$ et $B$ ont même déterminant : $\det(A)=\det(B)$.
+
+\textit{Troisième preuve.} Pour toutes bases $\mathcal{B}$ et $\mathcal{B}'$ de $E$, les matrices $\mathrm{Mat}_{\mathcal{B}}(f)$ et $\mathrm{Mat}_{\mathcal{B}'}(f)$ ont le même déterminant car elles sont semblables.
+\finpreuve
+
+% [R209]
+\preuve{Théorème~\ref{e:R209}}{R209}
+Par définition, $\det(A)$ est le déterminant de la famille $(C_1,\dots,C_n)$ des colonnes de $A$ dans la base canonique $\mathcal{B}$ de $\K^n$, donc $\det(f_A)=\det\mathrm{Mat}_{\mathcal{B}}(f_A)=\det_{\mathcal{B}}(C_1,\dots,C_n)=\det(A)$.
+\finpreuve
+
+% [R210]
+\preuve{Propriété~\ref{e:R210}}{R210}
+L'endomorphisme $\mathrm{Id}_E$ a pour matrice $I_n$ dans n'importe quelle base de $E$. En choisissant une base $\mathcal{B}$, $\det\mathrm{Id}_E=\det I_n=1$.
+\finpreuve
+
+% [R215]
+\preuve{Propriété~\ref{e:R215}}{R215}
+\textit{Première preuve.} Soit $\mathcal{B}$ une base de $E$. On note $A=\mathrm{Mat}_{\mathcal{B}}(f)$ et $B=\mathrm{Mat}_{\mathcal{B}}(g)$. La matrice de $f\circ g$ dans la base $\mathcal{B}$ est $AB$. On en déduit que $\det(f\circ g)=\det(AB)=\det A\det B$ (théorème~\ref{e:R105}) $=\det f\det g$.
+
+\textit{Deuxième preuve.} Donnons-nous une base $\mathcal{B}$ de $E$ : $\det(f\circ g)=\det(\mathrm{Mat}_{\mathcal{B}}(f\circ g))=\det(\mathrm{Mat}_{\mathcal{B}}(f)\mathrm{Mat}_{\mathcal{B}}(g))=\det(\mathrm{Mat}_{\mathcal{B}}(f))\det(\mathrm{Mat}_{\mathcal{B}}(g))=\det f\det g$.
+\finpreuve
+
+% [R217]
+\preuve{Propriété~\ref{e:R217}}{R217}
+La matrice de $\lambda f$ dans la base $\mathcal{B}$ est $\lambda A$, avec $A=\mathrm{Mat}_{\mathcal{B}}(f)$. On en déduit que $\det(\lambda f)=\det(\lambda A)=\lambda^n\det A$ (linéarité par rapport aux colonnes) $=\lambda^n\det f$.
+\finpreuve
+
+% [R218]
+\preuve{Théorème~\ref{e:R218}}{R218}
+Donnons-nous une base $\mathcal{B}$ de $E$. Alors $\det_{\mathcal{B}}(f(\mathcal{F}))=\det(\mathrm{Mat}_{\mathcal{B}}(f(\mathcal{F})))=\det(\mathrm{Mat}_{\mathcal{B}}(f)\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))=\det(\mathrm{Mat}_{\mathcal{B}}(f))\det(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F}))=\det(f)\det_{\mathcal{B}}(\mathcal{F})$.
+\finpreuve
+
+% [R222]
+\preuve{Théorème~\ref{e:R222}}{R222}
+\textit{Première preuve.} Soit $\mathcal{B}$ une base de $E$ et $A=\mathrm{Mat}_{\mathcal{B}}(f)$. On a $\det f=\det A$ donc, d'après le théorème~\ref{e:R111}, $\det f\neq0\iff\det A\neq0\iff A\in GL_n(\K)\iff f\in GL(E)$. D'après la propriété~\ref{e:R215}, si $f$ est un automorphisme, $\det f\det f^{-1}=\det\mathrm{Id}_E=1$, donc $\det f^{-1}=(\det f)^{-1}$.
+
+\textit{Deuxième preuve.} $f$ est un automorphisme de $E$ si et seulement si $f(\mathcal{B})$ est une base de $E$, autrement dit si et seulement si $\det_{\mathcal{B}}(f(\mathcal{B}))\neq0$, ou encore $\det(f)\neq0$.
+\finpreuve
