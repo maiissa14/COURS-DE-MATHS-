@@ -1,0 +1,45 @@
+\section{Structure de l'ensemble des solutions}
+
+Cette partie décrit combien un système linéaire peut avoir de solutions, puis comment l'ensemble de ses solutions se déduit de celui du système homogène associé.
+
+\subsection{Nombre de solutions}
+
+% [R27]
+\begin{thm}{Nombre de solutions d'un système linéaire}{R27}
+Soit $(S)$ un système linéaire de $n$ équations à $p$ inconnues à coefficients dans $\K$. Alors $(S)$ admet soit aucune solution, soit une unique solution, soit une infinité de solutions.
+\end{thm}
+
+% [R28]
+\begin{encadre}{Remarque}
+Si un système linéaire possède deux solutions distinctes, alors il possède une infinité de solutions (conséquence du théorème~\ref{e:R27}).
+\end{encadre}
+
+% [R29]
+\renvoiexemple{R29}{mini-exercices : construire des systèmes, résoudre des systèmes, système homogène à solution non nulle}
+
+\subsection{Solutions d'un système homogène}
+
+% [R30]
+\begin{prop}{Structure de l'ensemble des solutions d'un système homogène}{R30}
+Soit $(S)$ un système linéaire de $n$ équations à $p$ inconnues à coefficients dans $\K$, et $(S_0)$ le système homogène associé. On note $\mathcal{S}_0\subset\K^p$ l'ensemble des solutions de $(S_0)$. Alors :
+\begin{itemize}
+\item $(0,\dots,0)\in\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0,\ \forall y=(y_1,\dots,y_p)\in\mathcal{S}_0,\ x+y=(x_1+y_1,\dots,x_p+y_p)\in\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0,\ \forall\lambda\in\K,\ \lambda\cdot x=(\lambda x_1,\dots,\lambda x_p)\in\mathcal{S}_0$.
+\end{itemize}
+\end{prop}
+
+\subsection{Solutions d'un système compatible}
+
+Dans la suite, on identifie une $p$-liste $(x_1,\dots,x_p)\in\K^p$ et la colonne $X=\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}\in\mathcal{M}_{p,1}(\K)$.
+
+% [R31]
+\begin{prop}{Structure de l'ensemble des solutions d'un système compatible}{R31}
+Soit $(S)$ : $AX=B$ un système linéaire compatible de $n$ équations à $p$ inconnues à coefficients dans $\K$, et $(S_0)$ : $AX=0$ le système homogène associé. On note $\mathcal{S}$ et $\mathcal{S}_0$ les ensembles des solutions de $(S)$ et de $(S_0)$. Soit $X_0$ une solution particulière de $(S)$. Alors
+\[
+\boxed{\ \forall X\in\mathcal{M}_{p,1}(\K),\quad X\in\mathcal{S}\iff X-X_0\in\mathcal{S}_0\ }
+\]
+c'est-à-dire $\mathcal{S}=\{X_0+Y\mid Y\in\mathcal{S}_0\}$, que l'on note aussi $\mathcal{S}=X_0+\mathcal{S}_0$.
+\end{prop}
+\principe{partir de $X\in\mathcal{S}$ si et seulement si $AX=B$ ; remplacer $B$ par $AX_0$ (car $X_0$ est solution) ; par linéarité du produit matriciel, $AX=AX_0$ équivaut à $A(X-X_0)=0$, c'est-à-dire à $X-X_0\in\mathcal{S}_0$.}
+\renvoipreuve{R32}
