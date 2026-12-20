@@ -1,0 +1,91 @@
+\partieannexe{II}{Déterminant d'une matrice carrée}
+
+% [R56]
+\exemple{Linéarité par rapport à une colonne}{R56}
+Soit $\varphi$ une application de $\mathcal{M}_3(\K)$ dans $\K$ linéaire par rapport aux colonnes. Si $A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$ et $B=\begin{pmatrix}1&4&3\\4&10&6\\7&16&9\end{pmatrix}$, alors $\varphi(B)=2\varphi(A)$ par linéarité de $\varphi$ par rapport à la deuxième colonne.
+
+Si $B=\begin{pmatrix}1&2&3\\2&3&4\\3&4&5\end{pmatrix}$ et $C=\begin{pmatrix}1&2&5\\2&3&4\\3&4&3\end{pmatrix}$, alors, en posant $A=\begin{pmatrix}1&2&8\\2&3&8\\3&4&8\end{pmatrix}$, on a $\varphi(A)=\varphi(B)+\varphi(C)$ par linéarité de $\varphi$ par rapport à la troisième colonne.
+
+% [R58]
+\exemple{Linéarité sur la deuxième colonne et mise en facteur}{R58}
+\[\begin{vmatrix}1&2+3&-1\\2&3+2&5\\0&-1+4&2\end{vmatrix}=\begin{vmatrix}1&2&-1\\2&3&5\\0&-1&2\end{vmatrix}+\begin{vmatrix}1&3&-1\\2&2&5\\0&4&2\end{vmatrix}\quad\text{et}\quad\begin{vmatrix}1&3&6\\2&-1&-2\\0&4&12\end{vmatrix}=2\begin{vmatrix}1&3&3\\2&-1&-1\\0&4&6\end{vmatrix}.\]
+
+% [R59]
+\exemple{Mise en facteur et linéarité sur la troisième colonne}{R59}
+\[\begin{vmatrix}6&5&4\\7&-10&-3\\12&25&-1\end{vmatrix}=5\times\begin{vmatrix}6&1&4\\7&-2&-3\\12&5&-1\end{vmatrix}\]
+car la seconde colonne est un multiple de $5$.
+\[\begin{vmatrix}3&2&4-3\\7&-5&3-2\\9&2&10-4\end{vmatrix}=\begin{vmatrix}3&2&4\\7&-5&3\\9&2&10\end{vmatrix}-\begin{vmatrix}3&2&3\\7&-5&2\\9&2&4\end{vmatrix}\]
+par linéarité sur la troisième colonne.
+
+% [R68]
+\exemple{Déterminant diagonal $3\times3$}{R68}
+Soit $(\lambda_1,\lambda_2,\lambda_3)\in\K^3$. En utilisant la linéarité successivement par rapport à chacune des colonnes, on a
+\[\begin{vmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{vmatrix}=\lambda_1\begin{vmatrix}1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{vmatrix}=\lambda_1\lambda_2\begin{vmatrix}1&0&0\\0&1&0\\0&0&\lambda_3\end{vmatrix}=\lambda_1\lambda_2\lambda_3\det(I_3)=\lambda_1\lambda_2\lambda_3.\]
+
+% [R69]
+\exemple{$\det(\lambda I_n)$ et matrice de taille $1$}{R69}
+Pour tout $\lambda\in\K$, on a $\det(\lambda I_n)=\lambda^n$ et, pour toute matrice $(\lambda)\in\mathcal{M}_1(\K)$, $\det((\lambda))=\lambda$.
+
+% [R71]
+\exemple{Déterminants de matrices anti-diagonales de $1$}{R71}
+Calculer les déterminants $D_1=\begin{vmatrix}0&1\\1&0\end{vmatrix}$ et $D_2=\begin{vmatrix}0&0&1\\0&1&0\\1&0&0\end{vmatrix}$.
+
+\textit{Sans correction lisible dans la source (corrigé manuscrit illisible).}
+
+% [R72]
+\exemple{Déterminants de $I_n$, de $\lambda I_n$ et de la matrice anti-diagonale}{R72}
+Soit $n\in\N^*$. Calculer les déterminants des matrices $A=I_n$, $B=\lambda I_n$ ($\lambda\in\K$) et $C_n\in\mathcal{M}_n(\R)$ dont tous les coefficients sont nuls sauf ceux de l'anti-diagonale, égaux à $1$ (c'est-à-dire $a_{i,j}=1$ si $i+j=n+1$ et $a_{i,j}=0$ sinon).
+
+\textit{Sans correction lisible dans la source (corrigé manuscrit illisible ; seul fragment lisible : $\det(C_n)$ vaut $\pm1$ selon la valeur de $n$ modulo $4$).}
+
+% [R78]
+\exemple{Trois déterminants nuls sans calcul}{R78}
+Sans les calculer explicitement, justifions que les déterminants suivants sont nuls :
+\[\begin{vmatrix}2&1&2\\1&3&1\\0&0&0\end{vmatrix},\qquad\begin{vmatrix}1&2&3\\1&2&4\\1&2&5\end{vmatrix}\qquad\text{et}\qquad\begin{vmatrix}1&2&3\\2&3&4\\3&4&5\end{vmatrix}.\]
+Le premier déterminant est nul, puisque les colonnes $1$ et $3$ sont identiques. Le second aussi, puisque la matrice a deux colonnes proportionnelles. Enfin, le troisième est nul car la deuxième colonne est la demi-somme des deux autres.
+
+% [R80]
+\exemple{$\det(3I_2)$ et $\det(2I_3)$}{R80}
+\[\det(3I_2)=3^2\det(I_2)=9=\begin{vmatrix}3&0\\0&3\end{vmatrix},\qquad\det(2I_3)=2^3\det(I_3)=8=\begin{vmatrix}2&0&0\\0&2&0\\0&0&2\end{vmatrix}.\]
+
+% [R83]
+\exemple{Mini-exercices}{R83}
+\begin{enumerate}[nosep]
+\item En utilisant la linéarité du déterminant, calculer $\det(-I_n)$.
+\item Pour $A\in\mathcal{M}_n(\K)$, calculer $\det(\lambda A)$ en fonction de $\det(A)$.
+\item Montrer que le déterminant reste invariant par l'opération $C_i\leftarrow C_i+\sum_{j\neq i}\lambda_jC_j$ (on ajoute à une colonne de $A$ une combinaison linéaire des autres colonnes de $A$).
+\end{enumerate}
+\textit{Sans correction dans la source.}
+
+% [R91]
+\exemple{Opérations sur les colonnes à compléter}{R91}
+Compléter par le déterminant obtenu après la ou les opération(s) proposée(s) : a. $\begin{vmatrix}1&-1&2\\1&0&4\\3&2&5\end{vmatrix}$ avec l'opération $C_3\leftarrow C_3-2C_2$ ; b. $\begin{vmatrix}1&1&0\\2&-1&1\\1&1&2\end{vmatrix}$ avec les opérations proposées par la source (le texte converti est incomplet).
+
+\textit{Sans correction lisible dans la source (corrigé manuscrit illisible).}
+
+% [R92]
+\exemple{Effet d'opérations sur les colonnes de déterminants $2\times2$}{R92}
+\begin{itemize}[nosep]
+\item $\begin{vmatrix}1&2\\3&4\end{vmatrix}=-2$ et $\begin{vmatrix}2&1\\4&3\end{vmatrix}=2=-\begin{vmatrix}1&2\\3&4\end{vmatrix}$ (échange de colonnes) ;
+\item $\begin{vmatrix}2&2\\6&4\end{vmatrix}=-4=2\begin{vmatrix}1&2\\3&4\end{vmatrix}$ (mise en facteur de $2$ dans la première colonne) ;
+\item $\begin{vmatrix}-1&2\\-1&4\end{vmatrix}=-2=\begin{vmatrix}1&2\\3&4\end{vmatrix}$ (opération $C_1\leftarrow C_1-C_2$).
+\end{itemize}
+
+% [R94]
+\exemple{Calcul par l'algorithme de Gauss-Jordan sur les colonnes}{R94}
+Calculer le déterminant $D=\begin{vmatrix}1&4&2\\1&5&1\\3&6&3\end{vmatrix}$ en utilisant l'algorithme de Gauss-Jordan (sur les colonnes). Soit $(a,b,c,d)\in\R^4$ ; calculer de même $D=\begin{vmatrix}a&b\\c&d\end{vmatrix}$.
+
+\textit{Sans correction lisible dans la source (corrigé manuscrit illisible).}
+
+% [R97]
+\exemple{Déterminant triangulaire $3\times3$}{R97}
+\[\begin{vmatrix}2&4&7\\0&1&3\\0&0&-1\end{vmatrix}=2\times1\times(-1)=-2.\]
+
+% [R100]
+\exemple{Déterminant $4\times4$ triangulaire par blocs (hors programme PTSI et PT)}{R100}
+\[\begin{vmatrix}2&4&-2&3\\3&-1&2&5\\0&0&4&1\\0&0&1&0\end{vmatrix}=\begin{vmatrix}2&4\\3&-1\end{vmatrix}\times\begin{vmatrix}4&1\\1&0\end{vmatrix}=(-14)\times(-1)=14.\]
+
+% [R101]
+\exemple{Déterminant $5\times5$ triangulaire par blocs (hors programme PTSI et PT)}{R101}
+D'après le théorème sur les matrices triangulaires par blocs,
+\[\begin{vmatrix}1&2&5&6&9\\3&4&7&8&10\\0&0&2&6&5\\0&0&3&-1&7\\0&0&0&0&8\end{vmatrix}=\begin{vmatrix}1&2\\3&4\end{vmatrix}\times\begin{vmatrix}2&6\\3&-1\end{vmatrix}\times8.\]
