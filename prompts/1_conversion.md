@@ -1,4 +1,5 @@
 # Agent 1 : Conversion des PDF en .md (prompt complet)
+> **FACULTATIF : l'utilisatrice convertit désormais ses PDF hors Claude. N'utilise ce prompt que si elle le demande expressément.**
 
 Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
