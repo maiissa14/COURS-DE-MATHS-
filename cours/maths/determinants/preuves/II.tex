@@ -1,0 +1,139 @@
+\partieannexe{II}{Déterminant d'une matrice carrée}
+
+% [R67]
+\preuve{Propriété~\ref{e:R67}}{R67}
+Soit $A=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\in\mathcal{M}_n(\K)$. En utilisant la linéarité successivement par rapport à chacune des colonnes, on obtient $\det(A)=\lambda_1\det(\mathrm{diag}(1,\lambda_2,\dots,\lambda_n))=\lambda_1\lambda_2\det(\mathrm{diag}(1,1,\lambda_3,\dots,\lambda_n))=\cdots=\lambda_1\cdots\lambda_n\det(I_n)=\lambda_1\cdots\lambda_n$.
+\finpreuve
+
+% [R73]
+\preuve{Propriété~\ref{e:R73}}{R73}
+C'est une conséquence directe de la linéarité par rapport aux colonnes : l'image du vecteur nul par une application linéaire vaut $0$.
+\finpreuve
+
+% [R74]
+\preuve{Propriété~\ref{e:R74} (première preuve)}{R74}
+Échanger les deux colonnes égales ne modifie pas la matrice ; par cette opération élémentaire, le déterminant est à la fois inchangé et transformé en son opposé par la propriété d'antisymétrie ; donc $\det(A)=0$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R74} (deuxième preuve)}{R74b}
+Soit $A$ une matrice dont les colonnes $i$ et $j$ sont égales. On intervertit les colonnes $i$ et $j$ : on obtient une matrice $B=A$. Or $\det(B)=-\det(A)$, donc $\det(A)=-\det(A)$, donc $\det(A)=0$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R74} (troisième preuve)}{R74c}
+On suppose que $C_i=C_j$. Alors
+\begin{align*}
+\det(A)&=\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)=-\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&=-\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)=-\det(A),
+\end{align*}
+après échange des colonnes identiques (qui a pour effet de multiplier le déterminant par $-1$). Ainsi, $2\det(A)=0\iff\det(A)=0$.
+\finpreuve
+
+% [R76]
+\preuve{Propriété~\ref{e:R76}}{R76}
+En retranchant à cette colonne une « bonne » combinaison linéaire des autres colonnes, on fait apparaître une colonne nulle et l'on ne change pas le déterminant (propriétés~\ref{e:R84} et~\ref{e:R85}). Le déterminant est donc nul d'après la propriété~\ref{e:R73}.
+\finpreuve
+
+% [R77]
+\preuve{Propriété~\ref{e:R77}}{R77}
+On suppose que $C_{j_0}=\sum_{\substack{k=1\\k\neq j_0}}^{n}\lambda_kC_k$ est combinaison linéaire des autres colonnes. Alors
+\[\det(A)=\det(C_1\mid\cdots\mid C_{j_0}\mid\cdots\mid C_n)=\det\Big(C_1\mid\cdots\mid\sum_{k\neq j_0}\lambda_kC_k\mid\cdots\mid C_n\Big)=\sum_{k\neq j_0}\lambda_k\det(C_1\mid\cdots\mid C_k\mid\cdots\mid C_n)=0,\]
+car $C_k$ est l'une des colonnes $C_1,\dots,C_n$ : chaque déterminant de la somme est celui d'une matrice ayant deux colonnes identiques, donc nul.
+\finpreuve
+
+% [R79]
+\preuve{Propriété~\ref{e:R79} (première preuve)}{R79}
+En utilisant la linéarité du déterminant par rapport à chacune des colonnes, on peut factoriser $\lambda$ dans chaque colonne de la matrice $\lambda A$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R79} (deuxième preuve)}{R79b}
+\begin{align*}
+\det(\lambda A)&=\det(\lambda C_1\mid\lambda C_2\mid\cdots\mid\lambda C_n)=\lambda\det(C_1\mid\lambda C_2\mid\cdots\mid\lambda C_n)\\
+&=\lambda^2\det(C_1\mid C_2\mid\cdots\mid\lambda C_n)=\cdots=\lambda^n\det(C_1\mid C_2\mid\cdots\mid C_n)=\lambda^n\det(A),
+\end{align*}
+en utilisant la linéarité du déterminant par rapport à chacune des colonnes.
+\finpreuve
+
+% [R84]
+\preuve{Propriété~\ref{e:R84} (première preuve)}{R84}
+Soit $B$ obtenue par l'opération élémentaire $C_j\leftarrow C_j+\lambda C_k$, avec $k\neq j$. Par linéarité de $\det$ par rapport à la $j$-ème colonne, $\det(B)=\det(A)+\lambda\det(M)$ où $M$ est la matrice obtenue à partir de $A$ en remplaçant la $j$-ème colonne par la $k$-ième ; comme deux colonnes de $M$ sont égales, $\det(M)=0$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R84} (deuxième preuve)}{R84b}
+\begin{align*}
+\det(C_1\mid\cdots\mid C_j+\lambda C_i\mid\cdots\mid C_n)&=\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_n)+\lambda\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&=\det(C_1,\dots,C_j+\lambda C_i,\dots,C_n),
+\end{align*}
+% ERREUR R84 : dernière égalité recopiée telle quelle (voir signalements) ; lire « = det(C_1,...,C_j,...,C_n) ».
+car $\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_n)=0$ : c'est le déterminant d'une matrice dont deux colonnes ($C_i$ en position $i$, $j$) sont identiques.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R84} (troisième preuve)}{R84c}
+L'opération $C_j\leftarrow C_j+\lambda C_k$ transforme la matrice $A=(C_1\mid\cdots\mid C_j\mid\cdots\mid C_k\mid\cdots\mid C_n)$ en la matrice $A'=(C_1\mid\cdots\mid C_j+\lambda C_k\mid\cdots\mid C_k\mid\cdots\mid C_n)$. Par linéarité par rapport à la colonne $j$, on sait que
+\[\det(A')=\det(A)+\lambda\det(C_1\mid\cdots\mid C_k\mid\cdots\mid C_k\mid\cdots\mid C_n).\]
+Or les colonnes $j$ et $k$ de la matrice $(C_1\mid\cdots\mid C_k\mid\cdots\mid C_k\mid\cdots\mid C_n)$ sont identiques, donc son déterminant est nul (propriété (ii) de la version du théorème~\ref{e:R64}).
+\finpreuve
+
+\preuve{Propriété~\ref{e:R84} (quatrième preuve)}{R84d}
+Par linéarité par rapport à la $j$-ème variable et par la nullité du déterminant d'une matrice à deux colonnes égales :
+\[\det(C_1\mid\cdots\mid C_j+\lambda C_i\mid\cdots\mid C_n)=\det(A)+\lambda\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_n)=\det(A)+0=\det(A).\]
+\finpreuve
+
+% [R86]
+\preuve{Propriété~\ref{e:R86}}{R86}
+C'est la linéarité du déterminant par rapport à la $j$-ème colonne (définition du déterminant).
+\finpreuve
+
+% [R88]
+\preuve{Propriété~\ref{e:R88} (première preuve)}{R88}
+Avec la caractérisation par l'antisymétrie (théorème~\ref{e:R63}), c'est la définition de l'antisymétrie par rapport aux colonnes.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R88} (deuxième preuve)}{R88b}
+On déduit le résultat de la version du théorème~\ref{e:R64}. Si l'on échange les colonnes $i$ et $j$ de $A=(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)$, on obtient la matrice $A'=(C_1\mid\cdots\mid C_j\mid\cdots\mid C_i\mid\cdots\mid C_n)$, où $C_j$ se retrouve en colonne $i$ et $C_i$ en colonne $j$. Introduisons une troisième matrice $B=(C_1\mid\cdots\mid C_i+C_j\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)$. Cette matrice a deux colonnes distinctes égales, donc $\det(B)=0$. D'un autre côté, la linéarité par rapport à chaque colonne donne
+\begin{align*}
+0=\det(B)&=\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)\\
+&=\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)+\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&\quad+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_j\mid\cdots\mid C_n)+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&=\det(A)+0+0+\det(A'),
+\end{align*}
+encore grâce à la linéarité pour les deux déterminants nuls du milieu (deux colonnes identiques).
+\finpreuve
+
+% [R95]
+\preuve{Théorème~\ref{e:R95} (première preuve)}{R95}
+Comme le déterminant d'une matrice est égal au déterminant de sa transposée, il suffit de démontrer le résultat pour les matrices triangulaires supérieures. Si $A$ est triangulaire supérieure, le résultat sur les matrices dont la dernière ligne est $(0\ \cdots\ 0\ a_{n,n})$ donne $\det(A)=a_{n,n}\det(A')$, où $A'$ est la sous-matrice de $A$ obtenue en supprimant la dernière ligne et la dernière colonne. Le résultat est alors immédiat par récurrence.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R95} (deuxième preuve)}{R95b}
+Soit $T=(a_{i,j})$ triangulaire supérieure. On développe par rapport à la première colonne, puis à la deuxième, et ainsi de suite :
+\[\begin{vmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\0&a_{2,2}&\cdots&a_{2,n}\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&a_{n,n}\end{vmatrix}=(-1)^{1+1}a_{1,1}\begin{vmatrix}a_{2,2}&\cdots&a_{2,n}\\0&\ddots&\vdots\\0&0&a_{n,n}\end{vmatrix}=(-1)^{1+1}a_{1,1}(-1)^{2+2}a_{2,2}\cdots(-1)^{n+n}a_{n,n}=\prod_{i=1}^{n}a_{i,i}.\]
+\finpreuve
+
+\preuve{Théorème~\ref{e:R95} (troisième preuve)}{R95c}
+On traite le cas des matrices triangulaires supérieures (le cas des matrices triangulaires inférieures est identique). La façon de procéder utilise l'algorithme du pivot de Gauss (sur les colonnes, alors qu'il est en général défini sur les lignes). Par linéarité par rapport à la première colonne, $\det(A)=a_{1,1}\det(A_1)$, où $A_1$ est la matrice obtenue en remplaçant la première colonne par $(1,0,\dots,0)^{\top}$. On soustrait maintenant de chaque colonne $C_j$, pour $j\geqslant2$, la colonne $C_1$ multipliée par $a_{1,j}$ : c'est l'opération élémentaire $C_j\leftarrow C_j-a_{1,j}C_1$. Ceci ne modifie pas le déterminant d'après la propriété~\ref{e:R84}, et la première ligne devient $(1,0,\dots,0)$. Par linéarité par rapport à la deuxième colonne, on en déduit $\det(A)=a_{1,1}a_{2,2}\det(A_2)$, et l'on continue ainsi jusqu'à avoir parcouru toutes les colonnes de la matrice. Au bout de $n$ étapes, on a obtenu $\det(A)=a_{1,1}a_{2,2}\cdots a_{n,n}\det(I_n)$, d'où le résultat, car $\det(I_n)=1$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R95} (quatrième preuve, par la formule explicite, hors programme PTSI et PT)}{R95d}
+Pour $A$ triangulaire supérieure, dans la relation $\det(A)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}$, si le terme associé à une permutation $\sigma$ est non nul, alors $a_{\sigma(i),i}\neq0$ pour tout $i\in\intn{1}{n}$, donc $\sigma(i)\leqslant i$ ; on montre par récurrence forte qu'en réalité $\sigma(i)=i$. Initialisation : $\sigma(1)=1$ car $\sigma(1)\leqslant1$ et $\sigma(1)\in\intn{1}{n}$. Hérédité : soit $i\in\intn{1}{n-1}$ ; on suppose $\sigma(j)=j$ pour tout $j\in\intn{1}{i}$. On sait d'une part que $\sigma(i+1)\leqslant i+1$, mais aussi, par hypothèse de récurrence et injectivité de $\sigma$, que $\sigma(i+1)\notin\intn{1}{i}$ ; donc $\sigma(i+1)=i+1$. En d'autres termes, si le terme associé à $\sigma$ est non nul, forcément $\sigma=\mathrm{Id}$. Comme voulu : $\det(A)=\varepsilon(\mathrm{Id})\prod_{i=1}^{n}a_{i,i}=a_{1,1}\cdots a_{n,n}$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R95} (cinquième preuve, par la formule explicite, hors programme PTSI et PT)}{R95e}
+Supposons $A$ triangulaire, mettons triangulaire supérieure. Par définition, $\det(A)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}$. Le produit est nul dès lors qu'il existe $i_0$ tel que $\sigma(i_0)>i_0$. On montre par récurrence que $\forall i\in\intn{1}{n},\ \sigma(i)\leqslant i\Longrightarrow\forall i\in\intn{1}{n},\ \sigma(i)=i$, c'est-à-dire $\sigma=\mathrm{id}$. Ainsi, $\det(A)=\varepsilon(\mathrm{id})\prod_{i=1}^{n}a_{i,i}=a_{1,1}\times\cdots\times a_{n,n}$.
+\finpreuve
+
+% [R98]
+\preuve{Théorème~\ref{e:R98} (première preuve)}{R98}
+L'invariance par transposition permet de ne travailler qu'avec des matrices triangulaires supérieures par blocs. Prouvons le résultat pour $r=2$, le cas général s'en déduit par récurrence. Fixons $A\in\mathcal{M}_p(\K)$, $C\in\mathcal{M}_q(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$, et notons $\mathcal{B}_p$ (resp. $\mathcal{B}_q$) la base canonique de $\K^p$ (resp. $\K^q$). On veut montrer que $\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det(A)\det(C)$.
+
+En notant $M$ la matrice de colonnes $M_1,\dots,M_p$, l'application $\psi_1:(M_1,\dots,M_p)\mapsto\det\begin{pmatrix}M&B\\0&C\end{pmatrix}$ est une forme $p$-linéaire alternée de $\K^p$, donc $\psi_1=\psi_1(\mathcal{B}_p)\det_{\mathcal{B}_p}$. En particulier, en notant $A_1,\dots,A_p$ les colonnes de $A$ :
+\[\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\psi_1(A_1,\dots,A_p)=\psi_1(\mathcal{B}_p)\det_{\mathcal{B}_p}(A_1,\dots,A_p)=\det\begin{pmatrix}I_p&B\\0&C\end{pmatrix}\det(A).\]
+De même, en notant $M$ la matrice de lignes $L_1,\dots,L_q$, l'application $\psi_2:(L_1,\dots,L_q)\mapsto\det\begin{pmatrix}I_p&B\\0&M\end{pmatrix}$ est une forme $q$-linéaire alternée de $\K^q$, donc $\psi_2=\psi_2(\mathcal{B}_q)\det_{\mathcal{B}_q}$. En particulier, en notant $L_1,\dots,L_q$ les lignes de $C$ :
+\[\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det(A)\,\psi_2(L_1,\dots,L_q)=\det(A)\det(C)\det\begin{pmatrix}I_p&B\\0&I_q\end{pmatrix}.\]
+Or la matrice $\begin{pmatrix}I_p&B\\0&I_q\end{pmatrix}$ est triangulaire de déterminant $1$, donc $\det\begin{pmatrix}A&B\\0&C\end{pmatrix}=\det(A)\det(C)$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R98} (deuxième preuve)}{R98b}
+On se contente de montrer le résultat pour deux blocs, la propriété se généralisant par récurrence. On pose $M=\begin{pmatrix}A&B\\0&C\end{pmatrix}\in\mathcal{M}_{p+q}(\K)$ avec $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_{p,q}(\K)$, $C\in\mathcal{M}_q(\K)$. On exploite l'égalité
+\[M=\begin{pmatrix}A&B\\0_{q,p}&C\end{pmatrix}=\begin{pmatrix}I_p&0_{p,q}\\0_{q,p}&C\end{pmatrix}\begin{pmatrix}A&B\\0_{q,p}&I_q\end{pmatrix}\]
+et la multiplicativité du déterminant.
+\finpreuve
