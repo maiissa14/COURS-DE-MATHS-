@@ -1,89 +1,85 @@
 # Cours de mathématiques
 
-Ce dépôt rassemble des cours de mathématiques approfondis, rédigés en LaTeX et construits à partir du croisement de plusieurs ressources : manuels, supports de cours d'enseignants, démonstrations, méthodes et ressources pédagogiques en ligne.
+Ce dépôt rassemble des cours de mathématiques approfondis, rédigés en LaTeX et élaborés à partir du croisement de plusieurs ressources : manuels, supports de cours d'enseignants, méthodes, exemples, démonstrations et ressources pédagogiques en ligne.
 
-L'objectif est de produire des supports structurés et complets qui ne se limitent pas à une seule présentation d'un chapitre. Les différentes approches sont confrontées et réunies afin de proposer des explications complémentaires, des méthodes variées, des exemples et des démonstrations.
+L'objectif est de réunir différentes façons d'expliquer et de traiter une notion pour construire des supports cohérents, détaillés et aussi complets que possible. Il ne s'agit pas de recopier une source unique, mais de confronter les approches, de les compléter et de les organiser dans un cours progressif.
 
-## Objectifs
+## Objectifs pédagogiques
 
-- Rassembler plusieurs approches d'une même notion pour en donner une compréhension plus solide.
-- Détailler les raisonnements, les résultats et leurs démonstrations.
-- Présenter différentes méthodes de résolution et préciser leur contexte d'utilisation.
-- Ajouter des exemples et des illustrations pour faciliter l'assimilation des notions.
-- Aller, lorsque cela est pertinent, au-delà des exigences strictes du programme afin d'approfondir les sujets.
+- Approfondir la compréhension des notions et de leurs liens.
+- Présenter les définitions, propriétés et théorèmes avec leurs conditions d'application.
+- Détailler les raisonnements et les démonstrations.
+- Comparer différentes méthodes et expliquer dans quels contextes les utiliser.
+- Proposer des exemples, des remarques et des compléments pour consolider les connaissances.
+- Dépasser, lorsque cela est pertinent, les limites strictes du programme afin d'approfondir certains sujets.
 
-## Comment les cours sont-ils élaborés ?
+## Processus de création des cours
 
-La rédaction suit un processus organisé, assisté par plusieurs agents d'intelligence artificielle spécialisés. L'IA intervient comme outil de recherche, de structuration, de rédaction et de contrôle ; le contenu est ensuite relu, vérifié et retravaillé personnellement.
+La création s'appuie sur un processus organisé, décrit par les consignes présentes dans le dossier [`prompts/`](prompts/). Plusieurs agents d'intelligence artificielle interviennent successivement, chacun avec un rôle précis. Ils assistent le travail de collecte, d'analyse, de structuration, de rédaction et de contrôle ; le contenu fait ensuite l'objet d'une vérification et d'une révision personnelles.
 
-### 1. Collecte et préparation des sources
+### 1. Collecte et préparation des ressources
 
-Pour un chapitre donné, plusieurs ressources sont réunies : manuels de référence, cours et documents d'enseignants, méthodes, exemples, démonstrations et ressources en ligne.
+Pour le chapitre étudié, plusieurs ressources sont réunies : manuels de référence, cours et documents d'enseignants, méthodes, exemples, démonstrations et ressources en ligne.
 
-Les documents sont préparés pour pouvoir être exploités par la suite. Les sources et, lorsque c'est possible, les pages correspondantes sont repérées afin de conserver la traçabilité des informations.
+Les documents sont préparés pour être exploités par la suite. Lorsqu'elles sont disponibles, les informations de provenance et les pages des documents sont conservées afin de faciliter les vérifications et de retrouver les passages d'origine.
 
-### 2. Extraction des connaissances
+### 2. Extraction par source
 
-Les ressources sont étudiées séparément afin d'en extraire les éléments utiles : définitions, propriétés, théorèmes, démonstrations, méthodes, exemples, remarques et éventuelles conditions d'application.
+Les ressources sont d'abord étudiées séparément. Un agent d'extraction relève, pour chaque document, les éléments mathématiques utiles : définitions, propriétés, théorèmes, démonstrations, méthodes, exemples, remarques et conditions d'application.
 
-Cette étape permet de conserver les apports propres à chaque document avant de les confronter.
+L'analyse séparée permet de préserver les apports propres à chaque source avant leur mise en commun.
 
-### 3. Lecture croisée et construction du plan
+### 3. Lecture croisée et organisation du contenu
 
-Un agent de lecture centralise les extractions et compare les différentes sources. Il repère les points communs, les formulations complémentaires, les différences de méthode et les éventuelles incohérences à vérifier.
+Un agent lecteur centralise les extractions et confronte les ressources. Il identifie les notions communes, les explications complémentaires, les différences de méthode et les éventuels points qui demandent une vérification.
 
-À partir de ce travail, un plan détaillé est construit. Il vise à organiser les notions dans un ordre pédagogique cohérent, en évitant autant que possible les répétitions inutiles et les ruptures dans les raisonnements.
+Le travail de synthèse sert ensuite à établir un plan détaillé. Celui-ci organise les notions dans un ordre pédagogique cohérent et prépare la rédaction du cours.
 
-### 4. Rédaction en LaTeX
+### 4. Rédaction progressive en LaTeX
 
-Le cours est ensuite rédigé progressivement, section par section, à partir du plan et des connaissances rassemblées.
+À partir du plan et des informations rassemblées, un agent de rédaction produit le cours progressivement, section par section.
 
-La rédaction cherche notamment à :
-- expliquer les notions avec précision ;
-- expliciter les étapes importantes des raisonnements ;
-- intégrer les démonstrations et leurs justifications ;
-- présenter plusieurs méthodes lorsqu'elles apportent un éclairage utile ;
-- accompagner les résultats d'exemples et de remarques.
+La rédaction vise à expliciter les raisonnements, à justifier les résultats, à intégrer les démonstrations et à proposer plusieurs méthodes lorsque leur comparaison apporte un réel intérêt. Des exemples et des remarques viennent compléter les explications.
 
-La production est réalisée en LaTeX afin d'obtenir un document mathématique structuré et homogène.
+Le document est rédigé en LaTeX afin de disposer d'une mise en forme adaptée aux contenus mathématiques.
 
 ### 5. Contrôle et correction
 
-Une phase de contrôle est menée après la rédaction. Elle vise à repérer les erreurs mathématiques ou rédactionnelles, les oublis, les imprécisions, les notations incohérentes et les problèmes de cohérence entre les différentes parties.
+Une phase de contrôle examine le cours produit afin de repérer notamment les erreurs mathématiques, les imprécisions, les oublis, les incohérences de notation et les problèmes de rédaction ou de structure.
 
-Des vérifications assistées par scripts et par IA peuvent compléter cette relecture. Les points qui nécessitent encore une vérification sont signalés plutôt que considérés automatiquement comme validés.
+Des vérifications complémentaires, notamment à l'aide de scripts et d'une analyse assistée par IA, peuvent être utilisées. Les points qui restent incertains sont relevés pour être examinés, plutôt que considérés automatiquement comme validés.
 
-### 6. Vérification et finalisation personnelles
+### 6. Relecture et finalisation personnelles
 
-La version produite est ensuite relue et vérifiée personnellement. Les corrections nécessaires sont apportées, puis le document est retravaillé et recompilé dans Overleaf.
+Le cours est ensuite relu et vérifié personnellement. Les corrections nécessaires sont apportées, puis le document est retravaillé et recompilé dans Overleaf.
 
-Le résultat final n'est donc pas simplement une génération automatique : il passe par une étape de contrôle et de révision humaine.
+Le résultat final ne repose donc pas sur une génération automatique laissée sans contrôle : il passe par une étape de vérification et de révision humaine.
 
-## Niveau et contenu
+## Niveau et champ d'étude
 
-Les cours sont initialement conçus autour des mathématiques du programme de **PTSI-PT**, mais ils peuvent inclure des notions complémentaires qui dépassent ce cadre.
+Les cours sont initialement construits autour des mathématiques du programme de **PTSI-PT**, mais peuvent intégrer des notions complémentaires qui dépassent ce cadre.
 
-Selon les chapitres et leur profondeur, ils peuvent également être utiles à des étudiants d'autres filières scientifiques de CPGE ainsi qu'aux étudiants de **L1, L2 ou L3 de mathématiques**. Le niveau exact et les prérequis peuvent varier d'un cours à l'autre.
+Selon les chapitres et leur niveau d'approfondissement, ils peuvent également être utiles à des étudiants d'autres filières scientifiques de CPGE ainsi qu'à des étudiants de **L1, L2 ou L3 de mathématiques**. Le niveau et les prérequis peuvent donc varier d'un cours à l'autre.
 
-Les documents peuvent notamment contenir :
-- des rappels et prérequis ;
-- des définitions et propriétés ;
-- des théorèmes et démonstrations détaillées ;
+Les documents peuvent notamment comprendre :
+- des rappels et des prérequis ;
+- des définitions et des propriétés ;
+- des théorèmes et des démonstrations détaillées ;
 - des méthodes de résolution ;
 - des exemples d'application ;
-- des remarques, compléments et approfondissements.
+- des remarques, des compléments et des approfondissements.
 
 ## Sources et références
 
-Les cours s'appuient sur plusieurs ressources afin de croiser les explications et les méthodes. Les références bibliographiques et les sources utilisées sont destinées à être précisées au fur et à mesure de leur vérification.
+Les cours s'appuient sur plusieurs ressources afin de croiser les explications et les méthodes. Les références bibliographiques et les sources utilisées sont précisées au fur et à mesure de leur identification et de leur vérification.
 
 ## Outils
 
 - **LaTeX** : rédaction et mise en forme des cours.
 - **Overleaf** : édition, révision et compilation des documents.
-- **Agents d'IA** : assistance à l'extraction, à la lecture croisée, à la structuration, à la rédaction et au contrôle.
+- **Agents d'intelligence artificielle** : assistance à l'extraction, à la lecture croisée, à la structuration, à la rédaction et au contrôle.
 - **Scripts de vérification** : contrôles complémentaires sur les documents produits.
 
 ---
 
-*Ces cours sont un travail évolutif : ils ont vocation à être enrichis, corrigés et approfondis au fil du temps.*
+*Ces cours constituent un travail évolutif, destiné à être enrichi, corrigé et approfondi au fil du temps.*
