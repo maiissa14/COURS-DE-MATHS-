@@ -1,0 +1,39 @@
+# Pilote du coordinateur : générer le cours d'un chapitre
+
+Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envoyer. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents/` : il n'a besoin de rien d'autre.
+
+## Règles du coordinateur
+1. **Ne rien lancer sans l'accord de l'utilisatrice.** Avant chaque fil, annonce-lui en une ligne lequel tu vas lancer et attends son « oui ».
+2. **Un seul fil à la fois**, sauf si l'utilisatrice demande autre chose. Attends la réponse d'un fil avant de lancer le suivant.
+3. Transmets à chaque fil uniquement le message court ci-dessous (avec le chemin de son prompt). Ne lui recopie pas le prompt, ne lui donne aucun autre fichier à lire.
+3bis. **À chaque lancement, donne à l'agent la liste exacte des fichiers à lire** et écris-lui : « Lis uniquement ces fichiers : [liste]. N'ouvre aucun autre fichier et aucun PDF (sauf l'agent de conversion). » Si l'agent a besoin d'un fichier qui n'est pas dans la liste, il le signale au lieu de l'ouvrir.
+4. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) avant de relancer quoi que ce soit ; ne refais pas une étape terminée.
+5. Si l'utilisatrice envoie des erreurs de compilation, ne transmets que **la première** (lignes `!` et `fichier:ligne`) au fil de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
+6. Aucune donnée personnelle (e-mail, etc.) dans les messages aux fils.
+
+## Ordre des fils
+
+| Ordre | Prompt | Quand | Modèle, effort |
+|---|---|---|---|
+| 1 | `1_conversion.md` | toujours en premier | Sonnet 5.5, bas |
+| 2 | `2a_extraction.md` | seulement si les sources dépassent ~40 pages ; un fil par source, l'un après l'autre | Sonnet 5.5, moyen |
+| 3 | `2b_lecteur.md` | après la conversion (et les extractions) | Opus 5.5, élevé |
+| 4 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.5, moyen (élevé si partie très dense) |
+| 5 | `3b_correction.md` | une fois, après toutes les parties | Sonnet 5.5, moyen |
+| 6 | `4_controle.md` | après la correction | Sonnet 5.5, bas |
+| 7 | `5_resume.md` | tout à la fin, lecture seule | Haiku 5.5, bas |
+
+## Messages courts à envoyer
+
+Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 = PT ou L2.
+
+1. **Conversion** : « Suis le prompt `/mnt/project-files/prompts_agents/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Fichiers : L1 = <pdf> (<titre>, pages <a-b>), L2 = … ; programme = <pdf du programme>. »
+2. **Extraction** (si besoin) : « Suis le prompt `/mnt/project-files/prompts_agents/2a_extraction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Source : L<k>. »
+3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
+4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
+5. **Correction** : « Suis le prompt `/mnt/project-files/prompts_agents/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+6. **Contrôle** : « Suis le prompt `/mnt/project-files/prompts_agents/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+7. **Résumé** : « Suis le prompt `/mnt/project-files/prompts_agents/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
+
+## À la fin
+Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
