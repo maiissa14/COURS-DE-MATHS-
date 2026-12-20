@@ -1,0 +1,174 @@
+\partieannexe{III}{Déterminant et opérations matricielles}
+
+% [R103]
+\preuve{Proposition~\ref{e:R103}}{R103}
+Nous utilisons les propriétés du déterminant des matrices diagonales, triangulaires et de l'effet d'un échange de colonnes.
+\begin{enumerate}[nosep]
+\item La matrice $E_{C_i\leftarrow\lambda C_i}$ est diagonale, tous ses éléments diagonaux valent $1$, sauf un qui vaut $\lambda$. Donc son déterminant vaut $\lambda$.
+\item La matrice $E_{C_i\leftarrow C_i+\lambda C_j}$ est triangulaire inférieure ou supérieure avec des $1$ sur la diagonale. Donc son déterminant vaut $1$.
+\item La matrice $E_{C_i\leftrightarrow C_j}$ est obtenue en échangeant les colonnes $i$ et $j$ de la matrice $I_n$. Donc son déterminant vaut $-1$.
+\item La formule $\det(A\times E)=\det A\times\det E$ est une conséquence immédiate des points précédents et de l'effet des opérations élémentaires sur les colonnes sur le déterminant.
+\end{enumerate}
+\finpreuve
+
+% [R106]
+\preuve{Lemme~\ref{e:R106}}{R106}
+\begin{itemize}[nosep]
+\item Si $\varphi(I_n)\neq0$, on applique la caractérisation du déterminant (théorème~\ref{e:R63}) à l'application $M\mapsto\frac{1}{\varphi(I_n)}\varphi(M)$.
+\item Supposons $\varphi(I_n)=0$ et fixons $M\in\mathcal{M}_n(\K)$ pour montrer que $\varphi(M)=0$.
+\begin{itemize}[nosep]
+\item Si la matrice $M$ n'est pas inversible, il existe une colonne qui est combinaison linéaire des autres colonnes et, par propriété, $\varphi(M)=0$.
+\item Si la matrice $M$ est inversible, il existe une suite d'opérations élémentaires sur les colonnes permettant d'obtenir la matrice $I_n$ à partir de la matrice $M$. Les transvections ne changent pas l'image par $\varphi$, les échanges remplacent l'image par $\varphi$ par son opposé et les dilatations multiplient l'image par $\varphi$ par un scalaire non nul. Ainsi, il existe un scalaire non nul $\lambda$ tel que $\lambda\varphi(M)=\varphi(I_n)=0$, ce qui conclut.
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R105]
+\preuve{Théorème~\ref{e:R105} (première preuve)}{R105}
+Soit $A\in\mathcal{M}_n(\K)$. Vérifions que l'application $\varphi:M\mapsto\det(AM)$ est linéaire et antisymétrique par rapport aux colonnes de sa variable. On note $(C_1\mid\cdots\mid C_n)$ la matrice dont les colonnes sont $C_1,\dots,C_n$ ; on a $A(C_1\mid\cdots\mid C_n)=(AC_1\mid\cdots\mid AC_n)$.
+\begin{itemize}[nosep]
+\item Soient $M=(C_1\mid C_2\mid\cdots\mid C_n)$ et $N=(C_1'\mid C_2\mid\cdots\mid C_n)$ dans $\mathcal{M}_n(\K)$ ainsi que $(\lambda,\mu)\in\K^2$. Par linéarité du déterminant par rapport à la première colonne de sa variable :
+\begin{align*}\lambda\det(AM)+\mu\det(AN)&=\lambda\det(AC_1\mid AC_2\mid\cdots\mid AC_n)+\mu\det(AC_1'\mid AC_2\mid\cdots\mid AC_n)\\&=\det(\lambda AC_1+\mu AC_1'\mid AC_2\mid\cdots\mid AC_n)=\det A(\lambda M+\mu N).\end{align*}
+On démontre de même que $\varphi$ est linéaire par rapport aux autres colonnes.
+\item Soient $M=(C_1\mid C_2\mid\cdots\mid C_n)$ et $N=(C_2\mid C_1\mid\cdots\mid C_n)$. Par antisymétrie du déterminant :
+\[\det(AN)=\det(AC_2\mid AC_1\mid\cdots\mid AC_n)=-\det(AC_1\mid AC_2\mid\cdots\mid AC_n)=-\det(AM).\]
+On démontre de même que $\varphi$ est antisymétrique par rapport aux autres colonnes.
+\end{itemize}
+D'après le lemme~\ref{e:R106}, pour tout $M\in\mathcal{M}_n(\K)$, $\varphi(M)=\varphi(I_n)\det M$ et en particulier $\det(AB)=\det A\det B$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R105} (deuxième preuve)}{R105b}
+La preuve utilise les matrices élémentaires ; par la proposition~\ref{e:R103}, pour $A$ une matrice quelconque et $E$ une matrice d'opération élémentaire, $\det(A\times E)=\det A\times\det E$.
+
+Une matrice $B$ est inversible si et seulement si sa forme échelonnée réduite par le pivot de Gauss est égale à $I_n$, c'est-à-dire s'il existe des matrices élémentaires $E_i$ telles que $BE_1\cdots E_r=I_n$. D'après la propriété précédente appliquée $r$ fois :
+\[\det(B\,E_1E_2\cdots E_r)=\det B\cdot\det E_1\cdots\det E_r=\det I_n=1,\qquad\text{d'où}\qquad\det B=\frac{1}{\det E_1\cdots\det E_r}.\]
+Pour la matrice $AB$, il vient $(AB)(E_1\cdots E_r)=AI_n=A$, donc $\det(AB\,E_1\cdots E_r)=\det(AB)\det E_1\cdots\det E_r=\det A$, puis
+\[\det(AB)=\det A\times\frac{1}{\det E_1\cdots\det E_r}=\det A\times\det B.\]
+D'où le résultat dans ce cas.
+
+Si $B$ n'est pas inversible, $\mathrm{rg}\,B<n$ : il existe une relation de dépendance linéaire entre les colonnes de $B$, ce qui revient à dire qu'il existe un vecteur colonne $X\neq0$ tel que $BX=0$. Donc $\det B=0$. Or $BX=0$ implique $(AB)X=0$ : $AB$ n'est pas inversible non plus, d'où $\det(AB)=0=\det A\det B$ dans ce cas également.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R105} (troisième preuve)}{R105c}
+Notons $\mathcal{B}_n$ la base canonique de $\K^n$ et, pour $(C_1,\dots,C_n)\in(\K^n)^n$, $\det_{\mathcal{B}_n}(C_1,\dots,C_n)$ le déterminant de la matrice de colonnes $C_1,\dots,C_n$. Notons $A_1,\dots,A_n$ les colonnes de $A$ et $B_1,\dots,B_n$ celles de $B$. Montrons que $\varphi:(C_1,\dots,C_n)\mapsto\det_{\mathcal{B}_n}(AC_1,\dots,AC_n)$ est une forme $n$-linéaire alternée de $(\K^n)^n$, le résultat en découlera.
+\begin{itemize}[nosep]
+\item Multilinéarité : pour tout $k\in\intn{1}{n}$, tous $C_k,C_k'\in\K^n$ et $\lambda\in\K$, les autres variables étant fixées :
+\begin{align*}\varphi(\dots,\lambda C_k+C_k',\dots)&=\det_{\mathcal{B}_n}(\dots,A(\lambda C_k+C_k'),\dots)=\det_{\mathcal{B}_n}(\dots,\lambda AC_k+AC_k',\dots)\\&=\lambda\det_{\mathcal{B}_n}(\dots,AC_k,\dots)+\det_{\mathcal{B}_n}(\dots,AC_k',\dots)=\lambda\varphi(\dots,C_k,\dots)+\varphi(\dots,C_k',\dots).\end{align*}
+\item Caractère alterné : si deux des colonnes $C_1,\dots,C_n$ sont égales, $\varphi(C_1,\dots,C_n)=0$ car $\det_{\mathcal{B}_n}$ est alterné.
+\end{itemize}
+Sachant que $\det_{\mathcal{B}_n}$ est une base de la droite vectorielle des formes $n$-linéaires alternées de $(\K^n)^n$ : $\varphi=\varphi(\mathcal{B}_n)\det_{\mathcal{B}_n}=\det_{\mathcal{B}_n}(A_1,\dots,A_n)\det_{\mathcal{B}_n}=\det(A)\det_{\mathcal{B}_n}$, donc
+\[\det(AB)=\det_{\mathcal{B}_n}(AB_1,\dots,AB_n)=\varphi(B_1,\dots,B_n)=\det(A)\det_{\mathcal{B}_n}(B_1,\dots,B_n)=\det(A)\det(B).\]
+\finpreuve
+
+% [R108]
+\preuve{Propriété~\ref{e:R108}}{R108}
+Par récurrence immédiate sur $p\in\N$ : $\det(A^0)=\det(I_n)=1=(\det A)^0$ et, si $\det(A^p)=(\det A)^p$, alors $\det(A^{p+1})=\det(A^pA)=\det(A^p)\det(A)=(\det A)^{p+1}$ d'après le théorème~\ref{e:R105}.
+\finpreuve
+
+% [R111]
+\preuve{Théorème~\ref{e:R111} (première preuve)}{R111}
+\begin{itemize}[nosep]
+\item Supposons $A$ inversible. Alors $AA^{-1}=I_n$ puis, par passage au déterminant, $\det A\det A^{-1}=\det I_n=1$. Ainsi $\det A\neq0$ et $\det A^{-1}=\dfrac{1}{\det A}$.
+\item Supposons $A$ non inversible. Alors il existe une colonne de la matrice $A$ qui est combinaison linéaire des autres colonnes. Par propriété du déterminant, on obtient $\det A=0$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R111} (deuxième preuve)}{R111b}
+$A$ est inversible $\iff\mathrm{rg}(A)=n\iff\mathrm{Im}(f_A)=\K^n$, où $f_A$ est l'endomorphisme de $\K^n$ canoniquement associé à $A$. Or $\mathrm{Im}(f_A)=\K^n\iff(C_1,\dots,C_n)$ est libre $\iff\det(A)=\det(C_1\mid\cdots\mid C_n)\neq0$, où $C_i$ désigne la $i$-ème colonne de $A$. Ainsi, $A$ est inversible si et seulement si $\det(A)\neq0$. Dans ce cas : $AA^{-1}=I_n$ donc $1=\det(I_n)=\det(AA^{-1})=\det(A)\det(A^{-1})$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R111} (troisième preuve)}{R111c}
+\begin{itemize}[nosep]
+\item Si $A$ est inversible, il existe une matrice $A^{-1}$ telle que $AA^{-1}=I_n$, donc $\det(A)\det(A^{-1})=\det I_n=1$. On en déduit que $\det A$ est non nul.
+\item Si $A$ n'est pas inversible, alors elle est de rang strictement inférieur à $n$. Il existe donc une relation de dépendance linéaire entre ses colonnes, c'est-à-dire qu'au moins l'une de ses colonnes est combinaison linéaire des autres. On en déduit $\det A=0$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R111} (quatrième preuve)}{R111d}
+Pour les familles de vecteurs, le résultat a été démontré dans les paragraphes précédents (une famille de $n$ vecteurs est une base si et seulement si son déterminant dans la base considérée est non nul), et $A$ est inversible si et seulement si la famille de ses colonnes est une base de $\K^n$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R111} (cinquième preuve, esquisse à compléter)}{R111e}
+Soit $M\in\mathcal{M}_n(\K)$. $M$ est équivalente par colonnes à une matrice échelonnée $E$ (triangulaire). $E$ est inversible ssi elle a $n$ pivots non nuls ssi le produit des coefficients est non nul ssi $\det(E)=0$ ssi $\det(M)=0$.
+% ERREUR (source) : « det(E)=0 » et « det(M)=0 » recopiés tels quels ; lire « ≠ 0 » (symbole perdu à la conversion)
+\finpreuve
+
+% [R116]
+\preuve{Propriété~\ref{e:R116} (première preuve)}{R116}
+Si $A$ est inversible, $AA^{-1}=I_n$ donc, par passage au déterminant, $\det A\det A^{-1}=\det I_n=1$. Ainsi $\det A\neq0$ et $\det A^{-1}=\dfrac{1}{\det A}$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R116} (deuxième preuve)}{R116b}
+Si $A$ est inversible, $AA^{-1}=I_n$ donc $1=\det(I_n)=\det(AA^{-1})=\det(A)\det(A^{-1})$ : $\det(A^{-1})=\dfrac{1}{\det(A)}$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R116} (troisième preuve)}{R116c}
+Si $A$ est inversible, il existe une matrice $A^{-1}$ telle que $AA^{-1}=I_n$, donc $\det(A)\det(A^{-1})=\det I_n=1$. On en déduit que $\det A$ est non nul et $\det(A^{-1})=\dfrac{1}{\det A}$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R116} (quatrième preuve, esquisse à compléter)}{R116d}
+Soit $A\in\mathrm{GL}_n(\K)$. Donc il existe une matrice $A^{-1}$ telle que $AA^{-1}=I_n$. Comme $A$ inversible, alors $\det(A)=0$. Donc $\det(A^{-1})=\dfrac{1}{\det A}$.
+% ERREUR (source) : « det(A)=0 » recopié tel quel ; lire « ≠ 0 » (symbole perdu à la conversion)
+\finpreuve
+
+% [R118]
+\preuve{Propriété~\ref{e:R118} (première preuve)}{R118}
+On calcule : $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R118} (deuxième preuve)}{R118b}
+D'après la remarque $\det(AB)=\det(BA)$ : $\det\big(P^{-1}(AP)\big)=\det\big((AP)P^{-1}\big)=\det A$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R118} (troisième preuve)}{R118c}
+On note $P\in\mathrm{GL}_n(\K)$ telle que $A=PBP^{-1}$. Alors :
+\[\det(A)=\det(PBP^{-1})=\det(PB)\det(P^{-1})=\det(P)\det(B)\frac{1}{\det(P)}=\det(B)\frac{\det(P)}{\det(P)}=\det(B).\]
+\finpreuve
+
+\preuve{Propriété~\ref{e:R118} (quatrième preuve)}{R118d}
+Soit $B=P^{-1}AP$ avec $P\in\mathrm{GL}_n(\K)$ une matrice inversible. Par multiplicativité du déterminant : $\det B=\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, puisque $\det P=\dfrac{1}{\det P^{-1}}$.
+\finpreuve
+
+\preuve{Propriété~\ref{e:R118} (cinquième preuve)}{R118e}
+Pour tous $A\in\mathcal{M}_n(\K)$ et $P\in\mathrm{GL}_n(\K)$, $\det(P^{-1}AP)=\det(P)^{-1}\det(A)\det(P)=\det(A)$ d'après la multiplicativité du déterminant et la caractérisation des matrices inversibles (théorèmes~\ref{e:R105} et~\ref{e:R111}).
+\finpreuve
+
+\preuve{Propriété~\ref{e:R118} (sixième preuve, esquisse à compléter)}{R118f}
+Soient $A,B\in\mathcal{M}_n(\K)$. Supposons que $A$ et $B$ sont semblables. Alors il existe une matrice $P$ inversible telle que \dots\ Alors : \dots
+\finpreuve
+
+% [R120]
+\preuve{Théorème~\ref{e:R120} (première preuve)}{R120}
+\begin{itemize}[nosep]
+\item Si $A$ n'est pas inversible, alors $A^{\top}$ n'est pas inversible et $\det A^{\top}=0=\det A$.
+\item Supposons $A$ inversible. Il existe des matrices d'opérations élémentaires $E_1,\dots,E_N$ telles que $A=E_1\cdots E_N$. On a alors $A^{\top}=E_N^{\top}\cdots E_1^{\top}$ puis, par propriété multiplicative, $\det A=\det E_1\cdots\det E_N$ et $\det A^{\top}=\det E_N^{\top}\cdots\det E_1^{\top}$. Pour conclure, il ne reste plus qu'à montrer le résultat sur les matrices d'opérations élémentaires. Fixons donc $E$ une telle matrice :
+\begin{itemize}[nosep]
+\item si $E$ est une matrice de dilatation ou d'échange, alors $E^{\top}=E$ donc $\det E^{\top}=\det E$ ;
+\item si $E$ est une matrice de transvection, alors $E^{\top}$ est aussi une matrice de transvection et, d'après l'exemple de la page~\pageref{ex:R104}, $\det E=1=\det E^{\top}$.
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R120} (deuxième preuve)}{R120b}
+Commençons par remarquer que la matrice $E$ d'une opération élémentaire est soit triangulaire (substitution), soit symétrique, c'est-à-dire égale à sa transposée (échange de lignes et homothétie). On vérifie facilement que $\det E^{\top}=\det E$.
+
+Supposons d'abord que $A$ soit inversible. On peut alors l'écrire comme produit de matrices élémentaires, $A=E_1\cdots E_r$. On a alors $A^{\top}=E_r^{\top}\cdots E_1^{\top}$ et
+\[\det(A^{\top})=\det(E_r^{\top})\cdots\det(E_1^{\top})=\det(E_r)\cdots\det(E_1)=\det(A).\]
+D'autre part, si $A$ n'est pas inversible, alors $A^{\top}$ n'est pas inversible non plus, et $\det A=0=\det A^{\top}$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R120} (troisième preuve, utilisant la formule explicite, hors programme PTSI et PT)}{R120c}
+On veut montrer que $\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)}$. On effectue le changement d'indice $j=\sigma(i)$ associé à la bijection $\sigma$, puis le changement d'indice $\tau=\sigma^{-1}$ associé à la bijection $\sigma\mapsto\sigma^{-1}$ de $\mathfrak{S}_n$ sur $\mathfrak{S}_n$ (de réciproque elle-même). Remarquons par ailleurs que, pour tout $\tau\in\mathfrak{S}_n$, $\varepsilon(\tau)=\pm1$ donc $\varepsilon(\tau^{-1})=\varepsilon(\tau)^{-1}=\varepsilon(\tau)$. Ainsi :
+\[\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{j,\sigma^{-1}(j)}=\sum_{\tau\in\mathfrak{S}_n}\varepsilon(\tau^{-1})\prod_{j=1}^{n}a_{j,\tau(j)}=\sum_{\tau\in\mathfrak{S}_n}\varepsilon(\tau)\prod_{j=1}^{n}a_{j,\tau(j)}.\]
+\finpreuve
+
+% [R125]
+\preuve{Proposition~\ref{e:R125}}{R125}
+Soit $A\in\mathcal{M}_n(\K)$ de colonnes $C_1,\dots,C_n$. On note $\det(C_1,\dots,C_n)$ le déterminant de la matrice de colonnes $C_1,\dots,C_n$.
+\begin{itemize}[nosep]
+\item Par linéarité par rapport à la $j$-ème variable et caractère alterné : $\det(\dots,C_j+\lambda C_i,\dots)=\det(C_1,\dots,C_n)+\lambda\det(\dots,C_i,\dots)=\det(A)+0=\det(A)$.
+\item Par linéarité par rapport à la $j$-ème variable : $\det(\dots,\lambda C_j,\dots)=\lambda\det(C_1,\dots,C_n)=\lambda\det(A)$.
+\item Par caractère alterné : $\det(\dots,C_j,\dots,C_i,\dots)=-\det(\dots,C_i,\dots,C_j,\dots)=-\det(A)$.
+\end{itemize}
+Il suffit de montrer le résultat sur les colonnes car le déterminant est invariant par transposition.
+\finpreuve

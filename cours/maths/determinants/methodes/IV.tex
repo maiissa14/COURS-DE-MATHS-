@@ -1,0 +1,104 @@
+\partieannexe{IV}{Calcul des déterminants}
+
+% [R150]
+\begin{methode}{Choisir une méthode de calcul}{R150}
+\seraccrocheA{IV.B.1}
+\Pour calculer le déterminant d'une matrice $A\in\mathcal{M}_n(\K)$, plusieurs méthodes sont possibles :
+\begin{itemize}[nosep]
+\item Si $A\in\mathcal{M}_2(\K)$, effectuer un produit en croix.
+\item Si $A$ est triangulaire (ou triangulaire par blocs), son déterminant est le produit des coefficients diagonaux.
+% ERREUR (source) : « ou triangulaire par blocs » recopié tel quel ; pour une matrice triangulaire par blocs, c'est le produit des déterminants des blocs diagonaux
+\item Sinon, on dispose de deux méthodes explicites :
+\begin{itemize}[nosep]
+\item par opérations élémentaires sur les lignes ou les colonnes, on triangule la matrice $A$ ;
+\item par développement, on développe $\det(A)$ suivant une rangée, c'est-à-dire une ligne ou une colonne.
+\end{itemize}
+\item Pour calculer un déterminant $D_n$ d'ordre $n\in\N^*$, on peut aussi utiliser une méthode implicite : en développant par rapport à une ligne ou une colonne, on met en évidence une relation de récurrence entre $D_n$ et $D_{n-1}$ ou $D_{n-2}$ ; $(D_n)$ apparaît ainsi comme le terme général d'une suite récurrente.
+\end{itemize}
+\end{methode}
+
+% [R151]
+\begin{methode}{Quatre procédés de calcul d'un déterminant}{R151}
+\seraccrocheA{IV.B.1}
+\Pour calculer un déterminant, on peut :
+\begin{enumerate}[nosep]
+\item appliquer l'algorithme du pivot de Gauss sur les lignes ou les colonnes pour se ramener au calcul du déterminant d'une matrice triangulaire ; le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux ;
+\item effectuer des opérations élémentaires sur les lignes et les colonnes pour faire apparaître un maximum de $0$ sur une ligne ou une colonne ; ensuite on développe par rapport à cette ligne ou cette colonne ;
+\item si la somme des coefficients de chaque ligne donne le même résultat, remplacer la première colonne par la somme des colonnes, annuler tous ses coefficients sauf un puis développer par rapport à cette première colonne ;
+\item par un développement par rapport à une ligne ou une colonne, obtenir une relation de récurrence entre le déterminant d'ordre $n$ et celui d'ordre $n-1$, puis trouver le résultat à l'ordre $n$ par un raisonnement en cascade ou par récurrence.
+\end{enumerate}
+\end{methode}
+
+% [R152]
+\begin{methode}{Utiliser les règles de transformation d'un déterminant}{R152}
+\seraccrocheA{IV.B.1}
+Les règles de transformation d'un déterminant permettent :
+\begin{itemize}[nosep]
+\item soit de prouver qu'il est nul ;
+\item soit d'introduire dans une colonne (respectivement une ligne) un maximum de $0$ afin d'utiliser avec profit le développement par rapport à une colonne ou une ligne.
+\end{itemize}
+\end{methode}
+
+% [R155]
+\begin{methode}{Calcul par triangulation}{R155}
+\seraccrocheA{IV.B.2}
+Le déterminant d'une matrice triangulaire (supérieure ou inférieure) est toujours égal au produit de ses coefficients diagonaux. \Pour calculer un déterminant par triangulation : à l'aide d'opérations élémentaires sur les lignes et les colonnes d'un déterminant, ramener le calcul à celui d'un déterminant d'une matrice triangulaire, à la manière d'un processus de Gauss, en prenant garde toutefois que le déterminant est $n$-linéaire alterné ; par exemple :
+\begin{itemize}[nosep]
+\item l'opération élémentaire $L_1\leftarrow L_2-L_1$ multiplie le déterminant par $-1$ ;
+\item l'opération élémentaire $C_3\leftarrow2C_3-C_1-C_2$ multiplie le déterminant par $2$.
+\end{itemize}
+Cette méthode est particulièrement utile pour obtenir une expression factorisée du résultat.
+\end{methode}
+
+% [R157]
+\begin{methode}{Algorithme de Gauss avec matrices élémentaires}{R157}
+\seraccrocheA{IV.B.2}
+\Pour calculer $\det A$ : si, en multipliant successivement $A$ par des matrices élémentaires $E_1,\dots,E_r$, on obtient une matrice échelonnée, donc triangulaire, $T=A\cdot E_1\cdots E_r$, alors, en appliquant $r$ fois la proposition sur le déterminant des matrices élémentaires,
+\[\det T=\det(A\cdot E_1\cdots E_{r-1})\cdot\det E_r=\cdots=\det A\cdot\det E_1\cdot\det E_2\cdots\det E_r.\]
+Comme on sait calculer le déterminant de la matrice triangulaire $T$ et les déterminants des matrices élémentaires $E_i$, on en déduit le déterminant de $A$.
+\end{methode}
+
+% [R159]
+\begin{methode}{Se ramener à une matrice triangulaire}{R159}
+\seraccrocheA{IV.B.2}
+\Pour calculer un déterminant : se ramener au calcul du déterminant d'une matrice triangulaire (ou diagonale, éventuellement par blocs) en effectuant des opérations élémentaires sur les lignes (ou les colonnes), comme on le fait pour échelonner un système linéaire ou une matrice, en tenant compte de leurs effets sur le déterminant. Attention : les opérations du pivot de Gauss modifient le déterminant (valable pour les lignes et les colonnes) :
+\begin{itemize}[nosep]
+\item $L_i\leftrightarrow L_j$ (ou $C_i\leftrightarrow C_j$) : on multiplie le déterminant par $-1$ ;
+\item $L_i\leftarrow\lambda L_i$ (ou $C_i\leftarrow\lambda C_i$) avec $\lambda\in\K$ : on multiplie le déterminant par $\lambda$ ;
+\item $L_i\leftarrow L_i+\lambda L_j$ avec $i\neq j$, ou $C_i\leftarrow C_i+\sum_{j\neq i}\lambda_jC_j$ : le déterminant reste identique.
+\end{itemize}
+\end{methode}
+
+% [R164]
+\begin{methode}{Déterminant régulier : sommer les lignes ou les colonnes}{R164}
+\seraccrocheA{IV.B.2}
+Les déterminants à calculer sont souvent très réguliers, harmonieux, plus ou moins symétriques. \Pour un tel déterminant, commencer par l'une des opérations $L_1\leftarrow L_1+\dots+L_n$ ou $C_1\leftarrow C_1+\dots+C_n$. Si la ligne ou la colonne obtenue est constante de valeur $x$, on peut sortir $x$ en facteur du déterminant ; la ligne ou la colonne obtenue est alors constante de valeur $1$ et facile à annuler via l'algorithme du pivot (si la somme des coefficients de chaque ligne donne le même résultat, on remplace la première colonne par la somme des colonnes, on annule tous ses coefficients sauf un puis on développe par rapport à cette première colonne).
+\end{methode}
+
+% [R170]
+\begin{methode}{Combiner opérations élémentaires et développement}{R170}
+\seraccrocheA{IV.B.3}
+\Pour calculer un déterminant, combiner l'utilisation des opérations élémentaires pour faire apparaître des coefficients nuls et la formule de développement suivant une colonne ou une ligne (qui contient beaucoup de coefficients nuls par exemple).
+\end{methode}
+
+% [R171]
+\begin{methode}{Comment calculer le déterminant d'une matrice carrée}{R171}
+\seraccrocheA{IV.B.3}
+Dans le cas d'une matrice carrée d'ordre $n\geq3$, le développement donne $\det(A)$ comme une combinaison linéaire de $n$ déterminants d'ordre $n-1$ : on peut donc itérer ce processus pour se ramener à des calculs de déterminants d'ordre $2$. \Pour calculer le déterminant d'une matrice $A$ carrée d'ordre $n$ :
+\begin{enumerate}[nosep]
+\item effectuer des manipulations sur lignes ou colonnes pour faire apparaître des zéros ;
+\item développer par rapport à une ligne ou une colonne comportant un maximum de zéros ; on se ramène ainsi à des déterminants avec une ligne et une colonne de moins ;
+\item reprendre à l'étape 1 jusqu'à se ramener à des déterminants de taille $2\times2$.
+\end{enumerate}
+À chaque étape, on prendra soin de choisir une rangée avec un maximum de coefficients nuls pour limiter les calculs ; au besoin, on pourra même effectuer des opérations sur les lignes ou les colonnes des déterminants successifs de façon à faire apparaître des coefficients nuls.
+\end{methode}
+
+% [R177]
+\begin{methode}{Calculer un déterminant d'ordre n par récurrence}{R177}
+\seraccrocheA{IV.B.4}
+On considère une suite de déterminants $D_n$ d'ordre $n\in\N^*$. \Pour obtenir l'expression de $D_n$ en fonction de $n$, démontrer que $D_n$ est le terme général d'une suite récurrente :
+\begin{enumerate}[nosep]
+\item soit $n\in\N^*$ arbitraire ; développer $D_n$ suivant une ligne ou une colonne afin de mettre en évidence une relation de récurrence entre $D_n$ et $D_{n-1}$ ; il est parfois nécessaire de développer suivant une deuxième ligne ou colonne pour avoir une relation de récurrence entre $D_n$, $D_{n-1}$ et $D_{n-2}$ ;
+\item la relation de récurrence ainsi obtenue et les valeurs initiales $D_1$, $D_2$ permettent d'obtenir l'expression de $D_n$ en fonction de $n$.
+\end{enumerate}
+\end{methode}
