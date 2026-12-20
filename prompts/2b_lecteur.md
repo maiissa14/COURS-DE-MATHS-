@@ -55,7 +55,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 5. **Aucune validation humaine en cours de route** : tu décides seul selon ces règles, tu notes la décision dans `decisions.md` ou `signalements`. Seul un résumé final est présenté.
 6. **Signalements** (contradictions, passages illisibles ou incomplets, énoncés complétés, exemples sans correction, figures à extraire, écarts de style) : consignés au fil de l'eau, présentés une seule fois à la fin.
 7. **Hors programme (voulu)** : une notion absente du programme officiel du niveau N (ou signalée hors programme par une source) est GARDÉE (exhaustivité). Le lecteur la marque `HP` dans la colonne « décision » ; le cours porte, à côté du titre de la définition, du théorème, de la propriété, de la remarque, de la méthode… la courte mention « (hors programme PTSI) » ou « (hors programme PT) » (selon N), jamais en silence ni en note de bas de page.
-8. **Figures** : en TikZ si possible, sinon indiquer source et page à l'endroit de la figure et dans les signalements.
+8. **Figures** : ne dessine AUCUNE figure en TikZ. À l'endroit exact où la figure doit aller, écris un texte « Figure à extraire : source, page, légende » avec la balise `% [Rn]`, et signale-la dans les signalements (`FIGURE | fichier .tex | Rn | point du plan | après quelle phrase ou quel énoncé | source+page | légende`).
 
 ### Confidentialité
 Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt. Jamais d'e-mail ni d'autre information personnelle dans les fichiers, messages de commit ou descriptions de PR. Git : `git config user.name Claude` et `git config user.email noreply@anthropic.com` (jamais l'e-mail de l'utilisateur).
