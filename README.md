@@ -70,9 +70,7 @@ Les prompts détaillent les attentes et les consignes propres à chaque étape. 
 
 ## Public visé et niveau
 
-Les premiers cours prennent principalement appui sur le programme **PTSI-PT**. Ils peuvent toutefois proposer des compléments ou des approfondissements au-delà de ce cadre. Selon le chapitre et les notions abordées, ils peuvent également être utiles aux étudiants d'autres filières scientifiques de CPGE ainsi qu'aux étudiants de **L1, L2 ou L3**.
-
-Le niveau et le périmètre doivent donc être appréciés chapitre par chapitre : tous les documents n'ont pas nécessairement le même degré d'approfondissement ni le même public cible.
+Les cours prennent principalement appui sur le programme **PTSI-PT**. Ils vont toutefois proposer des compléments ou des approfondissements au-delà de ce cadre. Ils pourront alors également être utiles aux étudiants d'autres filières scientifiques de CPGE ainsi qu'aux étudiants de **L1, L2 ou L3**.
 
 ## Évolution du dépôt
 
