@@ -52,17 +52,21 @@ Quelques pages du cours pour découvrir sa structure et les différents types de
 
 ## Méthode de construction
 
-La rédaction d'un chapitre suit plusieurs étapes complémentaires :
+La méthode de construction des cours est **définie dans le dossier [`prompts/`](prompts/)** du dépôt. Il ne s'agit pas seulement d'une description générale du processus : ces fichiers constituent les consignes que je fournis à mon agent IA pour guider son travail, organiser les différentes étapes et préciser le rôle de chaque intervention.
 
-1. **Collecte des ressources.** Réunir plusieurs sources portant sur le même thème : ouvrages, cours, documents pédagogiques, méthodes, exemples et démonstrations.
+Le déroulement est notamment structuré par le prompt de coordination et par des prompts spécialisés dans l'extraction, la lecture croisée, la rédaction, le contrôle et la synthèse. L'agent suit ainsi une méthode préparée en amont, plutôt que de produire le cours à partir d'une simple demande générale.
+
+Les grandes étapes sont les suivantes :
+
+1. **Collecte des ressources.** Réunir plusieurs sources portant sur le thème étudié : ouvrages, cours, documents pédagogiques, méthodes, exemples et démonstrations.
 2. **Extraction des contenus.** Repérer dans chaque ressource les définitions, résultats, raisonnements, techniques et exemples utiles, en conservant autant que possible leur contexte et leurs références.
-3. **Lecture croisée et comparaison.** Confronter les sources afin d'identifier les éléments communs, les explications complémentaires, les différences de présentation et les éventuels points qui demandent une vérification.
+3. **Lecture croisée et comparaison.** Confronter les sources afin d'identifier les éléments communs, les explications complémentaires, les différences de présentation et les points qui demandent une vérification.
 4. **Construction du plan.** Organiser les notions dans un ordre pédagogique cohérent, en distinguant le cours principal, les démonstrations, les exemples et les méthodes.
-5. **Rédaction en LaTeX.** Construire progressivement le document, partie par partie, à l'aide d'un ensemble de prompts et d'agents IA spécialisés dans l'extraction, la lecture, la rédaction et le contrôle.
+5. **Rédaction en LaTeX.** Construire progressivement le document, partie par partie, en suivant les consignes de rédaction définies dans les prompts.
 6. **Contrôle et vérification.** Reprendre les résultats, les calculs, les notations et la structure ; signaler les points incertains ou les éléments qui nécessitent une attention particulière.
 7. **Relecture personnelle et finalisation.** Vérifier et retravailler le contenu, puis effectuer les dernières modifications et compiler le document dans Overleaf.
 
-Les outils d'intelligence artificielle interviennent comme assistants dans ce processus. Ils facilitent l'analyse et la mise en forme des ressources, mais ne remplacent pas la vérification, la relecture et les corrections personnelles.
+Les prompts détaillent les attentes et les consignes propres à chaque étape. Ils sont donc à la fois la documentation de la méthode et le cadre de travail transmis à l'agent IA. Celui-ci m'assiste dans l'analyse et la rédaction, mais la vérification, la relecture et les corrections finales restent personnelles.
 
 ## Public visé et niveau
 
