@@ -47,7 +47,6 @@ Quelques pages du cours pour découvrir sa structure et les différents types de
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8086.jpeg" alt="Cours sur la divisibilité" width="100%"><br><sub><b>Divisibilité et division euclidienne</b> — Un extrait de cours avec définitions, propriétés et renvois vers les preuves.</sub></td>
-<td width="50%" valign="top"><p align="center"><b>Le chapitre complet</b></p><p align="center">[Consulter le PDF des polynômes](Polynomes_sources_tex_fusionne.pdf)</p></td>
 </tr>
 </table>
 
