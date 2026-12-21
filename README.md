@@ -30,51 +30,26 @@ Le contenu exact varie selon le chapitre et les ressources disponibles. Le docum
 
 ## Aperçu — chapitre « Polynômes »
 
-Les images ci-dessous présentent différentes parties du document consacré aux polynômes. Elles illustrent à la fois sa structure générale et le niveau de détail recherché dans la rédaction.
+Quelques pages du cours pour découvrir sa structure et les différents types de contenu.
 
-### 1. Une table des matières détaillée
-
-![Table des matières du chapitre sur les polynômes](aper%C3%A7u/IMG_8078.jpeg)
-
-La table des matières donne une vue d'ensemble du chapitre et de sa progression. Les notions sont réparties en parties et sous-parties : définition de l'ensemble des polynômes, opérations, degré, puis les différents thèmes développés dans la suite du cours. Cette organisation permet de repérer rapidement une notion et de comprendre comment elle s'insère dans le chapitre.
-
-### 2. Un point de départ lié au programme officiel
-
-![Attendus du programme officiel sur les polynômes](aper%C3%A7u/IMG_8079.jpeg)
-
-Le document commence par rappeler les attendus du programme PTSI pour le thème des polynômes. Les contenus exigibles sont présentés avec les capacités et commentaires associés. Cette mise en perspective permet de distinguer les connaissances attendues des approfondissements proposés dans le cours.
-
-### 3. Des définitions et explications développées
-
-![Définition d'un polynôme et premières remarques](aper%C3%A7u/IMG_8080.jpeg)
-
-Cette page montre la manière dont une notion est introduite : définition formelle, écriture générale d'un polynôme, précision sur les coefficients et l'indéterminée, puis remarques pour éviter les confusions. Les encadrés mettent en valeur les éléments importants et les points de vigilance, afin que le cours ne se limite pas à une succession de formules.
-
-### 4. Une annexe consacrée aux démonstrations complètes
-
-![Annexe de démonstrations complètes](aper%C3%A7u/IMG_8081.jpeg)
-
-Les démonstrations sont regroupées dans une annexe dédiée pour conserver un cours principal lisible tout en donnant accès aux justifications détaillées. On y retrouve les raisonnements associés aux propriétés du chapitre, avec les étapes de calcul et les arguments nécessaires. Des renvois permettent de faire le lien avec les résultats énoncés dans le corps du cours.
-
-### 5. Des exemples corrigés pour mettre les résultats en pratique
-
-![Annexe d'exemples corrigés](aper%C3%A7u/IMG_8082.jpeg)
-
-Cette annexe rassemble des exemples qui illustrent les notions étudiées : opérations sur les polynômes, fonctions polynomiales, évaluation par la méthode de Horner, degré et formule de Vandermonde, entre autres. L'objectif est de montrer comment les définitions et les propriétés se traduisent dans des calculs concrets.
-
-### 6. Des fiches de méthodes réutilisables
-
-![Annexe des méthodes](aper%C3%A7u/IMG_8083.jpeg)
-
-Les méthodes sont présentées sous forme de fiches identifiées et reliées aux sections du cours. L'aperçu montre notamment une méthode pour identifier des coefficients, une autre pour effectuer des calculs dans l'ensemble des polynômes, une démarche pour déterminer un degré et la méthode de Horner. Chaque fiche précise son domaine d'utilisation et les étapes à suivre.
-
-### 7. Un extrait du cours sur la divisibilité
-
-![Cours sur la divisibilité et la division euclidienne](aper%C3%A7u/IMG_8086.jpeg)
-
-Cet extrait présente le début de la partie consacrée à la divisibilité et à la division euclidienne dans l'ensemble des polynômes. La notion de diviseur et de multiple est introduite, puis reliée aux propriétés sur les degrés. Comme dans les autres parties, les définitions, remarques, exemples et renvois vers les preuves ou méthodes sont intégrés à la progression.
-
-[Consulter le document complet sur les polynômes (PDF)](Polynomes_sources_tex_fusionne.pdf).
+<table>
+<tr>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8078.jpeg" alt="Table des matières du chapitre Polynômes" width="100%"><br><sub><b>Table des matières</b> — Une vue d'ensemble du chapitre, de ses parties et de sa progression.</sub></td>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8079.jpeg" alt="Attendus du programme officiel" width="100%"><br><sub><b>Programme officiel</b> — Les attendus PTSI et les capacités associées, pour situer le contenu du cours.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8080.jpeg" alt="Définition d'un polynôme" width="100%"><br><sub><b>Définitions et explications</b> — Notions formalisées, encadrés de définition, remarques et points de vigilance.</sub></td>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8081.jpeg" alt="Démonstrations complètes" width="100%"><br><sub><b>Démonstrations</b> — Une annexe qui rassemble les justifications détaillées des résultats du cours.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8082.jpeg" alt="Exemples corrigés" width="100%"><br><sub><b>Exemples corrigés</b> — Des applications autour des opérations, du degré, de l'évaluation et de formules classiques.</sub></td>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8083.jpeg" alt="Fiches de méthodes" width="100%"><br><sub><b>Fiches de méthodes</b> — Des démarches réutilisables, notamment l'identification des coefficients et la méthode de Horner.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="aper%C3%A7u/IMG_8086.jpeg" alt="Cours sur la divisibilité" width="100%"><br><sub><b>Divisibilité et division euclidienne</b> — Un extrait de cours avec définitions, propriétés et renvois vers les preuves.</sub></td>
+<td width="50%" valign="top"><p align="center"><b>Le chapitre complet</b></p><p align="center">[Consulter le PDF des polynômes](Polynomes_sources_tex_fusionne.pdf)</p></td>
+</tr>
+</table>
 
 ## Méthode de construction
 
