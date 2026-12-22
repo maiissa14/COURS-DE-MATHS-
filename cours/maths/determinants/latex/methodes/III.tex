@@ -59,7 +59,7 @@ Ainsi $\gamma_{1,1}=+\Delta_{1,1}$, $\gamma_{1,2}=-\Delta_{1,2}$, $\gamma_{2,1}=
 \Pour calculer le déterminant d'une matrice $A\in\mathcal M_n(\K)$, plusieurs méthodes sont possibles.
 \begin{itemize}
 \item Si $A\in\mathcal M_2(\K)$, on effectue un produit en croix.
-\item Si $A$ est triangulaire (ou triangulaire par blocs), son déterminant est le produit des coefficients diagonaux.
+\item Si $A$ est triangulaire, son déterminant est le produit des coefficients diagonaux ; si $A$ est triangulaire par blocs, c'est le produit des déterminants des blocs diagonaux. \corrsource
 \item Sinon, on triangule la matrice par opérations élémentaires sur les lignes ou les colonnes (pivot de Gauss) ; ou bien on développe suivant une ligne ou une colonne.
 \item On peut aussi faire apparaître un maximum de $0$ sur une ligne ou une colonne, puis développer par rapport à elle.
 \item Si la somme des coefficients de chaque ligne donne le même résultat, on remplace la première colonne par la somme des colonnes, on annule tous ses coefficients sauf un, puis on développe par rapport à cette colonne.
@@ -115,7 +115,7 @@ Plus généralement, on peut développer par rapport à la ligne ou colonne de s
 \begin{itemize}
 \item on repère la colonne ou la ligne avec le plus de zéros et les coefficients les plus simples (des $1$, des $-1$, \ldots) ;
 \item on développe selon cette ligne ou colonne ;
-\item on place des signes $+$ et $-$ au niveau des coefficients de cette ligne ou colonne en commençant par un $+$ en haut à droite et en alternant ;
+\item on place des signes $+$ et $-$ au niveau des coefficients de cette ligne ou colonne en commençant par un $+$ en haut à gauche \corrsource et en alternant ;
 \item pour chacun des coefficients $a_{i,j}$, on extrait la matrice $A_{i,j}$ associée.
 \end{itemize}
 Au besoin, on effectue d'abord des opérations sur les lignes ou les colonnes pour faire apparaître des coefficients nuls. En règle générale, il vaut mieux privilégier le pivot.

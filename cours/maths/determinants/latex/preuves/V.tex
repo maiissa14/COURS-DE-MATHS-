@@ -43,13 +43,13 @@ et cette décomposition fait intervenir $p-1$ transpositions, donc $\varepsilon\
 % [R390]
 \preuve{Propriétés~\ref{e:R387}, \ref{e:R388} et \ref{e:R389} (hors programme PTSI et PT)}{R390}
 \begin{enumerate}[label=(\roman*)]
-\item Soit $(u_1,\dots,u_n)$ une famille liée de $E$, avec disons $u_k=\sum_{i\neq k}\lambda_iu_i$ pour un certain $k\in\intn{1}{n}$ et pour certains $\lambda_1,\dots,\lambda_{k-1},\lambda_{k+1},\dots,\lambda\in\K$. Alors, par $n$-linéarité :
+\item Soit $(u_1,\dots,u_n)$ une famille liée de $E$, avec disons $u_k=\sum_{i\neq k}\lambda_iu_i$ pour un certain $k\in\intn{1}{n}$ et pour certains $\lambda_1,\dots,\lambda_{k-1},\lambda_{k+1},\dots,\lambda_n\in\K$. Alors, par $n$-linéarité :
 \[\varphi(u_1,\dots,u_n)=\varphi\Bigl(\dots,u_{k-1},\sum_{i\neq k}\lambda_iu_i,u_{k+1},\dots\Bigr)=\sum_{i\neq k}\lambda_i\,\varphi(\dots,u_{k-1},u_i,u_{k+1},\dots)=0,\]
 puisque $u_i$ figure deux fois dans chaque terme.
 \item Soient $u_1,\dots,u_n\in E$ et $\lambda_1,\dots,\lambda_{k-1},\lambda_{k+1},\dots,\lambda_n\in\K$. Seule la $k$-ième variable est explicitée ci-après. Par $n$-linéarité :
 \[\varphi\Bigl(\dots,u_k+\sum_{i\neq k}\lambda_iu_i,\dots\Bigr)=\varphi(\dots,u_k,\dots)+\sum_{i\neq k}\lambda_i\,\varphi(\dots,u_i,\dots)=\varphi(\dots,u_k,\dots),\]
 puisque $u_i$ figure deux fois dans chaque terme de la somme.
-\item Seules les $i$-ième et $j$-ième variables sont explicitées ci-après. Par $n$-linéarité et caractère alternée de $\varphi$ :
+\item Seules les $i$-ième et $j$-ième variables sont explicitées ci-après. Par $n$-linéarité et caractère alterné de $\varphi$ :
 \[\begin{aligned}
 0=\varphi(\dots,u_i+u_j,\dots,u_i+u_j,\dots)&=\varphi(\dots,u_i,\dots,u_i,\dots)+\varphi(\dots,u_i,\dots,u_j,\dots)\\
 &\quad+\varphi(\dots,u_j,\dots,u_i,\dots)+\varphi(\dots,u_j,\dots,u_j,\dots),

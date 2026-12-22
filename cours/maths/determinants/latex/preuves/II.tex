@@ -15,13 +15,13 @@ est linéaire par rapport à chaque colonne. Prouvons-le pour la dernière colon
 Notons $A$, $B$, $M$ les matrices $(C_1,\dots,C_{n-1},\lambda C'_n+\mu C''_n)$, $(C_1,\dots,C_{n-1},C'_n)$ et $(C_1,\dots,C_{n-1},C''_n)$, et $A_{n,j}$, $B_{n,j}$, $M_{n,j}$ les matrices extraites en enlevant la $n$-ème ligne et la $j$-ème colonne. On constate que $b_{n,j}=m_{n,j}=a_{n,j}$ si $j<n$, tandis que $a_{n,n}=\lambda b_{n,n}+\mu m_{n,n}$. De même, $B_{n,n}=M_{n,n}=A_{n,n}=(\bar C_1,\dots,\bar C_{n-1})$ puisque la $n$-ème colonne est enlevée. Par contre, pour $j<n$, les matrices $A_{n,j}$, $B_{n,j}$, $M_{n,j}$ ont leurs $n-2$ premières colonnes identiques et diffèrent par la dernière. Ce sont des déterminants de taille $n-1$, donc par hypothèse de récurrence :
 \[\begin{aligned}\det A_{n,j}&=\det(\bar C_1,\dots,\bar C_{j-1},\bar C_{j+1},\dots,\bar C_{n-1},\lambda\bar C'_n+\mu\bar C''_n)\\&=\lambda\det(\bar C_1,\dots,\bar C_{j-1},\bar C_{j+1},\dots,\bar C_{n-1},\bar C'_n)\\&\quad+\mu\det(\bar C_1,\dots,\bar C_{j-1},\bar C_{j+1},\dots,\bar C_{n-1},\bar C''_n)\\&=\lambda\det B_{n,j}+\mu\det M_{n,j}.\end{aligned}\]
 Finalement, en mettant de côté dans la somme le $n$-ème terme :
-\[\begin{aligned}\det A&=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{1,2}+\dots+(-1)^{n+n}a_{n,n}\det A_{n,n}\\&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}\det A_{n,j}\Bigr)+(-1)^{2n}a_{n,n}\det A_{n,n}\\&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}(\lambda\det B_{n,j}+\mu\det M_{n,j})\Bigr)\\&\quad+(-1)^{2n}(\lambda b_{n,n}+\mu m_{n,n})\det A_{n,n}\\&=\lambda\sum_{j=1}^n(-1)^{n+j}b_{n,j}\det B_{n,j}+\mu\sum_{j=1}^n(-1)^{n+j}m_{n,j}\det M_{n,j}\\&=\lambda\det B+\mu\det M.\end{aligned}\]
+\[\begin{aligned}\det A&=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{n,2}+\dots+(-1)^{n+n}a_{n,n}\det A_{n,n}\\&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}\det A_{n,j}\Bigr)+(-1)^{2n}a_{n,n}\det A_{n,n}\\&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}(\lambda\det B_{n,j}+\mu\det M_{n,j})\Bigr)\\&\quad+(-1)^{2n}(\lambda b_{n,n}+\mu m_{n,n})\det A_{n,n}\\&=\lambda\sum_{j=1}^n(-1)^{n+j}b_{n,j}\det B_{n,j}+\mu\sum_{j=1}^n(-1)^{n+j}m_{n,j}\det M_{n,j}\\&=\lambda\det B+\mu\det M.\end{aligned}\]
 La démonstration est similaire pour les autres colonnes (on peut aussi utiliser la propriété (ii) ci-dessous).
 
 \textit{Propriété (ii).} Supposons que $C_r=C_s$ avec $r<s$. Si $k$ est différent de $r$ et de $s$, la matrice $A_{n,k}$ possède encore deux colonnes identiques $\bar C_r$ et $\bar C_s$. Par hypothèse de récurrence, $\det A_{n,k}=0$. Par conséquent,
-\[\det A=(-1)^{n+r}\det A_{n,r}+(-1)^{n+s}\det A_{n,s}.\]
+\[\det A=(-1)^{n+r}a_{n,r}\det A_{n,r}+(-1)^{n+s}a_{n,s}\det A_{n,s}.\]
 Or $A_{n,r}$ et $A_{n,s}$ possèdent les mêmes colonnes : $A_{n,r}=(\bar C_1,\dots,\bar C_{r-1},\bar C_{r+1},\dots,\bar C_s,\dots,\bar C_n)$ et $A_{n,s}=(\bar C_1,\dots,\bar C_r,\dots,\bar C_{s-1},\bar C_{s+1},\dots,\bar C_n)$, car $\bar C_r=\bar C_s$. Pour passer de $A_{n,s}$ à $A_{n,r}$, il faut faire $s-r-1$ échanges successifs de colonnes $\bar C_j\leftrightarrow\bar C_{j+1}$ qui, par hypothèse de récurrence, changent le signe par $(-1)^{s-r-1}$ : $\det A_{n,s}=(-1)^{s-r-1}\det A_{n,r}$. On en conclut que
-\[\det A=\bigl((-1)^{n+r}+(-1)^{n+2s-r-1}\bigr)\det A_{n,r}=0.\]
+\[\det A=a_{n,r}\bigl((-1)^{n+r}+(-1)^{n+2s-r-1}\bigr)\det A_{n,r}=0\qquad(\text{car }a_{n,r}=a_{n,s}).\]
 
 \textit{Propriété (iii).} Pour $A=I_n$, les coefficients vérifient $a_{i,j}=1$ si $i=j$ et $a_{i,j}=0$ si $i\ne j$. Donc $\det I_n=(-1)^{n+n}\det A_{n,n}$. Or $A_{n,n}$, obtenue en supprimant la dernière ligne et la dernière colonne de $I_n$, est la matrice identité $I_{n-1}$. Par hypothèse de récurrence, $\det I_{n-1}=1$. On en déduit $\det I_n=1$.
 
@@ -72,7 +72,7 @@ chaque déterminant contenant deux colonnes identiques (la $k$-ème et la $j$-è
 
 % [R141]
 \textit{Deuxième preuve.} Soient $A=(C_1,\dots,C_n)$ et $\lambda\in\K$. Alors $\lambda A=(\lambda C_1,\dots,\lambda C_n)$. On utilise la linéarité successivement sur chacune des colonnes jusqu'à obtenir $\lambda\times\dots\times\lambda\det A$ :
-\[\det(\lambda A)=\det(\lambda C_1,\lambda C_2,\dots,\lambda C_n)=\lambda\det(C_1,\lambda C_2,\dots,\lambda C_n)=\lambda\lambda\]
+\[\det(\lambda A)=\det(\lambda C_1,\lambda C_2,\dots,\lambda C_n)=\lambda\det(C_1,\lambda C_2,\dots,\lambda C_n)=\dots=\lambda^n\det(A).\]
 
 % [R142]
 \textit{Troisième preuve.}
@@ -93,7 +93,7 @@ Si $B$ est obtenue par l'opération $C_j\leftarrow C_j+\lambda C_k$, avec $k\ne 
 \[\begin{aligned}&\det(C_1,\dots,C_{j-1},C_j+\lambda C_k,C_{j+1},\dots,C_k,\dots,C_n)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n)+\lambda\det(C_1,\dots,C_{j-1},C_k,C_{j+1},\dots,C_k,\dots,C_n)\\&\quad=\det A+\lambda\times0=\det A.\end{aligned}\]
 
 (i*) Ajout d'une combinaison linéaire :
-\[\begin{aligned}&\det\Bigl(C_1,\dots,C_{j-1},C_j+\sum_{k=1}^n\lambda_kC_k,C_{j+1},\dots,C_n\Bigr)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n)+\sum_{k=1,\,k\ne j}^n\lambda_k\det(C_1,\dots,C_{j-1},C_k,C_{j+1},\dots,C_n)\\&\quad=\det A=\sum_{k=1}^n\lambda_k\times0=\det A.\end{aligned}\]
+\[\begin{aligned}&\det\Bigl(C_1,\dots,C_{j-1},C_j+\sum_{k=1,\,k\ne j}^n\lambda_kC_k,C_{j+1},\dots,C_n\Bigr)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n)+\sum_{k=1,\,k\ne j}^n\lambda_k\det(C_1,\dots,C_{j-1},C_k,C_{j+1},\dots,C_n)\\&\quad=\det A+\sum_{k=1,\,k\ne j}^n\lambda_k\times0=\det A.\end{aligned}\]
 
 (ii) La multiplication d'une colonne par $\lambda$ est la linéarité de la définition.
 
@@ -101,7 +101,7 @@ Si $B$ est obtenue par l'opération $C_j\leftarrow C_j+\lambda C_k$, avec $k\ne 
 
 % [R155]
 \textit{Deuxième preuve.} L'échange et la multiplication découlent de la définition du déterminant. La transvection s'obtient comme suit :
-\[\begin{aligned}&\det(C_1,\dots,C_j+\lambda C_i,\dots,C_n)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n)+\lambda\det(C_1,\dots,C_i,\dots,C_n)\\&\quad=\det(C_1,\dots,C_j+\lambda C_i,\dots,C_n),\end{aligned}\]
+\[\begin{aligned}&\det(C_1,\dots,C_j+\lambda C_i,\dots,C_n)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n)+\lambda\det(C_1,\dots,C_i,\dots,C_n)\\&\quad=\det(C_1,\dots,C_j,\dots,C_n),\end{aligned}\]
 car $\det(C_1,\dots,C_i,\dots,C_n)=0$ : c'est le déterminant d'une matrice dont deux colonnes ($C_i$ en positions $i$ et $j$) sont identiques.
 
 % [R156]

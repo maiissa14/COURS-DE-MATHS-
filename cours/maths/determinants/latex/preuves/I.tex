@@ -17,7 +17,7 @@ Dans la suite, on suppose que les vecteurs ne sont pas colinéaires. Si $a\neq0$
 \textit{Figure à extraire : source L5, page 3, légende « Transformation d'un parallélogramme en un parallélogramme de même aire ».}
 
 Cette opération ne change pas non plus le déterminant, car on a toujours :
-\[\det(\vec u,\vec v\,')=\det\begin{pmatrix}a&0\\b&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
+\[\det(\vec u,\vec v\,')=\det\begin{pmatrix}a&0\\c&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
 On pose alors $\vec u\,'=\begin{pmatrix}a\\0\end{pmatrix}$ : c'est un vecteur horizontal. Encore une fois, l'opération consistant à remplacer $\vec u$ par $\vec u\,'$ ne change ni l'aire des parallélogrammes ni le déterminant, car
 \[\det(\vec u\,',\vec v\,')=\det\begin{pmatrix}a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
 
@@ -48,7 +48,7 @@ Si $\vec u=x\vec\imath+y\vec\jmath$ et $\vec v=x'\vec\imath+y'\vec\jmath$, alors
 Posons $\varphi:\begin{pmatrix}a&b\\c&d\end{pmatrix}\mapsto ad-bc$.
 \begin{itemize}[nosep]
 \item Soient $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $B=\begin{pmatrix}a'&b\\c'&d\end{pmatrix}$ et $(\lambda,\mu)\in\K^2$. Alors on a :
-\[\varphi(\lambda A+\mu B)=(\lambda a+\mu a')d-(\lambda c+\mu c')b=\lambda(ad-bc)+\mu(a'd-bc')=\lambda\varphi(A)+\mu\varphi(B).\]
+\[\varphi\begin{pmatrix}\lambda a+\mu a'&b\\\lambda c+\mu c'&d\end{pmatrix}=(\lambda a+\mu a')d-(\lambda c+\mu c')b=\lambda(ad-bc)+\mu(a'd-bc')=\lambda\varphi(A)+\mu\varphi(B).\]
 Cela montre que l'application $\varphi$ est linéaire par rapport à la première colonne de sa variable. On montre de même la linéarité par rapport à la seconde colonne.
 \item Soient $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $B=\begin{pmatrix}b&a\\d&c\end{pmatrix}$. Alors $\varphi(B)=bc-ad=-(ad-bc)=-\varphi(A)$, ce qui montre que l'application $\varphi$ est antisymétrique par rapport aux colonnes de sa variable.
 \item Enfin, $\varphi(I_2)=1\times1-0\times0=1$.
@@ -80,8 +80,8 @@ Dans ce cas, $A$ est inversible d'inverse $A^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d
 Posons
 \[\begin{aligned}\varphi:A\mapsto{}&a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3}\\&-a_{3,1}a_{2,2}a_{1,3}-a_{1,1}a_{3,2}a_{2,3}-a_{2,1}a_{1,2}a_{3,3}.\end{aligned}\]
 \begin{itemize}[nosep]
-\item Soient $A\in\mathcal M_3(\K)$ et $B\in\mathcal M_3(\K)$ obtenue en remplaçant la première colonne de $A$ par la colonne $\begin{pmatrix}a'_{1,1}\\a'_{2,1}\\a'_{3,1}\end{pmatrix}$. Soit $(\lambda,\mu)\in\K^2$. Alors on a :
-\[\begin{aligned}\varphi(\lambda A+\mu B)={}&(\lambda a_{1,1}+\mu a'_{1,1})a_{2,2}a_{3,3}+(\lambda a_{2,1}+\mu a'_{2,1})a_{3,2}a_{1,3}+(\lambda a_{3,1}+\mu a'_{3,1})a_{1,2}a_{2,3}\\&-(\lambda a_{3,1}+\mu a'_{3,1})a_{2,2}a_{1,3}-(\lambda a_{1,1}+\mu a'_{1,1})a_{3,2}a_{2,3}-(\lambda a_{2,1}+\mu a'_{2,1})a_{1,2}a_{3,3}\\={}&\lambda\varphi(A)+\mu\varphi(B).\end{aligned}\]
+\item Soient $A\in\mathcal M_3(\K)$ et $B\in\mathcal M_3(\K)$ obtenue en remplaçant la première colonne de $A$ par la colonne $\begin{pmatrix}a'_{1,1}\\a'_{2,1}\\a'_{3,1}\end{pmatrix}$. Soit $(\lambda,\mu)\in\K^2$. En notant $C_1$ et $C'_1$ les premières colonnes de $A$ et de $B$, et $M$ la matrice de première colonne $\lambda C_1+\mu C'_1$ dont les autres colonnes sont celles de $A$, on a :
+\[\begin{aligned}\varphi(M)={}&(\lambda a_{1,1}+\mu a'_{1,1})a_{2,2}a_{3,3}+(\lambda a_{2,1}+\mu a'_{2,1})a_{3,2}a_{1,3}+(\lambda a_{3,1}+\mu a'_{3,1})a_{1,2}a_{2,3}\\&-(\lambda a_{3,1}+\mu a'_{3,1})a_{2,2}a_{1,3}-(\lambda a_{1,1}+\mu a'_{1,1})a_{3,2}a_{2,3}-(\lambda a_{2,1}+\mu a'_{2,1})a_{1,2}a_{3,3}\\={}&\lambda\varphi(A)+\mu\varphi(B).\end{aligned}\]
 Cela montre que l'application $\varphi$ est linéaire par rapport à la première colonne de sa variable. On montre de même la linéarité par rapport aux deux autres colonnes.
 \item Soient $A\in\mathcal M_3(\K)$ et $B$ obtenue en échangeant les deux premières colonnes de la matrice $A$. Alors on a :
 \[\begin{aligned}\varphi(B)={}&a_{1,2}a_{2,1}a_{3,3}+a_{2,2}a_{3,1}a_{1,3}+a_{3,2}a_{1,1}a_{2,3}\\&-a_{3,2}a_{2,1}a_{1,3}-a_{1,2}a_{3,1}a_{2,3}-a_{2,2}a_{1,1}a_{3,3}=-\varphi(A),\end{aligned}\]

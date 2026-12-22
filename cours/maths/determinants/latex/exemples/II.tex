@@ -24,7 +24,7 @@ par linéarité sur la troisième colonne.
 Calculer $d_1=\begin{vmatrix}0&1\\1&0\end{vmatrix}$ et $d_2=\begin{vmatrix}0&0&1\\0&1&0\\1&0&0\end{vmatrix}$.
 
 \textit{Correction.}
-\[d_1\underset{C_1\leftrightarrow C_2}{=}-\begin{vmatrix}1&0\\0&1\end{vmatrix}=-1,\qquad d_2\underset{C_1\leftrightarrow C_3}{=}\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}=-\det(I_3)=-1.\]
+\[d_1\underset{C_1\leftrightarrow C_2}{=}-\begin{vmatrix}1&0\\0&1\end{vmatrix}=-1,\qquad d_2\underset{C_1\leftrightarrow C_3}{=}-\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}=-\det(I_3)=-1.\]
 De même, pour une matrice d'ordre 4 :
 \[d_4=\begin{vmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{vmatrix}\underset{C_1\leftrightarrow C_4,\ C_2\leftrightarrow C_3}{=}\begin{vmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{vmatrix}=1.\]
 
@@ -42,7 +42,7 @@ En notant $\mathcal B$ la base canonique de $\K^n$ : $\det(I_n)=\det_{\mathcal B
 \exemple{Identité, multiple de l'identité et matrice antidiagonale}{R145}
 Soit $n\in\N^*$. Calculer les déterminants des matrices $A=I_n$, $B=\lambda I_n$ ($\lambda\in\K$) et
 \[C_n=\begin{pmatrix}0&\cdots&0&1\\\vdots&&1&0\\0&&&\vdots\\1&0&\cdots&0\end{pmatrix}\in\mathcal M_n(\R).\]
-\textit{Correction.} $\det A=1$, $\det B=\lambda^n$, $\det C_n=-1$ si $n=2K+1$, $\det C_n=1$ si $n=2K$.
+\textit{Correction.} $\det A=1$, $\det B=\lambda^n$, $\det C_n=(-1)^{n(n-1)/2}$.
 
 De plus :
 \[\det C_n=\begin{cases}(-1)^{n/2}&\text{si }n\equiv0\ [2]\\(-1)^{\frac{n-1}2}&\text{si }n\equiv1\ [2]\end{cases}=\begin{cases}1&\text{si }n\equiv0\ [4]\\1&\text{si }n\equiv1\ [4]\\-1&\text{si }n\equiv2\ [4]\\-1&\text{si }n\equiv3\ [4].\end{cases}\]
