@@ -1,0 +1,151 @@
+\partieannexe{III}{Calcul des déterminants}
+
+% [R238]
+\begin{methode}{Manipuler les lignes et les colonnes d'un déterminant}{R238}
+\seraccrocheA{III.A.3}
+\Pour manipuler les lignes ou les colonnes d'un déterminant, on note $A\in\mathcal M_n(\K)$, $C_1,\dots,C_n$ ses colonnes et $\det A=\det(C_1,\dots,C_n)$.
+\begin{itemize}
+\item Lorsqu'on ajoute à $C_j$ une combinaison des autres colonnes, le déterminant est inchangé :
+\[\det\Big(C_1,\dots,C_j+\sum_{i\neq j}\lambda_iC_i,\dots,C_n\Big)=\det(C_1,\dots,C_j,\dots,C_n).\]
+\item Si $C_j=C'_j+C''_j$, le déterminant est la somme des deux déterminants obtenus :
+\[\det(C_1,\dots,C'_j+C''_j,\dots,C_n)=\det(C_1,\dots,C'_j,\dots,C_n)+\det(C_1,\dots,C''_j,\dots,C_n).\]
+\item Lorsqu'on échange deux colonnes $C_i\leftrightarrow C_j$ ($i\neq j$), le déterminant change de signe :
+\[\det(C_1,\dots,C_i,\dots,C_j,\dots,C_n)=-\det(C_1,\dots,C_j,\dots,C_i,\dots,C_n).\]
+\item Lorsqu'on multiplie \textbf{une} colonne par $\lambda\in\K$, $\det A$ est multiplié par $\lambda$ (l'opération n'est élémentaire, c'est-à-dire réversible, que si $\lambda\neq0$) :
+\[\det(C_1,\dots,\lambda C_j,\dots,C_n)=\lambda\det(C_1,\dots,C_j,\dots,C_n).\]
+\item Lorsqu'on multiplie \textbf{toutes} les colonnes par $\lambda\in\K$, $\det A$ est multiplié par $\lambda^n$ :
+\[\det(\lambda C_1,\dots,\lambda C_n)=\lambda^n\det(C_1,\dots,C_n).\]
+\end{itemize}
+Comme le déterminant d'une matrice est égal à celui de sa transposée, les mêmes règles valent pour les lignes.
+
+Ces règles permettent soit de prouver que le déterminant est nul, soit d'introduire dans une colonne (ou une ligne) un maximum de $0$ afin de développer ensuite par rapport à elle. Ces manipulations changent les coefficients de la matrice, mais, pour les ajouts de combinaisons, le déterminant reste identique.
+\end{methode}
+
+% [R239]
+\begin{methode}{Calcul par triangulation (pivot de Gauss)}{R239}
+\seraccrocheA{III.A.3}
+\Pour calculer un déterminant par triangulation, on le ramène, par des opérations élémentaires sur les lignes ou les colonnes, à un déterminant triangulaire (éventuellement triangulaire par blocs, hors programme PTSI et PT), comme on échelonne un système linéaire ; on fait alors le produit des coefficients diagonaux.
+
+Attention, les opérations du pivot modifient le déterminant (ci-dessous pour les lignes, de même pour les colonnes) :
+\begin{itemize}
+\item l'échange $L_i\leftrightarrow L_j$ ($i\neq j$) multiplie le déterminant par $-1$ ;
+\item la multiplication $L_i\leftarrow\lambda L_i$ d'une ligne multiplie le déterminant par $\lambda$ ;
+\item l'opération $L_i\leftarrow L_i+\sum_{j\neq i}\lambda_jL_j$ n'a pas d'effet.
+\end{itemize}
+Il faut y prendre garde : par exemple, l'opération $L_1\leftarrow L_2-L_1$ multiplie le déterminant par $-1$, et l'opération $C_3\leftarrow2C_3-C_1-C_2$ le multiplie par $2$.
+\end{methode}
+
+% [R240]
+\begin{methode}{Algorithme de Gauss avec les matrices élémentaires}{R240}
+\seraccrocheA{III.A.3}
+Dans la suite, on note $Q$ la matrice d'une opération élémentaire.
+
+\Pour calculer $\det A$, on multiplie successivement $A$ par des matrices élémentaires $Q_1,\dots,Q_r$ jusqu'à obtenir une matrice échelonnée, donc triangulaire, $T=AQ_1\cdots Q_r$. On a alors
+\[\det T=\det(AQ_1\cdots Q_{r-1})\det Q_r=\cdots=\det A\cdot\det Q_1\cdot\det Q_2\cdots\det Q_r.\]
+Comme on sait calculer le déterminant de la matrice triangulaire $T$ et ceux des matrices élémentaires $Q_i$, on en déduit $\det A$.
+\end{methode}
+
+% [R258]
+\begin{methode}{Signes des cofacteurs en échiquier}{R258}
+\seraccrocheA{III.B.1}
+\Pour savoir si $\gamma_{i,j}=+\Delta_{i,j}$ ou $\gamma_{i,j}=-\Delta_{i,j}$, on associe les signes suivant le schéma d'un échiquier :
+\[\begin{pmatrix}+&-&+&-&\cdots\\-&+&-&+&\cdots\\+&-&+&-&\cdots\\\vdots&\vdots&\vdots&\vdots&\ddots\end{pmatrix}\]
+Ainsi $\gamma_{1,1}=+\Delta_{1,1}$, $\gamma_{1,2}=-\Delta_{1,2}$, $\gamma_{2,1}=-\Delta_{2,1}$, etc.
+\end{methode}
+
+% [R279]
+\begin{methode}{Panorama des méthodes de calcul}{R279}
+\seraccrocheA{III.B.3}
+\Pour calculer le déterminant d'une matrice $A\in\mathcal M_n(\K)$, plusieurs méthodes sont possibles.
+\begin{itemize}
+\item Si $A\in\mathcal M_2(\K)$, on effectue un produit en croix.
+\item Si $A$ est triangulaire (ou triangulaire par blocs), son déterminant est le produit des coefficients diagonaux.
+\item Sinon, on triangule la matrice par opérations élémentaires sur les lignes ou les colonnes (pivot de Gauss) ; ou bien on développe suivant une ligne ou une colonne.
+\item On peut aussi faire apparaître un maximum de $0$ sur une ligne ou une colonne, puis développer par rapport à elle.
+\item Si la somme des coefficients de chaque ligne donne le même résultat, on remplace la première colonne par la somme des colonnes, on annule tous ses coefficients sauf un, puis on développe par rapport à cette colonne.
+\item Pour un déterminant $D_n$ d'ordre $n$, on peut utiliser une méthode implicite : en développant, on met en évidence une relation de récurrence entre $D_n$ et $D_{n-1}$ (ou $D_{n-2}$), puis on trouve le résultat à l'ordre $n$ par un raisonnement en cascade ou par récurrence.
+\end{itemize}
+Pour les matrices triangulaires par blocs, voir le théorème~\ref{e:R230} : son déterminant est le produit des déterminants des blocs diagonaux (hors programme PTSI et PT).
+\end{methode}
+
+% [R280]
+\begin{methode}{Ordre 2 : produit en croix}{R280}
+\seraccrocheA{III.B.3}
+\Pour une matrice d'ordre 2, on obtient le déterminant comme un produit en croix des coefficients, par exemple en développant suivant la première colonne :
+\[\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{2,1}&a_{2,2}\end{vmatrix}=a_{1,1}a_{2,2}-a_{2,1}a_{1,2}.\]
+\end{methode}
+
+% [R281]
+\begin{methode}{Ordre 3 : développement selon la dernière colonne}{R281}
+\seraccrocheA{III.B.3}
+\Pour une matrice d'ordre 3, on développe (ici par rapport à la dernière colonne) en une combinaison linéaire de trois déterminants d'ordre 2, obtenus en barrant la colonne 3 et respectivement les lignes 1, 2, 3 :
+\[\begin{aligned}
+\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}&=+a_{1,3}\begin{vmatrix}a_{2,1}&a_{2,2}\\a_{3,1}&a_{3,2}\end{vmatrix}-a_{2,3}\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{3,1}&a_{3,2}\end{vmatrix}\\
+&\quad+a_{3,3}\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{2,1}&a_{2,2}\end{vmatrix}.
+\end{aligned}\]
+Plus généralement, on peut développer par rapport à la ligne ou colonne de son choix : chaque coefficient $a_{i,j}$ de la rangée, affecté du signe $(-1)^{i+j}$, est multiplié par $\det A_{i,j}$. Pour les signes :
+\[\begin{vmatrix}+&-&+\\-&+&-\\+&-&+\end{vmatrix}\]
+\end{methode}
+
+% [R282]
+\begin{methode}{Retrouver les formules d'ordres 2 et 3 par développement}{R282}
+\seraccrocheA{III.B.3}
+\Pour retrouver l'expression d'un déterminant d'ordre 2, on développe suivant la première colonne : $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$.
+
+\Pour l'ordre 3, on développe suivant la troisième colonne puis on utilise l'expression d'un déterminant d'ordre 2 :
+\[\begin{aligned}
+\det A&=a_{3,3}\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{2,1}&a_{2,2}\end{vmatrix}-a_{2,3}\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{3,1}&a_{3,2}\end{vmatrix}+a_{1,3}\begin{vmatrix}a_{2,1}&a_{2,2}\\a_{3,1}&a_{3,2}\end{vmatrix}\\
+&=a_{3,3}(a_{1,1}a_{2,2}-a_{2,1}a_{1,2})-a_{2,3}(a_{1,1}a_{3,2}-a_{3,1}a_{1,2})\\
+&\quad+a_{1,3}(a_{2,1}a_{3,2}-a_{3,1}a_{2,2})\\
+&=a_{1,1}a_{2,2}a_{3,3}+a_{3,1}a_{1,2}a_{2,3}+a_{2,1}a_{3,2}a_{1,3}\\
+&\quad-a_{2,1}a_{1,2}a_{3,3}-a_{1,1}a_{3,2}a_{2,3}-a_{3,1}a_{2,2}a_{1,3}.
+\end{aligned}\]
+\end{methode}
+
+% [R283]
+\begin{methode}{Développer suivant une ligne ou une colonne}{R283}
+\seraccrocheA{III.B.3}
+\Pour calculer un déterminant d'ordre $n\ge3$, on peut le développer par rapport à une de ses lignes ou de ses colonnes : on obtient une combinaison linéaire de $n$ déterminants d'ordre $n-1$. On peut itérer ce processus pour se ramener à des déterminants d'ordre 2.
+\end{methode}
+
+% [R284]
+\begin{methode}{Choisir la rangée qui a le plus de zéros}{R284}
+\seraccrocheA{III.B.3}
+\Pour limiter les calculs, à chaque étape :
+\begin{itemize}
+\item on repère la colonne ou la ligne avec le plus de zéros et les coefficients les plus simples (des $1$, des $-1$, \ldots) ;
+\item on développe selon cette ligne ou colonne ;
+\item on place des signes $+$ et $-$ au niveau des coefficients de cette ligne ou colonne en commençant par un $+$ en haut à droite et en alternant ;
+\item pour chacun des coefficients $a_{i,j}$, on extrait la matrice $A_{i,j}$ associée.
+\end{itemize}
+Au besoin, on effectue d'abord des opérations sur les lignes ou les colonnes pour faire apparaître des coefficients nuls. En règle générale, il vaut mieux privilégier le pivot.
+\end{methode}
+
+% [R285]
+\begin{methode}{Faire apparaître des zéros, puis développer}{R285}
+\seraccrocheA{III.B.3}
+\Pour calculer le déterminant d'une matrice carrée $A$ d'ordre $n$ :
+\begin{enumerate}
+\item effectuer des manipulations sur les lignes ou les colonnes pour faire apparaître des zéros (on cherche à obtenir une ligne ou une colonne de zéros sauf une valeur) ;
+\item développer par rapport à une ligne ou une colonne comportant un maximum de zéros : on se ramène ainsi à des déterminants avec une ligne et une colonne de moins ;
+\item reprendre à l'étape 1 jusqu'à se ramener à des déterminants de taille $2\times2$.
+\end{enumerate}
+\end{methode}
+
+% [R288]
+\begin{methode}{Ajouter toutes les lignes ou colonnes puis factoriser}{R288}
+\seraccrocheA{III.B.3}
+\Pour les déterminants très réguliers, plus ou moins symétriques, il est souvent intéressant de commencer par l'une des opérations $L_1\leftarrow L_1+\ldots+L_n$ ou $C_1\leftarrow C_1+\ldots+C_n$. Si la ligne ou colonne obtenue est constante de valeur $x$, on sort $x$ en facteur ; elle est alors constante de valeur $1$ et facile à annuler par le pivot.
+
+Ainsi, si la somme des coefficients de chaque ligne donne le même résultat, on remplace la première colonne par la somme des colonnes, on annule tous ses coefficients sauf un, puis on développe par rapport à cette colonne.
+\end{methode}
+
+% [R295]
+\begin{methode}{Calculer un déterminant d'ordre n par récurrence}{R295}
+\seraccrocheA{III.C.1}
+\Pour obtenir l'expression d'un déterminant $D_n$ d'ordre $n$ en fonction de $n$, on démontre que $D_n$ est le terme général d'une suite récurrente :
+\begin{enumerate}
+\item soit $n\in\N^*$ arbitraire ; on développe $D_n$ suivant une ligne ou une colonne afin de mettre en évidence une relation entre $D_n$ et $D_{n-1}$ ; il faut parfois développer suivant une deuxième ligne ou colonne pour avoir une relation entre $D_n$, $D_{n-1}$ et $D_{n-2}$ ;
+\item la relation de récurrence et les valeurs initiales $D_1$, $D_2$ permettent d'obtenir l'expression de $D_n$, par un raisonnement en cascade ou par récurrence.
+\end{enumerate}
+\end{methode}

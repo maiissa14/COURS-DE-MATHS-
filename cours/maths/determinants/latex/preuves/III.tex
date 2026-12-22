@@ -1,0 +1,166 @@
+\partieannexe{III}{Calcul des déterminants}
+
+% [R213]
+\preuve{Propriété~\ref{e:R212}}{R213}
+Soit $A=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\in\mathcal M_n(\K)$. On utilise la linéarité successivement sur chacune des colonnes jusqu'à obtenir $\lambda_1\times\cdots\times\lambda_n\det(I_n)$. En raisonnant par pointillés :
+\[\begin{aligned}
+\det A&=\begin{vmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_n\end{vmatrix}=\lambda_1\begin{vmatrix}1&0&0\\0&\lambda_2&0\\0&0&\lambda_n\end{vmatrix}=\lambda_1\lambda_2\begin{vmatrix}1&0&0\\0&1&0\\0&0&\lambda_n\end{vmatrix}\\
+&=\ldots=\lambda_1\lambda_n\det I_n=\lambda_1\ldots\lambda_n.
+\end{aligned}\]
+\finpreuve
+
+% [R215]
+\preuve{Proposition~\ref{e:R214}}{R215}
+Considérons l'application
+\[\varphi:B\mapsto\det\left(\begin{array}{c|c}B&*\\\hline0&1\end{array}\right)\]
+définie sur $\mathcal M_{n-1}(\K)$. L'application $\varphi$ est évidemment linéaire et antisymétrique par rapport aux colonnes. Par ailleurs, $\varphi(I_{n-1})=1$ (voir l'exemple page~\pageref{ex:R228}). D'après le théorème d'existence et d'unicité du déterminant (II.A.2), pour tout $B\in\mathcal M_{n-1}(\K)$, on a $\varphi(B)=\det B$.
+
+Par linéarité du déterminant par rapport à la dernière ligne puis par application du point précédent, on a :
+\[\det\left(\begin{array}{c|c}A_{n,n}&*\\\hline0&a_{n,n}\end{array}\right)=a_{n,n}\det\left(\begin{array}{c|c}A_{n,n}&*\\\hline0&1\end{array}\right)=a_{n,n}\varphi(A_{n,n})=a_{n,n}\det A_{n,n}.\]
+\finpreuve
+
+% [R217]
+\preuve{Corollaire~\ref{e:R216}}{R217}
+C'est une conséquence directe de la proposition~\ref{e:R214} et de la conservation du déterminant par transposition.
+\finpreuve
+
+% [R219]
+\preuve{Propriété~\ref{e:R218}, première preuve}{R219}
+Comme le déterminant d'une matrice est égal au déterminant de sa transposée, il suffit de démontrer le résultat pour les matrices triangulaires supérieures.
+
+Si $A$ est triangulaire supérieure, la proposition~\ref{e:R214} donne $\det A=a_{n,n}\det A_{n,n}$, où $A_{n,n}$ est la matrice extraite de $A$ obtenue en supprimant la dernière ligne et la dernière colonne. Le résultat est alors immédiat par récurrence.
+\finpreuve
+
+% [R220]
+\preuve{Propriété~\ref{e:R218}, deuxième preuve}{R220}
+Notons $T=(a_{i,j})_{1\le i,j\le n}$ la matrice triangulaire (ici supérieure) de $\mathcal M_n(\K)$, c'est-à-dire que $\forall(i,j)\in\intn1n^2$, $i>j\implies a_{i,j}=0$. On raisonne par pointillés.
+
+Par linéarité selon la première colonne, on factorise par $a_{1,1}$ et elle devient : $\begin{pmatrix}1\\0\\\ldots\\0\end{pmatrix}=a_{1,1}$.
+
+Puis, pour $j\neq1$, $C_j\leftarrow C_j-a_{i,j}\times C_1$ pour obtenir :
+\[\begin{pmatrix}I_1&0_{1,n-1}\\0_{n-1,1}&T_{n-1}\end{pmatrix},\]
+où $T_{n-1}$ est triangulaire supérieure. On réitère le procédé sur $T_{n-1}$, jusqu'à avoir
+\[a_{1,1}\times a_{2,2}\times\ldots\times a_{n-1},a_{n-1}\begin{bmatrix}I_{n-1}&0_{n-1}\\0_{1,n-1}&a_{n,n}\end{bmatrix}=a_{1,1}\times\ldots\times a_{n,n}=I_n=\prod_{i=1}^na_{i,i}.\]
+\finpreuve
+
+% [R221]
+\preuve{Propriété~\ref{e:R218}, troisième preuve}{R221}
+On développe par rapport à la première colonne, puis la deuxième, et ainsi de suite :
+\[\begin{aligned}
+\begin{vmatrix}a_{1,1}&a_{1,2}&\dots&\dots&a_{1,n}\\0&a_{2,2}&\dots&\dots&a_{2,n}\\0&0&\ddots&&\vdots\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&\dots&0&a_{n,n}\end{vmatrix}
+&=(-1)^{1+1}a_{1,1}\begin{vmatrix}a_{2,2}&\dots&\dots&a_{2,n}\\0&\ddots&&\vdots\\\vdots&\ddots&\ddots&\vdots\\0&\dots&0&a_{n,n}\end{vmatrix}\\
+&=(-1)^{1+1}a_{1,1}(-1)^{2+2}a_{2,2}\dots(-1)^{n+n}a_{n,n}=\prod_{i=1}^na_{i,i}.
+\end{aligned}\]
+\finpreuve
+
+% [R222]
+\preuve{Propriété~\ref{e:R218}, quatrième preuve}{R222}
+On traite le cas des matrices triangulaires supérieures (le cas des matrices triangulaires inférieures est identique). Soit donc
+\[A=\begin{pmatrix}a_{1,1}&a_{1,2}&a_{1,3}&\cdots&a_{1,n}\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{pmatrix}.\]
+On utilise l'algorithme du pivot de Gauss (sur les colonnes, alors qu'il est en général défini sur les lignes). Par linéarité par rapport à la première colonne, on a
+\[\det A=a_{1,1}\begin{vmatrix}1&a_{1,2}&a_{1,3}&\cdots&a_{1,n}\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix}.\]
+Pour $j\ge2$, on effectue l'opération élémentaire $C_j\leftarrow C_j-a_{1,j}C_1$. Ceci ne modifie pas le déterminant (II.C.1). Il vient donc
+\[\det A=a_{1,1}\begin{vmatrix}1&0&0&\cdots&0\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix}.\]
+Par linéarité par rapport à la deuxième colonne, on en déduit
+\[\det A=a_{1,1}\cdot a_{2,2}\begin{vmatrix}1&0&0&\cdots&0\\0&1&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix},\]
+et l'on continue ainsi jusqu'à avoir parcouru toutes les colonnes de la matrice. Au bout de $n$ étapes, on a obtenu
+\[\det A=a_{1,1}\cdot a_{2,2}\cdots a_{n,n}\cdot\det I_n,\]
+d'où le résultat, car $\det I_n=1$.
+\finpreuve
+
+% [R223]
+\preuve{Propriété~\ref{e:R218}, cinquième preuve (hors programme PTSI et PT)}{R223}
+Cette preuve utilise la formule du déterminant par les permutations (partie V).
+
+Supposons $A$ triangulaire, mettons triangulaire supérieure. Par définition,
+\[\det A=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{\sigma(i),i}.\]
+Le produit est nul dès lors qu'il existe $i_0$ tel que $\sigma(i_0)>i_0$. On montre par récurrence que :
+\[\big(\forall i\in\intn1n,\ \sigma(i)\le i\big)\implies\big(\forall i\in\intn1n,\ \sigma(i)=i\big),\quad\text{c'est-à-dire }\sigma=\mathrm{id}.\]
+Ainsi, $\det A=\varepsilon(\mathrm{id})\prod_{i=1}^na_{\mathrm{id}(i),i}=a_{1,1}\times a_{2,2}\times\cdots\times a_{n,n}$.
+\finpreuve
+
+% [R233]
+\preuve{Théorème~\ref{e:R230}, première preuve (hors programme PTSI et PT)}{R233}
+Cette preuve utilise les formes multilinéaires alternées et la formule par les permutations (partie V). L'invariance par transposition permet de ne travailler qu'avec des matrices triangulaires supérieures par blocs.
+
+\textbf{Cas d'une matrice triangulaire tout court.} Soit $A\in\mathcal M_n(\K)$ triangulaire supérieure. Dans la relation
+\[\det A=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{\sigma(i),i},\]
+si le terme associé à une permutation $\sigma$ est non nul, alors $a_{\sigma(i),i}\neq0$ pour tout $i\in\intn1n$, donc $\sigma(i)\le i$ ; nous montrons par récurrence forte qu'en réalité $\sigma(i)=i$.
+
+\emph{Initialisation :} $\sigma(1)=1$ car $\sigma(1)\le1$ et $\sigma(1)\in\intn1n$.
+
+\emph{Hérédité :} soit $i\in\intn1{n-1}$. On suppose que $\sigma(j)=j$ pour tout $j\in\intn1i$. Nous savons d'une part que $\sigma(i+1)\le i+1$, mais aussi d'autre part que $\sigma(i+1)\notin\intn1i$ par hypothèse de récurrence et injectivité de $\sigma$, donc $\sigma(i+1)=i+1$.
+
+En d'autres termes, si le terme associé à une permutation $\sigma$ est non nul, forcément $\sigma=\mathrm{id}$. Comme voulu : $\det A=\varepsilon(\mathrm{id})\prod_{i=1}^na_{\mathrm{id}(i),i}=a_1\dots a_n$.
+
+\textbf{Cas d'une matrice triangulaire par blocs.} Prouvons le résultat pour $r=2$, le cas général s'en déduit par récurrence. Fixons $A_1\in\mathcal M_{p_1}(\K)$, $A_2\in\mathcal M_{p_2}(\K)$ et $U\in\mathcal M_{p_1,p_2}(\K)$, et notons $\mathcal B_{p_1}$ (resp. $\mathcal B_{p_2}$) la base canonique de $\K^{p_1}$ (resp. $\K^{p_2}$). On veut montrer que $\begin{vmatrix}A_1&U\\0&A_2\end{vmatrix}=\det(A_1)\det(A_2)$.
+
+En notant $M$ la matrice de colonnes $M_1,\dots,M_{p_1}$, l'application $\varphi_1:(M_1,\dots,M_{p_1})\mapsto\begin{vmatrix}M&U\\0&A_2\end{vmatrix}$ est une forme $p_1$-linéaire alternée de $\K^{p_1}$, donc $\varphi_1=\varphi_1(\mathcal B_{p_1})\det_{\mathcal B_{p_1}}$. En particulier, en appliquant cela aux colonnes de $A_1$ :
+\[\begin{vmatrix}A_1&U\\0&A_2\end{vmatrix}=\varphi_1(\mathcal B_{p_1})\det(A_1)=\begin{vmatrix}I_{p_1}&U\\0&A_2\end{vmatrix}\det(A_1).\]
+De même, en notant $N$ la matrice de lignes $N_1,\dots,N_{p_2}$, l'application $\varphi_2:(N_1,\dots,N_{p_2})\mapsto\begin{vmatrix}I_{p_1}&U\\0&N\end{vmatrix}$ est une forme $p_2$-linéaire alternée de $\K^{p_2}$, donc $\varphi_2=\varphi_2(\mathcal B_{p_2})\det_{\mathcal B_{p_2}}$. En appliquant cela aux lignes de $A_2$ :
+\[\begin{vmatrix}A_1&U\\0&A_2\end{vmatrix}=\det(A_1)\begin{vmatrix}I_{p_1}&U\\0&A_2\end{vmatrix}=\det(A_1)\det(A_2)\begin{vmatrix}I_{p_1}&U\\0&I_{p_2}\end{vmatrix}.\]
+Or la matrice $\begin{pmatrix}I_{p_1}&U\\0&I_{p_2}\end{pmatrix}$ est vraiment triangulaire de déterminant $1$, donc $\begin{vmatrix}A_1&U\\0&A_2\end{vmatrix}=\det(A_1)\det(A_2)$.
+\finpreuve
+
+% [R234]
+\preuve{Théorème~\ref{e:R230}, deuxième preuve (hors programme PTSI et PT)}{R234}
+On se contente de montrer le résultat pour deux blocs, la propriété se généralise par récurrence. On pose
+\[A=\begin{pmatrix}A_1&U\\0&A_2\end{pmatrix}\in\mathcal M_{p_1+p_2}(\K)\quad\text{avec }A_1\in\mathcal M_{p_1}(\K),\ U\in\mathcal M_{p_1,p_2}(\K),\ A_2\in\mathcal M_{p_2}(\K).\]
+On exploite l'égalité
+\[\begin{pmatrix}A_1&U\\0_{p_2,p_1}&A_2\end{pmatrix}=\begin{pmatrix}I_{p_1}&0_{p_1,p_2}\\0_{p_2,p_1}&A_2\end{pmatrix}\begin{pmatrix}A_1&U\\0_{p_2,p_1}&I_{p_2}\end{pmatrix}\]
+et la multiplicativité du déterminant.
+\finpreuve
+
+% [R265]
+\preuve{Théorème~\ref{e:R263}, première preuve}{R265}
+On note $(C_1,\dots,C_n)$ la matrice dont les colonnes sont $C_1,\dots,C_n$. Notons $\mathcal B=(e_i)_{1\le i\le n}$ la base canonique de $\K^n$ et $C_1,\dots,C_n$ les colonnes de $A$. Fixons $j\in\intn1n$. Puisque $C_j=\sum_{i=1}^na_{i,j}e_i$, la linéarité du déterminant par rapport à la $j$-ème colonne donne :
+\[\begin{aligned}
+\det A&=\det\Big(C_1,\dots,C_{j-1},\sum_{i=1}^na_{i,j}e_i,C_{j+1},\dots,C_n\Big)\\
+&=\sum_{i=1}^na_{i,j}\underbrace{\det(C_1,\dots,C_{j-1},e_i,C_{j+1},\dots,C_n)}_{=\,\delta_{i,j}}.
+\end{aligned}\]
+Pour conclure, prouvons que : $\forall i\in\intn1n$, $\delta_{i,j}=(-1)^{i+j}\Delta_{i,j}$. Fixons $i\in\intn1n$. En effectuant les échanges entre colonnes successives $C_k\leftrightarrow C_{k+1}$ pour $k$ allant de $j$ à $n-1$, on obtient :
+\[\delta_{i,j}=(-1)^{n-j}\det(C_1,\dots,C_{j-1},C_{j+1},\dots,C_n,e_i).\]
+En effectuant alors les échanges entre lignes successives $L_k\leftrightarrow L_{k+1}$ pour $k$ allant de $i$ à $n-1$, on obtient $\delta_{i,j}=(-1)^{n-j}(-1)^{n-i}\det B=(-1)^{i+j}\det B$, avec $B\in\mathcal M_n(\K)$ de la forme
+\[B=\left(\begin{array}{ccc|c}&&&0\\&A_{i,j}&&\vdots\\&&&0\\\hline*&\cdots&*&1\end{array}\right),\]
+où $A_{i,j}$ est la matrice extraite de $A$ obtenue en supprimant sa $i$-ème ligne et sa $j$-ème colonne. On a alors, d'après le corollaire~\ref{e:R216}, $\det B=\det A_{i,j}=\Delta_{i,j}$ puis $\delta_{i,j}=(-1)^{i+j}\Delta_{i,j}$. D'où le résultat.
+\finpreuve
+
+% [R266]
+\preuve{Théorèmes~\ref{e:R264} et~\ref{e:R263}, par la construction par récurrence}{R266}
+La formule de développement suivant une ligne est démontrée lors de la démonstration du théorème d'existence du déterminant par récurrence (II.A.4). Comme $\det A=\det A^\top$, on en déduit la formule de développement par rapport à une colonne.
+\finpreuve
+
+% [R267]
+\preuve{Théorème~\ref{e:R263}, deuxième preuve}{R267}
+Notons $\mathcal B=(e_1,\dots,e_n)$ la base canonique de $\K^n$. Pour $A\in\mathcal M_n(\K)$ et $j\in\intn1n$, par $n$-linéarité :
+\[\det A=\det_{\mathcal B}\Big(\dots,C_{j-1},\sum_{i=1}^na_{i,j}e_i,C_{j+1},\dots\Big)=\sum_{i=1}^na_{i,j}\det_{\mathcal B}(\dots,C_{j-1},e_i,C_{j+1},\dots),\]
+soit
+\[\det A=\sum_{i=1}^na_{i,j}\begin{vmatrix}&\vdots&\vdots&\vdots&\\\cdots&a_{i-1,j-1}&0&a_{i-1,j+1}&\cdots\\\cdots&a_{i,j-1}&1&a_{i,j+1}&\cdots\\\cdots&a_{i+1,j-1}&0&a_{i+1,j+1}&\cdots\\&\vdots&\vdots&\vdots&\end{vmatrix}_{[n]}.\]
+On échange la $j$-ème colonne avec la $(j-1)$-ème, puis la $(j-1)$-ème avec la $(j-2)$-ème, etc. Au total, $j-1$ échanges de colonnes, d'où le facteur $(-1)^{j-1}$ :
+\[\det A=\sum_{i=1}^n(-1)^{j-1}a_{i,j}\begin{vmatrix}\vdots&&\vdots&\vdots&\\0&\cdots&a_{i-1,j-1}&a_{i-1,j+1}&\cdots\\1&\cdots&a_{i,j-1}&a_{i,j+1}&\cdots\\0&\cdots&a_{i+1,j-1}&a_{i+1,j+1}&\cdots\\\vdots&&\vdots&\vdots&\end{vmatrix}_{[n]}.\]
+On procède de même sur les lignes ; la matrice obtenue est triangulaire par blocs :
+\[\begin{aligned}
+\det A&=\sum_{i=1}^n(-1)^{i-1}(-1)^{j-1}a_{i,j}\begin{vmatrix}1&\cdots&a_{i,j-1}&a_{i,j+1}&\cdots\\\vdots&&\vdots&\vdots&\\0&\cdots&a_{i-1,j-1}&a_{i-1,j+1}&\cdots\\0&\cdots&a_{i+1,j-1}&a_{i+1,j+1}&\cdots\\\vdots&&\vdots&\vdots&\end{vmatrix}_{[n]}\\
+&=\sum_{i=1}^n(-1)^{i+j}a_{i,j}\begin{vmatrix}&\vdots&\vdots&\\\cdots&a_{i-1,j-1}&a_{i-1,j+1}&\cdots\\\cdots&a_{i+1,j-1}&a_{i+1,j+1}&\cdots\\&\vdots&\vdots&\end{vmatrix}_{[n-1]}.
+\end{aligned}\]
+\finpreuve
+
+% [R303]
+\preuve{Propriété~\ref{e:R301} (hors programme PTSI et PT)}{R303}
+Pour tous $x_1,\dots,x_n\in\K$, notons $V_n(x_1,\dots,x_n)$ le déterminant de Vandermonde de $x_1,\dots,x_n$ et $V_{n+1}(x_1,\dots,x_n,X)$ le déterminant de Vandermonde de $x_1,\dots,x_n$ et $X$. Attention, $V_{n+1}(x_1,\dots,x_n,X)$ est un polynôme !
+
+\begin{itemize}
+\item Fixons $x_1,\dots,x_n$ distincts. Un développement par rapport à la $(n+1)$-ème ligne montre que
+\[V_{n+1}(x_1,\dots,x_n,X)=\mu_nX^n+\ldots+\mu_1X+\mu_0\]
+pour certains $\mu_0,\dots,\mu_n\in\K$, donc $V_{n+1}(x_1,\dots,x_n,X)$ est de degré au plus $n$. En outre, $\mu_n=V_n(x_1,\dots,x_n)$. Observons ensuite que $V_{n+1}(x_1,\dots,x_n,x_i)=0$ pour tout $i\in\intn1n$, car les $i$-ème et $(n+1)$-ème lignes de la matrice sous-jacente sont identiques. Le polynôme $V_{n+1}(x_1,\dots,x_n,X)$ admet ainsi $x_1,\dots,x_n$ pour racines distinctes, donc pour une raison de degré :
+\[V_{n+1}(x_1,\dots,x_n,X)=V_n(x_1,\dots,x_n)\prod_{i=1}^n(X-x_i).\]
+\item En réalité, l'égalité obtenue reste vraie si $x_1,\dots,x_n$ ne sont pas distincts, car elle s'écrit alors $0=0$.
+\item Finalement, pour tous $x_1,\dots,x_n\in\K$ :
+\[\begin{aligned}
+V_n(x_1,\dots,x_n)&=V_{n-1}(x_1,\dots,x_{n-1})\prod_{i=1}^{n-1}(x_n-x_i)\\
+&=V_{n-2}(x_1,\dots,x_{n-2})\prod_{i=1}^{n-2}(x_{n-1}-x_i)\prod_{i=1}^{n-1}(x_n-x_i)\\
+&=V_1(x_1)\prod_{i=1}^1(x_2-x_i)\dots\prod_{i=1}^{n-1}(x_n-x_i)\\
+&=\prod_{j=2}^n\prod_{i=1}^{j-1}(x_j-x_i)=\prod_{1\le i<j\le n}(x_j-x_i).
+\end{aligned}\]
+\end{itemize}
+\finpreuve

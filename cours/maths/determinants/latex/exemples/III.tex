@@ -1,0 +1,294 @@
+\partieannexe{III}{Calcul des déterminants}
+
+% [R226]
+\exemple{Déterminant diagonal d'ordre 3 par linéarité}{R226}
+Soit $(\lambda_1,\lambda_2,\lambda_3)\in\K^3$. En utilisant la linéarité successivement par rapport à chacune des colonnes, on a :
+\[\begin{aligned}
+\begin{vmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{vmatrix}&=\lambda_1\begin{vmatrix}1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{vmatrix}=\lambda_1\lambda_2\begin{vmatrix}1&0&0\\0&1&0\\0&0&\lambda_3\end{vmatrix}\\
+&=\lambda_1\lambda_2\lambda_3\det I_3=\lambda_1\lambda_2\lambda_3.
+\end{aligned}\]
+
+% [R227]
+\exemple{Matrice diagonale et $\lambda I_n$}{R227}
+Pour toute matrice diagonale
+\[A=\begin{pmatrix}\lambda_1&0&\dots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\dots&0&\lambda_n\end{pmatrix},\]
+on a $\det A=\prod_{k=1}^n\lambda_k$. En particulier, pour tout $\lambda\in\K$, on a $\det(\lambda I_n)=\lambda^n$ et :
+\[\forall(\lambda)\in\mathcal M_1(\K),\qquad\det(\lambda)=\lambda.\]
+
+% [R228]
+\exemple{Un déterminant égal à $\lambda_n$}{R228}
+Soit $(\lambda_1,\dots,\lambda_n)\in\K^n$. Par linéarité du déterminant selon la dernière colonne et non-inversibilité d'une matrice dont la dernière ligne est nulle, on a :
+\[\begin{aligned}
+\begin{vmatrix}1&&(0)&\lambda_1\\0&\ddots&&\vdots\\\vdots&\ddots&1&\lambda_{n-1}\\0&\cdots&0&\lambda_n\end{vmatrix}
+&=\begin{vmatrix}1&&(0)&\lambda_1\\0&\ddots&&\vdots\\\vdots&\ddots&1&\lambda_{n-1}\\0&\cdots&0&0\end{vmatrix}+\begin{vmatrix}1&0&\cdots&0\\0&\ddots&\ddots&\vdots\\\vdots&\ddots&1&0\\0&\cdots&0&\lambda_n\end{vmatrix}\\
+&=0+\lambda_n\det I_n=\lambda_n.
+\end{aligned}\]
+
+% [R229]
+\exemple{Déterminant triangulaire recalculé par développement}{R229}
+En utilisant la formule de développement par rapport à une ligne, recalculer le déterminant d'une matrice triangulaire.
+
+(Pas de correction dans la source.)
+
+% [R236]
+\exemple{Matrices triangulaire et triangulaire par blocs (hors programme PTSI et PT)}{R236}
+\[\begin{vmatrix}2&4&7\\0&1&3\\0&0&-1\end{vmatrix}=2\times1\times(-1)=-2,\]
+\[\begin{vmatrix}2&4&-2&3\\3&-1&2&5\\0&0&4&1\\0&0&1&0\end{vmatrix}=\begin{vmatrix}2&4\\3&-1\end{vmatrix}\times\begin{vmatrix}4&1\\1&0\end{vmatrix}=(-14)\times(-1)=14.\]
+
+% [R237]
+\exemple{Déterminant d'ordre 5 triangulaire par blocs (hors programme PTSI et PT)}{R237}
+D'après le théorème~\ref{e:R230},
+\[\begin{vmatrix}1&2&5&6&9\\3&4&7&8&10\\0&0&2&6&5\\0&0&3&-1&7\\0&0&0&0&8\end{vmatrix}=\begin{vmatrix}1&2\\3&4\end{vmatrix}\times\begin{vmatrix}2&6\\3&-1\end{vmatrix}\times8.\]
+
+% [R243]
+\exemple{Triangulation d'un déterminant d'ordre 3}{R243}
+\[\begin{aligned}
+D&=\begin{vmatrix}2&3&5\\1&0&1\\-1&2&4\end{vmatrix}=\begin{vmatrix}0&3&3\\1&0&1\\0&2&5\end{vmatrix}&&(L_1\leftarrow L_1-2L_2,\ L_3\leftarrow L_3+L_2)\\
+&=3\begin{vmatrix}0&1&1\\1&0&1\\0&2&5\end{vmatrix}&&\text{(linéarité par rapport à la première ligne)}\\
+&=3\begin{vmatrix}0&1&1\\1&0&1\\0&0&3\end{vmatrix}&&(L_3\leftarrow L_3-2L_1)\\
+&=-3\begin{vmatrix}1&0&1\\0&1&1\\0&0&3\end{vmatrix}&&(L_1\leftrightarrow L_2)
+\end{aligned}\]
+D'où $D=-3\times1\times1\times3=-9$.
+
+% [R244]
+\exemple{Gauss-Jordan sur les colonnes, ordre 3}{R244}
+Calculer $D=\begin{vmatrix}1&4&2\\1&5&1\\3&6&3\end{vmatrix}$ en utilisant l'algorithme de Gauss-Jordan (sur les colonnes).
+\[\begin{aligned}
+D&\underset{C_2\leftarrow C_2-2C_1}{=}\begin{vmatrix}1&2&2\\1&3&1\\3&0&3\end{vmatrix}\underset{C_1\leftarrow C_1-C_3}{=}\begin{vmatrix}-1&2&2\\0&3&1\\0&0&3\end{vmatrix}\underset{C_3\leftarrow C_3-C_2}{=}\begin{vmatrix}-1&2&0\\0&3&-2\\0&0&3\end{vmatrix}\\
+&\underset{C_2\leftarrow C_2+2C_1}{=}\begin{vmatrix}-1&0&0\\0&3&-2\\0&0&3\end{vmatrix}\underset{C_3\leftarrow 3C_3+2C_2}{=}\begin{vmatrix}-1&0&0\\0&3&0\\0&0&3\end{vmatrix}=-9.
+\end{aligned}\]
+
+% [R245]
+\exemple{Gauss-Jordan sur les colonnes, ordre 2}{R245}
+Soit $(a,b,c,d)\in\R^4$. Calculer $D=\begin{vmatrix}a&b\\c&d\end{vmatrix}$ en utilisant l'algorithme de Gauss-Jordan (sur les colonnes).
+
+Si $d\neq0$ :
+\[\begin{vmatrix}a&b\\c&d\end{vmatrix}\underset{C_1\leftarrow C_1+\lambda C_2}{=}\begin{vmatrix}a+\lambda b&b\\c+\lambda d&d\end{vmatrix}\underset{C_1\leftarrow-\frac cdC_2}{=}\begin{vmatrix}a-\frac{bc}d&b\\0&d\end{vmatrix}=\left(a-\frac{bc}d\right)\times d=ad-bc.\]
+Si $d=0$ :
+\[\begin{vmatrix}a&b\\c&0\end{vmatrix}=-\begin{vmatrix}b&a\\0&c\end{vmatrix}=-bc.\]
+Donc $\forall(a,b,c,d)\in\C^4$, $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$.
+
+% [R246]
+\exemple{Déterminant d'ordre 4 par opérations sur les lignes}{R246}
+Calculons $\det B$ avec $B=\begin{pmatrix}2&-8&6&8\\3&-9&5&10\\-3&0&1&-2\\1&-4&0&6\end{pmatrix}$.
+\[\begin{aligned}
+\det B&\underset{(L_1\leftrightarrow L_4)}{=}-\begin{vmatrix}1&-4&0&6\\3&-9&5&10\\-3&0&1&-2\\2&-8&6&8\end{vmatrix}=-\begin{vmatrix}1&-4&0&6\\0&3&5&-8\\0&-12&1&16\\0&0&6&-4\end{vmatrix}=-\begin{vmatrix}1&-4&0&6\\0&3&5&-8\\0&0&21&-16\\0&0&6&-4\end{vmatrix}\\
+&=-2\begin{vmatrix}1&-4&0&6\\0&3&5&-8\\0&0&21&-16\\0&0&3&-2\end{vmatrix}=-2\begin{vmatrix}1&-4&0&6\\0&3&5&-8\\0&0&21&-16\\0&0&0&-2+\frac{16}7\end{vmatrix}\\
+&=-2\times3\times{}\times21\times\frac27=-36.
+\end{aligned}\]
+
+% [R247]
+\exemple{Déterminant par opérations sur les colonnes}{R247}
+Calculer $\det A$, où $A=\begin{pmatrix}0&3&2\\1&-6&6\\5&9&1\end{pmatrix}$.
+\[\begin{aligned}
+\det A&=(-1)\times\det\begin{pmatrix}3&0&2\\-6&1&6\\9&5&1\end{pmatrix}&&(C_1\leftrightarrow C_2\text{, pour avoir un pivot en haut à gauche})\\
+&=(-1)\times3\times\det\begin{pmatrix}1&0&2\\-2&1&6\\3&5&1\end{pmatrix}&&(C_1\leftarrow\tfrac13C_1\text{, linéarité})\\
+&=(-1)\times3\times\det\begin{pmatrix}1&0&0\\-2&1&10\\3&5&-5\end{pmatrix}&&(C_3\leftarrow C_3-2C_1)\\
+&=(-1)\times3\times\det\begin{pmatrix}1&0&0\\-2&1&0\\3&5&-55\end{pmatrix}&&(C_3\leftarrow C_3-10C_2)\\
+&=(-1)\times3\times(-55)=165&&\text{car la matrice est triangulaire.}
+\end{aligned}\]
+
+% [R248]
+\exemple{Quatre déterminants par triangulation}{R248}
+Calculer le déterminant de chacune des matrices suivantes en se ramenant par des opérations élémentaires à une matrice triangulaire :
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\quad\begin{pmatrix}1&0&6\\3&4&15\\5&6&21\end{pmatrix}\quad\begin{pmatrix}1&1&1\\1&j&j^2\\1&j^2&j\end{pmatrix}\quad\begin{pmatrix}1&2&4&8\\1&3&9&27\\1&4&16&64\\1&5&25&125\end{pmatrix}\]
+avec $j=e^{\frac{2\mathrm i\pi}3}$.
+
+(Pas de correction dans la source.)
+
+% [R249]
+\exemple{Déterminant d'ordre 4 par pivot}{R249}
+\[\begin{aligned}
+\begin{vmatrix}1&5&0&-1\\4&4&2&1\\3&9&4&0\\2&0&1&1\end{vmatrix}&=\begin{vmatrix}3&5&1&0\\2&4&1&0\\3&9&4&0\\2&0&1&1\end{vmatrix}&&(L_1\leftarrow L_1+L_4,\ L_2\leftarrow L_2-L_4)\\
+&=\begin{vmatrix}3&5&1\\2&4&1\\3&9&4\end{vmatrix}\times1\\
+&=-\begin{vmatrix}1&5&3\\1&4&2\\4&9&3\end{vmatrix}&&(C_1\leftrightarrow C_3)\\
+&=-\begin{vmatrix}1&5&3\\0&-1&-1\\0&-11&-9\end{vmatrix}&&(L_2\leftarrow L_2-L_1,\ L_3\leftarrow L_3-4L_1)\\
+&=-1\times\begin{vmatrix}-1&-1\\-11&-9\end{vmatrix}=2.
+\end{aligned}\]
+
+% [R250]
+\exemple{Déterminant d'ordre 4, réponse donnée}{R250}
+Calculer le déterminant de $\begin{pmatrix}2&-8&6&8\\3&-9&5&10\\-3&0&1&-2\\1&-4&0&6\end{pmatrix}$.
+
+Par opérations successives, on trouve $-36$. La famille des vecteurs colonnes de cette matrice est une base de $\R^4$.
+
+(La source ne donne que la réponse, sans le détail.)
+
+% [R251]
+\exemple{Déterminant numérique d'ordre 4}{R251}
+Calculer $D=\begin{vmatrix}1&0&1&1\\2&-1&3&0\\-1&3&5&1\\0&2&1&-2\end{vmatrix}$.
+
+(Pas de correction dans la source.)
+
+% [R260]
+\exemple{Deux déterminants extraits d'une matrice d'ordre 3}{R260}
+Soit $A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$. Alors :
+\[\Delta_{1,1}=\begin{vmatrix}5&6\\8&9\end{vmatrix}=-3,\qquad\Delta_{2,3}=\begin{vmatrix}1&2\\7&8\end{vmatrix}=-6.\]
+
+% [R261]
+\exemple{Matrices extraites et cofacteurs d'une matrice d'ordre 3}{R261}
+Soit $A=\begin{pmatrix}1&2&3\\4&2&1\\0&1&1\end{pmatrix}$. Calculons $A_{1,1}$, $\gamma_{1,1}$, $A_{3,2}$, $\gamma_{3,2}$.
+
+$A_{1,1}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ (on supprime la ligne 1 et la colonne 1), $\gamma_{1,1}=(-1)^{1+1}\det A_{1,1}=+1$.
+
+$A_{3,2}=\begin{pmatrix}1&3\\4&1\end{pmatrix}$ (on supprime la ligne 3 et la colonne 2), $\gamma_{3,2}=(-1)^{3+2}\det A_{3,2}=(-1)\times(-11)=11$.
+
+% [R262]
+\exemple{Mineurs, cofacteurs, déterminant et inverse}{R262}
+Soient $A=\begin{pmatrix}2&0&-2\\0&1&-1\\2&0&0\end{pmatrix}$ et $B=\begin{pmatrix}t&0&t\\0&t&0\\-t&0&t\end{pmatrix}$. Calculer les matrices extraites, les mineurs d'ordre 2 et les cofacteurs de chacune des matrices $A$ et $B$. En déduire le déterminant de $A$ et de $B$. En déduire l'inverse de $A$ et de $B$ lorsque c'est possible.
+
+(Pas de correction dans la source.)
+
+% [R269]
+\exemple{Développement suivant la troisième colonne}{R269}
+Soit $a\in\K$. En développant suivant la troisième colonne, on a :
+\[\begin{vmatrix}1&a&2\\a&2&0\\a&1&3\end{vmatrix}=2\begin{vmatrix}a&2\\a&1\end{vmatrix}+3\begin{vmatrix}1&a\\a&2\end{vmatrix}=2(a-2a)+3(2-a^2)=6-2a-3a^2.\]
+
+% [R270]
+\exemple{Développements d'ordres 3 et 4}{R270}
+Calculer $D=\begin{vmatrix}0&2&1\\2&3&0\\1&1&1\end{vmatrix}$ et $D'=\begin{vmatrix}5&0&2&4\\0&1&1&0\\0&-3&5&0\\3&0&-1&3\end{vmatrix}$ en développant.
+
+En développant suivant $C_3$ :
+\[D=+1\times\begin{vmatrix}2&3\\1&1\end{vmatrix}-0\times\ldots+1\times\begin{vmatrix}0&2\\2&3\end{vmatrix}=-1+(-4)=-5.\]
+En développant suivant $C_2$ :
+\[\begin{aligned}
+D'&=1\begin{vmatrix}5&2&4\\0&1&0\\3&-1&3\end{vmatrix}+3\begin{vmatrix}0&1&0\\0&5&0\\3&-1&3\end{vmatrix}\\
+&=1\cdot5\begin{vmatrix}1&0\\-1&3\end{vmatrix}+3\begin{vmatrix}1&0\\-1&3\end{vmatrix}+3\cdot3\begin{vmatrix}1&0\\5&0\end{vmatrix}\\
+&=15+9=24.
+\end{aligned}\]
+
+% [R271]
+\exemple{Déterminant d'ordre 2 par développement}{R271}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal M_2(\K)$. Calculer $\det A$.
+
+En développant suivant $C_1$ :
+\[\begin{vmatrix}a&b\\c&d\end{vmatrix}=a\times\det(d)-c\times\det(b).\]
+
+% [R272]
+\exemple{Développement d'ordre 4 suivant la deuxième ligne}{R272}
+Soit $A=\begin{pmatrix}1&2&-1&3\\0&2&0&0\\1&-4&0&2\\0&1&0&3\end{pmatrix}$. En raison du nombre de $0$ sur la deuxième ligne, on développe par rapport à cette ligne :
+\[\det A=(-1)^{2+2}\,2\begin{vmatrix}1&-1&3\\1&0&2\\0&0&3\end{vmatrix}=2\,(-1)^{3+3}\,3\begin{vmatrix}1&-1\\1&0\end{vmatrix}=6,\]
+en développant le déterminant de taille 3 obtenu par rapport à la troisième ligne.
+
+% [R273]
+\exemple{Formule d'ordre 3 retrouvée par développement}{R273}
+Retrouvons la formule des déterminants $3\times3$ (règle de Sarrus), en développant par rapport à la première ligne :
+\[\begin{aligned}
+\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}&=a_{1,1}\gamma_{1,1}+a_{1,2}\gamma_{1,2}+a_{1,3}\gamma_{1,3}\\
+&=a_{1,1}\begin{vmatrix}a_{2,2}&a_{2,3}\\a_{3,2}&a_{3,3}\end{vmatrix}-a_{1,2}\begin{vmatrix}a_{2,1}&a_{2,3}\\a_{3,1}&a_{3,3}\end{vmatrix}+a_{1,3}\begin{vmatrix}a_{2,1}&a_{2,2}\\a_{3,1}&a_{3,2}\end{vmatrix}\\
+&=a_{1,1}(a_{2,2}a_{3,3}-a_{3,2}a_{2,3})-a_{1,2}(a_{2,1}a_{3,3}-a_{3,1}a_{2,3})\\
+&\quad+a_{1,3}(a_{2,1}a_{3,2}-a_{3,1}a_{2,2})\\
+&=a_{1,1}a_{2,2}a_{3,3}-a_{1,1}a_{3,2}a_{2,3}+a_{1,2}a_{3,1}a_{2,3}-a_{1,2}a_{2,1}a_{3,3}\\
+&\quad+a_{1,3}a_{2,1}a_{3,2}-a_{1,3}a_{3,1}a_{2,2}.
+\end{aligned}\]
+
+% [R274]
+\exemple{Développement d'ordre 4 suivant la deuxième colonne}{R274}
+Soit $A=\begin{pmatrix}4&0&3&1\\4&2&1&0\\0&3&1&-1\\1&0&2&3\end{pmatrix}$. On choisit de développer par rapport à la seconde colonne (car c'est là qu'il y a le plus de zéros) :
+\[\det A=0\gamma_{1,2}+2\gamma_{2,2}+3\gamma_{3,2}+0\gamma_{4,2}=+2\begin{vmatrix}4&3&1\\0&1&-1\\1&2&3\end{vmatrix}-3\begin{vmatrix}4&3&1\\4&1&0\\1&2&3\end{vmatrix}.\]
+On n'oublie pas les signes des cofacteurs, et on recommence en développant chacun de ces deux déterminants $3\times3$, le premier par rapport à la première colonne, le second par rapport à la deuxième ligne :
+\[\begin{aligned}
+\det A&=+2\left(+4\begin{vmatrix}1&-1\\2&3\end{vmatrix}-0\begin{vmatrix}3&1\\2&3\end{vmatrix}+1\begin{vmatrix}3&1\\1&-1\end{vmatrix}\right)\\
+&\quad-3\left(-4\begin{vmatrix}3&1\\2&3\end{vmatrix}+1\begin{vmatrix}4&1\\1&3\end{vmatrix}-0\begin{vmatrix}4&3\\1&2\end{vmatrix}\right)\\
+&=+2\big(+4\times5-0+1\times(-4)\big)-3\big(-4\times7+1\times11-0\big)=83.
+\end{aligned}\]
+
+% [R275]
+\exemple{Déterminant des coefficients de 1 à 9}{R275}
+On développe par rapport à la première colonne (les trois premiers déterminants ne servent qu'à expliquer : on y repère la colonne 1 et respectivement les lignes 1, 2 et 3 ; ils ne doivent pas figurer sur une copie) :
+\[\begin{vmatrix}1&4&7\\2&5&8\\3&6&9\end{vmatrix}=+1\begin{vmatrix}1&4&7\\2&5&8\\3&6&9\end{vmatrix}-2\begin{vmatrix}1&4&7\\2&5&8\\3&6&9\end{vmatrix}+3\begin{vmatrix}1&4&7\\2&5&8\\3&6&9\end{vmatrix}\]
+\[=\begin{vmatrix}5&8\\6&9\end{vmatrix}-2\begin{vmatrix}4&7\\6&9\end{vmatrix}+3\begin{vmatrix}4&7\\5&8\end{vmatrix}=0.\]
+Ici, la nullité du déterminant montre que la matrice $3\times3$ considérée n'est pas inversible.
+
+% [R276]
+\exemple{Développement suivant la deuxième ligne et déterminant polynomial}{R276}
+On pose $A=\begin{pmatrix}1&2&5&-3\\0&8&0&0\\5&1&3&4\\0&0&-2&2\end{pmatrix}$ et $B=\begin{pmatrix}x&4&2x+1\\2&x&3\\-3x&0&5\end{pmatrix}$.
+
+En développant par rapport à $L_2$, on trouve $\det A=-48$.
+
+Sans calcul, $\det B$ est un polynôme en $x$ de degré au plus $3$.
+
+% [R277]
+\exemple{Deux déterminants par développement bien choisi}{R277}
+Par développement suivant une ligne (ou une colonne) bien choisie, calculer les déterminants :
+\[\begin{vmatrix}1&0&1&2\\0&0&0&1\\1&1&1&0\\0&0&0&-1\end{vmatrix}\qquad\begin{vmatrix}t&0&1&0\\1&t&0&0\\0&1&t&0\\0&0&0&t\end{vmatrix}.\]
+
+(Pas de correction dans la source.)
+
+% [R278]
+\exemple{Déterminant d'ordre 4 et déterminant antidiagonal}{R278}
+Calculer $D=\begin{vmatrix}1&0&-1&5\\0&-1&3&0\\0&1&5&1\\2&0&0&-2\end{vmatrix}$ et
+\[D_n=\begin{vmatrix}0&\cdots&0&a_n\\\vdots&\reflectbox{$\ddots$}&\reflectbox{$\ddots$}&0\\0&a_2&\reflectbox{$\ddots$}&\vdots\\a_1&0&\cdots&0\end{vmatrix}\quad\text{(matrice antidiagonale).}\]
+
+(Pas de correction dans la source.)
+
+% [R289]
+\exemple{Forme factorisée d'un déterminant en $a,b,c$}{R289}
+Soient $a$, $b$ et $c$ trois scalaires. Cherchons une expression factorisée de $D=\begin{vmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{vmatrix}$. On a successivement :
+\[\begin{aligned}
+D&=\begin{vmatrix}1&a&a^2\\0&b-a&b^2-a^2\\0&c-a&c^2-a^2\end{vmatrix}&&(L_2\leftarrow L_2-L_1,\ L_3\leftarrow L_3-L_1)\\
+&=(b-a)(c-a)\begin{vmatrix}1&a&a^2\\0&1&b+a\\0&1&c+a\end{vmatrix}&&\text{(mise en facteur dans $L_2$ et $L_3$)}\\
+&=(b-a)(c-a)\begin{vmatrix}1&a&a^2\\0&1&b+a\\0&0&c-b\end{vmatrix}&&(L_3\leftarrow L_3-L_2)\\
+&=(b-a)(c-a)(c-b)&&\text{(matrice triangulaire).}
+\end{aligned}\]
+
+% [R290]
+\exemple{Développements en faisant apparaître des zéros}{R290}
+On reprend le second déterminant de l'exemple page~\pageref{ex:R270} :
+\[\begin{aligned}
+\begin{vmatrix}5&0&2&4\\0&1&1&0\\0&-3&5&0\\3&0&-1&3\end{vmatrix}
+&\underset{C_2\leftarrow C_2-C_3}{=}\begin{vmatrix}5&-2&2&4\\0&0&1&0\\0&-8&5&0\\3&1&-1&3\end{vmatrix}\underset{\text{dév. }L_2}{=}-1\begin{vmatrix}5&-2&4\\0&-8&0\\3&1&3\end{vmatrix}\\
+&\underset{\text{dév. }L_2}{=}-1\times(-8)\begin{vmatrix}5&4\\3&3\end{vmatrix}=8\times(15-12)=24.
+\end{aligned}\]
+
+% [R291]
+\exemple{Déterminant d'ordre 3 en $a,b$}{R291}
+Pour tous $a,b\in\C$ :
+\[\begin{aligned}
+\begin{vmatrix}a&b&b\\b&a&b\\b&b&a\end{vmatrix}&=\begin{vmatrix}a+2b&b&b\\a+2b&a&b\\a+2b&b&a\end{vmatrix}&&(C_1\leftarrow C_1+C_2+C_3)\\
+&=(a+2b)\begin{vmatrix}1&b&b\\1&a&b\\1&b&a\end{vmatrix}\\
+&=(a+2b)\begin{vmatrix}1&b&b\\0&a-b&0\\0&0&a-b\end{vmatrix}&&(L_2\leftarrow L_2-L_1,\ L_3\leftarrow L_3-L_1)\\
+&=(a+2b)(b-a)^2.
+\end{aligned}\]
+
+% [R292]
+\exemple{Déterminant d'ordre 4 par pivot et développement}{R292}
+\[\begin{aligned}
+\begin{vmatrix}0&2&-1&1\\-1&0&0&2\\2&2&1&-1\\0&1&0&2\end{vmatrix}
+&=\begin{vmatrix}2&4&0&0\\-1&0&0&2\\2&2&1&-1\\0&1&0&2\end{vmatrix}&&(L_1\leftarrow L_1+L_3)\\
+&=1\times\begin{vmatrix}2&4&0\\-1&0&2\\0&1&2\end{vmatrix}&&(3^{\text{e}}\text{ colonne})\\
+&=4\times\begin{vmatrix}1&2&0\\-1&0&1\\0&1&1\end{vmatrix}&&(L_1\leftarrow\tfrac12L_1,\ C_3\leftarrow\tfrac12C_3)\\
+&=4\times\begin{vmatrix}1&2&0\\-1&-1&0\\0&1&1\end{vmatrix}&&(L_2\leftarrow L_2-L_3)\\
+&=4\times\begin{vmatrix}1&2\\-1&-1\end{vmatrix}\times1=4.
+\end{aligned}\]
+
+% [R293]
+\exemple{Déterminant d'ordre 5 à paramètres}{R293}
+Calculer $D=\begin{vmatrix}a&b&b&b&b\\b&a&b&b&b\\b&b&a&b&b\\b&b&b&a&b\\b&b&b&b&a\end{vmatrix}$.
+
+(Pas de correction dans la source.)
+
+% [R294]
+\exemple{Déterminant d'ordre 4 en $a,b,c$}{R294}
+\[\begin{vmatrix}0&a&b&c\\a&0&b&c\\a&b&0&c\\a&b&c&0\end{vmatrix}\underset{C_3\leftarrow C_3-C_4}{=}\begin{vmatrix}0&a\\a&0\\a&b\\a&b\end{vmatrix}\]
+(le calcul est laissé inachevé dans la source), avec l'annotation du résultat : $-abc(a+b+c)$.
+
+% [R298]
+\exemple{Matrice tridiagonale de 1}{R298}
+Pour tout entier $n\ge1$, on considère la matrice de $\mathcal M_n(\R)$ ne comportant que des $0$, sauf sur la diagonale, juste au-dessus et juste en dessous de la diagonale, tous ces coefficients valant $1$. Notons $D_n$ son déterminant.
+
+Lorsque $n=1$, la matrice est $(1)$ et $D_1=1$. Lorsque $n=2$, la matrice est $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ et $D_2=0$. Pour $n\ge3$, en développant $D_n$ par rapport à la première colonne, on obtient :
+\[D_n=D_{n-1}-\begin{vmatrix}1&0&0&\cdots&0\\1&1&1&\ddots&\vdots\\0&1&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&1\\0&\cdots&0&1&1\end{vmatrix}_{[n-1]}.\]
+En développant maintenant le dernier déterminant par rapport à la première ligne, celui-ci vaut $D_{n-2}$. On dispose finalement de la récurrence linéaire d'ordre 2 :
+\[D_1=1,\quad D_2=0\quad\text{et}\quad\forall n\ge3,\quad D_n=D_{n-1}-D_{n-2}.\]
+On adopte la méthode de l'équation caractéristique associée au polynôme $X^2-X+1$. Tous calculs faits, on aboutit à :
+\[D_n=\cos\left(\frac{n\pi}3\right)+\frac1{\sqrt3}\sin\left(\frac{n\pi}3\right).\]
+Il s'agit toujours d'un entier, puisque les matrices sont à coefficients entiers, et la suite $(D_n)_{n\in\N^*}$ est $6$-périodique, ce qui n'était a priori difficilement imaginable !
+
+% [R299]
+\exemple{Un déterminant tridiagonal}{R299}
+Pour tout $n\in\N^*$ :
+\[\begin{vmatrix}3&2&0&\cdots&0\\1&3&2&\cdots&\vdots\\0&1&3&\ddots&0\\\vdots&\ddots&\ddots&\ddots&2\\0&\cdots&0&1&3\end{vmatrix}_{[n]}=2^{n+1}-1.\]
+
+% [R300]
+\textbf{Démonstration.} Pour tout $n\in\N^*$, notons $D_n$ le déterminant de taille $n$ étudié. Un développement par rapport à la première colonne fournit la relation de récurrence suivante, vraie pour $n\ge3$ : $D_n=3D_{n-1}-2D_{n-2}$ (il faut l'écrire soi-même pour s'en convaincre). La suite $(D_n)_{n\in\N^*}$ est donc récurrente linéaire d'ordre 2, de polynôme caractéristique $X^2-3X+2=(X-1)(X-2)$. Il existe ainsi deux réels $\lambda$ et $\mu$ tels que $D_n=\lambda2^n+\mu1^n$ pour tout $n\in\N^*$. Or $D_1=3$ et $D_2=7$, donc $\lambda=2$ et $\mu=-1$.\finpreuve
