@@ -23,18 +23,18 @@ $(\Rightarrow)$ Supposons que $H$ est un hyperplan de $E$ ; $H$ admet donc une d
 \[\forall i\in\intn{1}{n-1},\ \varphi(e_i)=0\quad\text{et}\quad\varphi(e_n)=1.\]
 On a $H\subset\mathrm{Ker}\,\varphi$. A-t-on l'inclusion inverse ? On a $\mathrm{Im}\,\varphi\subset\K$ et $\dim(\mathrm{Im}\,\varphi)\neq 0$, donc $\dim(\mathrm{Im}\,\varphi)=\dim\K=1$. D'après le théorème du rang, $\dim\mathrm{Ker}\,\varphi=\dim E-\dim(\mathrm{Im}\,\varphi)=n-1$. Or $\dim H=n-1$, donc $H=\mathrm{Ker}\,\varphi$.
 
-$(\Leftarrow)$ Soit $\varphi$ une application linéaire de $E$ dans \K, non nulle, telle que $\mathrm{Ker}\,\varphi=1$. Montrons que $\dim H=n-1$ ($H$ hyperplan de $E$), c'est-à-dire que $\dim(\mathrm{Ker}\,\varphi)=n-1$. D'après le théorème du rang, $\dim(\mathrm{Ker}\,\varphi)=\dim E-\dim(\mathrm{Im}\,\varphi)$. Comme $\mathrm{Im}\,\varphi\subset\K$, $\dim(\mathrm{Im}\,\varphi)\le\dim\K=1$. Or $\varphi$ est non nulle, donc $\dim(\mathrm{Im}\,\varphi)\neq 0$, donc $\dim(\mathrm{Im}\,\varphi)=1$, donc $\dim H=\dim(\mathrm{Ker}\,\varphi)=n-1$.
+$(\Leftarrow)$ Soit $\varphi$ une application linéaire de $E$ dans \K, non nulle, telle que $\mathrm{Ker}\,\varphi=H$. Montrons que $\dim H=n-1$ ($H$ hyperplan de $E$), c'est-à-dire que $\dim(\mathrm{Ker}\,\varphi)=n-1$. D'après le théorème du rang, $\dim(\mathrm{Ker}\,\varphi)=\dim E-\dim(\mathrm{Im}\,\varphi)$. Comme $\mathrm{Im}\,\varphi\subset\K$, $\dim(\mathrm{Im}\,\varphi)\le\dim\K=1$. Or $\varphi$ est non nulle, donc $\dim(\mathrm{Im}\,\varphi)\neq 0$, donc $\dim(\mathrm{Im}\,\varphi)=1$, donc $\dim H=\dim(\mathrm{Ker}\,\varphi)=n-1$.
 
 \textit{Deuxième preuve.} $(\Rightarrow)$ Si $H$ est un hyperplan, on se donne $x_0\neq 0_E$ tel que $E=H\oplus\mathrm{Vect}(x_0)$. On définit correctement $\varphi:E\to\K$ sur $E=H\oplus\mathrm{Vect}(x_0)$ comme suit :
 \[\varphi:\ \begin{array}{rcl}E=H\oplus\mathrm{Vect}(x_0)&\longrightarrow&\K\\ x=h+\lambda x_0&\longmapsto&\lambda.\end{array}\]
 \begin{itemize}
 \item $\varphi$ est linéaire : pour tous $x=h+\lambda x_0\in E$, $x'=h'+\lambda' x_0\in E$ et $\alpha\in\K$,
-\[\varphi(\alpha x+x')=\varphi\big((\alpha h+h')+(\alpha\lambda+\lambda')x_0\big)=\alpha\lambda+\lambda'=\lambda\varphi(x)+\varphi(x').\]
+\[\varphi(\alpha x+x')=\varphi\big((\alpha h+h')+(\alpha\lambda+\lambda')x_0\big)=\alpha\lambda+\lambda'=\alpha\varphi(x)+\varphi(x').\]
 \item $\varphi$ est à valeurs dans \K : $\varphi$ est une forme linéaire.
 \item $\varphi$ est non nulle car $\varphi(x_0)=\varphi(0_E+1x_0)=1\neq 0_{\K}$.
 \item Soit $x=h+\lambda x_0\in E$. Alors $x\in\mathrm{Ker}\,\varphi\iff\varphi(x)=0_{\K}\iff\lambda=0_{\K}\iff x=h\in H$. Ainsi $\mathrm{Ker}\,\varphi=H$.
 \end{itemize}
-$(\Rightarrow)$ Appliquer le théorème du rang.
+$(\Leftarrow)$ Appliquer le théorème du rang.
 \finpreuve
 
 % [R314]
@@ -61,8 +61,8 @@ Ainsi $x\in H\iff\varphi(e_1)x_1+\cdots+\varphi(e_n)x_n=0$.
 
 Initialisation : pour $p=1$, $\dim\bigcap_{i=1}^1H_i=\dim H_1=n-1\ge n-1$ (car $H_1$ est un hyperplan).
 
-Hérédité : soit $p\in\intn{1}{n}$ et $H_1,H_2,\ldots,H_p,H_{p+1}$ des hyperplans de $E$. Supposons que $\dim(\cap_{i=1}^pH_i)\ge n-p$. Montrons que $\dim(\cap_{i=1}^{p+1}H_i)\ge n-(p+1)=n-p-1$. On a $\dim(\cap_{i=1}^{p+1}H_i)=\dim\big((\cap_{i=1}^pH_i)\cap H_{p+1}\big)$ et, d'après la formule de Grassmann,
-\[\begin{aligned}\dim(\cap_{i=1}^{p+1}H_i)&=\underbrace{\dim(\cap_{i=1}^pH_i)}_{\ge n-p}+\underbrace{\dim(H_{p+1})}_{\ge n-1}-\underbrace{\dim(\cap_{i=1}^pH_{p+1})+H_{p+1}}_{\le n\ (=\dim E)}\\ &\ge n-p+n-1-n\ge n-p-1.\end{aligned}\]
+Hérédité : soit $p\in\intn{1}{n-1}$ et $H_1,H_2,\ldots,H_p,H_{p+1}$ des hyperplans de $E$. Supposons que $\dim(\cap_{i=1}^pH_i)\ge n-p$. Montrons que $\dim(\cap_{i=1}^{p+1}H_i)\ge n-(p+1)=n-p-1$. On a $\dim(\cap_{i=1}^{p+1}H_i)=\dim\big((\cap_{i=1}^pH_i)\cap H_{p+1}\big)$ et, d'après la formule de Grassmann,
+\[\begin{aligned}\dim(\cap_{i=1}^{p+1}H_i)&=\underbrace{\dim(\cap_{i=1}^pH_i)}_{\ge n-p}+\underbrace{\dim(H_{p+1})}_{=n-1}-\underbrace{\dim\big((\cap_{i=1}^pH_i)+H_{p+1}\big)}_{\le n\ (=\dim E)}\\ &\ge n-p+n-1-n\ge n-p-1.\end{aligned}\]
 La propriété est héréditaire, donc vraie pour tout $p$.
 
 \textit{Deuxième preuve.} On démontre par récurrence que l'intersection de $p$ hyperplans de $E$ est de dimension $\ge n-p$. C'est évidemment vrai pour $p=1$ car un hyperplan est de dimension $n-1$. Soient alors $p+1$ hyperplans $H_1,\ldots,H_p,H_{p+1}$ de $E$. Par la formule de Grassmann :
@@ -75,10 +75,10 @@ par récurrence sur $p$ et car $(H_1\cap\cdots\cap H_p)+H_{p+1}\subset E$ étant
 \preuve{Théorème~\ref{e:R327}}{R327}
 
 \textit{Première preuve.} Soit $E$ un \K-espace vectoriel de dimension finie $n\in\N^*$, $p\in\intn{1}{n}$ et $F$ un sous-espace vectoriel de $E$ de dimension $n-p$. Soit $(u_1,\ldots,u_{n-p})$ une base de $F$. On la complète pour obtenir une base $(u_1,\ldots,u_{n-p},e_1,\ldots,e_p)$ de $E$. Soit $x\in E$ ; notons $x=\sum_{i=1}^{n-p}x_iu_i+\sum_{i=1}^py_ie_i$. Alors
-\[\begin{aligned}x\in F&\iff x\in\mathrm{Vect}(u_1,\ldots,u_{n-p})\\ &\iff\exists\lambda(\lambda_1,\ldots,\lambda_{n-p})\in\K^{n-p},\ x=\sum_{i=1}^{n-p}\lambda_iu_i+\sum_{i=1}^p0e_i\end{aligned}\]
+\[\begin{aligned}x\in F&\iff x\in\mathrm{Vect}(u_1,\ldots,u_{n-p})\\ &\iff\exists(\lambda_1,\ldots,\lambda_{n-p})\in\K^{n-p},\ x=\sum_{i=1}^{n-p}\lambda_iu_i+\sum_{i=1}^p0e_i\end{aligned}\]
 et, par identification,
-\[\begin{aligned}x\in F&\iff\exists(\lambda_1,\ldots,\lambda_{n-p})\in\K^{n-p},\ x=\lambda_1,\ldots,x_{n-p}=\lambda_{n-p},\ y_1=0,\ldots,y_p=0\\ &\iff y_1=0,\ldots,y_p=0\iff x\in\cap_{i=1}^pF_i\end{aligned}\]
-($p$ équations cartésiennes, c'est-à-dire $p$ équations d'hyperplans $F_1,\ldots,F_p$ ; on a un système à $n$ équations et $n-p$ inconnues $\lambda_i$).
+\[\begin{aligned}x\in F&\iff\exists(\lambda_1,\ldots,\lambda_{n-p})\in\K^{n-p},\ x_1=\lambda_1,\ldots,x_{n-p}=\lambda_{n-p},\ y_1=0,\ldots,y_p=0\\ &\iff y_1=0,\ldots,y_p=0\iff x\in\cap_{i=1}^pH_i\end{aligned}\]
+($p$ équations cartésiennes, c'est-à-dire $p$ équations d'hyperplans $H_1,\ldots,H_p$ ; on a un système à $n$ équations et $n-p$ inconnues $\lambda_i$).
 
 \textit{Deuxième preuve.} Soit $F$ un sous-espace vectoriel de $E$ de dimension $n-p$ et $(e_{p+1},\ldots,e_n)$ une base de $F$. On la complète en une base $(e_1,\ldots,e_p,e_{p+1},\ldots,e_n)$ de $E$. On note, pour $i\in\intn{1}{p}$, $H_i=\mathrm{Vect}(e_k:k\in\intn{1}{n}\setminus\{i\})$. Les $p$ sous-espaces $H_i\subset E$ sont de dimension $n-1$ : chacun est engendré par une famille de $n-1$ vecteurs linéairement indépendants, puisqu'extraits d'une base. On a donc construit $p$ hyperplans de $E$. Montrons que $\bigcap_{i=1}^pH_i=F$.
 

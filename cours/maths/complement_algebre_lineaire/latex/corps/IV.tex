@@ -10,7 +10,7 @@ Dans la suite de la partie A, $f$ va de $E$ dans $F$ avec $\dim(E) = p$ et $\dim
 
 % [R207]
 \begin{defn}{Matrice d'une application linéaire}{R207}
-Soit $f \in \mathcal{L}(E,F)$. On appelle \textbf{matrice de $f$ dans les bases $\mathcal{B}$ et $\mathcal{C}$} la matrice $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$ avec $\displaystyle f(e_j) = \sum_{i=1}^{n} a_{i,j}\, e_i$ :
+Soit $f \in \mathcal{L}(E,F)$. On appelle \textbf{matrice de $f$ dans les bases $\mathcal{B}$ et $\mathcal{C}$} la matrice $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$ avec $\displaystyle f(e_j) = \sum_{i=1}^{n} a_{i,j}\, v_i$ : \corrsource
 \[ \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = \begin{array}{c}
 \begin{matrix} f(e_1) & f(e_2) & \cdots & f(e_p) \end{matrix}\\[2pt]
 \begin{pmatrix} a_{1,1} & a_{1,2} & \cdots & a_{1,p}\\ a_{2,1} & a_{2,2} & \cdots & a_{2,p}\\ \vdots & \vdots & \ddots & \vdots\\ a_{n,1} & a_{n,2} & \cdots & a_{n,p} \end{pmatrix}
@@ -76,7 +76,7 @@ On suppose que $\dim(E) = \dim(F) = n$ et que $f \in \mathcal{L}(E,F)$. Alors
 \[ f \text{ est bijective} \iff \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) \in GL_n(\K). \]
 Dans ce cas : $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(f^{-1}) = \big(\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\big)^{-1}$.
 
-Cas $E = F$ et $\mathcal{B} = \mathcal{C}$ : $f \in GL(E)$ est bijectif si et seulement si $\mathrm{Mat}_{\mathcal{B}}(f) \in GL_n(\K)$, donc si et seulement si $\mathrm{rg}\big(\mathrm{Mat}_{\mathcal{B}}(f)\big) = n = \dim(E)$.
+Cas $E = F$ et $\mathcal{B} = \mathcal{C}$ : $f \in \mathcal{L}(E)$ est bijectif si et seulement si $\mathrm{Mat}_{\mathcal{B}}(f) \in GL_n(\K)$, donc si et seulement si $\mathrm{rg}\big(\mathrm{Mat}_{\mathcal{B}}(f)\big) = n = \dim(E)$. \corrsource
 \end{propriete}
 
 \renvoiexemple{R217}{image d'un vecteur avec quatre couples de bases}
@@ -236,9 +236,9 @@ $P_{\mathcal{B},\mathcal{B}'}$ est la matrice dans $\mathcal{B}$ de l'unique aut
 
 % [R244]
 \begin{thm}{Changement de base pour les coordonnées}{R244}
-Soient $x \in E$, $X = \mathrm{Mat}_{\mathcal{B}}(x)$, $X' = \mathrm{Mat}_{\mathcal{B}'}(x')$ et $P = P_{\mathcal{B},\mathcal{B}'}$, avec $P \in GL_n(\R)$. Alors
+Soient $x \in E$, $X = \mathrm{Mat}_{\mathcal{B}}(x)$, $X' = \mathrm{Mat}_{\mathcal{B}'}(x)$ et $P = P_{\mathcal{B},\mathcal{B}'}$, avec $P \in GL_n(\K)$. Alors
 \[ X = PX' \iff X' = P^{-1}X. \]
-On a $X = PX'$.
+On a $X = PX'$. \corrsource
 \end{thm}
 
 \principe{décomposer $x$ dans $\mathcal{B}'$ ; décomposer chaque $e'_j$ dans $\mathcal{B}$ ; regrouper les termes suivant les $e_i$ ; reconnaître le produit $PX'$.}
@@ -262,7 +262,7 @@ et ces deux égalités sont vraies.
 
 % [R249]
 \begin{encadre}{Remarque}
-$A = PA'P^{-1}$, où $A$ est l'\og ancienne \fg{} matrice et $A'$ la \og nouvelle \fg{}, avec $P = \mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(u)$, $P \in GL_n(\K)$.
+$A = PA'P^{-1}$, où $A$ est l'\og ancienne \fg{} matrice et $A'$ la \og nouvelle \fg{}, avec $P = P_{\mathcal{B},\mathcal{B}'}$, $P \in GL_n(\K)$. \corrsource
 \end{encadre}
 
 \renvoiexemple{R250}{vérification de la formule de changement de base}
@@ -307,7 +307,8 @@ Dans la suite, $\dim(E) = n$, $F$ et $G$ sont deux sous-espaces supplémentaires
 % [R258]
 \begin{propriete}{Matrice d'une homothétie}{R258}
 Soient $\lambda \in \K$ et $h_\lambda = \lambda\, \mathrm{id}_E$ l'homothétie de rapport $\lambda$. Alors, dans toute base $\mathcal{B}$ de $E$ :
-\[ \mathrm{Mat}_{\mathcal{B}}(h_\lambda) = \lambda I_p. \]
+\[ \mathrm{Mat}_{\mathcal{B}}(h_\lambda) = \lambda I_n, \qquad n=\dim(E). \]
+\corrsource
 \end{propriete}
 
 % [R259]

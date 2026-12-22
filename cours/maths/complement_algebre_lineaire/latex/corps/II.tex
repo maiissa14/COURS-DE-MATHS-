@@ -18,7 +18,7 @@ L'addition et la loi externe sont induites par les lois de $E_1$ et de $E_2$ : p
 
 % [R79]
 \begin{thm}{Produit de deux sous-espaces vectoriels}{R79}
-Soient $F$ et $G$ des sous-espaces vectoriels d'un espace vectoriel $E$. Alors $F\times G=\{(x,y): x\in F,\ y\in G\}$ est un sous-espace vectoriel de $E$.
+Soient $F$ et $G$ des sous-espaces vectoriels d'un espace vectoriel $E$. Alors $F\times G=\{(x,y): x\in F,\ y\in G\}$ est un sous-espace vectoriel de $E\times E$. \corrsource
 \end{thm}
 \principe{vérifier que le couple nul appartient à $F\times G$, puis que $F\times G$ est stable par combinaison linéaire.}
 \renvoipreuve{R79}
@@ -54,7 +54,7 @@ On lit $F_1\times F_2\times\dots\times F_m$ : « $F_1$ croix $F_2$ croix \dots\ 
 
 % [R84]
 \begin{propriete}{Le produit est un sous-espace vectoriel}{R84}
-Soient $m\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une famille finie de sous-espaces vectoriels de $E$. Le produit des sous-espaces vectoriels $(F_i)_{i\in\intn{1}{m}}$ est un sous-espace vectoriel de $E^m$, où $E^m=E\times E\times\dots\times E$ ($n$ fois).
+Soient $m\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une famille finie de sous-espaces vectoriels de $E$. Le produit des sous-espaces vectoriels $(F_i)_{i\in\intn{1}{m}}$ est un sous-espace vectoriel de $E^m$, où $E^m=E\times E\times\dots\times E$ ($m$ fois). \corrsource
 \end{propriete}
 \principe{vérifier que le produit est non vide, puis qu'il est stable par combinaison linéaire.}
 \renvoipreuve{R84}
@@ -230,7 +230,7 @@ Soient $E$ un \K-espace vectoriel de dimension finie et $F$, $G$ des sous-espace
 
 % [R111]
 \begin{thm}{Base adaptée à deux supplémentaires}{R111}
-Soient $E$ un \K-espace vectoriel de dimension finie et $F$, $G$ des sous-espaces vectoriels de $E$. Alors $F$ et $G$ sont supplémentaires dans $E$ si et seulement si la concaténation d'une base $F$ et d'une base de $G$ est une base de $E$.
+Soient $E$ un \K-espace vectoriel de dimension finie et $F$, $G$ des sous-espaces vectoriels de $E$. Alors $F$ et $G$ sont supplémentaires dans $E$ si et seulement si la concaténation d'une base de $F$ et d'une base de $G$ est une base de $E$. \corrsource
 
 Autrement dit, si $(e_1,\dots,e_p)$ et $(e_{p+1},\dots,e_n)$ sont des bases respectives de $F$ et de $G$, alors $E=F\oplus G$ si et seulement si $(e_1,\dots,e_p,e_{p+1},\dots,e_n)$ est une base de $E$, appelée \textbf{base adaptée}.
 \end{thm}
@@ -260,8 +260,8 @@ Dans la suite, $m\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ est une famille finie de 
 
 % [R117]
 \begin{defn}{Somme de plusieurs sous-espaces vectoriels}{R117}
-On appelle \textbf{somme} des sous-espaces vectoriels $(F_i)_{i\in\intn{1}{m}}$ le sous-ensemble de $E$ suivant :
-\[\Big\{\sum_{i=1}^m u_i\ \Big|\ \forall i\in I,\ u_i\in F_i\Big\}.\]
+On appelle \textbf{somme} des sous-espaces vectoriels $(F_i)_{i\in\intn{1}{m}}$ le sous-ensemble de $E$ suivant : \corrsource
+\[\Big\{\sum_{i=1}^m u_i\ \Big|\ \forall i\in\intn{1}{m},\ u_i\in F_i\Big\}.\]
 On le note $\displaystyle\sum_{i=1}^m F_i$ ou $F_1+\dots+F_m$. Autrement écrit,
 \[\sum_{i=1}^m F_i=\{u_1+\dots+u_m\mid(u_1,\dots,u_m)\in F_1\times\dots\times F_m\}.\]
 \end{defn}

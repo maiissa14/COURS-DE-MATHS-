@@ -18,14 +18,14 @@ On note $H=\{A\in\mathcal M_n(\K)\mid\operatorname{tr}(A)=0\}$.
 
 \textit{Première preuve.} L'application $\operatorname{tr}:\mathcal M_n(\K)\to\K$ est une forme linéaire non nulle, donc par le théorème du rang,
 \[\dim(\operatorname{Ker}(\operatorname{tr}))=\dim(\mathcal M_n(\K))-\dim(\K)=n^2-1.\]
-Or $\operatorname{Ker}(\operatorname{tr})=H$, donc $H$ est de dimension $1$.
+Or $\operatorname{Ker}(\operatorname{tr})=H$, donc $H$ est de dimension $n^2-1$.
 
 \textit{Deuxième preuve.} Soit $A\in H$. On note $A=(a_{i,j})_{i,j\in\intn{1}{n}}$. On a
 \[\operatorname{tr}(A)=0\iff\sum_{i=1}^{n}a_{i,i}=0\iff a_{n,n}=-\sum_{i=1}^{n-1}a_{i,i}.\]
 Ainsi,
-\[A=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}a_{i,j}E_{i,j}+\sum_{i=2}^{n}\sum_{j=1}^{i-1}a_{i,j}E_{i,j}+\sum_{i=1}^{n}a_{i,i}(E_{i,i}-E_{n,n}).\]
+\[A=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}a_{i,j}E_{i,j}+\sum_{i=2}^{n}\sum_{j=1}^{i-1}a_{i,j}E_{i,j}+\sum_{i=1}^{n-1}a_{i,i}(E_{i,i}-E_{n,n}).\]
 La famille
-\[(E_{i,j})_{1\le i<j\le n}\cup(E_{i,j})_{1\le j<i\le n}\cup(E_{i,i}-E_{n,n})_{1\le i\le n}\]
+\[(E_{i,j})_{1\le i<j\le n}\cup(E_{i,j})_{1\le j<i\le n}\cup(E_{i,i}-E_{n,n})_{1\le i\le n-1}\]
 est une famille de matrices de traces nulles, donc dans $H$, génératrice de $H$. Elle forme une famille libre, classiquement. C'est donc une base de $H$. En conclusion, $\dim(H)$ est le cardinal de cette famille :
 \[\dim(H)=2\,\frac{n(n-1)}{2}+(n-1)=(n-1)(n+1)=n^2-1.\]
 \finpreuve

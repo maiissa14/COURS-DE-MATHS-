@@ -45,7 +45,7 @@ Soient $E=\R_4[X]$ et $F=\{P\in E\mid P(0)=P'(0)=P'(1)=0\}$. Montrer que $F$ est
 
 % [R116]
 \exemple{Base adaptée dans les matrices d'ordre 2}{R116}
-Montrer que $F=\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\ \Big|\ (a,b)\in\R^2\Big\}$ est un sous-espace vectoriel de $\mathcal M_2(\R)$. Donner une base de $\mathcal M_2(\R)$ adaptée à $F$ et un supplémentaire de $F$ dans $E$.
+Montrer que $F=\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\ \Big|\ (a,b)\in\R^2\Big\}$ est un sous-espace vectoriel de $\mathcal M_2(\R)$. Donner une base de $\mathcal M_2(\R)$ adaptée à $F$ et un supplémentaire de $F$ dans $\mathcal M_2(\R)$.
 
 % [R127]
 \exemple{Trois droites distinctes du plan}{R127}
@@ -64,11 +64,11 @@ De même pour la somme $\mathrm{Vect}((1,-1,1))+\mathrm{Vect}((1,1,1),(1,0,1))$.
 \exemple{Trois sous-espaces de fonctions en somme directe}{R129}
 Justifier que $F_1=\{u\in\R^{\R}\mid\lim_{x\to+\infty}u(x)=0\}$, $F_2=\{u\in\R^{\R}\mid u\text{ est constante}\}$ et $F_3=\mathrm{Vect}(x\mapsto e^x)$ sont en somme directe dans $\R^{\R}$.
 
-On a $F_3=\{x\mapsto\lambda e^x\mid\lambda\in\R\}$ et $F_2=\mathrm{Vect}(x\mapsto1)=\{x\mapsto\lambda\mid x\in\R\}$. Montrons que la fonction nulle se décompose de manière unique selon les $F_i$. Notons $0=u_1+u_2+u_3$ avec $u_1\in F_1$, $u_2\in F_2$, $u_3\in F_3$, et montrons que $u_1=u_2=u_3=0$. Soient $\lambda,\alpha\in\R$ ; posons $u_2:x\mapsto\lambda$ et $u_3:x\mapsto\alpha e^x$. On a
-\[\forall x\in\R,\quad u_1(x)+x+\alpha e^x=0.\]
-Si $\lambda\ne0$, contradiction, donc $\lambda=0$. Donc
+On a $F_3=\{x\mapsto\lambda e^x\mid\lambda\in\R\}$ et $F_2=\mathrm{Vect}(x\mapsto1)=\{x\mapsto\lambda\mid \lambda\in\R\}$. Montrons que la fonction nulle se décompose de manière unique selon les $F_i$. Notons $0=u_1+u_2+u_3$ avec $u_1\in F_1$, $u_2\in F_2$, $u_3\in F_3$, et montrons que $u_1=u_2=u_3=0$. Soient $\lambda,\alpha\in\R$ ; posons $u_2:x\mapsto\lambda$ et $u_3:x\mapsto\alpha e^x$. On a
+\[\forall x\in\R,\quad u_1(x)+\lambda+\alpha e^x=0.\]
+Donc
 \[\forall x\in\R,\quad u_1(x)e^{-x}+\lambda e^{-x}+\alpha=0.\]
-Par passage à la limite en $+\infty$ : $0\times0+0+\alpha=0$, donc $\alpha=0$, donc $u_3=0$. Donc $\forall x\in\R$, $u_1(x)+x=0$. Par passage à la limite : $0+\lambda=0$, donc $\lambda=0$, donc $u_2=0$. Donc $\forall x\in\R$, $u_1(x)=0$, donc $u_1=0$. La somme $F_1+F_2+F_3$ est donc directe.
+Par passage à la limite en $+\infty$ : $0\times0+0+\alpha=0$, donc $\alpha=0$, donc $u_3=0$. Donc $\forall x\in\R$, $u_1(x)+\lambda=0$. Par passage à la limite : $0+\lambda=0$, donc $\lambda=0$, donc $u_2=0$. Donc $\forall x\in\R$, $u_1(x)=0$, donc $u_1=0$. La somme $F_1+F_2+F_3$ est donc directe.
 
 % [R130]
 \exemple{Trois droites du plan}{R130}

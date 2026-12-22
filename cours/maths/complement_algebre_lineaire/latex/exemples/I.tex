@@ -31,8 +31,8 @@ L'ensemble $\R_n[X]$ des polynômes à coefficients réels de degré au plus $n\
 % [R19]
 \exemple{Matrices symétriques et antisymétriques}{R19}
 \begin{enumerate}
-\item L'ensemble $\mathcal S_n(\K)=\{M\in\mathcal M_n(\R) : M^\top=M\}$ des matrices symétriques est un sous-espace vectoriel de $\mathcal M_n(\R)$.
-\item L'ensemble $\mathcal A_n(\K)=\{M\in\mathcal M_n(\R) : M^\top=-M\}$ des matrices antisymétriques est un sous-espace vectoriel de $\mathcal M_n(\R)$.
+\item L'ensemble $\mathcal S_n(\K)=\{M\in\mathcal M_n(\K) : M^\top=M\}$ des matrices symétriques est un sous-espace vectoriel de $\mathcal M_n(\K)$.
+\item L'ensemble $\mathcal A_n(\K)=\{M\in\mathcal M_n(\K) : M^\top=-M\}$ des matrices antisymétriques est un sous-espace vectoriel de $\mathcal M_n(\K)$.
 \end{enumerate}
 
 % [R20]
@@ -64,7 +64,7 @@ Dans le plan muni d'un repère $(O;\vec\imath,\vec\jmath)$, la réunion $\operat
 % [R29]
 \exemple{Sous-espaces écrits sous la forme Vect}{R29}
 \begin{enumerate}
-\item $F=\{(x,y,z)\,\R^3 : x+y+z=0\}=\operatorname{Vect}\big((-1,1,0),(-1,0,1)\big)$ est un sous-espace vectoriel de $\R^3$.
+\item $F=\{(x,y,z)\in\R^3 : x+y+z=0\}=\operatorname{Vect}\big((-1,1,0),(-1,0,1)\big)$ est un sous-espace vectoriel de $\R^3$.
 \item $F=\{P\in\R_3[X] : P(0)=P(1)=0\}=\operatorname{Vect}\big(X(X-1),X^2(X-1)\big)$ est un sous-espace vectoriel de $\R_3[X]$.
 \item $F=\left\{\begin{pmatrix}a+b&c-a\\b&a\end{pmatrix} : (a,b,c)\in\R^3\right\}=\operatorname{Vect}\left(\begin{pmatrix}1&-1\\0&1\end{pmatrix},\begin{pmatrix}1&0\\1&0\end{pmatrix},\begin{pmatrix}0&1\\0&0\end{pmatrix}\right)$. Ainsi $F$ est un sous-espace vectoriel de $\mathcal M_2(\R)$.
 \end{enumerate}
@@ -90,8 +90,8 @@ Soient $x=(1,2,3)$, $y=(1,1,1)$ et $z=(-1,1,3)$. La famille $(x,y,z)$ est-elle l
 % [R48]
 \exemple{Coordonnées dans deux bases}{R48}
 \begin{enumerate}
-\item $\mathcal B=\big((1,0),(0,1)\big)$ est une base \R{} (la base canonique) ; $\operatorname{Mat}_{\mathcal B}\big((2,1)\big)=\begin{pmatrix}2\\1\end{pmatrix}$.
-\item $\mathcal B'=\big((1,1),(0,1)\big)$ ; $\operatorname{Mat}_{\mathcal B'}=\begin{pmatrix}2\\-1\end{pmatrix}$.
+\item $\mathcal B=\big((1,0),(0,1)\big)$ est une base de $\R^2$ (la base canonique) ; $\operatorname{Mat}_{\mathcal B}\big((2,1)\big)=\begin{pmatrix}2\\1\end{pmatrix}$.
+\item $\mathcal B'=\big((1,1),(0,1)\big)$ ; $\operatorname{Mat}_{\mathcal B'}\big((2,1)\big)=\begin{pmatrix}2\\-1\end{pmatrix}$.
 \end{enumerate}
 
 % [R53]
@@ -104,7 +104,7 @@ Soit $F$ le sous-espace vectoriel de $\mathcal M_n(\R)$ constitué des matrices 
 \textit{Solution.}
 \begin{enumerate}
 \item On a $F=\{\operatorname{diag}(a_1,\dots,a_n) : (a_1,\dots,a_n)\in\R^n\}=\operatorname{Vect}(E_{1,1},\dots,E_{n,n})$. La famille $(E_{i,i})_{i\in\intn{1}{n}}$ est une famille génératrice de $F$ ; elle est libre car c'est une sous-famille de la base canonique de $\mathcal M_n(\R)$. Ainsi cette famille est une base de $F$ ; elle est de cardinal $n$, donc $\dim(F)=n$.
-\item Soit $i\in\intn{1}{n}$. On a $A^i=\operatorname{diag}(1,2^i,\dots,n^i)\in F$. Puisque la famille $(I_n,A,A^2,\dots,A^{n-1})$ est de cardinal $n$, il suffit de justifier qu'elle est libre pour établir qu'elle forme une base de $F$. Soient $\lambda_0,\dots,\lambda_{n-1}$ des réels tels que
+\item Soit $i\in\intn{0}{n-1}$. On a $A^i=\operatorname{diag}(1,2^i,\dots,n^i)\in F$. Puisque la famille $(I_n,A,A^2,\dots,A^{n-1})$ est de cardinal $n$, il suffit de justifier qu'elle est libre pour établir qu'elle forme une base de $F$. Soient $\lambda_0,\dots,\lambda_{n-1}$ des réels tels que
 \[\lambda_0I_n+\lambda_1A+\dots+\lambda_{n-1}A^{n-1}=0.\qquad(\ast)\]
 On en déduit que, pour tout $k\in\intn{1}{n}$, $\lambda_0+\lambda_1k+\dots+\lambda_{n-1}k^{n-1}=0$. On pose $P=\lambda_0+\lambda_1X+\dots+\lambda_{n-1}X^{n-1}$ : $P$ est un polynôme de $\R_{n-1}[X]$ vérifiant, d'après la relation précédente, $\forall k\in\intn{1}{n},\ P(k)=0$. Le polynôme $P$ possède alors $n$ racines distinctes ; étant de degré inférieur ou égal à $n-1$, il est nul. Tous les $\lambda_i$ sont donc nuls et la famille $(I_n,A,\dots,A^{n-1})$ est libre. Finalement, la famille $(I_n,A,\dots,A^{n-1})$ est une base de $F$.
 \end{enumerate}

@@ -2,7 +2,7 @@
 
 % [R213]
 \preuve{Théorème~\ref{e:R213} (idée de preuve)}{R213}
-L'idée est de montrer que l'application qui à toute application linéaire $f \in \mathcal{L}(E,F)$ associe sa matrice $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(\K)$ (relativement à des bases $\mathcal{B}$ et $\mathcal{C}$) est un isomorphisme.
+L'idée est de montrer que l'application qui à toute application linéaire $f \in \mathcal{L}(E,F)$ associe sa matrice $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$ (relativement à des bases $\mathcal{B}$ et $\mathcal{C}$) est un isomorphisme.
 \finpreuve
 
 % [R242]
@@ -14,8 +14,8 @@ L'isomorphisme réciproque est l'application $\mathrm{id}_E$ : sa matrice relati
 
 % [R244]
 \preuve{Théorème~\ref{e:R244}}{R244}
-On décompose $x$ dans la base $\mathcal{B}' = (e'_1,\dots,e'_n)$ : $\displaystyle x = \sum_{i=1}^{n} x'_j e'_j$. On décompose les vecteurs $e'_j$ de $\mathcal{B}'$ dans la base $\mathcal{B} = (e_1,\dots,e_n)$ : $\displaystyle e'_j = \sum_{i=1}^{n} p_{i,j} e_i$. En combinant :
-\[ x = \sum_{i=1}^{n} x'_j \Big( \sum_{i=1}^{n} p_{i,j} e_i \Big) = \sum_{i=1}^{n} \Big( \sum_{j=1}^{n} p_{i,j} x'_j \Big) e_i. \]
+On décompose $x$ dans la base $\mathcal{B}' = (e'_1,\dots,e'_n)$ : $\displaystyle x = \sum_{j=1}^{n} x'_j e'_j$. On décompose les vecteurs $e'_j$ de $\mathcal{B}'$ dans la base $\mathcal{B} = (e_1,\dots,e_n)$ : $\displaystyle e'_j = \sum_{i=1}^{n} p_{i,j} e_i$. En combinant :
+\[ x = \sum_{j=1}^{n} x'_j \Big( \sum_{i=1}^{n} p_{i,j} e_i \Big) = \sum_{i=1}^{n} \Big( \sum_{j=1}^{n} p_{i,j} x'_j \Big) e_i. \]
 Ainsi,
 \[ X = \mathrm{Mat}_{\mathcal{B}}(x) = \begin{pmatrix} \sum_{j=1}^{n} p_{1,j} x'_j\\ \vdots\\ \sum_{j=1}^{n} p_{i,j} x'_j\\ \vdots\\ \sum_{j=1}^{n} p_{n,j} x'_j \end{pmatrix}
 = \begin{pmatrix} p_{1,1} & \cdots & p_{1,j} & \cdots & p_{1,n}\\ \vdots & & \vdots & & \vdots\\ p_{i,1} & \cdots & p_{i,j} & \cdots & p_{i,n}\\ \vdots & & \vdots & & \vdots\\ p_{n,1} & \cdots & p_{n,j} & \cdots & p_{n,n} \end{pmatrix}

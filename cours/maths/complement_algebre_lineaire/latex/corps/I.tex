@@ -31,7 +31,7 @@ On appelle \textbf{\K-espace vectoriel} un ensemble $E$ muni de deux lois :
 \item l'associativité : $\forall (x,y,z)\in E^3,\ (x+y)+z=x+(y+z)$ ;
 \item l'existence d'un élément neutre, noté $0_E\in E$ (\textbf{vecteur nul}) : $\forall x\in E,\ x+0_E=x$ ;
 \item l'existence d'éléments opposés : $\forall x\in E,\ \exists y\in E,\ x+y=0_E$ ($y$ est noté $-x$) ;
-\item la commutativité : $\forall (x,y)\in E,\ x+y=y+x$ ;
+\item la commutativité : $\forall (x,y)\in E^2,\ x+y=y+x$ ; \corrsource
 \end{enumerate}
 \item la multiplication par un scalaire (externe), vérifiant :
 \begin{enumerate}[label=(\alph*)]
@@ -113,7 +113,7 @@ $\{0_E\}$ et $E$ sont des sous-espaces vectoriels de $E$.
 % [R12]
 \begin{propriete}{Sous-espaces vectoriels usuels}{R12}
 \begin{enumerate}
-\item Pour tout $n\in\N$, $\K_n[X]=\{P\in\K[X]\ /\ \deg(P)\le n\}$ est un sous-espace vectoriel de $\K|X]$.
+\item Pour tout $n\in\N$, $\K_n[X]=\{P\in\K[X]\ /\ \deg(P)\le n\}$ est un sous-espace vectoriel de $\K[X]$. \corrsource
 \item Pour tout $n\in\N\cup\{+\infty\}$, $\mathcal C^n(I,\K)$ est un sous-espace vectoriel de $\mathcal F(I,\K)$.
 \end{enumerate}
 \end{propriete}
@@ -211,7 +211,7 @@ Une famille contenant le vecteur nul est liée.
 % [R34]
 \begin{propriete}{Familles d'un ou deux vecteurs}{R34}
 \begin{enumerate}
-\item Une famille $(u_1)$ composée d'un seul vecteur est libre si, et seulement si, $x\neq 0_E$.
+\item Une famille $(u_1)$ composée d'un seul vecteur est libre si, et seulement si, $u_1\neq 0_E$. \corrsource
 \item Une famille $(u_1,u_2)$ composée de deux vecteurs est libre si, et seulement si, $u_1$ et $u_2$ ne sont pas colinéaires.
 \end{enumerate}
 \end{propriete}

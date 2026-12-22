@@ -43,13 +43,13 @@ Pour $P \in \R[X]$, on pose $f(P) = X^2 P' - (2X+1)P$.
 % [R278]
 \exemple{Matrice d'un endomorphisme induit et base complétée}{R278}
 On reprend l'application $f \in \mathcal{L}(\R^3)$ définie par $f(x,y,z) = (x-y, x+y, 2z)$. On note $\mathcal{B} = (e_1,e_2,e_3)$ la base canonique de $\R^3$. Le sous-espace $F = \mathrm{Vect}(e_1,e_2)$ est stable par $f$. On peut donc considérer l'endomorphisme induit $f_F : F \to F$, défini pour tout $x = a e_1 + b e_2 = (a,b,0) \in F$ par
-\[ f_F(x) = f_F(a,b,0) = f(a,b,0) = (a-b, a+b, 0) = a e_1 + b e_2 \in F. \]
+\[ f_F(x) = f_F(a,b,0) = f(a,b,0) = (a-b, a+b, 0) = (a-b) e_1 + (a+b) e_2 \in F. \]
 $\mathcal{B}_F = (e_1,e_2)$ est une base de $F$. La matrice $\mathrm{Mat}_{\mathcal{B}_F}(f_F) \in \mathcal{M}_2(\R)$ est égale à
 \[ \mathrm{Mat}_{\mathcal{B}_F}(f_F) = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}. \]
 On complète $\mathcal{B}_F$ en une base $\mathcal{B}' = (e_1,e_2,e'_3)$ de $\R^3$, avec $\mathrm{Vect}(e'_3)$ un supplémentaire quelconque de $F$ dans $\R^3$. On obtient sans calcul que, dans la base adaptée à $\R^3 = F \oplus \mathrm{Vect}(e'_3)$ :
 \[ \mathrm{Mat}_{\mathcal{B}'}(f) = \begin{pmatrix} 1 & -1 & * \\ 1 & 1 & * \\ 0 & 0 & * \end{pmatrix} = \begin{pmatrix} \mathrm{Mat}_{\mathcal{B}_F}(f_F) & * \\ 0 \;\; 0 & * \end{pmatrix}. \]
-Cette forme est intéressante et suffira parfois. En revanche, il est simple et plus intéressant ici de compléter $\mathcal{B}_F$ en la base canonique $(e_1,e_2,e_3)$, car on fait alors apparaître un supplémentaire stable par $f$ : $G = \mathrm{Vect}(e_3)$. Dans la base $\mathcal{B}(e_1,e_2,e_3)$ adaptée à $\R^3 + F \oplus \mathrm{Vect}(e_3)$, on a
-\[ \mathrm{Mat}_{\mathcal{B}}(e_1,e_2,e_3) = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}. \]
+Cette forme est intéressante et suffira parfois. En revanche, il est simple et plus intéressant ici de compléter $\mathcal{B}_F$ en la base canonique $(e_1,e_2,e_3)$, car on fait alors apparaître un supplémentaire stable par $f$ : $G = \mathrm{Vect}(e_3)$. Dans la base $\mathcal{B}(e_1,e_2,e_3)$ adaptée à $\R^3 = F \oplus \mathrm{Vect}(e_3)$, on a
+\[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}. \]
 
 Plus généralement, supposons que $F \subset E$ est stable par $f$. On note $\mathcal{B}_F = (e_1,\dots,e_p)$ une base de $F$. Si $E$ est de dimension finie, on complète $\mathcal{B}_F$ en une base $\mathcal{B} = (e_1,\dots,e_p,e_{p+1},\dots,e_n)$ de $E$. On obtient un supplémentaire $G = \mathrm{Vect}(e_{p+1},\dots,e_n)$ de $F$ dans $E$, et la matrice de $f$ dans $\mathcal{B} = \mathcal{B}_F \cup \mathcal{B}_G$ s'écrit dans cette base adaptée :
 \[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} \mathrm{Mat}(f_F) & * \\ 0_{n-p,p} & * \end{pmatrix}. \]
@@ -59,8 +59,8 @@ Si l'on suppose de plus que le supplémentaire $G$ construit est stable par $f$,
 % [R281]
 \exemple{Lecture de sous-espaces stables sur une matrice}{R281}
 \begin{enumerate}
-  \item On considère l'endomorphisme $f \in \mathcal{L}(\R^4)$ défini par $f(x,y,z,t) = (x-y, x+y, z+t, z-t)$. Déterminer deux sous-espaces $F$, $G$ stables par $f$ et supplémentaires dans $E$. Construire la matrice de $f$ dans une base adaptée à $E = F \oplus G$.
-  \item On considère l'endomorphisme $f \in \R_4[X]$ de matrice, dans la base canonique de $\R_4[X]$ :
+  \item On considère l'endomorphisme $f \in \mathcal{L}(\R^4)$ défini par $f(x,y,z,t) = (x-y, x+y, z+t, z-t)$. Déterminer deux sous-espaces $F$, $G$ stables par $f$ et supplémentaires dans $\R^4$. Construire la matrice de $f$ dans une base adaptée à $\R^4 = F \oplus G$.
+  \item On considère l'endomorphisme $f \in \mathcal{L}(\R_4[X])$ de matrice, dans la base canonique de $\R_4[X]$ :
   \[ M = \begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\ 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 2 & 0 & 0 \\ 0 & 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & -1 & 1 \end{pmatrix}. \]
   Déterminer tous les sous-espaces stables par $f$ que l'on peut lire sur sa matrice.
 \end{enumerate}

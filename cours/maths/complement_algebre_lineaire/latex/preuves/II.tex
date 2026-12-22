@@ -2,13 +2,13 @@
 
 % [R79]
 \preuve{Théorème~\ref{e:R79}}{R79}
-On commence par montrer que $F\times G$ est un sous-espace vectoriel de $E$. En effet, $(0_E,0_E)\in F\times G$ car $F$ et $G$ sont des sous-espaces vectoriels de $E$. De plus, si $(x_1,y_1)\in F\times G$, $(x_2,y_2)\in F\times G$ et $\lambda\in\K$, alors
+On commence par montrer que $F\times G$ est un sous-espace vectoriel de $E\times E$. En effet, $(0_E,0_E)\in F\times G$ car $F$ et $G$ sont des sous-espaces vectoriels de $E$. De plus, si $(x_1,y_1)\in F\times G$, $(x_2,y_2)\in F\times G$ et $\lambda\in\K$, alors
 \[\lambda(x_1,y_1)+(x_2,y_2)=(\lambda x_1+x_2,\,\lambda y_1+y_2)\in F\times G.\]
 \finpreuve
 
 % [R84]
 \preuve{Propriété~\ref{e:R84}}{R84}
-Il s'agit bien d'un sous-espace vectoriel de $E$ car il est non vide et stable par combinaison linéaire. Il contient le $n$-uplet $0_{E^m}=(0_E,0_E,\dots,0_E)$.
+Il s'agit bien d'un sous-espace vectoriel de $E^m$ car il est non vide et stable par combinaison linéaire. Il contient le $m$-uplet $0_{E^m}=(0_E,0_E,\dots,0_E)$.
 \finpreuve
 
 % [R85,R86]
@@ -17,16 +17,16 @@ On suppose que $F$ est de dimension finie $n$ et que $G$ est de dimension finie 
 \[\mathcal B=\big((f_1,0),\dots,(f_n,0),(0,g_1),\dots,(0,g_p)\big)\]
 est une base de $F\times G$.
 
-\textit{Famille génératrice.} Si $x\in F\times G$, alors $x=(f,g)$ avec $f\in F=\mathrm{Vect}(e_1,\dots,e_n)$ et $g\in G=\mathrm{Vect}(g_1,\dots,g_p)$. Il existe donc $(\lambda_1,\dots,\lambda_n)\in\K^n$ et $(\mu_1,\dots,\mu_p)\in\K^p$ tels que
+\textit{Famille génératrice.} Si $x\in F\times G$, alors $x=(f,g)$ avec $f\in F=\mathrm{Vect}(f_1,\dots,f_n)$ et $g\in G=\mathrm{Vect}(g_1,\dots,g_p)$. Il existe donc $(\lambda_1,\dots,\lambda_n)\in\K^n$ et $(\mu_1,\dots,\mu_p)\in\K^p$ tels que
 \[\begin{aligned}
-(f,g)&=(\lambda_1e_1+\dots+\lambda_ne_n,\ \mu_1f_1+\dots+\mu_pf_p)\\
-&=\lambda_1(e_1,0)+\dots+\lambda_n(e_n,0)+\mu_1(0,f_1)+\dots+\mu_p(0,f_p).
+(f,g)&=(\lambda_1f_1+\dots+\lambda_nf_n,\ \mu_1g_1+\dots+\mu_pg_p)\\
+&=\lambda_1(f_1,0)+\dots+\lambda_n(f_n,0)+\mu_1(0,g_1)+\dots+\mu_p(0,g_p).
 \end{aligned}\]
 La famille $\mathcal B$ est donc une famille génératrice de $F\times G$.
 
-\textit{Famille libre.} Si $\lambda_1(e_1,0)+\dots+\lambda_n(e_n,0)+\mu_1(0,f_1)+\dots+\mu_p(0,f_p)=0_{F\times G}=(0,0)$, alors
-\[(\lambda_1e_1+\dots+\lambda_ne_n,\ \mu_1f_1+\dots+\mu_pf_p)=(0,0),\]
-ce qui implique $\lambda_1=\dots=\lambda_n=0=\mu_1=\dots=\mu_p$, car les familles $(e_1,\dots,e_n)$ et $(f_1,\dots,f_p)$ sont libres. La famille $\mathcal B$ est donc libre.
+\textit{Famille libre.} Si $\lambda_1(f_1,0)+\dots+\lambda_n(f_n,0)+\mu_1(0,g_1)+\dots+\mu_p(0,g_p)=0_{F\times G}=(0,0)$, alors
+\[(\lambda_1f_1+\dots+\lambda_nf_n,\ \mu_1g_1+\dots+\mu_pg_p)=(0,0),\]
+ce qui implique $\lambda_1=\dots=\lambda_n=0=\mu_1=\dots=\mu_p$, car les familles $(f_1,\dots,f_n)$ et $(g_1,\dots,g_p)$ sont libres. La famille $\mathcal B$ est donc libre.
 
 C'est donc une base de $F\times G$ et, par conséquent,
 \[\dim(F\times G)=\mathrm{Card}(\mathcal B)=n+p=\dim F+\dim G.\]
@@ -61,11 +61,11 @@ On montre que l'ensemble $F_1+\dots+F_m$ est non vide et stable par combinaison 
 \preuve{Théorème~\ref{e:R122}}{R122}
 \textit{Première preuve.} Soit $F=F_1+F_2+\dots+F_m$.
 
-(i) $\Rightarrow$ (ii). Supposons la somme $F$ directe. Alors tout vecteur de $F$ se décompose par définition de manière unique selon les $F_i$, en particulier le vecteur nul $0_E$. On pose $0_E=u_1+\dots+u_n$ avec $u_1\in F_1,\dots,u_n\in F_n$. Or $0_E=0_E+\dots+0_E$ (avec $0_E\in F_1,\dots,0_E\in F_n$). Alors, par identification, $u_1=0_E,\dots,u_n=0_E$.
+(i) $\Rightarrow$ (ii). Supposons la somme $F$ directe. Alors tout vecteur de $F$ se décompose par définition de manière unique selon les $F_i$, en particulier le vecteur nul $0_E$. On pose $0_E=u_1+\dots+u_m$ avec $u_1\in F_1,\dots,u_m\in F_m$. Or $0_E=0_E+\dots+0_E$ (avec $0_E\in F_1,\dots,0_E\in F_m$). Alors, par identification, $u_1=0_E,\dots,u_m=0_E$.
 
-(ii) $\Rightarrow$ (i). Supposons que le vecteur nul se décompose de façon unique selon les $F_i$. Soit $x\in F$. Notons $x=u_1+\dots+u_n$ avec $u_1\in F_1,\dots,u_n\in F_n$, mais aussi $x=u'_1+\dots+u'_n$ avec $u'_1\in F_1,\dots,u'_n\in F_n$. Montrons que $x$ se décompose de façon unique selon les $F_i$, c'est-à-dire $\forall i\in\intn{1}{n}$, $u_i=u'_i$. On a $u_1+\dots+u_n=u'_1+\dots+u'_n$, donc
-\[(u_1-u'_1)+(u_2-u'_2)+\dots+(u_n-u'_n)=0_E.\]
-Or $0_E$ se décompose de manière unique selon les $F_i$ et $0_E=0_E+\dots+0_E$, donc par identification $u_1-u'_1=0_E,\dots,u_n-u'_n=0_E$, donc $u_1=u'_1,\dots,u_n=u'_n$.
+(ii) $\Rightarrow$ (i). Supposons que le vecteur nul se décompose de façon unique selon les $F_i$. Soit $x\in F$. Notons $x=u_1+\dots+u_m$ avec $u_1\in F_1,\dots,u_m\in F_m$, mais aussi $x=u'_1+\dots+u'_m$ avec $u'_1\in F_1,\dots,u'_m\in F_m$. Montrons que $x$ se décompose de façon unique selon les $F_i$, c'est-à-dire $\forall i\in\intn{1}{m}$, $u_i=u'_i$. On a $u_1+\dots+u_m=u'_1+\dots+u'_m$, donc
+\[(u_1-u'_1)+(u_2-u'_2)+\dots+(u_m-u'_m)=0_E.\]
+Or $0_E$ se décompose de manière unique selon les $F_i$ et $0_E=0_E+\dots+0_E$, donc par identification $u_1-u'_1=0_E,\dots,u_m-u'_m=0_E$, donc $u_1=u'_1,\dots,u_m=u'_m$.
 
 \textit{Deuxième preuve.} Si la somme $F_1+\dots+F_m=F_1\oplus\dots\oplus F_m$ est directe, alors tout vecteur se décompose de manière unique suivant $F_1+\dots+F_m$. Le vecteur nul s'écrit donc de manière unique $0_E=0_E+\dots+0_E\in F_1+\dots+F_m$.
 
@@ -76,14 +76,14 @@ On obtient par hypothèse : $\forall i\in\intn{1}{m}$, $u_i-u'_i=0_E$, c'est-à-
 
 % [R132]
 \preuve{Théorème~\ref{e:R132}}{R132}
-C'est un cas particulier de la caractérisation du § 1.2, quand $F=E$.
+C'est un cas particulier de la caractérisation du théorème~\ref{e:R122}, quand $F=E$.
 \finpreuve
 
 % [R136]
 \preuve{Propriété~\ref{e:R136}}{R136}
-Soient $E$ un \K-espace vectoriel de dimension finie $n\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$ : $E=F_1\oplus\dots\oplus F_n$. Pour tout $i\in\intn{1}{m}$, soit $\mathcal B_i$ une base de $F_i$, et soit $\mathcal B$ la concaténation des $\mathcal B_i$. Montrons que $\mathcal B$ est une base de $E$.
+Soient $E$ un \K-espace vectoriel de dimension finie $n\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$ : $E=F_1\oplus\dots\oplus F_m$. Pour tout $i\in\intn{1}{m}$, soit $\mathcal B_i$ une base de $F_i$, et soit $\mathcal B$ la concaténation des $\mathcal B_i$. Montrons que $\mathcal B$ est une base de $E$.
 
-Tout vecteur de $E$ se décompose de façon unique comme somme de vecteurs des $F_i$. Or, pour tout $i\in\intn{1}{n}$, les vecteurs de $F_i$ se décomposent de façon unique comme combinaison linéaire des vecteurs de $\mathcal B_i$, donc de vecteurs de $\mathcal B$. Donc tout vecteur de $E$ se décompose de façon unique comme combinaison linéaire des vecteurs de $\mathcal B$.
+Tout vecteur de $E$ se décompose de façon unique comme somme de vecteurs des $F_i$. Or, pour tout $i\in\intn{1}{m}$, les vecteurs de $F_i$ se décomposent de façon unique comme combinaison linéaire des vecteurs de $\mathcal B_i$, donc de vecteurs de $\mathcal B$. Donc tout vecteur de $E$ se décompose de façon unique comme combinaison linéaire des vecteurs de $\mathcal B$.
 \finpreuve
 
 % [R138]
@@ -95,6 +95,6 @@ Notons $0_E=u_1+\dots+u_n$ avec $u_1\in\mathrm{Vect}(\mathcal B_1),\dots,u_n\in\
 
 % [R141]
 \preuve{Corollaire~\ref{e:R141}}{R141}
-Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$. De façon immédiate, $\displaystyle\dim E=\dim\bigoplus_{i=1}^nF_i$. Soit $\mathcal B$ une base adaptée à la décomposition en somme directe de $E$. Notons $\mathcal B=(\mathcal B_1,\dots,\mathcal B_n)$ où, pour tout $i\in\intn{1}{n}$, $\mathcal B_i$ est une base de $F_i$ (donc $\dim F_i=\mathrm{Card}\,\mathcal B_i$). Or $\mathrm{Card}\,\mathcal B=\sum_{i=1}^n\mathrm{Card}\,\mathcal B_i$, donc
-\[\dim E=\mathrm{Card}\,\mathcal B=\sum_{i=1}^n\mathrm{Card}\,\mathcal B_i=\sum_{i=1}^n\mathrm{Card}\,F_i.\]
+Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$. De façon immédiate, $\displaystyle\dim E=\dim\bigoplus_{i=1}^mF_i$. Soit $\mathcal B$ une base adaptée à la décomposition en somme directe de $E$. Notons $\mathcal B=(\mathcal B_1,\dots,\mathcal B_m)$ où, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ est une base de $F_i$ (donc $\dim F_i=\mathrm{Card}\,\mathcal B_i$). Or $\mathrm{Card}\,\mathcal B=\sum_{i=1}^m\mathrm{Card}\,\mathcal B_i$, donc
+\[\dim E=\mathrm{Card}\,\mathcal B=\sum_{i=1}^m\mathrm{Card}\,\mathcal B_i=\sum_{i=1}^m\dim F_i.\]
 \finpreuve
