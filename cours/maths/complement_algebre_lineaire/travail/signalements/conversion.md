@@ -31,7 +31,6 @@ ERREUR | R2 | - | L1 p.2 | le produit est un sous-espace vectoriel de E^m, puis 
 ERREUR | R3 | - | L1 p.8 | Ker φ = 1 | Im φ non nulle / φ non nulle | énoncé du sens réciproque
 ERREUR | R4 | - | L1 p.10 | dim(∩H_i) - dim(∩_{i≤p}H_{p+1}) + H_{p+1} | formule de Grassmann avec dim(∩H_i + H_{p+1}) | théorème de Grassmann
 ERREUR | R5 | - | L1 p.12 | f_1(x)+x+αe^x=0 | f_1(x)+λ+αe^x=0 | f_2 : x ↦ λ
-ERREUR | R6 | - | L1 p.13 | Exemple 2.2.2 b : base utilisée u=(1,1) avec coordonnées (α,0), résultat y=0 | à vérifier | énoncé : e_1=(1;1)
-ERREUR | R7 | - | L2 p.6 | AB calculé avec des valeurs différentes entre les deux méthodes (-1 4 6 / -1 2 6) | à vérifier | même exemple 2.2.2
-ERREUR | R8 | - | L5 p.2 | « directe si et seulement le vecteur nul » | « si et seulement si » | phrase incomplète
-ERREUR | R9 | - | L5 p.5 | « sous-espace vectoriel de E stable g » | « stable par g » | définition de la stabilité
+ERREUR | R6 | - | L2 p.6 | AB calculé avec des valeurs différentes entre les deux méthodes (-1 4 6 / -1 2 6) | à vérifier | même exemple 2.2.2
+ERREUR | R7 | - | L5 p.2 | « directe si et seulement le vecteur nul » | « si et seulement si » | phrase incomplète
+ERREUR | R8 | - | L5 p.5 | « sous-espace vectoriel de E stable g » | « stable par g » | définition de la stabilité
