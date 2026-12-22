@@ -10,7 +10,7 @@ Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envo
 4. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) avant de relancer quoi que ce soit ; ne refais pas une étape terminée.
 5. Si l'utilisatrice envoie des erreurs de compilation, ne transmets que **la première** (lignes `!` et `fichier:ligne`) au fil de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
 6. Aucune donnée personnelle (e-mail, etc.) dans les messages aux fils.
-7. **Vérification légère après chaque fil, sans relire le cours et sans consommer de tokens inutiles.** Quand un fil annonce avoir fini, vérifie seulement en listant les fichiers, jamais en les relisant : (a) que son premier geste a bien été d'ouvrir son prompt (d'après le compte rendu du fil) ; (b) que les fichiers de sortie prévus par ce prompt existent sur `main` (liste des fichiers, tailles, trois premières lignes de chaque fichier) ; (c) que la liste des fichiers que le fil dit avoir lus correspond à la liste donnée, sans rouvrir ces fichiers. Ne relis ni les sources ni le contenu du cours. Dis à l'utilisatrice en deux lignes ce qui est confirmé et ce qui manque.
+7. **Vérification légère après chaque fil, sans relire le cours.** Quand un fil annonce avoir fini, vérifie seulement : (a) que son premier geste a bien été d'ouvrir son prompt ; (b) que les fichiers de sortie prévus par ce prompt existent sur `main` (liste des fichiers, tailles, début de chaque fichier) ; (c) que le fil n'a ouvert que les fichiers de la liste donnée. Ne relis ni les sources ni le contenu du cours : ça coûte des tokens pour rien. Dis à l'utilisatrice en deux lignes ce qui est confirmé et ce qui manque.
 
 ## Ordre des fils
 
