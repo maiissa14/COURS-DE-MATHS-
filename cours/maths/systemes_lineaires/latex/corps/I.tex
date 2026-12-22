@@ -1,0 +1,179 @@
+\section{Généralités sur les systèmes linéaires}
+Cette partie fixe le vocabulaire des systèmes linéaires et la structure de l'ensemble de leurs solutions. Dans tout le chapitre, $\K$ désigne $\R$ ou $\C$.
+
+\subsection{Équations et systèmes linéaires}
+\subsubsection{Équation linéaire}
+% [R1]
+L'algèbre linéaire est un outil essentiel pour toutes les branches des mathématiques, en particulier lorsqu'il s'agit de modéliser puis résoudre numériquement des problèmes issus de divers domaines : des sciences physiques ou mécaniques, des sciences du vivant, de la chimie, de l'économie, des sciences de l'ingénieur\dots
+
+Les systèmes linéaires interviennent à travers leurs applications dans de nombreux contextes, car ils forment la base calculatoire de l'algèbre linéaire. Ils permettent également de traiter une bonne partie de la théorie de l'algèbre linéaire en dimension finie. C'est pourquoi ce cours commence avec une étude des équations linéaires et de leur résolution.
+
+Le but de ce chapitre est essentiellement pratique : il s'agit de résoudre des systèmes linéaires.
+
+% [R2]
+\begin{defn}{Équation linéaire}{R2}
+Soient $p$ un entier naturel non nul et $a_1,\dots,a_p$, $b$ des éléments donnés de $\K$. On appelle \textbf{équation linéaire} dans les variables (ou \textbf{inconnues}) $x_1,\dots,x_p$ toute relation de la forme
+\[a_1x_1+\cdots+a_px_p=b.\]
+\end{defn}
+% [R5]
+\renvoiexemple{R5}{équation linéaire et contre-exemples}
+
+% [R3]
+\begin{encadre}{Remarque}
+On peut aussi considérer des équations linéaires de nombres rationnels ou de nombres complexes.
+\end{encadre}
+
+% [R4]
+\begin{encadre}{Remarque}
+Il importe d'insister ici sur le fait que ces équations linéaires sont \emph{implicites}, c'est-à-dire qu'elles décrivent des relations entre les variables, mais ne donnent pas directement les valeurs que peuvent prendre les variables. \emph{Résoudre} une équation signifie donc la rendre \emph{explicite}, c'est-à-dire rendre plus apparentes les valeurs que les variables peuvent prendre.
+\end{encadre}
+
+\subsubsection{\texorpdfstring{Système de $n$ équations à $p$ inconnues}{Système de n équations à p inconnues}}
+% [R6]
+\begin{defn}{Système linéaire}{R6}
+Soient $n\geqslant1$ et $p\geqslant1$ deux entiers. On appelle \textbf{système de $n$ équations linéaires à $p$ inconnues} $x_1,\dots,x_p$ une liste de $n$ équations linéaires, que l'on écrit usuellement en $n$ lignes placées les unes sous les autres :
+\[(S)\ \left\{\begin{array}{ll}
+a_{1,1}x_1+a_{1,2}x_2+\cdots+a_{1,j}x_j+\cdots+a_{1,p}x_p=b_1 & (L_1)\\
+\quad\vdots & \\
+a_{i,1}x_1+a_{i,2}x_2+\cdots+a_{i,j}x_j+\cdots+a_{i,p}x_p=b_i & (L_i)\\
+\quad\vdots & \\
+a_{n,1}x_1+a_{n,2}x_2+\cdots+a_{n,j}x_j+\cdots+a_{n,p}x_p=b_n & (L_n)
+\end{array}\right.\]
+\begin{itemize}
+\item Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, les nombres $a_{i,j}\in\K$ sont appelés les \textbf{coefficients} du système.
+\item Les nombres $b_i\in\K$, pour $i\in\intn{1}{n}$, constituent le \textbf{second membre} du système : c'est la $n$-liste $(b_1,\dots,b_n)\in\K^n$.
+\item Les $x_j$, pour $j\in\intn{1}{p}$, sont les \textbf{inconnues} du système.
+\end{itemize}
+\end{defn}
+
+% [R7]
+\begin{encadre}{Remarque}
+Les coefficients $(a_{i,j})$ sont indexés par les couples $(i,j)\in\intn{1}{n}\times\intn{1}{p}$. Le premier indice $i$ est le numéro de la ligne $(L_i)$, c'est-à-dire de l'équation. Le deuxième indice $j$ est le numéro de la colonne : il repère l'inconnue devant laquelle le coefficient apparaît. Il convient de bien observer comment on a rangé le système en lignes (une ligne par équation) numérotées de $1$ à $n$ par l'indice $i$, et en colonnes : les termes correspondant à une même inconnue $x_j$ sont alignés verticalement les uns sous les autres. Il y a donc $p$ colonnes à gauche des signes d'égalité, plus une colonne supplémentaire à droite pour le second membre. Il est extrêmement important de toujours respecter cette convention.
+\end{encadre}
+% [R8]
+\renvoiexemple{R8}{lecture d'un système à deux équations et trois inconnues}
+
+% [R9]
+\begin{encadre}{Remarque}
+Le système $(S)$ s'écrit aussi :
+\[\forall i\in\intn{1}{n},\quad\sum_{j=1}^{p}a_{i,j}x_j=b_i.\]
+\end{encadre}
+
+\subsubsection{Système homogène}
+% [R10]
+\begin{defn}{Système homogène}{R10}
+On dit que le système $(S)$ est \textbf{homogène}, ou \textbf{sans second membre}, lorsque $b_1=b_2=\cdots=b_n=0$.
+\end{defn}
+
+% [R11]
+\begin{defn}{Système homogène associé}{R11}
+On appelle \textbf{système homogène associé} à $(S)$, et on note $(S_0)$, le système de mêmes coefficients que $(S)$ et de second membre nul, c'est-à-dire obtenu en remplaçant tous les $b_i$ par $0$.
+\end{defn}
+
+\subsection{Solutions d'un système linéaire}
+\subsubsection{Solutions et résolution}
+% [R12]
+\begin{defn}{Solution}{R12}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues. On appelle \textbf{solution} de $(S)$ tout $p$-uplet (ou $p$-liste) $(x_1,x_2,\dots,x_p)\in\K^p$ vérifiant les $n$ équations de $(S)$.
+\end{defn}
+
+% [R13]
+\begin{defn}{Ensemble des solutions}{R13}
+On appelle \textbf{ensemble des solutions} du système $(S)$, et on note $\mathcal{S}$, l'ensemble de tous les $p$-uplets solutions de $(S)$. \textbf{Résoudre} le système $(S)$ consiste à déterminer l'ensemble $\mathcal{S}$.
+\end{defn}
+% [R14]
+\renvoiexemple{R14}{vérifier qu'un triplet est solution}
+
+\subsubsection{Compatibilité}
+% [R15]
+\begin{defn}{Système compatible}{R15}
+On dit qu'un système linéaire est \textbf{compatible} lorsqu'il possède au moins une solution.
+\end{defn}
+
+% [R16]
+\begin{defn}{Système incompatible}{R16}
+On dit qu'un système linéaire est \textbf{incompatible} lorsqu'il n'a aucune solution, c'est-à-dire lorsque son ensemble des solutions est vide.
+\end{defn}
+
+% [R17]
+\begin{prop}{Compatibilité d'un système homogène}{R17}
+Tout système homogène est compatible : il admet toujours la solution nulle $(0,0,\dots,0)$, appelée \textbf{solution triviale}.
+\end{prop}
+\principe{on vérifie que le $p$-uplet nul satisfait chacune des équations ; l'ensemble des solutions n'est donc pas vide.}
+\renvoipreuve{R17}
+
+% [R17]
+\begin{encadre}{Remarque}
+Géométriquement, dans le cas $2\times2$, un système homogène correspond à deux droites qui passent par l'origine, $(0,0)$ étant donc toujours solution.
+\end{encadre}
+
+\subsubsection{Systèmes équivalents}
+% [R18]
+\begin{defn}{Systèmes équivalents}{R18}
+Soient $(S_1)$ et $(S_2)$ deux systèmes linéaires aux mêmes $p$ inconnues. On dit que $(S_1)$ et $(S_2)$ sont \textbf{équivalents} lorsqu'ils ont le même ensemble de solutions. On note alors
+\[(S_1)\iff(S_2).\]
+\end{defn}
+
+% [R19]
+\begin{encadre}{Remarque}
+Pour résoudre un système linéaire donné, on le transforme en un système équivalent dont la résolution est plus simple que celle du système de départ.
+\end{encadre}
+
+\subsection{Écriture matricielle}
+\subsubsection{Matrice d'un système}
+% [R20]
+\begin{prop}{Écriture matricielle d'un système}{R20}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues. On note
+\[A=(a_{i,j})_{1\leqslant i\leqslant n,\,1\leqslant j\leqslant p}\in\mathcal{M}_{n,p}(\K),\quad
+X=\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}\in\mathcal{M}_{p,1}(\K)\quad\text{et}\quad
+B=\begin{pmatrix}b_1\\ \vdots\\ b_n\end{pmatrix}\in\mathcal{M}_{n,1}(\K).\]
+Alors la $p$-liste $(x_1,\dots,x_p)$ est solution de $(S)$ si, et seulement si, $AX=B$.
+\end{prop}
+
+% [R21]
+\begin{defn}{Matrice du système}{R21}
+Avec les notations précédentes, l'équation matricielle $AX=B$ s'appelle \textbf{écriture matricielle} du système $(S)$, et la matrice $A$ s'appelle la \textbf{matrice du système}.
+\end{defn}
+
+% [R22]
+\begin{prop}{Écriture matricielle du système homogène associé}{R22}
+Avec les mêmes notations, le système homogène associé $(S_0)$ a pour écriture matricielle $AX=0$.
+\end{prop}
+
+\subsubsection{Combinaison linéaire des colonnes}
+% [R23]
+\begin{prop}{Produit et colonnes de la matrice}{R23}
+On note $C_1,\dots,C_p$ les colonnes de $A$. Alors
+\[AX=\sum_{j=1}^{p}x_jC_j.\]
+Ainsi, la $p$-liste $(x_1,\dots,x_p)$ est solution de $(S)$ si, et seulement si, $\displaystyle\sum_{j=1}^{p}x_jC_j=B$.
+\end{prop}
+
+% [R24]
+\begin{prop}{Compatibilité et colonnes de la matrice}{R24}
+Le système $(S)$ est compatible si, et seulement si, $B$ s'écrit comme combinaison linéaire des colonnes $C_1,\dots,C_p$ de $A$.
+\end{prop}
+
+\subsection{Structure de l'ensemble des solutions}
+\subsubsection{Cas d'un système homogène}
+% [R25]
+\begin{prop}{Structure des solutions du système homogène}{R25}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues. On note $\mathcal{S}_0$ l'ensemble des solutions du système homogène associé. Alors :
+\begin{itemize}
+\item $(0,\dots,0)$ appartient à $\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0$, $\forall y=(y_1,\dots,y_p)\in\mathcal{S}_0$, $x+y=(x_1+y_1,\dots,x_p+y_p)\in\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0$, $\forall\lambda\in\K$, $\lambda\cdot x=(\lambda x_1,\dots,\lambda x_p)\in\mathcal{S}_0$.
+\end{itemize}
+\end{prop}
+% [R26]
+\renvoiexemple{R26}{infinité de solutions d'un système homogène}
+
+\subsubsection{Cas d'un système compatible}
+% [R27]
+\begin{prop}{Structure des solutions d'un système compatible}{R27}
+Soit $(S)$ un système \textbf{compatible} de $n$ équations linéaires à $p$ inconnues, d'écriture matricielle $AX=B$, les solutions étant écrites en colonnes. Soit $X_0$ une solution particulière de $(S)$. On note $\mathcal{S}$ et $\mathcal{S}_0$ les ensembles des solutions de $(S)$ et du système homogène associé $(S_0)$. Alors
+\[\forall X\in\mathcal{M}_{p,1}(\K),\quad X\in\mathcal{S}\iff X-X_0\in\mathcal{S}_0,\]
+soit, en d'autres termes,
+\[\mathcal{S}=\{X_0+H\mid H\in\mathcal{S}_0\},\quad\text{que l'on note aussi}\quad\mathcal{S}=X_0+\mathcal{S}_0.\]
+\end{prop}
+\principe{on fixe une solution particulière $X_0$, de sorte que $B=AX_0$ ; l'égalité $AX=B$ devient $AX=AX_0$, puis $A(X-X_0)=0$, c'est-à-dire que $X-X_0$ est solution de $(S_0)$.}
+\renvoipreuve{R27}

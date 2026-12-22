@@ -1,0 +1,17 @@
+\partieannexe{I}{Généralités sur les systèmes linéaires}
+
+% [R17]
+\preuve{Proposition~\ref{e:R17}}{R17}
+Tout système homogène est compatible puisqu'il admet au moins la solution nulle, c'est-à-dire la $p$-liste $(0,0,\dots,0)$.
+\finpreuve
+
+% [R27]
+\preuve{Proposition~\ref{e:R27}}{R27}
+Il s'agit de prouver que si $X_0\in\mathcal{M}_{n,1}(\K)$ est une solution \emph{particulière} de $(S)$, alors, pour tout $X\in\mathcal{M}_{n,1}(\K)$, $X$ est solution de $(S)$ si, et seulement si, $X-X_0$ est solution du système homogène $(S_0)$ associé à $(S)$. Pour $X\in\mathcal{M}_{n,1}(\K)$, on a :
+\[\begin{aligned}
+X\text{ solution de }(S)&\iff AX=B\\
+&\iff AX=AX_0\\
+&\iff A(X-X_0)=0\\
+&\iff X-X_0\text{ solution de }(S_0).
+\end{aligned}\]
+\finpreuve
