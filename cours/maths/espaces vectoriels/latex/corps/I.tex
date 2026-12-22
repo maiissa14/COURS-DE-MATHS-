@@ -1,0 +1,377 @@
+\section{Espaces vectoriels}
+Cette partie définit la structure d'espace vectoriel, présente les espaces de référence, les combinaisons linéaires et les vecteurs de $\R^n$. Dans tout le chapitre, \K{} désigne \R{} ou \C{}.
+
+\subsection{Structure d'espace vectoriel}
+
+\subsubsection{Définition}
+
+% [R1]
+\begin{defn}{Espace vectoriel sur \texorpdfstring{\K}{K}}{R1}
+Soit $E$ un ensemble muni d'une loi de composition interne, notée $+$, et d'une loi de composition externe, notée $\cdot$, c'est-à-dire de deux applications
+\[
+E\times E\to E,\ (x,y)\mapsto x+y
+\qquad\text{et}\qquad
+\K\times E\to E,\ (\lambda,x)\mapsto \lambda\cdot x.
+\]
+On dit que $(E,+,\cdot)$ est un \textbf{\K-espace vectoriel} (ou \textbf{espace vectoriel sur \K}) lorsque :
+\begin{itemize}
+\item la loi interne possède les propriétés suivantes :
+  \begin{itemize}
+  \item associativité : $\forall (x,y,z)\in E^3,\ (x+y)+z=x+(y+z)$ ;
+  \item commutativité : $\forall (x,y)\in E^2,\ x+y=y+x$ ;
+  \item il existe un élément de $E$, noté $0_E$ et appelé \textbf{élément neutre}, vérifiant : $\forall x\in E,\ x+0_E=0_E+x=x$ ;
+  \item pour tout $x\in E$, il existe $x'\in E$ vérifiant : $x+x'=x'+x=0_E$ ;
+  \end{itemize}
+\item la loi externe vérifie les quatre propriétés suivantes : pour tout $(x,y)\in E^2$ et tout $(\lambda,\mu)\in\K^2$,
+  \begin{enumerate}[label=(\arabic*)]
+  \item $1\cdot x=x$ ;
+  \item $\lambda\cdot(\mu\cdot x)=(\lambda\mu)\cdot x$ ;
+  \item $(\lambda+\mu)\cdot x=\lambda\cdot x+\mu\cdot x$ ;
+  \item $\lambda\cdot(x+y)=\lambda\cdot x+\lambda\cdot y$.
+  \end{enumerate}
+\end{itemize}
+\end{defn}
+
+% [R2]
+\begin{encadre}{Remarque (hors programme PTSI)}
+Les quatre axiomes de la loi $+$ sont ceux d'un groupe commutatif : $(E,+)$ est un \textbf{groupe commutatif} (ou \textbf{abélien}), d'élément neutre $0_E$.
+\end{encadre}
+
+% [R3]
+\begin{encadre}{Lecture des axiomes}
+La définition d'un espace vectoriel n'est pas à savoir par cœur ; il faut cependant se rappeler qu'un espace vectoriel est un ensemble possédant deux lois (opérations).
+\begin{itemize}
+\item \textbf{Loi interne} : à partir de deux vecteurs $x$ et $y$ de $E$, elle en fournit un troisième, noté $x+y$ (on parle de stabilité par addition). La loi interne de $E$ et la somme dans \K{} sont toutes deux notées $+$ ; le contexte permet de déterminer de quelle loi il s'agit.
+\item \textbf{Loi externe} : à partir d'un scalaire $\lambda\in\K$ et d'un vecteur $x\in E$, elle fournit un autre vecteur, noté $\lambda\cdot x$ (on parle de stabilité par produit par un scalaire).
+\item \textbf{Commutativité} : on peut additionner des vecteurs dans l'ordre que l'on souhaite.
+\item \textbf{Associativité} : on peut « oublier » les parenthèses et noter sans ambiguïté $x+y+z$.
+\item \textbf{Élément neutre} et \textbf{opposé} : par commutativité, il suffit d'avoir $x+0_E=x$ et $x+x'=0_E$.
+\item \textbf{Axiomes relatifs à la loi externe} : $1$ est l'élément neutre de la multiplication de \K{} et $(\lambda\mu)$ est le produit dans \K.
+\item \textbf{Axiomes liant les deux lois} : distributivité par rapport à l'addition des vecteurs, $\lambda\cdot(x+y)=\lambda\cdot x+\lambda\cdot y$, et distributivité par rapport à l'addition des scalaires, $(\lambda+\mu)\cdot x=\lambda\cdot x+\mu\cdot x$.
+\end{itemize}
+La loi interne et la loi externe doivent satisfaire ces huit axiomes pour que $(E,+,\cdot)$ soit un espace vectoriel sur \K.
+\end{encadre}
+% [R4]
+\renvoiexemple{R4}{mini-exercices sur les axiomes}
+
+\subsubsection{Vocabulaire et notations}
+
+% [R5]
+\begin{encadre}{Vocabulaire}
+Soit $E$ un \K-espace vectoriel.
+\begin{itemize}
+\item Les éléments de $E$ sont appelés des \textbf{vecteurs} et les éléments de \K{} des \textbf{scalaires}.
+\item La loi interne est appelée \textbf{addition} ; $x+y$ est la \textbf{somme} des vecteurs $x$ et $y$.
+\item La loi externe est appelée \textbf{multiplication par un scalaire}.
+\item L'élément neutre $0_E$ s'appelle le \textbf{vecteur nul}. Il ne doit pas être confondu avec l'élément $0$ de \K.
+\item Le symétrique d'un vecteur $x$ s'appelle son \textbf{opposé} ; il est noté $-x$.
+\item Pour $(x,y)\in E^2$, le vecteur $x+(-y)$ est noté $x-y$ ; l'opération correspondante est la \textbf{soustraction}.
+\end{itemize}
+\end{encadre}
+
+% [R6]
+\begin{encadre}{Notations}
+Pour $\lambda\in\K$ et $x\in E$, on écrit souvent $\lambda x$ au lieu de $\lambda\cdot x$. S'il n'y a pas d'ambiguïté, le vecteur nul de $E$ est noté $0$ plutôt que $0_E$. On adopte ces notations simplifiées dans la suite.
+\end{encadre}
+
+% [R7]
+\begin{encadre}{Somme de plusieurs vecteurs}
+On définit par récurrence la somme de $p$ vecteurs, $p\ge 2$. L'addition de deux vecteurs est donnée par la structure d'espace vectoriel. Si la somme de $p-1$ vecteurs est définie, la somme de $x_1,x_2,\dots,x_p$ est définie par
+\[
+x_1+x_2+\dots+x_p=(x_1+x_2+\dots+x_{p-1})+x_p.
+\]
+L'associativité de la loi $+$ permet de ne pas mettre de parenthèses. On note $\displaystyle x_1+x_2+\dots+x_p=\sum_{i=1}^{p}x_i$.
+\end{encadre}
+
+% [R8]
+\begin{encadre}{Remarque}
+Par définition, un espace vectoriel $E$ n'est pas vide : il contient toujours le vecteur nul $0_E$. Il est stable pour l'addition et pour la multiplication par un scalaire.
+\end{encadre}
+
+\subsubsection{Unicité du vecteur nul et de l'opposé}
+
+% [R9]
+\begin{prop}{Unicité du vecteur nul et de l'opposé}{R9}
+Soit $E$ un \K-espace vectoriel.
+\begin{enumerate}
+\item Il existe un unique élément neutre pour l'addition de $E$.
+\item Pour tout $x\in E$, il existe un unique $x'\in E$ tel que $x+x'=x'+x=0_E$.
+\end{enumerate}
+\end{prop}
+\principe{supposer qu'il y a deux éléments neutres et calculer leur somme ; pour deux opposés $x'$ et $x''$ de $x$, calculer $x'+x+x''$ de deux façons par associativité.}
+\renvoipreuve{R9}
+
+\subsubsection{Règles de calcul}
+Dans toute la suite, $(E,+,\cdot)$ désigne un \K-espace vectoriel.
+
+% [R10]
+\begin{prop}{Produit par le scalaire nul ou par le vecteur nul}{R10}
+Pour tout $x\in E$ et tout $\lambda\in\K$ :
+\[
+0\cdot x=0_E\qquad\text{et}\qquad\lambda\cdot 0_E=0_E.
+\]
+\end{prop}
+\principe{partir de $(0+0)\cdot x=0\cdot x$ et de $\lambda\cdot(0_E+0_E)=\lambda\cdot 0_E$, distribuer, puis ajouter l'opposé aux deux membres.}
+\renvoipreuve{R10}
+
+% [R11]
+\begin{prop}{Opposé et multiplication par un scalaire}{R11}
+Pour tout $\lambda\in\K$ et tout $x\in E$ :
+\[
+\lambda\cdot(-x)=-(\lambda\cdot x)=(-\lambda)\cdot x.
+\]
+En particulier, $(-1)\cdot x=-x$.
+\end{prop}
+\principe{calculer $\lambda\cdot(-x)+\lambda\cdot x$ et $\lambda\cdot x+(-\lambda)\cdot x$ ; conclure par unicité de l'opposé.}
+\renvoipreuve{R11}
+
+% [R12]
+\begin{prop}{Produit nul}{R12}
+Pour tout $\lambda\in\K$ et tout $x\in E$ :
+\[
+\lambda\cdot x=0_E\iff(\lambda=0\ \text{ou}\ x=0_E).
+\]
+\end{prop}
+\principe{le sens réciproque vient de la proposition~\ref{e:R10} ; pour le sens direct, si $\lambda\neq0$, multiplier l'égalité par $\lambda^{-1}$.}
+\renvoipreuve{R12}
+
+% [R13]
+\begin{propriete}{Règles de la soustraction}{R13}
+Pour tout $(x,y)\in E^2$ et tout $(\lambda,\mu)\in\K^2$ :
+\[
+\lambda(x-y)=\lambda x-\lambda y\qquad\text{et}\qquad(\lambda-\mu)x=\lambda x-\mu x.
+\]
+\end{propriete}
+% [R14]
+\renvoiexemple{R14}{mini-exercices sur les espaces vectoriels et la soustraction}
+
+\subsection{Espaces vectoriels de référence}
+Les exemples de cette section font partie intégrante du cours : on pourra y faire référence.
+
+\subsubsection{L'espace des n-uplets}
+
+% [R15]
+\begin{prop}{L'espace \texorpdfstring{$\K^n$}{Kn}}{R15}
+Soit $n\in\N^*$. L'ensemble $\K^n$, muni des lois définies par
+\[
+\begin{aligned}
+(x_1,\dots,x_n)+(y_1,\dots,y_n)&=(x_1+y_1,\dots,x_n+y_n),\\
+\lambda\cdot(x_1,\dots,x_n)&=(\lambda x_1,\dots,\lambda x_n),
+\end{aligned}
+\]
+est un \K-espace vectoriel.
+\end{prop}
+\principe{vérifier les huit axiomes de la définition, composante par composante.}
+\renvoipreuve{R15}
+% [R16]
+\renvoiexemple{R16}{l'espace des couples de réels}
+% [R18]
+\renvoiexemple{R18}{les n-uplets de réels}
+
+% [R19]
+\begin{encadre}{Cas particulier}
+L'ensemble \K{} muni de son addition et de sa multiplication, vue comme une loi externe, est un \K-espace vectoriel.
+\end{encadre}
+\renvoiexemple{R19}{le corps des scalaires}
+% [R20]
+\renvoiexemple{R20}{plan passant par l'origine}
+
+\subsubsection{Espaces d'applications}
+
+% [R21]
+\begin{prop}{Espace des applications}{R21}
+Soient $E$ un \K-espace vectoriel et $\Omega$ un ensemble. L'ensemble $E^{\Omega}$ des applications de $\Omega$ dans $E$ est un \K-espace vectoriel pour les lois $+$ et $\cdot$ définies, pour $f,g\in E^{\Omega}$ et $\lambda\in\K$, par
+\[
+f+g:\ \Omega\to E,\ t\mapsto f(t)+g(t)
+\qquad\text{et}\qquad
+\lambda\cdot f:\ \Omega\to E,\ t\mapsto\lambda\cdot f(t).
+\]
+\end{prop}
+\principe{les propriétés de la loi interne se déduisent de celles de $E$ (le neutre est l'application nulle) ; les quatre propriétés de la loi externe se vérifient en tout point $t\in\Omega$.}
+\renvoipreuve{R21}
+% [R22]
+\renvoiexemple{R22}{fonctions de R dans R}
+
+\subsubsection{Suites, matrices, polynômes}
+
+% [R23]
+\begin{corol}{Espace des suites}{R23}
+L'ensemble $\K^{\N}$ des suites à valeurs dans \K, muni de l'addition et de la multiplication par un scalaire, est un \K-espace vectoriel.
+\end{corol}
+\principe{appliquer la proposition~\ref{e:R21} avec $E=\K$ et $\Omega=\N$.}
+\renvoipreuve{R23}
+% [R24]
+\renvoiexemple{R24}{suites réelles}
+
+% [R25]
+\begin{corol}{Espace des matrices}{R25}
+Soient $n,p\in\N^*$. L'ensemble $\mathcal{M}_{n,p}(\K)$ des matrices de taille $(n,p)$, muni de l'addition et de la multiplication par un scalaire, est un \K-espace vectoriel. Son élément neutre est la matrice nulle (tous les coefficients sont nuls) et l'opposé de la matrice $A=(a_{i,j})$ est la matrice $(-a_{i,j})$.
+\end{corol}
+\principe{remarquer qu'une matrice est une application de $\intn{1}{n}\times\intn{1}{p}$ dans \K, puis appliquer la proposition~\ref{e:R21}.}
+\renvoipreuve{R25}
+
+% [R26]
+\begin{prop}{Espace des polynômes}{R26}
+L'ensemble $\K[X]$ des polynômes à coefficients dans \K, muni de la somme et de la multiplication par un scalaire, est un \K-espace vectoriel. Son élément neutre est le polynôme nul et l'opposé de $P$ est $-P$.
+\end{prop}
+% [R27]
+\renvoiexemple{R27}{autres espaces vectoriels}
+% [R28]
+\renvoimethode{R28}{reconnaître un espace vectoriel de référence}
+
+\subsubsection{Produit de deux espaces vectoriels}
+
+% [R29]
+\begin{prop}{Produit de deux espaces vectoriels (hors programme PTSI)}{R29}
+Dans cet énoncé, $E$ et $F$ désignent deux \K-espaces vectoriels. Le produit $E\times F$ est un \K-espace vectoriel.
+\end{prop}
+
+\subsubsection{Espace vectoriel complexe vu comme espace réel}
+
+% [R30]
+\begin{encadre}{Remarque}
+Si $(E,+,\cdot)$ est un \C-espace vectoriel, alors la restriction de la loi externe à $\R\times E$ confère à $E$ une structure de \R-espace vectoriel.
+\end{encadre}
+\renvoipreuve{R30}
+% [R31]
+\renvoiexemple{R31}{C comme espace vectoriel réel}
+
+\subsection{Combinaisons linéaires}
+
+\subsubsection{Définition}
+
+% [R32]
+\begin{defn}{Combinaison linéaire}{R32}
+Soient $p\in\N$ et $(x_1,\dots,x_p)$ une famille finie de vecteurs de $E$. On dit qu'un vecteur $x\in E$ est une \textbf{combinaison linéaire} de la famille $(x_1,\dots,x_p)$ (ou des vecteurs $x_1,\dots,x_p$) lorsqu'il existe $(\lambda_1,\dots,\lambda_p)\in\K^p$ tel que
+\[
+x=\sum_{k=1}^{p}\lambda_k x_k=\lambda_1x_1+\lambda_2x_2+\dots+\lambda_px_p.
+\]
+Les scalaires $\lambda_1,\dots,\lambda_p$ sont appelés les \textbf{coefficients} de la combinaison linéaire.
+\end{defn}
+
+% [R33]
+\begin{encadre}{Convention}
+Si $p=0$, la famille est vide ; toute combinaison linéaire de la famille vide est égale au vecteur nul.
+\end{encadre}
+
+% [R34]
+\begin{encadre}{Remarque}
+Plutôt que d'avoir ses vecteurs numérotés de $1$ à $p$, une famille finie peut apparaître sous la forme $(x_i)_{i\in I}$ avec $I$ un ensemble fini. Une combinaison linéaire de ses vecteurs s'écrit alors $\displaystyle\sum_{i\in I}\lambda_ix_i$.
+\end{encadre}
+
+% [R35]
+\begin{defn}{Combinaison linéaire de vecteurs d'une partie (hors programme PTSI)}{R35}
+Soit $\mathcal{A}$ une partie de $E$. On appelle \textbf{combinaison linéaire de vecteurs de $\mathcal{A}$} toute combinaison linéaire d'une famille finie de vecteurs de $\mathcal{A}$.
+\end{defn}
+\begin{encadre}{Remarque (hors programme PTSI)}
+Une combinaison linéaire de vecteurs d'une partie est toujours une somme finie.
+\end{encadre}
+
+\subsubsection{Exemples de combinaisons linéaires}
+Les exemples suivants sont traités en annexe.
+% [R36]
+\renvoiexemple{R36}{dans R3}
+% [R37]
+\renvoiexemple{R37}{coefficients et colinéarité}
+% [R38]
+\renvoiexemple{R38}{polynômes}
+% [R39]
+\renvoiexemple{R39}{fonctions ch et sh}
+% [R40]
+\renvoiexemple{R40}{fonctions puissances}
+% [R41]
+\renvoiexemple{R41}{matrices élémentaires}
+% [R42]
+\renvoiexemple{R42}{résolution d'un système}
+% [R43]
+\renvoiexemple{R43}{vecteur qui n'est pas combinaison linéaire}
+
+\subsection{Les vecteurs de l'espace numérique}
+
+\subsubsection{Vecteurs et opérations}
+
+% [R44]
+\begin{defn}{Vecteurs de \texorpdfstring{$\R^n$}{Rn}}{R44}
+Soit $n\in\N^*$. On note $\R^n$ l'espace de dimension $n$ ; ses éléments sont les $n$-uplets $\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$ de nombres réels. Un tel $n$-uplet désigne aussi bien un \textbf{point} qu'un \textbf{vecteur} de l'espace de dimension $n$.
+\end{defn}
+\begin{encadre}{Petites dimensions}
+L'ensemble des nombres réels \R{} est souvent représenté par une droite : c'est un espace de dimension $1$. Le plan, formé des couples de réels, est noté $\R^2$ : c'est un espace à deux dimensions. L'espace de dimension $3$, constitué des triplets de réels, est noté $\R^3$. Un triplet a deux interprétations géométriques : un point de l'espace ou un vecteur.
+\end{encadre}
+
+% [R45]
+\textit{Figure à extraire : L3, page 1, deux interprétations d'un triplet : point et vecteur de l'espace.}
+
+% [R46]
+\begin{defn}{Opérations sur les vecteurs de \texorpdfstring{$\R^n$}{Rn}}{R46}
+Soient $x=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$ et $y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix}$ deux vecteurs de $\R^n$ et $\lambda\in\R$ (appelé un scalaire).
+\begin{itemize}
+\item La \textbf{somme} de $x$ et $y$ est $x+y=\begin{pmatrix}x_1+y_1\\ \vdots\\ x_n+y_n\end{pmatrix}$.
+\item Le \textbf{produit} de $x$ par le scalaire $\lambda$ est $\lambda\cdot x=\begin{pmatrix}\lambda x_1\\ \vdots\\ \lambda x_n\end{pmatrix}$.
+\item Le \textbf{vecteur nul} de $\R^n$ est $0=\begin{pmatrix}0\\ \vdots\\ 0\end{pmatrix}$.
+\item L'\textbf{opposé} du vecteur $x$ est $-x=\begin{pmatrix}-x_1\\ \vdots\\ -x_n\end{pmatrix}$.
+\end{itemize}
+\end{defn}
+Ce sont les lois de $\K^n$ (proposition~\ref{e:R15}) pour $\K=\R$, les $n$-uplets étant ici écrits en colonne.
+
+% [R48]
+\textit{Figure à extraire : L3, page 2, vecteurs de R2 : somme de deux vecteurs, multiple d'un vecteur, opposé.}
+
+% [R49]
+\textit{Figure à extraire : L3, page 3, somme de deux vecteurs (parallélogramme).}
+
+% [R47]
+\begin{thm}{Les huit propriétés des opérations de \texorpdfstring{$\R^n$}{Rn}}{R47}
+Soient $x,y,z$ des vecteurs de $\R^n$ et $\lambda,\mu\in\R$. Alors :
+\begin{enumerate}
+\item $x+y=y+x$ ;
+\item $x+(y+z)=(x+y)+z$ ;
+\item $x+0=0+x=x$ ;
+\item $x+(-x)=0$ ;
+\item $1\cdot x=x$ ;
+\item $\lambda\cdot(\mu\cdot x)=(\lambda\mu)\cdot x$ ;
+\item $\lambda\cdot(x+y)=\lambda\cdot x+\lambda\cdot y$ ;
+\item $(\lambda+\mu)\cdot x=\lambda\cdot x+\mu\cdot x$.
+\end{enumerate}
+\end{thm}
+\principe{chaque propriété découle de la définition de la somme et de la multiplication par un scalaire.}
+\renvoipreuve{R47}
+Ces huit propriétés font de $\R^n$ un espace vectoriel ; dans le cadre général, ce sont elles qui définissent un espace vectoriel.
+
+% [R50]
+\begin{encadre}{Vecteur colonne, vecteur ligne}
+Le vecteur $x$ de $\R^n$ est appelé \textbf{vecteur colonne} et on le considère comme une matrice de taille $n\times1$. On rencontre aussi des \textbf{vecteurs lignes} : matrices $1\times n$ de la forme $(x_1,\dots,x_n)$. Le vecteur ligne correspondant à $x$ est la transposée $x^{\mathsf{T}}$ du vecteur colonne $x$. Les opérations de somme et de produit par un scalaire sur les vecteurs coïncident avec les opérations définies sur les matrices.
+\end{encadre}
+
+\subsubsection{Produit scalaire}
+
+% [R51]
+\begin{defn}{Produit scalaire de \texorpdfstring{$\R^n$}{Rn} (hors programme PTSI)}{R51}
+Soient $x=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$ et $y=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix}$ deux vecteurs de $\R^n$. Dans la suite, on note $\langle x,y\rangle$ leur \textbf{produit scalaire}, défini par
+\[
+\langle x,y\rangle=x_1y_1+x_2y_2+\dots+x_ny_n.
+\]
+C'est un scalaire (un nombre réel). Il s'écrit aussi comme produit matriciel :
+\[
+\langle x,y\rangle=x^{\mathsf{T}}\times y.
+\]
+\end{defn}
+Cette définition généralise le produit scalaire dans le plan $\R^2$ et dans l'espace $\R^3$.
+
+% [R52]
+\begin{propriete}{Coefficients d'un produit de matrices (hors programme PTSI)}{R52}
+Soient $A=(a_{i,j})$ une matrice de taille $n\times p$ et $B=(b_{i,j})$ une matrice de taille $p\times q$. La matrice $AB$ est de taille $n\times q$ et son coefficient d'indice $(i,j)$ est
+\[
+a_{i,1}b_{1,j}+a_{i,2}b_{2,j}+\dots+a_{i,p}b_{p,j}.
+\]
+C'est le produit scalaire du $i$-ème vecteur ligne de $A$ avec le $j$-ème vecteur colonne de $B$. Si $L_1,\dots,L_n$ sont les vecteurs lignes de $A$ et $C_1,\dots,C_q$ les vecteurs colonnes de $B$, alors
+\[
+AB=\begin{pmatrix}
+\langle L_1,C_1\rangle&\langle L_1,C_2\rangle&\cdots&\langle L_1,C_q\rangle\\
+\langle L_2,C_1\rangle&\langle L_2,C_2\rangle&\cdots&\langle L_2,C_q\rangle\\
+\vdots&\vdots&&\vdots\\
+\langle L_n,C_1\rangle&\langle L_n,C_2\rangle&\cdots&\langle L_n,C_q\rangle
+\end{pmatrix}.
+\]
+\end{propriete}
+% [R53]
+\renvoiexemple{R53}{mini-exercices sur les vecteurs et le produit scalaire, hors programme PTSI pour les questions 3 et 4}
