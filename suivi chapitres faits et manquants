@@ -1,0 +1,72 @@
+## Bases et techniques
+- [ ] M1 Vocabulaire, notations (ensembles de nombres)
+- [ ] M2 Logique et raisonnements
+- [ ] M3 Ensembles et applications
+- [ ] M4 Techniques de calcul
+- [ ] M5 Calcul algébrique (et trigonométrie)
+- [ ] M6 Trigonométrie
+- [ ] M7 Nombres complexes
+
+## Analyse
+- [ ] M8 Fonctions numériques : inégalités, valeur absolue, partie entière, étude de fonctions
+- [ ] M9 Nombres réels
+- [ ] M10 Suites numériques
+- [ ] M11 Limites et continuité
+- [ ] M12 Dérivation
+- [ ] M13 Relations de comparaison (analyse asymptotique)
+- [ ] M14 Développements limités
+- [ ] M15 Fonctions convexes
+- [ ] M16 Fonctions usuelles
+- [ ] M17 Primitives et calcul d'intégrales
+- [ ] M18 Intégration (intégrale de Riemann)
+- [ ] M19 Équations différentielles linéaires
+- [ ] M20 Séries numériques
+- [ ] M21 Familles sommables
+- [ ] M22 Intégrales généralisées
+- [ ] M23 Suites et séries de fonctions
+- [ ] M24 Séries entières
+- [ ] M25 Espaces vectoriels normés
+- [ ] M26 Topologie des espaces vectoriels normés
+- [ ] M27 Compacité, connexité par arc, evn de dimension finie
+- [ ] M28 Fonctions de plusieurs variables, calcul différentiel
+- [ ] M29 Intégrales dépendant d'un paramètre
+
+## Algèbre
+- [ ] M35 Arithmétique dans N
+- [ ] M36 Polynômes
+- [ ] M37 Fractions rationnelles
+- [ ] M38 Systèmes linéaires
+- [ ] M39 Calcul matriciel
+- [ ] M40 Espaces vectoriels
+- [ ] M41 Applications linéaires
+- [ ] M42 Dimension finie
+- [ ] M43 Matrices et représentation matricielle
+- [ ] M44 Compléments d'algèbre linéaire
+- [x] M45 Déterminants
+- [ ] M46 Réduction des endomorphismes et des matrices
+- [ ] M47 Polynômes d'endomorphismes
+- [ ] M48 Groupes (dont groupe symétrique)
+- [ ] M49 Anneaux et corps
+- [ ] M50 Dualité et formes bilinéaires
+- [ ] M51 Formes quadratiques
+- [ ] M52 Espaces préhilbertiens et euclidiens
+- [ ] M53 Isométries, endomorphismes d'un espace euclidien
+- [ ] M54 Matrices symétriques réelles, coniques
+
+## Géométrie
+- [ ] M30 Géométrie du plan
+- [ ] M31 Géométrie de l'espace
+- [ ] M32 Fonctions vectorielles d'une variable réelle
+- [ ] M33 Courbes planes paramétrées (étude métrique, enveloppes)
+- [ ] M34 Courbes et surfaces de l'espace
+
+## Dénombrement et probabilités
+- [ ] M55 Dénombrement
+- [ ] M56 Probabilités (espaces probabilisés)
+- [ ] M57 Conditionnement et indépendance
+- [ ] M58 Variables aléatoires discrètes
+- [ ] M59 Espérance, variance
+- [ ] M60 Vecteurs aléatoires, covariance
+- [ ] M61 Outils : inégalités, fonction de répartition, fonction génératrice, convolution
+- [ ] M62 Marche aléatoire simple
+- [ ] M63 Chaînes de Markov
