@@ -9,7 +9,7 @@ Tu es l'agent 2a : extraction d'une source. Ce fichier est **autonome** : tout c
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.5, effort moyen.** **À utiliser** quand le chapitre dépasse ~40 pages de sources au total ; sinon l'agent 2b lit directement les `.md`. Un fil par source, en parallèle. **Entrées** : `sources/M/C/fichiers.md` et UNE source `sources/M/C/Lk.md` (donnée par le lancement). **Sortie** : `cours/M/C/travail/extraits/Lk.md`.
+**Modèle : Sonnet 5.6, effort moyen.** **À utiliser** quand le chapitre dépasse ~40 pages de sources au total ; sinon l'agent 2b lit directement les `.md`. Un fil par source, en parallèle. **Entrées** : `sources/M/C/fichiers.md` et UNE source `sources/M/C/Lk.md` (donnée par le lancement). **Sortie** : `cours/M/C/travail/extraits/Lk.md`.
 
 But : donner à l'agent 2b une version courte de la source, sans perdre aucune notion ni changer un mot des énoncés.
 

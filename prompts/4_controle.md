@@ -9,7 +9,7 @@ Tu es l'agent 4 : contrôle final. Ce fichier est **autonome** : tout ce que tu 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.5, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md` (aucune PR : tout est déjà sur `main`).
+**Modèle : Sonnet 5.6, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md` (aucune PR : tout est déjà sur `main`).
 
 ### Marche à suivre
 1. `python3 prompts/outils/controle.py M C --compiler` : tu ne lis que sa sortie (quelques lignes), jamais le `.log`. Il vérifie (couverture du tableau, « à faire », paquets/sauts de page interdits, collisions de notations, signalements fusionnés, compilation XeLaTeX en 3 passes dans un dossier vide, avec refus du livrable à la moindre erreur, recherche des « ?? », équilibre des `\begin/\end`, formules dans les titres, fichiers auxiliaires). Le PDF n'est pas conservé. En cas d'erreur, n'ouvre que les lignes `fichier:ligne` indiquées.

@@ -10,7 +10,7 @@ Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.5, effort bas** (le travail est surtout fait par script). **Entrées** : la liste explicite des PDF du lancement (clé, nom de fichier, titre, pages utiles). **Sorties** : `sources/M/C/fichiers.md`, `sources/M/C/L1.md`…, `cours/M/C/travail/signalements/conversion.md`.
+**Modèle : Sonnet 5.6, effort bas** (le travail est surtout fait par script). **Entrées** : la liste explicite des PDF du lancement (clé, nom de fichier, titre, pages utiles). **Sorties** : `sources/M/C/fichiers.md`, `sources/M/C/L1.md`…, `cours/M/C/travail/signalements/conversion.md`.
 
 ### Marche à suivre
 1. Écris `sources/M/C/fichiers.md` à partir de la liste du lancement, sans rien ajouter. Si un PDF annoncé est introuvable (`/mnt/project-files/`), arrête-toi et dis lequel.
