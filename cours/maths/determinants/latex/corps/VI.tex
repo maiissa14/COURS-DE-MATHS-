@@ -1,0 +1,179 @@
+\section{Applications des déterminants}
+
+Cette partie applique les déterminants à l'inversion des matrices, aux systèmes linéaires, au rang et au polynôme caractéristique.
+
+\subsection{Comatrice}
+
+\subsubsection{Définition}
+
+% [R421]
+\begin{defn}{Comatrice (hors programme PTSI et PT)}{R421}
+Soient $n\in\N^*$, $A\in\mathcal M_n(\K)$ et, pour $i,j\in\intn{1}{n}$, $\gamma_{i,j}=(-1)^{i+j}\Delta_{i,j}$ le cofacteur de $A$ de position $(i,j)$, où $\Delta_{i,j}$ est le mineur de même position. On appelle \textbf{comatrice} de $A$, et on note $\mathrm{com}(A)$, la matrice des cofacteurs de $A$ :
+\[\mathrm{com}(A)=\big(\gamma_{i,j}\big)_{1\le i,j\le n}=\big((-1)^{i+j}\Delta_{i,j}\big)_{1\le i,j\le n}=\begin{pmatrix}\gamma_{1,1}&\gamma_{1,2}&\cdots&\gamma_{1,n}\\\gamma_{2,1}&\gamma_{2,2}&\cdots&\gamma_{2,n}\\\vdots&\vdots&&\vdots\\\gamma_{n,1}&\gamma_{n,2}&\cdots&\gamma_{n,n}\end{pmatrix}.\]
+\end{defn}
+% [R422]
+\renvoiexemple{R422}{comatrice d'une matrice d'ordre 3}
+% [R423]
+\renvoiexemple{R423}{mineur, cofacteur et comatrice de la matrice 1 à 9}
+
+\subsubsection{Formule d'inversion}
+
+% [R424]
+\begin{lemme}{Produit par la transposée de la comatrice (hors programme PTSI et PT)}{R424}
+Soient $A\in\mathcal M_n(\K)$, inversible ou non. Alors $A\,\mathrm{com}(A)^\top=(\det A)\,I_n$, autrement dit, pour tous $i,j\in\intn{1}{n}$ :
+\[\sum_{k=1}^n a_{i,k}\,\gamma_{j,k}=\begin{cases}\det A&\text{si }i=j,\\0&\text{sinon.}\end{cases}\]
+\end{lemme}
+\principe{pour $i=j$, développer selon la ligne $i$ ; pour $i\neq j$, remplacer la ligne $j$ par la ligne $i$, ce qui donne un déterminant nul ; développer ce déterminant selon la ligne $j$.}
+\renvoipreuve{R427}
+
+% [R425]
+\begin{thm}{Formule d'inversion (hors programme PTSI et PT)}{R425}
+Pour tout $A\in\mathcal M_n(\K)$ :
+\[A\,\mathrm{com}(A)^\top=\mathrm{com}(A)^\top A=\det(A)\,I_n.\]
+\end{thm}
+\principe{établir le premier produit coefficient par coefficient : un développement selon une ligne si $i=j$, un déterminant à deux lignes égales si $i\neq j$.}
+\renvoipreuve{R428}
+
+% [R426]
+\begin{corol}{Inverse par la comatrice (hors programme PTSI et PT)}{R426}
+Soit $A\in\mathcal M_n(\K)$. On suppose que $A$ est inversible. Alors
+\[A^{-1}=\frac{1}{\det A}\,\mathrm{com}(A)^\top.\]
+\end{corol}
+\principe{diviser par $\det A\neq0$ la relation $A\,\mathrm{com}(A)^\top=(\det A)I_n$.}
+\renvoipreuve{R427}
+
+% [R429]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+La formule d'inversion joue un rôle plus théorique que pratique : il ne faut pas s'en servir pour inverser une matrice concrète. Elle ramène en effet le calcul de $A^{-1}$ à celui de $\det A$ et de $\mathrm{com}(A)$, c'est-à-dire au calcul d'un déterminant de taille $n$ et de $n^2$ déterminants de taille $n-1$, ce qui est trop coûteux. Elle reste cependant très utile en taille $2$.
+\end{encadre}
+% [R430]
+\renvoiexemple{R430}{inverse d'une matrice d'ordre 3 par la comatrice}
+% [R431]
+\renvoiexemple{R431}{inverse d'une matrice d'ordre 2 par la comatrice}
+
+\subsection{Systèmes linéaires}
+
+\subsubsection{Règle de Cramer}
+
+% [R432]
+\begin{defn}{Matrices à colonne remplacée (hors programme PTSI et PT)}{R432}
+Soient $n\in\N^*$, $(a_{i,j})\in\mathcal M_n(\K)$ notée $A$, et $b_1,\dots,b_n\in\K$. On considère le système linéaire à $n$ équations et $n$ inconnues $x_1,\dots,x_n$ :
+\[\begin{cases}a_{1,1}x_1+a_{1,2}x_2+\cdots+a_{1,n}x_n=b_1\\a_{2,1}x_1+a_{2,2}x_2+\cdots+a_{2,n}x_n=b_2\\\qquad\vdots\\a_{n,1}x_1+a_{n,2}x_2+\cdots+a_{n,n}x_n=b_n,\end{cases}\]
+qui s'écrit matriciellement $AX=Y$. Dans la suite, on note $Y$ la colonne du second membre :
+\[X=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},\qquad Y=\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}.\]
+Pour $j\in\intn{1}{n}$, on note $A^{(j)}\in\mathcal M_n(\K)$ la \textbf{matrice obtenue en remplaçant la $j$-ième colonne de $A$ par le second membre $Y$} :
+\[A^{(j)}=\begin{pmatrix}a_{1,1}&\dots&a_{1,j-1}&b_1&a_{1,j+1}&\dots&a_{1,n}\\a_{2,1}&\dots&a_{2,j-1}&b_2&a_{2,j+1}&\dots&a_{2,n}\\\vdots&&\vdots&\vdots&\vdots&&\vdots\\a_{n,1}&\dots&a_{n,j-1}&b_n&a_{n,j+1}&\dots&a_{n,n}\end{pmatrix}.\]
+\end{defn}
+
+% [R433]
+\begin{thm}{Règle de Cramer (hors programme PTSI et PT)}{R433}
+Soit $AX=Y$ un système de $n$ équations à $n$ inconnues. On suppose que $\det A\neq0$. Alors le système admet une unique solution $(x_1,\dots,x_n)$, donnée par :
+\[\forall j\in\intn{1}{n},\qquad x_j=\frac{\det A^{(j)}}{\det A}.\]
+\end{thm}
+% [R434]
+\principe{$A$ est inversible, donc $X=A^{-1}Y$ ; écrire $A^{-1}$ à l'aide de la comatrice ; reconnaître dans chaque coordonnée le développement de $\det A^{(i)}$ selon sa $i$-ième colonne.}
+\renvoipreuve{R434}
+
+% [R435]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+La méthode de Cramer n'est pas la plus efficace pour résoudre un système, mais elle est utile si le système contient des paramètres.
+\end{encadre}
+% [R436]
+\renvoiexemple{R436}{système d'ordre 3 par la règle de Cramer}
+% [R437]
+\renvoiexemple{R437}{système linéaire à paramètre}
+
+\subsection{Rang et mineurs}
+
+Dans la suite, on note $M\in\mathcal M_{n,p}(\K)$ une matrice rectangulaire à $n$ lignes et $p$ colonnes.
+
+\subsubsection{Rang d'une matrice et mineurs}
+
+% [R438]
+\begin{defn}{Mineur d'ordre k (hors programme PTSI et PT)}{R438}
+Soient $M\in\mathcal M_{n,p}(\K)$ et $k$ un entier tel que $1\le k\le\min(n,p)$. On appelle \textbf{mineur d'ordre $k$} de $M$ le déterminant d'une matrice carrée de taille $k$ obtenue à partir de $M$ en supprimant $n-k$ lignes et $p-k$ colonnes.
+\end{defn}
+La matrice $M$ n'a pas besoin d'être carrée.
+% [R443]
+\renvoiexemple{R443}{mineurs d'une matrice à 3 lignes et 4 colonnes}
+
+% [R439]
+\begin{defn}{Rang d'une matrice}{R439}
+Soit $M\in\mathcal M_{n,p}(\K)$. On appelle \textbf{rang} de $M$ la dimension de l'espace vectoriel engendré par ses vecteurs colonnes. C'est donc le nombre maximal de vecteurs colonnes linéairement indépendants.
+\end{defn}
+
+% [R440]
+\begin{thm}{Rang et mineurs (hors programme PTSI et PT)}{R440}
+Soit $M\in\mathcal M_{n,p}(\K)$ une matrice non nulle. Alors le rang de $M$ est le plus grand entier $r$ tel qu'il existe un mineur d'ordre $r$ extrait de $M$ non nul.
+\end{thm}
+Ce théorème se démontre à l'aide de sa version améliorée, le théorème~\ref{e:R446}.
+\principe{caractériser par un mineur non nul l'indépendance de $p$ colonnes.}
+\renvoipreuve{R447}
+% [R444]
+\renvoiexemple{R444}{rang selon un paramètre}
+% [R445]
+\renvoiexemple{R445}{rang selon deux paramètres}
+
+% [R441]
+\begin{propriete}{Rang de la transposée}{R441}
+Soit $M\in\mathcal M_{n,p}(\K)$. Alors $M$ et sa transposée $M^\top$ ont même rang :
+\[\mathrm{rg}(M^\top)=\mathrm{rg}(M).\]
+\end{propriete}
+% [R442]
+\principe{(démonstration hors programme PTSI et PT) les mineurs de $M^\top$ sont les transposés de ceux de $M$, et un déterminant est invariant par transposition ; conclure avec la caractérisation du rang par les mineurs.}
+\renvoipreuve{R442}
+
+\subsubsection{Indépendance linéaire de p vecteurs}
+
+% [R446]
+\begin{thm}{Indépendance linéaire de p vecteurs (hors programme PTSI et PT)}{R446}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal B=(e_1,\dots,e_n)$ une base de $E$ et $v_1,\dots,v_p$ des vecteurs de $E$ avec $1\le p\le n$. On pose $v_j=\displaystyle\sum_{i=1}^n a_{i,j}e_i$ pour $1\le j\le n$ et $M=(a_{i,j})\in\mathcal M_{n,p}(\K)$. Alors la famille $(v_1,\dots,v_p)$ est libre si et seulement s'il existe un mineur d'ordre $p$ non nul extrait de $M$.
+\end{thm}
+% [R447]
+\principe{si la famille est libre, la compléter en une base avec des vecteurs de $\mathcal B$ et développer le déterminant de la matrice de passage ; réciproquement, ne garder dans le système $\sum\lambda_jv_j=0$ que les $p$ lignes d'un mineur non nul.}
+\renvoipreuve{R447}
+
+\subsection{Polynôme caractéristique}
+
+Dans la suite, $X$ désigne une indéterminée, et un vecteur propre est noté par la colonne $V$.
+
+\subsubsection{Polynôme caractéristique d'une matrice}
+
+% [R448]
+\begin{encadre}{Remarque (hors programme PTSI)}
+La notion de polynôme caractéristique n'est pas au programme de première année, mais il est utile de la connaître dès maintenant ; on la retrouve en deuxième année.
+\end{encadre}
+
+% [R449]
+\begin{thm}{Polynôme caractéristique d'une matrice (hors programme PTSI)}{R449}
+Soit $A\in\mathcal M_n(\K)$. Le polynôme $\chi_A(X)=\det(XI_n-A)$ est appelé le \textbf{polynôme caractéristique} de $A$.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Degré et coefficient dominant :} $\chi_A$ est unitaire de degré $n$.
+\item \textbf{Racines :} les racines de $\chi_A$ dans $\K$ sont exactement les valeurs propres de $A$ dans $\K$.
+\item \textbf{Invariance par similitude :} deux matrices semblables de $\mathcal M_n(\K)$ ont même polynôme caractéristique.
+\end{enumerate}
+\end{thm}
+% [R450]
+\principe{développer par la somme sur les permutations pour le degré ; traduire $\chi_A(\lambda)=0$ par la non-inversibilité de $\lambda I_n-A$ ; utiliser le déterminant d'un produit pour la similitude.}
+\renvoipreuve{R450}
+% [R451]
+\renvoimethode{R451}{chercher les éléments propres}
+% [R452,R453]
+\renvoiexemple{R452}{polynôme caractéristique de la matrice de uns}
+% [R454]
+\renvoiexemple{R454}{polynôme caractéristique de la matrice compagnon}
+
+\subsubsection{Polynôme caractéristique d'un endomorphisme}
+
+% [R455]
+\begin{thm}{Polynôme caractéristique d'un endomorphisme (hors programme PTSI)}{R455}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\ge1$ et $f\in\mathcal L(E)$.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Définition :} le polynôme caractéristique de $\mathrm{Mat}_{\mathcal B}(f)$ ne dépend pas de la base $\mathcal B$ de $E$ choisie pour le calculer. On l'appelle le \textbf{polynôme caractéristique de $f$}, noté $\chi_f$. Pour tout $x\in\K$ : $\chi_f(x)=\det(x\,\mathrm{id}_E-f)$.
+\item \textbf{Degré et coefficient dominant :} $\chi_f$ est unitaire de degré $n$.
+\item \textbf{Racines :} les racines de $\chi_f$ dans $\K$ sont exactement les valeurs propres de $f$.
+\end{enumerate}
+\end{thm}
+% [R456]
+\principe{les matrices de $f$ dans deux bases sont semblables, donc les matrices $XI_n-\mathrm{Mat}(f)$ le sont aussi dans $\mathcal M_n(\K(X))$ et ont le même déterminant.}
+\renvoipreuve{R456}

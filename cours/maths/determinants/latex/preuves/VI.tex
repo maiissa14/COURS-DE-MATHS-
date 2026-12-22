@@ -1,0 +1,85 @@
+\partieannexe{VI}{Applications des déterminants}
+
+% [R427]
+\preuve{Lemme~\ref{e:R424} et corollaire~\ref{e:R426} (hors programme PTSI et PT)}{R427}
+Le coefficient de position $(i,j)$ de $A\,\mathrm{com}(A)^\top$ est $\displaystyle\sum_{k=1}^n a_{i,k}\gamma_{j,k}$. Si $i=j$, le résultat découle de la formule de développement par rapport à la ligne $i$.
+
+Pour le cas $i\neq j$, imaginons que l'on remplace $A$ par une matrice $B=(b_{i,j})$ identique, si ce n'est que la ligne $L_j$ est remplacée par la ligne $L_i$, autrement dit $b_{j,k}=a_{i,k}$ pour tout $k$. Comme $B$ possède deux lignes identiques, son déterminant est nul. En notant $\gamma'_{j,k}$ les cofacteurs de $B$, la formule de développement pour la ligne $j$ de $B$ donne
+\[0=\det B=\sum_{k=1}^n b_{j,k}\gamma'_{j,k}=\sum_{k=1}^n a_{i,k}\gamma'_{j,k}.\]
+Or $\gamma'_{j,k}$ se calcule à partir de la matrice extraite $B_{j,k}$, qui ne contient que les éléments de $B$ sur les lignes différentes de $j$ et les colonnes différentes de $k$. Mais sur les lignes différentes de $j$, $B$ est identique à $A$, donc $\gamma'_{j,k}=\gamma_{j,k}$. On conclut que $\displaystyle\sum_{k=1}^n a_{i,k}\gamma_{j,k}=0$.
+
+Finalement,
+\[A\,\mathrm{com}(A)^\top=\begin{pmatrix}\det A&0&\dots&0\\0&\det A&&\vdots\\\vdots&&\ddots&0\\0&\dots&0&\det A\end{pmatrix}=(\det A)\,I_n,\]
+et en particulier, si $\det A\neq0$, c'est-à-dire si $A$ est inversible, on a $A^{-1}=\dfrac1{\det A}\,\mathrm{com}(A)^\top$.
+\finpreuve
+
+% [R428]
+\preuve{Théorème~\ref{e:R425} (hors programme PTSI et PT)}{R428}
+Montrons seulement que $A\,\mathrm{com}(A)^\top=\det(A)I_n$, c'est-à-dire que $\displaystyle\sum_{k=1}^n a_{i,k}(-1)^{j+k}\Delta_{j,k}=\det(A)\,\delta_{i,j}$ pour tous $i,j\in\intn{1}{n}$. Soient $i,j\in\intn{1}{n}$.
+\begin{itemize}
+\item Pour $i=j$, le résultat n'est qu'un développement par rapport à la $i$-ième ligne.
+\item Pour $i\neq j$, remplaçons dans $A$ la $j$-ième ligne par la $i$-ième et notons $B=(b_{i,j})$ la matrice obtenue. Les $i$-ième et $j$-ième lignes de $B$ sont égales, donc $\det(B)=0$. Développons par ailleurs $\det(B)$ par rapport à sa $j$-ième ligne. Les mineurs $\Delta_{j,k}$ de $A$ et $\Delta_{j,k}(B)$ de $B$ associés à cette ligne étant égaux :
+\[\sum_{k=1}^n(-1)^{j+k}a_{i,k}\Delta_{j,k}=\sum_{k=1}^n(-1)^{j+k}b_{j,k}\Delta_{j,k}(B)=\det(B)=0.\]
+\end{itemize}
+\finpreuve
+
+% [R434]
+\preuve{Théorème~\ref{e:R433} (hors programme PTSI et PT)}{R434}
+Nous avons supposé que $\det A\neq0$, donc $A$ est inversible. Alors $X=A^{-1}Y$ est l'unique solution du système. D'autre part, $A^{-1}=\dfrac1{\det A}\,\mathrm{com}(A)^\top$. Donc $X=\dfrac1{\det A}\,\mathrm{com}(A)^\top Y$. En développant,
+\[\begin{aligned}
+X=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}&=\frac1{\det A}\begin{pmatrix}\gamma_{1,1}&\dots&\gamma_{n,1}\\\vdots&&\vdots\\\gamma_{1,n}&\dots&\gamma_{n,n}\end{pmatrix}\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\\
+&=\frac1{\det A}\begin{pmatrix}\gamma_{1,1}b_1+\gamma_{2,1}b_2+\cdots+\gamma_{n,1}b_n\\\vdots\\\gamma_{1,n}b_1+\gamma_{2,n}b_2+\cdots+\gamma_{n,n}b_n\end{pmatrix},
+\end{aligned}\]
+c'est-à-dire
+\[x_1=\frac{\gamma_{1,1}b_1+\cdots+\gamma_{n,1}b_n}{\det A},\quad x_i=\frac{\gamma_{1,i}b_1+\cdots+\gamma_{n,i}b_n}{\det A},\quad x_n=\frac{\gamma_{1,n}b_1+\cdots+\gamma_{n,n}b_n}{\det A}.\]
+Mais $b_1\gamma_{1,i}+\cdots+b_n\gamma_{n,i}$ est le développement en cofacteurs de $\det A^{(i)}$ par rapport à sa $i$-ième colonne. Donc $x_i=\dfrac{\det A^{(i)}}{\det A}$.
+\finpreuve
+
+% [R442]
+\preuve{Propriété~\ref{e:R441} (démonstration hors programme PTSI et PT)}{R442}
+Les mineurs de $M^\top$ sont obtenus à partir des mineurs de $M$ par transposition. Comme les déterminants d'une matrice et de sa transposée sont égaux, la propriété découle de la caractérisation du rang d'une matrice à l'aide des mineurs (théorème~\ref{e:R440}).
+\finpreuve
+
+% [R447]
+\preuve{Théorème~\ref{e:R446} (hors programme PTSI et PT)}{R447}
+Supposons d'abord que la famille $\mathcal F=(v_1,\dots,v_p)$ soit libre.
+\begin{itemize}
+\item Si $p=n$, le résultat est une conséquence de la caractérisation des bases par le déterminant.
+\item Si $p<n$, on peut appliquer le théorème de la base incomplète à la famille $\mathcal F$ et à la base $\mathcal B=(e_1,\dots,e_n)$ ; et quitte à renuméroter les vecteurs de $\mathcal B$, on peut supposer que $\mathcal B'=(v_1,\dots,v_p,e_{p+1},\dots,e_n)$ est une base de $E$. (Cette renumérotation change l'ordre des $e_i$, autrement dit échange les lignes de la matrice $M$, ce qui n'a pas d'impact sur ses mineurs ; on appellera encore $\mathcal B$ la base renumérotée.) La matrice $P$ de passage de $\mathcal B$ vers $\mathcal B'$ contient les composantes des vecteurs de $\mathcal B'$ par rapport à la base (renumérotée) $\mathcal B$, c'est-à-dire
+\[P=\begin{pmatrix}a_{1,1}&\dots&a_{1,p}&0&\dots&0\\\vdots&\ddots&\vdots&\vdots&\ddots&\vdots\\a_{p,1}&\dots&a_{p,p}&0&\dots&0\\a_{p+1,1}&\dots&a_{p+1,p}&1&\dots&0\\\vdots&\ddots&\vdots&\vdots&\ddots&\vdots\\a_{n,1}&\dots&a_{n,p}&0&\dots&1\end{pmatrix}.\]
+Le déterminant $\det P$ est non nul puisque $\mathcal B'$ est une base de $E$. Or ce déterminant se calcule en développant par rapport aux dernières colonnes autant de fois que nécessaire (soit $n-p$ fois). On trouve que
+\[\det P=\begin{vmatrix}a_{1,1}&\dots&a_{1,p}\\\vdots&\ddots&\vdots\\a_{p,1}&\dots&a_{p,p}\end{vmatrix}.\]
+Ce mineur est donc non nul.
+\end{itemize}
+Montrons maintenant la réciproque. Supposons que le mineur correspondant aux lignes $i_1,i_2,\dots,i_p$ soit non nul. Autrement dit, la matrice
+\[B=\begin{pmatrix}a_{i_1,1}&\dots&a_{i_1,p}\\\vdots&\ddots&\vdots\\a_{i_p,1}&\dots&a_{i_p,p}\end{pmatrix}\]
+vérifie $\det B\neq0$. Supposons aussi $\lambda_1v_1+\cdots+\lambda_pv_p=0$. En exprimant chaque $v_j$ dans la base $(e_1,\dots,e_n)$, on voit que cette relation équivaut au système suivant à $n$ lignes et $p$ inconnues :
+\[\begin{cases}a_{1,1}\lambda_1+\dots+a_{1,p}\lambda_p=0\\a_{2,1}\lambda_1+\dots+a_{2,p}\lambda_p=0\\\quad\vdots\\a_{n,1}\lambda_1+\dots+a_{n,p}\lambda_p=0,\end{cases}\]
+ce qui implique, en ne retenant que les lignes $i_1,\dots,i_p$ :
+\[\begin{cases}a_{i_1,1}\lambda_1+\dots+a_{i_1,p}\lambda_p=0\\a_{i_2,1}\lambda_1+\dots+a_{i_2,p}\lambda_p=0\\\quad\vdots\\a_{i_p,1}\lambda_1+\dots+a_{i_p,p}\lambda_p=0,\end{cases}\]
+ce qui s'écrit matriciellement $B\begin{pmatrix}\lambda_1\\\vdots\\\lambda_p\end{pmatrix}=0$. Comme $B$ est inversible (car $\det B\neq0$), cela implique $\lambda_1=\cdots=\lambda_p=0$. Ce qui montre l'indépendance des $v_j$.
+\finpreuve
+
+% [R450]
+\preuve{Théorème~\ref{e:R449} (hors programme PTSI)}{R450}
+\begin{enumerate}[label=(\roman*)]
+\item On a $\chi_A=\displaystyle\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^n\big(\delta_{\sigma(i),i}X-a_{\sigma(i),i}\big)$, donc $\chi_A$ est un polynôme de degré au plus $n$. Dans cette somme, le terme associé à une permutation $\sigma$ est de degré $n$ si et seulement si $\sigma(i)=i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire $\sigma=\mathrm{id}$, et le terme en question vaut $\varepsilon(\sigma)\displaystyle\prod_{i=1}^n\big(\delta_{\sigma(i),i}X-a_{\sigma(i),i}\big)=\prod_{i=1}^n(X-a_{i,i})$. Le résultat en découle.
+\item Pour tout $\lambda\in\K$ :
+\[\begin{aligned}
+\lambda\text{ est racine de }\chi_A&\iff\chi_A(\lambda)=0\iff\det(\lambda I_n-A)=0\\
+&\iff A-\lambda I_n\text{ n'est pas inversible}\iff\mathrm{Ker}(A-\lambda I_n)\neq\{0\}\\
+&\iff\lambda\text{ est valeur propre de }A.
+\end{aligned}\]
+\item Soient $A,B\in\mathcal M_n(\K)$. Si $A$ et $B$ sont semblables, alors $B=P^{-1}AP$ pour une certaine matrice $P\in\mathrm{GL}_n(\C)$, donc
+\[\begin{aligned}
+\chi_B(X)&=\det(XI_n-P^{-1}AP)=\det\big(P^{-1}(XI_n-A)P\big)\\
+&=\det(P)^{-1}\det(XI_n-A)\det(P)=\chi_A(X).
+\end{aligned}\]
+\end{enumerate}
+\finpreuve
+
+% [R456]
+\preuve{Théorème~\ref{e:R455} (hors programme PTSI)}{R456}
+Pour toutes bases $\mathcal B$ et $\mathcal B'$ de $E$, $\mathrm{Mat}_{\mathcal B}(f)$ et $\mathrm{Mat}_{\mathcal B'}(f)$ sont semblables dans $\mathcal M_n(\K)$, donc $XI_n-\mathrm{Mat}_{\mathcal B}(f)$ et $XI_n-\mathrm{Mat}_{\mathcal B'}(f)$ le sont dans $\mathcal M_n(\K(X))$ avec la même matrice de passage, donc :
+\[\det\big(XI_n-\mathrm{Mat}_{\mathcal B}(f)\big)=\det\big(XI_n-\mathrm{Mat}_{\mathcal B'}(f)\big).\]
+\finpreuve
