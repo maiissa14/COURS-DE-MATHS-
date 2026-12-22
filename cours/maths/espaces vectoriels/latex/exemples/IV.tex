@@ -1,0 +1,186 @@
+\partieannexe{IV}{Somme de deux sous-espaces vectoriels}
+
+% [R209]
+\exemple{Un plan et une droite de somme égale à l'espace}{R209}
+Dans $\R^3$, considérons les deux sous-espaces vectoriels
+\[ F=\{(x,y,z)\in\R^3 : x+y+z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 : x=y=z\} \]
+et montrons que $F+G=\R^3$. Comme, par définition, on a $F+G\subset\R^3$, démontrons $\R^3\subset F+G$. Pour cela, raisonnons par analyse-synthèse. Soit $(x,y,z)\in\R^3$.
+
+\textit{Analyse.} Soient $(x_1,y_1,z_1)\in F$ et $(x_2,y_2,z_2)\in G$. Supposons $(x,y,z)=(x_1,y_1,z_1)+(x_2,y_2,z_2)$. On a alors :
+\[ \begin{aligned} x+y+z&=(x_1+x_2)+(y_1+y_2)+(z_1+z_2)\\ &=(x_1+y_1+z_1)+(x_2+y_2+z_2)=0+3x_2. \end{aligned} \]
+Ainsi, en posant $s=\frac13(x+y+z)$, on a $(x_2,y_2,z_2)=(s,s,s)$ et $(x_1,y_1,z_1)=(x-s,y-s,z-s)$.
+
+\textit{Synthèse.} On vérifie immédiatement qu'en posant $s=\frac13(x+y+z)$, puis $(x_1,y_1,z_1)=(x-s,y-s,z-s)$ et $(x_2,y_2,z_2)=(s,s,s)$, on a bien $(x_1,y_1,z_1)\in F$, $(x_2,y_2,z_2)\in G$ et $(x,y,z)=(x_1,y_1,z_1)+(x_2,y_2,z_2)$.
+
+Par suite, on a $F+G=\R^3$.
+
+% [R210]
+\exemple{Somme de deux axes}{R210}
+Déterminons $F+G$ dans le cas où $F$ et $G$ sont les sous-espaces vectoriels de $\R^3$ suivants :
+\[ F=\{(x,y,z)\in\R^3 \mid y=z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 \mid x=z=0\}. \]
+
+% [R211]
+\begin{center}
+\textit{Figure à extraire : L3, page 29, « Somme $F+G$ de deux droites de $\R^3$ ».}
+\end{center}
+
+Un élément de $F+G$ s'écrit comme la somme d'un élément de $F$ et d'un élément de $G$. Un élément de $F$ est de la forme $(x,0,0)$ avec $x\in\R$, et un élément de $G$ de la forme $(0,y,0)$ avec $y\in\R$. Donc cet élément est de la forme $(x,y,0)$. Réciproquement, un tel élément $(x,y,0)$ est la somme de $(x,0,0)$ et de $(0,y,0)$. Donc
+\[ F+G=\{(x,y,z)\in\R^3 \mid z=0\}. \]
+On voit même que, pour cet exemple, tout élément de $F+G$ s'écrit de façon unique comme la somme d'un élément de $F$ et d'un élément de $G$.
+
+% [R212]
+\exemple{Somme de deux plans, décomposition non unique}{R212}
+Soient $F$ et $G$ les deux sous-espaces vectoriels de $\R^3$ suivants :
+\[ F=\{(x,y,z)\in\R^3 \mid x=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 \mid y=0\}. \]
+
+% [R213]
+\begin{center}
+\textit{Figure à extraire : L3, page 30, « Deux plans $F$ et $G$ de $\R^3$ ».}
+\end{center}
+
+Montrons que $F+G=\R^3$. Par définition de $F+G$, tout élément de $F+G$ est dans $\R^3$. Réciproquement, si $(x,y,z)$ est un élément quelconque de $\R^3$ :
+\[ (x,y,z)=(0,y,z)+(x,0,0), \]
+avec $(0,y,z)\in F$ et $(x,0,0)\in G$, donc $(x,y,z)$ appartient à $F+G$.
+
+Remarquons que, dans cet exemple, un élément de $\R^3$ ne s'écrit pas forcément de façon unique comme la somme d'un élément de $F$ et d'un élément de $G$. Par exemple :
+\[ (1,2,3)=(0,2,3)+(1,0,0)=(0,2,0)+(1,0,3). \]
+
+% [R218]
+\exemple{Un plan et une droite en somme directe}{R218}
+Reprenons les deux sous-espaces vectoriels de $\R^3$
+\[ F=\{(x,y,z)\in\R^3 : x+y+z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 : x=y=z\} \]
+et montrons que $F$ et $G$ sont en somme directe. Soit $(x,y,z)\in F\cap G$. Comme cet élément appartient à $G$, on a $x=y=z$. Comme il appartient à $F$, on a alors $3x=0$, donc $x=0$ ; par suite, $(x,y,z)=(0,0,0)$, ce qui prouve que la somme $F+G$ est directe.
+
+\textit{Remarque.} La partie « analyse » du raisonnement de l'exemple page~\pageref{ex:R209} permet aussi de montrer que la somme est directe, puisqu'elle prouve l'unicité de la décomposition d'un vecteur comme somme d'un élément de $F$ et d'un élément de $G$.
+
+% [R219]
+\exemple{Fonctions constantes et fonctions nulles en 1}{R219}
+Dans $\K^{\K}$, le sous-espace vectoriel des fonctions constantes et le sous-espace vectoriel des fonctions nulles en $1$ sont en somme directe, puisqu'une fonction constante et nulle en $1$ est nécessairement la fonction nulle.
+
+% [R220]
+\exemple{Matrices symétriques et antisymétriques en somme directe}{R220}
+Dans $\mathcal{M}_n(\K)$, les sous-espaces vectoriels $\mathcal{S}_n(\K)$ et $\mathcal{A}_n(\K)$ sont en somme directe. En effet, si $M\in\mathcal{S}_n(\K)\cap\mathcal{A}_n(\K)$, alors on a $M^{T}=-M$ et $M^{T}=M$, donc $M=-M$ et $M=0$.
+
+% [R226]
+\exemple{Un plan et une droite supplémentaires}{R226}
+Dans $\R^3$, les sous-espaces vectoriels
+\[ F=\{(x,y,z)\in\R^3 : x+y+z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 : x=y=z\} \]
+sont supplémentaires. En effet, on a montré que $\R^3=F+G$ (exemple page~\pageref{ex:R209}) et que $F\cap G=\{(0,0,0)\}$ (exemple page~\pageref{ex:R218}).
+
+% [R227]
+\exemple{Fonctions paires et fonctions impaires}{R227}
+Dans le $\R$-espace vectoriel $E=\R^{\R}$ des fonctions de $\R$ dans $\R$, on considère le sous-ensemble $\mathcal{P}$ des fonctions paires et le sous-ensemble $\mathcal{I}$ des fonctions impaires. Montrons que ce sont deux sous-espaces vectoriels supplémentaires : $\mathcal{P}\oplus\mathcal{I}=\R^{\R}$.
+
+\textit{Attention à la rédaction :} il faut adapter les notations au problème considéré. Il serait malvenu de noter les vecteurs de l'espace $\R^{\R}$ par les lettres $x$ ou $x'$, car il s'agit de fonctions : on prend plutôt les lettres $f$ ou $g$.
+
+\textit{Ce sont des sous-espaces vectoriels.} Détaillons la rédaction pour $\mathcal{P}$. La fonction nulle $f:x\mapsto 0$ est paire, car $\forall x\in\R$, $f(-x)=0=f(x)$. Ensuite, soient $f$ et $g$ dans $\mathcal{P}$ et $\lambda$ dans $\R$. Alors :
+\[ \forall x\in\R,\quad (\lambda f+g)(-x)=\lambda f(-x)+g(-x)=\lambda f(x)+g(x)=(\lambda f+g)(x). \]
+La fonction $\lambda f+g$ est encore dans l'ensemble $\mathcal{P}$.
+
+\textit{Première rédaction.}
+\begin{enumerate}
+\item Montrons $\mathcal{P}\cap\mathcal{I}=\{0_E\}$. Soit $f\in\mathcal{P}\cap\mathcal{I}$, c'est-à-dire que $f$ est à la fois paire et impaire. Il s'agit de montrer que $f$ est la fonction identiquement nulle. Soit $x\in\R$. Comme $f(-x)=f(x)$ (car $f$ est paire) et $f(-x)=-f(x)$ (car $f$ est impaire), alors $f(x)=-f(x)$, ce qui implique $f(x)=0$. Ceci est vrai quel que soit $x\in\R$ ; donc $f$ est la fonction nulle.
+\item Montrons $\mathcal{P}+\mathcal{I}=\R^{\R}$. Soit $f\in\R^{\R}$. Il s'agit de montrer que $f$ peut s'écrire comme la somme d'une fonction paire et d'une fonction impaire.
+
+\textit{Analyse.} Si $f=g+h$, avec $g\in\mathcal{P}$ et $h\in\mathcal{I}$, alors pour tout $x$, d'une part (a) $f(x)=g(x)+h(x)$, et d'autre part (b) $f(-x)=g(-x)+h(-x)=g(x)-h(x)$. Par somme et différence de (a) et (b), on tire
+\[ g(x)=\frac{f(x)+f(-x)}{2}\qquad\text{et}\qquad h(x)=\frac{f(x)-f(-x)}{2}. \]
+
+\textit{Synthèse.} Pour $f\in\R^{\R}$, on définit deux fonctions $g$, $h$ par $g(x)=\frac{f(x)+f(-x)}{2}$ et $h(x)=\frac{f(x)-f(-x)}{2}$. Alors d'une part $f(x)=g(x)+h(x)$, et d'autre part $g\in\mathcal{P}$ (vérifier $g(-x)=g(x)$) et $h\in\mathcal{I}$ (vérifier $h(-x)=-h(x)$). Bilan : $\mathcal{P}+\mathcal{I}=\R^{\R}$.
+\end{enumerate}
+En conclusion, $\mathcal{P}$ et $\mathcal{I}$ sont en somme directe et $\mathcal{P}\oplus\mathcal{I}=\R^{\R}$. Comme le prouvent ces calculs, les fonctions $g$ et $h$ obtenues sont uniques.
+
+\textit{Seconde rédaction} (à l'aide de la définition).
+\begin{enumerate}
+\item Soit $f\in\mathcal{P}\cap\mathcal{I}$ et soit $x\in\R$. Comme $f$ est paire, $f(x)=f(-x)$, et comme $f$ est également impaire, $f(x)=-f(-x)$, d'où $f(x)=-f(x)$ et $f(x)=0$. La fonction $f$ est la fonction nulle.
+\item Soit $f$ une fonction de $\R$ dans $\R$. En posant $g:x\mapsto\dfrac{f(x)+f(-x)}{2}$ et $h:x\mapsto\dfrac{f(x)-f(-x)}{2}$, les fonctions $g$ et $h$ sont respectivement paire et impaire, et $f=g+h$.
+\end{enumerate}
+En guise d'illustration, la fonction exponentielle se décompose donc d'une seule façon en une fonction paire plus une fonction impaire : $\exp=\mathrm{ch}+\mathrm{sh}$.
+
+% [R228]
+\exemple{Matrices symétriques et antisymétriques supplémentaires}{R228}
+Dans $E=\mathcal{M}_n(\K)$, le sous-espace vectoriel $\mathcal{S}_n(\K)$ des matrices symétriques et le sous-espace vectoriel $\mathcal{A}_n(\K)$ des matrices antisymétriques sont supplémentaires, puisque toute matrice s'écrit de manière unique comme la somme d'une matrice symétrique et d'une matrice antisymétrique.
+
+% [R229]
+\exemple{Multiples d'un polynôme et polynômes de degré strictement inférieur}{R229}
+Soit $P\in\K[X]\setminus\{0\}$. Dans $E=\K[X]$, les sous-espaces vectoriels
+\[ F=\{PQ \mid Q\in\K[X]\}\qquad\text{et}\qquad G=\{R\in\K[X] : \deg(R)<\deg(P)\} \]
+sont supplémentaires. En effet, le théorème de la division euclidienne dans $\K[X]$ affirme que tout élément de $E$ s'écrit de manière unique comme la somme d'un élément de $F$ et d'un élément de $G$.
+
+% [R230]
+\exemple{Droites du plan}{R230}
+\begin{enumerate}
+\item Soient $F=\{(x,0)\in\R^2 \mid x\in\R\}$ et $G=\{(0,y)\in\R^2 \mid y\in\R\}$. Montrons que $F\oplus G=\R^2$. La première façon de le voir est que l'on a clairement $F\cap G=\{(0,0)\}$ et que, comme $(x,y)=(x,0)+(0,y)$, on a $F+G=\R^2$. Une autre façon de le voir est d'utiliser la proposition~\ref{e:R223}, car la décomposition $(x,y)=(x,0)+(0,y)$ est unique.
+
+% [R231]
+\begin{center}
+\textit{Figure à extraire : L3, page 31, « Droites supplémentaires $F$, $G$ et $G'$ de $\R^2$ ».}
+\end{center}
+
+\item Gardons $F$ et notons $G'=\{(x,x)\in\R^2 \mid x\in\R\}$. Montrons que l'on a aussi $F\oplus G'=\R^2$ :
+\begin{enumerate}
+\item Montrons $F\cap G'=\{(0,0)\}$. Si $(x,y)\in F\cap G'$, alors d'une part $(x,y)\in F$, donc $y=0$, et d'autre part $(x,y)\in G'$, donc $x=y$. Ainsi $(x,y)=(0,0)$.
+\item Montrons $F+G'=\R^2$. Soit $(x,y)\in\R^2$. Cherchons $(x_1,y_1)\in F$ et $(x_2,y_2)\in G'$ tels que $(x,y)=(x_1,y_1)+(x_2,y_2)$. Comme $(x_1,y_1)\in F$, on a $y_1=0$, et comme $(x_2,y_2)\in G'$, on a $x_2=y_2$. Il s'agit donc de trouver $x_1$ et $x_2$ tels que
+\[ (x,y)=(x_1,0)+(x_2,x_2)=(x_1+x_2,x_2). \]
+Ainsi $x=x_1+x_2$ et $y=x_2$, d'où $x_1=x-y$ et $x_2=y$. On trouve bien
+\[ (x,y)=(x-y,0)+(y,y), \]
+ce qui prouve que tout élément de $\R^2$ est somme d'un élément de $F$ et d'un élément de $G'$.
+\end{enumerate}
+\item De façon plus générale, deux droites distinctes du plan passant par l'origine forment des sous-espaces supplémentaires.
+\end{enumerate}
+
+% [R232]
+\exemple{Un plan et une droite de l'espace}{R232}
+Les sous-espaces vectoriels $F$ et $G$ de $\R^3$ définis par
+\[ F=\{(x,y,z)\in\R^3 \mid x-y-z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 \mid y=z=0\} \]
+sont-ils supplémentaires dans $\R^3$ ?
+
+% [R233]
+\begin{center}
+\textit{Figure à extraire : L3, page 31, « Plan $F$ et droite $G$ supplémentaires dans $\R^3$ ».}
+\end{center}
+
+\begin{enumerate}
+\item Il est facile de vérifier que $F\cap G=\{(0,0,0)\}$. En effet, si l'élément $(x,y,z)$ appartient à l'intersection de $F$ et de $G$, alors $x-y-z=0$ (car il appartient à $F$) et $y=z=0$ (car il appartient à $G$), donc $(x,y,z)=(0,0,0)$.
+\item Il reste à démontrer que $F+G=\R^3$. Soit $(x,y,z)$ un élément quelconque de $\R^3$ ; il faut déterminer un élément de $F$ et un élément de $G$ dont il est la somme. L'élément de $F$ doit être de la forme $(y_1+z_1,y_1,z_1)$ et l'élément de $G$ de la forme $(x_2,0,0)$. La somme vaut $(x,y,z)$ si et seulement si $y_1=y$, $z_1=z$ et $x_2=x-y-z$. On a donc
+\[ (x,y,z)=(y+z,y,z)+(x-y-z,0,0), \]
+avec $(y+z,y,z)$ dans $F$ et $(x-y-z,0,0)$ dans $G$.
+\end{enumerate}
+Conclusion : $F\oplus G=\R^3$.
+
+% [R234]
+\exemple{Exercices sur les sommes et les supplémentaires}{R234}
+\begin{enumerate}
+\item Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\R^3$ tels que :
+\begin{enumerate}
+\item $F+G=\R^3$ et $F\cap G\neq\{0\}$ ;
+\item $F+G\neq\R^3$ et $F\cap G=\{0\}$ ;
+\item $F+G=\R^3$ et $F\cap G=\{0\}$ ;
+\item $F+G\neq\R^3$ et $F\cap G\neq\{0\}$.
+\end{enumerate}
+\item Soient $F=\{(x,y,z)\in\R^3 \mid x+y+z=0\}$ et $G=\mathrm{Vect}\big((1,1,1)\big)\subset\R^3$.
+\begin{enumerate}
+\item Montrer que $F$ est un espace vectoriel. Trouver deux vecteurs $x_1$, $x_2$ tels que $F=\mathrm{Vect}(x_1,x_2)$.
+\item Calculer $F\cap G$ et montrer que $F+G=\R^3$. Que conclure ?
+\end{enumerate}
+\item Soient
+\[ E_{1,1}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad E_{2,2}=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad E_{2,1}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad E_{1,2}=\begin{pmatrix}0&1\\0&0\end{pmatrix} \]
+des matrices de $\mathcal{M}_2(\R)$.
+\begin{enumerate}
+\item Quel est l'espace vectoriel $F$ engendré par $E_{1,1}$ et $E_{2,2}$ ? Même question pour $G$ engendré par $E_{2,1}$ et $E_{1,2}$.
+\item Calculer $F\cap G$. Montrer que $F+G=\mathcal{M}_2(\R)$. Conclure.
+\end{enumerate}
+\end{enumerate}
+
+% [R237]
+\exemple{Deux supplémentaires d'une même droite}{R237}
+Dans $\K^2$, considérons le sous-espace vectoriel $F=\{(x,y)\in\K^2 : y=0\}$ et les sous-espaces vectoriels
+\[ G=\{(x,y)\in\K^2 : x=0\}\qquad\text{et}\qquad G'=\{(x,y)\in\K^2 : x=y\}. \]
+\begin{itemize}
+\item D'une part, les sous-espaces vectoriels $F$ et $G$ sont évidemment supplémentaires dans $\K^2$, puisque tout élément $(x,y)\in\K^2$ s'écrit de manière unique sous la forme $(x,0)+(0,y)$ avec $(x,0)\in F$ et $(0,y)\in G$.
+\item D'autre part :
+\begin{itemize}
+\item tout élément $(x,y)\in\K^2$ s'écrit $(x-y,0)+(y,y)$ avec $(x-y,0)\in F$ et $(y,y)\in G'$, donc $F+G'=\K^2$ ;
+\item si $(x,y)\in F\cap G'$, alors $x=y=0$, donc $F$ et $G'$ sont en somme directe.
+\end{itemize}
+\end{itemize}
+Par conséquent, $G$ et $G'$ sont tous deux des supplémentaires de $F$.
