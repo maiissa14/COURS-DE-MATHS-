@@ -39,4 +39,4 @@ ERREUR | R446 | corps/VI.tex | L5 p.19 | « pour 1 ⩽ j ⩽ n » | « pour 1 �
 Lignes marquées « énoncé à compléter » dans le tableau : écrire le cadre et les hypothèses déduits de la source, puis signaler l'ajout. Le théorème de caractérisation de L2 (R180, R181, R315, R354, R355) emploie A sans l'introduire.
 
 ## Chemins
-Les fichiers `recoupement.md`, `notations.md`, `corps/`, `preuves/`, etc. placés directement dans `cours/maths/determinants/` sont ceux de l'ancienne version : ne pas les lire. La version à jour est dans `travail/` et `latex/`. Le dossier `travail/signalements/` contient encore des fichiers de l'ancienne version.
+Les fichiers `recoupement.md`, `notations.md`, `corps/`, `preuves/`, etc. placés directement dans `cours/maths/determinants/` sont ceux de l'ancienne version : ne pas les lire. La version à jour est dans `travail/` et `latex/`.
