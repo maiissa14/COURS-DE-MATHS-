@@ -4,6 +4,7 @@ Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce
 
 > **TU LIS : `travail/passages/P.md`, `travail/notations.md`, `travail/decisions.md`, `travail/plan.md` (et le début de `latex/main.tex` seulement si un environnement t'est inconnu).**
 > **TU NE LIS PAS : les PDF, les sources entières, les autres parties du cours, les autres chapitres, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
+> **`latex/main.tex` : jamais au-delà de `\begin{document}`. N'ouvre aucun fichier d'une autre partie et ne liste aucun dossier : le format est entièrement décrit dans ce prompt.**
 
 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
