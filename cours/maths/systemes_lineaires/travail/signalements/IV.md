@@ -25,7 +25,7 @@ Aucune preuve dans les sources pour la partie IV : preuves/IV.tex ne contient qu
 - IV.B : a, b, c, d, e coefficients d'équations ; A, B, C points (annoncé).
 - R102 : D1, D2 (L3) renommées en droites calligraphiées ; c, d coefficients de la seconde droite (annoncé).
 - R105 : coefficients primés a', b', c', d' de la source conservés pour le second plan.
-- R109 : point A renommé N ; le plan P y est rappelé par les trois points, car A désigne la matrice ailleurs.
+- R109 : point A de la source renommé N (A désigne déjà un autre point dans R101) ; « plan P de l’exemple précédent » remplacé par le rappel des trois points, l’exemple précédent de l’annexe étant désormais R108.
 - R87, R100, R111 : les renvois « méthode 5.2 » et « méthode 5.3 » de L2 sont remplacés par des renvois aux sous-parties II.C et II.D (les identifiants de ces méthodes ne sont pas dans les fichiers de cette partie).
 
 ## Erreurs repérées
