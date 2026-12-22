@@ -1,0 +1,103 @@
+\partieannexe{II}{Sous-espaces vectoriels}
+
+% [R60]
+\preuve{Théorème~\ref{e:R60}}{R60}
+\begin{itemize}
+  \item Supposons que $F$ soit un sous-espace vectoriel de $E$. Soient $x,y\in F$ et $\lambda,\mu\in\K$. Par définition d'un sous-espace vectoriel, $\lambda x\in F$ et $\mu y\in F$, donc $\lambda x+\mu y\in F$.
+  \item Réciproquement, supposons que pour tous $x,y\in F$ et $\lambda,\mu\in\K$, on ait $\lambda x+\mu y\in F$.
+  \begin{itemize}
+    \item Comme $F$ n'est pas vide, soient $x,y\in F$. Posons $\lambda=\mu=0$. Alors $\lambda x+\mu y=0_E\in F$.
+    \item Si $x,y\in F$, en posant $\lambda=\mu=1$, on obtient $x+y\in F$.
+    \item Si $x\in F$ et $\lambda\in\K$ (et pour n'importe quel $y$, en posant $\mu=0$), alors $\lambda x\in F$.
+  \end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R67]
+\preuve{Théorème~\ref{e:R67}}{R67}
+
+\textit{Première preuve.}
+\begin{itemize}
+  \item L'addition étant commutative et associative sur $E$, c'est le cas de l'addition induite sur $F$.
+  \item Par définition, le vecteur nul de $E$ appartient à $F$, donc $F$ possède un élément neutre pour $+$.
+  \item Pour tout $x\in F$, on a $-x=(-1)\cdot x$, donc par stabilité de $F$ par la loi externe, $-x\in F$ : tout élément de $F$ possède un opposé dans $F$.
+  \item Enfin, les quatre propriétés concernant la loi externe, vraies pour les éléments de $E$, le sont a fortiori pour les éléments de $F$.
+\end{itemize}
+
+\textit{Deuxième preuve.}
+Soit $F$ un sous-espace vectoriel d'un espace vectoriel $(E,+,\cdot)$. La stabilité de $F$ pour les deux lois permet de munir cet ensemble d'une loi de composition interne et d'une loi de composition externe, en restreignant à $F$ les opérations définies dans $E$. Les propriétés de commutativité et d'associativité de l'addition, ainsi que les quatre axiomes relatifs à la loi externe, sont vérifiés, car ils sont satisfaits dans $E$, donc en particulier dans $F$, qui est inclus dans $E$. L'existence d'un élément neutre découle de la définition de sous-espace vectoriel. Il reste à justifier que si $x\in F$, alors son symétrique $-x$ appartient à $F$. Fixons $x\in F$. Comme on a aussi $x\in E$ et que $E$ est un espace vectoriel, il existe un élément de $E$, noté $-x$, tel que $x+(-x)=0_E$. Comme $x$ est élément de $F$, pour $\lambda=-1$, $(-1)x\in F$. Ainsi $-x$ appartient à $F$.
+\finpreuve
+
+% [R70]
+\preuve{Théorème~\ref{e:R70}}{R70}
+Soit $AX=0$ un système de $n$ équations à $p$ inconnues :
+\[\begin{pmatrix}a_{11}&\dots&a_{1p}\\ \vdots&&\vdots\\ a_{n1}&\dots&a_{np}\end{pmatrix}\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}=\begin{pmatrix}0\\ \vdots\\ 0\end{pmatrix}.\]
+Soit $F$ l'ensemble des vecteurs $X\in\R^p$ solutions de l'équation $AX=0$. Vérifions que $F$ est un sous-espace vectoriel de $\R^p$.
+\begin{itemize}
+  \item Le vecteur $0$ est un élément de $F$.
+  \item $F$ est stable par addition : si $X$ et $X'$ sont des vecteurs solutions, alors $AX=0$ et $AX'=0$, donc $A(X+X')=AX+AX'=0$, et ainsi $X+X'\in F$.
+  \item $F$ est stable par multiplication par un scalaire : si $X$ est un vecteur solution, on a aussi $A(\lambda X)=\lambda(AX)=\lambda 0=0$, ceci pour tout $\lambda\in\R$. Donc $\lambda X\in F$.
+\end{itemize}
+\finpreuve
+
+% [R87]
+\preuve{Proposition~\ref{e:R87}}{R87}
+
+\textit{Première preuve.}
+\begin{itemize}
+  \item Comme $0_E\in F$ et $0_E\in G$, on a $0_E\in F\cap G$.
+  \item Soient $x$ et $y$ appartenant à $F\cap G$ et $\lambda$ un scalaire. Les vecteurs $x$ et $y$ appartiennent à $F$ et $F$ est un sous-espace vectoriel de $E$, donc $\lambda x+y$ appartient à $F$. De même, $\lambda x+y$ appartient à $G$. Ainsi $\lambda x+y$ appartient à $F\cap G$.
+\end{itemize}
+Par suite, $F\cap G$ est un sous-espace vectoriel de $E$.
+
+\textit{Deuxième preuve.}
+Soient $F$ et $G$ deux sous-espaces vectoriels de $E$.
+\begin{itemize}
+  \item $0_E\in F$ et $0_E\in G$ car $F$ et $G$ sont des sous-espaces vectoriels de $E$ ; donc $0_E\in F\cap G$.
+  \item Soient $x$ et $y$ deux vecteurs de $F\cap G$. Comme $F$ est un sous-espace vectoriel, $x,y\in F$ implique $x+y\in F$. De même, $x,y\in G$ implique $x+y\in G$. Donc $x+y\in F\cap G$.
+  \item Soient $x\in F\cap G$ et $\lambda\in\K$. Comme $F$ est un sous-espace vectoriel, $x\in F$ implique $\lambda x\in F$. De même, $x\in G$ implique $\lambda x\in G$. Donc $\lambda x\in F\cap G$.
+\end{itemize}
+Conclusion : $F\cap G$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R88]
+\preuve{Proposition~\ref{e:R88}}{R88}
+Posons $\displaystyle F=\bigcap_{i\in I}F_i$.
+\begin{itemize}
+  \item Chaque sous-espace vectoriel $F_i$ contient $0_E$, donc leur intersection $F$ aussi.
+  \item Soient $(x,y)\in F^2$ et $\lambda\in\K$. Pour tout $i\in I$, on a $x\in F_i$ et $y\in F_i$ donc, comme $F_i$ est un sous-espace vectoriel, $\lambda x+y\in F_i$. Par suite, $\lambda x+y$ appartient à $F$.
+\end{itemize}
+Ainsi, $F$ est un sous-espace vectoriel.
+\finpreuve
+
+% [R100]
+\preuve{Théorème~\ref{e:R100}}{R100}
+
+\textit{Première preuve.}
+\begin{itemize}
+  \item Par définition, on a $\operatorname{Vect}(x_1,\dots,x_p)\subset E$.
+  \item Le vecteur nul est combinaison linéaire de $x_1,\dots,x_p$ (il suffit de prendre tous les scalaires nuls).
+  \item Étant donné $(x,y)\in\big(\operatorname{Vect}(x_1,\dots,x_p)\big)^2$ et $\lambda\in\K$, on peut trouver $(\lambda_1,\dots,\lambda_p)\in\K^p$ et $(\mu_1,\dots,\mu_p)\in\K^p$ tels que $x=\sum_{i=1}^{p}\lambda_i x_i$ et $y=\sum_{i=1}^{p}\mu_i x_i$, et ainsi :
+  \[\lambda x+y=\lambda\sum_{i=1}^{p}\lambda_i x_i+\sum_{i=1}^{p}\mu_i x_i=\sum_{i=1}^{p}(\lambda\lambda_i+\mu_i)x_i,\]
+  donc $\lambda x+y$ appartient à $\operatorname{Vect}(x_1,\dots,x_p)$.
+\end{itemize}
+
+\textit{Deuxième preuve.}
+On appelle $F$ l'ensemble des combinaisons linéaires des vecteurs $x_1,\dots,x_p$.
+\begin{itemize}
+  \item $0_E\in F$ car $F$ contient la combinaison linéaire particulière $0x_1+\dots+0x_p$.
+  \item Si $x,y\in F$, il existe $\lambda_1,\dots,\lambda_p\in\K$ tels que $x=\lambda_1x_1+\dots+\lambda_px_p$ et $\mu_1,\dots,\mu_p\in\K$ tels que $y=\mu_1x_1+\dots+\mu_px_p$. On en déduit que $x+y=(\lambda_1+\mu_1)x_1+\dots+(\lambda_p+\mu_p)x_p$ appartient bien à $F$.
+  \item De même, pour $\lambda\in\K$, $\lambda x=(\lambda\lambda_1)x_1+\dots+(\lambda\lambda_p)x_p\in F$.
+\end{itemize}
+Conclusion : $F$ est un sous-espace vectoriel.
+\finpreuve
+
+% [R103]
+\preuve{Proposition~\ref{e:R103}}{R103}
+
+\textit{Première preuve.}
+Un sous-espace vectoriel étant stable par combinaison linéaire, tout sous-espace vectoriel $F$ contenant $x_1,\dots,x_p$ contient toute combinaison linéaire de $(x_1,\dots,x_p)$, et ainsi $\operatorname{Vect}(x_1,\dots,x_p)\subset F$.
+
+\textit{Deuxième preuve.}
+Si $G$ est un sous-espace vectoriel contenant $x_1,\dots,x_p$, alors il est stable par combinaison linéaire ; il contient donc toute combinaison linéaire des vecteurs $x_1,\dots,x_p$. Par conséquent $\operatorname{Vect}(x_1,\dots,x_p)$ est inclus dans $G$ : c'est le plus petit sous-espace (au sens de l'inclusion) contenant $x_1,\dots,x_p$.
+\finpreuve

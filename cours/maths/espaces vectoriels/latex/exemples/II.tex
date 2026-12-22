@@ -1,0 +1,215 @@
+\partieannexe{II}{Sous-espaces vectoriels}
+
+% [R72]
+\exemple{Droite d'équation $ax+by=0$}{R72}
+Étant donné $(a,b)\in\K^2$, l'ensemble $F_{a,b}=\{(x,y)\in\K^2\mid ax+by=0\}$ est un sous-espace vectoriel de $\K^2$. En effet, $F_{a,b}$ est une partie de $\K^2$ et :
+\begin{itemize}
+  \item le vecteur nul $(0,0)$ appartient à $F_{a,b}$ ;
+  \item étant donné $(x_1,y_1),(x_2,y_2)\in F_{a,b}$ et $\lambda$ un scalaire, le vecteur $\lambda(x_1,y_1)+(x_2,y_2)$ s'écrit $(\lambda x_1+x_2,\lambda y_1+y_2)$ et l'on a :
+  \[a(\lambda x_1+x_2)+b(\lambda y_1+y_2)=\lambda\underbrace{(ax_1+by_1)}_{=0}+\underbrace{(ax_2+by_2)}_{=0}=0,\]
+  donc $\lambda(x_1,y_1)+(x_2,y_2)$ appartient à $F_{a,b}$.
+\end{itemize}
+
+% [R73]
+\exemple{Droite d'équation $x+y=0$}{R73}
+L'ensemble $F=\{(x,y)\in\R^2\mid x+y=0\}$ est un sous-espace vectoriel de $\R^2$. En effet :
+\begin{itemize}
+  \item $(0,0)\in F$ ;
+  \item si $(x_1,y_1)$ et $(x_2,y_2)$ appartiennent à $F$, alors $x_1+y_1=0$ et $x_2+y_2=0$, donc $(x_1+x_2)+(y_1+y_2)=0$ et ainsi $(x_1+x_2,y_1+y_2)$ appartient à $F$ ;
+  \item si $(x,y)\in F$ et $\lambda\in\R$, alors $x+y=0$, donc $\lambda x+\lambda y=0$, d'où $\lambda(x,y)\in F$.
+\end{itemize}
+
+% [R74]
+\begin{center}
+Figure à extraire : L3, page 23, droite $F$ passant par l'origine.
+\end{center}
+
+% [R75]
+\exemple{Fonctions paires, fonctions impaires}{R75}
+Est-ce que l'ensemble des fonctions paires (puis des fonctions impaires) forme un espace vectoriel (sur $\R$, avec les lois usuelles sur les fonctions) ? Notons $\mathcal{P}$ l'ensemble des fonctions paires et $\mathcal{I}$ l'ensemble des fonctions impaires. Ce sont deux sous-ensembles de l'espace vectoriel $\R^{\R}$ :
+\[\mathcal{P}=\{f\in\R^{\R}\mid\forall x\in\R,\ f(-x)=f(x)\},\qquad\mathcal{I}=\{f\in\R^{\R}\mid\forall x\in\R,\ f(-x)=-f(x)\}.\]
+$\mathcal{P}$ et $\mathcal{I}$ sont des sous-espaces vectoriels de $\R^{\R}$. C'est très simple à vérifier, par exemple pour $\mathcal{P}$ :
+\begin{itemize}
+  \item la fonction nulle est une fonction paire ;
+  \item si $f,g\in\mathcal{P}$, alors $f+g\in\mathcal{P}$ ;
+  \item si $f\in\mathcal{P}$ et si $\lambda\in\R$, alors $\lambda f\in\mathcal{P}$.
+\end{itemize}
+Par le théorème~\ref{e:R67}, $\mathcal{P}$ est un espace vectoriel (de même pour $\mathcal{I}$).
+
+\textit{Rédaction détaillée pour $\mathcal{P}$.} La fonction nulle $x\mapsto 0$ est paire car, pour tout $x\in\R$, sa valeur en $-x$ et sa valeur en $x$ sont nulles. Soient ensuite $f$ et $g$ dans $\mathcal{P}$ et $\lambda$ dans $\R$. Alors :
+\[\forall x\in\R,\quad(\lambda f+g)(-x)=\lambda f(-x)+g(-x)=\lambda f(x)+g(x)=(\lambda f+g)(x).\]
+La fonction $\lambda f+g$ est encore dans $\mathcal{P}$.
+
+% [R76]
+\exemple{Fonctions nulles en $1$}{R76}
+L'ensemble des fonctions nulles en $1$ est un sous-espace vectoriel de $\K^{\R}$.
+
+% [R77]
+\exemple{Équation différentielle linéaire homogène}{R77}
+Soit $a\in\mathcal{C}(\R,\K)$. L'ensemble des fonctions solutions de l'équation différentielle homogène $y'+a(x)y=0$ est un sous-espace vectoriel de $\K^{\R}$, comme cela a été montré dans un chapitre antérieur. De même, pour un intervalle $J$, $\mathcal{C}(J,\K)$ est un $\K$-espace vectoriel et, par exemple, l'ensemble des solutions d'une équation différentielle linéaire homogène en est un sous-espace.
+
+% [R78]
+\exemple{Nombres réels et imaginaires purs}{R78}
+L'ensemble $\R$ des nombres réels et l'ensemble $\mathrm{i}\R$ des imaginaires purs sont deux sous-espaces vectoriels du $\R$-espace vectoriel $\C$. En revanche, $\R$ n'est pas un sous-espace vectoriel du $\C$-espace vectoriel $\C$, puisque $1\in\R$ mais $\mathrm{i}=\mathrm{i}\cdot 1\notin\R$.
+
+% [R79]
+\exemple{Fonctions continues, suites convergentes}{R79}
+\begin{itemize}
+  \item L'ensemble des fonctions continues sur $\R$ est un sous-espace vectoriel de l'espace vectoriel des fonctions de $\R$ dans $\R$. Preuve : la fonction nulle est continue ; la somme de deux fonctions continues est continue ; une constante fois une fonction continue est une fonction continue.
+  \item L'ensemble des suites réelles convergentes est un sous-espace vectoriel de l'espace vectoriel des suites réelles.
+\end{itemize}
+
+% [R80]
+\exemple{Parties qui ne sont pas des sous-espaces vectoriels}{R80}
+\begin{itemize}
+  \item $F_1=\{(x,y)\in\R^2\mid x+y=2\}$ n'est pas un sous-espace vectoriel de $\R^2$ : le vecteur nul $(0,0)$ n'appartient pas à $F_1$.
+  \item $F_2=\{(x,y)\in\R^2\mid x=0\text{ ou }y=0\}$ n'est pas un sous-espace vectoriel de $\R^2$ : les vecteurs $(1,0)$ et $(0,1)$ appartiennent à $F_2$, mais pas leur somme $(1,1)$.
+  \item $F_3=\{(x,y)\in\R^2\mid x\ge 0\text{ et }y\ge 0\}$ n'est pas un sous-espace vectoriel de $\R^2$ : le vecteur $(1,1)$ appartient à $F_3$ mais, pour $\lambda=-1$, le vecteur $(-1,-1)$ n'appartient pas à $F_3$.
+\end{itemize}
+
+% [R81]
+\begin{center}
+Figure à extraire : L3, page 23, trois sous-ensembles $F_1$, $F_2$, $F_3$ de $\R^2$ qui ne sont pas des sous-espaces vectoriels.
+\end{center}
+
+% [R82]
+\exemple{Fonctions de classe $\mathcal{C}^n$, fonctions en escalier}{R82}
+\begin{itemize}
+  \item Si $J$ est un intervalle de $\R$ d'intérieur non vide et si $n\in\N\cup\{\infty\}$, les théorèmes d'analyse montrent que $\mathcal{C}^n(J,\K)$ est un sous-espace vectoriel de $\K^{J}$.
+  \item Étant donné deux réels $a$ et $b$ tels que $a<b$, l'ensemble $\mathcal{E}([a,b],\K)$ des fonctions en escalier sur $[a,b]$ est un sous-espace vectoriel de $\K^{[a,b]}$.
+\end{itemize}
+
+% [R83]
+\exemple{Matrices symétriques, antisymétriques, triangulaires}{R83}
+Les ensembles $\mathcal{S}_n(\K)$ (respectivement $\mathcal{A}_n(\K)$, $\mathcal{T}_n^{+}(\K)$ et $\mathcal{T}_n^{-}(\K)$) des matrices carrées symétriques (respectivement antisymétriques, triangulaires supérieures, triangulaires inférieures) de taille $n$ sont des sous-espaces vectoriels de $\mathcal{M}_n(\K)$.
+
+Vérification pour les matrices symétriques réelles : $\mathcal{S}_n(\R)$ est un sous-ensemble de l'espace vectoriel $\mathcal{M}_n(\R)$. Il suffit de vérifier que la matrice nulle est symétrique, que la somme de deux matrices symétriques est encore symétrique et que le produit d'une matrice symétrique par un scalaire est une matrice symétrique. Par le théorème~\ref{e:R67}, $\mathcal{S}_n(\R)$ est un espace vectoriel.
+
+% [R84]
+\exemple{Système de trois équations proportionnelles}{R84}
+Considérons le système
+\[\begin{pmatrix}1&-2&3\\2&-4&6\\3&-6&9\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}.\]
+L'ensemble des solutions $F\subset\R^3$ de ce système est
+\[F=\{(x=2s-3t,\ y=s,\ z=t)\mid s,t\in\R\}.\]
+Par le théorème~\ref{e:R70}, $F$ est un sous-espace vectoriel de $\R^3$. Donc par le théorème~\ref{e:R67}, $F$ est un espace vectoriel. Une autre façon de voir les choses est d'écrire que les éléments de $F$ sont ceux qui vérifient l'équation $x=2y-3z$. Autrement dit, $F$ a pour équation $x-2y+3z=0$. L'ensemble des solutions $F$ est donc un plan passant par l'origine, et on a déjà vu que c'est un espace vectoriel.
+
+% [R85]
+\exemple{Système de trois équations à cinq inconnues}{R85}
+Soit $(S)$ le système d'équations linéaires
+\[(S)\ \begin{cases}x_1+x_3=0\\x_2+x_4+2x_5=0\\-x_1+3x_2+x_3+x_4-4x_5=0.\end{cases}\]
+Montrons que l'ensemble $F=\{(x_1,x_2,x_3,x_4,x_5)\in\R^5\mid(x_1,x_2,x_3,x_4,x_5)\text{ est solution de }(S)\}$ est un espace vectoriel. On montre à l'aide de la définition que $F$ est un sous-espace vectoriel de $\R^5$.
+\begin{itemize}
+  \item Le vecteur nul $0_{\R^5}=(0,0,0,0,0)$ vérifie le système des trois équations, donc appartient à $F$.
+  \item Soient $x=(x_1,x_2,x_3,x_4,x_5)$ et $y=(y_1,y_2,y_3,y_4,y_5)$ deux éléments de $F$, puis $\lambda$ un scalaire réel. Alors
+  \[\lambda x+y=(\lambda x_1+y_1,\dots,\lambda x_5+y_5).\]
+  À partir des équations vérifiées par les nombres $x_i$ et $y_i$, pour $1\le i\le 5$, on vérifie que :
+  \[\begin{aligned}
+  0&=(\lambda x_1+y_1)+(\lambda x_3+y_3)\\
+  0&=(\lambda x_2+y_2)+(\lambda x_4+y_4)+2(\lambda x_5+y_5)\\
+  0&=-(\lambda x_1+y_1)+3(\lambda x_2+y_2)+(\lambda x_3+y_3)+(\lambda x_4+y_4)-4(\lambda x_5+y_5).
+  \end{aligned}\]
+  Ainsi le vecteur $\lambda x+y$ appartient à $F$.
+\end{itemize}
+Ceci étant vrai pour tout couple $(x,y)\in F^2$ et pour tout $\lambda\in\R$, on conclut que $F$ est un sous-espace vectoriel de $\R^5$. C'est donc en particulier un $\R$-espace vectoriel.
+
+% [R86]
+\exemple{Mini-exercices : reconnaître des sous-espaces vectoriels}{R86}
+Parmi les ensembles suivants, reconnaître ceux qui sont des sous-espaces vectoriels :
+\begin{enumerate}
+  \item $\{(x,y,z)\in\R^3\mid x+y=0\}$ ;
+  \item $\{(x,y,z,t)\in\R^4\mid x=t\text{ et }y=z\}$ ;
+  \item $\{(x,y,z)\in\R^3\mid z=1\}$ ;
+  \item $\{(x,y)\in\R^2\mid x^2+xy\ge 0\}$ ;
+  \item $\{(x,y)\in\R^2\mid x^2+y^2\ge 1\}$ ;
+  \item $\{f\in\R^{\R}\mid f(0)=1\}$ ;
+  \item $\{f\in\R^{\R}\mid f(1)=0\}$ ;
+  \item $\{f\in\R^{\R}\mid f\text{ est croissante}\}$ ;
+  \item $\{(u_n)_{n\in\N}\mid(u_n)\text{ tend vers }0\}$.
+\end{enumerate}
+
+% [R91]
+\exemple{Droite de $\R^3$, intersection de deux plans}{R91}
+Soit $D$ le sous-ensemble de $\R^3$ défini par
+\[D=\{(x,y,z)\in\R^3\mid x+3y+z=0\text{ et }x-y+2z=0\}.\]
+Est-ce que $D$ est un sous-espace vectoriel de $\R^3$ ? L'ensemble $D$ est l'intersection de $F$ et $G$, les sous-ensembles de $\R^3$ définis par
+\[F=\{(x,y,z)\in\R^3\mid x+3y+z=0\},\qquad G=\{(x,y,z)\in\R^3\mid x-y+2z=0\}.\]
+Ce sont deux plans passant par l'origine, donc des sous-espaces vectoriels de $\R^3$. Ainsi $D=F\cap G$ est un sous-espace vectoriel de $\R^3$ : c'est une droite vectorielle.
+
+% [R92]
+\begin{center}
+Figure à extraire : L3, page 27, intersection des plans $F$ et $G$ suivant la droite $D$.
+\end{center}
+
+% [R95]
+\exemple{Réunion de $\R$ et de $\mathrm{i}\R$}{R95}
+Dans le $\R$-espace vectoriel $\C$, les ensembles $\R$ et $\mathrm{i}\R$ sont des sous-espaces vectoriels, mais leur réunion ne l'est pas. En effet, $1\in\R$ et $\mathrm{i}\in\mathrm{i}\R$, mais $1+\mathrm{i}\notin\R\cup\mathrm{i}\R$, donc $\R\cup\mathrm{i}\R$ n'est pas stable par somme.
+
+% [R96]
+\exemple{Réunion des deux axes de $\R^2$}{R96}
+Prenons $E=\R^2$ et les sous-espaces vectoriels $F=\{(x,y)\mid x=0\}$ et $G=\{(x,y)\mid y=0\}$. Alors $F\cup G$ n'est pas un sous-espace vectoriel de $\R^2$. Par exemple, $(0,1)+(1,0)=(1,1)$ est la somme d'un élément de $F$ et d'un élément de $G$, mais n'est pas dans $F\cup G$.
+
+% [R97]
+\begin{center}
+Figure à extraire : L3, page 28, réunion de deux axes : $(0,1)+(1,0)=(1,1)$.
+\end{center}
+
+% [R99]
+\exemple{Mini-exercices : colinéarité et combinaisons linéaires avec paramètre}{R99}
+\begin{enumerate}
+  \item Peut-on trouver $t\in\R$ tel que les vecteurs $\begin{pmatrix}-2\\\sqrt{2}\\t\end{pmatrix}$ et $\begin{pmatrix}-4\sqrt{2}\\4t\\2\sqrt{2}\end{pmatrix}$ soient colinéaires ?
+  \item Peut-on trouver $t\in\R$ tel que le vecteur $\begin{pmatrix}1\\3t\\t\end{pmatrix}$ soit une combinaison linéaire de $\begin{pmatrix}1\\3\\2\end{pmatrix}$ et $\begin{pmatrix}-1\\1\\-1\end{pmatrix}$ ?
+\end{enumerate}
+
+% [R105]
+\exemple{Trois sous-espaces engendrés dans $\C$}{R105}
+Dans le $\R$-espace vectoriel $\C$ :
+\begin{itemize}
+  \item le sous-espace vectoriel engendré par $(1)$ est $\R$ ;
+  \item le sous-espace vectoriel engendré par $(\mathrm{i})$ est l'ensemble $\mathrm{i}\R$ des imaginaires purs ;
+  \item le sous-espace vectoriel engendré par $(1,\mathrm{i})$ est égal à $\C$.
+\end{itemize}
+
+% [R106]
+\exemple{Les polynômes de degré au plus $n$}{R106}
+Le sous-espace vectoriel de $\K[X]$ engendré par $(1,X,\dots,X^n)$ est $\K_n[X]$, puisque
+\[\K_n[X]=\{\lambda_0+\lambda_1X+\dots+\lambda_nX^n\mid(\lambda_0,\lambda_1,\dots,\lambda_n)\in\K^{n+1}\}.\]
+
+% [R107]
+\exemple{Fonctions polynômes de degré au plus $2$}{R107}
+Soient $E$ l'espace vectoriel des applications de $\R$ dans $\R$ et $f_0,f_1,f_2$ les applications définies par
+\[\forall x\in\R,\quad f_0(x)=1,\quad f_1(x)=x,\quad f_2(x)=x^2.\]
+Le sous-espace vectoriel de $E$ engendré par $(f_0,f_1,f_2)$ est l'espace vectoriel des fonctions polynômes $f$ de degré inférieur ou égal à $2$, c'est-à-dire de la forme $f(x)=ax^2+bx+c$.
+
+% [R108]
+\exemple{Une partie de $\R^3$ donnée par un paramétrage}{R108}
+Dans $\R^3$, considérons $F=\{(\lambda-2\mu,\ 2\lambda+\mu,\ 3\lambda-2\mu)\mid(\lambda,\mu)\in\R^2\}$. Comme on peut écrire
+\[F=\{\lambda(1,2,3)+\mu(-2,1,-2)\mid(\lambda,\mu)\in\R^2\},\]
+il est immédiat que $F=\operatorname{Vect}(x_1,x_2)$ où $x_1=(1,2,3)$ et $x_2=(-2,1,-2)$. En particulier, $F$ est un sous-espace vectoriel de $\R^3$.
+
+% [R109]
+\exemple{Le plan d'équation $x-y-z=0$}{R109}
+Est-ce que $F=\{(x,y,z)\in\R^3\mid x-y-z=0\}$ est un sous-espace vectoriel de $\R^3$ ? Un triplet de $\R^3$ est élément de $F$ si et seulement si $x=y+z$. Donc un vecteur est élément de $F$ si et seulement s'il peut s'écrire $(y+z,y,z)$. Or on a l'égalité
+\[(y+z,y,z)=y(1,1,0)+z(1,0,1).\]
+Donc $F$ est l'ensemble des combinaisons linéaires de $(1,1,0)$ et $(1,0,1)$ : $F=\operatorname{Vect}\big((1,1,0),(1,0,1)\big)$. C'est bien un plan vectoriel (un plan passant par l'origine).
+
+% [R110]
+\exemple{Équations paramétrique et cartésienne d'un plan}{R110}
+Soient $x_1=(1,1,1)$ et $x_2=(1,2,3)$ deux vecteurs de $\R^3$. Déterminons $F=\operatorname{Vect}(x_1,x_2)$.
+\[\begin{aligned}
+(x,y,z)\in\operatorname{Vect}(x_1,x_2)&\iff(x,y,z)=\lambda x_1+\mu x_2\quad\text{pour certains }\lambda,\mu\in\R\\
+&\iff(x,y,z)=\lambda(1,1,1)+\mu(1,2,3)\\
+&\iff\begin{cases}x=\lambda+\mu\\y=\lambda+2\mu\\z=\lambda+3\mu.\end{cases}
+\end{aligned}\]
+Nous obtenons bien une équation paramétrique du plan $F$ passant par l'origine et contenant les vecteurs $x_1$ et $x_2$. On sait en trouver une équation cartésienne : $x-2y+z=0$.
+
+% [R115]
+\exemple{Droite et plan engendrés}{R115}
+\begin{itemize}
+  \item Si $x$ est un vecteur d'un $\K$-espace vectoriel $E$, le sous-espace vectoriel engendré par la famille $(x)$ est $\operatorname{Vect}(x)=\{\lambda x\mid\lambda\in\K\}$. Il est souvent noté $\K x$. Si $x=0_E$, on a $\operatorname{Vect}(x)=\operatorname{Vect}(0_E)=\{0_E\}$ ; si $x$ n'est pas le vecteur nul, on parle d'une droite vectorielle.
+  \item Si $x_1$ et $x_2$ sont deux vecteurs de $E$, alors $\operatorname{Vect}(x_1,x_2)=\{\lambda x_1+\mu x_2\mid\lambda,\mu\in\K\}$. Si $x_1$ et $x_2$ ne sont pas colinéaires, $\operatorname{Vect}(x_1,x_2)$ est un plan vectoriel.
+\end{itemize}
+
+% [R116]
+\begin{center}
+Figure à extraire : L3, page 33, droite $\operatorname{Vect}(u)$ et plan $\operatorname{Vect}(u,v)$.
+\end{center}
