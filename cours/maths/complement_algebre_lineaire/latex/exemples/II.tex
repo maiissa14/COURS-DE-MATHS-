@@ -1,0 +1,85 @@
+\partieannexe{II}{Produit et sommes de sous-espaces vectoriels}
+
+% [R90]
+\exemple{Dimension et base d'un produit}{R90}
+Déterminer la dimension et une base de : a) $E=\R^2\times\R_2[X]$ ; b) $E=(\R_1[X])^3$.
+
+% [R102]
+\exemple{Noyaux supplémentaires}{R102}
+Soient $E$ un \K-espace vectoriel et $f$ un endomorphisme de $E$ vérifiant $f+f^3=0$. Montrer que $\mathrm{Ker}(f)$ et $\mathrm{Ker}(f^2+\mathrm{id}_E)$ sont supplémentaires dans $E$.
+
+Soit $x\in E$.
+
+\textit{Analyse.} On suppose qu'il existe deux vecteurs $y$ et $z$ vérifiant : (i) $x=y+z$ ; (ii) $y\in\mathrm{Ker}(f)$, c'est-à-dire $f(y)=0_E$ ; (iii) $z\in\mathrm{Ker}(f^2+\mathrm{id}_E)$, c'est-à-dire $f^2(z)+z=0_E$. La linéarité de $f$ implique que $f^2(x)=f^2(y)+f^2(z)$. Or $f(y)=0_E$, donc $f^2(y)=0_E$. Puisque $f^2(z)=-z$, il vient
+\[z=-f^2(x)\quad\text{et}\quad y=x-z=x+f^2(x).\]
+
+\textit{Synthèse.} Posons $y=x+f^2(x)$ et $z=-f^2(x)$.
+\begin{enumerate}[label=(\roman*)]
+\item On a bien $y+z=x$.
+\item Puisque $f+f^3=0$, $f(y)=0_E$ et $y\in\mathrm{Ker}(f)$.
+\item On a $(f^2+\mathrm{id}_E)(z)=-(f^4+f^2)(x)=-f\big(f^3(x)+f(x)\big)=0_E$ car $f^3+f=0$ ; ainsi $z\in\mathrm{Ker}(f^2+\mathrm{id}_E)$.
+\end{enumerate}
+Tout vecteur de $E$ s'écrit de manière unique comme somme d'un vecteur de $\mathrm{Ker}(f)$ et d'un vecteur de $\mathrm{Ker}(f^2+\mathrm{id}_E)$ : $E=\mathrm{Ker}(f)\oplus\mathrm{Ker}(f^2+\mathrm{id}_E)$.
+
+% [R104]
+\exemple{Dimensions des matrices symétriques et antisymétriques}{R104}
+Montrer que $\mathcal M_n(\R)=\mathcal S_n(\R)\oplus\mathcal A_n(\R)$. Donner la dimension de chacun des espaces $\mathcal S_n(\R)$ et $\mathcal A_n(\R)$.
+
+% [R109]
+\exemple{Supplémentaires d'une droite du plan}{R109}
+Considérons $F=\mathrm{Vect}((1,0))$ dans $\R^2$. Alors $G_1=\mathrm{Vect}((0,1))$ est un supplémentaire de $F$ dans $\R^2$. Mais $G_2=\mathrm{Vect}((1,1))$ est également un supplémentaire de $F$. En fait, tout vecteur non colinéaire à $(1,0)$ engendre une droite supplémentaire de $F$.
+
+% [R113]
+\exemple{Un plan et une droite supplémentaires}{R113}
+Soient $F=\{(x,y,z)\in\R^3\mid x+2y+3z=0\}$ et $G=\mathrm{Vect}((1,2,3))$. Montrer que $F$ et $G$ sont supplémentaires dans $\R^3$.
+
+% [R114]
+\exemple{Deux sous-espaces de dimension 4 à étudier}{R114}
+Soient
+\[F=\Big\{(x,y,z,t)\in\R^4\ \Big|\ \begin{cases}x-y+t=0\\2x+z=0\end{cases}\Big\}\]
+et $G=\{\lambda(1,1,2,0)+\mu(2,0,1,1)\mid(\lambda,\mu)\in\R^2\}$. Déterminer une base de $F$ et un système d'équations vérifiées par les éléments de $G$. $F$ et $G$ sont-ils supplémentaires dans $\R^4$ ?
+
+% [R115]
+\exemple{Supplémentaire dans un espace de polynômes}{R115}
+Soient $E=\R_4[X]$ et $F=\{P\in E\mid P(0)=P'(0)=P'(1)=0\}$. Montrer que $F$ est un sous-espace vectoriel de $E$, en déterminer une base et donner sa dimension. Montrer que $G=\mathrm{Vect}(1,X,1+X+X^2)$ est un supplémentaire de $F$ dans $E$.
+
+% [R116]
+\exemple{Base adaptée dans les matrices d'ordre 2}{R116}
+Montrer que $F=\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\ \Big|\ (a,b)\in\R^2\Big\}$ est un sous-espace vectoriel de $\mathcal M_2(\R)$. Donner une base de $\mathcal M_2(\R)$ adaptée à $F$ et un supplémentaire de $F$ dans $E$.
+
+% [R127]
+\exemple{Trois droites distinctes du plan}{R127}
+Prenons trois droites vectorielles $D_1$, $D_2$, $D_3$ de $\R^2$, distinctes deux à deux. Un vecteur $x$ de $\R^2$ se décompose au moins de deux façons différentes : $x=u_1+u_2=v_1+u_3$, avec $u_1,v_1\in D_1$, $u_2\in D_2$ et $u_3\in D_3$.
+
+Par exemple, dans $\R^2$, les droites $F_1=\mathrm{Vect}((0,1))$, $F_2=\mathrm{Vect}((1,0))$ et $F_3=\mathrm{Vect}((1,1))$ sont deux à deux en somme directe mais ne sont pas en somme directe, car
+\[(1,1)=(0,0)+(0,0)+(1,1)=(0,1)+(1,0)+(0,0).\]
+
+% [R128]
+\exemple{Sommes non directes}{R128}
+La somme $\mathrm{Vect}((1,0))+\mathrm{Vect}((1,1),(1,-1))$ n'est pas directe. En effet, le vecteur $(1,2)$ peut s'écrire
+\[1\cdot(1,0)+1\cdot(1,1)-1\cdot(1,-1)\quad\text{et}\quad-1\cdot(1,0)+2\cdot(1,1)+0\cdot(1,-1).\]
+De même pour la somme $\mathrm{Vect}((1,-1,1))+\mathrm{Vect}((1,1,1),(1,0,1))$. En effet, $u_1=-u_2+2u_3$, où $u_1$, $u_2$, $u_3$ désignent respectivement les trois vecteurs écrits ci-dessus.
+
+% [R129]
+\exemple{Trois sous-espaces de fonctions en somme directe}{R129}
+Justifier que $F_1=\{u\in\R^{\R}\mid\lim_{x\to+\infty}u(x)=0\}$, $F_2=\{u\in\R^{\R}\mid u\text{ est constante}\}$ et $F_3=\mathrm{Vect}(x\mapsto e^x)$ sont en somme directe dans $\R^{\R}$.
+
+On a $F_3=\{x\mapsto\lambda e^x\mid\lambda\in\R\}$ et $F_2=\mathrm{Vect}(x\mapsto1)=\{x\mapsto\lambda\mid x\in\R\}$. Montrons que la fonction nulle se décompose de manière unique selon les $F_i$. Notons $0=u_1+u_2+u_3$ avec $u_1\in F_1$, $u_2\in F_2$, $u_3\in F_3$, et montrons que $u_1=u_2=u_3=0$. Soient $\lambda,\alpha\in\R$ ; posons $u_2:x\mapsto\lambda$ et $u_3:x\mapsto\alpha e^x$. On a
+\[\forall x\in\R,\quad u_1(x)+x+\alpha e^x=0.\]
+Si $\lambda\ne0$, contradiction, donc $\lambda=0$. Donc
+\[\forall x\in\R,\quad u_1(x)e^{-x}+\lambda e^{-x}+\alpha=0.\]
+Par passage à la limite en $+\infty$ : $0\times0+0+\alpha=0$, donc $\alpha=0$, donc $u_3=0$. Donc $\forall x\in\R$, $u_1(x)+x=0$. Par passage à la limite : $0+\lambda=0$, donc $\lambda=0$, donc $u_2=0$. Donc $\forall x\in\R$, $u_1(x)=0$, donc $u_1=0$. La somme $F_1+F_2+F_3$ est donc directe.
+
+% [R130]
+\exemple{Trois droites du plan}{R130}
+Justifier que $F_1=\mathrm{Vect}((1,0))$, $F_2=\mathrm{Vect}((0,1))$ et $F_3=\mathrm{Vect}((1,1))$ ne sont pas en somme directe dans $\R^2$.
+
+% [R134]
+\exemple{Trois sous-espaces supplémentaires de fonctions}{R134}
+Soit $E=\mathcal C^0([-1,1],\R)$. On note $F_1$ l'ensemble des fonctions constantes de $E$, $F_2$ l'ensemble des fonctions de $E$ nulles sur $[-1,0]$ et $F_3$ l'ensemble des fonctions de $E$ nulles sur $[0,1]$. Montrer que les $F_i$ sont des sous-espaces vectoriels de $E$ et que $E=F_1\oplus F_2\oplus F_3$.
+
+% [R135]
+\exemple{Décomposition en trois noyaux}{R135}
+Soit $f\in\mathcal L(\R^3)$ dont la matrice dans la base canonique $\mathcal B$ de $\R^3$ est
+\[\mathrm{Mat}_{\mathcal B}(f)=\begin{pmatrix}0&2&-1\\3&-2&0\\-2&2&1\end{pmatrix}.\]
+Montrer que $\R^3=\mathrm{Ker}(f-\mathrm{id}_{\R^3})\oplus\mathrm{Ker}(f-2\,\mathrm{id}_{\R^3})\oplus\mathrm{Ker}(f+4\,\mathrm{id}_{\R^3})$.

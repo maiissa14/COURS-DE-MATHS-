@@ -1,0 +1,16 @@
+\partieannexe{II}{Produit et sommes de sous-espaces vectoriels}
+
+% [R100]
+\begin{methode}{Montrer que \texorpdfstring{$E=F\oplus G$}{E est somme directe de F et G}}{R100}
+\seraccrocheA{II.B.2}
+\Pour montrer que deux sous-espaces vectoriels $F$ et $G$ sont supplémentaires dans $E$, plusieurs voies sont possibles.
+\begin{itemize}
+\item On choisit un vecteur $x$ quelconque de $E$ et on montre qu'il s'écrit de manière unique sous la forme $x=y+z$ avec $(y,z)\in F\times G$. On peut procéder par \textit{analyse-synthèse} :
+  \begin{itemize}
+  \item \textit{Analyse} : on suppose qu'un tel couple existe et on cherche à exprimer $y$ et $z$ uniquement en fonction de $x$ ;
+  \item \textit{Synthèse} : on vérifie que les vecteurs $y$ et $z$ trouvés conviennent, c'est-à-dire que $(y,z)\in F\times G$ et $y+z=x$.
+  \end{itemize}
+\item On peut aussi montrer que la concaténation d'une base de $F$ et d'une base de $G$ est une base de $E$.
+\item Si $E$ est de dimension finie, on peut utiliser le théorème~\ref{e:R110}. Dans la plupart des cas, on essaiera de montrer que $F\cap G=\{0_E\}$ puis que $\dim E=\dim F+\dim G$.
+\end{itemize}
+\end{methode}
