@@ -34,3 +34,13 @@ Relecture en image : L1 pages PDF 11, 12, 13, 14, 28 (5 pages) ; L3 pages 1 à 1
 | L3 | 9 | mini-exercices 2 entrelacés, `(S 0 )` | systèmes séparés, (S′) |
 
 Note : les accolades de systèmes et les matrices sont écrites en notation linéaire lisible (`{ … ; … }`, `(a b; c d)`) ; elles sont à recomposer en LaTeX à la rédaction. Dans L1 p. 14, « solution de (S) » (dernière phrase de la partie pivot) est bien un (S) dans le manuel : laissé tel quel.
+
+## Reconversion du 22/12/2026
+L2 retranscrit en entier depuis les images (11 pages, aucune illisible). L1 et L3 : versions corrigées ci-dessus conservées.
+
+ERREUR | R1 | — | L2 p.1 | « sonts dits équivalents » | sont | coquille
+ERREUR | R2 | — | L2 p.2 | « coefficients diagonaux de (T) » | (S) | le système est nommé (S)
+ERREUR | R3 | — | L2 p.2 | « rang du système (E) » | (S) | le système est nommé (S)
+ERREUR | R4 | — | L2 p.7 | « L3 ← (1/2)(L2 − L3) » puis « L4 ← L4 − 3L2 » | à vérifier | opérations groupées en une seule étape
+ERREUR | R5 | — | L2 p.9 | « L1 ↔ L1 » | L3 ↔ L1 | troisième ligne de l'échange
+ERREUR | R6 | — | L2 p.11 | « L3 ← L2 − 3L3 » | à vérifier | numérotation des lignes après l'échange
