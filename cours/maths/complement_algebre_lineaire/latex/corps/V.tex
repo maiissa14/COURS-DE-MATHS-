@@ -1,0 +1,131 @@
+\section{Sous-espaces stables}
+
+Cette partie étudie les sous-espaces vectoriels conservés par un endomorphisme et la forme matricielle qui en découle.
+
+Dans cette partie, $E$ est un \K-espace vectoriel, $f \in \mathcal{L}(E)$, et, en dimension finie, $n = \dim(E)$. Dans la suite, on note $p$ la dimension du sous-espace stable $F$.
+
+\subsection{Stabilité par un endomorphisme}
+
+\subsubsection{Sous-espace stable}
+
+% [R261]
+\begin{defn}{Sous-espace vectoriel stable}{R261}
+Soient $E$ un \K-espace vectoriel, $F$ un sous-espace vectoriel de $E$ et $f \in \mathcal{L}(E)$. On dit que $F$ est \textbf{stable} par $f$ lorsque $f(F) \subset F$, c'est-à-dire lorsque
+\[ \forall x \in F, \quad f(x) \in F. \]
+\end{defn}
+
+% [R262]
+\begin{encadre}{Remarque}
+De façon évidente, si $f \in \mathcal{L}(E)$, alors $E$ est stable par $f$. Il n'y a donc pas d'intérêt à parler de la stabilité de $E$ : quand on parle de stabilité, c'est celle d'un sous-espace vectoriel de $E$.
+\end{encadre}
+
+% [R263]
+\begin{prop}{Stabilité vérifiée sur une base}{R263}
+Soient $f \in \mathcal{L}(E)$, $F$ un sous-espace vectoriel de $E$ de dimension finie et $(e_1,\dots,e_p)$ une base de $F$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $F$ est stable par $f$ ;
+  \item $\forall i \in \intn{1}{p}$, $f(e_i) \in F$.
+\end{enumerate}
+\end{prop}
+
+% [R264]
+\renvoimethode{R264}{montrer qu'un sous-espace vectoriel est stable}
+
+% [R265]
+\renvoiexemple{R265}{stabilité de $\K_n[X]$}
+
+% [R266]
+\renvoiexemple{R266}{stabilité de $\R_n[X]$}
+
+% [R267]
+\renvoiexemple{R267}{deux sous-espaces stables de $\R^3$}
+
+\subsubsection{Endomorphisme induit}
+
+% [R268]
+\begin{prop}{Endomorphisme obtenu sur un sous-espace stable}{R268}
+Soient $f \in \mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $f$. Alors l'application
+\[ f_F : F \to F, \quad x \mapsto f(x) \]
+est un endomorphisme de $F$.
+\end{prop}
+\principe{la stabilité de $F$ assure que l'application est bien à valeurs dans $F$ ; la relation $f_F(x) = f(x)$ sur $F$ transmet ensuite la linéarité de $f$.}
+\renvoipreuve{R268}
+
+% [R269]
+\begin{defn}{Endomorphisme induit}{R269}
+Soient $f \in \mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $f$. On appelle \textbf{endomorphisme induit par $f$ sur $F$} l'endomorphisme $f_F$ de $F$ défini par
+\[ \forall x \in F, \quad f_F(x) = f(x). \]
+\end{defn}
+
+% [R270]
+\begin{encadre}{Remarque}
+Ce qui est important ici, c'est la stabilité de $F$ par $f$. L'endomorphisme $f_F$ n'est pas défini pour des vecteurs qui ne sont pas dans $F$.
+\end{encadre}
+
+% [R271]
+\begin{encadre}{Mise en garde}
+Il ne faut pas confondre l'endomorphisme induit $f_F$ avec la \textbf{restriction} de $f$ à $F$, notée $f_{|F}$, qui est une application linéaire de $F$ dans $E$ :
+\[ f_{|F} : F \to E, \quad x \mapsto f(x). \]
+Ainsi, $\forall x \in F$, $f_{|F}(x) = f(x)$. L'application linéaire $f_{|F}$ n'est pas définie pour des vecteurs qui ne sont pas dans $F$.
+\end{encadre}
+
+% [R272]
+\begin{prop}{Noyau et image de l'endomorphisme induit}{R272}
+Soient $f \in \mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $f$. Alors
+\[ \mathrm{Ker}(f_F) = \mathrm{Ker}(f) \cap F \quad \text{et} \quad \mathrm{Im}(f_F) = f(F). \]
+\end{prop}
+
+% [R273]
+\renvoiexemple{R273}{sous-espace stable et automorphisme induit}
+
+\subsection{Traduction matricielle}
+
+\subsubsection{Stabilité et matrice triangulaire par blocs}
+
+% [R274]
+\begin{thm}{Caractérisation matricielle de la stabilité}{R274}
+Soient $E$ un \K-espace vectoriel de dimension $n \in \N^*$, $F$ un sous-espace vectoriel de $E$ de dimension $p \in \intn{1}{n}$ et $f \in \mathcal{L}(E)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $F$ est stable par $f$ ;
+  \item pour tout supplémentaire $G$ de $F$ dans $E$, la matrice de $f$ dans toute base $\mathcal{B}$ adaptée à la décomposition $E = F \oplus G$ est de la forme
+  \[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}, \]
+  où $A \in \mathcal{M}_p(\K)$, $B \in \mathcal{M}_{p,n-p}(\K)$ et $C \in \mathcal{M}_{n-p}(\K)$.
+\end{enumerate}
+\end{thm}
+\principe{prendre une base $(e_1,\dots,e_p)$ de $F$ et la compléter par une base d'un supplémentaire $G$ ; traduire la stabilité par $f(e_i) \in F$ pour $i \in \intn{1}{p}$ ; lire la nullité des coordonnées des $f(e_i)$ sur les vecteurs de la base de $G$.}
+\renvoipreuve{R274}
+
+% [R276]
+\begin{prop}{Interprétation du bloc $A$}{R276}
+Soient $E$ un \K-espace vectoriel de dimension finie, $F$ un sous-espace vectoriel de $E$ stable par $f \in \mathcal{L}(E)$, $\mathcal{B}_F$ une base de $F$ et $\mathcal{B}$ une base de $E$ obtenue en complétant $\mathcal{B}_F$. Alors le bloc $A$ de $\mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ est la matrice de l'endomorphisme induit :
+\[ A = \mathrm{Mat}_{\mathcal{B}_F}(f_F). \]
+\end{prop}
+
+% [R277]
+\begin{defn}{Matrice triangulaire supérieure par blocs}{R277}
+Lorsqu'on définit une matrice à l'aide de matrices, comme $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$, on parle d'une \textbf{matrice par blocs}. On dit aussi que cette matrice est \textbf{triangulaire supérieure par blocs}.
+\end{defn}
+
+% [R278]
+\renvoiexemple{R278}{matrice d'un endomorphisme induit, base complétée}
+
+\subsubsection{Stabilité et matrice diagonale par blocs}
+
+% [R279]
+\begin{prop}{Deux supplémentaires stables}{R279}
+Soient $E$ un \K-espace vectoriel de dimension finie, $f \in \mathcal{L}(E)$, $F$ et $G$ deux sous-espaces vectoriels supplémentaires dans $E$, tous deux stables par $f$, et $\mathcal{B} = (\mathcal{B}_F, \mathcal{B}_G)$ une base adaptée à $E = F \oplus G$. Alors
+\[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} A & 0 \\ 0 & C \end{pmatrix}, \quad \text{où } A = \mathrm{Mat}_{\mathcal{B}_F}(f_F) \text{ et } C = \mathrm{Mat}_{\mathcal{B}_G}(f_G). \]
+\end{prop}
+
+% [R280]
+\begin{thm}{Décomposition en sous-espaces stables}{R280}
+Soient $E$ un \K-espace vectoriel de dimension $n$ et $F_1, \dots, F_m$ des sous-espaces vectoriels de $E$, de dimensions respectives $p_1, \dots, p_m$, tels que $E = F_1 \oplus \dots \oplus F_m$, avec $\displaystyle\sum_{i=1}^{m} p_i = n$. Pour tout $i \in \intn{1}{m}$, soit $\mathcal{B}_i$ une base de $F_i$, et soit $\mathcal{B} = (\mathcal{B}_1, \dots, \mathcal{B}_m)$ la base adaptée à cette décomposition. Soit $f \in \mathcal{L}(E)$ tel que, pour tout $i \in \intn{1}{m}$, $F_i$ est stable par $f$. Alors
+\[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} A_1 & 0 & \cdots & 0 \\ 0 & A_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & A_m \end{pmatrix}, \quad \text{où } \forall i \in \intn{1}{m},\ A_i \in \mathcal{M}_{p_i}(\K). \]
+On dit que cette matrice est \textbf{diagonale par blocs}.
+\end{thm}
+
+% [R281]
+\renvoiexemple{R281}{lecture de sous-espaces stables sur une matrice}
+
+% [R282]
+\renvoiexemple{R282}{sous-espaces stables de $\R^3$}

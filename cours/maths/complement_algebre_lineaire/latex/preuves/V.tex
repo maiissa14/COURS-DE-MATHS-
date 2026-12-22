@@ -1,0 +1,28 @@
+\partieannexe{V}{Sous-espaces stables}
+
+% [R268]
+\preuve{Proposition~\ref{e:R268}}{R268}
+Soient $E$ un \K-espace vectoriel, $F$ un sous-espace vectoriel de $E$ et $f \in \mathcal{L}(E)$. Supposons que $F$ est stable par $f$.
+
+Soit $f_F : F \to F$, $x \mapsto f(x)$. L'application $f_F$ est bien définie : en effet, les images des vecteurs de $F$ sont bien dans $F$ car $F$ est stable par $f$.
+
+Comme $\forall x \in F$, $f_F(x) = f(x)$, la linéarité de $f$ entraîne celle de $f_F$.
+\finpreuve
+
+% [R275]
+\preuve{Théorème~\ref{e:R274}}{R274}
+Soient $E$ un \K-espace vectoriel de dimension $n \in \N^*$ et $F$ un sous-espace vectoriel de $E$ de dimension $p \in \intn{1}{n}$. Notons $(e_1,\dots,e_p)$ une base de $F$. Soit $G$ un supplémentaire de $F$ dans $E$ ; alors $\dim(G) = n-p$. Soit $(e_{p+1},\dots,e_n)$ une base de $G$, et soit $\mathcal{B} = (e_1,\dots,e_p,e_{p+1},\dots,e_n)$ une base adaptée à la décomposition $F \oplus G = E$.
+
+Soit $f \in \mathcal{L}(E)$. La matrice de $f$ dans $\mathcal{B}$ a pour colonnes les coordonnées de $f(e_1),\dots,f(e_n)$ sur $(e_1,\dots,e_n)$. On a alors
+\[ F \text{ stable par } f \iff f(F) \subset F \iff \forall i \in \intn{1}{p},\ f(e_i) \in F = \mathrm{Vect}(e_1,\dots,e_p), \]
+et cette dernière assertion équivaut à
+\[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix}
+\times & \cdots & \times & \times & \cdots & \times \\
+\vdots & & \vdots & \vdots & & \vdots \\
+\times & \cdots & \times & \times & \cdots & \times \\
+0 & \cdots & 0 & \times & \cdots & \times \\
+\vdots & & \vdots & \vdots & & \vdots \\
+0 & \cdots & 0 & \times & \cdots & \times
+\end{pmatrix}, \]
+les $p$ premières lignes correspondant à $e_1,\dots,e_p$, les $n-p$ dernières à $e_{p+1},\dots,e_n$, et les $p$ premières colonnes à $f(e_1),\dots,f(e_p)$.
+\finpreuve
