@@ -22,9 +22,6 @@ Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce
 8. **Aucune compilation.** Ne lance pas XeLaTeX et n'installe rien : le contrôle de syntaxe est fait une seule fois, à la fin du chapitre, par l'agent 4. Relis mentalement les accolades `{…}` et les `\begin`/`\end` de ce que tu écris, sans relire tes fichiers.
 9. Commit + push **de tes fichiers seulement** sur `main` (`git pull --rebase origin main` avant `git push`). Réponse : nombre de lignes traitées, nombre de signalements.
 
-### Points d'attention pour ton rôle
-Dans `test_P.tex` (étape 8), mets la ligne de la règle apprise 1 juste après `\begin{document}`. S'il y a des erreurs, corrige d'abord la première (règle apprise 5).
-
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
 1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.
@@ -72,7 +69,7 @@ LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, ja
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `sources/maths/programme_1.md` (PTSI) et/ou `programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
+- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `/mnt/project-files/programme_1.md` (PTSI) et/ou `programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.
 - **Énoncés rigoureux** (seule exception à la copie conforme, sans changer le sens) : pour chaque définition, propriété, théorème, corollaire, lemme :
   1. Plusieurs sources : énoncé mixte réunissant toutes les hypothèses explicites, sans en perdre.
