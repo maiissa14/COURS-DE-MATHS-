@@ -11,7 +11,7 @@ ERREUR | R124 | preuves/II.tex | L5 p.8 | det A = (−1)^(n+r) det A_{n,r} + (�
 ERREUR | R118 | corps/II.tex | L3 p.4 | « linéarité par rapport à la première ligne » (non reprise : énoncé rédigé pour la colonne j, selon la décision) | « première colonne » | les formules portent sur la première colonne
 
 ## Passages incomplets
-- R175 : la preuve de L6 (p.7) donne seulement la multilinéarité et le produit ; la page 8 (inverse, similitude, transposée) n'est pas dans le passage. Seuls les deux premiers points sont rédigés.
+- R175 : inverse, similitude et transposée complétés d'après la page 8 de L6 (ouverte en plus du passage). La preuve de transposée s'appuie sur la formule par permutations (partie V) ; φ = σ⁻¹ de la source renommé σ'.
 - R121 : la correction traite aussi un déterminant d'ordre 4 (d4) absent de l'énoncé ; il est conservé.
 
 ## Énoncés complétés

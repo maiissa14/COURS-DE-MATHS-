@@ -182,6 +182,17 @@ est une forme $n$-linéaire alternée sur $(\K^n)^n$. Pour $k\in\intn{1}{n}$, $U
 \[\begin{aligned}\varphi(\dots,\lambda U_k+U'_k,\dots)&=\det_{\mathcal B}(\dots,\lambda AU_k+AU'_k,\dots)\\&=\lambda\det_{\mathcal B}(\dots,AU_k,\dots)+\det_{\mathcal B}(\dots,AU'_k,\dots)\\&=\lambda\varphi(\dots,U_k,\dots)+\varphi(\dots,U'_k,\dots).\end{aligned}\]
 Si deux des colonnes $U_1,\dots,U_n$ sont égales, $\varphi(U_1,\dots,U_n)=0$ car $\det_{\mathcal B}$ est alterné. Sachant que $\det_{\mathcal B}$ est une base de la droite vectorielle des formes $n$-linéaires alternées, $\varphi=\varphi(\mathcal B)\det_{\mathcal B}=\det_{\mathcal B}(C_1,\dots,C_n)\det_{\mathcal B}=\det(A)\det_{\mathcal B}$. Donc
 \[\det(AB)=\varphi(C'_1,\dots,C'_n)=\det(A)\det_{\mathcal B}(C'_1,\dots,C'_n)=\det A\,\det B.\]
+
+Inversibilité : pour les familles de vecteurs, le résultat est démontré pour le déterminant d'une famille dans une base (voir la partie IV), et $A$ est inversible si et seulement si la famille de ses colonnes est une base de $\K^n$.
+
+Similitude : pour tous $A\in\mathcal M_n(\K)$ et $P\in\mathrm{GL}_n(\K)$,
+\[\det(P^{-1}AP)=\det(P)^{-1}\det(A)\det(P)=\det(A),\]
+d'après les deux points précédents.
+
+Transposée : on veut montrer que
+\[\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{\sigma(i),i}=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{i,\sigma(i)}.\]
+On effectue le changement d'indice $j=\sigma(i)$ associé à la bijection $\sigma$, puis le changement d'indice $\sigma'=\sigma^{-1}$ associé à la bijection $\sigma\longmapsto\sigma^{-1}$ de $\mathfrak S_n$ sur $\mathfrak S_n$ (de réciproque elle-même). Remarquons que pour tout $\sigma'\in\mathfrak S_n$, $\varepsilon(\sigma')=\pm1$, donc $\varepsilon(\sigma'^{-1})=\varepsilon(\sigma')^{-1}=\varepsilon(\sigma')$. Alors :
+\[\begin{aligned}\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{\sigma(i),i}&=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{j=1}^na_{j,\sigma^{-1}(j)}=\sum_{\sigma'\in\mathfrak S_n}\varepsilon(\sigma'^{-1})\prod_{j=1}^na_{j,\sigma'(j)}\\&=\sum_{\sigma'\in\mathfrak S_n}\varepsilon(\sigma')\prod_{j=1}^na_{j,\sigma'(j)}=\sum_{\sigma\in\mathfrak S_n}\varepsilon(\sigma)\prod_{i=1}^na_{i,\sigma(i)}.\end{aligned}\]
 \finpreuve
 
 % [R182]
