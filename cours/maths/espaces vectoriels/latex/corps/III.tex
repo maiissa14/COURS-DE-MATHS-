@@ -1,0 +1,391 @@
+\section{Familles finies de vecteurs}
+Toutes les familles considérées sont finies. Dans toute cette partie, $E$ désigne un $\K$-espace vectoriel et $p$ le nombre de vecteurs d'une famille.
+
+\subsection{Familles génératrices}
+\subsubsection{Définition}
+
+% [R117]
+\begin{defn}{Famille génératrice}{R117}
+Soient $p\in\N$ et $(x_1,\dots,x_p)$ une famille finie de vecteurs de $E$. On dit que $(x_1,\dots,x_p)$ est une \textbf{famille génératrice} de $E$ (ou qu'elle \textbf{engendre} $E$) lorsque $E=\mathrm{Vect}(x_1,\dots,x_p)$, c'est-à-dire, pour $p\in\N^*$, lorsque
+\[\forall x\in E,\quad\exists(\lambda_1,\dots,\lambda_p)\in\K^p,\quad x=\sum_{i=1}^p\lambda_i x_i.\]
+\end{defn}
+
+% [R118]
+\begin{encadre}{Remarque}
+Le caractère générateur d'une famille finie ne dépend pas de l'ordre dans lequel sont donnés ses vecteurs.
+\end{encadre}
+
+% [R119]
+\begin{encadre}{Mise en garde}
+Si $F$ est un sous-espace vectoriel de $E$ et si l'on souhaite prouver qu'une famille finie $\mathcal{G}$ est génératrice de $F$, on n'oubliera pas, en plus de montrer que tout vecteur de $F$ est combinaison linéaire de $\mathcal{G}$, de vérifier que tout élément de $\mathcal{G}$ appartient à $F$.
+\end{encadre}
+
+% [R120]
+\renvoimethode{R120}{montrer qu'une famille est génératrice}
+
+% [R121]
+\renvoiexemple{R121}{famille canonique de Kn}
+% [R122]
+\renvoiexemple{R122}{famille génératrice de C sur R}
+% [R123]
+\renvoiexemple{R123}{polynômes}
+% [R124]
+\renvoiexemple{R124}{matrices élémentaires}
+% [R125]
+\renvoiexemple{R125}{une droite de K2}
+% [R126]
+\renvoiexemple{R126}{famille non génératrice de R3}
+% [R127]
+\renvoiexemple{R127}{deux familles génératrices de R2}
+
+\subsubsection{Propriétés des familles génératrices}
+
+% [R128]
+\begin{prop}{Sur-famille d'une famille génératrice}{R128}
+Soient $\mathcal{G}$ et $\mathcal{G}'$ deux familles finies de vecteurs de $E$. Si $\mathcal{G}$ est génératrice de $E$ et si $\mathcal{G}$ est une sous-famille de $\mathcal{G}'$, alors $\mathcal{G}'$ engendre aussi $E$.
+\end{prop}
+\principe{comparer $\mathrm{Vect}(\mathcal{G})$ et $\mathrm{Vect}(\mathcal{G}')$, puis utiliser $\mathrm{Vect}(\mathcal{G})=E$.}
+\renvoipreuve{R128}
+
+\begin{encadre}{Remarque}
+En particulier, on peut ajouter à une famille génératrice des vecteurs qui sont des combinaisons linéaires des autres. Mais cela présente peu d'intérêt.
+\end{encadre}
+
+% [R129]
+\begin{prop}{Comparaison de deux familles}{R129}
+Soient $\mathcal{G}$ une famille génératrice de $E$ et $\mathcal{F}$ une famille finie de vecteurs de $E$. Alors $\mathcal{F}$ est génératrice de $E$ si et seulement si tout vecteur de $\mathcal{G}$ est combinaison linéaire de $\mathcal{F}$.
+\end{prop}
+\principe{dans le sens non trivial, tout sous-espace vectoriel contenant les vecteurs de $\mathcal{G}$ contient $\mathrm{Vect}(\mathcal{G})$.}
+\renvoipreuve{R129}
+
+% [R130]
+\begin{prop}{Retrait d'un vecteur d'une famille génératrice}{R130}
+Si la famille $(x_1,\dots,x_p)$ engendre $E$ et si l'un des vecteurs, par exemple $x_p$, est combinaison linéaire des autres, alors la famille $(x_1,\dots,x_{p-1})$ est encore une famille génératrice de $E$.
+\end{prop}
+\principe{écrire un vecteur quelconque sur la famille, remplacer $x_p$ par sa décomposition, puis regrouper les termes.}
+\renvoipreuve{R130}
+
+% [R131]
+\begin{thm}{Opérations conservant le caractère générateur}{R131}
+Soit $\mathcal{G}=(x_1,\dots,x_p)$ une famille génératrice de $E$. Les familles suivantes sont encore génératrices de $E$ :
+\begin{enumerate}[label=(\roman*)]
+\item la famille obtenue en échangeant deux vecteurs de $\mathcal{G}$ ;
+\item la famille obtenue en multipliant un vecteur de $\mathcal{G}$ par un scalaire non nul ;
+\item la famille obtenue en ajoutant à un des vecteurs de $\mathcal{G}$ une combinaison linéaire des autres.
+\end{enumerate}
+\end{thm}
+
+% [R132]
+\renvoiexemple{R132}{sur-familles génératrices}
+% [R133]
+\renvoiexemple{R133}{une famille génératrice de R3}
+% [R134]
+\renvoiexemple{R134}{la famille (1, j)}
+% [R135]
+\renvoiexemple{R135}{mini-exercices sur les familles génératrices}
+
+\subsection{Familles libres, familles liées}
+\subsubsection{Définitions}
+
+% [R136]
+\begin{defn}{Famille libre}{R136}
+Soient $p\in\N$ et $(x_1,\dots,x_p)$ une famille de vecteurs de $E$. On dit que la famille $(x_1,\dots,x_p)$ est \textbf{libre}, ou que les vecteurs $x_1,\dots,x_p$ sont \textbf{linéairement indépendants}, lorsque
+\[\forall(\lambda_1,\dots,\lambda_p)\in\K^p,\quad\Bigl(\sum_{i=1}^p\lambda_i x_i=0_E\Longrightarrow\lambda_1=\dots=\lambda_p=0\Bigr).\]
+Autrement dit, la seule combinaison linéaire nulle est celle dont tous les coefficients sont nuls.
+\end{defn}
+
+% [R137]
+\begin{defn}{Famille liée}{R137}
+Une famille $(x_1,\dots,x_p)$ de vecteurs de $E$ est dite \textbf{liée}, et les vecteurs $x_1,\dots,x_p$ sont dits \textbf{linéairement dépendants}, lorsqu'elle n'est pas libre, c'est-à-dire lorsqu'il existe des scalaires $\lambda_1,\dots,\lambda_p$ \textbf{non tous nuls} tels que $\displaystyle\sum_{i=1}^p\lambda_i x_i=0_E$. Une telle égalité s'appelle une \textbf{relation de dépendance linéaire} entre $x_1,\dots,x_p$.
+\end{defn}
+
+% [R138]
+\begin{encadre}{Remarque}
+Une famille $(x_i)_{1\le i\le p}$ est génératrice de $E$ si tout vecteur de $E$ peut s'écrire comme combinaison linéaire des $x_i$. Une famille $(x_i)_{1\le i\le p}$ est libre si la seule combinaison linéaire des $x_i$ qui donne $0_E$ est la combinaison linéaire obtenue en prenant tous les $\lambda_i$ nuls.
+\end{encadre}
+
+% [R139]
+\begin{encadre}{Remarque}
+Pour $p=0$, la condition de liberté est vérifiée : \textbf{la famille vide est libre}. Si $(x_1,\dots,x_p)$ est une famille libre (respectivement liée) de $E$, alors il en est de même de tout $p$-uplet obtenu en permutant les vecteurs.
+\end{encadre}
+
+% [R140]
+\renvoimethode{R140}{montrer qu'une famille est libre}
+
+% [R141]
+\renvoiexemple{R141}{famille canonique}
+% [R142]
+\renvoiexemple{R142}{familles de nombres complexes}
+% [R143]
+\renvoiexemple{R143}{une famille liée de K3}
+% [R144]
+\renvoiexemple{R144}{liberté des monômes}
+% [R145]
+\renvoiexemple{R145}{liberté des matrices élémentaires}
+% [R146]
+\renvoiexemple{R146}{pivot de Gauss}
+% [R147]
+\renvoiexemple{R147}{une famille libre de R3}
+% [R148]
+\renvoiexemple{R148}{une famille liée de R4}
+% [R149]
+\renvoiexemple{R149}{trois polynômes liés}
+% [R150]
+\renvoiexemple{R150}{fonctions trigonométriques}
+% [R151]
+\renvoiexemple{R151}{mini-exercices sur les familles libres}
+
+\subsubsection{Familles à un, deux ou trois vecteurs}
+
+% [R152]
+\begin{prop}{Famille à un vecteur}{R152}
+Soit $x\in E$. La famille $(x)$ est libre si et seulement si $x\neq 0_E$.
+\end{prop}
+\principe{si $x=0_E$, écrire une relation de dépendance ; sinon, utiliser que $\lambda x=0_E$ impose $\lambda=0$.}
+\renvoipreuve{R152}
+
+% [R153]
+\begin{defn}{Vecteurs colinéaires}{R153}
+Deux vecteurs $x$ et $y$ de $E$ sont dits \textbf{proportionnels}, ou \textbf{colinéaires}, lorsque
+\[\exists\lambda\in\K,\quad x=\lambda y\quad\text{ou}\quad y=\lambda x.\]
+\end{defn}
+\begin{encadre}{Mise en garde}
+Pour traduire que deux vecteurs $x$ et $y$ sont colinéaires, on ne peut pas, a priori, simplement écrire $x=\lambda y$ avec $\lambda\in\K$. En effet, si $y$ est nul et que $x$ ne l'est pas, alors $x$ et $y$ sont colinéaires puisque $y=0\cdot x$, mais il est clair que l'on ne peut pas trouver de scalaire $\lambda$ tel que $x=\lambda y$.
+\end{encadre}
+\begin{encadre}{Remarque}
+En revanche, si $y$ est non nul, la colinéarité de $x$ et $y$ peut effectivement se traduire par l'existence de $\lambda\in\K$ tel que $x=\lambda y$. En effet, si l'on a $y=\mu x$ avec $\mu\in\K$, alors la non-nullité de $y$ implique que $\mu$ est non nul, ce qui permet d'écrire $x=\dfrac{1}{\mu}\,y$.
+\end{encadre}
+\begin{encadre}{Autre version}
+On trouve aussi la définition suivante, non symétrique : si $x=\lambda y$, on dit que $x$ est colinéaire à $y$. Elle diffère de la précédente lorsque $y=0_E$ et $x\neq 0_E$. Le programme officiel ne définit pas la colinéarité dans ce chapitre ; on retient la définition symétrique ci-dessus.
+\end{encadre}
+
+% [R154]
+\begin{prop}{Famille à deux vecteurs}{R154}
+Soient $x,y\in E$. La famille $(x,y)$ est liée si et seulement si les vecteurs $x$ et $y$ sont colinéaires.
+\end{prop}
+\principe{dans un sens, écrire une relation de dépendance à partir de la proportionnalité ; dans l'autre, diviser la relation par un coefficient non nul.}
+\renvoipreuve{R154}
+
+% [R155]
+\begin{encadre}{Remarque}
+Une famille de trois vecteurs $(x,y,z)$ est liée si et seulement si l'un des trois vecteurs est combinaison linéaire des deux autres, ce qui se traduit par exemple par $z=\lambda x+\mu y$, avec $(\lambda,\mu)\in\R^2$.
+\end{encadre}
+
+% [R156]
+\begin{encadre}{Interprétation géométrique}
+\begin{itemize}
+\item Dans $\R^2$ ou $\R^3$, deux vecteurs sont linéairement dépendants si et seulement s'ils sont colinéaires : ils sont sur une même droite vectorielle.
+\item Dans $\R^3$, trois vecteurs sont linéairement dépendants si et seulement s'ils sont coplanaires : ils sont dans un même plan vectoriel.
+\item Dans l'ensemble des vecteurs du plan, une famille de deux vecteurs est libre si et seulement si ces deux vecteurs ne sont pas colinéaires, si et seulement s'ils forment une base du plan.
+\item Dans l'ensemble des vecteurs de l'espace, une famille de trois vecteurs est libre si et seulement si ces trois vecteurs ne sont pas coplanaires, si et seulement s'ils forment une base de l'espace.
+\end{itemize}
+\end{encadre}
+
+% [R157]
+\par\textit{Figure à extraire : L3, p.~48, « dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires ».}
+% [R158]
+\par\textit{Figure à extraire : L4, p.~11, « deux vecteurs dans un plan : famille libre ».}
+% [R159]
+\par\textit{Figure à extraire : L4, p.~11, « deux vecteurs colinéaires sur une droite : famille liée ».}
+% [R160]
+\par\textit{Figure à extraire : L4, p.~11, « deux vecteurs dans un plan et un troisième hors du plan : famille libre ».}
+% [R161]
+\par\textit{Figure à extraire : L4, p.~11, « trois vecteurs coplanaires : famille liée ».}
+
+% [R162]
+\begin{encadre}{Mise en garde}
+Pour une famille de plus de trois vecteurs, le fait que les vecteurs soient deux à deux non colinéaires n'implique pas que la famille soit libre.
+\end{encadre}
+
+% [R163]
+\renvoiexemple{R163}{familles de deux vecteurs}
+% [R164]
+\renvoiexemple{R164}{non colinéaires deux à deux mais liés}
+
+\subsubsection{Propriétés des familles libres et liées}
+
+% [R165]
+\begin{prop}{Famille contenant le vecteur nul}{R165}
+Toute famille $(x_1,\dots,x_p)$ de vecteurs de $E$ contenant le vecteur nul est liée.
+\end{prop}
+\principe{exhiber une relation de dépendance linéaire faisant intervenir le vecteur nul.}
+\renvoipreuve{R165}
+
+% [R166]
+\begin{prop}{Sous-famille d'une famille libre}{R166}
+Toute sous-famille d'une famille libre de $E$ est libre.
+\end{prop}
+\principe{quitte à permuter, la sous-famille est $(x_1,\dots,x_q)$ ; compléter les coefficients par des zéros et utiliser la liberté de la famille entière.}
+\renvoipreuve{R166}
+
+% [R167]
+\begin{prop}{Sur-famille d'une famille liée}{R167}
+Toute sur-famille finie d'une famille liée de $E$ est liée.
+\end{prop}
+\principe{c'est la contraposée de la proposition~\ref{e:R166}.}
+\renvoipreuve{R167}
+
+% [R168]
+\begin{encadre}{Remarque}
+On retrouve qu'une famille est liée dès qu'elle contient le vecteur nul, puisque la famille réduite au vecteur nul est liée. Une famille contenant deux vecteurs colinéaires (en particulier, deux vecteurs égaux) est liée puisque deux vecteurs colinéaires forment une famille liée.
+\end{encadre}
+
+% [R169]
+\begin{thm}{Caractérisation des familles liées}{R169}
+Une famille $\mathcal{F}=(x_1,\dots,x_p)$ de $p\ge 2$ vecteurs de $E$ est liée si et seulement si au moins un des vecteurs de $\mathcal{F}$ est combinaison linéaire des autres vecteurs de $\mathcal{F}$.
+\end{thm}
+\principe{dans un sens, isoler un vecteur dont le coefficient est non nul ; dans l'autre, faire passer ce vecteur dans le second membre pour obtenir une relation de dépendance.}
+\renvoipreuve{R169}
+
+% [R170]
+\begin{prop}{Ajout d'un vecteur à une famille libre}{R170}
+Soient $p\in\N$, $(x_1,\dots,x_p)$ une famille libre de $E$ et $x\in E$. Alors la famille $(x_1,\dots,x_p,x)$ est liée si et seulement si $x\in\mathrm{Vect}(x_1,\dots,x_p)$, c'est-à-dire si et seulement si $x$ est combinaison linéaire de $x_1,\dots,x_p$.
+\end{prop}
+\principe{dans une relation de dépendance, le coefficient $\lambda$ de $x$ est non nul par liberté de $(x_1,\dots,x_p)$, ce qui permet d'exprimer $x$.}
+\renvoipreuve{R170}
+
+% [R171]
+\begin{prop}{\texorpdfstring{Famille de plus de $n$ vecteurs de $\R^n$}{Famille de plus de n vecteurs de Rn}}{R171}
+Soit $\mathcal{F}=(x_1,\dots,x_p)$ une famille de vecteurs de $\R^n$. Si $p>n$, alors $\mathcal{F}$ est liée.
+\end{prop}
+\principe{traduire la relation de dépendance par un système homogène de $n$ équations à $p$ inconnues, qui admet des solutions non nulles.}
+\renvoipreuve{R171}
+
+\subsubsection{Unicité de la décomposition}
+
+% [R172]
+\begin{thm}{Unicité de la décomposition}{R172}
+Soient $p\in\N^*$ et $(x_1,\dots,x_p)$ une famille libre de $E$. Pour tous $(\lambda_1,\dots,\lambda_p)\in\K^p$ et $(\mu_1,\dots,\mu_p)\in\K^p$, on a
+\[\sum_{i=1}^p\lambda_i x_i=\sum_{i=1}^p\mu_i x_i\Longrightarrow\forall i\in\intn{1}{p},\ \lambda_i=\mu_i.\]
+\end{thm}
+\principe{regrouper les deux membres en une combinaison linéaire nulle, puis utiliser la liberté.}
+\renvoipreuve{R172}
+
+% [R173]
+\renvoimethode{R173}{identifier les coefficients sur une famille libre}
+
+\subsubsection{Familles de polynômes}
+
+% [R174]
+\begin{corol}{Famille échelonnée en degré}{R174}
+Une famille finie de polynômes \textbf{non nuls} de $\K[X]$ de degrés deux à deux distincts est libre.
+Une telle famille est dite \textbf{échelonnée en degré}.
+\end{corol}
+\principe{ranger les polynômes par degrés strictement croissants, puis ajouter les vecteurs un à un par récurrence.}
+\renvoipreuve{R174}
+
+\subsection{Bases}
+\subsubsection{Définition et caractérisation}
+
+% [R175]
+\begin{defn}{Base}{R175}
+Soit $\mathcal{B}=(e_1,\dots,e_n)$ une famille finie de vecteurs de $E$. On dit que $\mathcal{B}$ est une \textbf{base} de $E$ lorsque $\mathcal{B}$ est une famille libre et génératrice de $E$.
+\end{defn}
+
+% [R176]
+\begin{encadre}{Remarque}
+On peut de façon équivalente définir une base ainsi : la famille $(e_1,\dots,e_n)$ est une base de $E$ lorsque tout vecteur de $E$ s'écrit de façon unique comme combinaison linéaire de $e_1,\dots,e_n$, c'est-à-dire
+\[\forall x\in E,\quad\exists!(\lambda_1,\dots,\lambda_n)\in\K^n,\quad x=\sum_{i=1}^n\lambda_i e_i.\]
+\end{encadre}
+
+% [R177]
+\begin{encadre}{Remarque}
+La famille vide est une base de $\{0_E\}$, puisqu'elle est libre et que le sous-espace vectoriel qu'elle engendre est $\{0_E\}$.
+\end{encadre}
+
+% [R178]
+\begin{propriete}{Bases, familles libres et génératrices}{R178}
+Toute base de $E$ est une famille génératrice de $E$. Toute base de $E$ est une famille libre de $E$.
+\end{propriete}
+
+% [R179]
+\begin{thm}{Décomposition d'un vecteur dans une base}{R179}
+Soient $n\in\N^*$ et $(e_1,\dots,e_n)$ une base de $E$. Alors
+\[\forall x\in E,\quad\exists!(\lambda_1,\dots,\lambda_n)\in\K^n,\quad x=\sum_{i=1}^n\lambda_i e_i.\]
+\end{thm}
+\principe{l'existence vient du caractère générateur, l'unicité de la liberté de la famille.}
+\renvoipreuve{R179}
+
+% [R180]
+\begin{thm}{Caractérisation des bases}{R180}
+Soit $\mathcal{B}=(e_1,\dots,e_n)$ une famille de vecteurs de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{B}$ est une base de $E$ (c'est-à-dire libre et génératrice) ;
+\item pour tout $x\in E$, il existe un unique $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $\displaystyle x=\sum_{i=1}^n\lambda_i e_i$.
+\end{enumerate}
+\end{thm}
+
+% [R181]
+\begin{propriete}{Base du sous-espace engendré}{R181}
+Soient $x_1,\dots,x_p$ des vecteurs de $E$. La famille $(x_1,\dots,x_p)$ est une base de $\mathrm{Vect}(x_1,\dots,x_p)$ si et seulement si elle est libre.
+\end{propriete}
+
+% [R182]
+\begin{encadre}{Remarque}
+La notion de base généralise la notion de repère. Dans $\R^2$, un repère est donné par un couple de vecteurs non colinéaires. Dans $\R^3$, un repère est donné par un triplet de vecteurs non coplanaires. Dans un repère, un vecteur se décompose suivant les vecteurs d'une base. Il en sera de même pour une base d'un espace vectoriel.
+\end{encadre}
+
+% [R183]
+\par\textit{Figure à extraire : L3, p.~51, « décomposition $x=\lambda_1e_1+\lambda_2e_2$ d'un vecteur dans le plan ».}
+
+\subsubsection{Coordonnées dans une base}
+
+% [R184]
+\begin{defn}{Coordonnées}{R184}
+Soient $(e_1,\dots,e_n)$ une base de $E$, $x\in E$ et $(\lambda_1,\dots,\lambda_n)$ l'unique $n$-uplet tel que $\displaystyle x=\sum_{i=1}^n\lambda_ie_i$.
+\begin{itemize}
+\item La famille $(\lambda_i)_{1\le i\le n}$ est appelée famille des \textbf{coordonnées} (ou \textbf{composantes}) de $x$ dans la base $(e_1,\dots,e_n)$.
+\item Pour tout $i\in\intn{1}{n}$, le scalaire $\lambda_i$ est appelé la $i$-ème coordonnée (ou composante) de $x$ dans cette base.
+\end{itemize}
+Lorsqu'on écrit cette égalité, on dit aussi que l'on \textbf{décompose} le vecteur $x$ dans la base $(e_1,\dots,e_n)$.
+\end{defn}
+
+% [R185]
+\begin{encadre}{Remarque}
+Une base $(e_1,\dots,e_n)$ introduit un ordre sur les vecteurs. Bien sûr, si on permute les vecteurs on obtient toujours une base, mais il faut aussi permuter les coordonnées.
+\end{encadre}
+
+% [R186]
+\begin{propriete}{Égalité de deux vecteurs}{R186}
+Soient $E$ un espace vectoriel de dimension finie, $(e_1,\dots,e_n)$ une base de $E$, $x,y\in E$ de coordonnées respectives $(\lambda_i)_{1\le i\le n}$ et $(\mu_i)_{1\le i\le n}$ dans cette base. Alors
+\[x=y\iff\forall i\in\intn{1}{n},\ \lambda_i=\mu_i.\]
+Toute égalité vectorielle dans $E$ se traduit ainsi par l'égalité des coordonnées des vecteurs, sous la forme d'un système d'équations linéaires.
+\end{propriete}
+
+% [R187]
+\renvoimethode{R187}{montrer qu'une famille est une base}
+% [R188]
+\renvoimethode{R188}{base de Rn par la matrice des composantes}
+% [R189]
+\renvoimethode{R189}{trouver une base à partir d'équations}
+
+\subsubsection{Bases canoniques}
+
+% [R190]
+\renvoiexemple{R190}{base canonique de Kn}
+% [R191]
+\par\textit{Figure à extraire : L3, p.~52, « coordonnées dans une base de $\R^2$ et base canonique de $\R^3$ ».}
+% [R192]
+\renvoiexemple{R192}{base canonique de Kn[X]}
+% [R193]
+\renvoiexemple{R193}{base canonique des matrices}
+
+% [R194]
+\begin{encadre}{Remarque (hors programme PTSI)}
+Dans $\K[X]$, la famille $(X^k)_{k\in\N}$ forme également une base. Comme cette famille est infinie, $\K[X]$ est de dimension infinie.
+\end{encadre}
+
+% [R195]
+\renvoiexemple{R195}{base de C sur R}
+% [R196]
+\renvoiexemple{R196}{une autre base de R2}
+% [R197]
+\renvoiexemple{R197}{une base de R3}
+% [R198]
+\renvoiexemple{R198}{une base triangulaire de Rn}
+% [R199]
+\renvoiexemple{R199}{une autre base de Rn[X]}
+% [R200]
+\renvoiexemple{R200}{une autre base de M2(R)}
+% [R201]
+\renvoiexemple{R201}{base d'un sous-espace de R4}
