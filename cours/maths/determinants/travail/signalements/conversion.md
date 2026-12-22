@@ -4,17 +4,20 @@
 Aucune. Aucune balise de page manquante (98 pages sur 98).
 
 ## Pages relues en image
-- L2 : p. 1-10 (scan sans texte).
-- L3 : p. 1, 2, 4-15. Les p. 4-11 ont des démonstrations et les p. 12-14 des corrigés manuscrits que l'extraction de texte lisait mal ou pas du tout, sans que le script les signale.
-
-## Fiabilité du reste
-L1, L4-L8 et L3 p. 3 : texte extrait automatiquement, non relu en image. Les formules et matrices y sont souvent disposées sur plusieurs lignes ou abîmées.
+Les 98 pages (L1 à L8) ont été relues et transcrites à partir de l'image.
 
 ## Incohérences des sources (recopiées telles quelles, non corrigées)
 - L3 p.12, ex. 1.1.3 : « det(C_n) = 1 si n = 2K, −1 si n = 2K+1 », incompatible avec det(C_2) = −1 et avec l'annotation det(D_n) de la même page.
 - L3 p.13 : un déterminant 4×4 sans numéro d'exemple, dont le calcul est laissé inachevé ; « Exemple 1.3.2 » traite en fait l'exemple 1.3.3.
 - L3 p.6 : dans la démonstration du déterminant triangulaire, « = I_n = produit des a_ii ».
 - L2 p.9 : « ce qui n'était a priori difficilement imaginable ».
+- L4 p.2 : « La plan euclidien » ; L4 p.3 : « taile ».
+- L4 p.5, théorème 6 : « (u,v,w) base ssi det(u,v) ≠ 0 » (w manque).
+- L4 p.10 : produit final écrit « −2 × 3 × ×21 × 2/7 = −36 ».
+- L5 p.5 et p.9 : position (j,i) indiquée dans le texte pour la matrice de transvection.
+- L5 p.8 : « det A_{1,2} » là où A_{n,2} est attendu.
+- L5 p.19 : « 1 ≤ j ≤ n » pour p vecteurs.
+- L8 p.3, exercice 2 : « volume du parallélogramme » (au lieu de parallélépipède).
 
 ## Figures (28)
 - L1 p.4 : schéma de la règle de Sarrus : deux premières lignes recopiées sous la matrice, diagonales tracées avec signes + et −
