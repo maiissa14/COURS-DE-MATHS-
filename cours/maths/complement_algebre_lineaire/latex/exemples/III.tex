@@ -1,0 +1,121 @@
+\partieannexe{III}{Applications linéaires}
+
+% [R151]
+\exemple{Une application linéaire de l'espace dans le plan}{R151}
+L'application $f : \R^3 \to \R^2$, $(x,y,z) \mapsto (x+y-z,\ 2x+z)$ est linéaire. En effet, pour tout $(x,y,z) \in \R^3$, $(x',y',z') \in \R^3$ et $\lambda \in \R$ :
+\[ \begin{aligned}
+f\big(\lambda(x,y,z) + (x',y',z')\big) &= f(\lambda x + x', \lambda y + y', \lambda z + z') \\
+&= \big((\lambda x + x') + (\lambda y + y') - (\lambda z + z'),\ 2(\lambda x + x') + (\lambda z + z')\big) \\
+&= \big(\lambda(x+y-z) + (x'+y'-z'),\ \lambda(2x+z) + (2x'+z')\big) \\
+&= \lambda (x+y-z, 2x+z) + (x'+y'-z', 2x'+z') \\
+&= \lambda f(x,y,z) + f(x',y',z').
+\end{aligned} \]
+
+% [R152]
+\exemple{Un endomorphisme des polynômes}{R152}
+L'application $f : \R[X] \to \R[X]$, $P \mapsto XP' - 2P$ est linéaire. En effet, pour tout $(P,Q) \in \R[X]^2$ et $\lambda \in \R$ :
+\[ \begin{aligned}
+f(\lambda P + X) &= X(\lambda P + Q)' - 2(\lambda P + Q) = \lambda (XP' - 2P) + (XQ' - 2Q') \\
+&= \lambda f(P) + f(Q).
+\end{aligned} \]
+
+% [R153]
+\exemple{Deux formes linéaires}{R153}
+\begin{itemize}
+  \item L'application $f : \R^3 \to \R$, $(x,y,z) = 2x+y-z$ est une forme linéaire.
+  \item L'application $f : \R[X] \to \R$, $P \mapsto P(0)$ est une forme linéaire.
+\end{itemize}
+
+% [R157]
+\exemple{Un automorphisme et son inverse}{R157}
+Soit $f \in \mathcal{L}(E)$ telle que $(f - 2\,\mathrm{id}_E) \circ (f - 3\,\mathrm{id}_E) = 0_{\mathcal{L}(E)}$. Montrer que $f$ est un automorphisme de $E$ et donner $f^{-1}$.
+
+% [R163]
+\exemple{Noyau et injectivité}{R163}
+\begin{enumerate}
+  \item Montrer que l'application $f : \R^3 \to \R^3$, $(x,y,z) \mapsto (x+z,\ -2x+y+z,\ 2y+3z)$ est linéaire, déterminer son noyau et dire si elle est injective.
+  \item Montrer que l'application $g$ définie sur $\R_2[X]$ par $g(P) = XP' - P$ est un endomorphisme de $\R_2[X]$, déterminer son noyau, et dire si elle est injective.
+\end{enumerate}
+
+% [R164]
+\exemple{Application injective non surjective}{R164}
+Montrer que $f : \R^2 \to \R^3$, $(x,y) \mapsto (2x+y,\ 3x,\ x-y)$ est linéaire, injective, non surjective.
+
+% [R172]
+\exemple{Image de la dérivation}{R172}
+Soient $n \ge 1$ et $f : \R_n[X] \to \R[X]$ définie par $f(P) = P'$.
+\[ \begin{aligned}
+\mathrm{Im}(f) &= \mathrm{Vect}\big(f(1), f(X), f(X^2), \dots, f(X^n)\big) = \mathrm{Vect}(0, 1, 2X, \dots, nX^{n-1}) \\
+&= \mathrm{Vect}(1, 2X, \dots, nX^{n-1}) = \mathrm{Vect}(1, X, \dots, X^{n-1}) = \R_{n-1}[X].
+\end{aligned} \]
+
+% [R177]
+\exemple{Rang de deux endomorphismes}{R177}
+\begin{enumerate}
+  \item Déterminer le rang de l'endomorphisme $f \in \mathcal{L}(\R^3)$, $f : (x,y,z) \mapsto (x+z,\ -2x+y+z,\ 2y+3z)$, et dire s'il est surjectif.
+  \item Même question avec l'endomorphisme $g \in \mathcal{L}(\R_2[X])$, $g : P \mapsto XP' - P$.
+\end{enumerate}
+
+% [R180]
+\exemple{Noyau d'une forme linéaire non nulle}{R180}
+Soient $E$ un espace vectoriel de dimension finie et $f$ une application linéaire de $E$ dans $\R$ non nulle.
+\begin{enumerate}
+  \item Montrer qu'il existe un sous-espace vectoriel $S$ de dimension 1 tel que $S \oplus \mathrm{Ker}(f) = E$.
+  \item Soit $g \in \mathcal{L}(E,\R)$ telle que $\mathrm{Ker}(f) \subset \mathrm{Ker}(g)$. Montrer qu'il existe $\lambda \in \R$ tel que $g = \lambda f$.
+\end{enumerate}
+
+% [R186]
+\exemple{Dérivation et décalages de suites}{R186}
+\begin{enumerate}
+  \item L'application $f : \R[X] \to \R[X]$, $P \mapsto P'$ est surjective mais pas injective : $\mathrm{Ker}(f) = \R_0[X] \neq \{0\}$.
+  \item Les applications $f, g \in \mathcal{L}(\R^{\N})$ définies par
+  \[ f\big((u_n)_{n \in \N}\big) = (u_{n+1})_{n \in \N} \quad \text{et} \quad g\big((u_n)_{n \in \N}\big) = (w_n)_{n \in \N}, \]
+  avec $w_0 = 0$ et $w_n = u_{n-1}$ pour tout $n \ge 1$, vérifient $f \circ g = \mathrm{id}_{\R^{\N}}$, mais ne sont pas des isomorphismes : $g \circ f \neq \mathrm{id}_{\R^{\N}}$.
+\end{enumerate}
+
+% [R187]
+\exemple{Suites à récurrence linéaire d'ordre 3}{R187}
+Soit $F$ l'ensemble des suites réelles $(u_n)_{n \in \N}$ telles que : $\forall n \in \N$, $u_{n+3} = -u_{n+2} + 17u_{n+1} - 15u_n$.
+\begin{enumerate}
+  \item Montrer que $F$ est un $\R$-espace vectoriel.
+  \item Déterminer les suites géométriques qui appartiennent à $F$.
+  \item Montrer qu'une suite de $F$ est complètement déterminée par ses trois premiers termes.
+  \item En déduire un isomorphisme entre $\R^3$ et $F$.
+  \item Donner alors $\dim(F)$ et une base de $F$.
+  \item Déterminer $(u_n)_{n \in \N} \in F$ vérifiant $u_0 = 1$, $u_1 = 2$, $u_2 = 3$.
+\end{enumerate}
+
+% [R190]
+\exemple{Endomorphismes qui conservent chaque droite}{R190}
+Soit $E$ un $\K$-espace vectoriel. Déterminer l'ensemble des endomorphismes $h \in \mathcal{L}(E)$ tels que, pour tout $x \in E$, $(x, h(x))$ est une famille liée.
+
+% [R196]
+\exemple{Étude d'un projecteur du plan}{R196}
+Soit $p \in \mathcal{L}(\R^2)$ l'endomorphisme dont la matrice relativement à la base canonique $\mathcal{B}$ de $\R^2$ est
+\[ M = \mathrm{Mat}_{\mathcal{B}}(p) = \frac{1}{3}\begin{pmatrix} 1 & -1 \\ -2 & 2 \end{pmatrix}. \]
+\begin{enumerate}
+  \item Montrer que $p$ est un projecteur et déterminer ses éléments caractéristiques : $F = \mathrm{Im}(p)$, $G = \mathrm{Ker}(p)$.
+  \item Déterminer la matrice de $p$ dans $\mathcal{B}' = \mathcal{B}_F \cup \mathcal{B}_G$.
+\end{enumerate}
+
+% [R197]
+\exemple{Projecteurs associés}{R197}
+Soit $p \in \mathcal{L}(E)$ un projecteur.
+\begin{enumerate}
+  \item Montrer que $q = \mathrm{id}_E - p$ est le projecteur sur $\mathrm{Ker}(p)$ parallèlement à $\mathrm{Im}(p)$.
+  \item Montrer que $p + q = \mathrm{id}_E$ et $p \circ q = q \circ p = 0_{\mathcal{L}(E)}$.
+\end{enumerate}
+
+% [R198]
+\exemple{Expression d'un projecteur du plan}{R198}
+Expliciter le projecteur $p$ de $\R^2$ sur $D_1 = \mathrm{Vect}\big((2,1)\big)$ parallèlement à $D_2 = \mathrm{Vect}\big((-1,1)\big)$.
+
+% [R205]
+\exemple{Matrice d'une symétrie}{R205}
+Soit $s$ l'endomorphisme de $\R^3$ dont la matrice dans la base canonique $\mathcal{B}$ est
+\[ M = \begin{pmatrix} 1 & -1 & 1 \\ 2 & -2 & 1 \\ 2 & -1 & 0 \end{pmatrix}. \]
+Montrer que $s$ est une symétrie vectorielle et préciser ses éléments caractéristiques $F = \mathrm{Ker}(s - \mathrm{id}_E)$ et $G = \mathrm{Ker}(s + \mathrm{id}_E)$. Déterminer une base $\mathcal{B}'$ adaptée à $\R^3 = F \oplus G$ et donner la matrice de $s$ dans la base $\mathcal{B}'$.
+
+% [R206]
+\exemple{Reconnaître une symétrie de l'espace}{R206}
+Montrer que $s : \R^3 \to \R^3$, $(x,y,z) \mapsto (-x-2y-2z,\ 2x+3y+2z,\ -2x-2y-z)$ est une symétrie de $\R^3$. Déterminer ses espaces caractéristiques et sa matrice dans une base adaptée.
