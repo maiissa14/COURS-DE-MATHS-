@@ -1,0 +1,59 @@
+\partieannexe{VI}{Trace}
+
+% [R285]
+\preuve{Propriété~\ref{e:R285}}{R285}
+\textit{Première preuve.} Soit $(A,B)\in\mathcal M_n(\K)^2$ et $(\lambda,\mu)\in\K^2$. Notons $A=(a_{i,j})_{1\le i,j\le n}$ et $B=(b_{i,j})_{1\le i,j\le n}$. Notons $\lambda A+\mu B=(c_{i,j})_{1\le i,j\le n}$ avec, pour tout $(i,j)\in\intn{1}{n}^2$, $c_{i,j}=\lambda a_{i,j}+\mu b_{i,j}$. On a :
+\[\begin{aligned}
+\operatorname{tr}(\lambda A+\mu B)&=\sum_{i=1}^{n}c_{i,i}=\sum_{i=1}^{n}(\lambda a_{i,i}+\mu b_{i,i})\\
+&=\lambda\sum_{i=1}^{n}a_{i,i}+\mu\sum_{i=1}^{n}b_{i,i}\quad\text{par linéarité de }\textstyle\sum.
+\end{aligned}\]
+
+\textit{Deuxième preuve.} On note $A=(a_{i,j})_{i,j\in\intn{1}{n}}$ et $B=(b_{i,j})_{i,j\in\intn{1}{n}}$. Alors $\lambda A+B=(\lambda a_{i,j}+b_{i,j})_{i,j\in\intn{1}{n}}$, donc
+\[\operatorname{tr}(\lambda A+B)=\sum_{i=1}^{n}(\lambda a_{i,i}+b_{i,i})=\lambda\sum_{i=1}^{n}a_{i,i}+\sum_{i=1}^{n}b_{i,i}=\lambda\operatorname{tr}(A)+\operatorname{tr}(B).\]
+\finpreuve
+
+% [R288]
+\preuve{Propriété~\ref{e:R288}}{R288}
+On note $H=\{A\in\mathcal M_n(\K)\mid\operatorname{tr}(A)=0\}$.
+
+\textit{Première preuve.} L'application $\operatorname{tr}:\mathcal M_n(\K)\to\K$ est une forme linéaire non nulle, donc par le théorème du rang,
+\[\dim(\operatorname{Ker}(\operatorname{tr}))=\dim(\mathcal M_n(\K))-\dim(\K)=n^2-1.\]
+Or $\operatorname{Ker}(\operatorname{tr})=H$, donc $H$ est de dimension $1$.
+
+\textit{Deuxième preuve.} Soit $A\in H$. On note $A=(a_{i,j})_{i,j\in\intn{1}{n}}$. On a
+\[\operatorname{tr}(A)=0\iff\sum_{i=1}^{n}a_{i,i}=0\iff a_{n,n}=-\sum_{i=1}^{n-1}a_{i,i}.\]
+Ainsi,
+\[A=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}a_{i,j}E_{i,j}+\sum_{i=2}^{n}\sum_{j=1}^{i-1}a_{i,j}E_{i,j}+\sum_{i=1}^{n}a_{i,i}(E_{i,i}-E_{n,n}).\]
+La famille
+\[(E_{i,j})_{1\le i<j\le n}\cup(E_{i,j})_{1\le j<i\le n}\cup(E_{i,i}-E_{n,n})_{1\le i\le n}\]
+est une famille de matrices de traces nulles, donc dans $H$, génératrice de $H$. Elle forme une famille libre, classiquement. C'est donc une base de $H$. En conclusion, $\dim(H)$ est le cardinal de cette famille :
+\[\dim(H)=2\,\frac{n(n-1)}{2}+(n-1)=(n-1)(n+1)=n^2-1.\]
+\finpreuve
+
+% [R289]
+\preuve{Propriété~\ref{e:R289}}{R289}
+\textit{Première preuve.} Soit $(A,B)\in\mathcal M_n(\K)^2$. Notons $A=(a_{i,j})_{1\le i,j\le n}$ et $B=(b_{i,j})_{1\le i,j\le n}$. On a $AB=(c_{i,j})_{1\le i,j\le n}$ et $BA=(d_{i,j})_{1\le i,j\le n}$ avec, pour tout $(i,j)\in\intn{1}{n}^2$,
+\[c_{i,j}=\sum_{k=1}^{n}a_{i,k}b_{k,j}\quad\text{et}\quad d_{i,j}=\sum_{k=1}^{n}b_{i,k}a_{k,j}.\]
+D'une part,
+\[\operatorname{tr}(AB)=\sum_{i=1}^{n}c_{i,i}=\sum_{i=1}^{n}\Bigl(\sum_{k=1}^{n}a_{i,k}b_{k,i}\Bigr)=\sum_{1\le i,k\le n}a_{i,k}b_{k,i}.\]
+D'autre part,
+\[\begin{aligned}
+\operatorname{tr}(BA)&=\sum_{i=1}^{n}d_{i,i}=\sum_{i=1}^{n}\Bigl(\sum_{k=1}^{n}b_{i,k}a_{k,i}\Bigr)\\
+&=\sum_{1\le i,k\le n}b_{i,k}a_{k,i}=\sum_{1\le i,k\le n}a_{k,i}b_{i,k}.
+\end{aligned}\]
+Donc $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ avec un changement d'indice judicieux.
+
+\textit{Deuxième preuve.} On note $A=(a_{i,j})_{i,j\in\intn{1}{n}}$ et $B=(b_{i,j})_{i,j\in\intn{1}{n}}$. Alors $AB=(c_{i,j})$ avec $c_{i,j}=\sum_{k=1}^{n}a_{i,k}b_{k,j}$ et $BA=(d_{i,j})$ avec $d_{i,j}=\sum_{k=1}^{n}b_{i,k}a_{k,j}$. Alors $\operatorname{tr}(AB)=\sum_{i=1}^{n}\sum_{k=1}^{n}a_{i,k}b_{k,i}$ et
+\[\begin{aligned}
+\operatorname{tr}(BA)&=\sum_{i=1}^{n}\sum_{k=1}^{n}b_{i,k}a_{k,i}\\
+&=\sum_{k=1}^{n}\sum_{i=1}^{n}b_{k,i}a_{i,k}\quad\text{(indices muets)}\\
+&=\sum_{i=1}^{n}\sum_{k=1}^{n}a_{i,k}b_{k,i}\quad\text{(interversion)}.
+\end{aligned}\]
+D'où l'égalité $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+\finpreuve
+
+% [R293]
+\preuve{Corollaire~\ref{e:R293}}{R293}
+Soit $(A,B)\in\mathcal M_n(\K)^2$. Supposons que $A$ et $B$ sont semblables et montrons que $\operatorname{tr}(A)=\operatorname{tr}(B)$. Par définition, $A=PBP^{-1}$ avec $P\in GL_n(\K)$. Alors
+\[\operatorname{tr}(A)=\operatorname{tr}(PBP^{-1})=\operatorname{tr}(P^{-1}PB)=\operatorname{tr}(I_nB)=\operatorname{tr}(B).\]
+\finpreuve

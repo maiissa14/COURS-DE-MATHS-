@@ -1,0 +1,72 @@
+\partieannexe{VI}{Trace}
+
+% [R284]
+\exemple{Traces de matrices usuelles}{R284}
+Soit $n\in\N^*$. Calculer $\operatorname{tr}(I_n)$, $\operatorname{tr}(0_n)$ et $\operatorname{tr}(\operatorname{diag}(1,j,j^2))$.
+
+\rubrique{Solution.} $\operatorname{tr}(I_n)=n$ ; $\operatorname{tr}(0_n)=0$ ; $\operatorname{tr}(\operatorname{diag}(1,j,j^2))=1+j+j^2=0$.
+
+% [R292]
+\exemple{Calcul de \texorpdfstring{$\operatorname{tr}(AB)$}{tr(AB)} et \texorpdfstring{$\operatorname{tr}(BA)$}{tr(BA)}}{R292}
+Soit
+\[A=\begin{pmatrix}3&2&1\\-1&2&1\\0&1&3\end{pmatrix}\quad\text{et}\quad B=\begin{pmatrix}0&1&1\\-1&0&1\\1&1&1\end{pmatrix}.\]
+Calculer $\operatorname{tr}(AB)$ et $\operatorname{tr}(BA)$.
+
+\rubrique{Première méthode.} On a
+\[AB=\begin{pmatrix}-1&4&6\\-1&0&2\\2&3&4\end{pmatrix}\quad\text{et}\quad BA=\begin{pmatrix}-1&3&4\\-3&-1&2\\2&5&5\end{pmatrix},\]
+donc $\operatorname{tr}(AB)=3$ et $\operatorname{tr}(BA)=3$.
+
+\rubrique{Seconde méthode.} On note $C_1,C_2,C_3$ les colonnes et $L_1,L_2,L_3$ les lignes de $A$. Alors
+\[AB=\begin{pmatrix}C_1&C_2&C_3\end{pmatrix}\begin{pmatrix}C_3-C_2&C_1+C_3&C_1+C_2+C_3\end{pmatrix}=\begin{pmatrix}-1&2&6\\-1&0&2\\2&3&4\end{pmatrix},\quad\operatorname{tr}(A)=3,\]
+et
+\[BA=\begin{pmatrix}0&1&1\\-1&0&1\\1&1&1\end{pmatrix}\begin{pmatrix}L_2+L_3\\L_3-L_1\\L_1+L_2+L_3\end{pmatrix}\begin{pmatrix}L_1\\L_2\\L_3\end{pmatrix}=\begin{pmatrix}-1&3&4\\-2&-1&2\\2&5&5\end{pmatrix},\quad\operatorname{tr}(BA)=3.\]
+On constate que la trace ne change pas quel que soit l'ordre du produit.
+
+% [R295]
+\exemple{Deux matrices de même trace non semblables}{R295}
+Les matrices $0_2$ et $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ ont la même trace, égale à $0$, mais ne sont pas semblables.
+
+% [R296]
+\exemple{Comparer les traces de deux matrices semblables}{R296}
+On pose
+\[A=\begin{pmatrix}3&-1\\2&0\end{pmatrix}\quad\text{et}\quad P=\begin{pmatrix}1&1\\1&2\end{pmatrix}.\]
+\begin{enumerate}
+\item Calculer $D=P^{-1}AP$ puis donner $\operatorname{tr}(D)$.
+\item Comparer $\operatorname{tr}(D)$ et $\operatorname{tr}(A)$.
+\item Retrouver le résultat autrement.
+\end{enumerate}
+
+% [R297]
+\exemple{Montrer que deux matrices ne sont pas semblables}{R297}
+Montrer que $A$ et $B$ ne sont pas semblables si :
+\begin{enumerate}[label=\alph*)]
+\item $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$ et $B=\begin{pmatrix}0&0\\0&3\end{pmatrix}$ ;
+\item $A=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ et $B=\begin{pmatrix}0&0\\0&2\end{pmatrix}$.
+\end{enumerate}
+
+% [R301]
+\exemple{Trace de la dérivation sur \texorpdfstring{$\R_n[X]$}{Rn[X]}}{R301}
+Soit $n\in\N^*$ et $f$ l'endomorphisme de $\R_n[X]$ défini par : $\forall P\in\R_n[X]$, $f(P)=P'$. Déterminer la trace de $f$.
+
+\rubrique{Solution.} On note $\mathcal B=(1,X,\dots,X^n)$ la base canonique de $\R_n[X]$. On a
+\[f(1)=0\quad\text{et}\quad\forall k\in\intn{1}{n},\ f(X^k)=kX^{k-1}.\]
+Pour tout $k\in\intn{0}{n}$, la coordonnée de $f(X^k)$ selon $X^k$ est nulle. Les coefficients diagonaux de la matrice $\operatorname{Mat}_{\mathcal B}(f)$ sont tous nuls et par conséquent $\operatorname{tr}(f)=0$.
+
+% [R304]
+\exemple{Trace, rang et bijectivité des endomorphismes remarquables}{R304}
+Déterminer la trace et le rang des endomorphismes remarquables : homothétie, projecteur, symétrie. Préciser s'il s'agit d'automorphismes.
+
+\rubrique{Homothétie.} Si $\lambda=0$, l'homothétie $h_0=0\,\mathrm{id}_E$ est l'endomorphisme nul, de trace et de rang nuls. Si $\lambda\neq0$, l'homothétie $h_\lambda$ admet pour matrice dans toute base $\mathcal B$ de $E$ : $\operatorname{Mat}_{\mathcal B}(h_\lambda)=\lambda I_n$. La matrice $\lambda I_n$ est de rang $n$ et de trace $\lambda n$. Si $\lambda\neq0$, $h_\lambda=\lambda\,\mathrm{id}_E$ est un automorphisme car $\operatorname{Mat}_{\mathcal B}(\lambda I_n)$ est inversible (d'inverse $\frac1\lambda I_n$).
+
+\rubrique{Projecteur.} La matrice de $p$ dans une base $\mathcal B$ adaptée à $E=F\oplus G$,
+\[\mathcal B=(\underbrace{e_1,\dots,e_d}_{\operatorname{Im}p},\underbrace{e_{d+1},\dots,e_n}_{\operatorname{Ker}p}),\]
+est
+\[\operatorname{Mat}_{\mathcal B}(p)=\operatorname{diag}(\underbrace{1,\dots,1}_{d},\underbrace{0,\dots,0}_{n-d}).\]
+On obtient $\operatorname{rg}(p)=\operatorname{tr}(p)=d=\dim(F)$. L'endomorphisme $p\in\mathcal L$ est un automorphisme si et seulement si $\operatorname{Mat}_{\mathcal B}(p)\in GL_n(\K)$, donc si et seulement si $d=n$. Le seul projecteur bijectif est donc l'identité ($F=E$, $G=\{0_E\}$).
+
+\rubrique{Symétrie.} La matrice de $s$ dans une base $\mathcal B$ adaptée à $E=F\oplus G$,
+\[\mathcal B=(\underbrace{e_1,\dots,e_d}_{\operatorname{Ker}(s-\mathrm{id}_E)},\underbrace{e_{p+1},\dots,e_n}_{\operatorname{Ker}(s+\mathrm{id}_E)}),\]
+est, les colonnes étant $p(e_1),\dots,p(e_n)$,
+\[\operatorname{Mat}_{\mathcal B}(s)=\operatorname{diag}(\underbrace{1,\dots,1}_{d},\underbrace{-1,\dots,-1}_{n-d}).\]
+On obtient $\operatorname{rg}(s)=n$ : $s$ est donc un automorphisme, et la bijection réciproque est $s$ lui-même car $s\circ s=\mathrm{id}_E$. On a
+\[\operatorname{tr}(s)=\operatorname{tr}(\operatorname{Mat}_{\mathcal B}(s))=d-(n-d)=2d-n.\]
