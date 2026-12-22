@@ -1,80 +1,87 @@
-I. Déterminants en dimensions 2 et 3
-  A. Dans le plan
-    1. Définition géométrique
-    2. Propriétés
-    3. Expression dans une base orthonormée directe
-  B. Dans l'espace
+I. Déterminants dans le plan et dans l'espace
+  A. Introduction
+    1. Origines et objectifs
+    2. Cadre et notations
+  B. Déterminant dans le plan
+    1. Déterminant de deux vecteurs
+    2. Interprétation comme aire
+    3. Propriétés et bases du plan
+    4. Expression en base orthonormée directe
+    5. Déterminant d'une matrice d'ordre 2
+  C. Déterminant dans l'espace
     1. Produit vectoriel et produit mixte
+    2. Interprétation comme volume
+    3. Propriétés et bases de l'espace
+    4. Expression en base orthonormée directe
+    5. Déterminant d'une matrice d'ordre 3
+  D. Aires et volumes orientés par rapport à une base
+    1. Unités et définitions
     2. Propriétés
-    3. Expression dans une base orthonormée directe
-  C. Matrices de taille 2 ou 3
-    1. Matrices de taille 2
-    2. Matrices de taille 3, règle de Sarrus
-    3. Interprétation géométrique
+
 II. Déterminant d'une matrice carrée
-  A. Définition
-    1. Linéarité par rapport aux colonnes, antisymétrie
-    2. Théorème fondamental
-    3. Notations
+  A. Définition du déterminant
+    1. Linéarité et antisymétrie par rapport aux colonnes
+    2. Existence et unicité
+    3. Notations et linéarité par rapport à une colonne
+    4. Construction par récurrence
   B. Premières propriétés
-    1. Matrices diagonales, matrice identité
-    2. Colonnes nulles, égales ou liées
-    3. Déterminant de λA
+    1. Colonnes nulles, égales ou liées
+    2. Multiplication par un scalaire et somme
   C. Opérations élémentaires sur les colonnes
-    1. Effet des opérations élémentaires
-    2. Matrices équivalentes par colonnes
-  D. Matrices triangulaires
-    1. Matrices triangulaires
-    2. Matrices triangulaires par blocs
-III. Déterminant et opérations matricielles
-  A. Matrices élémentaires et produit
-    1. Déterminant des matrices élémentaires
-    2. Déterminant d'un produit
-  B. Inversibilité
-    1. Caractérisation des matrices inversibles
-    2. Déterminant de l'inverse
+    1. Effet sur le déterminant
+    2. Matrices élémentaires
+  D. Produit, inverse, matrices semblables, transposée
+    1. Déterminant d'un produit
+    2. Inversibilité et déterminant de l'inverse
     3. Matrices semblables
-  C. Transposition
-    1. Déterminant de la transposée
-    2. Opérations sur les lignes
-IV. Calcul des déterminants
-  A. Développement par rapport à une ligne ou une colonne
+    4. Transposée et opérations sur les lignes
+
+III. Calcul des déterminants
+  A. Matrices triangulaires et pivot
+    1. Matrices diagonales et triangulaires
+    2. Matrices triangulaires par blocs
+    3. Calcul par opérations élémentaires
+  B. Développement par rapport à une ligne ou une colonne
     1. Mineurs et cofacteurs
     2. Formules de développement
-    3. Retour sur les tailles 2 et 3
-  B. Méthodes de calcul
-    1. Choix d'une méthode
-    2. Triangulation par opérations élémentaires
-    3. Opérations et développement combinés
-    4. Déterminants d'ordre n et récurrence
-V. Déterminant d'une famille de vecteurs, d'un endomorphisme
-  A. Déterminant d'une famille de vecteurs dans une base
+    3. Stratégies de calcul
+  C. Déterminants classiques
+    1. Calcul par récurrence et déterminants tridiagonaux
+    2. Déterminant de Vandermonde
+
+IV. Déterminant d'une famille de vecteurs, d'un endomorphisme
+  A. Famille de vecteurs dans une base
     1. Définition
     2. Propriétés
     3. Caractérisation des bases
-    4. Aires et volumes orientés
-  B. Déterminant d'un endomorphisme
-    1. Définition
-    2. Propriétés
-    3. Caractérisation des automorphismes
-    4. Synthèse
-VI. Compléments (hors programme PTSI et PT)
-  A. Formes multilinéaires alternées
+  B. Endomorphisme
+    1. Définition et indépendance de la base
+    2. Identité, composée, multiple
+    3. Automorphismes et synthèse
+    4. Effet sur les aires et les volumes
+
+V. Formes multilinéaires alternées et orientation
+  A. Groupe symétrique
+    1. Permutations et transpositions
+    2. Signature
+  B. Formes multilinéaires alternées et déterminant
     1. Applications multilinéaires
-    2. Formes multilinéaires alternées
-  B. Groupe symétrique et formule explicite
-    1. Transpositions et signature
-    2. Formule explicite du déterminant
-    3. Existence du déterminant par récurrence
+    2. Propriétés des formes alternées
+    3. Déterminant défini par les permutations
+    4. Coefficients polynomiaux
   C. Changement de base et orientation
     1. Formule de changement de base
     2. Orientation d'un espace vectoriel réel
-  D. Comatrice et applications
-    1. Comatrice et formule d'inversion
-    2. Formules de Cramer
-  E. Mineurs et rang
-    1. Mineurs d'ordre k
-    2. Rang et indépendance linéaire
-  F. Polynôme caractéristique
-    1. Déterminants à coefficients polynomiaux
-    2. Polynôme caractéristique (hors programme PTSI)
+
+VI. Applications des déterminants
+  A. Comatrice
+    1. Définition
+    2. Formule d'inversion
+  B. Systèmes linéaires
+    1. Règle de Cramer
+  C. Rang et mineurs
+    1. Rang d'une matrice et mineurs
+    2. Indépendance linéaire de p vecteurs
+  D. Polynôme caractéristique
+    1. Polynôme caractéristique d'une matrice
+    2. Polynôme caractéristique d'un endomorphisme
