@@ -1,0 +1,119 @@
+\partieannexe{IV}{Matrices et applications linéaires}
+
+% [R209]
+\exemple{Matrices dans plusieurs couples de bases}{R209}
+\begin{enumerate}
+  \item On note $\mathcal{B} = ((1,0,0),(0,1,0),(0,0,1))$ la base canonique de $\R^3$ et $\mathcal{B}' = ((1,0,0),(1,1,0),(1,1,1))$. On note $f \in \mathcal{L}(\R^3)$ définie par $f(x,y,z) = (x+z,\ -2x+y+z,\ 2y+3z)$.
+  \begin{enumerate}
+    \item Vérifier que $\mathcal{B}'$ est une base de $\R^3$.
+    \item Donner $\mathrm{Mat}_{\mathcal{B}}(f)$, $\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(f)$, $\mathrm{Mat}_{\mathcal{B}'}(f)$ et $\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(f)$.
+  \end{enumerate}
+  \item Déterminer, relativement à la base canonique de $\R_2[X]$, la matrice de l'endomorphisme $g : P \in \R_2[X] \mapsto XP' - P$.
+\end{enumerate}
+
+% [R210]
+\exemple{Matrice dans les bases canoniques}{R210}
+Écrire la matrice de $f : (x,y) \in \R^2 \mapsto (2x+y,\ 3x,\ x-y) \in \R^3$ dans les bases canoniques.
+
+% [R217]
+\exemple{Image d'un vecteur avec quatre couples de bases}{R217}
+On reprend l'endomorphisme $f \in \mathcal{L}(\R^3)$ défini par $f(x,y,z) = (x+z,\ -2x+y+z,\ 2y+3z)$. On a $f(1,-1,2) = (3,-1,4)$. On peut retrouver ce résultat avec les matrices de $f$ relativement aux différentes bases, notamment $\mathcal{B} = ((1,0,0),(0,1,0),(0,0,1))$ et $\mathcal{B}' = ((1,0,0),(1,1,0),(1,1,1))$.
+
+\textbf{Avec $\mathrm{Mat}_{\mathcal{B}}(f)$} (c'est le plus simple) :
+\[ \mathrm{Mat}_{\mathcal{B}}(f(1,-1,2)) = \mathrm{Mat}_{\mathcal{B}}(f)\, \mathrm{Mat}_{\mathcal{B}}((1,-1,2)) = \begin{pmatrix} 1 & 0 & 1\\ -2 & 1 & 1\\ 0 & 2 & 3 \end{pmatrix}\begin{pmatrix} 1\\ -1\\ 2 \end{pmatrix} = \begin{pmatrix} 3\\ -1\\ 4 \end{pmatrix}, \]
+ce qui signifie $f(1,-1,2) = 3(1,0,0) - (0,1,0) + 4(0,0,1) = (3,-1,4)$.
+
+\textbf{Avec $\mathrm{Mat}_{\mathcal{B}'}(f)$} : on a $(1,-1,2) = 2(1,0,0) - 3(1,1,0) + 2(1,1,1)$, donc
+\[ \mathrm{Mat}_{\mathcal{B}'}(f(1,-1,2)) = \mathrm{Mat}_{\mathcal{B}'}(f)\, \mathrm{Mat}_{\mathcal{B}'}((1,-1,2)) = \begin{pmatrix} 3 & 2 & 2\\ -2 & -3 & -5\\ 0 & 2 & 5 \end{pmatrix}\begin{pmatrix} 2\\ -3\\ 2 \end{pmatrix} = \begin{pmatrix} 4\\ -5\\ 4 \end{pmatrix}, \]
+ce qui signifie $f(1,-1,2) = 4(1,0,0) - 5(1,1,0) + 4(1,1,1) = (3,-1,4)$.
+
+\textbf{Avec $\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(f)$} : on a $(1,-1,2) = 2(1,0,0) - 3(1,1,0) + 2(1,1,1)$, donc
+\[ \mathrm{Mat}_{\mathcal{B}}(f(1,-1,2)) = \mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(f)\, \mathrm{Mat}_{\mathcal{B}'}((1,-1,2)) = \begin{pmatrix} 1 & 1 & 2\\ -2 & -1 & 0\\ 0 & 2 & 5 \end{pmatrix}\begin{pmatrix} 2\\ -3\\ 2 \end{pmatrix} = \begin{pmatrix} 3\\ -1\\ 4 \end{pmatrix}, \]
+ce qui signifie $f(1,-1,2) = 3(1,0,0) - (0,1,0) + 4(0,0,1) = (3,-1,4)$.
+
+\textbf{Avec $\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(f)$} :
+\[ \mathrm{Mat}_{\mathcal{B}'}(f(1,-1,2)) = \mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(f)\, \mathrm{Mat}_{\mathcal{B}}((1,-1,2)) = \begin{pmatrix} 3 & -1 & 0\\ -2 & -1 & -2\\ 0 & 2 & 3 \end{pmatrix}\begin{pmatrix} 1\\ -1\\ 2 \end{pmatrix} = \begin{pmatrix} 4\\ -5\\ 4 \end{pmatrix}, \]
+ce qui signifie $f(1,-1,2) = 4(1,0,0) - 5(1,1,0) + 4(1,1,1) = (3,-1,4)$.
+
+% [R218]
+\exemple{Montrer qu'un endomorphisme est un automorphisme}{R218}
+Montrer que $f : (x,y,z) \in \R^3 \mapsto (2x+y+z,\ y+2z,\ x) \in \R^3$ appartient à $GL(\R^3)$ et expliciter $f^{-1}$.
+
+% [R225]
+\exemple{Dimension d'un noyau}{R225}
+Soient $a$ et $b$ deux réels et $A = \begin{pmatrix} 1 & 1\\ a & b\\ a^2 & b^2 \end{pmatrix}$. Déterminer la dimension de $\mathrm{Ker}(A)$.
+
+On applique le théorème du rang ; la matrice $A$ possède deux colonnes, donc $\dim(\mathrm{Ker}(A)) = 2 - \mathrm{rg}(A)$. Il reste à déterminer le rang de $A$.
+\begin{itemize}
+  \item Si $a = b$, la matrice $A$ possède deux colonnes égales (et non nulles), donc elle est de rang $1$. Ainsi $\dim(\mathrm{Ker}(A)) = 1$.
+  \item Si $a \ne b$, les colonnes de $A$ ne sont pas proportionnelles, donc la matrice $A$ est de rang $2$. Par conséquent $\dim(\mathrm{Ker}(A)) = 0$.
+\end{itemize}
+
+% [R228]
+\exemple{Noyau et image par la matrice}{R228}
+Déterminer le noyau de l'endomorphisme $g \in \mathcal{L}(\R_2[X])$ défini par $g(P) = XP' - P$ en utilisant la matrice de $g$ dans la base canonique $\mathcal{B} = (1, X, X^2)$ de $\R_2[X]$. Donner ensuite $\mathrm{Im}(g)$.
+
+% [R229]
+\exemple{Matrice dans une autre base des polynômes}{R229}
+Pour $P \in \R_2[X]$, on pose $f(P) = XP' - 2P$. Soit $\mathcal{B}' = (X^2,\ X^2+X,\ X^2+X+1)$.
+\begin{enumerate}
+  \item Montrer que $f \in \mathcal{L}(\R_2[X])$ et que $\mathcal{B}'$ est une base de $\R_2[X]$.
+  \item Calculer $A = \mathrm{Mat}_{\mathcal{B}'}(f)$. En déduire le noyau, l'image et le rang de $f$.
+\end{enumerate}
+
+% [R237]
+\exemple{Rang d'une famille de polynômes}{R237}
+Soit $\mathcal{F} = (1+2X+3X^2,\ 2+X+3X^2,\ 3+2X+X^2)$. Déterminer $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$, où $\mathcal{B}$ est la base canonique de $\R_2[X]$, puis le rang de cette matrice. En déduire que $\mathcal{F}$ est une base de $\R_2[X]$.
+
+% [R238]
+\exemple{Image et rang d'un endomorphisme}{R238}
+Soit $f \in \mathcal{L}(\R^3)$ définie par $f(x,y,z) = (x-z,\ x+y+z,\ x-z)$.
+\begin{enumerate}
+  \item Déterminer $\mathrm{Im}(f)$ et sa dimension.
+  \item Déterminer le rang de $\mathrm{Mat}_{\mathcal{B}}(f)$ où $\mathcal{B}$ est la base canonique de $\R^3$.
+\end{enumerate}
+
+% [R239]
+\exemple{Noyau, image et rang de deux matrices}{R239}
+Déterminer le noyau, l'image et le rang de $A = \begin{pmatrix} 1 & -1 & 2\\ 2 & -2 & 4\\ 1 & -1 & 2 \end{pmatrix}$ et $B = \begin{pmatrix} 1 & 4 & 7\\ 2 & 5 & 8\\ 3 & 6 & 9 \end{pmatrix}$.
+
+% [R240]
+\exemple{Rang et expression d'un produit}{R240}
+Soient $A \in \mathcal{M}_{3,2}(\R)$ et $B \in \mathcal{M}_{2,3}(\R)$ telles que $AB = \begin{pmatrix} 0 & 0 & 0\\ 0 & 9 & 0\\ 0 & 0 & 9 \end{pmatrix}$.
+\begin{enumerate}
+  \item Calculer $(AB)^2$. En déduire le rang de $BA$.
+  \item Montrer que $(BA)^3 = 9(BA)^2$. En déduire l'expression de $BA$.
+\end{enumerate}
+
+% [R246]
+\exemple{Orbite elliptique dans un autre repère}{R246}
+% [R245]
+L'orbite d'une planète autour de son étoile a la trajectoire d'une ellipse dont l'étoile occupe l'un des foyers (pas le centre).
+
+\textit{Figure à extraire : L3, page 9, photographie d'un astre et de sa trajectoire elliptique, et graphique d'une ellipse avec un foyer.}
+
+Dans le repère $(F, u, v)$, cette orbite est paramétrée par $\begin{pmatrix} \sqrt{2}\cos(t) + 1\\ \sin(t) \end{pmatrix}$, $t \in [0, 2\pi]$. Quel est le paramétrage dans $(F, i, j)$ ?
+
+% [R250]
+\exemple{Vérification de la formule de changement de base}{R250}
+On reprend l'endomorphisme $f \in \mathcal{L}(\R^3)$ défini par $f(x,y,z) = (x+z,\ -2x+y+z,\ 2y+3z)$. On note $\mathcal{B} = ((1,0,0),(0,1,0),(0,0,1))$ et $\mathcal{B}' = ((1,0,0),(1,1,0),(1,1,1))$. Matrices de passage :
+\[ P = P_{\mathcal{B},\mathcal{B}'} = \begin{pmatrix} 1 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1 \end{pmatrix}, \qquad P_{\mathcal{B}',\mathcal{B}} = P^{-1} = \begin{pmatrix} 1 & -1 & 0\\ 0 & 1 & -1\\ 0 & 0 & 1 \end{pmatrix}. \]
+\[ A = \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} 1 & 0 & 1\\ -2 & 1 & 1\\ 0 & 2 & 3 \end{pmatrix} \quad \text{et} \quad A' = \mathrm{Mat}_{\mathcal{B}'}(f) = \begin{pmatrix} 3 & 2 & 2\\ -2 & -3 & -5\\ 0 & 2 & 5 \end{pmatrix}. \]
+On vérifie par le calcul :
+\[ PA'P^{-1} = \begin{pmatrix} 1 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 3 & 2 & 2\\ -2 & -3 & -5\\ 0 & 2 & 5 \end{pmatrix}\begin{pmatrix} 1 & -1 & 0\\ 0 & 1 & -1\\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 1\\ -2 & 1 & 1\\ 0 & 2 & 3 \end{pmatrix} = A. \]
+
+% [R251]
+\exemple{Diagonalisation et puissances d'une matrice}{R251}
+Soient $A = \begin{pmatrix} 5 & -4 & 2\\ 14 & -10 & 4\\ 16 & -10 & 3 \end{pmatrix}$, $f \in \mathcal{L}(\R^3)$ canoniquement associé à $A$ et $\mathcal{B}' = (e'_1, e'_2, e'_3)$, avec $e'_1 = (1,2,1)$, $e'_2 = (1,2,2)$, $e'_3 = (0,1,2)$.
+\begin{enumerate}
+  \item Montrer que $\mathcal{B}'$ est une base de $\R^3$. Donner $P_{\mathcal{B},\mathcal{B}'}$ et $P_{\mathcal{B}',\mathcal{B}}$.
+  \item Déterminer la matrice $D = \mathrm{Mat}_{\mathcal{B}'}(f)$. En déduire $A^n$ pour tout $n \in \Z$.
+\end{enumerate}
+
+% [R257]
+\exemple{Montrer que deux matrices sont semblables}{R257}
+Montrer que les matrices $A$ et $B$ sont semblables si :
+\begin{enumerate}[label=\alph*)]
+  \item $A = \mathrm{diag}(1,2,3)$ et $B = \mathrm{diag}(3,1,2)$ ;
+  \item $A = \begin{pmatrix} 1 & 1\\ 1 & 1 \end{pmatrix}$ et $B = \begin{pmatrix} 2 & 0\\ 0 & 0 \end{pmatrix}$.
+\end{enumerate}

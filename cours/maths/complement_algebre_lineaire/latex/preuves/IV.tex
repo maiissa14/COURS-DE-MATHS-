@@ -1,0 +1,24 @@
+\partieannexe{IV}{Matrices et applications linéaires}
+
+% [R213]
+\preuve{Théorème~\ref{e:R213} (idée de preuve)}{R213}
+L'idée est de montrer que l'application qui à toute application linéaire $f \in \mathcal{L}(E,F)$ associe sa matrice $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(\K)$ (relativement à des bases $\mathcal{B}$ et $\mathcal{C}$) est un isomorphisme.
+\finpreuve
+
+% [R242]
+\preuve{Théorème~\ref{e:R242}}{R242}
+La matrice $P_{\mathcal{B},\mathcal{B}'}$ est la matrice de l'application identité $\mathrm{id}_E$ de $E$ (muni de la base $\mathcal{B}'$) dans $E$ (muni de $\mathcal{B}$) : $\mathrm{id}_E$ est un isomorphisme, donc sa matrice $P_{\mathcal{B},\mathcal{B}'}$ est inversible.
+
+L'isomorphisme réciproque est l'application $\mathrm{id}_E$ : sa matrice relativement aux bases $\mathcal{B}$ (au départ cette fois) et $\mathcal{B}'$ (à l'arrivée) est la matrice $P_{\mathcal{B}',\mathcal{B}}$. Ainsi, $P_{\mathcal{B},\mathcal{B}'}^{-1} = P_{\mathcal{B}',\mathcal{B}}$.
+\finpreuve
+
+% [R244]
+\preuve{Théorème~\ref{e:R244}}{R244}
+On décompose $x$ dans la base $\mathcal{B}' = (e'_1,\dots,e'_n)$ : $\displaystyle x = \sum_{i=1}^{n} x'_j e'_j$. On décompose les vecteurs $e'_j$ de $\mathcal{B}'$ dans la base $\mathcal{B} = (e_1,\dots,e_n)$ : $\displaystyle e'_j = \sum_{i=1}^{n} p_{i,j} e_i$. En combinant :
+\[ x = \sum_{i=1}^{n} x'_j \Big( \sum_{i=1}^{n} p_{i,j} e_i \Big) = \sum_{i=1}^{n} \Big( \sum_{j=1}^{n} p_{i,j} x'_j \Big) e_i. \]
+Ainsi,
+\[ X = \mathrm{Mat}_{\mathcal{B}}(x) = \begin{pmatrix} \sum_{j=1}^{n} p_{1,j} x'_j\\ \vdots\\ \sum_{j=1}^{n} p_{i,j} x'_j\\ \vdots\\ \sum_{j=1}^{n} p_{n,j} x'_j \end{pmatrix}
+= \begin{pmatrix} p_{1,1} & \cdots & p_{1,j} & \cdots & p_{1,n}\\ \vdots & & \vdots & & \vdots\\ p_{i,1} & \cdots & p_{i,j} & \cdots & p_{i,n}\\ \vdots & & \vdots & & \vdots\\ p_{n,1} & \cdots & p_{n,j} & \cdots & p_{n,n} \end{pmatrix}
+\begin{pmatrix} x'_1\\ \vdots\\ x'_j\\ \vdots\\ x'_n \end{pmatrix}
+= PX' = P_{\mathcal{B},\mathcal{B}'}\, \mathrm{Mat}_{\mathcal{B}'}(x). \]
+\finpreuve

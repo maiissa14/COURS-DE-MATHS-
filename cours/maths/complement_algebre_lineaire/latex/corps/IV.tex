@@ -1,0 +1,323 @@
+\section{Matrices et applications linéaires}
+
+Cette partie traduit les applications linéaires en matrices et étudie l'effet d'un changement de base.
+
+\subsection{Représentation matricielle}
+
+\subsubsection{Matrice d'une application linéaire}
+
+Dans la suite de la partie A, $f$ va de $E$ dans $F$ avec $\dim(E) = p$ et $\dim(F) = n$. On note $\mathcal{B} = (e_1,\dots,e_p)$ une base de $E$ et $\mathcal{C} = (v_1,\dots,v_n)$ une base de $F$.
+
+% [R207]
+\begin{defn}{Matrice d'une application linéaire}{R207}
+Soit $f \in \mathcal{L}(E,F)$. On appelle \textbf{matrice de $f$ dans les bases $\mathcal{B}$ et $\mathcal{C}$} la matrice $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$ avec $\displaystyle f(e_j) = \sum_{i=1}^{n} a_{i,j}\, e_i$ :
+\[ \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = \begin{array}{c}
+\begin{matrix} f(e_1) & f(e_2) & \cdots & f(e_p) \end{matrix}\\[2pt]
+\begin{pmatrix} a_{1,1} & a_{1,2} & \cdots & a_{1,p}\\ a_{2,1} & a_{2,2} & \cdots & a_{2,p}\\ \vdots & \vdots & \ddots & \vdots\\ a_{n,1} & a_{n,2} & \cdots & a_{n,p} \end{pmatrix}
+\end{array}
+\begin{matrix} \\ v_1\\ v_2\\ \vdots\\ v_n \end{matrix} \]
+où, pour tout $j \in \intn{1}{p}$, la $j$-ième colonne est $\begin{pmatrix} a_{1,j}\\ \vdots\\ a_{n,j} \end{pmatrix} = \mathrm{Mat}_{\mathcal{C}}(f(e_j))$.
+
+Cas particulier : si $f \in \mathcal{L}(E)$, $\mathrm{Mat}_{\mathcal{B},\mathcal{B}}(f)$ est simplement notée $\mathrm{Mat}_{\mathcal{B}}(f)$.
+\end{defn}
+
+% [R208]
+\begin{propriete}{Matrice de l'identité}{R208}
+Pour toute base $\mathcal{B}$ de $E$, avec $\dim(E) = p$ :
+\[ \mathrm{Mat}_{\mathcal{B}}(\mathrm{id}_E) = I_p. \]
+\end{propriete}
+
+\renvoiexemple{R209}{matrices dans plusieurs couples de bases}
+
+\renvoiexemple{R210}{matrice dans les bases canoniques}
+
+\subsubsection{Calcul matriciel et applications linéaires}
+
+% [R211]
+\begin{propriete}{Matrice de l'image d'un vecteur}{R211}
+Soient $f \in \mathcal{L}(E,F)$, $x \in E$ et $y = f(x) \in F$. On note $A = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$, $X = \mathrm{Mat}_{\mathcal{B}}(x)$ et $Y = \mathrm{Mat}_{\mathcal{C}}(y)$. Alors :
+\[ y = f(x) \iff Y = AX, \qquad \text{c'est-à-dire} \qquad \mathrm{Mat}_{\mathcal{C}}(f(x)) = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\, \mathrm{Mat}_{\mathcal{B}}(x). \]
+\end{propriete}
+
+% [R212]
+\begin{propriete}{Égalité et combinaison linéaire de matrices}{R212}
+Soient $f, g \in \mathcal{L}(E,F)$ et $\lambda \in \K$. Alors :
+\begin{itemize}
+  \item $f = g \iff \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(g)$ ;
+  \item $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f + \lambda g) = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) + \lambda\, \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(g)$.
+\end{itemize}
+\end{propriete}
+
+% [R213]
+\begin{thm}{Isomorphisme entre \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)} et les matrices}{R213}
+L'application $\varphi : f \in \mathcal{L}(E,F) \mapsto \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) \in \mathcal{M}_{n,p}(\K)$ est un isomorphisme, et
+\[ \dim\big(\mathcal{L}(E,F)\big) = \dim\big(\mathcal{M}_{n,p}(\K)\big) = np = \dim(F) \times \dim(E). \]
+\end{thm}
+
+\principe{associer à chaque application linéaire sa matrice dans des bases fixées ; montrer que cette correspondance est un isomorphisme ; en déduire la dimension.}
+\renvoipreuve{R213}
+
+% [R214]
+\begin{propriete}{Matrice d'une composée}{R214}
+Soient $E$, $F$, $G$ des $\K$-espaces vectoriels de dimension finie, de bases respectives $\mathcal{B}$, $\mathcal{C}$, $\mathcal{G}$, et soient $f \in \mathcal{L}(E,F)$, $g \in \mathcal{L}(F,G)$. Alors
+\[ \mathrm{Mat}_{\mathcal{B},\mathcal{G}}(g \circ f) = \mathrm{Mat}_{\mathcal{C},\mathcal{G}}(g)\, \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f). \]
+En particulier, si $f, g \in \mathcal{L}(E)$ : $\mathrm{Mat}_{\mathcal{B}}(g \circ f) = \mathrm{Mat}_{\mathcal{B}}(g)\, \mathrm{Mat}_{\mathcal{B}}(f)$.
+\end{propriete}
+
+% [R215]
+\begin{propriete}{Matrice d'une puissance}{R215}
+Soit $f \in \mathcal{L}(E)$. Alors, pour tout $k \in \N$ :
+\[ \mathrm{Mat}_{\mathcal{B}}(f^k) = \big(\mathrm{Mat}_{\mathcal{B}}(f)\big)^k. \]
+\end{propriete}
+
+% [R216]
+\begin{propriete}{Bijectivité et matrice inversible}{R216}
+On suppose que $\dim(E) = \dim(F) = n$ et que $f \in \mathcal{L}(E,F)$. Alors
+\[ f \text{ est bijective} \iff \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f) \in GL_n(\K). \]
+Dans ce cas : $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(f^{-1}) = \big(\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\big)^{-1}$.
+
+Cas $E = F$ et $\mathcal{B} = \mathcal{C}$ : $f \in GL(E)$ est bijectif si et seulement si $\mathrm{Mat}_{\mathcal{B}}(f) \in GL_n(\K)$, donc si et seulement si $\mathrm{rg}\big(\mathrm{Mat}_{\mathcal{B}}(f)\big) = n = \dim(E)$.
+\end{propriete}
+
+\renvoiexemple{R217}{image d'un vecteur avec quatre couples de bases}
+
+\renvoiexemple{R218}{montrer qu'un endomorphisme est un automorphisme}
+
+\subsubsection{Application canoniquement associée à une matrice}
+
+% [R219]
+\begin{thm}{Application linéaire canoniquement associée à une matrice}{R219}
+On identifie $\mathcal{M}_{p,1}(\K)$ et $\mathcal{M}_{n,1}(\K)$ à $\K^p$ et $\K^n$ respectivement. Soient $A \in \mathcal{M}_{n,p}(\K)$, $\mathcal{B}$ et $\mathcal{C}$ les bases canoniques respectives de $\K^p$ et $\K^n$. Alors l'application
+\[ f_A : X \in \K^p \mapsto AX \in \K^n \]
+est linéaire et vérifie $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f_A) = A$. On dit que $f_A$ est l'\textbf{application linéaire canoniquement associée} à $A$.
+\end{thm}
+
+% [R220]
+\begin{propriete}{Inversibilité et système de Cramer}{R220}
+Soit $A \in \mathcal{M}_n(\K)$. Alors $A$ est inversible si et seulement si l'endomorphisme $f_A$ canoniquement associé à $A$ est bijectif. Dans ce cas, $A^{-1}$ est la matrice de $f_A^{-1}$ dans la base canonique de $\K^n$ et, pour tout $B \in \K^n$ :
+\[ AX = B \iff X = A^{-1}B \qquad \text{(système de Cramer)}. \]
+\end{propriete}
+
+% [R221]
+\begin{defn}{Noyau, image et rang d'une matrice}{R221}
+Soient $A \in \mathcal{M}_{n,p}(\K)$ et $f_A$ l'application linéaire canoniquement associée à $A$.
+\begin{itemize}
+  \item Le \textbf{noyau} de $A$ est $\mathrm{Ker}(A) = \mathrm{Ker}(f_A)$, sous-espace vectoriel de $\K^p$.
+  \item L'\textbf{image} de $A$ est $\mathrm{Im}(A) = \mathrm{Im}(f_A)$, sous-espace vectoriel de $\K^n$.
+  \item Le \textbf{rang} de $A$ est $\mathrm{rg}(A) = \mathrm{rg}(f_A)$.
+\end{itemize}
+\end{defn}
+
+% [R222]
+\begin{encadre}{Remarque}
+$\mathrm{Ker}(A) = \{ X \in \K^p \mid AX = 0_{n,1} \}$ : système linéaire décrit par les lignes de $A$.
+
+Si $A = (C_1 | \dots | C_p)$, alors $\mathrm{Im}(A) = \mathrm{Vect}(C_1,\dots,C_p)$ et $\mathrm{rg}(A) = \mathrm{rg}(C_1,\dots,C_p) \le \min(p,n)$.
+\end{encadre}
+
+% [R223]
+\begin{thm}{Théorème du rang matriciel}{R223}
+Soit $A \in \mathcal{M}_{n,p}(\K)$. Alors
+\[ \mathrm{rg}(A) + \dim\big(\mathrm{Ker}(A)\big) = p, \]
+où $p$ est le nombre de colonnes de $A$.
+\end{thm}
+
+\renvoimethode{R224}{appliquer le théorème du rang à une matrice}
+\renvoiexemple{R225}{dimension d'un noyau}
+
+% [R226]
+\begin{thm}{Noyau d'une application et noyau de sa matrice}{R226}
+Soient $f \in \mathcal{L}(E,F)$, $A = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$, $x \in E$ et $X = \mathrm{Mat}_{\mathcal{B}}(x)$. Alors
+\[ x \in \mathrm{Ker}(f) \iff X \in \mathrm{Ker}(A) \iff AX = 0. \]
+\end{thm}
+
+% [R227]
+\begin{propriete}{Image d'une application et image de sa matrice}{R227}
+Soient $f \in \mathcal{L}(E,F)$, $A = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$, $y \in F$ et $Y = \mathrm{Mat}_{\mathcal{C}}(y)$. Alors :
+\begin{itemize}
+  \item $y \in \mathrm{Im}(f) \iff Y \in \mathrm{Im}(A)$, c'est-à-dire $Y \in \mathrm{Vect}(C_1,\dots,C_p)$ où $C_i$ est la $i$-ième colonne de $A$ ;
+  \item $\mathrm{rg}(f) = \mathrm{rg}(A)$.
+\end{itemize}
+\end{propriete}
+
+\renvoiexemple{R228}{noyau et image par la matrice}
+
+\renvoiexemple{R229}{matrice dans une autre base des polynômes}
+
+\subsubsection{Rang et inversibilité}
+
+% [R230]
+\begin{thm}{Rang d'une famille et rang de sa matrice}{R230}
+Soient $(u_1,\dots,u_p)$ une famille de vecteurs de $F$ et $\mathcal{C} = (v_1,\dots,v_n)$ une base quelconque de $F$. Alors
+\[ \dim \mathrm{Vect}(u_1,\dots,u_p) = \mathrm{rg}(u_1,\dots,u_p) = \mathrm{rg}\big(\mathrm{Mat}_{\mathcal{C}}(u_1,\dots,u_p)\big). \]
+En particulier, si $p = n$, la famille $(u_1,\dots,u_n)$ est une base de $F$ si et seulement si $\mathrm{rg}(u_1,\dots,u_n) = n$.
+\end{thm}
+
+% [R231]
+\begin{thm}{Invariance du rang par une matrice inversible}{R231}
+Le rang d'une matrice est invariant par multiplication par une matrice inversible : pour tous $A \in \mathcal{M}_{n,p}(\K)$, $P \in GL_p(\K)$ et $Q \in GL_n(\K)$,
+\[ \mathrm{rg}(AP) = \mathrm{rg}(A) \quad \text{et} \quad \mathrm{rg}(QA) = \mathrm{rg}(A). \]
+\end{thm}
+
+% [R232]
+\begin{propriete}{Rang d'un produit et de la transposée}{R232}
+Soient $A \in \mathcal{M}_{n,p}(\K)$ et $B \in \mathcal{M}_{p,q}(\K)$. Alors
+\[ \mathrm{rg}(AB) \le \min\big(\mathrm{rg}(A), \mathrm{rg}(B)\big) \quad \text{et} \quad \mathrm{rg}(A^{\top}) = \mathrm{rg}(A). \]
+\end{propriete}
+
+% [R233]
+\begin{thm}{Synthèse des notions de rang}{R233}
+Soient $f \in \mathcal{L}(E,F)$, $A = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$ et $S$ le système linéaire homogène associé à $A$. Alors
+\[ \mathrm{rg}(S) = \mathrm{rg}(A) = \mathrm{rg}\big(\mathrm{Mat}_{\mathcal{C}}(f(\mathcal{B}))\big) = \mathrm{rg}(f) = \dim \mathrm{Im}(f), \]
+où $\mathrm{rg}(A)$ (ou $\mathrm{rg}(S)$) se détermine en comptant le nombre de pivots de la matrice réduite échelonnée par lignes.
+
+De plus, $y \in \mathrm{Im}(f)$ si et seulement si $Y = \mathrm{Mat}_{\mathcal{C}}(y) \in \mathrm{Vect}(C_1,\dots,C_p)$ où $C_i$ est la $i$-ième colonne de $A$.
+\end{thm}
+
+% [R234]
+\begin{propriete}{Opérations élémentaires}{R234}
+Deux matrices équivalentes par lignes ou par colonnes ont même rang ; une fois échelonnée par l'algorithme du pivot de Gauss, le rang de $A$ est le nombre de pivots (non nuls). De plus, les opérations élémentaires sur les colonnes conservent $\mathrm{Im}(A)$ et celles sur les lignes conservent $\mathrm{Ker}(A)$.
+\end{propriete}
+
+% [R235]
+\renvoimethode{R235}{calculer le rang d'une famille de vecteurs}
+
+% [R236]
+\begin{thm}{Caractérisations de l'inversibilité}{R236}
+Soit $A \in \mathcal{M}_n(\K)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item $A \in GL_n(\K)$ ;
+  \item $\mathrm{Ker}(A) = \{0_{n,1}\}$ ;
+  \item $\mathrm{rg}(A) = n$ ;
+  \item les colonnes de $A$ forment une base de $\K^n$ ;
+  \item $\exists B \in \mathcal{M}_n(\K)$, $AB = I_n$ (dans ce cas $A^{-1} = B$).
+\end{enumerate}
+\end{thm}
+
+\renvoiexemple{R237}{rang d'une famille de polynômes}
+
+\renvoiexemple{R238}{image et rang d'un endomorphisme}
+
+\renvoiexemple{R239}{noyau, image et rang de deux matrices}
+
+\renvoiexemple{R240}{rang et expression d'un produit}
+
+\subsection{Changements de base}
+
+\subsubsection{Matrice de passage}
+
+Dans la suite de la partie B, $\dim(E) = n$, et $\mathcal{B} = (e_1,\dots,e_n)$, $\mathcal{B}' = (e'_1,\dots,e'_n)$ sont deux bases de $E$.
+
+% [R241]
+\begin{defn}{Matrice de passage}{R241}
+On appelle \textbf{matrice de passage de la base $\mathcal{B}$ à la base $\mathcal{B}'$}, notée $P_{\mathcal{B},\mathcal{B}'} \in \mathcal{M}_n(\K)$, la matrice des coordonnées des vecteurs de $\mathcal{B}'$ dans la base $\mathcal{B}$, c'est-à-dire $P_{\mathcal{B},\mathcal{B}'} = \mathrm{Mat}_{\mathcal{B}}(\mathcal{B}') = (p_{i,j})$ :
+\[ P_{\mathcal{B},\mathcal{B}'} = \begin{array}{c}
+\begin{matrix} e'_1 & \cdots & e'_j & \cdots & e'_n \end{matrix}\\[2pt]
+\begin{pmatrix} p_{1,1} & \cdots & p_{1,j} & \cdots & p_{1,n}\\ \vdots & & \vdots & & \vdots\\ p_{i,1} & \cdots & p_{i,j} & \cdots & p_{i,n}\\ \vdots & & \vdots & & \vdots\\ p_{n,1} & \cdots & p_{n,j} & \cdots & p_{n,n} \end{pmatrix}
+\end{array}
+\begin{matrix} \\ e_1\\ \vdots\\ e_i\\ \vdots\\ e_n \end{matrix}
+\qquad \text{avec } \forall j \in \intn{1}{n},\ e'_j = \sum_{i=1}^{n} p_{i,j}\, e_i. \]
+\end{defn}
+
+% [R242]
+\begin{thm}{Inversibilité de la matrice de passage}{R242}
+La matrice $P_{\mathcal{B},\mathcal{B}'}$ est inversible et $P_{\mathcal{B},\mathcal{B}'}^{-1} = P_{\mathcal{B}',\mathcal{B}}$.
+\end{thm}
+
+\principe{voir la matrice de passage comme la matrice de l'identité de $E$ entre deux bases ; l'identité est un isomorphisme ; lire la matrice de sa réciproque en échangeant les bases.}
+\renvoipreuve{R242}
+
+% [R243]
+\begin{encadre}{Remarque}
+$P_{\mathcal{B},\mathcal{B}'}$ est la matrice dans $\mathcal{B}$ de l'unique automorphisme de $E$ qui transforme $\mathcal{B}$ en $\mathcal{B}'$.
+\end{encadre}
+
+\subsubsection{Effet sur les coordonnées}
+
+% [R244]
+\begin{thm}{Changement de base pour les coordonnées}{R244}
+Soient $x \in E$, $X = \mathrm{Mat}_{\mathcal{B}}(x)$, $X' = \mathrm{Mat}_{\mathcal{B}'}(x')$ et $P = P_{\mathcal{B},\mathcal{B}'}$, avec $P \in GL_n(\R)$. Alors
+\[ X = PX' \iff X' = P^{-1}X. \]
+On a $X = PX'$.
+\end{thm}
+
+\principe{décomposer $x$ dans $\mathcal{B}'$ ; décomposer chaque $e'_j$ dans $\mathcal{B}$ ; regrouper les termes suivant les $e_i$ ; reconnaître le produit $PX'$.}
+\renvoipreuve{R244}
+\renvoiexemple{R246}{orbite elliptique dans un autre repère}
+
+\subsubsection{Effet sur la matrice d'une application linéaire}
+
+% [R247]
+\begin{thm}{Changement du couple de bases}{R247}
+Soient $f \in \mathcal{L}(E,F)$, $(\mathcal{B},\mathcal{C})$ et $(\mathcal{B}',\mathcal{C}')$ deux couples de bases de $E$ et $F$ respectivement. On note $A = \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$, $A' = \mathrm{Mat}_{\mathcal{B}',\mathcal{C}'}(f)$, $P = P_{\mathcal{B},\mathcal{B}'}$ et $Q = P_{\mathcal{C},\mathcal{C}'}$. Alors
+\[ A = QA'P^{-1} \quad \text{et} \quad A' = Q^{-1}AP. \]
+\end{thm}
+
+% [R248]
+\begin{thm}{Changement de base pour un endomorphisme}{R248}
+Soient $f \in \mathcal{L}(E)$, $A = \mathrm{Mat}_{\mathcal{B}}(f)$, $A' = \mathrm{Mat}_{\mathcal{B}'}(f)$ et $P = P_{\mathcal{B},\mathcal{B}'}$. Alors
+\[ A = PA'P^{-1} \iff A' = P^{-1}AP, \]
+et ces deux égalités sont vraies.
+\end{thm}
+
+% [R249]
+\begin{encadre}{Remarque}
+$A = PA'P^{-1}$, où $A$ est l'\og ancienne \fg{} matrice et $A'$ la \og nouvelle \fg{}, avec $P = \mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(u)$, $P \in GL_n(\K)$.
+\end{encadre}
+
+\renvoiexemple{R250}{vérification de la formule de changement de base}
+
+\renvoiexemple{R251}{diagonalisation et puissances d'une matrice}
+
+\subsubsection{Matrices semblables}
+
+% [R252]
+\begin{defn}{Matrices semblables}{R252}
+Soient $A, A' \in \mathcal{M}_n(\K)$. On dit que $A$ et $A'$ sont \textbf{semblables} lorsqu'il existe $P \in GL_n(\K)$ telle que $A' = P^{-1}AP$.
+\end{defn}
+
+% [R253]
+\begin{encadre}{Remarque}
+Si $A$ est la matrice d'un endomorphisme $f$ de $E$ dans une base $\mathcal{B}$, alors $A$ et $A'$ sont semblables si et seulement si $A'$ est la matrice du même endomorphisme $f$ dans une autre base $\mathcal{B}'$ de $E$ : deux matrices semblables représentent un même endomorphisme dans deux bases différentes.
+\end{encadre}
+
+% [R254]
+\begin{encadre}{Remarque}
+Les matrices $I_n$ et $0_n$ ne sont semblables qu'à elles-mêmes.
+\end{encadre}
+
+% [R255]
+\begin{propriete}{Rang de matrices semblables}{R255}
+Soient $A, A' \in \mathcal{M}_n(\K)$. Si $A$ et $A'$ sont semblables, alors $\mathrm{rg}(A) = \mathrm{rg}(A')$.
+\end{propriete}
+
+% [R256]
+\begin{defn}{Rang d'un endomorphisme}{R256}
+Soit $f \in \mathcal{L}(E)$. On appelle \textbf{rang} de $f$, noté $\mathrm{rg}(f)$, le rang de la matrice de $f$ dans n'importe quelle base $\mathcal{B}$ de $E$.
+\end{defn}
+
+\renvoiexemple{R257}{montrer que deux matrices sont semblables}
+
+\subsection{Matrices des endomorphismes remarquables}
+
+\subsubsection{Homothéties, projecteurs et symétries}
+
+Dans la suite, $\dim(E) = n$, $F$ et $G$ sont deux sous-espaces supplémentaires de $E$, $d = \dim(F)$, et $p$ désigne un projecteur.
+
+% [R258]
+\begin{propriete}{Matrice d'une homothétie}{R258}
+Soient $\lambda \in \K$ et $h_\lambda = \lambda\, \mathrm{id}_E$ l'homothétie de rapport $\lambda$. Alors, dans toute base $\mathcal{B}$ de $E$ :
+\[ \mathrm{Mat}_{\mathcal{B}}(h_\lambda) = \lambda I_p. \]
+\end{propriete}
+
+% [R259]
+\begin{propriete}{Matrice d'un projecteur dans une base adaptée}{R259}
+Soit $p$ le projecteur sur $F$ parallèlement à $G$, avec $F = \mathrm{Im}(p)$ et $G = \mathrm{Ker}(p)$. Si $\mathcal{B} = (e_1,\dots,e_d,e_{d+1},\dots,e_n)$ est une base adaptée à $E = \mathrm{Im}(p) \oplus \mathrm{Ker}(p)$, alors
+\[ \mathrm{Mat}_{\mathcal{B}}(p) = \mathrm{diag}(\underbrace{1,\dots,1}_{d}, \underbrace{0,\dots,0}_{n-d}), \qquad \mathrm{rg}(p) = d \quad \text{et} \quad \mathrm{tr}(p) = d. \]
+\end{propriete}
+
+% [R260]
+\begin{propriete}{Matrice d'une symétrie dans une base adaptée}{R260}
+Soit $s$ la symétrie par rapport à $F$ parallèlement à $G$, avec $F = \mathrm{Ker}(s - \mathrm{id}_E)$ et $G = \mathrm{Ker}(s + \mathrm{id}_E)$. Si $\mathcal{B} = (e_1,\dots,e_d,e_{d+1},\dots,e_n)$ est une base adaptée à $E = F \oplus G$, alors
+\[ \mathrm{Mat}_{\mathcal{B}}(s) = \mathrm{diag}(\underbrace{1,\dots,1}_{d}, \underbrace{-1,\dots,-1}_{n-d}), \qquad \mathrm{rg}(s) = n \quad \text{et} \quad \mathrm{tr}(s) = 2d - n. \]
+\end{propriete}
