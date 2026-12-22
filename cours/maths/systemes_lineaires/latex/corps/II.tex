@@ -56,7 +56,7 @@ On définit de façon analogue les systèmes triangulaires inférieurs.
 \subsubsection{Existence et unicité de la solution}
 % [R35]
 \begin{thm}{Solution d'un système triangulaire}{R35}
-Soit $(S)$ un système triangulaire de $n$ équations à $n$ inconnues. Alors $(S)$ possède une unique solution si et seulement si tous les coefficients diagonaux de $(T)$ sont non nuls.
+Soit $(S)$ un système triangulaire de $n$ équations à $n$ inconnues. Alors $(S)$ possède une unique solution si et seulement si tous les coefficients diagonaux de $(S)$ sont non nuls. \corrsource
 \end{thm}
 
 % [R36]
@@ -113,7 +113,7 @@ Les équations $(L_1),\dots,(L_r)$ sont appelées les \textbf{équations princip
 
 % [R44]
 \begin{defn}{Rang d'un système échelonné}{R44}
-L'entier $r$ s'appelle le \textbf{rang du système} $(E)$.
+L'entier $r$ s'appelle le \textbf{rang du système} $(S)$. \corrsource
 \end{defn}
 
 \subsubsection{Compatibilité et nombre de solutions}
@@ -188,7 +188,7 @@ et du système à $p-1$ inconnues
 \[(\hat S) : \left\{\begin{array}{l}\hat a_{2,2}x_2+\cdots+\hat a_{2,p}x_p=\hat b_2\\ \quad\vdots\\ \hat a_{n,2}x_2+\cdots+\hat a_{n,p}x_p=\hat b_n.\end{array}\right.\]
 Alors à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$, qui est le $p$-uplet
 \[\Big(\frac{1}{\hat a_{1,1}}\big(\hat b_1-\hat a_{1,2}x_2-\cdots-\hat a_{1,p}x_p\big),\ x_2,\dots,x_p\Big).\tag{$*$}\]
-L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(S)$.
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(\hat S)$. \corrsource
 \end{propriete}
 \principe{un $p$-uplet est solution de $(S)$ si et seulement s'il vérifie $(\mathcal{E})$ et si $(x_2,\dots,x_p)$ est solution de $(\hat S)$. Comme $\hat a_{1,1}\neq0$, l'équation $(\mathcal{E})$ détermine alors $x_1$ de façon unique.}
 \renvoipreuve{R57}

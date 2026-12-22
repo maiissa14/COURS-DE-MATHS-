@@ -83,7 +83,7 @@ Par conséquent, $(S)$ admet pour unique solution le triplet $(1,3,1)$.
 Pour appliquer la méthode du pivot de Gauss, il faut d'abord que le premier coefficient de la première ligne soit non nul. Comme ce n'est pas le cas ici, on échange les deux premières lignes par l'opération élémentaire $L_1\leftrightarrow L_2$ :
 \[\left\{\begin{array}{rcll}x_1-2x_2+3x_3+17x_4&=&4&L_1\leftrightarrow L_2\\ -x_2+2x_3+13x_4&=&5\\ -x_1+3x_2-3x_3-20x_4&=&-1\end{array}\right.\]
 Nous avons déjà un coefficient $1$ devant le $x_1$ de la première ligne. On dit que nous avons un \textbf{pivot} en position $(1,1)$ (première ligne, première colonne). Ce pivot sert de base pour éliminer tous les autres termes sur la même colonne.
-Il n'y a pas de terme $x_1$ sur le deuxième ligne. Faisons disparaître le terme $x_1$ de la troisième ligne ; pour cela on fait l'opération élémentaire $L_3\leftarrow L_3+L_1$ :
+Il n'y a pas de terme $x_1$ sur la deuxième ligne. Faisons disparaître le terme $x_1$ de la troisième ligne ; pour cela on fait l'opération élémentaire $L_3\leftarrow L_3+L_1$ :
 \[\left\{\begin{array}{rcll}x_1-2x_2+3x_3+17x_4&=&4\\ -x_2+2x_3+13x_4&=&5\\ x_2-3x_4&=&3&L_3\leftarrow L_3+L_1\end{array}\right.\]
 On change le signe de la seconde ligne ($L_2\leftarrow-L_2$) pour faire apparaître $1$ au coefficient du pivot $(2,2)$ (deuxième ligne, deuxième colonne) :
 \[\left\{\begin{array}{rcll}x_1-2x_2+3x_3+17x_4&=&4\\ x_2-2x_3-13x_4&=&-5&L_2\leftarrow-L_2\\ x_2-3x_4&=&3\end{array}\right.\]

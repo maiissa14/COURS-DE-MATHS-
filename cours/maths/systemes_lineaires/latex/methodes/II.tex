@@ -5,7 +5,7 @@
 \seraccrocheA{II.B.2}
 \Pour résoudre un système triangulaire à coefficients diagonaux non nuls.
 
-Soit $(S)$ est un système triangulaire à coefficients diagonaux non nuls :
+Soit $(S)$ un système triangulaire à coefficients diagonaux non nuls :
 \[(S)\ \left\{\begin{array}{l}
 \boldsymbol{a_{1,1}}x_1+a_{1,2}x_2+\cdots+a_{1,n}x_n=b_1\\
 \qquad \boldsymbol{a_{2,2}}x_2+\cdots+a_{2,n}x_n=b_2\\
@@ -67,7 +67,7 @@ On obtient un système équivalent à $(S)$ de la forme :
 \item On commence par repérer un coefficient non nul $a_{i,j}$, appelé \textbf{pivot}. Un tel pivot existe par hypothèse.
 \item Par échange de lignes et éventuellement permutation des inconnues, on \emph{ramène} le pivot en première position. On a ainsi obtenu l'équivalence (avec $a^{(1)}_{1,1}\neq0$) :
 \[(S)\iff\left\{\begin{array}{l}\boldsymbol{a^{(1)}_{1,1}}x_1+a^{(1)}_{1,2}x_2+\cdots+a^{(1)}_{1,p}x_p=b^{(1)}_1\quad(L_1)\\ \boxed{\begin{array}{l}a^{(1)}_{2,1}x_1+a^{(1)}_{2,2}x_2+\cdots+a^{(1)}_{2,p}x_p=b^{(1)}_2\\ \quad\vdots\\ a^{(1)}_{n,1}x_1+a^{(1)}_{n,2}x_2+\cdots+a^{(1)}_{n,p}x_p=b^{(1)}_n\end{array}}\ (S^{(1)})\end{array}\right.\]
-\item On échelonne le système en \textbf{éliminant} l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot. Par exemple, on peut effectuer pour $i\in\intn{2}{n}$ l'opération élémentaire $L_i\leftarrow L_i-\dfrac{a^{(1)}_{i_1}}{a^{(1)}_{1,1}}L_1$. On se ramène ainsi à un système du type :
+\item On échelonne le système en \textbf{éliminant} l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot. Par exemple, on peut effectuer pour $i\in\intn{2}{n}$ l'opération élémentaire $L_i\leftarrow L_i-\dfrac{a^{(1)}_{i,1}}{a^{(1)}_{1,1}}L_1$. On se ramène ainsi à un système du type :
 \[(S)\iff\left\{\begin{array}{l}\boldsymbol{a^{(1)}_{1,1}}x_1+a^{(1)}_{1,2}x_2+\cdots+a^{(1)}_{1,p}x_p=b^{(1)}_1\quad(L_1)\\ \boxed{\begin{array}{l}a^{(2)}_{2,2}x_2+\cdots+a^{(2)}_{2,p}x_p=b^{(2)}_2\\ \quad\vdots\\ a^{(2)}_{n,2}x_2+\cdots+a^{(2)}_{n,p}x_p=b^{(2)}_n\end{array}}\ (S^{(2)})\end{array}\right.\]
 \item Deux cas se présentent :
 \begin{itemize}
