@@ -1,0 +1,113 @@
+\partieannexe{I}{Déterminants dans le plan et dans l'espace}
+
+% [R15]
+\exemple{Déterminants des vecteurs de base}{R15}
+$\det(\vec\imath,\vec\jmath)=1$ et $\det(\vec\jmath,\vec\imath)=-1$.
+
+% [R30]
+\exemple{Déterminants nuls}{R30}
+$\det(\vec\imath,\vec\imath)=\det(\vec\jmath,\vec\jmath)=0$.
+
+% [R31]
+\exemple{Aire et angle orienté}{R31}
+Soient $\vec u=-\vec\imath+2\vec\jmath$ et $\vec v=3\vec\imath+\vec\jmath$. Calculer l'aire du parallélogramme engendré par $\vec u$ et $\vec v$ et la mesure de l'angle orienté $(\vec u,\vec v)$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R32]
+\exemple{Aire d'un parallélogramme}{R32}
+Calculer l'aire du parallélogramme défini par les vecteurs $\begin{pmatrix}7\\3\end{pmatrix}$ et $\begin{pmatrix}1\\4\end{pmatrix}$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R49]
+\exemple{Calcul d'un déterminant d'ordre 2}{R49}
+Pour $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\det(A)=1\times4-2\times3=-2$.
+
+% [R50]
+\exemple{Identité et matrices triangulaires}{R50}
+$\det(I_2)=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1$. Plus généralement, le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux :
+\[\begin{vmatrix}a&b\\0&d\end{vmatrix}=ad=\begin{vmatrix}a&0\\c&d\end{vmatrix}.\]
+
+% [R51]
+\exemple{Déterminants d'ordres 2 et 3}{R51}
+Calculer le déterminant de $A=\begin{pmatrix}2&3\\4&5\end{pmatrix}$ et de $B=\begin{pmatrix}1&1&-1\\0&1&1\\1&0&0\end{pmatrix}$.
+
+\rubrique{Correction.}
+$\det(A)=\begin{vmatrix}2&3\\4&5\end{vmatrix}=2\times5-4\times3$.
+
+\[\begin{aligned}\det(B)&=\begin{pmatrix}1\\0\\1\end{pmatrix}\cdot\left[\begin{pmatrix}1\\1\\0\end{pmatrix}\wedge\begin{pmatrix}-1\\1\\0\end{pmatrix}\right]=1\times\begin{vmatrix}1&1\\0&0\end{vmatrix}+0\times(-1)+1\times\begin{vmatrix}1&-1\\1&1\end{vmatrix}\\&=1\times0-0+1\times2=2.\end{aligned}\]
+
+% [R52]
+\exemple{Condition d'inversibilité à l'ordre 2}{R52}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ avec $(a,b,c,d)\in\R^4$. À quelle condition nécessaire et suffisante $A$ est-elle inversible ?
+
+\rubrique{Correction.}
+$A$ est inversible $\iff\det(A)\neq0\iff ad-bc\neq0$.
+
+% [R53]
+\exemple{Opérations sur des matrices numériques d'ordre 2}{R53}
+Pour $A=\begin{pmatrix}1&2\\5&3\end{pmatrix}$ et $B=\begin{pmatrix}-7&8\\-9&5\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R54]
+\exemple{Opérations sur des matrices littérales d'ordre 2}{R54}
+Pour $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $B=\begin{pmatrix}a'&0\\c'&d'\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R67]
+\exemple{Volume et distance d'un point à un plan}{R67}
+Soient les points $A(-1,0,2)$, $B(1,1,1)$, $C(2,-1,2)$ et $D(2,1,0)$. Calculer le volume du parallélogramme engendré par $(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})$ et la distance de $D$ à $(ABC)$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R68]
+\exemple{Volume d'un parallélépipède}{R68}
+Calculer le volume du parallélépipède défini par les vecteurs $(2,1,1)^\top$, $(1,1,4)^\top$, $(1,3,1)^\top$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R71]
+\exemple{Linéarité et échange de deux vecteurs}{R71}
+\begin{itemize}[nosep]
+\item $\det(\vec u,\vec v+\lambda\vec v\,',\vec w)=\det(\vec u,\vec v,\vec w)+\lambda\det(\vec u,\vec v\,',\vec w)$.
+\item $\det(\vec w,\vec v,\vec u)=-\det(\vec u,\vec v,\vec w)$.
+\end{itemize}
+
+% [R86]
+\exemple{Matrices triangulaires d'ordre 3}{R86}
+En utilisant la formule à six termes (propriété~\ref{e:R77}), on obtient :
+\[\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\0&a_{2,2}&a_{2,3}\\0&0&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}\qquad\text{et}\qquad\begin{vmatrix}a_{1,1}&0&0\\a_{2,1}&a_{2,2}&0\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}.\]
+
+% [R87]
+\exemple{Calcul par la règle de Sarrus}{R87}
+Calculons le déterminant de la matrice $A=\begin{pmatrix}2&1&0\\1&-1&3\\3&2&1\end{pmatrix}$. Par la règle de Sarrus :
+\[\det(A)=2\times(-1)\times1+1\times3\times3+0\times1\times2-3\times(-1)\times0-2\times3\times2-1\times1\times1=-6.\]
+
+% [R83]
+\textit{Figure à extraire : source L5, page 2, légende « Règle de Sarrus appliquée à l'exemple, diagonales tracées ».}
+
+% [R88]
+\exemple{Déterminant de l'identité d'ordre 3}{R88}
+$\det(I_3)=1$.
+
+% [R89]
+\exemple{Opérations sur des matrices d'ordre 3}{R89}
+Pour $A=\begin{pmatrix}2&0&1\\2&-1&2\\3&1&0\end{pmatrix}$ et $B=\begin{pmatrix}1&2&3\\0&2&2\\0&0&3\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
+
+\textit{Aucune correction n'est donnée dans la source.}
+
+% [R97]
+\exemple{Aires orientées de quatre parallélogrammes}{R97}
+% [R96]
+\textit{Figure à extraire : source L6, page 6, légende « Quatre parallélogrammes quadrillés et leurs déterminants ».}
+\[\begin{vmatrix}0&2\\\frac32&0\end{vmatrix}=-3\qquad\begin{vmatrix}2&0\\\frac12&1\end{vmatrix}=2\qquad\begin{vmatrix}2\cos\theta&-2\sin\theta\\2\sin\theta&2\cos\theta\end{vmatrix}=4\qquad\begin{vmatrix}2&\frac12\\\frac12&2\end{vmatrix}=\frac{15}4\]
+
+% [R104]
+\exemple{Calculs d'aires et de volumes orientés}{R104}
+% [R103]
+\textit{Figure à extraire : source L6, page 1, légende « Trois dessins illustrant la multilinéarité ».}
+\[\det_{\mathcal B}\Bigl(2e_2,\frac{3e_1}2\Bigr)=2\times\frac32\det_{\mathcal B}(e_2,e_1)=-3\det_{\mathcal B}(\mathcal B)=-3,\]
+\[\det_{\mathcal B}(2\vec u,2\vec v,2\vec w)=2^3\det_{\mathcal B}(\vec u,\vec v,\vec w),\qquad\det_{\mathcal B}(\vec u+\vec u\,',\vec v)=\det_{\mathcal B}(\vec u,\vec v)+\det_{\mathcal B}(\vec u\,',\vec v).\]

@@ -1,0 +1,92 @@
+\partieannexe{I}{Déterminants dans le plan et dans l'espace}
+
+% [R21]
+\preuve{Propriété~\ref{e:R20}}{R21}
+Traitons le cas de la dimension 2. Notons $\vec u=\begin{pmatrix}a\\c\end{pmatrix}$ et $\vec v=\begin{pmatrix}b\\d\end{pmatrix}$.
+
+Le résultat est vrai si $\vec u=\begin{pmatrix}a\\0\end{pmatrix}$ et $\vec v=\begin{pmatrix}0\\d\end{pmatrix}$. En effet, on a alors affaire à un rectangle de côtés $|a|$ et $|d|$, donc d'aire $|ad|$, alors que le déterminant de la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$.
+
+% [R27]
+\textit{Figure à extraire : source L5, page 3, légende « Rectangle de côtés $a$ et $d$ dans un repère ».}
+
+Si les vecteurs $\vec u$ et $\vec v$ sont colinéaires, alors le parallélogramme est aplati, donc d'aire nulle ; on calcule facilement que lorsque deux vecteurs sont colinéaires, leur déterminant est nul.
+
+Dans la suite, on suppose que les vecteurs ne sont pas colinéaires. Si $a\neq0$, alors $\vec v\,'=\vec v-\dfrac ba\vec u$ est un vecteur vertical : $\vec v\,'=\begin{pmatrix}0\\d-\frac bac\end{pmatrix}$. L'opération consistant à remplacer $\vec v$ par $\vec v\,'$ ne change pas l'aire du parallélogramme (c'est comme si on avait coupé un triangle et qu'on l'avait collé à la place d'un autre triangle).
+
+% [R28]
+\textit{Figure à extraire : source L5, page 3, légende « Transformation d'un parallélogramme en un parallélogramme de même aire ».}
+
+Cette opération ne change pas non plus le déterminant, car on a toujours :
+\[\det(\vec u,\vec v\,')=\det\begin{pmatrix}a&0\\b&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
+On pose alors $\vec u\,'=\begin{pmatrix}a\\0\end{pmatrix}$ : c'est un vecteur horizontal. Encore une fois, l'opération consistant à remplacer $\vec u$ par $\vec u\,'$ ne change ni l'aire des parallélogrammes ni le déterminant, car
+\[\det(\vec u\,',\vec v\,')=\det\begin{pmatrix}a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
+
+% [R29]
+\textit{Figure à extraire : source L5, page 4, légende « Parallélogramme ramené à un rectangle ».}
+
+On s'est donc ramené au premier cas d'un rectangle aux côtés parallèles aux axes, pour lequel le résultat est déjà acquis. Le cas tridimensionnel se traite de façon analogue.
+\finpreuve
+
+% [R34]
+\preuve{Proposition~\ref{e:R33}}{R34}
+\textit{Bilinéarité.} On note $\vec u=x\vec\imath+y\vec\jmath$, $\vec v=x'\vec\imath+y'\vec\jmath$ et $\vec w=x''\vec\imath+y''\vec\jmath$. Alors $\lambda\vec u+\vec v=(\lambda x+x')\vec\imath+(\lambda y+y')\vec\jmath$ et
+\[\begin{aligned}\det(\lambda\vec u+\vec v,\vec w)&=\begin{vmatrix}\lambda x+x'&x''\\\lambda y+y'&y''\end{vmatrix}=(\lambda x+x')y''-x''(\lambda y+y')\\&=\lambda(xy''-x''y)+(x'y''-x''y')\\&=\lambda\begin{vmatrix}x&x''\\y&y''\end{vmatrix}+\begin{vmatrix}x'&x''\\y'&y''\end{vmatrix}=\lambda\det(\vec u,\vec w)+\det(\vec v,\vec w).\end{aligned}\]
+On obtient de même $\det(\vec u,\lambda\vec v+\vec w)=\lambda\det(\vec u,\vec v)+\det(\vec u,\vec w)$.
+
+\textit{Antisymétrie.}
+\[\det(\vec v,\vec u)=\begin{vmatrix}x'&x\\y'&y\end{vmatrix}=x'y-y'x=-(xy'-yx')=-\begin{vmatrix}x&x'\\y&y'\end{vmatrix}=-\det(\vec u,\vec v).\]
+\finpreuve
+
+% [R37]
+\preuve{Théorème~\ref{e:R36}}{R37}
+Si $\vec u=x\vec\imath+y\vec\jmath$ et $\vec v=x'\vec\imath+y'\vec\jmath$, alors :
+\[\begin{aligned}\det(\vec u,\vec v)&=\det(x\vec\imath+y\vec\jmath,\,x'\vec\imath+y'\vec\jmath)=x\det(\vec\imath,x'\vec\imath+y'\vec\jmath)+y\det(\vec\jmath,x'\vec\imath+y'\vec\jmath)\\&=xx'\det(\vec\imath,\vec\imath)+xy'\det(\vec\imath,\vec\jmath)+yx'\det(\vec\jmath,\vec\imath)+yy'\det(\vec\jmath,\vec\jmath)\\&=(xy'-yx')\det(\vec\imath,\vec\jmath)=xy'-yx'.\end{aligned}\]
+\finpreuve
+
+% [R41]
+\preuve{Propriété~\ref{e:R40}}{R41}
+Posons $\varphi:\begin{pmatrix}a&b\\c&d\end{pmatrix}\mapsto ad-bc$.
+\begin{itemize}[nosep]
+\item Soient $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $B=\begin{pmatrix}a'&b\\c'&d\end{pmatrix}$ et $(\lambda,\mu)\in\K^2$. Alors on a :
+\[\varphi(\lambda A+\mu B)=(\lambda a+\mu a')d-(\lambda c+\mu c')b=\lambda(ad-bc)+\mu(a'd-bc')=\lambda\varphi(A)+\mu\varphi(B).\]
+Cela montre que l'application $\varphi$ est linéaire par rapport à la première colonne de sa variable. On montre de même la linéarité par rapport à la seconde colonne.
+\item Soient $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $B=\begin{pmatrix}b&a\\d&c\end{pmatrix}$. Alors $\varphi(B)=bc-ad=-(ad-bc)=-\varphi(A)$, ce qui montre que l'application $\varphi$ est antisymétrique par rapport aux colonnes de sa variable.
+\item Enfin, $\varphi(I_2)=1\times1-0\times0=1$.
+\end{itemize}
+D'après le théorème~\ref{e:R39}, pour tout $A\in\mathcal M_2(\K)$, on a $\varphi(A)=\det(A)$.
+\finpreuve
+
+% [R46]
+\preuve{Théorème~\ref{e:R45} (première preuve)}{R46}
+Soit $f$ l'endomorphisme canoniquement associé à $A$. Les colonnes de la matrice $A$ s'interprètent alors comme les coordonnées des vecteurs $\vec u=f(e_1)=ae_1+ce_2$ et $\vec v=f(e_2)=be_1+de_2$.
+
+$A$ est inversible $\iff f$ est un automorphisme $\iff f$ est surjective $\iff\mathrm{Im}(f)=\R^2$ (car $\R^2$ est de dimension finie). Ainsi, $A$ est inversible si et seulement si la famille $(\vec u,\vec v)$ engendre un espace de dimension 2 ; il suffit donc que la famille $(\vec u,\vec v)$ soit libre (et donc une base). Finalement, $A$ est inversible si et seulement si $\det(\vec u,\vec v)=ad-bc\neq0$.
+\finpreuve
+
+% [R47]
+\preuve{Théorème~\ref{e:R45} (seconde preuve)}{R47}
+On calcule le produit matriciel :
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}\qquad(*).\]
+\begin{itemize}[nosep]
+\item Si $ad-bc\neq0$, alors
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\times\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=I_2=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}.\]
+Dans ce cas, $A$ est inversible d'inverse $A^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+\item Si $ad-bc=0$, alors $A$ n'est pas inversible. Sinon, en multipliant $(*)$ par $A^{-1}$ à gauche, on obtient $A^{-1}A\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=A^{-1}0=0$. On obtiendrait $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=0$, c'est-à-dire $a=b=c=d=0$, et par conséquent $A=0$, ce qui contredit l'inversibilité de la matrice $A$.
+\end{itemize}
+\finpreuve
+
+% [R78]
+\preuve{Propriété~\ref{e:R77}}{R78}
+Posons
+\[\begin{aligned}\varphi:A\mapsto{}&a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3}\\&-a_{3,1}a_{2,2}a_{1,3}-a_{1,1}a_{3,2}a_{2,3}-a_{2,1}a_{1,2}a_{3,3}.\end{aligned}\]
+\begin{itemize}[nosep]
+\item Soient $A\in\mathcal M_3(\K)$ et $B\in\mathcal M_3(\K)$ obtenue en remplaçant la première colonne de $A$ par la colonne $\begin{pmatrix}a'_{1,1}\\a'_{2,1}\\a'_{3,1}\end{pmatrix}$. Soit $(\lambda,\mu)\in\K^2$. Alors on a :
+\[\begin{aligned}\varphi(\lambda A+\mu B)={}&(\lambda a_{1,1}+\mu a'_{1,1})a_{2,2}a_{3,3}+(\lambda a_{2,1}+\mu a'_{2,1})a_{3,2}a_{1,3}+(\lambda a_{3,1}+\mu a'_{3,1})a_{1,2}a_{2,3}\\&-(\lambda a_{3,1}+\mu a'_{3,1})a_{2,2}a_{1,3}-(\lambda a_{1,1}+\mu a'_{1,1})a_{3,2}a_{2,3}-(\lambda a_{2,1}+\mu a'_{2,1})a_{1,2}a_{3,3}\\={}&\lambda\varphi(A)+\mu\varphi(B).\end{aligned}\]
+Cela montre que l'application $\varphi$ est linéaire par rapport à la première colonne de sa variable. On montre de même la linéarité par rapport aux deux autres colonnes.
+\item Soient $A\in\mathcal M_3(\K)$ et $B$ obtenue en échangeant les deux premières colonnes de la matrice $A$. Alors on a :
+\[\begin{aligned}\varphi(B)={}&a_{1,2}a_{2,1}a_{3,3}+a_{2,2}a_{3,1}a_{1,3}+a_{3,2}a_{1,1}a_{2,3}\\&-a_{3,2}a_{2,1}a_{1,3}-a_{1,2}a_{3,1}a_{2,3}-a_{2,2}a_{1,1}a_{3,3}=-\varphi(A),\end{aligned}\]
+ce qui montre que l'application $\varphi$ est antisymétrique par rapport aux deux premières colonnes de sa variable. On démontre de même que $\varphi$ est antisymétrique par rapport aux colonnes de sa variable.
+\item Enfin, on a directement $\varphi(I_3)=1$.
+\end{itemize}
+D'après le théorème~\ref{e:R76}, pour tout $A\in\mathcal M_3(\K)$, on a $\varphi(A)=\det(A)$.
+\finpreuve
