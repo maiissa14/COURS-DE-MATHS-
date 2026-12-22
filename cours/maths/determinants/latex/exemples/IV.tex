@@ -1,0 +1,106 @@
+\partieannexe{IV}{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+% [R307]
+\exemple{La base dans elle-même}{R307} Comme $\mathrm{Mat}_{\mathcal B}(\mathcal B)=I_n$, on a $\det_{\mathcal B}(\mathcal B)=1$.
+
+% [R308]
+\exemple{Les colonnes d'une matrice}{R308} Dans la suite, on note $\mathcal B_0$ la base canonique de l'espace considéré. Si $\mathcal B_0$ est la base canonique de $\K^n$ et $C_1,\dots,C_n$ les colonnes d'une matrice $A$, on a $\det(A)=\det_{\mathcal B_0}(C_1,\dots,C_n)$.
+
+% [R309]
+\exemple{Deux bases différentes}{R309} Soient $u=\begin{pmatrix}1\\2\end{pmatrix}$ et $v=\begin{pmatrix}-1\\2\end{pmatrix}$ deux vecteurs de $\R^2$, dont la base canonique est notée $\mathcal B_0=(e_1,e_2)$. Notons $\mathcal B=(u,v)$. Calculer le déterminant de la famille $(u,v)$ dans la base $\mathcal B_0$, puis dans la base $\mathcal B$.
+
+\textit{Solution.} On a $\mathrm{Mat}_{\mathcal B_0}(\mathcal B)=\begin{pmatrix}1&-1\\2&2\end{pmatrix}$, donc
+\[\det_{\mathcal B_0}(\mathcal B)=\begin{vmatrix}1&-1\\2&2\end{vmatrix}=4.\]
+Ce déterminant est non nul, alors $M$ est inversible, donc $\mathcal B$ est une base. Puisque $u=1u+0v$ et $v=0u+1v$, on a $\mathrm{Mat}_{\mathcal B}(\mathcal B)=\begin{pmatrix}1&0\\0&1\end{pmatrix}$, donc $\det_{\mathcal B}(\mathcal B)=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1$.
+
+% [R310]
+\exemple{Un déterminant dans une base du plan}{R310} Dans $\R^2$, on considère $u_1=(-1,2)$, $u_2=(1,1)$, $v_1=(3,1)$ et $v_2=(2,-3)$. Montrer que $\mathcal B=(u_1,u_2)$ est une base de $\R^2$ et calculer $\det_{\mathcal B}(v_1,v_2)$.
+
+% [R323]
+\exemple{Une famille qui est une base}{R323} Soient $E=\R^3$ et $\mathcal B=(e_1,e_2,e_3)$ une base de $E$. Justifier que la famille $\mathcal F=(u,v,w)$, avec $u=e_1+e_3$, $v=e_2+e_3$ et $w=-e_1+e_2+e_3$, est une base de $E$.
+
+\textit{Solution.} En développant par rapport à la première colonne :
+\[\det_{\mathcal B}(\mathcal F)=\begin{vmatrix}1&0&-1\\0&1&1\\1&1&1\end{vmatrix}=1\cdot\begin{vmatrix}1&1\\1&1\end{vmatrix}+1\cdot\begin{vmatrix}0&-1\\1&1\end{vmatrix}=1.\]
+Ce déterminant est non nul, donc $\mathcal F$ est une base de $E$.
+
+% [R324]
+\exemple{Une famille liée}{R324} Soient $E=\R^3$, $u=\begin{pmatrix}1\\2\\1\end{pmatrix}$, $v=\begin{pmatrix}-1\\0\\1\end{pmatrix}$ et $w=\begin{pmatrix}3\\4\\1\end{pmatrix}$. Justifier que la famille $\mathcal F=(u,v,w)$ est liée.
+
+\textit{Solution.} On note $\mathcal B_0=(e_1,e_2,e_3)$ la base canonique. En développant par rapport à la deuxième colonne :
+\[\det_{\mathcal B_0}(\mathcal F)=\begin{vmatrix}1&-1&3\\2&0&4\\1&1&1\end{vmatrix}=1\cdot\begin{vmatrix}2&4\\1&1\end{vmatrix}-1\cdot\begin{vmatrix}1&3\\2&4\end{vmatrix}=-2+2=0,\]
+donc $\mathcal F$ est liée. On a $w=2u\cdot v$.
+
+% [R325]
+\exemple{Base selon deux paramètres}{R325} Pour quelles valeurs de $a,b\in\R$ les vecteurs $\begin{pmatrix}0\\a\\b\end{pmatrix}$, $\begin{pmatrix}a\\b\\0\end{pmatrix}$, $\begin{pmatrix}b\\0\\a\end{pmatrix}$ forment-ils une base de $\R^3$ ?
+
+\textit{Solution.} Il suffit de calculer le déterminant
+\[\begin{vmatrix}0&a&b\\a&b&0\\b&0&a\end{vmatrix}=-a^3-b^3.\]
+Conclusion : si $a^3\neq-b^3$, les trois vecteurs forment une base de $\R^3$ ; si $a^3=-b^3$, les trois vecteurs sont liés. (Exercice : montrer que $a^3+b^3=0$ si et seulement si $a=-b$.)
+
+% [R326]
+\exemple{Base selon deux paramètres, exercice}{R326} Pour quelles valeurs de $a,b\in\R$ les vecteurs suivants forment-ils une base de $\R^3$ ?
+\[\begin{pmatrix}a\\1\\b\end{pmatrix},\quad\begin{pmatrix}2a\\1\\b\end{pmatrix},\quad\begin{pmatrix}3a\\1\\-2b\end{pmatrix}.\]
+
+% [R327]
+\exemple{Engendrer l'espace selon un paramètre}{R327} Soient $u_1=(1,1,m)$, $u_2=(1,m,1)$, $u_3=(m,1,1)$, $\mathcal F=(u_1,u_2,u_3)$ et $H=\mathrm{Vect}(\mathcal F)$. Pour quelles valeurs de $m$ a-t-on $H=\R^3$ ? Préciser $H$ si ce n'est pas le cas.
+
+% [R328]
+\exemple{Compléter une base de polynômes}{R328} Dans la suite, $P$ désigne aussi un polynôme. Trouver l'ensemble des polynômes $P$ tels que $(X^2+1,\,X^2+X,\,P)$ est une base de $\R_2[X]$.
+
+% [R340]
+\exemple{Permutation circulaire d'une base}{R340} Soit $\mathcal B=(e_1,\dots,e_n)$ une base de $E$. L'endomorphisme $f$ de $E$ défini par $f(e_i)=e_{i+1}$ pour tout $i\in\intn{1}{n-1}$ et $f(e_n)=e_1$ a pour matrice dans la base $\mathcal B$ :
+\[A=\begin{pmatrix}0&0&0&\cdots&0&1\\1&0&0&\cdots&0&0\\0&1&0&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&\ddots&0&\vdots\\\vdots&&\ddots&\ddots&0&0\\0&\cdots&\cdots&0&1&0\end{pmatrix}.\]
+En échangeant la colonne $\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix}$ avec la colonne précédente, on obtient :
+\[\det(A)=-\det\begin{pmatrix}0&0&0&\cdots&0&1&0\\1&0&0&\cdots&0&0&0\\0&1&0&\ddots&\vdots&\vdots&\vdots\\\vdots&\ddots&\ddots&\ddots&0&0&\vdots\\\vdots&\ddots&\ddots&\ddots&0&0&\vdots\\\vdots&&\ddots&\ddots&1&0&0\\0&\cdots&\cdots&0&0&0&1\end{pmatrix}.\]
+On réitère ce procédé de proche en proche, en échangeant successivement cette même colonne avec sa précédente, jusqu'à obtenir
+\[\det(A)=(-1)^{n-1}\det(I_n)=(-1)^{n-1}.\]
+On en déduit que $\det(f)=(-1)^{n-1}$.
+
+% [R341]
+\exemple{La transposition des matrices d'ordre 2}{R341} Soit $f:\mathcal M_2(\R)\to\mathcal M_2(\R)$, $M\mapsto M^\top$. Calculer $\det(f)$.
+
+\textit{Solution.} Soit $\mathcal B_0=(E_{1,1},E_{1,2},E_{2,1},E_{2,2})$ la base canonique de $\mathcal M_2(\R)$, avec
+\[E_{1,1}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\ E_{1,2}=\begin{pmatrix}0&1\\0&0\end{pmatrix},\ E_{2,1}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\ E_{2,2}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.\]
+Remarque : $\mathrm{Mat}_{\mathcal B'}(E_{1,1})=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}$, etc. On a $f(E_{1,1})=E_{1,1}^\top=E_{1,1}$, $f(E_{1,2})=E_{1,2}^\top=E_{2,1}$, etc. Ainsi
+\[\mathrm{Mat}_{\mathcal B_0}(f)=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.\]
+En développant deux fois par rapport à la première colonne :
+\[\det(f)=\begin{vmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{vmatrix}=1\cdot\begin{vmatrix}0&1&0\\1&0&0\\0&0&1\end{vmatrix}=-1\cdot\begin{vmatrix}1&0\\0&1\end{vmatrix}=-1.\]
+
+% [R344]
+\exemple{L'identité}{R344} Comme l'endomorphisme $\mathrm{id}_E$ a pour matrice $I_n$ dans n'importe quelle base de $E$, on obtient que $\det(\mathrm{id}_E)=1$.
+
+% [R351]
+\exemple{Les homothéties}{R351} Si $h\in\mathcal L(E)$ est une homothétie de rapport $\lambda$, alors, en notant $\mathcal B$ une base de $E$, on a $\mathrm{Mat}_{\mathcal B}(h)=\lambda I_n$, donc $\det(h)=\det(\lambda I_n)=\lambda^n$.
+
+% [R352]
+\exemple{Composées qui ne commutent pas}{R352} Si $(f,g)\in\mathcal L(E)^2$, alors $\det(f\circ g)=\det(g\circ f)$, même si en général $f\circ g\neq g\circ f$.
+
+% [R353]
+\exemple{Un endomorphisme de carré égal à l'opposé de l'identité}{R353} On suppose que $E$ est un \R-espace vectoriel de dimension finie $n$ et qu'il existe $f\in\mathcal L(E)$ tel que $f^2=-\mathrm{id}_E$. Alors, par passage au déterminant,
+\[\det(f)^2=\det(f^2)=\det(-\mathrm{id}_E)=(-1)^n,\]
+donc $n=\dim E$ est un entier pair puisque $\det(f)^2$ est un réel positif.
+
+% [R362]
+\exemple{Un automorphisme d'un espace de polynômes}{R362} Soit $n$ un entier naturel. On définit l'application $f:P(X)\mapsto X^n\cdot P\bigl(\tfrac1X\bigr)$ sur l'espace $E=\R_n[X]$. Montrons que $f$ est un automorphisme de $E$.
+
+On vérifierait tout d'abord que la formule proposée est encore un polynôme de degré inférieur ou égal à $n$ et que $f$ est linéaire. La matrice $A\in\mathcal M_{n+1}(\R)$ représentant l'endomorphisme $f$ dans la base canonique $\mathcal B_0=(1,X,\dots,X^n)$ de $\R_n[X]$ ne comporte pratiquement que des zéros, avec une diagonale de 1 partant du coin en bas à gauche vers le coin opposé :
+\[A=\begin{pmatrix}0&\cdots&&0&1\\0&\cdots&&1&0\\\vdots&&&&\vdots\\0&1&&\cdots&0\\1&0&&\cdots&0\end{pmatrix}.\]
+Il ne reste plus qu'à calculer $\det(A)$. Dans la suite, on note $D_{n+1}$ le déterminant de la matrice $A\in\mathcal M_{n+1}(\R)$ ci-dessus. On en déduit, par développement par rapport à la dernière colonne :
+\[D_{n+1}=(-1)^{n+2}\cdot D_n=(-1)^n\cdot D_n.\]
+De fil en aiguille, on aboutit à :
+\[D_{n+1}=(-1)^n\cdot(-1)^{n-1}\cdot D_{n-1}=\dots=(-1)^{\frac{n(n+1)}{2}}.\]
+En particulier, $\det(f)$ est non nul : d'après le théorème~\ref{e:R354}, $f$ est un automorphisme de $E$.
+
+% [R363]
+\exemple{Un automorphisme induit sur les polynômes}{R363} Soit $f$ définie sur $\R[X]$ par $f(P)=P(X+1)-P'$. Montrer que $f$ induit un automorphisme de $\R_3[X]$.
+
+% [R365]
+\exemple{Un parallélogramme et son image}{R365} Figure à extraire : L6, page 12, « quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme ».
+
+% [R366]
+\exemple{Un endomorphisme qui double les aires}{R366} On note $\mathcal B_0$ la base canonique de $\R^2$ et $f$ l'endomorphisme défini par $f(x,y)=(x+y,\,y-x)$. On considère la famille $(u_1,u_2)$ telle que
+\[\mathrm{Mat}_{\mathcal B_0}(f)=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad\mathrm{Mat}_{\mathcal B_0}(u_1,u_2)=\begin{pmatrix}2&-1\\1&1\end{pmatrix},\]
+\[\mathrm{Mat}_{\mathcal B_0}\bigl(f(u_1),f(u_2)\bigr)=\begin{pmatrix}3&0\\-1&2\end{pmatrix}.\]
+L'égalité $\mathrm{Mat}_{\mathcal B_0}\bigl(f(u_1),f(u_2)\bigr)=\mathrm{Mat}_{\mathcal B_0}(f)\times\mathrm{Mat}_{\mathcal B_0}(u_1,u_2)$ s'écrit, en termes de déterminants :
+\[\underbrace{\det_{\mathcal B_0}\bigl(f(u_1),f(u_2)\bigr)}_{=6}=\det\bigl(\mathrm{Mat}_{\mathcal B_0}(f)\bigr)\times\underbrace{\det_{\mathcal B_0}(u_1,u_2)}_{=3},\]
+ce qui montre que $f$ agit sur les aires orientées en les multipliant toutes par $\det\bigl(\mathrm{Mat}_{\mathcal B_0}(f)\bigr)=2$. C'est ce facteur 2 qui est le \textit{déterminant de} $f$.

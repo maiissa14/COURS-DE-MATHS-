@@ -1,0 +1,251 @@
+\section{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+On étend ici la notion de déterminant aux familles de vecteurs et aux endomorphismes d'un espace de dimension finie, ce qui permet de caractériser les bases et les automorphismes.
+
+\subsection{Famille de vecteurs dans une base}
+
+\subsubsection{Définition}
+
+% [R304]
+Dans cette partie, $E$ désigne un \K-espace vectoriel de dimension finie $n$, avec $n\geq1$, et $\mathcal B=(e_1,\dots,e_n)$ une base de $E$.
+
+% [R305]
+\begin{defn}{Déterminant d'une famille de vecteurs dans une base}{R305}
+Soit $\mathcal F=(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. On appelle \textbf{déterminant de la famille} $\mathcal F$ \textbf{dans la base} $\mathcal B$, noté $\det_{\mathcal B}(\mathcal F)$ ou $\det_{\mathcal B}(u_1,\dots,u_n)$, le déterminant de la matrice $\mathrm{Mat}_{\mathcal B}(u_1,\dots,u_n)$.
+
+Si, pour tout $j\in\intn{1}{n}$, les coordonnées de $u_j$ dans la base $\mathcal B$ sont $a_{1,j},\dots,a_{n,j}$, alors
+\[\det_{\mathcal B}(u_1,\dots,u_n)=\begin{vmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\a_{2,1}&a_{2,2}&\cdots&a_{2,n}\\\vdots&\vdots&\ddots&\vdots\\a_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{vmatrix}.\]
+\end{defn}
+
+% [R306]
+\begin{encadre}{Mise en garde}
+Le déterminant d'une famille de vecteurs dépend de la base choisie. De plus, seul le déterminant d'une famille de $n$ vecteurs dans un espace vectoriel de dimension $n$ est ainsi défini.
+\end{encadre}
+
+% [R307]
+\renvoiexemple{R307}{la base dans elle-même}
+% [R308]
+\renvoiexemple{R308}{les colonnes d'une matrice}
+% [R309]
+\renvoiexemple{R309}{deux bases différentes}
+% [R310]
+\renvoiexemple{R310}{un déterminant dans une base du plan}
+
+\subsubsection{Propriétés}
+
+On retrouve les propriétés du déterminant d'une matrice carrée.
+
+% [R311]
+\begin{propriete}{Ajout d'une combinaison linéaire des autres vecteurs}{R311}
+Soient $(u_1,\dots,u_n)\in E^n$, $i\in\intn{1}{n}$ et $(\lambda_j)_{j\neq i}$ des scalaires. Alors $\det_{\mathcal B}(u_1,\dots,u_n)$ est inchangé si l'on remplace $u_i$ par $u_i+\displaystyle\sum_{j=1,\,j\neq i}^{n}\lambda_ju_j$.
+\end{propriete}
+
+% [R312]
+\begin{propriete}{Linéarité par rapport à chaque vecteur}{R312}
+L'application $(u_1,\dots,u_n)\longmapsto\det_{\mathcal B}(u_1,\dots,u_n)$, définie sur $E^n$, est linéaire par rapport à chacun des vecteurs $u_i$, $i\in\intn{1}{n}$, les autres étant fixés.
+\end{propriete}
+
+% [R313]
+\begin{propriete}{Deux vecteurs égaux}{R313}
+Soit $(u_1,\dots,u_n)\in E^n$. S'il existe $i,j\in\intn{1}{n}$ avec $i\neq j$ tels que $u_i=u_j$, alors $\det_{\mathcal B}(u_1,\dots,u_n)=0$.
+\end{propriete}
+
+% [R314]
+\begin{propriete}{Échange de deux vecteurs}{R314}
+Soient $(u_1,\dots,u_n)\in E^n$ et $i,j\in\intn{1}{n}$ avec $i\neq j$. Si l'on échange les vecteurs $u_i$ et $u_j$ dans la famille, alors son déterminant dans la base $\mathcal B$ est multiplié par $-1$.
+\end{propriete}
+
+\subsubsection{Caractérisation des bases}
+
+% [R315]
+\begin{thm}{Caractérisation des bases}{R315}
+Soit $(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. La famille $(u_1,\dots,u_n)$ est une base de $E$ si et seulement si $\det_{\mathcal B}(u_1,\dots,u_n)\neq0$.
+\end{thm}
+% [R318,R319,R320,R321]
+\principe{écrire la matrice $A$ de la famille dans $\mathcal B$ ; la famille est une base si et seulement si $\mathrm{rg}(A)=n$, c'est-à-dire si et seulement si $A$ est inversible ; conclure avec la caractérisation de l'inversibilité par le déterminant.}
+\renvoipreuve{R318}
+
+% [R316]
+\begin{propriete}{Famille liée}{R316}
+Soit $(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. La famille $(u_1,\dots,u_n)$ est liée si et seulement si $\det_{\mathcal B}(u_1,\dots,u_n)=0$.
+\end{propriete}
+\principe{la famille compte $n=\dim E$ vecteurs, elle est donc libre si et seulement si c'est une base ; on prend la contraposée de la caractérisation des bases.}
+\renvoipreuve{R320}
+
+% [R317]
+\begin{corol}{Cas de l'espace \texorpdfstring{$\K^n$}{Kn}}{R317}
+Une famille de $n$ vecteurs de $\R^n$
+\[\begin{pmatrix}a_{1,1}\\a_{2,1}\\\vdots\\a_{n,1}\end{pmatrix},\ \begin{pmatrix}a_{1,2}\\a_{2,2}\\\vdots\\a_{n,2}\end{pmatrix},\ \dots,\ \begin{pmatrix}a_{1,n}\\a_{2,n}\\\vdots\\a_{n,n}\end{pmatrix}\]
+forme une base si et seulement si $\det(a_{i,j})\neq0$.
+\end{corol}
+
+% [R322]
+\renvoimethode{R322}{décider si des vecteurs forment une base}
+% [R323]
+\renvoiexemple{R323}{une famille qui est une base}
+% [R324]
+\renvoiexemple{R324}{une famille liée}
+% [R325]
+\renvoiexemple{R325}{base selon deux paramètres}
+% [R326]
+\renvoiexemple{R326}{base selon deux paramètres, exercice}
+% [R327]
+\renvoiexemple{R327}{engendrer l'espace selon un paramètre}
+% [R328]
+\renvoiexemple{R328}{compléter une base de polynômes}
+
+\subsection{Endomorphisme}
+
+\subsubsection{Définition et indépendance de la base}
+
+% [R329]
+\begin{thm}{Indépendance par rapport à la base}{R329}
+Soit $f\in\mathcal L(E)$. Le déterminant $\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\bigr)$ de la matrice de $f$ dans une base $\mathcal B$ de $E$ ne dépend pas de la base $\mathcal B$ choisie.
+\end{thm}
+% [R330,R331,R332,R333]
+\principe{les matrices de $f$ dans deux bases sont liées par la formule de changement de base ; elles sont donc semblables ; deux matrices semblables ont le même déterminant.}
+\renvoipreuve{R330}
+
+% [R334]
+\begin{defn}{Déterminant d'un endomorphisme}{R334}
+Soit $f\in\mathcal L(E)$. On appelle \textbf{déterminant de l'endomorphisme} $f$, noté $\det(f)$, le déterminant de la matrice de $f$ dans une base quelconque de $E$ : pour toute base $\mathcal B$ de $E$,
+\[\det(f)=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\bigr).\]
+\end{defn}
+
+% [R335]
+\begin{encadre}{Remarque}
+D'après la définition de la matrice d'un endomorphisme $f$ dans une base $\mathcal B=(e_1,\dots,e_n)$, on a aussi $\det(f)=\det_{\mathcal B}\bigl(f(e_1),\dots,f(e_n)\bigr)$.
+\end{encadre}
+
+% [R336]
+\begin{encadre}{Mise en garde}
+Seul le déterminant d'un endomorphisme est ainsi défini. De plus, le déterminant d'une famille de vecteurs est relatif à une base, mais ce n'est plus le cas pour celui d'un endomorphisme.
+\end{encadre}
+
+% [R337]
+\begin{thm}{Endomorphisme canoniquement associé à une matrice}{R337}
+Soit $A\in\mathcal M_n(\K)$. Si l'on note $\widehat A$ l'endomorphisme de $\K^n$ canoniquement associé à $A$, alors $\det(\widehat A)=\det(A)$.
+\end{thm}
+% [R338]
+\principe{voir $\det(A)$ comme le déterminant des colonnes de $A$ dans la base canonique, puis remarquer que $A$ est la matrice de $\widehat A$ dans cette base.}
+\renvoipreuve{R338}
+
+% [R339]
+\renvoimethode{R339}{calculer le déterminant d'un endomorphisme}
+% [R340]
+\renvoiexemple{R340}{permutation circulaire d'une base}
+% [R341]
+\renvoiexemple{R341}{la transposition des matrices d'ordre 2}
+
+\subsubsection{Identité, composée, multiple}
+
+% [R342]
+\begin{propriete}{Déterminant de l'identité}{R342}
+On a $\det(\mathrm{id}_E)=1$.
+\end{propriete}
+% [R343]
+\principe{dans toute base de $E$, la matrice de $\mathrm{id}_E$ est $I_n$.}
+\renvoipreuve{R343}
+% [R344]
+\renvoiexemple{R344}{l'identité}
+
+% [R345]
+\begin{thm}{Déterminant d'une composée}{R345}
+Pour tous $f,g\in\mathcal L(E)$,
+\[\det(f\circ g)=\det(f)\det(g).\]
+\end{thm}
+% [R347,R348]
+\principe{choisir une base $\mathcal B$ de $E$ ; la matrice de $f\circ g$ est le produit des matrices de $f$ et de $g$ ; appliquer le déterminant d'un produit de matrices.}
+\renvoipreuve{R347}
+
+% [R346]
+\begin{propriete}{Déterminant d'un multiple}{R346}
+Pour tout $f\in\mathcal L(E)$ et tout $\lambda\in\K$,
+\[\det(\lambda f)=\lambda^n\det(f).\]
+\end{propriete}
+% [R347]
+\principe{considérer la matrice de $\lambda f$ dans une base et utiliser la linéarité par rapport à chacune des $n$ colonnes.}
+\renvoipreuve{R347}
+
+% [R349]
+\begin{encadre}{Remarque}
+Pour tous $f,g\in\mathcal L(E)$, $\det(f\circ g)=\det(g\circ f)$.
+\end{encadre}
+
+% [R350]
+\begin{encadre}{Mise en garde}
+Le déterminant n'est pas linéaire. En général, si $\lambda,\mu\in\K$ et $f,g\in\mathcal L(E)$ :
+\[\det(\lambda f+\mu g)\neq\lambda\det(f)+\mu\det(g).\]
+\end{encadre}
+
+% [R351]
+\renvoiexemple{R351}{les homothéties}
+% [R352]
+\renvoiexemple{R352}{composées qui ne commutent pas}
+% [R353]
+\renvoiexemple{R353}{un endomorphisme de carré égal à l'opposé de l'identité}
+
+\subsubsection{Automorphismes et synthèse}
+
+% [R354]
+\begin{thm}{Caractérisation des automorphismes}{R354}
+Soit $f\in\mathcal L(E)$. L'endomorphisme $f$ est un automorphisme de $E$ si et seulement si $\det(f)\neq0$.
+\end{thm}
+% [R356,R357]
+\principe{$f$ est bijectif si et seulement si sa matrice dans une base de $E$ est inversible, c'est-à-dire si et seulement si son déterminant est non nul.}
+\renvoipreuve{R356}
+
+% [R355]
+\begin{corol}{Déterminant de la réciproque}{R355}
+Soit $f\in\mathrm{GL}(E)$. Alors $\det(f)\neq0$ et
+\[\det(f^{-1})=\frac{1}{\det(f)}=\bigl(\det(f)\bigr)^{-1}.\]
+\end{corol}
+% [R356,R358]
+\principe{écrire $f\circ f^{-1}=\mathrm{id}_E$, puis passer au déterminant.}
+\renvoipreuve{R356}
+
+% [R359]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'application $\det$, restreinte à $\mathrm{GL}(E)$, est un morphisme de groupes de $\mathrm{GL}(E)$ dans $\K^*$.
+\end{encadre}
+
+% [R360]
+\begin{thm}{Synthèse}{R360}
+Soient $\mathcal B=(e_1,\dots,e_n)$ une base de $E$, $f\in\mathcal L(E)$ et $A$ sa matrice dans la base $\mathcal B$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $f$ est bijective ;
+\item $A$ est inversible ;
+\item $\mathrm{rg}(A)=n$ ;
+\item $\det(A)=\det(f)\neq0$ ;
+\item $(f(e_1),\dots,f(e_n))$ est une base de $E$ ;
+\item $\det_{\mathcal B}\bigl(f(e_1),\dots,f(e_n)\bigr)\neq0$.
+\end{enumerate}
+\end{thm}
+
+% [R361]
+\renvoimethode{R361}{utiliser les déterminants en algèbre linéaire}
+% [R362]
+\renvoiexemple{R362}{un automorphisme d'un espace de polynômes}
+% [R363]
+\renvoiexemple{R363}{un automorphisme induit sur les polynômes}
+
+\subsubsection{Effet sur les aires et les volumes}
+
+% [R364]
+\begin{encadre}{Remarque}
+Comment les endomorphismes se comportent-ils vis-à-vis d'un volume orienté ? Un endomorphisme $f$ agit sur les aires ou les volumes orientés en les multipliant tous par un même facteur, qui est $\det(f)$.
+\end{encadre}
+
+% [R365]
+\renvoiexemple{R365}{un parallélogramme et son image}
+% [R366]
+\renvoiexemple{R366}{un endomorphisme qui double les aires}
+
+% [R367]
+\begin{thm}{Effet sur le déterminant d'une famille (hors programme PTSI et PT)}{R367}
+Soit $f\in\mathcal L(E)$. Pour toute base $\mathcal B$ de $E$ et toute famille $\mathcal F=(u_1,\dots,u_n)$ de $n$ vecteurs de $E$ :
+\[\det_{\mathcal B}\bigl(f(u_1),\dots,f(u_n)\bigr)=\det(f)\,\det_{\mathcal B}(u_1,\dots,u_n).\]
+\end{thm}
+% [R368]
+\principe{la matrice de la famille image est le produit de $\mathrm{Mat}_{\mathcal B}(f)$ par la matrice de la famille ; appliquer le déterminant d'un produit.}
+\renvoipreuve{R368}

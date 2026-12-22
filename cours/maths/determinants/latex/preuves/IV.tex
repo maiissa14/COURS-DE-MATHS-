@@ -1,0 +1,88 @@
+\partieannexe{IV}{Déterminant d'une famille de vecteurs, d'un endomorphisme}
+
+% [R318]
+\preuve{Théorème~\ref{e:R315}}{R318} \textit{Première preuve.} La famille $\mathcal F$ de $n$ vecteurs de $E$ est une base de $E$ si et seulement si la matrice $\mathrm{Mat}_{\mathcal B}(\mathcal F)$ est inversible, c'est-à-dire si et seulement si $\det\bigl(\mathrm{Mat}_{\mathcal B}(\mathcal F)\bigr)\neq0$, ce qui conclut.
+\finpreuve
+
+% [R319]
+\preuve{Théorème~\ref{e:R315}}{R319} \textit{Deuxième preuve.} La famille $\mathcal F=(u_1,\dots,u_n)$ est une base de $E$ si et seulement si $\mathrm{Mat}_{\mathcal B}(\mathcal F)$ admet $n$ pivots non nuls (le rang vaut $n$), c'est-à-dire si et seulement si $\det\bigl(\mathrm{Mat}_{\mathcal B}(\mathcal F)\bigr)\neq0$, autrement dit $\det_{\mathcal B}(\mathcal F)\neq0$.
+\finpreuve
+
+% [R320]
+\preuve{Théorème~\ref{e:R315} et propriété~\ref{e:R316}}{R320} \textit{Troisième preuve.} La famille $(u_1,\dots,u_n)$ est libre si et seulement si $\dim\mathrm{Vect}(u_1,\dots,u_n)=n$, c'est-à-dire si et seulement si $\mathrm{rg}(u_1,\dots,u_n)=n$. Ainsi $(u_1,\dots,u_n)$ est libre si et seulement si $\mathrm{rg}\bigl(\mathrm{Mat}_{\mathcal B}(u_1,\dots,u_n)\bigr)=n$, si et seulement si $\mathrm{Mat}_{\mathcal B}(u_1,\dots,u_n)$ est inversible. En conclusion, $(u_1,\dots,u_n)$ est libre si et seulement si $\det\bigl(\mathrm{Mat}_{\mathcal B}(u_1,\dots,u_n)\bigr)\neq0$. La caractérisation d'une famille liée s'obtient par contraposition.
+\finpreuve
+
+% [R321]
+\preuve{Théorème~\ref{e:R315}}{R321} \textit{Quatrième preuve.} On note $A=\mathrm{Mat}_{\mathcal B}(u_1,\dots,u_n)$. D'après les résultats sur le rang d'une famille de vecteurs :
+\[(u_1,\dots,u_n)\text{ base de }E\iff\mathrm{rg}(u_1,\dots,u_n)=n\iff\mathrm{rg}(A)=n\iff A\text{ inversible}\iff\det(A)\neq0.\]
+\finpreuve
+
+% [R330]
+\preuve{Théorème~\ref{e:R329}}{R330} \textit{Première preuve.} Soient $\mathcal B$ et $\mathcal B'$ deux bases de $E$. On note $P$ la matrice de passage de la base $\mathcal B$ à la base $\mathcal B'$. Soit $f$ un endomorphisme de $E$. On note respectivement $A$ et $B$ les matrices de $f$ dans les bases $\mathcal B$ et $\mathcal B'$. Ces matrices sont liées par la relation $B=P^{-1}AP$. Deux matrices semblables ayant le même déterminant, le déterminant de la matrice de $f$ dans une base de $E$ ne dépend pas du choix de cette base.
+\finpreuve
+
+% [R331]
+\preuve{Théorème~\ref{e:R329}}{R331} \textit{Deuxième preuve.} Soient $\mathcal B$ et $\mathcal B'$ deux bases de $E$, $f\in\mathcal L(E)$, $A=\mathrm{Mat}_{\mathcal B}(f)$ et $B=\mathrm{Mat}_{\mathcal B'}(f)$. Comme $A$ et $B$ représentent le même endomorphisme dans deux bases différentes, elles sont semblables. Donc $\det(A)=\det(B)$.
+\finpreuve
+
+% [R332]
+\preuve{Théorème~\ref{e:R329}}{R332} \textit{Troisième preuve.} On utilise les propriétés du changement de base. Notons $A=\mathrm{Mat}_{\mathcal B}(f)$ la matrice de $f$ dans une base $\mathcal B$ et $B=\mathrm{Mat}_{\mathcal B'}(f)$ sa matrice dans une autre base $\mathcal B'$. Soit $P$ la matrice de passage de $\mathcal B$ à $\mathcal B'$. Alors $A=PBP^{-1}$, et les matrices semblables $A$ et $B$ ont même déterminant : $\det(A)=\det(B)$. Le déterminant de $f$ ne dépend donc pas de la base dans laquelle on écrit sa matrice.
+\finpreuve
+
+% [R333]
+\preuve{Théorème~\ref{e:R329}}{R333} \textit{Quatrième preuve.} Pour toutes bases $\mathcal B$ et $\mathcal B'$ de $E$, les matrices $\mathrm{Mat}_{\mathcal B}(f)$ et $\mathrm{Mat}_{\mathcal B'}(f)$ ont le même déterminant car elles sont semblables.
+\finpreuve
+
+% [R338]
+\preuve{Théorème~\ref{e:R337}}{R338} On note $\mathcal B_0$ la base canonique de $\K^n$. Par définition, $\det(A)$ est le déterminant de la famille $(C_1,\dots,C_n)$ des colonnes de $A$ dans $\mathcal B_0$, donc
+\[\det(\widehat A)=\det\bigl(\mathrm{Mat}_{\mathcal B_0}(\widehat A)\bigr)=\det_{\mathcal B_0}(C_1,\dots,C_n)=\det(A).\]
+\finpreuve
+
+% [R343]
+\preuve{Propriété~\ref{e:R342}}{R343} Soit $E$ un \K-espace vectoriel de dimension finie $n$. L'endomorphisme $\mathrm{id}_E$ a pour matrice $I_n$ dans n'importe quelle base de $E$ ; choisissons-en une, $\mathcal B$. Alors
+\[\det(\mathrm{id}_E)=\det\bigl(\mathrm{Mat}_{\mathcal B}(\mathrm{id}_E)\bigr)=\det(I_n)=1.\]
+\finpreuve
+
+% [R347]
+\preuve{Théorème~\ref{e:R345} et propriété~\ref{e:R346}}{R347} \textit{Première preuve.} Soit $\mathcal B$ une base de $E$. On note $A=\mathrm{Mat}_{\mathcal B}(f)$ et $B=\mathrm{Mat}_{\mathcal B}(g)$.
+\begin{itemize}
+\item La matrice de $f\circ g$ dans la base $\mathcal B$ est $AB$. On en déduit, par le déterminant d'un produit de matrices :
+\[\det(f\circ g)=\det(AB)=\det(A)\det(B)=\det(f)\det(g).\]
+\item La matrice de $\lambda f$ dans la base $\mathcal B$ est $\lambda A$. On en déduit, par linéarité par rapport aux colonnes :
+\[\det(\lambda f)=\det(\lambda A)=\lambda^n\det(A)=\lambda^n\det(f).\]
+\end{itemize}
+\finpreuve
+
+% [R348]
+\preuve{Théorème~\ref{e:R345}}{R348} \textit{Deuxième preuve.} Soient $(f,g)\in\mathcal L(E)^2$ et $\mathcal B$ une base quelconque de $E$. D'après la propriété sur la matrice d'une composée :
+\[\det(f\circ g)=\det\bigl(\mathrm{Mat}_{\mathcal B}(f\circ g)\bigr)=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\times\mathrm{Mat}_{\mathcal B}(g)\bigr).\]
+Puis, d'après la propriété sur le déterminant d'un produit :
+\[\det(f\circ g)=\det(\mathrm{Mat}_{\mathcal B}(f)\times\det(\mathrm{Mat}_{\mathcal B}(g))=\det(f)\times\det(g)=\det(g\circ f).\]
+\finpreuve
+
+% [R356]
+\preuve{Théorème~\ref{e:R354} et corollaire~\ref{e:R355}}{R356} \textit{Première preuve.} Soient $\mathcal B$ une base de $E$ et $A=\mathrm{Mat}_{\mathcal B}(f)$. On a $\det(f)=\det(A)$, d'où les équivalences suivantes, d'après la caractérisation des matrices inversibles par le déterminant :
+\[\det(f)\neq0\iff\det(A)\neq0\iff A\in\mathrm{GL}_n(\K)\iff f\in\mathrm{GL}(E).\]
+De plus, d'après le déterminant d'une composée, si $f$ est un automorphisme :
+\[\det(f)\det(f^{-1})=\det(\mathrm{id}_E)=1,\quad\text{donc}\quad\det(f^{-1})=\bigl(\det(f)\bigr)^{-1}.\]
+\finpreuve
+
+% [R357]
+\preuve{Théorème~\ref{e:R354}}{R357} \textit{Deuxième preuve.} Soit $\mathcal B$ une base de $E$. L'endomorphisme $f$ est un automorphisme si et seulement si l'image d'une base est une base, si et seulement si $f(\mathcal B)$ est une base, si et seulement si $\det_{\mathcal B}\bigl(f(\mathcal B)\bigr)\neq0$.
+\finpreuve
+
+% [R358]
+\preuve{Corollaire~\ref{e:R355}}{R358} \textit{Deuxième preuve.} Soit $f\in\mathrm{GL}(E)$ : $f$ est un automorphisme de $E$, donc $\det(f)\neq0$. De plus $f\circ f^{-1}=\mathrm{id}_E$, donc $\det(f\circ f^{-1})=\det(\mathrm{id}_E)$, donc $\det(f)\times\det(f^{-1})=1$, avec $\det(f)\neq0$. Donc
+\[\det(f^{-1})=\frac{1}{\det(f)}.\]
+\finpreuve
+
+% [R368]
+\preuve{Théorème~\ref{e:R367}, théorème~\ref{e:R345}, théorème~\ref{e:R354} et corollaire~\ref{e:R355}}{R368} Donnons-nous une base $\mathcal B$ de $E$.
+\begin{enumerate}[label=(\roman*)]
+\item Effet sur une famille (hors programme PTSI et PT) :
+\[\begin{aligned}\det_{\mathcal B}\bigl(f(\mathcal F)\bigr)&=\det\bigl(\mathrm{Mat}_{\mathcal B}(f(\mathcal F))\bigr)=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\,\mathrm{Mat}_{\mathcal B}(\mathcal F)\bigr)\\&=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\bigr)\det\bigl(\mathrm{Mat}_{\mathcal B}(\mathcal F)\bigr)=\det(f)\det_{\mathcal B}(\mathcal F).\end{aligned}\]
+\item Composée :
+\[\begin{aligned}\det(f\circ g)&=\det\bigl(\mathrm{Mat}_{\mathcal B}(f\circ g)\bigr)=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\,\mathrm{Mat}_{\mathcal B}(g)\bigr)\\&=\det\bigl(\mathrm{Mat}_{\mathcal B}(f)\bigr)\det\bigl(\mathrm{Mat}_{\mathcal B}(g)\bigr)=\det(f)\det(g).\end{aligned}\]
+\item Automorphismes : $f$ est un automorphisme de $E$ si et seulement si $f(\mathcal B)$ est une base de $E$, autrement dit si et seulement si $\det_{\mathcal B}\bigl(f(\mathcal B)\bigr)\neq0$, ou encore $\det(f)\neq0$.
+\end{enumerate}
+\finpreuve
