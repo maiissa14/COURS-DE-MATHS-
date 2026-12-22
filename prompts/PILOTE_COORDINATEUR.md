@@ -1,17 +1,15 @@
-# Pilote du coordinateur : générer le cours d'un chapitre
+# Pilote du fil « chef de chapitre » : générer le cours d'un chapitre
 
-Ce fichier dit au coordinateur dans quel ordre lancer les fils et quoi leur envoyer. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents_allege/` : il n'a besoin de rien d'autre.
+Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et lance lui-même les agents. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents_allege/` : il n'a besoin de rien d'autre. Ci-dessous, « fil » dans le tableau et les messages désigne un agent lancé par le chef.
 
-## Règles du coordinateur
-1. **Ne rien lancer sans l'accord de l'utilisatrice.** Avant chaque fil, annonce-lui en une ligne lequel tu vas lancer et attends son « oui ».
-2. **Un seul fil à la fois**, sauf si l'utilisatrice demande autre chose. Attends la réponse d'un fil avant de lancer le suivant.
-3. Transmets à chaque fil uniquement le message court ci-dessous (avec le chemin de son prompt). Ne lui recopie pas le prompt, ne lui donne aucun autre fichier à lire.
-3bis. **À chaque lancement, donne à l'agent la liste exacte des fichiers à lire** et écris-lui : « Lis uniquement ces fichiers : [liste]. N'ouvre aucun autre fichier et aucun PDF (sauf l'agent de conversion). » Si l'agent a besoin d'un fichier qui n'est pas dans la liste, il le signale au lieu de l'ouvrir.
-4. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) avant de relancer quoi que ce soit ; ne refais pas une étape terminée.
-5. Si l'utilisatrice envoie des erreurs de compilation, ne transmets que **la première** (lignes `!` et `fichier:ligne`) au fil de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
-6. Aucune donnée personnelle (e-mail, etc.) dans les messages aux fils.
-7. Après le pilote, n'ouvre aucun autre fichier. Pas de vérification du dépôt ni d'annonce intermédiaire : un seul message à la fin ou en cas de problème. Le modèle s'annonce dans la ligne de lancement du fil. Chaque message de lancement demande au fil de terminer sa réponse par « Fichiers ouverts : … » (la liste complète) ; signale seulement, dans le message final, un fichier ouvert hors liste, en précisant que c'est la déclaration du fil.
-8. **Discussion courte.** Messages brefs, sans répéter ce qui est déjà dit. Pour la rédaction, demande un seul « oui » pour toutes les parties, puis enchaîne-les une par une.
+## Règles du chef de chapitre
+1. Envoie d'abord un seul message : le plan avec le modèle et l'effort de chaque agent, et attends un seul « oui ». Ne lance rien avant.
+2. Lance les agents avec l'outil Agent (jamais un « fork »), un à la fois, avec le modèle et l'effort du tableau (demande de l'utilisatrice). Attends la réponse d'un agent avant de lancer le suivant.
+3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste exacte des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète). »
+4. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
+5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
+6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Erreurs de compilation : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
+7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
 
 ## Ordre des fils
 
