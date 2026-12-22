@@ -1,84 +1,119 @@
-# Tableau de recoupement — maths / systemes_lineaires (niveau 1)
+# Recoupement des notions : Systèmes linéaires (maths, PTSI et PT)
 
-Sources : L1 (manuel, chap. 19, partie II), L2 (résumé de cours et méthodes), L3 (Exo7). Pas d'extraits (colonne items vide). Coefficients : on se place dans 𝕂 = ℝ ou ℂ (L1, L2) ; L3 travaille dans ℝ et signale les autres corps (R3).
+Sources : L1 à L3 (`sources/maths/systemes_lineaires/fichiers.md`). Programmes : `travail/programme_chapitre.md`.
+Pas d'extraits (agent 2a non utilisé) : colonne « items » vide. Pages = pages du PDF (balises `<!-- p. N -->`).
+Règles HP : voir `decisions.md`. Une ligne « + preuve » donne une balise dans le corps et une dans l'Annexe A.
 
 | id | notion | nature | sources | place | décision | items |
 |---|---|---|---|---|---|---|
-| R1 | Équation linéaire dans les inconnues x_1, …, x_p : a_1x_1 + ⋯ + a_px_p = b | définition | L3:p4 | I.A.1 | garder L3 ; énoncé à compléter (cadre 𝕂 au lieu de « nombres réels », d'après R3 et L1/L2) | |
-| R2 | Exemples d'équations linéaires (2x + 3y = 6) et non linéaires (2x + y² = 1, y = sin x, x = √y) | exemple | L3:p1 | I.A.1 | garder L3, Annexe B | |
-| R3 | Remarque : équations linéaires implicites ; résoudre = rendre explicite ; coefficients rationnels ou complexes possibles | remarque | L3:p4-5 | I.A.1 | garder L3 | |
-| R4 | Système de n équations linéaires à p inconnues ; coefficients, second membre, inconnues | définition | L1:p11,L2:p1,L3:p5 | I.A.1 | mixte (cadre 𝕂 et écriture générale de L1/L2, « liste de n équations » de L3, mot « inconnues » de L2) | |
-| R5 | Remarque : convention d'indices a_{i,j} (i numéro de ligne, j numéro de colonne = inconnue) | remarque | L2:p1,L3:p5 | I.A.1 | fusion (même remarque), forme la plus complète L3 + L2 | |
-| R6 | Exemple 4 : système à 2 équations et 3 inconnues, identification de n, p, a_{i,j}, b_i | exemple | L3:p5 | I.A.1 | garder L3, Annexe B | |
-| R7 | Écriture condensée : ∀i ∈ ⟦1, n⟧, Σ_{j=1}^{p} a_{i,j}x_j = b_i | propriété | L1:p11 | I.A.1 | garder L1 | |
-| R8 | Solution d'un système (p-uplet de 𝕂^p vérifiant les n équations) ; ensemble des solutions ; résoudre | définition | L1:p11,L2:p1,L3:p5 | I.A.2 | mixte (L2 le plus complet ; « p-liste » L1, « substituer » L3 = différences de forme) | |
-| R9 | Exemple 5 : (−18, −6, 1) solution, (7, 2, 0) non solution | exemple | L3:p5 | I.A.2 | garder L3, Annexe B | |
-| R10 | Système compatible (au moins une solution) / incompatible (aucune solution) | définition | L1:p11,L2:p1,L3:p6 | I.A.2 | fusion, forme la plus complète L2 | |
-| R11 | Système homogène (second membre nul, « sans second membre ») ; système homogène associé (S_0) | définition | L1:p11,L2:p1,L3:p6 | I.A.3 | mixte ; notation (S_0) (L2 : (S_o)) | |
-| R12 | Tout système homogène est compatible (solution nulle, appelée solution triviale) | propriété | L1:p11,L2:p1,L3:p6 | I.A.3 | fusion ; vocabulaire « solution triviale » de L3 | |
-| R13 | Interprétation géométrique d'un système homogène 2 × 2 : deux droites passant par l'origine | remarque | L3:p6 | I.A.3 | garder L3 | |
-| R14 | Systèmes équivalents (même ensemble de solutions) ; notation (S_1) ⟺ (S_2) | définition | L2:p1,L3:p5 | I.A.4 | fusion, notation de L2 | |
-| R15 | Principe de résolution : transformer en un système équivalent plus simple | remarque | L3:p5 | I.A.4 | garder L3 | |
-| R16 | Écriture matricielle AX = B ; matrice du système ; (x_1, …, x_p) solution ⟺ AX = B | définition | L1:p11 | I.B.1 | garder L1 (version du programme) | |
-| R17 | Le système homogène associé s'écrit AX = 0 | propriété | L1:p11 | I.B.1 | garder L1 | |
-| R18 | AX = Σ_{j=1}^{p} x_jC_j ; (x_1, …, x_p) solution ⟺ Σ x_jC_j = B | propriété | L1:p12 | I.B.2 | garder L1 | |
-| R19 | (S) compatible ⟺ B combinaison linéaire des colonnes de A | propriété | L1:p12 | I.B.2 | garder L1 (programme : « compatible si B est combinaison linéaire des colonnes de A ») | |
-| R20 | Droite du plan ax + by = e ; intersection de deux droites : un point, aucun, une infinité (trois cas) | remarque | L3:p1 | I.C.1 | garder L3 | |
-| R21 | Figure : deux droites sécantes, parallèles, confondues | figure | L3:p2 | I.C.1 | Figure à extraire (L3 p. 2) | |
-| R22 | Plan de l'espace ax + by + cz = d ; intersection de deux plans (trois cas) ; trois plans peuvent se couper en un point | remarque | L3:p2-3 | I.C.1 | garder L3 ; notation locale a′, b′, c′, d′ | |
-| R23 | Exemple 1 : trois systèmes de 2 équations à 3 inconnues (aucune solution, un plan, une droite) | exemple | L3:p2-3 | I.C.1 | garder L3, Annexe B | |
-| R24 | Méthode de substitution (exprimer une inconnue, remplacer ; réservée aux très petits systèmes) | méthode | L2:p4,L3:p2 | I.C.2 | fusion (même méthode) ; Annexe C | |
-| R25 | Exemple : résolution de 3x + 2y = 1, 2x − 7y = −2 par substitution | exemple | L3:p2 | I.C.2 | garder L3, Annexe B | |
-| R26 | Mini-exercices de la partie 1 (droites, Cramer, inverse, paramètre t) | exemple | L3:p4 | V.B | garder L3, Annexe B ; sans correction (à signaler) | |
-| R27 | Un système linéaire admet soit aucune solution, soit une unique solution, soit une infinité de solutions | théorème | L2:p3,L3:p6 | II.A | fusion (L2 Prop. 5.5 = L3 Th. 1) ; aucune preuve dans les sources | |
-| R28 | Remarque : deux solutions distinctes ⟹ une infinité de solutions | remarque | L3:p6 | II.A | garder L3 | |
-| R29 | Mini-exercices de la partie 2 (systèmes à construire, systèmes à résoudre, homogène à solution non nulle) | exemple | L3:p6 | II.A | garder L3, Annexe B ; sans correction (à signaler) | |
-| R30 | Structure de 𝒮_0 : contient (0, …, 0), stable par somme et par multiplication par un scalaire | proposition | L2:p3 | II.B | garder L2 | |
-| R31 | Structure de 𝒮 : si (S) est compatible et X_0 une solution particulière, 𝒮 = X_0 + 𝒮_0 (X ∈ 𝒮 ⟺ X − X_0 ∈ 𝒮_0) | proposition | L1:p12,L2:p3 | II.C | mixte (hypothèse « compatible » de L2, écriture matricielle de L1, équivalence explicite de L2) ; version du programme | |
-| R32 | Preuve de la structure de 𝒮 | preuve | L1:p12 | II.C | garder L1, Annexe A ; ERREUR E1 (M_{n,1}(𝕂) au lieu de M_{p,1}(𝕂)) ; renommer X_1 → X_0, H → Y | |
-| R33 | Opérations élémentaires sur les lignes : échange L_i ↔ L_j, dilatation L_i ← λL_i (λ ≠ 0), transvection L_i ← L_i + λL_j (i ≠ j) | définition | L2:p1,L3:p7 | III.A | fusion ; notations du programme | |
-| R34 | Toute opération élémentaire transforme un système en un système équivalent | théorème | L1:p12,L2:p1,L3:p7 | III.A | fusion (L1 Prop. 12, L2 Th.-déf. 5.1, L3 § 3.2) | |
-| R35 | Preuve : les opérations élémentaires conservent l'ensemble des solutions | preuve | L1:p28 | III.A | garder L1, Annexe A ; renommer (S̃) → (S′) et µ → λ | |
-| R36 | On peut remplacer L_i par une combinaison linéaire de lignes dans laquelle L_i figure | remarque | L2:p4 | III.A | garder L2 ; énoncé à compléter (coefficient de L_i non nul, déduit des opérations élémentaires combinées) | |
-| R37 | Exemple 8 : résolution d'un système 3 × 3 par opérations élémentaires | exemple | L3:p7-8 | III.A | garder L3, Annexe B | |
-| R38 | Système triangulaire supérieur (n équations, n inconnues, a_{i,j} = 0 pour i > j) ; triangulaire inférieur par analogie | définition | L2:p2 | III.B | garder L2 | |
-| R39 | Un système triangulaire possède une unique solution ⟺ tous ses coefficients diagonaux sont non nuls | théorème | L2:p2 | III.B | garder L2 ; ERREUR E2 (« (T) » pour « (S) ») ; aucune preuve | |
-| R40 | Méthode de remontée (résolution d'un système triangulaire) | méthode | L2:p4 | III.B | garder L2, Annexe C | |
-| R41 | Système échelonné, définition de L2 : r pivots diagonaux a_{1,1}, …, a_{r,r} non nuls, puis n − r équations 0 = b_i | définition | L2:p2 | III.C.1 | contradiction C1 | |
-| R42 | Système échelonné, définition de L3 : nombre de coefficients nuls en tête croissant strictement ; échelonné réduit | définition | L3:p6 | III.C.1 | contradiction C1 ; énoncé à compléter (cadre : n équations, p inconnues) | |
-| R43 | Vocabulaire : pivots, équations principales et auxiliaires (de compatibilité), inconnues principales, paramètres, rang r | définition | L2:p2,5 | III.C.1 | garder L2 ; ERREUR E3 (« (E) » pour « (S) ») | |
-| R44 | Exemple 6 : un système échelonné, un système non échelonné | exemple | L3:p6 | III.C.1 | garder L3, Annexe B | |
-| R45 | Exemple 7 : résolution d'un système échelonné réduit | exemple | L3:p7 | III.C.1 | garder L3, Annexe B | |
-| R46 | Système échelonné de rang r : compatible ⟺ équations auxiliaires vérifiées ; alors unique solution ⟺ r = p, infinité ⟺ r < p | théorème | L2:p2 | III.C.2 | garder L2 ; aucune preuve | |
-| R47 | Méthode : résoudre un système échelonné | méthode | L2:p5 | III.C.2 | garder L2, Annexe C | |
-| R48 | Exemple : systèmes échelonnés (S_1), (S_2), (S_3) dans ℝ⁴ | exemple | L2:p5 | III.C.2 | garder L2, Annexe B | |
-| R49 | Tout système de n équations linéaires à p inconnues est équivalent à un système échelonné | théorème | L2:p3 | IV.A | garder L2 ; aucune preuve (la méthode R50 en tient lieu dans L1, sans être présentée comme preuve) | |
-| R50 | Algorithme du pivot de Gauss, présentation générale (colonne nulle, choix du pivot, échange, transvections, équation (E) et système (Ŝ), solutions (∗), itération) | méthode | L1:p12-14 | IV.A | garder L1, Annexe C (version du programme : « en termes d'opérations élémentaires, toute technicité est exclue ») ; ERREUR E4 | |
-| R51 | Méthode : échelonner un système par le pivot (total) de Gauss, avec permutation éventuelle des inconnues | méthode | L2:p6 | IV.A | garder L2, Annexe C ; ERREUR E5 (a_{i_1}^{(1)}) | |
-| R52 | En pratique : permuter les inconnues seulement si indispensable, encadrer les pivots, arrêter dès une équation auxiliaire incompatible | remarque | L2:p6 | IV.B | garder L2 | |
-| R53 | Méthode du pivot sur un exemple : forme échelonnée (pivots), forme échelonnée réduite (de bas à droite vers haut à gauche), solutions | méthode | L3:p8-9 | IV.B | garder L3, Annexe C | |
-| R54 | Exemple : système 3 × 4 traité par les parties A, B, C | exemple | L3:p8-9 | IV.B | garder L3, Annexe B | |
-| R55 | Méthode : résoudre un système (opérations évidentes, sinon pivot puis méthode R47) | méthode | L2:p7 | IV.B | garder L2, Annexe C ; ERREUR E6 (« (S) » pour le système échelonné) | |
-| R56 | Exemple : système de 4 équations à 3 inconnues résolu par le pivot | exemple | L2:p7 | IV.B | garder L2, Annexe B | |
-| R57 | Remarque : il peut être plus efficace de ne pas suivre strictement le pivot (analyse-synthèse) | remarque | L1:p14 | IV.B | garder L1 ; renvoi à l'exercice 19.1 absent des sources, non reproduit | |
-| R58 | Mini-exercices de la partie 3 (systèmes échelonnés, opération réciproque, pivot, paramètres a, b) | exemple | L3:p9-10 | IV.B | garder L3, Annexe B ; sans correction (à signaler) | |
-| R59 | Tout système homogène dont le nombre d'inconnues est strictement supérieur au nombre d'équations a une infinité de solutions | théorème | L3:p9 | IV.C | garder L3 ; seule justification : une phrase (forme échelonnée réduite) | |
-| R60 | Exemple 9 : système homogène 4 × 5, ensemble infini de solutions | exemple | L3:p9 | IV.C | garder L3, Annexe B | |
-| R61 | Système de Cramer : n équations, n inconnues, unique solution | définition | L2:p3 | V.A | garder L2 ; voir décision D4 (définition du programme par A inversible) | |
-| R62 | (S) de Cramer ⟺ (S) équivalent à un système triangulaire à coefficients diagonaux non nuls | proposition | L2:p3 | V.A | garder L2 ; aucune preuve | |
-| R63 | (S) de Cramer ⟺ (S_0) possède une unique solution | théorème | L2:p3 | V.A | garder L2 ; aucune preuve | |
-| R64 | Formules de Cramer pour 2 équations à 2 inconnues (si ad − bc ≠ 0) | théorème | L3:p3 | V.B | HP (formules de Cramer hors programme PTSI) ; énoncé à compléter (cadre, unicité) | |
-| R65 | Exemple 2 : système tx − 2y = 1, 3x + ty = 1 par Cramer | exemple | L3:p3 | V.B | garder L3, Annexe B | |
-| R66 | Écriture matricielle d'un système 2 × 2 et résolution par X = A⁻¹B (formule de l'inverse d'une matrice 2 × 2) | propriété | L3:p3-4 | V.B | HP (formule de l'inverse 2 × 2 absente du programme, comatrice hors programme) ; renommer Y → B | |
-| R67 | Exemple 3 : système x + y = 1, x + t²y = t par inversion, discussion sur t | exemple | L3:p4 | V.B | garder L3, Annexe B | |
-| R68 | Méthode : système à second membre paramétré | méthode | L2:p7 | VI.A | garder L2, Annexe C | |
-| R69 | Exemple : système à paramètres a, b, c au second membre | exemple | L2:p8 | VI.A | garder L2, Annexe B | |
-| R70 | Méthode : système à coefficients paramétrés (triangulariser, retarder la discussion) | méthode | L2:p8 | VI.A | garder L2, Annexe C | |
-| R71 | Exemple : système homogène (S_m) discuté selon m | exemple | L2:p8-9 | VI.A | garder L2, Annexe B ; ERREUR E7 (L_1 ↔ L_1) | |
-| R72 | Droite du plan, droite de l'espace, plan de l'espace définis par un point et un ou deux vecteurs directeurs | définition | L2:p10 | VI.B | garder L2 | |
-| R73 | Systèmes d'équations paramétriques d'une droite du plan, d'une droite de l'espace, d'un plan de l'espace | propriété | L2:p10 | VI.B | garder L2 | |
-| R74 | Méthode : passer des équations paramétriques aux équations cartésiennes | méthode | L2:p10 | VI.B | garder L2, Annexe C | |
-| R75 | Exemple : équation cartésienne du plan (ABC) | exemple | L2:p10-11 | VI.B | garder L2, Annexe B | |
-| R76 | Méthode : intersection de deux plans | méthode | L2:p11 | VI.C | garder L2, Annexe C | |
-| R77 | Exemple : intersection des plans Π et 𝒫 | exemple | L2:p11 | VI.C | garder L2, Annexe B | |
-| R78 | Méthode : intersection d'une droite et d'un plan | méthode | L2:p11 | VI.C | garder L2, Annexe C | |
+| R1 | Rôle des systèmes linéaires et but du chapitre | remarque (introduction) | L3:p1 | I.A.1 | garder L3 (sans les liens vidéo ni le renvoi au chapitre « Matrices ») |  |
+| R2 | Équation linéaire dans les variables x_1, …, x_p | définition | L3:p1,L3:p4 | I.A.1 | garder L3:p4 (cas général) ; le cas ax+by=e de L3:p1 en est un cas particulier ; énoncé à compléter : coefficients dans K (L3 dit « réels », sa remarque p. 5 et L1, L2 autorisent K) |  |
+| R3 | Équations linéaires à coefficients rationnels ou complexes | remarque | L3:p5 | I.A.1 | garder L3 |  |
+| R4 | Équations implicites ; résoudre = rendre explicite | remarque | L3:p4 | I.A.1 | garder L3 |  |
+| R5 | Équation linéaire 2x+3y=6 et contre-exemples (y^2, sin x, racine de y) | exemple | L3:p1 | I.A.1 | garder L3 |  |
+| R6 | Système linéaire de n équations à p inconnues ; coefficients, inconnues, second membre | définition | L1:p11,L2:p1,L3:p5 | I.A.2 | mixte (liste d'équations de L3, forme générale et ensembles d'indices de L1 et L2, « inconnues » de L2 et L3) ; énoncé à compléter : n ≥ 1 (L3), coefficients dans K (L1, L2) |  |
+| R7 | Rôle des indices i (ligne, équation) et j (colonne, inconnue) ; rangement en lignes et colonnes | remarque | L2:p1,L3:p5 | I.A.2 | mixte |  |
+| R8 | Système de 2 équations à 3 inconnues : lecture de n, p et des coefficients (exemple 4 de L3) | exemple | L3:p5 | I.A.2 | garder L3 |  |
+| R9 | Écriture du système avec le symbole somme | remarque | L1:p11 | I.A.2 | garder L1 |  |
+| R10 | Système homogène (ou sans second membre) | définition | L1:p11,L2:p1,L3:p6 | I.A.3 | mixte (même propriété : tous les b_i nuls ; vocabulaire « sans second membre » de L1) |  |
+| R11 | Système homogène associé | définition | L1:p11,L2:p1 | I.A.3 | mixte ; notation (S_0) |  |
+| R12 | Solution d'un système linéaire | définition | L1:p11,L2:p1,L3:p5 | I.B.1 | mixte (p-uplet, p-liste ; L3 dit « réels » : forme générale K^p de L1 et L2) |  |
+| R13 | Ensemble des solutions ; résoudre un système | définition | L2:p1,L3:p5 | I.B.1 | mixte |  |
+| R14 | Vérifier qu'un triplet est ou n'est pas solution (exemple 5 de L3) | exemple | L3:p5 | I.B.1 | garder L3 |  |
+| R15 | Système compatible | définition | L1:p11,L2:p1 | I.B.2 | mixte |  |
+| R16 | Système incompatible | définition | L2:p1,L3:p6 | I.B.2 | mixte |  |
+| R17 | Tout système homogène est compatible : solution nulle (dite triviale) | propriété | L1:p11,L2:p1,L3:p6 | I.B.2 | mixte ; justification en une phrase dans les trois sources |  |
+| R18 | Systèmes équivalents (même ensemble de solutions) et notation ⟺ | définition | L2:p1,L3:p5 | I.B.3 | mixte (notation de L2) ; énoncé à compléter : même nombre d'inconnues (implicite) |  |
+| R19 | Principe de résolution : se ramener à un système équivalent plus simple | remarque | L1:p12,L3:p5 | I.B.3 | mixte |  |
+| R20 | Écriture matricielle AX = B : équivalence avec le système | propriété | L1:p11,L3:p3-4 | I.C.1 | garder L1 (cas général) ; L3 en est le cas 2×2, second membre Y renommé B ; énoncé à compléter : tailles de A, X et B |  |
+| R21 | Écriture matricielle et matrice du système (vocabulaire) | définition | L1:p11 | I.C.1 | garder L1 |  |
+| R22 | Écriture matricielle AX = 0 du système homogène associé | propriété | L1:p11 | I.C.1 | garder L1 |  |
+| R23 | AX combinaison linéaire des colonnes de A ; caractérisation des solutions | propriété | L1:p12 | I.C.2 | garder L1 |  |
+| R24 | Compatible si et seulement si B est combinaison linéaire des colonnes de A | propriété | L1:p12 | I.C.2 | garder L1 ; conforme au programme PTSI |  |
+| R25 | Structure de l'ensemble des solutions du système homogène : solution nulle, somme, multiple (prop. 5.6 de L2) | proposition | L2:p3 | I.D.1 | garder L2 ; aucune preuve dans les sources |  |
+| R26 | Un système homogène ayant une solution non nulle en a une infinité (mini-exercice 4) | exercice sans correction | L3:p6 | I.D.1 | garder L3 en Annexe B ; sans correction : à signaler ; ne pas rédiger de preuve |  |
+| R27 | Structure de l'ensemble des solutions d'un système compatible : solution particulière + solutions du système homogène associé | proposition + preuve | L1:p12,L2:p3 | I.D.2 | mixte (même propriété) ; preuve de L1 en Annexe A ; énoncé à compléter : système supposé compatible (L2) ; ERREUR de taille dans la preuve de L1 |  |
+| R28 | Opérations élémentaires sur les lignes : échange, dilatation, transvection | définition | L1:p28,L2:p1,L3:p7 | II.A.1 | mixte (noms de L1, notations communes) |  |
+| R29 | Toute opération élémentaire sur les lignes donne un système équivalent | proposition + preuve | L1:p12,28,L2:p1,L3:p7 | II.A.2 | mixte (prop. 12 de L1 = th. 5.1 de L2) ; preuve de L1:p28 en Annexe A |  |
+| R30 | Remplacer une ligne par une combinaison linéaire de lignes où elle figure | remarque | L2:p4 | II.A.2 | garder L2 ; énoncé à compléter : « figure » = coefficient non nul (déduit du th. 5.1) |  |
+| R31 | Résolution d'un système 3×3 par opérations élémentaires (exemple 8 de L3) | exemple | L3:p7-8 | II.A.2 | garder L3 |  |
+| R32 | Quelle opération permet de revenir de (S') à (S) ? (mini-exercice 3) | exercice sans correction | L3:p9 | II.A.2 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R33 | Système triangulaire supérieur | définition | L2:p2 | II.B.1 | garder L2 |  |
+| R34 | Système triangulaire inférieur, par analogie | remarque | L2:p2 | II.B.1 | garder L2 (ne pas développer) |  |
+| R35 | Système triangulaire : solution unique si et seulement si les coefficients diagonaux sont non nuls (th. 5.2) | théorème | L2:p2 | II.B.2 | garder L2 ; aucune preuve dans les sources ; ERREUR (T) pour (S) |  |
+| R36 | Résoudre un système triangulaire par remontée (méthode 5.1) | méthode | L2:p4 | II.B.2 | garder L2 |  |
+| R37 | Système (L_i) : x_i − x_{i+1} = 1, (L_n) : x_n = 1 (mini-exercice 2) | exercice sans correction | L3:p6 | II.B.2 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R38 | Système échelonné, version à pivots diagonaux et équations auxiliaires | définition | L2:p2 | II.C.1 | contradiction C1 ; garder L2, à côté de R39 |  |
+| R39 | Système échelonné, version « nombre de coefficients nuls en début de ligne » | définition | L3:p6 | II.C.1 | contradiction C1 ; garder L3, à côté de R38 ; énoncé imprécis pour les lignes entièrement nulles : à signaler |  |
+| R40 | Un système échelonné non réduit et un système non échelonné (exemple 6 de L3) | exemple | L3:p6 | II.C.1 | garder L3 ; relève de la définition R39 |  |
+| R41 | Pivots d'un système échelonné | définition | L2:p2 | II.C.2 | garder L2 ; à distinguer du pivot choisi pendant l'algorithme (R55) |  |
+| R42 | Inconnues principales ; inconnues (variables) auxiliaires, libres ou paramètres | définition | L2:p2,L2:p5,L3:p9 | II.C.2 | mixte (« variable libre » de L2:p5 et L3:p9) |  |
+| R43 | Équations principales et équations auxiliaires (ou de compatibilité) | définition | L2:p2,L2:p5 | II.C.2 | garder L2 |  |
+| R44 | Rang d'un système échelonné | définition | L2:p2 | II.C.2 | garder L2 ; ERREUR (E) pour (S) |  |
+| R45 | Compatibilité d'un système échelonné et nombre de solutions selon r = p ou r < p (th. 5.3) | théorème | L2:p2 | II.C.3 | garder L2 ; aucune preuve dans les sources |  |
+| R46 | Résoudre un système échelonné (méthode 5.2) | méthode | L2:p5 | II.C.3 | garder L2 |  |
+| R47 | Résolution de trois systèmes échelonnés à quatre inconnues | exemple | L2:p5 | II.C.3 | garder L2 |  |
+| R48 | Trois systèmes échelonnés à résoudre (mini-exercice 2) | exercice sans correction | L3:p9 | II.C.3 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R49 | Système échelonné réduit | définition | L3:p6 | II.C.4 | HP (PTSI et PT) ; garder L3 |  |
+| R50 | Les systèmes échelonnés réduits sont particulièrement simples à résoudre | remarque | L3:p6 | II.C.4 | HP (PTSI et PT) ; garder L3 |  |
+| R51 | Résolution d'un système échelonné réduit à quatre inconnues (exemple 7 de L3) | exemple | L3:p7 | II.C.4 | HP (PTSI et PT) ; garder L3 |  |
+| R52 | Écrire des systèmes échelonnés, réduits ou non (mini-exercice 1) | exercice sans correction | L3:p9 | II.C.4 | HP (PTSI et PT) ; garder L3 en Annexe B ; sans correction : à signaler |  |
+| R53 | Tout système linéaire est équivalent à un système échelonné (th. 5.4) | théorème | L2:p3,L3:p8 | II.D.1 | garder L2 ; aucune preuve complète dans les sources ; avec la définition R38, vrai à permutation près des inconnues (L2:p6) : à signaler |  |
+| R54 | Tout système linéaire se ramène à un système échelonné réduit | propriété | L3:p8,L3:p9 | II.D.1 | HP (PTSI et PT) ; garder L3 ; ligne séparée de R53 (conclusion plus forte) |  |
+| R55 | Pivot choisi à une étape de l'algorithme | définition | L1:p13,L2:p6,L3:p8 | II.D.2 | mixte ; L1 et L3 le choisissent dans la colonne de x_1, L2 parmi tous les coefficients non nuls (choix de méthode, pas une contradiction) |  |
+| R56 | Algorithme du pivot, présentation générale : colonne de x_1 nulle ou non, échange, élimination, itération | méthode | L1:p12-14 | II.D.2 | garder L1 |  |
+| R57 | Correspondance entre les solutions de (S) et celles du système réduit à p−1 inconnues, formule (*) | propriété + preuve | L1:p13-14 | II.D.2 | garder L1 ; justification de L1:p14 en Annexe A ; ERREUR (S) pour (S chapeau) |  |
+| R58 | Échelonner un système par le pivot total (méthode 5.3) | méthode | L2:p6 | II.D.2 | garder L2 ; ligne séparée de R56 (permutation des inconnues) |  |
+| R59 | Conseils pratiques pour l'algorithme de Gauss | remarque | L2:p6 | II.D.2 | garder L2 |  |
+| R60 | Résoudre un système linéaire quelconque en deux étapes (méthode 5.4) | méthode | L2:p7 | II.D.2 | garder L2 |  |
+| R61 | Résolution d'un système de 4 équations à 3 inconnues | exemple | L2:p7 | II.D.2 | garder L2 |  |
+| R62 | Du système échelonné au système échelonné réduit : parties A, B et C | méthode | L3:p8-9 | II.D.2 | HP (PTSI et PT) pour le passage à la forme réduite ; garder L3, étapes tirées de la description sur l'exemple |  |
+| R63 | Pivot de Gauss complet sur un système de 3 équations à 4 inconnues | exemple | L3:p8-9 | II.D.2 | HP (PTSI et PT) pour la partie B ; garder L3 |  |
+| R64 | Deux systèmes à résoudre par le pivot de Gauss (mini-exercice 4) | exercice sans correction | L3:p10 | II.D.2 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R65 | Un système linéaire a aucune, une seule ou une infinité de solutions | théorème | L2:p3,L3:p6 | II.D.3 | mixte (même propriété) ; preuve renvoyée par L3 à un autre chapitre : pas de preuve |  |
+| R66 | Deux solutions différentes donnent une infinité de solutions | remarque | L3:p6 | II.D.3 | garder L3 |  |
+| R67 | Écrire un système de 4 équations à 3 inconnues sans solution, à solution unique, à infinité de solutions (mini-exercice 1) | exercice sans correction | L3:p6 | II.D.3 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R68 | Trois systèmes à résoudre (mini-exercice 3) | exercice sans correction | L3:p6 | II.D.3 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R69 | Système homogène ayant strictement plus d'inconnues que d'équations : infinité de solutions (th. 2 de L3) | théorème | L3:p9 | II.D.3 | garder L3 ; L3 le déduit de R54 sans preuve détaillée ; lié au programme PTSI (dimension de l'espace des solutions) |  |
+| R70 | Système homogène de 4 équations à 5 inconnues (exemple 9 de L3) | exemple | L3:p9 | II.D.3 | garder L3 ; utilise la forme échelonnée réduite |  |
+| R71 | Résolution par substitution | méthode | L2:p4,L3:p2 | II.D.4 | mixte (étapes communes ; limite n, p ≤ 2 de L2) |  |
+| R72 | Système 2×2 résolu par substitution | exemple | L3:p2 | II.D.4 | garder L3 |  |
+| R73 | Ne pas suivre scrupuleusement le pivot ; analyse-synthèse | remarque | L1:p14 | II.D.4 | garder L1 sans le renvoi à l'exercice 19.1 (absent des sources) |  |
+| R74 | Système de Cramer | définition | L2:p3 | III.A.1 | garder L2 ; programme PTSI : A carrée et inversible (formulation équivalente, voir decisions.md) |  |
+| R75 | De Cramer si et seulement si équivalent à un système triangulaire à diagonale non nulle (prop. 5.8) | proposition | L2:p3 | III.A.2 | garder L2 ; aucune preuve dans les sources |  |
+| R76 | De Cramer si et seulement si le système homogène associé a une unique solution (th. 5.9) | théorème | L2:p3 | III.A.3 | garder L2 ; aucune preuve dans les sources |  |
+| R77 | Déterminant d'ordre 2 | définition | L3:p3 | III.B.1 | garder L3 |  |
+| R78 | Inverse d'une matrice 2×2 de déterminant non nul | propriété | L3:p4 | III.B.2 | garder L3 ; aucune preuve dans les sources |  |
+| R79 | Solution unique X = A^{-1}B lorsque A est inversible (cas 2×2) | propriété | L3:p3-4 | III.B.2 | garder L3 (énoncé limité au cas 2×2) ; second membre Y renommé B ; aucune preuve dans les sources |  |
+| R80 | Résoudre un système par inversion de matrice | méthode | L3:p3-4 | III.B.2 | garder L3 |  |
+| R81 | Système 2×2 à paramètre t résolu par inversion (exemple 3 de L3) | exemple | L3:p4 | III.B.2 | garder L3 |  |
+| R82 | Formules de Cramer pour un système 2×2 | propriété | L3:p3 | III.B.3 | HP (PTSI et PT, cité comme tel par les deux programmes) ; garder L3 ; aucune preuve dans les sources |  |
+| R83 | Numérateurs des formules de Cramer : colonne remplacée par le second membre | remarque | L3:p3 | III.B.3 | HP (PTSI et PT) ; garder L3 |  |
+| R84 | Résoudre un système 2×2 par la méthode de Cramer | méthode | L3:p3 | III.B.3 | HP (PTSI et PT) ; garder L3 |  |
+| R85 | Système 2×2 à paramètre t résolu par les formules de Cramer (exemple 2 de L3) | exemple | L3:p3 | III.B.3 | HP (PTSI et PT) ; garder L3 |  |
+| R86 | Résoudre deux systèmes de trois façons et tracer les droites (mini-exercice 1) | exercice sans correction | L3:p4 | III.B.3 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R87 | Résoudre un système à second membre paramétré (méthode 5.5) | méthode | L2:p7 | IV.A.1 | garder L2 |  |
+| R88 | Système 3×3 à second membre (a, b, c) | exemple | L2:p8 | IV.A.1 | garder L2 |  |
+| R89 | Système 2×2 de second membre (t, t^2) (mini-exercice 2) et système 3×3 selon a et b (mini-exercice 5) | exercice sans correction | L3:p4,L3:p10 | IV.A.1 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R90 | Paramètres au premier membre : retarder la discussion | remarque | L2:p8 | IV.A.2 | garder L2 |  |
+| R91 | Résoudre un système à coefficients paramétrés (méthode 5.6) | méthode | L2:p8 | IV.A.2 | garder L2 |  |
+| R92 | Système homogène (S_m) | exemple | L2:p8-9 | IV.A.2 | garder L2 |  |
+| R93 | Deux systèmes 2×2 à discuter selon t (mini-exercice 3) | exercice sans correction | L3:p4 | IV.A.2 | garder L3 en Annexe B ; sans correction : à signaler |  |
+| R94 | Équation d'une droite du plan | propriété | L3:p1 | IV.B.1 | garder L3 |  |
+| R95 | Équation d'un plan de l'espace | propriété | L3:p2 | IV.B.1 | garder L3 |  |
+| R96 | Droite du plan : point et vecteur directeur | définition | L2:p10 | IV.B.2 | garder L2 |  |
+| R97 | Droite de l'espace : point et vecteur directeur | définition | L2:p10 | IV.B.2 | garder L2 ; énoncé à compléter : vecteur directeur non nul (dit pour la droite du plan et dans la méthode 5.7) |  |
+| R98 | Plan de l'espace : point et deux vecteurs directeurs non colinéaires | définition | L2:p10 | IV.B.2 | garder L2 |  |
+| R99 | Systèmes d'équations paramétriques d'une droite du plan, d'une droite de l'espace, d'un plan | propriété | L2:p10 | IV.B.2 | garder L2 |  |
+| R100 | Passer des équations paramétriques aux équations cartésiennes (méthode 5.7) | méthode | L2:p10 | IV.B.3 | garder L2 |  |
+| R101 | Plan passant par trois points : équation cartésienne | exemple | L2:p10-11 | IV.B.3 | garder L2 |  |
+| R102 | Intersection de deux droites du plan : trois cas | propriété | L3:p1,L3:p2 | IV.C.1 | garder L3 ; énoncé à compléter : cas 2 « parallèles et distinctes » (déduit du cas 3) |  |
+| R103 | Droites sécantes, parallèles, confondues | figure | L3:p2 | IV.C.1 | garder L3 ; figure à extraire |  |
+| R104 | Système homogène 2×2 : deux droites passant par l'origine | remarque | L3:p6 | IV.C.1 | garder L3 |  |
+| R105 | Intersection de deux plans : trois cas | propriété | L3:p2 | IV.C.2 | garder L3 |  |
+| R106 | Deux plans : aucune ou une infinité de solutions ; plans confondus et droite commune à distinguer | remarque | L3:p3 | IV.C.2 | garder L3 (sans le renvoi aux « chapitres suivants ») |  |
+| R107 | Déterminer l'intersection de deux plans (méthode 5.8) | méthode | L2:p11 | IV.C.2 | garder L2 |  |
+| R108 | Trois systèmes de 2 équations à 3 inconnues : plans parallèles, confondus, sécants (exemple 1 de L3) | exemple | L3:p2-3 | IV.C.2 | garder L3 |  |
+| R109 | Intersection de deux plans donnés par leurs équations | exemple | L2:p11 | IV.C.2 | garder L2 ; point A renommé N (A désigne déjà un autre point dans R101) |  |
+| R110 | Trois plans peuvent se couper en un seul point | remarque | L3:p3 | IV.C.2 | garder L3 |  |
+| R111 | Déterminer l'intersection d'une droite et d'un plan (méthode 5.9) | méthode | L2:p11 | IV.C.3 | garder L2 ; aucun exemple dans les sources |  |

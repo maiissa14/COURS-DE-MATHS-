@@ -1,37 +1,53 @@
-# Plan — Systèmes linéaires (niveau 1, PTSI)
-
 I. Généralités sur les systèmes linéaires
-  A. Définitions
-    1. Équations et systèmes linéaires
-    2. Solutions et compatibilité
-    3. Systèmes homogènes
-    4. Systèmes équivalents
-  B. Écriture matricielle
+  A. Équations et systèmes linéaires
+    1. Équation linéaire
+    2. Système de n équations à p inconnues
+    3. Système homogène
+  B. Solutions d'un système linéaire
+    1. Solutions et résolution
+    2. Compatibilité
+    3. Systèmes équivalents
+  C. Écriture matricielle
     1. Matrice d'un système
-    2. Interprétation par les colonnes
-  C. Premières approches
-    1. Interprétation géométrique
-    2. Résolution par substitution
-II. Structure de l'ensemble des solutions
-  A. Nombre de solutions
-  B. Solutions d'un système homogène
-  C. Solutions d'un système compatible
-III. Opérations élémentaires et systèmes échelonnés
+    2. Combinaison linéaire des colonnes
+  D. Structure de l'ensemble des solutions
+    1. Cas d'un système homogène
+    2. Cas d'un système compatible
+II. Résolution par la méthode du pivot de Gauss
   A. Opérations élémentaires sur les lignes
+    1. Les trois opérations
+    2. Conservation des solutions
   B. Systèmes triangulaires
+    1. Définition
+    2. Existence et unicité de la solution
   C. Systèmes échelonnés
-    1. Définitions et vocabulaire
-    2. Résolution d'un système échelonné
-IV. Algorithme du pivot de Gauss
-  A. Présentation générale
-  B. Mise en œuvre pratique
-  C. Conséquence pour les systèmes homogènes
-V. Systèmes de Cramer
-  A. Définition et caractérisations
-  B. Systèmes de deux équations à deux inconnues
-VI. Systèmes à paramètres et applications géométriques
+    1. Définitions
+    2. Pivots, inconnues et rang
+    3. Compatibilité et nombre de solutions
+    4. Systèmes échelonnés réduits
+  D. Algorithme du pivot de Gauss
+    1. Existence d'une forme échelonnée
+    2. Description de l'algorithme
+    3. Nombre de solutions d'un système linéaire
+    4. Autres démarches de résolution
+III. Systèmes de Cramer
+  A. Caractérisations
+    1. Définition
+    2. Lien avec les systèmes triangulaires
+    3. Lien avec le système homogène associé
+  B. Expression de la solution pour deux équations à deux inconnues
+    1. Déterminant d'ordre 2
+    2. Inversion de la matrice du système
+    3. Formules de Cramer
+IV. Systèmes à paramètres et applications géométriques
   A. Systèmes à paramètres
-  B. Équations paramétriques et cartésiennes
-  C. Intersections de droites et de plans
-
-Ordre : celui du programme pour I.B et II (écriture matricielle, système homogène associé, compatibilité, structure des solutions), puis progression logique (opérations élémentaires, systèmes échelonnés, pivot, Cramer, paramètres, géométrie).
+    1. Paramètres au second membre
+    2. Paramètres au premier membre
+  B. Représentations des droites et des plans
+    1. Équations cartésiennes
+    2. Équations paramétriques
+    3. Passage des équations paramétriques aux équations cartésiennes
+  C. Intersections
+    1. Deux droites du plan
+    2. Plans de l'espace
+    3. Droite et plan de l'espace
