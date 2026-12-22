@@ -1,0 +1,255 @@
+\section{Résolution par la méthode du pivot de Gauss}
+Cette partie présente les transformations qui ne changent pas les solutions d'un système, les systèmes que l'on sait résoudre directement, puis l'algorithme qui ramène tout système à l'un d'eux.
+
+\subsection{Opérations élémentaires sur les lignes}
+Dans la suite, on note $(S')$ le système obtenu à partir de $(S)$ par une opération élémentaire.
+
+\subsubsection{Les trois opérations}
+% [R28]
+\begin{defn}{Opérations élémentaires sur les lignes}{R28}
+Soit $(S)$ un système linéaire de lignes $L_1,\dots,L_n$. On appelle \textbf{opérations élémentaires} sur les lignes de $(S)$ les opérations suivantes, pour $i,j\in\intn{1}{n}$ avec $i\neq j$ :
+\begin{itemize}
+\item l'\textbf{échange} des lignes $L_i$ et $L_j$ : $L_i\leftrightarrow L_j$ ;
+\item la \textbf{dilatation} : multiplication de la ligne $L_i$ par une constante non nulle $\lambda\in\K^\star$, $L_i\leftarrow\lambda L_i$ ;
+\item la \textbf{transvection} : ajout à la ligne $L_i$ d'un multiple d'une autre ligne $L_j$, $L_i\leftarrow L_i+\lambda L_j$ avec $\lambda\in\K$.
+\end{itemize}
+\end{defn}
+
+\subsubsection{Conservation des solutions}
+% [R29]
+\begin{prop}{Les opérations élémentaires conservent les solutions}{R29}
+Toute opération élémentaire sur les lignes d'un système linéaire le transforme en un système linéaire qui lui est équivalent.
+\end{prop}
+\principe{on traite séparément les trois opérations. L'échange est évident. Pour une transvection, on vérifie que toute solution de $(S)$ est solution de $(S')$. La réciproque vient de l'opération inverse, qui est de même nature. La dilatation se traite de la même manière.}
+\renvoipreuve{R29}
+
+% [R30]
+\begin{encadre}{Remarque}
+En combinant les opérations élémentaires, on peut remplacer une ligne $L_i$ par une combinaison linéaire de lignes, pourvu que la ligne $L_i$ figure dans cette combinaison avec un coefficient non nul.
+\end{encadre}
+
+% [R31]
+\renvoiexemple{R31}{résolution d'un système à trois inconnues par opérations élémentaires}
+% [R32]
+\renvoiexemple{R32}{opération permettant de revenir au système de départ}
+
+\subsection{Systèmes triangulaires}
+\subsubsection{Définition}
+% [R33]
+\begin{defn}{Système triangulaire supérieur}{R33}
+Un système $(S)$ de $n$ équations à $n$ inconnues est dit \textbf{triangulaire supérieur} lorsque
+\[\forall(i,j)\in\intn{1}{n}^2,\quad\big(i>j\Longrightarrow a_{i,j}=0\big).\]
+Un tel système s'écrit sous la forme :
+\[(S)\ \left\{\begin{array}{l}
+a_{1,1}x_1+a_{1,2}x_2+\cdots+a_{1,n}x_n=b_1\\
+\qquad\quad\; a_{2,2}x_2+\cdots+a_{2,n}x_n=b_2\\
+\qquad\qquad\qquad\ddots\quad\vdots\\
+\qquad\qquad\qquad\quad\; a_{n,n}x_n=b_n
+\end{array}\right.\]
+\end{defn}
+
+% [R34]
+\begin{encadre}{Remarque}
+On définit de façon analogue les systèmes triangulaires inférieurs.
+\end{encadre}
+
+\subsubsection{Existence et unicité de la solution}
+% [R35]
+\begin{thm}{Solution d'un système triangulaire}{R35}
+Soit $(S)$ un système triangulaire de $n$ équations à $n$ inconnues. Alors $(S)$ possède une unique solution si et seulement si tous les coefficients diagonaux de $(T)$ sont non nuls.
+\end{thm}
+
+% [R36]
+\renvoimethode{R36}{résoudre un système triangulaire par remontée}
+% [R37]
+\renvoiexemple{R37}{un système triangulaire à $n$ inconnues}
+
+\subsection{Systèmes échelonnés}
+Dans la suite, on note $r$ le rang d'un système échelonné.
+
+\subsubsection{Définitions}
+Deux définitions d'un système échelonné sont utilisées ; elles ne coïncident pas toujours, et le programme officiel ne fixe pas de définition. Le vocabulaire et les énoncés des points 2 et 3 suivent la première ; les systèmes échelonnés réduits du point 4 suivent la seconde.
+
+% [R38]
+\begin{defn}{Système échelonné, première définition}{R38}
+Un système $(S)$ de $n$ équations à $p$ inconnues est dit \textbf{échelonné} s'il existe $r\in\N$, $0\leqslant r\leqslant\min(n,p)$, tel que $(S)$ s'écrive sous la forme :
+\[(S)\ \left\{\begin{array}{ll}
+\boldsymbol{a_{1,1}}x_1+a_{1,2}x_2+\cdots+a_{1,r}x_r+\cdots+a_{1,p}x_p=b_1 & \\
+\qquad\quad\; \boldsymbol{a_{2,2}}x_2+\cdots+a_{2,r}x_r+\cdots+a_{2,p}x_p=b_2 & r\text{ équations}\\
+\qquad\qquad\qquad\ddots & \text{principales}\\
+\qquad\qquad\qquad\quad \boldsymbol{a_{r,r}}x_r+\cdots+a_{r,p}x_p=b_r & \\
+\qquad\qquad\qquad\qquad 0=b_{r+1} & \\
+\qquad\qquad\qquad\qquad \vdots & n-r\text{ équations}\\
+\qquad\qquad\qquad\qquad 0=b_n & \text{auxiliaires}
+\end{array}\right.\]
+où les coefficients diagonaux $a_{1,1},a_{2,2},\dots,a_{r,r}$ sont non nuls.
+\end{defn}
+
+% [R39]
+\begin{defn}{Système échelonné, seconde définition}{R39}
+Un système est dit \textbf{échelonné} lorsque le nombre de coefficients nuls commençant une ligne croît strictement ligne après ligne.
+\end{defn}
+
+% [R40]
+\renvoiexemple{R40}{un système échelonné et un système non échelonné}
+
+\subsubsection{Pivots, inconnues et rang}
+Dans les énoncés suivants, $(S)$ est un système échelonné au sens de la définition~\ref{e:R38}.
+
+% [R41]
+\begin{defn}{Pivots d'un système échelonné}{R41}
+Les coefficients $a_{1,1},\dots,a_{r,r}$ sont appelés les \textbf{pivots} du système échelonné.
+\end{defn}
+
+% [R42]
+\begin{defn}{Inconnues principales et auxiliaires}{R42}
+Les inconnues $x_1,x_2,\dots,x_r$ sont appelées les \textbf{inconnues principales}. Les inconnues $x_{r+1},\dots,x_p$ sont appelées les \textbf{variables auxiliaires}, \textbf{variables libres} ou \textbf{paramètres}.
+\end{defn}
+
+% [R43]
+\begin{defn}{Équations principales et auxiliaires}{R43}
+Les équations $(L_1),\dots,(L_r)$ sont appelées les \textbf{équations principales} ; les équations $(L_{r+1}),\dots,(L_n)$ sont appelées les \textbf{équations auxiliaires} (ou \textbf{de compatibilité}).
+\end{defn}
+
+% [R44]
+\begin{defn}{Rang d'un système échelonné}{R44}
+L'entier $r$ s'appelle le \textbf{rang du système} $(E)$.
+\end{defn}
+
+\subsubsection{Compatibilité et nombre de solutions}
+% [R45]
+\begin{thm}{Résolution d'un système échelonné}{R45}
+Soit $(S)$ un système échelonné de $n$ équations à $p$ inconnues, de rang $r$. Alors $(S)$ est compatible si et seulement si les $n-r$ équations auxiliaires sont vérifiées.
+
+Dans ce cas :
+\begin{itemize}
+\item $(S)$ possède une unique solution si et seulement si $r=p$ ;
+\item $(S)$ possède une infinité de solutions si et seulement si $r<p$.
+\end{itemize}
+\end{thm}
+
+% [R46]
+\renvoimethode{R46}{résoudre un système échelonné}
+% [R47]
+\renvoiexemple{R47}{trois systèmes échelonnés à quatre inconnues}
+% [R48]
+\renvoiexemple{R48}{trois systèmes échelonnés à résoudre}
+
+\subsubsection{Systèmes échelonnés réduits}
+% [R49]
+\begin{defn}{Système échelonné réduit (hors programme PTSI et PT)}{R49}
+Un système est dit \textbf{échelonné réduit} lorsqu'il est échelonné au sens de la définition~\ref{e:R39} et que, de plus :
+\begin{itemize}
+\item le premier coefficient non nul d'une ligne vaut $1$ ;
+\item et c'est le seul élément non nul de sa colonne.
+\end{itemize}
+\end{defn}
+
+% [R50]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Les systèmes linéaires sous une forme échelonnée réduite sont particulièrement simples à résoudre.
+\end{encadre}
+
+% [R51]
+\renvoiexemple{R51}{résolution d'un système échelonné réduit}
+% [R52]
+\renvoiexemple{R52}{écrire des systèmes échelonnés, réduits ou non}
+
+\subsection{Algorithme du pivot de Gauss}
+Dans la suite, on note $(E)$ un système échelonné équivalent au système $(S)$.
+
+\subsubsection{Existence d'une forme échelonnée}
+% [R53]
+\begin{thm}{Algorithme du pivot de Gauss}{R53}
+Tout système de $n$ équations linéaires à $p$ inconnues est équivalent à un système échelonné.
+\end{thm}
+
+% [R54]
+\begin{propriete}{Forme échelonnée réduite (hors programme PTSI et PT)}{R54}
+Tout système linéaire se ramène, par opérations élémentaires sur les lignes, à un système échelonné réduit qui lui est équivalent.
+\end{propriete}
+
+\subsubsection{Description de l'algorithme}
+% [R55]
+\begin{defn}{Pivot choisi à une étape de l'algorithme}{R55}
+À une étape de l'algorithme, on appelle \textbf{pivot} un coefficient non nul que l'on choisit pour éliminer une inconnue dans d'autres équations. On peut le choisir parmi les coefficients de la première inconnue restante, ou parmi tous les coefficients non nuls (méthode du pivot total).
+\end{defn}
+
+% [R56]
+\renvoimethode{R56}{présentation générale de l'algorithme du pivot}
+
+Dans la suite, après échange de lignes et élimination de $x_1$, on note $\hat a_{i,j}$ et $\hat b_i$ les coefficients obtenus, $(\mathcal{E})$ l'équation contenant le pivot et $(\hat S)$ le système des $n-1$ autres équations.
+
+% [R57]
+\begin{propriete}{Retour aux solutions du système de départ}{R57}
+Soit $(S)$ un système de $n$ équations à $p$ inconnues, équivalent au système formé de l'équation
+\[(\mathcal{E}) : \hat a_{1,1}x_1+\cdots+\hat a_{1,p}x_p=\hat b_1,\quad\text{avec }\hat a_{1,1}\neq0,\]
+et du système à $p-1$ inconnues
+\[(\hat S) : \left\{\begin{array}{l}\hat a_{2,2}x_2+\cdots+\hat a_{2,p}x_p=\hat b_2\\ \quad\vdots\\ \hat a_{n,2}x_2+\cdots+\hat a_{n,p}x_p=\hat b_n.\end{array}\right.\]
+Alors à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$, qui est le $p$-uplet
+\[\Big(\frac{1}{\hat a_{1,1}}\big(\hat b_1-\hat a_{1,2}x_2-\cdots-\hat a_{1,p}x_p\big),\ x_2,\dots,x_p\Big).\tag{$*$}\]
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(S)$.
+\end{propriete}
+\principe{un $p$-uplet est solution de $(S)$ si et seulement s'il vérifie $(\mathcal{E})$ et si $(x_2,\dots,x_p)$ est solution de $(\hat S)$. Comme $\hat a_{1,1}\neq0$, l'équation $(\mathcal{E})$ détermine alors $x_1$ de façon unique.}
+\renvoipreuve{R57}
+
+% [R58]
+\renvoimethode{R58}{échelonner un système par le pivot total}
+
+% [R59]
+\begin{encadre}{Remarque}
+En pratique :
+\begin{enumerate}
+\item on n'effectue une permutation des inconnues que lorsque c'est indispensable ;
+\item il peut être commode d'encadrer les pivots successifs ;
+\item on arrête l'algorithme de Gauss dès qu'apparaît une équation auxiliaire incompatible.
+\end{enumerate}
+\end{encadre}
+
+% [R60]
+\renvoimethode{R60}{résoudre un système linéaire quelconque}
+% [R61]
+\renvoiexemple{R61}{un système de 4 équations à 3 inconnues}
+% [R62]
+\renvoimethode{R62}{du système échelonné au système échelonné réduit}
+% [R63]
+\renvoiexemple{R63}{pivot de Gauss complet sur un système à 4 inconnues}
+% [R64]
+\renvoiexemple{R64}{deux systèmes à résoudre par le pivot de Gauss}
+
+\subsubsection{Nombre de solutions d'un système linéaire}
+% [R65]
+\begin{thm}{Nombre de solutions}{R65}
+Tout système de $n$ équations linéaires à $p$ inconnues possède soit aucune solution, soit une unique solution, soit une infinité de solutions.
+\end{thm}
+
+% [R66]
+\begin{encadre}{Remarque}
+En particulier, si l'on trouve deux solutions différentes à un système linéaire, alors on peut en trouver une infinité.
+\end{encadre}
+
+% [R67]
+\renvoiexemple{R67}{construire des systèmes selon leur nombre de solutions}
+% [R68]
+\renvoiexemple{R68}{trois systèmes à résoudre}
+
+Le fait que l'on puisse toujours se ramener à un système échelonné réduit (propriété~\ref{e:R54}) implique le résultat suivant.
+
+% [R69]
+\begin{thm}{Système homogène ayant plus d'inconnues que d'équations}{R69}
+Tout système homogène d'équations linéaires dont le nombre d'inconnues est strictement plus grand que le nombre d'équations a une infinité de solutions.
+\end{thm}
+
+% [R70]
+\renvoiexemple{R70}{un système homogène de 4 équations à 5 inconnues}
+
+\subsubsection{Autres démarches de résolution}
+% [R71]
+\renvoimethode{R71}{résolution par substitution}
+% [R72]
+\renvoiexemple{R72}{un système à deux inconnues résolu par substitution}
+
+% [R73]
+\begin{encadre}{Remarque}
+Dans certains cas, il peut se révéler plus efficace de ne pas suivre scrupuleusement la méthode du pivot de Gauss lors de la résolution d'un système linéaire, en raisonnant éventuellement par analyse-synthèse.
+\end{encadre}
