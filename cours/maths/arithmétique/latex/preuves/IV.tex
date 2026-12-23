@@ -1,0 +1,164 @@
+\partieannexe{IV}{Nombres premiers}
+
+% [R110]
+\preuve{Proposition~\ref{e:R110}}{R110}
+Soit $k$ un entier non multiple de $p$. Considérons $d$ un diviseur positif commun à $k$ et $p$ et montrons que $d=1$. Un tel entier $d$ est un diviseur positif de $p$, donc vaut $1$ ou $p$ (car $p$ est premier). Si $d$ était égal à $p$, alors $k$ serait multiple de $p$, ce qui est impossible, donc $d=1$.
+\finpreuve
+
+% [R112]
+\preuve{Proposition~\ref{e:R112}}{R112}
+Si $p$ ne divise pas $a$, alors $p$ et $a$ sont premiers entre eux (en effet les diviseurs de $p$ sont $1$ et $p$, mais seul $1$ divise aussi $a$, donc $a\wedge p=1$). Ainsi, par le lemme de Gauss, $p\mid b$.
+\finpreuve
+
+% [R113]
+\preuve{Corollaire~\ref{e:R113}}{R113}
+Si $p$ ne divise aucun des facteurs, il est premier avec chacun d'entre eux et donc avec leur produit (énoncé~\ref{e:R86}), ce qui, d'après la proposition~\ref{e:R110}, prouve qu'il ne divise pas ce produit.
+
+La réciproque est évidente.
+\finpreuve
+
+% [R115]
+\preuve{Propriété~\ref{e:R115} (hors programme PTSI et PT)}{R115}
+Par l'absurde : écrivons $\sqrt{p}=\dfrac{a}{b}$ avec $a\in\Z$, $b\in\N^*$ et $a\wedge b=1$. Alors $p=\dfrac{a^2}{b^2}$, donc $pb^2=a^2$. Ainsi $p\mid a^2$, donc, par le lemme d'Euclide, $p\mid a$. On peut alors écrire $a=pa'$ avec $a'$ un entier. De l'égalité $pb^2=a^2$ on tire alors $b^2=pa'^2$. Ainsi $p\mid b^2$ et donc $p\mid b$. Maintenant $p\mid a$ et $p\mid b$, donc $a$ et $b$ ne sont pas premiers entre eux, ce qui contredit $a\wedge b=1$.
+
+Conclusion : $\sqrt{p}$ n'est pas rationnel.
+\finpreuve
+
+% [R117]
+\preuve{Proposition~\ref{e:R117} (hors programme PTSI et PT)}{R117}
+Pour tout $n\ge 2$, on note $\mathcal{H}_n$ la propriété « $n$ est un produit de nombres premiers ».
+
+\textbf{Initialisation.} $\mathcal{H}_2$ est vérifiée car $2$ est un nombre premier.
+
+\textbf{Hérédité.} Soit $n\ge 3$ tel que $\mathcal{H}_k$ soit vérifiée pour tout $k\in\intn{2}{n-1}$. Si $n$ est un nombre premier, comme pour l'initialisation, il n'y a rien à faire. Sinon, il existe $(a,b)\in\intn{2}{n-1}^2$ tel que $n=ab$. Par hypothèse de récurrence forte, $a$ et $b$ sont des produits de nombres premiers, donc $n$ l'est aussi.
+\finpreuve
+
+% [R118]
+\preuve{Corollaire~\ref{e:R118}}{R118}
+Soit $A$ l'ensemble des diviseurs de $n$ qui sont supérieurs ou égaux à $2$ :
+\[A=\{d\ge 2 : d\mid n\}.\]
+L'ensemble $A$ est non vide (car $n\in A$) ; notons alors $p=\min A$. Supposons, par l'absurde, que $p$ ne soit pas un nombre premier. Alors $p$ admet un diviseur $q$ tel que $1<q<p$, mais alors $q$ est aussi un diviseur de $n$ et donc $q\in A$ avec $q<p$. Ce qui donne une contradiction, car $p$ est le minimum.
+
+Conclusion : $p$ est un nombre premier. Et comme $p\in A$, $p$ divise $n$.
+\finpreuve
+
+% [R119]
+\preuve{Proposition~\ref{e:R119}}{R119}
+\textit{Première preuve.} Si $n$ est un entier naturel, l'entier $N=n!+1$ admet un diviseur premier $p$ (éventuellement lui-même). Si $p\le n$, alors $p$ divise $N$ et $n!$, et donc leur différence $1$, ce qui est impossible. Donc $p>n$.
+
+On a montré que, pour tout entier $n$, il existe un nombre premier $p$ strictement supérieur à $n$, ce qui prouve que l'ensemble des nombres premiers est non majoré, donc infini.
+
+\textit{Deuxième preuve.} Par l'absurde, supposons qu'il n'y ait qu'un nombre fini de nombres premiers, que l'on note $p_1=2$, $p_2=3$, $p_3$, \ldots, $p_r$. Considérons l'entier $N=p_1\times p_2\times\cdots\times p_r+1$. Soit $p$ un diviseur premier de $N$ (un tel $p$ existe par le corollaire~\ref{e:R118}). Alors, d'une part, $p$ est l'un des entiers $p_i$, donc $p\mid p_1\times\cdots\times p_r$ ; d'autre part, $p\mid N$, donc $p$ divise la différence $N-p_1\times\cdots\times p_r=1$. Cela implique que $p=1$, ce qui contredit que $p$ soit un nombre premier.
+
+Cette contradiction nous permet de conclure qu'il existe une infinité de nombres premiers.
+\finpreuve
+
+% [R124]
+\preuve{Propriété~\ref{e:R124}}{R124}
+En effet, si $n=a\times b$ avec $a,b\ge 2$, alors $a\le\sqrt{n}$ ou $b\le\sqrt{n}$ (raisonner par l'absurde).
+\finpreuve
+
+% [R127]
+\preuve{Théorème~\ref{e:R127} (hors programme PTSI et PT)}{R127}
+\textit{Première preuve.}
+
+\textbf{Existence.} L'existence est justifiée par la proposition~\ref{e:R117}. L'écriture du théorème s'obtient en regroupant les nombres premiers identiques et en les rangeant par ordre croissant.
+
+\textbf{Unicité.} Soit $n=q_1\cdots q_t$ une décomposition en facteurs premiers de $n$. Chaque nombre premier $q_i$ divise $n$. Réciproquement, si un nombre premier $p$ divise $n$, alors, d'après le corollaire~\ref{e:R113}, il divise l'un des $q_i$, donc lui est égal puisqu'il s'agit de deux nombres premiers. Les facteurs premiers intervenant dans une telle décomposition sont donc tous les diviseurs premiers de $n$.
+
+Soit alors deux décompositions de $n$, que l'on peut donc écrire :
+\[n=p_1^{\alpha_1}\cdots p_r^{\alpha_r}=p_1^{\alpha'_1}\cdots p_r^{\alpha'_r},\]
+où les $p_i$ sont des nombres premiers vérifiant $p_1<\cdots<p_r$. Si, pour un entier $i$, on a $\alpha_i\neq\alpha'_i$, par exemple $\alpha_i<\alpha'_i$, alors on a :
+\[\prod_{j\neq i}p_j^{\alpha_j}=p_i^{\alpha'_i-\alpha_i}\prod_{j\neq i}p_j^{\alpha'_j},\]
+et donc $p_i$ divise $\displaystyle\prod_{j\neq i}p_j^{\alpha_j}$, ce qui est impossible puisque, si $j\neq i$, les entiers $p_i$ et $p_j$ sont premiers entre eux. Par suite $\forall i\in\intn{1}{r}\quad\alpha_i=\alpha'_i$, ce qui montre l'unicité de la décomposition.
+
+\textit{Deuxième preuve.}
+
+\textbf{Existence.} Nous allons démontrer l'existence de la décomposition par une récurrence sur $n$. L'entier $n=2$ est déjà décomposé. Soit $n\ge 3$, supposons que tout entier strictement inférieur à $n$ admette une décomposition en facteurs premiers. Notons $p_1$ le plus petit nombre premier divisant $n$ (voir le corollaire~\ref{e:R118}). Si $n$ est un nombre premier, alors $n=p_1$ et c'est fini. Sinon, on définit l'entier $n'=\dfrac{n}{p_1}<n$ et on applique l'hypothèse de récurrence à $n'$, qui admet une décomposition en facteurs premiers. Alors $n=p_1\times n'$ admet aussi une décomposition.
+
+\textbf{Unicité.} Nous allons démontrer qu'une telle décomposition est unique en effectuant cette fois une récurrence sur la somme des exposants $\displaystyle\sigma=\sum_{i=1}^{r}\alpha_i$.
+
+Si $\sigma=1$, cela signifie $n=p_1$, qui est bien l'unique écriture possible.
+
+Soit $\sigma\ge 2$. On suppose que les entiers dont la somme des exposants est strictement inférieure à $\sigma$ ont une unique décomposition. Soit $n$ un entier dont la somme des exposants vaut $\sigma$. Écrivons-le avec deux décompositions :
+\[n=p_1^{\alpha_1}\times p_2^{\alpha_2}\times\cdots\times p_r^{\alpha_r}={p'_1}^{\alpha'_1}\times{p'_2}^{\alpha'_2}\times\cdots\times{p'_{r'}}^{\alpha'_{r'}}\]
+(avec $p_1<p_2<\cdots$ et $p'_1<p'_2<\cdots$).
+
+Si $p_1<p'_1$, alors $p_1<p'_j$ pour tout $j\in\intn{1}{r'}$. Ainsi $p_1$ divise $p_1^{\alpha_1}\times\cdots\times p_r^{\alpha_r}=n$, mais ne divise pas ${p'_1}^{\alpha'_1}\times\cdots\times{p'_{r'}}^{\alpha'_{r'}}=n$. Ce qui est absurde. Donc $p_1\ge p'_1$. Si $p_1>p'_1$, un même raisonnement conduit aussi à une contradiction. On conclut que $p_1=p'_1$. On pose alors :
+\[n'=\frac{n}{p_1}=p_1^{\alpha_1-1}\times p_2^{\alpha_2}\times\cdots\times p_r^{\alpha_r}={p'_1}^{\alpha'_1-1}\times{p'_2}^{\alpha'_2}\times\cdots\times{p'_{r'}}^{\alpha'_{r'}}.\]
+L'hypothèse de récurrence, qui s'applique à $n'$, implique que ces deux décompositions sont les mêmes. Ainsi $r=r'$ et $p_i=p'_i$, $\alpha_i=\alpha'_i$ pour $i\in\intn{1}{r}$.
+\finpreuve
+
+% [R132]
+\preuve{Définition~\ref{e:R132}}{R132}
+Soit $p$ un nombre premier et $n$ un entier naturel non nul. L'ensemble des entiers naturels $k$ tels que $p^k$ divise $n$ est non vide (il contient $0$) et majoré (par exemple par $n$, puisque $p^n\ge n$ par une récurrence évidente). Il possède donc un plus grand élément, ce qui justifie la définition.
+\finpreuve
+
+% [R133]
+\preuve{Lemme~\ref{e:R133}}{R133}
+Si $k=v_p(n)$, alors $p^k\mid n$. Écrivons donc $n=p^kq$ ; alors $p$ ne divise pas $q$ puisque $p^{k+1}$ ne divise pas $n$, donc $p$ est premier avec $q$ puisque $p$ est premier.
+
+Réciproquement, supposons $n=p^kq$, avec $p\wedge q=1$. Alors $n$ est divisible par $p^k$ mais pas par $p^{k+1}$ puisque $p$ ne divise pas $q$.
+\finpreuve
+
+% [R134]
+\preuve{Remarque sur les valuations et la décomposition}{R134}
+En effet, pour tout $i\in\intn{1}{r}$, on a $n=p_i^{\alpha_i}q$, avec $q=\prod_{j\neq i}p_j^{\alpha_j}$ premier avec $p$, ce qui donne le résultat d'après le lemme~\ref{e:R133}.
+\finpreuve
+
+% [R136]
+\preuve{Proposition~\ref{e:R136}}{R136}
+Le lemme~\ref{e:R133} permet d'écrire $a=p^{v_p(a)}q$ et $b=p^{v_p(b)}q'$, avec $q$ et $q'$ premiers avec $p$. Alors $ab=p^{v_p(a)+v_p(b)}(qq')$. En vertu de l'énoncé~\ref{e:R86}, $qq'$ est premier avec $p$ puisque $q\wedge p=q'\wedge p=1$. Le même lemme permet d'en déduire $v_p(ab)=v_p(a)+v_p(b)$.
+\finpreuve
+
+% [R138]
+\preuve{Proposition~\ref{e:R138}}{R138}
+\begin{enumerate}
+\item Si $b\mid a$, alors pour tout $p\in\mathcal{P}$, $p^{v_p(b)}$ divise $b$, donc divise $a$. Donc $v_p(a)\ge v_p(b)$.
+
+Réciproquement, supposons que l'on ait $\forall p\in\mathcal{P}\quad v_p(b)\le v_p(a)$. On peut alors poser $\displaystyle c=\prod_{p\in\mathcal{P}}p^{v_p(a)-v_p(b)}$ puisque :
+\[\{p\in\mathcal{P} : v_p(a)-v_p(b)>0\}\subset\{p\in\mathcal{P} : v_p(a)>0\}\]
+est un ensemble fini. Il est alors immédiat que $a=bc$.
+\item Posons $\displaystyle g=\prod_{p\in\mathcal{P}}p^{\min(v_p(a),v_p(b))}$ et $\displaystyle m=\prod_{p\in\mathcal{P}}p^{\max(v_p(a),v_p(b))}$. Cela a bien un sens car :
+\[\begin{aligned}
+\{p\in\mathcal{P} : \min(v_p(a),v_p(b))>0\}&\subset\{p\in\mathcal{P} : \max(v_p(a),v_p(b))>0\}\\
+&\subset\{p\in\mathcal{P} : v_p(a)>0\}\cup\{p\in\mathcal{P} : v_p(b)>0\},
+\end{aligned}\]
+ce qui prouve que tous ces ensembles sont finis. Le premier point prouve que $g$ est un diviseur de $a$ et $b$ et que tout diviseur commun à $a$ et $b$ divise $g$. Donc $g=a\wedge b$. De la même façon, on a $m=a\vee b$.
+\end{enumerate}
+\finpreuve
+
+% [R139]
+\preuve{Proposition~\ref{e:R139}}{R139}
+\textit{Première preuve.} Posons $\displaystyle g=\prod_{i=1}^{r}p_i^{\min(\alpha_i,\beta_i)}$ et soit $d'$ un diviseur positif commun à $a$ et à $b$. D'après la proposition~\ref{e:R141}, il existe
+\[(\delta_1,\ldots,\delta_r)\in\intn{0}{\min(\alpha_1,\beta_1)}\times\cdots\times\intn{0}{\min(\alpha_r,\beta_r)}\]
+tel que $d'=p_1^{\delta_1}\cdots p_r^{\delta_r}$. On a alors directement $d'\le g$. Par ailleurs, $g$ est évidemment un diviseur commun à $a$ et $b$, ce qui conclut.
+
+On démontre de même que $\displaystyle m=\prod_{i=1}^{r}p_i^{\max(\alpha_i,\beta_i)}$ est le PPCM de $a$ et $b$.
+
+\textit{Deuxième preuve (hors programme PTSI et PT).} C'est une conséquence de la proposition~\ref{e:R138}.
+\finpreuve
+
+% [R141]
+\preuve{Proposition~\ref{e:R141}}{R141}
+\begin{itemize}
+\item Les entiers de la forme $d=p_1^{\delta_1}\cdots p_r^{\delta_r}$, avec $\forall i\in\intn{1}{r}\quad 0\le\delta_i\le\alpha_i$, sont évidemment des diviseurs de $n$.
+\item Soit $d$ un diviseur positif de $n$ et $c\in\N^*$ tel que $n=dc$. Les décompositions en facteurs premiers de $n$, $d$ et $c$ peuvent s'écrire (voir les autres écritures) :
+\[n=p_1^{\alpha_1}\cdots p_s^{\alpha_s},\quad d=p_1^{\delta_1}\cdots p_s^{\delta_s}\quad\text{et}\quad c=p_1^{\gamma_1}\cdots p_s^{\gamma_s},\]
+avec $s\ge r$, $p_{r+1},\ldots,p_s$ des nombres premiers distincts (et aussi distincts de $p_1,\ldots,p_r$) et $\alpha_{r+1},\ldots,\alpha_s,\delta_1,\ldots,\delta_s,\gamma_1,\ldots,\gamma_s$ des entiers naturels.
+
+De l'égalité $n=dc$ et par unicité de la décomposition en facteurs premiers, on a :
+\begin{itemize}
+\item pour tout $i\in\intn{1}{r}$, $\alpha_i=\delta_i+\gamma_i$ et en particulier $\delta_i\in\intn{0}{\alpha_i}$ ;
+\item pour tout $i\in\intn{r+1}{s}$, $\delta_i+\gamma_i=\alpha_i=0$ puis, par positivité, $\delta_i=\gamma_i=0$.
+\end{itemize}
+On en déduit que $d=p_1^{\delta_1}\cdots p_r^{\delta_r}$, ce qui conclut.
+\end{itemize}
+\finpreuve
+
+% [R142]
+\preuve{Propriété~\ref{e:R142}}{R142}
+D'après la proposition~\ref{e:R141}, un diviseur positif $d$ de $n$ est déterminé par le $r$-uplet $(\delta_1,\ldots,\delta_r)$ appartenant à :
+\[E=\intn{0}{\alpha_1}\times\cdots\times\intn{0}{\alpha_r},\]
+et donc le nombre de diviseurs positifs de $n$ est le cardinal de $E$, c'est-à-dire $\displaystyle\prod_{i=1}^{r}(1+\alpha_i)$.
+\finpreuve
