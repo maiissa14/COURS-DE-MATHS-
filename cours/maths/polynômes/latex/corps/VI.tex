@@ -1,0 +1,173 @@
+\section{Fonctions rationnelles et décomposition en éléments simples}
+
+Cette partie étudie les quotients de polynômes et leur écriture comme somme de termes plus simples.
+
+\subsection{Fonctions rationnelles}
+
+\subsubsection{Définition d'une fonction rationnelle}
+
+% [R207]
+\begin{defn}{Fonction rationnelle}{R207}
+Soit $A$ une partie infinie de $\K$. On dit qu'une fonction $f : A \to \K$ est une \textbf{fonction rationnelle} lorsqu'il existe deux polynômes $(P,Q)\in\K[X]^2$ vérifiant :
+\[\forall x\in A\quad Q(x)\neq 0\quad\text{et}\quad f(x)=\frac{P(x)}{Q(x)}.\]
+\end{defn}
+
+% [R207]
+\begin{encadre}{Remarque}
+Dans la définition précédente, la partie $A$ étant non vide, le polynôme $Q$ est nécessairement non nul.
+\end{encadre}
+
+% [R208]
+\renvoiexemple{R208}{exemples de fonctions rationnelles}
+
+\subsubsection{Fractions rationnelles, zéros et pôles}
+
+% [R209]
+\begin{defn}{Fraction rationnelle (hors programme PTSI)}{R209}
+Une \textbf{fraction rationnelle} à coefficients dans $\K$ et d'indéterminée $X$ est une expression de la forme $F=P/Q$, où $(P,Q)\in\K[X]^2$ et $Q$ n'est pas le polynôme nul. L'ensemble de ces fractions rationnelles est noté $\K(X)$.
+
+On dit que $F$ est \textbf{présentée sous forme irréductible} lorsque, de plus, $P$ et $Q$ sont premiers entre eux et $Q$ est unitaire.
+\end{defn}
+
+% [R210]
+\begin{defn}{Zéros et pôles}{R210}
+Soit $F=P/Q$ une fraction rationnelle irréductible et $\alpha\in\K$. On dit que $\alpha$ est un \textbf{zéro} (respectivement un \textbf{pôle}) de $F$ de multiplicité $m$ lorsque $\alpha$ est une racine de $P$ (respectivement de $Q$) d'ordre de multiplicité $m$.
+
+Lorsque $Q$ est un polynôme scindé à racines simples, on dit que toute fonction rationnelle de la forme $x\mapsto\dfrac{P(x)}{Q(x)}$ est \textbf{à pôles simples}.
+\end{defn}
+
+\subsubsection{Partie entière}
+
+% [R211]
+\begin{prop}{Partie entière}{R211}
+Soit $(P,Q)\in\K[X]^2$ avec $Q\neq 0$. Il existe un unique couple $(E,R)\in\K[X]^2$, avec $\deg R<\deg Q$, tel que, pour tout $x\in\K$ vérifiant $Q(x)\neq 0$,
+\[\frac{P(x)}{Q(x)}=E(x)+\frac{R(x)}{Q(x)}.\]
+Le polynôme $E$ est le quotient dans la division euclidienne de $P$ par $Q$. On l'appelle la \textbf{partie entière} de la fonction rationnelle $x\mapsto\dfrac{P(x)}{Q(x)}$.
+\end{prop}
+\principe{multiplier l'égalité par $Q(x)$ ; comme elle vaut en une infinité de points, en déduire $P=EQ+R$ ; reconnaître le quotient et le reste de la division euclidienne de $P$ par $Q$, ce qui donne l'unicité et l'existence.}
+\renvoipreuve{R211}
+
+% [R212]
+\begin{encadre}{Remarque}
+Soit $x\mapsto\dfrac{P(x)}{Q(x)}$ une fonction rationnelle et $E$ sa partie entière.
+\begin{itemize}
+\item Si $\deg P<\deg Q$, alors $E=0$.
+\item Si $\deg P\ge\deg Q$, alors $\deg E=\deg P-\deg Q$.
+\end{itemize}
+\end{encadre}
+
+% [R213]
+\renvoimethode{R213}{déterminer la partie entière}
+% [R214]
+\renvoiexemple{R214}{une partie entière}
+
+\subsection{Cas des pôles simples}
+
+\subsubsection{Théorème de décomposition}
+
+% [R215]
+\begin{thm}{Décomposition en éléments simples à pôles simples}{R215}
+Soit $(P,Q)\in\K[X]^2$ avec $Q$ non nul. On suppose que $Q$ est scindé à racines simples, de racines $\alpha_1,\dots,\alpha_p$. On note $E$ la partie entière de $x\mapsto\dfrac{P(x)}{Q(x)}$. Alors, pour tout $x\in\K\setminus\{\alpha_1,\dots,\alpha_p\}$,
+\[\frac{P(x)}{Q(x)}=E(x)+\sum_{k=1}^{p}\frac{\lambda_k}{x-\alpha_k}
+\quad\text{avec}\quad\forall k\in\intn{1}{p}\quad\lambda_k=\frac{P(\alpha_k)}{Q'(\alpha_k)}.\]
+Cette écriture s'appelle la \textbf{décomposition en éléments simples} de la fonction rationnelle.
+
+De plus, si la fraction $P/Q$ est non nulle, présentée sous forme irréductible, avec $Q=\prod_{k=1}^{p}(X-\alpha_k)$, alors le polynôme $E$ et les scalaires $\lambda_1,\dots,\lambda_p$ sont uniques.
+\end{thm}
+\principe{effectuer la division euclidienne $P=EQ+R$ ; écrire $R$ à l'aide des polynômes de Lagrange associés aux $\alpha_k$ ; simplifier chaque quotient $L_k/Q$ ; identifier le coefficient obtenu avec $P(\alpha_k)/Q'(\alpha_k)$.}
+\renvoipreuve{R215}
+
+% [R216]
+\renvoimethode{R216}{démarche générale de décomposition}
+
+\subsubsection{Calcul des coefficients}
+
+% [R217]
+\begin{propriete}{Autre expression des coefficients}{R217}
+Sous les hypothèses du théorème~\ref{e:R215}, soit $k\in\intn{1}{p}$ et $Q_k$ le polynôme tel que $Q=(X-\alpha_k)Q_k$. Alors
+\[\lambda_k=\frac{P(\alpha_k)}{Q_k(\alpha_k)}.\]
+\end{propriete}
+\principe{dériver l'égalité $Q=(X-\alpha_k)Q_k$, puis évaluer en $\alpha_k$.}
+\renvoipreuve{R217}
+
+% [R218]
+\renvoimethode{R218}{coefficient d'un pôle simple}
+% [R219]
+\renvoiexemple{R219}{décomposition à pôles simples réels}
+% [R220]
+\renvoiexemple{R220}{décomposition dans $\C$}
+% [R221]
+\renvoiexemple{R221}{décomposition avec partie entière}
+% [R222]
+\renvoiexemple{R222}{décomposition de $Q'/Q$}
+
+\subsection{Autres décompositions}
+
+\subsubsection{Pôle multiple}
+
+Dans la suite, on note $\alpha_k$ un pôle de multiplicité $m_k$ et $Q_k$ le polynôme tel que $Q=(X-\alpha_k)^{m_k}Q_k$, avec $Q_k(\alpha_k)\neq0$.
+
+% [R223]
+\begin{propriete}{Forme de la décomposition en un pôle multiple}{R223}
+Soit $F=P/Q$ et $\alpha_k$ un pôle de $F$ de multiplicité $m_k$. Alors $F$ s'écrit
+\[F=G+\frac{\lambda_{k,m_k}}{(X-\alpha_k)^{m_k}}+\frac{\lambda_{k,m_k-1}}{(X-\alpha_k)^{m_k-1}}+\dots+\frac{\lambda_{k,1}}{X-\alpha_k},\]
+où $G$ est une fraction rationnelle qui n'a pas de pôle en $\alpha_k$ et les $\lambda_{k,\ell}$ sont des scalaires. Conformément au programme, cette forme doit être fournie par l'énoncé.
+\end{propriete}
+
+% [R224]
+\renvoimethode{R224}{coefficient d'un pôle multiple}
+% [R225]
+\renvoiexemple{R225}{un pôle triple}
+
+\subsubsection{Facteur irréductible de degré 2}
+
+% [R226]
+\begin{propriete}{Forme du terme associé à un facteur irréductible de degré 2}{R226}
+Lorsque $\K=\R$, la factorisation de $Q$ peut faire apparaître un polynôme irréductible $X^2+\beta X+\gamma$ de degré 2. La décomposition de $F=P/Q$ peut alors prendre la forme
+\[F=G+\frac{uX+v}{X^2+\beta X+\gamma},\]
+où $u$ et $v$ sont des réels et $G$ une fraction rationnelle. Cette forme est fournie.
+\end{propriete}
+
+% [R227]
+\renvoimethode{R227}{coefficients d'un facteur de degré 2}
+% [R228]
+\renvoiexemple{R228}{un facteur irréductible de degré 2}
+
+\subsubsection{Relations supplémentaires entre les coefficients}
+
+% [R229]
+\renvoimethode{R229}{obtenir d'autres relations}
+% [R230]
+\renvoiexemple{R230}{pôle double et facteur de degré 2}
+
+\subsubsection{Forme générale de la décomposition}
+
+% [R231]
+\begin{thm}{Cas où \texorpdfstring{$Q$}{Q} est scindé (hors programme PTSI)}{R231}
+Soit $(P,Q)\in\K[X]^2$ avec $Q\neq0$. On suppose que le polynôme $Q$ est scindé. On note $E$ la partie entière de $x\mapsto\dfrac{P(x)}{Q(x)}$, $\alpha_1,\dots,\alpha_p$ les racines de $Q$ et $m_1,\dots,m_p$ les multiplicités associées. Alors il existe des scalaires $\lambda_{k,\ell}$ tels que
+\[\forall x\in\K\setminus\{\alpha_1,\dots,\alpha_p\}\quad\frac{P(x)}{Q(x)}=E(x)+\sum_{k=1}^{p}\sum_{\ell=1}^{m_k}\frac{\lambda_{k,\ell}}{(x-\alpha_k)^{\ell}}.\]
+\end{thm}
+
+% [R232]
+\begin{thm}{Cas général d'une fonction rationnelle réelle (hors programme PTSI)}{R232}
+Soit $(P,Q)\in\R[X]^2$ avec $Q\neq0$. On suppose que $Q$ a l'écriture suivante comme produit de polynômes irréductibles dans $\R[X]$ :
+\[Q=\prod_{k=1}^{p}(X-\alpha_k)^{m_k}\prod_{j=1}^{q}R_j^{s_j},\]
+où $\alpha_1,\dots,\alpha_p$ sont les racines distinctes de $Q$, et $R_1,\dots,R_p$ des polynômes irréductibles de degré 2, unitaires et distincts. On note $E$ la partie entière de $x\mapsto\dfrac{P(x)}{Q(x)}$. Alors il existe des réels $\lambda_{k,\ell}$, $u_{j,\ell}$ et $v_{j,\ell}$ tels que, pour tout $x\in\R\setminus\{\alpha_1,\dots,\alpha_p\}$,
+\[\begin{aligned}\frac{P(x)}{Q(x)}=E(x)&+\sum_{k=1}^{p}\sum_{\ell=1}^{m_k}\frac{\lambda_{k,\ell}}{(x-\alpha_k)^{\ell}}\\&+\sum_{j=1}^{q}\sum_{\ell=1}^{s_j}\frac{u_{j,\ell}x+v_{j,\ell}}{R_j(x)^{\ell}}.\end{aligned}\]
+\end{thm}
+
+\subsection{Applications}
+
+\subsubsection{Calcul de primitives}
+
+% [R233]
+\renvoimethode{R233}{primitiver une fonction rationnelle}
+% [R234]
+\renvoiexemple{R234}{une primitive}
+
+\subsubsection{Calcul de dérivées \texorpdfstring{$n$}{n}-ièmes}
+
+% [R235]
+\renvoimethode{R235}{calculer une dérivée $n$-ième}
+% [R236]
+\renvoiexemple{R236}{une dérivée $n$-ième}

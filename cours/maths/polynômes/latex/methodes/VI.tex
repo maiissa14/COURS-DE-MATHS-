@@ -1,0 +1,78 @@
+\partieannexe{VI}{Fonctions rationnelles et décomposition en éléments simples}
+
+% [R213]
+\begin{methode}{Déterminer la partie entière}{R213}
+\seraccrocheA{VI.A.3}
+\Pour déterminer la partie entière de $x\mapsto\dfrac{P(x)}{Q(x)}$, effectuer la division euclidienne de $P$ par $Q$ : la partie entière est le quotient. En particulier, lorsque $\deg P<\deg Q$, la partie entière est nulle.
+\end{methode}
+
+% [R216]
+\begin{methode}{Démarche générale de décomposition en éléments simples}{R216}
+\seraccrocheA{VI.B.1}
+\Pour obtenir la décomposition en éléments simples de $F\in\K(X)$ :
+\begin{enumerate}[start=0]
+\item si nécessaire, présenter $F=P/Q$ sous forme irréductible ; il suffit pour cela de simplifier autant que possible numérateur et dénominateur ;
+\item déterminer la partie entière $E$ de $F$, quotient de la division euclidienne de $P$ par $Q$ ;
+\item décomposer $Q$ en produit d'irréductibles de $\K[X]$ (voir la partie~V) ;
+\item exprimer la décomposition de $F$ à l'aide de coefficients inconnus (forme donnée par le théorème~\ref{e:R215} dans le cas d'un dénominateur scindé à racines simples, ou par l'énoncé) ;
+\item déterminer ces coefficients inconnus.
+\end{enumerate}
+\end{methode}
+
+% [R218]
+\begin{methode}{Coefficient d'un pôle simple}{R218}
+\seraccrocheA{VI.B.2}
+\Pour obtenir le coefficient $\lambda_k$ relatif à un pôle simple $\alpha_k$ de $F=P/Q$, présentée sous forme irréductible :
+\begin{itemize}
+\item la fraction $(X-\alpha_k)F=\dfrac{(X-\lambda_k)P(X)}{Q(X)}$ peut être simplifiée par $(X-\alpha_k)$ ;
+\item on trouve après simplification $(X-\alpha_k)F=\dfrac{P(X)}{Q_k(X)}$, où $Q_k$ est un polynôme ;
+\item en évaluant cette fraction en $\alpha_k$, on trouve $\lambda_k=\dfrac{P(\alpha_k)}{Q_k(\alpha_k)}$.
+\end{itemize}
+Choix de la formule : utiliser $\lambda_k=\dfrac{P(\alpha_k)}{Q_k(\alpha_k)}$ lorsque le dénominateur est factorisé ; utiliser $\lambda_k=\dfrac{P(\alpha_k)}{Q'(\alpha_k)}$ lorsque le dénominateur apparaît sous forme développée, donc facile à dériver.
+\end{methode}
+
+% [R224]
+\begin{methode}{Coefficient d'un pôle multiple}{R224}
+\seraccrocheA{VI.C.1}
+\Pour obtenir le coefficient $\lambda_{k,m_k}$ d'un pôle $\alpha_k$ de multiplicité $m_k$, avec les notations de la propriété~\ref{e:R223} et $Q=(X-\alpha_k)^{m_k}Q_k$ :
+\begin{itemize}
+\item multiplier par $(X-\alpha_k)^{m_k}$ : la fraction $(X-\alpha_k)^{m_k}F=\dfrac{P(X)}{Q_k(X)}$ n'a pas de pôle en $\alpha_k$ ;
+\item l'évaluer en $\alpha_k$ ; la première expression de $F$ montre que l'on obtient $\lambda_{k,m_k}=\dfrac{P(\alpha_k)}{Q_k(\alpha_k)}$ ;
+\item se ramener ensuite à un pôle d'ordre strictement inférieur à $m_k$ en considérant $F-\dfrac{\lambda_{k,m_k}}{(X-\alpha_k)^{m_k}}$.
+\end{itemize}
+\end{methode}
+
+% [R227]
+\begin{methode}{Coefficients d'un facteur irréductible de degré 2}{R227}
+\seraccrocheA{VI.C.2}
+\Pour obtenir les réels $u$ et $v$ de la propriété~\ref{e:R226}, on écrit $Q=(X^2+\beta X+\gamma)S$, où $S$ est un polynôme, et on choisit une racine complexe (non réelle) $\alpha$ de $X^2+\beta X+\gamma$. Alors :
+\begin{itemize}
+\item multiplier par ce facteur et évaluer en $\alpha$ :
+\[(X^2+\beta X+\gamma)F=\frac{P(X)}{S(X)}\xrightarrow[x=\alpha]{}u\alpha+v=\cdots\]
+\item comme $u$ et $v$ sont réels tandis que $\alpha$ est complexe, en déduire les valeurs de $u$ et $v$ par identification des parties réelles et imaginaires.
+\end{itemize}
+\end{methode}
+
+% [R229]
+\begin{methode}{Obtenir d'autres relations entre les coefficients}{R229}
+\seraccrocheA{VI.C.3}
+\Pour obtenir des relations supplémentaires entre les coefficients de la décomposition de $F$, on peut :
+\begin{itemize}
+\item évaluer $F$ en des valeurs simples (qui ne sont pas des pôles) ;
+\item utiliser une limite à l'infini, lorsque $F$ est de degré strictement négatif, par exemple en multipliant par $x$ puis en faisant tendre $x$ vers $+\infty$ ;
+\item utiliser la parité de $F$ : on écrit $F(-X)=\pm F(X)$, puis on en déduit une relation par unicité de la décomposition ;
+\item lorsqu'on cherche la décomposition dans $\C(X)$ d'une fraction à coefficients réels, les pôles sont réels ou conjugués ; par unicité de la décomposition, les parties polaires relatives à des pôles conjugués ont des coefficients conjugués.
+\end{itemize}
+\end{methode}
+
+% [R233]
+\begin{methode}{Primitiver une fonction rationnelle}{R233}
+\seraccrocheA{VI.D.1}
+\Pour déterminer une primitive d'une fonction rationnelle sur un intervalle ne contenant aucun pôle, la décomposer en éléments simples, puis primitiver terme à terme. En particulier, une primitive de $x\mapsto\dfrac{1}{x-\alpha}$, avec $\alpha$ réel, est $x\mapsto\ln|x-\alpha|$.
+\end{methode}
+
+% [R235]
+\begin{methode}{Calculer une dérivée \texorpdfstring{$n$}{n}-ième}{R235}
+\seraccrocheA{VI.D.2}
+\Pour calculer la dérivée $n$-ième d'une fonction rationnelle, la décomposer en éléments simples, puis dériver chaque terme. En particulier, la dérivée $n$-ième de $x\mapsto\dfrac{1}{x-\alpha}$ est $x\mapsto\dfrac{(-1)^nn!}{(x-\alpha)^{n+1}}$.
+\end{methode}

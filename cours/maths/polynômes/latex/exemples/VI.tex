@@ -1,0 +1,134 @@
+\partieannexe{VI}{Fonctions rationnelles et décomposition en éléments simples}
+
+% [R208]
+\exemple{Fonctions rationnelles}{R208}
+\begin{itemize}
+\item La fonction $f:\R\setminus\{-2,1\}\to\R$, $x\mapsto\dfrac{x^3+x^2-1}{(x-1)(x+2)}$ est une fonction rationnelle.
+\item La fonction $f:\C\setminus\{\mathrm{i}\}\to\C$, $z\mapsto\dfrac{1}{z-\mathrm{i}}$ est une fonction rationnelle.
+\item Toute fonction polynomiale est en particulier une fonction rationnelle.
+\item Tout couple $(P,Q)\in\K[X]^2$ avec $Q\neq0$ permet de définir naturellement une fonction rationnelle sur $\K\setminus\{x\in\K : Q(x)=0\}$ par $f(x)=\dfrac{P(x)}{Q(x)}$.
+\end{itemize}
+
+% [R214]
+\exemple{Partie entière de $x^5/(x^2+x+1)$}{R214}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x^5}{x^2+x+1}$ définie sur $\R$. Elle est de la forme $x\mapsto\dfrac{P(x)}{Q(x)}$ avec $P=X^5$ et $Q=X^2+X+1$. La division euclidienne de $P$ par $Q$ s'écrit
+\[P=(X^3-X^2+1)Q-(X+1).\]
+Ainsi, la partie entière de $f$ est $X^3-X^2+1$, et l'on a
+\[\forall x\in\R\quad f(x)=x^3-x^2+1-\frac{x+1}{x^2+x+1}.\]
+
+% [R219]
+\exemple{Décomposition de $(x^3-2x+7)/(x^2+x-2)$}{R219}
+Considérons la fonction rationnelle
+\[f:x\mapsto\frac{x^3-2x+7}{x^2+x-2}=\frac{P(x)}{Q(x)}\quad\text{avec}\quad P=X^3-2X+7\quad\text{et}\quad Q=X^2+X-2.\]
+\begin{itemize}
+\item La partie entière de $f$, quotient dans la division euclidienne de $P$ par $Q$, vaut $X-1$.
+\item On a $Q=(X-1)(X+2)$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Ainsi, le théorème~\ref{e:R215} assure qu'il existe $(a,b)\in\R^2$ tel que
+\[\forall x\in\R\setminus\{-2,1\}\quad f(x)=x-1+\frac{a}{x-1}+\frac{b}{x+2}.\]
+Pour trouver $a$ et $b$, utilisons la formule $P(\alpha_k)/Q_k(\alpha_k)$ :
+\[a=\frac{1^3-2\times1+7}{1+2}=2\quad\text{et}\quad b=\frac{(-2)^3-2\times(-2)+7}{-2-1}=-1.\]
+La décomposition en éléments simples de $f$ est donc
+\[\forall x\in\R\setminus\{-2,1\}\quad f(x)=x-1+\frac{2}{x-1}-\frac{1}{x+2}.\]
+
+% [R220]
+\exemple{Décomposition de $1/(z^3-1)$ sur $\C$}{R220}
+Considérons la fonction rationnelle $f:z\mapsto\dfrac{1}{z^3-1}$, définie sur $\C\setminus\{1,\mathrm{j},\bar{\mathrm{j}}\}$. On a $f(z)=\dfrac{P(z)}{Q(z)}$ avec $P=1$ et $Q=X^3-1$.
+\begin{itemize}
+\item Puisque $\deg P=0$ et $\deg Q=3$, on a $\deg P<\deg Q$ et la partie entière de $f$ est nulle.
+\item Le polynôme $Q$ admet 3 racines distinctes : $1$, $\mathrm{j}$ et $\bar{\mathrm{j}}$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Le théorème~\ref{e:R215} assure l'existence de $(a,b,c)\in\C^3$ tel que
+\[\forall z\in\C\setminus\{1,\mathrm{j},\bar{\mathrm{j}}\}\quad f(z)=\frac{a}{z-1}+\frac{b}{z-\mathrm{j}}+\frac{c}{z-\bar{\mathrm{j}}}.\]
+Puisque $Q=X^3-1$, on a $Q'=3X^2$, ce qui donne
+\[a=\frac{P(1)}{Q'(1)}=\frac13\ ;\quad b=\frac{P(\mathrm{j})}{Q'(\mathrm{j})}=\frac{1}{3\mathrm{j}^2}=\frac{\mathrm{j}}{3}\quad\text{et}\quad c=\frac{P(\bar{\mathrm{j}})}{Q'(\bar{\mathrm{j}})}=\frac{1}{3\bar{\mathrm{j}}}=\bar b.\]
+On obtient la décomposition en éléments simples
+\[\forall z\in\C\setminus\{1,\mathrm{j},\bar{\mathrm{j}}\}\quad\frac{1}{z^3-1}=\frac13\left(\frac{1}{z-1}+\frac{\mathrm{j}}{z-\mathrm{j}}+\frac{\bar{\mathrm{j}}}{z-\bar{\mathrm{j}}}\right).\]
+
+% [R221]
+\exemple{Décomposition de $(X^2+2X+5)/(X^2-3X+2)$}{R221}
+Déterminons la décomposition en éléments simples de $F=\dfrac{X^2+2X+5}{X^2-3X+2}$.
+\begin{enumerate}
+\item Un calcul rapide montre que $E=1$, puisque $X^2+2X+5=1\times(X^2-3X+2)+5X+7$.
+\item $X^2-3X+2=(X-1)(X-2)$.
+\item On a donc $F=\dfrac{X^2+2X+5}{(X-1)(X-2)}=1+\dfrac{\lambda_1}{X-1}+\dfrac{\lambda_2}{X-2}$.
+\item On détermine $\lambda_1$ et $\lambda_2$ :
+\[(X-1)F=\frac{X^2+2X+5}{X-2}\xrightarrow[x=1]{}\lambda_1=-8,\qquad(X-2)F=\frac{X^2+2X+5}{X-1}\xrightarrow[x=2]{}\lambda_2=13.\]
+\end{enumerate}
+Finalement,
+\[F=1-\frac{8}{X-1}+\frac{13}{X-2}.\]
+
+% [R222]
+\exemple{Décomposition de $Q'/Q$}{R222}
+Soit $Q=\prod_{k=1}^{p}(X-\alpha_k)$ où $\alpha_1,\dots,\alpha_p$ sont des scalaires distincts ($p\ge1$). Alors on a
+\[\forall x\in\K\setminus\{\alpha_1,\dots,\alpha_p\}\quad\frac{Q'(x)}{Q(x)}=\sum_{k=1}^{p}\frac{1}{x-\alpha_k}.\]
+En effet, le théorème~\ref{e:R215} s'applique et donne
+\[\forall x\in\K\setminus\{\alpha_1,\dots,\alpha_p\}\quad\frac{Q'(x)}{Q(x)}=0+\sum_{k=1}^{p}\frac{\lambda_k}{x-\alpha_k}\quad\text{avec}\quad\forall k\in\intn{1}{p}\quad\lambda_k=\frac{Q'(\alpha_k)}{Q'(\alpha_k)}=1.\]
+
+% [R225]
+\exemple{Décomposition de $(x^2+2)/(x(x-1)^3)$}{R225}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x^2+2}{x(x-1)^3}$ définie sur $\R\setminus\{0,1\}$. Admettons qu'il existe quatre réels $a,b,c$ et $d$ tels que
+\[\forall x\in\R\setminus\{0,1\}\quad f(x)=\frac{a}{x}+\frac{b}{x-1}+\frac{c}{(x-1)^2}+\frac{d}{(x-1)^3}.\qquad(\star)\]
+\begin{itemize}
+\item Les coefficients $a$ et $d$ se déterminent en multipliant puis en passant à la limite :
+  \begin{itemize}
+  \item en multipliant par $x$ puis en passant à la limite quand $x\to0$, on obtient $a=-2$ ;
+  \item en multipliant par $(x-1)^3$ puis en passant à la limite quand $x\to1$, on obtient $d=3$.
+  \end{itemize}
+\item En multipliant par $x$ puis en passant à la limite quand $x\to+\infty$, on obtient $0=a+b$, donc $b=2$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\star)$ en $-1$ :
+\[\frac38=-a-\frac{b}{2}+\frac{c}{4}-\frac{d}{8}\quad\text{ce qui donne}\quad c=-1.\]
+\end{itemize}
+On a donc obtenu
+\[\forall x\in\R\setminus\{0,1\}\quad f(x)=\frac{-2}{x}+\frac{2}{x-1}-\frac{1}{(x-1)^2}+\frac{3}{(x-1)^3}.\]
+
+% [R228]
+\exemple{Décomposition de $(x+1)/(x^3-1)$ sur $\R$}{R228}
+Considérons la fonction rationnelle $f:x\mapsto\dfrac{x+1}{x^3-1}=\dfrac{x+1}{(x-1)(x^2+x+1)}$, définie sur $\R\setminus\{1\}$. Admettons qu'il existe trois réels $a,b$ et $c$ tels que
+\[\forall x\in\R\setminus\{1\}\quad f(x)=\frac{a}{x-1}+\frac{bx+c}{x^2+x+1}.\qquad(\star)\]
+\begin{itemize}
+\item En multipliant la relation $(\star)$ par $x-1$, on obtient, pour tout $x\in\R\setminus\{1\}$,
+\[(x-1)f(x)=a+(x-1)\frac{bx+c}{x^2+x+1}\quad\text{c'est-à-dire}\quad\frac{x+1}{x^2+x+1}=a+(x-1)\frac{bx+c}{x^2+x+1}.\]
+En passant à la limite quand $x\to1$, il vient $a=\dfrac23$.
+\item En multipliant $(\star)$ par $x$, on obtient, pour tout $x\in\R\setminus\{1\}$,
+\[\frac{x(x+1)}{x^3-1}=\frac{ax}{x-1}+\frac{(bx+c)x}{x^2+x+1}.\]
+En passant à la limite quand $x\to+\infty$, on obtient $0=a+b$, donc $b=-\dfrac23$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\star)$ en $x=0$ : $-1=-a+c$, c'est-à-dire $c=a-1=-\dfrac13$.
+\end{itemize}
+On obtient
+\[f(x)=\frac13\left(\frac{2}{x-1}-\frac{2x+1}{x^2+x+1}\right).\]
+
+% [R230]
+\exemple{Décomposition de $(X^2+X-1)/(X(X-1)^2(X^2+1))$}{R230}
+Décomposons $F=\dfrac{X^2+X-1}{X(X-1)^2(X^2+1)}$ en éléments simples dans $\R(X)$.
+\begin{enumerate}
+\item Comme le degré du dénominateur est strictement supérieur à celui du numérateur, la partie entière de $F$ est nulle.
+\item $Q=X(X-1)^2(X^2+1)$ est décomposé en produit de polynômes irréductibles de $\R[X]$. Il y a un facteur irréductible de degré 2.
+\item On admet que la décomposition dans $\R(X)$ s'écrit, avec des réels $a_0,b_0,b_1,c_0,d_0$,
+\[F=\frac{a_0}{X}+\frac{b_0}{(X-1)^2}+\frac{b_1}{X-1}+\frac{c_0+d_0X}{X^2+1}.\]
+\item On détermine les coefficients :
+\begin{itemize}
+\item $XF=\dfrac{X^2+X-1}{(X-1)^2(X^2+1)}\xrightarrow[x=0]{}a_0=-1$ ;
+\item $(X-1)^2F=\dfrac{X^2+X-1}{X(X^2+1)}\xrightarrow[x=1]{}b_0=\dfrac12$ ;
+\item $(X^2+1)F=\dfrac{X^2+X-1}{X(X-1)^2}\xrightarrow[x=\mathrm{i}]{}c_0+d_0\mathrm{i}=\dfrac{\mathrm{i}-2}{2}$, d'où l'on tire $c_0=-1$, $d_0=\dfrac12$ ;
+\item $XF=\dfrac{X^2+X-1}{(X-1)^2(X^2+1)}\xrightarrow[x\to\infty]{}a_0+b_1+d_0=0$, d'où l'on tire finalement $b_1=\dfrac12$.
+\end{itemize}
+\end{enumerate}
+En définitive,
+\[F=-\frac1X+\frac{1}{2(X-1)^2}+\frac{1}{2(X-1)}+\frac{X-2}{2(X^2+1)}.\]
+
+% [R234]
+\exemple{Primitive de $(x^3-2x+7)/(x^2+x-2)$}{R234}
+Reprenons la fonction rationnelle $f:x\mapsto\dfrac{x^3-2x+7}{x^2+x-2}$, définie sur $\R\setminus\{-2,1\}$, dont la décomposition en éléments simples est (voir page~\pageref{ex:R219})
+\[\forall x\in\R\setminus\{-2,1\}\quad f(x)=x-1+\frac{2}{x-1}-\frac{1}{x+2}.\]
+Déterminons une primitive de $f$ sur l'intervalle $]-2,1[$. Des primitives sur $]-2,1[$ des fonctions $x\mapsto\dfrac{1}{x-1}$ et $x\mapsto\dfrac{1}{x+2}$ sont respectivement $x\mapsto\ln|x-1|$ et $x\mapsto\ln|x+2|$. On en déduit une primitive de $f$ sur $]-2,1[$, notée ici $\Phi$ :
+\[\Phi:x\mapsto\frac{x^2}{2}-x+2\ln|x-1|-\ln|x+2|,\]
+ou encore, puisque l'on travaille sur l'intervalle $]-2,1[$,
+\[\Phi:x\mapsto\frac{x^2}{2}-x+2\ln(1-x)-\ln(x+2).\]
+
+% [R236]
+\exemple{Dérivée $n$-ième de $(x^3-2x+7)/(x^2+x-2)$}{R236}
+Déterminons, pour $n\ge2$, l'expression de la dérivée $n$-ième de la même fonction $f$, dont la décomposition est donnée page~\pageref{ex:R219}. Les dérivées $n$-ièmes des fonctions $x\mapsto\dfrac{1}{x-1}$ et $x\mapsto\dfrac{1}{x+2}$ sont respectivement
+\[x\mapsto\frac{(-1)^nn!}{(x-1)^{n+1}}\quad\text{et}\quad x\mapsto\frac{(-1)^nn!}{(x+2)^{n+1}}.\]
+La fonction polynomiale $x\mapsto x-1$ ayant toutes ses dérivées nulles à partir de l'ordre 2, on obtient, pour $n\ge2$,
+\[f^{(n)}(x)=(-1)^nn!\left(\frac{2}{(x-1)^{n+1}}-\frac{1}{(x+2)^{n+1}}\right).\]

@@ -1,0 +1,40 @@
+\partieannexe{VI}{Fonctions rationnelles et décomposition en éléments simples}
+
+% [R211]
+\preuve{Proposition~\ref{e:R211}}{R211}
+Notons $A=\{x\in\K : Q(x)\neq0\}$. Si $(E,R)\in\K[X]^2$ est un couple de polynômes vérifiant la condition souhaitée, alors on a $\deg R<\deg Q$ et
+\[\forall x\in A\quad\frac{P(x)}{Q(x)}=E(x)+\frac{R(x)}{Q(x)}.\]
+En multipliant par $Q(x)$, on a : $\forall x\in A\quad P(x)=E(x)Q(x)+R(x)$.
+L'ensemble $A$ étant infini (car, $Q$ étant non nul, il possède un nombre fini de racines), on en déduit l'égalité de polynômes $P=EQ+R$.
+Comme $\deg R<\deg Q$, il vient que $(E,R)$ n'est rien d'autre que le couple (quotient, reste) de la division euclidienne de $P$ par $Q$. Cela offre l'unicité, mais également l'existence puisqu'il est immédiat que ce couple convient.
+\finpreuve
+
+% [R215]
+\preuve{Théorème~\ref{e:R215} (démonstration hors programme PTSI)}{R215}
+Cette démonstration utilise les polynômes de Lagrange (voir la partie~III.E). Dans la suite, les points d'interpolation sont les pôles $\alpha_1,\dots,\alpha_p$ : il y en a donc $p$.
+
+Effectuons la division euclidienne de $P$ par $Q$ : $P=EQ+R$ avec $\deg R<\deg Q$. En notant $A=\K\setminus\{\alpha_1,\dots,\alpha_p\}$, on a alors
+\[\forall x\in A\quad\frac{P(x)}{Q(x)}=E(x)+\frac{R(x)}{Q(x)}.\]
+Notons $L_1,\dots,L_p$ les polynômes de Lagrange associés à la famille $(\alpha_1,\dots,\alpha_p)$. Puisque $\deg R<\deg Q$, on a $R\in\K_{p-1}[X]$ et donc $R=\sum_{k=1}^{p}R(\alpha_k)L_k$. On peut écrire
+\[\forall x\in A\quad\frac{P(x)}{Q(x)}=E(x)+\sum_{k=1}^{p}R(\alpha_k)\frac{L_k(x)}{Q(x)}.\qquad(\star)\]
+Or, pour tout $k\in\intn{1}{p}$, on a, en notant $\mu$ le coefficient dominant de $Q$,
+\[L_k=\prod_{1\le j\le p,\,j\neq k}\frac{X-\alpha_j}{\alpha_k-\alpha_j}\quad\text{et}\quad Q=\mu\prod_{j=1}^{p}(X-\alpha_j),\]
+donc, pour tout $x\in A$,
+\[\frac{L_k(x)}{Q(x)}=\frac{\gamma_k}{\mu(x-\alpha_k)}\quad\text{avec}\quad\gamma_k=\prod_{1\le j\le p,\,j\neq k}\frac{1}{\alpha_k-\alpha_j}.\]
+La relation $(\star)$ donne alors
+\[\forall x\in A\quad\frac{P(x)}{Q(x)}=E(x)+\sum_{k=1}^{p}\frac{\lambda_k}{x-\alpha_k}\quad\text{avec}\quad\lambda_k=\frac{R(\alpha_k)\gamma_k}{\mu}.\]
+Cela montre l'existence de la décomposition annoncée. Il reste à voir que, pour tout $k\in\intn{1}{p}$, on a $\lambda_k=\dfrac{P(\alpha_k)}{Q'(\alpha_k)}$. Pour cela, il suffit de montrer que, pour tout $k\in\intn{1}{p}$,
+\[R(\alpha_k)=P(\alpha_k)\quad\text{et}\quad\gamma_k=\frac{\mu}{Q'(\alpha_k)}.\]
+\begin{itemize}
+\item Tout d'abord, le fait que $R(\alpha_k)=P(\alpha_k)$ vient de la division euclidienne $P=EQ+R$ et du fait que $\alpha_k$ est racine de $Q$.
+\item D'autre part, on a
+\[Q=\mu\prod_{j=1}^{p}(X-\alpha_j)\quad\text{donc}\quad Q'=\mu\sum_{i=1}^{p}\prod_{1\le j\le p,\,j\neq i}(X-\alpha_j).\]
+En évaluant en $\alpha_k$, il vient alors $Q'(\alpha_k)=\mu\prod_{1\le j\le p,\,j\neq k}(\alpha_k-\alpha_j)$, c'est-à-dire $Q'(\alpha_k)=\dfrac{\mu}{\gamma_k}$.
+\end{itemize}
+D'où le résultat.
+\finpreuve
+
+% [R217]
+\preuve{Propriété~\ref{e:R217}}{R217}
+Fixons $k\in\intn{1}{p}$. On peut écrire $Q=(X-\alpha_k)Q_k$, pour un certain polynôme $Q_k$. On a alors $Q'=Q_k+(X-\alpha_k)Q_k'$ et donc $Q'(\alpha_k)=Q_k(\alpha_k)$. On obtient ainsi, pour le coefficient $\lambda_k$, l'expression $\lambda_k=\dfrac{P(\alpha_k)}{Q_k(\alpha_k)}$.
+\finpreuve
