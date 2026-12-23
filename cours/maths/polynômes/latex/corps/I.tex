@@ -15,7 +15,7 @@ La notion de polynôme est une abstraction de celle de fonction polynomiale : un
 \begin{defn}{Polynôme à une indéterminée}{R2}
 On appelle \textbf{polynôme} à une indéterminée $X$ et à coefficients dans $\K$ toute expression de la forme
 \[P=a_0+a_1X+a_2X^2+\dots+a_nX^n=\sum_{k=0}^{n}a_kX^k,\]
-où $n\in\N$ et $(a_0,a_1,\dots,a_n)\in\K^n$ sont les \textbf{coefficients} de $P$ ; $X$ est l'\textbf{indéterminée}. On l'écrit aussi $P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0$, et on le note indifféremment $P$ ou $P(X)$. L'ensemble des polynômes à coefficients dans $\K$ est noté $\K[X]$.
+où $n\in\N$ et $(a_0,a_1,\dots,a_n)\in\K^{n+1}$ \corrsource{} sont les \textbf{coefficients} de $P$ ; $X$ est l'\textbf{indéterminée}. On l'écrit aussi $P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0$, et on le note indifféremment $P$ ou $P(X)$. L'ensemble des polynômes à coefficients dans $\K$ est noté $\K[X]$.
 \end{defn}
 
 % [R3]
@@ -299,7 +299,7 @@ Pour $n\in\N$, on note $\K_n[X]=\{P\in\K[X] : \deg P\le n\}$ l'ensemble des poly
 \begin{encadre}{Remarque}
 $\K_0[X]$ est l'ensemble des polynômes constants ; il peut être identifié à $\K$. Pour tout $n\in\N$ :
 \[\K_n[X]\subset\K[X],\qquad\K_n[X]\subset\K_{n+1}[X],\qquad\K_0[X]\subset\K_n[X].\]
-De plus, $P\in\K_n[X]$ si et seulement s'il existe un $(n+1)$-uplet $(a_0,a_1,\dots,a_n)\in\K^n$ tel que $P=\sum_{k=0}^{n}a_kX^k$.
+De plus, $P\in\K_n[X]$ si et seulement s'il existe un $(n+1)$-uplet $(a_0,a_1,\dots,a_n)\in\K^{n+1}$ \corrsource{} tel que $P=\sum_{k=0}^{n}a_kX^k$.
 \end{encadre}
 
 % [R45]
@@ -319,7 +319,7 @@ Soient $P,Q\in\K[X]$. Alors
 \[\deg(P+Q)\le\max(\deg P,\deg Q).\]
 De plus, si $\deg P\ne\deg Q$, alors $\deg(P+Q)=\max(\deg P,\deg Q)$.
 \end{thm}
-\principe{traiter d'abord le cas où $P$ ou $Q$ est nul. Sinon, on pose $n=\max(\deg P,\deg Q)$ et l'on montre que les coefficients de $P+Q$ sont nuls à partir du rang $n$ ; on étudie ensuite le coefficient $a_n+b_n$ en $X^n$.}
+\principe{traiter d'abord le cas où $P$ ou $Q$ est nul. Sinon, on pose $n=\max(\deg P,\deg Q)$ et l'on montre que les coefficients de $P+Q$ sont nuls à partir du rang $n+1$ ; on étudie ensuite le coefficient $a_n+b_n$ en $X^n$.}
 \renvoipreuve{R46}
 
 % [R47]

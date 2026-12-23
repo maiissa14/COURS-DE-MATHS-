@@ -323,7 +323,7 @@ Dans une telle écriture, $\lambda$ est le coefficient dominant de $P$ et $\alph
 \end{defn}
 
 \begin{encadre}{Remarque}
-Autre formulation : si un polynôme peut s'écrire sous la forme $P=\lambda\prod_{i=1}^{n}(X-\alpha_i)$, où $\lambda$ et les $\alpha_i$ sont dans $\K$ (mais pas forcément distincts), alors on dit qe $P$est scindé sur $\K$.
+Autre formulation : si un polynôme peut s'écrire sous la forme $P=\lambda\prod_{i=1}^{n}(X-\alpha_i)$, où $\lambda$ et les $\alpha_i$ sont dans $\K$ (mais pas forcément distincts), alors on dit que $P$ est scindé sur $\K$.
 
 Certaines sources réservent le mot « scindé » aux polynômes \emph{non constants} ; le programme officiel parle de « polynôme scindé » sans trancher. Dans ce cours, les constantes non nulles sont scindées.
 \end{encadre}
@@ -428,7 +428,7 @@ P=a_n\prod_{i=1}^{n}(X-\alpha_i)&=a_n\big(X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}-\s
 En détail :
 \[\begin{cases}
 \sigma_1=\alpha_1+\alpha_2+\dots+\alpha_n=-\dfrac{a_{n-1}}{a_n},\\[2mm]
-\sigma_2=\alpha_1\alpha_2+\alpha_2\alpha_3+\dots+\alpha_n\alpha_1=\dfrac{a_{n-2}}{a_n},\\[1mm]
+\sigma_2=\displaystyle\sum_{1\le i<j\le n}\alpha_i\alpha_j=\dfrac{a_{n-2}}{a_n}\quad\text{\corrsource},\\[1mm]
 \qquad\dots\\[1mm]
 \sigma_n=\alpha_1\alpha_2\cdots\alpha_n=(-1)^n\dfrac{a_0}{a_n}.
 \end{cases}\]

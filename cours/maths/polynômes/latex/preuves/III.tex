@@ -118,7 +118,7 @@ Or le polynôme de gauche n'admet pas $\alpha_{k+1}$ pour racine, donc celui de 
 \textbf{Deuxième preuve.} La propriété est vraie si $P$ est le polynôme nul, car alors $P$ est divisible par tout polynôme. Supposons $P\neq0$ et procédons par récurrence sur $p$.
 \begin{itemize}
 \item Si $p=1$, la propriété est vraie par définition de l'ordre d'une racine.
-\item Supposons la propriété vraie au rang $p\in\N^*$ et considérons $\alpha_0,\alpha_1,\dots,\alpha_p$ des racines distinctes de $P$, d'ordres de multiplicité respectivement au moins égaux à $m_0,m_1,\dots,m_p$. D'après l'hypothèse de récurrence, il existe un polynôme $Q_1\in\K[X]$ tel que $P=Q_1\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$. Comme $P\neq0$, on a $Q_1\neq0$. Notons $s$ l'ordre de multiplicité (éventuellement nul) de $\alpha_0$ en tant de racine de $Q_1$ ; il existe alors $Q_2\in\K[X]$ vérifiant $Q_1=(X-\alpha_0)^{s}Q_2$ et $Q_2(\alpha_0)\neq0$. En posant $Q_3=Q_2\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$, on a $P=(X-\alpha_0)^{s}Q_3$ avec $Q_3(\alpha_0)\neq0$ car les $\alpha_i$ sont distincts. Donc $\alpha_0$ est racine de $P$ d'ordre $s$. Cela prouve que $s\ge m_0$. Par suite, le polynôme $\prod_{i=0}^{p}(X-\alpha_i)^{m_i}$ divise $(X-\alpha_0)^{s}\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$ et donc aussi $P$. On a ainsi montré la propriété au rang $p+1$, ce qui achève la récurrence.
+\item Supposons la propriété vraie au rang $p\in\N^*$ et considérons $\alpha_0,\alpha_1,\dots,\alpha_p$ des racines distinctes de $P$, d'ordres de multiplicité respectivement au moins égaux à $m_0,m_1,\dots,m_p$. D'après l'hypothèse de récurrence, il existe un polynôme $Q_1\in\K[X]$ tel que $P=Q_1\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$. Comme $P\neq0$, on a $Q_1\neq0$. Notons $s$ l'ordre de multiplicité (éventuellement nul) de $\alpha_0$ en tant que racine de $Q_1$ ; il existe alors $Q_2\in\K[X]$ vérifiant $Q_1=(X-\alpha_0)^{s}Q_2$ et $Q_2(\alpha_0)\neq0$. En posant $Q_3=Q_2\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$, on a $P=(X-\alpha_0)^{s}Q_3$ avec $Q_3(\alpha_0)\neq0$ car les $\alpha_i$ sont distincts. Donc $\alpha_0$ est racine de $P$ d'ordre $s$. Cela prouve que $s\ge m_0$. Par suite, le polynôme $\prod_{i=0}^{p}(X-\alpha_i)^{m_i}$ divise $(X-\alpha_0)^{s}\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$ et donc aussi $P$. On a ainsi montré la propriété au rang $p+1$, ce qui achève la récurrence.
 \end{itemize}
 \finpreuve
 
@@ -156,7 +156,7 @@ donc après identification :
 
 % [R140]
 \preuve{Théorème~\ref{e:R140}}{R140}
-En développant $(X-\alpha_1)\cdots(X-\alpha_n)$, on obtient $2^n$ termes dont chacun repose sur un choix de $X$ ou $-\alpha_1$, puis $X$ ou $-\alpha_2$, …, et enfin $X$ ou $-\alpha_n$. Un terme de degré $k\in\intn{1}{n}$ apparaît chaque fois qu'on choisit $k$ fois l'indéterminée $X$ et $n-k$ coefficients $-\alpha_i$, donc le coefficient de degré $k$ de $(X-\alpha_1)\cdots(X-\alpha_n)$ est la somme des mini-contributions
+En développant $(X-\alpha_1)\cdots(X-\alpha_n)$, on obtient $2^n$ termes dont chacun repose sur un choix de $X$ ou $-\alpha_1$, puis $X$ ou $-\alpha_2$, …, et enfin $X$ ou $-\alpha_n$. Un terme de degré $k\in\intn{1}{n}$ apparaît chaque fois qu'on choisit $k$ fois l'indéterminée $X$ et $n-k$ coefficients $-\alpha_i$, donc le coefficient de degré $n-k$ de $(X-\alpha_1)\cdots(X-\alpha_n)$ est la somme des mini-contributions
 \[(-1)^k\sum_{1\le i_1<\dots<i_k\le n}\alpha_{i_1}\cdots\alpha_{i_k}.\]
 Le résultat en découle. Par identification des coefficients, on obtient ensuite $\sigma_k=(-1)^k\dfrac{a_{n-k}}{a_n}$ pour tout $k\in\intn{1}{n}$.
 \finpreuve

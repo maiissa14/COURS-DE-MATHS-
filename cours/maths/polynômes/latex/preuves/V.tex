@@ -16,7 +16,7 @@ Montrons par récurrence sur $n\ge1$ la propriété $H_n$ : « tout polynôme de
 
 \textbf{Initialisation.} La propriété $H_1$ est vraie car tout polynôme de degré $1$ est irréductible.
 
-\textbf{Hérédité.} Soit $n\ge2$. Supposons $H_0,\dots,H_{n-1}$ et montrons $H_n$. Soit $P$ un polynôme de degré $n$. Montrons que $P$ est le produit de polynômes irréductibles.
+\textbf{Hérédité.} Soit $n\ge2$. Supposons $H_1,\dots,H_{n-1}$ et montrons $H_n$. Soit $P$ un polynôme de degré $n$. Montrons que $P$ est le produit de polynômes irréductibles.
 \begin{itemize}
 \item Si $P$ est irréductible, alors $P$ est le produit d'un seul polynôme irréductible : lui-même.
 \item Sinon, on peut trouver deux polynômes non constants $A$ et $B$ tels que $P=AB$. Les polynômes $A$ et $B$ étant alors de degré au plus $n-1$, l'hypothèse de récurrence assure que $A$ et $B$ sont produits de polynômes irréductibles, donc $P$ aussi.
@@ -52,9 +52,9 @@ donc en effet, $\alpha$ et $\overline\alpha$ ont la même multiplicité dans $P$
 
 \textbf{Deuxième preuve.} Pour tout polynôme $B\in\R[X]$, on a, d'après les propriétés de la conjugaison des nombres complexes, $\overline{B(\alpha)}=B(\overline\alpha)$. En particulier, $\alpha$ est racine de $B$ si, et seulement si, son conjugué $\overline\alpha$ l'est. En appliquant cette propriété aux différents polynômes dérivés de $P$, on a la suite d'équivalences :
 \[\begin{aligned}
-\alpha\ \text{racine d'ordre $m$ de}\ P&\iff P(\alpha)=P'(\alpha)=\dots=P^{m-1}(\alpha)=0\ \text{et}\ P^{m}(\alpha)\neq0\\
-&\iff\overline{P(\alpha)}=\overline{P'(\alpha)}=\dots=\overline{P^{m-1}(\alpha)}=0\ \text{et}\ \overline{P^{m}(\alpha)}\neq0\\
-&\iff P(\overline\alpha)=P'(\overline\alpha)=\dots=P^{m-1}(\overline\alpha)=0\ \text{et}\ P^{m}(\overline\alpha)\neq0\\
+\alpha\ \text{racine d'ordre $m$ de}\ P&\iff P(\alpha)=P'(\alpha)=\dots=P^{(m-1)}(\alpha)=0\ \text{et}\ P^{(m)}(\alpha)\neq0\\
+&\iff\overline{P(\alpha)}=\overline{P'(\alpha)}=\dots=\overline{P^{(m-1)}(\alpha)}=0\ \text{et}\ \overline{P^{(m)}(\alpha)}\neq0\\
+&\iff P(\overline\alpha)=P'(\overline\alpha)=\dots=P^{(m-1)}(\overline\alpha)=0\ \text{et}\ P^{(m)}(\overline\alpha)\neq0\\
 &\iff\overline\alpha\ \text{racine d'ordre $m$ de}\ P.
 \end{aligned}\]
 \finpreuve
@@ -83,6 +83,6 @@ puisque $\overline{z_1}\neq z_1$ vu que $z_1$ n'est pas réel. Donc $P$ n'est pa
 D'après le corollaire~\ref{e:R190}, $P$ est scindé sur $\C$ et ses racines sont ou réelles, ou complexes deux à deux conjuguées (théorème~\ref{e:R196}). On peut donc écrire :
 \[\begin{aligned}P={}&a_n(X-\alpha_1)^{m_1}\cdots(X-\alpha_p)^{m_p}\\&\times(X-z_1)^{s_1}(X-\overline{z_1})^{s_1}\cdots(X-z_q)^{s_q}(X-\overline{z_q})^{s_q},\end{aligned}\]
 où les $\alpha_i$ sont les racines réelles distinctes de multiplicité $m_i$ et les $z_j$ sont les racines complexes non réelles de multiplicité $s_j$ de $P$. On a, pour tout $j\in\intn{1}{q}$ :
-\[\begin{aligned}X^2+\beta_jX+\gamma_j&=(X-z_j)(X-\overline{z_j})=X^2-(z_j+\overline{z_j})X+z_j\overline{z_j}\\&=X^2-2\,\mathrm{Re}(z_j)+|z_j|^2,\end{aligned}\]
+\[\begin{aligned}X^2+\beta_jX+\gamma_j&=(X-z_j)(X-\overline{z_j})=X^2-(z_j+\overline{z_j})X+z_j\overline{z_j}\\&=X^2-2\,\mathrm{Re}(z_j)X+|z_j|^2,\end{aligned}\]
 et il est clair que le discriminant de ce trinôme est strictement négatif car il n'admet pas de racine réelle. D'où la conclusion.
 \finpreuve

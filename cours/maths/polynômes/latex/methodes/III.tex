@@ -13,8 +13,8 @@ On note successivement $q_{n-1}=a_n$, puis $q_{n-2}=a_n\alpha+a_{n-1}$, $q_{n-3}
 On dresse un tableau de trois lignes, les coefficients de $P$ (de degré $n\in\N^*$) étant écrits dans l'ordre des puissances décroissantes :
 \begin{itemize}
 \item dans la 1\textsuperscript{re} ligne, on écrit les $n+1$ coefficients des termes ;
-\item dans la 2\textsuperscript{e} ligne, on écrit le coefficient dominant dans la 1\textsuperscript{re} colonne, puis le coefficient de la 3\textsuperscript{e} ligne de la colonne précédente multiplié par $\alpha$ ;
-\item dans la 3\textsuperscript{e} ligne, on calcule la somme des cellules des lignes 1 et 2.
+\item dans la 2\textsuperscript{e} ligne, on laisse vide la 1\textsuperscript{re} colonne, puis on écrit le coefficient de la 3\textsuperscript{e} ligne de la colonne précédente multiplié par $\alpha$ \corrsource{} ;
+\item dans la 3\textsuperscript{e} ligne, on calcule la somme des cellules des lignes 1 et 2 (la 1\textsuperscript{re} est ainsi le coefficient dominant).
 \end{itemize}
 Alors $P(\alpha)$ est le dernier nombre de la 3\textsuperscript{e} ligne.
 
@@ -92,7 +92,7 @@ Coefficients de $Q$&$q_{n-1}=a_n$&$q_{n-2}=a_{n-1}+q_{n-1}\alpha$&$\dots$&$q_1=a
 % [R118]
 \begin{methode}{Déterminer ou prouver l'ordre d'une racine par factorisation}{R118}
 \seraccrocheA{III.C.2}
-Soit $P\in\K[X]$ un polynôme non nul de et $\alpha\in\K$ une racine de $P$.
+Soit $P\in\K[X]$ un polynôme non nul et $\alpha\in\K$ une racine de $P$.
 
 \Pour déterminer l'ordre de cette racine :
 \begin{itemize}
@@ -104,7 +104,7 @@ Soit $P\in\K[X]$ un polynôme non nul de et $\alpha\in\K$ une racine de $P$.
 \item on montre qu'il existe $Q\in\K[X]$ tel que $P=Q\times(X-\alpha)^m$ et $Q(\alpha)\neq0$ ;
 \item ou bien on utilise les dérivées successives : $P(\alpha)=P'(\alpha)=\dots=P^{(m-1)}(\alpha)=0$ et $P^{(m)}(\alpha)\neq0$ (voir la partie~IV).
 \end{itemize}
-\textbf{Pour} démontrer qu'un scalaire $\alpha$ est racine d'ordre $m$ d'un polynôme $P$, on peut factoriser par $(X-\alpha)^m$, par exemple en montrant que le reste de la division euclidienne de $P$ par $(X-\alpha)^m$ est nul.
+\textbf{Pour} démontrer qu'un scalaire $\alpha$ est racine d'ordre au moins $m$ \corrsource{} d'un polynôme $P$, on peut factoriser par $(X-\alpha)^m$, par exemple en montrant que le reste de la division euclidienne de $P$ par $(X-\alpha)^m$ est nul.
 \end{methode}
 
 % [R119]
@@ -112,12 +112,12 @@ Soit $P\in\K[X]$ un polynôme non nul de et $\alpha\in\K$ une racine de $P$.
 \seraccrocheA{III.C.3}
 \Pour démontrer qu'un polynôme $P$ est divisible par un polynôme $B$ :
 \begin{itemize}
-\item on peut vérifier que chaque racine de $B$ est aussi une racine de $P$ ;
+\item lorsque $B$ est scindé, on peut vérifier que chaque racine de $B$ est aussi une racine de $P$, de multiplicité au moins égale \corrsource{} ;
 \item à l'aide de la division euclidienne de $P$ par $B$ : si le reste est nul, alors $B$ divise $P$ ;
 \item lorsque $B$ est scindé, $B=\prod_{i=1}^{p}(X-\alpha_i)^{m_i}$, les $\alpha_i$ étant deux à deux distincts, il suffit de vérifier que $\alpha_1,\dots,\alpha_p$ sont racines de $P$ de multiplicités supérieures ou égales à $m_1,\dots,m_p$ respectivement ; on conclut grâce à la factorisation par les racines (théorème~\ref{e:R120}) ;
 \item si les décompositions en facteurs irréductibles de $P$ et de $B$ sont connues, il suffit de vérifier que tout facteur irréductible de $B$ apparaît dans la décomposition de $P$ avec un exposant supérieur ou égal.
 \end{itemize}
-\textbf{Pour} montrer que $(X-\alpha)^m(X-\beta)\mid P$, où $m\in\N^*$, il suffit de prouver que $P(\beta)=0$ et $P(\alpha)=P'(\alpha)=\dots=P^{(m-1)}(\alpha)=0$.
+\textbf{Pour} montrer que $(X-\alpha)^m(X-\beta)\mid P$, où $m\in\N^*$ et $\alpha\neq\beta$ \corrsource, il suffit de prouver que $P(\beta)=0$ et $P(\alpha)=P'(\alpha)=\dots=P^{(m-1)}(\alpha)=0$.
 
 En particulier, pour établir qu'un polynôme irréductible dans $\R[X]$ divise $P$, on montre que les racines complexes de ce polynôme irréductible sont aussi racines de $P$.
 \end{methode}

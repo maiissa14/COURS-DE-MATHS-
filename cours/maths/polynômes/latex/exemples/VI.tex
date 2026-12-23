@@ -41,7 +41,7 @@ Considérons la fonction rationnelle $f:z\mapsto\dfrac{1}{z^3-1}$, définie sur 
 Le théorème~\ref{e:R215} assure l'existence de $(a,b,c)\in\C^3$ tel que
 \[\forall z\in\C\setminus\{1,\mathrm{j},\bar{\mathrm{j}}\}\quad f(z)=\frac{a}{z-1}+\frac{b}{z-\mathrm{j}}+\frac{c}{z-\bar{\mathrm{j}}}.\]
 Puisque $Q=X^3-1$, on a $Q'=3X^2$, ce qui donne
-\[a=\frac{P(1)}{Q'(1)}=\frac13\ ;\quad b=\frac{P(\mathrm{j})}{Q'(\mathrm{j})}=\frac{1}{3\mathrm{j}^2}=\frac{\mathrm{j}}{3}\quad\text{et}\quad c=\frac{P(\bar{\mathrm{j}})}{Q'(\bar{\mathrm{j}})}=\frac{1}{3\bar{\mathrm{j}}}=\bar b.\]
+\[a=\frac{P(1)}{Q'(1)}=\frac13\ ;\quad b=\frac{P(\mathrm{j})}{Q'(\mathrm{j})}=\frac{1}{3\mathrm{j}^2}=\frac{\mathrm{j}}{3}\quad\text{et}\quad c=\frac{P(\bar{\mathrm{j}})}{Q'(\bar{\mathrm{j}})}=\frac{1}{3\bar{\mathrm{j}}^2}=\bar b.\]
 On obtient la décomposition en éléments simples
 \[\forall z\in\C\setminus\{1,\mathrm{j},\bar{\mathrm{j}}\}\quad\frac{1}{z^3-1}=\frac13\left(\frac{1}{z-1}+\frac{\mathrm{j}}{z-\mathrm{j}}+\frac{\bar{\mathrm{j}}}{z-\bar{\mathrm{j}}}\right).\]
 
@@ -49,7 +49,7 @@ On obtient la décomposition en éléments simples
 \exemple{Décomposition de $(X^2+2X+5)/(X^2-3X+2)$}{R221}
 Déterminons la décomposition en éléments simples de $F=\dfrac{X^2+2X+5}{X^2-3X+2}$.
 \begin{enumerate}
-\item Un calcul rapide montre que $E=1$, puisque $X^2+2X+5=1\times(X^2-3X+2)+5X+7$.
+\item Un calcul rapide montre que $E=1$, puisque $X^2+2X+5=1\times(X^2-3X+2)+5X+3$.
 \item $X^2-3X+2=(X-1)(X-2)$.
 \item On a donc $F=\dfrac{X^2+2X+5}{(X-1)(X-2)}=1+\dfrac{\lambda_1}{X-1}+\dfrac{\lambda_2}{X-2}$.
 \item On détermine $\lambda_1$ et $\lambda_2$ :

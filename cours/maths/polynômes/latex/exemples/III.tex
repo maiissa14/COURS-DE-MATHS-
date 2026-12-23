@@ -62,7 +62,7 @@ Ainsi, les polynômes $P$ et $Q$ coïncident sur une infinité de points, donc $
 
 % [R109]
 \exemple{Polynômes d'intégrale nulle}{R109}
-Déterminer tous les polynômes $P\in\K[X]$ qui vérifient $\displaystyle\int_0^1\big(P(t)\big)^2e^{-t}\,\mathrm dt=0$.
+Déterminer tous les polynômes $P\in\R[X]$ \corrsource{} qui vérifient $\displaystyle\int_0^1\big(P(t)\big)^2e^{-t}\,\mathrm dt=0$.
 
 \textit{Solution.} La fonction $t\mapsto\big(P(t)\big)^2e^{-t}$ étant continue et positive sur $[0,1]$, on en déduit qu'elle est nulle sur $[0,1]$. Comme $e^{-t}$ ne s'annule jamais, on en déduit que $P$ admet une infinité de racines, donc que c'est le polynôme nul.
 
@@ -122,8 +122,8 @@ Pour tout $n\in\N^*$, le polynôme $X^n-1$ est scindé sur $\C$ :
 
 % [R134]
 \exemple{Forme scindée de $X^3+27$}{R134}
-Le polynôme $X^3+27$ est scindé sur $\C$ et sa forme scindée est
-\[X^3+27=(X-3)\big(X-3e^{\frac{\mathrm{i}\pi}{3}}\big)\big(X-3e^{-\frac{\mathrm{i}\pi}{3}}\big).\]
+Le polynôme $X^3+27$ est scindé sur $\C$ et sa forme scindée \corrsource{} est
+\[X^3+27=(X+3)\big(X-3e^{\frac{\mathrm{i}\pi}{3}}\big)\big(X-3e^{-\frac{\mathrm{i}\pi}{3}}\big).\]
 
 \textit{Solution.} Pour tout $r\in\C$ :
 \[r^3+27=0\iff r^3=-27=\big(3e^{\frac{\mathrm{i}\pi}{3}}\big)^3\iff\exists k\in\intn{0}{2},\ r=3e^{\frac{\mathrm{i}\pi}{3}+\frac{2\mathrm{i}k\pi}{3}}.\]
@@ -143,7 +143,7 @@ Pour tout $n\ge2$ :
 \exemple{Polynôme de racines $xy$, $xz$, $yz$ (hors programme PTSI)}{R143}
 Le polynôme $X^3-3X+4$ est scindé sur $\C$ d'après le théorème de d'Alembert-Gauss (mais pas forcément sur $\R$) ; notons $x$, $y$ et $z$ ses trois racines complexes comptées avec multiplicité. L'unique polynôme unitaire de degré $3$ dont les racines sont $xy$, $xz$ et $yz$ est alors le polynôme $X^3+3X^2-16$. On arrive au résultat sans avoir jamais eu la moindre idée de ce que valent $x$, $y$ et $z$.
 
-\textit{Solution.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-2X+5$ s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
+\textit{Solution.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-3X+4$ s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
 \[\begin{aligned}
 (X-xy)(X-xz)(X-yz)&=X^3-(xy+xz+yz)X^2+(x^2yz+xy^2z+xyz^2)X-x^2y^2z^2\\
 &=X^3-\sigma_2X^2+\sigma_1\sigma_3X-\sigma_3^2=X^3+3X^2-16.

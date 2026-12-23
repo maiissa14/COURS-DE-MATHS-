@@ -58,17 +58,17 @@ En retranchant \(\deg B\) (qui est un entier car \(B\neq0\)), on obtient \(\deg(
 
 \textbf{Troisième preuve.}
 
-\emph{Non multiplicité.} Supposons qu'il existe des polynômes \(Q_1,Q_2,R_1\) et \(R_2\) de \(\R[X]\) tels que
+\emph{Non multiplicité.} Supposons qu'il existe des polynômes \(Q_1,Q_2,R_1\) et \(R_2\) de \(\K[X]\) tels que
 \[\begin{cases}A=BQ_1+R_1\\ \deg R_1<\deg B\end{cases}\qquad\text{et}\qquad\begin{cases}A=BQ_2+R_2\\ \deg R_2<\deg B.\end{cases}\]
-Alors \(B(Q_1-Q_2)=R_1-R_2\), ce qui entraîne que \(\deg(R_1-R_2)\geq\deg B\). Or, par hypothèse, \(\deg(R_1-R_2)<\deg B\), donc \(Q_1-Q_2=0\), c'est-à-dire \(Q_1=Q_2\), et par suite \(R_1=R_2\).
+Alors \(B(Q_1-Q_2)=R_2-R_1\), ce qui entraîne, si \(Q_1\neq Q_2\), que \(\deg(R_1-R_2)\geq\deg B\). Or, par hypothèse, \(\deg(R_1-R_2)<\deg B\), donc \(Q_1-Q_2=0\), c'est-à-dire \(Q_1=Q_2\), et par suite \(R_1=R_2\).
 
-\emph{Existence.} Posons \(B=b_0+\dots+b_mX^m\) un polynôme de degré \(m\in\N\). Si \(m=0\), il suffit de choisir \(Q=A/b_0\in\K[X]\) et \(R=0\) pour avoir \(A=BQ+R\) et \(\deg R<\deg B\). Supposons pour toute la suite que \(m\in\N^*\). Pour \(n\in\N\), notons \(\mathcal P(n)\) la propriété : « pour tout polynôme \(A\in\K[X]\) de degré \(n\), il existe \(Q,R\in\K[X]\) tels que \(A=BQ+R\) et \(\deg R<\deg B\) ».
+\emph{Existence.} Posons \(B=b_0+\dots+b_mX^m\) un polynôme de degré \(m\in\N\). Si \(m=0\), il suffit de choisir \(Q=A/b_0\in\K[X]\) et \(R=0\) pour avoir \(A=BQ+R\) et \(\deg R<\deg B\). Supposons pour toute la suite que \(m\in\N^*\). Si \(A=0\), il suffit de choisir \(Q=R=0\). Pour \(n\in\N\), notons \(\mathcal P(n)\) la propriété : « pour tout polynôme \(A\in\K[X]\) de degré \(n\), il existe \(Q,R\in\K[X]\) tels que \(A=BQ+R\) et \(\deg R<\deg B\) ».
 \begin{itemize}
   \item \emph{Initialisation :} si \(\deg A=0\), alors \(A\) est une constante ; on pose \(Q=0\) et \(R=A\). On a bien \(A=BQ+R\) et \(\deg R=\deg A<\deg B=m\). Ainsi \(\mathcal P(0)\) est vraie. On a aussi \(\mathcal P(1),\dots,\mathcal P(m-1)\) vraies, car \(\deg R=\deg A<\deg B\).
-  \item \emph{Hypothèse de récurrence :} supposons que pour un entier donné \(n\geq m\), la propriété \(\mathcal P(n)\) est vraie.
-  \item \emph{Hérédité :} soit \(A=a_{n+1}X^{n+1}+a_nX^n+\dots+a_0\) avec \(a_{n+1}\neq0\). Posons \(A_1=A-B\dfrac{a_{n+1}}{b_m}X^{n-m}\) (on a ainsi éliminé le monôme \(a_{n+1}X^{n+1}\) de \(A\)). Sachant que \(\deg A_1\leq n\), d'après l'hypothèse de récurrence appliquée à \(A_1\), il existe des polynômes \(Q_1,R_1\) de \(\K[X]\) tels que \(A_1=BQ_1+R_1\) et \(\deg R_1<\deg B\). Il vient donc
-  \[A=B\left(\frac{a_{n+1}}{b_m}X^{n-m}+Q_1\right)+R_1.\]
-  Ainsi \(Q=\dfrac{a_{n+1}}{b_m}X^{n-m}+Q_1\) et \(R=R_1\), avec \(\deg R<\deg B\), conviennent.
+  \item \emph{Hypothèse de récurrence :} supposons que pour un entier donné \(n\geq m-1\), les propriétés \(\mathcal P(0),\dots,\mathcal P(n)\) sont vraies.
+  \item \emph{Hérédité :} soit \(A=a_{n+1}X^{n+1}+a_nX^n+\dots+a_0\) avec \(a_{n+1}\neq0\). Posons \(A_1=A-B\dfrac{a_{n+1}}{b_m}X^{n+1-m}\) (on a ainsi éliminé le monôme \(a_{n+1}X^{n+1}\) de \(A\)). Sachant que \(\deg A_1\leq n\), d'après l'hypothèse de récurrence appliquée à \(A_1\), il existe des polynômes \(Q_1,R_1\) de \(\K[X]\) tels que \(A_1=BQ_1+R_1\) et \(\deg R_1<\deg B\). Il vient donc
+  \[A=B\left(\frac{a_{n+1}}{b_m}X^{n+1-m}+Q_1\right)+R_1.\]
+  Ainsi \(Q=\dfrac{a_{n+1}}{b_m}X^{n+1-m}+Q_1\) et \(R=R_1\), avec \(\deg R<\deg B\), conviennent.
   \item \emph{Conclusion :} d'après le principe de récurrence, la propriété \(\mathcal P(n)\) est vraie pour tout \(n\in\N\).
 \end{itemize}
 \finpreuve
