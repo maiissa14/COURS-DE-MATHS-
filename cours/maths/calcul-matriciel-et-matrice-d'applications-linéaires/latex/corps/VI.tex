@@ -1,0 +1,294 @@
+\section{Représentation matricielle}
+
+% [R208]
+En dimension finie, l'étude des applications linéaires se ramène à l'étude des matrices, ce qui facilite les calculs : cette partie, aboutissement des notions d'algèbre linéaire (espaces vectoriels, dimension, applications linéaires, matrices), établit ce lien.
+
+Dans toute cette partie, sauf mention contraire, les espaces vectoriels considérés sont de dimension finie, et $n$, $p$, $q$ désignent des entiers naturels non nuls.
+
+\subsection{Matrices de vecteurs}
+
+\subsubsection{Matrice d'un vecteur dans une base}
+
+Dans la suite, sauf mention contraire, $E$ désigne un $\K$-espace vectoriel de dimension $n$.
+
+% [R203]
+\begin{defn}{Matrice d'un vecteur dans une base}{R203}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, muni d'une base $\mathcal{B}=(e_1,\dots,e_n)$, et soit $x\in E$, qui s'écrit de manière unique $x=\displaystyle\sum_{k=1}^{n}x_ke_k$ avec $(x_1,\dots,x_n)\in\K^n$. On appelle \textbf{matrice de $x$ dans la base $\mathcal{B}$}, et l'on note $\mathrm{Mat}_{\mathcal{B}}(x)$, la matrice colonne des coordonnées de $x$ dans la base $\mathcal{B}$ :
+\[\mathrm{Mat}_{\mathcal{B}}(x)=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}\in\mathcal{M}_{n,1}(\K).\]
+\end{defn}
+On la note aussi $\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}_{\mathcal{B}}$.
+
+% [R204]
+\renvoiexemple{R204}{un même vecteur de $\R^2$ dans deux bases}
+
+% [R205]
+\begin{encadre}{Remarque}
+La matrice d'un vecteur dans une base n'est pas intrinsèque à ce vecteur : elle dépend de la base dans laquelle on se place.
+\end{encadre}
+
+% [R206]
+\begin{encadre}{Vecteurs de $\K^n$ et base canonique}
+Soit $\mathcal{B}_0=(e_1,\dots,e_n)$ la base canonique de $\K^n$, soit $x\in\K^n$ et $X=\mathrm{Mat}_{\mathcal{B}_0}(x)$. Si $x=(x_1,\dots,x_n)$, alors $x=\displaystyle\sum_{k=1}^{n}x_ke_k$, et donc $X=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}$.
+
+\textbf{Convention.} Dans la pratique, on identifie $\mathcal{M}_{n,1}(\K)$ et $\K^n$ (ce qui explique l'écriture en colonne d'un élément de $\K^n$ parfois utilisée, sans mentionner la base). Cette identification sera en particulier utilisée pour l'application linéaire canoniquement associée à une matrice (partie VII.A).
+\end{encadre}
+
+% [R207]
+\begin{prop}{Isomorphisme entre vecteurs et matrices colonnes}{R207}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. Alors l'application
+\[\varphi:E\longrightarrow\K^n,\quad x\longmapsto\mathrm{Mat}_{\mathcal{B}}(x)\]
+(où $\K^n$ est identifié à $\mathcal{M}_{n,1}(\K)$) est un isomorphisme de $\K$-espaces vectoriels.
+\end{prop}
+\principe{on vérifie d'abord la linéarité en décomposant $\lambda x+y$ dans la base ; on montre ensuite que $\varphi$ est la réciproque d'une bijection de $\K^n$ sur $E$.}
+\renvoipreuve{R207}
+
+\subsubsection{Matrice d'une famille de vecteurs}
+
+% [R209]
+\begin{defn}{Matrice d'une famille de vecteurs dans une base}{R209}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}$ une base de $E$ et $(v_1,\dots,v_p)$ une famille de $p$ vecteurs de $E$. On appelle \textbf{matrice de la famille $(v_1,\dots,v_p)$ dans la base $\mathcal{B}$}, et l'on note $\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_p)$, la matrice de $\mathcal{M}_{n,p}(\K)$ dont, pour tout $j\in\intn{1}{p}$, la $j$-ème colonne vaut $\mathrm{Mat}_{\mathcal{B}}(v_j)$ (on range en colonnes les coordonnées des vecteurs dans la base $\mathcal{B}$).
+\end{defn}
+
+% [R210]
+\renvoimethode{R210}{construire la matrice d'une famille de vecteurs}
+
+Inversement, pour interpréter une matrice $A\in\mathcal{M}_{n,p}(\K)$ comme matrice représentative d'une famille de vecteurs de $E$, il peut être utile de retenir le schéma suivant.
+
+% [R211]
+\begin{center}
+\textit{Figure à extraire : L4, page 4, matrice $\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_p)$ annotée : les vecteurs $v_1,v_2,\dots,v_p$ au-dessus des colonnes, les vecteurs $e_1,e_2,\dots,e_n$ en face des lignes.}
+\end{center}
+
+Ainsi, dans la première colonne se trouvent rangées les coordonnées du vecteur $v_1$ dans la base $\mathcal{B}=(e_1,e_2,\dots,e_n)$ ; dans la deuxième colonne, on trouve les coordonnées de $v_2$ dans la base $\mathcal{B}$, etc.
+
+Nombre de questions d'algèbre linéaire dans $\K^n$ se traduisent par des systèmes d'équations linéaires, qui peuvent s'écrire sous la forme d'équation matricielle. L'existence de bases en dimension finie permet de généraliser ces constructions, et l'on retrouve les trois points de vue suivants.
+
+% [R212]
+\begin{center}
+\textit{Figure à extraire : L4, page 4, triangle de trois cadres reliés par des doubles flèches : « Équation vectorielle », « Équation matricielle », « Système d'équations linéaires ».}
+\end{center}
+
+\subsection{Matrice d'une application linéaire}
+
+\subsubsection{Définition dans un couple de bases}
+
+Dans la suite, sauf mention contraire, $E$ est de dimension $p$, muni d'une base $\mathcal{B}_E=(e_1,\dots,e_p)$, et $F$ est de dimension $n$, muni d'une base $\mathcal{B}_F=(f_1,\dots,f_n)$.
+
+% [R213]
+\begin{defn}{Matrice d'une application linéaire dans un couple de bases}{R213}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions respectives $p$ et $n$, $\mathcal{B}_E=(e_1,\dots,e_p)$ une base de $E$, $\mathcal{B}_F=(f_1,\dots,f_n)$ une base de $F$, et $u\in\mathcal{L}(E,F)$. On appelle \textbf{matrice de $u$ dans les bases $\mathcal{B}_E$ et $\mathcal{B}_F$}, et l'on note $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$, la matrice de la famille $(u(e_1),\dots,u(e_p))$ dans la base $\mathcal{B}_F$ :
+\[\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)=\mathrm{Mat}_{\mathcal{B}_F}\bigl(u(e_1),\dots,u(e_p)\bigr)\in\mathcal{M}_{n,p}(\K).\]
+\end{defn}
+
+% [R214]
+\begin{encadre}{Lecture par colonnes}
+La matrice $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$ appartient à $\mathcal{M}_{n,p}(\K)$. Sa $j$-ème colonne est constituée des coordonnées, dans la base $\mathcal{B}_F$ de l'espace d'arrivée, de l'image $u(e_j)$ du $j$-ème vecteur de la base $\mathcal{B}_E$ de l'espace de départ. Si l'on note $(a_{i,j})_{1\le i\le n,\,1\le j\le p}$ cette matrice, alors
+\[\forall j\in\intn{1}{p},\quad u(e_j)=\sum_{i=1}^{n}a_{i,j}f_i.\]
+En effet, $u$ est déterminée de façon unique par les images $u(e_1),\dots,u(e_p)$ des vecteurs de la base $\mathcal{B}_E$, et chaque $u(e_j)$ s'écrit de manière unique comme combinaison linéaire des vecteurs de $\mathcal{B}_F$.
+\end{encadre}
+
+% [R215]
+\begin{encadre}{Remarque}
+La taille de la matrice $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$ dépend uniquement de la dimension de $E$ et de celle de $F$. En revanche, les coefficients de la matrice dépendent du choix de la base $\mathcal{B}_E$ de $E$ et de la base $\mathcal{B}_F$ de $F$.
+\end{encadre}
+
+% [R216]
+\renvoimethode{R216}{construire la matrice d'une application linéaire}
+
+Il faut savoir construire la matrice représentative d'une application linéaire dans des bases $\mathcal{B}_E$ et $\mathcal{B}_F$. Inversement, il est indispensable de savoir interpréter une matrice $A\in\mathcal{M}_{n,p}(\K)$ comme matrice représentative d'une telle application ; on retiendra le schéma suivant.
+
+% [R217]
+\begin{center}
+\textit{Figure à extraire : L4, page 6, matrice $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$ annotée : les vecteurs $u(e_1),u(e_2),\dots,u(e_p)$ au-dessus des colonnes, les vecteurs $f_1,f_2,\dots,f_n$ en face des lignes.}
+\end{center}
+
+% [R218]
+\renvoiexemple{R218}{matrice d'une application linéaire de $\K^3$ dans $\K^2$}
+
+% [R219]
+\renvoiexemple{R219}{matrice de $P\mapsto(P(a),P'(a),P''(a))$}
+
+% [R220]
+\renvoiexemple{R220}{une même application linéaire dans deux couples de bases}
+
+\subsubsection{Matrice d'un endomorphisme}
+
+% [R221]
+\begin{defn}{Matrice d'un endomorphisme dans une base}{R221}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. On appelle \textbf{matrice de $u$ dans la base $\mathcal{B}$}, et l'on note $\mathrm{Mat}_{\mathcal{B}}(u)$, la matrice de $u$ dans les bases $\mathcal{B}$ (au départ) et $\mathcal{B}$ (à l'arrivée) :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\mathrm{Mat}_{\mathcal{B},\mathcal{B}}(u).\]
+\end{defn}
+On peut aussi choisir deux bases distinctes $\mathcal{B}$ et $\mathcal{B}'$ du même espace $E$ ; on note alors, comme précédemment, $\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(u)$.
+
+% [R222]
+\begin{encadre}{Remarque}
+On a $\mathrm{Mat}_{\mathcal{B}}(u)\in\mathcal{M}_n(\K)$, où $n=\dim E$. Si $\mathcal{B}=(e_1,\dots,e_n)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)$ est la matrice, dans la base $\mathcal{B}$, de la famille $(u(e_1),\dots,u(e_n))$ : sa $j$-ème colonne est constituée des coordonnées dans la base $\mathcal{B}$ du vecteur $u(e_j)$.
+\end{encadre}
+
+% [R223]
+\begin{defn}{Matrice qui représente un endomorphisme}{R223}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. Étant donné une base $\mathcal{B}$ de $E$, on dit que $A$ \textbf{représente} l'endomorphisme $u$ dans la base $\mathcal{B}$ lorsque $A=\mathrm{Mat}_{\mathcal{B}}(u)$. On dit simplement que $A$ \textbf{représente} $u$ lorsqu'il existe une base $\mathcal{B}$ de $E$ telle que $A=\mathrm{Mat}_{\mathcal{B}}(u)$.
+\end{defn}
+
+% [R224]
+\renvoiexemple{R224}{identité, homothétie, symétrie centrale}
+
+% [R225]
+\renvoiexemple{R225}{rotation vectorielle du plan}
+
+% [R226]
+\renvoiexemple{R226}{un endomorphisme de $\K^2$}
+
+% [R227]
+\renvoiexemple{R227}{un endomorphisme de $\R_2[X]$}
+
+% [R228]
+\renvoiexemple{R228}{la dérivation sur $\K_3[X]$}
+
+% [R229]
+\renvoiexemple{R229}{mini-exercices : symétries, projections, rotations}
+
+\subsubsection{Isomorphisme entre applications linéaires et matrices}
+
+% [R230]
+\begin{prop}{Matrice d'une somme et d'un multiple}{R230}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie, $\mathcal{B}_E$ une base de $E$, $\mathcal{B}_F$ une base de $F$, $u,v\in\mathcal{L}(E,F)$ et $\lambda\in\K$. Alors :
+\begin{itemize}
+\item $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u+v)=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)+\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(v)$ ;
+\item $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(\lambda u)=\lambda\,\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$.
+\end{itemize}
+\end{prop}
+Autrement dit, la matrice de la somme de deux applications linéaires est la somme de leurs matrices, à condition de considérer la même base sur l'espace de départ pour les deux applications et la même base sur l'espace d'arrivée. Il en va de même avec le produit par un scalaire.
+
+% [R231]
+\begin{thm}{\texorpdfstring{Isomorphisme de $\mathcal{L}(E,F)$ sur $\mathcal{M}_{n,p}(\K)$}{Isomorphisme de L(E,F) sur Mn,p(K)}}{R231}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions respectives $p$ et $n$, et $\mathcal{B}_E$, $\mathcal{B}_F$ des bases de $E$ et $F$ respectivement. Alors l'application
+\[\Psi:\mathcal{L}(E,F)\longrightarrow\mathcal{M}_{n,p}(\K),\quad u\longmapsto\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)\]
+est un isomorphisme de $\K$-espaces vectoriels.
+\end{thm}
+\principe{on prouve la linéarité, en comparant colonne par colonne les coordonnées de $(\lambda u+v)(e_j)$ ; puis la bijectivité, en utilisant qu'une application linéaire est entièrement déterminée par les images des vecteurs d'une base.}
+\renvoipreuve{R231}
+
+% [R232]
+\begin{encadre}{Remarque}
+Avec les notations précédentes :
+\begin{itemize}
+\item la surjectivité de $\Psi$ exprime que, pour toute matrice $A\in\mathcal{M}_{n,p}(\K)$, il existe une application linéaire $u\in\mathcal{L}(E,F)$ dont $A$ est la matrice dans les bases $\mathcal{B}_E$ et $\mathcal{B}_F$ ;
+\item l'injectivité de $\Psi$ assure que si $u,v\in\mathcal{L}(E,F)$ ont la même matrice dans les bases $\mathcal{B}_E$ et $\mathcal{B}_F$, alors $u=v$.
+\end{itemize}
+Ainsi, une application linéaire entre espaces de dimension finie est entièrement déterminée par sa matrice relative à des bases $\mathcal{B}_E$ et $\mathcal{B}_F$ ; inversement, toute matrice $A\in\mathcal{M}_{n,p}(\K)$ représente dans ces bases une unique application linéaire $u\in\mathcal{L}(E,F)$.
+\end{encadre}
+
+% [R233]
+\begin{corol}{\texorpdfstring{Dimension de $\mathcal{L}(E,F)$}{Dimension de L(E,F)}}{R233}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie. Alors l'espace vectoriel $\mathcal{L}(E,F)$ est de dimension finie et
+\[\dim\mathcal{L}(E,F)=\dim E\times\dim F.\]
+En particulier, $\dim\mathcal{L}(E)=(\dim E)^2$.
+\end{corol}
+\principe{$\mathcal{L}(E,F)$ est isomorphe à $\mathcal{M}_{n,p}(\K)$, avec $p=\dim E$ et $n=\dim F$ ; deux espaces isomorphes ont la même dimension, et $\dim\mathcal{M}_{n,p}(\K)=np$.}
+\renvoipreuve{R233}
+
+Dans le cas des endomorphismes, si $\mathcal{B}$ est une base de $E$ et $n=\dim E$, on dispose donc de l'isomorphisme $\mathcal{L}(E)\longrightarrow\mathcal{M}_n(\K)$, $u\longmapsto\mathrm{Mat}_{\mathcal{B}}(u)$.
+
+\subsection{Calcul matriciel et applications linéaires}
+
+\subsubsection{Image d'un vecteur}
+
+% [R234]
+\begin{prop}{Coordonnées de l'image d'un vecteur}{R234}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie, munis respectivement de bases $\mathcal{B}_E$ et $\mathcal{B}_F$, $u\in\mathcal{L}(E,F)$ et $(x,y)\in E\times F$. On note $A=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$, $X=\mathrm{Mat}_{\mathcal{B}_E}(x)$ et $Y=\mathrm{Mat}_{\mathcal{B}_F}(y)$. Alors
+\[Y=AX\iff y=u(x).\]
+Autrement dit, $\mathrm{Mat}_{\mathcal{B}_F}(u(x))=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)\times\mathrm{Mat}_{\mathcal{B}_E}(x)$.
+\end{prop}
+\principe{on décompose $x$ dans la base $\mathcal{B}_E$, on applique la linéarité de $u$, puis on permute les sommes pour lire les coordonnées de $u(x)$ dans $\mathcal{B}_F$.}
+\renvoipreuve{R234}
+
+% [R235]
+\renvoiexemple{R235}{noyau et image d'un endomorphisme donné par sa matrice}
+
+\subsubsection{Composée et puissances}
+
+% [R236]
+\begin{prop}{Matrice d'une composée}{R236}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels de dimension finie, respectivement munis de bases $\mathcal{B}_E$, $\mathcal{B}_F$ et $\mathcal{B}_G$, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Alors
+\[\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_G}(v\circ u)=\mathrm{Mat}_{\mathcal{B}_F,\mathcal{B}_G}(v)\,\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u).\]
+\end{prop}
+\principe{on calcule $(v\circ u)(e_j)$ en utilisant la linéarité de $v$, puis on reconnaît dans les coordonnées obtenues les coefficients du produit des deux matrices.}
+\renvoipreuve{R236}
+
+À condition de bien choisir les bases, la matrice de la composée de deux applications linéaires est ainsi le produit des matrices associées à chacune d'elles, dans le même ordre. En fait, le produit matriciel est défini afin de correspondre à la composition des applications linéaires.
+
+% [R237]
+\begin{corol}{Matrice d'une composée d'endomorphismes}{R237}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $\mathcal{B}$ une base de $E$. Alors, pour tout $(u,v)\in\mathcal{L}(E)^2$,
+\[\mathrm{Mat}_{\mathcal{B}}(v\circ u)=\mathrm{Mat}_{\mathcal{B}}(v)\,\mathrm{Mat}_{\mathcal{B}}(u).\]
+\end{corol}
+
+% [R238]
+\renvoimethode{R238}{déterminer la matrice d'une composée}
+
+% [R239]
+\renvoiexemple{R239}{matrice d'une composée par deux méthodes}
+
+% [R240]
+\renvoiexemple{R240}{composée de deux rotations du plan}
+
+% [R241]
+\begin{corol}{Matrice d'une puissance d'endomorphisme}{R241}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. Alors, pour tout $m\in\N$,
+\[\mathrm{Mat}_{\mathcal{B}}(u^m)=\bigl(\mathrm{Mat}_{\mathcal{B}}(u)\bigr)^m.\]
+Autrement dit, si $A$ est la matrice de $u$, alors la matrice de $u^m=\underbrace{u\circ u\circ\cdots\circ u}_{m\text{ occurrences}}$ est $A^m=\underbrace{A\times A\times\cdots\times A}_{m\text{ facteurs}}$.
+\end{corol}
+\principe{on raisonne par récurrence sur $m$, en utilisant la formule donnant la matrice d'une composée.}
+\renvoipreuve{R241}
+
+% [R242]
+\renvoiexemple{R242}{puissances d'une matrice de rotation}
+
+\subsubsection{Isomorphismes et matrices inversibles}
+
+% [R243]
+\begin{thm}{Caractérisation matricielle des isomorphismes}{R243}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de même dimension finie, munis respectivement de bases $\mathcal{B}_E$ et $\mathcal{B}_F$, $u\in\mathcal{L}(E,F)$ et $A=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$. Alors $u$ est bijective (c'est un isomorphisme de $E$ sur $F$) si, et seulement si, la matrice $A$ est inversible, et l'on a alors
+\[\mathrm{Mat}_{\mathcal{B}_F,\mathcal{B}_E}\bigl(u^{-1}\bigr)=A^{-1}.\]
+\end{thm}
+\principe{si $u$ est bijective, on traduit matriciellement les relations $u\circ u^{-1}=\mathrm{Id}_F$ et $u^{-1}\circ u=\mathrm{Id}_E$ ; si $A$ est inversible, on considère $v\in\mathcal{L}(F,E)$ de matrice $A^{-1}$ et l'on montre que $v$ est la réciproque de $u$.}
+\renvoipreuve{R243}
+
+% [R244]
+\begin{corol}{Cas des endomorphismes}{R244}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. Alors $u$ est bijectif si, et seulement si, la matrice $\mathrm{Mat}_{\mathcal{B}}(u)$ est inversible, et l'on a alors
+\[\mathrm{Mat}_{\mathcal{B}}\bigl(u^{-1}\bigr)=\bigl(\mathrm{Mat}_{\mathcal{B}}(u)\bigr)^{-1}.\]
+\end{corol}
+
+% [R245]
+\renvoiexemple{R245}{inverse de la composée d'une rotation et d'une réflexion}
+
+% [R246]
+\renvoimethode{R246}{utiliser la matrice d'une application linéaire}
+
+% [R247]
+\renvoiexemple{R247}{un automorphisme de $\R_2[X]$ et sa réciproque}
+
+\subsubsection{Caractérisation matricielle des bases}
+
+% [R248]
+\begin{thm}{Caractérisation matricielle des bases}{R248}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}$ une base de $E$ et $(v_1,\dots,v_n)$ une famille de $n$ vecteurs de $E$. Alors $(v_1,\dots,v_n)$ est une base de $E$ si, et seulement si, la matrice $\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_n)$ est inversible.
+\end{thm}
+\principe{on introduit l'endomorphisme qui transforme la base $\mathcal{B}$ en la famille $(v_1,\dots,v_n)$, puis on applique la caractérisation matricielle des endomorphismes bijectifs.}
+\renvoipreuve{R248}
+
+% [R249]
+\renvoimethode{R249}{démontrer qu'une famille est une base}
+
+% [R250]
+\renvoiexemple{R250}{une base en dimension $3$}
+
+% [R251]
+\renvoiexemple{R251}{une base de $\K^n$ par la matrice $J-I_n$}
+
+% [R252]
+\begin{encadre}{Familles libres ou génératrices}
+Plus généralement, soit $A\in\mathcal{M}_{n,p}(\K)$ la matrice, dans une base de $E$, d'une famille de $p$ vecteurs de $E$ (avec $\dim E=n$). L'étude du système $AX=0_{n,1}$ (ou $AX=Y$) permet de savoir si cette famille est libre (ou génératrice).
+\end{encadre}

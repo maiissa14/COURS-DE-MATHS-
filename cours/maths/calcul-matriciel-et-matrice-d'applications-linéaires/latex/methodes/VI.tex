@@ -1,0 +1,59 @@
+\partieannexe{VI}{Représentation matricielle}
+
+% [R210]
+\begin{methode}{Construire la matrice d'une famille de vecteurs}{R210}
+\seraccrocheA{VI.A.2}
+\Pour déterminer la matrice $A=\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_p)$ d'une famille $(v_1,\dots,v_p)$ de $p$ vecteurs d'un espace $E$ de dimension $n$ dans une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ :
+\begin{enumerate}
+\item On décompose $v_1,\dots,v_p$ dans la base $\mathcal{B}$ :
+\[\begin{cases}v_1=a_{1,1}e_1+\cdots+a_{n,1}e_n\\\quad\vdots\\v_p=a_{1,p}e_1+\cdots+a_{n,p}e_n.\end{cases}\]
+\item On range les coordonnées de ces vecteurs \textbf{en colonnes} pour avoir la matrice
+\[A=\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_p)=\begin{pmatrix}a_{1,1}&a_{1,2}&\dots&a_{1,p}\\a_{2,1}&a_{2,2}&\dots&a_{2,p}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\dots&a_{n,p}\end{pmatrix}.\]
+\end{enumerate}
+\end{methode}
+
+% [R216]
+\begin{methode}{Construire la matrice d'une application linéaire}{R216}
+\seraccrocheA{VI.B.1}
+Étant donné deux $\K$-espaces vectoriels $E$ et $F$ de dimensions $p$ et $n$, de bases respectives $\mathcal{B}_E=(e_1,\dots,e_p)$ et $\mathcal{B}_F=(f_1,\dots,f_n)$, on sait qu'une application linéaire $u\in\K(E,F)$ est entièrement déterminée par les images des vecteurs de la base $\mathcal{B}_E$. Ces $p$ vecteurs $u(e_1),\dots,u(e_p)$, appartenant à $F$, sont eux-mêmes entièrement déterminés par leurs coordonnées dans la base $\mathcal{B}_F$. La matrice de $u$ est formée de ces coordonnées.
+
+\Pour déterminer la matrice $A=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$ de $u\in\mathcal{L}(E,F)$, connaissant les images des vecteurs de la base :
+\begin{enumerate}
+\item On décompose $u(e_1),\dots,u(e_p)$ dans $\mathcal{B}_F$ :
+\[\begin{cases}u(e_1)=a_{1,1}f_1+a_{2,1}f_2+\dots+a_{n,1}f_n\\u(e_2)=a_{1,2}f_1+a_{2,2}f_2+\dots+a_{n,2}f_n\\\quad\vdots\\u(e_p)=a_{1,p}f_1+a_{2,p}f_2+\dots+a_{n,p}f_n.\end{cases}\]
+\item On range les coordonnées de ces $p$ vecteurs de $F$ en colonnes :
+\[A=\mathrm{Mat}_{\mathcal{B}_F}\bigl(u(e_1),\dots,u(e_p)\bigr)=\begin{pmatrix}a_{1,1}&a_{1,2}&\dots&a_{1,p}\\a_{2,1}&a_{2,2}&\dots&a_{2,p}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\dots&a_{n,p}\end{pmatrix}.\]
+\end{enumerate}
+\end{methode}
+
+% [R238]
+\begin{methode}{Déterminer la matrice d'une composée}{R238}
+\seraccrocheA{VI.C.2}
+\Pour obtenir la matrice de $v\circ u$ à partir de celles de $u$ et $v$, où $u:E\to F$ et $v:F\to G$ sont des applications linéaires entre des $\K$-espaces vectoriels rapportés à des bases $\mathcal{B}_E$, $\mathcal{B}_F$, $\mathcal{B}_G$ :
+\begin{enumerate}
+\item Déterminer $A=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)$ et $B=\mathrm{Mat}_{\mathcal{B}_F,\mathcal{B}_G}(v)$.
+\item On a $\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_G}(v\circ u)=B\times A$.
+\end{enumerate}
+En particulier, si $u\in\mathcal{L}(E)$ est un endomorphisme de $E$, la matrice dans une base $\mathcal{B}$ de $E$ de $u^m=u\circ u\circ\cdots\circ u$ est la puissance $m$-ième $A^m$, où $A$ est la matrice de $u$ dans la base $\mathcal{B}$.
+\end{methode}
+
+% [R246]
+\begin{methode}{Utiliser la matrice d'une application linéaire}{R246}
+\seraccrocheA{VI.C.3}
+\Pour exploiter une application linéaire $u$ dont la matrice est connue : le calcul vectoriel se ramène à du calcul matriciel. Par ce biais, on pourra :
+\begin{itemize}
+\item calculer l'image d'un vecteur par l'application linéaire $u$ ;
+\item vérifier une relation polynomiale ;
+\item déterminer si $u$ est un isomorphisme et déterminer son isomorphisme réciproque.
+\end{itemize}
+\end{methode}
+
+% [R249]
+\begin{methode}{Démontrer qu'une famille est une base}{R249}
+\seraccrocheA{VI.C.4}
+\Pour montrer qu'une famille $(v_1,\dots,v_n)$ de $n$ vecteurs d'un espace vectoriel $E$ de dimension $n$ est une base de $E$, on peut utiliser sa matrice dans une base de $E$ :
+\begin{enumerate}
+\item On construit la matrice de la famille dans une base $\mathcal{B}$ de $E$ : $A=\mathrm{Mat}_{\mathcal{B}}(v_1,\dots,v_n)$.
+\item On montre que $A$ est inversible et on conclut à l'aide du théorème~\ref{e:R248}.
+\end{enumerate}
+\end{methode}
