@@ -1,0 +1,229 @@
+\partieannexe{VI}{Applications linéaires}
+
+% [R332]
+\preuve{Proposition~\ref{e:R332}}{R332}
+Le sens direct est immédiat. Prouvons le sens réciproque. Supposons :
+\[ \forall (x,y) \in E^2,\ \forall \lambda \in \K,\quad u(\lambda x + y) = \lambda u(x) + u(y). \]
+\begin{itemize}
+\item En prenant le scalaire $\lambda = 1$, on obtient : $\forall (x,y) \in E^2$, $u(x+y) = u(x)+u(y)$.
+\item De plus, pour $x \in E$ et $\lambda \in \K$, on a :
+\[ u(\lambda x) = u\big((\lambda - 1)x + x\big) = (\lambda - 1)u(x) + u(x) = \lambda u(x). \]
+\end{itemize}
+Ainsi, $u$ est linéaire.
+\finpreuve
+
+% [R333]
+\preuve{Proposition~\ref{e:R333}}{R333}
+\begin{itemize}
+\item Soit $u$ une application linéaire de $E$ dans $F$. Soient $x, y \in E$ et $\lambda, \mu \in \K$. En utilisant les deux conditions de la définition, on a
+\[ u(\lambda x + \mu y) = u(\lambda x) + u(\mu y) = \lambda u(x) + \mu u(y). \]
+\item Montrons la réciproque. Soit $u : E \to F$ une application telle que $u(\lambda x + \mu y) = \lambda u(x) + \mu u(y)$ pour tous $x, y \in E$ et $\lambda, \mu \in \K$. Alors, d'une part $u(x+y) = u(x)+u(y)$ (cas particulier $\lambda = \mu = 1$), et d'autre part $u(\lambda x) = \lambda u(x)$ (cas particulier $\mu = 0$).
+\end{itemize}
+\finpreuve
+
+% [R335]
+\preuve{Proposition~\ref{e:R335}}{R335}
+\rubrique{Première preuve.}
+Par définition, si $u$ est une application linéaire de $E$ dans $F$, on a :
+\[ u(0_E) = u(0_E + 0_E) = u(0_E) + u(0_E) = 2u(0_E) \qquad\text{donc}\qquad u(0_E) = 0_F. \]
+\rubrique{Deuxième preuve.}
+Il suffit d'appliquer la définition de la linéarité avec $\lambda = 0$.
+\finpreuve
+
+% [R336]
+\preuve{Proposition~\ref{e:R336}}{R336}
+Il suffit d'appliquer la définition de la linéarité avec $\lambda = -1$.
+\finpreuve
+
+% [R337]
+\preuve{Propriété~\ref{e:R337}}{R337}
+Une récurrence immédiate sur $n$ donne la formule.
+\finpreuve
+
+% [R353]
+\preuve{Proposition~\ref{e:R353}}{R353}
+\rubrique{Première preuve.}
+Montrons que $\mathcal{L}(E,F)$ est un sous-espace vectoriel de $F^E$.
+\begin{itemize}
+\item On a bien évidemment $\mathcal{L}(E,F) \subset F^E$.
+\item L'application nulle est linéaire.
+\item Soient $(u,v) \in \mathcal{L}(E,F)^2$ et $\lambda \in \K$. Montrons que $\lambda u + v$ est linéaire. Pour $(x,y) \in E^2$ et $\mu \in \K$, on a :
+\[ \begin{aligned}
+(\lambda u + v)(\mu x + y) &= \lambda u(\mu x + y) + v(\mu x + y) && (1) \\
+&= \lambda\big(\mu u(x) + u(y)\big) + \mu v(x) + v(y) && (2) \\
+&= \mu (\lambda u + v)(x) + (\lambda u + v)(y). && (3)
+\end{aligned} \]
+Les égalités $(1)$ et $(3)$ proviennent de la définition de $\lambda u + v$ ; l'égalité $(2)$ provient de la linéarité de $u$ et de $v$.
+\end{itemize}
+Ainsi, $\mathcal{L}(E,F)$ est un sous-espace vectoriel du $\K$-espace vectoriel $F^E$.
+
+\rubrique{Deuxième preuve.}
+L'ensemble $\mathcal{L}(E,F)$ est inclus dans le $\K$-espace vectoriel $F^E$ : il suffit donc de montrer que c'en est un sous-espace vectoriel.
+\begin{itemize}
+\item L'application nulle appartient à $\mathcal{L}(E,F)$.
+\item Soient $u, v \in \mathcal{L}(E,F)$. Pour tous $x, y \in E$ et $\lambda, \mu \in \K$ :
+\[ \begin{aligned}
+(u+v)(\lambda x + \mu y) &= u(\lambda x + \mu y) + v(\lambda x + \mu y) && \text{(définition de $u+v$)} \\
+&= \lambda u(x) + \mu u(y) + \lambda v(x) + \mu v(y) && \text{(linéarité de $u$ et de $v$)} \\
+&= \lambda \big(u(x)+v(x)\big) + \mu \big(u(y)+v(y)\big) && \text{(propriétés des lois de $F$)} \\
+&= \lambda (u+v)(x) + \mu (u+v)(y). && \text{(définition de $u+v$)}
+\end{aligned} \]
+Donc $u+v$ est linéaire et $\mathcal{L}(E,F)$ est stable pour l'addition.
+\item Soient $u \in \mathcal{L}(E,F)$ et $\alpha \in \K$. Pour tous $x, y \in E$ et $\lambda, \mu \in \K$ :
+\[ \begin{aligned}
+(\alpha u)(\lambda x + \mu y) &= \alpha u(\lambda x + \mu y) && \text{(définition de $\alpha u$)} \\
+&= \alpha \big(\lambda u(x) + \mu u(y)\big) && \text{(linéarité de $u$)} \\
+&= \lambda \alpha u(x) + \mu \alpha u(y) && \text{(propriétés des lois de $F$)} \\
+&= \lambda (\alpha u)(x) + \mu (\alpha u)(y). && \text{(définition de $\alpha u$)}
+\end{aligned} \]
+Donc $\alpha u$ est linéaire et $\mathcal{L}(E,F)$ est stable pour la loi externe.
+\end{itemize}
+$\mathcal{L}(E,F)$ est donc un sous-espace vectoriel de $F^E$.
+\finpreuve
+
+% [R355]
+\preuve{Proposition~\ref{e:R355}}{R355}
+\rubrique{Première preuve.}
+Pour $(x,y) \in E^2$ et $\lambda \in \K$, on a :
+\[ \begin{aligned}
+(v \circ u)(\lambda x + y) &= v\big(u(\lambda x + y)\big) \\
+&= v\big(\lambda u(x) + u(y)\big) && \text{(par linéarité de $u$)} \\
+&= \lambda v\big(u(x)\big) + v\big(u(y)\big) && \text{(par linéarité de $v$)} \\
+&= \lambda (v \circ u)(x) + (v \circ u)(y),
+\end{aligned} \]
+ce qui prouve que $v \circ u$ est linéaire.
+
+\rubrique{Deuxième preuve.}
+Soient $x$ et $y$ deux vecteurs de $E$, et $\lambda$ et $\mu$ deux éléments de $\K$. Alors :
+\[ \begin{aligned}
+(v \circ u)(\lambda x + \mu y) &= v\big(u(\lambda x + \mu y)\big) && \text{(définition de $v \circ u$)} \\
+&= v\big(\lambda u(x) + \mu u(y)\big) && \text{(linéarité de $u$)} \\
+&= \lambda v\big(u(x)\big) + \mu v\big(u(y)\big) && \text{(linéarité de $v$)} \\
+&= \lambda (v \circ u)(x) + \mu (v \circ u)(y). && \text{(définition de $v \circ u$)}
+\end{aligned} \]
+\finpreuve
+
+% [R356]
+\preuve{Proposition~\ref{e:R356}}{R356}
+La linéarité de la première application est immédiate, celle de la seconde découle de la linéarité de $v$.
+\begin{itemize}
+\item Pour $(v', v'') \in \mathcal{L}(F,H)^2$ et $\lambda \in \K$, on a, par définition de l'application $\lambda v' + v''$ :
+\[ (\lambda v' + v'') \circ u = \lambda\, v' \circ u + v'' \circ u. \]
+\item Pour $(u', u'') \in \mathcal{L}(E,F)^2$ et $\lambda \in \K$, on a, pour tout $x \in E$ :
+\[ \begin{aligned}
+\big(v \circ (\lambda u' + u'')\big)(x) &= v\big(\lambda u'(x) + u''(x)\big) \\
+&= \lambda v\big(u'(x)\big) + v\big(u''(x)\big) && \text{(linéarité de $v$)} \\
+&= (\lambda\, v \circ u' + v \circ u'')(x),
+\end{aligned} \]
+ce qui montre que $v \circ (\lambda u' + u'') = \lambda\, v \circ u' + v \circ u''$.
+\end{itemize}
+\finpreuve
+
+% [R357]
+\preuve{Proposition~\ref{e:R357}}{R357}
+\rubrique{Première preuve.}
+Soit $u$ un isomorphisme de $E$ sur $F$. Montrons que $u^{-1}$ est linéaire. Soient $\lambda \in \K$ et $(y_1, y_2) \in F^2$. Posons $x_1 = u^{-1}(y_1)$ et $x_2 = u^{-1}(y_2)$. Alors :
+\[ \begin{aligned}
+u^{-1}(\lambda y_1 + y_2) &= u^{-1}\big(\lambda u(x_1) + u(x_2)\big) \\
+&= u^{-1}\big(u(\lambda x_1 + x_2)\big) && \text{(par linéarité de $u$)} \\
+&= (u^{-1} \circ u)(\lambda x_1 + x_2) \\
+&= \lambda x_1 + x_2 && \text{(car $u^{-1} \circ u = \mathrm{Id}_E$)} \\
+&= \lambda u^{-1}(y_1) + u^{-1}(y_2),
+\end{aligned} \]
+ce qui prouve que $u^{-1}$ est linéaire.
+
+\rubrique{Deuxième preuve.}
+Comme $u$ est une application bijective de $E$ sur $F$, alors $u^{-1}$ est une application bijective de $F$ sur $E$. Il reste donc à prouver que $u^{-1}$ est linéaire. Soient $y_1$ et $y_2$ deux vecteurs de $F$ et $\lambda, \mu \in \K$. On pose $u^{-1}(y_1) = x_1$ et $u^{-1}(y_2) = x_2$ : on a alors $u(x_1) = y_1$ et $u(x_2) = y_2$. Comme $u$ est linéaire, on a
+\[ u^{-1}(\lambda y_1 + \mu y_2) = u^{-1}\big(\lambda u(x_1) + \mu u(x_2)\big) = u^{-1}\big(u(\lambda x_1 + \mu x_2)\big) = \lambda x_1 + \mu x_2 \]
+car $u^{-1} \circ u = \mathrm{Id}_E$. Ainsi
+\[ u^{-1}(\lambda y_1 + \mu y_2) = \lambda u^{-1}(y_1) + \mu u^{-1}(y_2), \]
+et $u^{-1}$ est donc linéaire.
+\finpreuve
+
+% [R363]
+\preuve{Proposition~\ref{e:R363}}{R363}
+\rubrique{Première preuve.}
+Soit $E'$ un sous-espace vectoriel de $E$ ; par définition, $u(E') = \{ u(x) \mid x \in E' \}$.
+\begin{itemize}
+\item On a bien $u(E') \subset F$.
+\item Puisque $0_E \in E'$, on a $0_F = u(0_E) \in u(E')$.
+\item Soient $\lambda \in \K$ et $(y_1, y_2) \in u(E')^2$. Il existe donc $(x_1, x_2) \in E'^2$ tel que $y_1 = u(x_1)$ et $y_2 = u(x_2)$, et alors :
+\[ \lambda y_1 + y_2 = \lambda u(x_1) + u(x_2) = u(\lambda x_1 + x_2). \]
+Comme $E'$ est un sous-espace vectoriel de $E$, on a $\lambda x_1 + x_2 \in E'$, donc $\lambda y_1 + y_2 \in u(E')$.
+\end{itemize}
+Par suite, $u(E')$ est un sous-espace vectoriel de $F$.
+
+\rubrique{Deuxième preuve.}
+Tout d'abord, comme $0_E \in E'$, alors $0_F = u(0_E) \in u(E')$. Ensuite, on montre que, pour tout couple $(y_1, y_2)$ d'éléments de $u(E')$ et pour tous scalaires $\lambda, \mu$, l'élément $\lambda y_1 + \mu y_2$ appartient à $u(E')$. En effet :
+\[ \begin{aligned}
+y_1 \in u(E') &\iff \exists x_1 \in E',\ u(x_1) = y_1 \\
+y_2 \in u(E') &\iff \exists x_2 \in E',\ u(x_2) = y_2.
+\end{aligned} \]
+Comme $u$ est linéaire, on a
+\[ \lambda y_1 + \mu y_2 = \lambda u(x_1) + \mu u(x_2) = u(\lambda x_1 + \mu x_2). \]
+Or $\lambda x_1 + \mu x_2$ est un élément de $E'$, car $E'$ est un sous-espace vectoriel de $E$ ; donc $\lambda y_1 + \mu y_2$ est bien un élément de $u(E')$.
+\finpreuve
+
+% [R364]
+\preuve{Proposition~\ref{e:R364}}{R364}
+Soit $F'$ un sous-espace vectoriel de $F$ ; par définition, $u^{-1}(F') = \{ x \in E \mid u(x) \in F' \}$.
+\begin{itemize}
+\item On a bien $u^{-1}(F') \subset E$.
+\item Comme $u$ est linéaire, on a $u(0_E) = 0_F \in F'$, donc $0_E \in u^{-1}(F')$.
+\item Soient $(x_1, x_2) \in u^{-1}(F')^2$ et $\lambda \in \K$. On a alors $u(\lambda x_1 + x_2) = \lambda u(x_1) + u(x_2)$. Étant donné que $\big(u(x_1), u(x_2)\big) \in F'^2$ et que $F'$ est un sous-espace vectoriel, on en déduit que $u(\lambda x_1 + x_2) \in F'$, c'est-à-dire $\lambda x_1 + x_2 \in u^{-1}(F')$.
+\end{itemize}
+Par suite, $u^{-1}(F')$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R367]
+\preuve{Proposition~\ref{e:R367}}{R367}
+\rubrique{Première preuve.}
+Le noyau et l'image de $u$ sont des sous-espaces vectoriels, en tant qu'image réciproque du sous-espace vectoriel $\{0_F\}$ et image directe du sous-espace vectoriel $E$ par l'application linéaire $u$ (propositions \ref{e:R364} et \ref{e:R363}).
+
+\rubrique{Deuxième preuve.}
+Pour l'image : $\mathrm{Im}\,u = u(E)$ est un sous-espace vectoriel de $F$, comme cas particulier de l'image directe d'un sous-espace vectoriel.
+
+Pour le noyau : $\mathrm{Ker}\,u$ est non vide car $u(0_E) = 0_F$, donc $0_E \in \mathrm{Ker}\,u$. Soient $x_1, x_2 \in \mathrm{Ker}\,u$ et $\lambda, \mu \in \K$. En utilisant la linéarité de $u$ et le fait que $x_1$ et $x_2$ sont des éléments de $\mathrm{Ker}\,u$ :
+\[ u(\lambda x_1 + \mu x_2) = \lambda u(x_1) + \mu u(x_2) = \lambda 0_F + \mu 0_F = 0_F. \]
+Donc $\lambda x_1 + \mu x_2$ est un élément de $\mathrm{Ker}\,u$.
+\finpreuve
+
+% [R378]
+\preuve{Théorème~\ref{e:R378}}{R378}
+\rubrique{Première preuve.}
+\begin{itemize}
+\item Supposons $u$ injective et considérons $x \in \mathrm{Ker}\,u$ ; on a alors $u(x) = 0_F = u(0_E)$. Comme $u$ est injective, il s'ensuit $x = 0_E$ ; par suite $\mathrm{Ker}\,u \subset \{0_E\}$. Or $\mathrm{Ker}\,u$, qui est un sous-espace vectoriel, contient $0_E$. Donc $\mathrm{Ker}\,u = \{0_E\}$.
+\item Supposons $\mathrm{Ker}\,u = \{0_E\}$. Soit $(x,y) \in E^2$ vérifiant $u(x) = u(y)$. On a alors, par linéarité :
+\[ u(x-y) = u(x) - u(y) = 0_F, \]
+donc $x - y \in \mathrm{Ker}\,u$. Comme $\mathrm{Ker}\,u = \{0_E\}$, on en déduit $x - y = 0_E$ et ainsi $x = y$, ce qui prouve que $u$ est injective.
+\end{itemize}
+\rubrique{Deuxième preuve.}
+\begin{itemize}
+\item Supposons que $u$ soit injective et montrons que $\mathrm{Ker}\,u = \{0_E\}$. Soit $x$ un élément de $\mathrm{Ker}\,u$. On a $u(x) = 0_F$. Or, comme $u$ est linéaire, on a aussi $u(0_E) = 0_F$. De l'égalité $u(x) = u(0_E)$, on déduit $x = 0_E$ car $u$ est injective. Donc $\mathrm{Ker}\,u = \{0_E\}$.
+\item Réciproquement, supposons que $\mathrm{Ker}\,u = \{0_E\}$. Soient $x$ et $y$ deux éléments de $E$ tels que $u(x) = u(y)$. On a donc $u(x) - u(y) = 0_F$. Comme $u$ est linéaire, on en déduit $u(x-y) = 0_F$, c'est-à-dire que $x-y$ est un élément de $\mathrm{Ker}\,u$. Donc $x - y = 0_E$, soit $x = y$.
+\end{itemize}
+\finpreuve
+
+% [R384]
+\preuve{Propriété~\ref{e:R384}}{R384}
+\begin{itemize}
+\item Si $x \in \mathrm{Ker}\,u$, on a $u(x) = 0_F$, donc $v\big(u(x)\big) = 0_H$, par linéarité de $v$, c'est-à-dire $x \in \mathrm{Ker}(v \circ u)$.
+\item Si $y \in \mathrm{Im}(v \circ u)$, il existe $x \in E$ tel que $y = (v \circ u)(x) = v\big(u(x)\big)$, donc $y \in \mathrm{Im}\,v$.
+\end{itemize}
+\finpreuve
+
+% [R385]
+\preuve{Propriété~\ref{e:R385}}{R385}
+\[ \begin{aligned}
+v \circ u = 0 &\iff \forall x \in E,\ v\big(u(x)\big) = 0_H \\
+&\iff \forall x \in E,\ u(x) \in \mathrm{Ker}\,v \\
+&\iff \mathrm{Im}\,u \subset \mathrm{Ker}\,v.
+\end{aligned} \]
+\finpreuve
+
+% [R387]
+\preuve{Proposition~\ref{e:R387}}{R387}
+Supposons l'ensemble $\mathcal{S}_b$ non vide ; soit alors $x_0$ une solution de l'équation $u(x) = b$. Pour $x \in E$, on a, par linéarité de $u$ :
+\[ x \in \mathcal{S}_b \iff u(x) = b \iff u(x) = u(x_0) \iff u(x - x_0) = 0_F \iff x - x_0 \in \mathrm{Ker}\,u. \]
+On a donc $\mathcal{S}_b = x_0 + \mathrm{Ker}\,u$.
+\finpreuve

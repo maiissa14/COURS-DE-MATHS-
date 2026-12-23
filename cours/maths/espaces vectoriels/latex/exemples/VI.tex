@@ -1,0 +1,330 @@
+\partieannexe{VI}{Applications linéaires}
+
+% [R339]
+\exemple{Application nulle et identité}{R339}
+\begin{itemize}
+\item L'\textbf{application nulle} de $E$ dans $F$, notée $0_{\mathcal{L}(E,F)}$, définie par $u(x) = 0_F$ pour tout $x \in E$, est une application linéaire.
+\item L'\textbf{application identité} $\mathrm{Id}_E : E \to E$, $x \mapsto x$, est un endomorphisme de $E$ qui, de plus, est bijectif : $\mathrm{Id}_E$ est donc un automorphisme de $E$.
+\end{itemize}
+
+% [R340]
+\exemple{Applications linéaires de K dans K}{R340}
+Déterminons les applications linéaires de $\K$ dans $\K$. Si $u \in \mathcal{L}(\K)$, alors :
+\[ \forall x \in \K,\quad u(x) = u(x \cdot 1) = x\, u(1). \]
+Par conséquent, si l'on pose $\lambda = u(1)$, on a : $\forall x \in E$, $u(x) = \lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda \in \K$, l'application $\K \to \K$, $x \mapsto \lambda x$, est linéaire.
+
+% [R341]
+\exemple{Échange des deux coordonnées}{R341}
+L'application $u : \K^2 \to \K^2$, $(x,y) \mapsto (y,x)$, est linéaire. En effet, étant donné $\lambda \in \K$ et $(x_1,y_1), (x_2,y_2) \in \K^2$, on a :
+\[ \begin{aligned}
+u\big(\lambda (x_1,y_1) + (x_2,y_2)\big) &= u(\lambda x_1 + x_2,\ \lambda y_1 + y_2) = (\lambda y_1 + y_2,\ \lambda x_1 + x_2) \\
+&= \lambda (y_1,x_1) + (y_2,x_2) = \lambda u(x_1,y_1) + u(x_2,y_2).
+\end{aligned} \]
+
+% [R342]
+\exemple{Multiplication par une matrice}{R342}
+Soit $A \in \mathcal{M}_{n,p}(\K)$ une matrice fixée. Les propriétés du produit matriciel assurent que l'application
+\[ \mathcal{M}_{p,1}(\K) \to \mathcal{M}_{n,1}(\K), \qquad X \mapsto AX, \]
+est une application linéaire.
+
+% [R343]
+\exemple{Une application de l'espace dans le plan}{R343}
+L'application $u : \R^3 \to \R^2$, $(x,y,z) \mapsto (-2x,\ y+3z)$, est linéaire. En effet, soient $X = (x,y,z)$ et $X' = (x',y',z')$ deux éléments de $\R^3$ et $\lambda$ un réel :
+\[ \begin{aligned}
+u(X + X') &= u(x+x',\ y+y',\ z+z') \\
+&= \big(-2(x+x'),\ y+y' + 3(z+z')\big) \\
+&= (-2x,\ y+3z) + (-2x',\ y'+3z') \\
+&= u(X) + u(X')
+\end{aligned} \]
+et
+\[ u(\lambda X) = u(\lambda x, \lambda y, \lambda z) = (-2\lambda x,\ \lambda y + 3\lambda z) = \lambda (-2x,\ y+3z) = \lambda u(X). \]
+
+% [R344]
+\exemple{Une autre application de l'espace dans le plan}{R344}
+Soit $u : \R^3 \to \R^2$ l'application définie par :
+\[ \forall (x_1,x_2,x_3) \in \R^3,\quad u(x_1,x_2,x_3) = (3x_1+x_2-x_3,\ x_1+x_2+x_3). \]
+Montrons que $u$ est linéaire. Soient $x = (x_1,x_2,x_3)$ et $y = (y_1,y_2,y_3)$ deux vecteurs de $\R^3$ et $(\lambda,\mu) \in \R^2$ un couple de scalaires. Notons tout d'abord que $\lambda x + \mu y = (\lambda x_1 + \mu y_1,\ \lambda x_2 + \mu y_2,\ \lambda x_3 + \mu y_3)$. Par suite,
+\[ \begin{aligned}
+u(\lambda x + \mu y) &= \big(3(\lambda x_1+\mu y_1) + (\lambda x_2+\mu y_2) - (\lambda x_3+\mu y_3), \\
+&\qquad\ (\lambda x_1+\mu y_1) + (\lambda x_2+\mu y_2) + (\lambda x_3+\mu y_3)\big) \\
+&= (3\lambda x_1 + \lambda x_2 - \lambda x_3) + (3\mu y_1 + \mu y_2 - \mu y_3) \\
+&= \lambda (3x_1+x_2-x_3,\ x_1+x_2+x_3) + \mu (3y_1+y_2-y_3,\ y_1+y_2+y_3) \\
+&= \lambda u(x) + \mu u(y).
+\end{aligned} \]
+Ceci étant vrai pour tout $(x,y) \in \R^3 \times \R^3$ et tout $(\lambda,\mu) \in \R^2$, on a bien établi que $u$ est linéaire.
+
+% [R345]
+\exemple{Une application non linéaire}{R345}
+Soit $f : \R \to \R$ l'application définie par $f(x) = x^2$. On a $f(1) = 1$ et $f(2) = 4$. Donc $f(2) \neq 2 f(1)$. Ainsi l'égalité $f(\lambda x) = \lambda f(x)$ est fausse pour un certain choix de $\lambda$ et $x$. Donc $f$ n'est pas linéaire. Notez que l'on n'a pas non plus $f(x+x') = f(x)+f(x')$ dès que $x x' \neq 0$.
+
+% [R346]
+\exemple{Dérivation des fonctions et des polynômes}{R346}
+La dérivation $f \mapsto f'$ permet de définir :
+\begin{itemize}
+\item une application linéaire $u$ de $\mathcal{C}^1(\R,\K)$ dans $\mathcal{C}^0(\R,\K)$ : en effet, $(\lambda f + \mu g)' = \lambda f' + \mu g'$, donc $u(\lambda f + \mu g) = \lambda u(f) + \mu u(g)$ ;
+\item un endomorphisme de $\mathcal{C}^\infty(\R,\K)$.
+\end{itemize}
+De même, la dérivation polynomiale $\K[X] \to \K[X]$, $P \mapsto P'$, est un endomorphisme de $\K[X]$.
+
+% [R347]
+\exemple{Intégration}{R347}
+\begin{itemize}
+\item \textbf{Intégration sur un segment.} L'application $\mathcal{C}([a,b],\K) \to \K$, $f \mapsto \displaystyle\int_a^b f(t)\,dt$, est linéaire.
+\item \textbf{Primitive nulle en $0$.} Soit $u : \mathcal{C}^0(\R,\R) \to \mathcal{C}^1(\R,\R)$ qui à $f$ associe la fonction $x \mapsto \displaystyle\int_0^x f(t)\,dt$. L'application $u$ est linéaire, car, pour toutes fonctions $f, g$ et tous réels $\lambda, \mu$ :
+\[ \int_0^x \big(\lambda f(t) + \mu g(t)\big)\,dt = \lambda \int_0^x f(t)\,dt + \mu \int_0^x g(t)\,dt. \]
+\end{itemize}
+
+% [R348]
+\exemple{Évaluation en un point}{R348}
+\begin{itemize}
+\item Pour $a \in \K$, l'application $\K[X] \to \K$, $P \mapsto P(a)$, est linéaire.
+\item Soient $\Omega$ un ensemble non vide et $E$ un $\K$-espace vectoriel. Pour $a \in \Omega$, l'application $E^\Omega \to E$, $f \mapsto f(a)$, est linéaire.
+\end{itemize}
+
+% [R349]
+\exemple{Multiplication d'un polynôme par X}{R349}
+Soient $E = \R_n[X]$, $F = \R_{n+1}[X]$ et $u : E \to F$, $P(X) \mapsto X P(X)$. Autrement dit, si $P(X) = a_n X^n + \dots + a_1 X + a_0$, alors $u(P(X)) = a_n X^{n+1} + \dots + a_1 X^2 + a_0 X$. C'est une application linéaire :
+\[ u\big(\lambda P(X) + \mu Q(X)\big) = \lambda X P(X) + \mu X Q(X) = \lambda u(P(X)) + \mu u(Q(X)). \]
+
+% [R350]
+\exemple{Transposition et trace}{R350}
+\begin{itemize}
+\item \textbf{La transposition} $\mathcal{M}_{n,p}(\K) \to \mathcal{M}_{p,n}(\K)$, $A \mapsto A^{\mathsf{T}}$, est linéaire, car on sait que, pour toutes matrices $A, B$ et tous scalaires $\lambda, \mu \in \K$ :
+\[ (\lambda A + \mu B)^{\mathsf{T}} = (\lambda A)^{\mathsf{T}} + (\mu B)^{\mathsf{T}} = \lambda A^{\mathsf{T}} + \mu B^{\mathsf{T}}. \]
+\item \textbf{La trace} $\mathrm{tr} : \mathcal{M}_n(\K) \to \K$, $A \mapsto \mathrm{tr}\,A$, est une application linéaire, car $\mathrm{tr}(\lambda A + \mu B) = \lambda\, \mathrm{tr}\,A + \mu\, \mathrm{tr}\,B$.
+\end{itemize}
+
+% [R351]
+\exemple{Limite et espérance}{R351}
+\begin{itemize}
+\item Par théorème d'opérations sur les suites, l'ensemble $\mathcal{C}$ des suites convergentes est un sous-espace vectoriel de $\K^{\N}$, et l'application $\mathcal{C} \to \K$, $x \mapsto \lim x$, est linéaire.
+\item On verra, avec les variables aléatoires, que l'espérance est une application linéaire définie sur l'espace vectoriel des variables aléatoires réelles définies sur un univers fini non vide, à valeurs dans $\R$.
+\end{itemize}
+
+% [R352]
+\exemple{Exercices sur la linéarité}{R352}
+\rubrique{Exercice 1.}
+Montrer que les applications $u_i : \R^2 \to \R^2$ suivantes sont linéaires. Caractériser géométriquement ces applications et faire un dessin.
+\begin{enumerate}
+\item $u_1(x,y) = (-x,-y)$ ;
+\item $u_2(x,y) = (3x,3y)$ ;
+\item $u_3(x,y) = (x,-y)$ ;
+\item $u_4(x,y) = (-x,y)$ ;
+\item $u_5(x,y) = \Big(\dfrac{\sqrt3}{2}x - \dfrac12 y,\ \dfrac12 x + \dfrac{\sqrt3}{2} y\Big)$.
+\end{enumerate}
+\rubrique{Exercice 2.}
+Les applications suivantes sont-elles linéaires ?
+\begin{enumerate}[label=(\alph*)]
+\item $\R \to \R$, $x \mapsto 3x - 2$ ;
+\item $\R^4 \to \R$, $(x,y,x',y') \mapsto x x' + y y'$ ;
+\item $\mathcal{C}^0(\R,\R) \to \R$, $f \mapsto f(1)$ ;
+\item $\mathcal{C}^1(\R,\R) \to \mathcal{C}^0(\R,\R)$, $f \mapsto f' + f$ ;
+\item $\mathcal{C}^0([0,1],\R) \to \R$, $f \mapsto \displaystyle\int_0^1 |f(t)|\,dt$ ;
+\item $\mathcal{C}^0([0,1],\R) \to \R$, $f \mapsto \displaystyle\max_{x \in [0,1]} f(x)$ ;
+\item $\R_3[X] \to \R_3[X]$, $P(X) \mapsto P(X+1) - P(0)$.
+\end{enumerate}
+\rubrique{Exercice 3.}
+Soient $u, v : \mathcal{M}_n(\R) \to \mathcal{M}_n(\R)$ définies par $u(A) = \dfrac{A + A^{\mathsf{T}}}{2}$ et $v(A) = \dfrac{A - A^{\mathsf{T}}}{2}$. Montrer que $u$ et $v$ sont des applications linéaires. Montrer que $u(A)$ est une matrice symétrique, $v(A)$ une matrice antisymétrique et que $A = u(A) + v(A)$. En déduire que les matrices symétriques et les matrices antisymétriques sont en somme directe dans $\mathcal{M}_n(\R)$. Caractériser géométriquement $u$ et $v$.
+
+% [R360]
+\exemple{Calcul d'une réciproque}{R360}
+Soit $u : \R^2 \to \R^2$ définie par $u(x,y) = (2x+3y,\ x+y)$. Il est facile de prouver que $u$ est linéaire. Pour prouver que $u$ est bijective, on pourrait calculer son noyau et son image. Mais ici nous allons calculer directement son inverse : on cherche à résoudre $u(x,y) = (x',y')$. Cela correspond à l'équation $(2x+3y,\ x+y) = (x',y')$, qui est un système linéaire à deux équations et deux inconnues. On trouve $(x,y) = (-x'+3y',\ x'-2y')$. On pose donc $u^{-1}(x',y') = (-x'+3y',\ x'-2y')$. On vérifie aisément que $u^{-1}$ est l'inverse de $u$, et on remarque que $u^{-1}$ est une application linéaire.
+
+% [R361]
+\exemple{Réciproque de la multiplication par une matrice inversible}{R361}
+Plus généralement que dans l'exemple précédent, soit $u : \R^n \to \R^n$ l'application linéaire définie par $u(X) = AX$, où $A$ est une matrice de $\mathcal{M}_n(\R)$. Si la matrice $A$ est inversible, alors $u^{-1}$ est une application linéaire bijective, définie par $u^{-1}(X) = A^{-1}X$.
+
+Dans l'exemple précédent,
+\[ X = \begin{pmatrix} x \\ y \end{pmatrix}, \qquad A = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}, \qquad A^{-1} = \begin{pmatrix} -1 & 3 \\ 1 & -2 \end{pmatrix}. \]
+
+% [R362]
+\exemple{Exercices sur noyau, image et inverse}{R362}
+\rubrique{Exercice 1.}
+Soit $u : \R^3 \to \R^3$ définie par $u(x,y,z) = (-x,\ y+z,\ 2z)$. Montrer que $u$ est une application linéaire. Calculer $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$. $u$ admet-elle un inverse ? Même question avec $u(x,y,z) = (x-y,\ x+y,\ y)$.
+
+\rubrique{Exercice 2.}
+Soient $E$ un espace vectoriel et $E_1, E_2$ deux sous-espaces tels que $E = E_1 \oplus E_2$. Chaque $x \in E$ se décompose de manière unique $x = x_1 + x_2$ avec $x_1 \in E_1$ et $x_2 \in E_2$. La symétrie par rapport à $E_1$ parallèlement à $E_2$ est l'application $s : E \to E$ définie par $s(x) = x_1 - x_2$. Faire un dessin. Montrer que $s$ est une application linéaire. Montrer que $s^2 = \mathrm{Id}_E$. Calculer $\mathrm{Ker}\,s$ et $\mathrm{Im}\,s$. $s$ admet-elle un inverse ?
+
+\rubrique{Exercice 3.}
+Soit $u : \R_n[X] \to \R_n[X]$ définie par $P(X) \mapsto P''(X)$ (où $P''$ désigne la dérivée seconde). Montrer que $u$ est une application linéaire. Calculer $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$. $u$ admet-elle un inverse ?
+
+% [R371]
+\exemple{Noyau et image d'une application de l'espace dans le plan}{R371}
+Considérons l'application linéaire $u : \R^3 \to \R^2$, $(x,y,z) \mapsto (x-y+z,\ z)$.
+\begin{itemize}
+\item Déterminons le noyau de $u$. Soit $(x,y,z) \in \R^3$. On a :
+\[ u(x,y,z) = 0 \iff (x-y+z = 0 \text{ et } z = 0) \iff (x = y \text{ et } z = 0). \]
+Par conséquent :
+\[ \mathrm{Ker}\,u = \{ (x,y,z) \in \R^3 \mid x=y \text{ et } z=0 \} = \{ (x,x,0) \mid x \in \R \} = \mathrm{Vect}\big((1,1,0)\big). \]
+\item Déterminons l'image de $u$. Pour $(x',y') \in \R^2$, on a $u(x',y',y') = (x',y')$ ; donc tout vecteur de $\R^2$ appartient à l'image de $u$, et ainsi $\mathrm{Im}\,u = \R^2$.
+\end{itemize}
+
+% [R372]
+\exemple{Noyau et image par la résolution d'un système}{R372}
+Reprenons l'application $u \in \mathcal{L}(\R^3,\R^2)$ définie par $u(x_1,x_2,x_3) = (3x_1+x_2-x_3,\ x_1+x_2+x_3)$.
+
+\rubrique{Noyau de $u$.}
+Il s'agit de résoudre dans $\R^3$ l'équation vectorielle
+\[ u(x) = 0 \iff (3x_1+x_2-x_3,\ x_1+x_2+x_3) = (0,0). \qquad (E_0) \]
+Cette équation vectorielle se traduit par un système d'équations linéaires homogène :
+\[ (E_0) \iff \left\{ \begin{aligned} 3x_1+x_2-x_3 &= 0 \\ x_1+x_2+x_3 &= 0 \end{aligned} \right.
+\iff \left\{ \begin{aligned} \mathbf{3}x_1+x_2-x_3 &= 0 \\ \mathbf{2}x_2+4x_3 &= 0 \end{aligned} \right. \]
+Ce système est échelonné, de rang $2$. Il admet une variable libre. On résout par remontée : il en résulte $x_1 = x_3$ et $x_2 = -2x_3$. Ainsi,
+\[ \begin{aligned}
+\mathrm{Ker}\,u &= \{ (x_1,x_2,x_3) \in \R^3 \mid x_1 = x_3,\ x_2 = -2x_3 \} \\
+&= \{ (x_3,-2x_3,x_3) \mid x_3 \in \R \} = \mathrm{Vect}\big((1,-2,1)\big).
+\end{aligned} \]
+En conclusion, $\mathrm{Ker}\,u$ est le sous-espace vectoriel de $\R^3$ engendré par le vecteur $z = (1,-2,1)$.
+
+\rubrique{Image de $u$.}
+Soit $y = (y_1,y_2) \in \R^2$. Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si, et seulement si, l'équation vectorielle $(E)$ est compatible, où
+\[ u(x) = y \iff (3x_1+x_2-x_3,\ x_1+x_2+x_3) = (y_1,y_2). \qquad (E) \]
+Cette équation vectorielle se traduit par le système :
+\[ (E_0) \iff \left\{ \begin{aligned} 3x_1+x_2-x_3 &= y_1 \\ x_1+x_2+x_3 &= y_2 \end{aligned} \right.
+\iff \left\{ \begin{aligned} \mathbf{3}x_1+x_2-x_3 &= y_1 \\ \mathbf{2}x_2+4x_3 &= 3y_2-y_1 \end{aligned} \right. \]
+Ce système est échelonné, de rang $2$. Il n'admet aucune équation de compatibilité : il est donc compatible quel que soit le second membre $y = (y_1,y_2) \in \R^2$. Ainsi, $\mathrm{Im}\,u = \R^2$.
+
+% [R373]
+\exemple{Noyau et image d'une autre application de l'espace dans le plan}{R373}
+Reprenons l'application linéaire $u : \R^3 \to \R^2$, $(x,y,z) \mapsto (-2x,\ y+3z)$.
+\begin{itemize}
+\item Calculons le noyau de $u$.
+\[ \begin{aligned}
+(x,y,z) \in \mathrm{Ker}\,u &\iff u(x,y,z) = (0,0) \\
+&\iff (-2x,\ y+3z) = (0,0) \\
+&\iff \left\{ \begin{aligned} -2x &= 0 \\ y+3z &= 0 \end{aligned} \right. \\
+&\iff (x,y,z) = (0,-3z,z),\ z \in \R.
+\end{aligned} \]
+Donc $\mathrm{Ker}\,u = \{ (0,-3z,z) \mid z \in \R \}$. Autrement dit, $\mathrm{Ker}\,u = \mathrm{Vect}\big((0,-3,1)\big)$ : c'est une droite vectorielle.
+\item Calculons l'image de $u$. Fixons $(x',y') \in \R^2$.
+\[ (x',y') = u(x,y,z) \iff (-2x,\ y+3z) = (x',y') \iff \left\{ \begin{aligned} -2x &= x' \\ y+3z &= y' \end{aligned} \right. \]
+On peut prendre par exemple $x = -\dfrac{x'}{2}$, $y' = y$, $z = 0$. Conclusion : pour n'importe quel $(x',y') \in \R^2$, on a $u\Big(-\dfrac{x'}{2},\ y',\ 0\Big) = (x',y')$. Donc $\mathrm{Im}\,u = \R^2$, et $u$ est surjective.
+\end{itemize}
+
+% [R374]
+\exemple{Noyau et image de la multiplication par X}{R374}
+\rubrique{Sur $\K[X]$.}
+Considérons l'endomorphisme $u : \K[X] \to \K[X]$, $P \mapsto XP$.
+\begin{itemize}
+\item Déterminons le noyau de $u$. Si $P \in \K[X]$ vérifie $u(P) = 0$ alors, par intégrité de $\K[X]$, on a $P = 0$ puisque $X$ n'est pas le polynôme nul. Ainsi $\mathrm{Ker}\,u \subset \{0\}$. Or $\mathrm{Ker}\,u$, qui est un sous-espace vectoriel, contient $0$. Donc $\mathrm{Ker}\,u = \{0\}$.
+\item Déterminons l'image de $u$. Soit $Q \in \K[X]$. Alors $Q \in \mathrm{Im}\,u$ si, et seulement s'il existe $P \in \K[X]$ tel que $Q = XP$, c'est-à-dire si $X$ divise $Q$, ou encore si $0$ est racine de $Q$. On a donc $\mathrm{Im}\,u = \{ Q \in \K[X] \mid Q(0) = 0 \}$.
+\end{itemize}
+\rubrique{De $\R_n[X]$ dans $\R_{n+1}[X]$.}
+Considérons, pour $n \ge 1$, l'application linéaire $u : \R_n[X] \to \R_{n+1}[X]$, $P(X) \mapsto X P(X)$.
+\begin{itemize}
+\item Étudions d'abord le noyau de $u$ : soit $P(X) = a_n X^n + \dots + a_1 X + a_0 \in \R_n[X]$ tel que $X P(X) = 0$. Alors
+\[ a_n X^{n+1} + \dots + a_1 X^2 + a_0 X = 0. \]
+Ainsi, $a_i = 0$ pour tout $i \in \{0,\dots,n\}$ et donc $P(X) = 0$. Le noyau de $u$ est donc nul : $\mathrm{Ker}\,u = \{0\}$.
+\item L'espace $\mathrm{Im}\,u$ est l'ensemble des polynômes de $\R_{n+1}[X]$ sans terme constant : $\mathrm{Im}\,u = \mathrm{Vect}(X, X^2, \dots, X^{n+1})$.
+\end{itemize}
+Conclusion : $u$ est injective, mais n'est pas surjective.
+
+% [R375]
+\exemple{Noyau et image de la multiplication par une matrice}{R375}
+Soit $A \in \mathcal{M}_{n,p}(\R)$. Soit $u : \R^p \to \R^n$ l'application linéaire définie par $u(X) = AX$. Alors $\mathrm{Ker}\,u = \{ X \in \R^p \mid AX = 0 \}$ : c'est donc l'ensemble des $X \in \R^p$ solutions du système linéaire homogène $AX = 0$. On verra plus tard que $\mathrm{Im}\,u$ est l'espace engendré par les colonnes de la matrice $A$.
+
+% [R376]
+\exemple{Sous-espaces vus comme des noyaux}{R376}
+\rubrique{Un plan de $\R^3$.}
+Un plan $\Pi$ passant par l'origine, d'équation $ax+by+cz = 0$, est un sous-espace vectoriel de $\R^3$. En effet, soit $u : \R^3 \to \R$ l'application définie par $u(x,y,z) = ax+by+cz$. Il est facile de vérifier que $u$ est linéaire, de sorte que $\mathrm{Ker}\,u = \{ (x,y,z) \in \R^3 \mid ax+by+cz = 0 \} = \Pi$ est un sous-espace vectoriel.
+
+\rubrique{Un sous-espace de $\K^3$.}
+L'ensemble $\{ (x,y,z) \in \K^3 \mid x+2y+3z = 0 \text{ et } x+y = 0 \}$ est un sous-espace vectoriel de $\K^3$ puisque c'est le noyau de l'application linéaire $\K^3 \to \K^2$, $(x,y,z) \mapsto (x+2y+3z,\ x+y)$.
+
+% [R380]
+\exemple{Application surjective et non injective}{R380}
+Nous avons déjà calculé le noyau et l'image de l'application $u : \R^3 \to \R^2$ définie par $u(x_1,x_2,x_3) = (3x_1+x_2-x_3,\ x_1+x_2+x_3)$.
+\begin{itemize}
+\item $\mathrm{Ker}\,u = \mathrm{Vect}\big((1,-2,1)\big) \neq \{0_{\R^3}\}$. Donc $u$ n'est pas injective.
+\item $\mathrm{Im}\,u = \R^2$, donc $u$ est surjective.
+\end{itemize}
+
+% [R381]
+\exemple{La dérivation n'est pas injective}{R381}
+La dérivation $u : \mathcal{C}^1(\R,\R) \to \mathcal{C}^0(\R,\R)$, $f \mapsto f'$, est une application linéaire non injective puisque son noyau, l'ensemble des applications constantes, n'est pas réduit à $\{0\}$.
+
+% [R382]
+\exemple{Un opérateur différentiel non injectif}{R382}
+Soit $(a,b,c) \in \C^3$ tel que $a \neq 0$. On pose $u : \mathcal{C}^2(\R,\C) \to \mathcal{C}^0(\R,\C)$, $f \mapsto af'' + bf' + cf$. L'application $u$ est linéaire en tant que combinaison linéaire des applications linéaires $f \mapsto f$, $f \mapsto f'$ et $f \mapsto f''$. D'après les résultats sur les équations différentielles, l'équation différentielle linéaire à coefficients constants $ay'' + by' + cy = 0$ admet (au moins) une solution non nulle. Ainsi le noyau de $u$ n'est pas réduit au vecteur nul et $u$ n'est pas injective.
+
+% [R383]
+\exemple{Évaluation en plusieurs points}{R383}
+Soient $n \in \N^*$ et $x_1, \dots, x_n$ des éléments deux à deux distincts de $\K$. On pose $u : \K[X] \to \K^n$, $P \mapsto \big(P(x_1), \dots, P(x_n)\big)$, et l'on note $u_n$ sa restriction à $\K_{n-1}[X]$. Étant donné $a \in \K$, l'application $P \mapsto P(a)$ est linéaire ; par conséquent, les applications $u$ et $u_n$ sont linéaires. Déterminons leurs noyaux.
+\begin{itemize}
+\item Soit $P \in \K_{n-1}[X]$ un élément de $\mathrm{Ker}\,u_n$. Chacun des $x_i$ est alors racine de $P$ ; ces nombres étant deux à deux distincts, le polynôme $P$ possède (au moins) $n$ racines. Or $\deg P \le n-1$, donc $P = 0$ et ainsi $\mathrm{Ker}\,u_n = \{0\}$. Donc $u_n$ est injective.
+\item Un polynôme $P$ appartient au noyau de $u$ si, et seulement s'il admet chaque $x_i$ pour racine. Comme ce sont des scalaires distincts deux à deux, cela revient à dire que $P$ est divisible par $R = \displaystyle\prod_{i=1}^{n} (X - x_i)$. Ainsi $\mathrm{Ker}\,u = \{ RQ \mid Q \in \K[X] \}$.
+\end{itemize}
+
+% [R389]
+\exemple{Droites et plans}{R389}
+\begin{itemize}
+\item Les droites du plan sont caractérisées par la donnée d'un système d'une équation à deux inconnues de la forme $ax+by = c$, où le vecteur $(a,b)$ est non nul.
+\item Les plans de l'espace sont caractérisés par un système d'une seule équation à trois inconnues de la forme $ax+by+cz = d$, où le vecteur $(a,b,c)$ est non nul.
+\item Les droites de l'espace $\R^3$ sont caractérisées par un système de deux équations linéaires à trois inconnues, de la forme
+\[ \left\{ \begin{aligned} ax+by+cz &= d \\ a'x+b'y+c'z &= d' \end{aligned} \right. \]
+avec les vecteurs $(a,b,c)$ et $(a',b',c')$ non colinéaires.
+\end{itemize}
+
+% [R390]
+\exemple{Équation différentielle linéaire du premier ordre}{R390}
+Soient deux fonctions $a$ et $b$ continues sur un intervalle d'intérieur non vide $J$ de $\R$, ainsi que l'équation différentielle linéaire du premier ordre :
+\[ y' + a(x)\,y = b(x). \qquad (*) \]
+On sait que l'équation $(*)$ possède (au moins) une solution $f_0$, et que $f_0$ est de classe $\mathcal{C}^1$ puisque $f_0' = b - a f_0$ est continue, par continuité de $a$ et $b$. En utilisant l'application linéaire
+\[ u : \mathcal{C}^1(J,\R) \to \mathcal{C}^0(J,\R), \qquad f \mapsto \big(x \mapsto f'(x) + a(x) f(x)\big), \]
+la proposition~\ref{e:R387} nous dit que l'ensemble des fonctions solutions de $(*)$ est :
+\[ \mathcal{S}_b = f_0 + \mathrm{Ker}\,u = \{ f_0 + f \mid f \in \mathrm{Ker}\,u \}. \]
+Le sous-espace vectoriel $\mathrm{Ker}\,u$ est l'ensemble des solutions de l'équation homogène associée, qui est ici une droite vectorielle.
+
+Plus généralement, toute équation différentielle linéaire d'ordre $1$ de la forme $\alpha(x)\,y' + \beta(x)\,y = \gamma(x)$, définie sur un intervalle $J$ où la fonction continue $\alpha$ ne s'annule pas (les fonctions $\beta$ et $\gamma$ étant également continues), peut être interprétée comme une équation linéaire dont les solutions de l'équation homogène associée forment un espace vectoriel de dimension $1$.
+
+% [R391]
+\exemple{Équation différentielle linéaire du second ordre}{R391}
+On dispose d'un résultat analogue pour les solutions d'une équation différentielle linéaire du second ordre à coefficients constants : toute équation de la forme $ay'' + by' + cy = g(x)$, avec $a \neq 0$, correspond à une équation linéaire. Le sous-espace vectoriel des solutions de l'équation homogène associée est cette fois engendré par deux fonctions : c'est un espace de dimension $2$.
+
+% [R392]
+\exemple{Système linéaire}{R392}
+Soit un système linéaire
+\[ (S) : \left\{ \begin{aligned}
+a_{1,1}x_1 + \dots + a_{1,j}x_j + \dots + a_{1,p}x_p &= b_1 \\
+&\ \,\vdots \\
+a_{i,1}x_1 + \dots + a_{i,j}x_j + \dots + a_{i,p}x_p &= b_i \\
+&\ \,\vdots \\
+a_{n,1}x_1 + \dots + a_{n,j}x_j + \dots + a_{n,p}x_p &= b_n
+\end{aligned} \right. \]
+avec $n \in \N^*$, $p \in \N^*$, $A = (a_{i,j})_{1 \le i \le n,\ 1 \le j \le p} \in \mathcal{M}_{n,p}(\K)$ et $b = (b_1,\dots,b_n) \in \K^n$. En utilisant l'application linéaire $u_A : \K^p \to \K^n$, $X \mapsto AX$, la proposition~\ref{e:R387} nous dit que, si le système est compatible, l'ensemble de ses solutions est :
+\[ X_0 + \mathrm{Ker}\,u_A = \{ X_0 + X \mid X \in \mathrm{Ker}\,u_A \}, \]
+où $X_0$ est une solution particulière ; le sous-espace vectoriel $\mathrm{Ker}\,u_A$ est l'ensemble des solutions du système homogène associé.
+
+% [R393]
+\exemple{Suites arithmético-géométriques}{R393}
+Soit $(a,b) \in \K^2$. Considérons l'application
+\[ u : \K^{\N} \to \K^{\N}, \qquad (y_n)_{n \in \N} \mapsto (y_{n+1} - a y_n)_{n \in \N}. \]
+On vérifie aisément que $u$ est linéaire et que son noyau est constitué des suites géométriques de raison $a$, c'est-à-dire $\mathrm{Ker}\,u = \mathrm{Vect}\big((a^n)_{n \in \N}\big)$. L'ensemble des suites solutions de l'équation linéaire $u\big((y_n)_{n \in \N}\big) = (b)_{n \in \N}$ est l'ensemble des suites arithmético-géométriques vérifiant :
+\[ \forall n \in \N,\quad y_{n+1} = a y_n + b. \qquad (*) \]
+Si $a \neq 1$, la suite constante $\Big(\dfrac{b}{1-a}\Big)_{n \in \N}$ vérifie $(*)$ ; la proposition~\ref{e:R387} affirme donc que l'ensemble des suites vérifiant $(*)$ est :
+\[ \begin{aligned}
+\Big(\frac{b}{1-a}\Big)_{n \in \N} + \mathrm{Ker}\,u
+&= \Big(\frac{b}{1-a}\Big)_{n \in \N} + \mathrm{Vect}\big((a^n)_{n \in \N}\big) \\
+&= \Big\{ \Big(\frac{b}{1-a} + \lambda a^n\Big)_{n \in \N} \;\Big|\; \lambda \in \K \Big\}.
+\end{aligned} \]
+
+% [R394]
+\exemple{Une équation polynomiale}{R394}
+Résolvons dans $\R[X]$ l'équation $P(X+1) = X P'(X) + 1$. Posons l'application $u : \R[X] \to \R[X]$, $P(X) \mapsto P(X+1) - X P'(X)$. Il est clair que cette application est linéaire. L'équation à résoudre se transforme donc en l'équation $u(P) = 1$, d'inconnue $P \in \R[X]$. On est en présence d'une équation affine.
+
+\rubrique{1. Recherche d'une solution particulière.}
+Une solution évidente est le polynôme $P(X) = 1$.
+
+\rubrique{2. Calcul du noyau.}
+Soit $Q \in \mathrm{Ker}\,u$. On désigne par $d$ un entier strictement positif et supérieur ou égal à $\deg Q$, de sorte que l'application
+\[ u_d : \R_d[X] \to \R_d[X], \qquad P(X) \mapsto P(X+1) - X P'(X), \]
+est bien définie, puisque si $P(X)$ est de degré inférieur ou égal à $d$, il en est de même de $u_d(P)$. De plus, le polynôme $Q \in \R_d[X]$ appartient au noyau de $u_d$. On vient ainsi de transposer le problème en dimension finie, égale à $\dim \R_d[X] = d+1$.
+
+Étudions l'endomorphisme $u_d$ en examinant l'image par $u_d$ de la base canonique $(1, X, \dots, X^d)$. Si l'entier $k$ est fixé entre $0$ et $d$, la formule du binôme de Newton dans $\R[X]$ donne :
+\[ u_d(X^k) = (X+1)^k - k X^k = \sum_{j=0}^{k-1} \binom{k}{j} X^j + (1-k) X^k. \]
+On en déduit que la famille des polynômes $\big(u_d(1), u_d(X^2), \dots, u_d(X^d)\big)$ est à degrés deux à deux distincts, ce qui implique que cette famille est libre. De plus, il s'agit d'une famille de vecteurs de $\mathrm{Im}\,u_d$. Le rang de l'endomorphisme $u_d$ est donc supérieur ou égal à $d$ et, par le \textbf{théorème du rang} (voir VIII.D.3) :
+\[ \dim \mathrm{Ker}\,u_d \le 1. \]
+Enfin, les polynômes $u_d(1) = 1$ et $u_d(X) = 1$ sont égaux, ou encore $u_d(X-1) = 0$. On en déduit que le noyau $\mathrm{Ker}\,u_d$ n'est pas réduit à $\{0\}$ et donc $\dim \mathrm{Ker}\,u_d = 1$. L'inclusion $\mathrm{Vect}(X-1) \subset \mathrm{Ker}\,u_d$ est alors une égalité, par les dimensions. On conclut que $Q \in \mathrm{Vect}(X-1)$, et donc $\mathrm{Ker}\,u = \mathrm{Vect}(X-1)$.
+
+\rubrique{3. Conclusion.}
+La structure affine de l'équation implique que les solutions forment un sous-espace affine de $\R[X]$ (hors programme PTSI). Plus précisément, il s'agit du sous-espace affine passant par le polynôme constant égal à $1$ et dirigé par $\mathrm{Vect}(X-1)$. Les solutions sont exactement les polynômes $1 + \lambda (X-1)$, lorsque $\lambda$ décrit $\R$.

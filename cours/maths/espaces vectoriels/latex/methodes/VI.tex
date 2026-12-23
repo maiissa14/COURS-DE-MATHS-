@@ -1,0 +1,105 @@
+\partieannexe{VI}{Applications linéaires}
+
+% [R334]
+\begin{methode}{Montrer qu'une application est linéaire}{R334}
+\seraccrocheA{VI.A.2}
+\Pour montrer qu'une application $u : E \to F$ entre $\K$-espaces vectoriels est linéaire.
+
+\rubrique{Théorèmes d'opérations.}
+On peut parfois conclure à l'aide d'un théorème du cours, en se demandant :
+\begin{itemize}
+\item $u$ est-elle construite comme combinaison linéaire d'applications linéaires ?
+\item $u$ est-elle composée d'applications linéaires ?
+\item $u$ est-elle la réciproque d'un isomorphisme ?
+\end{itemize}
+\rubrique{Cas général.}
+Le plus souvent, on montre directement que $u$ préserve les combinaisons linéaires :
+\begin{enumerate}
+\item Soient $(x,y) \in E^2$ et $(\lambda,\mu) \in \K^2$.
+\item On montre que $u(\lambda x + \mu y) = \lambda u(x) + \mu u(y)$.
+\end{enumerate}
+On peut également montrer que, pour tout couple $(x,y)$ d'éléments de $E$ et pour tout scalaire $\lambda \in \K$, $u(\lambda x + y) = \lambda u(x) + u(y)$.
+
+\rubrique{Cas d'un endomorphisme.}
+Pour démontrer qu'une application $u$ est un endomorphisme de $E$ :
+\begin{enumerate}
+\item vérifier que $u$ est bien définie de $E$ dans lui-même, c'est-à-dire que, pour tout vecteur $x$ de $E$, $u(x)$ appartient aussi à $E$ ;
+\item vérifier que $u : E \to E$ est linéaire comme ci-dessus.
+\end{enumerate}
+\end{methode}
+
+% [R359]
+\begin{methode}{Montrer qu'une application est un isomorphisme}{R359}
+\seraccrocheA{VI.B.3}
+\Pour montrer qu'une application $u : E \to F$ est un isomorphisme.
+\begin{enumerate}
+\item Montrer que $u$ est linéaire.
+\item Montrer que $u$ est bijective. Pour cela, on peut :
+\begin{itemize}
+\item montrer que $u$ est injective et surjective (méthode M\ref{me:R379}) ;
+\item adopter le point de vue des équations : établir que, pour tout vecteur $y \in F$, l'équation vectorielle $u(x) = y$ admet une unique solution dans $E$ ;
+\item adopter le point de vue de l'application réciproque : montrer qu'il existe une application $v : F \to E$ telle que $v \circ u = \mathrm{Id}_E$ et $u \circ v = \mathrm{Id}_F$.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R368]
+\begin{methode}{Déterminer le noyau d'une application linéaire}{R368}
+\seraccrocheA{VI.C.2}
+\Pour déterminer le noyau de $u \in \mathcal{L}(E,F)$.
+
+Un vecteur $x \in E$ appartient à $\mathrm{Ker}\,u$ si, et seulement si, $x$ est solution de l'équation vectorielle
+\[ u(x) = 0_F. \qquad (E_0) \]
+Ainsi, $\mathrm{Ker}\,u$ est l'ensemble des solutions de l'équation vectorielle $(E_0)$.
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système d'équations linéaires homogène.
+\item On résout ce système grâce à la méthode du pivot de Gauss : on obtient ainsi une famille génératrice de $\mathrm{Ker}\,u$.
+\end{enumerate}
+\end{methode}
+
+% [R369]
+\begin{methode}{Déterminer l'image d'une application linéaire}{R369}
+\seraccrocheA{VI.C.2}
+\Pour déterminer l'image de $u \in \mathcal{L}(E,F)$.
+
+Un vecteur $y \in F$ appartient à $\mathrm{Im}\,u$ si, et seulement s'il existe $x \in E$ solution de l'équation vectorielle
+\[ u(x) = y. \qquad (E) \]
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système d'équations linéaires. On l'échelonne à l'aide de la méthode du pivot de Gauss.
+\item Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si le système obtenu est \textbf{compatible}. C'est le cas lorsque toutes les équations auxiliaires sont vérifiées.
+\end{enumerate}
+\end{methode}
+
+% [R370]
+\begin{methode}{Montrer qu'une partie est un sous-espace vectoriel}{R370}
+\seraccrocheA{VI.C.2}
+\Pour montrer qu'une partie est un sous-espace vectoriel, il peut être efficace de montrer que c'est le noyau ou l'image d'une application linéaire.
+\end{methode}
+
+% [R379]
+\begin{methode}{Montrer qu'une application linéaire est injective ou surjective}{R379}
+\seraccrocheA{VI.C.3}
+\Pour montrer qu'une application linéaire $u : E \to F$ est injective ou surjective.
+
+\rubrique{Injectivité.}
+On utilise systématiquement le théorème~\ref{e:R378} : $u$ est injective si, et seulement si, $\mathrm{Ker}\,u = \{0_E\}$. Puisque $\{0_E\} \subset \mathrm{Ker}\,u$, il suffit de montrer l'inclusion $\mathrm{Ker}\,u \subset \{0_E\}$, c'est-à-dire
+\[ \forall x \in E,\quad u(x) = 0_F \Longrightarrow x = 0_E. \]
+\begin{enumerate}
+\item Soit $x \in E$. On suppose que $x \in \mathrm{Ker}\,u$, c'est-à-dire que $u(x) = 0_F$.
+\item On montre que $x = 0_E$.
+\end{enumerate}
+\rubrique{Surjectivité.}
+On peut utiliser le fait que $u$ est surjective si, et seulement si, $\mathrm{Im}\,u = F$.
+\end{methode}
+
+% [R388]
+\begin{methode}{Résoudre une équation linéaire}{R388}
+\seraccrocheA{VI.D.2}
+\Pour résoudre une équation de la forme $u(x) = b$, avec $u \in \mathcal{L}(E,F)$ et $b \in F$.
+\begin{enumerate}
+\item Trouver une solution particulière $x_0$ de l'équation ; lorsque ceci est impossible, l'équation n'admet aucune solution.
+\item Résoudre alors l'équation, en détaillant le noyau $\mathrm{Ker}\,u$ :
+\[ u(x) = b \iff u(x) = u(x_0) \iff u(x - x_0) = 0_F \iff x - x_0 \in \mathrm{Ker}\,u. \]
+\item Les solutions sont les sommes de la solution particulière $x_0$ et des solutions de l'équation $u(x) = 0_F$.
+\end{enumerate}
+\end{methode}
