@@ -1,0 +1,97 @@
+\partieannexe{VI}{Applications de la réduction}
+
+% [R172]
+\preuve{Propriété~\ref{e:R172}}{R172}
+\rubrique{Première preuve.}
+Soit $A$ une matrice diagonalisable. Alors il existe $P\in GL_n(\K)$ et $D$ diagonale telles que $A=PDP^{-1}$. Démontrons par récurrence que, pour tout $k\in\N$, $A^k=PD^kP^{-1}$.
+
+Initialisation : pour $k=0$, d'une part $A^0=I_n$ ; d'autre part $PD^0P^{-1}=PI_nP^{-1}=PP^{-1}=I_n$.
+
+Hérédité : soit $k\in\N$. Supposons que $A^k=PD^kP^{-1}$ et démontrons que $A^{k+1}=PD^{k+1}P^{-1}$. On a
+\[A^{k+1}=A^k\times A=PD^kP^{-1}\times PDP^{-1}=PD^kDP^{-1}=PD^{k+1}P^{-1},\]
+donc la propriété est héréditaire. Donc, pour tout $k\in\N$, $A^k=PD^kP^{-1}$.
+
+\rubrique{Deuxième preuve.}
+Comme $D=P^{-1}AP$, on a $A=PDP^{-1}$, donc
+\[A^k=(PDP^{-1})^k=\underbrace{(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})}_{k\text{ occurrences}}=PD^kP^{-1}.\]
+\finpreuve
+
+% [R177]
+\preuve{Théorème~\ref{e:R177}}{R177}
+Posons $Y_n=\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}$. Alors
+\[Y_{n+1}=\begin{pmatrix}w_{n+2}\\w_{n+1}\end{pmatrix}=\begin{pmatrix}aw_{n+1}+bw_n\\w_{n+1}\end{pmatrix}=AY_n\qquad\text{avec}\qquad A=\begin{pmatrix}a&b\\1&0\end{pmatrix}.\]
+Par récurrence, $Y_n=AY_{n-1}=A^2Y_{n-2}=\dots=A^nY_0=A^n\begin{pmatrix}w_1\\w_0\end{pmatrix}$. Réduisons $A$ pour déterminer $A^n$.
+\[\chi_A=\begin{vmatrix}X-a&-b\\-1&X\end{vmatrix}=X^2-aX-b,\qquad\text{donc}\qquad\chi_A(r)=0\iff r^2=ar+b.\]
+Deux possibilités.
+
+(i) $A$ admet deux racines simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
+\[\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}=Y_n=P\begin{pmatrix}\lambda_1^n&0\\0&\lambda_2^n\end{pmatrix}P^{-1}Y_0.\]
+Ainsi, il existe $\alpha,\beta\in\C$ tels que, pour tout $n\in\N$, $w_n=\alpha\lambda_1^n+\beta\lambda_2^n$.
+
+Lorsque les racines ne sont pas réelles, elles sont conjuguées, notées $\lambda$ et $\overline{\lambda}$ :
+\[\exists(\gamma,\delta)\in\C^2,\qquad w_n=\gamma\lambda^n+\delta\overline{\lambda}^{\,n}.\]
+Comme $w_n\in\R$, l'égalité $w_n=\overline{w_n}$ conduit à $\delta=\overline{\gamma}$. En posant $\lambda=\rho e^{i\theta}$, on a pour tout $n\in\N$
+\[\begin{aligned}w_n&=\rho^n\left(\gamma e^{in\theta}+\overline{\gamma e^{in\theta}}\right)=2\rho^n\,\mathrm{Re}\left(\gamma e^{in\theta}\right)\\&=\rho^n(\alpha\cos(n\theta)+\beta\sin(n\theta))\qquad\text{avec }\alpha,\beta\in\R.\end{aligned}\]
+
+(ii) $A$ admet une racine double $\lambda$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
+\[\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}=Y_n=P\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}P^{-1}Y_0.\]
+Il existe donc $\alpha,\beta\in\R$ tels que, pour tout $n\in\N$, $w_n=(\alpha+n\beta)\lambda^n$.
+
+Enfin, la dimension 2 de l'espace des solutions est le cas $p=2$ du théorème~\ref{e:R179}.
+\finpreuve
+
+% [R179]
+\preuve{Théorème~\ref{e:R179}}{R179}
+Notons $\mathcal{S}_p$ l'ensemble des suites de $\K^{\N}$ qui vérifient la relation $(\ast)$.
+
+Montrons tout d'abord que $\mathcal{S}_p$ est un espace vectoriel. La suite nulle vérifie bien la relation de récurrence $(\ast)$. Soient $(w_n)_{n\in\N}$ et $(w'_n)_{n\in\N}$ deux suites de $\mathcal{S}_p$ et $\alpha\in\K$. On pose $z_n=\alpha w_n+w'_n$ pour tout $n\in\N$, et montrons que $(z_n)_{n\in\N}\in\mathcal{S}_p$. On a, pour tout $n\in\N$,
+\[\begin{aligned}w_{n+p}&=a_{p-1}w_{n+p-1}+a_{p-2}w_{n+p-2}+\dots+a_0w_n,\\w'_{n+p}&=a_{p-1}w'_{n+p-1}+a_{p-2}w'_{n+p-2}+\dots+a_0w'_n.\end{aligned}\]
+Donc, pour tout $n\in\N$,
+\[\begin{aligned}z_{n+p}&=\alpha w_{n+p}+w'_{n+p}=a_{p-1}(\alpha w_{n+p-1}+w'_{n+p-1})+\dots+a_0(\alpha w_n+w'_n)\\&=a_{p-1}z_{n+p-1}+a_{p-2}z_{n+p-2}+\dots+a_0z_n.\end{aligned}\]
+
+Montrons maintenant que $\mathcal{S}_p$ est de dimension $p$ en établissant un isomorphisme entre $\mathcal{S}_p$ et $\K^p$. Considérons l'application $\Psi:\mathcal{S}_p\to\K^p$ définie par $\Psi((w_n)_{n\in\N})=(w_0,\dots,w_{p-1})$ : à une suite de $\mathcal{S}_p$, elle associe ses $p$ premières valeurs. Cette application est linéaire, et toute suite de $\mathcal{S}_p$ est entièrement définie par la donnée de $p$ conditions initiales. Ainsi $\Psi$ est un isomorphisme d'espaces vectoriels, ce qui montre que $\mathcal{S}_p$ est de dimension $p$.
+\finpreuve
+
+% [R180]
+\preuve{Propriété~\ref{e:R180}}{R180}
+On transforme la relation de récurrence scalaire d'ordre $p$ en une récurrence vectorielle d'ordre 1. Posons pour cela
+\[Y_n=\begin{pmatrix}w_{n+p-1}\\w_{n+p-2}\\\vdots\\w_n\end{pmatrix}\in\K^p.\]
+Comme $Y_{n+1}=AY_n$ pour tout entier $n$, on trouve $Y_n=A^nY_0$. Ceci invite à réduire $A$ pour calculer $A^n$. Le polynôme caractéristique de $A$ n'est autre que $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$.
+
+Supposons maintenant que $A$ admet $p$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in GL_p(\K)$ tels que
+\[\begin{pmatrix}w_{n+p-1}\\w_{n+p-2}\\\vdots\\w_n\end{pmatrix}=P\begin{pmatrix}\lambda_1^n&&\\&\ddots&\\&&\lambda_p^n\end{pmatrix}P^{-1}\begin{pmatrix}w_{p-1}\\w_{p-2}\\\vdots\\w_0\end{pmatrix}.\]
+La suite $(w_n)$ est donc une combinaison linéaire des suites $(\lambda_i^n)$, et l'ensemble des suites vérifiant la relation $(\ast)$ est
+\[\mathrm{Vect}(n\mapsto\lambda_1^n,\dots,n\mapsto\lambda_p^n).\]
+Comme la famille est génératrice et qu'elle comporte $p=\dim(\mathcal{S}_p)$ vecteurs, où $\mathcal{S}_p$ désigne cet ensemble, c'est bien une base de $\mathcal{S}_p$.
+\finpreuve
+
+% [R182]
+\preuve{Théorème~\ref{e:R182}}{R182}
+Soient $A$ une matrice diagonalisable et $P\in GL_n(\K)$ telle que $D=P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$. Dans la suite, on note $Z(t)=P^{-1}Y(t)$, de composantes $z_i(t)$. Alors
+\[Y'=AY\iff Y'=PDP^{-1}Y\iff P^{-1}Y'=DP^{-1}Y\iff Z'=DZ.\]
+Ainsi, pour tout $i\in\intn{1}{n}$, $z_i'(t)=\lambda_iz_i(t)$, donc $z_i(t)=C_ie^{\lambda_it}$ avec $C_i\in\R$. D'où le résultat :
+\[Y(t)=PZ(t)=P\begin{pmatrix}C_1e^{\lambda_1t}\\\vdots\\C_ne^{\lambda_nt}\end{pmatrix}=C_1e^{\lambda_1t}Y_1+\dots+C_ne^{\lambda_nt}Y_n.\]
+\finpreuve
+
+% [R186]
+\preuve{Théorème~\ref{e:R186}}{R186}
+On vectorialise l'équation pour se ramener à une équation d'ordre 1. Posons $Y=\begin{pmatrix}x\\x'\end{pmatrix}$. Alors
+\[\begin{pmatrix}x'\\x''\end{pmatrix}=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}\begin{pmatrix}x\\x'\end{pmatrix},\qquad\text{soit}\qquad Y'=AY\quad\text{avec}\quad A=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}.\]
+Les valeurs propres de $A$ ne sont autres que les racines de l'équation caractéristique $ar^2+br+c=0$. Trois cas sont envisageables.
+
+(i) $A$ admet deux valeurs propres réelles distinctes $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable : il existe $P\in GL_2(\R)$ telle que $A=PDP^{-1}$ avec $D=\mathrm{diag}(\lambda_1,\lambda_2)$, et
+\[Y(t)=\begin{pmatrix}x(t)\\x'(t)\end{pmatrix}=C_1e^{\lambda_1t}Y_1+C_2e^{\lambda_2t}Y_2.\]
+Donc $x$ est combinaison linéaire de $t\mapsto e^{\lambda_1t}$ et de $t\mapsto e^{\lambda_2t}$.
+
+(ii) $A$ admet deux valeurs propres complexes non réelles conjuguées $\lambda$ et $\overline{\lambda}$. Alors $A$ est diagonalisable, et l'on peut écrire $x(t)=C_1e^{\lambda t}+C_2e^{\overline{\lambda}t}$ avec $(C_1,C_2)\in\C^2$. Écrivons $\lambda$ sous la forme $\alpha+i\beta$ avec $\beta\neq0$. Comme les solutions recherchées sont réelles, on a en particulier
+\[x(0)=C_1+C_2\in\R\ ;\qquad x\left(\frac{\pi}{2\beta}\right)=ie^{\frac{\alpha\pi}{2\beta}}(C_1-C_2)\in\R.\]
+Ceci conduit à $C=C_1=\overline{C_2}$, puis
+\[\begin{aligned}x(t)&=e^{\alpha t}\left(Ce^{i\beta t}+\overline{Ce^{i\beta t}}\right)=2e^{\alpha t}\,\mathrm{Re}\left(Ce^{i\beta t}\right)\\&=e^{\alpha t}(c_1\cos(\beta t)+c_2\sin(\beta t)),\qquad(c_1,c_2)\in\R^2.\end{aligned}\]
+Ainsi $x$ est une combinaison linéaire (à coefficients réels) de $t\mapsto e^{\alpha t}\cos(\beta t)$ et $t\mapsto e^{\alpha t}\sin(\beta t)$.
+
+(iii) $A$ admet une valeur propre double $\lambda$. Alors $A$ n'est pas diagonalisable : en effet, $A$ serait alors semblable, donc égale, à $\lambda I_2$, ce qui n'est pas possible au vu de la forme de $A$. Elle est cependant trigonalisable : il existe même $P\in GL_2(\R)$ telle que $T=P^{-1}AP$ avec $T=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$. En notant $Z=P^{-1}Y$,
+\[Y'=AY\iff Y'=PTP^{-1}Y\iff P^{-1}Y'=TP^{-1}Y\iff Z'=TZ.\]
+Le nouveau système obtenu est de la forme
+\[\left\{\begin{aligned}z_1'(t)&=\lambda z_1(t)+z_2(t)\\z_2'(t)&=\lambda z_2(t)\end{aligned}\right.\]
+On trouve alors $z_2(t)=c_1e^{\lambda t}$, puis $z_1'(t)=\lambda z_1(t)+c_1e^{\lambda t}$, donc $z(t)=(c_1t+c_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
+\finpreuve

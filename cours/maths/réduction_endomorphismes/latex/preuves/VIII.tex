@@ -1,0 +1,134 @@
+\partieannexe{VIII}{Réduction par les polynômes annulateurs}
+
+% [R225]
+\preuve{Théorème~\ref{e:R225}}{R225}
+Tout repose sur la relation de Bézout. Les polynômes $P_1$ et $P_2$ étant premiers entre eux, il existe $U,V\in\K[X]$ tels que $UP_1+VP_2=1$, ce qui implique
+\[U(u)\circ P_1(u)+V(u)\circ P_2(u)=\mathrm{id}_E\qquad(\ast)\]
+
+$\bullet$ Montrons que $\mathrm{Ker}(P_1(u))\cap\mathrm{Ker}(P_2(u))=\{0_E\}$. Soit $x\in\mathrm{Ker}(P_1(u))\cap\mathrm{Ker}(P_2(u))$. D'après $(\ast)$,
+\[x=(UP_1)(u)(x)+(VP_2)(u)(x)=0_E.\]
+
+$\bullet$ Montrons que $\mathrm{Ker}(P_1(u))+\mathrm{Ker}(P_2(u))\subset\mathrm{Ker}\big((P_1P_2)(u)\big)$. Il suffit que les deux noyaux soient inclus dans $\mathrm{Ker}\big((P_1P_2)(u)\big)$. Pour tout $x\in\mathrm{Ker}(P_1(u))$,
+\[(P_1P_2)(u)(x)=(P_2P_1)(u)(x)=P_2(u)(0_E)=0_E,\]
+et de même pour $\mathrm{Ker}(P_2(u))$.
+
+$\bullet$ Montrons enfin que $\mathrm{Ker}\big((P_1P_2)(u)\big)\subset\mathrm{Ker}(P_1(u))+\mathrm{Ker}(P_2(u))$. Soit $x\in\mathrm{Ker}\big((P_1P_2)(u)\big)$. Guidés par $(\ast)$, posons $x_1=(UP_1)(u)(x)$ et $x_2=(VP_2)(u)(x)$. On a $x=x_1+x_2$,
+\[P_2(u)(x_1)=(UP_1P_2)(u)(x)=0_E\qquad\text{et}\qquad P_1(u)(x_2)=(VP_1P_2)(u)(x)=0_E.\]
+Ainsi $x_1\in\mathrm{Ker}(P_2(u))$ et $x_2\in\mathrm{Ker}(P_1(u))$.
+\finpreuve
+
+% [R228]
+\preuve{Théorème~\ref{e:R228}}{R228}
+
+\textbf{Première preuve.} Les conditions (ii) et (iii) sont équivalentes, puisque tout diviseur d'un polynôme scindé à racines simples est lui-même scindé à racines simples.
+
+[$\Longleftarrow$] Supposons que $P=(X-\lambda_1)\cdots(X-\lambda_r)$ annule $u$, les $\lambda_i$ étant distincts. Les facteurs étant deux à deux premiers entre eux, le lemme des noyaux donne
+\[E=\mathrm{Ker}(P(u))=\bigoplus_{i=1}^{r}\mathrm{Ker}(u-\lambda_i\mathrm{id}_E).\]
+Donc $u$ est diagonalisable. Attention, $\mathrm{Ker}(u-\lambda_i\mathrm{id}_E)$ n'est pas nécessairement un sous-espace propre.
+
+[$\Longrightarrow$] Supposons $u$ diagonalisable et notons $\lambda_1,\ldots,\lambda_r$ ses valeurs propres distinctes. Posons $P=(X-\lambda_1)\cdots(X-\lambda_r)$. Il suffit de montrer que $P$ annule $u$. C'est bien le cas, puisque $E=\bigoplus_{i=1}^{r}E_{\lambda_i}(u)$ et que, pour tout $x\in E_{\lambda_i}(u)$,
+\[P(u)(x)=\Big[\prod_{\substack{k=1\\k\neq i}}^{r}(u-\lambda_k\mathrm{id}_E)\Big]\circ(u-\lambda_i\mathrm{id}_E)(x)=0_E.\]
+
+\textbf{Deuxième preuve} (version matricielle, pour $A\in\mathcal{M}_n(\K)$ et le polynôme minimal).
+
+[$\Longrightarrow$] Si $A$ est diagonalisable, $A$ est semblable à une matrice diagonale. Or deux matrices semblables ont le même polynôme minimal. Il suffit donc de calculer le polynôme minimal d'une matrice diagonale : ce polynôme est scindé à racines simples.
+
+[$\Longleftarrow$] Supposons $\pi_A=(X-\lambda_1)\cdots(X-\lambda_r)$ avec $\lambda_1,\ldots,\lambda_r\in\K$ deux à deux distincts. La décomposition en éléments simples de $\dfrac{1}{\pi_A}$ donne
+\[\frac{1}{\pi_A(X)}=\frac{a_1}{X-\lambda_1}+\cdots+\frac{a_r}{X-\lambda_r},\]
+où $a_i\in\K^*$ pour tout $i\in\intn{1}{r}$. En multipliant par $\pi_A$, on obtient
+\[1=a_1Q_1+\cdots+a_rQ_r,\qquad\text{où}\qquad Q_i=\frac{\pi_A}{X-\lambda_i}=\prod_{\substack{j=1\\j\neq i}}^{r}(X-\lambda_j).\]
+En appliquant cette égalité à $A$, on trouve $I_n=a_1Q_1(A)+\cdots+a_rQ_r(A)$. Donc, pour tout $Y\in\K^n$,
+\[Y=a_1Q_1(A)Y+\cdots+a_rQ_r(A)Y.\qquad(2)\]
+Or, pour tout $i\in\intn{1}{r}$, $Q_i(A)Y\in\mathrm{Ker}(A-\lambda_iI_n)$, car
+\[(A-\lambda_iI_n)\big(Q_i(A)Y\big)=\pi_A(A)Y=0.\]
+L'égalité $(2)$ montre alors que
+\[\K^n=\mathrm{Ker}(A-\lambda_1I_n)+\cdots+\mathrm{Ker}(A-\lambda_rI_n).\]
+D'autre part, les valeurs propres étant distinctes, les sous-espaces propres sont en somme directe. En conclusion,
+\[\K^n=\mathrm{Ker}(A-\lambda_1I_n)\oplus\cdots\oplus\mathrm{Ker}(A-\lambda_rI_n),\]
+c'est-à-dire que $A$ est diagonalisable.
+\finpreuve
+
+% [R232]
+\preuve{Corollaire~\ref{e:R231} (hors programme PTSI et PT)}{R232}
+On a $\pi_u(u)=0$, donc $\pi_u(u_F)=0$ : le polynôme $\pi_u$ annule $u_F$, et donc $\pi_{u_F}$ divise $\pi_u$. Puisque $u$ est diagonalisable, $\pi_u$ est scindé à racines simples sur $\K$, et tous ses diviseurs le sont aussi. En particulier, $\pi_{u_F}$ est scindé à racines simples, donc $u_F$ est diagonalisable.
+\finpreuve
+
+% [R235]
+\preuve{Propriété~\ref{e:R235}}{R235}
+Les facteurs $(X-\lambda_i)^{m_i}$ de $\chi_u$ sont deux à deux premiers entre eux. D'après le lemme des noyaux et le théorème de Cayley-Hamilton,
+\[E=\mathrm{Ker}\big((u-\lambda_1\mathrm{id}_E)^{m_1}\big)\oplus\cdots\oplus\mathrm{Ker}\big((u-\lambda_r\mathrm{id}_E)^{m_r}\big).\]
+C'est une décomposition de $E$ en somme directe de sous-espaces stables par $u$.
+\finpreuve
+
+% [R236]
+\preuve{Proposition~\ref{e:R236}}{R236}
+Avec les notations déjà introduites, $\chi_u=(X-\lambda)^mQ$, où $(X-\lambda)^m$ et $Q$ sont premiers entre eux. D'où $E=F_\lambda(u)\oplus\mathrm{Ker}(Q(u))$. Notons respectivement $v$ et $w$ les endomorphismes induits par $u$ sur les sous-espaces stables $F_\lambda(u)$ et $\mathrm{Ker}(Q(u))$. Remarquons que :
+
+$\bullet$ $(X-\lambda)^m$ annule $v$, donc $\lambda$ est la seule valeur propre de $v$. Ainsi, $\chi_v=(X-\lambda)^{\dim F_\lambda(u)}$ ;
+
+$\bullet$ $\lambda$ n'est pas racine de $Q$ et $Q$ annule $w$, donc $\lambda$ n'est pas racine de $\chi_w$.
+
+Alors
+\[\chi_u=(X-\lambda)^mQ=\chi_v\,\chi_w=(X-\lambda)^{\dim F_\lambda(u)}\,\chi_w,\]
+et $Q$ comme $\chi_w$ sont premiers avec $X-\lambda$. Ainsi, $m=\dim F_\lambda(u)$.
+\finpreuve
+
+% [R238]
+\preuve{Proposition~\ref{e:R238}}{R238}
+On applique le lemme des noyaux à $\chi_u$ et à $\pi_u$ :
+\[E=\bigoplus_{i=1}^{r}\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big)=\bigoplus_{i=1}^{r}\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{d_i}\big).\]
+Pour tout $i\in\intn{1}{r}$,
+\[\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{d_i}\big)\subset\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big).\]
+En sommant les dimensions, il vient en outre
+\[\dim\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{d_i}\big)=\dim\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big).\]
+\finpreuve
+
+% [R239,R240]
+\preuve{Théorèmes~\ref{e:R239} et~\ref{e:R240}}{R239}
+Conservons les notations précédentes. Si $u$ est annulé par un polynôme scindé,
+\[E=\bigoplus_{i=1}^{r}\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big)=\bigoplus_{i=1}^{r}F_i.\]
+
+$\bullet$ Chaque sous-espace $F_i$ est de dimension $m_i\geq 1$.
+
+$\bullet$ Notons $u_i$ l'endomorphisme induit par $u$ sur $F_i$. Le polynôme $P_i=(X-\lambda_i)^{m_i}$ annule $u_i$. Comme $\lambda_i$ est la seule racine de $P_i$, c'est l'unique valeur propre de $u_i$.
+
+$\bullet$ Il suffit alors de poser $\nu_i=u_i-\lambda_i\mathrm{id}_{F_i}$ et de constater que $\nu_i$ est nilpotent. En effet, pour tout $x\in F_i$,
+\[\nu_i^{m_i}(x)=(u-\lambda_i\mathrm{id}_E)^{m_i}(x)=0_E.\]
+Ainsi, $\nu_i^{m_i}=0_{\mathcal{L}(F_i)}$.
+\finpreuve
+
+% [R242]
+\preuve{Proposition~\ref{e:R242}}{R242}
+L'endomorphisme $u$ est diagonalisable, donc $E=\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)$. Soit $\lambda\in\mathrm{Sp}(u)$. Comme $u$ et $v$ commutent, $E_\lambda(u)$ est stable par $v$ ; notons $v_\lambda$ l'endomorphisme induit par $v$ sur $E_\lambda(u)$.
+
+$\bullet$ $v_\lambda$ est, tout comme $v$, diagonalisable (corollaire~\ref{e:R231}). On peut donc choisir une base de $E_\lambda(u)$ constituée de vecteurs propres de $v_\lambda$, donc de $v$ (ce sont aussi des vecteurs propres de $u$).
+
+$\bullet$ En concaténant les bases obtenues pour chaque sous-espace propre $E_\lambda(u)$, on obtient une base de diagonalisation commune à $u$ et $v$.
+\finpreuve
+
+% [R248]
+\preuve{Propriété~\ref{e:R248}}{R248}
+Cherchons tous les endomorphismes $v$ de $E$ qui commutent avec $u$. Dans une base $\mathcal{B}$ adaptée à $E=\bigoplus_{i=1}^{r}E_{\lambda_i}(u)$, en notant $v_i$ l'endomorphisme induit par $v$ sur $E_{\lambda_i}(u)$,
+\[\mathrm{Mat}_{\mathcal{B}}(v)=\begin{pmatrix}\mathrm{Mat}(v_1)&&\\&\ddots&\\&&\mathrm{Mat}(v_r)\end{pmatrix}\quad\text{et}\quad\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1I_{m_1}&&\\&\ddots&\\&&\lambda_rI_{m_r}\end{pmatrix}.\]
+Réciproquement, toute matrice de la forme de $\mathrm{Mat}_{\mathcal{B}}(v)$ commute avec $\mathrm{Mat}_{\mathcal{B}}(u)$. La dimension de $\mathcal{C}(u)$ est donc $\sum_{i=1}^{r}m_i^2$, où $m_i$ est la multiplicité de la valeur propre $\lambda_i$. De façon plus formelle, on prouve que $\Phi$ est un isomorphisme d'espaces vectoriels.
+\finpreuve
+
+% [R249]
+\preuve{Théorème~\ref{e:R249}}{R249}
+
+$\bullet$ \textit{Existence.} Il suffit en quelque sorte de recoller les morceaux. Sur chaque $F_i$, on note $\delta_i=\lambda_i\mathrm{id}_{F_i}$ et $\nu_i=u_i-\delta_i$, où $u_i$ est l'endomorphisme induit par $u$. On pose
+\[\delta=\sum_{i=1}^{r}\delta_i\circ p_i=\sum_{i=1}^{r}\lambda_ip_i\qquad\text{et}\qquad\nu=\sum_{i=1}^{r}\nu_i\circ p_i=u-\delta,\]
+où $p_i$ est le projecteur sur $F_i$ parallèlement à la somme de tous les autres sous-espaces caractéristiques. Alors, pour tout $i\in\intn{1}{r}$ :
+\begin{enumerate}[label=(\roman*)]
+  \item $\delta_{F_i}=\delta_i=\lambda_i\mathrm{id}_{F_i}$, donc $\delta$ est diagonalisable ;
+  \item $(\nu_{F_i})^{m_i}=\nu_i^{m_i}=0_{\mathcal{L}(F_i)}$, donc $\nu^{n}=0_{\mathcal{L}(E)}$ ;
+  \item $\delta_i\circ\nu_i=\nu_i\circ\delta_i$, donc $\delta\circ\nu=\nu\circ\delta$.
+\end{enumerate}
+
+$\bullet$ \textit{Unicité.} Soit $(\delta',\nu')\in\mathcal{L}(E)^2$ vérifiant $u=\delta'+\nu'$, avec $\delta'$ diagonalisable, $\nu'$ nilpotent et $\delta'\circ\nu'=\nu'\circ\delta'$.
+\begin{enumerate}[label=(\roman*)]
+  \item Comme $u\circ\delta'=\delta'\circ u$, le sous-espace $F_i=\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big)$ est stable par $\delta'$, pour tout $i\in\intn{1}{r}$. Notons $\delta'_i$ l'endomorphisme induit par $\delta'$ sur $F_i$. Puisque $\delta_i=\lambda_i\mathrm{id}_{F_i}$, on a $\delta'_i\circ\delta_i=\delta_i\circ\delta'_i$. Ainsi $\delta$ et $\delta'$ commutent. Il en va donc de même pour $\nu=u-\delta$ et $\nu'=u-\delta'$.
+  \item $\delta$ et $\delta'$ étant de plus diagonalisables, ils sont co-diagonalisables (proposition~\ref{e:R242}). Ainsi, $\delta-\delta'=\nu'-\nu$ est diagonalisable.
+  \item Mais $\nu'-\nu$ est aussi la différence de deux endomorphismes nilpotents qui commutent, donc est lui-même nilpotent. Sa diagonalisabilité entraîne $\delta-\delta'=\nu'-\nu=0_{\mathcal{L}(E)}$.
+\end{enumerate}
+\finpreuve

@@ -1,0 +1,39 @@
+\partieannexe{IV}{Diagonalisation}
+
+% [R139]
+\begin{methode}{Prouver qu'une matrice ou un endomorphisme est diagonalisable}{R139}
+\seraccrocheA{IV.D.1}
+\Pour prouver qu'une matrice $A\in\mathcal{M}_n(\K)$ (ou un endomorphisme) est diagonalisable, on applique l'une des caractérisations du théorème~\ref{e:R122} ou le théorème~\ref{e:R126} :
+\begin{enumerate}
+\item on détermine le polynôme caractéristique de $A$ ;
+\item on vérifie qu'il est scindé sur $\K$ ;
+\item on recherche la dimension de chaque sous-espace propre, que l'on compare avec l'ordre de multiplicité de la valeur propre.
+\end{enumerate}
+\end{methode}
+
+% [R140]
+\begin{methode}{Plan de diagonalisation}{R140}
+\seraccrocheA{IV.D.1}
+\Pour diagonaliser une matrice $A\in\mathcal{M}_n(\K)$ (ou un endomorphisme $u$), hors cas particulier :
+
+\rubrique{1. Étude de la diagonalisabilité.}
+\begin{itemize}
+\item On calcule et on factorise le polynôme caractéristique $\chi_A$. Ses racines sont les valeurs propres de $A$.
+\item Si $\chi_A$ n'est pas scindé sur $\K$, alors $A$ n'est pas diagonalisable. Sur $\C$, $\chi_A$ est toujours scindé.
+\item Si $\chi_A$ est scindé à racines simples ($n$ valeurs propres distinctes), alors $A$ est diagonalisable.
+\item Sinon, si $\chi_A$ est scindé, on compare, pour chaque $\lambda\in\mathrm{Sp}(A)$, $\dim E_\lambda(A)$ et $m_\lambda(A)$. À ce stade, il n'est pas utile de déterminer une base de $E_\lambda(A)$ : par le théorème du rang,
+\[\dim E_\lambda(A)=n-\mathrm{rg}(A-\lambda I_n).\]
+S'il existe $\lambda\in\mathrm{Sp}(A)$ tel que $\dim E_\lambda(A)\neq m_\lambda(A)$, alors $A$ n'est pas diagonalisable. Si $\dim E_\lambda(A)=m_\lambda(A)$ pour tout $\lambda\in\mathrm{Sp}(A)$, alors $A$ est diagonalisable.
+\end{itemize}
+
+\rubrique{2. Diagonalisation, lorsqu'elle est possible.}
+\begin{itemize}
+\item Pour chaque valeur propre $\lambda$, on détermine une base de $E_\lambda(A)=\mathrm{Ker}(A-\lambda I_n)$ en résolvant $AY=\lambda Y$. Dans le cas de $n$ valeurs propres distinctes $\lambda_i$, il suffit d'un vecteur propre $Y_i$ pour chacune.
+\item La concaténation de ces bases donne une base $(Y_1,\dots,Y_n)$ de $\mathcal{M}_{n,1}(\K)$ formée de vecteurs propres de $A$.
+\item On définit $P\in\mathcal{M}_n(\K)$ comme la matrice ayant pour $j$-ème colonne $Y_j$.
+\item On conclut : $P^{-1}AP=D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, où $\lambda_j$ est la valeur propre associée à $Y_j$, chaque valeur propre $\lambda$ apparaissant $m_\lambda(A)$ fois.
+\end{itemize}
+
+\rubrique{3. Application aux puissances.}
+Si $A=PDP^{-1}$, avec $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, alors, pour tout $k\in\N$, $A^k=PD^kP^{-1}$, avec $D^k=\mathrm{diag}(\lambda_1^k,\dots,\lambda_n^k)$. Ainsi $A^k$ est diagonalisable dans la même base que $A$.
+\end{methode}

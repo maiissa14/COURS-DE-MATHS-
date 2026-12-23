@@ -1,0 +1,131 @@
+\section{Applications de la réduction}
+
+La réduction permet de calculer les puissances d'une matrice, d'étudier les suites récurrentes linéaires et de résoudre des systèmes et des équations différentiels linéaires à coefficients constants.
+
+\subsection{Puissances d'une matrice}
+
+\subsubsection{Cas diagonalisable}
+
+% [R172]
+\begin{propriete}{Puissances d'une matrice diagonalisable}{R172}
+Soit $A\in\mathcal{M}_n(\K)$ une matrice \textbf{diagonalisable}. Alors il existe $P\in GL_n(\K)$ et $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$ diagonale telles que $A=PDP^{-1}$, les colonnes de $P$ étant des vecteurs propres de $A$.
+
+De plus, pour tout $k\in\N$,
+\[A^k=PD^kP^{-1}\qquad\text{avec}\qquad D^k=\mathrm{diag}(\lambda_1^k,\dots,\lambda_n^k).\]
+Ainsi $A^k$ est diagonalisable dans la même base que $A$.
+\end{propriete}
+\principe{écrire $A=PDP^{-1}$ ; raisonner par récurrence sur $k$ ; simplifier $P^{-1}P=I_n$ dans le produit $A^k\times A$.}
+\renvoipreuve{R172}
+\renvoiexemple{R173}{une matrice d'ordre 2}
+\renvoiexemple{R174}{une matrice d'ordre 3}
+
+\subsubsection{Cas trigonalisable}
+
+% [R175]
+Si $A$ est seulement trigonalisable, on a encore $A^k=PT^kP^{-1}$ avec $T$ triangulaire, mais le calcul de $T^k$ est plus délicat que dans le cas diagonalisable.
+\renvoimethode{R175}{puissances d'une matrice trigonalisable}
+\renvoiexemple{R176}{puissances d'une matrice triangulaire}
+
+\subsection{Suites récurrentes linéaires}
+
+\subsubsection{Ordre 2}
+
+% [R177]
+\begin{thm}{Suite récurrente linéaire d'ordre 2}{R177}
+Soient $a,b\in\R$ et $(w_n)_{n\in\N}$ une suite réelle vérifiant la relation de récurrence
+\[\forall n\in\N,\qquad w_{n+2}=aw_{n+1}+bw_n\qquad(\ast)\]
+d'équation caractéristique $r^2=ar+b$.
+\begin{itemize}
+\item Si l'équation caractéristique possède deux racines réelles distinctes $\lambda_1$ et $\lambda_2$, il existe $\alpha,\beta\in\R$ tels que : $\forall n\in\N$, $w_n=\alpha\lambda_1^n+\beta\lambda_2^n$.
+\item Si elle possède une racine double non nulle $\lambda$, il existe $\alpha,\beta\in\R$ tels que : $\forall n\in\N$, $w_n=(\alpha+n\beta)\lambda^n$.
+\item Si elle possède deux racines complexes conjuguées non réelles $\rho e^{\pm i\theta}$, il existe $\alpha,\beta\in\R$ tels que : $\forall n\in\N$, $w_n=\rho^n(\alpha\cos(n\theta)+\beta\sin(n\theta))$.
+\end{itemize}
+L'ensemble des suites vérifiant la relation $(\ast)$ est un espace vectoriel de dimension 2.
+\end{thm}
+\principe{poser $Y_n=\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}$ ; écrire $Y_{n+1}=AY_n$, d'où $Y_n=A^nY_0$ ; réduire $A$ (diagonalisation ou trigonalisation) ; lire $w_n$ dans $Y_n$.}
+\renvoipreuve{R177}
+
+% [R178]
+Pour étudier une telle suite, on la ramène à une suite de vecteurs vérifiant $Y_{n+1}=AY_n$.
+\renvoimethode{R178}{suites récurrentes linéaires}
+
+\subsubsection{\texorpdfstring{Ordre $p$}{Ordre p}}
+
+% [R179]
+\begin{thm}{\texorpdfstring{Suite récurrente linéaire d'ordre $p$}{Suite récurrente linéaire d'ordre p}}{R179}
+Soient $p\in\N^*$ et $(a_0,\dots,a_{p-1})\in\K^p$. L'ensemble des suites de $\K^{\N}$ vérifiant la relation de récurrence
+\[\forall n\in\N,\qquad w_{n+p}=a_{p-1}w_{n+p-1}+a_{p-2}w_{n+p-2}+\dots+a_0w_n\qquad(\ast)\]
+forme un espace vectoriel de dimension $p$.
+\end{thm}
+\principe{vérifier que cet ensemble est un sous-espace vectoriel de $\K^{\N}$ ; considérer l'application qui à une suite associe ses $p$ premiers termes ; montrer que c'est un isomorphisme sur $\K^p$.}
+\renvoipreuve{R179}
+
+% [R180]
+\begin{propriete}{Base de solutions dans le cas de valeurs propres simples}{R180}
+Soient $p\in\N^*$, $(a_0,\dots,a_{p-1})\in\K^p$ et $A\in\mathcal{M}_p(\K)$ la matrice
+\[A=\begin{pmatrix}a_{p-1}&a_{p-2}&\dots&\dots&a_0\\1&0&\dots&\dots&0\\0&1&0&\dots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\dots&0&1&0\end{pmatrix}.\]
+Alors $\chi_A=X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$.
+
+On suppose que $A$ admet $p$ valeurs propres simples $\lambda_1,\dots,\lambda_p\in\K$. Alors les suites $(\lambda_1^n)_{n\in\N},\dots,(\lambda_p^n)_{n\in\N}$ forment une base de l'espace des suites vérifiant la relation $(\ast)$ du théorème~\ref{e:R179}.
+\end{propriete}
+\principe{écrire $Y_n=A^nY_0$ ; diagonaliser $A$ ; en déduire que toute solution est combinaison linéaire des suites $(\lambda_i^n)$ ; conclure par la dimension.}
+\renvoipreuve{R180}
+
+\subsection{Systèmes et équations différentiels}
+
+\subsubsection{Systèmes à matrice diagonalisable}
+
+% [R181]
+\begin{defn}{Système différentiel linéaire d'ordre 1 à coefficients constants}{R181}
+On appelle \textbf{système d'équations différentielles linéaires d'ordre 1 à coefficients constants} un système de la forme
+\[\left\{\begin{aligned}y_1'(t)&=a_{11}y_1(t)+\dots+a_{1n}y_n(t)+b_1\\y_2'(t)&=a_{21}y_1(t)+\dots+a_{2n}y_n(t)+b_2\\&\;\;\vdots\\y_n'(t)&=a_{n1}y_1(t)+\dots+a_{nn}y_n(t)+b_n\end{aligned}\right.\]
+Il peut s'écrire sous la forme $Y'(t)=AY(t)+B$ avec, pour tout $t$ dans un certain intervalle $I\subset\R$,
+\[Y(t)=\begin{pmatrix}y_1(t)\\\vdots\\y_n(t)\end{pmatrix}\in\K^n,\quad A=\begin{pmatrix}a_{11}&\dots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\dots&a_{nn}\end{pmatrix}\in\mathcal{M}_n(\K),\quad B=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in\K^n.\]
+\end{defn}
+
+\begin{encadre}{Remarque}
+Ces systèmes seront étudiés plus en détail dans un chapitre ultérieur : la solution générale y sera exprimée à l'aide de l'exponentielle matricielle, et l'existence et l'unicité de la solution d'un problème de Cauchy y seront justifiées (théorème de Cauchy-Lipschitz, version linéaire). On peut déjà exprimer facilement les solutions en réduisant la matrice $A$.
+\end{encadre}
+
+% [R182]
+\begin{thm}{\texorpdfstring{Résolution de $Y'=AY$, cas diagonalisable}{Résolution de Y' = AY, cas diagonalisable}}{R182}
+Soit $A\in\mathcal{M}_n(\C)$ une matrice diagonalisable. Il existe alors une base $(Y_1,\dots,Y_n)$ de $\C^n$ formée de vecteurs propres de $A$ associés aux valeurs propres $\lambda_1,\dots,\lambda_n$, éventuellement multiples.
+
+Les solutions à valeurs dans $\C^n$ de l'équation $Y'=AY$ sont les fonctions de la forme
+\[Y(t)=C_1e^{\lambda_1t}Y_1+\dots+C_ne^{\lambda_nt}Y_n\qquad\text{avec}\qquad C_1,\dots,C_n\in\C.\]
+\end{thm}
+\principe{diagonaliser $A=PDP^{-1}$ ; poser $Z=P^{-1}Y$ ; résoudre les équations découplées $z_i'=\lambda_iz_i$ ; revenir à $Y=PZ$.}
+\renvoipreuve{R182}
+
+% [R183]
+\begin{encadre}{Remarque}
+Les solutions s'écrivent comme des combinaisons linéaires des solutions $t\mapsto e^{\lambda t}Y$, où $Y$ est un vecteur propre associé à la valeur propre $\lambda$.
+\end{encadre}
+\renvoimethode{R183}{système à matrice diagonalisable}
+
+\subsubsection{Systèmes à matrice trigonalisable}
+
+% [R184]
+Toute matrice est trigonalisable, quitte à travailler dans $\mathcal{M}_n(\C)$ : on peut donc toujours se ramener à un système triangulaire.
+\renvoimethode{R184}{système à matrice trigonalisable}
+
+\subsubsection{Équations scalaires}
+
+% [R185]
+\begin{propriete}{Réduction d'une équation scalaire à un système d'ordre 1}{R185}
+Toute équation différentielle linéaire scalaire d'ordre $n$ à coefficients constants se ramène à un système différentiel linéaire d'ordre 1, au moyen de l'équivalence
+\[x^{(n)}=a_0x+a_1x'+\dots+a_{n-1}x^{(n-1)}\iff Y'=AY\]
+\[\text{avec}\qquad Y=\begin{pmatrix}y\\y'\\\vdots\\y^{(n-1)}\end{pmatrix}\qquad\text{et}\qquad A=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&0&1\\a_0&a_1&\cdots&\cdots&a_{n-1}\end{pmatrix}.\]
+\end{propriete}
+
+% [R186]
+\begin{thm}{\texorpdfstring{Équation $ax''+bx'+cx=0$}{Équation linéaire scalaire d'ordre 2}}{R186}
+Soient $a,b,c\in\R$ avec $a\neq0$. On considère l'équation différentielle $ax''+bx'+cx=0$, d'équation caractéristique $ar^2+br+c=0$. On cherche ses solutions réelles.
+\begin{itemize}
+\item Si l'équation caractéristique a deux racines réelles distinctes $\lambda_1$ et $\lambda_2$, les solutions sont les combinaisons linéaires (à coefficients réels) de $t\mapsto e^{\lambda_1t}$ et $t\mapsto e^{\lambda_2t}$.
+\item Si elle a deux racines complexes non réelles conjuguées $\alpha\pm i\beta$ (avec $\beta\neq0$), les solutions sont les combinaisons linéaires (à coefficients réels) de $t\mapsto e^{\alpha t}\cos(\beta t)$ et $t\mapsto e^{\alpha t}\sin(\beta t)$.
+\item Si elle a une racine double $\lambda$, les solutions sont les combinaisons linéaires de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
+\end{itemize}
+\end{thm}
+\principe{poser $Y=\begin{pmatrix}x\\x'\end{pmatrix}$ et écrire $Y'=AY$ ; les valeurs propres de $A$ sont les racines de l'équation caractéristique ; diagonaliser $A$, ou la trigonaliser en cas de racine double ; lire $x$.}
+\renvoipreuve{R186}

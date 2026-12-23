@@ -1,0 +1,143 @@
+\section{Sommes de sous-espaces et sous-espaces stables}
+
+Réduire un endomorphisme demande de découper l'espace en sous-espaces en somme directe et stables : cette partie met en place ces deux outils.
+
+\subsection{Sommes de sous-espaces vectoriels}
+
+\subsubsection{Somme et somme directe}
+
+% [R1]
+\begin{defn}{Somme, somme directe, supplémentaires}{R1}
+Soient $E$ un $\K$-espace vectoriel et $F_1,F_2,\dots,F_r$ des sous-espaces vectoriels de $E$.
+
+\textbf{Cas de deux sous-espaces.}
+\begin{itemize}
+  \item La \textbf{somme} de $F_1$ et $F_2$ est
+  \[F_1+F_2=\{x_1+x_2\mid x_1\in F_1 \text{ et } x_2\in F_2\}.\]
+  \item On dit que $F_1$ et $F_2$ sont \textbf{en somme directe} lorsque $F_1\cap F_2=\{0_E\}$.
+  \item On dit que $F_1$ et $F_2$ sont \textbf{en somme directe dans} $E$ lorsque $F_1+F_2=E$ et $F_1\cap F_2=\{0_E\}$. On note alors $E=F_1\oplus F_2$.
+\end{itemize}
+
+\textbf{Cas de $r$ sous-espaces.}
+\begin{itemize}
+  \item La \textbf{somme} de $F_1,\dots,F_r$ est
+  \[F_1+F_2+\dots+F_r=\{x_1+x_2+\dots+x_r\mid x_1\in F_1,\ x_2\in F_2,\dots,\ x_r\in F_r\}.\]
+  \item On dit que $F_1,\dots,F_r$ sont \textbf{en somme directe} lorsque
+  \[\forall x_1\in F_1,\dots,\forall x_r\in F_r,\quad x_1+\dots+x_r=0_E\implies x_1=0_E,\dots,x_r=0_E.\]
+  \item On dit que $F_1,\dots,F_r$ sont \textbf{en somme directe dans} $E$ lorsqu'ils sont en somme directe et que $F_1+F_2+\dots+F_r=E$. On note alors $E=F_1\oplus F_2\oplus\dots\oplus F_r$.
+\end{itemize}
+\end{defn}
+
+% [R2]
+\renvoiexemple{R2}{droites engendrées par une famille libre ou une base}
+
+\subsubsection{Autres caractérisations d'une somme directe}
+
+La notion de somme directe généralise celle de base.
+
+% [R3]
+\begin{prop}{Unicité de la décomposition (hors programme PTSI et PT)}{R3}
+Soient $E$ un $\K$-espace vectoriel et $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$.
+\begin{itemize}
+  \item Les sous-espaces $F_1,\dots,F_r$ sont en somme directe si et seulement si
+  \[\forall x\in F_1+\dots+F_r,\ \exists!\,(x_1,\dots,x_r)\in F_1\times\dots\times F_r,\quad x=x_1+x_2+\dots+x_r.\]
+  \item En particulier, $E=F_1\oplus\dots\oplus F_r$ si et seulement si
+  \[\forall x\in E,\ \exists!\,(x_1,\dots,x_r)\in F_1\times\dots\times F_r,\quad x=x_1+x_2+\dots+x_r.\]
+\end{itemize}
+\end{prop}
+
+% [R4]
+\begin{prop}{Concaténation de bases (hors programme PTSI et PT)}{R4}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$ et, pour tout $i\in\intn{1}{r}$, $\mathcal{B}_i$ une base de $F_i$. Alors
+\[E=F_1\oplus\dots\oplus F_r\iff\text{la concaténation de }\mathcal{B}_1,\dots,\mathcal{B}_r\text{ est une base de }E.\]
+\end{prop}
+
+% [R5]
+\begin{prop}{Somme directe et dimensions (hors programme PTSI et PT)}{R5}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$.
+\begin{itemize}
+  \item Les sous-espaces $F_1,\dots,F_r$ sont en somme directe si et seulement si
+  \[\dim(F_1+\dots+F_r)=\dim F_1+\dots+\dim F_r.\]
+  \item $E=F_1\oplus\dots\oplus F_r$ si et seulement si la somme $F_1+\dots+F_r$ est directe et $\dim E=\displaystyle\sum_{i=1}^{r}\dim F_i$.
+  \item En particulier, si $E=F_1+\dots+F_r$, alors les sous-espaces $F_1,\dots,F_r$ sont en somme directe dans $E$ si et seulement si
+  \[\dim E=\dim F_1+\dots+\dim F_r.\]
+\end{itemize}
+\end{prop}
+
+\subsubsection{Base adaptée et dimension}
+
+% [R6]
+\begin{propriete}{Base adaptée à une somme directe}{R6}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. On suppose que $E=F_1\oplus\dots\oplus F_r$ et que, pour tout $i\in\intn{1}{r}$, $\mathcal{B}_i$ est une base de $F_i$. Alors $\mathcal{B}=\mathcal{B}_1\cup\dots\cup\mathcal{B}_r$ est une base de $E$, dite \textbf{base adaptée} à la décomposition.
+\end{propriete}
+
+% [R7]
+\begin{propriete}{Dimension d'une somme directe}{R7}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$. Si $F_1,\dots,F_r$ sont en somme directe, alors
+\[\dim(F_1+\dots+F_r)=\dim F_1+\dots+\dim F_r.\]
+En particulier, si $E=F_1\oplus\dots\oplus F_r$, alors $\dim E=\dim F_1+\dots+\dim F_r$.
+\end{propriete}
+
+\subsection{Sous-espaces stables}
+
+\subsubsection{Définition et endomorphisme induit}
+
+% [R8]
+\begin{defn}{Sous-espace stable}{R8}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$. On dit que $F$ est \textbf{stable} par $u$ lorsque
+\[\forall x\in F,\quad u(x)\in F.\]
+Autrement dit, $F$ est stable par $u$ si $u(F)\subset F$.
+\end{defn}
+
+% [R9]
+\begin{defn}{Endomorphisme induit}{R9}
+Soient $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$, $F\neq\{0_E\}$, stable par $u$. On appelle \textbf{endomorphisme induit} par $u$ sur $F$, ou \textbf{restriction} de $u$ à $F$, l'application
+\[u_F\colon F\to F,\quad x\mapsto u(x).\]
+L'application $u_F$ est un endomorphisme de $F$.
+\end{defn}
+
+Dans la suite, on note $u_F$ l'endomorphisme induit par $u$ sur $F$.
+
+% [R10]
+\renvoiexemple{R10}{rotation d'axe vertical de l'espace}
+
+\subsubsection{Traduction matricielle}
+
+% [R11]
+\begin{prop}{Matrice et sous-espace stable}{R11}
+On suppose que $E$ est de dimension $n$, que $u$ est un endomorphisme de $E$ et que $F$ est un sous-espace vectoriel de $E$ stable par $u$. On note $p=\dim F$, $(e_1,\dots,e_p)$ une base de $F$, que l'on complète en une base $\mathcal{B}=(e_1,\dots,e_p,e_{p+1},\dots,e_n)$ de $E$.
+
+Alors la matrice de $u$ dans la base $\mathcal{B}$ est triangulaire par blocs :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\left(\begin{array}{ccc|ccc}
+a_{1,1}&\cdots&a_{1,p}&b_{1,1}&\cdots&b_{1,n-p}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{p,1}&\cdots&a_{p,p}&b_{p,1}&\cdots&b_{p,n-p}\\\hline
+0&\cdots&0&c_{1,1}&\cdots&c_{1,n-p}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+0&\cdots&0&c_{n-p,1}&\cdots&c_{n-p,n-p}
+\end{array}\right)=\left(\begin{array}{c|c}A&B\\\hline0&C\end{array}\right)\]
+où $A=(a_{i,j})_{1\le i,j\le p}\in\mathcal{M}_p(\K)$ est la matrice de $u_F$ dans la base $(e_1,\dots,e_p)$ de $F$.
+\end{prop}
+
+% [R12]
+\begin{encadre}{Remarque}
+On suppose $E$ de dimension finie $n$, $E=F_1\oplus F_2$ et $F_1$, $F_2$ tous les deux stables par $u$. Alors, dans une base $\mathcal{B}$ adaptée à cette décomposition, la matrice de $u$ est diagonale par blocs (avec ici $p=\dim F_1$) :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\left(\begin{array}{ccc|ccc}
+a_{1,1}&\cdots&a_{1,p}&0&\cdots&0\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{p,1}&\cdots&a_{p,p}&0&\cdots&0\\\hline
+0&\cdots&0&c_{1,1}&\cdots&c_{1,n-p}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+0&\cdots&0&c_{n-p,1}&\cdots&c_{n-p,n-p}
+\end{array}\right)=\left(\begin{array}{c|c}A&0\\\hline0&C\end{array}\right)\]
+Voir l'exemple de la rotation, page~\pageref{ex:R10}.
+\end{encadre}
+
+\subsubsection{Cas de deux endomorphismes qui commutent}
+
+% [R13]
+\begin{prop}{Noyau et image d'un endomorphisme qui commute}{R13}
+Soient $u$ et $v$ deux endomorphismes de $E$ qui commutent, c'est-à-dire tels que $u\circ v=v\circ u$. Alors $\mathrm{Ker}\,v$ et $\mathrm{Im}\,v$ sont stables par $u$.
+\end{prop}
+\principe{prendre un vecteur du noyau, puis un vecteur de l'image ; utiliser $u\circ v=v\circ u$ pour montrer que son image par $u$ reste dans le même sous-espace.}
+\renvoipreuve{R13}

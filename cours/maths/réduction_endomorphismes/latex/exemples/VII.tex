@@ -1,0 +1,94 @@
+\partieannexe{VII}{Polynômes d'endomorphismes}
+
+% [R190]
+\exemple{Calcul d'un polynôme de matrice (hors programme PTSI et PT)}{R190}
+Soient $A=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ et $P=X^4-5X^2-2X+1$. On calcule
+\[A^2=\begin{pmatrix}2&-3\\-3&5\end{pmatrix},\qquad A^4=(A^2)^2=\begin{pmatrix}13&-21\\-21&34\end{pmatrix},\]
+\[P(A)=A^4-5A^2-2A+I_2=\begin{pmatrix}2&-4\\-4&6\end{pmatrix}.\]
+
+% [R191]
+\exemple{Puissance d'une rotation (hors programme PTSI et PT)}{R191}
+Soient $u:\R^2\to\R^2$ la rotation d'angle $\theta=\frac{\pi}{6}$ centrée à l'origine et $P=X^{11}$. Calculons $P(u)$. Pour $k\in\Z$, $u^k$ est la rotation d'angle $k\theta=\frac{k\pi}{6}$. Donc $P(u)=u^{11}$ est la rotation d'angle $\frac{11\pi}{6}$, qui est aussi la rotation d'angle $-\frac{\pi}{6}$. Ainsi $P(u)=u^{11}=u^{-1}$.
+
+% [R202]
+\exemple{Polynômes annulateurs usuels (hors programme PTSI et PT)}{R202}
+\begin{itemize}
+\item Le polynôme $X-\lambda$ annule l'homothétie $h_\lambda=\lambda\,\mathrm{id}_E$.
+\item Si $p^2=p$ ($p$ est un projecteur), le polynôme $X^2-X$ annule $p$ : il annule toute projection vectorielle.
+\item Si $s^2=\mathrm{id}_E$ ($s$ est une symétrie), le polynôme $X^2-1$ annule $s$ : il annule toute symétrie vectorielle.
+\end{itemize}
+
+% [R189]
+\exemple{La relation \texorpdfstring{$u^2=5u-6\,\mathrm{id}_E$}{u\textasciicircum 2 = 5u - 6 id} (hors programme PTSI et PT)}{R189}
+Soit $u\in\mathcal{L}(E)$ vérifiant $u^2=5u-6\,\mathrm{id}_E$.
+\begin{itemize}
+\item \textbf{Inverse.} On a
+\[-\frac16\,u\circ(u-5\,\mathrm{id}_E)=\mathrm{id}_E,\]
+donc $u$ est bijective et $u^{-1}=\frac16\,(5\,\mathrm{id}_E-u)$.
+\item \textbf{Puissances.} Par ailleurs, $u^2\in\operatorname{Vect}(\mathrm{id}_E,u)$. On montre facilement par récurrence que, pour tout $k\in\N$, $u^k\in\operatorname{Vect}(\mathrm{id}_E,u)$, et il est même possible d'exprimer explicitement $u^k$ en fonction de $\mathrm{id}_E$ et $u$.
+\item \textbf{Valeurs propres.} Soient $\lambda$ une valeur propre de $u$ et $x$ un vecteur propre associé. Il vient :
+\[u^2(x)-5u(x)+6x=(\lambda^2-5\lambda+6)x=0_E.\]
+Comme $x$ est non nul, $\lambda^2-5\lambda+6=(\lambda-3)(\lambda-2)=0$. Ainsi $\operatorname{Sp}(u)\subset\{2,3\}$. Tous les cas de figure sont possibles : $\operatorname{Sp}(u)=\{2\}$, $\operatorname{Sp}(u)=\{3\}$ ou $\operatorname{Sp}(u)=\{2,3\}$.
+\end{itemize}
+
+% [R207]
+\exemple{Racines d'un polynôme annulateur et spectre (hors programme PTSI et PT)}{R207}
+\begin{itemize}
+\item Le polynôme $X(X-1)(X-2)$ annule $I_n$, mais seule $1$ est valeur propre.
+\item Le polynôme $X^2-1$ annule toute symétrie vectorielle $s$, mais on peut avoir $\operatorname{Sp}(s)=\{1\}$ ou $\operatorname{Sp}(s)=\{-1\}$.
+\end{itemize}
+
+% [R209]
+\exemple{Cayley-Hamilton en dimension 2 (hors programme PTSI et PT)}{R209}
+Soit $A=\begin{pmatrix}1&-2\\1&-1\end{pmatrix}\in\mathcal{M}_2(\R)$. On a
+\[\det(A-XI_2)=\begin{vmatrix}1-X&-2\\1&-1-X\end{vmatrix}=(1-X)(-1-X)+2=X^2+1,\]
+donc $\chi_A=(-1)^2\det(A-XI_2)=X^2+1$. Vérifions le théorème de Cayley-Hamilton :
+\[\chi_A(A)=A^2+I_2=-I_2+I_2=0.\]
+Plus généralement, posons $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\R)$. On sait que
+\[\chi_A=X^2-(a+d)X+ad-bc.\]
+Vérifions que $\chi_A(A)=0$ :
+\[\begin{aligned}\chi_A(A)&=A^2-(a+d)A+(ad-bc)I_2\\&=\begin{pmatrix}a^2+bc&ab+bd\\ac+cd&bc+d^2\end{pmatrix}-(a+d)\begin{pmatrix}a&b\\c&d\end{pmatrix}+\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}\\&=\begin{pmatrix}0&0\\0&0\end{pmatrix}.\end{aligned}\]
+
+% [R210]
+\exemple{Une matrice nilpotente et une permutation circulaire (hors programme PTSI et PT)}{R210}
+Soient les deux matrices de $\mathcal{M}_n(\K)$ suivantes :
+\[N=\begin{pmatrix}0&1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\\vdots&&&\ddots&1\\0&\cdots&\cdots&\cdots&0\end{pmatrix}\qquad\text{et}\qquad J=\begin{pmatrix}0&\cdots&\cdots&0&1\\1&0&\cdots&\cdots&0\\0&1&\ddots&&\vdots\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\cdots&0&1&0\end{pmatrix}.\]
+D'une part, $\det(N-XI_n)=(-1)^nX^n$, donc $\chi_N=X^n$, et on a bien $N^n=0$. D'autre part, $\det(J-XI_n)=(-1)^n(X^n-1)$, donc $\chi_J=X^n-1$, et on a bien $J^n=I_n$.
+
+% [R215]
+\exemple{Premiers polynômes minimaux (hors programme PTSI et PT)}{R215}
+Soit
+\[A=\begin{pmatrix}0&-1&1\\1&2&-1\\1&1&0\end{pmatrix}\in\mathcal{M}_3(\R).\]
+Montrons que $\pi_A=X^2-X$.
+\begin{itemize}
+\item On vérifie que $A^2-A=0$, donc le polynôme $X^2-X$ annule $A$.
+\item On vérifie que $A-\lambda I_3$ n'est jamais la matrice nulle (quel que soit $\lambda\in\R$). Donc aucun polynôme de degré $1$ n'annule $A$.
+\item Le polynôme $X^2-X$ est donc le polynôme unitaire de plus petit degré annulant $A$. Conclusion : $\pi_A=X^2-X$.
+\end{itemize}
+Autres exemples : le polynôme minimal de la matrice identité $I_n$ est $X-1$ (quel que soit $n\ge1$) ; le polynôme minimal de la matrice nulle est $X$.
+
+% [R223]
+\exemple{Trois matrices nilpotentes (hors programme PTSI et PT)}{R223}
+Voici trois matrices, de même polynôme caractéristique $X^4$, mais de polynômes minimaux distincts.
+\[A_1=\begin{pmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix},\qquad A_2=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad A_3=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}.\]
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Matrice $A$ & $A_1$ & $A_2$ & $A_3$\\
+\hline
+$\chi_A$ & $X^4$ & $X^4$ & $X^4$\\
+\hline
+$\pi_A$ & $X^2$ & $X^3$ & $X^4$\\
+\hline
+\end{tabular}
+\end{center}
+
+% [R224]
+\exemple{Polynôme minimal d'une matrice diagonale (hors programme PTSI et PT)}{R224}
+Soit
+\[D=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{pmatrix}.\]
+Alors
+\[\pi_D=\prod_{\lambda\in\operatorname{Sp}(D)}(X-\lambda),\]
+où $\operatorname{Sp}(D)=\{\lambda_1,\ldots,\lambda_n\}$ et les valeurs propres sont comptées sans multiplicité. Par exemple, si
+\[D=\begin{pmatrix}2&0&0\\0&2&0\\0&0&-5\end{pmatrix},\]
+alors $\lambda_1=2$, $\lambda_2=2$ et $\lambda_3=-5$. Donc $\operatorname{Sp}(D)=\{2,-5\}$. Le polynôme minimal est $\pi_D=(X-2)(X+5)$. Quant au polynôme caractéristique, on a $\det(D-XI_3)=-(X-2)^2(X+5)$, donc $\chi_D=(X-2)^2(X+5)$.

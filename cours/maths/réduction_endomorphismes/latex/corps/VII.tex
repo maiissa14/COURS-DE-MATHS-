@@ -1,0 +1,311 @@
+\section{Polynômes d'endomorphismes}
+
+Les polynômes d'endomorphismes, en particulier les polynômes annulateurs, sont de précieux outils pour réduire des endomorphismes. Dans cette partie et la suivante, $P$ et $Q$ désignent des polynômes, et une matrice de passage se note $S$.
+
+\subsection{Définition et calcul}
+
+\subsubsection{Polynôme d'un endomorphisme, d'une matrice}
+
+% [R187]
+\begin{defn}{Polynôme d'endomorphisme, polynôme de matrice (hors programme PTSI et PT)}{R187}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$, $A\in\mathcal{M}_n(\K)$ et
+\[P=a_0+a_1X+a_2X^2+\cdots+a_mX^m\in\K[X].\]
+On appelle \textbf{polynôme d'endomorphisme} $P(u)$ l'endomorphisme de $E$ défini par
+\[P(u)=a_0\,\mathrm{id}_E+a_1u+a_2u^2+\cdots+a_mu^m\in\mathcal{L}(E),\qquad\text{où}\quad u^k=\underbrace{u\circ\cdots\circ u}_{k\text{ fois}}.\]
+On appelle de même \textbf{polynôme de matrice} $P(A)$ la matrice définie par
+\[P(A)=a_0I_n+a_1A+a_2A^2+\cdots+a_mA^m\in\mathcal{M}_n(\K).\]
+Ainsi, à $X^k$ on associe $u^k$ (resp. $A^k$), et à $1$ on associe $\mathrm{id}_E$ (resp. $I_n$).
+\end{defn}
+
+% [R188]
+\begin{defn}{Les ensembles \texorpdfstring{$\K[u]$}{K[u]} et \texorpdfstring{$\K[A]$}{K[A]} (hors programme PTSI et PT)}{R188}
+Soient $u\in\mathcal{L}(E)$, $A\in\mathcal{M}_n(\K)$ et $k\in\N$. On pose
+\[\K[u]=\{P(u)\mid P\in\K[X]\}=\operatorname{Vect}_{j\in\N}(u^j),\qquad \K_k[u]=\{P(u)\mid P\in\K_k[X]\}=\operatorname{Vect}_{0\le j\le k}(u^j).\]
+On définit de même $\K[A]$ et $\K_k[A]$.
+\end{defn}
+
+% [R190]
+\renvoiexemple{R190}{calcul de P(A) pour une matrice de taille 2}
+
+% [R191]
+\renvoiexemple{R191}{puissance d'une rotation}
+
+% [R192]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+Soient $u\in\mathcal{L}(E)$, $P\in\K[X]$ et $x\in E$.
+\begin{itemize}
+\item $P(u)(x)$ a un sens : c'est l'endomorphisme $P(u)$ que l'on évalue en $x$ ; $P(u)(x)$ est donc un élément de $E$.
+\item $P(u(x))$ n'en a aucun, puisqu'on ne peut pas élever le vecteur $u(x)$ à une quelconque puissance.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Règles de calcul}
+
+% [R193]
+\begin{thm}{Morphisme d'algèbres \texorpdfstring{$P\mapsto P(u)$}{P -> P(u)} (hors programme PTSI et PT)}{R193}
+Soit $u\in\mathcal{L}(E)$. L'application $P\mapsto P(u)$ est un \textbf{morphisme d'algèbres} de $\K[X]$ dans $\mathcal{L}(E)$, dont l'image est $\K[u]$ : pour tous $P,Q\in\K[X]$ et tous $\lambda,\mu\in\K$,
+\[(\lambda P+\mu Q)(u)=\lambda P(u)+\mu Q(u),\qquad (PQ)(u)=P(u)\circ Q(u),\qquad 1(u)=\mathrm{id}_E.\]
+De même, pour $A\in\mathcal{M}_n(\K)$, l'application $P\mapsto P(A)$ est un morphisme d'algèbres de $\K[X]$ dans $\mathcal{M}_n(\K)$ :
+\[(\lambda P+\mu Q)(A)=\lambda P(A)+\mu Q(A),\qquad (PQ)(A)=P(A)\,Q(A).\]
+\end{thm}
+\principe{la linéarité est immédiate ; pour le produit, on développe $PQ$, on utilise $u^i\circ u^j=u^{i+j}$, puis la bilinéarité de la composition (ou du produit matriciel).}
+\renvoipreuve{R193}
+
+% [R194]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+En particulier, pour tous $P,Q\in\K[X]$, les endomorphismes $P(u)$ et $Q(u)$ commutent, de même que les matrices $P(A)$ et $Q(A)$ :
+\[P(u)\circ Q(u)=Q(u)\circ P(u),\qquad P(A)\,Q(A)=Q(A)\,P(A).\]
+\end{encadre}
+
+La commutativité de $\K[X]$ se transmet à la sous-algèbre $\K[u]$ de $\mathcal{L}(E)$, en tant qu'image de $\K[X]$ par le morphisme d'algèbres $P\mapsto P(u)$.
+
+% [R195]
+\begin{corol}{Structure d'algèbre de \texorpdfstring{$\K[u]$}{K[u]} (hors programme PTSI et PT)}{R195}
+Soient $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item $(\K[u],+,\circ,\cdot)$ est une $\K$-algèbre \textbf{commutative}, sous-algèbre de $\mathcal{L}(E)$ : $(\K[u],+,\cdot)$ est un $\K$-espace vectoriel, $(\K[u],+,\circ)$ est un anneau commutatif et, pour tous $\lambda\in\K$ et $v,w\in\K[u]$,
+\[(\lambda v)\circ w=v\circ(\lambda w)=\lambda(v\circ w).\]
+\item De même, $(\K[A],+,\times,\cdot)$ est une algèbre commutative, sous-algèbre de $\mathcal{M}_n(\K)$.
+\item Si $E$ est de dimension finie, $\K[u]$ est un sous-espace vectoriel de $\mathcal{L}(E)$ de dimension finie.
+\item $\K[A]$ est un sous-espace vectoriel de $\mathcal{M}_n(\K)$, donc de dimension finie.
+\end{itemize}
+\end{corol}
+
+% [R196]
+\begin{propriete}{Polynôme d'une matrice diagonale (hors programme PTSI et PT)}{R196}
+Soient $\lambda_1,\ldots,\lambda_n\in\K$ et
+\[D=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{pmatrix}.\]
+Alors, pour tout $P\in\K[X]$,
+\[P(D)=\begin{pmatrix}P(\lambda_1)&0&\cdots&0\\0&P(\lambda_2)&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&P(\lambda_n)\end{pmatrix}.\]
+\end{propriete}
+
+% [R197]
+\begin{propriete}{Polynôme d'une matrice triangulaire (hors programme PTSI et PT)}{R197}
+Soit $T\in\mathcal{M}_n(\K)$ une matrice triangulaire :
+\[T=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&*\\0&\cdots&0&\lambda_n\end{pmatrix}.\]
+Alors, pour tout $P\in\K[X]$, $P(T)$ est triangulaire et
+\[P(T)=\begin{pmatrix}P(\lambda_1)&*&\cdots&*\\0&P(\lambda_2)&\ddots&\vdots\\\vdots&\ddots&\ddots&*\\0&\cdots&0&P(\lambda_n)\end{pmatrix}.\]
+Les coefficients au-dessus de la diagonale peuvent avoir une expression compliquée, mais les coefficients diagonaux s'obtiennent en leur appliquant le polynôme $P$.
+\end{propriete}
+
+% [R198]
+\begin{prop}{Polynômes de matrices semblables (hors programme PTSI et PT)}{R198}
+\begin{itemize}
+\item Soient $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, alors, pour tout $P\in\K[X]$, $P(A)$ et $P(B)$ sont semblables.
+\item Soient $E$ de dimension finie, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. Si $A=\operatorname{Mat}_{\mathcal{B}}(u)$, alors, pour tout $P\in\K[X]$, $P(A)=\operatorname{Mat}_{\mathcal{B}}(P(u))$.
+\end{itemize}
+\end{prop}
+\principe{on écrit la relation de similitude avec une matrice de passage $S$, on calcule les puissances de $S^{-1}AS$, puis on conclut par combinaison linéaire.}
+\renvoipreuve{R198}
+
+\subsubsection{Sous-espaces stables}
+
+% [R199]
+\begin{lemme}{Stabilité par \texorpdfstring{$P(u)$}{P(u)} (hors programme PTSI et PT)}{R199}
+Soient $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Alors, pour tout $P\in\K[X]$, $F$ est stable par $P(u)$.
+\end{lemme}
+\principe{par récurrence, $F$ est stable par chaque $u^k$ ; on conclut par combinaison linéaire.}
+\renvoipreuve{R199}
+
+% [R200]
+\begin{thm}{Stabilité du noyau et de l'image de \texorpdfstring{$P(u)$}{P(u)} (hors programme PTSI et PT)}{R200}
+Soient $u,v\in\mathcal{L}(E)$ tels que $u\circ v=v\circ u$. Alors, pour tout $P\in\K[X]$, $\operatorname{Ker}(P(u))$ et $\operatorname{Im}(P(u))$ sont stables par $v$.
+
+En particulier, $\operatorname{Ker}(P(u))$ et $\operatorname{Im}(P(u))$ sont stables par $u$, et plus généralement par $Q(u)$ pour tout $Q\in\K[X]$.
+\end{thm}
+\principe{$v$ commute avec les puissances de $u$, donc avec $P(u)$ ; on en déduit la stabilité du noyau, puis, de façon analogue, celle de l'image.}
+\renvoipreuve{R200}
+
+\subsection{Polynômes annulateurs}
+
+\subsubsection{Définition et existence}
+
+% [R201]
+\begin{defn}{Polynôme annulateur (hors programme PTSI et PT)}{R201}
+Soient $u\in\mathcal{L}(E)$, $A\in\mathcal{M}_n(\K)$ et $P\in\K[X]$. On dit que $P$ est un \textbf{polynôme annulateur} de $u$ (resp. de $A$) lorsque $P(u)=0_{\mathcal{L}(E)}$ (resp. $P(A)=0$).
+
+Si $P$ annule $u$, alors tout multiple de $P$ annule également $u$.
+\end{defn}
+\principe{un multiple s'écrit $PQ$ ; on utilise le morphisme d'algèbres.}
+\renvoipreuve{R201}
+
+% [R202]
+\renvoiexemple{R202}{homothétie, projecteur, symétrie}
+
+% [R189]
+\renvoiexemple{R189}{exploitation d'un polynôme annulateur}
+
+Avant d'étudier les propriétés des polynômes annulateurs, assurons-nous qu'en dimension finie il en existe d'autres que le polynôme nul.
+
+% [R203]
+\begin{lemme}{Existence d'un polynôme annulateur (hors programme PTSI et PT)}{R203}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. Il existe $P\in\K[X]$ non nul, de degré au plus $n^2$, tel que $P(u)=0_{\mathcal{L}(E)}$.
+\end{lemme}
+\principe{$\mathcal{L}(E)$ est de dimension $n^2$, donc la famille $(\mathrm{id}_E,u,\ldots,u^{n^2})$ est liée ; une relation de liaison fournit le polynôme.}
+\renvoipreuve{R203}
+
+On fera nettement mieux que le degré $n^2$. En dimension finie, il existe une infinité de polynômes annulateurs : au moins tous les multiples d'un polynôme annulateur donné.
+
+% [R204]
+\begin{propriete}{Pgcd de polynômes annulateurs (hors programme PTSI et PT)}{R204}
+Soient $u\in\mathcal{L}(E)$ et $P,Q$ deux polynômes annulateurs de $u$. Alors $\operatorname{pgcd}(P,Q)$ est un polynôme annulateur de $u$.
+\end{propriete}
+\principe{on écrit une relation de Bézout entre $P$ et $Q$, puis on l'évalue en $u$.}
+\renvoipreuve{R204}
+
+\subsubsection{Lien avec les valeurs propres}
+
+% [R205]
+\begin{thm}{Valeurs propres et polynôme annulateur (hors programme PTSI et PT)}{R205}
+Soient $u\in\mathcal{L}(E)$ et $P\in\K[X]$.
+\begin{itemize}
+\item Si $u(x)=\lambda x$ (avec $x\in E$ et $\lambda\in\K$), alors $P(u)(x)=P(\lambda)x$.
+\item Si $P$ annule $u$, alors toute valeur propre de $u$ est racine de $P$ :
+\[\operatorname{Sp}(u)\subset\{\text{racines de }P\}.\]
+\end{itemize}
+Le même énoncé est vrai pour les matrices.
+\end{thm}
+\principe{on calcule $u^k(x)=\lambda^kx$, puis $P(u)(x)=P(\lambda)x$ ; comme un vecteur propre est non nul, $P(u)=0$ impose $P(\lambda)=0$.}
+\renvoipreuve{R205}
+
+% [R206]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+L'ensemble des racines d'un polynôme annulateur de $u$ contient les valeurs propres, mais n'est pas égal, en général, au spectre de $u$ : les racines d'un polynôme annulateur ne sont pas toutes valeurs propres.
+\end{encadre}
+
+% [R207]
+\renvoiexemple{R207}{racines qui ne sont pas valeurs propres}
+
+\subsubsection{Théorème de Cayley-Hamilton}
+
+% [R208]
+\begin{thm}{Théorème de Cayley-Hamilton (hors programme PTSI et PT)}{R208}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. Alors
+\[\chi_u(u)=0_{\mathcal{L}(E)}\qquad\text{et}\qquad\chi_A(A)=0.\]
+Autrement dit, le polynôme caractéristique de $u$ (resp. de $A$) est un polynôme annulateur de $u$ (resp. de $A$).
+\end{thm}
+\principe{on fixe $x\neq0$ et on considère le sous-espace $F$ engendré par les $u^k(x)$, stable par $u$ ; la matrice de $u_F$ est une matrice compagnon, ce qui donne $\chi_{u_F}(u)(x)=0$ ; on conclut car $\chi_{u_F}$ divise $\chi_u$.}
+\renvoipreuve{R208}
+
+% [R209]
+\renvoiexemple{R209}{vérification en dimension 2}
+
+% [R210]
+\renvoiexemple{R210}{une matrice nilpotente et une permutation circulaire}
+
+% [R171]
+Le théorème de Cayley-Hamilton fournit une nouvelle démonstration de la caractérisation des matrices nilpotentes par leur polynôme caractéristique (résultat~\ref{e:R170}).
+\principe{si $A$ est nilpotente, $0$ est la seule valeur propre complexe possible ; réciproquement, Cayley-Hamilton donne $A^n=0$.}
+\renvoipreuve{R171}
+
+\subsection{Polynôme minimal}
+
+Par le théorème de Cayley-Hamilton, $\chi_u$ annule $u$. Il existe un plus petit polynôme ayant cette propriété, qui n'est pas toujours le polynôme caractéristique.
+
+\subsubsection{Définition}
+
+% [R213]
+\begin{thm}{Rappel : division euclidienne des polynômes}{R213}
+Soient $P,Q\in\K[X]$ avec $Q\neq0$. Il existe un unique couple $(H,R)$ d'éléments de $\K[X]$ tel que
+\[P=HQ+R\qquad\text{et}\qquad\deg R<\deg Q.\]
+Le polynôme $R$ peut être nul. De plus, $R=0$ si et seulement si $Q$ divise $P$.
+\end{thm}
+
+% [R211]
+\begin{thm}{Polynôme minimal (hors programme PTSI et PT)}{R211}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. Il existe un unique polynôme $\pi_u\in\K[X]$ tel que :
+\begin{itemize}
+\item $\pi_u$ est un polynôme annulateur de $u$ ;
+\item $\pi_u$ est unitaire ;
+\item pour tout polynôme annulateur non nul $P$ de $u$, $\deg\pi_u\le\deg P$.
+\end{itemize}
+De plus, $\pi_u$ divise tous les polynômes annulateurs de $u$. On l'appelle le \textbf{polynôme minimal} de $u$. On définit de même le polynôme minimal $\pi_A$ d'une matrice $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+\principe{on choisit un polynôme annulateur non nul de degré minimal ; la division euclidienne montre qu'il divise tout polynôme annulateur, ce qui entraîne l'unicité du polynôme unitaire.}
+\renvoipreuve{R211}
+
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Une autre rédaction suppose $u$ non nul. Le polynôme minimal ne figure pas au programme ; l'énoncé ci-dessus vaut pour tout $u$ (par exemple, le polynôme minimal de la matrice nulle est $X$).
+\end{encadre}
+
+% [R212]
+\begin{propriete}{Caractérisation des polynômes annulateurs (hors programme PTSI et PT)}{R212}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ et $P\in\K[X]$. Alors
+\[P(u)=0\iff\pi_u\mid P\iff P\equiv0\ [\pi_u].\]
+\end{propriete}
+
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'ensemble des polynômes annulateurs de $u$ est un idéal de l'anneau principal $\K[X]$. Cet idéal, non réduit à $0$, est engendré par un seul élément unitaire : le polynôme minimal.
+\end{encadre}
+
+% [R214]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Un endomorphisme d'un espace de dimension infinie n'admet pas toujours de polynôme minimal.
+\end{encadre}
+
+% [R215]
+\renvoiexemple{R215}{premiers polynômes minimaux}
+
+\subsubsection{Propriétés}
+
+% [R216]
+\begin{prop}{Polynôme minimal et similitude (hors programme PTSI et PT)}{R216}
+Soient $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, alors $\pi_A=\pi_B$.
+\end{prop}
+\principe{deux matrices semblables ont le même ensemble de polynômes annulateurs.}
+\renvoipreuve{R216}
+
+% [R217]
+\begin{prop}{Base de \texorpdfstring{$\K[u]$}{K[u]} (hors programme PTSI et PT)}{R217}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ non nul et $d=\deg\pi_u$. Alors la famille $(u^k)_{0\le k\le d-1}$ est une base de $\K[u]$. En particulier,
+\[\dim\K[u]=\deg\pi_u.\]
+\end{prop}
+\principe{la division euclidienne par $\pi_u$ montre que $\K[u]=\K_{d-1}[u]$ ; la liberté vient de la minimalité du degré de $\pi_u$.}
+\renvoipreuve{R217}
+
+% [R218]
+\begin{prop}{Polynôme minimal d'un endomorphisme induit (hors programme PTSI et PT)}{R218}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$, avec $F\neq\{0_E\}$. Alors le polynôme minimal de l'endomorphisme induit $u_F$ divise celui de $u$ :
+\[\pi_{u_F}\mid\pi_u.\]
+\end{prop}
+\principe{tout polynôme annulateur de $u$ annule $u_F$, donc en particulier $\pi_u$.}
+\renvoipreuve{R218}
+
+\subsubsection{Lien avec le polynôme caractéristique}
+
+% [R219]
+\begin{corol}{Le polynôme minimal divise le polynôme caractéristique (hors programme PTSI et PT)}{R219}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. Alors
+\[\pi_u\mid\chi_u,\qquad\text{donc}\qquad\deg\pi_u\le\dim E.\]
+\end{corol}
+\principe{d'après Cayley-Hamilton, $\chi_u$ annule $u$ ; c'est donc un multiple de $\pi_u$.}
+\renvoipreuve{R219}
+
+% [R220]
+\begin{thm}{Racines du polynôme minimal (hors programme PTSI et PT)}{R220}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ et $\lambda\in\K$. Alors
+\[\lambda\text{ est valeur propre de }u\iff\pi_u(\lambda)=0.\]
+Les racines de $\pi_u$ sont donc, comme pour $\chi_u$, exactement les valeurs propres de $u$.
+\end{thm}
+\principe{une racine de $\pi_u$ est racine de $\chi_u$ puisque $\pi_u$ divise $\chi_u$ ; réciproquement, on applique $\pi_u(u)=0$ à un vecteur propre.}
+\renvoipreuve{R220}
+
+% [R221]
+\begin{lemme}{Forme du polynôme minimal (hors programme PTSI et PT)}{R221}
+Soit $A\in\mathcal{M}_n(\K)$. On suppose que $\chi_A$ est scindé :
+\[\chi_A=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r},\]
+où $\lambda_1,\ldots,\lambda_r\in\K$ sont deux à deux distincts et $m_1,\ldots,m_r\ge1$. Alors
+\[\pi_A=(X-\lambda_1)^{d_1}\cdots(X-\lambda_r)^{d_r},\qquad\text{avec}\quad\forall i\in\intn{1}{r},\ 1\le d_i\le m_i.\]
+En particulier, si $\chi_A=(X-\lambda)^n$, alors $\pi_A=(X-\lambda)^d$ avec $1\le d\le n$.
+\end{lemme}
+\principe{les valeurs propres sont racines de $\pi_A$, et $\pi_A$ divise $\chi_A$.}
+\renvoipreuve{R221}
+
+% [R222]
+\renvoimethode{R222}{trouver le polynôme minimal d'une matrice}
+
+% [R223]
+\renvoiexemple{R223}{trois matrices nilpotentes}
+
+% [R224]
+\renvoiexemple{R224}{polynôme minimal d'une matrice diagonale}

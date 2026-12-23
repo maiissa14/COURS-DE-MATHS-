@@ -1,0 +1,198 @@
+\partieannexe{VII}{Polynômes d'endomorphismes}
+
+% [R193]
+\preuve{Théorème~\ref{e:R193} (première preuve)}{R193}
+L'application $P\mapsto P(u)$ est linéaire et c'est un morphisme d'anneaux : pour tous $P,Q\in\K[X]$ et $\lambda,\mu\in\K$,
+\begin{enumerate}[label=(\roman*)]
+\item $(\lambda P+\mu Q)(u)=\lambda P(u)+\mu Q(u)$ ;
+\item $(P\times Q)(u)=P(u)\circ Q(u)=Q(u)\circ P(u)$ ;
+\item $1(u)=\mathrm{id}_E$.
+\end{enumerate}
+Seule la propriété (ii) mérite quelques précisions. Soient deux polynômes $P=\sum\limits_{k=0}^{+\infty}a_kX^k$ et $Q=\sum\limits_{k=0}^{+\infty}b_kX^k$. Alors $PQ=\sum\limits_{(i,j)\in\N^2}a_ib_jX^{i+j}$. De plus, et c'est là le point clé, pour tous $i,j\in\N$, $u^i\circ u^j=u^{i+j}=u^j\circ u^i$. Par bilinéarité de la composition,
+\[(P\times Q)(u)=\sum_{(i,j)\in\N^2}a_ib_ju^{i+j}=\Bigl(\sum_{i=0}^{+\infty}a_iu^i\Bigr)\circ\Bigl(\sum_{j=0}^{+\infty}b_ju^j\Bigr)=P(u)\circ Q(u).\]
+\finpreuve
+
+\preuve{Théorème~\ref{e:R193} (deuxième preuve)}{R193b}
+Si $P=a_0+a_1X+\cdots+a_mX^m$ et $Q=b_0+b_1X+\cdots+b_\ell X^\ell$, alors
+\[PQ=a_0b_0+(a_0b_1+a_1b_0)X+\cdots\]
+Donc :
+\[\begin{aligned}P(A)\,Q(A)&=(a_0I_n+a_1A+\cdots)(b_0I_n+b_1A+\cdots)\\&=a_0b_0I_n+(a_0b_1+a_1b_0)A+\cdots\\&=(PQ)(A).\end{aligned}\]
+\finpreuve
+
+% [R198]
+\preuve{Proposition~\ref{e:R198}}{R198}
+Soient $P=\sum\limits_{k=0}^{+\infty}a_kX^k\in\K[X]$, $A\in\mathcal{M}_n(\K)$ et $S\in\mathrm{GL}_n(\K)$. Alors, pour tout $k\in\N$, $(S^{-1}AS)^k=S^{-1}A^kS$. Par combinaison linéaire,
+\[P(S^{-1}AS)=S^{-1}P(A)\,S.\]
+\finpreuve
+
+% [R199]
+\preuve{Lemme~\ref{e:R199}}{R199}
+Si $x\in F$, alors $u(x)\in F$ et donc $u(u(x))\in F$. Par récurrence sur $k$, on montre que $u^k(x)\in F$ pour tout $k\ge0$. Maintenant, si $P=\sum\limits_{k=0}^{m}a_kX^k$, alors $P(u)$ est l'endomorphisme défini par
+\[P(u)=a_0\,\mathrm{id}_E+a_1u+a_2u^2+\cdots+a_mu^m.\]
+Donc
+\[P(u)(x)=a_0x+a_1u(x)+a_2u^2(x)+\cdots+a_mu^m(x).\]
+Chaque terme $a_ku^k(x)$ appartient à $F$, donc $P(u)(x)\in F$ car $F$ est un espace vectoriel. Conclusion : $F$ est stable par $P(u)$.
+\finpreuve
+
+% [R200]
+\preuve{Théorème~\ref{e:R200}}{R200}
+Soit $P\in\K[X]$. Si $u\circ v=v\circ u$, alors $u^k\circ v=v\circ u^k$ pour tout $k\in\N$, et donc $P(u)\circ v=v\circ P(u)$. Ainsi,
+\[\forall x\in\operatorname{Ker}(P(u)),\quad P(u)(v(x))=v(P(u)(x))=v(0_E)=0_E.\]
+Ainsi, $\operatorname{Ker}(P(u))$ est stable par $v$. La démonstration est analogue pour $\operatorname{Im}(P(u))$.
+\finpreuve
+
+% [R201]
+\preuve{Définition~\ref{e:R201}, multiples d'un polynôme annulateur}{R201}
+Si $P(u)=0_{\mathcal{L}(E)}$, alors :
+\[\forall Q\in\K[X],\quad (PQ)(u)=Q(u)\circ P(u)=0_{\mathcal{L}(E)}.\]
+\finpreuve
+
+% [R203]
+\preuve{Lemme~\ref{e:R203}}{R203}
+Notons $n$ la dimension de $E$. Comme $\mathcal{L}(E)$ est de dimension $n^2$, la famille $(\mathrm{id}_E,u,\ldots,u^{n^2})$, qui comporte $n^2+1$ vecteurs, est nécessairement liée. Il existe donc $a_0,\ldots,a_{n^2}$ non tous nuls tels que $a_0\,\mathrm{id}_E+\cdots+a_{n^2}u^{n^2}=0_{\mathcal{L}(E)}$. Le polynôme $a_0+\cdots+a_{n^2}X^{n^2}$ est donc non nul et annule $u$.
+\finpreuve
+
+% [R204]
+\preuve{Propriété~\ref{e:R204}}{R204}
+En posant $\Delta=\operatorname{pgcd}(P,Q)$, le théorème de Bézout pour les polynômes donne :
+\[\exists(U,V)\in\K[X],\quad\Delta=UP+VQ.\]
+Donc $\Delta(u)=U(u)\circ P(u)+V(u)\circ Q(u)=0_{\mathcal{L}(E)}$.
+\finpreuve
+
+% [R205]
+\preuve{Théorème~\ref{e:R205} (première preuve)}{R205}
+Soit $x$ est vecteur propre de $u$, associé à une valeur propre $\lambda$. Comme $u(x)=\lambda x$, on a :
+\[\forall k\ge0,\quad u^k(x)=\lambda^kx,\]
+et plus généralement, pour tout polynôme $Q$ :
+\[Q(u)(x)=Q(\lambda)x.\]
+En particulier, comme $P(u)(x)=0$, on a $P(\lambda)x=0$, ce qui implique $P(\lambda)=0$ car $x\neq0$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R205} (deuxième preuve)}{R205b}
+Soient $P=\sum\limits_{k=0}^{+\infty}a_kX^k$ un polynôme annulateur de $u$ et $\lambda$ une valeur propre de $u$, associée au vecteur propre $x$. Alors
+\[P(u)(x)=\sum_{k=0}^{+\infty}a_ku^k(x)=\Bigl(\sum_{k=0}^{+\infty}a_k\lambda^k\Bigr)x=P(\lambda)x=0_E.\]
+Comme $x\neq0_E$, on a $P(\lambda)=0$.
+\finpreuve
+
+% [R208]
+\preuve{Théorème~\ref{e:R208} (première preuve)}{R208}
+On suppose $E$ de dimension finie $n$. Soient $u\in\mathcal{L}(E)$ et $x$ un vecteur non nul de $E$. Soit $q\in\intn{1}{n}$ le plus grand entier tel que la famille
+\[\bigl(x,u(x),\ldots,u^{q-1}(x)\bigr)\]
+soit libre. Alors la famille $\bigl(x,u(x),\ldots,u^{q-1}(x),u^q(x)\bigr)$ est liée et, plus précisément,
+\[c_0x+c_1u(x)+\cdots+c_{q-1}u^{q-1}(x)+u^q(x)=0\qquad(1)\]
+pour certains coefficients $c_0,\ldots,c_{q-1}\in\K$.
+
+Posons $F=\operatorname{Vect}\bigl(x,u(x),\ldots,u^{q-1}(x)\bigr)$. C'est un sous-espace vectoriel de $E$, de dimension $q$, stable par $u$. En effet, notons $b_0=x$, $b_1=u(x)$, \ldots, $b_{q-1}=u^{q-1}(x)$. Alors, pour $0\le k\le q-2$, on a $u(b_k)=b_{k+1}\in F$ ; et, par la relation (1),
+\[u(b_{q-1})=u^q(x)=-c_0b_0-c_1b_1-\cdots-c_{q-1}b_{q-1}\in F.\]
+De plus, la matrice de l'endomorphisme induit $u_F$ dans la base $\bigl(x,u(x),\ldots,u^{q-1}(x)\bigr)$ est
+\[A_F=\begin{pmatrix}0&\cdots&\cdots&0&-c_0\\1&\ddots&&\vdots&\vdots\\0&\ddots&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&1&-c_{q-1}\end{pmatrix}.\]
+C'est une matrice compagnon, donc
+\[\chi_{A_F}=\pm\bigl(X^q+c_{q-1}X^{q-1}+\cdots+c_0\bigr).\]
+D'après le résultat sur le polynôme caractéristique d'un endomorphisme induit, $\chi_{A_F}$ divise $\chi_u$, c'est-à-dire $\chi_u=Q\,\chi_{A_F}$ pour un certain polynôme $Q\in\K[X]$. On a alors :
+\[\begin{aligned}\chi_u(u)(x)&=\bigl(Q(u)\circ\chi_{A_F}(u)\bigr)(x)\\&=Q(u)\bigl(\chi_{A_F}(u)(x)\bigr)\\&=Q(u)\bigl(\pm(u^q(x)+c_{q-1}u^{q-1}(x)+\cdots+c_0x)\bigr)\\&=Q(u)(0)\\&=0.\end{aligned}\]
+Finalement, $\chi_u(u)(x)=0$ pour tout vecteur $x$ de $E$, et donc $\chi_u(u)=0$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R208} (deuxième preuve)}{R208b}
+Cette démonstration classique et instructive n'est pas exigible aux concours. Soit $u\in\mathcal{L}(E)$, $E$ étant de dimension finie. Montrer que $\chi_u(u)=0_{\mathcal{L}(E)}$ revient à montrer que :
+\[\forall x\in E,\quad\chi_u(u)(x)=0_E.\]
+La propriété étant immédiate pour $x=0_E$, on considère par la suite un vecteur $x$ fixé non nul.
+\begin{itemize}
+\item $E$ étant de dimension finie, l'ensemble non vide $\mathcal{N}_x=\{k\in\N^*\mid(x,u(x),\ldots,u^{k-1}(x))\text{ libre}\}$ est majoré. Notons $q$ son plus grand élément et $F=\operatorname{Vect}\bigl(x,u(x),\ldots,u^{q-1}(x)\bigr)$. Par maximalité de $q$,
+\[\exists a_0,a_1,\ldots,a_{q-1}\in\K,\quad u^q(x)=a_0x+a_1u(x)+\cdots+a_{q-1}u^{q-1}(x).\]
+\item $F$ est stable par $u$. En effet, $u(F)=\operatorname{Vect}\bigl(u(x),\ldots,u^{q-1}(x),u^q(x)\bigr)\subset F$.
+\item Considérons la matrice de l'endomorphisme induit $u_F$ dans la base $\bigl(x,u(x),\ldots,u^{q-1}(x)\bigr)$ :
+\[A_F=\operatorname{Mat}(u_F)=\begin{pmatrix}0&0&\cdots&0&a_0\\1&\ddots&\ddots&\vdots&a_1\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&1&a_{q-1}\end{pmatrix}.\]
+Son polynôme caractéristique est
+\[\chi_{u_F}=\chi_{A_F}=\begin{vmatrix}X&0&\cdots&0&-a_0\\-1&\ddots&\ddots&\vdots&-a_1\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&X&\vdots\\0&\cdots&0&-1&X-a_{q-1}\end{vmatrix}=X^q-\sum_{k=0}^{q-1}a_kX^k,\]
+par exemple au moyen de l'opération $L_1\leftarrow\sum\limits_{k=1}^{q}X^{k-1}L_k$. Comme $u^q(x)=a_0x+a_1u(x)+\cdots+a_{q-1}u^{q-1}(x)$, on vient de montrer que $\chi_{u_F}(u)(x)=0_E$.
+\item Comme $\chi_{u_F}$ divise $\chi_u$, il existe $P\in\K[X]$ tel que $\chi_u=P\times\chi_{u_F}$. Alors $\chi_u(u)=P(u)\circ\chi_{u_F}(u)$, donc :
+\[\chi_u(u)(x)=P(u)\bigl(\chi_{u_F}(u)(x)\bigr)=P(u)(0_E)=0_E.\]
+\end{itemize}
+C'est bien ce que l'on voulait démontrer.
+\finpreuve
+
+% [R171]
+\preuve{Résultat~\ref{e:R170}, par les polynômes annulateurs (hors programme PTSI et PT)}{R171}
+Montrons qu'une matrice $A\in\mathcal{M}_n(\C)$ est nilpotente si, et seulement si, son polynôme caractéristique est $X^n$.
+
+$(\Longrightarrow)$ Si $A$ est nilpotente, il existe $p\in\N^*$ tel que $X^p$ annule $A$. Donc $0$ est la seule valeur propre possible de $A$. Comme $A$ admet au moins une valeur propre (complexe), $\operatorname{Sp}(A)=\{0\}$, puis $\chi_A=X^n$.
+
+$(\Longleftarrow)$ Si $\chi_A=X^n$, d'après le théorème de Cayley-Hamilton, $A^n=0$, donc $A$ est nilpotente.
+
+On retrouve à nouveau la majoration de l'indice de nilpotence par la dimension de l'espace.
+\finpreuve
+
+% [R211]
+\preuve{Théorème~\ref{e:R211} (première preuve)}{R211}
+Notons $n=\dim E$. Soient $u$ un endomorphisme de $E$ et $\chi_u$ son polynôme caractéristique.
+\begin{itemize}
+\item Par le théorème de Cayley-Hamilton, le polynôme $\chi_u$ annule $u$. Ainsi, l'ensemble des polynômes $P$ non nuls vérifiant $P(u)=0$ n'est pas vide. Choisissons dans cet ensemble un polynôme $Q$ de degré minimal.
+\item Il est clair que tout polynôme multiple de $Q$ s'annule également en $u$. En effet, si $P=HQ$, alors $P(u)=H(u)\circ Q(u)=0$ car $Q(u)=0$.
+\item Réciproquement, soit $P\in\K[X]$ tel que $P(u)=0$. On effectue la division euclidienne de $P$ par $Q$ : on obtient $P=HQ+R$ avec $\deg R<\deg Q$. Ainsi
+\[P(u)=H(u)\circ Q(u)+R(u)=0.\]
+Comme de plus $Q(u)=0$, on en déduit que $R(u)=0$. Par l'absurde, si $R$ n'est pas le polynôme nul, alors on a obtenu un polynôme non nul qui annule $u$ et qui est de degré strictement inférieur à celui de $Q$ ; c'est contradictoire avec le choix de $Q$. Bilan : $R=0$. D'où $P=HQ$, c'est-à-dire que $Q$ divise $P$.
+\item Vérifions l'unicité d'un tel $Q$ s'il est choisi unitaire. Supposons qu'il existe $Q_1$ et $Q_2$, tous deux de degré minimal, unitaires et annulant $u$. Alors, par ce qui précède, $Q_1$ divise $Q_2$ et de même $Q_2$ divise $Q_1$, ce qui prouve que $Q_1=Q_2$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R211} (deuxième preuve)}{R211b}
+\begin{itemize}
+\item Comme $E$ est de dimension finie, l'ensemble $\{\deg P\mid P\in\K[X]\text{ non nul et }P(u)=0_{\mathcal{L}(E)}\}$ est une partie non vide de $\N$. Elle admet donc un plus petit élément, que l'on note $d$.
+\item Soit $\pi_u$ un polynôme annulateur de $u$ de degré $d$, que l'on suppose de plus unitaire afin de garantir l'unicité. Soit maintenant $P$ un polynôme annulateur quelconque de $u$. Par division euclidienne,
+\[\exists(Q,R)\in\K[X],\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
+De plus, $R(u)=P(u)-Q(u)\circ\pi_u(u)=0_{\mathcal{L}(E)}$. Comme $R$ annule $u$ et est de degré strictement inférieur au degré minimal $d$, on a $R=0$. Ce qui prouve bien que $P=Q\times\pi_u$.
+\end{itemize}
+\finpreuve
+
+% [R216]
+\preuve{Proposition~\ref{e:R216}}{R216}
+Deux matrices semblables ont en effet le même ensemble de polynômes annulateurs.
+\finpreuve
+
+% [R217]
+\preuve{Proposition~\ref{e:R217}}{R217}
+Posons, pour $u$ non nul, $d=\deg\pi_u$. Notons que $d\ge1$. Montrons par double inclusion que $\K[u]=\K_{d-1}[u]$, ce qui revient à prouver que la famille $(u^k)_{0\le k\le d-1}$ est génératrice.
+
+$(\supset)$ $\K_{d-1}[u]=\operatorname{Vect}_{0\le k\le d-1}(u^k)\subset\operatorname{Vect}_{k\in\N}(u^k)=\K[u]$.
+
+$(\subset)$ Soit $P\in\K[X]$. Montrons que $P(u)\in\operatorname{Vect}_{0\le k\le d-1}(u^k)$. Par division euclidienne,
+\[\exists(Q,R)\in\K[X],\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
+Donc $P(u)=R(u)\in\K_{d-1}[u]$. Ainsi, $\K[u]\subset\operatorname{Vect}_{0\le k\le d-1}(u^k)$.
+
+La famille $(u^k)_{0\le k\le d-1}$ est clairement libre : s'il existait $a_0,\ldots,a_{d-1}$ non tous nuls tels que $\sum\limits_{k=0}^{d-1}a_ku^k=0_{\mathcal{L}(E)}$, il existerait un polynôme annulateur non nul de degré strictement inférieur à celui de $\pi_u$, contradiction.
+
+La famille $(u^k)_{0\le k\le d-1}$ est donc une base de $\K[u]$ ; la dimension de ce dernier en découle.
+\finpreuve
+
+% [R218]
+\preuve{Proposition~\ref{e:R218}}{R218}
+Commençons par remarquer que les polynômes annulateurs de $u$ annulent $u_F$. En effet, si $P$ annule $u$,
+\[\forall x\in F,\quad P(u_F)(x)=P(u)(x)=0_E.\]
+Comme $\pi_{u_F}$ divise tous les polynômes annulateurs de $u_F$, il divise tous ceux de $u$, et en particulier $\pi_u$.
+\finpreuve
+
+% [R219]
+\preuve{Corollaire~\ref{e:R219}}{R219}
+C'est une conséquence immédiate du fait que $\pi_u$ divise tous les polynômes annulateurs de $u$ et du théorème de Cayley-Hamilton : $\pi_u$ divise $\chi_u$. Ainsi, $\deg\pi_u\le\dim E$.
+\finpreuve
+
+% [R220]
+\preuve{Théorème~\ref{e:R220} (première preuve)}{R220}
+$(\Longleftarrow)$ On sait que $\pi_u$ divise $\chi_u$ : $\chi_u=H\times\pi_u$ avec $H\in\K[X]$. Alors, si $\lambda$ est racine du polynôme minimal, $\pi_u(\lambda)=0$ et donc $\chi_u(\lambda)=H(\lambda)\times\pi_u(\lambda)=0$. Donc $\lambda$ est racine du polynôme caractéristique : c'est donc une valeur propre de $u$.
+
+$(\Longrightarrow)$ Réciproquement, supposons que $\lambda$ soit une valeur propre de $u$ et notons $x$ un vecteur propre, de sorte que $u(x)=\lambda x$. Alors, pour tout $k\ge0$, $u^k(x)=\lambda^kx$ et plus généralement, pour tout polynôme $P\in\K[X]$, $P(u)(x)=P(\lambda)x$. Donc $P(\lambda)$ est valeur propre de l'endomorphisme $P(u)$. On applique ceci au polynôme minimal $\pi_u$ : $\pi_u(u)(x)=\pi_u(\lambda)x$. Or, par définition du polynôme minimal, $\pi_u(u)$ est l'endomorphisme identiquement nul. Ainsi $\pi_u(u)(x)=0$, donc $\pi_u(\lambda)x=0$. Comme $x\neq0$, on a $\pi_u(\lambda)=0$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R220} (deuxième preuve, lorsque \texorpdfstring{$\chi_u$}{chi\_u} est scindé)}{R220b}
+Notons $\lambda_1,\ldots,\lambda_r$ les $r$ valeurs propres distinctes de $u\in\mathcal{L}(E)$. Elles sont déjà racines de $\pi_u$ en tant que polynôme annulateur :
+\[(X-\lambda_1)\times\cdots\times(X-\lambda_r)\mid\pi_u.\]
+Mais comme le polynôme minimal divise le polynôme caractéristique, on peut écrire, en notant $m_i$ la multiplicité de la valeur propre $\lambda_i$,
+\[\pi_u\mid(X-\lambda_1)^{m_1}\times\cdots\times(X-\lambda_r)^{m_r}.\]
+$\pi_u$ est donc de la forme $(X-\lambda_1)^{d_1}\times\cdots\times(X-\lambda_r)^{d_r}$ avec, pour tout $i\in\intn{1}{r}$, $1\le d_i\le m_i$.
+\finpreuve
+
+% [R221]
+\preuve{Lemme~\ref{e:R221}}{R221}
+C'est la fin de la deuxième preuve du théorème~\ref{e:R220}, appliquée à la matrice $A$ : les valeurs propres $\lambda_1,\ldots,\lambda_r$ sont racines de $\pi_A$, et $\pi_A$ divise $\chi_A=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$. Donc $\pi_A=(X-\lambda_1)^{d_1}\cdots(X-\lambda_r)^{d_r}$ avec $1\le d_i\le m_i$ pour tout $i\in\intn{1}{r}$.
+\finpreuve

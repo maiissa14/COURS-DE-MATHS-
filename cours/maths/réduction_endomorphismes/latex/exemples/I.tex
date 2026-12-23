@@ -1,0 +1,17 @@
+\partieannexe{I}{Sommes de sous-espaces et sous-espaces stables}
+
+% [R2]
+\exemple{Droites engendrées par une famille libre ou une base}{R2}
+\begin{itemize}
+  \item Si $(e_1,\dots,e_n)$ est une famille libre de $E$, alors les droites $\K e_1,\dots,\K e_n$ sont en somme directe.
+  \item Si $(e_1,\dots,e_n)$ est une base de $E$, alors les droites $\K e_1,\dots,\K e_n$ sont en somme directe dans $E$ :
+  \[E=\K e_1\oplus\dots\oplus\K e_n.\]
+\end{itemize}
+
+% [R10]
+\exemple{Rotation d'axe vertical de l'espace}{R10}
+Soit $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ la base canonique de $\R^3$. Soit $r_\theta$ la rotation d'axe vertical $\varepsilon_3$ et d'angle $\theta$. L'endomorphisme $r_\theta$ de $\R^3$ laisse invariants deux sous-espaces :
+\[F_1=\mathrm{Vect}(\varepsilon_1,\varepsilon_2)=\R\varepsilon_1\oplus\R\varepsilon_2\quad\text{et}\quad F_2=\mathrm{Vect}(\varepsilon_3)=\R\varepsilon_3.\]
+La matrice de $f$ dans cette base $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est la matrice
+\[\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.\]
+La matrice de cet exemple a une structure particulière : elle est diagonale par blocs, $F_1$ et $F_2$ étant stables (voir la traduction matricielle, I.B.2).

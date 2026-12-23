@@ -1,0 +1,23 @@
+\partieannexe{III}{Polynôme caractéristique}
+
+% [R75]
+\begin{methode}{Calculer un polynôme caractéristique sous forme factorisée}{R75}
+\seraccrocheA{III.A.3}
+\Pour calculer un polynôme caractéristique \textbf{sous forme factorisée} (cas d'une matrice $3\times3$) :
+\begin{enumerate}
+  \item On cherche à remplacer un des coefficients par $0$, mais \textbf{pas} un coefficient contenant $X$. On choisit donc deux coefficients d'une même ligne ou d'une même colonne et on cherche une combinaison linéaire qui annule ce coefficient, de façon à ce que les deux coefficients restants qui contiennent $X$ soient proportionnels, pour factoriser la ligne ou la colonne par $X-\lambda$ (où $\lambda$ est un scalaire). On commence par les coefficients $1$ ou $-1$ : c'est plus facile.
+  \item Dans la ligne ou la colonne où il y a un $0$ et deux scalaires, on cherche à remplacer un des deux scalaires par $0$, de façon à finir par un développement selon la ligne ou la colonne qui contient désormais deux $0$.
+\end{enumerate}
+\end{methode}
+
+% [R76]
+\begin{methode}{Déterminer les éléments propres en dimension finie}{R76}
+\seraccrocheA{III.A.3}
+\Pour déterminer les éléments propres de $u\in\mathcal{L}(E)$, où $E$ est un $\K$-espace vectoriel de dimension $n$ :
+\begin{enumerate}
+  \item On détermine la matrice $A$ de $u$ dans une base de $E$.
+  \item On calcule le polynôme caractéristique de $u$ : $\chi_u(X)=\det(XI_n-A)$.
+  \item On détermine ses racines dans $\K$.
+  \item Pour chaque valeur propre $\lambda$ de $u$, on détermine une base de $E_\lambda(u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$.
+\end{enumerate}
+\end{methode}

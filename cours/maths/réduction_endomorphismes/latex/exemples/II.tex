@@ -1,0 +1,222 @@
+\partieannexe{II}{Éléments propres}
+
+% [R15]
+\exemple{Deux transformations de $\R^2$}{R15}
+Voici deux transformations simples définies par une matrice.
+\begin{enumerate}[label=\arabic*.]
+\item
+\[
+h_2:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\2y\end{pmatrix}.
+\]
+L'application $h_2$ est une homothétie de $\R^2$ (centrée à l'origine). Toute droite passant par l'origine est globalement invariante par cette transformation : si un point est sur la droite, son image par $h_2$ y est aussi (mais elle n'est pas égale au point). On retient que n'importe quel vecteur $\begin{pmatrix}x\\y\end{pmatrix}$ est envoyé sur son double.
+\item
+\[
+v:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&3\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\3y\end{pmatrix}.
+\]
+L'application $v$ n'est plus une homothétie. Cependant l'axe $(Ox)$ est globalement invariant par $v$, de même que l'axe $(Oy)$. Un vecteur du type $\begin{pmatrix}x\\0\end{pmatrix}$ est envoyé sur son double, alors qu'un vecteur du type $\begin{pmatrix}0\\y\end{pmatrix}$ est envoyé sur son triple.
+\end{enumerate}
+
+% [R39]
+\exemple{Un vecteur propre d'une matrice d'ordre 3}{R39}
+Soient $A=\begin{pmatrix}5&-1&1\\-1&3&1\\-1&1&3\end{pmatrix}$ et $u$ l'endomorphisme de $\R^3$ canoniquement associé à $A$. Justifier que $x=(-1,-2,1)$ est un vecteur propre de $u$.
+
+Le vecteur $x$ est non nul. On a
+\[
+A\begin{pmatrix}-1\\-2\\1\end{pmatrix}=\begin{pmatrix}-2\\-4\\2\end{pmatrix},
+\]
+ainsi $u(x)=2x$. Finalement, $x$ est un vecteur propre de $u$ associé à la valeur propre $2$.
+
+% [R24]
+\exemple{Dérivation sur $\R[X]$}{R24}
+Soit $\varphi$ l'endomorphisme de $\R[X]$ défini par $\varphi(P)=P'$. Déterminer les valeurs propres de $\varphi$ et les sous-espaces propres associés.
+
+\textit{Méthode 1.} On utilise l'étude de la dérivation sur $\mathcal{C}^\infty(\R,\R)$ (page~\pageref{ex:R26}), en cherchant les fonctions polynomiales : seul $\lambda=0$ convient, et $E_0(\varphi)=\operatorname{Vect}(1)=\R_0[X]$ ; $\operatorname{Sp}(\varphi)=\{0\}$.
+
+\textit{Méthode 2.} On a $\varphi(P)=\lambda P\iff P'=\lambda P$ \quad(1), avec $P\neq 0$. Notons $d=\deg P$.
+\begin{itemize}
+\item Si $d=0$ : $P$ est une constante non nulle, et (1) $\iff 0=\lambda\times$ constante non nulle $\iff\lambda=0$.
+\item Si $d\geq 1$ : $\deg P'=\deg(\lambda P)$, donc $d-1=\begin{cases}d & \text{si }\lambda\neq 0\\ -\infty & \text{si }\lambda=0.\end{cases}$
+\end{itemize}
+
+\textit{Méthode 3.} Soit $P=\sum_{k=0}^{d}a_kX^k$ avec $a_d\neq 0$. On a $P'=\sum_{k=0}^{d-1}(k+1)a_{k+1}X^k=\sum_{k=1}^{d}ka_kX^{k-1}$. Si $d\neq 0$ :
+\[
+\begin{aligned}
+\varphi(P)=\lambda P &\iff P'=\lambda P\iff\sum_{k=0}^{d-1}(k+1)a_{k+1}X^k=\sum_{k=0}^{d}\lambda a_kX^k\\
+&\iff\begin{cases}a_1=\lambda a_0\\2a_2=\lambda a_1\\\quad\vdots\\d\,a_d=\lambda a_{d-1}\\0=\lambda a_d\end{cases}
+\iff\begin{cases}\lambda=0\\d\,a_d=0\quad(a_d\neq 0)\\\quad\vdots\\2a_2=0\\a_1=0\end{cases}\\
+&\iff\lambda=0 \text{ et }\deg P=0\iff\lambda=0 \text{ et }P=a_0.
+\end{aligned}
+\]
+
+\textit{Conclusion.} Pour des questions de degré, seul $0$ est valeur propre, et $E_0(\varphi)=\operatorname{Ker}\varphi=\R_0[X]=\operatorname{Vect}(1)$.
+
+% [R25]
+\exemple{Dérivation sur $\R_n[X]$}{R25}
+Soient $E=\R_n[X]$ l'espace des polynômes de degré au plus $n$ et $\varphi:E\to E$, $P\mapsto P'$. Pour des raisons de degré,
+\[
+P'=\lambda P\implies\lambda=0 \text{ et } P \text{ constant.}
+\]
+De plus, tout polynôme constant non nul est un vecteur propre de $\varphi$, de valeur propre associée $0$. Donc $\operatorname{Sp}(\varphi)=\{0\}$.
+
+% [R26]
+\exemple{Dérivation sur $\mathcal{C}^\infty(\R,\R)$}{R26}
+Soient $E=\mathcal{C}^\infty(\R,\R)$ (espace de dimension infinie) et $\varphi:E\to E$, $f\mapsto f'$. Déterminer les valeurs propres de $\varphi$ et les sous-espaces propres associés.
+
+Soient $\lambda$ une valeur propre de $\varphi$ et $f$ un vecteur propre associé ($f\neq 0_E$). Alors $\varphi(f)=\lambda f=f'$ : $f$ est solution de l'équation différentielle $y'=\lambda y\iff y'-\lambda y=0$, dont les solutions sont les $t\mapsto Ce^{\lambda t}$ avec $C\in\R$ (on peut choisir par exemple $f:t\mapsto e^{\lambda t}$). Aucune condition ne porte sur $\lambda$ : tous les réels sont candidats pour être valeur propre.
+
+Réciproquement, soit $\lambda\in\R$. La fonction $f:t\mapsto e^{\lambda t}$, non nulle, vérifie $\varphi(f)=\lambda f$, donc $\lambda$ est valeur propre de $\varphi$. Donc $\R\subset\operatorname{Sp}(\varphi)$, et $\operatorname{Sp}(\varphi)=\R$.
+
+Soit $\lambda\in\R$. On a
+\[
+\begin{aligned}
+f\in E_\lambda(\varphi)&\iff\varphi(f)=\lambda f\iff f'=\lambda f\\
+&\iff f:t\mapsto Ce^{\lambda t}\text{ avec }C\in\R\\
+&\iff f\in\operatorname{Vect}(t\mapsto e^{\lambda t}).
+\end{aligned}
+\]
+Donc $E_\lambda(\varphi)=\operatorname{Ker}(\varphi-\lambda\,\mathrm{id}_E)=\operatorname{Vect}(t\mapsto e^{\lambda t})$ et $E_\lambda(\varphi)=1$.
+
+% [R35]
+\exemple{Valeurs propres d'un endomorphisme de $\R[X]$}{R35}
+Ici, $X$ est l'indéterminée, et $P$, $Q$ sont des polynômes. Déterminer les valeurs propres de l'endomorphisme $u$ de $\R[X]$ défini par
+\[
+\forall P\in\R[X],\qquad u(P)=(X^2-X)P(1)+(X^2+X)P(-1).
+\]
+
+\textit{Analyse.} Soit $\lambda\in\R$. Supposons que $\lambda$ soit une valeur propre de $u$. Il existe alors un polynôme $P$ non nul tel que $u(P)=\lambda P$, soit
+\[
+\bigl(P(1)+P(-1)\bigr)X^2-\bigl(P(1)-P(-1)\bigr)X=\lambda P.\qquad(*)
+\]
+On distingue deux cas suivant que $\lambda$ est nul ou non.
+\begin{itemize}
+\item Si $\lambda=0$, puisque $(X,X^2)$ est libre dans $\R[X]$,
+\[
+\begin{cases}P(1)+P(-1)=0\\P(1)-P(-1)=0\end{cases}\iff P(1)=P(-1)=0.
+\]
+Le polynôme $P$ admet $1$ et $-1$ comme racines, donc il existe un polynôme $Q$ non nul tel que $P=(X-1)(X+1)Q$.
+\item Si $\lambda\neq 0$, alors $P=\dfrac{\bigl(P(1)+P(-1)\bigr)X^2-\bigl(P(1)-P(-1)\bigr)X}{\lambda}$ et $P\in\operatorname{Vect}(X,X^2)$. Il existe ainsi $(a,b)\neq(0,0)$ tel que $P=aX^2+bX$. La relation $(*)$ s'écrit alors
+\[
+2aX^2-2bX=\lambda(aX^2+bX),
+\]
+d'où $\begin{cases}a(\lambda-2)=0\\b(\lambda+2)=0.\end{cases}$ Puisque $(a,b)\neq(0,0)$, ce système équivaut à
+\[
+\begin{cases}a\neq 0\\\lambda=2\\b=0\end{cases}\qquad\text{ou}\qquad\begin{cases}b\neq 0\\\lambda=-2\\a=0.\end{cases}
+\]
+\end{itemize}
+Finalement, les valeurs propres possibles de $u$ sont $0$, $2$ et $-2$.
+
+\textit{Synthèse.} Vérifions que $0$, $2$ et $-2$ sont valeurs propres de $u$.
+\begin{itemize}
+\item Soit $Q$ un polynôme non nul et posons $P=(X-1)(X+1)Q$. Puisque $P(1)=P(-1)=0$, on a $u(P)=0$ : $0$ est valeur propre de $u$.
+\item On a $u(X^2)=2X^2$, donc $2$ est valeur propre de $u$.
+\item On a $u(X)=-2X$, donc $-2$ est valeur propre de $u$.
+\end{itemize}
+En résumé, $\operatorname{Sp}(u)=\{0,2,-2\}$, avec
+\[
+E_0(u)=\{(X^2-1)Q\mid Q\in\R[X]\},\quad E_2(u)=\operatorname{Vect}(X^2),\quad E_{-2}(u)=\operatorname{Vect}(X).
+\]
+
+% [R40]
+\exemple{Sous-espace propre de dimension 1 et commutation}{R40}
+Soient $E$ un $\C$-espace vectoriel, $u\in\mathcal{L}(E)$, $\lambda$ une valeur propre de $u$ et $v$ un endomorphisme de $E$ commutant avec $u$. On suppose que $\dim E_\lambda(u)=1$. Montrer que, si $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$, alors $x$ est un vecteur propre de $v$.
+
+Puisque $x$ est non nul, $(x)$ est une base de $E_\lambda(u)$, donc $E_\lambda(u)=\operatorname{Vect}(x)$.
+
+Montrons que $E_\lambda(u)$ est stable par $v$. Soit $y\in E_\lambda(u)$ ; montrons que $v(y)\in E_\lambda(u)$. Puisque $u$ et $v$ commutent, on a, par linéarité de $v$ :
+\[
+u\bigl(v(y)\bigr)=v\bigl(u(y)\bigr)=v(\lambda y)=\lambda v(y).
+\]
+Finalement $v(y)\in E_\lambda(u)$, et $E_\lambda(u)=\operatorname{Vect}(x)$ est stable par $v$. On en déduit que $x$ est un vecteur propre de $v$.
+
+% [R23]
+\exemple{Projection de $\R^n$ sur les $n-1$ premières coordonnées}{R23}
+Soit $p:\R^n\to\R^n$ l'application linéaire définie par $(x_1,\dots,x_{n-1},x_n)\mapsto(x_1,\dots,x_{n-1},0)$. Géométriquement, $p$ est une projection sur $\R^{n-1}\times\{0\}\subset\R^n$. Notons $(\varepsilon_1,\dots,\varepsilon_n)$ la base canonique de $\R^n$. Alors
+\[
+p(\varepsilon_1)=\varepsilon_1,\quad p(\varepsilon_2)=\varepsilon_2,\quad\dots,\quad p(\varepsilon_{n-1})=\varepsilon_{n-1}\quad\text{et}\quad p(\varepsilon_n)=0.
+\]
+Ainsi $\varepsilon_1,\dots,\varepsilon_{n-1}$ sont des vecteurs propres associés à la valeur propre $1$, et $\varepsilon_n$ est un vecteur propre associé à la valeur propre $0$. Conclusion : $\operatorname{Sp}(p)=\{0,1\}$.
+
+Pour la valeur propre $0$, nous avions un seul vecteur propre $\varepsilon_n=(0,\dots,0,1)$, ainsi $E_0(p)=\R\varepsilon_n$. Pour la valeur propre $1$, nous avions trouvé $n-1$ vecteurs propres linéairement indépendants $\varepsilon_1,\dots,\varepsilon_{n-1}$. Plus précisément,
+\[
+\begin{aligned}
+E_1(p)=\operatorname{Ker}(p-\mathrm{id}_{\R^n})&=\operatorname{Vect}(\varepsilon_1,\dots,\varepsilon_{n-1})\\
+&=\{(x_1,\dots,x_{n-1},0)\in\R^n\mid x_1,\dots,x_{n-1}\in\R\}=\R^{n-1}\times\{0\}.
+\end{aligned}
+\]
+Nous avons bien
+\[
+\R^n=E_0(p)\oplus E_1(p)=\R\varepsilon_n\oplus\bigl(\R^{n-1}\times\{0\}\bigr).
+\]
+
+% [R52]
+\exemple{Liberté des fonctions exponentielles}{R52}
+Soit $\varphi:\mathcal{C}^\infty(\R)\to\mathcal{C}^\infty(\R)$, $f\mapsto f'$. Tout réel $\lambda$ est valeur propre de $\varphi$ et $x\mapsto e^{\lambda x}$ est un vecteur propre associé (page~\pageref{ex:R26}). On en déduit que la famille $(x\mapsto e^{\lambda x})_{\lambda\in\R}$ est libre, comme famille de vecteurs propres associés à des valeurs propres deux à deux distinctes (corollaire~\ref{e:R51}).
+
+En particulier, si $\lambda_1<\lambda_2<\dots<\lambda_r$ et $f_i:x\mapsto e^{\lambda_ix}$, la famille $(f_1,\dots,f_r)$ est libre.
+
+% [R54]
+\exemple{Trois valeurs propres et une base de vecteurs propres}{R54}
+Soit $u:\R^3\to\R^3$ définie par
+\[
+u(x,y,z)=(-2x-2y+2z,\ -3x-y+3z,\ -x+y+z).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item \textit{Écriture matricielle.} La matrice canoniquement associée à $u$ est
+\[
+A=\begin{pmatrix}-2&-2&2\\-3&-1&3\\-1&1&1\end{pmatrix}.
+\]
+\item Le vecteur $x_1=(1,1,0)$ est propre : $u(1,1,0)=(-4,-4,0)$, c'est-à-dire $u(x_1)=-4x_1$. Ainsi $x_1$ est un vecteur propre associé à la valeur propre $\lambda_1=-4$. (Avec les matrices, on considère $x_1$ comme une colonne $Y_1$ et on calcule $AY_1=-4Y_1$.)
+\item $\lambda_2=2$ est valeur propre. Il s'agit de trouver un vecteur non nul de $\operatorname{Ker}(u-2\,\mathrm{id}_{\R^3})$. On calcule
+\[
+A-2I_3=\begin{pmatrix}-4&-2&2\\-3&-3&3\\-1&1&-1\end{pmatrix}.
+\]
+La colonne des coordonnées de $x_2=(0,1,1)$ est dans le noyau de $A-2I_3$, donc $u(x_2)-2x_2=0$, soit $u(x_2)=2x_2$ : $x_2$ est un vecteur propre associé à $\lambda_2=2$.
+\item $\lambda_3=0$ est valeur propre : on trouve de même que $x_3=(1,0,1)$ vérifie $u(x_3)=(0,0,0)=0\cdot x_3$. Ainsi $x_3$ est un vecteur propre associé à $\lambda_3=0$.
+\item On a trouvé $3$ valeurs propres, et il ne peut y en avoir davantage car la matrice $A$ est de taille $3\times 3$. Conclusion : $\operatorname{Sp}(u)=\{-4,2,0\}$.
+\end{enumerate}
+D'après le corollaire~\ref{e:R51}, $(x_1,x_2,x_3)$ est une famille libre de $\R^3$ (ce que l'on vérifie par un calcul direct). Trois vecteurs indépendants de $\R^3$ forment une base : $(x_1,x_2,x_3)$ est une base de vecteurs propres de $\R^3$. Ce que l'on peut aussi écrire
+\[
+\R^3=\R x_1\oplus\R x_2\oplus\R x_3\qquad\text{ou encore}\qquad\R^3=E_{-4}(u)\oplus E_2(u)\oplus E_0(u).
+\]
+
+% [R58]
+\exemple{Vérifier et trouver des vecteurs propres}{R58}
+Soit $A=\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}\in\mathcal{M}_3(\R)$.
+\begin{itemize}
+\item Vérifions que $Y_1=\begin{pmatrix}-1\\0\\1\end{pmatrix}$ est vecteur propre de $A$ :
+\[
+AY_1=\begin{pmatrix}2\\0\\-2\end{pmatrix}=-2\begin{pmatrix}-1\\0\\1\end{pmatrix}=-2Y_1.
+\]
+Donc $Y_1$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_1=-2$.
+\item Vérifions que $Y_2=\begin{pmatrix}0\\1\\-1\end{pmatrix}$ est vecteur propre de $A$ : on calcule $AY_2$ et on vérifie que $AY_2=13Y_2$. Donc $Y_2$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_2=13$.
+\item Vérifions que $\lambda_3=7$ est valeur propre de $A$. Il s'agit de trouver une colonne $Y_3$, de coefficients $y_1,y_2,y_3$, telle que $AY_3=7Y_3$ :
+\[
+\begin{aligned}
+AY_3=7Y_3&\iff\begin{pmatrix}y_1+3y_2+3y_3\\-2y_1+11y_2-2y_3\\8y_1-7y_2+6y_3\end{pmatrix}=\begin{pmatrix}7y_1\\7y_2\\7y_3\end{pmatrix}\\
+&\iff\begin{cases}-6y_1+3y_2+3y_3=0\\-2y_1+4y_2-2y_3=0\\8y_1-7y_2-y_3=0.\end{cases}
+\end{aligned}
+\]
+L'ensemble des solutions de ce système est $\left\{\begin{pmatrix}t\\t\\t\end{pmatrix}\;\middle|\;t\in\R\right\}$ : il est engendré par $Y_3=\begin{pmatrix}1\\1\\1\end{pmatrix}$. Ainsi $AY_3=7Y_3$, et $Y_3$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_3=7$.
+\end{itemize}
+
+% [R59]
+\exemple{Le nombre d'or comme valeur propre}{R59}
+Soit $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$. Le réel $\lambda=\dfrac{1+\sqrt5}{2}$ est une valeur propre de $A$. En effet,
+\[
+A\begin{pmatrix}1\\\lambda\end{pmatrix}=\lambda\begin{pmatrix}1\\\lambda\end{pmatrix}.
+\]
+
+% [R60]
+\exemple{Une rotation de l'espace}{R60}
+Soit
+\[
+A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}
+\]
+la matrice de la rotation de l'espace d'angle $\theta$ et d'axe $(Oz)$. Soit $\varepsilon_3$ le troisième vecteur de la base canonique. Alors $A_\theta\varepsilon_3=\varepsilon_3$ : $\varepsilon_3$ est un vecteur propre de $A_\theta$, associé à la valeur propre $1$.
+
+% [R61]
+\exemple{Le complexe $j$ comme valeur propre}{R61}
+Soit $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$. Le complexe $j=-\dfrac12+\mathrm{i}\dfrac{\sqrt3}{2}=e^{\mathrm{i}\frac{2\pi}{3}}$ est une valeur propre de $A$. En effet,
+\[
+A\begin{pmatrix}1\\j\end{pmatrix}=j\begin{pmatrix}1\\j\end{pmatrix}.
+\]

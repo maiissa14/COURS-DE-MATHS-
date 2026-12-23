@@ -1,0 +1,15 @@
+\partieannexe{VII}{Polynômes d'endomorphismes}
+
+% [R222]
+\begin{methode}{Trouver le polynôme minimal d'une matrice (hors programme PTSI et PT)}{R222}
+\seraccrocheA{VII.C.3}
+\Pour trouver le polynôme minimal d'une matrice $A\in\mathcal{M}_n(\K)$ :
+\begin{enumerate}
+\item calculer $\chi_A$ et le factoriser ;
+\item utiliser que $\pi_A$ divise $\chi_A$ et que ses racines sont exactement les valeurs propres de $A$ : si $\chi_A$ est scindé, $\pi_A=(X-\lambda_1)^{d_1}\cdots(X-\lambda_r)^{d_r}$ avec $1\le d_i\le m_i$ (lemme~\ref{e:R221}) ;
+\item tester les diviseurs possibles en les évaluant en $A$, et retenir le polynôme annulateur unitaire de plus petit degré.
+\end{enumerate}
+\textbf{Illustration.} Si $\chi_A=(X-2)^2(X-5)$, il n'y a que deux expressions possibles pour $\pi_A$ :
+\[\pi_A=(X-2)(X-5)\qquad\text{ou}\qquad\pi_A=(X-2)^2(X-5).\]
+Il suffit alors de calculer $(A-2I_n)(A-5I_n)$ pour pouvoir conclure.
+\end{methode}

@@ -1,0 +1,94 @@
+\partieannexe{V}{Trigonalisation et endomorphismes nilpotents}
+
+% [R150]
+\preuve{Coefficients diagonaux d'une matrice triangulaire semblable}{R150}
+Si $T$ est triangulaire, ses coefficients diagonaux sont nécessairement les valeurs propres de $T$, avec leur multiplicité. En effet, en notant $t_{i,i}$ les coefficients de la diagonale de $T$,
+\[\det(XI_n-T)=\prod_{i=1}^{n}(X-t_{i,i}).\]
+\finpreuve
+
+% [R153]
+\preuve{Théorème~\ref{e:R152} (hors programme PTSI et PT)}{R153}
+$\Longrightarrow$ Supposons l'endomorphisme $u$ trigonalisable. Il existe donc une base de $E$ dans laquelle la matrice de $u$ est de la forme
+\[\begin{pmatrix}\lambda_1&\times&\times\\0&\ddots&\times\\0&0&\lambda_n\end{pmatrix}.\]
+Son polynôme caractéristique est alors $\displaystyle\prod_{i=1}^{n}(X-\lambda_i)$ : il est scindé.
+
+$\Longleftarrow$ Raisonnons par récurrence sur la dimension de $E$.
+\begin{itemize}
+\item \textbf{Initialisation.} Le résultat est vrai en dimension $1$, puisque toute matrice représentative de $u$ est triangulaire supérieure.
+\item \textbf{Hérédité.} Supposons le résultat établi au rang $n-1$, montrons qu'il est encore vrai au rang $n$. Le polynôme caractéristique de $u$ étant scindé et de degré $n\ge 1$, il admet au moins une racine $\lambda$. En notant $e_1$ un vecteur propre associé, que l'on complète en une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$, la matrice de $u$ dans cette base est de la forme
+\[A=\begin{pmatrix}\lambda&\star\\0&A'\end{pmatrix}\qquad\text{où }A'\in\mathcal{M}_{n-1}(\K).\]
+On a $\chi_A=(X-\lambda)\chi_{A'}$. Le polynôme $\chi_{A'}$ étant scindé, par hypothèse de récurrence, la matrice $A'$ est trigonalisable. On peut alors écrire $T=P'^{-1}A'P'$ avec $P'\in GL_{n-1}(\K)$. Considérons alors la matrice
+\[P=\begin{pmatrix}1&0\\0&P'\end{pmatrix}\in GL_n(\K).\]
+En effectuant un produit par blocs, il vient
+\[\begin{aligned}P^{-1}AP&=\begin{pmatrix}1&0\\0&P'^{-1}\end{pmatrix}\begin{pmatrix}\lambda&\star\\0&A'\end{pmatrix}\begin{pmatrix}1&0\\0&P'\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P'^{-1}AP'\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T\end{pmatrix}.\end{aligned}\]
+Cette dernière matrice est bien triangulaire, ce qui achève la démonstration par récurrence.
+\end{itemize}
+\finpreuve
+
+% [R154]
+\preuve{Corollaire~\ref{e:R154}}{R154}
+Cela vient du théorème de d'Alembert-Gauss : tout polynôme à coefficients complexes est scindé sur $\C$.
+\finpreuve
+
+% [R157]
+\preuve{Propriété~\ref{e:R157}}{R157}
+\textbf{Première preuve.} La trace et le déterminant ne dépendent pas de la base choisie. On se place dans une base où la matrice de $u$ est triangulaire supérieure. On a juste à lire les résultats sur la diagonale.
+
+\textbf{Deuxième preuve.} On rappelle que, pour toute matrice $A\in\mathcal{M}_n(\K)$,
+\[\chi_A=X^n-\operatorname{tr}(A)X^{n-1}+\dots+(-1)^n\det(A).\]
+Il suffit de développer le polynôme caractéristique et d'identifier :
+\[\begin{aligned}\chi_A&=(X-\lambda_1)\times\dots\times(X-\lambda_n)\\&=X^n-\underbrace{(\lambda_1+\dots+\lambda_n)}_{=\operatorname{tr}(A)}X^{n-1}+\dots+(-1)^n\underbrace{\lambda_1\times\dots\times\lambda_n}_{=\det(A)}.\end{aligned}\]
+\finpreuve
+
+% [R159]
+\preuve{Proposition~\ref{e:R159} (hors programme PTSI et PT)}{R159}
+\begin{enumerate}
+\item Si $\lambda_1\neq\lambda_2$, comme $\chi_u$ est scindé à racines simples, $u$ est diagonalisable.
+\item Si $\lambda_1=\lambda_2=\lambda$ et si $u$ est diagonalisable, en notant $A$ la matrice de $u$ dans une base,
+\[A=PDP^{-1}=P\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}P^{-1}=\lambda I_2,\]
+et $u$ vaut alors $\lambda\,\mathrm{id}_E$.
+\item Sinon, $\dim E_\lambda(u)=1$. Soit $e_1\in E_\lambda(u)$, $e_1\neq 0_E$ ; on complète la famille libre $(e_1)$ en une base $(e_1,e_2)$ de $E$. Dans cette base,
+\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda&\times\\0&\lambda\end{pmatrix}.\]
+On peut toujours choisir $e_2$ de sorte que $\operatorname{Mat}(u)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$.
+\end{enumerate}
+\finpreuve
+
+% [R160]
+\preuve{Proposition~\ref{e:R160} (hors programme PTSI et PT)}{R160}
+\begin{enumerate}
+\item Si les $\lambda_i$ sont distincts, $\chi_u$ étant scindé à racines simples, $u$ est diagonalisable.
+\item Si $\lambda_1$ est racine simple et si $\lambda_2=\lambda_3$ : lorsque $\dim E_{\lambda_2}(u)=2$, $u$ est diagonalisable ; lorsque $\dim E_{\lambda_2}(u)=1$, $u$ n'est pas diagonalisable. On choisit alors $e_1\in E_{\lambda_1}(u)$ et $e_2\in E_{\lambda_2}(u)$ non nuls, que l'on complète en une base $(e_1,e_2,e_3)$ de $E$, ce qui donne la forme annoncée.
+\item Si $\lambda$ est racine triple : lorsque $\dim E_\lambda(u)=3$, $u$ est diagonalisable et $u=\lambda\,\mathrm{id}_E$ ; lorsque $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$, ce qui donne la forme annoncée.
+\end{enumerate}
+\finpreuve
+
+% [R167]
+\preuve{Proposition~\ref{e:R167}}{R167}
+\textbf{Première preuve.} Soit $p$ l'indice de nilpotence d'un endomorphisme nilpotent $u$. Comme $u^{p-1}\neq 0_{\mathcal{L}(E)}$, il existe $x\in E$ tel que $u^{p-1}(x)\neq 0_E$. Montrons alors que la famille $\bigl(x,u(x),\dots,u^{p-1}(x)\bigr)$ est libre.
+
+Soit, pour cela, $(a_0,\dots,a_{p-1})\in\K^p$ tel que
+\[a_0x+a_1u(x)+\dots+a_{p-2}u^{p-2}(x)+a_{p-1}u^{p-1}(x)=0_E.\]
+On applique successivement $u,u^2,\dots,u^{p-1}$ de telle sorte que, par nilpotence,
+\[\begin{aligned}a_0x+a_1u(x)+\dots+a_{p-2}u^{p-2}(x)+a_{p-1}u^{p-1}(x)&=0_E\\a_0u(x)+a_1u^2(x)+\dots+a_{p-2}u^{p-1}(x)&=0_E\\&\;\,\vdots\\a_0u^{p-2}(x)+a_1u^{p-1}(x)&=0_E\\a_0u^{p-1}(x)&=0_E\end{aligned}\]
+Comme $u^{p-1}(x)\neq 0_E$, on trouve $a_0=0$ puis, en remontant, on a successivement $a_0=a_1=\dots=a_{p-1}=0$. Nous avons une famille libre de $p$ vecteurs. Nécessairement, $p\le\dim E$.
+
+\textbf{Deuxième preuve (hors programme PTSI et PT).} Matriciellement, si $A\in\mathcal{M}_n(\C)$ est nilpotente, alors $\chi_A=X^n$ (proposition~\ref{e:R170}) ; d'après le théorème de Cayley-Hamilton, $A^n=0$. On retrouve ainsi la majoration de l'indice de nilpotence par la dimension de l'espace.
+\finpreuve
+
+% [R169]
+\preuve{Proposition~\ref{e:R169}}{R169}
+Démontrons ce résultat par une approche matricielle.
+\begin{itemize}
+\item $\Longrightarrow$ Supposons la matrice $A$ nilpotente. Quitte à travailler dans $\C$, soient $\lambda$ une valeur propre de $A$ et $Y$ un vecteur propre associé. On a $AY=\lambda Y$ et une récurrence simple donne $A^nY=\lambda^nY=0$. Comme $Y\neq 0$, il vient $\lambda=0$. La seule valeur propre complexe de $A$ est $0$. Ainsi $\chi_A=X^n$ est scindé sur $\R$ comme sur $\C$ : la matrice est trigonalisable.
+\item $\Longleftarrow$ Si $A$ est trigonalisable et de valeurs propres toutes nulles, alors $A$ est semblable à
+\[T=\begin{pmatrix}0&\times&\times\\\vdots&\ddots&\times\\0&\cdots&0\end{pmatrix}.\]
+Or $T^n=0$ (via l'endomorphisme de $\K^n$ canoniquement associé). Il s'ensuit que $A^n=0$.
+\end{itemize}
+\finpreuve
+
+% [R170]
+\preuve{Proposition~\ref{e:R170} (hors programme PTSI et PT)}{R170}
+$\Longrightarrow$ Si $A$ est nilpotente, il existe $p\in\N^*$ tel que $X^p$ annule $A$. Donc $0$ est la seule valeur propre possible de $A$. Comme $A$ admet au moins une valeur propre (complexe), $\operatorname{Sp}(A)=\{0\}$, puis $\chi_A=X^n$.
+
+$\Longleftarrow$ Si $\chi_A=X^n$, d'après le théorème de Cayley-Hamilton, $A^n=0$, donc $A$ est nilpotente.
+\finpreuve

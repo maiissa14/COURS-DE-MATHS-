@@ -1,0 +1,243 @@
+\section{Réduction par les polynômes annulateurs}
+
+Les polynômes annulateurs d'un endomorphisme permettent de découper l'espace en sous-espaces stables, puis de réduire l'endomorphisme sur chacun d'eux.
+
+Dans cette partie, $P$ et $Q$ désignent des polynômes, la matrice de passage se note $S$ et $\pi_u$ (resp. $\pi_A$) désigne le polynôme minimal de $u$ (resp. de $A$).
+
+\subsection{Lemme des noyaux}
+
+\subsubsection{Cas de deux polynômes}
+
+% [R225]
+\begin{thm}{Lemme des noyaux pour deux polynômes (hors programme PTSI et PT)}{R225}
+Soient $E$ un $\K$-espace vectoriel (de dimension quelconque), $u\in\mathcal{L}(E)$ et $P_1,P_2\in\K[X]$. On suppose que $P_1$ et $P_2$ sont premiers entre eux. Alors
+\[\mathrm{Ker}\big((P_1P_2)(u)\big)=\mathrm{Ker}\big(P_1(u)\big)\oplus\mathrm{Ker}\big(P_2(u)\big).\]
+\end{thm}
+\principe{écrire une relation de Bézout entre $P_1$ et $P_2$ et l'appliquer à $u$ ; en déduire que l'intersection est nulle ; vérifier que chaque noyau est inclus dans $\mathrm{Ker}\big((P_1P_2)(u)\big)$ ; décomposer enfin un vecteur de ce noyau à l'aide de la relation de Bézout.}
+\renvoipreuve{R225}
+
+\subsubsection{Cas général}
+
+Le résultat précédent s'étend, par récurrence, à un nombre quelconque de polynômes.
+
+% [R226]
+\begin{thm}{Lemme des noyaux, cas général (hors programme PTSI et PT)}{R226}
+Soient $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à deux premiers entre eux, de produit $P=P_1\cdots P_r$. Alors
+\[\mathrm{Ker}\big(P(u)\big)=\bigoplus_{i=1}^{r}\mathrm{Ker}\big(P_i(u)\big).\]
+\end{thm}
+
+% [R227]
+\begin{corol}{Décomposition de l'espace par un polynôme annulateur (hors programme PTSI et PT)}{R227}
+Soient $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à deux premiers entre eux, de produit $P$. On suppose que $P$ annule $u$. Alors
+\[E=\bigoplus_{i=1}^{r}\mathrm{Ker}\big(P_i(u)\big),\]
+et chacun des sous-espaces $\mathrm{Ker}\big(P_i(u)\big)$ est stable par $u$.
+\end{corol}
+
+\subsection{Diagonalisation}
+
+\subsubsection{Critère par les polynômes annulateurs}
+
+On dit qu'un polynôme $P\in\K[X]$ est \textbf{scindé à racines simples} sur $\K$ lorsqu'il s'écrit $P=a(X-\lambda_1)\cdots(X-\lambda_r)$ avec $a\in\K^*$ et $\lambda_1,\ldots,\lambda_r\in\K$ deux à deux distincts.
+
+% [R228]
+\begin{thm}{Diagonalisabilité et polynômes annulateurs (hors programme PTSI et PT)}{R228}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $u$ est diagonalisable ;
+  \item il existe un polynôme scindé à racines simples sur $\K$ qui annule $u$ ;
+  \item le polynôme minimal $\pi_u$ est scindé à racines simples sur $\K$.
+\end{enumerate}
+Les mêmes équivalences valent pour une matrice $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+\principe{(ii) et (iii) sont équivalentes car $\pi_u$ divise tout polynôme annulateur ; si un polynôme scindé à racines simples annule $u$, le lemme des noyaux décompose $E$ en somme directe de noyaux $\mathrm{Ker}(u-\lambda_i\mathrm{id}_E)$ ; réciproquement, si $u$ est diagonalisable, le produit des $X-\lambda_i$ sur les valeurs propres annule $u$.}
+\renvoipreuve{R228}
+
+% [R228]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Il est inutile de chercher le polynôme minimal si l'on dispose d'un polynôme annulateur à racines simples. Pour que $A$ soit diagonalisable, $\pi_A$ ne doit contenir aucun facteur de la forme $(X-\lambda)^{\alpha}$ avec $\alpha>1$. Dans la démonstration (ii) $\Longrightarrow$ (i), $\mathrm{Ker}(u-\lambda_i\mathrm{id}_E)$ n'est pas nécessairement un sous-espace propre : il peut être nul.
+\end{encadre}
+
+% [R229]
+\renvoiexemple{R229}{projecteurs et symétries}
+% [R230]
+\renvoiexemple{R230}{une matrice non diagonalisable}
+
+\subsubsection{Endomorphisme induit}
+
+% [R231]
+\begin{corol}{Diagonalisabilité d'un endomorphisme induit}{R231}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$. On suppose que $u$ est diagonalisable, que $F\neq\{0_E\}$ et que $F$ est stable par $u$. Alors l'endomorphisme $u_F$ induit par $u$ sur $F$ est diagonalisable.
+\end{corol}
+% [R232]
+\principe{un polynôme annulateur de $u$ annule aussi $u_F$ ; le polynôme minimal de $u$ est scindé à racines simples ; on conclut par le critère de diagonalisabilité.}
+\renvoipreuve{R232}
+
+\subsection{Sous-espaces caractéristiques}
+
+\subsubsection{Définition et dimension}
+
+% [R233]
+\begin{prop}{Trigonalisabilité et polynômes annulateurs (hors programme PTSI et PT)}{R233}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $u$ est trigonalisable ;
+  \item le polynôme minimal $\pi_u$ est scindé sur $\K$ ;
+  \item $u$ admet un polynôme annulateur scindé sur $\K$.
+\end{enumerate}
+\end{prop}
+
+% [R234]
+\begin{defn}{Sous-espace caractéristique (hors programme PTSI et PT)}{R234}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$, $\lambda\in\mathrm{Sp}(u)$ et $m=m_\lambda(u)$ la multiplicité de la valeur propre $\lambda$. On appelle \textbf{sous-espace caractéristique} de $u$ associé à $\lambda$ le sous-espace
+\[F_\lambda(u)=\mathrm{Ker}\big((u-\lambda\,\mathrm{id}_E)^{m}\big).\]
+\end{defn}
+
+La notation $F_\lambda(u)$ n'a rien d'universel. On note $F_i=F_{\lambda_i}(u)$.
+
+% [R235]
+\begin{propriete}{Décomposition en sous-espaces caractéristiques (hors programme PTSI et PT)}{R235}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. On suppose que $\chi_u$ est scindé sur $\K$ et l'on écrit $\chi_u=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$, où $\lambda_1,\ldots,\lambda_r$ sont les valeurs propres distinctes de $u$. Alors
+\[E=\bigoplus_{i=1}^{r}\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big)=\bigoplus_{i=1}^{r}F_i,\]
+et chaque $F_i$ est stable par $u$.
+\end{propriete}
+\principe{les facteurs $(X-\lambda_i)^{m_i}$ sont deux à deux premiers entre eux ; le théorème de Cayley-Hamilton assure que $\chi_u$ annule $u$ ; on applique le lemme des noyaux.}
+\renvoipreuve{R235}
+
+% [R235]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Cette décomposition ne requiert qu'une condition : le caractère scindé de $\chi_u$ (ou de $\pi_u$, l'un ne va pas sans l'autre). Cette condition est toujours vérifiée, quitte à travailler dans une extension du corps $\K$.
+\end{encadre}
+
+% [R236]
+\begin{prop}{Dimension d'un sous-espace caractéristique (hors programme PTSI et PT)}{R236}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$, $\lambda\in\mathrm{Sp}(u)$ et $m=m_\lambda(u)$. Alors
+\[\dim\mathrm{Ker}\big((u-\lambda\,\mathrm{id}_E)^{m}\big)=m.\]
+\end{prop}
+\principe{écrire $\chi_u=(X-\lambda)^mQ$ et décomposer $E$ par le lemme des noyaux ; étudier les endomorphismes induits sur les deux sous-espaces stables ; comparer les polynômes caractéristiques.}
+\renvoipreuve{R236}
+
+% [R237]
+\renvoiexemple{R237}{sous-espaces propre et caractéristique}
+
+% [R238]
+\begin{prop}{Exposant du polynôme minimal (hors programme PTSI et PT)}{R238}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. On suppose que $\chi_u$ est scindé et l'on note $\lambda_1,\ldots,\lambda_r$ les valeurs propres distinctes de $u$, avec
+\[\chi_u=\prod_{i=1}^{r}(X-\lambda_i)^{m_i}\qquad\text{et}\qquad\pi_u=\prod_{i=1}^{r}(X-\lambda_i)^{d_i}.\]
+Alors, pour tout $i\in\intn{1}{r}$,
+\[F_i=\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{m_i}\big)=\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{d_i}\big).\]
+\end{prop}
+\principe{appliquer le lemme des noyaux à $\chi_u$ et à $\pi_u$ ; utiliser l'inclusion des noyaux, puis égaliser les dimensions.}
+\renvoipreuve{R238}
+
+\subsubsection{Réduction par blocs triangulaires}
+
+% [R239]
+\begin{thm}{Homothétie plus nilpotent (hors programme PTSI et PT)}{R239}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. On suppose qu'il existe un polynôme scindé annulant $u$. Alors $E$ est la somme directe de sous-espaces stables par $u$, sur chacun desquels $u$ induit la somme d'une homothétie et d'un endomorphisme nilpotent.
+\end{thm}
+\principe{décomposer $E$ en somme des sous-espaces caractéristiques $F_i$ ; sur $F_i$, la seule valeur propre de l'endomorphisme induit $u_i$ est $\lambda_i$ ; vérifier que $u_i-\lambda_i\mathrm{id}_{F_i}$ est nilpotent.}
+\renvoipreuve{R239}
+
+% [R240]
+\begin{thm}{Réduction par blocs triangulaires (hors programme PTSI et PT)}{R240}
+Soit $A\in\mathcal{M}_n(\K)$. On suppose qu'il existe un polynôme scindé annulant $A$. Alors $A$ est semblable à une matrice diagonale par blocs de la forme
+\[\begin{pmatrix}T_1&&\\&\ddots&\\&&T_r\end{pmatrix},\quad\text{où, pour tout }i\in\intn{1}{r},\quad T_i=\begin{pmatrix}\lambda_i&&\ast\\&\ddots&\\0&&\lambda_i\end{pmatrix}\in\mathcal{M}_{m_i}(\K).\]
+\end{thm}
+\principe{c'est la traduction matricielle du théorème~\ref{e:R239}, dans une base adaptée à la somme directe des sous-espaces caractéristiques.}
+\renvoipreuve{R239}
+
+% [R241]
+\begin{center}
+\textit{Figure à extraire : L2, page 10, schéma de la matrice $T_i$, triangulaire supérieure, avec $\lambda_i$ sur la diagonale (hors programme PTSI et PT).}
+\end{center}
+
+\subsection{Endomorphismes qui commutent}
+
+\subsubsection{Diagonalisation simultanée}
+
+% [R242]
+\begin{prop}{Diagonalisation simultanée}{R242}
+Soient $E$ de dimension finie et $u,v\in\mathcal{L}(E)$. On suppose que $u$ et $v$ sont diagonalisables et que $u\circ v=v\circ u$. Alors il existe une base de diagonalisation commune à $u$ et $v$.
+
+Version matricielle : si $A,B\in\mathcal{M}_n(\K)$ sont diagonalisables et si $AB=BA$, alors il existe $S\in\mathrm{GL}_n(\K)$ telle que les matrices $S^{-1}AS$ et $S^{-1}BS$ soient toutes deux diagonales.
+\end{prop}
+\principe{décomposer $E$ en sous-espaces propres de $u$, stables par $v$ ; diagonaliser l'endomorphisme induit par $v$ sur chacun ; concaténer les bases obtenues.}
+\renvoipreuve{R242}
+
+% [R243]
+\begin{propriete}{Diagonalisation simultanée de plusieurs endomorphismes}{R243}
+Soient $E$ de dimension finie et $u_1,\ldots,u_q\in\mathcal{L}(E)$. On suppose que les $u_i$ sont diagonalisables et que $u_i\circ u_j=u_j\circ u_i$ pour tous $i,j\in\intn{1}{q}$. Alors il existe une base de diagonalisation commune à $u_1,\ldots,u_q$.
+\end{propriete}
+
+Ce résultat s'obtient par récurrence à partir de la proposition~\ref{e:R242}.
+
+\subsubsection{Racines carrées d'un endomorphisme}
+
+Étant donné $u\in\mathcal{L}(E)$ diagonalisable, on cherche les endomorphismes $v$ tels que $v^2=u$.
+
+% [R244]
+\renvoimethode{R244}{racines carrées d'un endomorphisme diagonalisable}
+% [R245]
+\renvoiexemple{R245}{racines carrées d'une matrice scalaire}
+
+\subsubsection{Commutant d'un endomorphisme}
+
+% [R246]
+\begin{defn}{Commutant}{R246}
+Soit $u\in\mathcal{L}(E)$. On appelle \textbf{commutant} de $u$ l'ensemble
+\[\mathcal{C}(u)=\{v\in\mathcal{L}(E)\mid u\circ v=v\circ u\}.\]
+\end{defn}
+
+% [R246]
+\begin{prop}{Structure du commutant}{R246b}
+Soit $u\in\mathcal{L}(E)$. Alors $\mathcal{C}(u)$ est une sous-algèbre de $\mathcal{L}(E)$.
+\end{prop}
+
+% [R247]
+\begin{prop}{Commutant et polynômes en \texorpdfstring{$u$}{u} (hors programme PTSI et PT)}{R247}
+Soit $u\in\mathcal{L}(E)$. Alors $\K[u]\subset\mathcal{C}(u)$.
+\end{prop}
+
+% [R248]
+\begin{propriete}{Commutant d'un endomorphisme diagonalisable}{R248}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. On suppose que $u$ est diagonalisable, de valeurs propres distinctes $\lambda_1,\ldots,\lambda_r$, de multiplicités $m_1,\ldots,m_r$. Alors
+\[\dim\mathcal{C}(u)=\sum_{i=1}^{r}m_i^2,\]
+et l'application
+\[\Phi:\ \begin{aligned}[t]\mathcal{C}(u)&\longrightarrow\mathcal{L}\big(E_{\lambda_1}(u)\big)\times\cdots\times\mathcal{L}\big(E_{\lambda_r}(u)\big)\\ v&\longmapsto\big(v_{E_{\lambda_1}(u)},\ldots,v_{E_{\lambda_r}(u)}\big)\end{aligned}\]
+est un isomorphisme d'espaces vectoriels.
+\end{propriete}
+\principe{dans une base adaptée à la somme directe des sous-espaces propres, la matrice d'un endomorphisme qui commute avec $u$ est diagonale par blocs, et réciproquement ; on compte les coefficients libres.}
+\renvoipreuve{R248}
+
+\subsection{Dunford et Jordan}
+
+\subsubsection{Décomposition de Dunford}
+
+Dans la suite, on note $u=\delta+\nu$ la décomposition de Dunford ($\delta$ diagonalisable, $\nu$ nilpotent) et $p_i$ le projecteur sur $F_i$ parallèlement à la somme des autres sous-espaces caractéristiques.
+
+% [R249]
+\begin{thm}{Décomposition de Dunford (hors programme PTSI et PT)}{R249}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$ admettant un polynôme annulateur scindé. Alors il existe un unique couple $(\delta,\nu)\in\mathcal{L}(E)^2$ tel que :
+\[u=\delta+\nu,\qquad\delta\text{ diagonalisable},\qquad\nu\text{ nilpotent},\qquad\delta\circ\nu=\nu\circ\delta.\]
+\end{thm}
+\principe{existence : recoller, sur chaque sous-espace caractéristique, l'homothétie de rapport $\lambda_i$ et la partie nilpotente à l'aide des projecteurs $p_i$ ; unicité : un autre couple $(\delta',\nu')$ commute avec $(\delta,\nu)$ ; alors $\delta-\delta'=\nu'-\nu$ est à la fois diagonalisable et nilpotent, donc nul.}
+\renvoipreuve{R249}
+
+% [R250]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+La décomposition de Dunford sert au calcul de puissances, mais aussi d'exponentielles. Comme $\delta$ et $\nu$ commutent,
+\[\exp(u)=\exp(\delta+\nu)=\exp(\delta)\circ\exp(\nu),\]
+avec
+\[\exp(\delta)=\sum_{i=1}^{r}\mathrm{e}^{\lambda_i}p_i\qquad\text{et}\qquad\exp(\nu)=\sum_{k=0}^{n}\frac{\nu^k}{k!}.\]
+\end{encadre}
+
+\subsubsection{Réduction de Jordan}
+
+% [R251]
+\begin{encadre}{Remarque : réduction de Jordan (hors programme PTSI et PT)}
+Il existe une réduction plus fine que la précédente, la \textbf{réduction de Jordan} (sans autre hypothèse que l'existence d'un polynôme annulateur scindé). Elle repose sur une décomposition de chaque sous-espace caractéristique $F_i$, de sorte à obtenir pour la partie nilpotente $\nu_i$ induite sur $F_i$ une matrice de la forme
+\[\mathrm{Mat}(\nu_i)=\begin{pmatrix}0&\varepsilon_{i,1}&0&\cdots&0\\\vdots&\ddots&\varepsilon_{i,2}&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\\vdots&&&\ddots&\varepsilon_{i,m_i-1}\\0&\cdots&\cdots&\cdots&0\end{pmatrix}\in\mathcal{M}_{m_i}(\K),\quad\text{où }\varepsilon_{i,1},\ldots,\varepsilon_{i,m_i-1}\in\{0,1\}.\]
+En construisant une base adaptée, la matrice de $u$ est alors de la forme
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&\varepsilon_{i,1}&0&\cdots&\cdots&\cdots&0\\0&\ddots&\ddots&\ddots&&&\vdots\\\vdots&\ddots&\lambda_1&\ddots&\ddots&&\vdots\\\vdots&&\ddots&\ddots&\ddots&\ddots&\vdots\\\vdots&&&\ddots&\lambda_r&\ddots&0\\\vdots&&&&\ddots&\ddots&\varepsilon_{r,m_r-1}\\0&\cdots&\cdots&\cdots&\cdots&0&\lambda_r\end{pmatrix}\in\mathcal{M}_n(\K),\]
+où $\varepsilon_{1,1},\ldots,\varepsilon_{r,m_r-1}\in\{0,1\}$.
+\end{encadre}
