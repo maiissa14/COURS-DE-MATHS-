@@ -2,7 +2,7 @@
 
 Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
-> **TU LIS : `travail/passages/P.md`, `travail/notations.md`, `travail/decisions.md`, `travail/plan.md` ; pour la partie I seulement, `travail/programme_chapitre.md` (et le début de `latex/main.tex` seulement si un environnement t'est inconnu).**
+> **TU LIS : `travail/passages/P.md`, `travail/notations.md`, `travail/decisions.md`, `travail/plan.md` ; pour la partie I seulement, `travail/programme_chapitre.md` (et le début de `latex/main.tex` seulement si un environnement t'est inconnu). En cas de relance seulement : tes propres fichiers `P.tex` (`corps/`, `preuves/`, `exemples/`, `methodes/`) et `travail/signalements/P.md`.**
 > **TU NE LIS PAS : les PDF, les sources entières, les autres parties du cours, les autres chapitres, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
 > **`latex/main.tex` : jamais au-delà de `\begin{document}`. N'ouvre aucun fichier d'une autre partie et ne liste aucun dossier : le format est entièrement décrit dans ce prompt.**
 
@@ -22,7 +22,7 @@ Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce
 6. Signalements de ta partie dans `travail/signalements/P.md` : contradictions traitées, énoncés complétés (énoncé, source+page, ajout, justification), passages illisibles, exemples sans correction, figures à extraire, changements de notation, et **les erreurs/incohérences repérées au format `ERREUR`**, chaque ligne commençant par le mot `ERREUR`, sans tiret ni puce (tu les recopies telles quelles dans le cours, sans les corriger, avec une proposition de correction).
 7. Respecte « LaTeX robuste » (la partie « Règles communes » de ce fichier) : titres de boîtes et de sections sans `$` nu, `\begin`/`\end` dans le même fichier.
 8. **Aucune compilation.** Ne lance pas XeLaTeX et n'installe rien : l'utilisatrice compile elle-même dans Overleaf. Relis mentalement les accolades `{…}` et les `\begin`/`\end` de ce que tu écris, sans relire tes fichiers.
-**Relance pour des lignes manquantes** (le message de lancement les liste) : ajoute seulement ces lignes à leur place dans tes fichiers existants, sans réécrire le reste.
+**Relance pour des lignes manquantes** (le message de lancement les liste) : ouvre tes fichiers existants de la partie P (autorisé dans ce seul cas) et ajoute seulement ces lignes à leur place, sans réécrire le reste ; complète aussi `travail/signalements/P.md` sans l'effacer.
 9. Commit + push **de tes fichiers seulement** sur `main` (`git pull --rebase origin main` avant `git push`). Réponse : nombre de lignes traitées, nombre de signalements.
 
 **Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.

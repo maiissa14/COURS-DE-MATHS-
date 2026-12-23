@@ -2,7 +2,7 @@
 
 Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
-> **TU LIS : les lignes ERREUR de `travail/signalements/*.md`, les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md` (et la page de source citée si besoin).**
+> **TU LIS : les lignes ERREUR de `travail/signalements/*.md`, les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md` (et la page de source citée si besoin) ; en cas de relance seulement, `travail/corrections.md`.**
 > **TU NE LIS PAS : les PDF, les sources entières, les parties entières, les autres chapitres, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
 
 
