@@ -1,0 +1,33 @@
+\partieannexe{III}{Diagonalisation}
+
+% [R138]
+\begin{methode}{Étudier la diagonalisabilité}{R138}
+\seraccrocheA{III.C.1}
+\Pour savoir si une matrice $A\in M_n(\K)$ (ou un endomorphisme) est diagonalisable, hors cas particulier :
+\begin{enumerate}
+  \item Calculer et factoriser le polynôme caractéristique $\chi_A$.
+  \item Si $\chi_A$ n'est pas scindé sur $\K$ : $A$ n'est pas diagonalisable. Sur $\C$, $\chi_A$ est toujours scindé.
+  \item Si $\chi_A$ est scindé à racines simples : $A$ est diagonalisable.
+  \item Si $\chi_A$ est scindé avec des racines multiples : pour chaque $\lambda\in\mathrm{Sp}(A)$, comparer $\dim E_\lambda(A)$ à $m_\lambda(A)$, avec, d'après le théorème du rang,
+  \[\dim E_\lambda(A)=n-\mathrm{rg}(\lambda I_n-A).\]
+  À ce stade, il n'est pas utile de déterminer une base de $E_\lambda(A)$.
+  \begin{itemize}
+    \item S'il existe $\lambda\in\mathrm{Sp}(A)$ tel que $\dim E_\lambda(A)\neq m_\lambda(A)$ : $A$ n'est pas diagonalisable.
+    \item Si $\dim E_\lambda(A)=m_\lambda(A)$ pour tout $\lambda\in\mathrm{Sp}(A)$ : $A$ est diagonalisable.
+  \end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R139]
+\begin{methode}{Diagonaliser une matrice}{R139}
+\seraccrocheA{III.C.2}
+\Pour diagonaliser $A\in M_n(\K)$, c'est-à-dire trouver, si elles existent, $P\in GL_n(\K)$ et $D$ diagonale telles que $A=PDP^{-1}$ :
+\begin{enumerate}
+  \item Calculer le polynôme caractéristique $\chi_A$.
+  \item Chercher les racines de $\chi_A$ : ce sont les valeurs propres de $A$. Si $\chi_A$ n'est pas scindé sur $\K$, $A$ n'est pas diagonalisable.
+  \item Pour chaque valeur propre $\lambda$, chercher une base de $E_\lambda(A)=\mathrm{Ker}(A-\lambda I_n)$, en résolvant $AV=\lambda V$.
+  \item Si $\dim E_\lambda(A)=m_\lambda(A)$ pour toute valeur propre $\lambda$, alors $A$ est diagonalisable ; sinon elle ne l'est pas.
+  \item Dans le cas diagonalisable, la réunion des bases des sous-espaces propres forme une base $(V_1,\dots,V_n)$ de vecteurs propres. Si $P$ est la matrice dont la $j$-ème colonne est $V_j$, alors $P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, où $\lambda_j$ est la valeur propre associée à $V_j$, chaque valeur propre $\lambda$ apparaissant $m_\lambda(A)$ fois.
+\end{enumerate}
+\textit{Cas de $n$ valeurs propres distinctes $\lambda_1,\dots,\lambda_n$ :} il suffit de chercher un vecteur propre $V_i$ pour chaque $\lambda_i$ ; la matrice $P$ de colonnes $V_1,\dots,V_n$ vérifie $P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$.
+\end{methode}

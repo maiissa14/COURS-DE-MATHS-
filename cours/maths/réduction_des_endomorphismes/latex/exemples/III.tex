@@ -1,0 +1,173 @@
+\partieannexe{III}{Diagonalisation}
+
+% [R119]
+\exemple{Une matrice non diagonalisable}{R119}
+Soit $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Clairement, $\mathrm{Sp}(A)=\{0\}$. Si $A$ était diagonalisable, on aurait
+\[A=P\begin{pmatrix}0&0\\0&0\end{pmatrix}P^{-1}=\begin{pmatrix}0&0\\0&0\end{pmatrix},\]
+ce qui est absurde. Remarquons par ailleurs que $E_0(A)=\mathrm{Vect}\left(\begin{pmatrix}1\\0\end{pmatrix}\right)$.
+
+% [R137]
+\exemple{Des 1 au-dessus de la diagonale}{R137}
+Soit $n\ge 2$ et
+\[A=\begin{pmatrix}0&1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\\vdots&&&\ddots&1\\0&\cdots&\cdots&\cdots&0\end{pmatrix}\in M_n(\K),\]
+définie par des $1$ au-dessus de la diagonale. Cette matrice n'est jamais diagonalisable. En effet :
+\begin{itemize}
+  \item $\det(A-XI_n)=(-1)^nX^n$ (la matrice est triangulaire, de diagonale nulle). Donc $\lambda=0$ est la seule valeur propre et $m_0(A)=n$.
+  \item Par contre, $E_0(A)=\mathrm{Ker}\,A$ est de dimension $\dim\mathrm{Ker}\,A<n$, car $A$ n'est pas la matrice nulle.
+  \item Comme $\dim E_0(A)<m_0(A)$, d'après le critère par le polynôme caractéristique, $A$ n'est pas diagonalisable.
+\end{itemize}
+
+% [R130]
+\exemple{La matrice de permutation circulaire}{R130}
+La matrice de permutation circulaire
+\[A=\begin{pmatrix}0&\cdots&\cdots&0&1\\1&0&\cdots&\cdots&0\\0&1&\ddots&&\vdots\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\cdots&0&1&0\end{pmatrix}\in M_n(\C)\]
+est diagonalisable sur $\C$. En effet :
+\begin{itemize}
+  \item $\det(A-XI_n)=(-1)^n(X^n-1)$ (voir les matrices compagnons) ;
+  \item les valeurs propres sont les racines $n$-ièmes de l'unité : $1,\ \mathrm{e}^{\mathrm{i}\frac{2\pi}{n}},\ \dots,\ \mathrm{e}^{\mathrm{i}\frac{2(n-1)\pi}{n}}$ ;
+  \item les racines sont simples ;
+  \item le polynôme caractéristique est scindé sur $\C$ ;
+  \item la matrice $A$ est donc diagonalisable (théorème~\ref{e:R128}).
+\end{itemize}
+
+% [R133]
+\exemple{Matrices symétriques réelles d'ordre 2}{R133}
+Toute matrice réelle symétrique $A=\begin{pmatrix}a&b\\b&d\end{pmatrix}$ est diagonalisable sur $\R$.
+
+On a $\mathrm{tr}\,A=a+d$ et $\det A=ad-b^2$. On en déduit, sans calculs, que
+\[\chi_A(X)=X^2-\mathrm{tr}(A)X+\det(A)=X^2-(a+d)X+ad-b^2.\]
+Sans les calculer, montrons que $\chi_A$ admet deux racines réelles. Le discriminant de l'équation $\chi_A(X)=0$ est
+\[\Delta=(a+d)^2-4(ad-b^2)=a^2+d^2-2ad+4b^2=(a-d)^2+4b^2.\]
+Cela prouve que $\Delta\ge 0$. Ainsi les deux racines $\lambda_1$ et $\lambda_2$ de $\chi_A$ sont réelles.
+\begin{itemize}
+  \item Si $\Delta>0$, ces deux racines sont réelles et distinctes. Ainsi $\chi_A(X)=(X-\lambda_1)(X-\lambda_2)$ est scindé à racines simples, donc $A$ est diagonalisable.
+  \item Si $\Delta=0$, alors $(a-d)^2=0$ et $b^2=0$. Donc $a=d$ et $b=0$ : $A$ est une matrice diagonale (donc diagonalisable).
+\end{itemize}
+
+% [R140]
+\exemple{Diagonalisabilité de trois matrices}{R140}
+Les matrices suivantes sont-elles diagonalisables ?
+\[A=\begin{pmatrix}5&1&-1\\2&4&-2\\1&-1&3\end{pmatrix},\quad B=\begin{pmatrix}8&-1&2\\7&0&2\\-18&3&-4\end{pmatrix},\quad C=\begin{pmatrix}0&1&0\\-1&0&1\\0&-1&0\end{pmatrix}.\]
+\begin{itemize}
+  \item $\chi_A=(X-2)(X-4)(X-6)$ : $A$ est diagonalisable.
+  \item $\chi_B=(X-2)(X-1)^2$ et $\dim E_1(B)=1$, donc $B$ n'est pas diagonalisable.
+  \item $\chi_C=X(X^2+2)$ : $C$ est diagonalisable dans $M_3(\C)$ mais pas dans $M_3(\R)$.
+\end{itemize}
+
+% [R141]
+\exemple{Une matrice diagonalisable}{R141}
+Montrer que la matrice $A=\begin{pmatrix}0&3&-1\\2&1&-1\\2&-3&3\end{pmatrix}$ est diagonalisable.
+\[\begin{aligned}
+\det(XI_3-A)&=\begin{vmatrix}X&-3&1\\-2&X-1&1\\-2&3&X-3\end{vmatrix}
+\underset{\ell_2\leftarrow\ell_2-\ell_3}{=}\begin{vmatrix}X&-3&1\\0&X-4&4-X\\-2&3&X-3\end{vmatrix}\\
+&=\begin{vmatrix}X&-2&1\\0&0&4-X\\-2&X&X-3\end{vmatrix}
+=-(4-X)\begin{vmatrix}X&-2\\-2&X\end{vmatrix}\quad(\text{développement selon }\ell_2)\\
+&=(X-4)(X^2-4)=(X-4)(X-2)(X+2).
+\end{aligned}\]
+$\chi_A$ est scindé sur $\R$ et à racines simples, donc $A$ est diagonalisable (trois valeurs propres simples). De plus, $1\le\dim E_\lambda(A)\le m_\lambda(A)$ ; or $m_{-2}(A)=m_2(A)=m_4(A)=1$, donc $\dim E_{-2}(A)=\dim E_2(A)=\dim E_4(A)=1$.
+
+% [R142]
+\exemple{Une matrice non diagonalisable d'ordre 3}{R142}
+La matrice $A=\begin{pmatrix}0&1&1\\1&2&-1\\-1&1&2\end{pmatrix}$ est-elle diagonalisable sur $\R$ ?
+
+On détermine le polynôme caractéristique de $A$ :
+\[\begin{aligned}
+\chi_A(X)&=(X-2)\begin{vmatrix}1&-1&-1\\1&X-2&1\\1&-1&X-2\end{vmatrix}\qquad(C_1\leftarrow C_1+C_2+C_3)\\
+&=(X-2)\begin{vmatrix}1&-1&-1\\0&X-1&2\\0&0&X-1\end{vmatrix}\qquad(L_i\leftarrow L_i-L_1)\\
+&=(X-2)(X-1)^2.
+\end{aligned}\]
+$\chi_A$ est scindé sur $\R$. Les valeurs propres de $A$ sont $2$ et $1$, de multiplicités respectives $1$ et $2$. Puisque $2$ est de multiplicité $1$, on sait que $\dim E_2(A)=1$.
+
+Recherche de la dimension de $E_1(A)=\mathrm{Ker}(A-I_3)$ : avec $L_2\leftarrow L_2+L_1$ et $L_3\leftarrow L_3-L_1$,
+\[\mathrm{rg}(A-I_3)=\mathrm{rg}\begin{pmatrix}-1&1&1\\1&1&-1\\-1&1&1\end{pmatrix}=\mathrm{rg}\begin{pmatrix}-1&1&1\\0&2&0\\0&0&0\end{pmatrix}=2.\]
+D'après le théorème du rang, $\dim\mathrm{Ker}(A-I_3)=3-2=1\neq m_1(A)=2$. La matrice $A$ n'est pas diagonalisable.
+
+% [R143]
+\exemple{Diagonalisation d'une matrice d'ordre 2}{R143}
+Diagonalisons la matrice $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$.
+\begin{enumerate}
+  \item On détermine ses valeurs propres :
+  \[\det(A-XI_2)=\begin{vmatrix}4-X&-2\\1&1-X\end{vmatrix}=(4-X)(1-X)+2=X^2-5X+6=(X-2)(X-3).\]
+  \item La matrice $A$ admet deux valeurs propres distinctes, $\lambda_1=2$ et $\lambda_2=3$. Par la proposition~\ref{e:R129}, elle est diagonalisable.
+  \item Déterminons une base de vecteurs propres. Pour $\lambda_1=2$ :
+  \[\begin{pmatrix}4&-2\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\2y\end{pmatrix}\iff x=y,\]
+  d'où le vecteur propre $V_1=\begin{pmatrix}1\\1\end{pmatrix}$. Pour $\lambda_2=3$ :
+  \[\begin{pmatrix}4&-2\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3x\\3y\end{pmatrix}\iff x=2y,\]
+  d'où le vecteur propre $V_2=\begin{pmatrix}2\\1\end{pmatrix}$.
+  \item Dans la base $(V_1,V_2)$, la matrice s'écrit $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Plus précisément, $D=P^{-1}AP$, où
+  \[P=\begin{pmatrix}1&2\\1&1\end{pmatrix}\quad\text{et}\quad P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}.\]
+\end{enumerate}
+
+% [R144]
+\exemple{Trois valeurs propres distinctes}{R144}
+Soit $A=\begin{pmatrix}1&0&0\\5&-4&0\\6&-6&2\end{pmatrix}$. Démontrons que $A$ est diagonalisable et trouvons une matrice $P$ telle que $P^{-1}AP$ soit diagonale.
+\begin{enumerate}
+  \item Calculons :
+  \[\det(A-XI_3)=\begin{vmatrix}1-X&0&0\\5&-4-X&0\\6&-6&2-X\end{vmatrix}=-(X-1)(X+4)(X-2).\]
+  \item Les valeurs propres de $A$ sont les réels $\lambda_1=1$, $\lambda_2=-4$ et $\lambda_3=2$. Il y a trois valeurs propres distinctes, donc, par la proposition~\ref{e:R129}, la matrice est diagonalisable.
+  \item Déterminons des vecteurs propres associés. Par exemple, pour $\lambda_2=-4$ :
+  \[\begin{aligned}
+  \begin{pmatrix}1&0&0\\5&-4&0\\6&-6&2\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}-4x\\-4y\\-4z\end{pmatrix}
+  &\iff\begin{cases}5x=0\\5x=0\\6x-6y+6z=0\end{cases}\\
+  &\iff\begin{cases}x=0\\y=z\end{cases}
+  \end{aligned}\]
+  L'ensemble des solutions est donc $\left\{\begin{pmatrix}0\\t\\t\end{pmatrix}\ \middle|\ t\in\R\right\}$, d'où le vecteur propre $V_2=\begin{pmatrix}0\\1\\1\end{pmatrix}$. De même, on trouve $V_1$ (associé à $\lambda_1=1$) et $V_3$ (associé à $\lambda_3=2$) :
+  \[V_1=\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad V_2=\begin{pmatrix}0\\1\\1\end{pmatrix},\qquad V_3=\begin{pmatrix}0\\0\\1\end{pmatrix}.\]
+  \item La base $(V_1,V_2,V_3)$ diagonalise la matrice $A$ : $D=P^{-1}AP$ avec
+  \[D=\begin{pmatrix}1&0&0\\0&-4&0\\0&0&2\end{pmatrix},\quad P=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\end{pmatrix},\quad P^{-1}=\begin{pmatrix}1&0&0\\-1&1&0\\1&-1&1\end{pmatrix}.\]
+\end{enumerate}
+
+% [R145]
+\exemple{Une valeur propre double}{R145}
+Soit $A=\begin{pmatrix}1&0&0\\0&1&0\\1&-1&2\end{pmatrix}$. Démontrons que $A$ est diagonalisable sur $\R$ et trouvons une matrice $P$ telle que $P^{-1}AP$ soit diagonale.
+\begin{enumerate}
+  \item Calculons :
+  \[\det(A-XI_3)=\begin{vmatrix}1-X&0&0\\0&1-X&0\\1&-1&2-X\end{vmatrix}=(1-X)^2(2-X).\]
+  \item Les valeurs propres sont les réels $1$, avec $m_1(A)=2$, et $2$, avec $m_2(A)=1$. Le polynôme caractéristique est de plus scindé sur $\R$.
+  \item Déterminons les sous-espaces propres, en notant $V=\begin{pmatrix}x\\y\\z\end{pmatrix}$.
+  \begin{itemize}
+    \item Pour la valeur propre double $1$ : $E_1(A)=\mathrm{Ker}(A-I_3)$ et
+    \[V\in E_1(A)\iff AV=V\iff\begin{cases}x=x\\y=y\\x-y+2z=z\end{cases}\iff x-y+z=0.\]
+    $E_1(A)=\left\{\begin{pmatrix}x\\y\\-x+y\end{pmatrix}\ \middle|\ x\in\R,\ y\in\R\right\}$ est donc un plan vectoriel dont, par exemple, les vecteurs $V_1=\begin{pmatrix}1\\0\\-1\end{pmatrix}$ et $V_2=\begin{pmatrix}0\\1\\1\end{pmatrix}$ forment une base.
+    \item Pour la valeur propre simple $2$ : $E_2(A)=\mathrm{Ker}(A-2I_3)$ et
+    \[V\in E_2(A)\iff AV=2V\iff\begin{cases}x=2x\\y=2y\\x-y+2z=2z\end{cases}\iff x=0\text{ et }y=0.\]
+    $E_2(A)=\left\{\begin{pmatrix}0\\0\\z\end{pmatrix}\ \middle|\ z\in\R\right\}$ est donc une droite vectorielle, dont le vecteur $V_3=\begin{pmatrix}0\\0\\1\end{pmatrix}$ est une base.
+  \end{itemize}
+  \item Les dimensions des sous-espaces propres sont égales aux multiplicités des valeurs propres correspondantes : $\dim E_1(A)=2=m_1(A)$ et $\dim E_2(A)=1=m_2(A)$. La matrice $A$ est donc diagonalisable.
+  \item Dans la base $(V_1,V_2,V_3)$, l'endomorphisme représenté par $A$ dans la base canonique a pour matrice
+  \[D=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}.\]
+  Autrement dit, si $P$ est la matrice de passage dont les colonnes sont $V_1$, $V_2$ et $V_3$, c'est-à-dire
+  \[P=\begin{pmatrix}1&0&0\\0&1&0\\-1&1&1\end{pmatrix},\]
+  alors $P^{-1}AP=D$.
+\end{enumerate}
+
+% [R147]
+\exemple{Une matrice d'ordre 3 à valeur propre double}{R147}
+Justifier que la matrice $A=\begin{pmatrix}5&2&4\\12&3&8\\-12&-4&-9\end{pmatrix}$ est diagonalisable, puis la diagonaliser.
+
+On détermine le polynôme caractéristique de $A$ :
+\[\begin{aligned}
+\chi_A(X)&=\begin{vmatrix}X-5&-2&-4\\-12&X-3&-8\\12&4&X+9\end{vmatrix}\qquad(L_3\leftarrow L_3+L_2)\\
+&=(X+1)\begin{vmatrix}X-5&-2&-4\\-12&X-3&-8\\0&1&1\end{vmatrix}\qquad(C_2\leftarrow C_2-C_3)\\
+&=(X+1)\begin{vmatrix}X-5&2&-4\\-12&X+5&-8\\0&0&1\end{vmatrix}\\
+&=(X+1)\big((X-5)(X+5)+24\big)=(X+1)(X^2-1)=(X-1)(X+1)^2.
+\end{aligned}\]
+$\chi_A$ est scindé sur $\R$. Les valeurs propres de $A$ sont $1$ et $-1$, avec $m_1(A)=1$ et $m_{-1}(A)=2$. Puisque $m_1(A)=1$, on sait que $E_1(A)$ est de dimension $1$.
+
+Recherche de la dimension de $E_{-1}(A)=\mathrm{Ker}(A+I_3)$ :
+\[\mathrm{rg}(A+I_3)=\mathrm{rg}\begin{pmatrix}6&2&4\\12&4&8\\-12&-4&-8\end{pmatrix}=1,\]
+car toutes les colonnes sont proportionnelles. D'après le théorème du rang, $\dim E_{-1}(A)=3-1=2$. Le théorème~\ref{e:R125} permet d'affirmer que $A$ est diagonalisable.
+
+Recherche d'une base de $E_{-1}(A)$ : en notant $V=\begin{pmatrix}x\\y\\z\end{pmatrix}$,
+\[V\in E_{-1}(A)\iff(A+I_3)V=0\iff 3x+y+2z=0.\]
+Les colonnes $V_1=\begin{pmatrix}1\\-3\\0\end{pmatrix}$ et $V_2=\begin{pmatrix}0\\2\\-1\end{pmatrix}$ appartiennent à $E_{-1}(A)$ et sont linéairement indépendantes : $(V_1,V_2)$ est une base de $E_{-1}(A)$.
+
+Recherche d'une base de $E_1(A)$ :
+\[\begin{aligned}
+V\in E_1(A)\iff(A-I_3)V=0&\iff\begin{cases}2x+y+2z=0\\6x+y+4z=0\\-6x-2y-5z=0\end{cases}\\
+&\underset{L_3\leftarrow L_3+L_2}{\iff}\begin{cases}2x+y+2z=0\\6x+y+4z=0\\y+z=0\end{cases}
+\iff\begin{cases}2x+z=0\\y+z=0.\end{cases}
+\end{aligned}\]
+Le vecteur $V_3=\begin{pmatrix}1\\2\\-2\end{pmatrix}$ dirige la droite $E_1(A)$.
+
+Soit $P=\begin{pmatrix}1&0&1\\-3&2&2\\0&-1&-2\end{pmatrix}$ : $P$ est inversible et vérifie $P^{-1}AP=\mathrm{diag}(-1,-1,1)$.

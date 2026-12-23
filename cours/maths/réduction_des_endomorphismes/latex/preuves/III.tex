@@ -1,0 +1,144 @@
+\partieannexe{III}{Diagonalisation}
+
+% [R114]
+\preuve{Théorème~\ref{e:R114}}{R114}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$.
+
+$(\Rightarrow)$ Supposons que $u$ soit diagonalisable. Il existe donc une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ telle que $\mathrm{Mat}_{\mathcal{B}}(u)=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, avec $\lambda_1,\dots,\lambda_n\in\K$ (pas forcément distincts). Donc, pour tout $i\in\intn{1}{n}$, $u(e_i)=\lambda_ie_i$ ; ainsi, pour tout $i\in\intn{1}{n}$, $e_i$ est un vecteur propre de $u$.
+
+$(\Leftarrow)$ Supposons qu'il existe une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ formée de vecteurs propres de $u$. Donc, pour tout $i\in\intn{1}{n}$, il existe $\lambda_i\in\K$ tel que $u(e_i)=\lambda_ie_i$. Alors
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&0\\&\ddots&\\0&&\lambda_n\end{pmatrix},\]
+donc $u$ est diagonalisable.
+\finpreuve
+
+% [R117]
+\preuve{Théorème~\ref{e:R117}}{R117}
+On démontre que, si $A$ est la matrice d'un endomorphisme $u$ dans une base $\mathcal{B}$ quelconque, alors $u$ est diagonalisable si et seulement si $A$ est diagonalisable.
+
+$(\Rightarrow)$ Soit $u$ un endomorphisme diagonalisable. Si $D$ est la matrice de $u$ dans une base $(e_1,\dots,e_n)$ formée de vecteurs propres, alors $D$ est diagonale : en effet, comme $u(e_i)=\lambda_ie_i$, le $i$-ème coefficient de la diagonale est $\lambda_i$. Si $A$ est la matrice de $u$ dans une base $\mathcal{B}$ quelconque, alors $A$ est semblable à la matrice $D$. Il existe donc $P$ inversible telle que $D=P^{-1}AP$ soit diagonale.
+
+$(\Leftarrow)$ Soit $A$ une matrice diagonalisable. L'endomorphisme $u$, considéré comme une application $u:\K^n\to\K^n$, s'écrit $u(V)=AV$, où les coordonnées de $V$ s'expriment dans la base canonique $(e_1,\dots,e_n)$ :
+\[e_1=\begin{pmatrix}1\\0\\0\\\vdots\end{pmatrix},\qquad e_2=\begin{pmatrix}0\\1\\0\\\vdots\end{pmatrix},\qquad\dots\]
+Soit $P$ une matrice telle que $D=P^{-1}AP$ soit diagonale. Notons $\lambda_1,\dots,\lambda_n$ les coefficients de la diagonale et $(V_1,\dots,V_n)$ les vecteurs colonnes de $P$. Ils s'obtiennent aussi comme $V_i=Pe_i$. Montrons que $V_i$ est un vecteur propre de $u$, associé à la valeur propre $\lambda_i$ :
+\[u(V_i)=AV_i=(PDP^{-1})(Pe_i)=PDe_i=P(\lambda_ie_i)=\lambda_i(Pe_i)=\lambda_iV_i.\]
+Comme $P$ est inversible, $(V_1,\dots,V_n)$ est une base de vecteurs propres.
+\finpreuve
+
+% [R120]
+\preuve{Propriété~\ref{e:R120}}{R120}
+Notons $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$. La relation $D=P^{-1}AP$ est équivalente à $AP=PD$. Avec $P=(V_1\ \dots\ V_n)$, on a
+\[AP=(AV_1\ \dots\ AV_n)\quad\text{et}\quad PD=(\lambda_1V_1\ \dots\ \lambda_nV_n).\]
+En identifiant les colonnes, on obtient : $\forall j\in\intn{1}{n}$, $AV_j=\lambda_jV_j$. Les colonnes de la matrice $P$ sont donc des vecteurs propres de la matrice $A$.
+\finpreuve
+
+% [R121]
+\preuve{Théorème~\ref{e:R121}}{R121}
+\rubrique{Première preuve.}
+Soit $E$ un $\K$-espace vectoriel de dimension $n\in\N^*\setminus\{1\}$. Soit $F$ et $G$ deux sous-espaces vectoriels de $G$ tels que $F\oplus G=E$, $\dim F=q\in\intn{1}{n-1}$, $\dim G=n-q$, avec $F\neq\{0_E\}$, $F\neq E$, $G\neq\{0_E\}$, $G\neq E$.
+\begin{enumerate}
+  \item $h:E\to E$, $x\mapsto\kappa x$, avec $\kappa\in\K$, c'est-à-dire $h=\kappa\,\mathrm{id}_E$. Soit $\mathcal{B}$ une base quelconque de $E$ : $\mathrm{Mat}_{\mathcal{B}}(h)=\kappa I_n=\mathrm{diag}(\kappa,\dots,\kappa)$, donc $h$ est diagonalisable.
+  \item $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$ : $p$ est le projecteur sur $F$ parallèlement à $G$ ($F$ est l'ensemble des vecteurs invariants par $p$). Soit $\mathcal{B}_F=(f_1,\dots,f_q)$ une base de $F$, $\mathcal{B}_G=(g_{q+1},\dots,g_q)$ une base de $G$, et $\mathcal{B}=\mathcal{B}_F\cup\mathcal{B}_G$ une base adaptée à la décomposition en somme directe. Alors
+  \[\mathrm{Mat}_{\mathcal{B}}(p)=\begin{pmatrix}I_q&0\\0&0\end{pmatrix}.\]
+  On rappelle que $F=E_1(p)=\mathrm{Ker}(\mathrm{id}_E-p)$ et $G=E_0(p)=\mathrm{Ker}(p)$, donc $p$ est diagonalisable.
+  \item $s:E\to E$, $x\mapsto x_F-x_G$ : $s$ est la symétrie par rapport à $F$ parallèlement à $G$ ($F$ est l'ensemble des vecteurs invariants par $s$). On a
+  \[\mathrm{Mat}_{\mathcal{B}}(s)=\begin{pmatrix}I_q&0\\0&-I_{n-q}\end{pmatrix}=\mathrm{diag}(\underbrace{1,\dots,1}_{q},\underbrace{-1,\dots,-1}_{n-q}),\]
+  donc $s$ est diagonalisable. On rappelle que $F=E_1(s)=\mathrm{Ker}(\mathrm{id}_E-s)=\mathrm{Ker}(s-\mathrm{id}_E)$ et $G=E_{-1}(s)=\mathrm{Ker}(-\mathrm{id}_E-s)=\mathrm{Ker}(s+\mathrm{id}_E)$.
+\end{enumerate}
+
+\rubrique{Deuxième preuve (projecteur et symétrie).}
+On suppose que $E=F\oplus G$. Tout $x\in E$ se décompose de façon unique en $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$. La projection sur $F$ suivant $G$ est l'endomorphisme $p$ de $E$ défini par $p(x)=x_F$.
+\begin{itemize}
+  \item Pour $x\in F$, on a $p(x)=x$ ; ces $x$ sont les vecteurs propres pour la valeur propre $1$ : $F=\mathrm{Ker}(p-\mathrm{id}_E)=E_1(p)$.
+  \item Pour $x\in G$, on a $p(x)=0_E$ ; ces $x$ sont les vecteurs propres pour la valeur propre $0$ : $G=\mathrm{Ker}\,p=E_0(p)$.
+  \item Comme $E=F\oplus G$, la réunion d'une base de vecteurs propres de $E_1(p)$ et d'une base de vecteurs propres de $E_0(p)$ forme une base de vecteurs propres de $E$. Donc $p$ est diagonalisable.
+\end{itemize}
+La symétrie par rapport à $F$ suivant $G$ est définie par $s(x)=x_F-x_G$. De façon semblable, on montre que $s$ est diagonalisable avec $F=\mathrm{Ker}(s-\mathrm{id}_E)=E_1(s)$ et $G=\mathrm{Ker}(s+\mathrm{id}_E)=E_{-1}(s)$.
+\finpreuve
+
+% [R122]
+\preuve{Théorème~\ref{e:R122}}{R122}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$.
+
+\rubrique{Première preuve.}
+$(\Rightarrow)$ Supposons que $u$ soit diagonalisable. Il existe donc une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ formée de vecteurs propres de $u$. Les sous-espaces propres sont en somme directe et, pour tout $i\in\intn{1}{n}$, $e_i\in\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)$. Donc $E=\mathrm{Vect}(e_1,\dots,e_n)\subset\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)$. L'autre inclusion est triviale, donc $\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)=E$.
+
+$(\Leftarrow)$ Supposons que $\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)=E$. Soit $\mathcal{B}=(e_1,\dots,e_n)$ une base adaptée à cette décomposition en somme directe, obtenue en réunissant des bases des sous-espaces propres. Chaque $e_i$ est un vecteur propre de $u$ ; alors $u$ est diagonalisable (théorème~\ref{e:R114}).
+
+\rubrique{Deuxième preuve.}
+$(\Leftarrow)$ Soit $(e_1,\dots,e_n)$ une base de $E$ obtenue par concaténation de bases des sous-espaces $E_\lambda(u)$. Par définition, $u(e_i)=\lambda_ie_i$, donc la matrice de $u$ dans cette base est diagonale.
+
+$(\Rightarrow)$ Réciproquement, si $(e_1,\dots,e_n)$ est une base de vecteurs propres de $u$, tout vecteur de $E$ s'écrit bien comme combinaison linéaire d'éléments des sous-espaces propres $E_{\lambda_i}(u)$. Par ailleurs, cette décomposition est unique puisque ces sous-espaces sont en somme directe.
+\finpreuve
+
+% [R123]
+\preuve{Théorème~\ref{e:R123}}{R123}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$. On sait que la somme des sous-espaces propres est directe, donc
+\[u\text{ diagonalisable}\iff\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)=E\iff\dim E=\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u).\]
+\finpreuve
+
+% [R124]
+\preuve{Théorème~\ref{e:R124}}{R124}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$, et $\lambda_1,\dots,\lambda_r$ ses valeurs propres distinctes.
+
+\rubrique{Première preuve.}
+$(\Rightarrow)$ Supposons que $u$ soit diagonalisable et notons $q_i=\dim E_{\lambda_i}(u)$. Soit $\mathcal{B}$ une base de vecteurs propres de $u$, adaptée à la décomposition de $E$ en somme directe des $E_{\lambda_i}(u)$. La matrice de $u$ dans cette base est
+\[\begin{pmatrix}\lambda_1I_{q_1}&&\\&\ddots&\\&&\lambda_rI_{q_r}\end{pmatrix}.\]
+C'est une matrice diagonale, donc
+\[\chi_u(X)=\det(X\,\mathrm{id}_E-u)=\prod_{i=1}^{r}(X-\lambda_i)^{q_i}.\]
+Ainsi $\chi_u$ est scindé sur $\K$ et, pour tout $i\in\intn{1}{r}$, la multiplicité $m_{\lambda_i}(u)$ vaut $\dim E_{\lambda_i}(u)$.
+
+$(\Leftarrow)$ Supposons que $\chi_u$ est scindé sur $\K$ et que $m_\lambda(u)=\dim E_\lambda(u)$ pour toute valeur propre $\lambda$. On a alors
+\[\dim E=\deg\chi_u=\sum_{\lambda\in\mathrm{Sp}(u)}m_\lambda(u)=\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u),\]
+donc $u$ est diagonalisable (théorème~\ref{e:R123}).
+
+\rubrique{Deuxième preuve.}
+$(\Rightarrow)$ Supposons $u$ diagonalisable et notons $m_{\lambda_1}(u),\dots,m_{\lambda_r}(u)$ les multiplicités des valeurs propres. Il existe une base $\mathcal{B}$ dans laquelle la matrice de $u$ est une matrice diagonale $D$. Notons $q_i$ le nombre de fois où $\lambda_i$ apparaît dans la diagonale de $D$. On a alors
+\[\det(D-XI_n)=\prod_{i=1}^{r}(\lambda_i-X)^{q_i}.\]
+Cela prouve que $\chi_u$ est scindé sur $\K$ et que $m_{\lambda_i}(u)=q_i$ pour tout $i\in\intn{1}{r}$. Comme $D$ est diagonale, pour tout $i\in\intn{1}{r}$, il existe $q_i$ vecteurs $x$ de la base $\mathcal{B}$ tels que $u(x)=\lambda_ix$. Il existe donc $q_i$ vecteurs linéairement indépendants dans $E_{\lambda_i}(u)$, d'où $\dim E_{\lambda_i}(u)\ge q_i=m_{\lambda_i}(u)$. Enfin, on sait que $\dim E_{\lambda_i}(u)\le m_{\lambda_i}(u)$ (encadrement de la dimension d'un sous-espace propre), d'où l'égalité.
+
+$(\Leftarrow)$ On suppose que $\chi_u$ est scindé sur $\K$ et que, pour tout $i\in\intn{1}{r}$, $\dim E_{\lambda_i}(u)=m_{\lambda_i}(u)$. En particulier,
+\[\det(u-X\,\mathrm{id}_E)=\prod_{i=1}^{r}(\lambda_i-X)^{m_{\lambda_i}(u)}.\]
+Notons $F=E_{\lambda_1}(u)+\dots+E_{\lambda_r}(u)$. Les sous-espaces propres sont en somme directe, donc $F=E_{\lambda_1}(u)\oplus\dots\oplus E_{\lambda_r}(u)$. Ainsi
+\[\dim F=\sum_{i=1}^{r}\dim E_{\lambda_i}(u)=\sum_{i=1}^{r}m_{\lambda_i}(u)=\deg\chi_u=\dim E.\]
+On en conclut que $F\subset E$ et $\dim F=\dim E$, d'où $F=E$. Pour chaque $i\in\intn{1}{r}$, on note $\mathcal{B}_i$ une base de $E_{\lambda_i}(u)$ et $\mathcal{B}=\bigcup_{i=1}^{r}\mathcal{B}_i$. Alors $\mathcal{B}$ est une base de $E$ (puisque c'est une base de $F$), formée de vecteurs propres de $u$ : $u$ est donc diagonalisable.
+\finpreuve
+
+% [R127]
+\preuve{Théorème~\ref{e:R127}}{R127}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$. Supposons que $u$ admet $n$ valeurs propres distinctes $\lambda_1,\dots,\lambda_n$, et soit $e_1,\dots,e_n$ des vecteurs propres respectivement associés. Comme les valeurs propres sont distinctes, la famille $\mathcal{B}=(e_1,\dots,e_n)$ est libre. Or $\dim E=n$, donc $\mathcal{B}$ est une base de $E$, formée de vecteurs propres de $u$. Donc $u$ est diagonalisable (théorème~\ref{e:R114}).
+\finpreuve
+
+% [R128]
+\preuve{Théorème~\ref{e:R128}}{R128}
+\rubrique{Première preuve.}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel de dimension finie $n$. Supposons que $\chi_u$ est scindé à racines simples. Alors $\chi_u(X)=\prod_{i=1}^{r}(X-\lambda_i)^1$, $r$ étant le nombre de valeurs propres distinctes. Or $\deg\chi_u=n$, donc $\sum_{i=1}^{r}1=n$. Il y a donc $r=n$ valeurs propres distinctes, donc $u$ est diagonalisable (théorème~\ref{e:R127}).
+
+\rubrique{Deuxième preuve.}
+Si $\lambda$ est une valeur propre simple de $u$ (respectivement de $A$), alors $m_\lambda=1$ ; comme $1\le\dim E_\lambda\le m_\lambda$, on a $\dim E_\lambda=1=m_\lambda$. La dimension de chaque sous-espace propre est donc égale à la multiplicité de la valeur propre : par le critère par le polynôme caractéristique (théorèmes~\ref{e:R124} et~\ref{e:R125}), l'endomorphisme (ou la matrice) est diagonalisable.
+\finpreuve
+
+% [R129]
+\preuve{Proposition~\ref{e:R129}}{R129}
+La famille $(V_1,\dots,V_n)$ est libre, car les valeurs propres sont distinctes. Comme cette famille possède $n$ éléments, c'est une base de $\K^n$. La matrice $P$ est inversible car ses vecteurs colonnes forment une base de $\K^n$. On pose $D=P^{-1}AP$.
+
+Notons $(e_1,\dots,e_n)$ la base canonique de $\K^n$ : $e_i$ est la colonne dont le coefficient en position $i$ vaut $1$ et dont les autres sont nuls. On remarque que la multiplication $Be_i$ renvoie la $i$-ème colonne de la matrice $B$. En particulier, $Pe_i=V_i$, donc $e_i=P^{-1}V_i$. Calculons $De_i$ pour chaque $i\in\intn{1}{n}$ :
+\[\begin{aligned}
+De_i&=(P^{-1}AP)e_i=(P^{-1}A)Pe_i\\
+&=(P^{-1}A)V_i=P^{-1}(AV_i)\\
+&=P^{-1}(\lambda_iV_i)=\lambda_iP^{-1}V_i=\lambda_ie_i.
+\end{aligned}\]
+Nous avons utilisé le fait que $V_i$ est un vecteur propre associé à la valeur propre $\lambda_i$. Ainsi la $i$-ème colonne de $D$, qui est $De_i$, est $\lambda_ie_i$. La matrice $D$ est donc bien la matrice diagonale dont les coefficients sont les $\lambda_i$ :
+\[D=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{pmatrix}.\]
+\finpreuve
+
+% [R135]
+\preuve{Propriété~\ref{e:R135}}{R135}
+Si $A$ est diagonalisable, il existe $P$ inversible telle que $A=PDP^{-1}$ avec $D$ diagonale. Les coefficients diagonaux de $D$ sont les valeurs propres de $A$ ; comme $\lambda$ est l'unique valeur propre, $D=\lambda I_n$. Donc $A=P(\lambda I_n)P^{-1}=\lambda I_n$.
+
+Réciproquement, si $A=\lambda I_n$, alors $A$ est diagonale, donc diagonalisable.
+\finpreuve
+
+% [R136]
+\preuve{Propriété~\ref{e:R136} (puissances)}{R136}
+Si $A=PDP^{-1}$, avec $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$, alors, pour tout $k\in\N$, $A^k=PD^kP^{-1}$, avec $D^k=\mathrm{diag}(\lambda_1^k,\dots,\lambda_n^k)$. Ainsi $A^k$ est diagonalisable dans la même base que $A$.
+\finpreuve
