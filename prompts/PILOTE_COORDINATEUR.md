@@ -52,4 +52,4 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 7. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
-Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
+Transmets à l'utilisatrice la réponse du résumé (agent 5). Dans le même message, ajoute un tableau récapitulatif, une ligne par sous-agent lancé (relances comprises) : agent | modèle | effort, tels que demandés au lancement. Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
