@@ -1,0 +1,73 @@
+\partieannexe{II}{Opérations élémentaires}
+
+% [R92]
+\preuve{Proposition~\ref{e:R92}}{R92}
+Notons $L_1,\dots,L_n$ les lignes de la matrice $A\in\mathcal M_{n,p}(\K)$.
+\begin{itemize}
+  \item Soit $(i,j)\in\intn{1}{n}^2$ tel que $i\neq j$, et $\lambda\in\K$. On a :
+  \[T_{i,j,\lambda}A=(I_n+\lambda E_{i,j})A=A+\lambda E_{i,j}A.\]
+  Or, $E_{i,j}A$ est la matrice dont les lignes sont nulles, exceptée la $i$-ème qui vaut $L_j$. Par conséquent, les lignes de la matrice $T_{i,j,\lambda}A$ sont celles de $A$, exceptée la $i$-ème qui vaut $L_i+\lambda L_j$. Ainsi, la matrice $T_{i,j,\lambda}A$ est bien obtenue à partir de $A$ par la transvection $L_i\leftarrow L_i+\lambda L_j$.
+  \item Soit $(i,\mu)\in\intn{1}{n}\times\K^*$. On a :
+  \[D_{i,\mu}A=(I_n+(\mu-1)E_{i,i})A=A+(\mu-1)E_{i,i}A.\]
+  Or, les lignes de $E_{i,i}A$ sont nulles, exceptée la $i$-ème qui vaut $L_i$. Par conséquent, les lignes de $D_{i,\mu}A$ sont celles de $A$, exceptée la $i$-ème qui vaut $\left(1+(\mu-1)\right)L_i$, c'est-à-dire $\mu L_i$. Ainsi, la matrice $D_{i,\mu}A$ est bien obtenue à partir de $A$ par la dilatation $L_i\leftarrow\mu L_i$.
+  \item Soit $(i,j)\in\intn{1}{n}^2$ tel que $i\neq j$. On a :
+  \[\begin{aligned}P_{i,j}A&=(I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i})A\\&=A-E_{i,i}A-E_{j,j}A+E_{i,j}A+E_{j,i}A.\end{aligned}\]
+  \begin{itemize}
+    \item Pour $k\in\intn{1}{n}\setminus\{i,j\}$, les $k$-ièmes lignes des matrices $E_{i,i}A$, $E_{j,j}A$, $E_{i,j}A$ et $E_{j,i}A$ sont nulles ; par conséquent, la $k$-ième ligne de $P_{i,j}A$ vaut $L_k$ ;
+    \item les $i$-èmes lignes des matrices $E_{j,j}A$ et $E_{j,i}A$ sont nulles, tandis que les $i$-èmes lignes de $E_{i,i}A$ et $E_{i,j}A$ et valent respectivement $L_i$ et $L_j$ ; par conséquent, la $i$-ème ligne de $P_{i,j}A$ vaut $L_i-L_i+L_j$, c'est-à-dire $L_j$ ;
+    \item par un raisonnement analogue, la $j$-ème ligne de $P_{i,j}A$ vaut $L_j-L_j+L_i$, c'est-à-dire $L_i$.
+  \end{itemize}
+  Ainsi, la matrice $P_{i,j}A$ est bien obtenue à partir de $A$ par l'échange $L_i\leftrightarrow L_j$.
+\end{itemize}
+\finpreuve
+
+% [R93]
+\preuve{Proposition~\ref{e:R93}}{R93}
+Analogue à la précédente, en raisonnant cette fois sur les colonnes. On peut aussi déduire ce résultat par transposition à l'aide de la proposition~\ref{e:R92}.
+\finpreuve
+
+% [R97]
+\preuve{Théorème~\ref{e:R97}}{R97}
+Nous admettons l'unicité.
+
+L'existence se démontre grâce à l'algorithme de Gauss. L'idée générale consiste à utiliser des substitutions de lignes pour placer des zéros là où il faut de façon à créer d'abord une forme échelonnée, puis une forme échelonnée réduite.
+
+Soit $A$ une matrice $n\times p$ quelconque.
+
+\textbf{Partie A. Passage à une forme échelonnée.}
+
+\textbf{Étape A.1.} \textit{Choix du pivot.}
+On commence par inspecter la première colonne. Soit elle ne contient que des zéros, auquel cas on passe directement à l'étape A.3, soit elle contient au moins un terme non nul. On choisit alors un tel terme, que l'on appelle le \textit{pivot}. Si c'est le terme $a_{1,1}$, on passe directement à l'étape A.2 ; si c'est un terme $a_{i,1}$ avec $i\neq1$, on échange les lignes $1$ et $i$ ($L_1\leftrightarrow L_i$) et on passe à l'étape A.2.
+
+Au terme de l'étape A.1, soit la matrice $A$ a sa première colonne nulle :
+\[\begin{pmatrix}0&a_{1,2}&\cdots&a_{1,j}&\cdots&a_{1,p}\\0&a_{2,2}&\cdots&a_{2,j}&\cdots&a_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a_{i,2}&\cdots&a_{i,j}&\cdots&a_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a_{n,2}&\cdots&a_{n,j}&\cdots&a_{n,p}\end{pmatrix}=A,\]
+ou bien on obtient une matrice équivalente dont le premier coefficient $a'_{1,1}$ est non nul :
+\[\begin{pmatrix}a'_{1,1}&a'_{1,2}&\cdots&a'_{1,j}&\cdots&a'_{1,p}\\a'_{2,1}&a'_{2,2}&\cdots&a'_{2,j}&\cdots&a'_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\a'_{i,1}&a'_{i,2}&\cdots&a'_{i,j}&\cdots&a'_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\a'_{n,1}&a'_{n,2}&\cdots&a'_{n,j}&\cdots&a'_{n,p}\end{pmatrix}\underset{L}{\sim}A.\]
+
+\textbf{Étape A.2.} \textit{Élimination.}
+On ne touche plus à la ligne $1$, et on se sert du pivot $a'_{1,1}$ pour éliminer tous les termes $a'_{i,1}$ (avec $i\geq2$) situés sous le pivot. Pour cela, il suffit de remplacer la ligne $i$ par elle-même moins $\frac{a'_{i,1}}{a'_{1,1}}\times$ la ligne $1$, ceci pour $i=2,\dots,n$ : $L_2\leftarrow L_2-\frac{a'_{2,1}}{a'_{1,1}}L_1$, $L_3\leftarrow L_3-\frac{a'_{3,1}}{a'_{1,1}}L_1$, \dots
+
+Au terme de l'étape A.2, on a obtenu une matrice de la forme
+\[\begin{pmatrix}a'_{1,1}&a'_{1,2}&\cdots&a'_{1,j}&\cdots&a'_{1,p}\\0&a''_{2,2}&\cdots&a''_{2,j}&\cdots&a''_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a''_{i,2}&\cdots&a''_{i,j}&\cdots&a''_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a''_{n,2}&\cdots&a''_{n,j}&\cdots&a''_{n,p}\end{pmatrix}\underset{L}{\sim}A.\]
+
+\textbf{Étape A.3.} \textit{Boucle.}
+Au début de l'étape A.3, on a obtenu dans tous les cas de figure une matrice de la forme
+\[\begin{pmatrix}a^1_{1,1}&a^1_{1,2}&\cdots&a^1_{1,j}&\cdots&a^1_{1,p}\\0&a^1_{2,2}&\cdots&a^1_{2,j}&\cdots&a^1_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a^1_{i,2}&\cdots&a^1_{i,j}&\cdots&a^1_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&a^1_{n,2}&\cdots&a^1_{n,j}&\cdots&a^1_{n,p}\end{pmatrix}\underset{L}{\sim}A\]
+dont la première colonne est bien celle d'une matrice échelonnée. On va donc conserver cette première colonne. Si $a^1_{1,1}\neq0$, on conserve aussi la première ligne, et l'on repart avec l'étape A.1 en l'appliquant cette fois à la sous-matrice $(n-1)\times(p-1)$ (on « oublie » la première ligne et la première colonne de $A$) :
+\[\begin{pmatrix}a^1_{2,2}&\cdots&a^1_{2,j}&\cdots&a^1_{2,p}\\\vdots&&\vdots&&\vdots\\a^1_{i,2}&\cdots&a^1_{i,j}&\cdots&a^1_{i,p}\\\vdots&&\vdots&&\vdots\\a^1_{n,2}&\cdots&a^1_{n,j}&\cdots&a^1_{n,p}\end{pmatrix}\]
+Si $a^1_{1,1}=0$, on repart avec l'étape A.1 en l'appliquant à la sous-matrice $n\times(p-1)$ (on « oublie » la première colonne) :
+\[\begin{pmatrix}a^1_{1,2}&\cdots&a^1_{1,j}&\cdots&a^1_{1,p}\\a^1_{2,2}&\cdots&a^1_{2,j}&\cdots&a^1_{2,p}\\\vdots&&\vdots&&\vdots\\a^1_{i,2}&\cdots&a^1_{i,j}&\cdots&a^1_{i,p}\\\vdots&&\vdots&&\vdots\\a^1_{n,2}&\cdots&a^1_{n,j}&\cdots&a^1_{n,p}\end{pmatrix}\]
+Au terme de cette deuxième itération de la boucle, on aura obtenu une matrice de la forme
+\[\begin{pmatrix}a^1_{1,1}&a^1_{1,2}&\cdots&a^1_{1,j}&\cdots&a^1_{1,p}\\0&a^2_{2,2}&\cdots&a^2_{2,j}&\cdots&a^2_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&a^2_{i,j}&\cdots&a^2_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&a^2_{n,j}&\cdots&a^2_{n,p}\end{pmatrix}\underset{L}{\sim}A,\]
+et ainsi de suite.
+
+Comme chaque itération de la boucle travaille sur une matrice qui a une colonne de moins que la précédente, alors au bout d'au plus $p-1$ itérations de la boucle, on aura obtenu une matrice échelonnée.
+
+\textbf{Partie B. Passage à une forme échelonnée réduite.}
+
+\textbf{Étape B.1.} \textit{Homothéties.}
+On repère le premier élément non nul de chaque ligne non nulle, et on multiplie cette ligne par l'inverse de cet élément. Exemple : si le premier élément non nul de la ligne $i$ est $\alpha\neq0$, alors on effectue $L_i\leftarrow\frac1\alpha L_i$. Ceci crée une matrice échelonnée avec des $1$ en position de pivots.
+
+\textbf{Étape B.2.} \textit{Élimination.}
+On élimine les termes situés au-dessus des positions de pivot comme précédemment, en procédant à partir du bas à droite de la matrice. Ceci ne modifie pas la structure échelonnée de la matrice en raison de la disposition des zéros dont on part.
+\finpreuve

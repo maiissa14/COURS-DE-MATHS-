@@ -1,0 +1,137 @@
+\section{Opérations élémentaires}
+
+Cette partie définit les opérations élémentaires sur une matrice, les traduit par des produits matriciels et les utilise pour obtenir des formes échelonnées.
+
+\subsection{Opérations sur les lignes et les colonnes}
+
+\subsubsection{Définitions}
+
+% [R85]
+\begin{defn}{Opérations élémentaires sur les lignes d'une matrice}{R85}
+Soit $A\in\mathcal M_{n,p}(\K)$, dont on note $L_i$ la $i$-ième ligne. On appelle \textbf{opération élémentaire sur les lignes} de $A$ l'une des trois opérations suivantes, où $(i,j)\in\intn{1}{n}^2$ :
+\begin{itemize}
+  \item $L_i\leftarrow L_i+\lambda L_j$, avec $i\neq j$ et $\lambda\in\K$, appelée \textbf{transvection} ;
+  \item $L_i\leftarrow\mu L_i$, avec $\mu\in\K^*$, appelée \textbf{dilatation} ;
+  \item $L_i\leftrightarrow L_j$, avec $i\neq j$, appelée \textbf{échange} (ou \textbf{permutation}).
+\end{itemize}
+\end{defn}
+
+% [R86]
+\begin{defn}{Opérations élémentaires sur les colonnes d'une matrice}{R86}
+Soit $A\in\mathcal M_{n,p}(\K)$, dont on note $C_j$ la $j$-ième colonne. On appelle \textbf{opération élémentaire sur les colonnes} de $A$ l'une des trois opérations suivantes, où $(i,j)\in\intn{1}{p}^2$ :
+\begin{itemize}
+  \item \textbf{transvection} : $C_i\leftarrow C_i+\lambda C_j$, avec $i\neq j$ et $\lambda\in\K$ ;
+  \item \textbf{dilatation} : $C_i\leftarrow\mu C_i$, avec $\mu\in\K^*$ ;
+  \item \textbf{échange} (ou \textbf{permutation}) : $C_i\leftrightarrow C_j$, avec $i\neq j$.
+\end{itemize}
+\end{defn}
+
+% [R87]
+\begin{encadre}{Mise en garde}
+En général, deux opérations élémentaires ne commutent pas : l'ordre dans lequel on les applique importe. Par conséquent, on ne s'autorisera à effectuer plusieurs opérations élémentaires lors d'une seule étape uniquement après avoir vérifié que celles-ci commutent (comme c'est le cas pour les transvections $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$).
+\end{encadre}
+
+\subsubsection{Matrices équivalentes}
+
+% [R88]
+\begin{defn}{Matrices équivalentes}{R88}
+Soit $(A,B)\in\mathcal M_{n,p}(\K)^2$. Dans la suite, on note :
+\begin{itemize}
+  \item $A\underset{L}{\sim}B$ la proposition « on peut passer de $A$ à $B$ par une suite d'opérations élémentaires sur les lignes seulement » ; on dit alors que $A$ et $B$ sont \textbf{équivalentes par lignes} ;
+  \item $A\underset{C}{\sim}B$ la proposition analogue sur les colonnes seulement ;
+  \item $A\sim B$ la proposition « on peut passer de $A$ à $B$ par des opérations élémentaires faites indifféremment sur les lignes et les colonnes ».
+\end{itemize}
+\end{defn}
+
+\begin{encadre}{Remarque}
+Le sens du symbole $\sim$ varie selon les auteurs : certains notent $A\sim B$ l'équivalence par lignes seulement (ici $A\underset{L}{\sim}B$), d'autres l'emploient lorsque les opérations portent sur les lignes ou sur les colonnes (sens retenu ici). Le programme officiel ne fixe pas cette notation.
+\end{encadre}
+
+\subsection{Matrices d'opérations élémentaires}
+
+\subsubsection{Transvections, dilatations et permutations}
+
+% [R89]
+\begin{defn}{Matrices d'opérations élémentaires}{R89}
+Soit $(i,j)\in\intn{1}{n}^2$, $\lambda\in\K$ et $\mu\in\K^*$.
+\begin{itemize}
+  \item On appelle \textbf{matrice de transvection} toute matrice de la forme $T_{i,j,\lambda}=I_n+\lambda E_{i,j}$ avec $i\neq j$. Elle s'obtient en appliquant l'opération $L_i\leftarrow L_i+\lambda L_j$ à $I_n$.
+  \item On appelle \textbf{matrice de dilatation} toute matrice de la forme $D_{i,\mu}=I_n+(\mu-1)E_{i,i}$ avec $\mu\in\K^*$. Elle s'obtient en multipliant la $i$-ième ligne de $I_n$ par $\mu$.
+  \item On appelle \textbf{matrice de permutation} toute matrice de la forme $P_{i,j}=I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i}$ avec $i\neq j$. Elle s'obtient en échangeant les $i$-ième et $j$-ième lignes de $I_n$.
+\end{itemize}
+\end{defn}
+
+\begin{encadre}{Remarque}
+Certains auteurs définissent la matrice de dilatation pour un facteur $\mu\in\K$ quelconque, donc éventuellement nul. La version du programme officiel est celle d'un facteur non nul, l'opération $L_i\leftarrow\mu L_i$ supposant $\mu\neq0$.
+\end{encadre}
+\renvoiexemple{R91}{matrices d'opérations élémentaires d'ordre 4}
+
+Voici la forme des trois types de matrices d'opérations élémentaires.
+
+% [R90]
+\textit{Figure à extraire : L4, page 10, forme d'une matrice de transvection.}
+
+% [R90]
+\textit{Figure à extraire : L4, page 10, forme d'une matrice de dilatation.}
+
+% [R90]
+\textit{Figure à extraire : L4, page 10, forme d'une matrice de permutation.}
+
+\subsubsection{Traduction par un produit matriciel}
+
+% [R92]
+\begin{prop}{Opérations sur les lignes et produit à gauche}{R92}
+Soit $A\in\mathcal M_{n,p}(\K)$, $(i,j)\in\intn{1}{n}^2$ avec $i\neq j$, $\lambda\in\K$ et $\mu\in\K^*$. Effectuer une opération élémentaire sur les \emph{lignes} de $A$ revient à multiplier $A$ \emph{à gauche} par la matrice d'opération élémentaire correspondante :
+\begin{itemize}
+  \item $T_{i,j,\lambda}A$ est obtenue à partir de $A$ par la transvection $L_i\leftarrow L_i+\lambda L_j$ ;
+  \item $D_{i,\mu}A$ est obtenue à partir de $A$ par la dilatation $L_i\leftarrow\mu L_i$ ;
+  \item $P_{i,j}A$ est obtenue à partir de $A$ par l'échange $L_i\leftrightarrow L_j$.
+\end{itemize}
+\end{prop}
+\principe{dans chaque cas, utiliser la définition de la matrice d'opération élémentaire, développer le produit, puis comparer aux lignes de $A$ les lignes de la matrice obtenue.}
+\renvoipreuve{R92}
+\renvoiexemple{R94}{produits de matrices d'opérations élémentaires d'ordre 3}
+
+% [R93]
+\begin{prop}{Opérations sur les colonnes et produit à droite}{R93}
+Soit $A\in\mathcal M_{n,p}(\K)$, $(i,j)\in\intn{1}{p}^2$ avec $i\neq j$, $\lambda\in\K$, $\mu\in\K^*$, les matrices d'opérations élémentaires étant ici d'ordre $p$. Effectuer une opération élémentaire sur les \emph{colonnes} de $A$ revient à multiplier $A$ \emph{à droite} par la matrice d'opération élémentaire correspondante :
+\begin{itemize}
+  \item $AT_{i,j,\lambda}$ est obtenue à partir de $A$ par la transvection $C_j\leftarrow C_j+\lambda C_i$ ;
+  \item $AD_{i,\mu}$ est obtenue à partir de $A$ par la dilatation $C_i\leftarrow\mu C_i$ ;
+  \item $AP_{i,j}$ est obtenue à partir de $A$ par l'échange $C_i\leftrightarrow C_j$.
+\end{itemize}
+\end{prop}
+\principe{raisonner comme pour les lignes, mais sur les colonnes, ou transposer le résultat sur les lignes.}
+\renvoipreuve{R93}
+
+\begin{encadre}{Mise en garde}
+Les indices sont inversés pour la transvection : $AT_{i,j,\lambda}$ correspond à $C_j\leftarrow C_j+\lambda C_i$, alors que $T_{i,j,\lambda}A$ correspond à $L_i\leftarrow L_i+\lambda L_j$.
+\end{encadre}
+
+\subsection{Matrices échelonnées}
+
+\subsubsection{Matrice échelonnée, matrice échelonnée réduite}
+
+% [R95]
+\begin{defn}{Matrice échelonnée, matrice échelonnée réduite}{R95}
+Soit $A\in\mathcal M_{n,p}(\K)$.
+\begin{itemize}
+  \item On dit que $A$ est \textbf{échelonnée} lorsque le nombre de zéros commençant une ligne croît strictement ligne par ligne jusqu'à ce qu'il ne reste plus que des zéros.
+  \item On dit que $A$ est \textbf{échelonnée réduite} lorsque, de plus, le premier coefficient non nul de chaque ligne non nulle vaut $1$ et est le seul élément non nul de sa colonne.
+\end{itemize}
+\end{defn}
+\renvoiexemple{R96}{formes générales des matrices échelonnées}
+
+\subsubsection{Existence et unicité de la forme échelonnée réduite}
+
+% [R97]
+\begin{thm}{Forme échelonnée réduite}{R97}
+Pour toute matrice $A\in\mathcal M_{n,p}(\K)$, il existe une unique matrice échelonnée réduite $U$ obtenue à partir de $A$ par des opérations élémentaires sur les lignes.
+\end{thm}
+\principe{l'unicité est admise ; pour l'existence, l'algorithme de Gauss choisit un pivot, élimine les termes situés en dessous, recommence sur une sous-matrice, puis normalise les pivots et élimine les termes situés au-dessus.}
+\renvoipreuve{R97}
+% [R98]
+\renvoimethode{R98}{mise sous forme échelonnée puis échelonnée réduite}
+\renvoiexemple{R99}{réduction d'une matrice à 3 lignes et 4 colonnes}
+
+Ce théorème permet donc de se ramener par des opérations élémentaires à des matrices dont la structure est beaucoup plus simple : les matrices échelonnées réduites.
