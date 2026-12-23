@@ -50,17 +50,19 @@ Fichiers relatifs à `latex/`. Les lignes ERREUR en double entre fichiers de sig
 |---|---|---|---|---|---|---|
 | 1 | R7 | corps/I.tex | L1 p5 | tout vecteur de Vect(x) est un vecteur propre | inchangé | non recopié (version de L5 retenue, correcte). Correction proposée : « tout vecteur non nul » |
 | 2 | R52 | corps/II.tex | L1 p12 | l'ensemble des vecteurs propres… est appelé sous-espace propre | inchangé | non repris (formulation L6/L3 retenue, correcte) |
-| 3 | R64 | exemples/II.tex | L1 p24 | A serait (éventuellement) semblable à 4I_3 : impossible | inchangé | il faudrait réécrire l'argument (il suppose A diagonalisable), pas une correction minimale ; la conclusion est juste. Correction proposée : la trace donne λ = −1 ≠ 4 |
-| 4 | R176 | corps/V.tex, preuves/V.tex | L2 p13 | racine double λ, sans condition | inchangé | ajouter une hypothèse changerait l'énoncé, et aucune source ne la donne. Correction proposée : supposer c ≠ 0 (λ ≠ 0) ; pour b = c = 0 la formule est fausse |
-| 5 | R173 | exemples/V.tex | L1 p26 | P^{−1} = 1/(−2) · [(−2, −(−1), −1) ; (−2, 0, −2) ; (−1, −1, 1)] | inchangé | repéré pendant la correction, sans ligne ERREUR : cette matrice intermédiaire ne donne pas la forme 1/2 qui suit. Correction proposée : [(−1, −(−1), −1) ; (2, 0, −2) ; (−1, −1, 1)] |
-| 6 | R1 | methodes/I.tex | L6 p10 | On établir ensuite | inchangé | déjà écrit « on établit » dans le cours |
-| 7 | — | preuve par récurrence | L1 p9 | Alors (x_1+…+x_{m+1}) = 0_E | inchangé | passage non recopié dans le cours |
-| 8 | — | — | L1 p11 | k ∈ ⟦1; , n⟧ | inchangé | passage non présent dans le cours |
-| 9 | — | corps/II.tex | L1 p12 | parenthèse manquante | inchangé | déjà correct dans le cours |
-| 10 | — | corps/I.tex, preuves/I.tex | L1 p8 | « ce qu'appartient à » | inchangé | déjà reformulé correctement |
-| 11 | — | — | L1 p17 | GL_p puis GL_n | inchangé | notation non présente dans le cours |
-| 12 | — | exemples/II.tex | L1 p22 | expression répétée deux fois | inchangé | répétition absente du cours |
-| 13 | — | — | L2 p6 | χ_M au lieu de χ_u | inchangé | passage non présent dans le cours |
-| 14 | — | corps/IV.tex | L2 p11 | indice de nilpotence : « entiers p » au lieu de k | inchangé | déjà correct (ν) |
-| 15 | — | corps/V.tex | L2 p13 | théorème 6.32 : « l'équation » non définie | inchangé | l'énoncé du cours définit l'équation caractéristique |
-| 16 | — | corps/V.tex, preuves/V.tex | L2 p15 | C_i ∈ R puis C_i ∈ K | inchangé | déjà cohérent (γ_i ∈ K) |
+
+| 3 | R1 | methodes/I.tex | L6 p10 | On établir ensuite | inchangé | déjà écrit « on établit » dans le cours |
+| 4 | — | preuve par récurrence | L1 p9 | Alors (x_1+…+x_{m+1}) = 0_E | inchangé | passage non recopié dans le cours |
+| 5 | — | — | L1 p11 | k ∈ ⟦1; , n⟧ | inchangé | passage non présent dans le cours |
+| 6 | — | corps/II.tex | L1 p12 | parenthèse manquante | inchangé | déjà correct dans le cours |
+| 7 | — | corps/I.tex, preuves/I.tex | L1 p8 | « ce qu'appartient à » | inchangé | déjà reformulé correctement |
+| 8 | — | — | L1 p17 | GL_p puis GL_n | inchangé | notation non présente dans le cours |
+| 9 | — | exemples/II.tex | L1 p22 | expression répétée deux fois | inchangé | répétition absente du cours |
+| 10 | — | — | L2 p6 | χ_M au lieu de χ_u | inchangé | passage non présent dans le cours |
+| 11 | — | corps/IV.tex | L2 p11 | indice de nilpotence : « entiers p » au lieu de k | inchangé | déjà correct (ν) |
+| 12 | — | corps/V.tex | L2 p13 | théorème 6.32 : « l'équation » non définie | inchangé | l'énoncé du cours définit l'équation caractéristique |
+| 13 | — | corps/V.tex, preuves/V.tex | L2 p15 | C_i ∈ R puis C_i ∈ K | inchangé | déjà cohérent (γ_i ∈ K) |
+
+| 14 | R64 | exemples/II.tex | L1 p24 | « A serait semblable à 4I_3 : impossible » | « tr(A)=7=4+4+λ, donc λ=−1≠4 » | la trace suffit à exclure une troisième valeur propre égale à 4, sans supposer A diagonalisable |
+| 15 | R173 | exemples/V.tex | L1 p26 | matrice intermédiaire de P^{-1} incorrecte | matrice intermédiaire corrigée, cohérente avec le facteur 1/2 et la matrice finale | vérification de la multiplication et cohérence avec la forme finale de P^{-1} |
+| 16 | R176 | corps/V.tex, preuves/V.tex | L2 p13 | cas de racine double sans distinguer λ=0 | racine double non nulle : y_k=(α+kβ)λ^k ; racine double nulle : b=c=0, y_0,y_1 arbitraires et y_k=0 pour k≥2 | le cas λ=0 ne satisfait pas la formule générale et doit être traité séparément |
