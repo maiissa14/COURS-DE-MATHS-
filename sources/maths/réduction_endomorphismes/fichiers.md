@@ -9,3 +9,4 @@
 | L7 | réduction des endomorphismes et matrices 5.pdf | réduction des endomorphismes et matrices 5 | 1-18 |
 | L8 | réduction des endomorphismes et matrices 6.pdf | réduction des endomorphismes et matrices 6 | 1-15 |
 | L9 | réduction .pdf | réduction | 1-35 |
+| L10 | endo euclidien .pdf | endo euclidien | 1-25 |
