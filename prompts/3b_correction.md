@@ -9,7 +9,7 @@ Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **a
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.6, effort moyen.** Un seul fil, après la fin de TOUTES les parties (agent 3), avant le contrôle (agent 4) : ainsi la compilation finale ne se fait qu'une fois, sur le texte corrigé. **Entrées** : `cours/M/C/travail/signalements/*.md` (lignes `ERREUR` uniquement), les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md`. Tu ne relis ni les sources entières ni les parties entières : seulement l'endroit de chaque erreur (grep de la balise `% [Rn]`) et, au besoin, la page de source citée dans `sources/M/C/`. **Sorties** : fichiers `.tex` corrigés, `cours/M/C/travail/corrections.md`.
+**Modèle : Sonnet 5.6, effort moyen.** Un seul fil, après la fin de TOUTES les parties (agent 3), avant le contrôle (agent 4) : ainsi le contrôle ne se fait qu'une fois, sur le texte corrigé. **Entrées** : `cours/M/C/travail/signalements/*.md` (lignes `ERREUR` uniquement), les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md`. Tu ne relis ni les sources entières ni les parties entières : seulement l'endroit de chaque erreur (grep de la balise `% [Rn]`) et, au besoin, la page de source citée dans `sources/M/C/`. **Sorties** : fichiers `.tex` corrigés, `cours/M/C/travail/corrections.md`.
 
 ### Marche à suivre
 1. Liste toutes les lignes `ERREUR` (`grep -h "^ERREUR"`). Pour chacune, lis l'endroit concerné.
@@ -62,7 +62,7 @@ LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, ja
 **LaTeX robuste** (compatible TeX Live récents) : aucune formule `$…$` ni macro fragile dans un argument de titre (titre de boîte tcolorbox, `\section`, `\caption`) ; sinon `\texorpdfstring{$…$}{texte}` ou `\protect`, ou sortir le titre de l'argument. Un environnement s'ouvre et se ferme dans le même fichier. Macros mathématiques nouvelles avec `\ensuremath`. Noir, blanc et gris. XeLaTeX + polyglossia (`\setdefaultlanguage{french}`), jamais `lmodern` ni `babel`. Le style de `polynomes/main.tex` (chapitre de référence) est prioritaire : on ne le modifie pas. Pas de contrôle de mise en page (fait par l'utilisateur dans Overleaf). N'affiche jamais de code `.tex` dans la conversation.
 
 ### Économie
-Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
+Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Compilation** : aucun agent ne compile, l'utilisatrice le fait dans Overleaf. Ne lis JAMAIS un journal complet (`.log`) ; si elle signale une erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
 - **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.

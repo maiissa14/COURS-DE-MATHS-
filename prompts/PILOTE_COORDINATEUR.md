@@ -18,10 +18,11 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 4. Si c'est Claude qui convertit les PDF : juste après la conversion et avant le lecteur, l'agent de conversion relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige les `.md` et liste ces pages ; montre cette liste à la pause.
 4 bis. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
 5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, le bilan après chaque agent (règle 8), la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
-6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Erreurs de compilation : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
+6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Aucun agent ne compile (elle compile dans Overleaf). Si elle signale des erreurs : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
 7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
 8. Aucun fichier à la fin : ne joins et ne fabrique ni zip ni pièce jointe pour l'utilisatrice ; elle va chercher elle-même les fichiers dans le dépôt.
 8. Après **chaque** agent (relances comprises), avant de lancer le suivant : un bilan d'une ligne dans ton fil, jamais envoyé au coordinateur : agent | modèle et effort demandés au lancement | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes, sans ouvrir aucun fichier, sans lancer d'agent pour cela et sans attendre de réponse.
+9. Ne fournis aucun fichier à l'utilisatrice, ni à la fin ni en cours de route (ni pièce jointe, ni zip, ni copie dans les fichiers du projet) : elle va les chercher elle-même dans GitHub. Les fichiers sont écrits et poussés sur `main` comme d'habitude ; les agents n'en envoient pas non plus.
 
 ## Ordre des fils
 
@@ -52,4 +53,4 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 7. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
-Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
+Transmets à l'utilisatrice la réponse du résumé (agent 5). Dans le même message, ajoute un tableau récapitulatif, une ligne par sous-agent lancé (relances comprises) : agent | modèle | effort, tels que demandés au lancement. Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
