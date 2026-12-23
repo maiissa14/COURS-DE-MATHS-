@@ -1,0 +1,150 @@
+\section{Divisibilité et division euclidienne}
+
+Cette partie définit la divisibilité dans \(\K[X]\) puis établit la division euclidienne des polynômes.
+
+\subsection{Divisibilité}
+
+\subsubsection{Diviseurs et multiples}
+
+% [R57]
+\begin{defn}{Divisibilité, diviseur, multiple}{R57}
+Soient \(A, B\in\K[X]\). On dit que \(B\) \textbf{divise} \(A\), et on note \(B\mid A\), lorsqu'il existe \(Q\in\K[X]\) tel que
+\[A=BQ.\]
+On dit aussi que \(B\) est un \textbf{diviseur} de \(A\), que \(A\) est \textbf{divisible} par \(B\), ou que \(A\) est un \textbf{multiple} de \(B\).
+\end{defn}
+% [R57]
+\begin{encadre}{Remarque}
+Il existe deux conventions pour \(B=0\). Dans la définition ci-dessus, aucune condition n'est imposée à \(B\) (ainsi \(0\) divise \(0\)). Une autre version impose \(B\neq0\) : on ne dit alors pas que \(0\) est un diviseur de \(0\). Le programme officiel ne précise pas ce point ; la première version est retenue comme énoncé principal.
+\end{encadre}
+% [R59]
+\renvoiexemple{R59}{Un diviseur évident}
+% [R60]
+\renvoimethode{R60}{Justifier une divisibilité avec la définition}
+
+% [R58]
+\begin{encadre}{Remarque}
+Soient \(A, B\in\K[X]\) et \(Q\in\K[X]\) tels que \(A=BQ\).
+\begin{itemize}
+  \item Si \(B=0\), alors \(A=0\) et \(Q\) est quelconque.
+  \item Si \(B\neq0\), alors le quotient \(Q\) est unique.
+\end{itemize}
+\end{encadre}
+\principe{supposer \(A=BQ_1=BQ_2\) ; écrire \((Q_1-Q_2)B=0\) ; conclure par l'intégrité de \(\K[X]\).}
+\renvoipreuve{R58}
+
+\subsubsection{Propriétés de la divisibilité}
+
+% [R61]
+\begin{propriete}{Divisibilité et degré}{R61}
+Soient \(A, B\in\K[X]\) tels que \(B\mid A\).
+\begin{itemize}
+  \item Si \(A\neq0\), alors \(\deg B\leq\deg A\).
+  \item Par contraposée : si \(\deg B>\deg A\), alors \(A=0\).
+\end{itemize}
+\end{propriete}
+\principe{écrire \(A=BQ\) avec \(Q\neq0\) ; utiliser le degré d'un produit.}
+\renvoipreuve{R61}
+
+% [R62]
+\begin{propriete}{Diviseur commun et combinaisons}{R62}
+Soient \(A, B, D\in\K[X]\). Si \(D\mid A\) et \(D\mid B\), alors
+\[\forall (U,V)\in\K[X]^2,\quad D\mid (AU+BV).\]
+\end{propriete}
+
+% [R63]
+\begin{propriete}{Divisibilité et produits}{R63}
+Soient \(A_1, A_2, B_1, B_2\in\K[X]\).
+\begin{itemize}
+  \item Si \(B_1\mid A_1\) et \(B_2\mid A_2\), alors \(B_1B_2\mid A_1A_2\).
+  \item En particulier, si \(B\mid A\) (avec \(A,B\in\K[X]\)), alors \(B^k\mid A^k\) pour tout \(k\in\N\).
+\end{itemize}
+\end{propriete}
+
+% [R64]
+\begin{propriete}{Multiplication du diviseur par un scalaire}{R64}
+Soient \(A, B\in\K[X]\). Si \(B\mid A\), alors pour tout \(\lambda\in\K^*\), \(\lambda B\mid A\).
+\end{propriete}
+
+% [R65]
+\begin{propriete}{Réflexivité et transitivité}{R65}
+\begin{itemize}
+  \item \textbf{Réflexivité :} pour tout \(A\in\K[X]\), \(A\mid A\).
+  \item \textbf{Transitivité :} pour tous \(A_1,A_2,A_3\in\K[X]\), si \(A_1\mid A_2\) et \(A_2\mid A_3\), alors \(A_1\mid A_3\).
+\end{itemize}
+\end{propriete}
+
+% [R66]
+\begin{propriete}{Relation d'ordre (hors programme PTSI)}{R66}
+La divisibilité est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls de \(\K[X]\). Ce n'est pas une relation d'ordre sur \(\K[X]\), car elle n'y est pas antisymétrique.
+\end{propriete}
+
+\subsubsection{Polynômes associés}
+
+% [R67]
+\begin{defn}{Polynômes associés (hors programme PTSI)}{R67}
+Soient \(A, B\in\K[X]\). On dit que \(A\) et \(B\) sont \textbf{associés} lorsqu'il existe \(\lambda\in\K^*\) tel que \(A=\lambda B\).
+\end{defn}
+
+% [R68]
+\begin{thm}{Caractérisation des polynômes associés (hors programme PTSI)}{R68}
+Soient \(A, B\in\K[X]\). Alors
+\[(A\mid B\ \text{et}\ B\mid A)\iff(\exists\lambda\in\K^*,\ A=\lambda B),\]
+c'est-à-dire : \(A\) et \(B\) sont associés si et seulement si \(A\) divise \(B\) et \(B\) divise \(A\).
+\end{thm}
+\principe{si \(A=\lambda B\), alors \(B=\frac1\lambda A\) ; réciproquement écrire \(A=BU\), \(B=AV\), d'où \(B=B(UV)\) ; traiter \(B=0\), puis utiliser l'intégrité et les degrés.}
+\renvoipreuve{R68}
+
+% [R69]
+\begin{encadre}{Remarque (hors programme PTSI)}
+Soient \(A, B\in\K[X]\) unitaires. Si \(A\mid B\) et \(B\mid A\), alors \(A=B\).
+\end{encadre}
+
+\subsection{Division euclidienne}
+
+\subsubsection{Théorème de la division euclidienne}
+
+% [R70]
+\begin{thm}{Division euclidienne}{R70}
+Soient \(A, B\in\K[X]\) avec \(B\neq0\). Il existe un unique couple \((Q,R)\in\K[X]^2\) tel que
+\[A=BQ+R\qquad\text{et}\qquad\deg R<\deg B.\]
+\(A\) est le \textbf{dividende}, \(B\) le \textbf{diviseur}, \(Q\) le \textbf{quotient} et \(R\) le \textbf{reste} de la division euclidienne de \(A\) par \(B\).
+\end{thm}
+\principe{unicité : comparer deux couples et étudier les degrés dans \(B(Q_1-Q_2)=R_2-R_1\) ; existence : éliminer successivement le terme dominant à l'aide d'un multiple monomial de \(B\) (minimalité du degré ou récurrence).}
+\renvoipreuve{R70}
+
+% [R71]
+\begin{encadre}{Remarque}
+Soit \(m=\deg B\), avec \(B\neq0\). La condition \(\deg R<\deg B\) signifie : \(R=0\) ou \(0\leq\deg R\leq m-1\). Autrement dit, lorsque \(m\geq1\), \(R\in\K_{m-1}[X]\).
+\end{encadre}
+
+\subsubsection{Algorithme de la division euclidienne}
+
+% [R72]
+La division euclidienne se pose comme une division d'entiers : on détermine un à un les monômes du quotient, en commençant par ceux de plus haut degré.
+\renvoimethode{R72}{Poser une division euclidienne}
+% [R73]
+\renvoiexemple{R73}{Division par un polynôme de degré 2}
+% [R74]
+\renvoiexemple{R74}{Division avec des puissances absentes}
+% [R75]
+\renvoiexemple{R75}{Division par un trinôme}
+
+\subsubsection{Divisibilité et reste nul}
+
+% [R76]
+\begin{prop}{Divisibilité et reste}{R76}
+Soient \(A, B\in\K[X]\) avec \(B\neq0\). Alors \(B\) divise \(A\) si et seulement si le reste de la division euclidienne de \(A\) par \(B\) est nul.
+\end{prop}
+\principe{si le reste est nul, \(A=BQ\) ; réciproquement, si \(A=BQ\), l'unicité de la division euclidienne donne le reste \(0\).}
+\renvoipreuve{R76}
+% [R77]
+\renvoimethode{R77}{Montrer une divisibilité par la division euclidienne}
+
+\subsubsection{Divisibilité de polynômes réels dans \texorpdfstring{$\C[X]$}{C[X]}}
+
+% [R78]
+\begin{thm}{Indépendance du corps de base (hors programme PTSI)}{R78}
+Soient \(A, B\in\R[X]\). Alors \(B\) divise \(A\) dans \(\C[X]\) si et seulement si \(B\) divise \(A\) dans \(\R[X]\).
+\end{thm}
+\principe{effectuer la division euclidienne dans \(\R[X]\) ; c'est aussi une division euclidienne dans \(\C[X]\) ; conclure par unicité.}
+\renvoipreuve{R78}

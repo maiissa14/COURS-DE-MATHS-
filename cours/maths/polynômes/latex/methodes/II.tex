@@ -1,0 +1,28 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+% [R60]
+\begin{methode}{Justifier une divisibilité avec la définition}{R60}
+\seraccrocheA{II.A.1}
+\Pour justifier que \(B\) divise \(A\) avec la définition : trouver un polynôme \(Q\) (le quotient) tel que \(A=BQ\), par exemple en factorisant \(A\) pour faire apparaître \(B\).
+\end{methode}
+
+% [R72]
+\begin{methode}{Poser une division euclidienne}{R72}
+\seraccrocheA{II.B.2}
+\Pour effectuer la division euclidienne de \(A\in\K[X]\) par \(B\in\K[X]\setminus\{0\}\) :
+\begin{enumerate}
+  \item Écrire \(A\) et \(B\) suivant les puissances décroissantes, en laissant des espaces lorsqu'une puissance de \(X\) manque dans le dividende.
+  \item Poser la division : \(A\) à gauche, \(B\) à droite, le quotient \(Q\) sous \(B\), le reste \(R\) en bas à gauche.
+  \item Choisir le monôme \(cX^i\) tel que \(cX^iB\) ait le même degré et le même coefficient dominant que \(A\).
+  \item Recommencer avec \(A-cX^iB\) (de degré strictement inférieur à celui de \(A\)) : on construit ainsi un à un les monômes du quotient.
+  \item S'arrêter lorsqu'on obtient un polynôme de degré strictement inférieur à celui de \(B\) : c'est le reste.
+\end{enumerate}
+% [R72]
+\begin{center}\emph{Figure à extraire : L5, p. 9, disposition de la division euclidienne posée.}\end{center}
+\end{methode}
+
+% [R77]
+\begin{methode}{Montrer une divisibilité par la division euclidienne}{R77}
+\seraccrocheA{II.B.3}
+\Pour montrer que \(B\) (non nul) divise \(A\) : effectuer la division euclidienne de \(A\) par \(B\) et vérifier que le reste est nul.
+\end{methode}
