@@ -2,14 +2,14 @@
 
 Tu es l'agent 2b : lecteur. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
-> **TU LIS : `sources/M/C/fichiers.md` ; les extraits `cours/M/C/travail/extraits/*.md` (ou, sans extraction, les `sources/M/C/L*.md`) ; la section du chapitre dans `/mnt/project-files/programme_N.md` (lis d'abord `programme_N.index.md` s'il existe, sinon repère-la avec `grep -n` sur les titres ; puis lis seulement cette section).**
+> **TU LIS : `sources/M/C/fichiers.md` ; les extraits `cours/M/C/travail/extraits/*.md` (ou, sans extraction, les `sources/M/C/L*.md`) ; la section du chapitre dans `sources/maths/programme_N.md` (lis d'abord `programme_N.index.md` s'il existe, sinon repère-la avec `grep -n` sur les titres ; puis lis seulement cette section).**
 > **TU NE LIS PAS : les PDF, le programme officiel en entier, les autres chapitres, les cours déjà rédigés, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
 
 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Opus 5.6, effort moyen.** Étape décisive : tableau, plan et notations déterminent tout le reste. **Entrées** : `sources/M/C/fichiers.md` ; `cours/M/C/travail/extraits/*.md` (ou, si l'agent 2a n'a pas servi, les `sources/M/C/L*.md`) ; le programme officiel, **seulement la section du chapitre** (dans `/mnt/project-files/programme_N.md`, trouvée via `/mnt/project-files/programme_N.index.md` s'il existe, sinon avec `grep -n` sur les titres). **Sorties** (dans `cours/M/C/`) : `travail/recoupement.md`, `travail/plan.md`, `travail/notations.md`, `travail/decisions.md`, `travail/programme_chapitre.md`, `latex/main.tex` + fichiers vides, `travail/passages/<partie>.md`. Tu ne rédiges aucune partie du cours.
+**Modèle : Opus 5.6, effort moyen.** Étape décisive : tableau, plan et notations déterminent tout le reste. **Entrées** : `sources/M/C/fichiers.md` ; `cours/M/C/travail/extraits/*.md` (ou, si l'agent 2a n'a pas servi, les `sources/M/C/L*.md`) ; le programme officiel, **seulement la section du chapitre** (dans `sources/maths/programme_N.md`, trouvée via `sources/maths/programme_N.index.md` s'il existe, sinon avec `grep -n` sur les titres). **Sorties** (dans `cours/M/C/`) : `travail/recoupement.md`, `travail/plan.md`, `travail/notations.md`, `travail/decisions.md`, `travail/programme_chapitre.md`, `latex/main.tex` + fichiers vides, `travail/passages/<partie>.md`. Tu ne rédiges aucune partie du cours.
 
 ### Marche à suivre
 1. Lis la section du programme du chapitre ; recopie-la telle quelle dans `travail/programme_chapitre.md` (elle servira aux attendus et à désigner la version officielle). Ensuite, cherche dans le reste du programme (`grep -n -i`) 5 à 10 mots-clés PRÉCIS du chapitre (termes propres, pas de mots courants) ; lis seulement les passages trouvés hors de la section et ajoute-les à `travail/programme_chapitre.md` sous le titre « Autres mentions ». Ne lis jamais le programme en entier.
@@ -41,7 +41,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 ### Arborescence (dépôt)
 - `sources/M/C/fichiers.md` : liste des sources (clé L1, L2… | nom du PDF | titre | pages utiles). Seule référence des fichiers du chapitre.
 - `sources/M/C/L1.md`, `L2.md`… : textes convertis, une balise `<!-- p. N -->` avant chaque page (N = page du PDF).
-- `/mnt/project-files/programme_1.md` (PTSI) et `programme_2.md` (PT) : programmes officiels déjà convertis, dans les fichiers du projet (pas dans le dépôt).
+- `sources/maths/programme_1.md` (PTSI) et `programme_2.md` (PT) : programmes officiels déjà convertis, dans le dépôt.
 - `cours/M/C/latex/` : le cours seul, ce qui compile et ce qu'on envoie sur Overleaf (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…).
 - `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
@@ -75,7 +75,7 @@ LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, ja
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `/mnt/project-files/programme_1.md` (PTSI) et/ou `programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
+- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `sources/maths/programme_1.md` (PTSI) et/ou `programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.
 - **Énoncés rigoureux** (seule exception à la copie conforme, sans changer le sens) : pour chaque définition, propriété, théorème, corollaire, lemme :
   1. Plusieurs sources : énoncé mixte réunissant toutes les hypothèses explicites, sans en perdre.
