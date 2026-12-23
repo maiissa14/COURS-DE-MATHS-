@@ -116,3 +116,48 @@ Les numéros E1 à E40 du tableau de recoupement renvoient à ces lignes, dans l
 ## Règle « hors programme » en vigueur (23/12/2026)
 - Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
 - Exclusions et notions marquées : somme de plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul (PT) : R137, R138 ; définition axiomatique des groupes (PTSI, PT) : R155.
+
+# Ajouts de la source L6 (complément .pdf)
+
+Le cours existant n'est ni réécrit ni réduit : les lignes R335 à R441 du tableau, marquées « AJOUT L6 », sont les seules à rédiger. Leur colonne « décision » donne l'endroit d'insertion. Les lignes antérieures complétées par « L6 : rien à changer » ont déjà leur contenu dans le cours. Fichiers de travail du rédacteur : `passages/II_ajouts.md`, `III_ajouts.md`, `IV_ajouts.md`, `V_ajouts.md` et `VIII.md`. Les parties I, VI et VII ne changent pas.
+
+## Choix de plan (L6)
+- III.C.4 : les projecteurs associés à une décomposition demandent la définition d'un projecteur (III.C.2) ; ils ne vont donc pas en II.C.3.
+- IV.D : calcul par blocs, placé avant la partie V, qui l'utilise.
+- VIII, à la fin : aucune partie existante n'est renumérotée.
+- Annoncer IV.D et VIII dans la phrase d'introduction de leur partie seulement ; `attendus.tex` ne change pas (rien de L6 ne s'ajoute au programme).
+
+## Hors programme (L6)
+- « Tout développement sur les polynômes d'endomorphisme est hors programme » (programme PT, p. PDF 9) : VIII.B, VIII.C et VIII.D portent la mention « (hors programme PT) ». Le programme PTSI n'en parle pas.
+- « Pour la somme de plus de trois sous-espaces, toute autre caractérisation est hors programme » (PT) : R341, R345, R346, R348 et le cas d'égalité de R350, mention « (hors programme PTSI et PT) » comme R137 et R138.
+- Sans mention, car aucun programme ne les exclut : calcul par blocs (IV.D), projecteurs associés (III.C.4), endomorphismes nilpotents (VIII.A ; le programme PTSI cite les éléments nilpotents), ajouts de la partie V.
+
+## Contradictions (L6)
+Aucune. R350 ne contredit pas R142 : R142 compare ∑dim F_i à dim E, R350 la compare à dim(∑F_i).
+
+## Différences de forme et règles pour L6
+- D8 : R370, R371, R378, R411 et R418 sont présentés en exemple dans L6, mais ce sont des résultats généraux réutilisés ensuite : énoncé dans le corps, justification complète en Annexe A.
+- D9 : nouvelle preuve d'un énoncé déjà démontré (R338, R342, R349) : l'ajouter dans le bloc `\preuve` existant, sans toucher au texte des preuves en place, sauf l'intitulé « Première preuve. » s'il manque. R344 est la première preuve de R124.
+- D10 : L6 indexe les familles par un ensemble fini I ; le cours par ⟦1,m⟧. Garder ⟦1,m⟧, sauf R335, R340, R345, R346 et R348, où I est nécessaire (annoncer le changement).
+- D11 : les renvois de L6 à ses exercices, à ses pages et à d'autres chapitres ne sont pas repris (exercices absents du PDF).
+
+## Énoncés à compléter (L6)
+- R378 (L6:p13) : B n'est pas défini ; B ∈ M_{n,p}(𝕂), déduit de A ∈ GL_n(𝕂) et C ∈ M_p(𝕂).
+- R387, R388 (L6:p15) : cadre à écrire (f ∈ L(E), sous-espaces de E).
+- R398 (L6:p17) : f ∈ L(E) à écrire dans l'énoncé.
+- R389 (L6:p15) : réciproque affirmée sans preuve, à signaler.
+
+## Changements locaux de notation à annoncer (L6)
+- Partout : u devient f, v devient g, E_i devient F_i, x_i (composante) devient u_i, Id_E devient id_E.
+- IV.D : m × ℓ blocs (n × p dans L6) ; dans la preuve du produit par blocs, l'indice de sommation m devient c.
+- V.B.1 : blocs (A B ; D C) ; L6 écrit (A C ; B D). La dimension r devient p, la projection p devient q.
+- VIII : p est l'indice de nilpotence. R419 : le polynôme noté A dans L6 devient R.
+
+## Erreurs relevées dans L6 (E41 à E47, recopiées telles quelles, corrigées par l'agent 3b)
+41. ERREUR | R353 | preuves/III.tex | L6 p28 | « u = ∑_{i=1}^p u_i ∘ p_i » | « ∑_{i∈I} u_i ∘ p_i » (dans le cours, i de 1 à m) | l'analyse, p27, somme sur i ∈ I
+42. ERREUR | R375 | corps/IV.tex | L6 p12 | « T = (t_{i,j}), 1 ≤ i ≤ n, 1 ≤ j ≤ p » | « 1 ≤ i ≤ p, 1 ≤ j ≤ n » | la même phrase utilise t_{j,i} avec i ∈ ⟦1,n⟧ et j ∈ ⟦1,p⟧
+43. ERREUR | R416 | corps/VIII.tex | L6 p21 | « la linéarité de u ↦ P(u) » | « la linéarité de P ↦ P(u) » | preuve p30
+44. ERREUR | R434 | exemples/VIII.tex | L6 p25 | « P(u)(e_k) = P(u^{k−1}(e_1)) » | « P(u)(u^{k−1}(e_1)) » | P(u) s'applique à un vecteur ; membre suivant du calcul
+45. ERREUR | R435 | preuves/VIII.tex | L6 p25 | « u induit un isomorphisme de 𝕂_{d−1}[X] vers Im φ » | « φ induit » | φ est définie au début de la preuve
+46. ERREUR | R438 | preuves/VIII.tex | L6 p31 | « P annule u, donc PU_2 aussi » | « P(u)(x) = 0, donc (PU_2)(u)(x) = 0 » | on a seulement x ∈ Ker P(u) ; P n'est pas supposé annulateur
+47. ERREUR | R440 | exemples/VIII.tex | L6 p26 | « S = Ker P(T) » | « 𝒮 = Ker P(T) » | l'ensemble est noté 𝒮 dans la même phrase

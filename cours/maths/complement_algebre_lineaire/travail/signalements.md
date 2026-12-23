@@ -381,3 +381,12 @@ ERREUR | R6 | - | L2 p.6 | AB calculé avec des valeurs différentes entre les d
 ERREUR | R7 | - | L5 p.2 | « directe si et seulement le vecteur nul » | « si et seulement si » | phrase incomplète
 ERREUR | R8 | - | L5 p.5 | « sous-espace vectoriel de E stable g » | « stable par g » | définition de la stabilité
 
+## Partie conversion_L6
+
+# Conversion L6 (complément .pdf)
+- 31 pages, toutes relues en image (formules et matrices mises à plat par l'extraction). Aucune page illisible.
+- Figure : p.2, pastille décorative « 2 » (aucun schéma ni graphique).
+- Les exercices annoncés page 74 du sommaire ne sont pas dans le PDF (il s'arrête à la page imprimée 73).
+- ERREUR | - | - | L6 p.25 | « u induit un isomorphisme de K_{d-1}[X] vers Im φ » | « φ induit » | φ est l'application définie juste avant.
+- ERREUR | - | - | L6 p.26 | « S = Ker P(T) » (S en italique droit) après avoir noté l'ensemble 𝒮 | 𝒮 | même exemple 42.
+

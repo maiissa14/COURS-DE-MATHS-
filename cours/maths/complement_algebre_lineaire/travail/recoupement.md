@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | R1 | Introduction historique : de Descartes à l'algèbre linéaire moderne | remarque | L3:p1 | I.A.1 | garder L3 (texte d'ouverture du chapitre) |  |
 | R2 | Portrait de Carl Friedrich Gauss | figure | L3:p1 | I.A.1 | figure à extraire, à côté de l'introduction historique |  |
-| R3 | Cadre du chapitre : 𝕂 désigne ℝ ou ℂ, E est un 𝕂-espace vectoriel | remarque | L1:p2,L2:p2,L4:p1,L5:p1-2 | I.A.1 | mixte (L4 ajoute « n, p entiers naturels non nuls ») |  |
+| R3 | Cadre du chapitre : 𝕂 désigne ℝ ou ℂ, E est un 𝕂-espace vectoriel | remarque | L1:p2,L2:p2,L4:p1,L5:p1-2,L6:p2 | I.A.1 | mixte (L4 ajoute « n, p entiers naturels non nuls ») ; L6 : rien à changer |  |
 | R4 | Définition d'un 𝕂-espace vectoriel (deux lois, huit axiomes), vecteurs, scalaires, différence | définition | L4:p1 | I.A.1 | garder L4 ; ERREUR E6 (commutativité écrite pour (u,v) ∈ E) |  |
 | R5 | Règle du produit nul : λu = 0_E ⟺ λ = 0 ou u = 0_E | propriété | L4:p2 | I.A.1 | garder L4 ; compléter les quantificateurs |  |
 | R6 | Espaces vectoriels usuels : 𝕂^n, suites 𝕂^ℕ, fonctions F(I,𝕂), matrices M_{n,p}(𝕂), polynômes 𝕂[X] ; opérations et vecteur nul | propriété | L3:p2,L4:p2 | I.A.2 | mixte ; L4 donne les lois, L3 cite aussi ℝ, ℂ comme espaces vectoriels ; « à savoir » dans les deux sources, donc dans le corps |  |
@@ -118,31 +118,31 @@
 | R114 | Deux sous-espaces de ℝ^4 : base, système d'équations, supplémentaires ? (exercice 46) | exemple | L3:p11 | II.B.3 | écarté : sans correction |  |
 | R115 | F ⊂ ℝ_4[X] et G = Vect(1,X,1+X+X²) supplémentaires (exercice 47) | exemple | L3:p11 | II.B.3 | écarté : sans correction |  |
 | R116 | Matrices (a b ; b a) : base de M_2(ℝ) adaptée à F et supplémentaire (exercice 5) | exemple | L4:p8 | II.B.3 | garder L4; ERREUR E16 (« dans E » pour M_2(ℝ)) ; réduit aux questions dont la réponse est dans les sources ou le cours |  |
-| R117 | Somme de m sous-espaces vectoriels | définition | L1:p2,L3:p12,L4:p9,L5:p2 | II.C.1 | mixte ; ERREUR E3 (L1 : « i ∈ I » non défini) |  |
-| R118 | La somme de m sous-espaces vectoriels est un sous-espace vectoriel | propriété | L1:p3,L4:p9,L5:p2 | II.C.1 | mixte ; L5 indique l'idée (non vide, stable par combinaison linéaire) |  |
+| R117 | Somme de m sous-espaces vectoriels | définition | L1:p2,L3:p12,L4:p9,L5:p2,L6:p2 | II.C.1 | mixte ; ERREUR E3 (L1 : « i ∈ I » non défini) ; L6 : rien à changer |  |
+| R118 | La somme de m sous-espaces vectoriels est un sous-espace vectoriel | propriété | L1:p3,L4:p9,L5:p2,L6:p3 | II.C.1 | mixte ; L5 indique l'idée (non vide, stable par combinaison linéaire) ; L6 : rien à changer |  |
 | R119 | La somme est l'ensemble des combinaisons linéaires des vecteurs des F_i | remarque | L1:p3 | II.C.1 | garder L1 (« Autrement dit ») |  |
-| R120 | La somme est le plus petit sous-espace vectoriel contenant tous les F_i | remarque | L1:p3 | II.C.1 | garder L1 |  |
-| R121 | Somme directe de m sous-espaces vectoriels | définition | L1:p3,L3:p12,L4:p9,L5:p2 | II.C.2 | mixte |  |
-| R122 | Caractérisation d'une somme directe par le vecteur nul | théorème | L1:p3-4,L3:p12,L4:p9,L5:p2 | II.C.2 | mixte ; première preuve L1 p3, deuxième preuve L3 p12 (Annexe A) ; ERREUR E4 (L1 : n au lieu de m) |  |
+| R120 | La somme est le plus petit sous-espace vectoriel contenant tous les F_i | remarque | L1:p3,L6:p3 | II.C.1 | garder L1 ; L6 : rien à changer |  |
+| R121 | Somme directe de m sous-espaces vectoriels | définition | L1:p3,L3:p12,L4:p9,L5:p2,L6:p4 | II.C.2 | mixte ; L6 : rien à changer |  |
+| R122 | Caractérisation d'une somme directe par le vecteur nul | théorème | L1:p3-4,L3:p12,L4:p9,L5:p2,L6:p4 | II.C.2 | mixte ; première preuve L1 p3, deuxième preuve L3 p12 (Annexe A) ; ERREUR E4 (L1 : n au lieu de m) ; L6 : rien à changer |  |
 | R123 | Commentaire : décompositions du vecteur nul | remarque | L5:p2 | II.C.2 | garder L5 |  |
-| R124 | Somme directe : toute famille de vecteurs non nuls pris un par sous-espace est libre | propriété | L3:p12 | II.C.2 | garder L3 (remarque) ; conséquence, pas une caractérisation |  |
-| R125 | Somme directe ou intersection nulle deux à deux : insuffisant | mise en garde | L1:p4,L4:p9 | II.C.2 | mixte |  |
+| R124 | Somme directe : toute famille de vecteurs non nuls pris un par sous-espace est libre | propriété | L3:p12,L6:p5 | II.C.2 | garder L3 (remarque) ; conséquence, pas une caractérisation ; L6 : rien à changer |  |
+| R125 | Somme directe ou intersection nulle deux à deux : insuffisant | mise en garde | L1:p4,L4:p9,L6:p5 | II.C.2 | mixte ; L6 : rien à changer |  |
 | R126 | Trois droites vectorielles du plan (décompositions de x) | figure | L1:p4 | II.C.2 | figure faite en TikZ, après la mise en garde précédente |  |
-| R127 | Trois droites distinctes de ℝ² (deux décompositions du vecteur x) | exemple | L1:p4,L4:p9 | II.C.2 | mixte ; L4 : (1,1) avec Vect((0,1)), Vect((1,0)), Vect((1,1)) |  |
+| R127 | Trois droites distinctes de ℝ² (deux décompositions du vecteur x) | exemple | L1:p4,L4:p9,L6:p5 | II.C.2 | mixte ; L4 : (1,1) avec Vect((0,1)), Vect((1,0)), Vect((1,1)) ; L6 : rien à changer |  |
 | R128 | Vect((1;0)) + Vect((1;1);(1;−1)) et son analogue dans ℝ^3 ne sont pas directes (1.4.1) | exemple | L1:p3 | II.C.2 | garder L1 |  |
 | R129 | Fonctions de limite nulle, constantes, Vect(exp) en somme directe (1.4.2) | exemple | L1:p4,L1:p12 | II.C.2 | garder L1, corrigé p. 12 ; ERREUR E5 |  |
-| R130 | Vect(1;0), Vect(0;1), Vect(1;1) pas en somme directe (1.4.3) | exemple | L1:p4,L1:p13 | II.C.2 | garder L1 ; correction commencée et non poursuivie : signaler ; corrigé trouvé L4 p.9 |  |
-| R131 | E somme directe des F_i ; décomposition en somme directe de E ; cas m = 2 | définition | L1:p4,L5:p2 | II.C.3 | mixte |  |
+| R130 | Vect(1;0), Vect(0;1), Vect(1;1) pas en somme directe (1.4.3) | exemple | L1:p4,L1:p13,L6:p5 | II.C.2 | garder L1 ; correction commencée et non poursuivie : signaler ; corrigé trouvé L4 p.9 ; L6 : rien à changer |  |
+| R131 | E somme directe des F_i ; décomposition en somme directe de E ; cas m = 2 | définition | L1:p4,L5:p2,L6:p6 | II.C.3 | mixte ; L6 : rien à changer |  |
 | R132 | Caractérisations de E = F_1 ⊕ … ⊕ F_m | théorème | L1:p4,L5:p3 | II.C.3 | mixte ; preuve L1 p4 (Annexe A) ; ERREUR E17 (renvoi au § 1.2 au lieu de 1.4) |  |
 | R133 | L'unicité pour le seul vecteur nul ne suffit pas pour E = ⊕ F_i | mise en garde | L1:p4 | II.C.3 | garder L1 |  |
 | R134 | Fonctions constantes, nulles sur [−1;0], nulles sur [0;1] : E = F ⊕ G ⊕ H | exemple | L3:p12,L4:p9 | II.C.3 | écarté : sans correction ; mixte (même exercice : 52 et 6) |  |
 | R135 | ℝ^3 = ker(f − id) ⊕ ker(f − 2id) ⊕ ker(f + 4id) (exercice 53) | exemple | L3:p13 | II.C.3 | écarté : sans correction |  |
-| R136 | Si E = ⊕ F_i, la réunion de bases des F_i est une base de E | propriété | L1:p6,L3:p13,L4:p9,L5:p3 | II.C.4 | mixte ; preuve L1 p6 (Annexe A) ; « concaténation » préférée à « réunion » (D3) ; ERREUR E4 |  |
+| R136 | Si E = ⊕ F_i, la réunion de bases des F_i est une base de E | propriété | L1:p6,L3:p13,L4:p9,L5:p3,L6:p7 | II.C.4 | mixte ; preuve L1 p6 (Annexe A) ; « concaténation » préférée à « réunion » (D3) ; ERREUR E4 ; L6 : rien à changer |  |
 | R137 | Réciproque : si la concaténation de bases des F_i est une base de E, alors E = ⊕ F_i | théorème | L3:p13,L4:p9,L5:p3 | II.C.4 | mixte ; HP PT/PTSI ; sens réciproque des équivalences de L4 et L5 : autre caractérisation d'une somme directe |  |
 | R138 | Si la réunion des bases est libre, les F_i sont en somme directe | propriété | L1:p7 | II.C.4 | garder L1, énoncé + preuve (Annexe A) ; HP PT/PTSI ; autre caractérisation ; preuve à la conclusion incomplète (signaler) |  |
-| R139 | Définition d'une base adaptée à une décomposition en somme directe | définition | L1:p6,L3:p13,L4:p9,L5:p3 | II.C.4 | mixte |  |
+| R139 | Définition d'une base adaptée à une décomposition en somme directe | définition | L1:p6,L3:p13,L4:p9,L5:p3,L6:p7 | II.C.4 | mixte ; L6 : rien à changer |  |
 | R140 | Exemple de concaténation de deux familles | remarque | L5:p3 | II.C.4 | garder L5 |  |
-| R141 | Dimension d'une somme directe | corollaire | L1:p6,L4:p9,L5:p3 | II.C.4 | mixte ; preuve L1 p6 (Annexe A) ; L4 suppose seulement les F_i de dimension finie : garder ce cadre en plus ; ERREUR E18 (Card F_i) |  |
+| R141 | Dimension d'une somme directe | corollaire | L1:p6,L4:p9,L5:p3,L6:p7 | II.C.4 | mixte ; preuve L1 p6 (Annexe A) ; L4 suppose seulement les F_i de dimension finie : garder ce cadre en plus ; ERREUR E18 (Card F_i) ; L6 : rien à changer |  |
 | R142 | La réciproque sur les dimensions est fausse (trois droites coplanaires de ℝ^3) | mise en garde | L1:p7 | II.C.4 | garder L1 |  |
 | R143 | Application linéaire, ensemble L(E,F) | définition | L3:p13,L4:p11 | III.A.1 | mixte |  |
 | R144 | Endomorphisme, identité, forme linéaire | définition | L1:p8,L3:p14,L4:p11 | III.A.1 | mixte |  |
@@ -151,7 +151,7 @@
 | R147 | Combinaison linéaire, composée, réciproque d'applications linéaires | propriété | L3:p14,L4:p12 | III.A.1 | mixte |  |
 | R148 | Bilinéarité de la composition | propriété | L4:p12 | III.A.1 | garder L4 |  |
 | R149 | L(E,F) est un 𝕂-espace vectoriel | théorème | L3:p14,L4:p12 | III.A.1 | mixte |  |
-| R150 | Puissances d'un endomorphisme | définition | L4:p12 | III.A.1 | garder L4 |  |
+| R150 | Puissances d'un endomorphisme | définition | L4:p12,L6:p18 | III.A.1 | garder L4 ; L6 : rien à changer |  |
 | R151 | (x,y,z) ↦ (x+y−z, 2x+z) est linéaire | exemple | L3:p13 | III.A.1 | garder L3, corrigé |  |
 | R152 | P ↦ XP' − 2P est linéaire | exemple | L3:p13 | III.A.1 | garder L3, corrigé ; ERREUR E19 |  |
 | R153 | Deux formes linéaires : 2x + y − z et P ↦ P(0) | exemple | L3:p14 | III.A.1 | garder L3 ; ERREUR E20 (flèche oubliée) |  |
@@ -260,28 +260,28 @@
 | R256 | Rang d'un endomorphisme défini par une matrice quelconque | définition | L3:p21 | IV.B.4 | garder L3 (définition 83, second point) |  |
 | R257 | Montrer que A et B sont semblables (exercice 18) | exemple | L4:p19 | IV.B.4 | écarté : sans correction |  |
 | R258 | Matrice d'une homothétie | propriété | L3:p22,L4:p20 | IV.C.1 | mixte ; ERREUR E27 (L4 : I_p) |  |
-| R259 | Matrice d'un projecteur dans une base adaptée | propriété | L3:p23,L4:p21 | IV.C.1 | mixte |  |
-| R260 | Matrice d'une symétrie dans une base adaptée | propriété | L3:p24,L4:p22 | IV.C.1 | mixte |  |
-| R261 | Sous-espace vectoriel stable par un endomorphisme | définition | L2:p2,L3:p25,L4:p20,L5:p5 | V.A.1 | mixte ; f(F) ⊂ F, équivalent à : pour tout x ∈ F, f(x) ∈ F |  |
-| R262 | E est toujours stable | remarque | L2:p2 | V.A.1 | garder L2 |  |
+| R259 | Matrice d'un projecteur dans une base adaptée | propriété | L3:p23,L4:p21,L6:p8 | IV.C.1 | mixte ; L6 : rien à changer |  |
+| R260 | Matrice d'une symétrie dans une base adaptée | propriété | L3:p24,L4:p22,L6:p8 | IV.C.1 | mixte ; L6 : rien à changer |  |
+| R261 | Sous-espace vectoriel stable par un endomorphisme | définition | L2:p2,L3:p25,L4:p20,L5:p5,L6:p15 | V.A.1 | mixte ; f(F) ⊂ F, équivalent à : pour tout x ∈ F, f(x) ∈ F ; L6 : rien à changer |  |
+| R262 | E est toujours stable | remarque | L2:p2,L6:p15 | V.A.1 | garder L2 ; L6 : rien à changer |  |
 | R263 | Stabilité vérifiée sur une base de F | propriété | L4:p20,L5:p5 | V.A.1 | mixte |  |
 | R264 | Méthode : montrer qu'un sous-espace vectoriel est stable | méthode | L2:p2,L5:p10 | V.A.1 | mixte ; L2 : vecteur quelconque ; L5 ajoute le cas F = Vect(...) |  |
 | R265 | 𝕂_n[X] stable par P ↦ (X² − 1)P' − (nX − 1)P (1.1.1) | exemple | L2:p2,L2:p6 | V.A.1 | garder L2, corrigé p. 6 |  |
 | R266 | ℝ_n[X] stable par P ↦ (X² + 1)P' − nXP | exemple | L5:p10 | V.A.1 | garder L5, corrigé |  |
 | R267 | Vect(e_1,e_2) et Vect(e_3) stables par (x−y, x+y, 2z) | exemple | L3:p26 | V.A.1 | garder L3, corrigé |  |
 | R268 | Si F est stable, x ↦ f(x) de F dans F est un endomorphisme de F | propriété | L2:p2,L3:p26,L4:p20 | V.A.2 | mixte ; preuve L2 p2 (Annexe A) |  |
-| R269 | Endomorphisme induit | définition | L2:p2,L3:p26,L4:p20,L5:p5 | V.A.2 | mixte ; notation f_F (D4) |  |
+| R269 | Endomorphisme induit | définition | L2:p2,L3:p26,L4:p20,L5:p5,L6:p16 | V.A.2 | mixte ; notation f_F (D4) ; L6 : rien à changer |  |
 | R270 | L'endomorphisme induit n'est défini que sur F | remarque | L2:p2 | V.A.2 | garder L2 |  |
-| R271 | Ne pas confondre endomorphisme induit et restriction | mise en garde | L2:p2 | V.A.2 | garder L2 |  |
-| R272 | Noyau et image de l'endomorphisme induit | propriété | L5:p5 | V.A.2 | garder L5 |  |
+| R271 | Ne pas confondre endomorphisme induit et restriction | mise en garde | L2:p2,L6:p16 | V.A.2 | garder L2 ; L6 : rien à changer |  |
+| R272 | Noyau et image de l'endomorphisme induit | propriété | L5:p5,L6:p16 | V.A.2 | garder L5 ; L6 : rien à changer |  |
 | R273 | P ↦ X²P' − (2X+1)P : sous-espace stable, automorphisme induit (exercice 20) | exemple | L4:p20 | V.A.2 | écarté : sans correction |  |
 | R274 | Caractérisation matricielle de la stabilité (triangulaire supérieure par blocs) | théorème | L2:p3,L3:p26-27,L4:p20,L5:p5 | V.B.1 | mixte ; L2 et L5 : équivalence ; L3 et L4 : sens direct ; explications L2 p3 à garder |  |
 | R275 | Explications : lecture des coefficients nuls de la matrice | preuve | L2:p3 | V.B.1 | garder L2 (Annexe A, preuve du théorème précédent) |  |
-| R276 | Le bloc A est la matrice de l'endomorphisme induit | propriété | L3:p26-27,L4:p20,L5:p5 | V.B.1 | mixte |  |
+| R276 | Le bloc A est la matrice de l'endomorphisme induit | propriété | L3:p26-27,L4:p20,L5:p5,L6:p17 | V.B.1 | mixte ; L6 : rien à changer |  |
 | R277 | Matrice par blocs, triangulaire supérieure par blocs | définition | L2:p3 | V.B.1 | garder L2 |  |
 | R278 | Matrice de l'endomorphisme induit par (x−y, x+y, 2z), base complétée | exemple | L3:p26 | V.B.1 | garder L3, corrigé ; ERREURS E28 et E29 |  |
 | R279 | Deux supplémentaires stables : matrice diagonale par blocs | propriété | L3:p27,L4:p20 | V.B.2 | mixte |  |
-| R280 | Décomposition E = F_1 ⊕ … ⊕ F_m stable : matrice diagonale par blocs | théorème | L2:p3 | V.B.2 | garder L2 |  |
+| R280 | Décomposition E = F_1 ⊕ … ⊕ F_m stable : matrice diagonale par blocs | théorème | L2:p3,L6:p17 | V.B.2 | garder L2 ; L6 : rien à changer |  |
 | R281 | Deux sous-espaces stables dans ℝ^4 ; lecture sur une matrice 5×5 (exercice 102) | exemple | L3:p27 | V.B.2 | écarté : sans correction; ERREUR E30 |  |
 | R282 | Sous-espaces de ℝ^3 stables par deux matrices (exercice 21) | exemple | L4:p20 | V.B.2 | écarté : sans correction |  |
 | R283 | Trace d'une matrice carrée | définition | L2:p3,L3:p18,L4:p19,L5:p5 | VI.A.1 | mixte ; notation tr (programme) |  |
@@ -336,3 +336,110 @@
 | R332 | Interprétation géométrique des systèmes linéaires réels (2×2, 2×3, 3×3) | propriété | L1:p11 | VII.C.3 | garder L1 ; énoncé à compléter : équations de droites ou de plans, coefficients non tous nuls |  |
 | R333 | Résolution géométrique de cinq systèmes (2.4.1) | exemple | L1:p11 | VII.C.3 | écarté : sans correction |  |
 | R334 | Système de trois équations à quatre inconnues (2.4.2) | exemple | L1:p11 | VII.C.3 | écarté : sans correction |  |
+| R335 | Commutativité et associativité de la somme de sous-espaces ; somme vide égale à {0_E} | remarque | L6:p2 | II.C.1 | AJOUT L6 ; insérer après R120 ; familles indexées par un ensemble fini I, à annoncer |  |
+| R336 | Trois droites vectorielles du ℝ-espace vectoriel ℂ : ℝ + iℝ + Vect(1+i) = ℂ | exemple | L6:p3 | II.C.1 | AJOUT L6 ; renvoi après R118 ; corrigé |  |
+| R337 | M_{n,p}(𝕂) est la somme des sous-espaces F_j des matrices nulles hors de la j-ème colonne | exemple | L6:p3 | II.C.1 | AJOUT L6 ; renvoi après le précédent ; corrigé |  |
+| R338 | La somme est le plus petit sous-espace vectoriel contenant les F_i : preuve complète (image de Φ : (u_i) ↦ ∑u_i, puis minimalité) | preuve | L6:p3 | II.C.1 | AJOUT L6 ; énoncés R118 et R120 déjà dans le cours ; Annexe A, « Deuxième preuve » de R118 ; la fin démontre R120 (ajouter \renvoipreuve sous R120 vers ce bloc) |  |
+| R339 | Vect(a_1,…,a_p) = Vect(a_1) + … + Vect(a_p) | exemple | L6:p3 | II.C.1 | AJOUT L6 ; renvoi après R120 ; corrigé ; vecteurs a_j gardés |  |
+| R340 | Une « sous-somme » d'une somme directe est directe | remarque | L6:p4 | II.C.2 | AJOUT L6 ; insérer après R122 ; conséquence, pas une caractérisation : sans mention |  |
+| R341 | Somme directe ⟺ Φ : ∏F_i → ∑F_i, (u_i) ↦ ∑u_i injective ⟺ Φ isomorphisme | remarque | L6:p4 | II.C.2 | AJOUT L6 ; insérer après la ligne précédente ; HP PT/PTSI (autre caractérisation d'une somme directe) |  |
+| R342 | Caractérisation d'une somme directe par le vecteur nul : preuve par le noyau de Φ | preuve | L6:p4 | II.C.2 | AJOUT L6 ; énoncé R122 déjà dans le cours ; Annexe A, « Troisième preuve » de R122 |  |
+| R343 | Base (e_1,…,e_n) de E : E = Vect(e_1) ⊕ … ⊕ Vect(e_n) | exemple | L6:p5 | II.C.3 | AJOUT L6 ; renvoi après R132 ; corrigé |  |
+| R344 | Vecteurs non nuls pris un par sous-espace d'une somme directe : famille libre, preuve | preuve | L6:p5 | II.C.2 | AJOUT L6 ; énoncé R124 déjà dans le cours, sans preuve ; Annexe A + \principe et \renvoipreuve sous R124 |  |
+| R345 | Associativité de la somme directe : I = I_1 ∪ I_2 disjoints | propriété | L6:p5,27 | II.C.2 | AJOUT L6 ; insérer après R125-R130 (fin de II.C.2) ; énoncé + preuve p27 (Annexe A) ; HP PT/PTSI (autre caractérisation d'une somme directe) |  |
+| R346 | Extension de l'associativité à I = I_1 ∪ … ∪ I_r, union disjointe, par récurrence | remarque | L6:p5 | II.C.2 | AJOUT L6 ; insérer après la ligne précédente ; HP PT/PTSI (autre caractérisation d'une somme directe) |  |
+| R347 | Si E = ⊕ F_i, alors F_i et ⊕_{j≠i} F_j sont supplémentaires, pour tout i | propriété | L6:p6 | II.C.3 | AJOUT L6 ; insérer après R133 ; conséquence de l'associativité, sens direct : sans mention |  |
+| R348 | Base de E partagée en r paquets disjoints : E est somme directe des Vect des paquets | propriété | L6:p7,28 | II.C.4 | AJOUT L6 ; insérer après R137 ; énoncé + preuve p28 (Annexe A) ; plus général que R137 (E de dimension quelconque), non fusionné ; HP PT/PTSI (autre caractérisation d'une somme directe) |  |
+| R349 | La concaténation de bases des F_i est une base de E : preuve (générateur, puis liberté) | preuve | L6:p7,28-29 | II.C.4 | AJOUT L6 ; énoncé R136 déjà dans le cours ; Annexe A, « Deuxième preuve » de R136 |  |
+| R350 | dim(∑F_i) ≤ ∑dim F_i, avec égalité si et seulement si la somme est directe | propriété | L6:p7 | II.C.4 | AJOUT L6 ; insérer après R142 ; énoncé + preuve (Annexe A) ; pas de contradiction avec R142 (là, ∑dim F_i est comparée à dim E, ici à dim(∑F_i)) ; HP PT/PTSI pour le seul cas d'égalité ; la preuve vaut aussi « Deuxième preuve » de R141 (renvoi) |  |
+| R351 | Famille des projecteurs (p_i) associés à une décomposition E = ⊕ F_i | définition | L6:p6 | III.C.4 | AJOUT L6 ; nouveau point III.C.4, à la fin de III.C ; annoncer F_1,…,F_m et p_i |  |
+| R352 | ∑p_i = id_E et p_i ∘ p_j = 0 pour i ≠ j | propriété | L6:p6 | III.C.4 | AJOUT L6 ; après la définition ; énoncé + preuve (Annexe A) |  |
+| R353 | Existence et unicité d'une application linéaire de restrictions imposées f_i ∈ L(F_i, G) sur E = ⊕ F_i | théorème | L6:p6,27-28 | III.C.4 | AJOUT L6 ; après la ligne précédente ; énoncé + preuve p27-28 (Annexe A), formule f = ∑ f_i ∘ p_i ; généralise R146 (unicité, deux sous-espaces), non fusionné ; ERREUR E41 |  |
+| R354 | L'écriture f_i ∘ p_i est abusive (espace d'arrivée de p_i) | remarque | L6:p27 | III.C.4 | AJOUT L6 ; après la ligne précédente |  |
+| R355 | Écriture par blocs d'une matrice ; tailles des blocs d'une même ligne, d'une même colonne | définition | L6:p8 | IV.D.1 | AJOUT L6 ; nouvelle section IV.D ; R277 (V.B.1) reste en place ; nombre de blocs noté m × ℓ |  |
+| R356 | Deux écritures par blocs d'une matrice 3×4 | exemple | L6:p8 | IV.D.1 | AJOUT L6 ; renvoi après la définition ; corrigé |  |
+| R357 | Matrice J_r écrite par blocs | exemple | L6:p8 | IV.D.1 | AJOUT L6 ; renvoi après le précédent |  |
+| R358 | Matrices d'un projecteur et d'une symétrie écrites par blocs | exemple | L6:p8 | IV.D.1 | AJOUT L6 ; même contenu que R259 et R260, forme par blocs ; court, avec renvoi à IV.C.1 ; dimension de F notée d |  |
+| R359 | Matrice écrite par la famille de ses lignes ou de ses colonnes | exemple | L6:p8 | IV.D.1 | AJOUT L6 ; renvoi après le précédent |  |
+| R360 | Transposition par blocs | propriété | L6:p9 | IV.D.2 | AJOUT L6 ; première ligne de IV.D.2 |  |
+| R361 | Combinaison linéaire par blocs | propriété | L6:p9 | IV.D.2 | AJOUT L6 ; après la transposition ; hypothèse : blocs de tailles compatibles pour l'addition |  |
+| R362 | Produit par blocs | théorème | L6:p9,29 | IV.D.2 | AJOUT L6 ; énoncé + preuve p29 (Annexe A, non exigible d'après la source) |  |
+| R363 | Ordre des facteurs A_{i,k}B_{k,j} dans un produit par blocs | mise en garde | L6:p9 | IV.D.2 | AJOUT L6 ; après le produit par blocs |  |
+| R364 | Échange de blocs : (A B ; C D) et (B A ; D C) ont même rang, déterminants liés par (−1)^n | exemple | L6:p9-10 | IV.D.2 | AJOUT L6 ; renvoi après la mise en garde ; corrigé |  |
+| R365 | Inverse de (λ B ; 0 A) par blocs | exemple | L6:p10 | IV.D.2 | AJOUT L6 ; renvoi ; corrigé |  |
+| R366 | Inverse de (1 0 ; 0 P) | exemple | L6:p10 | IV.D.2 | AJOUT L6 ; renvoi ; cas particulier du précédent |  |
+| R367 | Matrice triangulaire supérieure, triangulaire inférieure, diagonale par blocs ; blocs diagonaux ; notation (⋆) | définition | L6:p10-11 | IV.D.3 | AJOUT L6 ; cas de m blocs diagonaux, plus général que R277 et R280 : non fusionné |  |
+| R368 | Produit de deux matrices triangulaires (ou diagonales) par blocs | propriété | L6:p11 | IV.D.3 | AJOUT L6 ; après la définition |  |
+| R369 | Notation Diag(A_1,…,A_m) et produit de deux telles matrices | définition | L6:p11 | IV.D.3 | AJOUT L6 ; après le produit |  |
+| R370 | rg(A 0 ; 0 B) = rg(A) + rg(B) | propriété | L6:p11 | IV.D.3 | AJOUT L6 ; résultat d'exemple général et réutilisé (D8) : énoncé dans le corps, preuve en Annexe A |  |
+| R371 | Matrice diagonale par blocs : rang, inversibilité, inverse | propriété | L6:p12 | IV.D.3 | AJOUT L6 ; résultat d'exemple général et réutilisé (D8) : énoncé dans le corps, preuve (récurrence) en Annexe A |  |
+| R372 | Le résultat sur le rang ne s'étend pas aux matrices triangulaires par blocs | mise en garde | L6:p12 | IV.D.3 | AJOUT L6 ; après la ligne précédente |  |
+| R373 | Matrice (0 I_n ; 0 0) : blocs diagonaux nuls, rang non nul | exemple | L6:p12 | IV.D.3 | AJOUT L6 ; renvoi après la mise en garde |  |
+| R374 | Transvections par blocs sur les colonnes : C_1 ← C_1 + C_2T et C_2 ← C_2 + C_1T | définition | L6:p12 | IV.D.4 | AJOUT L6 ; première ligne de IV.D.4 ; I sans taille précisée, à annoncer |  |
+| R375 | Une transvection par blocs est une suite de transvections usuelles | remarque | L6:p12 | IV.D.4 | AJOUT L6 ; après la définition ; ERREUR E42 |  |
+| R376 | Transvections par blocs sur les lignes : L_1 ← L_1 + TL_2 et L_2 ← L_2 + TL_1 | définition | L6:p13 | IV.D.4 | AJOUT L6 ; après la remarque |  |
+| R377 | Une transvection par blocs ne modifie ni le rang ni le déterminant | propriété | L6:p13 | IV.D.4 | AJOUT L6 ; après les lignes ; justification de la source (matrices triangulaires de diagonale 1) en Annexe A |  |
+| R378 | rg(A B ; 0 C) = rg(A) + rg(C) si A est inversible | propriété | L6:p13 | IV.D.4 | AJOUT L6 ; résultat d'exemple général et réutilisé (D8) : énoncé dans le corps, preuve en Annexe A ; énoncé à compléter : B ∈ M_{n,p}(𝕂) |  |
+| R379 | Même résultat si C est inversible, ou pour une matrice triangulaire inférieure par blocs | remarque | L6:p13 | IV.D.4 | AJOUT L6 ; après la ligne précédente |  |
+| R380 | rg(I_n A ; A 0) = n + rg(A²) | exemple | L6:p13 | IV.D.4 | AJOUT L6 ; renvoi ; corrigé |  |
+| R381 | Convention : déterminant d'une matrice de taille nulle égal à 1 | remarque | L6:p14 | IV.D.5 | AJOUT L6 ; première ligne de IV.D.5 |  |
+| R382 | Déterminant d'une matrice triangulaire par blocs | théorème | L6:p14,30 | IV.D.5 | AJOUT L6 ; énoncé + preuve p30 (Annexe A) + principe |  |
+| R383 | Une matrice triangulaire par blocs est inversible si et seulement si ses blocs diagonaux le sont | corollaire | L6:p14 | IV.D.5 | AJOUT L6 ; après le théorème |  |
+| R384 | Déterminant 4×4 triangulaire par blocs | exemple | L6:p14 | IV.D.5 | AJOUT L6 ; renvoi ; corrigé |  |
+| R385 | det(A B ; B A) = det(A+B) det(A−B) | exemple | L6:p14 | IV.D.5 | AJOUT L6 ; renvoi ; corrigé |  |
+| R386 | {0_E} est stable par tout endomorphisme | remarque | L6:p15 | V.A.1 | AJOUT L6 ; insérer après R262 (E stable, déjà dans le cours) |  |
+| R387 | Intersection et somme de sous-espaces stables par f : stables par f | propriété | L6:p15 | V.A.1 | AJOUT L6 ; insérer après la ligne précédente ; sans preuve dans la source |  |
+| R388 | Ker(f), Im(f), tout sous-espace inclus dans Ker(f) ou contenant Im(f) : stables par f | propriété | L6:p15 | V.A.1 | AJOUT L6 ; insérer après la ligne précédente ; sans preuve dans la source |  |
+| R389 | Les homothéties sont les seuls endomorphismes qui stabilisent tous les sous-espaces vectoriels | exemple | L6:p15 | V.A.1 | AJOUT L6 ; renvoi ; la réciproque est affirmée sans preuve (exercice absent du PDF) : à signaler |  |
+| R390 | Rotation d'angle θ ∉ πℤ de ℝ² : seuls {0} et ℝ² sont stables | exemple | L6:p15 | V.A.1 | AJOUT L6 ; renvoi ; corrigé |  |
+| R391 | Si f et g commutent, Ker(g) et Im(g) sont stables par f | propriété | L6:p15 | V.A.1 | AJOUT L6 ; insérer après les sous-espaces stables usuels ; énoncé + preuve (Annexe A) |  |
+| R392 | Stabilité vérifiée sur une famille génératrice de F | propriété | L6:p16 | V.A.1 | AJOUT L6 ; insérer après R263 (cas d'une base de F, non fusionné) ; énoncé + preuve (Annexe A) |  |
+| R393 | Droite 𝕂x stable par f ⟺ il existe λ tel que f(x) = λx | exemple | L6:p16 | V.A.1 | AJOUT L6 ; renvoi après la ligne précédente ; corrigé |  |
+| R394 | Sous-espace cyclique E_x = Vect{f^k(x), k ∈ ℕ} : plus petit sous-espace stable contenant x | définition | L6:p16 | V.A.1 | AJOUT L6 ; insérer avant les renvois R264-R267 ; présenté en exemple dans la source, réutilisé en VIII.B.2 |  |
+| R395 | Base fixée : Vect(e_1,…,e_p) stable ⟺ bloc inférieur gauche nul ; Vect(e_{p+1},…,e_n) stable ⟺ bloc supérieur droit nul | théorème | L6:p16-17 | V.B.1 | AJOUT L6 ; insérer après R276 ; énoncé + preuve p17 (Annexe A) ; le second point est absent du cours, le premier est lu dans une base fixée (R274 : toute base adaptée), non fusionné ; blocs (A B ; D C) |  |
+| R396 | Interprétation du bloc inférieur droit C : matrice de l'endomorphisme induit par q ∘ f sur G ; cas B = 0 | remarque | L6:p17 | V.B.1 | AJOUT L6 ; insérer après la ligne précédente ; projection sur G parallèlement à F notée q ; le bloc A est déjà traité (R276) |  |
+| R397 | Matrice triangulaire supérieure ⟺ chaque Vect(e_1,…,e_i) est stable ; matrice de la réciproque | exemple | L6:p17 | V.B.1 | AJOUT L6 ; renvoi après R278 ; corrigé |  |
+| R398 | E = ⊕ F_i : tous les F_i stables ⟺ matrice diagonale par blocs ; A_i matrice de l'endomorphisme induit sur F_i | théorème | L6:p17-18 | V.B.2 | AJOUT L6 ; insérer après R280 (sens direct seulement, non fusionné) ; énoncé + preuve p18 (Annexe A) |  |
+| R399 | Matrice diagonale ⟺ chaque droite Vect(e_i) est stable | exemple | L6:p18 | V.B.2 | AJOUT L6 ; renvoi après la ligne précédente |  |
+| R400 | Rappel : puissances d'une matrice carrée, règles f^k ∘ f^l = f^{k+l} | remarque | L6:p18 | VIII.A.1 | AJOUT L6 ; première ligne de la partie ; la définition de f^k est déjà en III.A.1 (R150) : renvoi, ne pas la réécrire |  |
+| R401 | Endomorphisme nilpotent, matrice nilpotente, indice de nilpotence | définition | L6:p18 | VIII.A.1 | AJOUT L6 ; sans mention : le programme PTSI cite les éléments nilpotents |  |
+| R402 | Un endomorphisme nilpotent n'est ni injectif ni surjectif (E non nul) ; indice ≥ 1 ; f^k = 0 pour k ≥ p ; lien matrice et endomorphisme associé | remarque | L6:p18 | VIII.A.1 | AJOUT L6 ; après la définition ; quatre points |  |
+| R403 | Indice de nilpotence de l'endomorphisme nul | exemple | L6:p18 | VIII.A.1 | AJOUT L6 ; renvoi |  |
+| R404 | Matrices élémentaires E_{i,j}, i ≠ j : nilpotentes d'indice 2 | exemple | L6:p18 | VIII.A.1 | AJOUT L6 ; renvoi |  |
+| R405 | Deux matrices 3×3 nilpotentes d'indice 3 | exemple | L6:p19 | VIII.A.1 | AJOUT L6 ; renvoi ; corrigé |  |
+| R406 | Matrice 4×4 nilpotente d'indice 2 | exemple | L6:p19 | VIII.A.1 | AJOUT L6 ; renvoi ; corrigé |  |
+| R407 | Pas de lien immédiat entre le rang et l'indice de nilpotence | mise en garde | L6:p19 | VIII.A.1 | AJOUT L6 ; après les deux exemples précédents, qu'elle cite |  |
+| R408 | Dérivation sur 𝕂_n[X] : nilpotente d'indice n+1 | exemple | L6:p19 | VIII.A.1 | AJOUT L6 ; renvoi ; corrigé |  |
+| R409 | Dérivation sur 𝕂[X] : non nilpotente, bien que chaque polynôme soit annulé par une puissance | mise en garde | L6:p19 | VIII.A.1 | AJOUT L6 ; après la mise en garde précédente |  |
+| R410 | Si f^p = 0, alors id_E − f est bijectif, d'inverse ∑_{k=0}^{p−1} f^k | propriété | L6:p19 | VIII.A.1 | AJOUT L6 ; énoncé + preuve (Annexe A), présentés en remarque ; note 1 de la source incluse |  |
+| R411 | En dimension n, l'indice de nilpotence est au plus n ; A nilpotente ⟹ A^n = 0 | théorème | L6:p20 | VIII.A.2 | AJOUT L6 ; résultat d'exemple général et réutilisé (D8) : énoncé dans le corps, preuve (famille (a, f(a), …, f^{p−1}(a)) libre) en Annexe A |  |
+| R412 | Endomorphisme nilpotent d'indice maximal ; base (x, f(x), …, f^{n−1}(x)) et matrice | propriété | L6:p20 | VIII.A.2 | AJOUT L6 ; définition, énoncé et justification (Annexe A) |  |
+| R413 | Matrice triangulaire stricte | définition | L6:p20 | VIII.A.2 | AJOUT L6 ; après la ligne précédente |  |
+| R414 | Toute matrice triangulaire stricte est nilpotente | remarque | L6:p20 | VIII.A.2 | AJOUT L6 ; annoncé, démontré au chapitre de réduction selon la source ; renvoi à l'exercice retiré |  |
+| R415 | Polynôme d'endomorphisme P(f), polynôme de matrice P(A) ; ensembles 𝕂[f] et 𝕂[A] | définition | L6:p21 | VIII.B.1 | AJOUT L6 ; HP PT |  |
+| R416 | P ↦ P(f) et P ↦ P(A) sont des morphismes d'algèbres | théorème | L6:p21,30 | VIII.B.1 | AJOUT L6 ; énoncé + preuve p30 (Annexe A) + principe ; HP PT ; ERREUR E43 |  |
+| R417 | Deux polynômes en f (en A) commutent | corollaire | L6:p21 | VIII.B.1 | AJOUT L6 ; après le théorème ; HP PT |  |
+| R418 | Base (x, f(x), …, f^{d−1}(x)) du sous-espace cyclique E_x | théorème | L6:p22 | VIII.B.2 | AJOUT L6 ; résultat d'exemple général et réutilisé (D8) : énoncé dans le corps, preuve en Annexe A ; HP PT |  |
+| R419 | E_x = {R(f)(x), R ∈ 𝕂_{d−1}[X]} ; matrice compagnon | définition | L6:p22 | VIII.B.2 | AJOUT L6 ; après la ligne précédente ; A (polynôme) renommé R ; HP PT |  |
+| R420 | Polynôme annulateur | définition | L6:p22 | VIII.C.1 | AJOUT L6 ; valable aussi pour une matrice ; HP PT |  |
+| R421 | Les polynômes annulateurs de f forment un idéal de 𝕂[X] (idéal annulateur) | propriété | L6:p23 | VIII.C.1 | AJOUT L6 ; énoncé + preuve (Annexe A) ; HP PT |  |
+| R422 | Idéal annulateur distinct de 𝕂[X] si E ≠ {0_E} ; non nul en dimension finie (degré ≤ n²) | remarque | L6:p23 | VIII.C.1 | AJOUT L6 ; note 2 de la source (Cayley-Hamilton) incluse ; HP PT |  |
+| R423 | En dimension infinie, un polynôme annulateur non nul peut ne pas exister | mise en garde | L6:p23 | VIII.C.1 | AJOUT L6 ; HP PT |  |
+| R424 | P ↦ XP sur 𝕂[X] : aucun polynôme annulateur non nul | exemple | L6:p23 | VIII.C.1 | AJOUT L6 ; renvoi ; corrigé ; HP PT |  |
+| R425 | Méthode : montrer qu'un endomorphisme est bijectif et calculer son inverse avec un polynôme annulateur de terme constant non nul | méthode | L6:p23 | VIII.C.1 | AJOUT L6 ; Annexe C, avec renvoi ; HP PT |  |
+| R426 | f³ − 2f² + 4f − 5id_E = 0 : f bijectif, inverse | exemple | L6:p23 | VIII.C.1 | AJOUT L6 ; renvoi ; corrigé ; HP PT |  |
+| R427 | Polynôme minimal π_f | définition | L6:p24 | VIII.C.2 | AJOUT L6 ; rappel sur les idéaux de 𝕂[X] inclus ; HP PT |  |
+| R428 | Tout polynôme annulateur est un multiple du polynôme minimal | propriété | L6:p24 | VIII.C.2 | AJOUT L6 ; sans preuve dans la source ; HP PT |  |
+| R429 | π_A = π_f si A représente f dans une base | remarque | L6:p24 | VIII.C.2 | AJOUT L6 ; HP PT |  |
+| R430 | Polynôme minimal d'une homothétie | exemple | L6:p24 | VIII.C.2 | AJOUT L6 ; renvoi ; HP PT |  |
+| R431 | Polynôme minimal d'un projecteur | exemple | L6:p24 | VIII.C.2 | AJOUT L6 ; renvoi ; HP PT |  |
+| R432 | Polynôme minimal d'une symétrie | exemple | L6:p24 | VIII.C.2 | AJOUT L6 ; renvoi ; HP PT |  |
+| R433 | Polynôme minimal d'un endomorphisme nilpotent | exemple | L6:p24 | VIII.C.2 | AJOUT L6 ; renvoi ; HP PT |  |
+| R434 | Polynôme minimal d'une matrice compagnon | exemple | L6:p24-25 | VIII.C.2 | AJOUT L6 ; renvoi ; corrigé ; HP PT ; ERREUR E44 |  |
+| R435 | (id_E, f, …, f^{d−1}) est une base de 𝕂[f], d = deg π_f | théorème | L6:p25 | VIII.C.3 | AJOUT L6 ; énoncé + preuve (Annexe A) ; HP PT ; ERREUR E45 |  |
+| R436 | Méthode : exprimer P(f) avec la division euclidienne de P par π_f ; cas d'un polynôme annulateur quelconque | méthode | L6:p25 | VIII.C.3 | AJOUT L6 ; Annexe C, avec renvoi ; la remarque finale de p25 fait partie de la méthode ; HP PT |  |
+| R437 | π_f = X² − 3X + 2 : expression de f^n | exemple | L6:p25 | VIII.C.3 | AJOUT L6 ; renvoi ; corrigé ; HP PT |  |
+| R438 | Lemme de décomposition des noyaux | théorème | L6:p26,30-31 | VIII.D.1 | AJOUT L6 ; énoncé + preuve p30-31 (Annexe A) + principe ; HP PT ; ERREUR E46 |  |
+| R439 | Si P = P_1…P_r annule f, alors E = ⊕ Ker P_k(f) | corollaire | L6:p26 | VIII.D.1 | AJOUT L6 ; après le lemme ; HP PT |  |
+| R440 | Suites u_{n+2} = au_{n+1} + bu_n par le lemme des noyaux | exemple | L6:p26 | VIII.D.2 | AJOUT L6 ; renvoi ; corrigé ; HP PT ; ERREUR E47 |  |
+| R441 | Équation différentielle y'' + ay' + by = 0 par le lemme des noyaux | exemple | L6:p26 | VIII.D.2 | AJOUT L6 ; renvoi ; corrigé ; HP PT |  |

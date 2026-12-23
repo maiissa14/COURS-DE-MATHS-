@@ -37,6 +37,9 @@
 | II | nombre de sous-espaces ou d'espaces | m | n (L4, L5), p (L3) |
 | II | sous-espaces d'une somme | F_1, …, F_m |  |
 | II | espaces d'un produit | E_1, …, E_m | E_1, …, E_n |
+| II | application somme, de F_1 × … × F_m dans la somme | Φ |  |
+| II | ensembles d'indices d'une famille finie | I, J, I_1, I_2 |  |
+| II | nombre de paquets d'indices | r | p (L6) |
 | III.A | espace d'arrivée | F |  |
 | III.A | troisième espace | G |  |
 | III.A | sous-espace de F (image réciproque) | W | G (L4) |
@@ -51,6 +54,9 @@
 | III.C | homothétie de rapport λ | h_λ | h |
 | III.C | projecteur | p |  |
 | III.C | symétrie | s |  |
+| III.C | sous-espaces d'une décomposition (III.C.4) | F_1, …, F_m | E_i (L6) |
+| III.C | projecteurs associés à une décomposition | p_1, …, p_m |  |
+| III.C | applications linéaires imposées sur les F_i | f_1, …, f_m | u_i (L6) |
 | IV.A | dimension de E (colonnes) | p |  |
 | IV.A | dimension de F (lignes) | n |  |
 | IV.A | espace d'arrivée | F |  |
@@ -69,6 +75,15 @@
 | IV.C | dimension de F | d | k (L4) |
 | IV.C | projecteur | p |  |
 | IV.C | symétrie | s |  |
+| IV.D | taille des matrices et des blocs | n, p |  |
+| IV.D | nombre de lignes et de colonnes de blocs | m, ℓ | n, p (L6) |
+| IV.D | nombre de colonnes de blocs du second facteur | q |  |
+| IV.D | matrices ou blocs | A, B, C, D |  |
+| IV.D | blocs indexés | A_{i,j}, B_{i,j} |  |
+| IV.D | blocs diagonaux | A_1, …, A_m | A_1, …, A_n (L6) |
+| IV.D | matrice diagonale par blocs | Diag(A_1, …, A_m) |  |
+| IV.D | matrice d'une transvection par blocs | T |  |
+| IV.D | matrice à r coefficients 1 sur la diagonale | J_r |  |
 | V | dimension de E | n |  |
 | V | sous-espace stable | F |  |
 | V | supplémentaire de F | G |  |
@@ -79,6 +94,9 @@
 | V | sous-espaces stables d'une somme directe | F_1, …, F_m |  |
 | V | dimensions de ces sous-espaces | p_1, …, p_m |  |
 | V | blocs diagonaux | A_1, …, A_m |  |
+| V | bloc inférieur gauche | D | B (L6) |
+| V | projection sur G parallèlement à F | q | p (L6) |
+| V | sous-espace cyclique engendré par x | E_x |  |
 | VI.A | taille des matrices | n, p |  |
 | VI.A | matrices | A, B, C |  |
 | VI.A | matrice inversible de la similitude | P |  |
@@ -94,5 +112,18 @@
 | VII | forme linéaire | φ | ϕ, f |
 | VII | coefficients d'une équation d'hyperplan | a_1, …, a_n |  |
 | VII | coefficients d'une seconde équation | b_1, …, b_n |  |
+| VIII | dimension de E | n |  |
+| VIII | indice de nilpotence | p |  |
+| VIII | polynômes | P, Q, R |  |
+| VIII | coefficients d'un polynôme | a_k, b_k |  |
+| VIII | famille de polynômes deux à deux premiers entre eux | P_1, …, P_r |  |
+| VIII | polynômes de la relation de Bézout | U_1, U_2 |  |
+| VIII | polynômes en f, en A | 𝕂[f], 𝕂[A] | 𝕂[u] (L6) |
+| VIII | polynôme minimal | π_f, π_A | π_u (L6) |
+| VIII | degré du polynôme minimal, dimension de E_x | d |  |
+| VIII | sous-espace cyclique engendré par x | E_x |  |
+| VIII | matrice carrée | A |  |
+| VIII | endomorphisme de décalage des suites | T |  |
+| VIII | dérivation | D |  |
 
 Dans les exemples, les polynômes sont notés P, Q et les matrices des exercices gardent la lettre de leur source quand elle ne crée pas de confusion.

@@ -44,6 +44,7 @@ III. Applications linéaires
     1. Homothéties
     2. Projecteurs
     3. Symétries
+    4. Projecteurs associés à une décomposition
 IV. Matrices et applications linéaires
   A. Représentation matricielle
     1. Matrice d'une application linéaire
@@ -57,6 +58,12 @@ IV. Matrices et applications linéaires
     4. Matrices semblables
   C. Matrices des endomorphismes remarquables
     1. Homothéties, projecteurs et symétries
+  D. Matrices par blocs
+    1. Écriture par blocs
+    2. Opérations par blocs
+    3. Matrices triangulaires et diagonales par blocs
+    4. Transvections par blocs
+    5. Déterminant et écriture par blocs
 V. Sous-espaces stables
   A. Stabilité par un endomorphisme
     1. Sous-espace stable
@@ -84,3 +91,17 @@ VII. Hyperplans en dimension finie
     1. Intersection d'hyperplans
     2. Système d'équations d'un sous-espace vectoriel
     3. Interprétation géométrique des systèmes linéaires
+VIII. Polynômes d'endomorphismes et de matrices carrées
+  A. Endomorphismes et matrices nilpotents
+    1. Définition et premières propriétés
+    2. Indice de nilpotence et dimension
+  B. Substitution polynomiale
+    1. Polynômes d'un endomorphisme, d'une matrice
+    2. Sous-espace cyclique et matrice compagnon
+  C. Polynômes annulateurs
+    1. Idéal annulateur
+    2. Polynôme minimal
+    3. Base de l'algèbre des polynômes en un endomorphisme
+  D. Lemme de décomposition des noyaux
+    1. Énoncé
+    2. Applications
