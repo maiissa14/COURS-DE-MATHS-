@@ -1,0 +1,246 @@
+\section{Applications linéaires et dimension finie}
+
+En dimension finie, une application linéaire se lit sur les images d'une base et son noyau et son image vérifient des relations entre dimensions.
+
+Dans la suite, $E$ et $F$ désignent des \K-espaces vectoriels ; lorsqu'ils sont de dimension finie, on note $n=\dim E$ et $m=\dim F$. On note $S$ un supplémentaire de $\operatorname{Ker}u$ dans $E$, et $I$ un ensemble fini.
+
+\subsection{Applications linéaires et familles de vecteurs}
+
+\subsubsection{Image d'une famille}
+
+% [R444]
+\begin{prop}{Image d'un sous-espace engendré}{R444}
+Soient $(x_i)_{i\in I}$ une famille finie de vecteurs de $E$ et $u\in\mathcal L(E,F)$. Alors l'image par $u$ de $\operatorname{Vect}\big((x_i)_{i\in I}\big)$ est le sous-espace vectoriel de $F$ engendré par $(u(x_i))_{i\in I}$ :
+\[u\Big(\operatorname{Vect}\big((x_i)_{i\in I}\big)\Big)=\operatorname{Vect}\big((u(x_i))_{i\in I}\big).\]
+\end{prop}
+\principe{décrire $\operatorname{Vect}\big((x_i)_{i\in I}\big)$ comme l'ensemble des combinaisons linéaires de la famille ; appliquer $u$ par linéarité ; reconnaître les combinaisons linéaires de $(u(x_i))_{i\in I}$.}
+\renvoipreuve{R444}
+
+La famille $(u(x_i))_{i\in I}$ est appelée \textbf{image par $u$} de la famille $(x_i)_{i\in I}$.
+
+% [R445]
+\begin{corol}{Image d'une famille génératrice}{R445}
+Soit $u\in\mathcal L(E,F)$. Alors l'image par $u$ de toute famille génératrice finie de $E$ est génératrice de $\operatorname{Im}u$.
+\end{corol}
+\principe{écrire $E$ comme sous-espace engendré par la famille ; utiliser $\operatorname{Im}u=u(E)$ et la proposition précédente.}
+\renvoipreuve{R445}
+
+% [R446]
+\begin{propriete}{Image d'une famille liée}{R446}
+Soient $u\in\mathcal L(E,F)$ et $(x_i)_{i\in I}$ une famille liée de $E$. Alors la famille $(u(x_i))_{i\in I}$ est une famille liée de $F$.
+\end{propriete}
+
+\subsubsection{Liens avec l'injectivité et la surjectivité}
+
+% [R447]
+\begin{corol}{Surjectivité et familles génératrices}{R447}
+Soit $u\in\mathcal L(E,F)$.
+\begin{itemize}
+\item Si l'image d'une famille génératrice de $E$ est génératrice de $F$, alors $u$ est surjective.
+\item Si $u$ est surjective, alors l'image de toute famille génératrice de $E$ est génératrice de $F$.
+\end{itemize}
+\end{corol}
+\principe{traduire la surjectivité de $u$ par $\operatorname{Im}u=F$ ; utiliser le corollaire sur l'image d'une famille génératrice.}
+\renvoipreuve{R447}
+
+% [R448]
+\begin{prop}{Image d'une famille libre par une application injective}{R448}
+Soit $u\in\mathcal L(E,F)$. Si $u$ est injective, alors l'image par $u$ de toute famille libre de $E$ est une famille libre de $F$.
+\end{prop}
+\principe{partir d'une combinaison linéaire nulle des images ; par linéarité, obtenir un vecteur de $\operatorname{Ker}u$ ; conclure par injectivité puis par liberté de la famille.}
+\renvoipreuve{R448}
+
+% [R449]
+\begin{corol}{Image d'une base}{R449}
+Soient $(e_i)_{i\in I}$ une base de $E$ et $u\in\mathcal L(E,F)$. Alors :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est injective si, et seulement si, la famille $(u(e_i))_{i\in I}$ est libre ;
+\item $u$ est surjective si, et seulement si, la famille $(u(e_i))_{i\in I}$ est génératrice de $F$ ;
+\item $u$ est bijective si, et seulement si, la famille $(u(e_i))_{i\in I}$ est une base de $F$.
+\end{enumerate}
+\end{corol}
+\principe{pour (i), utiliser l'image d'une famille libre puis montrer que $\operatorname{Ker}u=\{0_E\}$ en décomposant dans la base ; pour (ii), utiliser l'image d'une famille génératrice ; (iii) réunit les deux.}
+\renvoipreuve{R449}
+
+\subsection{Détermination d'une application linéaire}
+
+\subsubsection{Par l'image d'une base}
+
+% [R450]
+\begin{thm}{Détermination par l'image d'une base}{R450}
+Soient $\mathcal B=(e_i)_{i\in I}$ une base de $E$ et $(f_i)_{i\in I}$ une famille de vecteurs de $F$. Alors il existe une unique application linéaire $u\in\mathcal L(E,F)$ telle que :
+\[\forall i\in I,\quad u(e_i)=f_i.\]
+\end{thm}
+\principe{raisonner par analyse-synthèse : la linéarité impose l'image de $x=\sum_{i\in I}\lambda_ie_i$ ; définir $u$ par cette formule ; vérifier qu'elle est linéaire et que $u(e_i)=f_i$.}
+\renvoipreuve{R450}
+
+\begin{encadre}{Remarque}
+On dit souvent qu'une application linéaire est caractérisée par l'image d'une base.
+\end{encadre}
+
+% [R451]
+\renvoimethode{R451}{utiliser une base}
+% [R452]
+\renvoiexemple{R452}{formule de Taylor polynomiale}
+
+\subsubsection{Par les restrictions à deux supplémentaires}
+
+% [R453]
+\begin{thm}{Détermination par les restrictions à deux supplémentaires}{R453}
+Soient $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$. Alors, pour toute $v_1\in\mathcal L(E_1,F)$ et toute $v_2\in\mathcal L(E_2,F)$, il existe une unique application linéaire $u\in\mathcal L(E,F)$ telle que :
+\[u_{|E_1}=v_1\quad\text{et}\quad u_{|E_2}=v_2.\]
+\end{thm}
+\principe{raisonner par analyse-synthèse à partir de la décomposition $x=x_1+x_2$ avec $(x_1,x_2)\in E_1\times E_2$ ; poser $u(x)=v_1(x_1)+v_2(x_2)$ ; vérifier la linéarité et les restrictions.}
+\renvoipreuve{R453}
+
+% [R454]
+\renvoimethode{R454}{utiliser deux supplémentaires}
+% [R455]
+\renvoiexemple{R455}{projecteurs et symétries}
+
+\subsection{Isomorphismes et dimension}
+
+\subsubsection{Espaces isomorphes}
+
+% [R456]
+\begin{prop}{Espaces isomorphes et dimension}{R456}
+Soient $E$ et $F$ deux \K-espaces vectoriels. On suppose que $E$ est de dimension finie. Alors $F$ est isomorphe à $E$ si, et seulement si, $F$ est de dimension finie et $\dim F=\dim E$.
+\end{prop}
+\principe{l'image d'une base par un isomorphisme est une base ; réciproquement, envoyer une base de $E$ sur une base de $F$.}
+\renvoipreuve{R456}
+
+% [R457]
+\begin{corol}{\texorpdfstring{Isomorphisme avec $\K^n$}{Isomorphisme avec K\textasciicircum n}}{R457}
+Tout \K-espace vectoriel $E$ de dimension $n$ est isomorphe à $\K^n$. Plus précisément, si $\mathcal B=(e_1,\dots,e_n)$ est une base de $E$, alors l'application
+\[\K^n\longrightarrow E,\qquad(\lambda_1,\dots,\lambda_n)\longmapsto\sum_{k=1}^{n}\lambda_ke_k\]
+est un isomorphisme, dont l'isomorphisme réciproque associe à un vecteur de $E$ la liste de ses coordonnées dans la base $\mathcal B$.
+\end{corol}
+
+% [R458]
+\renvoiexemple{R458}{suites récurrentes linéaires d'ordre 2}
+% [R459]
+\renvoiexemple{R459}{suites de type Fibonacci}
+
+\subsubsection{Dimension de l'espace des applications linéaires}
+
+% [R460]
+\begin{thm}{\texorpdfstring{Dimension de $\mathcal L(E,F)$}{Dimension de L(E,F)}}{R460}
+Soient $E$ et $F$ deux \K-espaces vectoriels de dimension finie. Alors le \K-espace vectoriel $\mathcal L(E,F)$ est de dimension finie et :
+\[\dim\mathcal L(E,F)=\dim E\times\dim F.\]
+En particulier, $\dim\mathcal L(E)=(\dim E)^2$.
+\end{thm}
+
+\subsection{Rang d'une application linéaire}
+
+\subsubsection{Définition et majorations}
+
+% [R461]
+\begin{defn}{Rang d'une application linéaire}{R461}
+Soient $E$ et $F$ deux \K-espaces vectoriels et $u\in\mathcal L(E,F)$. On dit que $u$ est de \textbf{rang fini} lorsque son image $\operatorname{Im}u$ est de dimension finie. On appelle alors \textbf{rang} de $u$, et l'on note $\operatorname{rg}u$, la dimension de $\operatorname{Im}u$.
+\end{defn}
+
+% [R462]
+\begin{prop}{Majoration du rang par la dimension d'arrivée}{R462}
+Soit $u\in\mathcal L(E,F)$. On suppose que $F$ est de dimension finie. Alors $u$ est de rang fini et $\operatorname{rg}u\le\dim F$, avec égalité si, et seulement si, $u$ est surjective.
+\end{prop}
+
+% [R463]
+\begin{prop}{Majoration du rang par la dimension de départ}{R463}
+Soit $u\in\mathcal L(E,F)$. On suppose que $E$ est de dimension finie. Alors $u$ est de rang fini et $\operatorname{rg}u\le\dim E$, avec égalité si, et seulement si, $u$ est injective.
+\end{prop}
+\principe{écrire $\operatorname{Im}u$ comme le sous-espace engendré par les images d'une base de $E$ ; il y a égalité lorsque cette famille est libre ; relier cette liberté à l'injectivité.}
+\renvoipreuve{R463}
+
+\subsubsection{Rang d'une composée}
+
+% [R464]
+\begin{prop}{Invariance du rang par composition avec un isomorphisme}{R464}
+Soient $E$, $F$ et $H$ des \K-espaces vectoriels, $u\in\mathcal L(E,F)$ et $v\in\mathcal L(F,H)$.
+\begin{itemize}
+\item Si $u$ est un isomorphisme et si $v$ est de rang fini, alors $v\circ u$ est de rang fini et $\operatorname{rg}(v\circ u)=\operatorname{rg}v$.
+\item Si $v$ est un isomorphisme et si $u$ est de rang fini, alors $v\circ u$ est de rang fini et $\operatorname{rg}(v\circ u)=\operatorname{rg}u$.
+\end{itemize}
+\end{prop}
+\principe{établir que $\operatorname{Im}(v\circ u)=v(\operatorname{Im}u)$ ; si $u$ est bijective, $\operatorname{Im}u=F$ ; si $v$ est bijective, elle induit un isomorphisme de $\operatorname{Im}u$ sur $v(\operatorname{Im}u)$.}
+\renvoipreuve{R464}
+
+% [R465]
+\begin{prop}{Rang d'une composée}{R465}
+Soient $E$, $F$ et $H$ trois \K-espaces vectoriels, $u\in\mathcal L(E,F)$ et $v\in\mathcal L(F,H)$ deux applications linéaires de rang fini. Alors $v\circ u$ est de rang fini et :
+\[\operatorname{rg}(v\circ u)\le\min(\operatorname{rg}v,\operatorname{rg}u).\]
+\end{prop}
+\principe{l'inclusion $\operatorname{Im}(v\circ u)\subset\operatorname{Im}v$ donne la première majoration ; l'égalité $\operatorname{Im}(v\circ u)=v(\operatorname{Im}u)$ et l'image d'une base de $\operatorname{Im}u$ donnent la seconde.}
+\renvoipreuve{R465}
+
+\subsubsection{Théorème du rang}
+
+% [R466]
+\begin{prop}{Forme géométrique du théorème du rang}{R466}
+Soient $E$ et $F$ deux \K-espaces vectoriels et $u\in\mathcal L(E,F)$. Si $S$ est un supplémentaire de $\operatorname{Ker}u$ dans $E$, alors $u$ induit un isomorphisme de $S$ sur $\operatorname{Im}u$.
+\end{prop}
+\principe{considérer l'application linéaire $v:S\to\operatorname{Im}u$, $x\mapsto u(x)$ ; son noyau est $S\cap\operatorname{Ker}u$ ; la surjectivité vient de $E=S\oplus\operatorname{Ker}u$.}
+\renvoipreuve{R466}
+
+% [R467]
+\begin{thm}{Théorème du rang}{R467}
+Soient $E$ et $F$ deux \K-espaces vectoriels, avec $E$ de dimension finie, et $u\in\mathcal L(E,F)$. Alors $u$ est de rang fini et :
+\[\dim E=\operatorname{rg}u+\dim(\operatorname{Ker}u).\]
+\end{thm}
+\principe{choisir un supplémentaire $S$ de $\operatorname{Ker}u$ ; utiliser l'isomorphisme entre $S$ et $\operatorname{Im}u$ ; additionner les dimensions.}
+\renvoipreuve{R467}
+
+% [R468]
+\renvoimethode{R468}{déterminer l'image et le noyau}
+% [R469]
+\renvoiexemple{R469}{l'application $P\mapsto P(X+1)-P(X)$}
+% [R470]
+\renvoiexemple{R470}{un endomorphisme de $\R^3$}
+
+\subsubsection{Isomorphismes en dimension finie}
+
+% [R471]
+\begin{thm}{Injectivité, surjectivité et bijectivité en dimensions égales}{R471}
+Soient $E$ et $F$ deux \K-espaces vectoriels de même dimension finie et $u\in\mathcal L(E,F)$. Les trois assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est injective ;
+\item $u$ est surjective ;
+\item $u$ est bijective.
+\end{enumerate}
+\end{thm}
+\principe{il suffit de montrer l'équivalence de (i) et (ii) ; appliquer le théorème du rang avec $\dim E=\dim F$.}
+\renvoipreuve{R471}
+
+% [R472]
+\begin{corol}{Cas d'un endomorphisme en dimension finie}{R472}
+Soit $u$ un endomorphisme d'un espace vectoriel $E$ de dimension finie. Les assertions suivantes sont équivalentes : $u$ est injectif ; $u$ est surjectif ; $u$ est bijectif (c'est-à-dire que $u$ est un automorphisme de $E$).
+\end{corol}
+
+% [R473]
+\begin{encadre}{Attention}
+Le résultat précédent n'est valable qu'en dimension finie. Si un \K-espace vectoriel $E$ n'est pas de dimension finie :
+\begin{itemize}
+\item un endomorphisme de $E$ peut être injectif sans être surjectif ;
+\item un endomorphisme de $E$ peut être surjectif sans être injectif.
+\end{itemize}
+\end{encadre}
+
+% [R474]
+\begin{corol}{Inversibilité à gauche ou à droite}{R474}
+On suppose $E$ de dimension finie. Soit $u$ un endomorphisme de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est inversible (c'est-à-dire que $u$ est un automorphisme de $E$) ;
+\item $u$ est inversible à gauche (il existe $v\in\mathcal L(E)$ tel que $v\circ u=\mathrm{Id}_E$) ;
+\item $u$ est inversible à droite (il existe $v\in\mathcal L(E)$ tel que $u\circ v=\mathrm{Id}_E$).
+\end{enumerate}
+\end{corol}
+\principe{les implications de (i) vers (ii) et (iii) sont immédiates ; $v\circ u=\mathrm{Id}_E$ entraîne l'injectivité de $u$, $u\circ v=\mathrm{Id}_E$ sa surjectivité.}
+\renvoipreuve{R474}
+
+% [R475]
+\renvoimethode{R475}{montrer qu'une application linéaire est un isomorphisme}
+% [R476]
+\renvoiexemple{R476}{polynômes interpolateurs de Lagrange}
+% [R477]
+\renvoiexemple{R477}{deux endomorphismes en dimension infinie}
+% [R478]
+\renvoiexemple{R478}{l'application $P\mapsto P(X+1)+P(X)$}

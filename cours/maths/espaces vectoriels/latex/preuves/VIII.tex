@@ -1,0 +1,139 @@
+\partieannexe{VIII}{Applications linéaires et dimension finie}
+
+% [R444]
+\preuve{Proposition~\ref{e:R444}}{R444}
+Soit $E'$ le sous-espace vectoriel engendré par la famille $(x_i)_{i\in I}$. C'est l'ensemble des combinaisons linéaires de la famille $(x_i)_{i\in I}$. Ainsi, par linéarité de $u$, $u(E')$ est l'ensemble des combinaisons linéaires de la famille $(u(x_i))_{i\in I}$, c'est-à-dire le sous-espace vectoriel engendré par la famille $(u(x_i))_{i\in I}$.
+\finpreuve
+
+% [R445]
+\preuve{Corollaire~\ref{e:R445}}{R445}
+Il s'agit d'une conséquence immédiate de la proposition~\ref{e:R444}, puisque si $E=\operatorname{Vect}\big((x_i)_{i\in I}\big)$, alors
+\[\operatorname{Im}u=u(E)=u\Big(\operatorname{Vect}\big((x_i)_{i\in I}\big)\Big)=\operatorname{Vect}\big((u(x_i))_{i\in I}\big).\]
+\finpreuve
+
+% [R447]
+\preuve{Corollaire~\ref{e:R447}}{R447}
+C'est immédiat, puisque la surjectivité de $u$ se traduit par $\operatorname{Im}u=F$.
+\finpreuve
+
+% [R448]
+\preuve{Proposition~\ref{e:R448}}{R448}
+Supposons $u$ injective. Soit $(x_i)_{i\in I}$ une famille libre ; montrons que $(u(x_i))_{i\in I}$ est libre. Soit $(\lambda_i)_{i\in I}\in\K^I$ tel que $\sum_{i\in I}\lambda_iu(x_i)=0_F$. Puisque $u$ est linéaire, on a :
+\[u\Big(\sum_{i\in I}\lambda_ix_i\Big)=0_F,\quad\text{donc}\quad\sum_{i\in I}\lambda_ix_i\in\operatorname{Ker}u.\]
+L'application $u$ étant injective, on a $\operatorname{Ker}u=\{0_E\}$, ce qui entraîne $\sum_{i\in I}\lambda_ix_i=0_E$. La famille $(x_i)_{i\in I}$ étant libre, on en déduit que la famille $(\lambda_i)_{i\in I}$ est nulle, ce qui prouve que la famille $(u(x_i))_{i\in I}$ est libre.
+\finpreuve
+
+% [R449]
+\preuve{Corollaire~\ref{e:R449}}{R449}
+(i) Une base étant une famille libre, la proposition~\ref{e:R448} assure le sens direct. Réciproquement, supposons que la famille $(u(e_i))_{i\in I}$ soit libre et montrons que $u$ est injective. Soit $x\in\operatorname{Ker}u$. La famille $(e_i)_{i\in I}$ étant une base, il existe $(\lambda_i)_{i\in I}\in\K^I$ tel que $x=\sum_{i\in I}\lambda_ie_i$. On a alors :
+\[0_F=u(x)=\sum_{i\in I}\lambda_iu(e_i).\]
+Comme la famille $(u(e_i))_{i\in I}$ est libre, on en déduit que la famille $(\lambda_i)_{i\in I}$ est nulle, et ainsi $x=0_E$. Par suite, l'application linéaire $u$ est injective.
+
+(ii) Une base étant une famille génératrice, le corollaire~\ref{e:R445} assure que la famille $(u(e_i))_{i\in I}$ est génératrice de $\operatorname{Im}u$, et l'équivalence est alors immédiate.
+
+(iii) Ce dernier point est une conséquence immédiate des deux premiers.
+\finpreuve
+
+% [R450]
+\preuve{Théorème~\ref{e:R450}}{R450}
+Procédons par analyse-synthèse.
+
+\textit{Analyse (unicité).} Soit $u$ une telle application linéaire. Considérons $x\in E$, dont la décomposition dans la base $\mathcal B$ est $x=\sum_{i\in I}\lambda_ie_i$. La linéarité de $u$ donne
+\[u(x)=\sum_{i\in I}\lambda_iu(e_i)=\sum_{i\in I}\lambda_if_i.\]
+On en déduit l'unicité d'une telle application linéaire $u$.
+
+\textit{Synthèse (existence).} Soit $x\in E$. En utilisant sa décomposition (unique) dans la base $\mathcal B$, que nous notons $x=\sum_{i\in I}\lambda_ie_i$, posons $u(x)=\sum_{i\in I}\lambda_if_i$. On définit ainsi une application $u$ de $E$ dans $F$.
+
+Montrons qu'elle est linéaire. Soient $(x,y)\in E^2$ et $\lambda\in\K$. En décomposant $x$ et $y$ dans la base $\mathcal B$ sous la forme $x=\sum_{i\in I}\lambda_ie_i$ et $y=\sum_{i\in I}\mu_ie_i$, on a la décomposition $\lambda x+y=\sum_{i\in I}(\lambda\lambda_i+\mu_i)e_i$ et ainsi :
+\[\begin{aligned}u(\lambda x+y)&=\sum_{i\in I}(\lambda\lambda_i+\mu_i)f_i\\&=\lambda\Big(\sum_{i\in I}\lambda_if_i\Big)+\Big(\sum_{i\in I}\mu_if_i\Big)=\lambda u(x)+u(y),\end{aligned}\]
+ce qui prouve la linéarité de $u$.
+
+De plus, pour tout $i\in I$, on a $u(e_i)=f_i$ puisque les coordonnées de $e_i$ dans la base $\mathcal B$ sont toutes nulles, hormis celle d'indice $i$, qui vaut $1$. On en déduit l'existence d'une telle application linéaire $u$.
+\finpreuve
+
+% [R453]
+\preuve{Théorème~\ref{e:R453}}{R453}
+\textit{Analyse (unicité).} Soit $u$ une application linéaire telle que $u_{|E_1}=v_1$ et $u_{|E_2}=v_2$. Pour tout $x\in E$, il existe $x_1\in E_1$ et $x_2\in E_2$ tels que $x=x_1+x_2$, et alors :
+\[u(x)=u(x_1+x_2)=u(x_1)+u(x_2)=v_1(x_1)+v_2(x_2).\]
+Cela prouve l'unicité d'une telle application linéaire $u$.
+
+\textit{Synthèse (existence).} Pour tout $x\in E$, désignons par $(x_1,x_2)$ l'unique couple de $E_1\times E_2$ tel que $x=x_1+x_2$ ; on peut alors poser $u(x)=v_1(x_1)+v_2(x_2)$, ce qui définit une application $u$ de $E$ dans $F$.
+
+Montrons que $u$ est linéaire. Soient $(x,y)\in E^2$ et $\lambda\in\K$. Prenons $(x_1,x_2)\in E_1\times E_2$ ainsi que $(y_1,y_2)\in E_1\times E_2$ tels que $x=x_1+x_2$ et $y=y_1+y_2$. On a alors $\lambda x+y=(\lambda x_1+y_1)+(\lambda x_2+y_2)$ et, comme $\lambda x_1+y_1\in E_1$ et $\lambda x_2+y_2\in E_2$, on a :
+\[\begin{aligned}u(\lambda x+y)&=v_1(\lambda x_1+y_1)+v_2(\lambda x_2+y_2)\\&=\big(\lambda v_1(x_1)+v_1(y_1)\big)+\big(\lambda v_2(x_2)+v_2(y_2)\big)\\&=\lambda\big(v_1(x_1)+v_2(x_2)\big)+\big(v_1(y_1)+v_2(y_2)\big)=\lambda u(x)+u(y).\end{aligned}\]
+
+Pour $x\in E_1$, la décomposition $x=x+0_E$, avec $0_E\in E_2$, montre que $u(x)=v_1(x)$. Par suite, on a $u_{|E_1}=v_1$. On montre de même que $u_{|E_2}=v_2$. Ainsi, l'application $u$ répond bien au problème, ce qui prouve l'existence.
+\finpreuve
+
+% [R456]
+\preuve{Proposition~\ref{e:R456}}{R456}
+S'il existe un isomorphisme $u$ de $E$ dans $F$ et si $(e_i)_{1\le i\le n}$ est une base de $E$, alors, d'après le corollaire~\ref{e:R449}, la famille $(u(e_i))_{1\le i\le n}$ est une base de $F$, donc $F$ est de dimension finie $n$.
+
+Supposons $\dim E=\dim F=n$. Soient $(e_i)_{1\le i\le n}$ une base de $E$ et $(f_i)_{1\le i\le n}$ une base de $F$. Il existe une (unique) application linéaire $u$ de $E$ dans $F$ telle que :
+\[\forall i\in\intn{1}{n},\quad u(e_i)=f_i.\]
+Comme $(u(e_i))_{1\le i\le n}$ est une base de $F$, d'après le corollaire~\ref{e:R449}, l'application linéaire $u$ est un isomorphisme de $E$ dans $F$.
+\finpreuve
+
+% [R463]
+\preuve{Proposition~\ref{e:R463}}{R463}
+Si $(e_1,\dots,e_n)$ est une base de $E$, alors $\operatorname{Im}u=\operatorname{Vect}\big(u(e_1),\dots,u(e_n)\big)$. On a donc $\operatorname{rg}u\le n$, avec égalité si, et seulement si, la famille $\big(u(e_1),\dots,u(e_n)\big)$ est libre, ce qui, puisque $(e_1,\dots,e_n)$ est une base de $E$, équivaut à l'injectivité de $u$.
+\finpreuve
+
+% [R464]
+\preuve{Proposition~\ref{e:R464}}{R464}
+On a $\operatorname{Im}(v\circ u)=\{v(u(x))\mid x\in E\}=\{v(y)\mid y\in\operatorname{Im}u\}=v(\operatorname{Im}u)$.
+
+Si $u$ est bijective, alors $\operatorname{Im}u=F$ et donc $\operatorname{Im}(v\circ u)=v(F)=\operatorname{Im}v$. D'où $\operatorname{rg}(v\circ u)=\operatorname{rg}v$.
+
+Si $v$ est bijective, alors $v$ induit un isomorphisme de $\operatorname{Im}u$ sur $v(\operatorname{Im}u)$. Ces deux sous-espaces vectoriels ont donc même dimension, d'où $\operatorname{rg}(v\circ u)=\operatorname{rg}u$.
+\finpreuve
+
+% [R465]
+\preuve{Proposition~\ref{e:R465}}{R465}
+On a :
+\[\operatorname{Im}(v\circ u)=v(u(E))\subset v(F)=\operatorname{Im}v.\]
+Comme $\operatorname{Im}(v\circ u)\subset\operatorname{Im}v$, l'application $v\circ u$ est de rang fini et $\operatorname{rg}(v\circ u)\le\operatorname{rg}v$.
+
+Comme $\operatorname{Im}(v\circ u)=v(u(E))=v(\operatorname{Im}u)$, on a :
+\[\operatorname{rg}(v\circ u)=\dim v(\operatorname{Im}u)\le\dim\operatorname{Im}u=\operatorname{rg}u,\]
+l'inégalité précédente provenant du fait que si $(f_1,\dots,f_r)$ est une base de $\operatorname{Im}u$, alors la famille $\big(v(f_1),\dots,v(f_r)\big)$ est une famille génératrice de $v(\operatorname{Im}u)$.
+\finpreuve
+
+% [R466]
+\preuve{Proposition~\ref{e:R466}}{R466}
+Comme, pour tout $x\in E$, on a $u(x)\in\operatorname{Im}u$, on peut considérer $v:S\to\operatorname{Im}u$, $x\mapsto u(x)$. L'application $v$ est évidemment linéaire puisque $u$ l'est ; montrons qu'elle est bijective.
+
+\textit{Injectivité.} Le noyau de $v$ est :
+\[\operatorname{Ker}v=\{x\in S : u(x)=0_F\}=S\cap\operatorname{Ker}u.\]
+Comme $S$ et $\operatorname{Ker}u$ sont en somme directe, on a $S\cap\operatorname{Ker}u=\{0_E\}$ ; par suite, $v$ est injective.
+
+\textit{Surjectivité.} Soit $y\in\operatorname{Im}u$. Alors il existe $x\in E$ tel que $y=u(x)$. Puisque $E=S\oplus\operatorname{Ker}u$, il existe $(x_1,x_2)\in S\times\operatorname{Ker}u$ tel que $x=x_1+x_2$. On a alors :
+\[y=u(x)=u(x_1)+u(x_2)=u(x_1),\quad\text{car }u(x_2)=0_F.\]
+Puisque $x_1\in S$, il s'agit d'un antécédent de $y$ par $v$, ce qui montre la surjectivité de $v$.
+
+Par suite, $v$ est un isomorphisme de $S$ sur $\operatorname{Im}u$.
+\finpreuve
+
+% [R467]
+\preuve{Théorème~\ref{e:R467}}{R467}
+Comme $E$ est de dimension finie, on peut considérer $S$ un supplémentaire de $\operatorname{Ker}u$ dans $E$. D'après la proposition~\ref{e:R466}, les sous-espaces vectoriels $S$ et $\operatorname{Im}u$ sont isomorphes. Comme $S$ est de dimension finie, $\operatorname{Im}u$ l'est aussi et $\dim(\operatorname{Im}u)=\dim S$. Par suite :
+\[\dim E=\dim S+\dim(\operatorname{Ker}u)=\dim(\operatorname{Im}u)+\dim(\operatorname{Ker}u)=\operatorname{rg}u+\dim(\operatorname{Ker}u).\]
+\finpreuve
+
+% [R471]
+\preuve{Théorème~\ref{e:R471}}{R471}
+Il suffit de montrer que (i) et (ii) sont équivalentes. D'après le théorème du rang et par égalité des dimensions de $E$ et de $F$, on a :
+\[\operatorname{rg}u+\dim(\operatorname{Ker}u)=\dim E=\dim F.\qquad(\star)\]
+Si $u$ est injective, alors $\dim(\operatorname{Ker}u)=0$, et $(\star)$ donne $\operatorname{rg}u=\dim F$, c'est-à-dire $u$ surjective.
+
+Si $u$ est surjective, alors $\operatorname{rg}u=\dim F$, et $(\star)$ donne $\dim(\operatorname{Ker}u)=0$, c'est-à-dire $u$ injective.
+\finpreuve
+
+% [R474]
+\preuve{Corollaire~\ref{e:R474}}{R474}
+Les implications (i) $\Longrightarrow$ (ii) et (i) $\Longrightarrow$ (iii) sont immédiates.
+
+(ii) $\Longrightarrow$ (i). Supposons qu'il existe $v\in\mathcal L(E)$ tel que $v\circ u=\mathrm{Id}_E$ et montrons que $u$ est inversible. Puisque $u$ est un endomorphisme d'un \K-espace vectoriel de dimension finie, prouver son injectivité suffit. Soit $x\in\operatorname{Ker}u$. Alors, par linéarité de $v$, on a $(v\circ u)(x)=0_E$, donc $x=0_E$ puisque $v\circ u=\mathrm{Id}_E$. D'où l'injectivité de $u$.
+
+(iii) $\Longrightarrow$ (i). Supposons qu'il existe $v\in\mathcal L(E)$ tel que $u\circ v=\mathrm{Id}_E$, et montrons que $u$ est inversible. Puisque $u$ est un endomorphisme d'un \K-espace vectoriel de dimension finie, prouver sa surjectivité suffit. C'est le cas puisque, pour tout $x\in E$, on a $x=(u\circ v)(x)=u(v(x))$.
+\finpreuve
