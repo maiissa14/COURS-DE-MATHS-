@@ -1,0 +1,455 @@
+\section{Produit vectoriel et produit mixte dans l'espace}
+
+Cette partie introduit, dans l'espace orienté, le produit vectoriel de deux vecteurs puis le produit mixte de trois vecteurs, et leurs applications aux aires, aux volumes, à la colinéarité et à la coplanarité.
+
+\subsection{Produit vectoriel}
+
+\subsubsection{Définition géométrique}
+
+% [R253]
+\begin{prop}{Droite et plan orthogonaux (résultats admis)}{R253}
+Soient $\vec u$ et $\vec v$ deux vecteurs \textbf{non colinéaires} de l'espace. On note $\mathrm{Vect}(\vec u,\vec v)$ l'ensemble des vecteurs de la forme $\lambda\vec u+\mu\vec v$ avec $(\lambda,\mu)\in\R^2$.
+\begin{itemize}
+\item Il existe un vecteur $\vec n$ non nul tel que l'ensemble des vecteurs orthogonaux à $\vec u$ et $\vec v$ soit la droite $\mathrm{Vect}(\vec n)$.
+\item Avec les mêmes notations, l'ensemble des vecteurs orthogonaux à $\vec n$ est alors le plan $\mathrm{Vect}(\vec u,\vec v)$.
+\end{itemize}
+\end{prop}
+
+% [R254]
+\begin{center}
+\textit{Figure à extraire : L5, p.~6, plan $\mathrm{Vect}(\vec u,\vec v)$ et droite $\mathrm{Vect}(\vec n)$ orthogonale.}
+\end{center}
+
+Un vecteur est entièrement déterminé par la donnée de sa norme, de sa direction et de son sens.
+
+% [R255]
+\begin{defn}{Produit vectoriel}{R255}
+Soient $\vec u$ et $\vec v$ deux vecteurs de l'espace. On appelle \textbf{produit vectoriel} de $\vec u$ et $\vec v$, noté $\vec u\wedge\vec v$, le vecteur défini comme suit.
+\begin{itemize}
+\item Si $\vec u$ et $\vec v$ sont non nuls et non colinéaires, $\vec u\wedge\vec v$ est l'unique vecteur tel que :
+  \begin{itemize}
+  \item sa \textbf{direction} est orthogonale au plan vectoriel $\mathrm{Vect}(\vec u,\vec v)$ ;
+  \item sa \textbf{norme} est $\lVert\vec u\wedge\vec v\rVert=\lVert\vec u\rVert\,\lVert\vec v\rVert\,\lvert\sin(\vec u,\vec v)\rvert$ ;
+  \item son \textbf{sens} est tel que la base $(\vec u,\vec v,\vec u\wedge\vec v)$ soit directe (« règle des trois doigts » ou « règle du tire-bouchon »).
+  \end{itemize}
+\item Sinon (c'est-à-dire si $\vec u=\vec 0$, ou $\vec v=\vec 0$, ou si $\vec u$ et $\vec v$ sont colinéaires), $\vec u\wedge\vec v=\vec 0$.
+\end{itemize}
+Autre écriture, lorsque $\vec u$ et $\vec v$ sont non colinéaires : $\vec u\wedge\vec v=\lVert\vec u\rVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)\cdot\vec n$, où $\vec n$ est le vecteur unitaire directement orthogonal à $\vec u$ et $\vec v$ (l'angle $(\vec u,\vec v)$ appartenant à $[0,\pi]$, son sinus est positif).
+\end{defn}
+
+% [R256]
+\begin{encadre}{Mise en garde}
+\begin{itemize}
+\item Contrairement au produit scalaire, le produit vectoriel de deux vecteurs de l'espace est un \textbf{vecteur} de l'espace, et non un scalaire.
+\item Le produit vectoriel de deux vecteurs du plan $\R^2$ n'a pas de sens.
+\item On fera bien attention à la présence de la valeur absolue du sinus dans la norme, car une norme doit être positive.
+\end{itemize}
+\end{encadre}
+
+% [R257]
+\renvoimethode{R257}{interpréter géométriquement un produit vectoriel}
+
+% [R258]
+\begin{center}
+\textit{Figure à extraire : L6, p.~6, parallélogramme engendré par $\vec u$ et $\vec v$ et vecteur $\vec u\wedge\vec v$ orthogonal au plan.}
+\end{center}
+
+% [R259]
+\begin{center}
+\textit{Figure à extraire : L3, p.~13, main droite : pouce $\vec u$, index $\vec v$, majeur $\vec u\wedge\vec v$.}
+\end{center}
+
+% [R260]
+\begin{encadre}{Remarque}
+Si $\vec u$ et $\vec v$ sont deux vecteurs non nuls et non colinéaires de l'espace, alors $\vec u\wedge\vec v$ est un vecteur normal à tout plan de vecteurs directeurs $\vec u$ et $\vec v$. En particulier, un vecteur normal au plan $A+\mathrm{Vect}(\vec u,\vec v)$ est simplement donné par $\vec u\wedge\vec v$ (voir la partie VII, vecteur normal à un plan).
+\end{encadre}
+
+% [R261]
+\begin{encadre}{Savoir-faire}
+\begin{itemize}
+\item Démontrer la colinéarité (ou non) de deux vecteurs du plan en utilisant le produit mixte (partie II).
+\item Démontrer la colinéarité (ou non) de deux vecteurs de l'espace en utilisant le produit vectoriel (théorème~\ref{e:R262}).
+\item Démontrer la coplanarité (ou non) de trois vecteurs de l'espace en utilisant le produit mixte (proposition~\ref{e:R303}).
+\item Démontrer qu'une base de trois vecteurs est orthonormée directe en utilisant le produit vectoriel (propriété~\ref{e:R265}).
+\item Calculer l'aire d'un parallélogramme, d'un triangle en utilisant le produit vectoriel (théorème~\ref{e:R277} et proposition~\ref{e:R278}).
+\item Calculer un produit vectoriel (méthode M\ref{me:R276}), un produit mixte (méthodes M\ref{me:R298} et M\ref{me:R299}).
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Colinéarité et orthogonalité}
+
+% [R262]
+\begin{thm}{Produit vectoriel et colinéarité}{R262}
+Soient $\vec u$ et $\vec v$ deux vecteurs de l'espace. Alors
+\[
+\vec u\wedge\vec v=\vec 0\iff \vec u \text{ et } \vec v \text{ sont colinéaires,}
+\]
+c'est-à-dire si et seulement si l'un des deux vecteurs est nul ou les deux vecteurs sont colinéaires.
+\end{thm}
+
+% [R263]
+\begin{encadre}{Remarque}
+Trois points $A$, $B$ et $C$ de l'espace sont alignés si et seulement si $\overrightarrow{AB}\wedge\overrightarrow{AC}=\vec 0$.
+\end{encadre}
+
+% [R264]
+\begin{encadre}{Remarque}
+Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace,
+\[
+\vec u\perp\vec v\iff\lVert\vec u\wedge\vec v\rVert=\lVert\vec u\rVert\times\lVert\vec v\rVert.
+\]
+En particulier, si $\lVert\vec u\rVert=\lVert\vec v\rVert=1$ et si $\vec u$ et $\vec v$ sont orthogonaux, alors $\lVert\vec u\wedge\vec v\rVert=1$ : le produit vectoriel de deux vecteurs qui forment une base orthonormée est normé.
+\end{encadre}
+
+\subsubsection{Bases orthonormées directes}
+
+% [R265]
+\begin{propriete}{Construction d'une base orthonormée directe}{R265}
+Soient $\vec u$ et $\vec v$ deux vecteurs \textbf{normés} et \textbf{orthogonaux} de l'espace. Alors $\vec u\wedge\vec v$ et $\vec v\wedge\vec u$ sont normés, et la famille $(\vec u,\vec v,\vec u\wedge\vec v)$ est une base orthonormée directe de l'espace. (Ainsi, si $(\vec u,\vec v)$ est une base orthonormée d'un plan, alors $(\vec u,\vec v,\vec u\wedge\vec v)$ est une base orthonormée directe de l'espace.)
+
+Plus précisément, soit $(\vec u,\vec v,\vec w)$ une base orthonormée.
+\begin{itemize}
+\item $(\vec u,\vec v,\vec w)$ est une base orthonormée \textbf{directe} si $\vec w=\vec u\wedge\vec v$ ;
+\item $(\vec u,\vec v,\vec w)$ est une base orthonormée \textbf{indirecte} si $\vec w=-\vec u\wedge\vec v$.
+\end{itemize}
+\end{propriete}
+
+% [R266]
+\begin{center}
+\textit{Figure à extraire : L5, p.~7, base orthonormée directe $(\vec\imath,\vec\jmath,\vec\imath\wedge\vec\jmath)$.}
+\end{center}
+
+% [R267]
+\renvoiexemple{R267}{produits vectoriels des vecteurs d'une base orthonormée directe}
+
+% [R268]
+\begin{encadre}{Remarque}
+À partir de trois vecteurs $\vec u$, $\vec v$ et $\vec w$ non nuls, non colinéaires deux à deux et non coplanaires, on peut fabriquer $3!=6$ bases : $(\vec u,\vec v,\vec w)$, $(\vec u,\vec w,\vec v)$, $(\vec v,\vec u,\vec w)$, $(\vec v,\vec w,\vec u)$, $(\vec w,\vec u,\vec v)$ et $(\vec w,\vec v,\vec u)$.
+\begin{itemize}
+\item Si $(\vec u,\vec v,\vec w)$ est directe, alors $(\vec v,\vec w,\vec u)$ et $(\vec w,\vec u,\vec v)$ aussi : on ne change pas l'orientation de la base en effectuant une permutation circulaire des vecteurs. Ainsi, si $(\vec u,\vec v,\vec w)$ est orthonormée directe, alors $\vec w=\vec u\wedge\vec v$, $\vec u=\vec v\wedge\vec w$ et $\vec v=\vec w\wedge\vec u$.
+\item Si $(\vec u,\vec v,\vec w)$ est directe, alors $(\vec u,\vec w,\vec v)$, $(\vec v,\vec u,\vec w)$ et $(\vec w,\vec v,\vec u)$ sont indirectes : on change l'orientation de la base en effectuant un échange de deux vecteurs de la base.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Antisymétrie et bilinéarité}
+
+% [R269]
+\begin{prop}{Antisymétrie du produit vectoriel}{R269}
+Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace, on a
+\[
+\vec v\wedge\vec u=-(\vec u\wedge\vec v).
+\]
+\end{prop}
+\principe{on traite à part le cas colinéaire, où les deux membres sont nuls ; sinon on compare direction, norme et sens des deux vecteurs. On peut aussi développer les deux membres en coordonnées dans une base orthonormée directe.}
+\renvoipreuve{R269}
+
+% [R270]
+\begin{lemme}{Produit vectoriel dans une base adaptée}{R270}
+Soient $\vec u$ un vecteur de l'espace et $(\vec\imath,\vec\jmath,\vec k)$ une base orthonormée directe de l'espace telle que $\vec u=\lVert\vec u\rVert\,\vec k$. Alors, pour tout vecteur $\vec v$ de coordonnées $(x,y,z)$ dans la base $(\vec\imath,\vec\jmath,\vec k)$, on a
+\[
+\vec u\wedge\vec v=\lVert\vec u\rVert\,(-y\,\vec\imath+x\,\vec\jmath).
+\]
+\end{lemme}
+\principe{le cas colinéaire est immédiat ; sinon on décompose $\vec v$ selon $\vec k$ et le plan $(Oxy)$, puis on vérifie que $\lVert\vec u\rVert(-y\vec\imath+x\vec\jmath)$ a la direction, la norme et le sens attendus.}
+\renvoipreuve{R270}
+
+% [R272]
+\begin{prop}{Bilinéarité du produit vectoriel}{R272}
+Le produit vectoriel dans l'espace est linéaire par rapport à chacune de ses deux variables : pour tous vecteurs $\vec u$, $\vec v$, $\vec w$ de l'espace et tous $(\lambda,\mu)\in\R^2$,
+\[
+\begin{aligned}
+\vec u\wedge(\lambda\vec v+\mu\vec w)&=\lambda(\vec u\wedge\vec v)+\mu(\vec u\wedge\vec w),\\
+(\lambda\vec u+\mu\vec v)\wedge\vec w&=\lambda(\vec u\wedge\vec w)+\mu(\vec v\wedge\vec w).
+\end{aligned}
+\]
+En particulier :
+\begin{itemize}
+\item \textbf{distributivité sur l'addition} : $\vec u\wedge(\vec v+\vec w)=(\vec u\wedge\vec v)+(\vec u\wedge\vec w)$ et $(\vec u+\vec v)\wedge\vec w=(\vec u\wedge\vec w)+(\vec v\wedge\vec w)$ ;
+\item \textbf{multiplication externe} : pour tout réel $\lambda$, $(\lambda\vec u)\wedge\vec v=\vec u\wedge(\lambda\vec v)=\lambda(\vec u\wedge\vec v)$.
+\end{itemize}
+\end{prop}
+\principe{on choisit une base orthonormée directe adaptée à $\vec u$ et on utilise le lemme~\ref{e:R270} pour obtenir la linéarité par rapport à la seconde variable ; l'antisymétrie donne celle par rapport à la première.}
+\renvoipreuve{R272}
+
+\subsubsection{Expression dans une base orthonormée directe}
+
+% [R273]
+\begin{prop}{Expression analytique du produit vectoriel}{R273}
+Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base \textbf{orthonormée directe} de l'espace. Si $\vec u$ et $\vec u$ sont les vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$, alors
+\[
+\vec u\wedge\vec v=(yz'-y'z)\,\vec\imath-(xz'-x'z)\,\vec\jmath+(xy'-x'y)\,\vec k,
+\]
+c'est-à-dire que $\vec u\wedge\vec v$ a pour coordonnées $(yz'-y'z,\ zx'-z'x,\ xy'-x'y)$ dans $\mathcal B$.
+\end{prop}
+\principe{on décompose $\vec u$ et $\vec v$ dans la base et on développe par bilinéarité, à l'aide des produits des vecteurs de base ; on peut aussi utiliser l'orthogonalité de $\vec u\wedge\vec v$ à $\vec u$ et $\vec v$, puis sa norme.}
+\renvoipreuve{R273}
+
+% [R274]
+\begin{encadre}{Remarque}
+Avec la notation $\begin{vmatrix}x&x'\\y&y'\end{vmatrix}=xy'-x'y$, on écrit
+\[
+\vec u\wedge\vec v=\begin{vmatrix}y&y'\\z&z'\end{vmatrix}\vec\imath-\begin{vmatrix}x&x'\\z&z'\end{vmatrix}\vec\jmath+\begin{vmatrix}x&x'\\y&y'\end{vmatrix}\vec k,
+\qquad
+\begin{pmatrix}x\\y\\z\end{pmatrix}\wedge\begin{pmatrix}x'\\y'\\z'\end{pmatrix}=\begin{pmatrix}\begin{vmatrix}y&y'\\z&z'\end{vmatrix}\\[2mm]-\begin{vmatrix}x&x'\\z&z'\end{vmatrix}\\[2mm]\begin{vmatrix}x&x'\\y&y'\end{vmatrix}\end{pmatrix}.
+\]
+On peut également écrire ces coordonnées de façon « plus symétrique » :
+\[
+\left(\begin{vmatrix}y&y'\\z&z'\end{vmatrix},\ \begin{vmatrix}z&z'\\x&x'\end{vmatrix},\ \begin{vmatrix}x&x'\\y&y'\end{vmatrix}\right).
+\]
+\end{encadre}
+
+% [R275]
+\begin{encadre}{Remarque}
+Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base orthonormée \textbf{indirecte} de l'espace, et soient $\vec u$ et $\vec v$ de coordonnées $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$. Alors
+\[
+\vec u\wedge\vec v=-\bigl((yz'-y'z)\,\vec\imath-(xz'-x'z)\,\vec\jmath+(xy'-x'y)\,\vec k\bigr).
+\]
+\end{encadre}
+
+% [R276]
+\renvoimethode{R276}{calculer un produit vectoriel par trois déterminants}
+
+\subsubsection{Calculs d'aires}
+
+% [R277]
+\begin{thm}{Aire d'un parallélogramme}{R277}
+Soient $\vec u$ et $\vec v$ deux vecteurs non nuls de l'espace. Le parallélogramme construit sur $\vec u$ et $\vec v$ a pour aire $\lVert\vec u\wedge\vec v\rVert$.
+\end{thm}
+\principe{on écrit l'aire du parallélogramme $ABDC$ comme $AB\times AC\times\lvert\sin(\overrightarrow{AB},\overrightarrow{AC})\rvert$, qui est la norme de $\overrightarrow{AB}\wedge\overrightarrow{AC}$.}
+\renvoipreuve{R277}
+
+% [R280]
+\begin{center}
+\textit{Figure à extraire : L5, p.~7, parallélogramme $ABDC$, angle $(\overrightarrow{AB},\overrightarrow{AC})$ et hauteur.}
+\end{center}
+
+% [R278]
+\begin{prop}{Aire d'un triangle}{R278}
+Soient $A$, $B$ et $C$ trois points de l'espace. L'aire du triangle $ABC$ est
+\[
+\mathcal A(ABC)=\frac12\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert=\frac12\lVert\overrightarrow{BA}\wedge\overrightarrow{BC}\rVert=\frac12\lVert\overrightarrow{CA}\wedge\overrightarrow{CB}\rVert.
+\]
+\end{prop}
+\principe{le triangle $ABC$ est la moitié d'un parallélogramme construit sur deux de ses côtés issus d'un même sommet.}
+\renvoipreuve{R278}
+
+% [R279]
+\begin{encadre}{Remarque}
+Soit $ABC$ un triangle du plan muni du repère orthonormé direct $\mathcal R=(O,\vec\imath,\vec\jmath)$. On plonge le plan dans l'espace muni du repère orthonormé direct $\mathcal R'=(O,\vec\imath,\vec\jmath,\vec k)$ : si $A(x_A,y_A)$, $B(x_B,y_B)$ et $C(x_C,y_C)$ dans $\mathcal R$, alors $A(x_A,y_A,0)$, $B(x_B,y_B,0)$ et $C(x_C,y_C,0)$ dans $\mathcal R'$. Ainsi l'aire de $ABC$ est égale à $\frac12\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert$.
+
+On a alors deux façons de calculer l'aire d'un parallélogramme (ou d'un triangle) dans le plan :
+\begin{itemize}
+\item avec la valeur absolue du produit mixte ;
+\item avec la norme du produit vectoriel, en ayant pris soin de plonger le plan dans l'espace.
+\end{itemize}
+\end{encadre}
+
+% [R281]
+\begin{center}
+\textit{Figure à extraire : L3, p.~17, triangle $ABC$ dans le plan $(O,\vec\imath,\vec\jmath)$ plongé dans l'espace avec $\vec k$.}
+\end{center}
+
+\subsubsection{Identité de Lagrange et double produit vectoriel}
+
+% [R282]
+\begin{prop}{Identité de Lagrange (hors programme PTSI)}{R282}
+Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace,
+\[
+\lVert\vec u\wedge\vec v\rVert^2+(\vec u\cdot\vec v)^2=\lVert\vec u\rVert^2\,\lVert\vec v\rVert^2.
+\]
+\end{prop}
+\principe{on remplace la norme du produit vectoriel et le produit scalaire par leurs définitions, puis on utilise $\cos^2+\sin^2=1$.}
+\renvoipreuve{R282}
+
+% [R283]
+\begin{thm}{Formule du double produit vectoriel (hors programme PTSI)}{R283}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Alors
+\[
+\vec u\wedge(\vec v\wedge\vec w)=(\vec u\cdot\vec w)\,\vec v-(\vec u\cdot\vec v)\,\vec w.
+\]
+\end{thm}
+Cette formule n'est pas à connaître par cœur, mais il faut savoir qu'elle existe et savoir la démontrer si elle est demandée.
+
+\subsection{Produit mixte}
+
+\subsubsection{Définition}
+
+% [R284]
+\begin{defn}{Produit mixte}{R284}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. On appelle \textbf{produit mixte} de $\vec u$, $\vec v$ et $\vec w$ le réel noté $[\vec u,\vec v,\vec w]$ défini par
+\[
+[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v\cdot\vec w).
+\]
+\end{defn}
+
+% [R285]
+\begin{defn}{Produit mixte, seconde écriture}{R285}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. On appelle \textbf{produit mixte} (ou \textbf{déterminant}) de $\vec u$, $\vec v$ et $\vec w$ le réel défini par
+\[
+[\vec u,\vec v,\vec w]=\vec u\cdot(\vec v\wedge\vec w).
+\]
+\end{defn}
+\begin{encadre}{Remarque}
+Les deux écritures donnent la même valeur : on a aussi $[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v)\cdot\vec w$. La version du programme officiel est $(\vec u\wedge\vec v)\cdot\vec w$.
+\end{encadre}
+
+% [R286]
+\renvoiexemple{R286}{produit mixte avec un vecteur nul ou répété}
+
+% [R287]
+\renvoiexemple{R287}{produit mixte d'une base orthonormée directe}
+
+% [R288]
+\begin{encadre}{Mise en garde}
+\begin{itemize}
+\item Le produit mixte de deux vecteurs de l'espace n'a pas de sens.
+\item Le produit mixte de trois vecteurs de l'espace est un \textbf{scalaire}.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Interprétation en volume}
+
+% [R289]
+\begin{prop}{Volume d'un parallélépipède}{R289}
+Soient $A$, $B$, $C$ et $D$ quatre points de l'espace, et $\vec u=\overrightarrow{AB}$, $\vec v=\overrightarrow{AC}$, $\vec w=\overrightarrow{AD}$ trois vecteurs non nuls. Le parallélépipède construit sur $\vec u$, $\vec v$ et $\vec w$ a pour volume
+\[
+\mathcal V=\bigl\lvert[\vec u,\vec v,\vec w]\bigr\rvert=\bigl\lvert[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]\bigr\rvert.
+\]
+\end{prop}
+\principe{le volume est le produit de l'aire du parallélogramme de base par la hauteur ; on exprime la première par le produit vectoriel et la seconde par un produit scalaire avec un vecteur unitaire normal à la base.}
+\renvoipreuve{R289}
+Le programme officiel présente cette interprétation en termes de \textbf{volume orienté} : $[\vec u,\vec v,\vec w]$ est le volume orienté du parallélépipède construit sur $\vec u$, $\vec v$ et $\vec w$.
+
+% [R290]
+\renvoimethode{R290}{interpréter géométriquement un produit mixte}
+
+% [R291]
+\begin{center}
+\textit{Figure à extraire : L5, p.~9, parallélépipède construit sur $A$, $B$, $C$, $D$ avec la normale $\vec n$.}
+\end{center}
+
+\subsubsection{Trilinéarité et antisymétrie}
+
+% [R292]
+\begin{prop}{Trilinéarité du produit mixte}{R292}
+Soient $\vec u$, $\vec v$, $\vec w$, $\vec u'$, $\vec v'$ et $\vec w'$ six vecteurs de l'espace et $(\lambda,\mu)\in\R^2$. Le produit mixte est linéaire par rapport à chacun des trois vecteurs :
+\[
+\begin{aligned}
+&[\lambda\vec u+\mu\vec u',\vec v,\vec w]=\lambda[\vec u,\vec v,\vec w]+\mu[\vec u',\vec v,\vec w],\\
+&[\vec u,\lambda\vec v+\mu\vec v',\vec w]=\lambda[\vec u,\vec v,\vec w]+\mu[\vec u,\vec v',\vec w],\\
+&[\vec u,\vec v,\lambda\vec w+\mu\vec w']=\lambda[\vec u,\vec v,\vec w]+\mu[\vec u,\vec v,\vec w'].
+\end{aligned}
+\]
+En particulier, le produit mixte est distributif par rapport à chacun des trois vecteurs et, pour tout réel $\lambda$,
+\[
+[\lambda\vec u,\vec v,\vec w]=[\vec u,\lambda\vec v,\vec w]=[\vec u,\vec v,\lambda\vec w]=\lambda[\vec u,\vec v,\vec w].
+\]
+Le produit vectoriel est trilinéaire et alternée (l'échange de deux vecteurs alterne le signe : $[\vec v,\vec u,\vec w]=-[\vec u,\vec v,\vec w]=[\vec w,\vec v,\vec u]$ par exemple).
+\end{prop}
+\principe{on écrit le produit mixte sous la forme $(\vec u\wedge\vec v)\cdot\vec w$, puis on utilise la bilinéarité du produit vectoriel et celle du produit scalaire.}
+\renvoipreuve{R292}
+
+% [R293]
+\begin{prop}{Antisymétrie du produit mixte}{R293}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Lorsqu'on échange deux vecteurs, le produit mixte change de signe :
+\[
+[\vec v,\vec u,\vec w]=-[\vec u,\vec v,\vec w],\qquad[\vec w,\vec v,\vec u]=-[\vec u,\vec v,\vec w],\qquad[\vec u,\vec w,\vec v]=-[\vec u,\vec v,\vec w].
+\]
+\end{prop}
+\principe{on écrit le produit mixte en coordonnées dans une base orthonormée directe (proposition~\ref{e:R297}) et on échange les coordonnées des deux vecteurs.}
+\renvoipreuve{R293}
+
+% [R294]
+\begin{center}
+\textit{Figure à extraire : L5, p.~10, flèches sous les formules repérant les deux vecteurs échangés.}
+\end{center}
+
+% [R295]
+\begin{propriete}{Invariance par permutation circulaire}{R295}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Lorsqu'on effectue une permutation circulaire des vecteurs, on ne change pas le signe du produit mixte. Sur les six permutations possibles :
+\[
+[\vec u,\vec v,\vec w]=[\vec w,\vec u,\vec v]=[\vec v,\vec w,\vec u]=-[\vec u,\vec w,\vec v]=-[\vec v,\vec u,\vec w]=-[\vec w,\vec v,\vec u].
+\]
+Trois des six permutations donnent donc un produit mixte égal à une valeur $p$, les trois autres un produit mixte égal à $-p$. (Intervertir deux fois de suite deux vecteurs ne change pas le signe : cela revient à faire une permutation circulaire des vecteurs.)
+\end{propriete}
+\renvoiexemple{R295}{invariance par permutation circulaire}
+
+% [R296]
+\begin{encadre}{Rappel}
+On appelle \textbf{permutation circulaire} d'éléments d'une liste $(x_1,x_2,x_3,\dots,x_n)$ un « roulement » de ces éléments. Par exemple, une permutation circulaire de $(x_1,x_2,x_3,x_4)$ est $(x_2,x_3,x_4,x_1)$, ou encore $(x_4,x_1,x_2,x_3)$. Cela revient à choisir un quadruplet dans la liste $x_1, x_2, x_3, x_4, x_1, x_2, x_3,\dots$
+
+\begin{center}
+\textit{Figure à extraire : L3, p.~16, flèches circulaires illustrant la permutation.}
+\end{center}
+\end{encadre}
+
+\subsubsection{Expression dans une base orthonormée directe}
+
+% [R297]
+\begin{prop}{Expression analytique du produit mixte}{R297}
+Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base \textbf{orthonormée directe} de l'espace, et soient $\vec u$, $\vec v$, $\vec w$ de coordonnées respectives $(x,y,z)$, $(x',y',z')$, $(x'',y'',z'')$ dans $\mathcal B$. Alors
+\[
+\begin{aligned}
+{}[\vec u,\vec v,\vec w]
+&=\begin{vmatrix}x&x'&x''\\y&y'&y''\\z&z'&z''\end{vmatrix}
+=x\begin{vmatrix}y'&y''\\z'&z''\end{vmatrix}-y\begin{vmatrix}x'&x''\\z'&z''\end{vmatrix}+z\begin{vmatrix}x'&x''\\y'&y''\end{vmatrix}\\
+&=x(y'z''-y''z')-y(x'z''-x''z')+z(x'y''-x''y')\\
+&=xy'z''+yz'x''+zx'y''-zy'x''-xz'y''-yx'z''\\
+&=\begin{vmatrix}y&y'\\z&z'\end{vmatrix}x''-\begin{vmatrix}x&x'\\z&z'\end{vmatrix}y''+\begin{vmatrix}x&x'\\y&y'\end{vmatrix}z''.
+\end{aligned}
+\]
+\end{prop}
+\principe{on calcule $(\vec u\wedge\vec v)\cdot\vec w$ avec les expressions du produit vectoriel et du produit scalaire dans une base orthonormée directe.}
+\renvoipreuve{R297}
+
+% [R298]
+\renvoimethode{R298}{développement selon la première colonne}
+
+% [R299]
+\renvoimethode{R299}{règle de Sarrus}
+
+% [R302]
+\renvoiexemple{R302}{équation avec un déterminant d'inconnue $\lambda$}
+
+\subsubsection{Coplanarité}
+
+% [R303]
+\begin{prop}{Produit mixte et coplanarité}{R303}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Alors
+\[
+\vec u,\ \vec v\text{ et }\vec w\text{ sont coplanaires}\iff[\vec u,\vec v,\vec w]=0.
+\]
+Autrement dit, $[\vec u,\vec v,\vec w]$ est nul si et seulement si l'un des vecteurs est nul, ou deux vecteurs sont colinéaires, ou les trois vecteurs sont coplanaires, c'est-à-dire si et seulement si $(\vec u,\vec v,\vec w)$ n'est pas une base de l'espace. En particulier, si $\vec u$, $\vec v$ et $\vec w$ sont non nuls et non colinéaires deux à deux, ils sont coplanaires si et seulement si $[\vec u,\vec v,\vec w]=0$.
+\end{prop}
+\principe{si les vecteurs sont coplanaires, l'un est combinaison linéaire des deux autres et la trilinéarité conclut ; réciproquement, la nullité signifie que $\vec w$ est orthogonal à $\vec u\wedge\vec v$, et on distingue le cas colinéaire du cas général.}
+\renvoipreuve{R303}
+
+% [R304]
+\begin{corol}{Base de l'espace}{R304}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Alors
+\[
+(\vec u,\vec v,\vec w)\text{ est une base de l'espace}\iff[\vec u,\vec v,\vec w]\neq0.
+\]
+\end{corol}
+
+% [R305]
+\renvoiexemple{R305}{quatre points coplanaires}
+
+\subsubsection{Base directe et indépendance de la base choisie}
+
+% [R306]
+\begin{prop}{Base directe}{R306}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs non coplanaires de l'espace. Alors
+\[
+(\vec u,\vec v,\vec w)\text{ est une base directe}\iff[\vec u,\vec v,\vec w]>0.
+\]
+\end{prop}
+
+% [R307]
+\begin{thm}{Indépendance de la base orthonormée directe (hors programme PTSI)}{R307}
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace, de coordonnées respectives $(x,y,z)$, $(x',y',z')$, $(x'',y'',z'')$ dans une base orthonormée directe. Le déterminant des composantes
+\[
+\begin{vmatrix}x&x'&x''\\y&y'&y''\\z&z'&z''\end{vmatrix}
+\]
+ne dépend pas de la base orthonormée directe choisie. On le note $[\vec u,\vec v,\vec w]$.
+\end{thm}
