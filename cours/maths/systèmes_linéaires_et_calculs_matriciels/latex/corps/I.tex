@@ -1,0 +1,476 @@
+\section{Matrices et opérations sur les matrices}
+
+Cette partie présente les matrices, les opérations qui les combinent (addition, multiplication par un scalaire, produit) et la transposition.
+
+\subsection{Matrices}
+
+\subsubsection{Définition, coefficients, lignes et colonnes}
+
+% [R1]
+\begin{encadre}{Notation : le corps de base}
+Deux conventions figurent dans les sources :
+\begin{itemize}
+\item $\K$ désigne $\R$ ou $\C$ (\textbf{version du programme officiel}) ;
+\item $\K$ désigne un corps quelconque ; on peut penser à $\Q$, $\R$ ou $\C$.
+\end{itemize}
+Les tailles $n$, $p$, $q$, $r$, $s$ sont des entiers naturels non nuls.
+\end{encadre}
+
+% [R2]
+\begin{defn}{Matrice}{R2}
+Soit $(n,p)\in(\N^*)^2$. On appelle \textbf{matrice} à $n$ lignes et $p$ colonnes à coefficients dans $\K$ toute famille $A=(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}$ de $np$ éléments de $\K$, indexée par $\intn{1}{n}\times\intn{1}{p}$. Une telle matrice est dite de \textbf{taille} $(n,p)$ (ou $n\times p$). Les éléments $a_{i,j}$ sont ses \textbf{coefficients}.
+
+On la représente par un tableau rectangulaire à $n$ lignes et $p$ colonnes :
+\[
+A=\begin{pmatrix}
+a_{1,1}&a_{1,2}&\cdots&a_{1,j}&\cdots&a_{1,p}\\
+a_{2,1}&a_{2,2}&\cdots&a_{2,j}&\cdots&a_{2,p}\\
+\vdots&\vdots&&\vdots&&\vdots\\
+a_{i,1}&a_{i,2}&\cdots&a_{i,j}&\cdots&a_{i,p}\\
+\vdots&\vdots&&\vdots&&\vdots\\
+a_{n,1}&a_{n,2}&\cdots&a_{n,j}&\cdots&a_{n,p}
+\end{pmatrix}
+\quad\text{ou}\quad A=(a_{i,j})_{\substack{1\le i\le n\\1\le j\le p}}\quad\text{ou}\quad(a_{i,j}).
+\]
+Dans la pratique, on identifie la famille et sa représentation sous forme de tableau.
+\end{defn}
+
+% [R3]
+\begin{encadre}{Remarque : notation des coefficients}
+Le coefficient situé à la ligne $i$ et à la colonne $j$ est appelé \textbf{coefficient d'indice} $(i,j)$ (ou de position $(i,j)$) ; il est noté $a_{i,j}$ ou $[A]_{i,j}$. On note indifféremment $a_{ij}$ où $a_{i,j}$ pour les coefficients de la matrice $A$, et l'on note aussi parfois $A_{ij}$ les coefficients.
+
+On utilise le plus possible la lettre $i$ pour les lignes et la lettre $j$ pour les colonnes. Souvent, les matrices sont notées en majuscules ($A$) et les coefficients associés en minuscules ($a_{i,j}$).
+\end{encadre}
+
+% [R4]
+\begin{encadre}{Notation}
+On note $\mathcal M_{n,p}(\K)$ l'ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\K$. Les éléments de $\mathcal M_{n,p}(\R)$ sont appelés \textbf{matrices réelles}.
+\end{encadre}
+
+% [R5]
+\begin{encadre}{Remarque}
+Si $n=0$ ou $p=0$, alors une matrice de taille $(n,p)$ ne contient aucun coefficient : elle est vide. Dans la suite du chapitre, on prendra $n$ et $p$ non nuls.
+\end{encadre}
+
+\renvoiexemple{R6}{coefficients d'une matrice de taille 2 sur 3}
+
+% [R7]
+\begin{defn}{Lignes et colonnes}{R7}
+Soient $A\in\mathcal M_{n,p}(\K)$ et $(i,j)\in\intn{1}{n}\times\intn{1}{p}$.
+\begin{itemize}
+\item On appelle \textbf{$i$-ème ligne} de $A$, et on note $L_i(A)$, la matrice $\begin{pmatrix}a_{i,1}&\cdots&a_{i,p}\end{pmatrix}$ de $\mathcal M_{1,p}(\K)$.
+\item On appelle \textbf{$j$-ème colonne} de $A$, et on note $C_j(A)$, la matrice $\begin{pmatrix}a_{1,j}\\\vdots\\a_{n,j}\end{pmatrix}$ de $\mathcal M_{n,1}(\K)$.
+\end{itemize}
+\end{defn}
+
+\renvoiexemple{R8}{une ligne et une colonne d'une matrice}
+
+\subsubsection{Matrices particulières}
+
+% [R9]
+\begin{defn}{Matrice ligne, matrice colonne}{R9}
+On appelle \textbf{matrice ligne} (ou \textbf{vecteur ligne}) toute matrice à une seule ligne, c'est-à-dire tout élément de $\mathcal M_{1,p}(\K)$ :
+\[A=\begin{pmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,p}\end{pmatrix}.\]
+On appelle \textbf{matrice colonne} (ou \textbf{vecteur colonne}) toute matrice à une seule colonne, c'est-à-dire tout élément de $\mathcal M_{n,1}(\K)$ :
+\[A=\begin{pmatrix}a_{1,1}\\a_{2,1}\\\vdots\\a_{n,1}\end{pmatrix}.\]
+\end{defn}
+
+% [R10]
+\begin{defn}{Matrice carrée}{R10}
+On appelle \textbf{matrice carrée d'ordre $n$} toute matrice ayant $n$ lignes et $n$ colonnes. On note $\mathcal M_n(\K)$, au lieu de $\mathcal M_{n,n}(\K)$, l'ensemble des matrices carrées d'ordre $n$ à coefficients dans $\K$.
+\end{defn}
+
+% [R11]
+\begin{defn}{Diagonale d'une matrice carrée}{R11}
+Soit $A=(a_{i,j})\in\mathcal M_n(\K)$. Les coefficients $a_{1,1},a_{2,2},\dots,a_{n,n}$ sont appelés les \textbf{éléments diagonaux} de $A$. La famille $(a_{1,1},a_{2,2},\dots,a_{n,n})$ est appelée la \textbf{diagonale} (ou \textbf{diagonale principale}) de $A$ :
+\[\begin{pmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\a_{2,1}&a_{2,2}&\cdots&a_{2,n}\\\vdots&\vdots&\ddots&\vdots\\a_{n,1}&a_{n,2}&\cdots&a_{n,n}\end{pmatrix}.\]
+\end{defn}
+
+% [R12]
+\begin{defn}{Matrice nulle}{R12}
+On appelle \textbf{matrice nulle} de $\mathcal M_{n,p}(\K)$ la matrice de taille $n\times p$ dont tous les coefficients sont nuls. On la note $0_{n,p}$, ou plus simplement $0$. Dans le calcul matriciel, la matrice nulle joue le rôle du nombre $0$ pour les réels.
+\end{defn}
+
+\subsubsection{Égalité et matrices extraites}
+
+% [R13]
+\begin{defn}{Égalité de deux matrices}{R13}
+Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices. On dit que $A$ et $B$ sont \textbf{égales}, et on note $A=B$, lorsqu'elles ont la même taille $n\times p$ et que, pour tout $(i,j)\in\intn{1}{n}\times\intn{1}{p}$, $a_{i,j}=b_{i,j}$.
+\end{defn}
+
+% [R14]
+\begin{defn}{Matrice extraite}{R14}
+Soit $A\in\mathcal M_{n,p}(\K)$. On appelle \textbf{matrice extraite} de $A$, ou \textbf{sous-matrice} de $A$, toute matrice obtenue en supprimant certaines lignes et certaines colonnes de $A$.
+\end{defn}
+
+\renvoiexemple{R15}{matrice extraite d'une matrice de taille 4 sur 3}
+
+% [R16]
+\begin{encadre}{Remarque}
+Par abus de notation, une sous-matrice de $A$ est parfois vue comme une sous-famille de $A$, de la forme $(a_{i,j})_{(i,j)\in I\times J}$, avec $I\subset\intn{1}{n}$ et $J\subset\intn{1}{p}$ non vides. Ainsi, l'exemple précédent a considéré la sous-matrice $(a_{i,j})_{(i,j)\in\{1,2,4\}\times\{1,3\}}$.
+\end{encadre}
+
+\subsection{Addition et multiplication par un scalaire}
+
+\subsubsection{Définitions}
+
+% [R17]
+\begin{defn}{Somme de deux matrices}{R17}
+Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ deux matrices de même taille, éléments de $\mathcal M_{n,p}(\K)$. On appelle \textbf{somme} de $A$ et $B$ la matrice $A+B\in\mathcal M_{n,p}(\K)$ définie par
+\[\forall (i,j)\in\intn{1}{n}\times\intn{1}{p},\quad [A+B]_{i,j}=a_{i,j}+b_{i,j}.\]
+En d'autres termes, on somme coefficient par coefficient.
+\end{defn}
+
+% [R18]
+\begin{defn}{Multiplication par un scalaire}{R18}
+Soient $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$ et $\lambda\in\K$. On appelle \textbf{produit de $A$ par le scalaire $\lambda$} la matrice $\lambda A\in\mathcal M_{n,p}(\K)$ (notée aussi $\lambda\cdot A$) formée en multipliant chaque coefficient de $A$ par $\lambda$ :
+\[\forall (i,j)\in\intn{1}{n}\times\intn{1}{p},\quad [\lambda A]_{i,j}=\lambda a_{i,j}.\]
+Le mot \textbf{scalaire} signifie « nombre réel ou complexe ». On qualifie ainsi un nombre quand il intervient en tant que facteur multiplicateur devant une autre quantité, ici une matrice.
+\end{defn}
+
+% [R19]
+\begin{defn}{Opposée et différence}{R19}
+Soient $A,B\in\mathcal M_{n,p}(\K)$. La matrice $(-1)A$ est appelée l'\textbf{opposée} de $A$ et notée $-A$ ; son coefficient d'indice $(i,j)$ vaut $-a_{i,j}$. La \textbf{différence} $A-B$ est définie par $A-B=A+(-B)$.
+\end{defn}
+
+% [R20]
+\begin{defn}{Combinaison linéaire}{R20}
+Soient $A,B\in\mathcal M_{n,p}(\K)$ et $\lambda,\mu\in\K$. La matrice
+\[\lambda A+\mu B=\begin{pmatrix}\lambda a_{1,1}+\mu b_{1,1}&\cdots&\lambda a_{1,p}+\mu b_{1,p}\\\vdots&&\vdots\\\lambda a_{n,1}+\mu b_{n,1}&\cdots&\lambda a_{n,p}+\mu b_{n,p}\end{pmatrix}\]
+est appelée une \textbf{combinaison linéaire} de $A$ et $B$.
+
+Plus généralement, étant donné $A_1,\dots,A_\ell$ dans $\mathcal M_{n,p}(\K)$ et des scalaires $\lambda_1,\dots,\lambda_\ell$, on dit que la matrice $A=\sum\limits_{k=1}^{\ell}\lambda_kA_k$ est \textbf{combinaison linéaire} des matrices $A_1,\dots,A_\ell$.
+\end{defn}
+
+\renvoiexemple{R21}{somme de deux matrices}
+\renvoiexemple{R22}{produit par un scalaire}
+\renvoiexemple{R23}{différence de deux matrices}
+\renvoiexemple{R24}{combinaison linéaire}
+
+\subsubsection{Règles de calcul}
+
+% [R25]
+\begin{thm}{Stabilité par combinaison linéaire}{R25}
+L'ensemble $\mathcal M_{n,p}(\K)$ est stable par combinaison linéaire, c'est-à-dire que
+\[\forall (A,B)\in\mathcal M_{n,p}(\K)^2,\ \forall(\lambda,\mu)\in\K^2,\quad\lambda A+\mu B\in\mathcal M_{n,p}(\K).\]
+\end{thm}
+
+% [R26]
+\begin{prop}{Règles de calcul}{R26}
+Soient $A,B,C\in\mathcal M_{n,p}(\K)$ et $\lambda,\mu\in\K$. Alors :
+\begin{enumerate}
+\item $A+B=B+A$ : la somme est commutative ;
+\item $A+(B+C)=(A+B)+C$ : la somme est associative (on note alors simplement $A+B+C$) ;
+\item $A+0=0+A=A$ : la matrice nulle est l'élément neutre de l'addition ;
+\item $(\lambda+\mu)A=\lambda A+\mu A$ ;
+\item $\lambda(A+B)=\lambda A+\lambda B$.
+\end{enumerate}
+\end{prop}
+\principe{comparer les termes généraux des deux membres, puis utiliser les règles de calcul dans $\K$.}
+\renvoipreuve{R26}
+
+% [R27]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'addition des matrices est une loi de composition interne qui munit $\mathcal M_{n,p}(\K)$ d'une structure de \textbf{groupe commutatif} : l'élément neutre est la matrice nulle et l'opposé d'une matrice $A$ est $-A$.
+\end{encadre}
+
+% [R28]
+\begin{propriete}{Produits successifs par des scalaires}{R28}
+Soient $A\in\mathcal M_{n,p}(\K)$ et $\lambda,\mu\in\K$. Alors $\lambda(\mu A)=(\lambda\mu)A$.
+
+Dans la suite, on note $k$ un entier naturel non nul. Pour tout $k\in\N^*$, on a $kA=A+A+\dots+A$ ($k$ occurrences de $A$).
+\end{propriete}
+
+% [R29]
+\begin{propriete}{Simplification additive}{R29}
+Soient $A$ et $B$ deux matrices de même taille, éléments de $\mathcal M_{n,p}(\K)$. Si $A+B=A$, alors $B$ est la matrice nulle.
+\end{propriete}
+
+\subsubsection{Matrices élémentaires}
+
+% [R30]
+\begin{defn}{Symbole de Kronecker}{R30}
+Pour deux entiers $i$ et $j$, on appelle \textbf{symbole de Kronecker}, et on note $\delta_{i,j}$, le réel
+\[\delta_{i,j}=\begin{cases}1&\text{si }i=j,\\0&\text{sinon.}\end{cases}\]
+\end{defn}
+
+% [R31]
+\begin{defn}{Matrices élémentaires}{R31}
+On se place dans $\mathcal M_{n,p}(\K)$. Pour tout $(i,j)\in\intn{1}{n}\times\intn{1}{p}$, on note $E_{i,j}$ la matrice de $\mathcal M_{n,p}(\K)$ dont le coefficient d'indice $(k,\ell)$ vaut $\delta_{i,k}\delta_{j,\ell}$, autrement dit la matrice dont tous les coefficients sont nuls, sauf celui d'indice $(i,j)$ (à la $i$-ème ligne et à la $j$-ème colonne), qui vaut $1$. Ces matrices sont appelées les \textbf{matrices élémentaires} de $\mathcal M_{n,p}(\K)$.
+\end{defn}
+
+% [R32]
+\begin{center}
+\textit{Figure à extraire : L4, page 4, « matrice élémentaire $E_{i,j}$ : un 1 à la croisée de la ligne $i$ et de la colonne $j$, des zéros partout ailleurs ».}
+\end{center}
+
+% [R33]
+\begin{encadre}{Remarque}
+La notation $E_{i,j}$ nécessite qu'il n'y ait pas d'ambiguïté quant à la taille des matrices considérées. En cas de risque de confusion, on notera $E_{i,j}^{(n,p)}$ la matrice élémentaire d'indice $(i,j)$ dans $\mathcal M_{n,p}(\K)$.
+\end{encadre}
+
+\renvoiexemple{R34}{matrices élémentaires de taille 2 sur 3}
+\renvoiexemple{R35}{matrices élémentaires d'ordre 2}
+\renvoiexemple{R36}{matrices élémentaires colonnes}
+\renvoiexemple{R37}{matrices élémentaires lignes}
+
+% [R38]
+\begin{prop}{Décomposition sur les matrices élémentaires}{R38}
+Toute matrice $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$ est combinaison linéaire des matrices élémentaires. Plus explicitement :
+\[A=\sum_{\substack{1\le i\le n\\1\le j\le p}}a_{i,j}E_{i,j}.\]
+\end{prop}
+
+\subsection{Produit matriciel}
+
+\subsubsection{Définition et disposition pratique}
+
+% [R39]
+\begin{defn}{Produit matriciel}{R39}
+Soient $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$ et $B=(b_{i,j})\in\mathcal M_{p,q}(\K)$. On appelle \textbf{produit} de $A$ par $B$ la matrice $AB$ de $\mathcal M_{n,q}(\K)$ définie par
+\[\forall(i,j)\in\intn{1}{n}\times\intn{1}{q},\quad[AB]_{i,j}=\sum_{k=1}^{p}a_{i,k}b_{k,j}.\]
+Sous forme développée :
+\[[AB]_{i,j}=a_{i,1}b_{1,j}+a_{i,2}b_{2,j}+\dots+a_{i,k}b_{k,j}+\dots+a_{i,p}b_{p,j}.\]
+\end{defn}
+
+% [R40]
+\begin{encadre}{Mise en garde : compatibilité des formats}
+Le produit $AB$ est défini si, et seulement si, le nombre de colonnes de $A$ est égal au nombre de lignes de $B$ : une matrice de taille $n\times p$ multipliée par une matrice de taille $p\times q$ donne une matrice de taille $n\times q$.
+
+Deux cas particuliers importants :
+\begin{itemize}
+\item le produit de deux matrices carrées d'ordre $n$ est encore une matrice carrée d'ordre $n$ : on dit que $\mathcal M_n(\K)$ est \textbf{stable par produit} ;
+\item le produit d'une matrice de taille $n\times p$ par une colonne de taille $p$ est une colonne de taille $n$.
+\end{itemize}
+\end{encadre}
+
+% [R41]
+\begin{encadre}{Remarque : produit d'une ligne par une colonne}
+Soient $A=\begin{pmatrix}a_1&a_2&\cdots&a_n\end{pmatrix}$ une matrice ligne et $B=\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}$ une matrice colonne. Alors $AB$ est une matrice de taille $1\times1$ dont l'unique coefficient est $a_1b_1+a_2b_2+\dots+a_nb_n$. Ce nombre s'appelle le \textbf{produit scalaire} des vecteurs.
+
+Calculer le coefficient $[AB]_{i,j}$ d'un produit quelconque revient donc à calculer le produit scalaire des vecteurs formés par la $i$-ème ligne de $A$ et la $j$-ème colonne de $B$.
+\end{encadre}
+
+% [R42]
+\begin{center}
+\textit{Figure à extraire : L4, page 5, « disposition pratique du produit : $B$ en haut à droite, $A$ à gauche, coefficient $(i,j)$ à la croisée de la ligne $i$ de $A$ et de la colonne $j$ de $B$ ».}
+\end{center}
+
+% [R43]
+\renvoimethode{R43}{effectuer un produit de deux matrices}
+
+\renvoiexemple{R44}{produit calculé pas à pas}
+\renvoiexemple{R45}{produit d'une matrice 3 sur 2 par une matrice 2 sur 3}
+\renvoiexemple{R46}{produits d'une ligne et d'une colonne}
+\renvoiexemple{R47}{un produit défini dans un seul ordre}
+
+\subsubsection{Matrice identité et propriétés du produit}
+
+% [R48]
+\begin{defn}{Matrice identité}{R48}
+On appelle \textbf{matrice identité} d'ordre $n$, et on note $I_n$, la matrice de $\mathcal M_n(\K)$
+\[I_n=(\delta_{i,j})_{1\le i,j\le n}=\sum_{k=1}^{n}E_{k,k}^{(n,n)}=\begin{pmatrix}1&&(0)\\&\ddots&\\(0)&&1\end{pmatrix}.\]
+Ses éléments diagonaux sont égaux à $1$ et tous ses autres coefficients sont égaux à $0$. Dans le calcul matriciel, la matrice identité joue un rôle analogue à celui du nombre $1$ pour les réels.
+\end{defn}
+
+% [R49]
+\begin{prop}{Élément neutre}{R49}
+Pour tout $A\in\mathcal M_{n,p}(\K)$ :
+\[I_nA=A=AI_p.\]
+En particulier, $I_n$ est l'élément neutre de $\mathcal M_n(\K)$ pour le produit matriciel : $\forall A\in\mathcal M_n(\K),\ AI_n=I_nA=A$.
+\end{prop}
+\principe{écrire le terme général de $AI_p$ avec le symbole de Kronecker, ne garder que le seul terme non nul de la somme, puis procéder de même pour $I_nA$.}
+\renvoipreuve{R49}
+
+% [R50]
+\begin{prop}{Associativité du produit}{R50}
+Pour tout $(A,B,C)\in\mathcal M_{n,p}(\K)\times\mathcal M_{p,q}(\K)\times\mathcal M_{q,r}(\K)$ :
+\[(AB)C=A(BC).\]
+En particulier, dans $\mathcal M_n(\K)$, le produit matriciel est une loi associative.
+\end{prop}
+\principe{vérifier que les deux produits sont licites et de même taille, écrire le coefficient d'indice $(i,j)$ de chacun comme une somme double, puis intervertir les symboles $\sum$.}
+\renvoipreuve{R50}
+
+% [R51]
+\begin{prop}{Bilinéarité du produit}{R51}
+Soient $(\lambda,\mu)\in\K^2$.
+\begin{itemize}
+\item Pour $A,B\in\mathcal M_{n,p}(\K)$ et $C\in\mathcal M_{p,q}(\K)$ : $(\lambda A+\mu B)C=\lambda AC+\mu BC$.
+\item Pour $A\in\mathcal M_{n,p}(\K)$ et $B,C\in\mathcal M_{p,q}(\K)$ : $A(\lambda B+\mu C)=\lambda AB+\mu AC$.
+\end{itemize}
+On traduit cela en disant que l'application
+\[\mathcal M_{n,p}(\K)\times\mathcal M_{p,q}(\K)\longrightarrow\mathcal M_{n,q}(\K),\qquad(A,B)\longmapsto AB\]
+est \textbf{bilinéaire}.
+\end{prop}
+\principe{écrire le coefficient d'indice $(i,j)$ et utiliser la linéarité de la somme.}
+\renvoipreuve{R51}
+
+% [R52]
+\begin{prop}{Distributivité et scalaires}{R52}
+\begin{itemize}
+\item Pour $A\in\mathcal M_{n,p}(\K)$ et $B,C\in\mathcal M_{p,q}(\K)$ : $A(B+C)=AB+AC$.
+\item Pour $B,C\in\mathcal M_{n,p}(\K)$ et $A\in\mathcal M_{p,q}(\K)$ : $(B+C)A=BA+CA$.
+\item Pour $A\in\mathcal M_{n,p}(\K)$, $B\in\mathcal M_{p,q}(\K)$ et $\lambda\in\K$ : $\lambda(AB)=(\lambda A)B=A(\lambda B)$.
+\end{itemize}
+\end{prop}
+
+% [R53]
+\begin{prop}{Produit par la matrice nulle}{R53}
+Pour tout $A\in\mathcal M_{n,p}(\K)$ et tout $q\in\N^*$ :
+\[A\,0_{p,q}=0_{n,q}\qquad\text{et}\qquad0_{q,n}A=0_{q,p}.\]
+\end{prop}
+
+\renvoiexemple{R54}{produit par la matrice dont tous les coefficients valent 1}
+
+% [R76]
+\begin{encadre}{Remarque}
+Par convention, quand une matrice contient beaucoup de zéros, on omet souvent de les noter par souci de lisibilité.
+\end{encadre}
+
+\subsubsection{Pièges du produit matriciel}
+
+% [R55]
+\begin{encadre}{Mise en garde : le produit n'est pas commutatif}
+En général, $AB\ne BA$. En effet, il se peut que $AB$ soit défini mais pas $BA$, ou que $AB$ et $BA$ soient tous deux définis mais n'aient pas la même taille. Même lorsque $AB$ et $BA$ sont définis et de même taille, on a en général $AB\ne BA$.
+\end{encadre}
+
+\renvoiexemple{R56}{premier exemple de non-commutation}
+\renvoiexemple{R57}{second exemple de non-commutation}
+
+% [R58]
+\begin{encadre}{Mise en garde : produit nul}
+$AB=0$ n'implique pas $A=0$ ou $B=0$ : le produit de deux matrices peut être nul sans qu'aucune des deux ne le soit. On peut avoir $A\ne0$ et $B\ne0$ mais $AB=0$. Ainsi, si $AB=0$ avec $A\ne0$, on ne peut pas en déduire que $B=0$.
+\end{encadre}
+
+\renvoiexemple{R59}{premier exemple de diviseurs de zéro}
+\renvoiexemple{R60}{deuxième exemple de diviseurs de zéro}
+\renvoiexemple{R61}{une matrice carrée et une colonne non nulles de produit nul}
+
+% [R62]
+\begin{encadre}{Mise en garde : on ne simplifie pas}
+$AB=AC$ n'implique pas $B=C$ : on peut avoir $AB=AC$ et $B\ne C$. Une relation de la forme $AB=AC$ ne peut donc \emph{a priori} pas être « simplifiée » par $A$.
+\end{encadre}
+
+\renvoiexemple{R63}{matrices carrées d'ordre 2}
+\renvoiexemple{R64}{avec une colonne nulle}
+
+\subsubsection{Produit et matrices élémentaires}
+
+% [R65]
+\begin{prop}{Produit de deux matrices élémentaires}{R65}
+Soient $E_{i,j}\in\mathcal M_{n,p}(\K)$ et $E_{k,\ell}\in\mathcal M_{p,q}(\K)$ deux matrices élémentaires. Alors $E_{i,\ell}\in\mathcal M_{n,q}(\K)$ et
+\[E_{i,j}E_{k,\ell}=\delta_{j,k}E_{i,\ell},\qquad\text{c'est-à-dire}\qquad E_{i,j}E_{k,\ell}=\begin{cases}E_{i,\ell}&\text{si }j=k,\\0&\text{sinon.}\end{cases}\]
+\end{prop}
+\principe{calculer le coefficient d'indice quelconque du produit et repérer les termes non nuls de la somme, en distinguant les cas $j\ne k$ et $j=k$.}
+\renvoipreuve{R65}
+
+% [R66]
+\begin{prop}{Produit par une matrice élémentaire}{R66}
+Soit $A\in\mathcal M_{n,p}(\K)$.
+\begin{itemize}
+\item Si $E_{i,j}\in\mathcal M_{q,n}(\K)$, alors la matrice $E_{i,j}A\in\mathcal M_{q,p}(\K)$ a toutes ses lignes nulles, à l'exception de la $i$-ème, qui est égale à la $j$-ème ligne de $A$.
+\item Si $E_{i,j}\in\mathcal M_{p,q}(\K)$, alors la matrice $AE_{i,j}\in\mathcal M_{n,q}(\K)$ a toutes ses colonnes nulles, à l'exception de la $j$-ème, qui est égale à la $i$-ème colonne de $A$.
+\end{itemize}
+\end{prop}
+\principe{décomposer $A$ sur les matrices élémentaires, puis appliquer le produit de deux matrices élémentaires.}
+\renvoipreuve{R66}
+
+\subsubsection{Lignes et colonnes d'un produit}
+
+% [R67,R68,R69]
+\begin{thm}{Effet du produit sur les lignes et les colonnes}{R67}
+\label{e:R68}\label{e:R69}
+\begin{enumerate}
+\item Soient $A\in\mathcal M_{n,p}(\K)$ et $X=\begin{pmatrix}x_1\\\vdots\\x_p\end{pmatrix}\in\mathcal M_{p,1}(\K)$. Alors $AX$ est combinaison linéaire des colonnes de $A$ :
+\[AX=\sum_{j=1}^{p}x_jC_j(A).\]
+De même, si $\Lambda=\begin{pmatrix}\lambda_1&\cdots&\lambda_n\end{pmatrix}\in\mathcal M_{1,n}(\K)$, alors $\Lambda A$ est combinaison linéaire des lignes de $A$ :
+\[\Lambda A=\sum_{i=1}^{n}\lambda_iL_i(A).\]
+\item Soient $A\in\mathcal M_{n,p}(\K)$, $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$. Le produit de $A$ par la colonne de taille $p$ ayant un $1$ en position $j$ (et des $0$ ailleurs) est $C_j(A)$ ; le produit de la ligne de taille $n$ ayant un $1$ en position $i$ (et des $0$ ailleurs) par $A$ est $L_i(A)$ :
+\[A\begin{pmatrix}0\\\vdots\\1\\\vdots\\0\end{pmatrix}=C_j(A),\qquad\begin{pmatrix}0&\cdots&1&\cdots&0\end{pmatrix}A=L_i(A).\]
+\item Soit $(A,B)\in\mathcal M_{n,p}(\K)\times\mathcal M_{p,q}(\K)$. Si l'on note $C_1,\dots,C_q$ les colonnes de $B$, alors $AB$ est la matrice dont les colonnes sont $AC_1,\dots,AC_q$ :
+\[AB=\begin{pmatrix}AC_1&\cdots&AC_q\end{pmatrix}.\]
+Si l'on note $L_1,\dots,L_n$ les lignes de $A$, alors $AB$ est la matrice dont les lignes sont $L_1B,\dots,L_nB$.
+\end{enumerate}
+Un produit matriciel quelconque gagne souvent à être effectué colonne par colonne.
+\end{thm}
+\principe{(pour le point 3) comparer, coefficient par coefficient, la $j$-ème colonne de $AB$ et $AC_j$, puis procéder de même pour les lignes.}
+\renvoipreuve{R69}
+
+\renvoiexemple{R70}{produits calculés colonne par colonne}
+
+% [R71]
+\begin{propriete}{Identification par les colonnes}{R71}
+Soient $A,B\in\mathcal M_{n,p}(\K)$. On suppose que $\forall X\in\mathcal M_{p,1}(\K),\ AX=BX$. Alors $A=B$.
+
+En particulier (cas carré), si $A,B\in\mathcal M_n(\K)$ vérifient $AX=BX$ pour tout $X\in\mathcal M_{n,1}(\K)$, alors $A=B$.
+\end{propriete}
+\principe{appliquer l'hypothèse aux colonnes élémentaires, ce qui donne l'égalité des colonnes de $A$ et de $B$.}
+\renvoipreuve{R71}
+
+% [R72]
+\begin{encadre}{Remarque}
+En particulier, si $A\in\mathcal M_{n,p}(\K)$ vérifie $\forall X\in\mathcal M_{p,1}(\K),\ AX=0$, alors $A=0$.
+\end{encadre}
+
+\subsubsection{Produit par blocs}
+
+% [R73]
+\begin{thm}{Produit par blocs}{R73}
+Soient $A,B,C,D,A',B',C',D'$ des matrices à coefficients dans $\K$, de tailles suivantes, où $p,p',q,q',r,r'$ sont des entiers naturels non nuls :
+\begin{itemize}
+\item $A\in\mathcal M_{p,q}(\K)$, $C\in\mathcal M_{p,q'}(\K)$, $B\in\mathcal M_{p',q}(\K)$, $D\in\mathcal M_{p',q'}(\K)$ ;
+\item $A'\in\mathcal M_{q,r}(\K)$, $C'\in\mathcal M_{q,r'}(\K)$, $B'\in\mathcal M_{q',r}(\K)$, $D'\in\mathcal M_{q',r'}(\K)$.
+\end{itemize}
+Alors :
+\[\begin{pmatrix}A&C\\B&D\end{pmatrix}\begin{pmatrix}A'&C'\\B'&D'\end{pmatrix}=\begin{pmatrix}AA'+CB'&AC'+CD'\\BA'+DB'&BC'+DD'\end{pmatrix}.\]
+En résumé, tout se passe avec les blocs comme si chacun d'entre eux était un scalaire.
+\end{thm}
+
+% [R74]
+\begin{center}
+\textit{Figure à extraire : L3, page 3, « doubles flèches indiquant les tailles des blocs des deux matrices du produit par blocs ».}
+\end{center}
+
+\renvoiexemple{R75}{deux produits par blocs}
+
+\subsection{Transposition}
+
+\subsubsection{Transposée d'une matrice}
+
+% [R77]
+\begin{defn}{Transposée}{R77}
+Soit $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$. On appelle \textbf{transposée} de $A$, et on note $A^\top$ (on la note aussi souvent ${}^tA$), la matrice de $\mathcal M_{p,n}(\K)$ définie par
+\[\forall(i,j)\in\intn{1}{p}\times\intn{1}{n},\quad[A^\top]_{i,j}=a_{j,i}.\]
+Ainsi :
+\[A^\top=\begin{pmatrix}a_{1,1}&a_{2,1}&\cdots&a_{n,1}\\a_{1,2}&a_{2,2}&\cdots&a_{n,2}\\\vdots&\vdots&&\vdots\\a_{1,p}&a_{2,p}&\cdots&a_{n,p}\end{pmatrix}.\]
+La $i$-ème ligne de $A$ devient la $i$-ème colonne de $A^\top$ (et réciproquement, la $j$-ème colonne de $A^\top$ est la $j$-ème ligne de $A$).
+\end{defn}
+
+\renvoiexemple{R78}{trois transposées}
+\renvoiexemple{R79}{une matrice 2 sur 3 et une colonne}
+\renvoiexemple{R80}{une matrice 3 sur 2}
+\renvoiexemple{R81}{transposée d'une matrice élémentaire}
+
+\subsubsection{Opérations sur les transposées}
+
+% [R82]
+\begin{prop}{Linéarité de la transposition}{R82}
+Pour $(A,B)\in\mathcal M_{n,p}(\K)^2$ et $(\lambda,\mu)\in\K^2$ :
+\[(\lambda A+\mu B)^\top=\lambda A^\top+\mu B^\top.\]
+En particulier, $(A+B)^\top=A^\top+B^\top$ et $(\lambda A)^\top=\lambda A^\top$. La \textbf{transposition}, application $\mathcal M_{n,p}(\K)\to\mathcal M_{p,n}(\K)$, $A\mapsto A^\top$, est donc linéaire.
+\end{prop}
+\principe{comparer les coefficients d'indice $(i,j)$ des deux membres.}
+\renvoipreuve{R82}
+
+% [R83]
+\begin{prop}{Involutivité de la transposition}{R83}
+Pour tout $A\in\mathcal M_{n,p}(\K)$ : $(A^\top)^\top=A$.
+\end{prop}
+
+% [R84]
+\begin{prop}{Transposée d'un produit}{R84}
+Pour tout $(A,B)\in\mathcal M_{n,p}(\K)\times\mathcal M_{p,q}(\K)$ :
+\[(AB)^\top=B^\top A^\top.\]
+Notez bien l'inversion de l'ordre des facteurs.
+\end{prop}
+\principe{vérifier que les deux membres ont la même taille, puis calculer le coefficient d'indice $(i,j)$ de $(AB)^\top$ et permuter les facteurs dans la somme.}
+\renvoipreuve{R84}

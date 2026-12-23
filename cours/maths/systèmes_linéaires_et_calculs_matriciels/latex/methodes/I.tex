@@ -1,0 +1,15 @@
+\partieannexe{I}{Matrices et opérations sur les matrices}
+
+% [R43]
+\begin{methode}{Effectuer un produit de deux matrices}{R43}
+\seraccrocheA{I.C.1}
+\Pour calculer le produit $C=AB$, avec $A\in\mathcal M_{n,p}(\K)$ et $B\in\mathcal M_{p,q}(\K)$ :
+\begin{enumerate}
+\item vérifier la compatibilité des tailles : $A$ doit avoir autant de colonnes que $B$ a de lignes ; le produit est alors une matrice $C\in\mathcal M_{n,q}(\K)$ ;
+\item disposer les calculs : $B$ en haut à droite, $A$ en bas à gauche, $C$ en bas à droite ;
+\item calculer « l'un après l'autre » les $nq$ coefficients de $C$ : $c_{i,j}$ est le résultat du produit de la $i$-ème ligne de $A$ par la $j$-ème colonne de $B$,
+\[c_{i,j}=\sum_{k=1}^{p}a_{i,k}b_{k,j}=a_{i,1}b_{1,j}+\dots+a_{i,k}b_{k,j}+\dots+a_{i,p}b_{p,j}.\]
+On ajoute au produit du premier coefficient de la ligne par le premier coefficient de la colonne ($a_{i,1}b_{1,j}$) le produit des deuxièmes coefficients ($a_{i,2}b_{2,j}$), puis celui des troisièmes, et ainsi de suite.
+\end{enumerate}
+Cette disposition vaut aussi pour les produits de trois matrices ou plus : il suffit d'écrire tous les facteurs à droite de $B$ et d'effectuer les produits de proche en proche.
+\end{methode}
