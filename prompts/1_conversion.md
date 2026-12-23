@@ -14,7 +14,7 @@ Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout 
 
 ### Marche à suivre
 1. Écris `sources/M/C/fichiers.md` à partir de la liste du lancement, sans rien ajouter. Si un PDF annoncé est introuvable (`sources_pdf/C/` dans le dépôt), arrête-toi et dis lequel.
-2. Pour chaque PDF : `python3 prompts/outils/convertir_pdf.py "<pdf>" sources/M/C/Lk.md [a-b]`. Un seul passage par PDF, jamais de relecture du PDF entier. Le script extrait le texte, fait l'OCR local des pages sans texte si possible, et écrit `Lk.douteuses.txt` (pages à relire en image).
+2. Pour chaque PDF : `python3 prompts/outils/convertir_pdf.py "<pdf>" sources/M/C/Lk.md [pages]` (pages : `5`, `3-9` ou `3-5,9`). Un seul passage par PDF, jamais de relecture du PDF entier. Le script extrait le texte, fait l'OCR local des pages sans texte si possible, et écrit `Lk.douteuses.txt` (pages à relire en image).
 3. Le script ne repère pas tout : lis chaque `Lk.md` une fois et ajoute à la liste les pages incomplètes, illisibles, à formules abîmées ou vides. **Seulement** pour ces pages et celles de `Lk.douteuses.txt` (jamais toutes les pages par principe) : `pdftoppm -r 110 -png -f N -l N`, lis l'image, et remplace dans `Lk.md` le texte de cette page (entre sa balise `<!-- p. N -->` et la suivante) par une transcription fidèle ; formules en LaTeX simple. Traite les pages par lots de 3-4 images. Page toujours illisible : écris `[ILLISIBLE]` à la place et consigne (source, page) dans `signalements/conversion.md`. Si plus de la moitié des pages d'un PDF sont douteuses, dis-le dans ta réponse (coût plus élevé, c'est normal pour un scan).
    - **Figures** : à chaque figure (graphique, schéma, dessin, image, photo : absolument toutes, sans exception), écris « [FIGURE p.N : légende] » dans le texte converti, sans la reproduire, et liste-la dans `signalements/conversion.md`.
 4. Programmes officiels : ne les convertis JAMAIS ; ils sont déjà convertis (`sources/maths/programme_1.md`, `programme_2.md`) dans le dépôt.
@@ -42,7 +42,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 - `sources/M/C/fichiers.md` : liste des sources (clé L1, L2… | nom du PDF | titre | pages utiles). Seule référence des fichiers du chapitre.
 - `sources/M/C/L1.md`, `L2.md`… : textes convertis, une balise `<!-- p. N -->` avant chaque page (N = page du PDF).
 - Programmes officiels : `sources/maths/programme_1.md` (PTSI) et `programme_2.md` (PT), déjà convertis, dans le dépôt.
-- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
@@ -62,5 +62,5 @@ Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichi
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Compilation** : aucun agent ne compile, l'utilisatrice le fait dans Overleaf. Ne lis JAMAIS un journal complet (`.log`) ; si elle signale une erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.
+- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `sources/maths/programme_1.md` (PTSI) et/ou `sources/maths/programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.

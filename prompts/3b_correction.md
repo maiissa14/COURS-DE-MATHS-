@@ -12,11 +12,11 @@ Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **a
 **Modèle : Sonnet 5.6, effort moyen.** Un seul fil, après la fin de TOUTES les parties (agent 3), avant le contrôle (agent 4) : ainsi le contrôle ne se fait qu'une fois, sur le texte corrigé. **Entrées** : `cours/M/C/travail/signalements/*.md` (lignes `ERREUR` uniquement), les fichiers `.tex` désignés par ces lignes, `travail/notations.md`, `travail/decisions.md`. Tu ne relis ni les sources entières ni les parties entières : seulement l'endroit de chaque erreur (grep de la balise `% [Rn]`) et, au besoin, la page de source citée dans `sources/M/C/`. **Sorties** : fichiers `.tex` corrigés, `cours/M/C/travail/corrections.md`.
 
 ### Marche à suivre
-1. Liste toutes les lignes `ERREUR` (`grep -h "^ERREUR"`). Pour chacune, lis l'endroit concerné.
+1. Liste toutes les lignes `ERREUR` (`grep -hE '^[-*| ]*ERREUR' cours/M/C/travail/signalements/*.md`, qui trouve aussi les lignes précédées d'un tiret ou d'une puce). Pour chacune, lis l'endroit concerné.
 2. **Corrige** seulement si l'erreur est établie par la source elle-même (lettre ou exposant incohérent avec le tableau ou la conclusion voisine, coquille de signe ou d'indice, nom d'objet erroné, hypothèse contredite par la preuve de la même source) et si la correction est minimale. Applique-la dans le `.tex` ; ne touche à rien d'autre.
 3. **Ne corrige pas** si la vérité mathématique n'est pas établie par la source, ou si la correction changerait le sens d'un énoncé : laisse le texte, classe la ligne « non corrigée » avec la raison.
 4. Une correction ne change jamais silencieusement le sens : toute correction d'un énoncé (définition, propriété, théorème…) est marquée dans le cours par la courte mention « (corrigé par rapport à la source) ». Cette mention s'écrit toujours dans le même gris très clair, **fixé une fois pour toutes : `black!25`**. Ne compare rien, ne cherche aucun autre gris. Si `latex/main.tex` ne contient pas déjà `\corrsource` (`grep -n corrsource latex/main.tex`), ajoute dans son préambule `\colorlet{grissource}{black!25}` et `\newcommand{\corrsource}{\textcolor{grissource}{(corrigé par rapport à la source)}}`, puis écris `\corrsource` à chaque endroit au lieu du texte brut.
-5. Écris `travail/corrections.md` : tableau `| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |`, puis section « Signalées non corrigées » (même colonnes, raison du refus). L'original reste ainsi consultable.
+5. Si `travail/corrections.md` existe déjà (relance), ne l'efface pas : saute les erreurs déjà traitées et ajoute seulement les nouvelles. Écris `travail/corrections.md` : tableau `| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |`, puis section « Signalées non corrigées » (même colonnes, raison du refus). L'original reste ainsi consultable.
 6. Contrôle syntaxe : aucune compilation ; tes modifications sont des remplacements ponctuels. Commit + push de tes fichiers sur `main` (`git pull --rebase origin main` avant). Réponse : nombre de corrections, nombre de non corrigées.
 
 **Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
@@ -37,7 +37,7 @@ Chaque lancement te donne : **matière** (M), **chapitre** (C), **niveau** (N) e
 - `sources/M/C/fichiers.md` : liste des sources (clé L1, L2… | nom du PDF | titre | pages utiles). Seule référence des fichiers du chapitre.
 - `sources/M/C/L1.md`, `L2.md`… : textes convertis, une balise `<!-- p. N -->` avant chaque page (N = page du PDF).
 - `cours/M/C/latex/` : le cours seul, ce qui compile et ce qu'on envoie sur Overleaf (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…).
-- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
 ### Règles de fond
@@ -56,7 +56,7 @@ Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt.
 Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichier .tex | source+page | texte actuel | correction proposée | indice dans la source`. Exemple : énoncé sur X³−3X+4 mais preuve sur X³−2X+5.
 
 ### Format du tableau `travail/recoupement.md`
-`| id | notion | nature | sources | place | décision | items |` ; items = ids des extraits (`L1.12,L2.4`, vide s'il n'y a pas d'extraits) ; id = R1, R2… ; sources = `L1:p3,L2:p4-5` (clé:pages) ; place = `III.B.2` ; décision = « garder L1 », « mixte », « contradiction C3 », « fusion avec R7 »… Pas de colonne « statut » : l'avancement se lit dans le cours (balises).
+`| id | notion | nature | sources | place | décision |` ; id = R1, R2… ; sources = `L1:p3,L2:p4-5` (clé:pages) ; place = `III.B.2` ; décision = « garder L1 », « mixte », « contradiction C3 », « fusion avec R7 »… Pas de colonne « statut » : l'avancement se lit dans le cours (balises).
 Dans les fichiers `.tex`, chaque notion traitée porte la balise `% [R12]` (ou `% [R12,R13]` si fusion) juste avant. Le contrôle compare balises et tableau par script.
 
 ### Livrable et compilation
@@ -67,7 +67,7 @@ LaTeX uniquement, pas de PDF. **On ne livre/pousse que des `.tex` et `.md`**, ja
 Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Compilation** : aucun agent ne compile, l'utilisatrice le fait dans Overleaf. Ne lis JAMAIS un journal complet (`.log`) ; si elle signale une erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
-- **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.
+- **Niveau** : `1` = PTSI, `2` = PT ou L2, `1/2` = les deux. Le niveau sert à deux choses : (a) la **page de garde** écrit exactement « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 » ; (b) le programme officiel de référence : `sources/maths/programme_1.md` (PTSI) et/ou `sources/maths/programme_2.md` (PT). Pour `1/2`, compare aux deux programmes : une notion absente d'un seul des deux est marquée « (hors programme PTSI) » ou « (hors programme PT) » ; absente des deux : « (hors programme PTSI et PT) ».
 - **Rôle** : transcripteur rigoureux et typographe LaTeX, pas correcteur.
 - **Énoncés rigoureux** (seule exception à la copie conforme, sans changer le sens) : pour chaque définition, propriété, théorème, corollaire, lemme :
   1. Plusieurs sources : énoncé mixte réunissant toutes les hypothèses explicites, sans en perdre.

@@ -11,7 +11,7 @@ L = f"{T}/latex"
 src = open(modele, encoding="utf-8").read()
 pre = src.split(r"\begin{document}")[0]
 parts = [m.group(1) for m in re.finditer(r"^([IVX]+)\. ", open(f"{T}/travail/plan.md", encoding="utf-8").read(), re.M)]
-mat = M.capitalize()
+mat = {"maths": "Mathématiques"}.get(M.lower(), M.capitalize())
 pre = pre.replace("Polynômes", titre).replace("Mathématiques", mat)
 corps = src.split(r"\begin{document}")[1]
 deb = corps.split("% ---------- Corps du cours")[0].replace("Polynômes", titre).replace("Mathématiques", mat)

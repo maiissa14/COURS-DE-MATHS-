@@ -12,11 +12,12 @@ rap = []
 def tex(sub=("corps", "preuves", "exemples", "methodes")):
     return [f for d in sub for f in sorted(glob.glob(f"{L}/{d}/*.tex"))]
 # 1. couverture
-ids = {}
+ids, hp = {}, []
 for l in open(f"{W}/recoupement.md", encoding="utf-8"):
     c = [x.strip() for x in l.strip().strip("|").split("|")]
     if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
         ids[c[0]] = c[2]
+        if len(c) >= 6 and re.search(r"\bHP\b", c[5]): hp.append(c[0])
 vus = set()
 for f in tex():
     for m in re.finditer(r"%\s*\[(R\d+(?:\s*,\s*R\d+)*)\]", open(f, encoding="utf-8").read()):
@@ -24,6 +25,7 @@ for f in tex():
 manq = sorted(set(ids) - vus, key=lambda s: int(s[1:]))
 inc = sorted(vus - set(ids))
 rap.append(f"Lignes du tableau : {len(ids)} ; traitées : {len(ids)-len(manq)} ; MANQUANTES : {' '.join(manq) or 'aucune'}")
+rap.append(f"Notions hors programme : {len(hp)}")
 if inc: rap.append(f"Balises inconnues : {' '.join(inc)}")
 # 2. à faire / interdits
 for f in tex() + [f"{L}/attendus.tex", f"{L}/main.tex"]:

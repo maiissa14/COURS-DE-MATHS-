@@ -9,14 +9,14 @@ Tu es l'agent 4 : contrôle final. Ce fichier est **autonome** : tout ce que tu 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.6, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md` (aucune PR : tout est déjà sur `main`).
+**Modèle : Sonnet 5.6, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md`, et seulement si nécessaire les corrections de syntaxe dans `latex/` (aucune PR : tout est déjà sur `main`).
 
 ### Marche à suivre
 1. `python3 prompts/outils/controle.py M C` (jamais `--compiler` : elle compile elle-même dans Overleaf) : tu ne lis que sa sortie (quelques lignes), jamais le `.log`. Il vérifie (couverture du tableau, « à faire », paquets/sauts de page interdits, collisions de notations, signalements fusionnés, équilibre des `\begin/\end`, formules dans les titres, fichiers auxiliaires). Si une ligne signale un problème, n'ouvre que les lignes `fichier:ligne` indiquées.
 2. Lignes MANQUANTES : n'écris pas la notion toi-même ; liste-les et indique la partie à relancer (agent 3). **Erreur de compilation signalée par l'utilisatrice** (donnée au lancement) : traite UNIQUEMENT la première (`fichier:ligne` et message ; les autres en découlent presque toujours), corrige-la sans compiler, et dis-lui de recompiler dans Overleaf. Ne corrige que la syntaxe (accolades, environnements, macros) : jamais le contenu mathématique, les `\label`, ni les espaces avant `: ; ?`. Les lignes MANQUANTES, les collisions de notation et les « ?? » (références non définies) ne se corrigent pas : rapporte-les.
 3. Aucun contrôle de mise en page (fait par l'utilisateur dans Overleaf).
 4. Commit + push sur `main` (`git pull --rebase origin main` avant), sans branche ni PR.
-5. Réponse finale à l'utilisateur, 10 lignes maximum : nombre de corrections faites et lien vers `travail/corrections.md` (avant/après, source), puis toutes les contradictions entre sources et tous les passages illisibles ou incomplets (le détail est dans `travail/signalements.md`), nombre de notions et de notions hors programme.
+5. Réponse, 10 lignes maximum, tirée **uniquement** de la sortie du script et de ce que tu as fait : nombre de notions et de notions hors programme, lignes manquantes (et la partie à relancer), autres problèmes restants, corrections de syntaxe faites. Ne fais pas le bilan des contradictions, des passages illisibles ni des corrections mathématiques : c'est le travail du résumé (agent 5).
 
 ### Points d'attention pour ton rôle
 Avant de lancer `controle.py`, vérifie par `grep` que `latex/main.tex` contient la ligne de la règle apprise 1 juste après `\begin{document}` ; sinon ajoute-la (correction mécanique). Pour une erreur signalée, ne traite que la première (règle apprise 5).
@@ -36,7 +36,7 @@ Avant de lancer `controle.py`, vérifie par `grep` que `latex/main.tex` contient
 
 ### Arborescence (dépôt)
 - `cours/M/C/latex/` : le cours seul, ce qui compile et ce qu'on envoie sur Overleaf (`main.tex`, `attendus.tex`, `corps/`, `preuves/`, `exemples/`, `methodes/` avec un fichier par partie `I.tex`, `II.tex`…).
-- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `extraits/`, `passages/`, `signalements/`, `rapport_controle.md`).
+- `cours/M/C/travail/` : tout le reste, pour l'utilisateur et les agents (`recoupement.md`, `notations.md`, `signalements.md`, `corrections.md`, `programme_chapitre.md`, `plan.md`, `decisions.md`, `passages/`, `signalements/`, `rapport_controle.md`).
 - Outils : `prompts/outils/*.py` (à lancer, pas à réécrire).
 - **Dépôt : on écrit directement sur `main`**, sans branche ni PR. Chaque fil ne touche QUE ses propres fichiers (ceux listés dans ses sorties). Pour pousser : `git add <tes fichiers>`, `git commit`, `git pull --rebase origin main`, `git push origin main` (si refus : recommence le pull --rebase ; jamais de force-push).
 
