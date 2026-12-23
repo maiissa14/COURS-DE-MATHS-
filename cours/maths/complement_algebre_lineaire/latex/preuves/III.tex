@@ -46,3 +46,33 @@ Le théorème du rang donne $\dim E = \dim \mathrm{Ker}(f) + \mathrm{rg}(f) = \d
 \preuve{Propriété~\ref{e:R189} (cas de la dimension finie)}{R189}
 Si $\lambda \neq 0$, l'homothétie $h_\lambda$ admet pour matrice, dans toute base $\mathcal{B}$ de $E$, $\mathrm{Mat}_{\mathcal{B}}(h_\lambda) = \lambda I_n$. De plus, $h_\lambda = \lambda\,\mathrm{id}_E$ est un automorphisme car $\mathrm{Mat}_{\mathcal{B}}(h_\lambda) = \lambda I_n$ est inversible (d'inverse $\frac{1}{\lambda} I_n$).
 \finpreuve
+
+% [R352]
+\preuve{Propriété~\ref{e:R352}}{R352}
+Soit $x \in E$. Il existe $(u_1,\dots,u_m) \in F_1 \times \dots \times F_m$ tel que $\displaystyle x = \sum_{i=1}^{m} u_i$.
+\begin{itemize}
+  \item Par définition, pour tout $i \in \intn{1}{m}$, on a $p_i(x) = u_i$. On a donc $\displaystyle x = \sum_{i=1}^{m} p_i(x)$, ce qui prouve que $\displaystyle\sum_{i=1}^{m} p_i = \mathrm{id}_E$.
+  \item Soit $(i,j) \in \intn{1}{m}^2$ tel que $i \neq j$. Par définition de $p_i$ et $p_j$, on a $\mathrm{Im}(p_j) = F_j$ et $\displaystyle\mathrm{Ker}(p_i) = \bigoplus_{k \in \intn{1}{m} \setminus \{i\}} F_k$, donc $\mathrm{Im}(p_j) \subset \mathrm{Ker}(p_i)$, autrement dit $p_i \circ p_j = 0$.
+\end{itemize}
+\finpreuve
+
+% [R353]
+\preuve{Théorème~\ref{e:R353}}{R353}
+Procédons par analyse-synthèse. Soit $(p_1,\dots,p_m)$ la famille des projecteurs associés à la décomposition $E = F_1 \oplus \dots \oplus F_m$. Rappelons qu'on a $\displaystyle\sum_{i=1}^{m} p_i = \mathrm{id}_E$ et $i \neq j \implies p_i \circ p_j = 0$.
+
+\textbf{Analyse.} Si une telle application linéaire $f$ existe, alors, pour tout $x \in E$, on a :
+\[ f(x) = f\Big(\sum_{i=1}^{m} p_i(x)\Big) = \sum_{i=1}^{m} f\big(\underbrace{p_i(x)}_{\in F_i}\big) = \sum_{i=1}^{m} f_i\big(p_i(x)\big). \]
+On a donc $\displaystyle f = \sum_{i=1}^{m} f_i \circ p_i$, ce qui fournit l'unicité.
+
+\textbf{Synthèse.} Réciproquement, vérifions que l'application $\displaystyle f = \sum_{i=1}^{p} f_i \circ p_i$ convient.
+\begin{itemize}
+  \item L'application $f$ est linéaire, comme somme de composées d'applications linéaires.
+  \item Fixons $i \in \intn{1}{m}$ et considérons $x \in F_i$. Alors on a $x = p_i(x)$, puis :
+  \[ \begin{aligned}
+  f(x) = (f \circ p_i)(x) &= \sum_{k=1}^{m} (f_k \circ p_k \circ p_i)(x) \\
+  &= (f_i \circ p_i^2)(x) && (k \neq i \implies p_k \circ p_i = 0) \\
+  &= f_i(x), && (p_i(x) = x \text{ car } x \in F_i)
+  \end{aligned} \]
+  ce qui prouve que $f_{|F_i} = f_i$.
+\end{itemize}
+\finpreuve

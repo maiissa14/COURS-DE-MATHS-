@@ -442,3 +442,34 @@ L'application $M \in \mathcal{M}_n(\K) \mapsto M^{\top}$ est la symétrie par ra
 \end{propriete}
 
 
+
+\subsubsection{Projecteurs associés à une décomposition}
+
+Dans la suite, on note $E = F_1 \oplus \dots \oplus F_m$ une décomposition de $E$ en somme directe et $p_1,\dots,p_m$ les projecteurs associés.
+
+% [R351]
+\begin{defn}{Famille des projecteurs associés à une décomposition}{R351}
+Soient $F_1,\dots,F_m$ des sous-espaces vectoriels de $E$ tels que $E = F_1 \oplus \dots \oplus F_m$. On appelle \textbf{famille des projecteurs associés à la décomposition} $E = F_1 \oplus \dots \oplus F_m$ la famille $(p_1,\dots,p_m)$ où, pour tout $i \in \intn{1}{m}$, $p_i$ est le projecteur sur $F_i$ parallèlement à $\displaystyle\bigoplus_{j \in \intn{1}{m} \setminus \{i\}} F_j$.
+\end{defn}
+
+% [R352]
+\begin{propriete}{Propriétés des projecteurs associés à une décomposition}{R352}
+Soit $(p_1,\dots,p_m)$ la famille des projecteurs associés à la décomposition $E = F_1 \oplus \dots \oplus F_m$. Alors :
+\[ \sum_{i=1}^{m} p_i = \mathrm{id}_E \quad \text{et} \quad \forall (i,j) \in \intn{1}{m}^2, \; i \neq j \implies p_i \circ p_j = 0. \]
+\end{propriete}
+\principe{décomposer $x \in E$ sur les $F_i$ pour obtenir la somme ; pour $i \neq j$, remarquer que $\mathrm{Im}(p_j) \subset \mathrm{Ker}(p_i)$.}
+\renvoipreuve{R352}
+
+% [R353]
+\begin{thm}{Application linéaire définie par ses restrictions}{R353}
+Soient $G$ un $\K$-espace vectoriel et $F_1,\dots,F_m$ des sous-espaces vectoriels de $E$ tels que $E = F_1 \oplus \dots \oplus F_m$. On suppose que, pour tout $i \in \intn{1}{m}$, on dispose de $f_i \in \mathcal{L}(F_i,G)$. Alors il existe une unique application linéaire $f \in \mathcal{L}(E,G)$ telle que
+\[ \forall i \in \intn{1}{m}, \quad f_{|F_i} = f_i. \]
+De plus, $\displaystyle f = \sum_{i=1}^{m} f_i \circ p_i$, où $p_1,\dots,p_m$ sont les projecteurs associés à cette décomposition.
+\end{thm}
+\principe{analyse-synthèse : l'égalité $\sum p_i = \mathrm{id}_E$ impose l'expression de $f$ (unicité) ; on vérifie ensuite que cette expression convient.}
+\renvoipreuve{R353}
+
+% [R354]
+\begin{encadre}{Remarque}
+L'écriture $f_i \circ p_i$ est abusive car $p_i$ a pour espace d'arrivée $E$ alors que l'espace de départ de $f_i$ est $F_i$. En toute rigueur (ce que nous ne ferons pas), il faudrait écrire $f_i \circ \tilde{p}_i$ avec $\tilde{p}_i : E \to F_i$, $x \mapsto p_i(x)$.
+\end{encadre}

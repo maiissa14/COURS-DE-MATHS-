@@ -64,3 +64,9 @@ FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « 
 
 ## Hors programme
 - Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R155.
+
+## Ajouts de L6 (R351 à R354)
+
+- Changements de notation (III.C.4) : E_i → F_i, u_i → f_i, u → f, espace d'arrivée F → G, famille indexée par ⟦1, m⟧ au lieu de I.
+
+ERREUR | R353 | preuves/III.tex | L6 p28 | « f = ∑_{i=1}^{p} f_i ∘ p_i » (source : u = ∑_{i=1}^p u_i ∘ p_i) | « f = ∑_{i=1}^{m} f_i ∘ p_i » | l'analyse, p27, somme sur tout I
