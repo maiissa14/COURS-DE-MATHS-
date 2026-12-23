@@ -47,11 +47,13 @@ y_k&=\rho^k\left(\alpha_0e^{\mathrm{i}k\theta}+\overline{\alpha_0e^{\mathrm{i}k\
 \end{aligned}
 \]
 
-(ii) $A$ admet une racine double $\lambda$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
+(ii) $A$ admet une valeur propre double $\lambda\neq0$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
 \[
 U_k=P\begin{pmatrix}\lambda^k&k\lambda^{k-1}\\0&\lambda^k\end{pmatrix}P^{-1}U_0.
 \]
 Il existe $\alpha,\beta\in\R$ tels que, pour tout $k\in\N$, $y_k=(\alpha+k\beta)\lambda^k$.
+
+(iii) $A$ admet une valeur propre double nulle. Alors $b=c=0$, et la récurrence $(\ast)$ devient $ay_{k+2}=0$. Comme $a\neq0$, on obtient $y_k=0$ pour tout $k\geq2$, tandis que $y_0$ et $y_1$ sont arbitraires.
 \finpreuve
 
 % [R177]
