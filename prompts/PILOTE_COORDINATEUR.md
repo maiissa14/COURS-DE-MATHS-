@@ -1,6 +1,15 @@
 # Pilote du fil « chef de chapitre » : générer le cours d'un chapitre
 
-Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et lance lui-même les agents. Chaque agent a son prompt complet et autonome dans `/mnt/project-files/prompts_agents_allege/` : il n'a besoin de rien d'autre. Ci-dessous, « fil » dans le tableau et les messages désigne un agent lancé par le chef.
+Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et lance lui-même les agents. Chaque agent a son prompt complet et autonome dans `prompts/` : il n'a besoin de rien d'autre. Ci-dessous, « fil » dans le tableau et les messages désigne un agent lancé par le chef.
+
+## Où tout se lit : GitHub
+Tout se lit dans le dépôt `maiissa14/CoursMaths`, branche `main` (`git pull` avant de commencer), jamais dans les fichiers du projet.
+- Prompts : `prompts/`.
+- Programmes officiels : `sources/maths/programme_1.md`, `programme_2.md` et leurs `.index.md`.
+- Sources `.md` d'un chapitre : `sources/maths/<chapitre>/`.
+- Sources PDF d'un chapitre : `sources_pdf/<chapitre>/`.
+
+L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF. S'il y a des `.md`, on les utilise (étape 1). S'il n'y a que des PDF, c'est à Claude de les convertir (étape 1 bis) : l'annoncer dans le plan.
 
 ## Règles du chef de chapitre
 1. Envoie d'abord un seul message : le plan avec le modèle et l'effort de chaque agent, et attends un seul « oui ». Ne lance rien avant.
@@ -16,8 +25,8 @@ Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et l
 
 | Ordre | Prompt | Quand | Modèle, effort |
 |---|---|---|---|
-| 1 | **Dépôt des sources** (la conversion est faite par l'utilisatrice, hors Claude ; `1_conversion.md` ne sert que si elle le demande) | toujours en premier | Sonnet 5.6, bas |
-| 1 bis | `1_conversion.md` : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, seulement si elle demande à Claude de convertir ; avant le lecteur | Sonnet 5.6, moyen |
+| 1 | **Dépôt des sources** (ses `.md` sont dans `sources/maths/<chapitre>/`) | toujours en premier | Sonnet 5.6, bas |
+| 1 bis | `1_conversion.md` : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, s'il n'y a que des PDF dans `sources_pdf/<chapitre>/` ; avant le lecteur | Sonnet 5.6, moyen |
 | 2 | ~~Extraction~~ : **supprimée** (décision de l'utilisatrice). Ne jamais lancer `2a_extraction.md`, même au-delà de 40 pages ; le lecteur lit les `.md` directement | jamais | aucun |
 | 3 | `2b_lecteur.md` | après le dépôt des sources | Opus 5.6, moyen |
 | 4 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
@@ -29,16 +38,16 @@ Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et l
 
 Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 = PT ou L2, 1/2 = les deux (la page de garde écrit « Niveau 1 », « Niveau 2 » ou « Niveau 1/2 »).
 
-1. **Dépôt des sources** (remplace la conversion) : l'utilisatrice a converti ses PDF en `.md` ailleurs et les a mis dans les fichiers du projet. Fil court, sans lire aucun PDF : « Copie dans le dépôt, dans `sources/maths/<chapitre>/`, les fichiers `.md` de l'utilisatrice (liste exacte : <fichiers dans /mnt/project-files/…>), nommés `L1.md`, `L2.md`… Écris `fichiers.md` (clé | nom du fichier | titre | pages utiles, d'après ce qu'elle t'a donné : <titres et pages>). Vérifie par script que chaque `.md` a une balise `<!-- p. N -->` par page et signale les `[ILLISIBLE]` et les `[FIGURE …]`. Ne corrige ni ne relis le contenu. Commit sur `main`. Chapitre : <chapitre>. Niveau : <N>. Les programmes sont déjà convertis : `programme_1.md`, `programme_2.md` dans les fichiers du projet. »
+1. **Dépôt des sources** : les `.md` de l'utilisatrice sont déjà sur `main`. Fil court, sans lire aucun PDF : « Dans `sources/maths/<chapitre>/`, renomme (`git mv`) les fichiers `.md` de l'utilisatrice (liste exacte : <fichiers>) en `L1.md`, `L2.md`…, sauf s'ils le sont déjà. Écris `fichiers.md` (clé | nom du fichier | titre | pages utiles, d'après ce qu'elle t'a donné : <titres et pages>). Vérifie par script que chaque `.md` a une balise `<!-- p. N -->` par page et signale les `[ILLISIBLE]` et les `[FIGURE …]`. Ne corrige ni ne relis le contenu. Commit sur `main`. Chapitre : <chapitre>. Niveau : <N>. Les programmes sont déjà convertis : `sources/maths/programme_1.md`, `programme_2.md`. »
    Après ce dépôt, **PAUSE** : montre à l'utilisatrice les pages illisibles et les balises manquantes avant de continuer.
-1 bis. **Conversion par Claude** (seulement si elle le demande) : « Suis le prompt `/mnt/project-files/prompts_agents_allege/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF : <clé, nom de fichier, titre, pages utiles>. »
+1 bis. **Conversion par Claude** (PDF sans `.md`) : « Suis le prompt `prompts/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF dans `sources_pdf/<chapitre>/` : <clé, nom de fichier, titre, pages utiles>. »
    Ensuite, même **PAUSE** : montre la liste des pages relues en image et les pages illisibles.
 2. **Extraction** : supprimée, ne rien envoyer.
-3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
-4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
-5. **Correction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-6. **Contrôle** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-7. **Résumé** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
+3. **Lecteur** : « Suis le prompt `prompts/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
+4. **Rédaction** : « Suis le prompt `prompts/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
+5. **Correction** : « Suis le prompt `prompts/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+6. **Contrôle** : « Suis le prompt `prompts/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+7. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
 Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
