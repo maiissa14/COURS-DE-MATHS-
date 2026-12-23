@@ -32,7 +32,7 @@
 - [ ] M29 Intégrales dépendant d'un paramètre
 
 ## Algèbre
-- [ ] M35 Arithmétique dans N
+- [ ] M35 Arithmétique dans N Z
 - [x] M36 Polynômes
 - [x] M37 Fractions rationnelles
 - [x] M38 Systèmes linéaires
@@ -43,7 +43,7 @@
 - [x] M43 Matrices et représentation matricielle
 - [x] M44 Compléments d'algèbre linéaire
 - [x] M45 Déterminants
-- [ ] M46 Réduction des endomorphismes et des matrices
+- [x] M46 Réduction des endomorphismes et des matrices
 - [ ] M47 Polynômes d'endomorphismes
 - [ ] M48 Groupes (dont groupe symétrique)
 - [ ] M49 Anneaux et corps
@@ -54,8 +54,8 @@
 - [ ] M54 Matrices symétriques réelles, coniques
 
 ## Géométrie
-- [ ] M30 Géométrie du plan
-- [ ] M31 Géométrie de l'espace
+- [x] M30 Géométrie du plan
+- [x] M31 Géométrie de l'espace
 - [ ] M32 Fonctions vectorielles d'une variable réelle
 - [ ] M33 Courbes planes paramétrées (étude métrique, enveloppes)
 - [ ] M34 Courbes et surfaces de l'espace
