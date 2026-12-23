@@ -1,0 +1,84 @@
+\partieannexe{VII}{Noyau, image et rang d'une matrice}
+
+% [R260]
+\begin{methode}{Déterminer le noyau d'une matrice}{R260}
+\seraccrocheA{VII.B.2}
+\Pour déterminer le noyau de $A\in\mathcal{M}_{n,p}(\K)$, on résout le système linéaire homogène $AX=0$, d'inconnue $X\in\K^p$.
+\end{methode}
+
+% [R265]
+\begin{methode}{Déterminer image, noyau et rang d'un endomorphisme associé à une matrice}{R265}
+\seraccrocheA{VII.B.3}
+\Pour $A\in\mathcal{M}_n(\K)$ et $u\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé à $A$ :
+\begin{enumerate}
+\item On commence par l'étude du noyau. $\mathrm{Ker}\,u$ est l'ensemble des solutions du système d'équations linéaires homogène
+\[AX=0_{n,1},\quad\text{d'inconnue }X\in\mathcal{M}_{n,1}(\K).\]
+On résout ce système homogène à l'aide de l'algorithme de Gauss-Jordan. On en déduit une base de $\mathrm{Ker}\,u$, et donc sa dimension.
+\item À l'aide de la formule du rang, on en déduit le rang de $u$ : $\mathrm{rg}\,u=n-\dim(\mathrm{Ker}\,u)$.
+\item On sait que les vecteurs de $\K^n$ canoniquement associés aux colonnes de la matrice $A$ forment une famille génératrice de $\mathrm{Im}\,u$. Connaissant en outre $\mathrm{rg}\,u=\dim\mathrm{Im}\,u$, on peut aisément extraire une base de $\mathrm{Im}\,u$ de cette famille génératrice.
+\end{enumerate}
+\end{methode}
+
+% [R277]
+\begin{methode}{Inversibilité par les colonnes ou par les lignes}{R277}
+\seraccrocheA{VII.C.1}
+\Pour étudier l'inversibilité de $A\in\mathcal{M}_n(\K)$ :
+\begin{itemize}
+\item La matrice $A$ est inversible si et seulement si ses vecteurs colonnes forment une base de $\K^n$ ; comme il y en a $n$, cela équivaut à dire qu'ils forment une famille libre.
+\item Comme $A$ est inversible si et seulement si sa transposée l'est, on en déduit que $A$ est inversible si et seulement si ses vecteurs lignes forment une famille libre.
+\end{itemize}
+\end{methode}
+
+% [R292]
+\begin{methode}{Calculer le rang d'une matrice par la méthode de Gauss}{R292}
+\seraccrocheA{VII.D.3}
+\Pour calculer le rang de $A\in\mathcal{M}_{n,p}(\K)$, on cherche à la transformer, par opérations élémentaires (qui conservent le rang), en une matrice dont le rang est plus simple à déterminer.
+\begin{enumerate}
+\item À l'aide d'opérations élémentaires sur les lignes (ou sur les colonnes), on échelonne $A$ de proche en proche jusqu'à obtenir sa réduite de Gauss. Il s'agit d'une matrice échelonnée $R$ de l'une des formes
+\[R=\begin{pmatrix}
+\boldsymbol{a_{1,1}}&a_{1,2}&\cdots&a_{1,r}&\cdots&a_{1,p}\\
+0&\boldsymbol{a_{2,2}}&\cdots&a_{2,r}&\cdots&a_{2,p}\\
+\vdots&\ddots&\ddots&\vdots&&\vdots\\
+0&\cdots&0&\boldsymbol{a_{r,r}}&\cdots&a_{r,p}\\
+0&\cdots&\cdots&0&\cdots&0\\
+\vdots&&&\vdots&&\vdots\\
+0&\cdots&\cdots&0&\cdots&0
+\end{pmatrix}\]
+ou
+\[R=\begin{pmatrix}
+\boldsymbol{a_{1,1}}&0&\cdots&0&0&\cdots&0\\
+a_{2,1}&\boldsymbol{a_{2,2}}&\ddots&\vdots&\vdots&&\vdots\\
+\vdots&\vdots&\ddots&0&\vdots&&\vdots\\
+a_{r,1}&a_{r,2}&\cdots&\boldsymbol{a_{r,r}}&0&\cdots&0\\
+\vdots&\vdots&&\vdots&\vdots&&\vdots\\
+a_{n,1}&a_{n,2}&\cdots&a_{n,r}&0&\cdots&0
+\end{pmatrix},\]
+où les coefficients diagonaux $\boldsymbol{a_{i,i}}$, pour $1\le i\le r$, sont \textbf{non nuls}. Sur les colonnes, le principe est le même : à l'aide des opérations $C_i\leftarrow\lambda C_i$ ($\lambda\neq0$), $C_i\leftarrow C_i+\lambda C_j$ ($j\neq i$) et $C_i\leftrightarrow C_j$, on transforme $A$ en une matrice échelonnée par rapport aux colonnes, et le rang est alors le nombre de colonnes non nulles.
+\item Comme le rang est préservé, on peut alors conclure $\mathrm{rg}\,A=\mathrm{rg}\,R=r$.
+\end{enumerate}
+On note $A\sim B$ lorsque $B$ se déduit de $A$ par opérations élémentaires sur les lignes ou les colonnes.
+
+\textit{Remarque.} La forme à pivots diagonaux ci-dessus diffère de la forme échelonnée définie dans la partie II, où les pivots ne sont pas forcément sur la diagonale : obtenir des pivots diagonaux peut demander aussi des échanges de colonnes. La méthode de Gauss classique porte sur les lignes et aboutit à une matrice échelonnée par rapport aux lignes ; les opérations sur les colonnes de $A$ correspondent aux opérations sur les lignes de $A^T$.
+\end{methode}
+
+% [R293]
+\begin{methode}{Calculer le rang d'une famille de vecteurs}{R293}
+\seraccrocheA{VII.D.3}
+\Pour calculer le rang d'une famille $(v_1,\dots,v_p)$ de $p$ vecteurs d'un espace vectoriel $E$ de dimension $n$ :
+\begin{enumerate}
+\item Déterminer la matrice $A$ représentative de $(v_1,\dots,v_p)$ dans une base $\mathcal{B}$ de $E_p$.
+\item Calculer le rang $r$ de $A$ grâce à la méthode M\ref{me:R292}.
+\item Conclure $\mathrm{rg}(v_1,\dots,v_p)=\mathrm{rg}\,A=r$.
+\end{enumerate}
+\end{methode}
+
+% [R294]
+\begin{methode}{Calculer le rang d'une application linéaire}{R294}
+\seraccrocheA{VII.D.3}
+\Pour calculer le rang de $u\in\mathcal{L}(E,F)$, où $\dim E=p$ et $\dim F=n$ :
+\begin{enumerate}
+\item Déterminer la matrice $A$ représentative de $u$ relative à des bases $\mathcal{B}_E$ et $\mathcal{B}_F$ de $E$ et $F$.
+\item Calculer le rang $r$ de $A$ grâce à la méthode M\ref{me:R292}.
+\item Conclure $\mathrm{rg}\,u=\mathrm{rg}\,A=r$.
+\end{enumerate}
+\end{methode}

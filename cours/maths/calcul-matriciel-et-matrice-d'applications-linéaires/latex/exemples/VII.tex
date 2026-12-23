@@ -1,0 +1,157 @@
+\partieannexe{VII}{Noyau, image et rang d'une matrice}
+
+% [R255]
+\exemple{Puissances d'une matrice par son endomorphisme associé}{R255}
+En considérant son endomorphisme canoniquement associé, calculons les puissances positives de la matrice
+\[N=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}.\]
+Représentons de manière informelle la manière dont l'endomorphisme $u$ canoniquement associé à $N$ et ses itérés transforment la base canonique de $\R^4$, notée $(e_1,e_2,e_3,e_4)$ :
+\[\begin{array}{ccccccccc}
+&u&&u&&u&&u&\\
+e_1&\mapsto&0&\mapsto&0&\mapsto&0&\mapsto&0\\
+e_2&\mapsto&e_1&\mapsto&0&\mapsto&0&\mapsto&0\\
+e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0&\mapsto&0\\
+e_4&\mapsto&e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0.
+\end{array}\]
+Cela se traduit matriciellement par :
+\[N^2=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix},\quad N^3=\begin{pmatrix}0&0&0&1\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\quad\text{puis}\quad\forall m\ge4,\ N^m=0_{4,4}.\]
+
+% [R258]
+\exemple{Rang d'une matrice de rang 1}{R258}
+Le rang de la matrice
+\[A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in\mathcal{M}_{2,4}(\K)\]
+est par définition le rang de la famille de vecteurs de $\K^2$ :
+\[\left(v_1=\begin{pmatrix}1\\2\end{pmatrix},\ v_2=\begin{pmatrix}2\\4\end{pmatrix},\ v_3=\begin{pmatrix}-\frac12\\-1\end{pmatrix},\ v_4=\begin{pmatrix}0\\0\end{pmatrix}\right).\]
+Tous ces vecteurs sont colinéaires à $v_1$, donc le rang de la famille $(v_1,v_2,v_3,v_4)$ est 1 et ainsi $\mathrm{rg}\,A=1$.
+
+% [R261]
+\exemple{Noyau d'une matrice d'ordre 3}{R261}
+Considérons $A=\begin{pmatrix}1&4&3\\-1&4&2\\3&-4&-1\end{pmatrix}\in\mathcal{M}_3(\R)$. Pour $X=\begin{pmatrix}x\\y\\z\end{pmatrix}\in\R^3$, on a :
+\[X\in\mathrm{Ker}\,A\iff AX=0\iff\begin{cases}x+4y+3z=0\\-x+4y+2z=0\\3x-4y-z=0.\end{cases}\]
+La résolution du système linéaire homogène obtenu donne alors $\mathrm{Ker}\,A=\mathrm{Vect}\begin{pmatrix}4\\5\\-8\end{pmatrix}$.
+
+% [R264]
+\exemple{Rang, image et noyau d'une matrice à 2 lignes et 3 colonnes}{R264}
+Donnons le rang de la matrice $A=\begin{pmatrix}1&2&5\\1&2&5\end{pmatrix}$ ainsi que des bases de $\mathrm{Im}\,A$ et $\mathrm{Ker}\,A$.
+\begin{itemize}
+\item L'image de $A$ étant engendrée par ses vecteurs colonnes, tous proportionnels au vecteur non nul $e=\begin{pmatrix}1\\1\end{pmatrix}$, on a $\mathrm{rg}\,A=1$, et la famille $(e)$ est une base de $\mathrm{Im}\,A$.
+\item La matrice $A$ ayant 3 colonnes, le théorème du rang donne $\dim\mathrm{Ker}\,A=3-\mathrm{rg}\,A$, donc $\dim\mathrm{Ker}\,A=2$. En notant $C_1$, $C_2$ et $C_3$ les colonnes de $A$, on constate que $2C_1-C_2=0$ et $5C_1-C_3=0$. On en déduit que les deux vecteurs $\begin{pmatrix}2\\-1\\0\end{pmatrix}$ et $\begin{pmatrix}5\\0\\-1\end{pmatrix}$ appartiennent à $\mathrm{Ker}\,A$. Ces deux vecteurs étant non colinéaires, ils forment une base de $\mathrm{Ker}\,A$.
+\end{itemize}
+
+% [R266]
+\exemple{Rang, noyau et image d'un endomorphisme}{R266}
+Soit $u$ l'endomorphisme de $\R^3$ canoniquement associé à la matrice $A=\begin{pmatrix}-1&1&1\\3&-2&-4\\-2&1&3\end{pmatrix}$. Déterminons le rang, l'image et le noyau de $u$.
+\begin{enumerate}
+\item Noyau. Soit $(x,y,z)\in\R^3$. On a
+\[\begin{aligned}
+(x,y,z)\in\mathrm{Ker}\,u&\iff\left\{\begin{array}{l}-x+y+z=0\\3x-2y-4z=0\\-2x+y+3z=0\end{array}\right.\iff\left\{\begin{array}{l}\mathbf{-1}x+y+z=0\\+y-z=0\\-y+z=0\end{array}\right.\\
+&\iff\left\{\begin{array}{l}\mathbf{-1}x+y+z=0\\\mathbf{1}y-z=0\\0=0\end{array}\right.\iff\left\{\begin{array}{l}x=2z\\y=z.\end{array}\right.
+\end{aligned}\]
+Ainsi $\mathrm{Ker}\,u=\{(2z,z,z)\;;\;z\in\R\}=\mathrm{Vect}\bigl((2,1,1)\bigr)$. Comme $v_1=(2,1,1)$ est non nul, il forme une base de $\mathrm{Ker}\,u$.
+\item D'après la formule du rang, il s'ensuit que $\mathrm{rg}\,u=2$.
+\item On sait que $\mathrm{Im}\,u=\mathrm{Vect}\bigl((-1,3,-2),(1,-2,1),(1,-4,3)\bigr)$. En particulier, $w_1=(-1,3,-2)$ et $w_2=(1,-2,1)$ forment une famille libre de $\mathrm{Im}\,u$ (car ces deux vecteurs sont visiblement non colinéaires). Il s'agit donc d'une base de $\mathrm{Im}\,u$.
+\end{enumerate}
+
+% [R271]
+\exemple{Rang d'un produit de matrices}{R271}
+Pour toutes matrices $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$, on a :
+\[\mathrm{rg}(AB)\le\min(\mathrm{rg}\,A,\mathrm{rg}\,B).\]
+En effet, en notant $u$ et $v$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement, on a $\mathrm{rg}\,A=\mathrm{rg}\,u$, $\mathrm{rg}\,B=\mathrm{rg}\,v$ et $\mathrm{rg}(AB)=\mathrm{rg}(u\circ v)$. Cela fournit bien la relation souhaitée, car
+\[\mathrm{rg}(u\circ v)\le\min(\mathrm{rg}\,u,\mathrm{rg}\,v).\]
+
+% [R278]
+\exemple{Inversibilité d'une matrice d'ordre 3}{R278}
+Prouvons que la matrice $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$ est inversible, en montrant que le système linéaire $AX=0$ admet comme unique solution la solution nulle. Prenons $(x,y,z)\in\R^3$ une solution du système linéaire
+\[(\mathcal{S}):\begin{cases}2x+y+z=0\\x+2y+z=0\\x+y+2z=0\end{cases}\]
+et montrons que $(x,y,z)=(0,0,0)$. En faisant la somme des trois équations, puis en divisant par 4, on obtient $x+y+z=0$. En retranchant alors cette nouvelle équation aux trois équations initiales du système, on obtient immédiatement $x=y=z=0$.
+
+% [R290]
+\exemple{Matrice échelonnée par colonnes de rang 4}{R290}
+Voici un exemple de matrice échelonnée par colonnes ; les $*$ désignent des coefficients quelconques, les $+$ des coefficients non nuls :
+\[\begin{pmatrix}+&0&0&0&0&0\\ *&0&0&0&0&0\\ *&+&0&0&0&0\\ *&*&+&0&0&0\\ *&*&*&0&0&0\\ *&*&*&+&0&0\end{pmatrix}.\]
+Ici, 4 colonnes sur 6 sont non nulles, donc le rang de cette matrice est 4.
+
+% [R295]
+\exemple{Rang par opérations sur les lignes}{R295}
+\[\begin{aligned}
+\mathrm{rg}\begin{pmatrix}2&-3&-4\\3&1&5\\-1&0&-1\\0&2&4\end{pmatrix}
+&=\mathrm{rg}\begin{pmatrix}\mathbf{1}&0&1\\2&-3&-4\\3&1&5\\0&2&4\end{pmatrix}
+=\mathrm{rg}\begin{pmatrix}\mathbf{1}&0&1\\0&-3&-6\\0&\mathbf{1}&2\\0&2&4\end{pmatrix}\\
+&=\mathrm{rg}\begin{pmatrix}\mathbf{1}&0&1\\0&\mathbf{1}&2\\0&0&0\\0&0&0\end{pmatrix}=2.
+\end{aligned}\]
+
+% [R296]
+\exemple{Rang d'une matrice d'ordre 4}{R296}
+Déterminons le rang de $A=\begin{pmatrix}1&2&-1&3\\2&1&0&4\\4&5&-2&10\\3&0&1&5\end{pmatrix}$ en la transformant en une matrice dont le rang est plus simple à calculer. Les opérations élémentaires
+\[L_2\leftarrow L_2-2L_1,\quad L_3\leftarrow L_3-4L_1\quad\text{et}\quad L_4\leftarrow L_4-3L_1\]
+transforment $A$ en la matrice suivante (qui a même rang que $A$) :
+\[\begin{pmatrix}1&2&-1&3\\0&-3&2&-2\\0&-3&2&-2\\0&-6&4&-4\end{pmatrix}.\]
+Les opérations élémentaires $L_3\leftarrow L_3-L_2$ et $L_4\leftarrow L_4-2L_2$ donnent alors la matrice :
+\[\begin{pmatrix}1&2&-1&3\\0&-3&2&-2\\0&0&0&0\\0&0&0&0\end{pmatrix}.\]
+Cette matrice étant de rang 2 (les deux premières lignes ne sont pas proportionnelles, et les deux dernières sont nulles), on a donc $\mathrm{rg}\,A=2$.
+
+% [R297]
+\exemple{Rang d'une matrice à trois paramètres}{R297}
+Soit $(a,b,c)\in\R^3$. Déterminons le rang de la matrice $A=\begin{pmatrix}1&2&3&4\\2&3&4&5\\3&4&5&6\\a&b&a&c\end{pmatrix}$. Les opérations élémentaires
+\[L_2\leftarrow L_2-2L_1,\quad L_3\leftarrow L_3-3L_1\quad\text{et}\quad L_4\leftarrow L_4-a\,L_1\]
+transforment $A$ en la matrice (qui a même rang que $A$) :
+\[\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\0&-2&-4&-6\\0&b-2a&-2a&c-4a\end{pmatrix}.\]
+La proposition~\ref{e:R291} (hors programme PTSI) offre alors $\mathrm{rg}\,A=1+\mathrm{rg}\,A_1$ avec
+\[A_1=\begin{pmatrix}-1&-2&-3\\-2&-4&-6\\b-2a&-2a&c-4a\end{pmatrix}.\]
+Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3+(b-2a)L_1$ transforment alors $A_1$ en la matrice :
+\[\begin{pmatrix}-1&-2&-3\\0&0&0\\0&2(a-b)&2a-3b+c\end{pmatrix}.\]
+On en déduit que $\mathrm{rg}\,A_1=1+\mathrm{rg}\,A_2$ avec $A_2=\begin{pmatrix}0&0\\2(a-b)&2a-3b+c\end{pmatrix}$. On obtient finalement :
+\begin{itemize}
+\item si $a=b$ et $2a-3b+c=0$, c'est-à-dire si $a=b=c$, alors $\mathrm{rg}\,A_2=0$ puis $\mathrm{rg}\,A=2$ ;
+\item sinon, on a $\mathrm{rg}\,A_2=1$ donc $\mathrm{rg}\,A=3$.
+\end{itemize}
+
+% [R298]
+\exemple{Rang de cinq vecteurs}{R298}
+Quel est le rang de la famille des 5 vecteurs suivants de $\R^4$ ?
+\[v_1=\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\ v_2=\begin{pmatrix}-1\\2\\0\\1\end{pmatrix},\ v_3=\begin{pmatrix}3\\2\\-1\\-3\end{pmatrix},\ v_4=\begin{pmatrix}3\\5\\0\\-1\end{pmatrix},\ v_5=\begin{pmatrix}3\\8\\1\\1\end{pmatrix}.\]
+On est ramené à calculer le rang de la matrice
+\[\begin{pmatrix}1&-1&3&3&3\\1&2&2&5&8\\1&0&-1&0&1\\1&1&-3&-1&1\end{pmatrix}.\]
+En faisant les opérations $C_2\leftarrow C_2+C_1$, $C_3\leftarrow C_3-3C_1$, $C_4\leftarrow C_4-3C_1$, $C_5\leftarrow C_5-3C_1$, on obtient des zéros sur la première ligne à droite du premier pivot :
+\[\begin{pmatrix}1&-1&3&3&3\\1&2&2&5&8\\1&0&-1&0&1\\1&1&-3&-1&1\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&3&-1&2&5\\1&1&-4&-3&-2\\1&2&-6&-4&-2\end{pmatrix}.\]
+On échange $C_2$ et $C_3$ par l'opération $C_2\leftrightarrow C_3$ pour avoir le coefficient $-1$ en position de pivot et ainsi éviter d'introduire des fractions.
+\[\begin{pmatrix}1&0&0&0&0\\1&3&-1&2&5\\1&1&-4&-3&-2\\1&2&-6&-4&-2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&-1&3&2&5\\1&-4&1&-3&-2\\1&-6&2&-4&-2\end{pmatrix}.\]
+En faisant les opérations $C_3\leftarrow C_3+3C_2$, $C_4\leftarrow C_4+2C_2$ et $C_5\leftarrow C_5+5C_2$, on obtient des zéros à droite de ce deuxième pivot :
+\[\begin{pmatrix}1&0&0&0&0\\1&-1&3&2&5\\1&-4&1&-3&-2\\1&-6&2&-4&-2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&-1&0&0&0\\1&-4&-11&-11&-22\\1&-6&-16&-16&-32\end{pmatrix}.\]
+Enfin, en faisant les opérations $C_4\leftarrow C_4-C_3$ et $C_5\leftarrow C_5-2C_3$, on obtient une matrice échelonnée par colonnes :
+\[\begin{pmatrix}1&0&0&0&0\\1&-1&0&0&0\\1&-4&-11&-11&-22\\1&-6&-16&-16&-32\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&-1&0&0&0\\1&-4&-11&0&0\\1&-6&-16&0&0\end{pmatrix}.\]
+Il y a 3 colonnes non nulles : on en déduit que le rang de la famille $(v_1,v_2,v_3,v_4,v_5)$ est 3. En fait, nous avons même démontré que
+\[\mathrm{Vect}(v_1,v_2,v_3,v_4,v_5)=\mathrm{Vect}\left(\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\begin{pmatrix}0\\-1\\-4\\-6\end{pmatrix},\begin{pmatrix}0\\0\\-11\\-16\end{pmatrix}\right).\]
+
+% [R299]
+\exemple{Famille libre et rang}{R299}
+Considérons les trois vecteurs suivants de $\R^5$ : $v_1=(1,2,1,2,0)$, $v_2=(1,0,1,4,4)$ et $v_3=(1,1,1,0,0)$. Montrons que la famille $(v_1,v_2,v_3)$ est libre dans $\R^5$. Pour cela, calculons le rang de cette famille de vecteurs ou, ce qui revient au même, celui de la matrice suivante :
+\[\begin{pmatrix}1&1&1\\2&0&1\\1&1&1\\2&4&0\\0&4&0\end{pmatrix}.\]
+Par des opérations élémentaires sur les colonnes, on obtient :
+\[\begin{pmatrix}1&1&1\\2&0&1\\1&1&1\\2&4&0\\0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-2&-1\\1&0&0\\2&2&-2\\0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-1&-1\\1&0&0\\2&1&-2\\0&2&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-1&0\\1&0&0\\2&1&-3\\0&2&-2\end{pmatrix}.\]
+Comme la dernière matrice est échelonnée par colonnes et que ses 3 colonnes sont non nulles, on en déduit que la famille $(v_1,v_2,v_3)$, constituée de 3 vecteurs, est de rang 3, et donc qu'elle est libre dans $\R^5$.
+
+% [R300]
+\exemple{Famille génératrice et rang}{R300}
+Considérons les quatre vecteurs suivants de $\R^3$ : $v_1=(1,2,3)$, $v_2=(2,0,6)$, $v_3=(3,2,1)$ et $v_4=(-1,2,2)$. Montrons que la famille $(v_1,v_2,v_3,v_4)$ engendre $\R^3$. Pour cela, calculons le rang de cette famille de vecteurs ou, ce qui revient au même, celui de la matrice suivante :
+\[\begin{pmatrix}1&2&3&-1\\2&0&2&2\\3&6&1&2\end{pmatrix}.\]
+Par des opérations élémentaires sur les colonnes, on obtient :
+\[\begin{pmatrix}1&2&3&-1\\2&0&2&2\\3&6&1&2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&-4&4\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&0\end{pmatrix}.\]
+La famille $(v_1,v_2,v_3,v_4)$ est donc de rang 3. Cela signifie que $\mathrm{Vect}(v_1,v_2,v_3,v_4)$ est un sous-espace vectoriel de dimension 3 de $\R^3$. On a donc $\mathrm{Vect}(v_1,v_2,v_3,v_4)=\R^3$. Autrement dit, la famille $(v_1,v_2,v_3,v_4)$ engendre $\R^3$.
+
+% [R301]
+\exemple{Mini-exercices sur le rang}{R301}
+\begin{enumerate}
+\item Quel est le rang de la famille de vecteurs $\left(\begin{pmatrix}1\\2\\1\end{pmatrix},\begin{pmatrix}3\\4\\2\end{pmatrix},\begin{pmatrix}0\\-2\\-1\end{pmatrix},\begin{pmatrix}2\\2\\1\end{pmatrix}\right)$ ? Même question pour $\left(\begin{pmatrix}1\\t\\1\end{pmatrix},\begin{pmatrix}t\\1\\t\end{pmatrix},\begin{pmatrix}1\\1\\t\end{pmatrix}\right)$ en fonction du paramètre $t\in\R$.
+\item Mettre sous forme échelonnée par rapport aux colonnes la matrice $\begin{pmatrix}1&2&-4&-2&-1\\0&-2&4&2&0\\1&1&-2&-1&1\end{pmatrix}$. Calculer son rang. Idem avec $\begin{pmatrix}1&7&2&5\\-2&1&1&5\\-1&2&1&4\\1&4&1&2\end{pmatrix}$.
+\item Calculer le rang de $\begin{pmatrix}2&4&-5&-7\\-1&3&1&2\\1&a&-2&b\end{pmatrix}$ en fonction de $a$ et $b$.
+\item Calculer les rangs précédents en utilisant les vecteurs lignes.
+\item Soit $u:E\to F$ une application linéaire. Quelle inégalité relie $\mathrm{rg}(u(v_1),\dots,u(v_p))$ et $\mathrm{rg}(v_1,\dots,v_p)$ ? Que se passe-t-il si $u$ est injective ?
+\end{enumerate}
+
+% [R306]
+\exemple{Équation de l'image d'une matrice d'ordre 3}{R306}
+Soit $A=\begin{pmatrix}1&2&3\\3&2&5\\-1&2&1\end{pmatrix}\in\mathcal{M}_3(\R)$. Les deux premières colonnes étant non proportionnelles, mais la troisième étant somme des deux premières, on a $\mathrm{rg}\,A=2$. Déterminons une équation de $\mathrm{Im}\,A$. Pour $Y\in\R^3$, on a $Y\in\mathrm{Im}\,A$ si et seulement si le système $(\mathcal{S}):AX=Y$ est compatible. En notant $X=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$ et $Y=\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}$, on a :
+\[(\mathcal{S})\iff\begin{cases}x_1+2x_2+3x_3=y_1\\3x_1+2x_2+5x_3=y_2\\-x_1+2x_2+x_3=y_3.\end{cases}\]
+Les opérations élémentaires $L_2\leftarrow L_2-3L_1$ et $L_3\leftarrow L_3+L_1$ dans un premier temps, puis $L_3\leftarrow L_3+L_2$ dans un second temps, donnent :
+\[(\mathcal{S})\iff\begin{cases}x_1+2x_2+3x_3=y_1\\-4x_2-4x_3=-3y_1+y_2\\4x_2+4x_3=y_1+y_3\end{cases}\iff\begin{cases}x_1+2x_2+3x_3=y_1\\-4x_2-4x_3=-3y_1+y_2\\0=-2y_1+y_2+y_3.\end{cases}\]
+Le système est compatible si et seulement si $-2y_1+y_2+y_3=0$. Autrement dit, pour tout $Y\in\R^3$, on a $Y\in\mathrm{Im}\,A\iff-2y_1+y_2+y_3=0$. Une équation de $\mathrm{Im}\,A$ est donc $-2y_1+y_2+y_3=0$.

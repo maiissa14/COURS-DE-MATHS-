@@ -1,0 +1,130 @@
+\partieannexe{VII}{Noyau, image et rang d'une matrice}
+
+% [R262]
+\preuve{Proposition~\ref{e:R262}}{R262}
+Notons $u$ l'endomorphisme canoniquement associé à $A$. Alors on a, en notant $(E_1,\dots,E_p)$ la base canonique de $\K^p$ :
+\[\mathrm{Im}\,A=\mathrm{Im}\,u=\mathrm{Vect}(u(E_1),\dots,u(E_p)).\]
+Cela donne le résultat, car $u(E_1),\dots,u(E_p)$ ne sont rien d'autre que les colonnes de $A$.
+\finpreuve
+
+% [R263]
+\preuve{Théorème~\ref{e:R263}}{R263}
+Il suffit d'appliquer le théorème du rang à l'application linéaire $u:\K^p\to\K^n$ canoniquement associée à $A$.
+\finpreuve
+
+% [R268]
+\preuve{Proposition~\ref{e:R268}}{R268}
+
+\textit{Première preuve.} Notons $p=\dim E$. Pour $x\in E$, on a, en notant $X=\mathrm{Mat}_{\mathcal{B}_E}(x)$ :
+\[x\in\mathrm{Ker}\,u\iff u(x)=0\iff AX=0\iff X\in\mathrm{Ker}\,A.\]
+En considérant l'isomorphisme $\varphi:E\longrightarrow\K^p$, $x\longmapsto\mathrm{Mat}_{\mathcal{B}_E}(x)$, on a donc $\varphi(\mathrm{Ker}\,u)=\mathrm{Ker}\,A$. On en déduit $\dim(\mathrm{Ker}\,A)=\dim(\mathrm{Ker}\,u)$, puis, par le théorème du rang, $\mathrm{rg}\,A=\mathrm{rg}\,u$.
+
+\textit{Deuxième preuve} (sans le théorème du rang). Notons $p=\dim E$, $n=\dim F$, $\mathcal{B}_E=(e_1,\dots,e_p)$, ainsi que $C_1,\dots,C_p$ les colonnes de la matrice $A$. Introduisons l'isomorphisme $\varphi:F\longrightarrow\K^n$, $x\longmapsto\mathrm{Mat}_{\mathcal{B}_F}(x)$. Alors on a :
+\[\forall j\in\intn{1}{p},\quad\varphi(u(e_j))=C_j.\]
+Étant un isomorphisme, $\varphi$ est en particulier injectif, ce qui offre :
+\[\dim\mathrm{Vect}(u(e_1),\dots,u(e_j))=\dim\mathrm{Vect}(C_1,\dots,C_p),\]
+c'est-à-dire $\dim\mathrm{Im}\,u=\dim\mathrm{Im}\,A$, ou encore $\mathrm{rg}\,u=\mathrm{rg}\,A$.
+\finpreuve
+
+% [R272]
+\preuve{Théorème~\ref{e:R272}}{R272}
+
+\textit{Première preuve.} Si $u\in\mathcal{L}(\K^n)$ désigne l'endomorphisme canoniquement associé à $A$, on sait que $u$ est bijectif si et seulement si $\mathrm{rg}\,u=n$. Cela donne le résultat puisque $\mathrm{rg}\,A=\mathrm{rg}\,u$ par définition, et car $A$ est inversible si et seulement si $u$ est bijectif.
+
+\textit{Deuxième preuve.} Soit $u$ l'endomorphisme de $\K^n$ dont la matrice dans la base canonique est $A$. On a les équivalences suivantes :
+\[\begin{aligned}
+A\text{ de rang }n&\iff u\text{ de rang }n\\
+&\iff u\text{ surjectif}\\
+&\iff u\text{ bijectif}\\
+&\iff A\text{ inversible.}
+\end{aligned}\]
+Nous avons utilisé le fait qu'un endomorphisme d'un espace vectoriel de dimension finie est bijectif si et seulement s'il est surjectif, et le théorème sur la caractérisation de la matrice d'un isomorphisme.
+\finpreuve
+
+% [R273]
+\preuve{Corollaire~\ref{e:R273}}{R273}
+La matrice $A$ est inversible si et seulement si la famille de ses colonnes est génératrice de $\K^n$, ce qui équivaut à sa liberté puisqu'il s'agit d'une famille à $n$ éléments d'un espace de dimension $n$.
+\finpreuve
+
+% [R274]
+\preuve{Proposition~\ref{e:R274}}{R274}
+Soit $A\in\mathcal{M}_n(\K)$. En notant $u\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé, la propriété $\forall X\in\K^n,\ AX=0\Longrightarrow X=0$ traduit l'injectivité de $u$, et donc sa bijectivité puisqu'il s'agit d'un endomorphisme en dimension finie. Cela donne le résultat, puisque la bijectivité de $u$ équivaut à l'inversibilité de $A$.
+\finpreuve
+
+% [R279]
+\preuve{Proposition~\ref{e:R279}}{R279}
+
+\textit{Première preuve.} Désignons par $u$ et $v$ les endomorphismes de $\K^n$ canoniquement associés à $A$ et $B$ respectivement. Alors l'hypothèse $AB=I_n$ entraîne $u\circ v=\mathrm{Id}_{\K^n}$. L'endomorphisme $u$ est donc surjectif et, comme c'est un endomorphisme d'un espace vectoriel de dimension finie, on en déduit qu'il est bijectif. Par suite, $A$ est inversible. En multipliant alors la relation $AB=I_n$ par $A^{-1}$ à gauche, on obtient $B=A^{-1}$. On en déduit donc que $B$ est inversible et, en passant à l'inverse dans la relation précédente, on a $B^{-1}=A$.
+
+% [R280]
+\textit{Deuxième preuve.}\phantomsection\label{pr:R280} On justifie que, si une matrice admet un inverse à droite, alors c'est aussi un inverse à gauche. La preuve se fait en deux temps : (1) l'existence d'un inverse à gauche ; (2) l'égalité des inverses. Soit $A\in\mathcal{M}_n(\K)$ une matrice admettant un inverse à droite, c'est-à-dire qu'il existe $B\in\mathcal{M}_n(\K)$ tel que $AB=I_n$.
+\begin{enumerate}
+\item Soit $u:\mathcal{M}_n(\K)\to\mathcal{M}_n(\K)$ définie par $u(M)=MA$.
+\begin{enumerate}
+\item $u$ est une application linéaire, car $u(\lambda M+\mu M')=(\lambda M+\mu M')A=\lambda u(M)+\mu u(M')$.
+\item $u$ est injective : en effet, supposons $u(M)=0_{n,n}$, cela donne $MA=0_{n,n}$. On multiplie cette égalité par $B$ à droite, ainsi $MAB=0_{n,n}B$, donc $MI_n=0_{n,n}$, donc $M=0_{n,n}$.
+\item $u$ est un endomorphisme injectif d'un espace de dimension finie, elle est donc aussi surjective.
+\item Comme $u$ est surjective, alors en particulier l'identité $I_n$ est dans l'image de $u$. C'est-à-dire qu'il existe $C\in\mathcal{M}_n(\K)$ tel que $u(C)=I_n$. Ce qui est exactement dire que $C$ est un inverse à gauche de $A$ : $CA=I_n$.
+\end{enumerate}
+\item Nous avons $AB=I_n$ et $CA=I_n$. Montrons $B=C$. Calculons $CAB$ de deux façons :
+\[(CA)B=I_nB=B\qquad\text{et}\qquad C(AB)=CI_n=C,\]
+donc $B=C$.
+\end{enumerate}
+\finpreuve
+
+% [R281]
+\preuve{Proposition~\ref{e:R281}}{R281}
+Soit $(A,B)\in\mathcal{M}_{n,p}(\K)\times\mathrm{GL}_p(\K)$. Montrons que $\mathrm{Im}(AB)=\mathrm{Im}\,A$. Notons $u\in\mathcal{L}(\K^p,\K^n)$ et $v\in\mathcal{L}(\K^p)$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement. Alors la matrice $AB$ est la matrice de $u\circ v$ dans les bases canoniques de $\K^p$ et $\K^n$ ; on a donc $\mathrm{Im}(AB)=\mathrm{Im}(u\circ v)$. De plus, $B$ est inversible, donc $v$ est un automorphisme ; en particulier, la surjectivité de $v$ donne $\mathrm{Im}\,v=\K^p$, d'où :
+\[\mathrm{Im}(AB)=\mathrm{Im}(u\circ v)=u(\mathrm{Im}\,v)=u(\K^p)=\mathrm{Im}\,u=\mathrm{Im}\,A.\]
+\finpreuve
+
+% [R282]
+\preuve{Proposition~\ref{e:R282}}{R282}
+Soit $(A,B)\in\mathcal{M}_{n,p}(\K)\times\mathrm{GL}_n(\K)$.
+\begin{itemize}
+\item Montrons que $\mathrm{Ker}(BA)=\mathrm{Ker}\,A$. Notons $u\in\mathcal{L}(\K^p,\K^n)$ et $v\in\mathcal{L}(\K^n)$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement. Alors $BA$ est la matrice de $v\circ u$ dans les bases canoniques de $\K^p$ et $\K^n$ ; on a donc $\mathrm{Ker}(BA)=\mathrm{Ker}(v\circ u)$. Comme $B$ est inversible, $v$ est un automorphisme, donc en particulier injectif. Pour $x\in\K^p$, on a alors, en utilisant le fait que $\mathrm{Ker}\,v=\{0\}$ :
+\[(v\circ u)(x)=0\iff u(x)\in\mathrm{Ker}\,v\iff u(x)=0.\]
+Cela prouve que $\mathrm{Ker}(v\circ u)=\mathrm{Ker}\,u$, c'est-à-dire $\mathrm{Ker}(BA)=\mathrm{Ker}\,A$.
+\item Le fait que $BA$ et $A$ aient même rang provient alors du théorème du rang puisque, ces deux matrices ayant $p$ colonnes, on a :
+\[\mathrm{rg}\,A=p-\dim\mathrm{Ker}\,A\qquad\text{et}\qquad\mathrm{rg}(BA)=p-\dim\mathrm{Ker}(BA).\]
+\end{itemize}
+\finpreuve
+
+% [R283]
+\preuve{Corollaire~\ref{e:R283}}{R283}
+Effectuer une opération élémentaire sur les colonnes d'une matrice revient à la multiplier à droite par la matrice d'opération élémentaire associée : on applique la proposition~\ref{e:R281}. Effectuer une opération élémentaire sur les lignes revient à la multiplier à gauche par la matrice d'opération élémentaire associée : on applique la proposition~\ref{e:R282}.
+\finpreuve
+
+% [R284]
+\preuve{Corollaire~\ref{e:R284}}{R284}
+On raisonne sur les colonnes. Les cas de la multiplication d'une colonne par un scalaire non nul et de l'échange de deux colonnes sont faciles. Pour simplifier l'écriture de la démonstration dans le cas de l'ajout d'un multiple, montrons que l'opération $C_1\leftarrow C_1+\lambda C_2$ ne change pas le rang. Notons $v_i$ le vecteur correspondant à la colonne $C_i$ d'une matrice $A$. L'opération sur les colonnes $C_1\leftarrow C_1+\lambda C_2$ change la matrice $A$ en une matrice $B$ dont les vecteurs colonnes sont $v_1+\lambda v_2,v_2,v_3,\dots,v_p$. Il s'agit de montrer que les sous-espaces
+\[F=\mathrm{Vect}(v_1,v_2,\dots,v_p)\qquad\text{et}\qquad G=\mathrm{Vect}(v_1+\lambda v_2,v_2,v_3,\dots,v_p)\]
+ont la même dimension. Nous allons montrer qu'ils sont égaux.
+\begin{itemize}
+\item Tout générateur de $G$ est une combinaison linéaire des $v_i$, donc $G\subset F$.
+\item Pour montrer que $F\subset G$, il suffit de montrer que $v_1$ est combinaison linéaire des générateurs de $G$, ce qui s'écrit : $v_1=(v_1+\lambda v_2)-\lambda v_2$.
+\end{itemize}
+Conclusion : $F=G$ et donc $\dim F=\dim G$.
+\finpreuve
+
+% [R288]
+\preuve{Corollaire~\ref{e:R288}}{R288}
+Puisque les vecteurs colonnes de $A^T$ sont les transposés des vecteurs lignes de $A$, l'invariance du rang par transposition nous dit que le rang de $A$, dont on sait déjà qu'il vaut le rang de la famille de ses colonnes, est aussi égal au rang de la famille de ses lignes.
+\finpreuve
+
+% [R290]
+\preuve{Proposition~\ref{e:R290}}{R290}
+La preuve consiste à remarquer que les vecteurs colonnes non nuls sont linéairement indépendants, ce qui, au vu de la forme échelonnée de la matrice, est facile.
+\finpreuve
+
+% [R291]
+\preuve{Proposition~\ref{e:R291}}{R291}
+Notons $(L_1,\dots,L_n)$ la famille des lignes de $A$. Le fait que $a_{1,1}\neq0$ assure que $L_1\notin\mathrm{Vect}(L_2,\dots,L_n)$. On a donc :
+\[\mathrm{rg}(L_1,\dots,L_n)=1+\dim\mathrm{Vect}(L_2,\dots,L_n),\qquad\text{c'est-à-dire}\qquad\mathrm{rg}\,A=1+\mathrm{rg}(L_2,\dots,L_n).\]
+Or, la matrice de taille $(n-1,p)$ dont les lignes sont $L_2,\dots,L_n$ est la matrice dont la première colonne est nulle, et les autres celles de $\tilde{A}$. On a donc $\mathrm{rg}(L_2,\dots,L_n)=\mathrm{rg}\,\tilde{A}$, puis $\mathrm{rg}\,A=1+\mathrm{rg}\,\tilde{A}$.
+\finpreuve
+
+% [R304]
+\preuve{Proposition~\ref{e:R304}}{R304}
+L'ensemble $\{AX\mid X\in\K^p\}$ n'est rien d'autre que $\mathrm{Im}\,A$ ; ainsi, le système $(\mathcal{S})$ est compatible si et seulement si $B\in\mathrm{Im}\,A$.
+\finpreuve
