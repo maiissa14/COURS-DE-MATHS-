@@ -8,9 +8,9 @@
 u(x)=u\left(\sum_{i=1}^{n}x_ie_i\right)=\sum_{i=1}^{n}x_iu(e_i)=\sum_{i=1}^{n}x_iv_i.\qquad(*)
 \end{equation*}
 Donc, si elle existe, $u$ est unique.
-\item \emph{Existence.} Nous venons de voir que, s'il existe une solution, c'est nécessairement l'application définie par l'égalité $(*)$. Montrons qu'une application définie par $(*)$ est linéaire et vérifie $u(e_i)=v_i$. Si $(x_1,\dots,x_n)$ (resp. $y=(y_1,\dots,y_n)$) sont les coordonnées de $x$ (resp. $y$) dans la base $(e_1,\dots,e_n)$, alors
+\item \emph{Existence.} Nous venons de voir que, s'il existe une solution, c'est nécessairement l'application définie par l'égalité $(*)$. Montrons qu'une application définie par $(*)$ est linéaire et vérifie $u(e_i)=v_i$. Si $x=(x_1,\dots,x_n)$ (resp. $y=(y_1,\dots,y_n)$) sont les coordonnées de $x$ (resp. $y$) dans la base $(e_1,\dots,e_n)$, alors
 \[\begin{aligned}
-(\lambda x+\mu y)&=u\left(\sum_{i=1}^{n}(\lambda x_i+\mu y_i)e_i\right)=\sum_{i=1}^{n}(\lambda x_i+\mu y_i)u(e_i)\\
+u(\lambda x+\mu y)&=u\left(\sum_{i=1}^{n}(\lambda x_i+\mu y_i)e_i\right)=\sum_{i=1}^{n}(\lambda x_i+\mu y_i)u(e_i)\\
 &=\lambda\sum_{i=1}^{n}x_iu(e_i)+\mu\sum_{i=1}^{n}y_iu(e_i)=\lambda u(x)+\mu u(y).
 \end{aligned}\]
 Enfin, les coordonnées de $e_i$ sont $(0,\dots,0,1,0,\dots,0)$ (avec un $1$ en $i$-ème position), donc $u(e_i)=1\cdot v_i=v_i$. Ce qui termine la preuve du théorème.

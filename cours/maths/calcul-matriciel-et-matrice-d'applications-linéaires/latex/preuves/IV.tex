@@ -79,7 +79,7 @@ Effectuer une opération élémentaire revient à multiplier, par la gauche ou p
 
 % [R154]
 \preuve{Corollaire~\ref{e:R154}}{R154}
-Nous avons déjà vu (i) $\Rightarrow$ (ii) et (i) $\Rightarrow$ (iii). Nous allons seulement montrer (ii) $\Rightarrow$ (i). Nous raisonnons par contraposée : nous allons montrer la proposition équivalente non (i) $\Rightarrow$ non (ii). Si $A$ n'est pas inversible, alors sa forme échelonnée réduite $U$ contient un premier zéro sur sa diagonale, disons à la place $k$. Alors $U$ à la forme suivante
+Nous avons déjà vu (i) $\Rightarrow$ (ii) et (i) $\Rightarrow$ (iii). Nous allons seulement montrer (ii) $\Rightarrow$ (i). Nous raisonnons par contraposée : nous allons montrer la proposition équivalente non (i) $\Rightarrow$ non (ii). Si $A$ n'est pas inversible, alors sa forme échelonnée réduite $U$ contient un premier zéro sur sa diagonale, disons à la place $k$. Alors $U$ a la forme suivante
 \[U=\begin{pmatrix}
 1&0&\cdots&c_1&\star&\cdots&\star\\
 0&\ddots&0&\vdots&&\cdots&\star\\
@@ -196,7 +196,7 @@ Dans le cas d'une matrice triangulaire inférieure, on utilise la transposition 
 % [R163]
 \preuve{Proposition~\ref{e:R163}}{R163}
 
-\textbf{Première preuve.} La relation $(A^T)^{-1}=(A^{-1})^T$ nous permet, quitte à transposer, de montrer le résultat uniquement pour des matrices triangulaires supérieures. Soit donc $A\in\mathcal{T}_n^+(\K)\cap\mathrm{GL}_n(\K)$. Appliquons la méthode d'inversion d'une matrice par opérations élémentaires (méthode~M\ref{me:R170}) ; on obtient $A^{-1}$ en effectuant, sur la matrice $I_n$, les mêmes opérations élémentaires que celles permettant transformer $A$ en $I_n$. Puisque $A$ est triangulaire supérieure, seules les deux dernières étapes de l'algorithme sont à réaliser :
+\textbf{Première preuve.} La relation $(A^T)^{-1}=(A^{-1})^T$ nous permet, quitte à transposer, de montrer le résultat uniquement pour des matrices triangulaires supérieures. Soit donc $A\in\mathcal{T}_n^+(\K)\cap\mathrm{GL}_n(\K)$. Appliquons la méthode d'inversion d'une matrice par opérations élémentaires (méthode~M\ref{me:R170}) ; on obtient $A^{-1}$ en effectuant, sur la matrice $I_n$, les mêmes opérations élémentaires que celles permettant de transformer $A$ en $I_n$. Puisque $A$ est triangulaire supérieure, seules les deux dernières étapes de l'algorithme sont à réaliser :
 \begin{itemize}
 \item rendre les coefficients diagonaux égaux à 1 ; pour cela, on réalise des dilatations ;
 \item annuler tous les coefficients situés strictement au-dessus de la diagonale ; pour cela, on réalise des transvections de la forme $L_i\leftarrow L_i+\lambda L_j$ avec $i<j$.

@@ -77,7 +77,7 @@ L'unique solution du système $(\mathcal{S})$ s'écrivant $X=BY$ avec $B=\begin{
 \exemple{Gauss-Jordan sur une matrice d'ordre 3}{R171}
 Reprenons la matrice $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$.
 \[\left(\begin{array}{rrr|rrr}3&2&-1&1&0&0\\1&-1&1&0&1&0\\2&-2&1&0&0&1\end{array}\right)\]
-$L_2\leftrightarrow L_2$ :
+$L_1\leftrightarrow L_2$ :
 \[\left(\begin{array}{rrr|rrr}1&-1&1&0&1&0\\3&2&-1&1&0&0\\2&-2&1&0&0&1\end{array}\right)\]
 $L_2\leftarrow L_2-3L_1$, $L_3\leftarrow L_3-2L_1$ :
 \[\left(\begin{array}{rrr|rrr}\mathbf{1}&-1&1&0&1&0\\0&\mathbf{5}&-4&1&-3&0\\0&0&\mathbf{-1}&0&-2&1\end{array}\right)\]
@@ -104,7 +104,7 @@ Conclusion : la matrice $A$ est inversible et $A^{-1}=\dfrac12\begin{pmatrix}5&-
 
 % [R173]
 \exemple{Une opération astucieuse sur la somme des lignes}{R173}
-Considérons la matrice $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse. Pour cela, transformons $A$ en $I_3$ à l'aide d'opérations élémentaires sur les lignes, et appliquons en parallèle ces opérations élémentaires à la matrice $I_3$. Au début du processus, on constate qu'en ajoutant à la dernière ligne les deux autres, puis en divisant par 2, on obtient une ligne remplie de 1, ce qui facile la suite du processus.
+Considérons la matrice $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse. Pour cela, transformons $A$ en $I_3$ à l'aide d'opérations élémentaires sur les lignes, et appliquons en parallèle ces opérations élémentaires à la matrice $I_3$. Au début du processus, on constate qu'en ajoutant à la dernière ligne les deux autres, puis en divisant par 2, on obtient une ligne remplie de 1, ce qui facilite la suite du processus.
 \[(A\mid I_3)=\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&0&0&0&1\end{array}\right)\]
 \[\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&1&\frac12&\frac12&\frac12\end{array}\right)\quad L_3\leftarrow\tfrac12(L_1+L_2+L_3)\]
 \[\left(\begin{array}{ccc|ccc}-1&0&0&\frac12&-\frac12&-\frac12\\0&-1&0&-\frac12&\frac12&-\frac12\\1&1&1&\frac12&\frac12&\frac12\end{array}\right)\quad L_1\leftarrow L_1-L_3,\ L_2\leftarrow L_2-L_3\]
@@ -149,13 +149,13 @@ Pour se rassurer sur ses calculs, on n'oublie pas de vérifier rapidement que $A
 \exemple{Inverse par une relation polynomiale (hors programme PTSI)}{R178}
 Considérons la matrice $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$. Nous allons déterminer l'inverse de $A$ en exploitant la relation polynomiale $A^3-3A^2+A-5I_3=0_{3,3}$. Calculons tout d'abord $A$, $A^2$, $A^3$ :
 \[\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}\]
-\[A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}\begin{pmatrix}9&6&-2\\4&1&-1\\6&4&-3\end{pmatrix}\begin{pmatrix}29&16&-5\\11&9&-4\\16&14&-5\end{pmatrix}\]
+\[\begin{gathered}A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix},\qquad A^2=\begin{pmatrix}9&6&-2\\4&1&-1\\6&4&-3\end{pmatrix},\\ A^3=\begin{pmatrix}29&16&-5\\11&9&-4\\16&14&-5\end{pmatrix}.\end{gathered}\]
 On vérifie ensuite que $A$ satisfait effectivement la relation polynomiale $A^3-3A^2+A-5I_3=0_{3,3}$, d'où l'on tire
 \[A^{-1}=\frac15(A^2-3A+I_3)=\frac15\begin{pmatrix}1&0&1\\1&5&-4\\0&10&-5\end{pmatrix}.\]
 
 % [R180]
 \exemple{Étude d'inversibilité par opérations élémentaires}{R180}
-Soit $A=\begin{pmatrix}1&1&1\\4&1&-2\\5&1&-3\end{pmatrix}$. Pour étudier l'inversibilité de $A$, on effectue des opérations élémentaires sur les lignes de la matrice $A$. Chacune de ces opérations se traduit par la multiplication à gauche par une matrice inversible. En vertu du théorème~\ref{e:R160}, ces opérations préservent l'inversibilité de la matrice.
+Soit $A=\begin{pmatrix}1&1&1\\4&1&-2\\5&1&-3\end{pmatrix}$. Pour étudier l'inversibilité de $A$, on effectue des opérations élémentaires sur les lignes de la matrice $A$. Chacune de ces opérations se traduit par la multiplication à gauche par une matrice inversible. En vertu du corollaire~\ref{e:R149}, ces opérations préservent l'inversibilité de la matrice.
 \[\begin{pmatrix}1&1&1\\4&1&-2\\5&1&-3\end{pmatrix}\sim\begin{pmatrix}1&1&1\\0&-3&-6\\0&-4&-8\end{pmatrix}\sim\begin{pmatrix}1&1&1\\0&1&2\\0&-4&-8\end{pmatrix}\sim\begin{pmatrix}1&1&1\\0&1&2\\0&0&0\end{pmatrix}\]
 Cette dernière matrice est triangulaire et possède un coefficient nul sur la diagonale : elle n'est pas inversible. Donc $A$ n'est pas inversible.
 

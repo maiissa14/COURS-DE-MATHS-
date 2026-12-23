@@ -147,7 +147,7 @@ Ainsi, la composée de deux rotations vectorielles est une rotation vectorielle.
 
 % [R242]
 \exemple{Puissances d'une matrice de rotation}{R242}
-Soit $r_\theta$ la matrice de la rotation d'angle $\theta$ dans $\R^2$, et $\mathcal{B}$ la base canonique de $\R^2$. La matrice de $r_\theta^m$ est
+Soit $r_\theta$ la rotation d'angle $\theta$ dans $\R^2$, et $\mathcal{B}$ la base canonique de $\R^2$. La matrice de $r_\theta^m$ est
 \[\mathrm{Mat}_{\mathcal{B}}(r_\theta^m)=\bigl(\mathrm{Mat}_{\mathcal{B}}(r_\theta)\bigr)^m=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}^m.\]
 Un calcul par récurrence montre ensuite que
 \[\mathrm{Mat}_{\mathcal{B}}(r_\theta^m)=\begin{pmatrix}\cos(m\theta)&-\sin(m\theta)\\\sin(m\theta)&\cos(m\theta)\end{pmatrix},\]
@@ -173,8 +173,8 @@ Reprenons l'endomorphisme de $E=\R_2[X]$ défini par $\forall P\in E$, $u(P)=(2X
 \item La matrice $A=\mathrm{Mat}_{\mathcal{B}_0}(u)$ est inversible et on montre, à l'aide du point de vue système d'équations linéaires ou de l'algorithme de Gauss-Jordan (parties IV.C.1 et IV.C.2), que
 \[A^{-1}=\mathrm{Mat}_{\mathcal{B}_0}(u^{-1})=\frac13\begin{pmatrix}1&1&-2\\2&-1&2\\-2&1&1\end{pmatrix}.\]
 \item En conséquence, $u\in\mathrm{GL}(E)$ est un automorphisme de $E$ et la matrice de $u^{-1}$ dans la base canonique de $\R_2[X]$ est $A^{-1}$.
-\item On en déduit l'image d'un polynôme $P(X)=aX^2+bX+X$ par $u^{-1}$ en effectuant le produit matriciel $A^{-1}\times\begin{pmatrix}a\\b\\c\end{pmatrix}$. Il en résulte que
-\[u^{-1}(aX^2+bX+c)=(a+b-2c)X^2+(2a-b+2c)X-(2a-b-c).\]
+\item On en déduit l'image d'un polynôme $P(X)=aX^2+bX+c$ par $u^{-1}$ en effectuant le produit matriciel $A^{-1}\times\begin{pmatrix}c\\b\\a\end{pmatrix}$. Il en résulte que
+\[u^{-1}(aX^2+bX+c)=\frac13\bigl((a+b-2c)X^2+(2a-b+2c)X-(2a-b-c)\bigr).\]
 \end{itemize}
 
 % [R250]
@@ -190,4 +190,4 @@ Montrons que $(v_1,v_2,v_3)$ est une base de $E$ en utilisant les outils du calc
 
 % [R251]
 \exemple{Une base de \texorpdfstring{$\K^n$}{Kn} par la matrice \texorpdfstring{$J-I_n$}{J - In}}{R251}
-On se place dans $\K^n$, dont on note $\mathcal{B}_0=(e_1,\dots,e_n)$ la base canonique. Justifions que la famille $\Bigl(\displaystyle\sum_{\substack{j=1\\j\ne i}}^{n}e_j\Bigr)_{1\le i\le n}$ est une base de $\K^n$. En notant $J\in\mathcal{M}_n(\K)$ la matrice dont tous les coefficients valent $1$, la matrice de cette famille dans la base $\mathcal{B}_0$ est $J-I_n$. On montre alors que cette matrice est inversible, ce qui prouve que la famille est une base.
+On se place dans $\K^n$, avec $n\ge2$ \corrsource, dont on note $\mathcal{B}_0=(e_1,\dots,e_n)$ la base canonique. Justifions que la famille $\Bigl(\displaystyle\sum_{\substack{j=1\\j\ne i}}^{n}e_j\Bigr)_{1\le i\le n}$ est une base de $\K^n$. En notant $J\in\mathcal{M}_n(\K)$ la matrice dont tous les coefficients valent $1$, la matrice de cette famille dans la base $\mathcal{B}_0$ est $J-I_n$. On montre alors que cette matrice est inversible, ce qui prouve que la famille est une base.

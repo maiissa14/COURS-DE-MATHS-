@@ -2,7 +2,7 @@
 
 % [R262]
 \preuve{Proposition~\ref{e:R262}}{R262}
-Notons $u$ l'endomorphisme canoniquement associé à $A$. Alors on a, en notant $(E_1,\dots,E_p)$ la base canonique de $\K^p$ :
+Notons $u$ l'application linéaire canoniquement associée à $A$. Alors on a, en notant $(E_1,\dots,E_p)$ la base canonique de $\K^p$ :
 \[\mathrm{Im}\,A=\mathrm{Im}\,u=\mathrm{Vect}(u(E_1),\dots,u(E_p)).\]
 Cela donne le résultat, car $u(E_1),\dots,u(E_p)$ ne sont rien d'autre que les colonnes de $A$.
 \finpreuve
@@ -22,7 +22,7 @@ En considérant l'isomorphisme $\varphi:E\longrightarrow\K^p$, $x\longmapsto\mat
 \textit{Deuxième preuve} (sans le théorème du rang). Notons $p=\dim E$, $n=\dim F$, $\mathcal{B}_E=(e_1,\dots,e_p)$, ainsi que $C_1,\dots,C_p$ les colonnes de la matrice $A$. Introduisons l'isomorphisme $\varphi:F\longrightarrow\K^n$, $x\longmapsto\mathrm{Mat}_{\mathcal{B}_F}(x)$. Alors on a :
 \[\forall j\in\intn{1}{p},\quad\varphi(u(e_j))=C_j.\]
 Étant un isomorphisme, $\varphi$ est en particulier injectif, ce qui offre :
-\[\dim\mathrm{Vect}(u(e_1),\dots,u(e_j))=\dim\mathrm{Vect}(C_1,\dots,C_p),\]
+\[\dim\mathrm{Vect}(u(e_1),\dots,u(e_p))=\dim\mathrm{Vect}(C_1,\dots,C_p),\]
 c'est-à-dire $\dim\mathrm{Im}\,u=\dim\mathrm{Im}\,A$, ou encore $\mathrm{rg}\,u=\mathrm{rg}\,A$.
 \finpreuve
 
