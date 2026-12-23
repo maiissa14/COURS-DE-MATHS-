@@ -60,14 +60,20 @@ with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:  # toujours recr�
     if not textes: o.write("Aucun signalement.\n")
 rap.append(f"signalements.md recréé ({len(textes)} fichiers)" if textes else "signalements.md recréé : aucun signalement")
 # 4b. fichiers auxiliaires interdits, balises équilibrées, formules dans les titres
-for e in glob.glob(f"{L}/main.*") + glob.glob(f"{L}/*/*.aux"):
+for e in sorted(set(glob.glob(f"{L}/main.*") + glob.glob(f"{L}/**/*.aux", recursive=True))):
     if not e.endswith(".tex"): rap.append(f"FICHIER AUXILIAIRE À RETIRER DU DÉPÔT : {e}")
 for f in tex() + [f"{L}/attendus.tex"]:
     if not os.path.exists(f): continue
     t = re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())
-    deb, fin = re.findall(r"\\begin\{(\w+\*?)\}", t), re.findall(r"\\end\{(\w+\*?)\}", t)
-    for env in set(deb) | set(fin):
-        if deb.count(env) != fin.count(env): rap.append(f"{f} : \\begin/\\end déséquilibrés pour « {env} » (boîte ouverte dans un fichier et fermée dans un autre ?)")
+    pile = []  # environnements ouverts : (nom, ligne) ; seule la première erreur du fichier est signalée
+    for m in re.finditer(r"\\(begin|end)\{(\w+\*?)\}", t):
+        n = t.count("\n", 0, m.start()) + 1
+        if m.group(1) == "begin": pile.append((m.group(2), n))
+        elif pile and pile[-1][0] == m.group(2): pile.pop()
+        else:
+            attendu = f"« {pile[-1][0]} » ouvert ligne {pile[-1][1]} n'est pas fermé" if pile else "aucun environnement ouvert"
+            rap.append(f"{f}:{n} \\end{{{m.group(2)}}} mal placé : {attendu}"); pile = []; break
+    if pile: rap.append(f"{f}:{pile[-1][1]} \\begin{{{pile[-1][0]}}} jamais fermé dans ce fichier")
     for m in re.finditer(r"\\(?:begin\{(?:defn|thm|prop|propriete|corol|lemme|methode|encadre|programme)\}|section\*?|subsection\*?|subsubsection\*?|caption)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", t):
         if "$" in m.group(1) and "texorpdfstring" not in m.group(1) and "\\protect" not in m.group(1):
             rap.append(f"{f} : formule dans un titre sans \\texorpdfstring : {m.group(1)[:50]}")
