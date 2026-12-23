@@ -29,11 +29,11 @@
 - R38, R39 (L1 p5) : affirmations données sans justification.
 
 ## Figures à extraire
-FIGURE | exemples/I.tex | R17 | I.B.1 | après l'exemple R16 (couples de réels) | L3 p16 | somme et multiple de vecteurs dans R^2
-FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (balise [FIGURE] ajoutée dans la source à la relecture)
-FIGURE | corps/I.tex | R45 | I.D.1 | après l'encadré « Petites dimensions » | L3 p1 | point et vecteur de l'espace
-FIGURE | corps/I.tex | R48 | I.D.1 | après la définition des opérations sur R^n | L3 p2 | somme, multiple, opposé dans R^2
-FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deux vecteurs (parallélogramme)
+FIGURE | exemples/I.tex | R17 | I.B.1 | après l'exemple R16 (couples de réels) | L3 p16 | somme et multiple de vecteurs dans R^2 | insérée
+FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (balise [FIGURE] ajoutée dans la source à la relecture) | insérée
+FIGURE | corps/I.tex | R45 | I.D.1 | après l'encadré « Petites dimensions » | L3 p1 | point et vecteur de l'espace | insérée
+FIGURE | corps/I.tex | R48 | I.D.1 | après la définition des opérations sur R^n | L3 p2 | somme, multiple, opposé dans R^2 | insérée
+FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deux vecteurs (parallélogramme) | insérée
 
 ## Erreurs repérées
 - Aucune.

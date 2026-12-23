@@ -36,12 +36,12 @@ ERREUR | R518 | corps/IX.tex | L4 p14 | « a_{i,i} ≠ 0 pour tout i ∈ ⟦1;n�
 - Translation (R489) : vecteur (u_0, v_0) → (t_1, t_2), application f → τ (u et v désignent des applications linéaires).
 
 ## Figures à extraire
-FIGURE | exemples/IX.tex | R484 | IX.A.2 | après la matrice de la réflexion par rapport à (Oy) | L3 p6 | Réflexion par rapport à l'axe (Oy)
-FIGURE | exemples/IX.tex | R485 | IX.A.2 | après la matrice de la réflexion par rapport à (Ox) | L3 p6 | Réflexion par rapport à l'axe (Ox)
-FIGURE | exemples/IX.tex | R486 | IX.A.2 | après la matrice de la réflexion par rapport à y = x | L3 p6 | Réflexion par rapport à la droite y = x
-FIGURE | exemples/IX.tex | R488 | IX.A.2 | après la matrice de l'homothétie | L3 p7 | Homothétie de rapport λ
-FIGURE | exemples/IX.tex | R491 | IX.A.2 | après « Soit u la rotation d'angle θ, centrée à l'origine. » | L3 p7 | Rotation d'angle θ
-FIGURE | exemples/IX.tex | R493 | IX.A.2 | au début de l'exemple des projections orthogonales | L3 p8 | Projection orthogonale sur l'axe (Ox)
-FIGURE | exemples/IX.tex | R494 | IX.A.2 | après la matrice de la projection sur (Oxy) | L3 p9 | Projection orthogonale sur le plan (Oxy)
-FIGURE | exemples/IX.tex | R500 | IX.B.1 | après « Voici, pour X = (1,0), les images u(X), v(X), u∘v(X), v∘u(X). » | L3 p10 | Images de X par u, v, u∘v et v∘u
-FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u. » | L3 p11 | Projection sur (Ox), non injective ni surjective
+FIGURE | exemples/IX.tex | R484 | IX.A.2 | après la matrice de la réflexion par rapport à (Oy) | L3 p6 | Réflexion par rapport à l'axe (Oy) | insérée
+FIGURE | exemples/IX.tex | R485 | IX.A.2 | après la matrice de la réflexion par rapport à (Ox) | L3 p6 | Réflexion par rapport à l'axe (Ox) | insérée
+FIGURE | exemples/IX.tex | R486 | IX.A.2 | après la matrice de la réflexion par rapport à y = x | L3 p6 | Réflexion par rapport à la droite y = x | insérée
+FIGURE | exemples/IX.tex | R488 | IX.A.2 | après la matrice de l'homothétie | L3 p7 | Homothétie de rapport λ | insérée
+FIGURE | exemples/IX.tex | R491 | IX.A.2 | après « Soit u la rotation d'angle θ, centrée à l'origine. » | L3 p7 | Rotation d'angle θ | insérée
+FIGURE | exemples/IX.tex | R493 | IX.A.2 | au début de l'exemple des projections orthogonales | L3 p8 | Projection orthogonale sur l'axe (Ox) | insérée
+FIGURE | exemples/IX.tex | R494 | IX.A.2 | après la matrice de la projection sur (Oxy) | L3 p9 | Projection orthogonale sur le plan (Oxy) | insérée
+FIGURE | exemples/IX.tex | R500 | IX.B.1 | après « Voici, pour X = (1,0), les images u(X), v(X), u∘v(X), v∘u(X). » | L3 p10 | Images de X par u, v, u∘v et v∘u | insérée
+FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u. » | L3 p11 | Projection sur (Ox), non injective ni surjective | insérée

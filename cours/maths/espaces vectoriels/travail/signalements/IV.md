@@ -20,9 +20,9 @@
 - R227 : ensembles P, I en lettres rondes ; E = R^R.
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R204 | IV.A.1 | après la remarque « caractérisation des vecteurs de F+G » | L3 p28 | Somme F + G de deux droites (plan)
-FIGURE | exemples/IV.tex | R211 | IV.A.2 | exemple « Somme de deux axes », après la définition de F et G | L3 p29 | Somme F + G de deux droites de R^3
-FIGURE | exemples/IV.tex | R213 | IV.A.2 | exemple « Somme de deux plans », après la définition de F et G | L3 p30 | Deux plans F et G de R^3
-FIGURE | corps/IV.tex | R222 | IV.C.1 | après la définition des sous-espaces supplémentaires | L2 p2 | Décomposition d'un vecteur x en x_F et x_G
-FIGURE | exemples/IV.tex | R231 | IV.C.2 | exemple « Droites du plan », après le point 1 | L3 p31 | Droites supplémentaires F, G et G' de R^2
-FIGURE | exemples/IV.tex | R233 | IV.C.2 | exemple « Un plan et une droite de l'espace », après la question | L3 p31 | Plan F et droite G supplémentaires dans R^3
+FIGURE | corps/IV.tex | R204 | IV.A.1 | après la remarque « caractérisation des vecteurs de F+G » | L3 p28 | Somme F + G de deux droites (plan) | insérée
+FIGURE | exemples/IV.tex | R211 | IV.A.2 | exemple « Somme de deux axes », après la définition de F et G | L3 p29 | Somme F + G de deux droites de R^3 | insérée
+FIGURE | exemples/IV.tex | R213 | IV.A.2 | exemple « Somme de deux plans », après la définition de F et G | L3 p30 | Deux plans F et G de R^3 | insérée
+FIGURE | corps/IV.tex | R222 | IV.C.1 | après la définition des sous-espaces supplémentaires | L2 p2 | Décomposition d'un vecteur x en x_F et x_G | insérée
+FIGURE | exemples/IV.tex | R231 | IV.C.2 | exemple « Droites du plan », après le point 1 | L3 p31 | Droites supplémentaires F, G et G' de R^2 | insérée
+FIGURE | exemples/IV.tex | R233 | IV.C.2 | exemple « Un plan et une droite de l'espace », après la question | L3 p31 | Plan F et droite G supplémentaires dans R^3 | insérée
