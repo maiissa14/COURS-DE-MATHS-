@@ -1,0 +1,152 @@
+\partieannexe{I}{Éléments propres d'un endomorphisme}
+
+% [R8]
+\preuve{Théorème~\ref{e:R8}}{R8}
+Soit $x\in E$ tel que $x\neq 0_E$. On raisonne par double implication.
+
+$\Rightarrow$ Supposons que $x$ est un vecteur propre de $u$ : $\exists\lambda\in\K$, $u(x)=\lambda x$. Montrons que $\mathrm{Vect}(x)$ est stable par $u$, c'est-à-dire $u(\mathrm{Vect}(x))\subset\mathrm{Vect}(x)$. Soit $y\in\mathrm{Vect}(x)$ ; il existe $\alpha\in\K$ tel que $y=\alpha x$. Alors $u(y)=u(\alpha x)=\alpha u(x)=\alpha\lambda x$. Donc $u(y)\in\mathrm{Vect}(x)$.
+
+$\Leftarrow$ Supposons que $\mathrm{Vect}(x)$ est stable par $u$, c'est-à-dire $\forall y\in\mathrm{Vect}(x)$, $u(y)\in\mathrm{Vect}(x)$. Or $x\in\mathrm{Vect}(x)$, donc $u(x)\in\mathrm{Vect}(x)$. Donc $\exists\lambda\in\K$, $u(x)=\lambda x$ : $x$ est un vecteur propre de $u$.
+\finpreuve
+
+% [R12]
+\preuve{Propriété~\ref{e:R12}}{R12}
+\[\begin{aligned}
+E_\lambda(u)&=\{x\in E\mid u(x)=\lambda x\}=\{x\in E\mid u(x)-\lambda x=0_E\}\\
+&=\{x\in E\mid \lambda x-u(x)=0_E\}=\{x\in E\mid (u-\lambda\,\mathrm{id}_E)(x)=0_E\}\\
+&=\{x\in E\mid (\lambda\,\mathrm{id}_E-u)(x)=0_E\}\\
+&=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)=\mathrm{Ker}(\lambda\,\mathrm{id}_E-u).
+\end{aligned}\]
+\finpreuve
+
+% [R13]
+\preuve{Théorème~\ref{e:R13}}{R13}
+\textbf{Première preuve.} $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$, or $u=\mathrm{id}_E\in\mathcal{L}(E)$, donc $E_\lambda(u)$ est un sous-espace vectoriel de $E$.
+
+\textbf{Deuxième preuve.} On a $E_\lambda(u)\subset E$, et $0_E\in E_\lambda(u)$ car $u(0_E)=0_E=\lambda 0_E$ ; donc $E_\lambda(u)\neq\varnothing$. Soient $(x,x')\in E_\lambda(u)^2$ et $(\alpha,\beta)\in\K^2$. Montrons que $\alpha x+\beta x'\in E_\lambda(u)$. Comme $u$ est linéaire :
+\[u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\cdot\lambda x+\beta\cdot\lambda x'=x\cdot(\alpha x+\beta x').\]
+Donc $E_\lambda(u)$ est stable par combinaison linéaire : c'est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R15]
+\preuve{Proposition~\ref{e:R15}}{R15}
+\[\begin{aligned}
+\lambda \text{ valeur propre de } u&\iff\exists x\in E,\ x\neq 0_E,\ u(x)=\lambda x\\
+&\iff\exists x\in E,\ x\neq 0_E,\ x\in E_\lambda(u)=\{y\in E\mid u(y)=\lambda y\}\\
+&\iff E_\lambda(u)=(0_E).
+\end{aligned}\]
+\finpreuve
+
+% [R16]
+\preuve{Proposition~\ref{e:R16}}{R16}
+On a vu que $\lambda$ est valeur propre de $u$ si et seulement si $\mathrm{Ker}(\lambda\,\mathrm{id}_E-u)\neq\{0_E\}$, c'est-à-dire si et seulement si $\lambda\,\mathrm{id}_E-u$ n'est pas injectif.
+\finpreuve
+
+% [R19]
+\preuve{Proposition~\ref{e:R19}}{R19}
+On remplace $\lambda$ par $0$ dans la proposition~\ref{e:R16}.
+\finpreuve
+
+% [R20]
+\preuve{Corollaire~\ref{e:R20}}{R20}
+C'est la contraposée de la proposition~\ref{e:R19}.
+\finpreuve
+
+% [R21]
+\preuve{Corollaire~\ref{e:R21}}{R21}
+C'est le corollaire~\ref{e:R20} en dimension finie : rappelons qu'en dimension finie, $u$ injectif $\iff$ $u$ bijectif.
+\finpreuve
+
+% [R22]
+\preuve{Proposition~\ref{e:R22}}{R22}
+Soient $\lambda$ une valeur propre de $u$ et $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}$.
+
+(i) \textbf{Première preuve.} Montrons que $\forall x\in E_\lambda(u)$, $u(x)\in E_\lambda(u)$. Soit $x\in E_\lambda(u)$. Alors $u(x)=\lambda x$, qui appartient à $E_\lambda(u)$ car $E_\lambda(u)$ est un espace vectoriel. Donc $E_\lambda(u)$ est stable par $u$.
+
+\textbf{Deuxième preuve.}
+\[x\in\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)\implies u(u(x))=u(\lambda x)=\lambda u(x)\implies u(x)\in\mathrm{Ker}(u-\lambda\,\mathrm{id}_E).\]
+
+(ii) Notons $u_{E_\lambda(u)}$ l'endomorphisme induit par $u$ sur $E_\lambda(u)$ : $u_{E_\lambda(u)}:E_\lambda(u)\to E_\lambda(u)$, $x\mapsto u(x)$. Pour $x\in E_\lambda(u)$, $u_{E_\lambda(u)}(x)=u(x)=\lambda x$ (première égalité par définition de l'induit, seconde par définition de $E_\lambda(u)$). Donc $u_{E_\lambda(u)}$ est l'homothétie de rapport $\lambda$.
+\finpreuve
+
+% [R24]
+\preuve{Proposition~\ref{e:R24}}{R24}
+Soit $\lambda\in\mathrm{Sp}(u)$. Pour tout $x\in E_\lambda(u)$, $u(x)=\lambda x$, d'où $u(v(x))=v(u(x))=\lambda v(x)$. Ainsi $v(x)\in E_\lambda(u)$.
+\finpreuve
+
+% [R26]
+\preuve{Propriété~\ref{e:R26}}{R26}
+On a $h:E\to E$, $x\mapsto\kappa x$. Soit $\lambda$ une valeur propre de $h$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $h(x)=\lambda x$, donc $hx=\lambda x$, donc $(\kappa-\lambda)x=0_E$ avec $x\neq 0_E$ ; donc $\kappa-\lambda=0$, donc $\kappa=\lambda$. On a : $\mathrm{Sp}(u)\subset\{\kappa\}$.
+
+Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $u(x)=\kappa x$ (1). Or n'importe quel vecteur $x$ de $E$ vérifie (1). Donc $\mathrm{Sp}(u)=\{\kappa\}$.
+
+Sous-espace propre associé à $\kappa$ : $E_\kappa(h)=E$.
+\finpreuve
+
+% [R27]
+\preuve{Propriété~\ref{e:R27}}{R27}
+On a $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$.
+
+Soit $\lambda$ une valeur propre de $p$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$ (caractérisation d'un projecteur), donc $p(x)=\lambda p(x)$, donc $\lambda x=\lambda x\times\lambda x$. Alors $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, et $\lambda-\lambda^2=\lambda(1-\lambda)$ : donc $\lambda=0$ ou $\lambda=1$. Donc $\mathrm{Sp}(u)\subset\{0,1\}$.
+
+Réciproquement, $\forall x\in G$, $p(x)=0_E$, et $\forall x\in F$, $p(x)=x$ (avec $x=x+0_E$, $x\in F$, $0_E\in G$). Donc $1$ est valeur propre de $p$, et $0$ aussi : $\mathrm{Sp}(u)=\{0,1\}$.
+
+Enfin, $\forall x\in F$, $p(x)=\lambda x$ ; $\forall x\in G$, $p(x)=0x$ ; $E_0(p)=G$ et $E_1(p)=F$. Donc $\mathrm{Sp}(p)=\{0,1\}$, $E_0(p)=G$, $E_1(p)=F$.
+\finpreuve
+
+% [R28]
+\preuve{Propriété~\ref{e:R28}}{R28}
+On a $s:E\to E$, $x\mapsto x_F-x_G$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$.
+
+Soit $\lambda$ une valeur propre de $s$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $s(x)=\lambda x$, donc
+\[x=s(s(x))=s(\lambda x)=\lambda s(x)=\lambda^2x\qquad(\text{car } s\circ s=\mathrm{id}_E),\]
+d'où $\lambda^2=1$.
+
+Réciproquement, $\forall x\in F$, $s(x)=x$ : $1\in\mathrm{Sp}(s)$ et $E_1(s)=F$. De même, $\forall x\in G$, $s(x)=-x$ : $-1\in\mathrm{Sp}(s)$ et $E_{-1}(s)=G$. Donc $\mathrm{Sp}(s)=\{-1,1\}$.
+\finpreuve
+
+% [R44]
+\preuve{Proposition~\ref{e:R44}}{R44}
+Si $\lambda\neq\mu$ et $x\in E_\lambda(u)\cap E_\mu(u)$, alors $u(x)=\lambda x=\mu x$. Donc $(\lambda-\mu)x=0_E$, et même $x=0_E$ puisque $\lambda\neq\mu$.
+\finpreuve
+
+% [R45]
+\preuve{Théorème~\ref{e:R45}}{R45}
+Pour chaque $i\in\intn{1}{r}$, soit $x_i\in E_{\lambda_i}(u)$. On suppose $x_1+\dots+x_r=0_E$ et on montre par récurrence qu'alors $x_1=0_E,\dots,x_r=0_E$.
+
+Si $r=1$, c'est vérifié. Fixons $r\ge 2$ et supposons l'assertion vraie pour les familles de $r-1$ vecteurs. Soit une famille qui vérifie
+\[x_1+x_2+\dots+x_{r-1}+x_r=0_E.\qquad(1)\]
+En composant par l'application linéaire $u$ :
+\[u(x_1)+u(x_2)+\dots+u(x_{r-1})+u(x_r)=0_E.\]
+Comme $x_i\in E_{\lambda_i}(u)$, on a $u(x_i)=\lambda_ix_i$, donc
+\[\lambda_1x_1+\lambda_2x_2+\dots+\lambda_{r-1}x_{r-1}+\lambda_rx_r=0_E.\qquad(2)\]
+On calcule $(2)-\lambda_r(1)$ :
+\[(\lambda_1-\lambda_r)x_1+(\lambda_2-\lambda_r)x_2+\dots+(\lambda_{r-1}-\lambda_r)x_{r-1}=0_E\]
+(le vecteur $x_r$ n'apparaît plus). On applique l'hypothèse de récurrence à la famille de $n-1$ vecteurs $(\lambda_1-\lambda_r)x_1,\dots,(\lambda_{r-1}-\lambda_r)x_{r-1}$, ce qui implique que tous ces vecteurs sont nuls :
+\[(\lambda_1-\lambda_r)x_1=0_E,\quad\dots,\quad(\lambda_{r-1}-\lambda_r)x_{r-1}=0_E.\]
+Comme les valeurs propres sont distinctes, $\lambda_i-\lambda_r\neq 0$ pour $i\in\intn{1}{r-1}$. Ainsi $x_1=0_E,\dots,x_{r-1}=0_E$. L'équation (1) implique alors $x_r=0_E$. Cela termine la récurrence.
+\finpreuve
+
+% [R47]
+\preuve{Corollaire~\ref{e:R47}}{R47}
+\textbf{Première preuve.} La concaténation de familles libres d'espaces en somme directe est libre. Il suffit alors de considérer, pour chaque sous-espace propre, une famille à un seul élément (non nul puisque c'est un vecteur propre).
+
+\textbf{Deuxième preuve} (écrite pour une matrice $A\in\mathcal{M}_n(\K)$, des valeurs propres distinctes $\lambda_1,\dots,\lambda_r$ et des vecteurs propres associés $V_1,\dots,V_r$). On raisonne par récurrence sur $r$.
+
+\textit{Initialisation.} Pour $r=1$, la famille $(V_1)$ est libre, car $V_1$ est non nul.
+
+\textit{Hérédité.} Fixons $r\ge 2$ et supposons que les vecteurs propres $V_1,\dots,V_{r-1}$ sont linéairement indépendants. Soit $\lambda_r$ une autre valeur propre et $V_r$ un vecteur propre associé. Soient $\alpha_1,\dots,\alpha_r\in\K$ tels que
+\[\alpha_1V_1+\alpha_2V_2+\dots+\alpha_{r-1}V_{r-1}+\alpha_rV_r=0.\qquad(1)\]
+Ainsi $A(\alpha_1V_1+\dots+\alpha_rV_r)=0$, donc $\alpha_1AV_1+\dots+\alpha_rAV_r=0$. Comme les $V_i$ sont des vecteurs propres :
+\[\alpha_1\lambda_1V_1+\alpha_2\lambda_2V_2+\dots+\alpha_{r-1}\lambda_{r-1}V_{r-1}+\alpha_r\lambda_rV_r=0.\qquad(2)\]
+On calcule $(2)-\lambda_r(1)$ :
+\[\alpha_1(\lambda_1-\lambda_r)V_1+\alpha_2(\lambda_2-\lambda_r)V_2+\dots+\alpha_{r-1}(\lambda_{r-1}-\lambda_r)V_{r-1}=0\qquad(3)\]
+(le vecteur $V_r$ n'apparaît plus). La famille $(V_1,\dots,V_{r-1})$ étant libre, tous les coefficients de (3) sont nuls : $\alpha_i(\lambda_i-\lambda_r)=0$ pour $i\in\intn{1}{r-1}$. Les valeurs propres étant distinctes, $\lambda_i-\lambda_r\neq 0$, donc $\alpha_1=\dots=\alpha_{r-1}=0$. Un vecteur propre n'étant pas nul, l'équation (1) implique en plus $\alpha_r=0$. La famille $(V_1,\dots,V_r)$ est donc libre.
+
+\textit{Conclusion.} Par le principe de récurrence, des vecteurs propres associés à des valeurs propres distinctes sont linéairement indépendants.
+\finpreuve
+
+% [R48]
+\preuve{Corollaire~\ref{e:R48}}{R48}
+Une famille libre ne peut contenir plus de $\dim(E)$ vecteurs.
+\finpreuve

@@ -1,0 +1,344 @@
+\section{Éléments propres d'un endomorphisme}
+
+Dans tout ce chapitre, $\K$ désigne $\R$ ou $\C$, $E$ est un $\K$-espace vectoriel et $u$ un endomorphisme de $E$. Cette partie introduit les valeurs propres, les vecteurs propres et les sous-espaces propres.
+
+Dans la suite, on note $Q$ les polynômes (la lettre $P$ étant réservée aux matrices de passage) et $V$ les colonnes propres (la lettre $X$ désignant l'indéterminée).
+
+\subsection{Valeurs propres et vecteurs propres}
+\subsubsection{Valeur propre, vecteur propre et spectre}
+
+% [R1]
+\begin{encadre}{Remarque}
+\textbf{But de la réduction.} Étant donné un endomorphisme $u$ d'un $\K$-espace vectoriel $E$ de dimension finie $n$, on cherche à déterminer une représentation matricielle de $u$ de la forme la plus simple possible, pour répondre à des objectifs variés : calcul des puissances successives, résolution de systèmes différentiels linéaires, résolution d'équations matricielles, recherche du commutant\dots
+
+Réduire $u$ revient à identifier, au sein d'une classe de similitude de $\mathcal{M}_n(\K)$ (l'ensemble des matrices représentatives de $u$), le ou les représentants les plus adaptés à ces objectifs. Pour cela, on décompose $E$ en somme directe de sous-espaces stables par $u$ : dans une base adaptée, la matrice est diagonale par blocs. Il faut savoir déterminer de tels sous-espaces et sous quelles conditions les blocs sont triangulaires, voire diagonaux.
+
+La forme diagonale est de loin la plus avantageuse. S'il existe une base $\mathcal{B}=(e_1,\dots,e_n)$ telle que $\mathrm{Mat}_{\mathcal{B}}(u)$ soit diagonale, de coefficients diagonaux $\lambda_1,\dots,\lambda_n\in\K$, alors nécessairement $u(e_i)=\lambda_ie_i$, c'est-à-dire $e_i\in\mathrm{Ker}(u-\lambda_i\,\mathrm{id}_E)$, pour tout $i\in\intn{1}{n}$. Les $e_i$ ne pouvant être nuls, les applications $u-\lambda_i\,\mathrm{id}_E$ ne sont pas injectives, donc non bijectives : $\det(u-\lambda_i\,\mathrm{id}_E)=0$. Les coefficients diagonaux sont donc à chercher parmi les $\lambda$ tels que $\det(u-\lambda\,\mathrm{id}_E)=0$.
+
+Réciproquement, connaissant de tels $\lambda$, peut-on construire une base de diagonalisation, c'est-à-dire décomposer $E$ en somme directe de sous-espaces stables sur chacun desquels $u$ agit comme une homothétie ? La réponse est négative pour les endomorphismes qui ne respectent pas certains critères, par exemple les endomorphismes nilpotents : la diagonalisation n'est pas une réduction « universelle ».
+\end{encadre}
+
+% [R2]
+\begin{defn}{Valeur propre d'un endomorphisme}{R2}
+Soient $E$ un $\K$-espace vectoriel (de dimension quelconque) et $u\in\mathcal{L}(E)$. On dit qu'un scalaire $\lambda\in\K$ est une \textbf{valeur propre} de $u$ lorsqu'il existe un vecteur $x\in E$, \textbf{non nul}, tel que
+\[u(x)=\lambda x.\]
+\end{defn}
+
+% [R3]
+\begin{defn}{Vecteur propre d'un endomorphisme}{R3}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $x\in E$. On dit que $x$ est un \textbf{vecteur propre} de $u$ lorsque $x\neq 0_E$ et qu'il existe $\lambda\in\K$ tel que $u(x)=\lambda x$. Ce scalaire $\lambda$, nécessairement \textbf{unique}, est appelé \textbf{la valeur propre associée} à $x$ ; on dit que $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$.
+
+On appelle \textbf{éléments propres} de $u$ les valeurs propres et les vecteurs propres de $u$.
+\end{defn}
+
+% [R4]
+\begin{defn}{Spectre d'un endomorphisme}{R4}
+L'ensemble des valeurs propres de $u$ dans $\K$ est appelé le \textbf{spectre} de $u$ ; on le note $\mathrm{Sp}(u)$, ou $\mathrm{Sp}_{\K}(u)$ si l'on veut préciser le corps de base.
+\end{defn}
+
+\begin{encadre}{Remarque}
+Le programme officiel ne définit le spectre qu'en dimension finie ; il est défini ici pour tout endomorphisme.
+\end{encadre}
+
+% [R5]
+\begin{defn}{Équation aux éléments propres}{R5}
+L'équation $u(x)=\lambda x$, d'inconnues $\lambda\in\K$ et $x\in E$, est appelée \textbf{équation aux éléments propres}.
+\end{defn}
+
+% [R6]
+\begin{encadre}{Mise en garde}
+Un vecteur propre n'est \textbf{jamais nul} : le vecteur nul n'est jamais un vecteur propre (sinon, tout scalaire serait valeur propre). L'ensemble des vecteurs propres associés à une valeur propre $\lambda$ est
+\[\{x\in E \mid x\neq 0_E \text{ et } u(x)=\lambda x\}.\]
+\end{encadre}
+
+% [R7]
+\begin{propriete}{Multiples d'un vecteur propre}{R7}
+Soit $x$ un vecteur propre de $u$. Alors, pour tout $\alpha\in\K^*$, $\alpha x$ est aussi un vecteur propre de $u$.
+\end{propriete}
+
+\subsubsection{Vecteur propre et droite stable}
+
+% [R8]
+\begin{thm}{Caractérisation par une droite stable}{R8}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $x\in E$ tel que $x\neq 0_E$. Alors
+\[x \text{ est un vecteur propre de } u \iff \mathrm{Vect}(x) \text{ est stable par } u.\]
+\end{thm}
+\principe{raisonner par double implication ; si $u(x)=\lambda x$, calculer l'image d'un vecteur $\alpha x$ de la droite ; réciproquement, utiliser que $x\in\mathrm{Vect}(x)$.}
+\renvoipreuve{R8}
+
+% [R9]
+\renvoiexemple{R9}{droites invariantes de deux transformations du plan}
+
+% [R10]
+\renvoimethode{R10}{justifier qu'un vecteur est propre}
+
+% [R11]
+\renvoiexemple{R11}{vecteur propre d'une matrice d'ordre 3}
+
+\subsection{Sous-espaces propres}
+\subsubsection{Définition et caractérisation des valeurs propres}
+
+% [R12]
+\begin{propriete}{Écriture sous forme de noyau}{R12}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda\in\K$. On pose $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}$. Alors
+\[E_\lambda(u)=\mathrm{Ker}(\lambda\,\mathrm{id}_E-u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E).\]
+\end{propriete}
+\principe{transformer l'égalité $u(x)=\lambda x$ en $(u-\lambda\,\mathrm{id}_E)(x)=0_E$.}
+\renvoipreuve{R12}
+
+% [R13]
+\begin{thm}{Structure de sous-espace vectoriel}{R13}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda\in\K$. Alors $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}$ est un sous-espace vectoriel de $E$.
+\end{thm}
+\principe{reconnaître le noyau d'un endomorphisme ; ou bien vérifier que $0_E\in E_\lambda(u)$ et que $E_\lambda(u)$ est stable par combinaison linéaire.}
+\renvoipreuve{R13}
+
+% [R14]
+\begin{defn}{Sous-espace propre}{R14}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda$ une valeur propre de $u$. On appelle \textbf{sous-espace propre} de $u$ associé à $\lambda$ l'ensemble
+\[E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E).\]
+Il est formé de tous les vecteurs propres associés à $\lambda$ \textbf{et} du vecteur nul $0_E$.
+\end{defn}
+
+\begin{encadre}{Remarque}
+Le programme officiel ne précise pas ce point. Certains auteurs définissent $E_\lambda(u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$ pour tout $\lambda\in\K$ : l'ensemble $E_\lambda(u)$ garde alors un sens pour tout $\lambda$, quitte à être réduit au vecteur nul.
+\end{encadre}
+
+% [R15]
+\begin{prop}{Valeur propre et noyau}{R15}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda\in\K$. Alors
+\[\lambda\in\mathrm{Sp}(u)\iff \mathrm{Ker}(\lambda\,\mathrm{id}_E-u)\neq\{0_E\}.\]
+\end{prop}
+\principe{traduire l'existence d'un vecteur propre par l'existence d'un vecteur non nul dans $E_\lambda(u)$.}
+\renvoipreuve{R15}
+
+% [R16]
+\begin{prop}{Valeur propre et injectivité}{R16}
+Soient $E$ un $\K$-espace vectoriel (de dimension quelconque), $u\in\mathcal{L}(E)$ et $\lambda\in\K$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $\lambda$ est une valeur propre de $u$ ;
+\item l'endomorphisme $\lambda\,\mathrm{id}_E-u$ n'est pas injectif.
+\end{enumerate}
+\end{prop}
+\principe{un endomorphisme est injectif si et seulement si son noyau est $\{0_E\}$ ; appliquer la caractérisation par le noyau.}
+\renvoipreuve{R16}
+
+% [R17]
+\begin{encadre}{Remarque}
+Si $\lambda$ est une valeur propre de $u$, un vecteur propre associé est un vecteur non nul de $E_\lambda(u)$ : donc $E_\lambda(u)\neq\{0_E\}$ et $\dim E_\lambda(u)\ge 1$. Si $\lambda\notin\mathrm{Sp}(u)$, alors $E_\lambda(u)=\{0_E\}$.
+\end{encadre}
+
+% [R18]
+\renvoimethode{R18}{justifier qu'un scalaire est valeur propre}
+
+\subsubsection{Cas de la valeur propre 0}
+
+% [R19]
+\begin{prop}{La valeur propre 0}{R19}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. Alors
+\[0\in\mathrm{Sp}(u)\iff\mathrm{Ker}(u)\neq\{0_E\}\iff u \text{ n'est pas injectif}.\]
+Dans ce cas, $\mathrm{Ker}(u)=E_0(u)$.
+\end{prop}
+\principe{prendre $\lambda=0$ dans la caractérisation par l'injectivité.}
+\renvoipreuve{R19}
+
+\begin{encadre}{Remarque}
+Cas particuliers : $E_0(u)=\mathrm{Ker}(u)$, $E_{-1}(u)=\mathrm{Ker}(\mathrm{id}_E+u)$, $E_1(u)=\mathrm{Ker}(\mathrm{id}_E-u)$.
+\end{encadre}
+
+% [R20]
+\begin{corol}{Injectivité}{R20}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. Alors $u$ est injectif si et seulement si $0$ n'est pas valeur propre de $u$.
+\end{corol}
+\principe{prendre la contraposée de la propriété précédente.}
+\renvoipreuve{R20}
+
+% [R21]
+\begin{corol}{Bijectivité en dimension finie}{R21}
+Soient $E$ un $\K$-espace vectoriel \textbf{de dimension finie} et $u\in\mathcal{L}(E)$. Alors $u$ est bijectif si et seulement si $0$ n'est pas valeur propre de $u$.
+\end{corol}
+\principe{en dimension finie, un endomorphisme est injectif si et seulement s'il est bijectif.}
+\renvoipreuve{R21}
+
+\subsubsection{Stabilité des sous-espaces propres}
+
+% [R22]
+\begin{prop}{Stabilité et endomorphisme induit}{R22}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda$ une valeur propre de $u$. Alors :
+\begin{enumerate}[label=(\roman*)]
+\item $E_\lambda(u)$ est stable par $u$ ;
+\item l'endomorphisme induit par $u$ sur $E_\lambda(u)$ est l'homothétie de rapport $\lambda$.
+\end{enumerate}
+\end{prop}
+\principe{pour $x\in E_\lambda(u)$, on a $u(x)=\lambda x$, qui appartient encore à $E_\lambda(u)$ ; la même égalité décrit l'endomorphisme induit.}
+\renvoipreuve{R22}
+
+% [R23]
+\begin{encadre}{Remarque}
+\textbf{En dimension finie.} Soient $E$ de dimension $n\in\N^*$, $u\in\mathcal{L}(E)$, $\lambda$ une valeur propre de $u$, $q\in\intn{1}{n}$ la dimension de $E_\lambda(u)$ et $(e_1,\dots,e_q)$ une base de $E_\lambda(u)$. Soient $G$ un supplémentaire de $E_\lambda(u)$ dans $E$ et $(e_{q+1},\dots,e_n)$ une base de $G$. La base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ est adaptée à la décomposition en somme directe, et
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_q & R\\ O_{n-q} & S\end{pmatrix}\quad\text{où } R\in\mathcal{M}_{n-q,q}(\K) \text{ et } S\in\mathcal{M}_{n-q}(\K).\]
+\end{encadre}
+
+% [R24]
+\begin{prop}{Endomorphismes qui commutent (hors programme PTSI et PT)}{R24}
+Soient $u,v\in\mathcal{L}(E)$ tels que $u\circ v=v\circ u$. Alors tout sous-espace propre de $u$ est stable par $v$.
+\end{prop}
+\principe{pour $x\in E_\lambda(u)$, calculer $u(v(x))$ en échangeant $u$ et $v$.}
+\renvoipreuve{R24}
+
+\begin{encadre}{Remarque}
+Il n'est pas acquis que $v(x)$ soit un vecteur propre de $u$ : il se peut que $v(x)=0_E$. Lorsque $u$ et $v$ commutent, on pourra introduire l'endomorphisme induit par $v$ sur $E_\lambda(u)$.
+\end{encadre}
+
+% [R25]
+\renvoiexemple{R25}{vecteur propre commun à deux endomorphismes qui commutent}
+
+\subsubsection{Homothéties, projecteurs et symétries}
+
+% [R26]
+\begin{propriete}{Éléments propres d'une homothétie}{R26}
+Soient $E$ un $\K$-espace vectoriel non réduit à $\{0_E\}$, $\kappa\in\K$ et $h$ l'homothétie de rapport $\kappa$. Alors $\mathrm{Sp}(h)=\{\kappa\}$ et $E_\kappa(h)=E$.
+\end{propriete}
+\principe{un vecteur propre $x$ vérifie $(\kappa-\lambda)x=0_E$, ce qui impose $\lambda=\kappa$ ; réciproquement, tout vecteur vérifie $h(x)=\kappa x$.}
+\renvoipreuve{R26}
+
+% [R27]
+\begin{propriete}{Éléments propres d'un projecteur}{R27}
+Soient $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, non réduits à $\{0_E\}$, et $p$ le projecteur sur $F$ parallèlement à $G$ (ainsi $p\neq 0$ et $p\neq\mathrm{id}_E$). Alors $\mathrm{Sp}(p)=\{0,1\}$, $E_0(p)=G$ et $E_1(p)=F$.
+\end{propriete}
+\principe{l'égalité $p\circ p=p$ limite les valeurs propres à $0$ et $1$ ; réciproquement, les vecteurs de $F$ et de $G$ fournissent des vecteurs propres.}
+\renvoipreuve{R27}
+
+% [R29]
+\begin{center}
+\textit{Figure à extraire : L1, page 19, schéma d'une projection (plan $F=\mathrm{Im}\,p$, droite $G=\mathrm{Ker}\,p$, point $0_E$, vecteur $x$ et ses composantes $x_F$ et $x_G$).}
+\end{center}
+
+% [R28]
+\begin{propriete}{Éléments propres d'une symétrie}{R28}
+Soient $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, non réduits à $\{0_E\}$, et $s$ la symétrie par rapport à $F$ parallèlement à $G$ (ainsi $s\neq\mathrm{id}_E$ et $s\neq-\mathrm{id}_E$). Alors $\mathrm{Sp}(s)=\{-1,1\}$, $E_{-1}(s)=G$ et $E_1(s)=F$.
+\end{propriete}
+\principe{utiliser $s\circ s=\mathrm{id}_E$ pour limiter les valeurs propres à $-1$ et $1$ ; réciproquement, les vecteurs de $F$ sont invariants et ceux de $G$ sont changés en leur opposé.}
+\renvoipreuve{R28}
+
+% [R30]
+\begin{encadre}{Remarque}
+Lorsque $p(x)=x$, on dit que $x$ est un \textbf{vecteur invariant}. Pour le projecteur $p$ sur $F$ parallèlement à $G$, $F=\mathrm{Im}\,p$ est l'ensemble des vecteurs invariants par $p$ :
+\[F=\mathrm{Im}\,p=\{x\in E\mid p(x)=x\}=\mathrm{Ker}(p-\mathrm{id}_E).\]
+De même, pour la symétrie $s$, $E_1(s)=F$ est l'ensemble des vecteurs invariants par $s$. L'ensemble des vecteurs propres de $p$ associés à $1$ est $F\setminus\{0_E\}$, celui des vecteurs propres associés à $0$ est $G\setminus\{0_E\}$.
+\end{encadre}
+
+% [R31]
+\renvoiexemple{R31}{projection qui annule la dernière coordonnée}
+
+% [R32]
+\renvoiexemple{R32}{endomorphisme vérifiant $u^2=-u$}
+
+\subsubsection{Équation aux éléments propres en dimension quelconque}
+
+% [R33]
+\renvoimethode{R33}{valeurs propres en dimension infinie}
+
+% [R34]
+\renvoiexemple{R34}{un endomorphisme de l'espace des polynômes}
+
+% [R35]
+\renvoiexemple{R35}{dérivation des fonctions de classe infinie et liberté des exponentielles}
+
+% [R36]
+\renvoiexemple{R36}{dérivation des polynômes}
+
+% [R37]
+\renvoiexemple{R37}{dérivation des polynômes de degré au plus $n$}
+
+\subsection{Somme de sous-espaces propres}
+\subsubsection{Rappels sur les sommes directes}
+
+% [R38]
+\begin{defn}{Somme et somme directe de deux sous-espaces}{R38}
+Soient $F$ et $G$ deux sous-espaces vectoriels d'un espace vectoriel $E$.
+\begin{itemize}
+\item La \textbf{somme} de $F$ et $G$ est $F+G=\{x+y\mid x\in F,\ y\in G\}$.
+\item On dit que $F$ et $G$ sont \textbf{en somme directe} lorsque $F\cap G=\{0_E\}$.
+\item On dit que $F$ et $G$ sont \textbf{en somme directe dans} $E$ lorsque $F+G=E$ et $F\cap G=\{0_E\}$. On note alors $E=F\oplus G$.
+\end{itemize}
+\end{defn}
+
+% [R39]
+\begin{defn}{Somme et somme directe de plusieurs sous-espaces}{R39}
+Soient $F_1,\dots,F_r$ des sous-espaces vectoriels d'un espace vectoriel $E$.
+\begin{itemize}
+\item La \textbf{somme} de $F_1,\dots,F_r$ est $F_1+\dots+F_r=\{x_1+\dots+x_r\mid x_1\in F_1,\dots,x_r\in F_r\}$.
+\item On dit que $F_1,\dots,F_r$ sont \textbf{en somme directe} lorsque
+\[\forall x_1\in F_1,\ \dots,\ \forall x_r\in F_r,\quad x_1+\dots+x_r=0_E\implies x_1=0_E,\ \dots,\ x_r=0_E.\]
+\item On dit qu'ils sont \textbf{en somme directe dans} $E$ lorsqu'ils sont en somme directe et que $F_1+\dots+F_r=E$. On note alors $E=F_1\oplus\dots\oplus F_r$.
+\end{itemize}
+\end{defn}
+
+% [R40]
+\begin{prop}{Unicité de la décomposition}{R40}
+Les sous-espaces vectoriels $F_1,\dots,F_r$ de $E$ sont en somme directe si et seulement si, pour tout $x\in F_1+\dots+F_r$, il existe un unique $(x_1,\dots,x_r)\in F_1\times\dots\times F_r$ tel que $x=x_1+\dots+x_r$.
+
+En particulier, $E=F_1\oplus\dots\oplus F_r$ si et seulement si tout $x\in E$ admet une unique décomposition de cette forme.
+\end{prop}
+
+% [R41]
+\begin{prop}{Concaténation de bases}{R41}
+Soient $E$ un espace vectoriel de dimension finie, $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$ et, pour $i\in\intn{1}{r}$, $\mathcal{B}_i$ une base de $F_i$. Alors $E=F_1\oplus\dots\oplus F_r$ si et seulement si la concaténation $\mathcal{B}=\mathcal{B}_1\cup\dots\cup\mathcal{B}_r$ est une base de $E$.
+\end{prop}
+
+% [R42]
+\begin{prop}{Caractérisation par les dimensions}{R42}
+Soient $E$ un espace vectoriel de dimension finie et $F_1,\dots,F_r$ des sous-espaces vectoriels de $E$. Alors $F_1,\dots,F_r$ sont en somme directe si et seulement si
+\[\dim(F_1+\dots+F_r)=\dim F_1+\dots+\dim F_r.\]
+En particulier, si $E=F_1+\dots+F_r$, alors $F_1,\dots,F_r$ sont en somme directe dans $E$ si et seulement si $\dim E=\sum\limits_{i=1}^{r}\dim F_i$.
+\end{prop}
+
+% [R43]
+\renvoiexemple{R43}{droites engendrées par une famille libre ou une base}
+
+\subsubsection{Somme directe des sous-espaces propres}
+
+% [R44]
+\begin{prop}{Deux sous-espaces propres}{R44}
+Soient $u\in\mathcal{L}(E)$ et $\lambda,\mu$ deux valeurs propres de $u$ distinctes. Alors $E_\lambda(u)$ et $E_\mu(u)$ sont en somme directe, c'est-à-dire
+\[\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)\cap\mathrm{Ker}(u-\mu\,\mathrm{id}_E)=\{0_E\}.\]
+\end{prop}
+\principe{un vecteur $x$ de l'intersection vérifie $(\lambda-\mu)x=0_E$.}
+\renvoipreuve{R44}
+
+% [R45]
+\begin{thm}{Somme directe des sous-espaces propres}{R45}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$, $r\in\N^*$ et $\lambda_1,\dots,\lambda_r$ des valeurs propres de $u$ deux à deux \textbf{distinctes}. Alors les sous-espaces propres $E_{\lambda_1}(u),\dots,E_{\lambda_r}(u)$ sont en somme directe.
+\end{thm}
+\principe{récurrence sur $r$ ; partir d'une somme nulle, lui appliquer $u$, éliminer le dernier terme avec $\lambda_r$, puis conclure grâce aux valeurs propres distinctes.}
+\renvoipreuve{R45}
+
+% [R46]
+\begin{corol}{Somme sur le spectre}{R46}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$ de spectre fini (c'est le cas lorsque $E$ est de dimension finie). Alors la somme des sous-espaces propres est directe :
+\[\sum_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)=\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u).\]
+\end{corol}
+
+\subsubsection{Familles de vecteurs propres}
+
+% [R47]
+\begin{corol}{Liberté des familles de vecteurs propres}{R47}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$, $\lambda_1,\dots,\lambda_r$ des valeurs propres de $u$ deux à deux \textbf{distinctes} et, pour $i\in\intn{1}{r}$, $x_i$ un vecteur propre associé à $\lambda_i$. Alors la famille $(x_1,\dots,x_r)$ est libre.
+\end{corol}
+\principe{première méthode : concaténer des familles libres d'espaces en somme directe ; seconde méthode : récurrence sur $r$ en combinant la relation de liaison et son image par $u$.}
+\renvoipreuve{R47}
+
+% [R48]
+\begin{corol}{Nombre de valeurs propres en dimension finie}{R48}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. Alors $u$ admet au plus $n$ valeurs propres distinctes.
+\end{corol}
+\principe{des vecteurs propres associés à des valeurs propres distinctes forment une famille libre, qui a au plus $n$ éléments.}
+\renvoipreuve{R48}
+
+\begin{encadre}{Remarque}
+En dimension infinie, il peut exister une infinité de valeurs propres. Une autre justification du majorant $n$ repose sur le degré du polynôme caractéristique (voir la partie II).
+\end{encadre}
+
+% [R49]
+\renvoiexemple{R49}{trois valeurs propres et une base de vecteurs propres}

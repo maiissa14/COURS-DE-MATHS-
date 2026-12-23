@@ -1,0 +1,152 @@
+\partieannexe{I}{Éléments propres d'un endomorphisme}
+
+% [R9]
+\exemple{Droites invariantes de deux transformations du plan}{R9}
+\begin{enumerate}
+\item Soit
+\[h:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\2y\end{pmatrix}.\]
+L'application $h$ est une homothétie de $\R^2$ (centrée à l'origine). Si $\Delta$ est une droite passant par l'origine, elle est globalement invariante : si $M\in\Delta$, alors $h(M)\in\Delta$ (mais on n'a pas $h(M)=M$). N'importe quel vecteur $\binom{x}{y}$ est envoyé sur son double $2\binom{x}{y}$.
+\item Soit
+\[g:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&3\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\3y\end{pmatrix}.\]
+L'application $g$ n'est plus une homothétie. Cependant l'axe $(Ox)$ est globalement invariant par $g$ ; de même pour l'axe $(Oy)$. Un vecteur $\binom{x}{0}$ est envoyé sur son double $2\binom{x}{0}$, un vecteur $\binom{0}{y}$ sur son triple $3\binom{0}{y}$.
+\end{enumerate}
+Pour une matrice quelconque, il s'agit de voir comment on se ramène à ces situations géométriques simples : c'est ce qui amène aux notions de vecteur propre et de valeur propre.
+
+% [R11]
+\exemple{Vecteur propre d'une matrice d'ordre 3}{R11}
+Soit $A=\begin{pmatrix}5&-1&1\\-1&3&1\\-1&1&3\end{pmatrix}$ et $u$ l'endomorphisme de $\R^3$ canoniquement associé à $A$. Justifier que $x=(-1,-2,1)$ est un vecteur propre de $u$ (voir la méthode M\ref{me:R10}).
+
+Le vecteur $x$ est non nul. On a $A\begin{pmatrix}-1\\-2\\1\end{pmatrix}=\begin{pmatrix}-2\\-4\\2\end{pmatrix}$, ainsi $u(x)=2x$. Finalement, $x$ est un vecteur propre de $u$ associé à la valeur propre $2$.
+
+% [R25]
+\exemple{Endomorphismes qui commutent (hors programme PTSI et PT)}{R25}
+Soit $u$ un endomorphisme d'un $\C$-espace vectoriel $E$, $\lambda$ une valeur propre de $u$ et $v$ un endomorphisme de $E$ commutant avec $u$. On suppose que $\dim E_\lambda(u)=1$. Montrer que si $x$ est un vecteur propre de $u$ associé à $\lambda$, alors $x$ est un vecteur propre de $v$.
+
+Puisque $x$ est non nul, $(x)$ est une base de $E_\lambda(u)$, et donc $E_\lambda(u)=\mathrm{Vect}(x)$. Montrons que $E_\lambda(u)$ est stable par $v$. Soit $y\in E_\lambda(u)$. Puisque $u$ et $v$ commutent, on a, par linéarité de $v$ :
+\[u(v(y))=v(u(y))=v(\lambda y)=\lambda v(y).\]
+Finalement $v(y)\in E_\lambda(u)$ : $E_\lambda(u)=\mathrm{Vect}(x)$ est stable par $v$. On en déduit que $x$ est un vecteur propre de $v$.
+
+% [R31]
+\exemple{Projection qui annule la dernière coordonnée}{R31}
+Soit $p:\R^n\to\R^n$, $(x_1,\dots,x_{n-1},x_n)\mapsto(x_1,\dots,x_{n-1},0)$. Géométriquement, $p$ est une projection sur $\R^{n-1}\times\{0\}\subset\R^n$. Notons $e_1,\dots,e_n$ les vecteurs de la base canonique de $\R^n$. On a
+\[p(e_1)=e_1,\ p(e_2)=e_2,\ \dots,\ p(e_{n-1})=e_{n-1}\quad\text{et}\quad p(e_n)=0.\]
+Ainsi $e_1,\dots,e_{n-1}$ sont des vecteurs propres associés à la valeur propre $1$, et $e_n$ est un vecteur propre associé à la valeur propre $0$. Conclusion : $\mathrm{Sp}(p)=\{0,1\}$.
+
+Pour la valeur propre $0$, on a un seul vecteur propre $e_n=(0,\dots,0,1)$, ainsi $E_0(p)=\R e_n$. Pour la valeur propre $1$, on a $n-1$ vecteurs propres linéairement indépendants $e_1,\dots,e_{n-1}$. Plus précisément,
+\[E_1(p)=\mathrm{Ker}(p-\mathrm{id}_{\R^n})=\mathrm{Vect}(e_1,\dots,e_{n-1})=\{(x_1,\dots,x_{n-1},0)\in\R^n\mid x_1,\dots,x_{n-1}\in\R\}=\R^{n-1}\times\{0\}.\]
+On a bien
+\[\R^n=E_0(p)\oplus E_1(p)=\R e_n\oplus(\R^{n-1}\times\{0\}).\]
+
+% [R32]
+\exemple{Endomorphisme vérifiant $u^2=-u$}{R32}
+Soit $E$ un $\C$-espace vectoriel de dimension finie $n$. Soit $u:E\to E$ une symétrie, c'est-à-dire un endomorphisme qui vérifie $u^2=-u$. Montrons que, si $A$ est la matrice de $u$ dans une base, $\det(A-XI_n)$ est de la forme $\pm X^a(X+1)^b$ avec $a,b\ge 0$.
+
+Cherchons quelle peut être une valeur propre de $u$. Soit $\lambda\in\K$ une valeur propre et $x\in E\setminus\{0\}$ un vecteur propre associé. Alors
+\[\begin{aligned}
+u(x)=\lambda x&\implies u(u(x))=u(\lambda x)\\
+&\implies -u(x)=\lambda u(x)&&\text{car }u^2=-u\\
+&\implies -\lambda x=\lambda^2x&&\text{car $x$ vecteur propre}\\
+&\implies -\lambda=\lambda^2&&\text{car $x$ non nul}\\
+&\implies\lambda(\lambda+1)=0\\
+&\implies\lambda=0\ \text{ou}\ \lambda=-1.
+\end{aligned}\]
+Les seules valeurs propres possibles sont donc $0$ et $-1$. Comme les valeurs propres sont les racines du polynôme caractéristique (voir II.B, théorème~\ref{e:R71}), les seules racines possibles de $\det(A-XI_n)$ sont $0$ et $-1$. Donc $\det(A-XI_n)=\alpha X^a(X+1)^b$ où $\alpha\in\C^*$ et $a,b\ge 0$. Le coefficient dominant est $\pm 1$ (voir II.B). Ainsi $\det(A-XI_n)=\pm X^a(X+1)^b$.
+
+% [R34]
+\exemple{Un endomorphisme de l'espace des polynômes}{R34}
+Déterminer les valeurs propres de l'endomorphisme $u$ de $\R[X]$ défini par
+\[\forall Q\in\R[X],\quad u(Q)=(X^2-X)Q(1)+(X^2+X)Q(-1).\]
+(Voir la méthode M\ref{me:R33}.)
+
+\textit{Analyse.} Soit $\lambda\in\R$. Supposons que $\lambda$ soit une valeur propre de $u$. Il existe alors un polynôme $Q$ non nul tel que $u(Q)=\lambda Q$, soit
+\[\big(Q(1)+Q(-1)\big)X^2-\big(Q(1)-Q(-1)\big)X=\lambda Q.\qquad(*)\]
+On distingue deux cas suivant que $\lambda$ est nul ou non.
+
+Si $\lambda=0$, puisque $(X,X^2)$ est libre dans $\R[X]$, on a
+\[\begin{cases}Q(1)+Q(-1)=0\\Q(1)-Q(-1)=0\end{cases}\iff Q(1)=Q(-1)=0.\]
+Le polynôme $Q$ admet $1$ et $-1$ comme racines, donc il existe un polynôme $Q_1$ non nul tel que $Q=(X-1)(X+1)Q_1$.
+
+Si $\lambda\neq 0$, alors $Q=\dfrac{\big(Q(1)+Q(-1)\big)X^2-\big(Q(1)-Q(-1)\big)X}{\lambda}$ et $Q\in\mathrm{Vect}(X,X^2)$. Il existe ainsi $(a,b)\neq(0,0)$ tel que $Q=aX^2+bX$. La relation $(*)$ s'écrit alors
+\[2aX^2-2bX=\lambda(aX^2+bX).\]
+On en déduit $\begin{cases}a(\lambda-2)=0\\b(\lambda+2)=0\end{cases}$. Puisque $(a,b)\neq(0,0)$, ce système équivaut à
+\[\begin{cases}a\neq 0\\\lambda=2\\b=0\end{cases}\quad\text{ou}\quad\begin{cases}b\neq 0\\\lambda=-2\\a=0\end{cases}.\]
+Finalement, les valeurs propres possibles de $u$ sont $0$, $2$ et $-2$.
+
+\textit{Synthèse.} Soit $Q_1$ un polynôme non nul et posons $Q=(X-1)(X+1)Q_1$. Puisque $Q(1)=Q(-1)=0$, on a $u(Q)=0$ : $0$ est valeur propre de $u$. On a $u(X^2)=2X^2$, donc $2$ est valeur propre de $u$. On a $u(X)=-2X$, donc $-2$ est valeur propre de $u$.
+
+En résumé, $\mathrm{Sp}(u)=\{0,2,-2\}$ et de plus
+\[E_0(u)=\{(X^2-1)Q_1\mid Q_1\in\R[X]\},\quad E_2(u)=\mathrm{Vect}(X^2),\quad E_{-2}(u)=\mathrm{Vect}(X).\]
+
+% [R35]
+\exemple{Dérivation des fonctions de classe $C^\infty$}{R35}
+Soient $E=C^\infty(\R,\R)$ et $\partial$ l'endomorphisme de $E$ défini par $\partial(f)=f'$. Déterminer les valeurs propres de $\partial$ et les sous-espaces propres associés.
+
+Pour tout $\lambda\in\R$, on note $f_\lambda:t\mapsto e^{\lambda t}$. (Cet exemple est en dimension infinie.)
+
+\textbf{Résolution.} Soit $\lambda$ une valeur propre de $\partial$ et $f$ un vecteur propre associé ($f\neq 0$). Alors $\partial(f)=\lambda f=f'$, donc $f'=\lambda f$ : $f$ est solution de l'équation différentielle $y'-\lambda y=0$, dont les solutions sont les $t\mapsto\gamma e^{\lambda t}$ avec $\gamma\in\R$. Choisissons par exemple $f=f_\lambda$ : tous les réels sont candidats pour être valeur propre.
+
+Réciproquement, soit $\lambda\in\R$ : $\lambda$ est valeur propre de $\partial$ car la fonction $f_\lambda$ vérifie $\partial(f_\lambda)=\lambda f_\lambda$. Donc $\R\subset\mathrm{Sp}(\partial)$, donc $\mathrm{Sp}(\partial)=\R$.
+
+Soit $\lambda\in\R$ :
+\[f\in E_\lambda(\partial)\iff f'=\lambda f\iff\exists\gamma\in\R,\ f:t\mapsto\gamma e^{\lambda t}\iff f\in\mathrm{Vect}(f_\lambda).\]
+Donc $E_\lambda(\partial)=\mathrm{Vect}(f_\lambda)$ et $E_\lambda(\partial)=1$.
+
+\textbf{Liberté de la famille des exponentielles.} Tout réel $\lambda$ est valeur propre de $\partial$ et
+\[E_\lambda(\partial)=\mathrm{Ker}(\varphi-\lambda\,\mathrm{id}_E)=\{t\mapsto\gamma e^{\lambda t}\mid\gamma\in\R\}=\mathrm{Vect}(f_\lambda).\]
+On en déduit que la famille $(f_\lambda)_{\lambda\in\R}$ est libre : en particulier, si $\lambda_1<\lambda_2<\dots<\lambda_r$, la famille $(f_{\lambda_1},\dots,f_{\lambda_r})$ est libre.
+
+\textit{À retenir :} identifier une famille de vecteurs comme une famille de vecteurs propres peut être efficace pour justifier sa liberté.
+
+% [R36]
+\exemple{Dérivation des polynômes}{R36}
+Soient $E=\R[X]$ et $\partial$ l'endomorphisme de $E$ défini par $\partial(Q)=Q'$. Déterminer les valeurs propres de $\partial$ et les sous-espaces propres associés.
+
+\textbf{Méthode 1.} On utilise l'exemple de la dérivation des fonctions de classe $C^\infty$ en cherchant les fonctions polynomiales : seul $\lambda=0$ convient, et $E_0(\partial)=\mathrm{Vect}(1)=\R_0[X]$, $\mathrm{Sp}(\partial)=\{0\}$.
+
+\textbf{Méthode 2.} $\partial(Q)=\lambda Q\iff Q'=\lambda Q$, avec $Q\neq 0$. Notons $d=\deg Q$.
+\begin{itemize}
+\item Si $d=0$ : $Q$ est une constante non nulle, et l'équation s'écrit $0=\lambda\times$ constante, donc $\lambda=0$.
+\item Si $d\ge 1$ : $\deg Q'=\deg(\lambda Q)$, donc $d-1=\begin{cases}d&\text{si }\lambda\neq 0\\-\infty&\text{si }\lambda=0\end{cases}$.
+\end{itemize}
+
+\textbf{Méthode 3.} Soit $Q=\sum\limits_{k=0}^{d}a_kX^k$ avec $a_d\neq 0$. Si $d\neq 0$ :
+\[Q'=\sum_{k=0}^{d-1}(k+1)a_{k+1}X^k=\sum_{k=1}^{d}ka_kX^{k-1},\]
+\[\partial(Q)=\lambda Q\iff\sum_{k=0}^{d-1}(k+1)a_{k+1}X^k=\sum_{k=0}^{d}\lambda a_kX^k\]
+\[\iff\begin{cases}a_1=\lambda a_0&(k=0)\\2a_2=\lambda a_1&(k=1)\\\quad\vdots\\da_d=\lambda a_{d-1}&(k=d-1)\\0=\lambda a_d&(k=d)\end{cases}
+\iff\begin{cases}\lambda=0\\da_d=0\\\quad\vdots\\2a_2=0\\a_1=0\end{cases}
+\iff\lambda=0\text{ et }\deg(Q)=0\iff\lambda=0\text{ et }Q=a_0.\]
+
+\textbf{Conclusion.} Pour des questions de degré, seul $0$ est valeur propre et $E_0(\partial)=\mathrm{Ker}\,\partial=\R_0[X]=\mathrm{Vect}(1)$.
+
+% [R37]
+\exemple{Dérivation des polynômes de degré au plus $n$}{R37}
+Soient $E=\R_n[X]$ et $\partial:E\to E$, $Q\mapsto Q'$. Pour des raisons de degré,
+\[Q'=\lambda Q\implies\lambda=0\text{ et }Q\text{ constant}.\]
+De plus, tout polynôme constant non nul est un vecteur propre de $\partial$, de valeur propre associée $0$ ; donc $\mathrm{Sp}(\partial)=\{0\}$.
+
+% [R43]
+\exemple{Droites engendrées par une famille libre ou par une base}{R43}
+\begin{itemize}
+\item Si $(x_1,\dots,x_n)$ est une famille libre de $E$, alors les droites $\K x_1,\dots,\K x_n$ sont en somme directe.
+\item Si $(x_1,\dots,x_n)$ est une base de $E$, alors les droites $\K x_1,\dots,\K x_n$ sont en somme directe dans $E$ : $E=\K x_1\oplus\dots\oplus\K x_n$.
+\end{itemize}
+La notion de somme directe généralise celle de base.
+
+% [R49]
+\exemple{Trois valeurs propres et une base de vecteurs propres}{R49}
+Soit $u:\R^3\to\R^3$ définie par
+\[u(x,y,z)=(-2x-2y+2z,\ -3x-y+3z,\ -x+y+z).\]
+\textbf{Écriture matricielle.} $u$ s'écrit $u(V)=AV$ avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}$ et $A=\begin{pmatrix}-2&-2&2\\-3&-1&3\\-1&1&1\end{pmatrix}$.
+
+\textbf{Valeur propre $-4$.} Le vecteur $V_1=(1,1,0)$ vérifie $u(1,1,0)=(-4,-4,0)$, soit $u(V_1)=-4V_1$ : $V_1$ est un vecteur propre associé à $\lambda_1=-4$. Avec les matrices, on considère $V_1$ comme un vecteur colonne et on calcule $AV_1=-4V_1$.
+
+\textbf{Valeur propre $2$.} Il s'agit de trouver un vecteur non nul dans $\mathrm{Ker}(u-2\,\mathrm{id}_{\R^3})$. On calcule
+\[A-2I_3=\begin{pmatrix}-4&-2&2\\-3&-3&3\\-1&1&-1\end{pmatrix}.\]
+Le vecteur $V_2=(0,1,1)$ est dans le noyau de $A-2I_3$, donc $u(V_2)=2V_2$ : $V_2$ est un vecteur propre associé à $\lambda_2=2$.
+
+\textbf{Valeur propre $0$.} On trouve de même que $V_3=(1,0,1)$ vérifie $u(V_3)=(0,0,0)=0\cdot V_3$ : $V_3$ est un vecteur propre associé à $\lambda_3=0$.
+
+\textbf{Conclusion.} On a trouvé $3$ valeurs propres, et il ne peut y en avoir plus car $A$ est de taille $3\times 3$ : $\mathrm{Sp}(u)=\{-4,2,0\}$.
+
+D'après le corollaire~\ref{e:R47}, $(V_1,V_2,V_3)$ est une famille libre de $\R^3$ (ce que l'on vérifie par un calcul direct). Trois vecteurs indépendants de $\R^3$ forment une base : $(V_1,V_2,V_3)$ est une base de vecteurs propres de $\R^3$. On peut écrire
+\[\R^3=\R V_1\oplus\R V_2\oplus\R V_3\quad\text{ou encore}\quad\R^3=E_{-4}(u)\oplus E_2(u)\oplus E_0(u).\]
