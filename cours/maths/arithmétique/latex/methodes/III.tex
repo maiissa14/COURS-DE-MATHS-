@@ -1,0 +1,50 @@
+\partieannexe{III}{Bézout, entiers premiers entre eux et Gauss}
+
+% [R67]
+\begin{methode}{Coefficients de Bézout par l'algorithme d'Euclide (hors programme PTSI et PT)}{R67}
+\seraccrocheA{III.A.2}
+\Pour trouver $d=a\wedge b$ et un couple $(u,v)$ de coefficients de Bézout de deux entiers $a$ et $b$.
+\begin{enumerate}
+\item On pose $a_0=a$, $a_1=b$ et l'on effectue les divisions euclidiennes successives de $a_{k-1}$ par $a_k$ jusqu'à obtenir un reste nul :
+\[\begin{aligned}
+a_0&=q_1a_1+a_2\\
+a_1&=q_2a_2+a_3\\
+&\ \,\vdots\\
+a_{N-3}&=q_{N-2}a_{N-2}+a_{N-1}\\
+a_{N-2}&=q_{N-1}a_{N-1}+a_N\\
+a_{N-1}&=q_Na_N+a_{N+1}\qquad\text{avec}\quad a_{N+1}=0.
+\end{aligned}\]
+Le PGCD de $a$ et $b$ est alors $d=a_N$.
+\item L'avant-dernière équation donne immédiatement $a_N=a_{N-2}-q_{N-1}a_{N-1}$, soit
+\[d=u_{N-1}a_{N-2}+v_{N-1}a_{N-1}\quad\text{avec}\quad(u_{N-1},v_{N-1})=(1,-q_{N-1}).\]
+\item En utilisant l'équation précédente, on exprime $a_{N-1}$ en fonction de $a_{N-3}$ et $a_{N-2}$, ce qui donne une nouvelle relation du type $d=u_{N-2}a_{N-3}+v_{N-2}a_{N-2}$.
+\item De proche en proche, on arrive à la relation de Bézout $d=u_1a_0+v_1a_1$ cherchée : on prend $(u,v)=(u_1,v_1)$.
+\item On vérifie à la fin que $au+bv=d$.
+\end{enumerate}
+\textbf{Présentation :} on écrit les divisions en colonne à gauche et, en face, les expressions de $d$ à droite, que l'on remplit de \emph{bas en haut} en partant de la dernière ligne où le reste est non nul.
+\end{methode}
+
+% [R83]
+\begin{methode}{Se ramener à des entiers premiers entre eux}{R83}
+\seraccrocheA{III.B.2}
+\Pour étudier deux entiers $a$ et $b$ non tous les deux nuls, on les divise par leur PGCD.
+\begin{enumerate}
+\item On calcule $d=a\wedge b$.
+\item On pose $a'=\dfrac{a}{a\wedge b}$ et $b'=\dfrac{b}{a\wedge b}$.
+\item On écrit alors $a=da'$ et $b=db'$, avec $a',b'\in\Z$ et $a'\wedge b'=1$.
+\end{enumerate}
+\end{methode}
+
+% [R104]
+\begin{methode}{\texorpdfstring{Résoudre $ax+by=c$}{Résoudre ax + by = c} en nombres entiers (hors programme PTSI et PT)}{R104}
+\seraccrocheA{III.E.2}
+\Pour résoudre $(E)$ : $ax+by=c$, d'inconnue $(x,y)\in\Z^2$, avec $a$ et $b$ non nuls.
+\begin{enumerate}
+\item \textbf{Existence.} Par l'algorithme d'Euclide, on calcule $d=a\wedge b$. L'équation a des solutions si, et seulement si, $d$ divise $c$.
+\item \textbf{Solution particulière.} Par la remontée de l'algorithme d'Euclide, on obtient $(u,v)$ tel que $au+bv=d$. En multipliant par l'entier $c/d$, on obtient une solution particulière $(x_0,y_0)$.
+\item \textbf{Toutes les solutions.} Soit $(x,y)$ une solution. En soustrayant les égalités $ax+by=c$ et $ax_0+by_0=c$, on obtient $a(x-x_0)+b(y-y_0)=0$. On simplifie par $d$, en notant $a=da'$ et $b=db'$ :
+\[a'(x-x_0)=-b'(y-y_0).\]
+Comme $a'\wedge b'=1$, le lemme de Gauss donne $a'\mid y-y_0$ : il existe $k\in\Z$ tel que $y-y_0=a'k$, puis $x-x_0=-b'k$. Réciproquement, on vérifie que tout couple $(x_0-b'k,\;y_0+a'k)$, avec $k\in\Z$, est solution.
+\end{enumerate}
+\textbf{Attention :} ne pas oublier de simplifier par le PGCD, sinon la suite du raisonnement serait fausse. Vérifier le résultat avec une valeur de $k$.
+\end{methode}

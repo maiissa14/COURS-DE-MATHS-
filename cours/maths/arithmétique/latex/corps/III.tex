@@ -1,0 +1,270 @@
+\section{Bézout, entiers premiers entre eux et Gauss}
+Cette partie relie le PGCD aux combinaisons $au+bv$, puis en déduit le lemme de Gauss et ses conséquences.
+
+\subsection{Coefficients de Bézout}
+
+\subsubsection{Existence des coefficients de Bézout}
+
+% [R63]
+\begin{thm}{Coefficients de Bézout (hors programme PTSI et PT)}{R63}
+Soit $a$ et $b$ deux entiers relatifs. Il existe des entiers relatifs $u$ et $v$ tels que
+\[au+bv=a\wedge b.\]
+Un tel couple $(u,v)$ est appelé un couple de \textbf{coefficients de Bézout} de $a$ et $b$.
+\end{thm}
+\principe{quitte à remplacer $a$ par $|a|$ et $b$ par $|b|$, se ramener à des entiers naturels ; raisonner par récurrence sur $b$ ; écrire la division euclidienne $a=bq+r$ ; à partir d'un couple $(u',v')$ tel que $bu'+rv'=a\wedge b=b\wedge r$, construire $u$ et $v$.}
+\renvoipreuve{R63}
+
+% [R64]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Il n'y a pas unicité d'un tel couple de coefficients de Bézout. En effet, si $(u,v)$ est un tel couple et $d=a\wedge b$, alors $(u-b,v+a)$ en est un autre, car $a(u-b)+b(v+a)=d$.
+\end{encadre}
+
+% [R65]
+\begin{corol}{Diviseur commun et PGCD}{R65}
+Soit $a$, $b$ et $d$ des entiers relatifs. Si $d\mid a$ et $d\mid b$, alors $d\mid a\wedge b$.
+\end{corol}
+\principe{les nombres $au$ et $bv$ sont divisibles par $d$, donc leur somme aussi ; choisir pour $(u,v)$ des coefficients de Bézout.}
+\renvoipreuve{R65}
+\renvoiexemple{R66}{4 divise 16 et 24}
+
+\subsubsection{Obtention par l'algorithme d'Euclide}
+
+% [R67]
+Lorsque l'on connaît un couple de coefficients de Bézout de $b$ et $r$, avec $a=bq+r$, on connaît un couple de coefficients de Bézout de $a$ et $b$. Dans l'algorithme d'Euclide, il suffit donc de remonter les calculs en partant de la fin.
+\renvoimethode{R67}{coefficients de Bézout par remontée de l'algorithme d'Euclide}
+
+% [R68]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Dans la remontée, il faut bien reformater chaque ligne avant de remplacer le reste suivant. Il ne faut pas oublier de vérifier le résultat final : c'est rapide et cela assure que les calculs sont exacts.
+\end{encadre}
+\renvoiexemple{R69}{coefficients de Bézout de 19 et 7}
+\renvoiexemple{R71}{coefficients de Bézout de 600 et 124}
+\renvoiexemple{R73}{coefficients de Bézout de 9945 et 3003}
+
+\subsection{Entiers premiers entre eux}
+
+\subsubsection{Définition et identité de Bézout}
+
+% [R75]
+\begin{defn}{Entiers premiers entre eux}{R75}
+Soit $a$ et $b$ deux entiers relatifs. On dit que $a$ et $b$ sont \textbf{premiers entre eux} lorsque le seul diviseur positif commun à $a$ et $b$ est $1$, c'est-à-dire lorsque $a\wedge b=1$.
+\end{defn}
+
+% [R76]
+\begin{propriete}{Diviseurs d'entiers premiers entre eux}{R76}
+Soit $a$ et $b$ deux entiers relatifs. Si $a$ et $b$ sont premiers entre eux, alors tout diviseur de $a$ est premier avec tout diviseur de $b$.
+\end{propriete}
+
+% [R77]
+\begin{thm}{Identité de Bézout (hors programme PTSI et PT)}{R77}
+Soit $a$ et $b$ deux entiers relatifs. Alors
+\[a\wedge b=1\iff\exists(u,v)\in\Z^2\quad au+bv=1.\]
+\end{thm}
+\principe{le sens direct résulte de l'existence des coefficients de Bézout ; pour la réciproque, tout diviseur commun à $a$ et $b$ divise $au+bv=1$.}
+\renvoipreuve{R77}
+\renvoiexemple{R78}{deux entiers consécutifs sont premiers entre eux}
+
+% [R79]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+Dans la suite, on note $e$ la valeur d'une combinaison $au+bv$. Si l'on trouve deux entiers relatifs $u$ et $v$ tels que $au+bv=e$, cela n'implique \textbf{pas} que $e=a\wedge b$. On sait seulement que $a\wedge b$ divise $e$.
+\end{encadre}
+\renvoiexemple{R80}{une combinaison qui ne donne pas le PGCD}
+
+\subsubsection{Division par le PGCD}
+
+% [R81]
+\begin{prop}{Division par le PGCD}{R81}
+Soit $(a,b)\in\Z^2$ et $d=a\wedge b$. Alors il existe deux entiers relatifs $a'$ et $b'$ premiers entre eux tels que
+\[a=da'\quad\text{et}\quad b=db'.\]
+\end{prop}
+\principe{l'existence de $a'$ et $b'$ est immédiate ; pour montrer qu'ils sont premiers entre eux, utiliser une relation de Bézout entre $a$ et $b$, puis la diviser par $d$.}
+\renvoipreuve{R81}
+
+% [R82]
+\begin{prop}{Écriture sous forme irréductible d'une fraction}{R82}
+Soit $(a,b)\in\N\times\N^*$, $d=a\wedge b$ et $(a',b')\in\N\times\N^*$ tel que $a=a'd$ et $b=b'd$. Alors
+\[\frac{a}{b}=\frac{a'}{b'}\quad\text{et}\quad a'\wedge b'=1.\]
+On dit que $\dfrac{a'}{b'}$ est une \textbf{fraction irréductible}.
+\end{prop}
+\principe{simplifier par $d\neq0$ ; remarquer que $(a'\wedge b')d$ est un diviseur commun à $a$ et $b$ ; conclure par maximalité de $d$.}
+\renvoipreuve{R82}
+
+% [R83]
+Pour étudier deux entiers non tous les deux nuls, on peut se ramener à deux entiers premiers entre eux.
+\renvoimethode{R83}{se ramener à des entiers premiers entre eux}
+
+% [R84]
+\begin{encadre}{Remarque}
+Réciproquement, si $a=ka'$ et $b=kb'$, avec $a'\wedge b'=1$ et $k\in\N^*$, alors $a\wedge b=k$ (voir le résultat~\ref{e:R38}).
+\end{encadre}
+
+\subsubsection{Produits et puissances}
+
+% [R85]
+\begin{prop}{Entier premier avec deux facteurs (hors programme PTSI et PT)}{R85}
+Soit $a$, $b$ et $c$ trois entiers relatifs. Si $a\wedge b=a\wedge c=1$, alors $a\wedge(bc)=1$.
+\end{prop}
+\principe{multiplier les identités de Bézout correspondant aux couples $(a,b)$ et $(a,c)$.}
+\renvoipreuve{R85}
+
+% [R86]
+\begin{corol}{Entier premier avec un produit (hors programme PTSI et PT)}{R86}
+Soit $a$ un entier relatif, $k\in\N^*$ et $b_1,\dots,b_k$ des entiers relatifs. Alors
+\[(b_1\cdots b_k)\wedge a=1\iff\forall i\in\intn{1}{k}\quad b_i\wedge a=1.\]
+Autrement dit, un produit est premier avec $a$ si, et seulement si, chacun de ses facteurs est premier avec $a$.
+\end{corol}
+\principe{chaque $b_i$ divise le produit, ce qui donne le sens direct ; la réciproque se démontre par récurrence sur le nombre de facteurs.}
+\renvoipreuve{R86}
+
+% [R87]
+\begin{corol}{Puissances d'entiers premiers entre eux (hors programme PTSI et PT)}{R87}
+Si $a$ et $b$ sont deux entiers relatifs premiers entre eux, alors
+\[\forall(m,n)\in\N^2\quad a^m\wedge b^n=1.\]
+\end{corol}
+
+\subsection{Extension à un nombre fini d'entiers}
+
+\subsubsection{PGCD de plusieurs entiers}
+
+% [R88]
+\begin{defn}{PGCD d'une famille d'entiers (hors programme PTSI et PT)}{R88}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,0,\dots,0)\}$. On appelle \textbf{PGCD} de $a_1,\dots,a_k$ le plus grand diviseur positif commun à tous les $a_i$.
+\end{defn}
+
+% [R89]
+\begin{encadre}{Remarques (hors programme PTSI et PT)}
+\begin{itemize}
+\item L'existence est justifiée par le fait que l'ensemble des diviseurs positifs communs à tous les $a_i$ est non vide (puisqu'il contient $1$), et majoré, par exemple par $\max(|a_1|,\dots,|a_k|)$.
+\item Lorsque $k=1$, le PGCD est évidemment $d=|a_1|$.
+\item Si l'un des $a_i$ est nul, on peut le supprimer de la famille sans changer le PGCD, puisque tout entier est un diviseur de $0$. On pourra donc dans la suite se limiter au cas où tous les $a_i$ sont non nuls.
+\end{itemize}
+\end{encadre}
+
+% [R90]
+\begin{prop}{Diviseurs communs d'une famille (hors programme PTSI et PT)}{R90}
+Soit $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur PGCD. On a
+\[\mathcal{D}(d)=\bigcap_{i=1}^{k}\mathcal{D}(a_i).\]
+\end{prop}
+\principe{se ramener à des entiers tous non nuls ; raisonner par récurrence sur $k$ ; montrer que le PGCD de $(a_1,\dots,a_{k+1})$ est $d'\wedge a_{k+1}$, où $d'$ est le PGCD de $(a_1,\dots,a_k)$.}
+\renvoipreuve{R90}
+
+% [R91]
+\begin{propriete}{Notation et calcul par récurrence (hors programme PTSI et PT)}{R91}
+Soit $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. On note $a_1\wedge\cdots\wedge a_k$ ou $\displaystyle\bigwedge_{i=1}^{k}a_i$ leur PGCD.
+
+Lorsque $a_1,\dots,a_{k+1}$ sont tous non nuls, on a
+\[a_1\wedge a_1\wedge\cdots\wedge a_{k+1}=(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1},\]
+ce qui permet de calculer le PGCD par récurrence.
+\end{propriete}
+
+\subsubsection{Identité de Bézout}
+
+% [R92]
+\begin{prop}{Identité de Bézout pour plusieurs entiers (hors programme PTSI et PT)}{R92}
+Soit $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur PGCD. On a l'\textbf{identité de Bézout} :
+\[\exists(u_1,\dots,u_k)\in\Z^k\quad d=a_1u_1+\cdots+a_ku_k.\]
+\end{prop}
+\principe{raisonner par récurrence sur $k$ en utilisant la relation $(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1}=a_1\wedge\cdots\wedge a_{k+1}$ et l'identité de Bézout pour deux entiers.}
+\renvoipreuve{R92}
+
+\subsubsection{Entiers premiers entre eux dans leur ensemble}
+
+% [R93]
+\begin{defn}{Entiers premiers entre eux dans leur ensemble (hors programme PTSI et PT)}{R93}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. On dit que les entiers $a_1,\dots,a_k$ sont \textbf{premiers entre eux dans leur ensemble} lorsqu'ils n'ont pas de diviseurs communs autres que $1$ ou $-1$, c'est-à-dire lorsque leur PGCD est égal à $1$.
+\end{defn}
+
+% [R94]
+\begin{defn}{Entiers premiers entre eux deux à deux (hors programme PTSI et PT)}{R94}
+Soit $k\geq2$ et $(a_1,\dots,a_k)\in\Z^k$. On dit que les entiers $a_i$ sont \textbf{premiers entre eux deux à deux} lorsque
+\[\forall(i,j)\in\intn{1}{k}^2\quad i\neq j\implies a_i\wedge a_j=1.\]
+\end{defn}
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+Il ne faut pas confondre « premiers entre eux dans leur ensemble » et « premiers entre eux deux à deux ». Si les $a_i$ sont premiers entre eux deux à deux, alors ils sont premiers entre eux dans leur ensemble, mais la \textbf{réciproque est fausse}.
+\end{encadre}
+\renvoiexemple{R95}{6, 10 et 15}
+
+% [R96]
+\begin{prop}{Identité de Bézout et premiers entre eux dans leur ensemble (hors programme PTSI et PT)}{R96}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. Les entiers $a_1,\dots,a_k$ sont premiers entre eux dans leur ensemble si, et seulement si, il existe une famille $(u_i)_{1\leq i\leq k}$ d'entiers relatifs telle que
+\[\sum_{i=1}^{k}u_ia_i=1.\]
+\end{prop}
+\principe{le sens direct résulte de l'identité de Bézout pour plusieurs entiers ; la réciproque est évidente.}
+\renvoipreuve{R96}
+
+\subsection{Lemme de Gauss et conséquences}
+
+\subsubsection{Lemme de Gauss}
+
+% [R97]
+\begin{thm}{Lemme de Gauss (hors programme PTSI et PT)}{R97}
+Soit $a$, $b$ et $c$ trois entiers relatifs. Si $a$ divise $bc$ et si $a$ est premier avec $b$, alors $a$ divise $c$.
+\end{thm}
+\principe{écrire $c=acu+bcv$ à l'aide d'une relation de Bézout $au+bv=1$ ; observer que $a$ divise les deux termes.}
+\renvoipreuve{R97}
+\renvoiexemple{R98}{4 divise 7c}
+
+\subsubsection{Forme irréductible d'un rationnel}
+
+% [R99]
+Dans la suite, on note $x$ un nombre rationnel (la lettre $r$ désignant un reste) et $\dfrac{a_1}{b_1}$ une autre écriture de $x$.
+
+\begin{prop}{Forme irréductible d'un rationnel (hors programme PTSI et PT)}{R99}
+Soit $x\in\Q$.
+\begin{enumerate}
+\item Il existe un couple $(a,b)\in\Z\times\N^*$ tel que $x=a/b$, avec $a$ et $b$ premiers entre eux. La fraction $a/b$ est alors appelée \textbf{forme irréductible} de $x$.
+\item Si $(a_1,b_1)\in\Z\times\Z^*$ est un autre couple tel que $x=a_1/b_1$, alors $a\mid a_1$ et $b\mid b_1$.
+\item En particulier, $x$ admet une unique forme irréductible.
+\end{enumerate}
+\end{prop}
+\principe{pour obtenir une forme irréductible, diviser le numérateur et le dénominateur par leur PGCD ; l'unicité est une conséquence du lemme de Gauss.}
+\renvoipreuve{R99}
+
+\subsubsection{Relation entre PGCD et PPCM}
+
+% [R100]
+\begin{prop}{PPCM de deux entiers premiers entre eux}{R100}
+Soit $a$ et $b$ deux entiers naturels non nuls. Si $a$ et $b$ sont premiers entre eux, alors $a\vee b=ab$, et en particulier
+\[\forall n\in\Z\quad (a\mid n\ \text{et}\ b\mid n)\implies ab\mid n.\]
+\end{prop}
+\principe{écrire $n=ka$ ; comme $b$ divise $ka$ et est premier avec $a$, le lemme de Gauss donne $b\mid k$.}
+\renvoipreuve{R100}
+
+% [R101]
+\begin{prop}{PGCD et PPCM de deux entiers naturels}{R101}
+Soit $a$ et $b$ deux entiers naturels non nuls. On a
+\[(a\vee b)(a\wedge b)=ab.\]
+\end{prop}
+\principe{écrire $a=da'$ et $b=db'$ avec $d=a\wedge b$ et appliquer le cas des entiers premiers entre eux ; ou bien comparer les exposants des décompositions en facteurs premiers.}
+\renvoipreuve{R101}
+
+% [R102]
+\begin{prop}{PGCD et PPCM de deux entiers relatifs}{R102}
+Soit $a$ et $b$ deux entiers relatifs non tous les deux nuls. On a
+\[(a\wedge b)\,(a\vee b)=|ab|.\]
+\end{prop}
+\principe{poser $d=a\wedge b$ et $m=|ab|/d$ ; vérifier que $m$ est un multiple commun à $a$ et $b$ ; montrer, avec le lemme de Gauss, que $m$ divise tout multiple commun.}
+\renvoipreuve{R102}
+
+\subsection{\texorpdfstring{Équation $ax+by=c$}{Équation ax + by = c}}
+
+Dans cette section, la lettre $x$ ne désigne plus un rationnel : $x$ et $y$ sont les inconnues entières de l'équation.
+
+\subsubsection{Existence et forme des solutions}
+
+% [R103]
+\begin{prop}{\texorpdfstring{Équation $ax+by=c$}{Équation ax + by = c} (hors programme PTSI et PT)}{R103}
+Soit $(a,b)\in\Z^2\setminus\{(0,0)\}$, $c\in\Z$, et l'équation
+\[(E)\qquad ax+by=c,\qquad (x,y)\in\Z^2.\]
+\begin{enumerate}
+\item L'équation $(E)$ possède des solutions si, et seulement si, $a\wedge b$ divise $c$.
+\item Si $a\wedge b$ divise $c$, alors $(E)$ possède une infinité de solutions, qui sont exactement les couples $(x,y)=(x_0+\alpha k,\;y_0+\beta k)$, avec $x_0$, $y_0$, $\alpha$, $\beta$ des entiers fixés et $k$ parcourant $\Z$.
+\end{enumerate}
+\end{prop}
+
+\subsubsection{Résolution pratique}
+
+% [R104]
+La résolution se mène en trois étapes. Il est bon de refaire toutes les étapes de la démonstration à chaque fois.
+\renvoimethode{R104}{résoudre une équation ax + by = c}
+\renvoiexemple{R105}{résolution de 161x + 368y = 115}
