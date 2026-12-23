@@ -1,0 +1,87 @@
+\partieannexe{V}{Espaces vectoriels de dimension finie}
+
+% [R241]
+\begin{methode}{Reconnaître un espace de dimension finie}{R241}
+\seraccrocheA{V.A.1}
+\Pour savoir si un espace vectoriel est de dimension finie, on peut l'écrire sous la forme $\operatorname{Vect}(x_1,\dots,x_p)$. On peut aussi regarder si une base (par exemple la base canonique) contient un nombre fini de vecteurs.
+\end{methode}
+
+% [R250]
+\begin{methode}{Extraire une base d'une famille génératrice}{R250}
+\seraccrocheA{V.A.2}
+\Pour extraire une base d'un espace vectoriel, on en détermine une famille génératrice et on enlève un par un des vecteurs qui sont combinaisons linéaires des autres.
+\end{methode}
+
+% [R257]
+\begin{methode}{Montrer qu'un espace est de dimension infinie}{R257}
+\seraccrocheA{V.B.1}
+\Pour prouver que $E$ est de dimension infinie, il suffit de prouver que, pour tout $p\in\N^*$, il existe dans $E$ une famille libre de cardinal $p$.
+\end{methode}
+
+% [R263]
+\begin{methode}{Déterminer la dimension d'un espace vectoriel}{R263}
+\seraccrocheA{V.B.2}
+\Pour montrer que $E$ est de dimension finie et calculer sa dimension, on peut parfois utiliser des opérations. C'est notamment le cas lorsque :
+\begin{itemize}
+\item $E$ est un produit cartésien (hors programme PTSI) : $\dim(F\times G)=\dim F+\dim G$ ;
+\item $E$ est une somme directe : $\dim(F\oplus G)=\dim F+\dim G$ ;
+\item $E$ est une intersection : $\dim(F\cap G)=\dim F+\dim G-\dim(F\cap G)$.
+\end{itemize}
+Mais on utilise le plus souvent l'une des méthodes suivantes :
+\begin{itemize}
+\item déterminer une base $\mathcal{B}$ de $E$ (une famille à la fois libre et génératrice) : $\dim E$ est égal au nombre de vecteurs de $\mathcal{B}$ ;
+\item construire un isomorphisme entre $E$ et un espace vectoriel de référence $F$, et conclure que $E$ est de dimension finie avec $\dim E=\dim F$.
+\end{itemize}
+Le théorème de la dimension assure que, si l'on choisit une base différente, les deux bases ont le même nombre d'éléments.
+\end{methode}
+
+% [R274]
+\begin{methode}{Encadrer la dimension}{R274}
+\seraccrocheA{V.B.4}
+\Pour encadrer la dimension, on considère une famille $(x_1,\dots,x_p)$ de $p$ éléments d'un espace vectoriel $E$ de dimension finie.
+\begin{itemize}
+\item Si la famille $(x_1,\dots,x_p)$ est génératrice de $E$, alors $\dim E\le p$.
+\item Si la famille $(x_1,\dots,x_p)$ est libre, alors $\dim E\ge p$.
+\end{itemize}
+\end{methode}
+
+% [R296]
+\begin{methode}{Montrer l'égalité de deux espaces vectoriels}{R296}
+\seraccrocheA{V.D.1}
+\Pour prouver que deux espaces vectoriels de dimension finie sont égaux, il suffit de montrer une inclusion et l'égalité des dimensions.
+\end{methode}
+
+% [R304]
+\begin{methode}{Reconnaître un hyperplan (hors programme PTSI)}{R304}
+\seraccrocheA{V.D.2}
+\Pour justifier qu'une partie $F$ de $\K^n$ est un sous-espace vectoriel de $\K^n$, on peut reconnaître que $F$ est un hyperplan (théorème~\ref{e:R303}).
+\end{methode}
+
+% [R311]
+\begin{methode}{Construire un supplémentaire par la base incomplète}{R311}
+\seraccrocheA{V.D.3}
+\Pour construire un supplémentaire d'un sous-espace $F$ d'un espace vectoriel $E$ de dimension finie :
+\begin{enumerate}
+\item on construit une base $\mathcal{F}$ de $F$ ; alors $\mathcal{F}$ est une famille libre de vecteurs de $E$ ;
+\item d'après le théorème de la base incomplète, $\mathcal{F}$ peut se compléter en une base de $E$ : il existe une famille $\mathcal{H}$ de vecteurs de $E$ telle que $\mathcal{B}=\mathcal{F}\cup\mathcal{H}$ est une base de $E$ ;
+\item on pose $G=\operatorname{Vect}(\mathcal{H})$ ; alors $G$ est un supplémentaire de $F$ dans $E$ : $E=F\oplus G$.
+\end{enumerate}
+En pratique, lorsque $E$ est rapporté à une base $\mathcal{B}$, on peut toujours compléter $\mathcal{F}$ en une base de $E$ en lui ajoutant des vecteurs de $\mathcal{B}$.
+\end{methode}
+
+% [R312]
+\begin{methode}{Construire un supplémentaire par une matrice échelonnée}{R312}
+\seraccrocheA{V.D.3}
+\Pour construire un supplémentaire, connaissant une base $(e_1,\dots,e_n)$ de $E$, on se donne une famille libre de vecteurs $(x_1,\dots,x_p)$. On écrit la matrice des coordonnées des $p$ vecteurs et on l'échelonne. Puis on complète par des vecteurs de la base de départ afin d'avoir une matrice échelonnée d'ordre $n$.
+\end{methode}
+
+% [R325]
+\begin{methode}{Montrer que deux sous-espaces sont supplémentaires}{R325}
+\seraccrocheA{V.D.5}
+\Pour montrer que deux sous-espaces $F$ et $G$ d'un espace vectoriel $E$ de dimension finie sont supplémentaires, on peut :
+\begin{itemize}
+\item utiliser la caractérisation dimensionnelle (théorème~\ref{e:R324}) : on montre que $F\cap G=\{0_E\}$, puis que $\dim F+\dim G=\dim E$ ;
+\item utiliser une caractérisation par les bases : on construit une base $\mathcal{B}_F$ de $F$ et une base $\mathcal{B}_G$ de $G$, puis on montre que $\mathcal{B}_F\cup\mathcal{B}_G$ est une base de $E$.
+\end{itemize}
+Ici, $\mathcal{B}_F\cup\mathcal{B}_G$ désigne, abusivement, la famille composée des vecteurs de $\mathcal{B}_F$ et de $\mathcal{B}_G$.
+\end{methode}

@@ -1,0 +1,501 @@
+\section{Espaces vectoriels de dimension finie}
+
+Cette partie montre l'existence de bases, définit la dimension et l'utilise pour étudier les familles finies de vecteurs et les sous-espaces vectoriels. On y désigne par $\K$ le corps $\R$ ou $\C$ et par $E$ un $\K$-espace vectoriel.
+
+\subsection{Existence de bases}
+
+\subsubsection{Espaces de dimension finie}
+
+% [R238]
+\begin{defn}{Dimension finie, dimension infinie}{R238}
+Soit $E$ un $\K$-espace vectoriel. On dit que $E$ est \textbf{de dimension finie} lorsqu'il admet une famille génératrice finie. Dans le cas contraire, on dit que $E$ est \textbf{de dimension infinie}.
+\end{defn}
+
+% [R239]
+\begin{encadre}{Remarque}
+Une base étant en particulier une famille génératrice, si $E$ possède une base (finie), alors il est de dimension finie. On peut aussi définir un espace de dimension finie comme un espace admettant une base ayant un nombre fini d'éléments : par le théorème d'existence d'une base, c'est équivalent à l'existence d'une famille génératrice finie.
+\end{encadre}
+
+% [R240]
+\begin{encadre}{Vocabulaire}
+Étant donné une famille finie $(x_i)_{i\in I}$, le nombre d'éléments de $I$ est appelé le \textbf{cardinal} de la famille, ou encore sa \textbf{longueur} ou sa \textbf{taille}.
+\end{encadre}
+
+% [R241]
+\renvoimethode{R241}{reconnaître un espace de dimension finie}
+
+% [R242]
+\renvoiexemple{R242}{espaces de dimension finie}
+
+% [R243]
+\renvoiexemple{R243}{l'espace des polynômes est de dimension infinie}
+
+% [R244]
+\renvoiexemple{R244}{fonctions et suites réelles}
+
+\subsubsection{Base extraite et base incomplète}
+
+% [R245]
+\begin{prop}{Compléter une sous-famille libre d'une famille génératrice}{R245}
+Soit $E$ un $\K$-espace vectoriel et $\mathcal{G}$ une famille génératrice finie de $E$. Alors toute sous-famille libre de $\mathcal{G}$ peut, à l'aide d'éléments de $\mathcal{G}$, être complétée en une base de $E$.
+\end{prop}
+\principe{considérer, parmi les sous-familles libres de $\mathcal{G}$ contenant la famille donnée, une famille de cardinal maximal ; montrer que tout vecteur de $\mathcal{G}$ en est combinaison linéaire ; conclure qu'elle est génératrice de $E$, donc que c'est une base.}
+\renvoipreuve{R245}
+
+% [R246]
+\begin{thm}{Compléter une famille libre avec une famille génératrice}{R246}
+Soit $E$ un $\K$-espace vectoriel, $\mathcal{G}$ une famille génératrice finie de $E$ et $\mathcal{F}$ une famille libre de $E$. Alors il existe une sous-famille $\mathcal{H}$ de $\mathcal{G}$ telle que $\mathcal{F}\cup\mathcal{H}$ soit une base de $E$.
+\end{thm}
+\principe{si $\mathcal{F}$ n'est pas génératrice, lui ajouter un vecteur de $\mathcal{G}$ qui n'est pas combinaison linéaire de ses éléments ; la famille obtenue reste libre ; recommencer ; l'algorithme se termine car $\mathcal{G}$ est finie.}
+\renvoipreuve{R246}
+
+% [R247]
+\begin{thm}{Théorème de la base incomplète}{R247}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Toute famille libre de $E$ peut être complétée en une base de $E$.
+\end{thm}
+\principe{choisir une famille génératrice de $E$, au besoin agrandie avec la famille libre ; compléter la famille libre à l'aide de ses éléments.}
+\renvoipreuve{R247}
+
+% [R248]
+\begin{thm}{Théorème de la base extraite}{R248}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. De toute famille génératrice de $E$ on peut extraire une base de $E$.
+\end{thm}
+\principe{partir de la famille vide, qui est une sous-famille libre de la famille génératrice ; la compléter à l'aide d'éléments de cette famille.}
+\renvoipreuve{R248}
+
+% [R249]
+\begin{corol}{Existence d'une base}{R249}
+Tout $\K$-espace vectoriel de dimension finie admet une base. En particulier, l'espace nul $\{0_E\}$ admet pour base la famille vide.
+\end{corol}
+\principe{prendre une famille génératrice finie ; en extraire une base.}
+\renvoipreuve{R249}
+
+% [R250]
+\renvoimethode{R250}{extraire une base d'une famille génératrice}
+
+% [R251]
+\renvoiexemple{R251}{extraction d'une base d'une famille de polynômes}
+
+% [R252]
+\renvoiexemple{R252}{exercices sur l'extraction et la complétion}
+
+\subsection{Dimension}
+
+\subsubsection{Nombre de vecteurs d'une famille libre}
+
+% [R253]
+\begin{lemme}{Famille de \texorpdfstring{$n+1$}{n+1} vecteurs}{R253}
+Soit $n\in\N$. Dans un $\K$-espace vectoriel engendré par $n$ vecteurs, toute famille de cardinal $n+1$ est liée.
+\end{lemme}
+\principe{raisonner par récurrence sur $n$ ; exprimer les $n+1$ vecteurs à l'aide des $n$ générateurs ; éliminer le dernier générateur pour obtenir $n$ vecteurs d'un espace engendré par $n-1$ vecteurs ; en déduire une relation de dépendance linéaire.}
+\renvoipreuve{R253}
+
+% [R255]
+\begin{lemme}{Familles libres et familles génératrices}{R255}
+Soit $E$ un $\K$-espace vectoriel, $\mathcal{F}$ une famille libre de $E$ et $\mathcal{G}$ une famille génératrice finie de $E$. Alors
+\[ \operatorname{Card}\mathcal{F}\le\operatorname{Card}\mathcal{G}. \]
+\end{lemme}
+\principe{démontrer par récurrence que, dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ éléments est liée.}
+\renvoipreuve{R255}
+
+% [R256]
+\begin{propriete}{Conséquences}{R256}
+Soit $E$ un $\K$-espace vectoriel.
+\begin{itemize}
+\item Si $E$ admet une famille génératrice à $n$ éléments, alors toute famille d'au moins $n+1$ éléments de $E$ est liée.
+\item Si $E$ est de dimension finie, alors toute famille libre de $E$ est finie et toute base de $E$ est finie.
+\end{itemize}
+\end{propriete}
+
+% [R257]
+\renvoimethode{R257}{montrer qu'un espace est de dimension infinie}
+
+\subsubsection{Définition de la dimension}
+
+% [R258]
+\begin{thm}{Théorème de la dimension}{R258}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Alors toutes les bases de $E$ sont finies et ont le même cardinal.
+\end{thm}
+\principe{prendre deux bases ; l'une est libre et l'autre génératrice, donc le cardinal de la première est au plus celui de la seconde ; échanger leurs rôles.}
+\renvoipreuve{R258}
+
+% [R259]
+\begin{defn}{Dimension}{R259}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. On appelle \textbf{dimension} de $E$ le cardinal commun à toutes les bases de $E$. C'est un entier naturel, noté $\dim_{\K}E$, ou plus simplement $\dim E$ s'il n'y a pas d'ambiguïté sur $\K$.
+\end{defn}
+
+% [R260]
+\begin{encadre}{Au sujet de la dimension $0$}
+On a $\{0_E\}=\operatorname{Vect}(\emptyset)$ et $\operatorname{Card}\emptyset=0$ : l'espace $\{0_E\}$ est de dimension $0$. Le seul sous-espace vectoriel de $E$ de dimension $0$ est $\{0_E\}$. Si $E$ est de dimension finie $n$ et si $(e_1,\dots,e_n)$ en est une base, on convient que, lorsque $n=0$, la famille $(e_1,\dots,e_n)$ désigne la base vide de l'espace $\{0_E\}$.
+\end{encadre}
+
+% [R261]
+\begin{defn}{Droite vectorielle, plan vectoriel}{R261}
+On appelle \textbf{droite vectorielle} tout $\K$-espace vectoriel de dimension $1$ et \textbf{plan vectoriel} tout $\K$-espace vectoriel de dimension $2$.
+\end{defn}
+On retrouve ainsi les droites vectorielles (engendrées par un vecteur non nul) et les plans vectoriels (engendrés par deux vecteurs non colinéaires) rencontrés avec les sous-espaces engendrés.
+
+% [R262]
+\begin{encadre}{Remarque}
+Si $\mathcal{F}$ est une base de $E$, alors $\operatorname{Card}\mathcal{F}=\dim E$.
+\end{encadre}
+
+% [R263]
+\renvoimethode{R263}{déterminer la dimension d'un espace vectoriel}
+\renvoiexemple{R263}{base d'un sous-espace défini par des équations}
+\renvoiexemple{R263b}{suites vérifiant une relation de récurrence}
+
+\subsubsection{Dimensions usuelles}
+
+Les dimensions des espaces de référence sont à connaître.
+
+% [R264]
+\renvoiexemple{R264}{dimensions des espaces de référence}
+
+% [R265]
+\renvoiexemple{R265}{dimension de $\C$ sur $\R$ et sur $\C$}
+
+% [R266]
+\renvoiexemple{R266}{matrices symétriques et antisymétriques}
+
+% [R267]
+\renvoiexemple{R267}{un sous-espace de $\R^4$ défini par une équation}
+
+% [R268]
+\renvoiexemple{R268}{solutions d'un système homogène}
+
+% [R269]
+\renvoiexemple{R269}{équation différentielle linéaire d'ordre 1}
+
+% [R270]
+\renvoiexemple{R270}{équation différentielle linéaire d'ordre 2}
+
+% [R271]
+\renvoiexemple{R271}{suites récurrentes linéaires d'ordre 2}
+
+\subsubsection{Familles libres, génératrices et bases en dimension n}
+
+% [R272]
+\begin{prop}{Cardinal d'une famille libre ou génératrice}{R272}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$. Alors :
+\begin{itemize}
+\item toute famille libre de $E$ a au plus $n$ éléments ;
+\item toute famille génératrice de $E$ a au moins $n$ éléments.
+\end{itemize}
+\end{prop}
+\principe{une famille libre se complète en une base ; d'une famille génératrice on extrait une base ; toute base est de cardinal $n$.}
+\renvoipreuve{R272}
+
+% [R273]
+\begin{encadre}{Reformulation}
+Si $E$ est de dimension $n$ et si $(x_1,\dots,x_p)$ est une famille de $p$ vecteurs de $E$, alors :
+\begin{itemize}
+\item si $p<n$, la famille $(x_1,\dots,x_p)$ n'est pas génératrice de $E$ ;
+\item si $p>n$, la famille $(x_1,\dots,x_p)$ est liée.
+\end{itemize}
+\end{encadre}
+
+% [R274]
+\renvoimethode{R274}{encadrer la dimension}
+
+% [R275]
+\begin{defn}{Famille libre maximale, famille génératrice minimale (hors programme PTSI)}{R275}
+Soit $\mathcal{F}$ une famille de $p$ vecteurs d'un espace vectoriel $E$ de dimension finie $n$. On dit que $\mathcal{F}$ est :
+\begin{itemize}
+\item \textbf{libre maximale} lorsque $\mathcal{F}$ est libre et de cardinal $n$ ;
+\item \textbf{génératrice minimale} lorsque $\mathcal{F}$ est génératrice et de cardinal $n$.
+\end{itemize}
+Les assertions suivantes sont alors équivalentes : $\mathcal{F}$ est une base de $E$ ; $\mathcal{F}$ est génératrice minimale ; $\mathcal{F}$ est libre maximale.
+\end{defn}
+
+% [R276]
+\begin{thm}{Caractérisation des bases en dimension finie}{R276}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{F}$ une famille de vecteurs de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item la famille $\mathcal{F}$ est une base de $E$ ;
+\item la famille $\mathcal{F}$ est libre et possède $n$ éléments ;
+\item la famille $\mathcal{F}$ est génératrice de $E$ et possède $n$ éléments.
+\end{enumerate}
+\end{thm}
+\principe{les implications de (i) vers (ii) et (iii) sont immédiates ; pour (ii), compléter la famille en une base ; pour (iii), en extraire une base ; dans les deux cas, comparer les cardinaux.}
+\renvoipreuve{R276}
+
+% [R277]
+\renvoiexemple{R277}{familles non génératrices ou liées}
+
+% [R278]
+\renvoiexemple{R278}{base d'un plan vectoriel}
+
+% [R279]
+\renvoiexemple{R279}{polynômes de degrés échelonnés}
+
+% [R280]
+\renvoiexemple{R280}{une base de $\R^3$ selon un paramètre}
+
+% [R281]
+\renvoiexemple{R281}{exercices, vrai ou faux}
+
+\subsection{Rang d'une famille finie de vecteurs}
+
+\subsubsection{Définition}
+
+% [R282]
+\begin{defn}{Rang d'une famille finie de vecteurs}{R282}
+Soit $E$ un $\K$-espace vectoriel et $\mathcal{F}=(x_1,\dots,x_p)$ une famille finie de vecteurs de $E$. On appelle \textbf{rang} de $\mathcal{F}$, et l'on note $\operatorname{rg}\mathcal{F}$, la dimension du sous-espace vectoriel de $E$ engendré par $\mathcal{F}$ :
+\[ \operatorname{rg}(x_1,\dots,x_p)=\dim\operatorname{Vect}(x_1,\dots,x_p). \]
+\end{defn}
+
+\subsubsection{Propriétés du rang}
+
+% [R283]
+\begin{prop}{Rang et cardinal}{R283}
+Soit $\mathcal{F}$ une famille de $p$ vecteurs d'un $\K$-espace vectoriel $E$. Alors $0\le\operatorname{rg}\mathcal{F}\le p$. De plus, $\operatorname{rg}\mathcal{F}=p$ si et seulement si la famille $\mathcal{F}$ est libre.
+\end{prop}
+\principe{la famille est génératrice de l'espace qu'elle engendre ; on peut en extraire une base ; comparer les cardinaux.}
+\renvoipreuve{R283}
+
+% [R284]
+\begin{prop}{Rang et dimension}{R284}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $\mathcal{F}$ une famille de $p$ vecteurs de $E$. Alors $\operatorname{rg}\mathcal{F}\le\dim E$. Ainsi, $\operatorname{rg}\mathcal{F}\le\min(p,\dim E)$.
+\end{prop}
+\principe{$\operatorname{Vect}\mathcal{F}$ est un sous-espace vectoriel de $E$ ; sa dimension est donc au plus celle de $E$.}
+\renvoipreuve{R284}
+
+% [R285]
+\begin{thm}{Rang d'une famille génératrice}{R285}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $(x_1,\dots,x_p)$ une famille de vecteurs de $E$. Alors $(x_1,\dots,x_p)$ est génératrice de $E$ si et seulement si $\operatorname{rg}(x_1,\dots,x_p)=\dim E$.
+\end{thm}
+
+% [R286]
+\begin{encadre}{Remarque}
+Le rang d'une famille est nul si et seulement si tous ses vecteurs sont nuls.
+\end{encadre}
+
+% [R287]
+\begin{encadre}{Remarque}
+Si la famille $\mathcal{F}$ possède une sous-famille libre de cardinal $r$, alors $\operatorname{rg}\mathcal{F}\ge r$.
+\end{encadre}
+
+% [R288]
+\begin{thm}{Opérations conservant le rang d'une famille}{R288}
+Soit $\mathcal{F}$ une famille finie de vecteurs d'un $\K$-espace vectoriel $E$. On ne change pas le rang de $\mathcal{F}$ :
+\begin{enumerate}[label=(\roman*)]
+\item en changeant l'ordre des vecteurs ;
+\item en multipliant un vecteur par un scalaire non nul ;
+\item en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs ;
+\item en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
+\end{enumerate}
+\end{thm}
+
+% [R289]
+\renvoiexemple{R289}{rang de trois vecteurs de $\R^3$}
+
+% [R290]
+\renvoiexemple{R290}{rang de trois vecteurs de $\R^4$}
+
+\subsection{Sous-espaces et dimension}
+
+\subsubsection{Dimension d'un sous-espace vectoriel}
+
+% [R291]
+\begin{thm}{Dimension d'un sous-espace vectoriel}{R291}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. Alors $F$ est de dimension finie et $\dim F\le\dim E$.
+\end{thm}
+\principe{toute famille libre de $F$ est libre dans $E$, donc a au plus $\dim E$ éléments ; en prendre une de cardinal maximal ; montrer qu'elle est génératrice de $F$.}
+\renvoipreuve{R291}
+
+% [R292]
+\begin{thm}{Cas d'égalité}{R292}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. Alors
+\[ F=E\iff\dim F=\dim E. \]
+\end{thm}
+\principe{le sens direct est immédiat ; réciproquement, une base de $F$ est une famille libre de $E$ de cardinal $\dim E$, donc une base de $E$.}
+\renvoipreuve{R292}
+
+% [R293]
+\begin{corol}{Égalité de deux sous-espaces vectoriels}{R293}
+Soit $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. On suppose que $F$ est de dimension finie et que $G\subset F$. Alors
+\[ F=G\iff\dim F=\dim G. \]
+\end{corol}
+
+% [R294]
+\begin{encadre}{Attention}
+Soit $E$ de dimension finie. Si $F$ est un sous-espace vectoriel de $E$, alors toute base de $F$ peut être complétée en une base de $E$. En revanche, il n'est pas toujours possible, d'une base de $E$, d'extraire une base de $F$.
+\end{encadre}
+\renvoiexemple{R294}{une droite de $\R^2$}
+
+% [R295]
+\begin{encadre}{Remarque}
+En dimension infinie, un sous-espace vectoriel peut être de dimension finie ou de dimension infinie.
+\end{encadre}
+\renvoiexemple{R295}{deux sous-espaces d'un espace de fonctions}
+
+% [R296]
+\renvoimethode{R296}{montrer l'égalité de deux espaces vectoriels}
+
+% [R297]
+\renvoiexemple{R297}{sous-espaces d'une droite vectorielle}
+
+% [R298]
+\renvoiexemple{R298}{sous-espaces en dimension 2 et dans $\R^3$}
+
+% [R299]
+\renvoiexemple{R299}{deux droites vectorielles}
+
+% [R300]
+\renvoiexemple{R300}{égalité d'un espace engendré et d'un plan}
+
+% [R301]
+\renvoiexemple{R301}{égalité d'un plan et d'un espace engendré}
+
+\subsubsection{Hyperplans}
+
+% [R302]
+\begin{defn}{Hyperplan (hors programme PTSI)}{R302}
+Soit $E$ un $\K$-espace vectoriel de dimension $n\ge 2$. On appelle \textbf{hyperplan} de $E$ tout sous-espace vectoriel de $E$ de dimension $n-1$.
+\end{defn}
+Pour $n=3$, un hyperplan est un plan vectoriel ; pour $n=2$, c'est une droite vectorielle.
+
+% [R303]
+\begin{thm}{Hyperplans de l'espace numérique (hors programme PTSI)}{R303}
+Un hyperplan de $\K^n$ est un sous-espace vectoriel de $\K^n$.
+\end{thm}
+
+% [R304]
+\renvoimethode{R304}{reconnaître un hyperplan, hors programme PTSI}
+
+\subsubsection{Bases adaptées et existence d'un supplémentaire}
+
+% [R305]
+\begin{prop}{Fractionnement d'une base}{R305}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$, $(e_1,\dots,e_n)$ une base de $E$ et $p\in\intn{0}{n}$. Alors les sous-espaces vectoriels
+\[ F=\operatorname{Vect}(e_1,\dots,e_p)\quad\text{et}\quad G=\operatorname{Vect}(e_{p+1},\dots,e_n) \]
+sont supplémentaires dans $E$.
+\end{prop}
+\principe{montrer que $E=F+G$ puis que $F\cap G=\{0_E\}$, en utilisant que $(e_1,\dots,e_n)$ est une base.}
+\renvoipreuve{R305}
+
+% [R306]
+\begin{propriete}{Fractionnement d'une famille libre}{R306}
+Soit $E$ un $\K$-espace vectoriel, $n\in\N$ avec $n\ge 2$ et $p\in\intn{1}{n}$. Si $(x_1,\dots,x_p,x_{p+1},\dots,x_n)$ est une famille libre de $E$, alors $\operatorname{Vect}(x_1,\dots,x_p)$ et $\operatorname{Vect}(x_{p+1},\dots,x_n)$ sont en somme directe.
+\end{propriete}
+
+% [R307]
+\begin{prop}{Base adaptée à une somme directe}{R307}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels supplémentaires dans $E$. Si $(f_1,\dots,f_p)$ est une base de $F$ et $(g_1,\dots,g_q)$ une base de $G$, alors la famille
+\[ (f_1,\dots,f_p,g_1,\dots,g_q) \]
+est une base de $E$. Une telle base est dite \textbf{adaptée à la décomposition} $E=F\oplus G$.
+\end{prop}
+\principe{montrer que la famille est génératrice grâce à $E=F+G$, puis qu'elle est libre grâce à l'unicité de la décomposition.}
+\renvoipreuve{R307}
+
+% [R308]
+\begin{propriete}{Caractérisation des supplémentaires par les bases}{R308}
+Soit $F$ et $G$ deux sous-espaces vectoriels d'un $\K$-espace vectoriel $E$ de dimension finie, $\mathcal{B}_F$ une base de $F$ et $\mathcal{B}_G$ une base de $G$. Alors
+\[ E=F\oplus G\iff\begin{cases}\mathcal{B}_F\cup\mathcal{B}_G \text{ est une base de } E,\\ \mathcal{B}_F\cap\mathcal{B}_G=\emptyset.\end{cases} \]
+\end{propriete}
+
+% [R309]
+\begin{prop}{Existence d'un supplémentaire}{R309}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. Alors $F$ admet au moins un supplémentaire $G$ dans $E$. On a $E=F\oplus G$ et $\dim F+\dim G=\dim E$.
+\end{prop}
+\principe{prendre une base de $F$ ; la compléter en une base de $E$ ; l'espace engendré par les vecteurs ajoutés est un supplémentaire de $F$.}
+\renvoipreuve{R309}
+
+% [R310]
+\begin{defn}{Base adaptée à un sous-espace}{R310}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. On dit qu'une base de $E$ est \textbf{adaptée à} $F$ lorsqu'elle débute par une base de $F$.
+\end{defn}
+
+% [R311]
+\renvoimethode{R311}{construire un supplémentaire par la base incomplète}
+
+% [R312]
+\renvoimethode{R312}{construire un supplémentaire par une matrice échelonnée}
+
+% [R313]
+\renvoiexemple{R313}{une base adaptée dans $\R^2$}
+
+% [R314]
+\renvoiexemple{R314}{polynômes nuls en 1}
+
+% [R315]
+\renvoiexemple{R315}{un supplémentaire dans $\R^3$}
+
+\subsubsection{Dimension d'une somme}
+
+% [R316]
+\begin{prop}{Dimension d'une somme directe}{R316}
+Soit $F$ et $G$ deux sous-espaces vectoriels de dimension finie d'un $\K$-espace vectoriel $E$. Alors $F+G$ est de dimension finie. De plus, si $F$ et $G$ sont en somme directe, alors
+\[ \dim(F\oplus G)=\dim F+\dim G. \]
+\end{prop}
+\principe{la concaténation d'une base de $F$ et d'une base de $G$ engendre $F+G$ ; si la somme est directe, c'est une base de $F\oplus G$.}
+\renvoipreuve{R316}
+
+% [R317]
+\begin{corol}{Dimension et supplémentaires}{R317}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels de $E$. Si $E=F\oplus G$, alors $\dim E=\dim F+\dim G$.
+\end{corol}
+
+% [R318]
+\begin{thm}{Formule de Grassmann, ou théorème des quatre dimensions}{R318}
+Soit $F$ et $G$ deux sous-espaces vectoriels de dimension finie d'un $\K$-espace vectoriel $E$. Alors $F+G$ est de dimension finie et
+\[ \dim(F+G)=\dim F+\dim G-\dim(F\cap G). \]
+\end{thm}
+\principe{choisir un supplémentaire $S$ de $F\cap G$ dans $G$ ; montrer que $F$ et $S$ sont supplémentaires dans $F+G$ ; additionner les dimensions.}
+\renvoipreuve{R318}
+
+% [R319]
+\begin{encadre}{Remarque}
+Cette formule est l'analogue de la formule sur les ensembles finis : $\operatorname{Card}(A\cup B)=\operatorname{Card}A+\operatorname{Card}B-\operatorname{Card}(A\cap B)$.
+\end{encadre}
+
+% [R320]
+\begin{corol}{Majoration de la dimension d'une somme}{R320}
+Soit $F$ et $G$ deux sous-espaces vectoriels de dimension finie d'un $\K$-espace vectoriel $E$. Alors $\dim(F+G)\le\dim F+\dim G$, avec égalité si et seulement si la somme est directe.
+\end{corol}
+\principe{appliquer la formule de Grassmann ; la dimension de $F\cap G$ est positive, et nulle si et seulement si $F\cap G=\{0_E\}$.}
+\renvoipreuve{R320}
+
+% [R321]
+\renvoiexemple{R321}{intersection de deux plans}
+
+% [R322]
+\renvoiexemple{R322}{dimensions possibles en dimension 6}
+
+% [R323]
+\renvoiexemple{R323}{exercices sur les sous-espaces}
+
+\subsubsection{Caractérisation dimensionnelle des supplémentaires}
+
+% [R324]
+\begin{thm}{Caractérisation dimensionnelle des supplémentaires}{R324}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $F$ et $G$ sont supplémentaires dans $E$ ;
+\item $F\cap G=\{0_E\}$ et $\dim E=\dim F+\dim G$ ;
+\item $F+G=E$ et $\dim E=\dim F+\dim G$.
+\end{enumerate}
+\end{thm}
+\principe{(i) entraîne (ii) et (iii) par les dimensions de supplémentaires ; les réciproques découlent de la formule de Grassmann.}
+\renvoipreuve{R324}
+
+% [R325]
+\renvoimethode{R325}{montrer que deux sous-espaces sont supplémentaires}
+
+% [R326]
+\renvoiexemple{R326}{deux droites supplémentaires}
+
+\subsubsection{Autres dimensions : somme de plusieurs sous-espaces, produit}
+
+% [R327]
+\begin{corol}{Somme directe de plusieurs sous-espaces (hors programme PTSI)}{R327}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F_1,\dots,F_p$ des sous-espaces vectoriels de $E$. Si $E=F_1\oplus F_2\oplus\dots\oplus F_p$, alors
+\[ \dim E=\dim F_1+\dim F_2+\dots+\dim F_p. \]
+\end{corol}
+
+% [R328]
+\begin{prop}{Dimension d'un produit (hors programme PTSI)}{R328}
+Soit $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies. Alors $E\times F$ est de dimension finie et
+\[ \dim(E\times F)=\dim E+\dim F. \]
+\end{prop}
