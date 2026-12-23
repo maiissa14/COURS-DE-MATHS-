@@ -1,0 +1,32 @@
+\partieannexe{I}{Ensemble des polynômes à une indéterminée}
+
+% [R13]
+\exemple{Formule de Vandermonde}{R13}
+Pour tous $a,b,n\in\N$ :
+\[\sum_{k=0}^{n}\binom ak\binom b{n-k}=\binom{a+b}{n}.\]
+En particulier, pour $a=b=n$ : $\sum_{k=0}^{n}\binom nk^2=\binom{2n}{n}$. (Ces formules se prouvent aussi par double comptage, au chapitre « Dénombrement ».)
+
+\rubrique{Démonstration.}
+\[\sum_{k=0}^{a+b}\binom{a+b}{k}X^k=(X+1)^{a+b}=(X+1)^a(X+1)^b=\sum_{i=0}^{a}\binom aiX^i\times\sum_{j=0}^{b}\binom bjX^j.\]
+Le coefficient de degré $n$ de cette identité vaut $\binom{a+b}{n}$ à gauche et $\sum_{i=0}^{n}\binom ai\binom b{n-i}$ à droite, par définition du produit de deux polynômes.
+
+% [R25]
+\exemple{Somme et produit avec des sommes infinies}{R25}
+Étant donné deux polynômes $P$ et $Q$, écrire $P=\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\sum_{k=0}^{+\infty}b_kX^k$ peut être pratique pour écrire leur somme et leur produit :
+\[P+Q=\sum_{k=0}^{+\infty}(a_k+b_k)X^k\qquad\text{et}\qquad PQ=\sum_{k=0}^{+\infty}c_kX^k,\]
+avec
+\[c_k=\sum_{j=0}^{k}a_jb_{k-j}=\sum_{\substack{0\le i,j\le k\\ i+j=k}}a_ib_j.\]
+
+% [R41]
+\exemple{Degré, coefficient dominant, polynôme unitaire}{R41}
+$7X^3+2X^2-X+5$ est de degré $3$ et de coefficient dominant $7$, tandis que $X^2+3X-1$ est unitaire.
+
+% [R47]
+\exemple{Chute du degré d'une somme}{R47}
+Les polynômes $P=3X^3+3X-2$ et $Q=-3X^3+X^2$ sont de degré $3$, mais le degré de $P+Q$ est strictement inférieur à $3$.
+
+% [R54]
+\exemple{Deux fonctions non nulles de produit nul}{R54}
+Considérons les fonctions $f,g:\R\to\R$ définies par
+\[f(x)=\begin{cases}0&\text{si }x<0,\\x^2&\text{si }x\ge0,\end{cases}\qquad g(x)=\begin{cases}x^2&\text{si }x<0,\\0&\text{si }x\ge0.\end{cases}\]
+Ni $f$ ni $g$ n'est la fonction nulle, mais $fg$ est la fonction nulle.

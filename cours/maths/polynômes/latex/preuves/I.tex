@@ -1,0 +1,102 @@
+\partieannexe{I}{Ensemble des polynômes à une indéterminée}
+
+% [R7]
+\preuve{Proposition~\ref{e:R7}}{R7}
+\textit{Première preuve.} L'ensemble $\K^{\N}$ des suites à valeurs dans $\K$ est un groupe pour la loi héritée de $\K$, définie par $(u_k)_{k\in\N}+(v_k)_{k\in\N}=(u_k+v_k)_{k\in\N}$. Montrons que $\K[X]$ en est un sous-groupe. D'abord, $0=(0)_{n\in\N}\in\K[X]$. Pour la stabilité par différence, soient $P=(a_k)_{k\in\N}$ et $Q=(b_k)_{k\in\N}$ dans $\K[X]$. Alors $a_k=b_k=0$ à partir d'un certain rang $N$, donc $a_k-b_k=0$ pour tout $k\ge N$, donc $P-Q\in\K[X]$.
+
+La suite $P\times Q=\bigl(\sum_{i=0}^{k}a_ib_{k-i}\bigr)_{k\in\N}=(a_0b_k+\dots+a_kb_0)_{k\in\N}$ est-elle presque nulle ? Oui : si $N$ est un rang à partir duquel $a_k=b_k=0$, alors pour tout $k\ge 2N$ :
+\[\sum_{i=0}^{k}a_ib_{k-i}=\sum_{i=0}^{N-1}a_i\underbrace{b_{k-i}}_{=0\text{ car }k-i>k-N\ge N}+\sum_{i=N}^{k}\underbrace{a_i}_{=0}b_{k-i}=0.\]
+
+\textit{Deuxième preuve.} Les suites $(a_k)$ et $(b_k)$ étant nulles à partir d'un certain rang, on peut trouver $(n,m)\in\N^2$ tel que $a_k=0$ pour tout $k>n$ et $b_k=0$ pour tout $k>m$.
+\begin{itemize}
+\item $(a_k+b_k)$ est un polynôme, car $a_k+b_k=0$ pour tout $k>\max(n,m)$.
+\item Posons $c_k=\sum_{i=0}^{k}a_ib_{k-i}$ et soit $k>n+m$. Pour tout $i\in\intn{0}{k}$, puisque $i+(k-i)=k>n+m$, on a $i>n$ ou $k-i>m$ ; l'un au moins des scalaires $a_i$ et $b_{k-i}$ est nul, donc $a_ib_{k-i}=0$. Tous les termes de la somme sont nuls, donc $c_k=0$.
+\item $(\lambda a_k)$ est un polynôme, car $\lambda a_k=0$ pour tout $k>n$.
+\end{itemize}
+\finpreuve
+
+% [R8]
+\preuve{Théorème~\ref{e:R8}}{R8}
+Sachant que $X=(0,1,0,0,\dots)$, il n'est pas difficile de montrer par récurrence que $X^k=(0,\dots,0,1,0,0,\dots)$ pour tout $k\in\N$, où le $1$ apparaît au degré $k$. Ainsi, pour tout $P=(a_k)_{k\in\N}\in\K[X]$ :
+\[\begin{aligned}
+P&=\sum_{k=0}^{+\infty}(0,\dots,0,a_k,0,0,\dots)\\
+&=\sum_{k=0}^{+\infty}(a_k,0,0,\dots)\times(0,\dots,0,1,0,0,\dots)=\sum_{k=0}^{+\infty}a_kX^k.
+\end{aligned}\]
+\finpreuve
+
+% [R28,R29]
+\preuve{Proposition~\ref{e:R28} et théorème~\ref{e:R29}}{R28}
+Fixons $P=(a_k)_{k\in\N}$, $Q=(b_k)_{k\in\N}$ et $T=(t_k)_{k\in\N}$ dans $\K[X]$.
+\begin{itemize}
+\item \textbf{Commutativité de $\times$.} Pour tout $k\in\N$ : $\sum_{i=0}^{k}a_ib_{k-i}\overset{j=k-i}{=}\sum_{j=0}^{k}b_ja_{k-j}$, donc $PQ=QP$.
+\item \textbf{Multiplication par un scalaire et élément neutre pour $\times$.} Soit $\lambda\in\K$. Pour tout $k\in\N$, le coefficient de degré $k$ de $\lambda\times P=(\lambda,0,0,\dots)\times(a_k)_{k\in\N}$ vaut $\lambda a_k+0\cdot a_{k-1}+\dots+0\cdot a_0=\lambda a_k$, donc $\lambda P=(\lambda a_k)_{k\in\N}$. En particulier, $1\times P=P\times1=P$.
+\item \textbf{Associativité de $\times$.} Pour tout $k\in\N$, le coefficient de degré $k$ de $(PQ)T$ vaut
+\[\begin{aligned}
+\sum_{i=0}^{k}\Bigl(\sum_{j=0}^{i}a_jb_{i-j}\Bigr)t_{k-i}
+&=\sum_{0\le j\le i\le k}a_jb_{i-j}t_{k-i}
+=\sum_{j=0}^{k}a_j\Bigl(\sum_{i=j}^{k}b_{i-j}t_{k-i}\Bigr)\\
+&\overset{l=i-j}{=}\sum_{j=0}^{k}a_j\Bigl(\sum_{l=0}^{k-j}b_lt_{(k-j)-l}\Bigr),
+\end{aligned}\]
+donc est égal au coefficient de degré $k$ de $P(QT)$. Par conséquent, $(PQ)T=P(QT)$.
+\item \textbf{Distributivité de $\times$ sur $+$.} Pour tout $k\in\N$, le coefficient de degré $k$ de $P(Q+T)$ vaut
+\[\sum_{i=0}^{k}a_i(b_{k-i}+t_{k-i})=\sum_{i=0}^{k}a_ib_{k-i}+\sum_{i=0}^{k}a_it_{k-i},\]
+donc est égal au coefficient de degré $k$ de $(PQ)+(PT)$. Par conséquent, $P(Q+T)=(PQ)+(PT)$.
+\end{itemize}
+\finpreuve
+
+% [R30]
+\preuve{Proposition~\ref{e:R30}}{R30}
+Les propriétés de calcul vérifiées par les polynômes permettent une démonstration similaire à celle faite dans le cas réel.
+\finpreuve
+
+% [R45]
+\preuve{Proposition~\ref{e:R45}}{R45}
+Cela résulte immédiatement des propriétés sur les degrés.
+\finpreuve
+
+% [R46]
+\preuve{Théorème~\ref{e:R46}}{R46}
+\textit{Première preuve.} Le résultat est évident si $P$ ou $Q$ est nul. Supposons-les non nuls et notons $n=\deg P$, $m=\deg Q$, $P=\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\sum_{k=0}^{+\infty}b_kX^k$. On a $a_k+b_k=0$ pour tout $k>\max(n,m)$, donc $\deg(P+Q)\le\max(n,m)=\max(\deg P,\deg Q)$.
+
+\textit{Deuxième preuve.} Si $P=Q=0$, alors $P+Q=0$ et le résultat est évident car $\deg(P+Q)=-\infty=\max(\deg P,\deg Q)$. Sinon, posons $n=\max(\deg P,\deg Q)\in\N$ ; on peut écrire $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$. Cela donne $P+Q=\sum_{k=0}^{n}(a_k+b_k)X^k$, donc $\deg(P+Q)\le n$. De plus, le coefficient en $X^n$ de $P+Q$ est $a_n+b_n$. Si $\deg P\ne\deg Q$, alors l'un des scalaires $a_n$ et $b_n$ est nul mais pas l'autre, donc $a_n+b_n\ne0$ ; dans ce cas, $P+Q$ est de degré $n=\max(\deg P,\deg Q)$.
+\finpreuve
+
+% [R49]
+\preuve{Théorème~\ref{e:R49}}{R49}
+\textit{Première preuve.} Le résultat est évident si $P$ ou $Q$ est nul. Supposons-les non nuls et notons $n=\deg P$, $m=\deg Q$, $P=\sum_{k=0}^{+\infty}a_kX^k$, $Q=\sum_{k=0}^{+\infty}b_kX^k$ et $PQ=\sum_{k=0}^{+\infty}c_kX^k$. Pour tout $k>n+m$ :
+\[c_k=\sum_{i=0}^{k}a_ib_{k-i}=\sum_{i=0}^{n}a_i\underbrace{b_{k-i}}_{=0}+\sum_{i=n+1}^{k}\underbrace{a_i}_{=0}b_{k-i}=0,\]
+donc $\deg(PQ)\le n+m$. Inversement,
+\[c_{n+m}=\sum_{i=0}^{n-1}a_i\overbrace{b_{n+m-i}}^{=0}+a_nb_m+\sum_{i=n+1}^{n+m}\overbrace{a_i}^{=0}b_{n+m-i}=a_nb_m,\]
+avec $a_n\ne0$ et $b_m\ne0$, donc $c_{n+m}\ne0$, donc $\deg(PQ)\ge n+m$.
+
+\textit{Deuxième preuve.} Si $P=0$ ou $Q=0$, alors $PQ=0$ et $\deg(PQ)=\deg(0)=-\infty=\deg P+\deg Q$, car $n+(-\infty)=-\infty+n=-\infty$ pour tout $n\in\N\cup\{-\infty\}$. Sinon, posons $n=\deg P$, $m=\deg Q$ et écrivons $P=\sum_{k=0}^{n}a_kX^k$, $Q=\sum_{k=0}^{m}b_kX^k$.
+\begin{itemize}
+\item Les coefficients de $PQ$ de rang strictement supérieur à $n+m$ sont nuls (voir la preuve de la proposition~\ref{e:R7}), ce qui donne $\deg(PQ)\le n+m$.
+\item Le coefficient de $PQ$ en $X^{n+m}$ vaut $\displaystyle\sum_{\substack{(i,j)\in\intn{0}{n}\times\intn{0}{m}\\ i+j=n+m}}a_ib_j$, donc est égal à $a_nb_m$, car le seul couple $(i,j)\in\intn{0}{n}\times\intn{0}{m}$ tel que $i+j=n+m$ est $(n,m)$. Il est donc non nul, comme produit de deux éléments non nuls de $\K$. Ainsi, $\deg(PQ)=n+m$.
+\end{itemize}
+\finpreuve
+
+% [R51]
+\preuve{Théorème~\ref{e:R51}}{R51}
+Supposons $Q$ non constant et posons $n=\deg P$. Par produit, $\deg(Q^k)=k\deg Q$ pour tout $k\in\N$ ; comme $\deg Q\ge1$ et $a_n\ne0$ :
+\[\deg(a_{n-1}Q^{n-1}+\dots+a_1Q+a_0)\le(n-1)\deg Q<n\deg Q=\deg(a_nQ^n).\]
+% [R51]
+\begin{center}\fbox{Figure à extraire : L1, page 4, annotation « Inégalité STRICTE ! » fléchant le signe $<$}\end{center}
+Donc
+\[\begin{aligned}\deg(P\circ Q)&=\deg(a_nQ^n+\dots+a_1Q+a_0)\\&=\max\{\deg(a_nQ^n),\deg(a_{n-1}Q^{n-1}+\dots+a_1Q+a_0)\},\end{aligned}\]
+et enfin $\deg(P\circ Q)=\deg P\times\deg Q$.
+\finpreuve
+
+% [R52]
+\preuve{Théorème~\ref{e:R52}}{R52}
+\textit{Première preuve.} $\K[X]$ est un anneau non nul. Ensuite, pour tous $P,Q\in\K[X]$, si $PQ=0$, alors $\deg P+\deg Q=\deg(PQ)=-\infty$, donc $\deg P$ ou $\deg Q$ vaut $-\infty$, donc $P$ ou $Q$ est nul.
+
+\textit{Deuxième preuve.} La formule $\deg(PQ)=\deg P+\deg Q$ entraîne immédiatement
+\[(P\ne0\ \text{et}\ Q\ne0)\implies PQ\ne0.\]
+La deuxième formulation ($PQ=0\implies P=0$ ou $Q=0$) se déduit de la première par contraposition.
+\finpreuve
+
+% [R55]
+\preuve{Corollaire~\ref{e:R55}}{R55}
+Il suffit d'écrire $PT=QT$ sous la forme $(P-Q)T=0$ et d'appliquer le théorème~\ref{e:R52}.
+\finpreuve
