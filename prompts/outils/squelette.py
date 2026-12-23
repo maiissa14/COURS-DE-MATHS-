@@ -2,10 +2,10 @@
 """Crée latex/main.tex et les fichiers \\input vides d'un chapitre (dans cours/M/C/latex/) à partir du style de référence.
 Usage : python3 squelette.py MATIERE CHAPITRE "Titre du chapitre" NIVEAU (1, 2 ou 1/2) [MODELE_main.tex]
 Les parties sont lues dans cours/M/C/travail/plan.md (lignes « I. Titre » en début de ligne).
-Modèle par défaut : polynomes/main.tex (style de référence)."""
+Modèle par défaut : prompts/outils/modele_main.tex (style de référence)."""
 import re, sys, os
 M, C, titre, niv = sys.argv[1:5]
-modele = sys.argv[5] if len(sys.argv) > 5 else "polynomes/main.tex"
+modele = sys.argv[5] if len(sys.argv) > 5 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "modele_main.tex")
 T = f"cours/{M}/{C}"
 L = f"{T}/latex"
 src = open(modele, encoding="utf-8").read()
