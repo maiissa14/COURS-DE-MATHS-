@@ -43,9 +43,8 @@ Notons $\mathcal{B}_0=(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $u$ l'endomo
 \[ u:\R^3\to\R^3,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+3z\\-x+4y+z\\2x+2z\end{pmatrix} \]
 (on l'obtient en calculant le produit de $A$ par la colonne des coordonnées). On constate que $u(e_2)=4e_2$ (deuxième colonne de $A$) ; ainsi $e_2=\begin{pmatrix}0\\1\\0\end{pmatrix}$ est vecteur propre associé à $4$.
 
-Remarque : $4$ est valeur propre (au moins) double. Peut-elle être triple ? Si c'était le cas, on aurait $\chi_A(X)=(X-4)^3$, et $A$ serait (éventuellement) semblable à $4I_3$, c'est-à-dire $u=4\,\mathrm{id}_{\R^3}$ : impossible.
-
-Pour trouver la troisième valeur propre $\lambda$ (on est sûr qu'elle existe) : $\mathrm{tr}(A)=4+4+\lambda$, donc $7=8+\lambda$, donc $\lambda=-1$.
+Remarque : $4$ est valeur propre (au moins) double. Elle ne peut pas être triple, car si les trois valeurs propres étaient égales à $4$, on aurait $\mathrm{tr}(A)=12$, alors que $\mathrm{tr}(A)=7$. La troisième valeur propre est donc
+\[\lambda=\mathrm{tr}(A)-4-4=7-8=-1.\]
 
 Recherche de $E_{-1}(A)$ : on résout $AV=-1V$, ou $-1V-AV=0$, ou $(-1I_3-A)V=0$, avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq0$. Or
 \[ -1I_3-A=\begin{pmatrix}-2&0&-3\\1&-5&-1\\-2&0&-3\end{pmatrix} \]
