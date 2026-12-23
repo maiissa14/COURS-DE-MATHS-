@@ -21,6 +21,7 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Aucun agent ne compile (elle compile dans Overleaf). Si elle signale des erreurs : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
 7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
 8. Après **chaque** agent (relances comprises), avant de lancer le suivant : un bilan d'une ligne dans ton fil, jamais envoyé au coordinateur : agent | modèle et effort demandés au lancement | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes, sans ouvrir aucun fichier, sans lancer d'agent pour cela et sans attendre de réponse.
+9. Ne fournis aucun fichier à l'utilisatrice, ni à la fin ni en cours de route (ni pièce jointe, ni zip, ni copie dans les fichiers du projet) : elle va les chercher elle-même dans GitHub. Les fichiers sont écrits et poussés sur `main` comme d'habitude ; les agents n'en envoient pas non plus.
 
 ## Ordre des fils
 
