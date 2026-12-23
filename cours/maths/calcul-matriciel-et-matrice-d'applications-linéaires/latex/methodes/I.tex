@@ -1,0 +1,28 @@
+\partieannexe{I}{Matrices et opérations}
+
+% [R33]
+\begin{methode}{Effectuer un produit de deux matrices}{R33}
+\seraccrocheA{I.C.1}
+\Pour calculer le produit $C=AB$ avec $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$.
+
+Pour que le produit soit défini, les dimensions de $A$ et $B$ doivent être compatibles : $A$ doit avoir autant de colonnes que $B$ a de lignes. Le produit $C=AB$ est alors une matrice de $\mathcal{M}_{n,q}(\K)$.
+\begin{enumerate}
+\item On dispose $B$ en haut à droite, $A$ en bas à gauche et $C$ en bas à droite (voir la figure de la disposition ligne-colonne, paragraphe I.C.1).
+\item On calcule l'un après l'autre les $n\times q$ coefficients de $C$ : le coefficient $[C]_{i,j}$ est le résultat du produit de la $i$-ème ligne de $A$ (située à sa gauche) par la $j$-ème colonne de $B$ (située au-dessus de lui) :
+\[[C]_{i,j}=\sum_{k=1}^{p}a_{i,k}b_{k,j}=a_{i,1}b_{1,j}+\cdots+a_{i,k}b_{k,j}+\cdots+a_{i,p}b_{p,j}.\]
+On ajoute au produit des premiers coefficients de la ligne et de la colonne le produit des deuxièmes, puis celui des troisièmes, et ainsi de suite.
+\end{enumerate}
+Cette disposition vaut aussi pour les produits de trois matrices ou davantage : il suffit d'écrire tous les facteurs à droite de $B$ et d'effectuer les produits de proche en proche.
+\end{methode}
+
+% [R55]
+\begin{methode}{Multiplier par une matrice diagonale}{R55}
+\seraccrocheA{I.C.5}
+\Pour exprimer rapidement le produit d'une matrice $A\in\mathcal{M}_{n,p}(\K)$ par une matrice diagonale, notée $\mathrm{Diag}(\lambda_1,\dots)$ (matrice carrée de coefficients diagonaux $\lambda_1,\dots$, les autres étant nuls).
+
+Si $C_1,\dots,C_p$ désignent les colonnes de $A$, et $L_1,\dots,L_n$ ses lignes, alors :
+\begin{itemize}
+\item à droite : les colonnes de la matrice $A\,\mathrm{Diag}(\lambda_1,\dots,\lambda_p)$ sont $\lambda_1C_1,\dots,\lambda_pC_p$ ;
+\item à gauche : les lignes de la matrice $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)\,A$ sont $\lambda_1L_1,\dots,\lambda_nL_n$.
+\end{itemize}
+\end{methode}

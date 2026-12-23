@@ -1,0 +1,93 @@
+\begin{programme}{Attendus du programme officiel (PTSI)}
+
+\textbf{Calcul matriciel et systèmes linéaires}
+
+Le but de cette section est de présenter une initiation au calcul matriciel. Ainsi, on prépare l'étude géométrique de l'algèbre linéaire menée au second semestre, on revient sur l'étude des systèmes linéaires.
+
+Dans cette section, $\K$ désigne $\R$ ou $\C$.
+
+\textbf{a) Opérations sur les matrices}
+\begin{itemize}
+\item Ensemble $\mathcal{M}_{n,p}(\K)$ des matrices à $n$ lignes et $p$ colonnes à coefficients dans le corps $\K$. Addition, multiplication par un scalaire, combinaisons linéaires.
+\item Matrices élémentaires.\par\emph{Capacités et commentaires :} Toute matrice de $\mathcal{M}_{n,p}(\K)$ est combinaison linéaire de matrices élémentaires.
+\item Produit matriciel ; bilinéarité, associativité.\par\emph{Capacités et commentaires :} Si $X$ est une matrice colonne, $AX$ est une combinaison linéaire des colonnes de $A$.
+\item Produit d'une matrice élémentaire de $\mathcal{M}_{n,p}(\K)$ par une matrice élémentaire de $\mathcal{M}_{p,q}(\K)$.\par\emph{Capacités et commentaires :} Symbole de Kronecker $\delta_{i,j}$.
+\item Transposée d'une matrice.\par\emph{Capacités et commentaires :} Notation $A^{\top}$.
+\item Opérations sur les transposées : combinaison linéaire, produit.
+\end{itemize}
+
+\textbf{b) Opérations élémentaires}
+\begin{itemize}
+\item Interprétation des opérations élémentaires sur les lignes et sur les colonnes en termes de produit matriciel.
+\end{itemize}
+
+\textbf{c) Systèmes linéaires}
+\begin{itemize}
+\item Écriture matricielle $AX=B$ d'un système linéaire. Système homogène associé.
+\item Système compatible.\par\emph{Capacités et commentaires :} Le système $AX=B$ est compatible si $B$ est combinaison linéaire des colonnes de $A$.
+\item Les solutions du système compatible $AX=B$ sont les $X_0+Y$, où $X_0$ est une solution particulière et où $Y$ parcourt l'ensemble des solutions du système homogène associé.\par\emph{Capacités et commentaires :} On reprend brièvement l'algorithme du pivot, en termes d'opérations élémentaires sur les lignes, dans ce contexte général. Toute technicité est exclue.
+\end{itemize}
+
+\textbf{d) Ensemble des matrices carrées}
+\begin{itemize}
+\item Ensemble $\mathcal{M}_n(\K)$.\par\emph{Capacités et commentaires :} Non commutativité si $n\ge 2$. Exemples de diviseurs de zéro, d'éléments nilpotents.
+\item Matrice identité, matrice scalaire.\par\emph{Capacités et commentaires :} Notation $I_n$.
+\item Matrices symétriques, antisymétriques.\par\emph{Capacités et commentaires :} Notations $S_n(\K)$, $A_n(\K)$.
+\item Formule du binôme.\par\emph{Capacités et commentaires :} Application au calcul de puissances.
+\item Produit de matrices diagonales, de matrices triangulaires supérieures, inférieures.
+\item Matrice inversible, inverse. Groupe linéaire.\par\emph{Capacités et commentaires :} Notation $GL_n(\K)$. On vérifie les propriétés lui conférant une structure de groupe, mais la définition axiomatique des groupes est hors programme.
+\item Inverse d'une transposée.
+\item Inverse d'un produit de matrices inversibles.
+\item Les opérations élémentaires préservent l'inversibilité.
+\item Calcul de l'inverse d'une matrice, par opérations élémentaires ou par résolution du système $AX=Y$.\par\emph{Capacités et commentaires :} Toute technicité est exclue.
+\item Condition nécessaire et suffisante d'inversibilité d'une matrice triangulaire ; l'inverse d'une matrice triangulaire inversible est triangulaire.\par\emph{Capacités et commentaires :} Cas particulier des matrices diagonales.
+\end{itemize}
+
+\textbf{Matrices et déterminants}
+
+Les objectifs de cette section sont les suivants :
+\begin{itemize}
+\item présenter les liens entre applications linéaires et matrices, de manière à exploiter les changements de registres (géométrique, numérique, formel) ;
+\item étudier l'effet d'un changement de bases sur la représentation matricielle d'une application linéaire et d'un vecteur ;
+\item introduire la notion de déterminant d'une matrice carrée et en établir les principales propriétés.
+\end{itemize}
+
+\textbf{A - Matrices et applications linéaires}
+
+\textbf{a) Matrice d'une application linéaire dans des bases}
+\begin{itemize}
+\item Matrice d'un vecteur, d'une famille de vecteurs dans une base, d'une application linéaire dans un couple de bases, d'un endomorphisme dans une base.\par\emph{Capacités et commentaires :} Exemple : matrice d'une rotation vectorielle du plan, d'une homothétie.
+\item Isomorphisme de $\mathcal{L}(E,F)$ sur $\mathcal{M}_{n,p}(\K)$ induit par le choix d'un couple de bases.\par\emph{Capacités et commentaires :} Application au calcul de la dimension de $\mathcal{L}(E,F)$.
+\item Matrice d'une combinaison linéaire d'applications linéaires.
+\item Coordonnées de l'image d'un vecteur par une application linéaire.
+\item Matrice d'une composée d'applications linéaires. Lien entre matrices inversibles et isomorphismes.\par\emph{Capacités et commentaires :} Cas particulier des endomorphismes. Matrice de la réciproque d'un isomorphisme.
+\end{itemize}
+
+\textbf{b) Application linéaire canoniquement associée à une matrice, rang d'une matrice}
+\begin{itemize}
+\item Application linéaire canoniquement associée à une matrice.\par\emph{Capacités et commentaires :} On identifie ici $\mathcal{M}_{n,1}(\K)$ et $\K^n$.
+\item Noyau, image et rang d'une matrice.\par\emph{Capacités et commentaires :} Les colonnes engendrent l'image, les lignes donnent un système d'équations du noyau.
+\item Une matrice de $\mathcal{M}_n(\K)$ est inversible si et seulement si son noyau est réduit au sous-espace nul, ou si et seulement si ses colonnes engendrent l'espace $\K^n$ ou si et seulement si son rang est $n$.\par\emph{Capacités et commentaires :} Retour sur la condition d'inversibilité d'une matrice triangulaire. Lien entre les diverses notions de rang.
+\item Toute matrice carrée inversible à gauche ou à droite est inversible.
+\item Les opérations élémentaires sur les colonnes (resp. lignes) conservent l'image (resp. le noyau). Les opérations élémentaires conservent le rang.\par\emph{Capacités et commentaires :} Application : calcul du rang.
+\item Invariance du rang par transposition.\par\emph{Capacités et commentaires :} Ce résultat est admis.
+\end{itemize}
+
+\textbf{c) Changements de bases}
+\begin{itemize}
+\item Matrice de passage d'une base à une autre.
+\item Inversibilité et inverse d'une matrice de passage.
+\item Effet d'un changement de base sur la matrice d'un vecteur.
+\item Effet d'un changement du couple de bases sur la matrice d'une application linéaire.
+\item Effet d'un changement de base sur la matrice d'un endomorphisme.\par\emph{Capacités et commentaires :} Exemples de recherche d'une base dans laquelle la matrice d'un endomorphisme donné est simple.
+\item Matrices semblables.\par\emph{Capacités et commentaires :} Exemples de recherche d'une matrice simple semblable à une matrice donnée.
+\end{itemize}
+
+\textbf{d) Systèmes linéaires}
+\begin{itemize}
+\item Interprétation de l'ensemble des solutions d'un système homogène comme noyau d'une matrice. Rang d'un tel système, dimension de l'espace des solutions.
+\item Le système $AX=B$ est compatible si et seulement si $B$ appartient à l'image de $A$.
+\item Si $A$ est carrée et inversible, le système $AX=B$ possède une unique solution.\par\emph{Capacités et commentaires :} Dans ce cas, le système est dit de Cramer.
+\end{itemize}
+
+\end{programme}
