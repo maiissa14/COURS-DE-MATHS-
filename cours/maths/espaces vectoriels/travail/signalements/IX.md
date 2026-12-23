@@ -27,9 +27,8 @@ ERREUR | R518 | corps/IX.tex | L4 p14 | « a_{i,i} ≠ 0 pour tout i ∈ ⟦1;n�
 - R496 (L3 p9-10) : 5 mini-exercices sans correction.
 - R511 (L3 p14) : 2 mini-exercices sans correction.
 
-## Passages dégradés (à relire en image)
-- L3 p10-11 (R497, R499, R501, R502, R504, R505) : formules reconstituées depuis un texte dégradé (matrices B, C, D de R499 en particulier).
-- L3 p14 (R511) : angles lus 2π/3 et π/2, plan (Oxz), axe (Oy).
+## Passages dégradés (relus en image)
+- L3 p10, 11 et 14 : relus sur le PDF, transcription corrigée. Matrices A, B, C, D de R499, énoncés et matrices de R497 à R506 confirmés ; R511 confirmé (angles 2π/3 et π/2, plan (Oxz), axe (Oy)). Aucun écart avec `latex/` ; aucune erreur de la source constatée sur ces pages.
 
 ## Notations
 - f, g (L3) → u, v ; X, Y de coordonnées λ_j, μ_i (x_j, y_i dans la source) ; u, v vecteurs (L3 p12) → x, y ; v_j (L3 p66-67) → x_j (familles) ou C_j (colonnes) ; matrice A' (preuve de R519) → B.

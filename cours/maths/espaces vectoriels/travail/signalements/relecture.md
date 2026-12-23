@@ -1,4 +1,4 @@
-# Relecture en image des pages douteuses (49 pages, 110 dpi)
+# Relecture en image des pages douteuses (52 pages, 110 dpi)
 
 Texte remplacé dans `sources/maths/espaces vectoriels/L*.md`, passages régénérés. Le cours (`latex/`) n'a pas été modifié.
 
@@ -7,7 +7,9 @@ Texte remplacé dans `sources/maths/espaces vectoriels/L*.md`, passages régén�
 |---|---|---|
 | L1 | 15 | fractions de l'exemple 38 éclatées |
 | L3 | 3-9 | vecteurs, matrices et systèmes éclatés, symboles de police remplacés |
+| L3 | 10, 11 | matrices, angles et symboles dégradés (R499), relecture complémentaire |
 | L3 | 12, 13 | matrices et vecteurs éclatés |
+| L3 | 14 | angles des mini-exercices (R511), relecture complémentaire |
 | L3 | 17, 18 | symboles remplacés, vecteurs colonnes (p.17 : balise de figure ajoutée) |
 | L3 | 22 | symboles perdus (R14) |
 | L3 | 24-26 | symboles remplacés, matrices |
@@ -30,6 +32,8 @@ Texte remplacé dans `sources/maths/espaces vectoriels/L*.md`, passages régén�
 - Partie I : R14 (d) et (i). Partie II : R86 (inégalités $\ge$), R99 (vecteurs), R65.
 - Partie V : vecteurs de R252, R268, R280, R290, R323 et énoncé de R281.
 - Partie IV : R234. L3 p.34 nomme $C=(0\,1;0\,0)$ et $D=(0\,0;1\,0)$ ; le cours les présente dans l'ordre $E_{2,1}$, $E_{1,2}$, chacune avec la bonne matrice : $G$ est inchangé.
+
+- Partie IX (L3 p.10, 11, 14) : lignes R497 à R506 et R511, fin de la preuve de R507, comparées à `latex/{corps,preuves,exemples}/IX.tex` : aucun écart, `latex/` inchangé. Ces pages ne figurent dans aucun autre fichier de `travail/passages/`.
 
 ## Erreurs déjà signalées : elles sont bien dans les PDF, pas dues à l'extraction
 - R59 (L4 p.7, $(\lambda;\mu)\in F^2$), R114 (L4 p.8), R192 (L4 p.11, $K[X]$), R246 (L4 p.12, $L\subset B\subset G$), R510 (L3 p.13, $\mathrm{Mat}(f)$ au lieu de $\mathrm{Mat}(f\circ g)$), R518 (L4 p.14).

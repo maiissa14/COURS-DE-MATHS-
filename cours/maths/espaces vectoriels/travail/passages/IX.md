@@ -166,145 +166,68 @@ De même, les réflexions par rapport aux plans $(Oxz)$ (à gauche) et $(Oyz)$ (
 4. Écrire la matrice de la réflexion du plan par rapport à la droite $(y=-x)$. Idem dans l'espace avec la réflexion par rapport au plan d'équation $(y=-x)$.
 
 ## L3 p. 10
-L’ESPACE VECTORIEL !n                                                    3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES   132
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 132
 
-
-  5. Écrire la matrice de la projection orthogonale de l’espace sur l’axe (O y).
-
-
+5. Écrire la matrice de la projection orthogonale de l'espace sur l'axe $(Oy)$.
 
 3. Propriétés des applications linéaires
 
-3.1. Composition d’applications linéaires et produit de matrices
-Soient
-                                     f : ! p ↑↘ !n              et    g : !q ↑↘ ! p
-deux applications linéaires. Considérons leur composition :
-                                      g        f
-                                 !q ↑↘ ! p ↑↘ !n                     f ⇑ g : !q ↑↘ !n .
-L’application f ⇑ g est une application linéaire. Notons :
- • A = Mat( f ) → Mn,p (!) la matrice associée à f ,
- • B = Mat(g) → M p,q (!) la matrice associée à g,
- • C = Mat( f ⇑ g) → Mn,q (!) la matrice associée à f ⇑ g.
-On a pour un vecteur X → !q :
-                                             !     "   ! "
-                             ( f ⇑ g)(X ) = f g(X ) = f BX = A(BX ) = (AB)X .
+3.1. Composition d'applications linéaires et produit de matrices
 
-Donc la matrice associée à f ⇑ g est C = AB.
-Autrement dit, la matrice associée à la composition de deux applications linéaires est égale au produit de
-leurs matrices :
+Soient $f:\mathbb{R}^p\to\mathbb{R}^n$ et $g:\mathbb{R}^q\to\mathbb{R}^p$ deux applications linéaires. Considérons leur composition :
+$\mathbb{R}^q\xrightarrow{g}\mathbb{R}^p\xrightarrow{f}\mathbb{R}^n$, $\quad f\circ g:\mathbb{R}^q\to\mathbb{R}^n$.
 
-                                          Mat( f ⇑ g) = Mat( f ) ↓ Mat(g)
+L'application $f\circ g$ est une application linéaire. Notons :
+- $A=\mathrm{Mat}(f)\in M_{n,p}(\mathbb{R})$ la matrice associée à $f$,
+- $B=\mathrm{Mat}(g)\in M_{p,q}(\mathbb{R})$ la matrice associée à $g$,
+- $C=\mathrm{Mat}(f\circ g)\in M_{n,q}(\mathbb{R})$ la matrice associée à $f\circ g$.
 
+On a pour un vecteur $X\in\mathbb{R}^q$ :
+$(f\circ g)(X)=f\big(g(X)\big)=f\big(BX\big)=A(BX)=(AB)X$.
 
-En fait le produit de matrices, qui au premier abord peut sembler bizarre et artificiel, est défini exactement
-pour vérifier cette relation.
-Exemple 3.
-Soit f : !2 ↑↘ !2 la réflexion par rapport à la droite ( y = x) et soit g : !2 ↑↘ !2 la rotation d’angle ϖ = ς3
-(centrée à l’origine). Les matrices sont
-                            -     .                            -                 .  1       ⇓ 
-                              0 1                                cos ϖ ↑ sin ϖ         2   ↑ 23
-             A = Mat( f ) =              et    B = Mat(g) =                       = ⇓3       1
-                                                                                                  .
-                              1 0                                sin ϖ     cos ϖ       2     2
-                 ! "
-                  1
-Voici pour X = 0 les images f (X ), g(X ), f ⇑ g(X ), g ⇑ f (X ) :
+Donc la matrice associée à $f\circ g$ est $C=AB$.
+Autrement dit, la matrice associée à la composition de deux applications linéaires est égale au produit de leurs matrices :
+$$\mathrm{Mat}(f\circ g)=\mathrm{Mat}(f)\times\mathrm{Mat}(g)$$
 
-                                                            y
+En fait le produit de matrices, qui au premier abord peut sembler bizarre et artificiel, est défini exactement pour vérifier cette relation.
 
+**Exemple 3.**
+Soit $f:\mathbb{R}^2\to\mathbb{R}^2$ la réflexion par rapport à la droite $(y=x)$ et soit $g:\mathbb{R}^2\to\mathbb{R}^2$ la rotation d'angle $\theta=\frac{\pi}{3}$ (centrée à l'origine). Les matrices sont
+$A=\mathrm{Mat}(f)=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ et $B=\mathrm{Mat}(g)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}$.
 
+Voici pour $X=\begin{pmatrix}1\\0\end{pmatrix}$ les images $f(X)$, $g(X)$, $f\circ g(X)$, $g\circ f(X)$ :
 
-                                                   f (X )                                  ( y = x)
-                                                                     g(X )
-
-
-
-                        g ⇑ f (X )                                             f ⇑ g(X )
-                                              ς
-                                              3
-
-                                                                     ς
-                                                                     3
-
-                                                                                       ! "        x
-                                                      O                           X=        1
-                                                                                            0
-
-[FIGURE p.10 : images de X par f, g, f∘g, g∘f]
+[FIGURE p.10 : images de X par f, g, f∘g, g∘f ; droite (y = x) ; deux arcs d'angle π/3]
 
 ## L3 p. 11
-L’ESPACE VECTORIEL !n                                                        3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES            133
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 133
 
-Alors                                                    .  1    -                           ⇓            ⇓           
-                                                     0 1                                     ↑ 23             3    1
-               C = Mat( f ⇑ g) = Mat( f ) ↓ Mat(g) =      ↓ ⇓23                               1
-                                                                                                        =    2
-                                                                                                             1
-                                                                                                                   2⇓
-                                                                                                                             .
-                                                     1 0     2                                2              2    ↑ 23
-Notons que si l’on considère la composition g ⇑ f alors
-                                                                            ⇓          -   .  ⇓3                      
-                                                                       1
-                                                                            ↑ 23         0 1    ↑ 2                 1
-               D = Mat(g ⇑ f ) = Mat(g) ↓ Mat( f ) =                  ⇓2               ↓      =                    ⇓2        .
-                                                                        3    1           1 0     1                   3
-                                                                       2     2                   2                  2
-Les matrices C = AB et D = BA sont distinctes, ce qui montre que la composition d’applications linéaires,
-comme la multiplication des matrices, n’est pas commutative en général.
-
+Alors
+$$C=\mathrm{Mat}(f\circ g)=\mathrm{Mat}(f)\times\mathrm{Mat}(g)=\begin{pmatrix}0&1\\1&0\end{pmatrix}\times\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}{2}&\frac12\\\frac12&-\frac{\sqrt3}{2}\end{pmatrix}.$$
+Notons que si l'on considère la composition $g\circ f$ alors
+$$D=\mathrm{Mat}(g\circ f)=\mathrm{Mat}(g)\times\mathrm{Mat}(f)=\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}\times\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}-\frac{\sqrt3}{2}&\frac12\\\frac12&\frac{\sqrt3}{2}\end{pmatrix}.$$
+Les matrices $C=AB$ et $D=BA$ sont distinctes, ce qui montre que la composition d'applications linéaires, comme la multiplication des matrices, n'est pas commutative en général.
 
 3.2. Application linéaire bijective et matrice inversible
 
-   Théorème 2.
-   Une application linéaire f : !n ↘ !n est bijective si et seulement si sa matrice associée A = Mat( f ) → Mn (!)
-   est inversible.
+**Théorème 2.** Une application linéaire $f:\mathbb{R}^n\to\mathbb{R}^n$ est bijective si et seulement si sa matrice associée $A=\mathrm{Mat}(f)\in M_n(\mathbb{R})$ est inversible.
 
-L’application f est définie par f (X ) = AX . Donc si f est bijective, alors d’une part f (X ) = Y ⇔↖ X = f ↑1 (Y ),
-mais d’autre part AX = Y ⇔↖ X = A↑1 Y . Conséquence : la matrice de f ↑1 est A↑1 .
+L'application $f$ est définie par $f(X)=AX$. Donc si $f$ est bijective, alors d'une part $f(X)=Y\iff X=f^{-1}(Y)$, mais d'autre part $AX=Y\iff X=A^{-1}Y$. Conséquence : la matrice de $f^{-1}$ est $A^{-1}$.
 
-   Corollaire 1.
-   Si f est bijective, alors
-                                                                   !        "↑1
-                                                      Mat( f ↑1 ) = Mat( f ) .
+**Corollaire 1.** Si $f$ est bijective, alors $\mathrm{Mat}(f^{-1})=\big(\mathrm{Mat}(f)\big)^{-1}$.
 
+**Exemple 4.**
+Soit $f:\mathbb{R}^2\to\mathbb{R}^2$ la rotation d'angle $\theta$. Alors $f^{-1}:\mathbb{R}^2\to\mathbb{R}^2$ est la rotation d'angle $-\theta$.
+On a $\mathrm{Mat}(f)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$,
+$\mathrm{Mat}(f^{-1})=\big(\mathrm{Mat}(f)\big)^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\cos(-\theta)&-\sin(-\theta)\\\sin(-\theta)&\cos(-\theta)\end{pmatrix}$.
 
-Exemple 4.
-Soit f : !2 ↑↘ !2 la rotation d’angle ϖ . Alors f ↑1 : !2 ↑↘ !2 est la rotation d’angle ↑ϖ .
-On a                                              -                    .
-                                                    cos ϖ      ↑ sin ϖ
-                                      Mat( f ) =                         ,
-                                                    sin ϖ       cos ϖ
-                                           -                    . -                          .
-                    ↑1
-                           !       "↑1        cos ϖ       sin ϖ        cos (↑ϖ ) ↑ sin (↑ϖ )
-              Mat( f ) = Mat( f )       =                         =                            .
-                                             ↑ sin ϖ      cos ϖ        sin (↑ϖ )   cos(↑ϖ )
-Exemple 5.
-Soit f : !2 ↑↘ !2 la projection sur l’axe (O x). Alors f n’est pas injective. En effet, pour x fixé et tout y → !,
- ! "
-f xy = ( 0x ). L’application f n’est pas non plus surjective : ceci se vérifie aisément car aucun point en-dehors
-de l’axe (O x) n’est dans l’image de f .
-                                                      y
-
-
-                                                                                   - .
-                                                                                    x
-                                                                                    y
-
-
-
-                                                                             - .         x
-                                                  O                           x
-                                                                              0
-
-                      !        "
-                          10
-La matrice de f est       00       ; elle n’est pas inversible.
-La preuve du théorème 2 est une conséquence directe du théorème suivant, vu dans le chapitre sur les
-matrices :
+**Exemple 5.**
+Soit $f:\mathbb{R}^2\to\mathbb{R}^2$ la projection sur l'axe $(Ox)$. Alors $f$ n'est pas injective. En effet, pour $x$ fixé et tout $y\in\mathbb{R}$, $f\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x\\0\end{pmatrix}$. L'application $f$ n'est pas non plus surjective : ceci se vérifie aisément car aucun point en-dehors de l'axe $(Ox)$ n'est dans l'image de $f$.
 
 [FIGURE p.11 : projection sur (Ox), non injective ni surjective]
+
+La matrice de $f$ est $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ; elle n'est pas inversible.
+La preuve du théorème 2 est une conséquence directe du théorème suivant, vu dans le chapitre sur les matrices :
 
 ## L3 p. 12
 L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 134
@@ -360,28 +283,17 @@ Pour $X=\begin{pmatrix}x_1\\x_2\\\vdots\\x_p\end{pmatrix}\in\mathbb{R}^p$, alors
 $AX=A(x_1e_1+\dots+x_pe_p)=Ax_1e_1+\dots+Ax_pe_p=x_1Ae_1+\dots+x_pAe_p=x_1f(e_1)+\dots+x_pf(e_p)=f(x_1e_1)+\dots+f(x_pe_p)=f(x_1e_1+\dots+x_pe_p)=f(X)$.
 
 ## L3 p. 14
-L’ESPACE VECTORIEL !n                                          3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES   136
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 136
 
-On a alors f (X ) = AX , et f est bien une application linéaire (de matrice A).
+On a alors $f(X)=AX$, et $f$ est bien une application linéaire (de matrice $A$). □
 
-  Mini-exercices.
-  1. Soit f la réflexion du plan par rapport à l’axe (O x) et soit g la rotation d’angle 2ς
-                                                                                          3 centrée à l’origine.
-     Calculer la matrice de f ⇑ g de deux façons différentes (produit de matrices et image de la base
-     canonique). Cette matrice est-elle inversible ? Si oui, calculer l’inverse. Interprétation géométrique.
-     Même question avec g ⇑ f .
-  2. Soit f la projection orthogonale de l’espace sur le plan (O xz) et soit g la rotation d’angle ς2 d’axe
-     (O y). Calculer la matrice de f ⇑ g de deux façons différentes (produit de matrices et image de la base
-     canonique). Cette matrice est-elle inversible ? Si oui, calculer l’inverse. Interprétation géométrique.
-     Même question avec g ⇑ f .
-
-
-
+**Mini-exercices.**
+1. Soit $f$ la réflexion du plan par rapport à l'axe $(Ox)$ et soit $g$ la rotation d'angle $\frac{2\pi}{3}$ centrée à l'origine. Calculer la matrice de $f\circ g$ de deux façons différentes (produit de matrices et image de la base canonique). Cette matrice est-elle inversible ? Si oui, calculer l'inverse. Interprétation géométrique. Même question avec $g\circ f$.
+2. Soit $f$ la projection orthogonale de l'espace sur le plan $(Oxz)$ et soit $g$ la rotation d'angle $\frac{\pi}{2}$ d'axe $(Oy)$. Calculer la matrice de $f\circ g$ de deux façons différentes (produit de matrices et image de la base canonique). Cette matrice est-elle inversible ? Si oui, calculer l'inverse. Interprétation géométrique. Même question avec $g\circ f$.
 
 Auteurs du chapitre
- • D’après un cours de Eva Bayer-Fluckiger, Philippe Chabloz, Lara Thomas de l’École Polytechnique Fédérale
-   de Lausanne,
- • révisé et reformaté par Arnaud Bodin, relu par Vianney Combet.
+- D'après un cours de Eva Bayer-Fluckiger, Philippe Chabloz, Lara Thomas de l'École Polytechnique Fédérale de Lausanne,
+- révisé et reformaté par Arnaud Bodin, relu par Vianney Combet.
 
 ## L3 p. 66
 MATRICES ET APPLICATIONS LINÉAIRES — 1. RANG D'UNE FAMILLE DE VECTEURS — 188
