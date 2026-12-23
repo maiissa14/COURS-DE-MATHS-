@@ -14,7 +14,7 @@ Tu es l'agent 5 : résumé pour l'utilisatrice (lecture seule). Ce fichier est *
 ### Marche à suivre
 1. Lis les deux fichiers en entier, une fois.
 2. Explique en français simple, pour quelqu'un qui n'a pas lu les manuels, **tout** ce qu'ils contiennent : aucune entrée omise, aucune fusion de deux entrées différentes, aucun jugement ajouté. Une phrase claire par entrée, avec la source et la page quand elles sont indiquées.
-3. Regroupe par type, dans cet ordre : erreurs corrigées (avant → après, raison) ; erreurs non corrigées (raison) ; contradictions entre manuels (les deux versions et laquelle est celle du programme) ; énoncés complétés ; passages illisibles ou incomplets ; exemples sans correction ; figures à extraire ; changements de notation ; autres. Un type vide : « aucun ».
+3. Regroupe par type, dans cet ordre : erreurs corrigées (avant → après, raison) ; erreurs non corrigées (raison) ; contradictions entre manuels (les deux versions et laquelle est celle du programme) ; énoncés complétés ; passages illisibles ou incomplets ; exercices sans correction écartés ; figures à extraire ; changements de notation ; autres. Un type vide : « aucun ».
    **Erreurs** : une erreur figure souvent dans les deux fichiers (ligne `ERREUR` de `signalements.md` et ligne de `corrections.md`). Présente-la une seule fois, en disant clairement « corrigée » ou « non corrigée » d'après `corrections.md`. Une ligne `ERREUR` absente de `corrections.md` : « non traitée ».
 4. Termine par le décompte de chaque type, avec trois nombres séparés pour les erreurs (corrigées, non corrigées, non traitées), et vérifie qu'il est égal au nombre d'entrées des fichiers (une erreur présente dans les deux fichiers compte une seule fois).
 

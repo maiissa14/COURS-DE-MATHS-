@@ -6,8 +6,17 @@ et SORTIE.douteuses.txt (une ligne par page à relire en image : N raison).
 OCR local (tesseract, français) seulement pour les pages sans texte, si tesseract est installé."""
 import re, shutil, subprocess, sys, tempfile, os
 
-def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True).stdout
+def run(cmd, strict=True):
+    """Sortie de la commande. strict : arrêt avec un message clair si elle échoue (sinon, texte vide)."""
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError:
+        sys.exit(f"Commande introuvable : {cmd[0]}")
+    if r.returncode != 0:
+        if strict:
+            sys.exit(f"Échec de la commande {' '.join(cmd)} : {r.stderr.strip() or 'erreur inconnue'}")
+        return ""
+    return r.stdout
 
 pdf, out = sys.argv[1], sys.argv[2]
 info = run(["pdfinfo", pdf])
@@ -33,7 +42,7 @@ for p in pages:
                 subprocess.run(["pdftoppm", "-r", "200", "-png", "-f", str(p), "-l", str(p), pdf, d + "/x"])
                 png = [f for f in os.listdir(d) if f.endswith(".png")]
                 if png:
-                    txt = run(["tesseract", os.path.join(d, png[0]), "-", "-l", "fra"]).strip()
+                    txt = run(["tesseract", os.path.join(d, png[0]), "-", "-l", "fra"], strict=False).strip()  # échec OCR : page déjà signalée douteuse
             raison = "page sans texte (OCR local, formules à vérifier)"
         else:
             raison = "page sans texte (image) et pas d'OCR installé"
