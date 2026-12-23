@@ -1,0 +1,157 @@
+\section{Rang et applications linéaires en dimension finie}
+
+Cette partie étudie le rang d'une famille de vecteurs, puis les propriétés des applications linéaires dont l'espace de départ est de dimension finie.
+
+\subsection{Rang d'une famille de vecteurs}
+
+\subsubsection{Définition et encadrement du rang}
+
+Si $(v_1,\dots,v_p)$ est une famille finie de vecteurs d'un $\K$-espace vectoriel, le sous-espace $\mathrm{Vect}(v_1,\dots,v_p)$ qu'elle engendre est de dimension finie.
+
+% [R185]
+\begin{defn}{Rang d'une famille finie de vecteurs}{R185}
+Soient $E$ un $\K$-espace vectoriel et $(v_1,\dots,v_p)$ une famille finie de vecteurs de $E$. On appelle \textbf{rang} de la famille $(v_1,\dots,v_p)$ la dimension du sous-espace vectoriel $\mathrm{Vect}(v_1,\dots,v_p)$ engendré par les vecteurs $v_1,\dots,v_p$. Autrement dit :
+\[\mathrm{rg}(v_1,\dots,v_p)=\dim\mathrm{Vect}(v_1,\dots,v_p).\]
+\end{defn}
+
+Calculer le rang d'une famille de vecteurs n'est pas toujours évident, mais certaines inégalités découlent directement de la définition.
+
+% [R186]
+\begin{prop}{Encadrement du rang d'une famille}{R186}
+Soient $E$ un $\K$-espace vectoriel et $(v_1,\dots,v_p)$ une famille de $p$ vecteurs de $E$. Alors :
+\begin{enumerate}
+\item $0\le\mathrm{rg}(v_1,\dots,v_p)\le p$ : le rang est inférieur ou égal au nombre d'éléments de la famille ;
+\item si $E$ est de dimension finie, alors $\mathrm{rg}(v_1,\dots,v_p)\le\dim E$ : le rang est inférieur ou égal à la dimension de l'espace ambiant $E$.
+\end{enumerate}
+\end{prop}
+
+% [R187]
+\begin{encadre}{Remarque}
+Soit $(v_1,\dots,v_p)$ une famille de vecteurs d'un $\K$-espace vectoriel $E$.
+\begin{itemize}
+\item Le rang de la famille vaut $0$ si et seulement si tous les vecteurs sont nuls.
+\item Le rang de la famille $(v_1,\dots,v_p)$ vaut $p$ si et seulement si la famille $(v_1,\dots,v_p)$ est libre.
+\end{itemize}
+\end{encadre}
+
+% [R188]
+\renvoiexemple{R188}{rang d'une famille de trois vecteurs}
+
+\subsection{Applications linéaires en dimension finie}
+
+Lorsque $u:E\to F$ est une application linéaire et que $E$ est de dimension finie, la théorie de la dimension fournit de nouvelles propriétés très riches pour $u$.
+
+\subsubsection{Construction par l'image d'une base}
+
+Une application linéaire d'un espace vectoriel de dimension finie dans un espace vectoriel quelconque est entièrement déterminée par les images des vecteurs d'une base de l'espace de départ.
+
+% [R189]
+\begin{thm}{Construction d'une application linéaire}{R189}
+Soient $E$ et $F$ deux espaces vectoriels sur un même corps $\K$. On suppose que $E$ est de dimension finie $n$ et que $(e_1,\dots,e_n)$ est une base de $E$. Alors, pour tout choix $(v_1,\dots,v_n)$ de $n$ vecteurs de $F$, il existe une et une seule application linéaire $u:E\to F$ telle que
+\[\forall i\in\intn{1}{n},\qquad u(e_i)=v_i.\]
+\end{thm}
+\principe{pour l'unicité, décomposer $x$ dans la base et utiliser la linéarité, ce qui impose la valeur de $u(x)$ ; pour l'existence, définir $u$ par cette formule, puis vérifier qu'elle est linéaire et que $u(e_i)=v_i$.}
+\renvoipreuve{R189}
+
+Le théorème ne fait aucune hypothèse sur la dimension de l'espace d'arrivée $F$.
+
+% [R190]
+\renvoiexemple{R190}{application linéaire à valeurs dans les polynômes}
+
+\subsubsection{Rang d'une application linéaire}
+
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u:E\to F$ une application linéaire. On rappelle que l'on note $u(E)$ par $\mathrm{Im}\,u$, c'est-à-dire $\mathrm{Im}\,u=\{u(x)\mid x\in E\}$ ; c'est un sous-espace vectoriel de $F$.
+
+% [R191]
+\begin{prop}{Image en dimension finie}{R191}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u:E\to F$ une application linéaire. On suppose que $E$ est de dimension finie. Alors :
+\begin{itemize}
+\item $\mathrm{Im}\,u=u(E)$ est un espace vectoriel de dimension finie ;
+\item si $(e_1,\dots,e_n)$ est une base de $E$, alors $\mathrm{Im}\,u=\mathrm{Vect}(u(e_1),\dots,u(e_n))$.
+\end{itemize}
+\end{prop}
+\principe{écrire un élément de $\mathrm{Im}\,u$ sous la forme $u(x)$, décomposer $x$ dans la base de $E$, puis utiliser la linéarité de $u$.}
+\renvoipreuve{R191}
+
+% [R192]
+\begin{defn}{Rang d'une application linéaire}{R192}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $E$ étant de dimension finie, et $u\in\mathcal{L}(E,F)$. On appelle \textbf{rang} de $u$, noté $\mathrm{rg}(u)$, la dimension de l'image de $u$. Si $(e_1,\dots,e_n)$ est une base de $E$ :
+\[\mathrm{rg}(u)=\dim\mathrm{Im}\,u=\dim\mathrm{Vect}(u(e_1),\dots,u(e_n)).\]
+\end{defn}
+
+Le rang est plus petit que la dimension de $E$ et aussi plus petit que la dimension de $F$, si $F$ est de dimension finie.
+
+% [R193]
+\begin{prop}{Majoration du rang}{R193}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie et $u:E\to F$ une application linéaire. On a
+\[\mathrm{rg}(u)\le\min(\dim E,\dim F).\]
+\end{prop}
+
+% [R194]
+\renvoiexemple{R194}{rang d'une application linéaire}
+
+\subsubsection{Théorème du rang}
+
+Le théorème du rang est un résultat fondamental de la théorie des applications linéaires en dimension finie.
+
+% [R195]
+\begin{defn}{Noyau et image d'une application linéaire (rappel)}{R195}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $E$ étant de dimension finie, et $u:E\to F$ une application linéaire.
+\begin{itemize}
+\item On appelle \textbf{noyau} de $u$ l'ensemble $\mathrm{Ker}\,u=\{x\in E\mid u(x)=0_F\}$ ; c'est un sous-espace vectoriel de $E$, donc $\mathrm{Ker}\,u$ est de dimension finie.
+\item On appelle \textbf{image} de $u$ l'ensemble $\mathrm{Im}\,u=u(E)=\{u(x)\mid x\in E\}$ ; c'est un sous-espace vectoriel de $F$, et il est de dimension finie.
+\end{itemize}
+\end{defn}
+
+Le théorème du rang donne une relation entre la dimension du noyau et la dimension de l'image de $u$.
+
+% [R196]
+\begin{thm}{Théorème du rang}{R196}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u:E\to F$ une application linéaire, $E$ étant de dimension finie. Alors
+\[\dim E=\dim\mathrm{Ker}\,u+\dim\mathrm{Im}\,u,\]
+autrement dit
+\[\dim E=\dim\mathrm{Ker}\,u+\mathrm{rg}(u).\]
+\end{thm}
+\principe{si $u$ est injective, l'image d'une base de $E$ est une base de $\mathrm{Im}\,u$ ; sinon, compléter une base de $\mathrm{Ker}\,u$ en une base de $E$ ; montrer que les images des vecteurs ajoutés forment une base de $\mathrm{Im}\,u$.}
+\renvoipreuve{R196}
+
+Dans la pratique, cette formule sert à déterminer la dimension du noyau connaissant le rang, ou bien le rang connaissant la dimension du noyau.
+
+% [R197]
+\renvoiexemple{R197}{rang et noyau, deux méthodes}
+
+% [R198]
+\renvoiexemple{R198}{rang et noyau de la dérivée seconde}
+
+\subsubsection{Espaces de même dimension}
+
+% [R199]
+On rappelle qu'un \textbf{isomorphisme} est une application linéaire bijective. L'existence d'un isomorphisme implique que les espaces vectoriels de départ et d'arrivée ont la même dimension. La bijection réciproque est aussi une application linéaire.
+
+\begin{prop}{Un isomorphisme conserve la dimension}{R199}
+Soit $u:E\to F$ un isomorphisme d'espaces vectoriels. Si $E$ (respectivement $F$) est de dimension finie, alors $F$ (respectivement $E$) est aussi de dimension finie et on a $\dim E=\dim F$.
+\end{prop}
+\principe{par surjectivité, $F$ est engendré par l'image d'une base de $E$, d'où $\dim F\le\dim E$ ; appliquer le même raisonnement à $u^{-1}$.}
+\renvoipreuve{R199}
+
+Le théorème suivant est une sorte de réciproque, extrêmement utile.
+
+% [R200]
+\begin{thm}{Applications linéaires entre espaces de même dimension}{R200}
+Soit $u:E\to F$ une application linéaire, avec $E$ et $F$ de dimension finie. On suppose que $\dim E=\dim F$. Alors les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est bijective ;
+\item $u$ est injective ;
+\item $u$ est surjective.
+\end{enumerate}
+\end{thm}
+\principe{l'injectivité équivaut à $\mathrm{Ker}\,u=\{0\}$ ; par le théorème du rang, cela équivaut à $\dim\mathrm{Im}\,u=\dim F$, c'est-à-dire à la surjectivité.}
+\renvoipreuve{R200}
+
+Autrement dit, pour une application linéaire entre deux espaces de \textbf{même} dimension, il suffit, pour démontrer qu'elle est bijective, de démontrer l'une des deux propriétés : injectivité ou surjectivité.
+
+% [R201]
+\renvoiexemple{R201}{isomorphisme du plan}
+
+% [R202]
+\renvoiexemple{R202}{mini-exercices : applications linéaires, noyau, image, rang}

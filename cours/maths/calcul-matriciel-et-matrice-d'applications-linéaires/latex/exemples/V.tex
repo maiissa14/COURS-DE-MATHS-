@@ -1,0 +1,111 @@
+\partieannexe{V}{Rang et applications linéaires en dimension finie}
+
+% [R188]
+\exemple{Rang d'une famille de trois vecteurs}{R188}
+Quel est le rang de la famille $(v_1,v_2,v_3)$ suivante dans l'espace vectoriel $\R^4$ ?
+\[v_1=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}\qquad v_2=\begin{pmatrix}0\\1\\1\\1\end{pmatrix}\qquad v_3=\begin{pmatrix}-1\\1\\0\\1\end{pmatrix}\]
+\begin{itemize}
+\item Ce sont des vecteurs de $\R^4$, donc $\mathrm{rg}(v_1,v_2,v_3)\le4$.
+\item Mais, comme il n'y a que $3$ vecteurs, $\mathrm{rg}(v_1,v_2,v_3)\le3$.
+\item Le vecteur $v_1$ est non nul, donc $\mathrm{rg}(v_1,v_2,v_3)\ge1$.
+\item Il est clair que $v_1$ et $v_2$ sont linéairement indépendants, donc $\mathrm{rg}(v_1,v_2,v_3)\ge\mathrm{rg}(v_1,v_2)=2$.
+\end{itemize}
+Il reste à déterminer si le rang vaut $2$ ou $3$. On cherche si la famille $(v_1,v_2,v_3)$ est libre ou liée en résolvant le système linéaire $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$. On trouve $v_1-v_2+v_3=0$. La famille est donc liée. Ainsi $\mathrm{Vect}(v_1,v_2,v_3)=\mathrm{Vect}(v_1,v_2)$, donc
+\[\mathrm{rg}(v_1,v_2,v_3)=\dim\mathrm{Vect}(v_1,v_2,v_3)=2.\]
+
+% [R190]
+\exemple{Application linéaire à valeurs dans les polynômes}{R190}
+Il existe une unique application linéaire $u:\R^n\to\R[X]$ telle que $u(e_i)=(X+1)^i$ pour $i\in\intn{1}{n}$ (où $(e_1,\dots,e_n)$ est la base canonique de $\R^n$). Pour un vecteur $x=(x_1,\dots,x_n)$, on a
+\[u(x_1,\dots,x_n)=u(x_1e_1+\cdots+x_ne_n)=x_1u(e_1)+\cdots+x_nu(e_n)=\sum_{i=1}^{n}x_i(X+1)^i.\]
+
+% [R194]
+\exemple{Rang d'une application linéaire}{R194}
+Soit $u:\R^3\to\R^2$ l'application linéaire définie par $u(x,y,z)=(3x-4y+2z,\;2x-3y-z)$. Quel est le rang de $u$ ?
+
+Si on note
+\[e_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\quad e_2=\begin{pmatrix}0\\1\\0\end{pmatrix},\quad e_3=\begin{pmatrix}0\\0\\1\end{pmatrix},\]
+alors $(e_1,e_2,e_3)$ est la base canonique de $\R^3$. Il s'agit de trouver le rang de la famille $(v_1,v_2,v_3)$ :
+\[\begin{aligned}
+v_1&=u(e_1)=u\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}3\\2\end{pmatrix},\qquad v_2=u(e_2)=u\begin{pmatrix}0\\1\\0\end{pmatrix}=\begin{pmatrix}-4\\-3\end{pmatrix},\\
+v_3&=u(e_3)=u\begin{pmatrix}0\\0\\1\end{pmatrix}=\begin{pmatrix}2\\-1\end{pmatrix},
+\end{aligned}\]
+ou, ce qui revient au même, de trouver le rang de la matrice
+\[A=\begin{pmatrix}3&-4&2\\2&-3&-1\end{pmatrix}.\]
+Commençons par estimer le rang sans faire de calculs.
+\begin{itemize}
+\item Nous avons une famille de $3$ vecteurs, donc $\mathrm{rg}(u)\le3$.
+\item Mais en fait les vecteurs $v_1,v_2,v_3$ vivent dans un espace de dimension $2$, donc $\mathrm{rg}(u)\le2$.
+\item $u$ n'est pas l'application linéaire nulle (autrement dit, $v_1,v_2,v_3$ ne sont pas tous nuls), donc $\mathrm{rg}(u)\ge1$.
+\end{itemize}
+Donc le rang de $u$ vaut $1$ ou $2$. Il est facile de voir que $v_1$ et $v_2$ sont linéairement indépendants, donc le rang est $2$ :
+\[\mathrm{rg}(u)=\mathrm{rg}(u(e_1),u(e_2),u(e_3))=\dim\mathrm{Vect}(v_1,v_2,v_3)=2.\]
+Remarque : il est encore plus facile de voir que le rang de la matrice $A$ est $2$ en remarquant que ses deux seules lignes ne sont pas colinéaires.
+
+% [R197]
+\exemple{Rang et noyau, deux méthodes}{R197}
+Soit l'application linéaire
+\[\begin{array}{rccc}u:&\R^4&\longrightarrow&\R^3\\&(x_1,x_2,x_3,x_4)&\longmapsto&(x_1-x_2+x_3,\;2x_1+2x_2+6x_3+4x_4,\;-x_1-2x_3-x_4).\end{array}\]
+Calculons le rang de $u$ et la dimension du noyau de $u$.
+\begin{itemize}
+\item \textbf{Première méthode.} On calcule d'abord le noyau :
+\[(x_1,x_2,x_3,x_4)\in\mathrm{Ker}\,u\iff u(x_1,x_2,x_3,x_4)=(0,0,0)\iff\begin{cases}x_1-x_2+x_3=0\\2x_1+2x_2+6x_3+4x_4=0\\-x_1-2x_3-x_4=0.\end{cases}\]
+On résout ce système et on trouve qu'il est équivalent à
+\[\begin{cases}x_1-x_2+x_3=0\\x_2+x_3+x_4=0.\end{cases}\]
+On choisit $x_3$ et $x_4$ comme paramètres et on trouve :
+\[\begin{aligned}
+\mathrm{Ker}\,u&=\left\{(-2x_3-x_4,\,-x_3-x_4,\,x_3,\,x_4)\mid x_3,x_4\in\R\right\}\\
+&=\left\{x_3\begin{pmatrix}-2\\-1\\1\\0\end{pmatrix}+x_4\begin{pmatrix}-1\\-1\\0\\1\end{pmatrix}\;\middle|\; x_3,x_4\in\R\right\}
+=\mathrm{Vect}\left(\begin{pmatrix}-2\\-1\\1\\0\end{pmatrix},\begin{pmatrix}-1\\-1\\0\\1\end{pmatrix}\right).
+\end{aligned}\]
+Les deux vecteurs définissant le noyau sont linéairement indépendants, donc $\dim\mathrm{Ker}\,u=2$. On applique maintenant le théorème du rang pour en déduire sans calculs la dimension de l'image : $\dim\mathrm{Im}\,u=\dim\R^4-\dim\mathrm{Ker}\,u=4-2=2$. Donc le rang de $u$ est $2$.
+\item \textbf{Deuxième méthode.} On calcule d'abord l'image. On note $(e_1,e_2,e_3,e_4)$ la base canonique de $\R^4$. Calculons $v_i=u(e_i)$ :
+\[\begin{aligned}
+v_1&=u(e_1)=u\begin{pmatrix}1\\0\\0\\0\end{pmatrix}=\begin{pmatrix}1\\2\\-1\end{pmatrix}&\qquad v_2&=u(e_2)=u\begin{pmatrix}0\\1\\0\\0\end{pmatrix}=\begin{pmatrix}-1\\2\\0\end{pmatrix}\\
+v_3&=u(e_3)=u\begin{pmatrix}0\\0\\1\\0\end{pmatrix}=\begin{pmatrix}1\\6\\-2\end{pmatrix}&\qquad v_4&=u(e_4)=u\begin{pmatrix}0\\0\\0\\1\end{pmatrix}=\begin{pmatrix}0\\4\\-1\end{pmatrix}
+\end{aligned}\]
+On réduit la matrice $A$, formée des vecteurs colonnes, à une forme échelonnée :
+\[A=\begin{pmatrix}1&-1&1&0\\2&2&6&4\\-1&0&-2&-1\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&4&0&0\\-1&-1&0&0\end{pmatrix}.\]
+Donc le rang de $A$ est $2$, ainsi
+\[\mathrm{rg}(u)=\dim\mathrm{Im}\,u=\dim\mathrm{Vect}(u(e_1),u(e_2),u(e_3),u(e_4))=2.\]
+Maintenant, par le théorème du rang, $\dim\mathrm{Ker}\,u=\dim\R^4-\mathrm{rg}(u)=4-2=2$.
+\end{itemize}
+On trouve bien sûr le même résultat par les deux méthodes.
+
+% [R198]
+\exemple{Rang et noyau de la dérivée seconde}{R198}
+Soit l'application linéaire
+\[u:\R_n[X]\longrightarrow\R_n[X],\qquad P(X)\longmapsto P''(X),\]
+où $P''(X)$ est la dérivée seconde de $P(X)$. Quels sont le rang et la dimension du noyau de $u$ ?
+\begin{itemize}
+\item \textbf{Première méthode.} On calcule d'abord le noyau :
+\[P(X)\in\mathrm{Ker}\,u\iff u(P(X))=0\iff P''(X)=0\iff P'(X)=a\iff P(X)=aX+b,\]
+où $a,b\in\R$ sont des constantes. Cela prouve que $\mathrm{Ker}\,u$ est engendré par les deux polynômes $1$ (le polynôme constant) et $X$. Ainsi $\mathrm{Ker}\,u=\mathrm{Vect}(1,X)$. Donc $\dim\mathrm{Ker}\,u=2$. Par le théorème du rang,
+\[\mathrm{rg}(u)=\dim\mathrm{Im}\,u=\dim\R_n[X]-\dim\mathrm{Ker}\,u=(n+1)-2=n-1.\]
+\item \textbf{Deuxième méthode.} On calcule d'abord l'image : $(1,X,X^2,\dots,X^n)$ est une base de l'espace de départ $\R_n[X]$, donc
+\[\mathrm{rg}(u)=\dim\mathrm{Im}\,u=\dim\mathrm{Vect}(u(1),u(X),\dots,u(X^n)).\]
+Tout d'abord, $u(1)=0$ et $u(X)=0$. Pour $k\ge2$, $u(X^k)=k(k-1)X^{k-2}$. Comme les degrés sont échelonnés, il est clair que
+\[\{u(X^2),u(X^3),\dots,u(X^n)\}=\{2,6X,12X^2,\dots,n(n-1)X^{n-2}\}\]
+engendre un espace de dimension $n-1$, donc $\mathrm{rg}(u)=n-1$. Par le théorème du rang, $\dim\mathrm{Ker}\,u=\dim\R_n[X]-\mathrm{rg}(u)=(n+1)-(n-1)=2$.
+\end{itemize}
+
+% [R201]
+\exemple{Isomorphisme du plan}{R201}
+Soit $u:\R^2\to\R^2$ définie par $u(x,y)=(x-y,\,x+y)$. Une façon simple de montrer que l'application linéaire $u$ est bijective est de remarquer que l'espace de départ et l'espace d'arrivée ont la même dimension. Ensuite, on calcule le noyau :
+\[(x,y)\in\mathrm{Ker}\,u\iff u(x,y)=0\iff(x-y,x+y)=(0,0)\iff\begin{cases}x+y=0\\x-y=0\end{cases}\iff(x,y)=(0,0).\]
+Ainsi $\mathrm{Ker}\,u=\{(0,0)\}$ est réduit au vecteur nul, ce qui prouve que $u$ est injective et donc, par le théorème~\ref{e:R200}, que $u$ est un isomorphisme.
+
+% [R202]
+\exemple{Mini-exercices : applications linéaires, noyau, image, rang}{R202}
+\begin{enumerate}
+\item Soit $(e_1,e_2,e_3)$ la base canonique de $\R^3$. Donner l'expression de $u(x,y,z)$, où $u:\R^3\to\R^3$ est l'application linéaire qui envoie $e_1$ sur son opposé, qui envoie $e_2$ sur le vecteur nul et qui envoie $e_3$ sur la somme des trois vecteurs $e_1,e_2,e_3$.
+\item Soit $u:\R^3\to\R^2$ définie par $u(x,y,z)=(x-2y-3z,\,2y+3z)$. Calculer une base du noyau de $u$, une base de l'image de $u$ et vérifier le théorème du rang.
+\item Même question avec $u:\R^3\to\R^3$ définie par $u(x,y,z)=(-y+z,\,x+z,\,x+y)$.
+\item Même question avec l'application linéaire $u:\R_n[X]\to\R_n[X]$ qui à $X^k$ associe $X^{k-1}$ pour $1\le k\le n$ et qui à $1$ associe $0$.
+\item Lorsque c'est possible, calculer la dimension du noyau, le rang, et dire si $u$ peut être injective, surjective, bijective :
+\begin{itemize}
+\item une application linéaire surjective $u:\R^7\to\R^4$ ;
+\item une application linéaire injective $u:\R^5\to\R^8$ ;
+\item une application linéaire surjective $u:\R^4\to\R^4$ ;
+\item une application linéaire injective $u:\R^6\to\R^6$.
+\end{itemize}
+\end{enumerate}
