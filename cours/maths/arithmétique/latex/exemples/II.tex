@@ -44,7 +44,27 @@ Calculons le PGCD de $a=600$ et $b=124$.
 20&=4\times5+0
 \end{aligned}\]
 % [R58]
-\textit{Figure à extraire : L4, page 3, flèches obliques sur les divisions ci-dessus, montrant que le diviseur et le reste d'une ligne deviennent le dividende et le diviseur de la ligne suivante (dernier reste non nul : 4).}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt}]
+  \foreach \i/\y/\a/\b/\q/\r in {1/0/600/124/4/104, 2/-0.9/124/104/1/20,
+      3/-1.8/104/20/5/{\textcolor{red}{4}}, 4/-2.7/20/4/5/0}
+  {
+    \node (a\i) at (0,\y) {$\a$};
+    \node at (1,\y) {$=$};
+    \node (b\i) at (2,\y) {$\b$};
+    \node at (3,\y) {$\times$};
+    \node at (3.6,\y) {$\q$};
+    \node at (4.3,\y) {$+$};
+    \node (r\i) at (5.2,\y) {$\r$};
+  }
+  % le diviseur devient le dividende de la ligne suivante
+  \draw[->, thick] (b1.south west) -- (a2.north east);
+  \draw[->, thick] (b2.south west) -- (a3.north east);
+  % le reste devient le diviseur de la ligne suivante
+  \draw[->, thick, black!45] (r1.south west) -- (b2.north east);
+  \draw[->, thick, black!45] (r2.south west) -- (b3.north east);
+\end{tikzpicture}
+\end{center}
 
 Ainsi $600\wedge124=4$.
 

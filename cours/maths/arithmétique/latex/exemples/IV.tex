@@ -25,22 +25,62 @@ On écrit les entiers de $2$ à $25$ :
 Un diviseur positif d'un entier $n\in\N^*$ est inférieur ou égal à $n$. Donc $2$ ne peut avoir comme diviseurs que $1$ et $2$ et est donc premier. On entoure $2$. Ensuite on raye (ici en grisé) tous les multiples suivants de $2$, qui ne seront donc pas premiers (car divisibles par $2$) :
 
 % [R123]
-\textit{Figure à extraire : L4, p.~7, « crible, étape 1 : liste de 2 à 25, 2 entouré, les autres multiples de 2 grisés ».}
+\begin{center}
+\begin{tikzpicture}[x=6.5mm, every node/.style={anchor=base, inner sep=2.5pt},
+    cribnor/.style={}, cribgri/.style={text=black!35},
+    cribent/.style={draw, rounded corners=3pt}]
+  \foreach \n/\etat in {2/cribent, 3/cribnor, 4/cribgri, 5/cribnor, 6/cribgri, 7/cribnor,
+      8/cribgri, 9/cribnor, 10/cribgri, 11/cribnor, 12/cribgri, 13/cribnor,
+      14/cribgri, 15/cribnor, 16/cribgri, 17/cribnor, 18/cribgri, 19/cribnor,
+      20/cribgri, 21/cribnor, 22/cribgri, 23/cribnor, 24/cribgri, 25/cribnor}
+    \node[\etat] at (\n,0) {\n};
+\end{tikzpicture}
+\end{center}
 
 Le premier nombre restant de la liste est $3$ et est nécessairement premier : il n'est pas divisible par un diviseur plus petit (sinon il serait rayé). On entoure $3$ et on raye tous les multiples de $3$ ($6$, $9$, $12$, \ldots).
 
 % [R123]
-\textit{Figure à extraire : L4, p.~7, « crible, étape 2 : 2 et 3 entourés, multiples de 2 et de 3 grisés ».}
+\begin{center}
+\begin{tikzpicture}[x=6.5mm, every node/.style={anchor=base, inner sep=2.5pt},
+    cribnor/.style={}, cribgri/.style={text=black!35},
+    cribent/.style={draw, rounded corners=3pt}]
+  \foreach \n/\etat in {2/cribent, 3/cribent, 4/cribgri, 5/cribnor, 6/cribgri, 7/cribnor,
+      8/cribgri, 9/cribgri, 10/cribgri, 11/cribnor, 12/cribgri, 13/cribnor,
+      14/cribgri, 15/cribgri, 16/cribgri, 17/cribnor, 18/cribgri, 19/cribnor,
+      20/cribgri, 21/cribgri, 22/cribgri, 23/cribnor, 24/cribgri, 25/cribnor}
+    \node[\etat] at (\n,0) {\n};
+\end{tikzpicture}
+\end{center}
 
 Le premier nombre restant est $5$ et est donc premier. On raye les multiples de $5$.
 
 % [R123]
-\textit{Figure à extraire : L4, p.~7, « crible, étape 3 : 2, 3 et 5 entourés, multiples de 2, 3 et 5 grisés ».}
+\begin{center}
+\begin{tikzpicture}[x=6.5mm, every node/.style={anchor=base, inner sep=2.5pt},
+    cribnor/.style={}, cribgri/.style={text=black!35},
+    cribent/.style={draw, rounded corners=3pt}]
+  \foreach \n/\etat in {2/cribent, 3/cribent, 4/cribgri, 5/cribent, 6/cribgri, 7/cribnor,
+      8/cribgri, 9/cribgri, 10/cribgri, 11/cribnor, 12/cribgri, 13/cribnor,
+      14/cribgri, 15/cribgri, 16/cribgri, 17/cribnor, 18/cribgri, 19/cribnor,
+      20/cribgri, 21/cribgri, 22/cribgri, 23/cribnor, 24/cribgri, 25/cribgri}
+    \node[\etat] at (\n,0) {\n};
+\end{tikzpicture}
+\end{center}
 
 $7$ est donc premier, on raye les multiples de $7$ (ici pas de nouveaux nombres à barrer). Ainsi de suite : $11$, $13$, $17$, $19$, $23$ sont premiers.
 
 % [R123]
-\textit{Figure à extraire : L4, p.~7, « crible terminé : 2, 3, 5, 7, 11, 13, 17, 19, 23 entourés, les autres nombres jusqu'à 25 grisés (24 et 25 compris) ».}
+\begin{center}
+\begin{tikzpicture}[x=6.5mm, every node/.style={anchor=base, inner sep=2.5pt},
+    cribnor/.style={}, cribgri/.style={text=black!35},
+    cribent/.style={draw, rounded corners=3pt}]
+  \foreach \n/\etat in {2/cribent, 3/cribent, 4/cribgri, 5/cribent, 6/cribgri, 7/cribent,
+      8/cribgri, 9/cribgri, 10/cribgri, 11/cribent, 12/cribgri, 13/cribent,
+      14/cribgri, 15/cribgri, 16/cribgri, 17/cribent, 18/cribgri, 19/cribent,
+      20/cribgri, 21/cribgri, 22/cribgri, 23/cribent, 24/cribgri, 25/cribgri}
+    \node[\etat] at (\n,0) {\n};
+\end{tikzpicture}
+\end{center}
 
 % [R126]
 \exemple{89 est premier}{R126}

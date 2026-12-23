@@ -84,3 +84,19 @@ Notes : « année en cours » = 2026 (ME1). ME4 : pour 52, la recherche porte au
 | N3 | R141 | non repris | L2 p16 | les diviseurs d de a | inchangé | passage non repris dans le cours |
 | N4 | R165 | preuves/V.tex | L4 p11 | au + bv = c devient ax − kn = b | inchangé | formule non reprise ; le cours écrit ax + by = c et ax − kn = c |
 | N5 | R117 | preuves/IV.tex | L1 p8 | H_k | inchangé | le cours écrit déjà ℋ_k |
+
+## Ajout des figures (demande de l'utilisatrice)
+
+Figures en TikZ dans les exemples, à la place des mentions « Figure à extraire » ; cette demande remplace, pour ces figures, la règle « aucune figure TikZ ».
+
+| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |
+|---|---|---|---|---|---|---|
+| 48 | R21 | exemples/I.tex | L4 p2 | mention « Figure à extraire » | division posée de 6789 par 34 et schéma dividende, diviseur, quotient, reste | demande de l'utilisatrice |
+| 49 | R58 | exemples/II.tex | L4 p3 | mention « Figure à extraire » | divisions de 600 et 124 avec flèches obliques ; dernier reste 4 en rouge ; flèches en noir et gris (rouge et orange dans la source) | demande de l'utilisatrice |
+| 50 | R70 | exemples/III.tex | L2 p7 | mention « Figure à extraire » | descente et remontée pour 19 et 7, entiers entourés et reliés | demande de l'utilisatrice |
+| 51 | R72 | exemples/III.tex | L4 p4 | mention « Figure à extraire » | flèche en U sur 600 et 124 (flèche noire, rouge dans la source) | demande de l'utilisatrice |
+| 52 | R74 | exemples/III.tex | L4 p4 | mention « Figure à extraire » | flèche en U sur 9945 et 3003 ; les deux lignes en pointillés de la source portent les valeurs déjà complétées (n° 29) | demande de l'utilisatrice |
+| 53 | R123 | exemples/IV.tex | L4 p7 | mention « Figure à extraire » | crible, étape 1 : 2 entouré, multiples de 2 grisés | demande de l'utilisatrice |
+| 54 | R123 | exemples/IV.tex | L4 p7 | mention « Figure à extraire » | crible, étape 2 : 2 et 3 entourés | demande de l'utilisatrice |
+| 55 | R123 | exemples/IV.tex | L4 p7 | mention « Figure à extraire » | crible, étape 3 : 2, 3 et 5 entourés | demande de l'utilisatrice |
+| 56 | R123 | exemples/IV.tex | L4 p7 | mention « Figure à extraire » | crible terminé, de 2 à 25 (voir n° 11) | demande de l'utilisatrice |
