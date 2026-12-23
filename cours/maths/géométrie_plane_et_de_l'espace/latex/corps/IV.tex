@@ -1,0 +1,220 @@
+\section{Cercles du plan}
+
+Cette partie définit le cercle, donne ses équations et étudie ses intersections avec une droite ou avec un autre cercle.
+
+\subsection{Définition et équations}
+
+Dans toute cette partie, le plan est muni d'un repère orthonormé $(O,\vec\imath,\vec\jmath)$.
+
+\subsubsection{Cercle et disque}
+
+% [R161]
+\begin{defn}{Cercle de rayon strictement positif}{R161}
+Soient $\Omega$ un point du plan et $R>0$. On appelle \textbf{cercle} de centre $\Omega$ et de rayon $R$ l'ensemble des points $M$ du plan tels que $\Omega M=R$. On le note $\mathcal C(\Omega,R)$.
+\end{defn}
+
+% [R162]
+\begin{defn}{Cercle de rayon positif ou nul}{R162}
+Soient $\Omega$ un point du plan et $R\ge 0$. On appelle \textbf{cercle} de centre $\Omega$ et de rayon $R$ l'ensemble, noté $\mathcal C(\Omega,R)$, des points $M$ du plan tels que $\Omega M=R$.
+\end{defn}
+
+\begin{encadre}{Remarque}
+Les sources divergent sur le rayon : la première définition impose $R>0$ ; la seconde autorise $R=0$, le cercle étant alors réduit au point $\Omega$. Le programme officiel ne tranche pas.
+\end{encadre}
+
+% [R163]
+\begin{defn}{Diamètre d'un cercle}{R163}
+On appelle \textbf{diamètre} du cercle $\mathcal C(\Omega,R)$ tout segment d'extrémités deux points du cercle symétriques par rapport à $\Omega$, c'est-à-dire tout segment $[AB]$ pour lequel il existe un vecteur unitaire $\vec u$ tel que $A=\Omega-R\vec u$ et $B=\Omega+R\vec u$.
+\end{defn}
+
+% [R164]
+\textit{Figure à extraire : L1, page 13, cercle $\mathcal C(\Omega,R)$, diamètre $[AB]$ et rayon $R$.}
+
+% [R165]
+\begin{defn}{Disque}{R165}
+Soient $\Omega$ un point du plan et $R\ge 0$. On appelle \textbf{disque} de centre $\Omega$ et de rayon $R$ l'ensemble des points $M$ du plan tels que $\Omega M\le R$.
+\end{defn}
+
+% [R166]
+\begin{propriete}{Inéquation cartésienne d'un disque}{R166}
+Soient $\Omega(x_\Omega,y_\Omega)$ un point du plan muni d'un repère orthonormé $(O,\vec\imath,\vec\jmath)$ et $R\ge 0$. Un point $M(x,y)$ appartient au disque de centre $\Omega$ et de rayon $R$ si et seulement si
+\[(x-x_\Omega)^2+(y-y_\Omega)^2\le R^2.\]
+\end{propriete}
+
+\subsubsection{Équation cartésienne}
+
+% [R167]
+\begin{prop}{Équation cartésienne réduite d'un cercle}{R167}
+Soient $\Omega(x_\Omega,y_\Omega)$ un point du plan muni d'un repère orthonormé $(O,\vec\imath,\vec\jmath)$ et $R\ge 0$. Pour tout point $M(x,y)$ :
+\[M\in\mathcal C(\Omega,R)\iff (x-x_\Omega)^2+(y-y_\Omega)^2=R^2.\]
+Cette équation s'appelle \textbf{équation cartésienne réduite} du cercle.
+\end{prop}
+\principe{traduire l'appartenance au cercle par $\Omega M=R$ ; élever au carré, les deux membres étant positifs ; exprimer $\Omega M^2$ avec les coordonnées.}
+\renvoipreuve{R167}
+
+% [R168]
+\begin{thm}{Forme développée de l'équation d'un cercle}{R168}
+Dans le plan muni d'un repère orthonormé $(O,\vec\imath,\vec\jmath)$, tout cercle admet une équation cartésienne de la forme
+\[x^2+y^2+ax+by+c=0,\qquad (a,b,c)\in\R^3.\]
+Pour le cercle de centre $\Omega(x_\Omega,y_\Omega)$ et de rayon $R$ :
+\[a=-2x_\Omega,\qquad b=-2y_\Omega,\qquad c=x_\Omega^2+y_\Omega^2-R^2.\]
+\end{thm}
+
+\begin{encadre}{Remarque}
+Si l'on se donne un cercle dans le plan, on peut donc affirmer l'existence de trois réels $a$, $b$ et $c$ tels que $x^2+y^2+ax+by+c=0$ soit une équation cartésienne de ce cercle.
+\end{encadre}
+
+% [R169]
+\begin{prop}{Ensemble défini par une équation développée}{R169}
+Soit $(a,b,c)\in\R^3$. Dans le plan muni d'un repère orthonormé $(O,\vec\imath,\vec\jmath)$, soit $E$ l'ensemble des points $M(x,y)$ vérifiant $x^2+y^2+ax+by+c=0$. En posant $x_\Omega=-\dfrac a2$ et $y_\Omega=-\dfrac b2$, l'équation s'écrit
+\[(x-x_\Omega)^2+(y-y_\Omega)^2=x_\Omega^2+y_\Omega^2-c.\]
+Elle admet des solutions si et seulement si $x_\Omega^2+y_\Omega^2-c\ge 0$. Plus précisément, $E$ est :
+\begin{itemize}
+\item vide si $c>x_\Omega^2+y_\Omega^2$ ;
+\item réduit au point $\Omega(x_\Omega,y_\Omega)$ si $c=x_\Omega^2+y_\Omega^2$ (cercle de rayon nul au sens de la définition~\ref{e:R162}) ;
+\item le cercle de centre $\Omega(x_\Omega,y_\Omega)$ et de rayon $\sqrt{x_\Omega^2+y_\Omega^2-c}$ si $c<x_\Omega^2+y_\Omega^2$.
+\end{itemize}
+\end{prop}
+\renvoimethode{R171}{reconnaître l'équation d'un cercle}
+\renvoiexemple{R172}{lieu d'équation développée}
+
+% [R170]
+\begin{encadre}{Remarque}
+L'équation $x^2+y^2=1$ est celle du cercle de centre l'origine du repère et de rayon $1$ (cercle unité).
+\end{encadre}
+
+\renvoimethode{R173}{déterminer l'équation d'un cercle}
+
+\subsubsection{Représentation paramétrique}
+
+% [R174]
+\begin{prop}{Représentation paramétrique d'un cercle}{R174}
+Soient $\Omega(x_\Omega,y_\Omega)$ un point du plan et $R>0$. Un point $M(x,y)$ appartient à $\mathcal C(\Omega,R)$ si et seulement s'il existe $\theta\in[0,2\pi[$ tel que
+\[\begin{cases}x=x_\Omega+R\cos\theta\\ y=y_\Omega+R\sin\theta.\end{cases}\]
+On dit que ce système, avec $\theta\in[0,2\pi[$, est un \textbf{paramétrage} du cercle $\mathcal C(\Omega,R)$. On obtient le même ensemble de points en prenant $\theta\in[0,2\pi]$ ou $\theta\in\R$.
+\end{prop}
+\principe{écrire $\Omega M^2=R^2$ avec les coordonnées ; diviser par $R^2$ pour obtenir une somme de deux carrés égale à $1$ ; en déduire l'existence d'un angle $\theta$.}
+\renvoipreuve{R174}
+
+% [R175]
+\textit{Figure à extraire : L2, page 4, cercle $\mathcal C$ de centre $\Omega$ et de rayon $R$, point $M$ repéré par l'angle $\theta$.}
+
+\subsubsection{Cercle de diamètre donné}
+
+% [R176]
+\begin{prop}{Cercle de diamètre donné}{R176}
+Soient $A$ et $B$ deux points distincts du plan. Il existe un unique cercle $\mathcal C$ de diamètre $[AB]$, et pour tout point $M$ du plan :
+\[M\in\mathcal C\iff\overrightarrow{MA}\cdot\overrightarrow{MB}=0.\]
+\end{prop}
+\principe{prendre pour centre $\Omega$ le milieu de $[AB]$ et pour rayon $\frac{AB}{2}$ ; décomposer $\overrightarrow{MA}$ et $\overrightarrow{MB}$ par $\Omega$ ; obtenir $\overrightarrow{MA}\cdot\overrightarrow{MB}=M\Omega^2-R^2$.}
+\renvoipreuve{R176}
+
+\begin{encadre}{Remarque}
+On peut écrire indifféremment $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$ ou $\overrightarrow{AM}\cdot\overrightarrow{BM}=0$. Le produit scalaire permet ainsi de trouver l'équation cartésienne d'un cercle dont on connaît un diamètre.
+\end{encadre}
+
+% [R177]
+\begin{encadre}{Remarque}
+Rappel du collège, sur le cercle circonscrit à un triangle rectangle :
+\begin{itemize}
+\item si $AMB$ est un triangle rectangle en $M$, alors il existe un unique cercle passant par $A$, $M$ et $B$ : c'est le cercle de diamètre $[AB]$, cercle circonscrit au triangle $AMB$ ;
+\item réciproquement, si $\mathcal C$ est un cercle de diamètre $[AB]$, alors pour tout point $M\in\mathcal C$, le triangle $AMB$ est rectangle en $M$.
+\end{itemize}
+\end{encadre}
+
+% [R178]
+\textit{Figure à extraire : L1, page 15, cercle de diamètre $[AB]$, centre $\Omega$, triangle $AMB$ rectangle en $M$.}
+
+% [R179]
+\renvoiexemple{R179}{cercle de diamètre donné}
+
+\subsubsection{Cercle passant par trois points}
+
+% [R180]
+\begin{prop}{Détermination d'un cercle}{R180}
+Un cercle est entièrement et uniquement déterminé par l'une des données suivantes :
+\begin{itemize}
+\item son centre et son rayon ;
+\item un de ses diamètres $[AB]$ ;
+\item trois de ses points non alignés.
+\end{itemize}
+\end{prop}
+
+% [R181]
+Par trois points non alignés passe un et un seul cercle, appelé \textbf{cercle circonscrit} au triangle qu'ils forment.
+\renvoiexemple{R181}{cercle circonscrit à un triangle}
+
+\subsection{Problèmes d'intersection}
+
+\subsubsection{Droite et cercle}
+
+% [R183]
+\begin{prop}{Intersection d'une droite et d'un cercle}{R183}
+Soient $\mathcal C$ le cercle de centre $\Omega$ et de rayon $R>0$, et $\mathcal D$ une droite du plan.
+\begin{enumerate}
+\item Si $d(\Omega,\mathcal D)>R$, alors $\mathcal D\cap\mathcal C=\varnothing$.
+\item Si $d(\Omega,\mathcal D)<R$, alors $\mathcal D$ et $\mathcal C$ ont deux points d'intersection distincts.
+\item Si $d(\Omega,\mathcal D)=R$, alors $\mathcal D\cap\mathcal C$ est réduit à un point, le projeté orthogonal de $\Omega$ sur $\mathcal D$.
+\end{enumerate}
+\end{prop}
+\principe{chercher les points de $\mathcal D$ situés à la distance $R$ de $\Omega$ ; introduire le projeté orthogonal $H$ de $\Omega$ sur $\mathcal D$ ; appliquer le théorème de Pythagore ; discuter selon le signe de $R^2-\Omega H^2$.}
+\renvoipreuve{R183}
+
+% [R184]
+\textit{Figure à extraire : L1, page 15, trois positions relatives d'une droite $\mathcal D$ et d'un cercle $\mathcal C$ (extérieure, sécante, tangente).}
+
+\renvoimethode{R186}{position d'une droite par rapport à un cercle}
+\renvoiexemple{R187}{trois droites et un cercle}
+
+\subsubsection{Tangente à un cercle}
+
+% [R188]
+\begin{defn}{Droite tangente à un cercle}{R188}
+Soient $\mathcal C$ un cercle et $\mathcal D$ une droite du plan. On dit que $\mathcal D$ est \textbf{tangente} à $\mathcal C$ en un point $A$ lorsque $\mathcal D\cap\mathcal C$ est réduit au point $A$.
+\end{defn}
+
+% [R189]
+\begin{defn}{Tangente en un point d'un cercle}{R189}
+Soient $\mathcal C$ un cercle de centre $\Omega$ et de rayon $R>0$, et $A$ un point de $\mathcal C$. On appelle \textbf{tangente au cercle} $\mathcal C$ en $A$ la droite passant par $A$ et perpendiculaire à $(\Omega A)$.
+\end{defn}
+
+\begin{encadre}{Remarque}
+Cette définition est équivalente à la précédente, d'après la proposition~\ref{e:R183}.
+\end{encadre}
+
+% [R190]
+\begin{thm}{Tangente à un cercle}{R190}
+Soient $\mathcal C$ un cercle de centre $\Omega$ et de rayon $R>0$, $A$ un point de $\mathcal C$ et $M$ un point du plan. Alors :
+\[M\in\mathcal C\iff\overrightarrow{AM}\cdot\overrightarrow{A\Omega}=0.\]
+\end{thm}
+
+% [R191]
+\renvoiexemple{R191}{équation de la tangente en un point}
+
+\subsubsection{Deux cercles}
+
+% [R192]
+\begin{prop}{Cercles concentriques}{R192}
+On dit que deux cercles sont \textbf{concentriques} lorsqu'ils ont le même centre. Deux cercles concentriques sont confondus si leurs rayons sont égaux, et disjoints sinon.
+\end{prop}
+
+% [R193]
+\begin{prop}{Intersection de deux cercles non concentriques}{R193}
+Soient $\mathcal C_1$ et $\mathcal C_2$ deux cercles non concentriques d'équations respectives
+\[x^2+y^2+a_1x+b_1y+c_1=0\quad\text{et}\quad x^2+y^2+a_2x+b_2y+c_2=0.\]
+Alors l'équation $(a_1-a_2)x+(b_1-b_2)y+c_1-c_2=0$ est celle d'une droite $\mathcal D$, et
+\[\mathcal C_1\cap\mathcal C_2=\mathcal C_1\cap\mathcal D=\mathcal C_2\cap\mathcal D.\]
+Les cercles $\mathcal C_1$ et $\mathcal C_2$ ont donc $0$, $1$ ou $2$ points d'intersection, suivant que cette droite rencontre ou non chacun des deux cercles.
+\begin{itemize}
+\item S'ils ont deux points d'intersection $A$ et $B$, alors $\mathcal D=(AB)$.
+\item S'ils ont un unique point d'intersection, alors $\mathcal D$ est tangente à $\mathcal C_1$ et à $\mathcal C_2$. On dit alors que les deux cercles sont \textbf{tangents}.
+\end{itemize}
+\end{prop}
+\principe{soustraire les deux équations pour éliminer les termes du second degré ; vérifier que l'équation obtenue est celle d'une droite ; appliquer l'étude de l'intersection d'une droite et d'un cercle.}
+\renvoipreuve{R193}
+
+% [R194]
+\textit{Figure à extraire : L1, page 16, deux cercles $\mathcal C_1$ et $\mathcal C_2$ sécants en $A$ et $B$, droite $\mathcal D$.}
+
+\renvoimethode{R195}{positions relatives de deux cercles}
+\renvoiexemple{R196}{intersection de deux cercles}

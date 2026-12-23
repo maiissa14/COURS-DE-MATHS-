@@ -1,0 +1,61 @@
+\partieannexe{IV}{Cercles du plan}
+
+% [R171]
+\begin{methode}{Reconnaître l'équation d'un cercle}{R171}
+\seraccrocheA{IV.A.2}
+\Pour reconnaître l'ensemble défini par une équation développée.
+
+Les équations cartésiennes de cercles sont toutes de la forme $x^2+y^2+ax+by+c=0$, avec des réels $a$, $b$ et $c$. Réciproquement, si une telle équation est donnée :
+\begin{enumerate}
+\item mettre les termes $x^2+ax$ et $y^2+by$ sous forme canonique (par exemple $x^2+ax=\left(x+\dfrac a2\right)^2-\dfrac{a^2}{4}$) ;
+\item aboutir à une équation de la forme $(x-x_\Omega)^2+(y-y_\Omega)^2=\gamma$.
+\end{enumerate}
+\begin{itemize}
+\item Si $\gamma<0$, l'ensemble est vide.
+\item Si $\gamma\ge0$, l'ensemble est le cercle de centre $\Omega(x_\Omega,y_\Omega)$ et de rayon $\sqrt\gamma$ (éventuellement nul).
+\end{itemize}
+\rubrique{Rappel.} $\forall(x,a)\in\R^2,\quad x^2+ax=\left(x+\dfrac a2\right)^{2\,2}-\dfrac{a^2}{4}$.
+\end{methode}
+
+% [R173]
+\begin{methode}{Déterminer l'équation d'un cercle}{R173}
+\seraccrocheA{IV.A.2}
+\Pour déterminer une équation cartésienne d'un cercle $\mathcal C$, dans un repère orthonormé.
+\begin{itemize}
+\item Si $\mathcal C$ est donné par son centre et son rayon : expliciter la relation $\lVert\overrightarrow{\Omega M}\rVert^2=R^2$.
+\item Si $\mathcal C$ est donné par un de ses diamètres $[AB]$ : expliciter la relation $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$.
+\item Si $\mathcal C$ est donné par trois de ses points $A$, $B$, $C$ : déterminer les coefficients $a$, $b$, $c$ de l'équation $x^2+y^2+ax+by+c=0$ en résolvant le système obtenu en remplaçant $x$ et $y$ par les coordonnées de $A$, de $B$ puis de $C$.
+\end{itemize}
+\end{methode}
+
+% [R186]
+\begin{methode}{Position d'une droite par rapport à un cercle}{R186}
+\seraccrocheA{IV.B.1}
+\Pour déterminer l'intersection $\mathcal C\cap\mathcal D$ d'un cercle $\mathcal C(\Omega,R)$ et d'une droite $\mathcal D$, à l'aide de la distance du centre à la droite.
+\begin{enumerate}
+\item Déterminer la distance $d(\Omega,\mathcal D)$.
+\item Conclure selon le cas :
+\begin{itemize}
+\item si $d(\Omega,\mathcal D)<R$, alors $\mathcal D$ coupe $\mathcal C$ en deux points distincts ;
+\item si $d(\Omega,\mathcal D)=R$, alors $\mathcal D$ coupe $\mathcal C$ en un seul point, le point de tangence : $\mathcal D$ est tangente à $\mathcal C$ en ce point ;
+\item si $d(\Omega,\mathcal D)>R$, alors $\mathcal D$ ne coupe pas $\mathcal C$.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R195]
+\begin{methode}{Positions relatives de deux cercles}{R195}
+\seraccrocheA{IV.B.3}
+\Pour déterminer $\mathcal C_1\cap\mathcal C_2$, où $\mathcal C_1(\Omega_1,R_1)$ et $\mathcal C_2(\Omega_2,R_2)$ sont deux cercles non concentriques du plan.
+\begin{enumerate}
+\item Calculer la distance $\Omega_1\Omega_2$.
+\item Conclure selon l'un des cinq cas :
+\begin{itemize}
+\item si $\Omega_1\Omega_2<\lvert R_2-R_1\rvert$, l'intersection est vide et l'un des deux cercles est à l'intérieur de l'autre ;
+\item si $\Omega_1\Omega_2=\lvert R_2-R_1\rvert$, les deux cercles sont tangents intérieurement ;
+\item si $\lvert R_2-R_1\rvert<\Omega_1\Omega_2<R_1+R_2$, les deux cercles ont deux points en commun ;
+\item si $\Omega_1\Omega_2=R_1+R_2$, les deux cercles sont tangents extérieurement ;
+\item si $\Omega_1\Omega_2>R_1+R_2$, les deux cercles sont disjoints et extérieurs l'un à l'autre.
+\end{itemize}
+\end{enumerate}
+\end{methode}
