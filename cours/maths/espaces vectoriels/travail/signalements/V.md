@@ -31,9 +31,9 @@ ERREUR | R246 | non recopié (version L3 retenue) | L4 p12 | « on peut trouver 
 
 ## Exemples sans correction ou sans justification
 - R244 (L3 p57) : aucune justification.
-- R252 (L3 p56), R281 (L3 p60), R323 (L3 p63) : exercices sans correction ; formules dégradées reconstituées d'après la mise en page (à comparer aux PDF : vecteurs de R252 n° 1 et 2, R323 n° 1 et 2).
+- R252 (L3 p56), R281 (L3 p60), R323 (L3 p63) : exercices sans correction ; vecteurs de R252 et R323 et énoncé de R281 confirmés en image.
 - R278, R299 (L6 p6, L3 p61) : affirmés sans justification.
-- R268, R280, R290 : vecteurs colonnes reconstitués à partir d'une extraction dégradée.
+- R268, R280, R290 : vecteurs colonnes confirmés en image.
 
 ## Lignes sans ligne propre dans le tableau
 - Exemples de L7 p7 (système dans R^4) et p8 (suites de Fibonacci) : placés en Annexe B sous la balise R263.

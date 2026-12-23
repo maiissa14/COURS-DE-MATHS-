@@ -20,10 +20,9 @@
 - Vecteurs u, v, w des sources → x, y, z (ou x_1, x_2) ; suites (u_n), (v_n), (w_n) → (x_n), (y_n), (z_n) ; F(X,F), F(R,R), F(I,K) → E^Ω, R^R, K^J ; intervalle I → J ; somme de n vecteurs → p vecteurs ; lignes de A θ_i → L_i, colonnes c_j → C_j ; ⟨u|v⟩ → ⟨x,y⟩ ; transposée notée x^T.
 - R4 : droite « ∝ » de L3 notée D ; R20 : le plan (symbole dégradé) noté P_0 pour ne pas le confondre avec l'ensemble P des fonctions paires.
 
-## Passages illisibles ou dégradés (à vérifier sur la source)
-- R14 (L3 p22), question (d) : « !△+ », « x ▽ y », « x ω » lus R_+^*, x ⊕ y, x^λ.
-- R14 (L3 p22), question (i) : matrice extraite « ac db » ; écrite (a b ; c d) avec la condition a + d = 0.
-- R12 (L4 p4, p7) : symboles perdus ; énoncé pris dans L1 et L3.
+## Passages dégradés, vérifiés en image
+- R14 (L3 p22), questions (d) et (i) : lectures confirmées.
+- R12 (L4 p4, p7) : symboles rétablis, conformes à l'énoncé pris dans L1 et L3.
 
 ## Exemples sans correction
 - R4 (L3 p18), R14 (L3 p21-22), R53 (L3 p4) : mini-exercices sans correction.
@@ -31,7 +30,7 @@
 
 ## Figures à extraire
 FIGURE | exemples/I.tex | R17 | I.B.1 | après l'exemple R16 (couples de réels) | L3 p16 | somme et multiple de vecteurs dans R^2
-FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (dessin présent sur la page, sans balise [FIGURE] dans le passage)
+FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (balise [FIGURE] ajoutée dans la source à la relecture)
 FIGURE | corps/I.tex | R45 | I.D.1 | après l'encadré « Petites dimensions » | L3 p1 | point et vecteur de l'espace
 FIGURE | corps/I.tex | R48 | I.D.1 | après la définition des opérations sur R^n | L3 p2 | somme, multiple, opposé dans R^2
 FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deux vecteurs (parallélogramme)

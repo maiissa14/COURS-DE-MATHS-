@@ -23,10 +23,10 @@ ERREUR | R114 | corps/II.tex | L4:p8 | Vect(u) « est une droite vectorielle » 
 - R99 (L3:p28) : deux mini-exercices, aucune correction.
 - R94 (L1:p8) : sans preuve (renvoi à un exercice absent des sources).
 
-## Passages à vérifier (extraction dégradée)
-- R99 (L3:p28) : vecteurs reconstitués : (−2, √2, t) et (−4√2, 4t, 2√2) ; (1, 3t, t), (1, 3, 2), (−1, 1, −1). À comparer au PDF.
-- R86 (L3:p25) : inégalités des ensembles 4 et 5 lues « ≥ » d'après la table des symboles.
-- R65 (L4:p7) : « ∈ / ∉ » perdus, rétablis d'après le contexte.
+## Passages dégradés, vérifiés en image (lectures confirmées)
+- R99 (L3:p28) : vecteurs.
+- R86 (L3:p25) : inégalités « ≥ » des ensembles 4 et 5.
+- R65 (L4:p7) : « ∈ / ∉ ».
 
 ## Changements de notation
 - Vecteurs u, v, w des sources renommés x, y, z, x_1, x_2 ; nombre de vecteurs noté p (R100 à R103) ; droite D au lieu de la lettre ronde de L3 (R91) ; intervalle noté J ; paramètres de R108 notés λ, µ.

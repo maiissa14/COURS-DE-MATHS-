@@ -15,7 +15,7 @@
 - F1, F2 (L1) notés F, G ; u, v, w (L3, L4) notés x, y, z ; G1, G2 (L1 ex. 25) notés G, G'.
 - R206 : troisième sous-espace noté H, annoncé dans le cours (H de L3 ; lettre non fixée dans notations.md pour les parties I à V).
 - R208 : familles (u_1..u_n), (v_1..v_p) (L4) notées (x_1..x_p), (y_1..y_q).
-- R234 : matrices A, B, C, D (L3) notées E_{1,1}, E_{2,2}, E_{2,1}, E_{1,2} ; vecteurs u, v notés x_1, x_2. Lecture des matrices en lignes d'après le texte extrait, à confirmer.
+- R234 : matrices A, B, C, D (L3) notées E_{1,1}, E_{2,2}, E_{2,1}, E_{1,2} ; vecteurs u, v notés x_1, x_2. Lecture des matrices confirmée en image.
 - R209, R230, R232 : vecteurs de R^2, R^3 écrits comme n-uplets, sans lettre propre.
 - R227 : ensembles P, I en lettres rondes ; E = R^R.
 

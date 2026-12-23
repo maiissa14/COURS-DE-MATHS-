@@ -27,8 +27,7 @@ ERREUR | R192 | exemples/III.tex (non recopiée : version L1 retenue) | L4 p11 |
 - R123 : « ℝ[X] n'a pas de famille génératrice finie » affirmé sans justification.
 
 ## Passages illisibles
-- R135 : questions 1 et 2 de L3 p51 (vecteurs avec paramètre t illisibles) : mention « Formule à recopier ».
-- R151 : question 1 de L3 p49 (les deux familles avec paramètre t) : mention « Formule à recopier ».
+- Aucun : les familles de R135 (L3 p51) et R151 (L3 p49) ont été relues en image et recopiées.
 
 ## Figures à extraire
 FIGURE | corps/III.tex | R157 | III.B.2 | après l'encadré « Interprétation géométrique » | L3 p48 | dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires
