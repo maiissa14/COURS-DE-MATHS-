@@ -1,0 +1,51 @@
+\partieannexe{IV}{Ensemble des matrices carrées}
+
+% [R184,R185,R186]
+\begin{methode}{Calculer les puissances d'une matrice carrée}{R184}
+\seraccrocheA{IV.A.2}
+\Pour calculer les puissances successives d'une matrice $A\in\mathcal M_n(\K)$, plusieurs pistes sont possibles.
+\begin{itemize}
+\item \textbf{Par récurrence.} Calculer les premières puissances de $A$, conjecturer l'expression de $A^k$ en fonction de $k$, puis démontrer cette formule par récurrence.
+\item \textbf{Par la formule du binôme.} Décomposer $A$ sous la forme $A=D+N$, somme de deux matrices qui commutent, avec $D$ diagonale et $N$ nilpotente. On a alors
+\[A^k=(D+N)^k\sum_{\ell=0}^{k}\binom{k}{\ell}N^\ell D^{k-\ell}.\]
+\item \textbf{Par une relation polynomiale.} Partir d'une relation polynomiale simple vérifiée par $A$, c'est-à-dire d'une égalité écrivant une puissance $A^d$ comme combinaison linéaire de $A^{d-1},\dots,A,I_n$. On établit une relation de récurrence en partant de $A^{k+1}=AA^k$.
+\end{itemize}
+\end{methode}
+
+% [R206]
+\begin{methode}{Terme général d'une suite de matrices colonnes}{R206}
+\seraccrocheA{IV.A.5}
+\Pour expliciter $U_m$, où $(U_m)_{m\in\N}$ est la suite de matrices colonnes de taille $p\times1$ définie par son premier terme $U_0$ et la relation $U_{m+1}=AU_m$, avec $A\in\mathcal M_p(\K)$ :
+\begin{enumerate}
+\item on observe que, pour tout $m\in\N$, $U_m=A^mU_0$ ;
+\item il ne reste plus qu'à calculer la puissance $m$-ième de la matrice $A$.
+\end{enumerate}
+\end{methode}
+
+% [R207]
+\begin{methode}{Suite récurrente linéaire double}{R207}
+\seraccrocheA{IV.A.5}
+\Pour expliciter matriciellement le terme général de la suite $(u_m)$ définie par ses deux premiers termes et la relation
+\[\forall m\in\N,\quad u_{m+2}=au_{m+1}+bu_m,\]
+on introduit la suite de matrices colonnes $U_m=\begin{pmatrix}u_m\\u_{m+1}\end{pmatrix}$, telle que $U_0=\begin{pmatrix}u_0\\u_1\end{pmatrix}$ et
+\[\forall m\in\N,\quad U_{m+1}=\begin{pmatrix}0&1\\b&a\end{pmatrix}U_m.\]
+\end{methode}
+
+% [R208]
+\begin{methode}{Deux suites récurrentes linéaires imbriquées}{R208}
+\seraccrocheA{IV.A.5}
+\Pour expliciter le terme général de deux suites $(u_m)$ et $(v_m)$ définies par leurs premiers termes $u_0$, $v_0$ et les relations
+\[\forall m\in\N,\quad\begin{cases}u_{m+1}=au_m+bv_m\\v_{m+1}=cu_m+dv_m,\end{cases}\]
+on introduit la suite de matrices colonnes $U_m=\begin{pmatrix}u_m\\v_m\end{pmatrix}$, telle que $U_0=\begin{pmatrix}u_0\\v_0\end{pmatrix}$ et
+\[\forall m\in\N,\quad U_{m+1}=\begin{pmatrix}a&b\\c&d\end{pmatrix}U_m.\]
+\end{methode}
+
+% [R218]
+\begin{methode}{Produit par une matrice diagonale}{R218}
+\seraccrocheA{IV.B.1}
+\Pour exprimer rapidement le produit de $A\in\mathcal M_{n,p}(\K)$ par une matrice diagonale, on note $C_1,\dots,C_p$ les colonnes de $A$ et $L_1,\dots,L_n$ ses lignes :
+\begin{itemize}
+\item les colonnes de la matrice $A\,\mathrm{Diag}(\lambda_1,\dots,\lambda_p)$ sont $\lambda_1C_1,\dots,\lambda_pC_p$ ;
+\item les lignes de la matrice $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)\,A$ sont $\lambda_1L_1,\dots,\lambda_nL_n$.
+\end{itemize}
+\end{methode}

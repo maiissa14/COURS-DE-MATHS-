@@ -1,0 +1,113 @@
+\partieannexe{IV}{Ensemble des matrices carrées}
+
+% [R181]
+\preuve{Proposition~\ref{e:R181}}{R181}
+Les axiomes de la définition d'un anneau sont vérifiés :
+\begin{itemize}
+\item $(\mathcal M_n(\K),+)$ est un groupe commutatif ;
+\item le produit matriciel est une loi de composition interne sur $\mathcal M_n(\K)$, associative, distributive par rapport à l'addition, et possédant la matrice $I_n$ comme élément neutre.
+\end{itemize}
+Pour $n\ge2$, cet anneau n'est pas commutatif : on a $E_{1,2}E_{2,2}=E_{1,2}$ alors que $E_{2,2}E_{1,2}=0$.
+\finpreuve
+
+% [R215]
+\preuve{Proposition~\ref{e:R215}}{R215}
+C'est immédiat, en écrivant le produit matriciel.
+\finpreuve
+
+% [R224]
+\preuve{Théorème~\ref{e:R224}}{R224}
+Supposons $A$ et $B$ triangulaires supérieures ; le cas inférieur s'en déduit par transposition. Pour tous $i,j\in\intn{1}{n}$ tels que $j<i$ :
+\[[\lambda A+\mu B]_{i,j}=\lambda\underbrace{a_{i,j}}_{=0}+\mu\underbrace{b_{i,j}}_{=0}=0.\]
+Donc $\lambda A+\mu B$ est triangulaire supérieure. Enfin, on voit facilement que les ensembles $\mathcal T_n^+(\K)$ et $\mathcal T_n^-(\K)$ contiennent la matrice nulle.
+\finpreuve
+
+% [R225]
+\preuve{Théorème~\ref{e:R225}}{R225}
+
+\textit{Première preuve.}
+\begin{itemize}
+\item Soient $A,B\in\mathcal T_n^+(\K)$. Pour $1\le j<i\le n$ :
+\[[AB]_{i,j}=\sum_{k=1}^{n}a_{i,k}\,b_{k,j}.\]
+Soit $k\in\intn{1}{n}$ :
+\begin{itemize}
+\item si $k>j$, alors $b_{k,j}=0$ car $B$ est triangulaire supérieure ;
+\item si $k\le j$, alors $k<i$ (puisque $j<i$) et donc $a_{i,k}=0$ car $A$ est triangulaire supérieure.
+\end{itemize}
+Donc tous les termes de la somme sont nuls, et $[AB]_{i,j}=0$. Par suite, $AB$ est triangulaire supérieure. On peut de plus remarquer que, pour tout $i\in\intn{1}{n}$, $[AB]_{i,i}=a_{i,i}\,b_{i,i}$.
+\item Si $A,B\in\mathcal T_n^-(\K)$, alors la relation $AB=\big((AB)^\top\big)^\top=(B^\top A^\top)^\top$ donne, d'après le point précédent, que $AB$ est la transposée d'une matrice triangulaire supérieure, donc est triangulaire inférieure.
+\end{itemize}
+
+\textit{Deuxième preuve.} Supposons $A$ et $B$ triangulaires supérieures ; le cas inférieur s'en déduit par transposition. Pour tous $i,j\in\intn{1}{n}$ tels que $j<i$, on découpe la somme :
+\[[AB]_{i,j}=\sum_{k=1}^{n}a_{i,k}b_{k,j}=\sum_{k=1}^{i-1}\underbrace{a_{i,k}}_{=0}b_{k,j}+\sum_{k=i}^{n}a_{i,k}\underbrace{b_{k,j}}_{=0}=0.\]
+Enfin, pour tout $i\in\intn{1}{n}$, d'après le même calcul :
+\[[AB]_{i,i}=\sum_{k=1}^{i-1}\underbrace{a_{i,k}}_{=0}b_{k,i}+a_{i,i}b_{i,i}+\sum_{k=i+1}^{n}a_{i,k}\underbrace{b_{k,i}}_{=0}=a_{i,i}b_{i,i}.\]
+\finpreuve
+
+% [R233]
+\preuve{Proposition~\ref{e:R233}}{R233}
+On a $(BB^\top)^\top=(B^\top)^\top B^\top=BB^\top$. On procède de même pour $B^\top B$.
+\finpreuve
+
+% [R235]
+\preuve{Proposition~\ref{e:R235}}{R235}
+
+\textit{Première preuve (existence et unicité).} Soit $M\in\mathcal M_n(\K)$. Procédons par analyse-synthèse.
+\begin{itemize}
+\item Supposons que $M$ s'écrive $M=S_M+A_M$ avec $(S_M,A_M)\in\mathcal S_n(\K)\times\mathcal A_n(\K)$. En transposant, on a $M^\top=S_M^\top+A_M^\top=S_M-A_M$, ce qui donne
+\[S_M=\frac{M+M^\top}{2}\qquad\text{et}\qquad A_M=\frac{M-M^\top}{2}.\]
+Cela assure l'unicité.
+\item Réciproquement, il est immédiat de vérifier que le couple $(S_M,A_M)$ défini ainsi convient : $S_M$ est symétrique, $A_M$ est antisymétrique, et leur somme vaut $M$.
+\end{itemize}
+
+\textit{Deuxième preuve (existence).} Posons $S_M=\frac12(M+M^\top)$ et $A_M=\frac12(M-M^\top)$. Alors $M=S_M+A_M$. De plus, $S_M$ est symétrique car
+\[S_M^\top=\tfrac12\big(M^\top+(M^\top)^\top\big)=\tfrac12(M^\top+M)=S_M,\]
+et $A_M$ est antisymétrique car
+\[A_M^\top=\tfrac12\big(M^\top-(M^\top)^\top\big)=-A_M.\]
+\finpreuve
+
+% [R239]
+\preuve{Théorème~\ref{e:R239}}{R239}
+
+\textit{Première preuve.}
+\[\mathrm{tr}(\lambda A+\mu B)=\sum_{i=1}^{n}(\lambda a_{i,i}+\mu b_{i,i})=\lambda\sum_{i=1}^{n}a_{i,i}+\mu\sum_{i=1}^{n}b_{i,i}=\lambda\,\mathrm{tr}(A)+\mu\,\mathrm{tr}(B).\]
+
+\textit{Deuxième preuve.} Pour tout $i\in\intn{1}{n}$, le coefficient $(i,i)$ de $A+B$ est $a_{i,i}+b_{i,i}$, donc $\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B)$. Ensuite, pour $\lambda\in\K$ :
+\[\mathrm{tr}(\lambda A)=\lambda a_{1,1}+\dots+\lambda a_{n,n}=\lambda(a_{1,1}+\dots+a_{n,n})=\lambda\,\mathrm{tr}(A).\]
+\finpreuve
+
+% [R240]
+\preuve{Théorème~\ref{e:R240}}{R240}
+Étant donné que la transposition ne change pas les coefficients diagonaux, la trace de $A$ est égale à la trace de $A^\top$.
+\finpreuve
+
+% [R241]
+\preuve{Théorème~\ref{e:R241}}{R241}
+
+\textit{Première preuve.} La matrice $AB$ est carrée d'ordre $n$ alors que $BA$ est carrée d'ordre $p$, mais ces matrices ont même trace car
+\[\begin{aligned}
+\mathrm{tr}(AB)&=\sum_{i=1}^{n}[AB]_{i,i}=\sum_{i=1}^{n}\sum_{k=1}^{p}a_{i,k}b_{k,i}=\sum_{k=1}^{p}\sum_{i=1}^{n}b_{k,i}a_{i,k}\\
+&=\sum_{k=1}^{p}[BA]_{k,k}=\mathrm{tr}(BA).
+\end{aligned}\]
+
+\textit{Deuxième preuve (cas $A,B\in\mathcal M_n(\K)$).} Notons $c_{i,j}$ les coefficients de $AB$. Par définition,
+\[c_{i,i}=a_{i,1}b_{1,i}+a_{i,2}b_{2,i}+\dots+a_{i,n}b_{n,i}.\]
+Ainsi,
+\[\begin{aligned}
+\mathrm{tr}(AB)={}&a_{1,1}b_{1,1}+a_{1,2}b_{2,1}+\dots+a_{1,n}b_{n,1}\\
+&+a_{2,1}b_{1,2}+a_{2,2}b_{2,2}+\dots+a_{2,n}b_{n,2}\\
+&\qquad\vdots\\
+&+a_{n,1}b_{1,n}+a_{n,2}b_{2,n}+\dots+a_{n,n}b_{n,n}.
+\end{aligned}\]
+On peut réarranger les termes pour obtenir
+\[\begin{aligned}
+\mathrm{tr}(AB)={}&a_{1,1}b_{1,1}+a_{2,1}b_{1,2}+\dots+a_{n,1}b_{1,n}\\
+&+a_{1,2}b_{2,1}+a_{2,2}b_{2,2}+\dots+a_{n,2}b_{2,n}\\
+&\qquad\vdots\\
+&+a_{1,n}b_{n,1}+a_{2,n}b_{n,2}+\dots+a_{n,n}b_{n,n}.
+\end{aligned}\]
+En utilisant la commutativité de la multiplication dans $\K$, la première ligne devient
+\[b_{1,1}a_{1,1}+b_{1,2}a_{2,1}+\dots+b_{1,n}a_{n,1},\]
+qui vaut le coefficient $(1,1)$ de $BA$. On note $d_{i,j}$ les coefficients de $BA$. En faisant de même avec les autres lignes, on voit finalement que
+\[\mathrm{tr}(AB)=d_{1,1}+\dots+d_{n,n}=\mathrm{tr}(BA).\]
+\finpreuve
