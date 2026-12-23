@@ -1,0 +1,98 @@
+\partieannexe{VII}{Endomorphismes}
+
+% [R397]
+\exemple{Deux endomorphismes qui ne commutent pas}{R397}
+Soient $u$ et $v$ les deux applications de $\R^2$ dans $\R^2$ définies par
+\[\forall(x,y)\in\R^2,\quad u(x,y)=(y,x)\quad\text{et}\quad v(x,y)=(-y,x).\]
+Les applications $u$ et $v$ appartiennent à $\mathcal{L}(\R^2)$. De plus, pour tout $(x,y)\in\R^2$,
+\[\begin{aligned}
+(v\circ u)(x,y)&=v\bigl(u(x,y)\bigr)=v(y,x)=(-x,y),\\
+(u\circ v)(x,y)&=u\bigl(v(x,y)\bigr)=u(-y,x)=(x,-y).
+\end{aligned}\]
+On a donc $(v\circ u)(1,1)\neq(u\circ v)(1,1)$, et ainsi $v\circ u\neq u\circ v$.
+
+% [R406]
+\exemple{L'identité}{R406}
+On a $\mathrm{Id}_E\in\mathrm{GL}(E)$.
+
+% [R425]
+\exemple{Projection sur une droite}{R425}
+Dans $\R^3$, les sous-espaces vectoriels
+\[E_1=\mathrm{Vect}\bigl((1,0,0)\bigr)\quad\text{et}\quad E_2=\mathrm{Vect}\bigl((0,1,0),(0,0,1)\bigr)\]
+sont supplémentaires et tout vecteur $(x,y,z)\in\R^3$ s'écrit de manière unique
+\[(x,y,z)=\underbrace{(x,0,0)}_{\in E_1}+\underbrace{(0,y,z)}_{\in E_2}.\]
+Ainsi, la projection sur $E_1$ parallèlement à $E_2$ est l'application
+\[\begin{aligned}\R^3&\longrightarrow\R^3\\ (x,y,z)&\longmapsto(x,0,0).\end{aligned}\]
+
+% [R426]
+\exemple{Partie réelle et partie imaginaire}{R426}
+Dans le $\R$-espace vectoriel $\C$, les applications
+\[\begin{aligned}\C&\longrightarrow\C\\ z&\longmapsto\mathrm{Re}\,z\end{aligned}\qquad\text{et}\qquad\begin{aligned}\C&\longrightarrow\C\\ z&\longmapsto\mathrm{i}\,\mathrm{Im}\,z\end{aligned}\]
+sont respectivement la projection sur le sous-espace $\R$ parallèlement au sous-espace $\mathrm{i}\R$ et la projection sur le sous-espace $\mathrm{i}\R$ parallèlement au sous-espace $\R$. Ces deux projecteurs sont associés.
+
+% [R427]
+\exemple{Projections sur les fonctions paires et impaires}{R427}
+Dans $E=\R^{\R}$, l'ensemble $\mathcal{P}$ des fonctions paires et l'ensemble $\mathcal{I}$ des fonctions impaires sont deux sous-espaces vectoriels supplémentaires. Alors la projection $p$ sur $\mathcal{P}$ parallèlement à $\mathcal{I}$ et la projection $q$ sur $\mathcal{I}$ parallèlement à $\mathcal{P}$ sont respectivement données par
+\[\begin{aligned}p:E&\longrightarrow E\\ f&\longmapsto\Bigl(x\mapsto\frac{f(x)+f(-x)}{2}\Bigr)\end{aligned}
+\qquad\text{et}\qquad
+\begin{aligned}q:E&\longrightarrow E\\ f&\longmapsto\Bigl(x\mapsto\frac{f(x)-f(-x)}{2}\Bigr).\end{aligned}\]
+
+% [R428]
+\exemple{Projection sur un plan parallèlement à une droite}{R428}
+Les sous-espaces vectoriels de $\R^3$ définis par
+\[E_1=\{(x,y,z)\in\R^3\mid x-y-z=0\}\quad\text{et}\quad E_2=\{(x,y,z)\in\R^3\mid y=z=0\}\]
+sont supplémentaires dans $\R^3$ : $\R^3=E_1\oplus E_2$. La décomposition s'écrit
+\[(x,y,z)=(y+z,y,z)+(x-y-z,0,0).\]
+Si $p$ est la projection sur $E_1$ parallèlement à $E_2$, alors $p(x,y,z)=(y+z,y,z)$.
+
+% [R429]
+\noindent Figure à extraire : L3, page 38, projeté $p(x,y,z)$ sur le plan $E_1$ parallèlement à la droite $E_2$.
+
+% [R430]
+\exemple{Reste d'une division euclidienne}{R430}
+Soit $Q\in\K[X]$ un polynôme non nul. On définit l'application $p$ qui à tout polynôme $P$ associe le reste $p(P)$ de la division euclidienne de $P$ par $Q$. Montrer que $p$ est un endomorphisme de $\K[X]$ et le caractériser.
+
+L'application $p$ est bien définie de $\K[X]$ dans lui-même. Montrons qu'elle est linéaire. Soient $P_1$ et $P_2$ dans $\K[X]$ et $\lambda\in\K$. On peut écrire les divisions euclidiennes
+\[P_1=R_1Q+p(P_1)\quad\text{et}\quad P_2=R_2Q+p(P_2),\]
+avec deux polynômes $R_1$ et $R_2$. On en déduit
+\[P_1+\lambda P_2=(R_1+\lambda R_2)\,Q+\bigl(p(P_1)+\lambda p(P_2)\bigr).\]
+Le polynôme $p(P_1)+\lambda p(P_2)$ est de degré strictement inférieur à celui de $Q$. Cette écriture est donc exactement la division euclidienne de $P_1+\lambda P_2$ par $Q$. Le reste est par définition $p(P_1+\lambda P_2)$, d'où $p(P_1+\lambda P_2)=p(P_1)+\lambda p(P_2)$ : l'application $p$ est linéaire.
+
+Pour tout polynôme $P\in\K[X]$, on a $\deg p(P)<\deg Q$, donc $p\bigl(p(P)\bigr)=p(P)$ car le quotient de $p(P)$ par $Q$ est nul. L'application $p$ est un projecteur.
+
+Déterminons son noyau et son image.
+\begin{itemize}
+\item Soit $P\in\mathrm{Ker}\,p$. Alors $p(P)=0$ : le reste de la division euclidienne de $P$ par $Q$ est nul, donc $P$ est multiple de $Q$. Réciproquement, si $Q$ divise $P$, alors $p(P)=0$ et $P\in\mathrm{Ker}\,p$. Le noyau de $p$ est donc formé exclusivement des multiples de $Q$ : $\mathrm{Ker}\,p=Q\cdot\K[X]$.
+\item L'image $\mathrm{Im}\,p$ est formée des polynômes de degré strictement inférieur à $\deg Q$ : cet espace est noté $\K_{\deg Q-1}[X]$.
+\end{itemize}
+En conclusion, $p$ est le projecteur de $\K[X]$ sur $\K_{\deg Q-1}[X]$ parallèlement à $Q\cdot\K[X]$.
+
+% [R440]
+\exemple{Une symétrie de l'espace}{R440}
+Dans $\R^3$, la symétrie par rapport au sous-espace vectoriel $E_1=\mathrm{Vect}\bigl((1,0,0)\bigr)$ parallèlement à $E_2=\mathrm{Vect}\bigl((0,1,0),(0,0,1)\bigr)$ est l'application
+\[\begin{aligned}\R^3&\longrightarrow\R^3\\ (x,y,z)&\longmapsto(x,-y,-z).\end{aligned}\]
+
+% [R441]
+\exemple{Conjugaison et symétrie sur les fonctions}{R441}
+\begin{itemize}
+\item Dans le $\R$-espace vectoriel $\C$, la conjugaison est la symétrie par rapport à $\R$ parallèlement à $\mathrm{i}\R$.
+\item Dans $E=\R^{\R}$, la symétrie $s$ par rapport à $\mathcal{P}$, sous-espace vectoriel des fonctions paires, parallèlement à $\mathcal{I}$, sous-espace vectoriel des fonctions impaires, est donnée par
+\[\begin{aligned}s:E&\longrightarrow E\\ f&\longmapsto\bigl(x\mapsto f(-x)\bigr).\end{aligned}\]
+\end{itemize}
+
+% [R442]
+\exemple{Échange des coordonnées}{R442}
+L'endomorphisme
+\[\begin{aligned}s:\K^2&\longrightarrow\K^2\\ (x,y)&\longmapsto(y,x)\end{aligned}\]
+vérifie $s\circ s=\mathrm{Id}_{\K^2}$ ; donc $s$ est une symétrie de $\K^2$.
+
+% [R443]
+\exemple{Transposition des matrices}{R443}
+La transposition
+\[\begin{aligned}\tau:\mathcal{M}_n(\K)&\longrightarrow\mathcal{M}_n(\K)\\ A&\longmapsto A^{T}\end{aligned}\]
+est linéaire et vérifie $\tau\circ\tau=\mathrm{Id}_{\mathcal{M}_n(\K)}$ ; donc $\tau$ est une symétrie de $\mathcal{M}_n(\K)$. De plus :
+\begin{itemize}
+\item $\mathrm{Ker}\bigl(\tau-\mathrm{Id}_{\mathcal{M}_n(\K)}\bigr)=\{A\in\mathcal{M}_n(\K)\mid A^{T}=A\}=\mathcal{S}_n(\K)$ ;
+\item $\mathrm{Ker}\bigl(\tau+\mathrm{Id}_{\mathcal{M}_n(\K)}\bigr)=\{A\in\mathcal{M}_n(\K)\mid A^{T}=-A\}=\mathcal{A}_n(\K)$.
+\end{itemize}
+On retrouve ainsi que $\mathcal{S}_n(\K)$ et $\mathcal{A}_n(\K)$ sont supplémentaires dans $\mathcal{M}_n(\K)$.

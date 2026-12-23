@@ -1,0 +1,45 @@
+\partieannexe{VII}{Endomorphismes}
+
+% [R411]
+\begin{methode}{Montrer qu'un endomorphisme est une homothétie}{R411}
+\seraccrocheA{VII.C.1}
+\Pour montrer qu'un endomorphisme $u$ de $E$ est une homothétie, il s'agit de démontrer l'existence d'un scalaire $\lambda\in\K$ tel que
+\[\forall x\in E,\quad u(x)=\lambda x.\]
+On peut même se contenter de prouver que, pour chaque vecteur $x$ de $E$, $u(x)$ est colinéaire à $x$.
+\end{methode}
+
+% [R424]
+\begin{methode}{Caractériser un projecteur}{R424}
+\seraccrocheA{VII.C.2}
+\Pour caractériser un projecteur, étant donné $u\in\mathcal{L}(E)$ :
+\begin{enumerate}
+\item Pour montrer que $u$ est un projecteur, vérifier que $u\circ u=u$ : on prend un vecteur $x$ arbitraire de $E$ et on montre que $u\bigl(u(x)\bigr)=u(x)$.
+\item Pour déterminer les éléments caractéristiques de $u$ :
+\begin{itemize}
+\item déterminer le noyau $\mathrm{Ker}\,u$ ;
+\item déterminer l'image $\mathrm{Im}\,u=\mathrm{Ker}(u-\mathrm{Id}_E)$.
+\end{itemize}
+\item Conclure que $u$ est la projection de $E$ sur $\mathrm{Im}\,u$ parallèlement à $\mathrm{Ker}\,u$ (avec $\mathrm{Ker}\,u\oplus\mathrm{Im}\,u=E$).
+\end{enumerate}
+\end{methode}
+
+% [R438]
+\begin{methode}{Caractériser une symétrie}{R438}
+\seraccrocheA{VII.C.3}
+\Pour caractériser une symétrie, étant donné $u\in\mathcal{L}(E)$ :
+\begin{enumerate}
+\item Pour montrer que $u$ est une symétrie, vérifier que $u\circ u=\mathrm{Id}_E$ : on prend un vecteur $x$ arbitraire de $E$ et on montre que $u\bigl(u(x)\bigr)=x$.
+\item Pour déterminer les éléments caractéristiques de cette symétrie :
+\begin{itemize}
+\item déterminer l'ensemble $E_1$ des vecteurs $x$ de $E$ tels que $u(x)=x$ ;
+\item déterminer l'ensemble $E_2$ des vecteurs $x$ de $E$ tels que $u(x)=-x$.
+\end{itemize}
+\item Conclure que $u$ est la symétrie de $E$ par rapport à $E_1$ parallèlement à $E_2$ (avec $E_1\oplus E_2=E$).
+\end{enumerate}
+\end{methode}
+
+% [R439]
+\begin{methode}{Montrer que deux sous-espaces sont supplémentaires}{R439}
+\seraccrocheA{VII.C.3}
+\Pour montrer que deux sous-espaces vectoriels sont supplémentaires, il peut être efficace de montrer que ce sont le noyau et l'image d'un projecteur, ou bien les noyaux $\mathrm{Ker}(s-\mathrm{Id}_E)$ et $\mathrm{Ker}(s+\mathrm{Id}_E)$ où $s$ est une symétrie.
+\end{methode}

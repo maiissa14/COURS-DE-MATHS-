@@ -1,0 +1,290 @@
+\section{Endomorphismes}
+
+Cette partie étudie les applications linéaires de $E$ dans lui-même : leurs opérations, les automorphismes et les endomorphismes de nature géométrique. Dans la suite, $p$ désigne un projecteur et $s$ une symétrie ; les exposants des itérés sont notés $k$ et $\ell$.
+
+\subsection{Ensemble des endomorphismes}
+
+\subsubsection{Opérations}
+
+% [R395]
+\begin{prop}{Stabilité de l'ensemble des endomorphismes}{R395}
+L'ensemble $\mathcal{L}(E)$ des endomorphismes de $E$ est stable par combinaison linéaire et par composition :
+\begin{itemize}
+\item toute combinaison linéaire d'endomorphismes de $E$ est un endomorphisme de $E$ ;
+\item la composée de deux endomorphismes de $E$ est un endomorphisme de $E$.
+\end{itemize}
+\end{prop}
+\principe{considérer un endomorphisme comme une application linéaire de $E$ dans $E$, puis appliquer les résultats sur les combinaisons linéaires et les composées d'applications linéaires.}
+\renvoipreuve{R395}
+
+% [R396]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item L'application $\mathrm{Id}_E$ est un endomorphisme de $E$ et
+\[\forall u\in\mathcal{L}(E),\quad u\circ\mathrm{Id}_E=\mathrm{Id}_E\circ u=u.\]
+On dit que $\mathrm{Id}_E$ est élément neutre de $\mathcal{L}(E)$ pour la composition.
+\item La composée de deux endomorphismes $u$ et $v$ de $E$ est un endomorphisme, mais en général $u\circ v\neq v\circ u$.
+\item On dit que deux endomorphismes $u$ et $v$ de $E$ \textbf{commutent} lorsque $u\circ v=v\circ u$.
+\end{itemize}
+\end{encadre}
+% [R397]
+\renvoiexemple{R397}{deux endomorphismes qui ne commutent pas}
+
+\subsubsection{Itérés d'un endomorphisme}
+
+% [R398]
+\begin{defn}{Itérés d'un endomorphisme}{R398}
+Soient $u\in\mathcal{L}(E)$ et $k\in\N$. On appelle \textbf{itéré $k$-ième} de $u$, noté $u^k$, l'endomorphisme
+\[u^k=\underbrace{u\circ\dots\circ u}_{k\text{ fois}},\qquad\text{avec la convention }u^0=\mathrm{Id}_E.\]
+On a les règles de calcul suivantes :
+\[\forall(k,\ell)\in\N^2,\quad u^{k+\ell}=u^k\circ u^\ell\quad\text{et}\quad\left(u^k\right)^\ell=u^{k\ell}.\]
+\end{defn}
+
+\subsubsection{Formules pour deux endomorphismes qui commutent}
+
+De façon analogue aux puissances de matrices, on dispose de deux formules pour des endomorphismes qui commutent.
+
+% [R399]
+\begin{prop}{Formule du binôme (hors programme PTSI)}{R399}
+Soit $(u,v)\in\mathcal{L}(E)^2$. On suppose que $u\circ v=v\circ u$. Alors
+\[\forall n\in\N,\quad (u+v)^n=\sum_{k=0}^{n}\binom{n}{k}u^k\circ v^{n-k}.\]
+\end{prop}
+
+% [R400]
+\begin{prop}{Factorisation d'une différence de puissances (hors programme PTSI)}{R400}
+Soit $(u,v)\in\mathcal{L}(E)^2$. On suppose que $u\circ v=v\circ u$. Alors
+\[\forall n\in\N^*,\quad u^n-v^n=(u-v)\circ\sum_{k=0}^{n-1}u^k\circ v^{n-1-k}.\]
+\end{prop}
+
+% [R401]
+\begin{encadre}{Mise en garde (hors programme PTSI)}
+La composition n'étant pas commutative, il est indispensable, avant d'appliquer les formules des propositions~\ref{e:R399} et~\ref{e:R400}, de vérifier que $u$ et $v$ commutent.
+\end{encadre}
+
+\subsection{Groupe linéaire}
+
+\subsubsection{Automorphismes}
+
+% [R402]
+\begin{defn}{Groupe linéaire}{R402}
+On appelle \textbf{groupe linéaire} de $E$, et on note $\mathrm{GL}(E)$, l'ensemble des automorphismes de $E$, c'est-à-dire l'ensemble des endomorphismes bijectifs de $E$.
+\end{defn}
+% [R406]
+\renvoiexemple{R406}{l'identité}
+
+% [R403]
+\begin{prop}{Réciproque d'un automorphisme}{R403}
+Si $u\in\mathrm{GL}(E)$, alors $u^{-1}\in\mathrm{GL}(E)$.
+\end{prop}
+\principe{un automorphisme est un isomorphisme de $E$ sur $E$ ; sa réciproque est encore un isomorphisme.}
+\renvoipreuve{R403}
+
+% [R404]
+\begin{prop}{Composée de deux automorphismes}{R404}
+Si $(u,v)\in\mathrm{GL}(E)^2$, alors $u\circ v\in\mathrm{GL}(E)$ et
+\[(u\circ v)^{-1}=v^{-1}\circ u^{-1}.\]
+\end{prop}
+\principe{la composée est un endomorphisme de $E$, et la composée de deux bijections est une bijection.}
+\renvoipreuve{R404}
+
+Une récurrence immédiate permet alors d'obtenir le résultat suivant.
+
+% [R405]
+\begin{prop}{Puissances d'un automorphisme}{R405}
+Soit $u\in\mathrm{GL}(E)$. Alors, pour tout $k\in\N$, on a $u^k\in\mathrm{GL}(E)$ et $\left(u^k\right)^{-1}=\left(u^{-1}\right)^k$.
+
+Pour $k\in\N$, l'automorphisme $\left(u^k\right)^{-1}$ est noté $u^{-k}$. Les règles de calcul sur les itérés s'étendent alors aux exposants entiers relatifs :
+\[\forall(k,\ell)\in\Z^2,\quad u^{k+\ell}=u^k\circ u^\ell\quad\text{et}\quad\left(u^k\right)^\ell=u^{k\ell}.\]
+\end{prop}
+
+\subsection{Endomorphismes remarquables}
+
+\subsubsection{Homothéties}
+
+% [R407]
+\begin{defn}{Homothétie}{R407}
+Soit $\lambda\in\K$. On appelle \textbf{homothétie de rapport $\lambda$} l'endomorphisme $\lambda\,\mathrm{Id}_E$, c'est-à-dire l'application
+\[\begin{aligned}E&\longrightarrow E\\ x&\longmapsto\lambda x.\end{aligned}\]
+Cas particuliers :
+\begin{itemize}
+\item pour $\lambda=1$, c'est l'identité de $E$ ;
+\item pour $\lambda=0$, c'est l'application nulle ;
+\item pour $\lambda=-1$, c'est la \textbf{symétrie centrale} par rapport à l'origine $0_E$ : $x\longmapsto -x$.
+\end{itemize}
+\end{defn}
+
+% [R412]
+\noindent Figure à extraire : L3, page 37, symétrie centrale $x\mapsto -x$ et homothétie de rapport $\lambda$.
+
+% [R408]
+\begin{prop}{Linéarité d'une homothétie}{R408}
+Pour tout $\lambda\in\K$, l'homothétie de rapport $\lambda$ est une application linéaire.
+\end{prop}
+\principe{calculer l'image d'une combinaison linéaire de deux vecteurs, puis réordonner les scalaires.}
+\renvoipreuve{R408}
+
+% [R409]
+\begin{prop}{Réciproque d'une homothétie}{R409}
+Soit $\lambda\in\K$. Si $\lambda\neq0$, alors l'homothétie de rapport $\lambda$ est un automorphisme de $E$, dont la réciproque est l'homothétie de rapport $\dfrac1\lambda$.
+\end{prop}
+
+% [R410]
+\begin{encadre}{Remarque}
+Une homothétie commute avec tout endomorphisme de $E$.
+\end{encadre}
+% [R411]
+\renvoimethode{R411}{montrer qu'un endomorphisme est une homothétie}
+
+\subsubsection{Projecteurs}
+
+% [R413]
+\begin{defn}{Projection, ou projecteur}{R413}
+Soient $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$. Tout vecteur $x\in E$ s'écrit de manière unique $x=x_1+x_2$ avec $(x_1,x_2)\in E_1\times E_2$. On appelle \textbf{projection} (ou \textbf{projecteur}) sur $E_1$ parallèlement à $E_2$ l'application
+\[\begin{aligned}p:E=E_1\oplus E_2&\longrightarrow E\\ x=x_1+x_2&\longmapsto x_1.\end{aligned}\]
+Une application $p:E\to E$ est appelée \textbf{projection} ou \textbf{projecteur} lorsqu'il existe deux sous-espaces vectoriels supplémentaires $E_1$ et $E_2$ de $E$ tels que $p$ soit la projection sur $E_1$ parallèlement à $E_2$.
+\end{defn}
+
+% [R414]
+\noindent Figure à extraire : L5, page 11, projection $p(x)$ sur $E_1$ parallèlement à $E_2$.
+
+% [R415]
+\noindent Figure à extraire : L3, page 37, projection $p$ sur $E_1$ parallèlement à $E_2$.
+
+% [R416]
+\noindent Figure à extraire : L2, page 5, projection $p(x)$ sur le plan $E_1$ et symétrique $s(x)$ par rapport à $E_1$, parallèlement à la droite $E_2$.
+
+% [R417]
+\begin{prop}{Linéarité, image et noyau d'un projecteur}{R417}
+Soient $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$ et $p$ le projecteur sur $E_1$ parallèlement à $E_2$. Alors :
+\begin{itemize}
+\item $p$ est linéaire (autrement dit, $p$ est un endomorphisme de $E$) ;
+\item $E_1=\mathrm{Im}\,p=\mathrm{Ker}(p-\mathrm{Id}_E)=\{x\in E\mid p(x)=x\}$ ;
+\item $E_2=\mathrm{Ker}\,p$.
+\end{itemize}
+\end{prop}
+\principe{décomposer les vecteurs sur $E_1\oplus E_2$ ; obtenir la linéarité par unicité de la décomposition ; montrer que les vecteurs de $E_1$ sont invariants par $p$ ; identifier les vecteurs d'image nulle.}
+\renvoipreuve{R417}
+
+% [R418]
+\noindent Figure à extraire : L3, page 41, projection $p$ sur $E_1$ parallèlement à $E_2$ (noyau et image).
+
+% [R419]
+\begin{prop}{Itéré d'un projecteur}{R419}
+Si $p$ est un projecteur de $E$, alors $p\circ p=p$.
+\end{prop}
+\principe{tout vecteur de la forme $p(x)$ appartient au sous-espace sur lequel on projette, donc il est invariant par $p$.}
+\renvoipreuve{R419}
+
+% [R420]
+\begin{encadre}{Remarque}
+Si $p$ est le projecteur sur $E_1$ parallèlement à $E_2$, alors $q=\mathrm{Id}_E-p$ est le projecteur sur $E_2$ parallèlement à $E_1$. Les deux projecteurs $p$ et $q$ sont dits \textbf{associés} et l'on a
+\[E_1=\mathrm{Im}\,p=\mathrm{Ker}\,q\quad\text{et}\quad E_2=\mathrm{Ker}\,p=\mathrm{Im}\,q.\]
+\end{encadre}
+
+% [R421]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item La projection sur $E$ parallèlement à $\{0_E\}$ est $\mathrm{Id}_E$.
+\item La projection sur $\{0_E\}$ parallèlement à $E$ est l'endomorphisme nul.
+\end{itemize}
+\end{encadre}
+
+% [R422]
+\begin{thm}{Caractérisation des projecteurs}{R422}
+Soit $p:E\to E$ une application. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $p$ est un projecteur ;
+\item[(ii)] $p$ est linéaire et $p\circ p=p$.
+\end{enumerate}
+\end{thm}
+\principe{(i) $\Rightarrow$ (ii) découle des propositions précédentes ; pour (ii) $\Rightarrow$ (i), montrer que $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$, puis reconnaître en $p$ la projection sur $\mathrm{Im}\,p$ parallèlement à $\mathrm{Ker}\,p$.}
+\renvoipreuve{R422}
+
+% [R423]
+\begin{encadre}{Remarque}
+Si $p\in\mathcal{L}(E)$ vérifie $p\circ p=p$, alors $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$ et $p$ est le projecteur sur $\mathrm{Im}\,p$ parallèlement à $\mathrm{Ker}\,p$. De plus, la décomposition de tout vecteur $x\in E$ selon cette somme directe est
+\[x=\underbrace{p(x)}_{\in\,\mathrm{Im}\,p}+\underbrace{\bigl(x-p(x)\bigr)}_{\in\,\mathrm{Ker}\,p}.\]
+\end{encadre}
+% [R424]
+\renvoimethode{R424}{caractériser un projecteur}
+% [R425]
+\renvoiexemple{R425}{projection sur une droite}
+% [R426]
+\renvoiexemple{R426}{partie réelle et partie imaginaire}
+% [R427]
+\renvoiexemple{R427}{fonctions paires et impaires}
+% [R428]
+\renvoiexemple{R428}{projection sur un plan}
+% [R430]
+\renvoiexemple{R430}{reste d'une division euclidienne}
+
+\subsubsection{Symétries}
+
+% [R431]
+\begin{defn}{Symétrie}{R431}
+Soient $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$. On appelle \textbf{symétrie par rapport à $E_1$ parallèlement à $E_2$} l'application
+\[\begin{aligned}s:E=E_1\oplus E_2&\longrightarrow E\\ x=x_1+x_2&\longmapsto x_1-x_2,\end{aligned}\]
+où $(x_1,x_2)\in E_1\times E_2$ (écriture unique).
+
+Une application $s:E\to E$ est appelée \textbf{symétrie} lorsqu'il existe deux sous-espaces vectoriels supplémentaires $E_1$ et $E_2$ de $E$ tels que $s$ soit la symétrie par rapport à $E_1$ parallèlement à $E_2$.
+\end{defn}
+
+% [R432]
+\noindent Figure à extraire : L5, page 13, symétrie $s(x)$ par rapport à $E_1$ parallèlement à $E_2$.
+
+% [R433]
+\begin{encadre}{Remarque}
+Si $p$ est la projection sur $E_1$ parallèlement à $E_2$, alors, pour tout $x=x_1+x_2\in E$,
+\[x_1-x_2=2x_1-(x_1+x_2)=2p(x)-x.\]
+Ainsi, une application $s:E\to E$ est la symétrie par rapport à $E_1$ parallèlement à $E_2$ si et seulement si $s=2p-\mathrm{Id}_E$, ce qui s'écrit aussi $p=\dfrac12\,(s+\mathrm{Id}_E)$.
+\end{encadre}
+
+% [R434]
+\begin{prop}{Linéarité et sous-espaces d'une symétrie}{R434}
+Soient $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$ et $s$ la symétrie par rapport à $E_1$ parallèlement à $E_2$. Alors :
+\begin{itemize}
+\item $s$ est linéaire ;
+\item $E_1=\mathrm{Ker}(s-\mathrm{Id}_E)=\{x\in E\mid s(x)=x\}$ ;
+\item $E_2=\mathrm{Ker}(s+\mathrm{Id}_E)=\{x\in E\mid s(x)=-x\}$.
+\end{itemize}
+\end{prop}
+\principe{utiliser la relation $s=2p-\mathrm{Id}_E$ entre $s$ et le projecteur $p$ sur $E_1$ parallèlement à $E_2$, puis les propriétés de $p$.}
+\renvoipreuve{R434}
+
+% [R435]
+\begin{thm}{Caractérisation des symétries}{R435}
+Soit $s:E\to E$ une application. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $s$ est une symétrie ;
+\item[(ii)] $s$ est linéaire et $s\circ s=\mathrm{Id}_E$.
+\end{enumerate}
+\end{thm}
+\principe{se ramener à la caractérisation des projecteurs en posant $p=\frac12(s+\mathrm{Id}_E)$.}
+\renvoipreuve{R435}
+
+% [R436]
+\begin{encadre}{Remarque}
+Si $s\in\mathcal{L}(E)$ vérifie $s\circ s=\mathrm{Id}_E$, alors
+\[E=\mathrm{Ker}(s-\mathrm{Id}_E)\oplus\mathrm{Ker}(s+\mathrm{Id}_E)\]
+et $s$ est la symétrie par rapport à $\mathrm{Ker}(s-\mathrm{Id}_E)$ parallèlement à $\mathrm{Ker}(s+\mathrm{Id}_E)$.
+\end{encadre}
+
+% [R437]
+\begin{corol}{Une symétrie est un automorphisme}{R437}
+Une symétrie $s$ de $E$ est un automorphisme de $E$ et $s^{-1}=s$.
+\end{corol}
+\principe{$s$ est linéaire et vérifie $s\circ s=\mathrm{Id}_E$.}
+\renvoipreuve{R437}
+
+% [R438]
+\renvoimethode{R438}{caractériser une symétrie}
+% [R439]
+\renvoimethode{R439}{montrer que deux sous-espaces sont supplémentaires}
+% [R440]
+\renvoiexemple{R440}{symétrie de l'espace}
+% [R441]
+\renvoiexemple{R441}{conjugaison, symétrie sur les fonctions}
+% [R442]
+\renvoiexemple{R442}{échange des coordonnées}
+% [R443]
+\renvoiexemple{R443}{transposition des matrices}
