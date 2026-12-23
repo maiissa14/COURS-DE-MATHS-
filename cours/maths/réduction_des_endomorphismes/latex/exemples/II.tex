@@ -1,0 +1,218 @@
+\partieannexe{II}{Polynôme caractéristique et éléments propres en dimension finie}
+
+% [R54]
+\exemple{Valeurs et vecteurs propres d'une matrice d'ordre 3}{R54}
+Soit $A\in\mathcal{M}_3(\R)$ la matrice
+\[ A=\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}. \]
+\textbf{a)} Vérifions que $V_1=\begin{pmatrix}-1\\0\\1\end{pmatrix}$ est vecteur propre de $A$ :
+\[ AV_1=\begin{pmatrix}2\\0\\-2\end{pmatrix}=-2\begin{pmatrix}-1\\0\\1\end{pmatrix}=-2V_1. \]
+Donc $V_1$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_1=-2$.
+
+\textbf{b)} Vérifions que $V_2=\begin{pmatrix}0\\1\\-1\end{pmatrix}$ est vecteur propre de $A$ : on calcule $AV_2$ et on vérifie que $AV_2=13V_2$. Donc $V_2$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_2=13$.
+
+\textbf{c)} Vérifions que $\lambda_3=7$ est valeur propre de $A$. Il s'agit de trouver un vecteur $V_3=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$ tel que $AV_3=7V_3$ :
+\[ \begin{aligned}
+AV_3=7V_3&\iff\begin{pmatrix}x_1+3x_2+3x_3\\-2x_1+11x_2-2x_3\\8x_1-7x_2+6x_3\end{pmatrix}=\begin{pmatrix}7x_1\\7x_2\\7x_3\end{pmatrix}\\
+&\iff\begin{cases}-6x_1+3x_2+3x_3=0\\-2x_1+4x_2-2x_3=0\\8x_1-7x_2-x_3=0.\end{cases}
+\end{aligned} \]
+On résout ce système linéaire : l'ensemble des solutions est $\left\{\begin{pmatrix}t\\t\\t\end{pmatrix}\ \middle|\ t\in\R\right\}$, engendré par $V_3=\begin{pmatrix}1\\1\\1\end{pmatrix}$. On a donc $AV_3=7V_3$ : $V_3$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_3=7$.
+
+% [R55]
+\exemple{Une valeur propre irrationnelle}{R55}
+Soit $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$. Le réel $\lambda=\dfrac{1+\sqrt5}{2}$ est une valeur propre de $A$. En effet,
+\[ A\begin{pmatrix}1\\\lambda\end{pmatrix}=\lambda\begin{pmatrix}1\\\lambda\end{pmatrix}. \]
+
+% [R56]
+\exemple{Rotation de l'espace d'axe \texorpdfstring{$(Oz)$}{(Oz)}}{R56}
+Soit
+\[ A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix} \]
+la matrice de la rotation de l'espace d'angle $\theta$ et d'axe $(Oz)$. Soit $V=\begin{pmatrix}0\\0\\1\end{pmatrix}$. Alors $A_\theta V=V$. Donc $V$ est un vecteur propre de $A_\theta$, et la valeur propre associée est $1$.
+
+% [R57]
+\exemple{Une valeur propre complexe d'une matrice réelle}{R57}
+Soit $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$. Le complexe $j=-\frac12+\mathrm{i}\frac{\sqrt3}{2}=e^{\mathrm{i}\frac{2\pi}{3}}$ est une valeur propre de $A$. En effet,
+\[ A\begin{pmatrix}1\\j\end{pmatrix}=j\begin{pmatrix}1\\j\end{pmatrix}. \]
+
+% [R64]
+\exemple{Valeurs et vecteurs propres sans calcul}{R64}
+\textbf{Énoncé.} Sans aucun calcul, déterminer une valeur propre et deux vecteurs propres associés, puis la troisième valeur propre de la matrice
+\[ A=\begin{pmatrix}1&0&3\\-1&4&1\\2&0&2\end{pmatrix}. \]
+\textbf{Solution.} Notons $A=(C_1\ C_2\ C_3)$ par colonnes. On constate que $C_1+C_2+C_3=\begin{pmatrix}4\\4\\4\end{pmatrix}$, donc $4$ est valeur propre et $\begin{pmatrix}1\\1\\1\end{pmatrix}$ est un vecteur propre associé à $4$.
+
+Notons $\mathcal{B}_0=(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $u$ l'endomorphisme canoniquement associé à $A$ :
+\[ u:\R^3\to\R^3,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+3z\\-x+4y+z\\2x+2z\end{pmatrix} \]
+(on l'obtient en calculant le produit de $A$ par la colonne des coordonnées). On constate que $u(e_2)=4e_2$ (deuxième colonne de $A$) ; ainsi $e_2=\begin{pmatrix}0\\1\\0\end{pmatrix}$ est vecteur propre associé à $4$.
+
+Remarque : $4$ est valeur propre (au moins) double. Peut-elle être triple ? Si c'était le cas, on aurait $\chi_A(X)=(X-4)^3$, et $A$ serait (éventuellement) semblable à $4I_3$, c'est-à-dire $u=4\,\mathrm{id}_{\R^3}$ : impossible.
+
+Pour trouver la troisième valeur propre $\lambda$ (on est sûr qu'elle existe) : $\mathrm{tr}(A)=4+4+\lambda$, donc $7=8+\lambda$, donc $\lambda=-1$.
+
+Recherche de $E_{-1}(A)$ : on résout $AV=-1V$, ou $-1V-AV=0$, ou $(1I_3-A)V=0$, avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq0$. Or
+\[ -1I_3-A=\begin{pmatrix}-2&0&-3\\1&-5&-1\\-2&0&-3\end{pmatrix} \]
+et
+\[ \begin{cases}x+3z=-x\\-x+4y+z=-y\\2x+2z=-z\end{cases}\iff\begin{cases}2x+3z=0\\-x+5y+z=0\\2x+3z=0\end{cases} \]
+donc $-1$ n'est pas valeur propre.
+
+On cherche la dimension du noyau, donc le rang : on échelonne pour obtenir le nombre de pivots non nuls ; le rang vaut $2$, donc $\dim E_{-1}(A)=1$. Le système équivaut à
+\[ \begin{cases}x=-\frac32z\\y=\frac15\left(-\frac32z-z\right)=-\frac12z\end{cases} \]
+et, avec $z=2$ : $E_{-1}(A)=\mathrm{Vect}\begin{pmatrix}-3\\-1\\2\end{pmatrix}$. On a $3C_1+C_2=2C_3$.
+
+% [R76]
+\exemple{Polynôme caractéristique et valeurs propres d'un endomorphisme \texorpdfstring{$f$}{f}}{R76}
+\textbf{Énoncé.} Soit $f:\R^3\to\R^3$, $(x,y,z)\mapsto(2x,\ x+3y+z,\ 2x+8y+z)$. Calculer le polynôme caractéristique de $f$, puis déterminer les valeurs propres de $f$ et leur ordre de multiplicité.
+
+\textbf{Solution.} Dans la base canonique $\mathcal{B}_0=(e_1,e_2,e_3)$ de $\R^3$,
+\[ A=\mathrm{Mat}_{\mathcal{B}_0}(f)=\begin{pmatrix}2&0&0\\1&3&1\\2&8&1\end{pmatrix}. \]
+Polynôme caractéristique de $u$ : $\chi_f(X)=\det(X\,\mathrm{id}-f)=\det(XI_3-A)$, avec
+\[ XI_3-A=\begin{pmatrix}X-2&0&0\\-1&X-3&-1\\-2&-8&X-1\end{pmatrix}. \]
+Donc
+\[ \det(XI_3-A)=(X-2)\begin{vmatrix}X-3&-1\\-8&X-1\end{vmatrix}=(X-2)\bigl[(X-1)(X-3)-8\bigr]=(X-2)(X^2-4X-5). \]
+Donc $\chi_u(X)=(X-2)(X-5)(X+1)$.
+
+Ainsi $\mathrm{Sp}(f)=\{-1,2,5\}$ : trois racines simples, $m_{-1}(f)=1$, $m_2(f)=1$, $m_5(f)=1$.
+
+% [R77]
+\exemple{Valeurs propres sur \texorpdfstring{$\R$}{R} et sur \texorpdfstring{$\C$}{C}}{R77}
+\textbf{Énoncé.} Soit $g:\R^3\to\R^3$, $(x,y,z)\mapsto(-y+z,\ x-z,\ z)$. Calculer le polynôme caractéristique de $g$, puis déterminer les valeurs propres de $g$ et leur ordre de multiplicité.
+
+\textbf{Solution.} Soit
+\[ A=\mathrm{Mat}_{\mathcal{B}_0}(g)=\begin{pmatrix}0&-1&1\\1&0&-1\\0&0&1\end{pmatrix},\qquad XI_3-A=\begin{pmatrix}X&1&-1\\-1&X&1\\0&0&X-1\end{pmatrix}. \]
+En développant selon la troisième ligne :
+\[ \det(XI_3-A)=(X-1)\begin{vmatrix}X&1\\-1&X\end{vmatrix}=(X-1)(X^2+1)=(X-1)(X+\mathrm{i})(X-\mathrm{i}). \]
+Donc $\chi_u(X)=(X-1)(X+\mathrm{i})(X-\mathrm{i})$ (le degré du polynôme caractéristique est la taille de la matrice).
+
+Ainsi $\mathrm{Sp}(g)=\{1\}$ dans $\R$, et $1$ est racine simple ; $\mathrm{Sp}(g)=\{1,\mathrm{i},-\mathrm{i}\}$ dans $\C$.
+
+% [R79]
+\exemple{Éléments propres et base de vecteurs propres}{R79}
+\textbf{Énoncé.} Soit $u$ l'endomorphisme de $\R^3$ défini par $u(x,y,z)=(2y-z,\ 3x-2y,\ -2x+2y+z)$. Déterminer ses éléments propres.
+
+\textbf{Solution.} La matrice de $u$ dans la base canonique est
+\[ A=\begin{pmatrix}0&2&-1\\3&-2&0\\-2&2&1\end{pmatrix}. \]
+Après calculs, $\mathrm{Sp}(A)=\{1,2,-4\}$, puis
+\[ E_1=\mathrm{Vect}\bigl((1,1,1)\bigr),\quad E_2=\mathrm{Vect}\bigl((4,3,-2)\bigr),\quad E_{-4}=\mathrm{Vect}\bigl((2,-3,2)\bigr). \]
+Les sous-espaces propres sont donc des droites vectorielles, et on obtient par concaténation une base de $\R^3$ formée de vecteurs propres.
+
+% [R80]
+\exemple{Le spectre dépend du corps}{R80}
+Soit $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. On a $\chi_A=\begin{vmatrix}X&-1\\1&X\end{vmatrix}=X^2+1$. Dès lors, $\mathrm{Sp}_{\C}(A)=\{\mathrm{i},-\mathrm{i}\}$ et $\mathrm{Sp}_{\R}(A)=\varnothing$.
+
+% [R82]
+\exemple{Calcul d'un polynôme caractéristique d'ordre 3}{R82}
+Pour la matrice $A=\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}$ :
+\[ \begin{aligned}
+\det(A-XI_3)&=\begin{vmatrix}1-X&3&3\\-2&11-X&-2\\8&-7&6-X\end{vmatrix}\\
+&=\cdots\\
+&=-X^3+18X^2-51X-182\\
+&=-(X+2)(X-7)(X-13).
+\end{aligned} \]
+Donc les valeurs propres sont $-2$, $7$ et $13$.
+
+% [R83]
+\exemple{Une matrice d'ordre 2 à valeurs propres réelles}{R83}
+Pour $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$ :
+\[ \det(A-XI_2)=\begin{vmatrix}-X&1\\1&1-X\end{vmatrix}=X^2-X-1=\left(X-\frac{1-\sqrt5}{2}\right)\left(X-\frac{1+\sqrt5}{2}\right). \]
+Les valeurs propres sont donc $\dfrac{1-\sqrt5}{2}$ et $\dfrac{1+\sqrt5}{2}$.
+
+% [R84]
+\exemple{Aucune valeur propre réelle}{R84}
+Pour $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ :
+\[ \det(A-XI_2)=\begin{vmatrix}-X&1\\-1&-1-X\end{vmatrix}=X^2+X+1=(X-j)(X-\overline{j}), \]
+où $j=-\frac12+\mathrm{i}\frac{\sqrt3}{2}$. Bilan :
+\begin{itemize}
+\item sur $\K=\R$, la matrice $A$ n'a aucune valeur propre ;
+\item sur $\K=\C$, la matrice $A$ a deux valeurs propres : $j$ et $\overline{j}$.
+\end{itemize}
+
+% [R85]
+\exemple{Matrice de rotation du plan}{R85}
+Pour $A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ :
+\[ \det(A-XI_2)=\begin{vmatrix}\cos\theta-X&-\sin\theta\\\sin\theta&\cos\theta-X\end{vmatrix}=X^2-2\cos(\theta)X+1=(X-e^{\mathrm{i}\theta})(X-e^{-\mathrm{i}\theta}). \]
+Sur $\C$, les valeurs propres sont $e^{-\mathrm{i}\theta}$ et $e^{\mathrm{i}\theta}$.
+
+% [R86]
+\exemple{Choisir un paramètre pour que 2 soit valeur propre}{R86}
+\textbf{Énoncé.} Soient $a\in\K$ et $u$ l'endomorphisme de $\K^3$ canoniquement associé à la matrice
+\[ A=\begin{pmatrix}1&-1&0\\a&-1&1\\0&1+a&3\end{pmatrix}. \]
+Déterminer la valeur de $a$ pour que $2$ soit valeur propre de $u$.
+
+\textbf{Solution} (méthode M\ref{me:R18}). Le scalaire $2$ est valeur propre de $u$ si et seulement si $\chi_u(2)=\det(2I_3-A)=0$. Or $\det(2I_3-A)=-(4+2a)$. Ainsi $2$ est valeur propre de $u$ si et seulement si $a=-2$.
+
+% [R87]
+\exemple{Éléments propres de \texorpdfstring{$M\mapsto TM$}{M donne TM}}{R87}
+\textbf{Énoncé.} Soit $T=\begin{pmatrix}1&3\\0&2\end{pmatrix}$. Déterminer les éléments propres de l'endomorphisme $u$ de $\mathcal{M}_2(\R)$ défini par : $\forall M\in\mathcal{M}_2(\R)$, $u(M)=TM$.
+
+\textbf{Solution.} Notons $\mathcal{B}=(E_{11},E_{12},E_{21},E_{22})$ la base canonique de $\mathcal{M}_2(\R)$. On a
+\[ \begin{aligned}
+&u(E_{11})=E_{11},\qquad u(E_{12})=E_{12},\\
+&u(E_{21})=\begin{pmatrix}3&0\\2&0\end{pmatrix}=3E_{11}+2E_{21},\qquad u(E_{22})=\begin{pmatrix}0&3\\0&2\end{pmatrix}=3E_{12}+2E_{22}.
+\end{aligned} \]
+On en déduit la matrice de $u$ dans $\mathcal{B}$ :
+\[ A=\begin{pmatrix}1&0&3&0\\0&1&0&3\\0&0&2&0\\0&0&0&2\end{pmatrix}. \]
+Puisque $A$ est triangulaire, $\chi_u(X)=(X-1)^2(X-2)^2$ : les valeurs propres de $u$ sont $1$ et $2$.
+
+\textbf{Base de $E_1(u)$.} La matrice
+\[ A-I_4=\begin{pmatrix}0&0&3&0\\0&0&0&3\\0&0&1&0\\0&0&0&1\end{pmatrix} \]
+est de rang $2$, donc, d'après le théorème du rang, $E_1(A)=\mathrm{Ker}(A-I_4)$ est de dimension $2$. Les matrices $E_{11}$ et $E_{12}$ sont des vecteurs propres de $u$ associés à la valeur propre $1$ ; la famille $(E_{11},E_{12})$ étant libre, c'est une base de $E_1(u)$ : $E_1(u)=\mathrm{Vect}(E_{11},E_{12})$.
+
+\textbf{Base de $E_2(u)$.} On a
+\[ (A-2I_4)\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=0\iff\begin{pmatrix}-1&0&3&0\\0&-1&0&3\\0&0&0&0\\0&0&0&0\end{pmatrix}\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=0\iff\begin{cases}-x+3z=0\\-y+3t=0.\end{cases} \]
+Donc $E_2(A)$ est de dimension $2$. En posant $V_1=\begin{pmatrix}3\\0\\1\\0\end{pmatrix}$ et $V_2=\begin{pmatrix}0\\3\\0\\1\end{pmatrix}$, on définit une famille libre de $E_2(A)$, donc une base de $E_2(A)$. Ainsi
+\[ E_2(u)=\mathrm{Vect}(3E_{11}+E_{21},\,3E_{12}+E_{22})=\mathrm{Vect}\left(\begin{pmatrix}3&0\\1&0\end{pmatrix},\begin{pmatrix}0&3\\0&1\end{pmatrix}\right). \]
+
+% [R98]
+\exemple{Matrice compagnon de \texorpdfstring{$X^n-1$}{Xn-1} (hors programme PTSI et PT)}{R98}
+Soit la matrice
+\[ A=\begin{pmatrix}0&\cdots&\cdots&0&1\\1&\ddots&&\vdots&0\\0&\ddots&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&1&0\end{pmatrix}\in\mathcal{M}_n(\C). \]
+Alors $\det(A-XI_n)=(-1)^n(X^n-1)$. Les valeurs propres de $A$ sont donc les racines $n$-ièmes de l'unité.
+
+% [R101]
+\exemple{Racines et multiplicités sur \texorpdfstring{$\R$}{R} et sur \texorpdfstring{$\C$}{C}}{R101}
+\textbf{a)} Le polynôme $Q(X)=(X-2)^3(X^2+X+1)\in\R[X]$ admet $2$ comme racine, de multiplicité $3$.
+
+\textbf{b)} Le même polynôme, considéré cette fois dans $\C[X]$, s'écrit
+\[ Q(X)=(X-2)^3\left(X+\tfrac12+\mathrm{i}\tfrac{\sqrt3}{2}\right)\left(X+\tfrac12-\mathrm{i}\tfrac{\sqrt3}{2}\right). \]
+Les racines complexes $-\frac12\pm\mathrm{i}\frac{\sqrt3}{2}$ sont chacune de multiplicité $1$.
+
+\textbf{c)} Si $\lambda_1,\dots,\lambda_r$ sont deux à deux distincts et si $Q(X)=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$, alors $m_i$ est la multiplicité de $\lambda_i$ dans $Q$, pour tout $i\in\intn{1}{r}$.
+
+% [R102]
+\exemple{Polynômes scindés ou non}{R102}
+\textbf{a)} Le polynôme $(X-2)^3(X^2+X+1)\in\R[X]$ n'est pas scindé sur $\R$, car $X^2+X+1$ n'a pas de racine réelle. En revanche, il est scindé sur $\C$.
+
+\textbf{b)} Le polynôme $X^2+4X-3$ est scindé sur $\R$, car ses racines sont les réels $\lambda_1=-2-\sqrt7$ et $\lambda_2=-2+\sqrt7$. Il s'écrit donc aussi $(X-\lambda_1)(X-\lambda_2)$.
+
+% [R104]
+\exemple{Valeur propre simple et valeur propre double}{R104}
+Si $\chi_u=(X-1)(X-2)^2$, alors $1$ est valeur propre simple de $u$ et $2$ est valeur propre double.
+
+% [R111]
+\exemple{Valeurs propres et multiplicités d'un endomorphisme \texorpdfstring{$h$}{h}}{R111}
+\textbf{Énoncé.} Soit $h:\R^3\to\R^3$, $(x,y,z)\mapsto(2x-y-z,\ 2x+y-2z,\ 3x-y-2z)$. Calculer les valeurs propres de $h$.
+
+\textbf{Solution.} En notant $A$ la matrice de $h$ dans la base canonique, et en effectuant $C_1\leftarrow C_1+C_3$ puis une opération sur les lignes :
+\[ \det(XI_3-A)=\begin{vmatrix}X-2&1&1\\-2&X-1&2\\-3&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\X-1&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\0&0&X+1\end{vmatrix}. \]
+Donc
+\[ \det(XI_3-A)=(X-1)\begin{vmatrix}X-1&2\\0&X+1\end{vmatrix}=(X-1)\bigl[(X-1)(X+1)\bigr]=(X-1)^2(X+1). \]
+Donc $\mathrm{Sp}(h)=\{1,-1\}$, avec $m_{-1}(h)=2$ et $m_1(h)=1$.
+
+% [R78]
+\exemple{Une valeur propre triple}{R78}
+\textbf{Énoncé.} Soient $A=\begin{pmatrix}3&2&-2\\-1&0&1\\1&1&0\end{pmatrix}$ et $u$ l'endomorphisme canoniquement associé à $A$. Déterminer les valeurs propres de $u$ et leur ordre de multiplicité.
+
+\textbf{Solution.} On rappelle que $u:\R^3\to\R^3$, $(x,y,z)\mapsto(3x+2y-2z,\ -x+z,\ x+y)$. On a
+\[ \det(XI_3-A)=\begin{vmatrix}X-3&-2&2\\1&X&-1\\-1&-1&X\end{vmatrix}\underset{C_1\leftarrow C_1-C_2}{=}\begin{vmatrix}X-1&-2&2\\1-X&X&-1\\0&-1&X\end{vmatrix}\underset{L_2\leftarrow L_2+L_1}{=}\begin{vmatrix}X-1&-2&2\\0&X-2&1\\0&-1&X\end{vmatrix}. \]
+En développant selon la première colonne :
+\[ \det(XI_3-A)=(X-1)\begin{vmatrix}X-2&1\\-1&X\end{vmatrix}=(X-1)\bigl[(X-2)X+1\bigr]=(X-1)(X^2-2X+1)=(X-1)^3. \]
+Donc $\mathrm{Sp}(u)=\{1\}$ et $m_1(u)=3$.
+
+\textbf{Vecteurs propres associés à $1$.} On résout $u(x,y,z)=1\cdot(x,y,z)$ avec $(x,y,z)\in\R^3$ :
+\[ \begin{cases}3x+2y-2z=x\\-x+z=y\\x+y=z\end{cases}\iff x+y-z=0\iff(x,y,z)\in\mathrm{Vect}\bigl((1,1,2),(0,1,1)\bigr). \]
+
+Remarque : au lieu de résoudre $u(x,y,z)=(x,y,z)$, on résout $(\mathrm{id}-u)(x,y,z)=0$, ou mieux $(I_3-A)V=0$ avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}\in\mathcal{M}_{3,1}(\R)$, et
+\[ I_3-A=\begin{pmatrix}-2&-2&2\\1&1&-1\\-1&-1&1\end{pmatrix}=(C_1\ C_2\ C_3). \]
+Si $(e_1,e_2,e_3)$ est la base canonique de $\R^3$, alors $(\mathrm{id}-u)(xe_1+ye_2+ze_3)$ est représenté par $xC_1+yC_2+zC_3$ : on cherche les combinaisons linéaires nulles des trois colonnes. Comme $C_1=-C_3$, on a $1C_1+0C_2+1C_3=0$.
+
+On a $\dim E_1(u)=\dim\mathrm{Ker}(I_3-A)=\dim\R^3-\mathrm{rg}(I_3-A)$, or
+\[ \mathrm{rg}\begin{pmatrix}-2&-2&2\\1&1&-1\\-1&-1&1\end{pmatrix}\underset{\substack{C_3\leftarrow C_3+C_1\\C_2\leftarrow C_2-C_1}}{=}\mathrm{rg}\begin{pmatrix}-2&0&0\\1&0&0\\-1&0&0\end{pmatrix}=1. \]
+Donc $\dim E_1(u)=2$.

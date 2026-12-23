@@ -1,0 +1,33 @@
+\partieannexe{II}{Polynôme caractéristique et éléments propres en dimension finie}
+
+% [R63]
+\begin{methode}{Repérer une valeur propre par la somme des colonnes}{R63}
+\seraccrocheA{II.A.3}
+\Pour trouver sans calcul une valeur propre d'une matrice $A$ que l'on cherche à diagonaliser (astuce classique) :
+\begin{enumerate}
+\item on calcule la somme des colonnes de $A$ ;
+\item si l'on trouve une colonne de la forme $\lambda\begin{pmatrix}1\\\vdots\\1\end{pmatrix}$, alors $\lambda$ est une valeur propre, et $\begin{pmatrix}1\\\vdots\\1\end{pmatrix}$ est un vecteur propre associé.
+\end{enumerate}
+\end{methode}
+
+% [R72]
+\begin{methode}{Calculer un polynôme caractéristique sous forme factorisée}{R72}
+\seraccrocheA{II.B.2}
+\Pour calculer un polynôme caractéristique sous forme factorisée :
+\begin{enumerate}
+\item On cherche à remplacer un des coefficients par $0$, mais \textbf{pas} un coefficient contenant $X$. On choisit donc deux coefficients d'une même ligne ou d'une même colonne et on cherche à créer une combinaison linéaire annulant ce coefficient, de façon que les deux coefficients restants qui contiennent $X$ soient proportionnels : on factorise alors la ligne ou la colonne par $X-\alpha$ (où $\alpha$ est un scalaire). On commence par les coefficients $1$ ou $-1$ : c'est plus facile.
+\item Dans la ligne ou la colonne où il y a un $0$ et deux scalaires, on cherche à remplacer un des deux scalaires par $0$, de façon à finir par un développement selon la ligne ou la colonne qui contient désormais deux $0$.
+\end{enumerate}
+\end{methode}
+
+% [R73]
+\begin{methode}{Déterminer les éléments propres en dimension finie}{R73}
+\seraccrocheA{II.B.3}
+\Pour déterminer les éléments propres de $u\in\mathcal{L}(E)$, où $E$ est un $\K$-espace vectoriel de dimension $n$ :
+\begin{enumerate}
+\item on détermine la matrice $A$ de $u$ dans une base de $E$ ;
+\item on calcule le polynôme caractéristique $\chi_u(X)=\det(XI_n-A)$ ;
+\item on détermine ses racines dans $\K$ ;
+\item pour chaque valeur propre $\lambda$ de $u$, on détermine une base de $E_\lambda(u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$.
+\end{enumerate}
+\end{methode}

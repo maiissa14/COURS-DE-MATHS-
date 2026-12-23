@@ -1,0 +1,227 @@
+\partieannexe{II}{Polynôme caractéristique et éléments propres en dimension finie}
+
+% [R53]
+\preuve{Proposition~\ref{e:R53}}{R53}
+On a $E_\lambda(A)=\mathrm{Ker}(\lambda I_n-A)$. D'après le théorème du rang,
+\[ \dim E_\lambda(A)=n-\mathrm{rg}(\lambda I_n-A). \]
+\finpreuve
+
+% [R58]
+\preuve{Proposition~\ref{e:R58}}{R58}
+L'endomorphisme $u:\K^n\to\K^n$ est canoniquement associé à $A$. Pour $x\in\K^n$, notons $V=\mathrm{Mat}_{\mathcal{B}_0}(x)$, où $\mathcal{B}_0$ est la base canonique. Alors $AV=\mathrm{Mat}_{\mathcal{B}_0}(u(x))$. On a donc
+\[ AV=\lambda V\iff u(x)=\lambda x. \]
+\finpreuve
+
+% [R61]
+\preuve{Proposition~\ref{e:R61}}{R61}
+Les scalaires $\lambda_1,\dots,\lambda_n$ sont des valeurs propres de $D$. En effet, la colonne $e_i$, dont toutes les coordonnées sont nulles sauf celle en position $i$ qui vaut $1$, est non nulle et vérifie
+\[ De_i=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{pmatrix}\begin{pmatrix}\vdots\\0\\1\\0\\\vdots\end{pmatrix}=\begin{pmatrix}\vdots\\0\\\lambda_i\\0\\\vdots\end{pmatrix}=\lambda_ie_i. \]
+Il n'y en a pas d'autre : on a $\det(D-XI_n)=(\lambda_1-X)\cdots(\lambda_n-X)$, donc les $\lambda_i$ sont les racines de ce polynôme, et aussi les valeurs propres de $D$.
+\finpreuve
+
+% [R62]
+\preuve{Proposition~\ref{e:R62}}{R62}
+Notons $A=(C_1\ C_2\ \dots\ C_n)$ par colonnes et $V$ la colonne dont tous les coefficients valent $1$. Alors
+\[ AV=C_1+C_2+\dots+C_n. \]
+Par hypothèse, chaque ligne de $A$ a pour somme $\lambda$, donc $C_1+\dots+C_n=\lambda V$. Ainsi $AV=\lambda V$ avec $V\neq0$ : $\lambda$ est une valeur propre de $A$ et $V\in E_\lambda(A)$.
+\finpreuve
+
+% [R65]
+\preuve{Théorème~\ref{e:R65}}{R65}
+\[ \begin{aligned}
+\lambda \text{ valeur propre de } u&\iff \lambda\,\mathrm{id}_E-u \text{ non injectif}\\
+&\iff \lambda\,\mathrm{id}_E-u \text{ non bijectif, car on est en dimension finie}\\
+&\iff \det(\lambda\,\mathrm{id}_E-u)=0.
+\end{aligned} \]
+\finpreuve
+
+% [R66]
+\preuve{Théorème~\ref{e:R66}}{R66}
+\[ \begin{aligned}
+\lambda \text{ est une valeur propre de } A&\iff\exists V\in\K^n\setminus\{0\},\ AV=\lambda V\\
+&\iff\exists V\in\K^n\setminus\{0\},\ (A-\lambda I_n)V=0\\
+&\iff\mathrm{Ker}(A-\lambda I_n)\neq\{0\}\\
+&\iff A-\lambda I_n \text{ n'est pas injective}\\
+&\iff A-\lambda I_n \text{ n'est pas inversible}\\
+&\iff\det(A-\lambda I_n)=0.
+\end{aligned} \]
+\finpreuve
+
+% [R69]
+\preuve{Théorème~\ref{e:R69}}{R69}
+
+\textbf{Première preuve.} Notons $A=(a_{i,j})_{1\leq i,j\leq n}$ et $\delta_{i,j}$ le symbole de Kronecker. Alors
+\[ \begin{aligned}
+\chi_A=\det(XI_n-A)&=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
+&=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i}).
+\end{aligned} \]
+Ainsi $\chi_A$ est bien un polynôme de $\K[X]$, de degré au plus $n$. Le seul terme de degré $n$ apparaît dans la somme lorsque, pour tout $i\in\intn{1}{n}$, $\sigma(i)=i$, c'est-à-dire lorsque $\sigma=\mathrm{id}$. Comme $\varepsilon(\mathrm{id})=1$, le terme correspondant dans la somme est $\prod_{i=1}^{n}(X-a_{i,i})$. Donc $\chi_A$ est de degré $n$ et unitaire.
+
+\textbf{Deuxième preuve.} On raisonne par récurrence, en développant selon la dernière colonne $C_n$ et en supposant que tout déterminant de taille $n-1$ de cette forme est un polynôme de degré $n-1$. On a
+\[ \chi_A(X)=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\\vdots&\ddots&\vdots\\-a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}+\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\Delta_{i,n}, \]
+où $\Delta_{i,n}$ est le déterminant de taille $n-1$
+\[ \Delta_{i,n}=\begin{vmatrix}X-a_{1,1}&\cdots&\cdots&-a_{1,i}&\cdots&-a_{1,n-1}\\\vdots&\ddots&&\vdots&&\vdots\\-a_{i-1,1}&\cdots&X-a_{i-1,i-1}&-a_{i-1,i}&\cdots&-a_{i-1,n-1}\\-a_{i+1,1}&\cdots&-a_{i+1,i-1}&-a_{i+1,i}&\cdots&-a_{i+1,n-1}\\\vdots&&&\vdots&\ddots&\vdots\\-a_{n,1}&\cdots&\cdots&-a_{n,i}&\cdots&-a_{n,n-1}\end{vmatrix}. \]
+En développant selon la colonne $i$, on obtient une combinaison linéaire de déterminants de taille $n-2$, qui sont des polynômes de degrés au plus $n-2$. Le polynôme $\chi_A$ est donc de degré $n$, de coefficient dominant $1$.
+\finpreuve
+
+% [R70]
+\preuve{indépendance de la base (définition~\ref{e:R70})}{R70}
+Soient $A$ la matrice de $u$ dans une base $\mathcal{B}$ et $B$ sa matrice dans une autre base $\mathcal{B}'$. Il existe $P\in\mathrm{GL}_n(\K)$ telle que $B=P^{-1}AP$. On écrit
+\[ B-XI_n=P^{-1}(A-XI_n)P. \]
+Alors
+\[ \det(B-XI_n)=\frac{1}{\det(P)}\cdot\det(A-XI_n)\cdot\det(P)=\det(A-XI_n). \]
+Le polynôme caractéristique est donc indépendant de la matrice choisie, c'est-à-dire du choix de la base.
+\finpreuve
+
+% [R71]
+\preuve{Théorème~\ref{e:R71}}{R71}
+
+\textbf{Première preuve.}
+\[ \lambda \text{ valeur propre de } u\iff\det(\lambda\,\mathrm{id}_E-u)=0\iff\tilde\chi_u(\lambda)=0\iff\lambda \text{ racine de } \chi_u. \]
+
+\textbf{Deuxième preuve} (par la matrice). Soit $A\in\mathcal{M}_n(\K)$ la matrice de $u$ dans une base. Alors
+\[ \begin{aligned}
+\lambda \text{ est une valeur propre de } u&\iff\exists x\in E\setminus\{0_E\},\ u(x)=\lambda x\\
+&\iff\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)\neq\{0_E\}\\
+&\iff u-\lambda\,\mathrm{id}_E \text{ n'est pas injectif}\\
+&\iff u-\lambda\,\mathrm{id}_E \text{ n'est pas bijectif}\\
+&\iff A-\lambda I_n \text{ n'est pas inversible}\\
+&\iff\det(A-\lambda I_n)=0\\
+&\iff\chi_u(\lambda)=0,
+\end{aligned} \]
+la dernière équivalence résultant de $\chi_u(\lambda)=(-1)^n\det(A-\lambda I_n)$.
+\finpreuve
+
+% [R74]
+\preuve{Proposition~\ref{e:R74} (cas complexe)}{R74}
+Soient $E$ un $\C$-espace vectoriel de dimension $n\geq1$ et $u\in\mathcal{L}(E)$. Le polynôme caractéristique de $u$ est un polynôme complexe non constant ; il admet donc au moins une racine $\lambda\in\C$. Alors $\lambda$ est une valeur propre de $u$. Il en est de même pour une matrice de $\mathcal{M}_n(\C)$.
+\finpreuve
+
+% [R75]
+\preuve{Corollaire~\ref{e:R75}}{R75}
+Le polynôme caractéristique de $u$ (de même de $A$) est un polynôme de degré $n$ ; il admet donc au plus $n$ racines dans $\K$. Or les valeurs propres sont ses racines.
+\finpreuve
+
+% [R88]
+\preuve{Proposition~\ref{e:R88}}{R88}
+Considérons la matrice $A\in\mathcal{M}_n(\R)$ comme une matrice de $\mathcal{M}_n(\C)$. Alors $A$ possède une valeur propre $\lambda=a+\mathrm{i}b\in\C$ ($a,b$ réels) et un vecteur propre associé $V=V'+\mathrm{i}V''\in\C^n\setminus\{0\}$, où $V',V''\in\R^n$. Alors
+\[ \begin{aligned}
+AV=\lambda V&\Longrightarrow A(V'+\mathrm{i}V'')=(a+\mathrm{i}b)(V'+\mathrm{i}V'')\\
+&\Longrightarrow AV'+\mathrm{i}AV''=(aV'-bV'')+\mathrm{i}(bV'+aV'')\\
+&\Longrightarrow\begin{cases}AV'=aV'-bV''\\AV''=bV'+aV''.\end{cases}
+\end{aligned} \]
+En particulier, $AV'$ et $AV''$ appartiennent à $\mathrm{Vect}(V',V'')$, donc le sous-espace réel $\mathrm{Vect}(V',V'')$ est stable par $A$. Or $V'$ ou $V''$ n'est pas nul, donc $\mathrm{Vect}(V',V'')$ est de dimension $1$ ou $2$.
+\finpreuve
+
+% [R89]
+\preuve{Théorème~\ref{e:R89}}{R89}
+
+\textbf{Première preuve.} On reprend la formule
+\[ \chi_A=\det(XI_n-A)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i}), \]
+où $\chi_A$ est de degré $n$ et unitaire (seule $\sigma=\mathrm{id}$ donne un terme de degré $n$).
+
+Aucun terme de la forme $\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i})$ ne peut être de degré $n-1$. Il faudrait pour cela que la permutation $\sigma$ fixe exactement $n-1$ valeurs, sans fixer la dernière. La seule contribution de degré $n-1$ provient donc du développement du terme
+\[ \prod_{i=1}^{n}(X-a_{i,i})=X^n-(a_{1,1}+a_{2,2}+\dots+a_{n,n})X^{n-1}+\cdots \]
+On retrouve bien l'opposé de la trace de $A$.
+
+Le terme constant s'obtient en calculant
+\[ \chi_A(0)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}(-a_{\sigma(i),i})=(-1)^n\det(A). \]
+
+\textbf{Deuxième preuve.} Par la définition du déterminant,
+\[ \det(A-XI_n)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\,b_{\sigma(1),1}\cdots b_{\sigma(n),n},\quad\text{où } b_{i,j}=a_{i,j} \text{ si } i\neq j \text{ et } b_{i,i}=a_{i,i}-X. \]
+On met à part la permutation identité :
+\[ \det(A-XI_n)=(a_{1,1}-X)\cdots(a_{n,n}-X)+\sum_{\sigma\in\mathfrak{S}_n,\,\sigma\neq\mathrm{id}}\varepsilon(\sigma)\,b_{\sigma(1),1}\cdots b_{\sigma(n),n}. \]
+Or, si $\sigma\neq\mathrm{id}$, il y a au plus $n-2$ entiers $k$ tels que $\sigma(k)=k$ ; la somme sur $\sigma\neq\mathrm{id}$ est donc un polynôme de degré au plus $n-2$. Par conséquent :
+\begin{itemize}
+\item le polynôme $\det(A-XI_n)$ est de degré $n$ ;
+\item les termes de degré $n$ et $n-1$ proviennent du produit $(a_{1,1}-X)\cdots(a_{n,n}-X)=(-1)^nX^n+(-1)^{n-1}(\mathrm{tr}\,A)X^{n-1}+\cdots$ ;
+\item le terme constant est la valeur en $0$, à savoir $\det(A)$.
+\end{itemize}
+On obtient la formule annoncée en multipliant par $(-1)^n$, puisque $\chi_A(X)=(-1)^n\det(A-XI_n)$.
+\finpreuve
+
+% [R90]
+\preuve{Proposition~\ref{e:R90}}{R90}
+Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. On a
+\[ \det(A-XI_2)=\begin{vmatrix}a-X&b\\c&d-X\end{vmatrix}=(a-X)(d-X)-bc=X^2-\underbrace{(a+d)}_{\mathrm{tr}\,A}X+\underbrace{ad-bc}_{\det A}, \]
+et $\det(A-XI_2)=\chi_A(X)$ puisque $n=2$.
+\finpreuve
+
+% [R91]
+\preuve{Théorème~\ref{e:R91}}{R91}
+Si $\lambda_1,\dots,\lambda_n\in\K$ sont les valeurs propres de $A$, le polynôme s'écrit
+\[ \det(A-XI_n)=(-1)^n(X-\lambda_1)(X-\lambda_2)\cdots(X-\lambda_n). \]
+En développant cette expression, on trouve
+\[ \det(A-XI_n)=(-1)^n\bigl(X^n-(\lambda_1+\dots+\lambda_n)X^{n-1}+\dots+(-1)^n(\lambda_1\lambda_2\cdots\lambda_n)\bigr). \]
+On identifie ce polynôme avec l'expression
+\[ \det(A-XI_n)=(-1)^nX^n+(-1)^{n-1}(\mathrm{tr}\,A)X^{n-1}+\dots+\det A \]
+(théorème~\ref{e:R89}), ce qui donne les deux égalités.
+\finpreuve
+
+% [R92]
+\preuve{Théorème~\ref{e:R92}}{R92}
+Soient $A$ et $B$ deux matrices semblables de $\mathcal{M}_n(\K)$. Il existe une matrice $P$ inversible telle que $A=P^{-1}BP$. Donc
+\[ \begin{aligned}
+\chi_A(X)&=\det(XI_n-A)=\det(XP^{-1}I_nP-P^{-1}BP)\\
+&=\det\bigl(P^{-1}(XI_n-B)P\bigr)\\
+&=\det(P^{-1})\times\det(XI_n-B)\times\det(P)=\det(XI_n-B)=\chi_B(X),
+\end{aligned} \]
+car $\det(P^{-1})=\dfrac{1}{\det(P)}$.
+\finpreuve
+
+% [R95]
+\preuve{Proposition~\ref{e:R95} (égalité des spectres)}{R95}
+Par invariance du déterminant par transposition, pour toute matrice $A\in\mathcal{M}_n(\K)$, on a $\mathrm{Sp}(A)=\mathrm{Sp}(A^\top)$.
+\finpreuve
+
+% [R96]
+\preuve{Proposition~\ref{e:R96}}{R96}
+Traitons le cas d'une matrice triangulaire supérieure. Alors
+\[ \det(A-XI_n)=\begin{vmatrix}a_{1,1}-X&a_{1,2}&\cdots&a_{1,n}\\0&a_{2,2}-X&\cdots&a_{2,n}\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&a_{n,n}-X\end{vmatrix}=\prod_{i=1}^{n}(a_{i,i}-X)=(-1)^n\prod_{i=1}^{n}(X-a_{i,i}). \]
+Le calcul de ce déterminant se fait d'abord en développant selon la première colonne, puis par récurrence. L'ensemble des valeurs propres est donc $\{a_{i,i}\mid 1\leq i\leq n\}$.
+\finpreuve
+
+% [R97]
+\preuve{Théorème~\ref{e:R97}}{R97}
+La preuve est par récurrence sur $n\geq1$.
+
+\textbf{Initialisation.} Si $n=1$, la matrice compagnon est $A=(-c_0)$. Ainsi $\det(A-XI_1)=-c_0-X=-Q(X)$.
+
+\textbf{Hérédité.} Fixons $n\geq2$ et supposons la formule vraie pour les matrices compagnons de taille $(n-1)\times(n-1)$. Alors
+\[ \det(A-XI_n)=\begin{vmatrix}-X&0&\cdots&0&-c_0\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-X&\vdots\\0&\cdots&0&1&-X-c_{n-1}\end{vmatrix}. \]
+On développe par rapport à la première ligne :
+\[ \begin{aligned}
+\det(A-XI_n)={}&(-X)\begin{vmatrix}-X&0&\cdots&0&-c_1\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-X&\vdots\\0&\cdots&0&1&-X-c_{n-1}\end{vmatrix}
++(-1)^nc_0\underbrace{\begin{vmatrix}1&-X&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&-X\\0&\cdots&\cdots&0&1\end{vmatrix}}_{=1}.
+\end{aligned} \]
+Le premier déterminant est celui qui est associé à une matrice compagnon de taille $(n-1)\times(n-1)$. Par hypothèse de récurrence :
+\[ \begin{aligned}
+\det(A-XI_n)&=(-X)\Bigl((-1)^{n-1}(X^{n-1}+c_{n-1}X^{n-2}+\dots+c_1)\Bigr)+(-1)^nc_0\times1\\
+&=(-1)^n(X^n+c_{n-1}X^{n-1}+\dots+c_1X+c_0)\\
+&=(-1)^nQ(X).
+\end{aligned} \]
+\textbf{Conclusion.} Par le principe de récurrence, la formule est vraie pour tout $n\geq1$.
+\finpreuve
+
+% [R108]
+\preuve{Théorème~\ref{e:R108}}{R108}
+Considérons une base $\mathcal{B}$ de $F$, que l'on complète en une base $\mathcal{B}'$ de $E$. Posons $n=\dim E$ et $q=\dim F$. Alors
+\[ \mathrm{Mat}_{\mathcal{B}'}(u)=\begin{pmatrix}\mathrm{Mat}_{\mathcal{B}}(u_F)&R\\0&S\end{pmatrix}, \]
+et donc
+\[ \chi_u(X)=\begin{vmatrix}XI_q-\mathrm{Mat}_{\mathcal{B}}(u_F)&-R\\0&XI_{n-q}-S\end{vmatrix}. \]
+C'est un déterminant triangulaire par blocs. Ainsi $\chi_u=\chi_{u_F}\times\det(XI_{n-q}-S)$, donc $\chi_{u_F}$ divise $\chi_u$.
+\finpreuve
+
+% [R109]
+\preuve{Théorème~\ref{e:R109}}{R109}
+
+\textbf{Première preuve.} Posons $n=\dim E$ et $q=\dim E_\lambda(u)$. Comme $\lambda$ est une valeur propre, $E_\lambda(u)\neq\{0_E\}$, donc $q\geq1$. Soit $(e_1,\dots,e_q)$ une base de $E_\lambda(u)$ : pour tout $i\in\intn{1}{q}$, $u(e_i)=\lambda e_i$. On complète cette famille en une base $\mathcal{B}$ de $E$. Alors
+\[ \mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_q&R\\0&S\end{pmatrix},\qquad R\in\mathcal{M}_{q,n-q}(\K),\ S\in\mathcal{M}_{n-q}(\K). \]
+Le polynôme caractéristique est
+\[ \det(X\,\mathrm{id}_E-u)=\begin{vmatrix}X-\lambda&-R\\0_{n-q,q}&XI_{n-q}-S\end{vmatrix}. \]
+En développant successivement par rapport aux $q$ premières colonnes, on obtient
+\[ \det(X\,\mathrm{id}_E-u)=(X-\lambda)^q\times\det(XI_{n-q}-S). \]
+Donc $(X-\lambda)^q$ divise $\chi_u(X)$ : $\lambda$ est racine d'ordre au moins $q$, c'est-à-dire $m_\lambda(u)\geq q$.
+
+\textbf{Deuxième preuve.} Posons $q=\dim E_\lambda(u)$. Il existe $x\neq0_E$ tel que $u(x)=\lambda x$ ; comme $E_\lambda(u)\neq\{0_E\}$, on a $q\geq1$. De plus, $E_\lambda(u)$ est stable par $u$, et l'endomorphisme induit par $u$ a pour matrice $\lambda I_q$ dans toute base. Son polynôme caractéristique est $(X-\lambda)^q$. D'après le théorème~\ref{e:R108}, $(X-\lambda)^q$ divise $\chi_u$, ce qui assure que $q\leq m_\lambda(u)$.
+\finpreuve
