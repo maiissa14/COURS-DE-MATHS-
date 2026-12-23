@@ -23,6 +23,8 @@ Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce
 8. **Aucune compilation.** Ne lance pas XeLaTeX et n'installe rien : l'utilisatrice compile elle-même dans Overleaf. Relis mentalement les accolades `{…}` et les `\begin`/`\end` de ce que tu écris, sans relire tes fichiers.
 9. Commit + push **de tes fichiers seulement** sur `main` (`git pull --rebase origin main` avant `git push`). Réponse : nombre de lignes traitées, nombre de signalements.
 
+**Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
+
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
 1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.

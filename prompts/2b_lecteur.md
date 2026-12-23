@@ -26,6 +26,8 @@ Tu es l'agent 2b : lecteur. Ce fichier est **autonome** : tout ce que tu dois sa
 ### Points d'attention pour ton rôle
 Après `squelette.py` (étape 9), vérifie par `grep` que `latex/main.tex` contient la ligne de la règle apprise 1 juste après `\begin{document}` ; sinon ajoute-la à cet endroit, sans rien changer d'autre au style.
 
+**Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
+
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
 1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.

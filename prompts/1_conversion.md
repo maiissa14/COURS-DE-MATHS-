@@ -24,6 +24,8 @@ Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout 
 ### Points d'attention pour ton rôle
 Tu es le seul agent autorisé à ouvrir les PDF, et seulement ceux de la liste du lancement.
 
+**Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
+
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
 1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.

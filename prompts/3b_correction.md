@@ -19,6 +19,8 @@ Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **a
 5. Écris `travail/corrections.md` : tableau `| n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |`, puis section « Signalées non corrigées » (même colonnes, raison du refus). L'original reste ainsi consultable.
 6. Contrôle syntaxe : aucune compilation ; tes modifications sont des remplacements ponctuels. Commit + push de tes fichiers sur `main` (`git pull --rebase origin main` avant). Réponse : nombre de corrections, nombre de non corrigées.
 
+**Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
+
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
 1. **CorTeX et TikZ** : dans `latex/main.tex`, juste après `\begin{document}`, il doit y avoir la ligne `\ifdefined\tikzexternaldisable\tikzexternaldisable\fi`. Sinon CorTeX active l'externalisation TikZ, qui casse les boîtes tcolorbox et produit des dizaines d'erreurs `Extra \else`, `Extra }`, `File ended while scanning tikzexternal`. Même ligne, au même endroit, dans tout fichier de test qui contient `\begin{document}`.
 2. **Accolades** : ferme chaque groupe `{...}`, par exemple `{\Large texte\par}`. Une accolade oubliée casse tout le document.
