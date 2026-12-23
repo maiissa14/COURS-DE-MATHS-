@@ -1,0 +1,228 @@
+% Cours de synthèse « géométrie du plan et de l'espace » — PTSI — compilé avec XeLaTeX (2 passes minimum)
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setmainfont{Latin Modern Roman}
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.72cm,bottom=2.4cm,headheight=14pt,headsep=0.9cm,footskip=24.5pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{stmaryrd}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip}
+\raggedbottom
+\sloppy
+% ---------- Couleurs (noir, blanc, gris uniquement) ----------
+\definecolor{grisclair}{HTML}{F0F0F0}
+\definecolor{grisrenvoi}{gray}{0.42}
+\colorlet{grissource}{black!25}
+\newcommand{\corrsource}{\textcolor{grissource}{(corrigé par rapport à la source)}}
+% ---------- Raccourcis mathématiques ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\intn}[2]{\llbracket #1,#2\rrbracket}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\itshape Chapitre : géométrie du plan et de l'espace}
+\fancyhead[R]{Maïssa Oufkir - Mathématiques}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+% ---------- Titres ----------
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\renewcommand{\theparagraph}{\alph{paragraph}}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesection.}{0.6em}{}[\vspace{-0.1\baselineskip}\titlerule]
+\titleformat{name=\section,numberless}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{}{0em}{}[\vspace{-0.1\baselineskip}\titlerule]
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{\theparagraph)}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6\baselineskip}{0.8\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.3\baselineskip}{0.6\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{1.0\baselineskip}{0.2\baselineskip}
+\titlespacing*{\paragraph}{0pt}{0.8\baselineskip}{0.6em}
+% ---------- Gestion des espaces avant les titres ----------
+% Seuils réduits pour limiter les espaces blancs en bas de page.
+\let\origsection\section
+\let\origsubsection\subsection
+\let\origsubsubsection\subsubsection
+\renewcommand{\section}{\needspace{5\baselineskip}\origsection}
+\renewcommand{\subsection}{\needspace{4\baselineskip}\origsubsection}
+\renewcommand{\subsubsection}{\needspace{3\baselineskip}\origsubsubsection}
+% ---------- Sommaire (titletoc) ----------
+\renewcommand{\contentsname}{Sommaire}
+\titlecontents{section}[2.2em]{\addvspace{0.9em}}{\contentslabel{2.2em}}{\hspace*{-2.2em}}{\titlerule*[0.5em]{.}\contentspage}
+\titlecontents{subsection}[3.6em]{\addvspace{0.15em}}{\contentslabel{1.4em}}{\hspace*{-1.4em}}{\titlerule*[0.5em]{.}\contentspage}
+\titlecontents{subsubsection}[6.0em]{}{\contentslabel{2.4em}}{\hspace*{-2.4em}}{\titlerule*[0.5em]{.}\contentspage}
+% ---------- Boîtes d'énoncés ----------
+\tcbset{
+  enonce/.style={enhanced, colframe=black, boxrule=0.5pt, arc=0mm,
+    left=2.5mm, right=2.5mm, top=2.0mm, bottom=2.0mm,
+    attach boxed title to top left={xshift=3.5mm},
+    boxed title style={colback=white, colframe=black, boxrule=0.5pt, arc=0mm, sharp corners,
+      left=2mm, right=2mm, top=0.75mm, bottom=0.75mm},
+    fonttitle=\bfseries, coltitle=black, description font=\bfseries,
+    separator sign none, description delimiters={(}{)},
+    before skip=1.1\baselineskip, after skip=0.6\baselineskip, enhanced jigsaw},
+}
+\newtcbtheorem[auto counter]{defn}{Définition}{enonce, colback=grisclair}{e}
+\newtcbtheorem[use counter from=defn]{thm}{Théorème}{enonce, colback=white}{e}
+\newtcbtheorem[use counter from=defn]{prop}{Proposition}{enonce, colback=white}{e}
+\newtcbtheorem[use counter from=defn]{propriete}{Propriété}{enonce, colback=white}{e}
+\newtcbtheorem[use counter from=defn]{corol}{Corollaire}{enonce, colback=white}{e}
+\newtcbtheorem[use counter from=defn]{lemme}{Lemme}{enonce, colback=white}{e}
+% ---------- Remarques, vocabulaire, mises en garde ----------
+\newtcolorbox{encadre}[1]{enhanced, sharp corners, colback=white, frame hidden,
+  borderline={0.5pt}{0pt}{black, dash pattern=on 2pt off 2pt},
+  left=2.5mm, right=2.5mm, top=2.0mm, bottom=2.0mm,
+  before skip=0.8\baselineskip, after skip=0.6\baselineskip,
+  before upper={\textbf{\textit{#1}}\ \textemdash\ }}
+% ---------- Méthodes : compteur propre M1, M2… ----------
+\newtcolorbox[auto counter,number format=\arabic]{methode}[2]{enhanced, colback=grisclair, colframe=black,
+  boxrule=0.5pt, rightrule=1.6pt, bottomrule=1.6pt, arc=0mm,
+  left=2.5mm, right=2.5mm, top=2.0mm, bottom=2.0mm,
+  attach boxed title to top left={xshift=3.5mm},
+  boxed title style={colback=white, colframe=black, boxrule=0.5pt, arc=0mm, sharp corners,
+    left=2mm, right=2mm, top=0.75mm, bottom=0.75mm},
+  fonttitle=\bfseries, coltitle=black,
+  title={Méthode M\thetcbcounter{} : #1}, label={me:#2},
+  before skip=1.1\baselineskip, after skip=0.6\baselineskip}
+% ---------- Cadre « programme officiel » ----------
+\newtcolorbox{programme}[1]{enhanced, colback=white, colframe=black, boxrule=0.5pt, arc=0mm,
+  left=2.5mm, right=2.5mm, top=2.0mm, bottom=2.0mm,
+  attach boxed title to top left={xshift=3.5mm},
+  boxed title style={colback=white, colframe=black, boxrule=0.5pt, arc=0mm, sharp corners,
+    left=2mm, right=2mm, top=0.75mm, bottom=0.75mm},
+  fonttitle=\bfseries, coltitle=black, title={#1}, breakable,
+  before skip=1.0\baselineskip, after skip=0.6\baselineskip}
+% ---------- Renvois et blocs de démonstration ----------
+\newcommand{\principe}[1]{\par\nopagebreak\vspace{-0.35\baselineskip}\noindent{\color{grisrenvoi}\itshape Principe de démonstration : #1}}
+\newcommand{\renvoipreuve}[1]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Preuve complète : voir page~\pageref{pr:#1}.}}
+\newcommand{\renvoiexemple}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Exemple : voir page~\pageref{ex:#1} (#2).}}
+\newcommand{\renvoimethode}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Méthode M\ref{me:#1} : voir page~\pageref{me:#1} (#2).}}
+% ---------- Annexes ----------
+\newcommand{\partieannexe}[2]{\needspace{6\baselineskip}\par\vspace{0.5\baselineskip}\noindent\textbf{Partie #1 \textemdash\ #2}\addcontentsline{toc}{subsection}{Partie #1 \textemdash\ #2}\par\nopagebreak}
+\newcommand{\preuve}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textbf{Preuve \textemdash\ #1.}\phantomsection\label{pr:#2}\ }
+\newcommand{\finpreuve}{\nobreak\hfill$\square$\par}
+\newcommand{\exemple}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textbf{Exemple \textemdash\ #1.}\phantomsection\label{ex:#2}\ }
+\newcommand{\seraccrocheA}[1]{\noindent\textit{Se rattache à : #1}\par}
+\newcommand{\Pour}{\textbf{Pour}\ }
+\newcommand{\rubrique}[1]{\par\noindent\textit{#1}\ }
+\newcommand{\partiecours}[2]{}% (réservé)
+\begin{document}
+\ifdefined\tikzexternaldisable\tikzexternaldisable\fi
+\sloppy
+% ---------- Page de titre ----------
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3.25cm}
+{\Large\textsc{Mathématiques}\par}
+\vspace{1.07cm}
+\rule{0.85\textwidth}{0.4pt}\par
+\vspace{0.38cm}
+{\fontsize{33.3}{40}\selectfont\bfseries géométrie du plan et de l'espace\par}
+\vspace{0.25cm}
+{\fontsize{11.5}{14}\selectfont Cours de synthèse\par}
+\vspace{0.53cm}
+\rule{0.85\textwidth}{0.4pt}\par
+\vspace{2.09cm}
+{\Large Niveau 1\par}
+\vspace{0.25cm}
+{\Large Matière : Mathématiques\par}
+\vspace{0.25cm}
+{\Large Chapitre : géométrie du plan et de l'espace\par}
+\end{center}
+\clearpage
+\pagenumbering{arabic}
+% ---------- Sommaire ----------
+\tableofcontents
+\clearpage
+% ---------- Attendus du programme ----------
+\input{attendus}
+\clearpage
+% ---------- Corps du cours ----------
+\input{corps/I}
+\clearpage
+\input{corps/II}
+\clearpage
+\input{corps/III}
+\clearpage
+\input{corps/IV}
+\clearpage
+\input{corps/V}
+\clearpage
+\input{corps/VI}
+\clearpage
+\input{corps/VII}
+\clearpage
+\input{corps/VIII}
+\clearpage
+\input{corps/IX}
+\clearpage
+\input{corps/X}
+\clearpage
+\section*{Annexe A : Démonstrations complètes}
+\addcontentsline{toc}{section}{Annexe A : Démonstrations complètes}
+\input{preuves/I}
+\input{preuves/II}
+\input{preuves/III}
+\input{preuves/IV}
+\input{preuves/V}
+\input{preuves/VI}
+\input{preuves/VII}
+\input{preuves/VIII}
+\input{preuves/IX}
+\input{preuves/X}
+\clearpage
+\section*{Annexe B : Exemples corrigés}
+\addcontentsline{toc}{section}{Annexe B : Exemples corrigés}
+\input{exemples/I}
+\input{exemples/II}
+\input{exemples/III}
+\input{exemples/IV}
+\input{exemples/V}
+\input{exemples/VI}
+\input{exemples/VII}
+\input{exemples/VIII}
+\input{exemples/IX}
+\input{exemples/X}
+\clearpage
+\section*{Annexe C : Méthodes}
+\addcontentsline{toc}{section}{Annexe C : Méthodes}
+\input{methodes/I}
+\input{methodes/II}
+\input{methodes/III}
+\input{methodes/IV}
+\input{methodes/V}
+\input{methodes/VI}
+\input{methodes/VII}
+\input{methodes/VIII}
+\input{methodes/IX}
+\input{methodes/X}
+\end{document}
