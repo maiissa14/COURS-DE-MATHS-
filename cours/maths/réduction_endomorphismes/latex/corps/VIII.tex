@@ -147,7 +147,20 @@ Soit $A\in\mathcal{M}_n(\K)$. On suppose qu'il existe un polynôme scindé annul
 \renvoipreuve{R239}
 
 % [R241]
-% Figure à extraire : L2, page 10, schéma de la matrice $T_i$, triangulaire supérieure, avec $\lambda_i$ sur la diagonale (hors programme PTSI et PT).
+\[
+T_i=
+\begin{tikzpicture}[baseline={(0,-0.1)},scale=0.9]
+\fill[black!35] (-0.45,0.9) -- (0.9,0.9) -- (0.9,-0.45) -- cycle;
+\draw (-0.45,0.9) -- (0.9,0.9) -- (0.9,-0.45) -- cycle;
+\node at (-0.8,0.9) {$\lambda_i$};
+\node at (0.9,-0.8) {$\lambda_i$};
+\draw (-0.6,0.7) -- (0.7,-0.6);
+\node at (-0.5,-0.5) {\large $0$};
+\draw[thick] (-1.0,1.2) -- (-1.2,1.2) -- (-1.2,-1.1) -- (-1.0,-1.1);
+\draw[thick] (1.1,1.2) -- (1.3,1.2) -- (1.3,-1.1) -- (1.1,-1.1);
+\end{tikzpicture}
+\in\mathcal{M}_{m_i}(\K)
+\]
 
 \subsection{Endomorphismes qui commutent}
 

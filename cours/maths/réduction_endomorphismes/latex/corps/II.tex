@@ -263,7 +263,24 @@ L'égalité $\operatorname{Sp}(p)=\{0,1\}$ exige $p\neq\mathrm{id}_E$ et $p\neq 
 \end{encadre}
 
 % [R46]
-% Figure à extraire : L3, page 19, projection sur $F=\operatorname{Im}p$ parallèlement à $G=\operatorname{Ker}p$, composantes $x_F$ et $x_G$ du vecteur $x$.
+\begin{center}
+\begin{tikzpicture}[scale=1,>=stealth]
+% plan F = Im p
+\draw[fill=black!5] (-2.6,-0.9) -- (1.6,-0.9) -- (3.2,0.9) -- (-1.0,0.9) -- cycle;
+\node at (-1.3,-0.55) {$F=\operatorname{Im}p$};
+% droite G = Ker p (pointillée sous le plan)
+\draw[thick] (0,0) -- (0,2.6) node[left] {$G=\operatorname{Ker}p$};
+\draw[thick,dashed] (0,0) -- (0,-0.9);
+\draw[thick] (0,-0.9) -- (0,-1.5);
+% vecteurs
+\draw[->,thick] (0,0) -- (1.7,-0.3) node[below] {$x_F=p(x)$};
+\draw[->,thick] (0,0) -- (0,1.7) node[left] {$x_G$};
+\draw[->,very thick] (0,0) -- (1.7,1.4) node[right] {$x=x_F+x_G$};
+\draw[dashed] (1.7,-0.3) -- (1.7,1.4);
+\draw[dashed] (0,1.7) -- (1.7,1.4);
+\fill (0,0) circle (1.5pt) node[below left] {$0_E$};
+\end{tikzpicture}
+\end{center}
 
 % [R23]
 \renvoiexemple{R23}{projection de $\R^n$ sur les premières coordonnées}
