@@ -22,7 +22,43 @@ Ainsi $19\times3+7\times(-8)=1$.
 
 % [R70]
 \begin{center}
-\textit{Figure à extraire : L2, p. 7, schéma de la remontée de l'algorithme d'Euclide pour 19 et 7 (descente à gauche, remontée à droite).}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt},
+    entoure/.style={circle, draw=black!60, minimum size=4.8mm}]
+  % descente (à gauche)
+  \foreach \y/\a/\p in {0/19/{2\times 7}, -0.7/7/{1\times 5}, -1.4/5/{2\times 2}}
+  {
+    \node[anchor=east] at (0.35,\y) {$\a$};
+    \node at (0.65,\y) {$=$};
+    \node at (1.2,\y) {$\p$};
+    \node at (1.8,\y) {$+$};
+  }
+  \node[entoure] (g5) at (2.35,0) {$5$};
+  \node[entoure] (g2) at (2.35,-0.7) {$2$};
+  \node at (2.35,-1.4) {$1$};
+  \draw[->, thick] (-0.5,0.1) -- (-0.5,-1.5);
+  % remontée (à droite)
+  \foreach \y in {0,-0.7,-1.4}
+  {
+    \node at (3.9,\y) {$1$};
+    \node at (4.3,\y) {$=$};
+  }
+  \node at (5.1,0) {$3\times 19$};
+  \node at (6.05,0) {$-$};
+  \node at (6.7,0) {$8\times$};
+  \node at (7.3,0) {$7$};
+  \node at (5.1,-0.7) {$-2\times 7$};
+  \node at (6.05,-0.7) {$+$};
+  \node at (6.7,-0.7) {$3\times$};
+  \node[entoure] (d5) at (7.3,-0.7) {$5$};
+  \node at (5.1,-1.4) {$1\times 5$};
+  \node at (6.05,-1.4) {$-$};
+  \node at (6.7,-1.4) {$2\times$};
+  \node[entoure] (d2) at (7.3,-1.4) {$2$};
+  \draw[->, thick] (8.35,-1.5) -- (8.35,0.1);
+  % liaisons entre les entiers entourés
+  \draw[black!60, rounded corners=3pt] (g5.north) -- (2.35,0.5) -- (7.9,0.5) -- (7.9,-0.7) -- (d5.east);
+  \draw[black!60, rounded corners=3pt] (g2.east) -- (2.9,-0.7) -- (2.9,-1.95) -- (7.3,-1.95) -- (d2.south);
+\end{tikzpicture}
 \end{center}
 Dans les équations de droite, on remplace l'entier entouré par la valeur tirée de l'équation de gauche correspondante.
 
@@ -43,7 +79,31 @@ Ainsi, pour $u=6$ et $v=-29$, on a $600\times6+124\times(-29)=4$, ce que l'on v�
 
 % [R72]
 \begin{center}
-\textit{Figure à extraire : L4, p. 4, flèche en U de l'exemple sur 600 et 124 : descente puis remontée de l'algorithme d'Euclide.}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
+  \foreach \y/\a/\b/\q/\r in {0/600/124/4/104, -1.1/124/104/1/20,
+      -2.1/104/20/5/{\mathbf{4}}, -2.6/20/4/5/0}
+  {
+    \node[anchor=east] at (0.5,\y) {$\a$};
+    \node at (0.85,\y) {$=$};
+    \node at (1.45,\y) {$\b$};
+    \node at (2.05,\y) {$\times$};
+    \node at (2.4,\y) {$\q$};
+    \node at (2.8,\y) {$+$};
+    \node at (3.4,\y) {$\r$};
+  }
+  % flèche en U : descente puis remontée
+  \draw[->, thick] (4.1,-0.1) .. controls (4.1,-3.25) and (4.9,-3.25) .. (4.9,-0.1);
+  \foreach \y in {0,-1.1,-2.1}
+    \node at (5.55,\y) {$4=$};
+  \draw (6.15,0.42) -- (6,0.42) -- (6,-0.42) -- (6.15,-0.42);
+  \draw (6.15,-0.68) -- (6,-0.68) -- (6,-1.52) -- (6.15,-1.52);
+  \draw (6.15,-1.88) -- (6,-1.88) -- (6,-2.32) -- (6.15,-2.32);
+  \node[anchor=west] at (6.25,0.22) {$600\times 6+124\times(-29)$};
+  \node[anchor=west] at (6.25,-0.22) {$124\times(-5)+(600-124\times 4)\times 6$};
+  \node[anchor=west] at (6.25,-0.88) {$124\times(-5)+104\times 6$};
+  \node[anchor=west] at (6.25,-1.32) {$104-(124-104\times 1)\times 5$};
+  \node[anchor=west] at (6.25,-2.1) {$104-20\times 5$};
+\end{tikzpicture}
 \end{center}
 
 % [R73]
@@ -60,7 +120,29 @@ On obtient $9945\times(-16)+3003\times53=39$.
 
 % [R74]
 \begin{center}
-\textit{Figure à extraire : L4, p. 4, flèche en U de l'exemple sur 9945 et 3003 : descente puis remontée de l'algorithme d'Euclide.}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
+  \foreach \y/\a/\b/\q/\r in {0/9945/3003/3/936, -0.5/3003/936/3/195,
+      -1/936/195/4/156, -1.5/195/156/1/{\mathbf{39}}, -2/156/39/4/0}
+  {
+    \node[anchor=east] at (0.6,\y) {$\a$};
+    \node at (0.95,\y) {$=$};
+    \node at (1.65,\y) {$\b$};
+    \node at (2.35,\y) {$\times$};
+    \node at (2.7,\y) {$\q$};
+    \node at (3.1,\y) {$+$};
+    \node at (3.7,\y) {$\r$};
+  }
+  % flèche en U : descente puis remontée
+  \draw[->, thick] (4.4,-0.1) .. controls (4.4,-2.1) and (5.2,-2.1) .. (5.2,-0.1);
+  \foreach \y/\e in {0/{9945\times(-16)+3003\times 53},
+      -0.5/{3003\times 5+936\times(-16)},
+      -1/{936\times(-1)+195\times 5},
+      -1.5/{195-156\times 1}}
+  {
+    \node at (5.95,\y) {$39=$};
+    \node[anchor=west] at (6.45,\y) {$\e$};
+  }
+\end{tikzpicture}
 \end{center}
 
 % [R78]
