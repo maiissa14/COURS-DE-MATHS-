@@ -58,13 +58,19 @@ Les lignes en double (partie, conversion, lecteur) sont traitées une seule fois
 | 49 | R217 | preuves/VII.tex | L2 p.4 | (Q,R) ∈ 𝕂[X] | 𝕂[X]² | couple |
 | 50 | R251 | corps/VIII.tex | L2 p.13 | ε_(i,1) | ε_(1,1) (+ mention) | légende de la même matrice |
 | 51 | R170, R171 | preuves/V.tex, corps/V.tex | — | preuve de R170 (Annexe A, partie V) recopiée à l'identique dans la preuve de R171 (partie VII) | copie de la partie V retirée ; le renvoi de R170 pointe vers la preuve de R171 (`pr:R171`) | doublon (demande explicite ; pas une erreur de la source) |
+| 52 | R65 | exemples/V.tex | L3 p.24 | 4 triple ⇒ A semblable à 4I_3 (« ou bien u = 4 id_E ») | 4 seule valeur propre ⇒ tr(A) = 12, or tr(A) = 7 (+ mention) | argument faux ; demande approuvée (relecture comparative) |
+| 53 | R168 | corps/V.tex | — | « elle n'est pas diagonalisable » | « si n ⩾ 2, elle n'est pas diagonalisable » (+ mention) | faux pour n = 1 |
+| 54 | R134 | corps/IV.tex | — | A ∈ M_n(𝕂) | avec n ⩾ 2 (+ mention) | faux pour n = 1 |
+| 55 | R46, R241 | corps/II.tex, corps/VIII.tex | — | texte « Figure à extraire » imprimé | commentaire LaTeX au même endroit | rédaction (signalements FIGURE conservés) |
+| 56 | R176 | exemples/VI.tex | — | « piste pas menée à son terme dans la source » | « On ne poursuit pas cette piste… » | mention de fabrication |
+| 57 | R27, R45, R47 | corps/II.tex | — | « Certaines sources… » (contradictions non tranchées par le programme) | mêmes contenus sans mention des sources | mention de fabrication |
+| 58 | R44 | corps/II.tex | — | χ, multiplicité, diagonalisable utilisés avant leur définition | annonce avec renvoi aux définitions R72, R104, R111 | lisibilité |
 
 ## Signalées non corrigées
 
 | n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |
 |---|---|---|---|---|---|---|
 | N1 | R114 | preuves/IV.tex | L7 p.11 | réciproque traitée pour le seul endomorphisme canoniquement associé à A | inchangé | la source ne donne pas l'argument général ; proposition : pour u de matrice A dans une base B, prendre pour Y_i les coordonnées dans B des vecteurs propres |
-| N2 | R65 | exemples/V.tex | L3 p.24 | 4 triple ⇒ A semblable à 4I_3 | inchangé | changerait le raisonnement ; proposition : 4 triple donnerait tr(A) = 12, or tr(A) = 7 |
 
 ## Lignes sans modification à faire
 

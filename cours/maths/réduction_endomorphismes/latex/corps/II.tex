@@ -109,7 +109,7 @@ E_\lambda(u)=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)=\operatorname{Ker}(\la
 
 % [R27]
 \begin{encadre}{Remarque}
-Certaines sources définissent $E_\lambda(u)=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$ pour tout scalaire $\lambda\in\K$ ; d'autres réservent ce nom aux valeurs propres, convention retenue ici. Le programme officiel ne précise pas ce point. Lorsque $\lambda$ est quelconque, on écrit $\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$.
+On rencontre deux conventions : définir $E_\lambda(u)=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$ pour tout scalaire $\lambda\in\K$, ou réserver ce nom aux valeurs propres, convention retenue ici. Le programme officiel ne précise pas ce point. Lorsque $\lambda$ est quelconque, on écrit $\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$.
 \end{encadre}
 
 % [R28]
@@ -224,6 +224,8 @@ En dimension finie : soient $E$ de dimension $n\in\N^*$, $\lambda$ une valeur pr
 
 \subsubsection{Homothéties, projecteurs et symétries}
 
+Les énoncés qui suivent utilisent, en dimension finie, des notions définies plus loin : le polynôme caractéristique $\chi_u$ (définition~\ref{e:R72}, page~\pageref{e:R72}), la multiplicité $m_\lambda(u)$ d'une valeur propre (définition~\ref{e:R104}, page~\pageref{e:R104}) et la diagonalisabilité (définition~\ref{e:R111}, page~\pageref{e:R111}).
+
 % [R44]
 \begin{propriete}{Homothétie}{R44}
 On suppose $E\neq\{0_E\}$. Soient $\lambda\in\K$ et $h_\lambda=\lambda\,\mathrm{id}_E$ l'homothétie vectorielle de rapport $\lambda$. Alors la seule valeur propre de $h_\lambda$ est $\lambda$ et $E_\lambda(h_\lambda)=E$.
@@ -257,13 +259,11 @@ et $m_1(p)=\dim F$, $m_0(p)=n-\dim F=\dim G$.
 
 % [R45]
 \begin{encadre}{Remarque}
-Certaines sources énoncent $\operatorname{Sp}(p)=\{0,1\}$ sans condition sur $F$ et $G$ ; d'autres exigent $p\neq\mathrm{id}_E$ et $p\neq 0$, c'est-à-dire $G\neq\{0_E\}$ et $F\neq\{0_E\}$, version retenue ci-dessus. Les cas exclus sont $p=0$ (si $F=\{0_E\}$) et $p=\mathrm{id}_E$ (si $G=\{0_E\}$), qui sont des homothéties. Le programme officiel ne précise pas ce point.
+L'égalité $\operatorname{Sp}(p)=\{0,1\}$ exige $p\neq\mathrm{id}_E$ et $p\neq 0$, c'est-à-dire $G\neq\{0_E\}$ et $F\neq\{0_E\}$, conditions retenues ci-dessus. Les cas exclus sont $p=0$ (si $F=\{0_E\}$) et $p=\mathrm{id}_E$ (si $G=\{0_E\}$), qui sont des homothéties. Le programme officiel ne précise pas ce point.
 \end{encadre}
 
 % [R46]
-\begin{center}
-\fbox{\parbox{0.85\linewidth}{\centering Figure à extraire : L3, page 19, projection sur $F=\operatorname{Im}p$ parallèlement à $G=\operatorname{Ker}p$, composantes $x_F$ et $x_G$ du vecteur $x$.}}
-\end{center}
+% Figure à extraire : L3, page 19, projection sur $F=\operatorname{Im}p$ parallèlement à $G=\operatorname{Ker}p$, composantes $x_F$ et $x_G$ du vecteur $x$.
 
 % [R23]
 \renvoiexemple{R23}{projection de $\R^n$ sur les premières coordonnées}
@@ -288,7 +288,7 @@ et $m_1(s)=\dim F$, $m_{-1}(s)=n-\dim F=\dim G$.
 
 % [R47]
 \begin{encadre}{Remarque}
-Certaines sources énoncent $\operatorname{Sp}(s)=\{-1,1\}$ sans condition ; d'autres exigent $s\neq\pm\mathrm{id}_E$, c'est-à-dire $F\neq\{0_E\}$ et $G\neq\{0_E\}$, version retenue ci-dessus : une symétrie peut n'avoir qu'une seule valeur propre (cas $s=\pm\mathrm{id}_E$). Le programme officiel ne précise pas ce point.
+L'égalité $\operatorname{Sp}(s)=\{-1,1\}$ exige $s\neq\pm\mathrm{id}_E$, c'est-à-dire $F\neq\{0_E\}$ et $G\neq\{0_E\}$, conditions retenues ci-dessus : une symétrie peut n'avoir qu'une seule valeur propre (cas $s=\pm\mathrm{id}_E$). Le programme officiel ne précise pas ce point.
 \end{encadre}
 
 \subsection{Sommes de sous-espaces propres}
