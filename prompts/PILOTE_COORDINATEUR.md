@@ -50,4 +50,4 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 7. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
-Transmets à l'utilisatrice la réponse du résumé (agent 5). Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
+Transmets à l'utilisatrice la réponse du résumé (agent 5), suivie dans le même message d'un récapitulatif, une ligne par sous-agent lancé (relances comprises) : agent | modèle et effort demandés au lancement | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes, sans ouvrir aucun fichier. Aucun message de plus en cours de route. Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).
