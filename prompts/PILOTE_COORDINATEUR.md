@@ -17,9 +17,10 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste exacte des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète). »
 4. Si c'est Claude qui convertit les PDF : juste après la conversion et avant le lecteur, l'agent de conversion relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige les `.md` et liste ces pages ; montre cette liste à la pause.
 4 bis. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
-5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
+5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, le bilan après chaque agent (règle 8), la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
 6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Erreurs de compilation : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
 7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
+8. Après **chaque** agent (relances comprises), avant de lancer le suivant : un bilan d'une ligne dans ton fil, jamais envoyé au coordinateur : agent | modèle et effort demandés au lancement | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes, sans ouvrir aucun fichier, sans lancer d'agent pour cela et sans attendre de réponse.
 
 ## Ordre des fils
 

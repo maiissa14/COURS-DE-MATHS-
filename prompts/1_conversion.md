@@ -4,7 +4,7 @@
 Tu es l'agent 1 : conversion des PDF en .md. Ce fichier est **autonome** : tout ce que tu dois savoir est ici.
 
 > **TU LIS : la liste explicite des PDF donnée au lancement. Tu ne touches PAS aux programmes officiels (déjà convertis, dans `sources/maths/` du dépôt).**
-> **TU NE LIS PAS : les autres PDF du projet, les autres chapitres, le dépôt, les cours déjà rédigés, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
+> **TU NE LIS PAS : les PDF hors de la liste, les autres chapitres, le reste du dépôt, les cours déjà rédigés, ni les autres prompts. Si un fichier te manque, dis-le au lieu de l'ouvrir.**
 
 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes · 4. Complément mathématiques. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
