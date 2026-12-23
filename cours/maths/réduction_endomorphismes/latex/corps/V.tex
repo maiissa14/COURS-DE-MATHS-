@@ -90,7 +90,7 @@ Soit $u$ un endomorphisme de $E$ dont le polynôme caractéristique est scindé 
 \[\chi_u(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_i},\]
 les $\lambda_i$ étant les valeurs propres distinctes de $u$ et $m_i$ la multiplicité de $\lambda_i$. Alors
 \[\operatorname{tr}(u)=\sum_{i=1}^{r}m_i\lambda_i\qquad\text{et}\qquad\det(u)=\prod_{i=1}^{r}\lambda_i^{m_i}.\]
-De même pour $A\in\mathcal{M}_n(\K)$ : si $\chi_u$ est scindé sur $\K$, c'est-à-dire $\chi_A(X)=\displaystyle\prod_{i=1}^{r}(X-\lambda_i)^{m_i}$, alors
+De même pour $A\in\mathcal{M}_n(\K)$ : si $\chi_A$ est scindé sur $\K$ \corrsource{}, c'est-à-dire $\chi_A(X)=\displaystyle\prod_{i=1}^{r}(X-\lambda_i)^{m_i}$, alors
 \[\operatorname{tr}(A)=\sum_{i=1}^{r}m_i\lambda_i\qquad\text{et}\qquad\det(A)=\prod_{i=1}^{r}\lambda_i^{m_i}.\]
 Autrement dit, la trace est la somme des valeurs propres (complexes) comptées avec leur multiplicité, et le déterminant leur produit : si $\lambda_1,\dots,\lambda_n$ sont les $n$ valeurs propres ainsi comptées,
 \[\operatorname{tr}(u)=\lambda_1+\dots+\lambda_n\qquad\text{et}\qquad\det(u)=\lambda_1\times\dots\times\lambda_n.\]
@@ -151,7 +151,8 @@ On suppose $\dim E=3$ et $\chi_u$ scindé, $\chi_u=(X-\lambda_1)(X-\lambda_2)(X-
 \begin{itemize}
 \item si $\dim E_\lambda(u)=3$, alors $u$ est diagonalisable : $u=\lambda\,\mathrm{id}_E$ ;
 \item si $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$ ; dans cette base,
-\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&0&\times\\0&\lambda_2&\times\\0&0&\lambda_2\end{pmatrix};\]
+\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda&0&\times\\0&\lambda&\times\\0&0&\lambda\end{pmatrix};\]
+\corrsource
 \item si $\dim E_\lambda(u)=1$, la question est plus délicate.
 \end{itemize}
 \end{enumerate}
@@ -174,7 +175,7 @@ Dans la suite, on note $p$ l'indice de nilpotence et $N$ une matrice nilpotente.
 
 % [R165]
 \begin{defn}{Endomorphisme nilpotent, indice de nilpotence}{R165}
-On suppose $E\neq\{0_E\}$. On dit que $u\in\mathcal{L}(E)$ est \textbf{nilpotent} lorsqu'il existe $k\in\N$ tel que $u^k=0_{\mathcal{L}(E)}$. On appelle alors \textbf{indice de nilpotence} de $u$ le plus petit entier $p\ge 1$ tel que $u^p=0_{\mathcal{L}(E)}$ ; on a ainsi $u^p=0_{\mathcal{L}(E)}$ et $u^{p-1}\neq 0_{\mathcal{L}(E)}$.
+On suppose $E\neq\{0_E\}$. On dit que $u\in\mathcal{L}(E)$ est \textbf{nilpotent} lorsqu'il existe $k\in\N$ tel que $u^k=0_{\mathcal{L}(E)}$. On appelle alors \textbf{indice de nilpotence} de $u$ le plus petit entier $p\ge 1$ tel que $u^p=0_{\mathcal{L}(E)}$ ; on a ainsi $u^p=0_{\mathcal{L}(E)}$ et $u^{p-1}\neq 0_{\mathcal{L}(E)}$. \corrsource{}
 
 On définit de façon analogue la nilpotence d'une matrice et son indice.
 \end{defn}

@@ -24,7 +24,7 @@ Par récurrence, $Y_n=AY_{n-1}=A^2Y_{n-2}=\dots=A^nY_0=A^n\begin{pmatrix}w_1\\w_
 \[\chi_A=\begin{vmatrix}X-a&-b\\-1&X\end{vmatrix}=X^2-aX-b,\qquad\text{donc}\qquad\chi_A(r)=0\iff r^2=ar+b.\]
 Deux possibilités.
 
-(i) $A$ admet deux racines simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
+(i) $\chi_A$ admet deux racines simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
 \[\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}=Y_n=P\begin{pmatrix}\lambda_1^n&0\\0&\lambda_2^n\end{pmatrix}P^{-1}Y_0.\]
 Ainsi, il existe $\alpha,\beta\in\C$ tels que, pour tout $n\in\N$, $w_n=\alpha\lambda_1^n+\beta\lambda_2^n$.
 
@@ -33,7 +33,7 @@ Lorsque les racines ne sont pas réelles, elles sont conjuguées, notées $\lamb
 Comme $w_n\in\R$, l'égalité $w_n=\overline{w_n}$ conduit à $\delta=\overline{\gamma}$. En posant $\lambda=\rho e^{i\theta}$, on a pour tout $n\in\N$
 \[\begin{aligned}w_n&=\rho^n\left(\gamma e^{in\theta}+\overline{\gamma e^{in\theta}}\right)=2\rho^n\,\mathrm{Re}\left(\gamma e^{in\theta}\right)\\&=\rho^n(\alpha\cos(n\theta)+\beta\sin(n\theta))\qquad\text{avec }\alpha,\beta\in\R.\end{aligned}\]
 
-(ii) $A$ admet une racine double $\lambda$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
+(ii) $\chi_A$ admet une racine double $\lambda$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
 \[\begin{pmatrix}w_{n+1}\\w_n\end{pmatrix}=Y_n=P\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}P^{-1}Y_0.\]
 Il existe donc $\alpha,\beta\in\R$ tels que, pour tout $n\in\N$, $w_n=(\alpha+n\beta)\lambda^n$.
 
@@ -58,7 +58,7 @@ On transforme la relation de récurrence scalaire d'ordre $p$ en une récurrence
 \[Y_n=\begin{pmatrix}w_{n+p-1}\\w_{n+p-2}\\\vdots\\w_n\end{pmatrix}\in\K^p.\]
 Comme $Y_{n+1}=AY_n$ pour tout entier $n$, on trouve $Y_n=A^nY_0$. Ceci invite à réduire $A$ pour calculer $A^n$. Le polynôme caractéristique de $A$ n'est autre que $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$.
 
-Supposons maintenant que $A$ admet $p$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in GL_p(\K)$ tels que
+Supposons maintenant que $A$ admet $p$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_p\in\K$ et $P\in GL_p(\K)$ tels que
 \[\begin{pmatrix}w_{n+p-1}\\w_{n+p-2}\\\vdots\\w_n\end{pmatrix}=P\begin{pmatrix}\lambda_1^n&&\\&\ddots&\\&&\lambda_p^n\end{pmatrix}P^{-1}\begin{pmatrix}w_{p-1}\\w_{p-2}\\\vdots\\w_0\end{pmatrix}.\]
 La suite $(w_n)$ est donc une combinaison linéaire des suites $(\lambda_i^n)$, et l'ensemble des suites vérifiant la relation $(\ast)$ est
 \[\mathrm{Vect}(n\mapsto\lambda_1^n,\dots,n\mapsto\lambda_p^n).\]
@@ -67,9 +67,9 @@ Comme la famille est génératrice et qu'elle comporte $p=\dim(\mathcal{S}_p)$ v
 
 % [R182]
 \preuve{Théorème~\ref{e:R182}}{R182}
-Soient $A$ une matrice diagonalisable et $P\in GL_n(\K)$ telle que $D=P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$. Dans la suite, on note $Z(t)=P^{-1}Y(t)$, de composantes $z_i(t)$. Alors
+Soient $A$ une matrice diagonalisable et $P\in GL_n(\C)$ telle que $D=P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$. Dans la suite, on note $Z(t)=P^{-1}Y(t)$, de composantes $z_i(t)$. Alors
 \[Y'=AY\iff Y'=PDP^{-1}Y\iff P^{-1}Y'=DP^{-1}Y\iff Z'=DZ.\]
-Ainsi, pour tout $i\in\intn{1}{n}$, $z_i'(t)=\lambda_iz_i(t)$, donc $z_i(t)=C_ie^{\lambda_it}$ avec $C_i\in\R$. D'où le résultat :
+Ainsi, pour tout $i\in\intn{1}{n}$, $z_i'(t)=\lambda_iz_i(t)$, donc $z_i(t)=C_ie^{\lambda_it}$ avec $C_i\in\C$. D'où le résultat :
 \[Y(t)=PZ(t)=P\begin{pmatrix}C_1e^{\lambda_1t}\\\vdots\\C_ne^{\lambda_nt}\end{pmatrix}=C_1e^{\lambda_1t}Y_1+\dots+C_ne^{\lambda_nt}Y_n.\]
 \finpreuve
 
@@ -93,5 +93,5 @@ Ainsi $x$ est une combinaison linéaire (à coefficients réels) de $t\mapsto e^
 \[Y'=AY\iff Y'=PTP^{-1}Y\iff P^{-1}Y'=TP^{-1}Y\iff Z'=TZ.\]
 Le nouveau système obtenu est de la forme
 \[\left\{\begin{aligned}z_1'(t)&=\lambda z_1(t)+z_2(t)\\z_2'(t)&=\lambda z_2(t)\end{aligned}\right.\]
-On trouve alors $z_2(t)=c_1e^{\lambda t}$, puis $z_1'(t)=\lambda z_1(t)+c_1e^{\lambda t}$, donc $z(t)=(c_1t+c_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
+On trouve alors $z_2(t)=c_1e^{\lambda t}$, puis $z_1'(t)=\lambda z_1(t)+c_1e^{\lambda t}$, donc $z_1(t)=(c_1t+c_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
 \finpreuve

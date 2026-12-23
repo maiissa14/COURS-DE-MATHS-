@@ -55,13 +55,13 @@ Notons $n$ la dimension de $E$. Comme $\mathcal{L}(E)$ est de dimension $n^2$, l
 % [R204]
 \preuve{Propriété~\ref{e:R204}}{R204}
 En posant $\Delta=\operatorname{pgcd}(P,Q)$, le théorème de Bézout pour les polynômes donne :
-\[\exists(U,V)\in\K[X],\quad\Delta=UP+VQ.\]
+\[\exists(U,V)\in\K[X]^2,\quad\Delta=UP+VQ.\]
 Donc $\Delta(u)=U(u)\circ P(u)+V(u)\circ Q(u)=0_{\mathcal{L}(E)}$.
 \finpreuve
 
 % [R205]
 \preuve{Théorème~\ref{e:R205} (première preuve)}{R205}
-Soit $x$ est vecteur propre de $u$, associé à une valeur propre $\lambda$. Comme $u(x)=\lambda x$, on a :
+Soit $x$ un vecteur propre de $u$, associé à une valeur propre $\lambda$. Comme $u(x)=\lambda x$, on a :
 \[\forall k\ge0,\quad u^k(x)=\lambda^kx,\]
 et plus généralement, pour tout polynôme $Q$ :
 \[Q(u)(x)=Q(\lambda)x.\]
@@ -140,7 +140,7 @@ Comme de plus $Q(u)=0$, on en déduit que $R(u)=0$. Par l'absurde, si $R$ n'est 
 \begin{itemize}
 \item Comme $E$ est de dimension finie, l'ensemble $\{\deg P\mid P\in\K[X]\text{ non nul et }P(u)=0_{\mathcal{L}(E)}\}$ est une partie non vide de $\N$. Elle admet donc un plus petit élément, que l'on note $d$.
 \item Soit $\pi_u$ un polynôme annulateur de $u$ de degré $d$, que l'on suppose de plus unitaire afin de garantir l'unicité. Soit maintenant $P$ un polynôme annulateur quelconque de $u$. Par division euclidienne,
-\[\exists(Q,R)\in\K[X],\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
+\[\exists(Q,R)\in\K[X]^2,\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
 De plus, $R(u)=P(u)-Q(u)\circ\pi_u(u)=0_{\mathcal{L}(E)}$. Comme $R$ annule $u$ et est de degré strictement inférieur au degré minimal $d$, on a $R=0$. Ce qui prouve bien que $P=Q\times\pi_u$.
 \end{itemize}
 \finpreuve
@@ -157,7 +157,7 @@ Posons, pour $u$ non nul, $d=\deg\pi_u$. Notons que $d\ge1$. Montrons par double
 $(\supset)$ $\K_{d-1}[u]=\operatorname{Vect}_{0\le k\le d-1}(u^k)\subset\operatorname{Vect}_{k\in\N}(u^k)=\K[u]$.
 
 $(\subset)$ Soit $P\in\K[X]$. Montrons que $P(u)\in\operatorname{Vect}_{0\le k\le d-1}(u^k)$. Par division euclidienne,
-\[\exists(Q,R)\in\K[X],\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
+\[\exists(Q,R)\in\K[X]^2,\quad P=Q\times\pi_u+R\quad\text{avec }\deg R<d.\]
 Donc $P(u)=R(u)\in\K_{d-1}[u]$. Ainsi, $\K[u]\subset\operatorname{Vect}_{0\le k\le d-1}(u^k)$.
 
 La famille $(u^k)_{0\le k\le d-1}$ est clairement libre : s'il existait $a_0,\ldots,a_{d-1}$ non tous nuls tels que $\sum\limits_{k=0}^{d-1}a_ku^k=0_{\mathcal{L}(E)}$, il existerait un polynôme annulateur non nul de degré strictement inférieur à celui de $\pi_u$, contradiction.

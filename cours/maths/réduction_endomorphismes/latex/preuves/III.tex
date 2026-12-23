@@ -4,7 +4,7 @@
 \preuve{Théorème~\ref{e:R68} (hors programme PTSI et PT)}{R68}
 On note $\delta_{i,j}$ le symbole de Kronecker et $\mathfrak{S}_n$ le groupe des permutations de $\intn{1}{n}$. On a
 \[\begin{aligned}
-\chi_A&=\det(XI_n-A)=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
+\chi_A&=\det(XI_n-A)=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&-a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
 &=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i})\in\K[X].
 \end{aligned}\]
 \finpreuve
@@ -90,15 +90,15 @@ Si $\K=\C$, le polynôme $\chi_u$ est un polynôme complexe non constant, donc a
 % [R95]
 \preuve{Théorème~\ref{e:R94}, première preuve (hors programme PTSI et PT)}{R94}
 On a
-\[\chi_u=\det(XI_n-A)=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i}),\]
+\[\chi_A=\det(XI_n-A)=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i}),\]
 où l'on a noté $\delta_{i,j}$ le symbole de Kronecker.
 \begin{itemize}
-  \item $\chi_u$ est bien un polynôme, de degré au plus $n$.
-  \item Le seul terme de degré $n$ apparaît dans la somme lorsque $\sigma(i)=i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire lorsque $\sigma=\mathrm{id}$. Comme $\epsilon(\mathrm{id})=1$, le terme correspondant est $\displaystyle\prod_{i=1}^{n}(X-a_{i,i})$. Donc $\chi_u$ est de degré $n$ et unitaire.
+  \item $\chi_A$ est bien un polynôme, de degré au plus $n$.
+  \item Le seul terme de degré $n$ apparaît dans la somme lorsque $\sigma(i)=i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire lorsque $\sigma=\mathrm{id}$. Comme $\epsilon(\mathrm{id})=1$, le terme correspondant est $\displaystyle\prod_{i=1}^{n}(X-a_{i,i})$. Donc $\chi_A$ est de degré $n$ et unitaire.
   \item Aucun terme de la forme $\displaystyle\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i})$ avec $\sigma\neq\mathrm{id}$ ne peut être de degré $n-1$ : il faudrait pour cela que la permutation $\sigma$ fixe exactement $n-1$ valeurs, sans fixer la dernière. La seule contribution de degré $n-1$ provient donc du développement de
   \[\prod_{i=1}^{n}(X-a_{i,i})=X^n-(a_{1,1}+a_{2,2}+\dots+a_{n,n})X^{n-1}+\cdots\]
   On retrouve bien l'opposé de la trace de $A$.
-  \item Le terme constant s'obtient en calculant $\displaystyle\chi_u(0)=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(-a_{\sigma(i),i})=(-1)^n\det(A)$.
+  \item Le terme constant s'obtient en calculant $\displaystyle\chi_A(0)=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(-a_{\sigma(i),i})=(-1)^n\det(A)$.
 \end{itemize}
 \textit{Autre rédaction de la même idée.} En posant $b_{ij}=a_{ij}$ si $i\neq j$ et $b_{ii}=a_{ii}-X$, et en mettant à part la permutation identité,
 \[\det(A-XI_n)=(a_{11}-X)\cdots(a_{nn}-X)+\sum_{\sigma\in\mathfrak{S}_n,\,\sigma\neq\mathrm{id}}\epsilon(\sigma)\,b_{\sigma(1)1}\cdots b_{\sigma(n)n}.\]
@@ -114,7 +114,7 @@ Pour le terme constant, il suffit de substituer $0$ à l'indéterminée $X$ :
 Pour le degré, on effectue un développement selon la colonne $C_n$, en supposant que tout déterminant de taille $n-1$ de cette forme est un polynôme de degré $n-1$ (récurrence). L'indice entre crochets désigne la taille du déterminant :
 \[\begin{aligned}
 \chi_A(X)&=\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n}\\\vdots&\ddots&\vdots\\-a_{n,1}&\cdots&X-a_{n,n}\end{vmatrix}_{[n]}\\
-&=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\\vdots&\ddots&\vdots\\-a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}_{[n-1]}+\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\,\Delta_{i,n},
+&=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\\vdots&\ddots&\vdots\\-a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}_{[n-1]}-\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\,\Delta_{i,n},
 \end{aligned}\]
 avec
 \[\Delta_{i,n}=\begin{vmatrix}X-a_{1,1}&&&-a_{1,i}&&&-a_{1,n-1}\\&\ddots&&&&&\\&&X-a_{i-1,i-1}&-a_{i-1,i}&-a_{i-1,i+1}&&-a_{i-1,n-1}\\&&-a_{i+1,i-1}&-a_{i+1,i}&X-a_{i+1,i+1}&&-a_{i+1,n-1}\\&&&&&\ddots&X-a_{n-1,n-1}\\-a_{n,1}&&&-a_{n,i}&&&-a_{n,n-1}\end{vmatrix}_{[n-1]}.\]
@@ -183,8 +183,8 @@ C'est un déterminant triangulaire par blocs. Ainsi $\chi_u=\chi_{u_F}\times\det
 Soient $n=\dim E$ et $p=\dim E_\lambda(u)$. Soit $(e_1,\dots,e_p)$ une base de $E_\lambda(u)$. On a : $\forall i\in\intn{1}{p}$, $u(e_i)=\lambda e_i$. On complète cette base en une base $\mathcal{B}$ de $E$ ; alors
 \[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_p&C\\0&B\end{pmatrix},\qquad C\in\mathcal{M}_{p,n-p}(\K),\quad B\in\mathcal{M}_{n-p}(\K).\]
 Le polynôme caractéristique vaut
-\[\det(X\,\mathrm{id}_E-u)=\begin{vmatrix}X-\lambda&-C\\0_{n-p,p}&XI_{n-p}-B\end{vmatrix}.\]
-On développe successivement par rapport aux $P$ premières colonnes, donc
+\[\det(X\,\mathrm{id}_E-u)=\begin{vmatrix}(X-\lambda)I_p&-C\\0_{n-p,p}&XI_{n-p}-B\end{vmatrix}.\]
+On développe successivement par rapport aux $p$ premières colonnes, donc
 \[\det(X\,\mathrm{id}_E-u)=(X-\lambda)^p\times\det(XI_{n-p}-B).\]
 Donc $(X-\lambda)^p$ divise $\chi_u(X)$ : $\lambda$ est racine d'ordre au moins $p$, d'où $m_\lambda(u)\ge p$. Enfin $p\ge1$, car $E_\lambda(u)\neq\{0_E\}$.
 \finpreuve

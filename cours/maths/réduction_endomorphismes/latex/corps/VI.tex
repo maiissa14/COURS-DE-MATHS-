@@ -34,7 +34,7 @@ Si $A$ est seulement trigonalisable, on a encore $A^k=PT^kP^{-1}$ avec $T$ trian
 \begin{thm}{Suite récurrente linéaire d'ordre 2}{R177}
 Soient $a,b\in\R$ et $(w_n)_{n\in\N}$ une suite réelle vérifiant la relation de récurrence
 \[\forall n\in\N,\qquad w_{n+2}=aw_{n+1}+bw_n\qquad(\ast)\]
-d'équation caractéristique $r^2=ar+b$.
+d'équation caractéristique $r^2=ar+b$ \corrsource{}.
 \begin{itemize}
 \item Si l'équation caractéristique possède deux racines réelles distinctes $\lambda_1$ et $\lambda_2$, il existe $\alpha,\beta\in\R$ tels que : $\forall n\in\N$, $w_n=\alpha\lambda_1^n+\beta\lambda_2^n$.
 \item Si elle possède une racine double non nulle $\lambda$, il existe $\alpha,\beta\in\R$ tels que : $\forall n\in\N$, $w_n=(\alpha+n\beta)\lambda^n$.
@@ -115,7 +115,8 @@ Toute matrice est trigonalisable, quitte à travailler dans $\mathcal{M}_n(\C)$ 
 \begin{propriete}{Réduction d'une équation scalaire à un système d'ordre 1}{R185}
 Toute équation différentielle linéaire scalaire d'ordre $n$ à coefficients constants se ramène à un système différentiel linéaire d'ordre 1, au moyen de l'équivalence
 \[x^{(n)}=a_0x+a_1x'+\dots+a_{n-1}x^{(n-1)}\iff Y'=AY\]
-\[\text{avec}\qquad Y=\begin{pmatrix}y\\y'\\\vdots\\y^{(n-1)}\end{pmatrix}\qquad\text{et}\qquad A=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&0&1\\a_0&a_1&\cdots&\cdots&a_{n-1}\end{pmatrix}.\]
+\[\text{avec}\qquad Y=\begin{pmatrix}x\\x'\\\vdots\\x^{(n-1)}\end{pmatrix}\qquad\text{et}\qquad A=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&0&1\\a_0&a_1&\cdots&\cdots&a_{n-1}\end{pmatrix}.\]
+\corrsource
 \end{propriete}
 
 % [R186]

@@ -26,11 +26,11 @@ Soit $\lambda\in\K$.
 \end{aligned}
 \]
 
-\textit{Première preuve} (noyau). On a $\{x\in E\mid u(x)=\lambda x\}=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$, or $u=\mathrm{id}_E\in\mathcal{L}(E)$, donc c'est un sous-espace vectoriel de $E$.
+\textit{Première preuve} (noyau). On a $\{x\in E\mid u(x)=\lambda x\}=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$, or $u-\lambda\,\mathrm{id}_E\in\mathcal{L}(E)$, donc c'est un sous-espace vectoriel de $E$.
 
 \textit{Deuxième preuve} (stabilité par combinaisons linéaires). Notons $F=\{x\in E\mid u(x)=\lambda x\}$. On a $F\subset E$, et $0_E\in F$ car $u(0_E)=0_E=\lambda 0_E$, donc $F\neq\varnothing$. Soient $(x,x')\in F^2$ et $(\alpha,\beta)\in\K^2$. Montrons que $\alpha x+\beta x'\in F$. Comme $u$ est linéaire,
 \[
-u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\cdot\lambda x+\beta\cdot\lambda x'=x\cdot(\alpha x+\beta x').
+u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\cdot\lambda x+\beta\cdot\lambda x'=\lambda\cdot(\alpha x+\beta x').
 \]
 Donc $F$ est stable par combinaison linéaire : c'est un sous-espace vectoriel de $E$.
 \finpreuve
@@ -49,7 +49,7 @@ Soit $\lambda\in\K$. On rappelle qu'un endomorphisme est injectif si et seulemen
 \begin{aligned}
 \lambda \text{ valeur propre de } u &\iff \exists x\in E,\ x\neq 0_E,\ u(x)=\lambda x\\
 &\iff \exists x\in E,\ x\neq 0_E,\ x\in\{y\in E\mid u(y)=\lambda y\}\\
-&\iff E_\lambda(u)=(0_E).
+&\iff E_\lambda(u)\neq\{0_E\}.
 \end{aligned}
 \]
 Ainsi, $\lambda$ est valeur propre de $u$ si et seulement si $\operatorname{Ker}(\lambda\,\mathrm{id}_E-u)\neq\{0_E\}$, c'est-à-dire si et seulement si $\lambda\,\mathrm{id}_E-u$ n'est pas injectif.
@@ -99,7 +99,7 @@ Ainsi $v(x)\in E_\lambda(u)$.
 
 % [R44]
 \preuve{Propriété~\ref{e:R44}}{R44}
-\textit{Valeur propre et sous-espace propre.} Soient $\mu$ une valeur propre de $h_\lambda$ et $x$ un vecteur propre associé à $\mu$ ($x\neq 0_E$). Alors $h_\lambda(x)=\mu x$, donc $\lambda x=\mu x$, donc $(\lambda-\mu)x=0_E$ avec $x\neq 0_E$, donc $\lambda-\mu=0$, donc $\lambda=\mu$. On a : $\operatorname{Sp}(u)\subset\{\lambda\}$.
+\textit{Valeur propre et sous-espace propre.} Soient $\mu$ une valeur propre de $h_\lambda$ et $x$ un vecteur propre associé à $\mu$ ($x\neq 0_E$). Alors $h_\lambda(x)=\mu x$, donc $\lambda x=\mu x$, donc $(\lambda-\mu)x=0_E$ avec $x\neq 0_E$, donc $\lambda-\mu=0$, donc $\lambda=\mu$. On a : $\operatorname{Sp}(h_\lambda)\subset\{\lambda\}$.
 
 Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $h_\lambda(x)=\lambda x$ ; or n'importe quel vecteur $x$ de $E$ vérifie cette égalité. Donc $\operatorname{Sp}(h_\lambda)=\{\lambda\}$. Le sous-espace propre associé à $\lambda$ est alors $E_\lambda(h_\lambda)=E$.
 
@@ -110,7 +110,7 @@ Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $h_\lambda(x)=\lam
 \preuve{Propriété~\ref{e:R45}}{R45}
 On rappelle que $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$.
 
-\textit{Première preuve.} On a : $\forall x\in G$, $p(x)=0_E$ ; $\forall x\in F$, $p(x)=x$, car $x=\underbrace{x}_{\in F}+\underbrace{0_E}_{\in G}$. Donc $1$ est valeur propre de $p$, et $0$ aussi : $\operatorname{Sp}(u)=\{0,1\}$.
+\textit{Première preuve.} On a : $\forall x\in G$, $p(x)=0_E$ ; $\forall x\in F$, $p(x)=x$, car $x=\underbrace{x}_{\in F}+\underbrace{0_E}_{\in G}$. Donc $1$ est valeur propre de $p$, et $0$ aussi : $\operatorname{Sp}(p)=\{0,1\}$.
 
 Quand $p(x)=x$, on dit que $x$ est un vecteur invariant. On a
 \[
@@ -118,9 +118,9 @@ F=\operatorname{Im}p=\{x\in E\mid p(x)=x\}=\{x\in E\mid p(x)-x=0_E\}=\operatorna
 \]
 Ici, l'ensemble des vecteurs propres associés à $1$ est $F\setminus\{0_E\}$, et l'ensemble des vecteurs propres associés à $0$ est $G\setminus\{0_E\}$.
 
-\textit{Deuxième preuve.} Soient $\lambda$ une valeur propre de $p$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$ (caractérisation d'un projecteur). Alors $p(x)=\lambda p(x)$, donc $\lambda x=\lambda x\times\lambda x$. Ainsi $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, d'où $\lambda(1-\lambda)=0$ : $\lambda=0$ ou $\lambda=1$. Donc $\operatorname{Sp}(u)\subset\{0,1\}$.
+\textit{Deuxième preuve.} Soient $\lambda$ une valeur propre de $p$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$ (caractérisation d'un projecteur). Alors $p(x)=\lambda p(x)$, donc $\lambda x=\lambda\times\lambda x$. Ainsi $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, d'où $\lambda(1-\lambda)=0$ : $\lambda=0$ ou $\lambda=1$. Donc $\operatorname{Sp}(p)\subset\{0,1\}$.
 
-Réciproquement (voir la première preuve) : $\forall x\in F$, $p(x)=\lambda x$ ; $\forall x\in G$, $p(x)=0x$. Donc $E_0(p)=G$, $E_1(p)=F$ et $\operatorname{Sp}(p)=\{0,1\}$.
+Réciproquement (voir la première preuve) : $\forall x\in F$, $p(x)=x$ ; $\forall x\in G$, $p(x)=0x$. Donc $E_0(p)=G$, $E_1(p)=F$ et $\operatorname{Sp}(p)=\{0,1\}$.
 
 \textit{Diagonalisabilité} (dimension finie). Comme $E=F\oplus G$, la réunion d'une base de vecteurs propres de $E_1(p)$ et d'une base de vecteurs propres de $E_0(p)$ forme une base de vecteurs propres de $E$. Donc $p$ est diagonalisable.
 \finpreuve
@@ -133,6 +133,7 @@ Soient $\lambda$ une valeur propre de $s$ et $x$ un vecteur propre associé ($x\
 \[
 \underbrace{s(s(x))}_{=\,x}=s(\lambda x)=\lambda s(x)=\lambda\lambda x\qquad\text{car } s\circ s=\mathrm{id}_E.
 \]
+Comme $s(s(x))=x$, il vient $(\lambda^2-1)x=0_E$ avec $x\neq 0_E$, donc $\lambda=\pm1$ et $\operatorname{Sp}(s)\subset\{-1,1\}$. \corrsource{}
 
 Réciproquement : comme $\forall x\in F$, $s(x)=x$, on a $1\in\operatorname{Sp}(s)$ et $E_1(s)=F$ ; comme $\forall x\in G$, $s(x)=-x$, on a $-1\in\operatorname{Sp}(s)$ et $E_{-1}(s)=G$. Donc $\operatorname{Sp}(s)=\{-1,1\}$.
 

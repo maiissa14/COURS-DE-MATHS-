@@ -36,10 +36,10 @@ La valeur propre $4$ est donc (au moins) double. Peut-elle être triple ? Si c'�
 
 Pour trouver la troisième valeur propre $\lambda$ (on est sûr qu'elle existe) : on a $\operatorname{tr}(A)=4+4+\lambda$, donc $7=8+\lambda$, donc $\lambda=-1$.
 
-Recherche de $E_{-1}(A)$ : on résout $AY=-Y$, ou $-Y-AY=0$, avec $Y=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq 0$, ou $(I_3-A)Y=0$. Or
+Recherche de $E_{-1}(A)$ : on résout $AY=-Y$, ou $-Y-AY=0$, avec $Y=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq 0$, ou $(-I_3-A)Y=0$. Or
 \[-I_3-A=\begin{pmatrix}-2&0&-3\\1&-5&-1\\-2&0&-3\end{pmatrix}.\]
 \[\begin{cases}x+3z=-x\\-x+4y+z=-y\\2x+2z=-z\end{cases}\iff\begin{cases}2x+3z=0\\-x+5y+z=0\\2x+3z=0\end{cases}\]
-donc $-1$ n'est pas valeur propre.
+donc $-1$ est valeur propre \corrsource{}.
 
 On cherche la dimension du noyau, donc on cherche le rang, donc on échelonne pour obtenir le nombre de pivots non nuls : le rang vaut $2$, donc $\dim E_{-1}(A)=1$. Le système équivaut à
 \[\begin{cases}x=-\dfrac32z\\[1mm]y=\dfrac15\Bigl(-\dfrac32z-z\Bigr)=-\dfrac12z.\end{cases}\]
@@ -49,7 +49,7 @@ Avec $z=2$, on a $E_{-1}(A)=\operatorname{Vect}\begin{pmatrix}-3\\-1\\2\end{pmat
 \exemple{Trigonalisation d'une matrice d'ordre 2 (hors programme PTSI et PT)}{R164}
 Trigonalisons la matrice $A=\begin{pmatrix}0&-1\\1&2\end{pmatrix}$, qui est trigonalisable et non diagonalisable, avec $\operatorname{Sp}(A)=\{1\}$.
 
-On choisit $\begin{pmatrix}x\\y\end{pmatrix}$ pour que $\left(\begin{pmatrix}1\\-1\end{pmatrix},\begin{pmatrix}x\\y\end{pmatrix}\right)$ soit une base de $\R^3$ ; par exemple $\begin{pmatrix}1\\0\end{pmatrix}$. Posons $P=\begin{pmatrix}1&1\\-1&0\end{pmatrix}=(C_1\ C_2)$ et $T=\begin{pmatrix}1&a\\0&1\end{pmatrix}$ ; il reste à trouver $a$. On a
+On choisit $\begin{pmatrix}x\\y\end{pmatrix}$ pour que $\left(\begin{pmatrix}1\\-1\end{pmatrix},\begin{pmatrix}x\\y\end{pmatrix}\right)$ soit une base de $\R^2$ ; par exemple $\begin{pmatrix}1\\0\end{pmatrix}$. Posons $P=\begin{pmatrix}1&1\\-1&0\end{pmatrix}=(C_1\ C_2)$ et $T=\begin{pmatrix}1&a\\0&1\end{pmatrix}$ ; il reste à trouver $a$. On a
 \[T=P^{-1}AP=\frac11\begin{pmatrix}0&-1\\1&1\end{pmatrix}\begin{pmatrix}0&-1\\1&2\end{pmatrix}\begin{pmatrix}1&1\\-1&0\end{pmatrix}.\]
 En fait, $A=PTP^{-1}\iff AP=PT$, avec $AP=(AC_1\ AC_2)$ et $PT=(C_1\ \ aC_1+C_2)$. Ainsi
 \[A=PTP^{-1}\iff\begin{cases}AC_1=C_1\quad\text{(on le savait)}\\AC_2=aC_1+C_2\end{cases}\]

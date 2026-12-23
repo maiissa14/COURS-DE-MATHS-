@@ -134,7 +134,7 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie, $u$ un endomorphisme de 
 \[\begin{aligned}
 \lambda\text{ valeur propre de }u
 &\iff\exists x\in E,\ x\neq0_E,\ u(x)=\lambda x\\
-&\iff\exists x\in E,\ x\neq0_E,\ \lambda\,\mathrm{id}_E-u)(x)=0_E\\
+&\iff\exists x\in E,\ x\neq0_E,\ (\lambda\,\mathrm{id}_E-u)(x)=0_E\\
 &\iff\{x\in E\mid u(x)=\lambda x\}\neq\{0_E\}\\
 &\iff\mathrm{Ker}(\lambda\,\mathrm{id}_E-u)\neq\{0_E\}\\
 &\iff\lambda\,\mathrm{id}_E-u\text{ non injective}\\
@@ -143,6 +143,7 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie, $u$ un endomorphisme de 
 &\iff\chi_u(\lambda)=0\\
 &\iff\lambda\text{ racine de }\chi_u.
 \end{aligned}\]
+\corrsource
 \end{encadre}
 
 % [R84]
@@ -222,7 +223,7 @@ De même, pour $A\in\mathcal{M}_2(\K)$ : $\chi_A(X)=X^2-\mathrm{tr}(A)\,X+\det(A
 
 % [R97]
 \begin{prop}{Somme et produit des valeurs propres}{R97}
-Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $u\in\mathcal{L}(E)$. On suppose que $u$ admet $n$ valeurs propres $\lambda_1,\dots,\lambda_n$ dans $\K$, \textbf{comptées avec multiplicité}. Alors
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $u\in\mathcal{L}(E)$. On suppose que $u$ admet $n$ valeurs propres $\lambda_1,\dots,\lambda_n$ dans $\K$, \textbf{comptées avec multiplicité} \corrsource{}. Alors
 \[\sum_{i=1}^{n}\lambda_i=\mathrm{tr}(u)\qquad\text{et}\qquad\prod_{i=1}^{n}\lambda_i=\det(u).\]
 Il en est de même pour une matrice $A\in\mathcal{M}_n(\K)$, avec $\mathrm{tr}\,A$ et $\det A$.
 \end{prop}
@@ -264,7 +265,7 @@ Soient $P\in\K[X]$ un polynôme non nul et $\lambda\in\K$.
 De plus, $\lambda$ est une racine de $P$ d'ordre de multiplicité $m\ge1$ si et seulement si l'une des deux propriétés équivalentes suivantes est vérifiée :
 \begin{enumerate}[label=(\roman*)]
   \item il existe $Q\in\K[X]$ tel que $P=(X-\lambda)^mQ$ et $Q(\lambda)\neq0$ ;
-  \item $P(\lambda)=P'(\lambda)=\dots=P^{(m-1)}(\lambda)=0$ et $P^{(m)}(\lambda)\neq0$.
+  \item $P(\lambda)=P'(\lambda)=\dots=P^{(m-1)}(\lambda)=0$ et $P^{(m)}(\lambda)\neq0$. \corrsource{}
 \end{enumerate}
 \end{defn}
 % [R101]

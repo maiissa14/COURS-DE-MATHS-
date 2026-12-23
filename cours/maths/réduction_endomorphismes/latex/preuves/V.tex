@@ -20,7 +20,7 @@ $\Longleftarrow$ Raisonnons par récurrence sur la dimension de $E$.
 On a $\chi_A=(X-\lambda)\chi_{A'}$. Le polynôme $\chi_{A'}$ étant scindé, par hypothèse de récurrence, la matrice $A'$ est trigonalisable. On peut alors écrire $T=P'^{-1}A'P'$ avec $P'\in GL_{n-1}(\K)$. Considérons alors la matrice
 \[P=\begin{pmatrix}1&0\\0&P'\end{pmatrix}\in GL_n(\K).\]
 En effectuant un produit par blocs, il vient
-\[\begin{aligned}P^{-1}AP&=\begin{pmatrix}1&0\\0&P'^{-1}\end{pmatrix}\begin{pmatrix}\lambda&\star\\0&A'\end{pmatrix}\begin{pmatrix}1&0\\0&P'\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P'^{-1}AP'\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T\end{pmatrix}.\end{aligned}\]
+\[\begin{aligned}P^{-1}AP&=\begin{pmatrix}1&0\\0&P'^{-1}\end{pmatrix}\begin{pmatrix}\lambda&\star\\0&A'\end{pmatrix}\begin{pmatrix}1&0\\0&P'\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P'^{-1}A'P'\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T\end{pmatrix}.\end{aligned}\]
 Cette dernière matrice est bien triangulaire, ce qui achève la démonstration par récurrence.
 \end{itemize}
 \finpreuve

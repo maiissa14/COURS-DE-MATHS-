@@ -216,9 +216,10 @@ Pour $x\in E_\lambda(u)$, il n'est pas acquis que $v(x)$ soit un vecteur propre 
 \begin{encadre}{Remarque}
 En dimension finie : soient $E$ de dimension $n\in\N^*$, $\lambda$ une valeur propre de $u$, $k\in\intn{1}{n}$ la dimension de $E_\lambda(u)$ et $(e_1,\dots,e_k)$ une base de $E_\lambda(u)$. Soient $G$ un supplémentaire de $E_\lambda(u)$ dans $E$, $(e_{k+1},\dots,e_n)$ une base de $G$, et $\mathcal{B}=(e_1,\dots,e_n)$ la base de $E$ adaptée à la décomposition en somme directe. Alors
 \[
-\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_k & A\\ O_{n-k} & B\end{pmatrix}
-\qquad\text{où } A\in\mathcal{M}_{n-k,k}(\K) \text{ et } B\in\mathcal{M}_{n-k}(\K).
+\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_k & A\\ O_{n-k,k} & B\end{pmatrix}
+\qquad\text{où } A\in\mathcal{M}_{k,n-k}(\K) \text{ et } B\in\mathcal{M}_{n-k}(\K).
 \]
+\corrsource
 \end{encadre}
 
 \subsubsection{Homothéties, projecteurs et symétries}
@@ -358,10 +359,11 @@ Soient $A\in\mathcal{M}_n(\K)$ et $\lambda\in\K$.
 \item On dit que $\lambda$ est une \textbf{valeur propre} de $A$ lorsqu'il existe une colonne $Y\in\mathcal{M}_{n,1}(\K)$, $Y\neq 0$, telle que $AY=\lambda Y$.
 \item On dit qu'une colonne $Y\in\mathcal{M}_{n,1}(\K)$ est un \textbf{vecteur propre} de $A$ lorsque $Y\neq 0$ et qu'il existe $\lambda\in\K$ tel que $AY=\lambda Y$. Ce scalaire $\lambda$, nécessairement unique, est la valeur propre associée à $Y$.
 \item Le \textbf{spectre} de $A$, noté $\operatorname{Sp}(A)$, est l'ensemble des valeurs propres de $A$ dans $\K$.
-\item Pour $\lambda\in\operatorname{Sp}(A)$, l'ensemble des vecteurs propres de la matrice $A$ associés à la valeur propre $\lambda$ est appelé \textbf{sous-espace propre} de $A$ et noté $E_\lambda(A)$. Autrement dit,
+\item Pour $\lambda\in\operatorname{Sp}(A)$, l'ensemble des vecteurs propres de la matrice $A$ associés à la valeur propre $\lambda$, réuni avec la colonne nulle, est appelé \textbf{sous-espace propre} de $A$ et noté $E_\lambda(A)$. Autrement dit,
 \[
 E_\lambda(A)=\{Y\in\mathcal{M}_{n,1}(\K)\mid AY=\lambda Y\}=\operatorname{Ker}(\lambda I_n-A)=\operatorname{Ker}(A-\lambda I_n).
 \]
+\corrsource
 \end{itemize}
 \end{defn}
 
