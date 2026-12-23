@@ -71,7 +71,7 @@ Avec les notations précédentes, l'ensemble des suites vérifiant la relation $
 \subsubsection{Suites récurrentes linéaires d'ordre quelconque}
 
 % [R178]
-\begin{thm}{Récurrences linéaires d'ordre \texorpdfstring{$\ell$}{l} (hors programme PTSI et PT)}{R178}
+\begin{thm}{Récurrences linéaires d'ordre \texorpdfstring{$\ell$}{l}}{R178}
 Soient $\ell\in\N^*$ et $(a_0,\dots,a_{\ell-1})\in\K^\ell$. L'ensemble $\mathcal{S}_\ell$ des suites de $\K^{\N}$ vérifiant
 \[
 \forall k\in\N,\quad y_{k+\ell}=a_{\ell-1}y_{k+\ell-1}+a_{\ell-2}y_{k+\ell-2}+\dots+a_0y_k\qquad(\ast\ast)
@@ -82,7 +82,7 @@ est un espace vectoriel de dimension $\ell$.
 \renvoipreuve{R178}
 
 % [R167]
-\begin{propriete}{Écriture matricielle et base des solutions (hors programme PTSI et PT)}{R167}
+\begin{propriete}{Écriture matricielle et base des solutions}{R167}
 Avec les notations précédentes, on pose, pour tout $k\in\N$,
 \[
 U_k=\begin{pmatrix}y_{k+\ell-1}\\y_{k+\ell-2}\\\vdots\\y_k\end{pmatrix}\in\K^\ell,
@@ -105,7 +105,7 @@ Dans la suite, on note $U(t)$ la fonction colonne inconnue et $W(t)$ la nouvelle
 \subsubsection{Système à matrice diagonalisable}
 
 % [R179]
-\begin{defn}{Système différentiel linéaire d'ordre 1 à coefficients constants (hors programme PTSI et PT)}{R179}
+\begin{defn}{Système différentiel linéaire d'ordre 1 à coefficients constants}{R179}
 On appelle \textbf{système d'équations différentielles linéaires d'ordre 1 à coefficients constants} un système de la forme
 \[
 \begin{cases}
@@ -128,7 +128,7 @@ Ces systèmes seront étudiés plus en détail dans un chapitre ultérieur (solu
 \end{encadre}
 
 % [R180]
-\begin{thm}{Solutions de \texorpdfstring{$U'=AU$}{U' = AU} pour \texorpdfstring{$A$}{A} diagonalisable (hors programme PTSI et PT)}{R180}
+\begin{thm}{Solutions de \texorpdfstring{$U'=AU$}{U' = AU} pour \texorpdfstring{$A$}{A} diagonalisable}{R180}
 Soit $A\in\mathcal{M}_n(\K)$ une matrice diagonalisable. Il existe alors une base $(V_1,\dots,V_n)$ de vecteurs propres de $A$, associés aux valeurs propres $\lambda_1,\dots,\lambda_n$, éventuellement multiples. Les solutions de l'équation $U'=AU$ sont les fonctions de la forme
 \[
 U(t)=\gamma_1e^{\lambda_1t}V_1+\dots+\gamma_ne^{\lambda_nt}V_n\quad\text{avec}\quad\gamma_1,\dots,\gamma_n\in\K.
@@ -140,7 +140,7 @@ U(t)=\gamma_1e^{\lambda_1t}V_1+\dots+\gamma_ne^{\lambda_nt}V_n\quad\text{avec}\q
 Les solutions s'écrivent donc comme des combinaisons linéaires des solutions $t\mapsto e^{\lambda t}V$, où $V$ est un vecteur propre associé à la valeur propre $\lambda$.
 
 % [R181]
-\renvoimethode{R181}{résoudre un système à matrice diagonalisable (hors programme PTSI et PT)}
+\renvoimethode{R181}{résoudre un système à matrice diagonalisable}
 
 \subsubsection{Système à matrice trigonalisable}
 
@@ -152,7 +152,7 @@ Les solutions s'écrivent donc comme des combinaisons linéaires des solutions $
 Dans ce paragraphe, $x(t)$ désigne la fonction inconnue, et non un vecteur de $E$.
 
 % [R183]
-\begin{propriete}{Réduction à un système d'ordre 1 (hors programme PTSI et PT)}{R183}
+\begin{propriete}{Réduction à un système d'ordre 1}{R183}
 Toute équation différentielle linéaire scalaire d'ordre $n$ à coefficients constants se ramène à un système différentiel linéaire d'ordre 1 :
 \[
 x^{(n)}=a_0x+a_1x'+\dots+a_{n-1}x^{(n-1)}\iff U'=AU

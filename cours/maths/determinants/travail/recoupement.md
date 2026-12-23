@@ -233,14 +233,14 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R227 | Matrice diagonale et λ fois l'identité | exemple | L1:p2 | III.A.1 | garder L1 | L1.12 |
 | R228 | Déterminant égal à λ_n par linéarité sur la dernière colonne | exemple | L1:p5 | III.A.1 | garder L1 | L1.37 |
 | R229 | Déterminant triangulaire recalculé par développement | exemple | L5:p16 | III.A.1 | garder L5 ; corrigé trouvé L4 p.9-10 | L5.88 |
-| R230 | Déterminant d'une matrice triangulaire par blocs | théorème | L6:p8,L7:p4 | III.A.2 | fusion ; HP PT/PTSI ; contradiction C2 | L6.69,L7.32 |
-| R231 | Cas de deux blocs diagonaux | théorème | L8:p4 | III.A.2 | garder L8 ; HP PT/PTSI ; cas particulier, ligne séparée | L8.14 |
-| R232 | Usage pour les sous-espaces stables | remarque | L7:p4 | III.A.2 | garder L7 ; HP PT/PTSI | L7.31 |
+| R230 | Déterminant d'une matrice triangulaire par blocs | théorème | L6:p8,L7:p4 | III.A.2 | fusion ; contradiction C2 | L6.69,L7.32 |
+| R231 | Cas de deux blocs diagonaux | théorème | L8:p4 | III.A.2 | garder L8 ; cas particulier, ligne séparée | L8.14 |
+| R232 | Usage pour les sous-espaces stables | remarque | L7:p4 | III.A.2 | garder L7 | L7.31 |
 | R233 | Déterminants triangulaire et triangulaire par blocs, version L6 | preuve | L6:p8 | III.A.2 | garder L6 ; HP PT/PTSI ; contient aussi la preuve du cas triangulaire | L6.70 |
-| R234 | Déterminant triangulaire par blocs, version L7 | preuve | L7:p4 | III.A.2 | garder L7 ; HP PT/PTSI | L7.34 |
-| R235 | Pas de formule pour des blocs quelconques | mise en garde | L7:p4 | III.A.2 | garder L7 ; HP PT/PTSI | L7.33 |
-| R236 | Déterminants triangulaire et triangulaire par blocs | exemple | L6:p8 | III.A.2 | garder L6 ; HP PT/PTSI | L6.71 |
-| R237 | Déterminant d'ordre 5 triangulaire par blocs | exemple | L7:p4 | III.A.2 | garder L7 ; HP PT/PTSI | L7.35 |
+| R234 | Déterminant triangulaire par blocs, version L7 | preuve | L7:p4 | III.A.2 | garder L7 | L7.34 |
+| R235 | Pas de formule pour des blocs quelconques | mise en garde | L7:p4 | III.A.2 | garder L7 | L7.33 |
+| R236 | Déterminants triangulaire et triangulaire par blocs | exemple | L6:p8 | III.A.2 | garder L6 | L6.71 |
+| R237 | Déterminant d'ordre 5 triangulaire par blocs | exemple | L7:p4 | III.A.2 | garder L7 | L7.35 |
 | R238 | Manipuler les lignes et les colonnes d'un déterminant | méthode | L1:p7,L2:p7 | III.A.3 | mixte | L2.30,L1.49,L2.32 |
 | R239 | Calcul par triangulation (pivot de Gauss) | méthode | L2:p8,L4:p10,L7:p4,L8:p5 | III.A.3 | fusion | L2.33,L4.60,L7.36,L8.22 |
 | R240 | Algorithme de Gauss avec les matrices élémentaires | méthode | L5:p10 | III.A.3 | garder L5 ; version détaillée, séparée | L5.57 |
@@ -304,9 +304,9 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R298 | Matrice tridiagonale de 1 | exemple | L2:p8-9 | III.C.1 | garder L2 | L2.39 |
 | R299 | Déterminant tridiagonal valant 2^(n+1) − 1 | exemple | L6:p10 | III.C.1 | garder L6 | L6.89 |
 | R300 | Déterminant tridiagonal valant 2^(n+1) − 1 | preuve | L6:p10 | III.C.1 | garder L6 ; sert de correction à l'exemple précédent, à rédiger avec lui en Annexe B | L6.90 |
-| R301 | Déterminant de Vandermonde et inversibilité | propriété | L6:p12 | III.C.2 | garder L6 ; présenté en exemple dans L6 ; énoncé gardé dans le corps ; HP PT/PTSI | L6.103 |
-| R302 | Calcul trop lourd si l'on ne veut que l'inversibilité | remarque | L6:p12 | III.C.2 | garder L6 ; HP PT/PTSI | L6.104 |
-| R303 | Déterminant de Vandermonde | preuve | L6:p12 | III.C.2 | garder L6 ; HP PT/PTSI | L6.105 |
+| R301 | Déterminant de Vandermonde et inversibilité | propriété | L6:p12 | III.C.2 | garder L6 ; présenté en exemple dans L6 ; énoncé gardé dans le corps | L6.103 |
+| R302 | Calcul trop lourd si l'on ne veut que l'inversibilité | remarque | L6:p12 | III.C.2 | garder L6 | L6.104 |
+| R303 | Déterminant de Vandermonde | preuve | L6:p12 | III.C.2 | garder L6 | L6.105 |
 | R304 | Cadre : espace E de dimension finie n, base B | notation | L4:p10,L8:p6 | IV.A.1 | D2 : n ≥ 1 | L4.63,L8.27 |
 | R305 | Déterminant d'une famille de n vecteurs dans une base | définition | L1:p9,L2:p4,L3:p9,L4:p11,L8:p6 | IV.A.1 | fusion | L1.61,L2.13,L3.49,L4.67,L8.28 |
 | R306 | Il dépend de la base et demande n vecteurs en dimension n | mise en garde | L3:p9,L6:p5,L8:p6 | IV.A.1 | fusion | L3.50,L8.29,L6.42 |
@@ -414,16 +414,16 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R408 | Lien entre le déterminant d'une famille et celui de sa matrice | preuve | L6:p7 | V.B.3 | garder L6 ; HP PT/PTSI | L6.63 |
 | R409 | Transposition dans la somme sur les permutations | remarque | L6:p7 | V.B.3 | garder L6 ; HP PT/PTSI | L6.66 |
 | R410 | Le déterminant est un polynôme en les coefficients | remarque | L7:p3 | V.B.4 | garder L7 ; HP PT/PTSI | L7.25 |
-| R411 | Matrices à coefficients dans K(X) | remarque | L6:p11 | V.B.4 | garder L6 ; HP PT/PTSI | L6.95 |
+| R411 | Matrices à coefficients dans K(X) | remarque | L6:p11 | V.B.4 | garder L6 | L6.95 |
 | R412 | Déterminant à coefficients fractions rationnelles ou polynômes | remarque | L6:p11 | V.B.4 | garder L6 ; HP PT/PTSI | L6.96 |
 | R413 | Formule de changement de base | théorème | L6:p6,L7:p3 | V.C.1 | fusion ; HP PT/PTSI | L6.52,L7.20 |
 | R414 | Déterminant de B dans une autre base : inverse | corollaire | L6:p6,L7:p3 | V.C.1 | fusion ; HP PT/PTSI | L6.52,L7.20 |
 | R415 | Changement de base et caractérisation des bases, version L6 | preuve | L6:p6 | V.C.1 | garder L6 ; HP PT/PTSI | L6.53 |
 | R416 | Proportionnalité des déterminants dans deux bases | remarque | L7:p3 | V.C.1 | garder L7 ; HP PT/PTSI | L7.21 |
-| R417 | L'orientation se définit sur le corps des réels | mise en garde | L6:p6 | V.C.2 | garder L6 ; HP PT/PTSI | L6.54 |
-| R418 | Même orientation, relation d'équivalence, bases directes et indirectes | théorème | L6:p6,L7:p3 | V.C.2 | mixte ; HP PT/PTSI en dimension quelconque ; D7 | L6.55,L7.22 |
+| R417 | L'orientation se définit sur le corps des réels | mise en garde | L6:p6 | V.C.2 | garder L6 | L6.54 |
+| R418 | Même orientation, relation d'équivalence, bases directes et indirectes | théorème | L6:p6,L7:p3 | V.C.2 | mixte ; en dimension quelconque ; D7 | L6.55,L7.22 |
 | R419 | Relation d'équivalence et deux classes d'orientation | preuve | L6:p6 | V.C.2 | garder L6 ; HP PT/PTSI | L6.57 |
-| R420 | Le choix d'une orientation est arbitraire | remarque | L6:p6 | V.C.2 | garder L6 ; HP PT/PTSI | L6.56 |
+| R420 | Le choix d'une orientation est arbitraire | remarque | L6:p6 | V.C.2 | garder L6 | L6.56 |
 | R421 | Comatrice | définition | L5:p15,L6:p10,L7:p5 | VI.A.1 | fusion ; notation com(A) ; HP PT/PTSI | L5.80,L6.80,L7.40,L7.41 |
 | R422 | Comatrice d'une matrice d'ordre 3 | exemple | L6:p10 | VI.A.1 | garder L6 ; HP PT/PTSI ; résultat seul dans la source | L6.82 |
 | R423 | Mineur, cofacteur et comatrice de la matrice 1 à 9 | exemple | L7:p5 | VI.A.1 | garder L7 ; HP PT/PTSI | L7.42 |
@@ -441,16 +441,16 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R435 | Intérêt de la règle de Cramer | remarque | L5:p17 | VI.B.1 | garder L5 ; HP PT/PTSI | L5.94 |
 | R436 | Système d'ordre 3 par la règle de Cramer | exemple | L5:p17 | VI.B.1 | garder L5 ; HP PT/PTSI | L5.93 |
 | R437 | Système linéaire à paramètre t | exemple | L5:p20 | VI.B.1 | écarté : sans correction | L5.111 |
-| R438 | Mineur d'ordre k d'une matrice quelconque | définition | L5:p18 | VI.C.1 | garder L5 ; HP PT/PTSI | L5.100 |
+| R438 | Mineur d'ordre k d'une matrice quelconque | définition | L5:p18 | VI.C.1 | garder L5 | L5.100 |
 | R439 | Rang d'une matrice | définition | L5:p18 | VI.C.1 | garder L5 | L5.102 |
-| R440 | Le rang est l'ordre maximal d'un mineur non nul | théorème | L5:p18 | VI.C.1 | garder L5 ; HP PT/PTSI ; preuve tirée de VI.C.2 | L5.103 |
+| R440 | Le rang est l'ordre maximal d'un mineur non nul | théorème | L5:p18 | VI.C.1 | garder L5 ; preuve tirée de VI.C.2 | L5.103 |
 | R441 | Une matrice et sa transposée ont même rang | propriété | L5:p19 | VI.C.1 | garder L5 ; au programme PTSI (admis) | L5.106 |
-| R442 | Une matrice et sa transposée ont même rang | preuve | L5:p19 | VI.C.1 | garder L5 ; HP PT/PTSI | L5.107 |
-| R443 | Mineurs d'ordres 1, 2, 3 d'une matrice 3 × 4 | exemple | L5:p18 | VI.C.1 | garder L5 ; HP PT/PTSI | L5.101 |
-| R444 | Rang d'une matrice 3 × 4 selon α | exemple | L5:p19 | VI.C.1 | garder L5 ; HP PT/PTSI | L5.105 |
+| R442 | Une matrice et sa transposée ont même rang | preuve | L5:p19 | VI.C.1 | garder L5 | L5.107 |
+| R443 | Mineurs d'ordres 1, 2, 3 d'une matrice 3 × 4 | exemple | L5:p18 | VI.C.1 | garder L5 | L5.101 |
+| R444 | Rang d'une matrice 3 × 4 selon α | exemple | L5:p19 | VI.C.1 | garder L5 | L5.105 |
 | R445 | Rang d'une matrice selon a, b | exemple | L5:p21 | VI.C.1 | écarté : sans correction | L5.113 |
-| R446 | Indépendance linéaire de p vecteurs par un mineur d'ordre p | théorème | L5:p19 | VI.C.2 | garder L5 ; HP PT/PTSI ; erreur d'indice signalée (E4) | L5.109 |
-| R447 | Indépendance linéaire de p vecteurs, puis rang et mineurs | preuve | L5:p19-20 | VI.C.2 | garder L5 ; HP PT/PTSI | L5.110,L5.103 |
+| R446 | Indépendance linéaire de p vecteurs par un mineur d'ordre p | théorème | L5:p19 | VI.C.2 | garder L5 ; erreur d'indice signalée (E4) | L5.109 |
+| R447 | Indépendance linéaire de p vecteurs, puis rang et mineurs | preuve | L5:p19-20 | VI.C.2 | garder L5 | L5.110,L5.103 |
 | R448 | Statut du polynôme caractéristique en première année | remarque | L6:p11 | VI.D.1 | garder L6 | L6.97 |
 | R449 | Polynôme caractéristique d'une matrice : degré, racines, similitude | théorème | L6:p11 | VI.D.1 | garder L6 ; au programme PT, section « Réduction » | L6.98 |
 | R450 | Polynôme caractéristique d'une matrice | preuve | L6:p11 | VI.D.1 | garder L6 ; erreur de source déjà signalée | L6.100 |

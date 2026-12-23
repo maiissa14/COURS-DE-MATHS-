@@ -16,7 +16,7 @@
 
 ## Hors programme
 Le programme PT consolide les acquis de première année sans les répéter : une notion du programme PTSI n'est donc pas marquée « hors programme PT ».
-- **HP PTSI et PT** : formules de Cramer (R82, R83, R84, R85), nommément exclues par les deux programmes ; forme échelonnée réduite (R49, R50, R51, R52, R54, R62, R63), absente des deux.
+- **HP PTSI et PT** : formules de Cramer (R82, R83, R84, R85), nommément exclues par les deux programmes. La forme échelonnée réduite, absente des deux mais non exclue, n'est pas marquée.
 - **Non marqués, bien que le mot soit absent des programmes** : systèmes triangulaires et échelonnés et leur vocabulaire, qui sont les étapes mêmes de l'algorithme du pivot (au programme PTSI) ; méthode de substitution et systèmes à paramètres, qui sont des applications de cet algorithme ; nombre de solutions (R65, R69), lié à la structure et à la dimension de l'espace des solutions (PTSI).
 
 ## Plan
@@ -32,10 +32,10 @@ Le programme PT consolide les acquis de première année sans les répéter : un
 - R27 : système compatible. R30 : coefficient non nul devant $L_i$. R97 : vecteur directeur non nul. R102 : droites parallèles et distinctes.
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Mentions hors programme : déjà conformes, rien à changer.
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 - Figure R103 dessinée d'après sa description.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Aucune mention changée.
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : formules de Cramer (PTSI, PT) : R82 à R85.
+- Mention retirée le 23/12/2026 (dernière révision) : R49, R50, R51, R54, R62, R63.

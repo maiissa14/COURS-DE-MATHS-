@@ -74,15 +74,15 @@
 | R70 | Opérations sur les lignes : multiplication à gauche + preuve | proposition | L1:p2,L2:p10,27-28,L3:p14 | II.A.3 | garder L2 |
 | R71 | Opérations sur les colonnes : multiplication à droite + preuve | proposition | L1:p2,L2:p10 | II.A.3 | garder L2 ; attention : A T_{i,j}(λ) agit sur C_j |
 | R72 | Exemple 14 : effet de trois matrices d'opérations sur une matrice 3x3 | exemple | L3:p14 | II.A.3 | garder L3 |
-| R73 | Matrices équivalentes par lignes | définition | L3:p14 | II.B.1 | HP PT/PTSI ; garder L3 ; contradiction C3 (symbole) |
-| R74 | Notation : B s'obtient à partir de A par opérations élémentaires sur les lignes ou les colonnes | notation | L1:p11,L4:p9 | II.B.1 | HP PT/PTSI ; mixte ; contradiction C3 (symbole) |
-| R75 | Matrice échelonnée, matrice échelonnée réduite (par lignes) | définition | L3:p14 | II.B.2 | HP PT/PTSI ; garder L3 ; contradiction C7 |
-| R76 | Exemple de forme échelonnée et de forme échelonnée réduite | exemple | L3:p14-15 | II.B.2 | HP PT/PTSI ; garder L3 |
-| R77 | Matrice échelonnée par rapport aux colonnes | définition | L6:p2 | II.B.2 | HP PT/PTSI ; garder L6 |
-| R78 | Exemple de matrice échelonnée par colonnes | exemple | L6:p2-3 | II.B.2 | HP PT/PTSI ; garder L6 |
-| R79 | Existence et unicité de la forme échelonnée réduite + preuve de l'existence | théorème | L3:p15-16 | II.B.3 | HP PT/PTSI ; garder L3 ; unicité admise dans la source |
-| R80 | Algorithme de Gauss : passage à la forme échelonnée puis échelonnée réduite | méthode | L3:p15-16 | II.B.3 | HP PT/PTSI pour la forme réduite ; l'algorithme est la preuve d'existence, à rédiger aussi comme méthode |
-| R81 | Exemple 15 : mise sous forme échelonnée réduite d'une matrice 3x4 | exemple | L3:p16-17 | II.B.3 | HP PT/PTSI ; garder L3 |
+| R73 | Matrices équivalentes par lignes | définition | L3:p14 | II.B.1 | garder L3 ; contradiction C3 (symbole) |
+| R74 | Notation : B s'obtient à partir de A par opérations élémentaires sur les lignes ou les colonnes | notation | L1:p11,L4:p9 | II.B.1 | mixte ; contradiction C3 (symbole) |
+| R75 | Matrice échelonnée, matrice échelonnée réduite (par lignes) | définition | L3:p14 | II.B.2 | garder L3 ; contradiction C7 |
+| R76 | Exemple de forme échelonnée et de forme échelonnée réduite | exemple | L3:p14-15 | II.B.2 | garder L3 |
+| R77 | Matrice échelonnée par rapport aux colonnes | définition | L6:p2 | II.B.2 | garder L6 |
+| R78 | Exemple de matrice échelonnée par colonnes | exemple | L6:p2-3 | II.B.2 | garder L6 |
+| R79 | Existence et unicité de la forme échelonnée réduite + preuve de l'existence | théorème | L3:p15-16 | II.B.3 | garder L3 ; unicité admise dans la source |
+| R80 | Algorithme de Gauss : passage à la forme échelonnée puis échelonnée réduite | méthode | L3:p15-16 | II.B.3 | l'algorithme est la preuve d'existence, à rédiger aussi comme méthode |
+| R81 | Exemple 15 : mise sous forme échelonnée réduite d'une matrice 3x4 | exemple | L3:p16-17 | II.B.3 | garder L3 |
 | R82 | Écriture matricielle AX = B d'un système linéaire | proposition | L1:p2,L3:p12 | II.C.1 | mixte ; énoncer n équations, p inconnues, tailles de A, X, B |
 | R83 | Le système AX = B est compatible si et seulement si B est combinaison linéaire des colonnes de A | remarque | L1:p2 | II.C.2 | garder L1 |
 | R84 | Un système linéaire a zéro, une seule ou une infinité de solutions | théorème | L3:p12 | II.C.2 | garder L3 ; sans preuve dans la source |
@@ -99,7 +99,7 @@
 | R95 | Factorisation de A^m - B^m pour deux matrices qui commutent + preuve | proposition | L1:p3,L2:p15 | III.A.4 | mixte (L1 : exposant décalé de 1, pure forme) ; preuve : simple renvoi au cas réel |
 | R96 | Vérifier que A et B commutent avant d'appliquer ces formules ; développement de (A+B)² | mise en garde | L2:p15,L3:p7 | III.A.4 | mixte |
 | R97 | Matrice nilpotente | définition | L1:p6,L2:p15,L3:p7 | III.A.5 | garder L2 ; contradiction C4 |
-| R98 | Indice de nilpotence et ses propriétés | remarque | L1:p6,L2:p16 | III.A.5 | HP PT/PTSI ; garder L2 (L1 dit « nilpotente d'ordre p ») ; contradiction C4 |
+| R98 | Indice de nilpotence et ses propriétés | remarque | L1:p6,L2:p16 | III.A.5 | garder L2 (L1 dit « nilpotente d'ordre p ») ; contradiction C4 |
 | R99 | Ex. 16 et 17 : matrices nilpotentes 2x2 et 3x3 | exemple | L2:p16 | III.A.5 | garder L2 |
 | R100 | Ex. 18 : matrices élémentaires nilpotentes ou non | exemple | L2:p16 | III.A.5 | garder L2 |
 | R101 | Reconnaître une matrice nilpotente (triangulaire à diagonale nulle, sinon calcul du produit) | remarque | L1:p6 | III.A.5 | garder L1 |
@@ -160,7 +160,7 @@
 | R156 | Lemme : matrice inversible à première colonne nulle sous la diagonale, inversibilité de la sous-matrice + preuve | lemme | L2:p22,29-30 | IV.B.3 | garder L2 (lemme au service de résultats du programme) |
 | R157 | Une matrice inversible se transforme en I_n par opérations élémentaires sur les lignes + preuve (algorithme du pivot) | proposition | L2:p22,30 | IV.B.3 | garder L2 |
 | R158 | Matrice illustrant l'étape 3 de l'algorithme | figure | L2:p30 | IV.B.3 | figure faite en TikZ (dans la preuve, Annexe A) |
-| R159 | A est inversible si et seulement si sa forme échelonnée réduite est I_n + preuve | théorème | L3:p17-18 | IV.B.3 | HP PT/PTSI ; garder L3 |
+| R159 | A est inversible si et seulement si sa forme échelonnée réduite est I_n + preuve | théorème | L3:p17-18 | IV.B.3 | garder L3 |
 | R160 | A est inversible si et seulement si elle est inversible à gauche ou à droite | théorème | L1:p4,L3:p8 | IV.B.4 | garder L1 ; énoncé admis ici, preuves en VII.C.2 (à annoncer) ; décision D2 |
 | R161 | Inversibilité et inverse d'une matrice diagonale + preuve | corollaire | L1:p4,L2:p19 | IV.B.5 | mixte (Ex. 23 de L2 : énoncé et preuve) |
 | R162 | Critère d'inversibilité d'une matrice triangulaire + trois preuves | proposition | L1:p4,L2:p25,31,L3:p20,L5:p12 | IV.B.5 | mixte ; trois preuves (L2, L3, et Ex. 16 de L5 qui utilise VII.C.1) |
@@ -291,7 +291,7 @@
 | R287 | Une matrice et sa transposée ont même rang | proposition | L4:p3,L5:p13,L6:p6 | VII.D.2 | mixte ; admis (admis par le programme ; preuve absente des sources) |
 | R288 | Le rang de A est le rang de la famille de ses lignes | corollaire | L5:p13,L6:p6 | VII.D.2 | mixte |
 | R289 | Les espaces engendrés par les lignes et par les colonnes ont même dimension mais sont différents | mise en garde | L6:p6 | VII.D.2 | garder L6 |
-| R290 | Rang d'une matrice échelonnée par colonnes + preuve | proposition | L6:p3 | VII.D.3 | HP PT/PTSI ; garder L6 |
+| R290 | Rang d'une matrice échelonnée par colonnes + preuve | proposition | L6:p3 | VII.D.3 | garder L6 |
 | R291 | Rang d'une matrice de première colonne nulle sous un coefficient non nul : rg A = 1 + rg de la sous-matrice + preuve | proposition | L5:p14 | VII.D.3 | garder L5 |
 | R292 | Méthode 19.9 : rang d'une matrice par la méthode de Gauss (lignes ou colonnes) | méthode | L4:p9,L5:p13,L6:p3 | VII.D.3 | mixte ; contradiction C7 |
 | R293 | Méthode 19.7 : rang d'une famille de vecteurs | méthode | L4:p9,L6:p3 | VII.D.3 | garder L4 ; ERREUR (base de E_p au lieu de E_n) |

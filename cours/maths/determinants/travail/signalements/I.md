@@ -67,3 +67,6 @@ FIGURE FAITE (TikZ) | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règ
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R54 (L5 p.4) : déterminants, matrices littérales 2×2.
+
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R99.

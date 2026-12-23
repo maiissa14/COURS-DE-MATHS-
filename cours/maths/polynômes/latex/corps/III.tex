@@ -28,7 +28,7 @@ Soient $P,Q\in\K[X]$ et $(\alpha,\lambda,\mu)\in\K^3$. Alors
 \renvoipreuve{R80}
 
 % [R81]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Pour tout $\alpha\in\K$, l'application d'évaluation $\K[X]\longrightarrow\K$, $P\longmapsto P(\alpha)$ est linéaire ; c'est un morphisme d'anneaux de $\K[X]$ dans $\K$ : elle envoie le polynôme $1$ sur le nombre $1$, et, pour tous $P,Q\in\K[X]$, $(P+Q)(\alpha)=P(\alpha)+Q(\alpha)$ et $(PQ)(\alpha)=P(\alpha)\,Q(\alpha)$.
 
 De même, l'application $P\longmapsto\widetilde P$, qui à un polynôme associe sa fonction polynomiale, est un morphisme d'anneaux de $\K[X]$ dans l'anneau $\K^{\K}$.
@@ -454,12 +454,12 @@ Dans la suite de cette sous-partie, on note $n$ le nombre de points d'interpolat
 \subsubsection{Polynômes de Lagrange}
 
 % [R144]
-\begin{encadre}{Remarque : le problème de l'interpolation (hors programme PTSI et PT)}
+\begin{encadre}{Remarque : le problème de l'interpolation}
 Étant donnés des réels $x_1<\dots<x_n$ et des réels quelconques $y_1,\dots,y_n$, le problème de l'\textbf{interpolation} consiste à construire des fonctions $f:[x_1,x_n]\longrightarrow\R$ telles que $f(x_i)=y_i$ pour tout $i\in\intn{1}{n}$. Il existe bien sûr beaucoup de fonctions de ce genre : on peut par exemple en construire une en reliant linéairement les points de coordonnées $(x_1,y_1),\dots,(x_n,y_n)$. La méthode d'\textbf{interpolation de Lagrange} propose une autre approche.
 \end{encadre}
 
 % [R145]
-\begin{defn}{Polynômes de Lagrange (hors programme PTSI et PT)}{R145}
+\begin{defn}{Polynômes de Lagrange}{R145}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts. Pour tout $i\in\intn{1}{n}$, on pose
 \[L_i=\prod_{1\le k\le n,\;k\neq i}\frac{X-x_k}{x_i-x_k}.\]
 Les polynômes $L_1,\dots,L_n$ sont appelés les \textbf{polynômes de Lagrange} de $x_1,\dots,x_n$.
@@ -474,7 +474,7 @@ En particulier, $L_i$ admet $x_1,\dots,x_{i-1},x_{i+1},\dots,x_n$ pour racines.
 \subsubsection{Polynôme d'interpolation}
 
 % [R146]
-\begin{thm}{Polynôme d'interpolation de Lagrange (hors programme PTSI et PT)}{R146}
+\begin{thm}{Polynôme d'interpolation de Lagrange}{R146}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Pour tous $y_1,\dots,y_n\in\K$, le polynôme $y_1L_1+\dots+y_nL_n$ est le seul polynôme $P\in\K_{n-1}[X]$ tel que
 \[\forall i\in\intn{1}{n},\qquad P(x_i)=y_i.\]
 \end{thm}
@@ -482,7 +482,7 @@ Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs poly
 \renvoipreuve{R146}
 
 % [R147]
-\begin{thm}{Détermination d'un polynôme par ses valeurs (hors programme PTSI et PT)}{R147}
+\begin{thm}{Détermination d'un polynôme par ses valeurs}{R147}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Tout $P\in\K_{n-1}[X]$ s'écrit de façon unique sous la forme $\sum_{i=1}^{n}y_iL_i$ avec $y_1,\dots,y_n\in\K$, et cette écriture est
 \[P=\sum_{i=1}^{n}P(x_i)\,L_i.\]
 \end{thm}

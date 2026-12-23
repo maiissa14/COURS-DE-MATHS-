@@ -42,8 +42,8 @@
 | R38 | Somme et somme directe de deux sous-espaces | définition | L5:p5 | I.C.1 | garder L5 (« en somme directe » et « en somme directe dans E ») |
 | R39 | Somme et somme directe de plusieurs sous-espaces | définition | L2:p7,L5:p5 | I.C.1 | garder L5 (unicité de la décomposition du vecteur nul, version du programme) ; la forme de L2 (unicité pour tout vecteur) est R40 |
 | R40 | Somme directe si et seulement si chaque vecteur de la somme se décompose de façon unique | propriété | L2:p7,L5:p5-6 | I.C.1 | garder L5, sans preuve |
-| R41 | Réunion (concaténation) de bases de sous-espaces en somme directe : base de E | propriété | L2:p7,L5:p6 | I.C.1 | mixte (équivalence de L2), sans preuve |
-| R42 | Somme directe si et seulement si dimension de la somme = somme des dimensions | propriété | L2:p7,L5:p6 | I.C.1 | garder L5, compléter dimension finie ; sans preuve |
+| R41 | Réunion (concaténation) de bases de sous-espaces en somme directe : base de E | propriété | L2:p7,L5:p6 | I.C.1 | mixte (équivalence de L2), sans preuve ; HP PT/PTSI |
+| R42 | Somme directe si et seulement si dimension de la somme = somme des dimensions | propriété | L2:p7,L5:p6 | I.C.1 | garder L5, compléter dimension finie ; sans preuve ; HP PT/PTSI |
 | R43 | Droites engendrées par une famille libre, par une base | exemple | L5:p5 | I.C.1 | garder L5, exemple 6 |
 | R44 | Deux sous-espaces propres associés à des valeurs propres distinctes sont en somme directe | propriété et preuve | L2:p2 | I.C.2 | garder L2 |
 | R45 | Une somme finie de sous-espaces propres associés à des valeurs propres distinctes est directe | théorème et preuve | L1:p8-9,L2:p3,L3:p2,L5:p3-5,L6:p3 | I.C.2 | énoncé mixte ; même preuve par récurrence dans L1, L2, L5 : garder la plus complète ; ERREUR L5 p5 : « famille de n-1 vecteurs » à lire r-1 |
@@ -98,8 +98,8 @@
 | R94 | Même polynôme caractéristique n'implique pas semblables | mise en garde | L3:p4 | II.B.5 | garder L3 |
 | R95 | χ_A = χ de la transposée ; même spectre | propriété | L1:p13,L2:p4 | II.B.5 | énoncé L1 (admis) ; L2 : spectres égaux par invariance du déterminant par transposition |
 | R96 | Matrice triangulaire : χ_A = produit des (X - a_ii), spectre = coefficients diagonaux | propriété et preuve | L3:p4,L4:p7,L1:p17 | II.B.6 | énoncé L3 ; preuve L4 exemple 10 (C1) |
-| R97 | Matrice compagnon et son polynôme caractéristique | théorème et preuve | L4:p8-9,L2:p14 | II.B.6 | HP PT/PTSI ; définition, énoncé et preuve L4 (C1) ; forme de L2 (première ligne) : R167 |
-| R98 | Matrice compagnon de X^n - 1 : valeurs propres = racines n-ièmes de l'unité | exemple | L4:p9 | II.B.6 | HP PT/PTSI ; garder L4, exemple 13 ; diagonalisabilité : R130 |
+| R97 | Matrice compagnon et son polynôme caractéristique | théorème et preuve | L4:p8-9,L2:p14 | II.B.6 | définition, énoncé et preuve L4 (C1) ; forme de L2 (première ligne) : R167 |
+| R98 | Matrice compagnon de X^n - 1 : valeurs propres = racines n-ièmes de l'unité | exemple | L4:p9 | II.B.6 | garder L4, exemple 13 ; diagonalisabilité : R130 |
 | R99 | Rappels : racine, multiplicité d'une racine, racine simple, double, caractérisation par les dérivées | définition | L2:p5,L5:p12 | II.C.1 | mixte |
 | R100 | Rappels : polynôme scindé sur K, somme des multiplicités = degré, tout polynôme scindé sur C | définition | L1:p11,L5:p12-13 | II.C.1 | mixte ; compléter « non constant » d'après le contexte et coefficient dominant non nul (L5) |
 | R101 | Racines et multiplicités de (X-2)^3(X²+X+1) sur R et sur C, multiplicité lue sur une factorisation | exemple | L5:p12 | II.C.1 | garder L5, exemples 13 et 14 |
@@ -109,7 +109,7 @@
 | R105 | Si χ_u est scindé : χ_u = produit des (X - λ_i)^(multiplicité) | propriété | L1:p11,L6:p4 | II.C.1 | énoncé mixte |
 | R106 | Sur C, exactement n valeurs propres comptées avec multiplicité ; sur R, au plus n | théorème | L1:p11,L2:p5,L3:p3 | II.C.2 | mixte |
 | R107 | Valeurs propres complexes conjuguées d'une matrice réelle : même multiplicité | propriété | L2:p6 | II.C.2 | garder L2, sans preuve |
-| R108 | Si F est stable par u, le polynôme caractéristique de l'endomorphisme induit divise χ_u | théorème et preuve | L2:p6 | II.C.3 | HP PT/PTSI ; garder L2 ; compléter F non réduit à 0 et E de dimension finie |
+| R108 | Si F est stable par u, le polynôme caractéristique de l'endomorphisme induit divise χ_u | théorème et preuve | L2:p6 | II.C.3 | garder L2 ; compléter F non réduit à 0 et E de dimension finie |
 | R109 | 1 ≤ dim E_λ(u) ≤ m_λ(u) | théorème et preuve | L1:p11,L2:p6,L3:p3,L5:p13,17,L6:p4 | II.C.3 | énoncé mixte ; première preuve L1 = L5 (matrice par blocs), deuxième preuve L2 (par R108) |
 | R110 | Valeur propre simple : sous-espace propre de dimension 1 | corollaire | L1:p11,L2:p6,L3:p3,L6:p4 | II.C.3 | mixte |
 | R111 | Valeurs propres et multiplicités de h(x, y, z) = (2x-y-z, 2x+y-2z, 3x-y-2z) | exemple | L1:p11,23 | II.C.3 | garder L1, exemple 1.4.5 ; seule la question des valeurs propres est corrigée ; ERREUR L1 p23 : multiplicités inversées, χ_h = (X-1)²(X+1) donne m_1(h) = 2 et m_{-1}(h) = 1 |
@@ -166,12 +166,12 @@
 | R162 | Méthode : trigonaliser une matrice 3x3 de polynôme (X-λ)²(X-β) | méthode | L6:p14 | IV.C.2 | HP PT/PTSI ; garder L6, méthode 3.8 |
 | R163 | Trigonaliser (0, 1, 1 ; 1, 2, -1 ; -1, 1, 2) | exemple | L6:p14-15 | IV.C.2 | HP PT/PTSI ; garder L6, exemple 3.9 ; suite de R142 |
 | R164 | Endomorphisme nilpotent, matrice nilpotente | définition | L2:p11 | IV.D.1 | garder L2 ; notion citée au programme PTSI (éléments nilpotents) |
-| R165 | Indice de nilpotence | définition | L2:p11 | IV.D.1 | HP PT/PTSI ; garder L2 |
+| R165 | Indice de nilpotence | définition | L2:p11 | IV.D.1 | garder L2 |
 | R166 | Une matrice 3x3 nilpotente | exemple | L2:p11 | IV.D.1 | garder L2 (affirmation) ; la question sur l'indice, non corrigée, est écartée |
-| R167 | Suites récurrentes d'ordre ℓ : écriture matricielle (matrice compagnon), base de l'espace si ℓ valeurs propres simples | propriété et preuve | L2:p14 | V.B.2 | HP PT/PTSI ; garder L2 ; ERREUR L2 p14 : λ_1, ..., λ_n à lire λ_1, ..., λ_p |
-| R168 | Indice de nilpotence au plus dim E ; u^n = 0 | théorème et preuve | L2:p11-12 | IV.D.1 | HP PT/PTSI ; garder L2 |
-| R169 | Indice maximal n : base (u^(n-1)(x), ..., u(x), x) et matrice associée, non diagonalisable | propriété | L2:p12 | IV.D.1 | HP PT/PTSI ; garder L2 |
-| R170 | u nilpotent si et seulement si u trigonalisable de seule valeur propre 0 | théorème et preuve | L2:p12 | IV.D.2 | HP PT/PTSI ; garder L2 |
+| R167 | Suites récurrentes d'ordre ℓ : écriture matricielle (matrice compagnon), base de l'espace si ℓ valeurs propres simples | propriété et preuve | L2:p14 | V.B.2 | garder L2 ; ERREUR L2 p14 : λ_1, ..., λ_n à lire λ_1, ..., λ_p |
+| R168 | Indice de nilpotence au plus dim E ; u^n = 0 | théorème et preuve | L2:p11-12 | IV.D.1 | garder L2 |
+| R169 | Indice maximal n : base (u^(n-1)(x), ..., u(x), x) et matrice associée, non diagonalisable | propriété | L2:p12 | IV.D.1 | garder L2 |
+| R170 | u nilpotent si et seulement si u trigonalisable de seule valeur propre 0 | théorème et preuve | L2:p12 | IV.D.2 | garder L2 |
 | R171 | A = PDP^(-1) : A^k = P D^k P^(-1), avec D^k diagonale | théorème et preuve | L1:p17-18,L2:p12,L3:p7,L4:p10 | V.A.1 | énoncé mixte ; première preuve L1 (récurrence), deuxième preuve L4 (produit télescopique) ; A^k diagonalisable dans la même base (L3) |
 | R172 | Puissances de (1, 2 ; 3, -4) | exemple | L4:p10 | V.A.1 | garder L4, exemple 14 |
 | R173 | Puissances de (4, 1, -1 ; 2, 5, -2 ; 1, 1, 2) | exemple | L1:p18,26 | V.A.1 | garder L1, exemple 4.1.1 ; ERREUR L1 p26 : vecteur de E_5 (1, -2, 1) à lire (1, 2, 1) (indice : P réécrite avec 2 plus bas) ; première ligne de 2P^(-1) à lire (1, -1, 1) ; dans PD^n, dernière ligne à lire 3^n, 3^n, 5^n ; dans A^n, « 2×3 + 5^n » à lire 3^n + 5^n et « -3 + 5^n » à lire -3^n + 5^n (indice : n = 0 doit donner I_3, n = 1 doit donner A) |
@@ -179,10 +179,10 @@
 | R175 | Puissances de T = (2, 1, 1 ; 0, 2, 1 ; 0, 0, 2) par le binôme | exemple | L1:p18,26-27 | V.A.2 | garder L1, exemple 4.1.2 (binôme et matrices nilpotentes au programme PTSI) ; conjecture par récurrence non achevée ; ERREUR L1 p27 : dernière matrice, coefficient (3, 3) nul à lire 2^n et coefficient (1, 3) manquant (indice : matrice précédente) |
 | R176 | Suite récurrente linéaire d'ordre 2 : expression du terme général | théorème et preuve | L2:p13 | V.B.1 | énoncé L2 (théorème 6.32), compléter a, b réels et « équation caractéristique » (non définie dans l'énoncé) ; la preuve utilise a u_{n+2} + b u_{n+1} + c u_n = 0, avec a non nul : harmoniser ; ERREUR L2 p13 : « A admet deux racines simples » à lire valeurs propres ; constantes A, B à renommer |
 | R177 | Espace vectoriel de dimension 2 des suites vérifiant la relation d'ordre 2 | propriété | L2:p13 | V.B.1 | garder L2 ; preuve : cas ℓ = 2 de R178 |
-| R178 | Suites récurrentes linéaires d'ordre ℓ : espace vectoriel de dimension ℓ | théorème et preuve | L2:p14 | V.B.2 | HP PT/PTSI ; garder L2, théorème 6.33 |
-| R179 | Système différentiel linéaire d'ordre 1 à coefficients constants, écriture matricielle | définition | L2:p15 | V.C.1 | HP PT/PTSI ; garder L2 |
-| R180 | Solutions de U' = AU quand A est diagonalisable | théorème et preuve | L2:p15 | V.C.1 | HP PT/PTSI ; garder L2, théorème 6.34 ; constantes dans K (la preuve écrit R) |
-| R181 | Méthode : résoudre U' = AU, A diagonalisable, sans calculer P^(-1) ; solutions réelles par parties réelle et imaginaire | méthode | L2:p15 | V.C.1 | HP PT/PTSI ; garder L2 |
+| R178 | Suites récurrentes linéaires d'ordre ℓ : espace vectoriel de dimension ℓ | théorème et preuve | L2:p14 | V.B.2 | garder L2, théorème 6.33 |
+| R179 | Système différentiel linéaire d'ordre 1 à coefficients constants, écriture matricielle | définition | L2:p15 | V.C.1 | garder L2 |
+| R180 | Solutions de U' = AU quand A est diagonalisable | théorème et preuve | L2:p15 | V.C.1 | garder L2, théorème 6.34 ; constantes dans K (la preuve écrit R) |
+| R181 | Méthode : résoudre U' = AU, A diagonalisable, sans calculer P^(-1) ; solutions réelles par parties réelle et imaginaire | méthode | L2:p15 | V.C.1 | garder L2 |
 | R182 | Méthode : résoudre U' = AU, A trigonalisable, en remontant | méthode | L2:p15-16 | V.C.2 | HP PT/PTSI ; garder L2 |
-| R183 | Une équation différentielle linéaire scalaire d'ordre n se ramène à un système d'ordre 1 | propriété | L2:p16 | V.C.3 | HP PT/PTSI ; garder L2 ; ERREUR L2 p16 : colonne écrite avec y, y', à lire x, x' |
+| R183 | Une équation différentielle linéaire scalaire d'ordre n se ramène à un système d'ordre 1 | propriété | L2:p16 | V.C.3 | garder L2 ; ERREUR L2 p16 : colonne écrite avec y, y', à lire x, x' |
 | R184 | Solutions réelles de ax'' + bx' + cx = 0 selon les racines de l'équation caractéristique | théorème et preuve | L2:p16-17 | V.C.3 | garder L2 (résultat au programme PTSI ; la preuve par les systèmes ne l'est pas) ; ERREUR L2 p17 : « y(t) = (c_1 t + c_2) e^(λt) » à lire y_1(t) |

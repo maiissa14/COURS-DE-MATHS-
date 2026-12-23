@@ -44,7 +44,5 @@ FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deu
 - R4 (L3 p.18) : axiomes, droite, contre-exemples, récurrence.
 - R14 (L3 p.21-22) : espaces vectoriels ou non ; soustraction.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R29, R51, R52.
-- Mention réécrite en « (hors programme PTSI et PT) » : R2.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R35.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R2.

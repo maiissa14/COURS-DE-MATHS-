@@ -88,7 +88,7 @@ Dans la suite, on note $M\in\mathcal M_{n,p}(\K)$ une matrice rectangulaire à $
 \subsubsection{Rang d'une matrice et mineurs}
 
 % [R438]
-\begin{defn}{Mineur d'ordre k (hors programme PTSI et PT)}{R438}
+\begin{defn}{Mineur d'ordre k}{R438}
 Soient $M\in\mathcal M_{n,p}(\K)$ et $k$ un entier tel que $1\le k\le\min(n,p)$. On appelle \textbf{mineur d'ordre $k$} de $M$ le déterminant d'une matrice carrée de taille $k$ obtenue à partir de $M$ en supprimant $n-k$ lignes et $p-k$ colonnes.
 \end{defn}
 La matrice $M$ n'a pas besoin d'être carrée.
@@ -101,7 +101,7 @@ Soit $M\in\mathcal M_{n,p}(\K)$. On appelle \textbf{rang} de $M$ la dimension de
 \end{defn}
 
 % [R440]
-\begin{thm}{Rang et mineurs (hors programme PTSI et PT)}{R440}
+\begin{thm}{Rang et mineurs}{R440}
 Soit $M\in\mathcal M_{n,p}(\K)$ une matrice non nulle. Alors le rang de $M$ est le plus grand entier $r$ tel qu'il existe un mineur d'ordre $r$ extrait de $M$ non nul.
 \end{thm}
 Ce théorème se démontre à l'aide de sa version améliorée, le théorème~\ref{e:R446}.
@@ -116,13 +116,13 @@ Soit $M\in\mathcal M_{n,p}(\K)$. Alors $M$ et sa transposée $M^\top$ ont même 
 \[\mathrm{rg}(M^\top)=\mathrm{rg}(M).\]
 \end{propriete}
 % [R442]
-\principe{(démonstration hors programme PTSI et PT) les mineurs de $M^\top$ sont les transposés de ceux de $M$, et un déterminant est invariant par transposition ; conclure avec la caractérisation du rang par les mineurs.}
+\principe{les mineurs de $M^\top$ sont les transposés de ceux de $M$, et un déterminant est invariant par transposition ; conclure avec la caractérisation du rang par les mineurs.}
 \renvoipreuve{R442}
 
 \subsubsection{Indépendance linéaire de p vecteurs}
 
 % [R446]
-\begin{thm}{Indépendance linéaire de p vecteurs (hors programme PTSI et PT)}{R446}
+\begin{thm}{Indépendance linéaire de p vecteurs}{R446}
 Soient $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal B=(e_1,\dots,e_n)$ une base de $E$ et $v_1,\dots,v_p$ des vecteurs de $E$ avec $1\le p\le n$. On pose $v_j=\displaystyle\sum_{i=1}^n a_{i,j}e_i$ pour $1\le j\le p$ \corrsource et $M=(a_{i,j})\in\mathcal M_{n,p}(\K)$. Alors la famille $(v_1,\dots,v_p)$ est libre si et seulement s'il existe un mineur d'ordre $p$ non nul extrait de $M$.
 \end{thm}
 % [R447]

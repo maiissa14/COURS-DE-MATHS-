@@ -40,8 +40,8 @@ ERREUR | R46 | corps/I.tex | L2 p.6 (principe) | coefficients de P+Q nuls à par
 ## Figures
 FIGURE FAITE (TikZ) | preuves/I.tex | R51 | I.C.5 | juste après l'inégalité « deg(a_{n-1}Q^{n-1}+…+a_0) ≤ (n−1) deg Q < n deg Q » | L1 p.4 | annotation « Inégalité STRICTE ! » fléchant le signe <
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R4, R6, R7, R8, R9, R18, R29, R36, R56.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R6, R7, R8, R9.
 
 ## Partie II
 
@@ -79,10 +79,6 @@ ERREUR | R70 | preuves/II.tex | L4 p.5 | B(Q_1−Q_2) = R_1−R_2 | R_2−R_1 | 
 ERREUR | R70 | preuves/II.tex | L4 p.5 | « ce qui entraîne que deg(R_1−R_2) ≥ deg(B) » | ajouter : si Q_1 ≠ Q_2 | la conclusion de la même phrase est Q_1−Q_2 = 0
 ERREUR | R70 | preuves/II.tex | L4 p.5-6 | P(n) porte sur les polynômes de degré n ∈ N : le cas A = 0 n'est pas traité | ajouter : si A = 0, Q = R = 0 | théorème énoncé pour tout A de K[X]
 ERREUR | R75 | exemples/II.tex | L4 p.10 | Q = 2X^3+3X−1 (2 occurrences) | 2X^2+3X−1 | division posée juste au-dessus
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R67, R68.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R66, R69, R78.
 
 ## Partie III
 
@@ -143,9 +139,8 @@ FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolatio
 - III.E : n est le nombre de points, annoncé dans le cours.
 - R143 : x, y, z de la source conservés.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R111.
-- Mention réécrite en « (hors programme PTSI et PT) » : R81, R139, R140, R141, R142, R143, R144, R145, R146, R147, R148.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R139, R140, R141, R142, R143.
 
 ## Partie IV
 
@@ -188,10 +183,6 @@ ERREUR | R162 | corps/IV.tex | L5 p.11 | la formule ne convient pas pour le poly
 ERREUR | R167 | preuves/IV.tex | L4 p.7 | dernier terme de Q divisé par i! | n! | terme (X−α)^{n−m}, P^{(n)} ; écriture correcte en L4 p.8
 ERREUR | R170 | exemples/IV.tex | L4 p.11-12 | P^n(α) | P^{(n)}(α) | contexte de dérivées
 
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R154.
-
 ## Partie V
 
 # Signalements : partie V
@@ -231,10 +222,6 @@ ERREUR | R198 | exemples/V.tex | L4 p.11 | 5+3α+α²−2α−4 | α remplacé p
 ERREUR | R201 | preuves/V.tex | L4 p.9 | X²−2Re(z_j)+|z_j|² | X²−2Re(z_j)X+|z_j|² | développement qui précède
 ERREUR | R206 | exemples/V.tex | L3 p.7 | (X−e^{iπ/3})(X−e^{2iπ/3}) = X²−X+1 et (X+e^{iπ/3})(X+e^{2iπ/3}) = X²+X+1 | (X−e^{iπ/3})(X+e^{2iπ/3}) et (X+e^{iπ/3})(X−e^{2iπ/3}) | le conjugué de e^{iπ/3} est −e^{2iπ/3}
 
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R194, R195.
-
 ## Partie VI
 
 # Signalements : partie VI
@@ -273,9 +260,8 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 ## Figures
 Aucune.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R231, R232.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R215.
 
 ## Partie VII
 
@@ -295,8 +281,8 @@ ERREUR | R244 | preuves/VII.tex | L1 p.13 | coefficients et polynômes dans C | 
 - R245 : méthode composée à partir de la démonstration de L1 p.13 et des exemples R246 et R247.
 - R252 : « +1 » écrit avec la barre (1 de F_p), comme dans le reste du paragraphe.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention « (hors programme PTSI et PT) » ajoutée : R237, R238, R239, R240, R241, R242, R243, R244, R245, R246, R247, R248, R249, R250, R251, R252, R253.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R239, R240, R241, R242, R243, R244, R245, R246, R247.
 
 ## Partie conversion
 

@@ -19,32 +19,15 @@
 - **F7, vecteurs « non nuls » ou quelconques** dans les critères d'orthogonalité et de colinéarité : la forme générale (L1, L2, L5) est la plus complète ; le vecteur nul est colinéaire et orthogonal à tout vecteur.
 - **F8, équations** : ax + by = c (L2) contre ax + by + c = 0 (les autres) ; attention au signe de c dans la distance.
 
-## Hors programme PTSI et PT (18 lignes marquées `HP PT/PTSI`)
+## Hors programme PTSI et PT
 
-- R70 : Inégalité de Cauchy-Schwarz dans le plan, cas d'égalité
-- R222 : Autres systèmes de coordonnées (cylindriques, sphériques) utiles en modélisation
-- R228 : Orientation d'un plan de l'espace par un vecteur normal
-- R243 : Inégalité de Cauchy-Schwarz dans l'espace, cas d'égalité
-- R246 : La projection orthogonale (sur un plan ou une droite) est linéaire
-- R250 : Formules de changement de base orthonormée dans le plan
-- R252 : Matrice dont les colonnes forment une base orthonormée : l'inverse est la transposée
-- R282 : Identité de Lagrange
-- R283 : Formule du double produit vectoriel
-- R357 : Plan médiateur d'un segment
-- R358 : Le plan médiateur est le plan perpendiculaire à (AB) passant par le milieu ; vecteur normal AB
-- R359 : Plan médiateur : ensemble des M tels que IM·AB = 0
-- R386 : Perpendiculaire commune à deux droites non parallèles : existence, unicité, description
-- R388 : Déterminer la perpendiculaire commune à deux droites non parallèles
-- R389 : Perpendiculaire commune et distance de deux droites données par des équations
-- R390 : Déterminer une perpendiculaire commune à deux droites parallèles
-- R391 : Perpendiculaire commune à deux droites parallèles passant par le milieu de [AB]
-- R392 : Distance entre deux droites parallèles ou non parallèles
+Seules des démonstrations sont marquées : voir la règle en fin de fichier.
 
 Choix faits, à connaître :
 - Inégalité de Cauchy-Schwarz : au programme PT, non marquée. Inégalité triangulaire : au programme (module d'un nombre complexe, cas d'égalité), non marquée.
 - Rotation vectorielle du plan et sa matrice : au programme comme exemple de matrice d'application linéaire, non marquées. Le reste de la partie X (isométries du plan et de l'espace) est au programme PT, non marqué. Boule : au programme, non marquée.
 - Déterminant de deux ou trois vecteurs : le théorème d'indépendance de la base n'est pas marqué. Le mot « déterminant » comme synonyme de produit mixte n'est pas marqué.
-- Médiatrice, théorème de Pythagore, cercle circonscrit : acquis du collège, non marqués. Plan médiateur : marqué.
+- Médiatrice, théorème de Pythagore, cercle circonscrit : acquis du collège, non marqués. Plan médiateur : non marqué.
 - Symétrie, bilinéarité, trilinéarité et expressions en coordonnées dans l'espace : énoncés au programme, démonstrations hors programme. Les preuves des sources sont gardées, avec cette mention à l'Annexe A.
 
 ## Changements de notation
@@ -156,15 +139,10 @@ Recopiées telles quelles et signalées par le rédacteur ; l'agent 3b les corri
 - Pages sans notion propre : L3 p. 1, 2 et 28 (couverture, titre, page vide), L5 p. 1 (sommaire).
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
-- Mention retirée : .
-- Mention ajoutée : .
-- Mention réécrite (y compris démonstrations) : .
 - Titres raccourcis, car la mention faisait déborder le cartouche : R358, R386, R388, R390.
 - Mains des figures R208 et R259 remplacées par des trièdres.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R89, R307.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R89, R307 (aucun programme n'en parle ; un manuel les dit hors programme).
-- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R234, R237, R238, R269, R272, R273, R292, R293, R297.
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : démonstrations des propriétés du produit scalaire, du produit vectoriel et du produit mixte dans l'espace (PTSI) : R234, R237, R238, R269, R272, R273, R292, R293, R297.
+- Mention retirée le 23/12/2026 (dernière révision) : R222, R282, R283, R357, R358, R359, R386, R388, R389, R390, R391, R392.

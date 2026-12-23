@@ -154,13 +154,13 @@ Soient $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal B=(e_1,\dots,e_n
 \subsubsection{Matrices échelonnées}
 
 % [R515]
-\begin{defn}{Matrice échelonnée par colonnes (hors programme PTSI et PT)}{R515}
+\begin{defn}{Matrice échelonnée par colonnes}{R515}
 On dit qu'une matrice est \textbf{échelonnée par rapport aux colonnes} lorsque le nombre de zéros commençant une colonne croît strictement colonne après colonne, jusqu'à ce qu'il ne reste plus que des zéros. Autrement dit, la matrice transposée est échelonnée par rapport aux lignes.
 \end{defn}
 \renvoiexemple{R515}{forme d'une matrice échelonnée par colonnes}
 
 % [R516]
-\begin{defn}{Matrice échelonnée, seconde définition (hors programme PTSI et PT)}{R516}
+\begin{defn}{Matrice échelonnée, seconde définition}{R516}
 Soit $A=(a_{ij})\in\mathcal M_{n,p}(\K)$. On dit que $A$ est \textbf{échelonnée} lorsqu'elle présente un « triangle » de zéros au-dessous de la diagonale principale, c'est-à-dire $a_{ij}=0$ pour tous $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$ tels que $i>j$. On notera que $n\ge p$. Le cas $n=p$ correspond à une matrice triangulaire supérieure.
 \end{defn}
 
@@ -169,14 +169,14 @@ Les définitions~\ref{e:R515} et~\ref{e:R516} ne désignent pas le même objet :
 \end{encadre}
 
 % [R517]
-\begin{prop}{Rang d'une matrice échelonnée par colonnes (hors programme PTSI et PT)}{R517}
+\begin{prop}{Rang d'une matrice échelonnée par colonnes}{R517}
 Le rang d'une matrice échelonnée par colonnes (au sens de la définition~\ref{e:R515}) est égal au nombre de ses colonnes non nulles.
 \end{prop}
 \principe{remarquer que les vecteurs colonnes non nuls sont linéairement indépendants, grâce à la forme échelonnée.}
 \renvoipreuve{R517}
 
 % [R518]
-\begin{thm}{Rang d'une matrice échelonnée sans pivot nul (hors programme PTSI et PT)}{R518}
+\begin{thm}{Rang d'une matrice échelonnée sans pivot nul}{R518}
 Soit $A$ une matrice échelonnée (au sens de la définition~\ref{e:R516}) de $\mathcal M_{n,p}(\K)$. On suppose que $a_{i,i}\neq0$ pour tout $i\in\intn{1}{p}$. Alors $\mathrm{rg}(A)=p$. \corrsource
 
 Autrement dit, le rang d'une matrice échelonnée de $p$ colonnes, dont aucun pivot n'est nul, est $p$.

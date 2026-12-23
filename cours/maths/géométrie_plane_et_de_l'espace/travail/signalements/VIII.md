@@ -34,12 +34,8 @@ FIGURE FAITE (TikZ) | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R3
 
 ## Autres
 
-
 - Aucun énoncé complété au sens des décisions ; R365 réunit L6 (existence, unicité) et L5 (point le plus proche), L5 construisant H comme intersection de la perpendiculaire.
 - R365 : existence et unicité sans preuve dans les sources ; seule la preuve du point le plus proche est donnée. R362, R366, R386, R392 : sans preuve dans les sources.
 - R371 : les renvois vers les autres parties pointent les sections du plan (étiquettes des méthodes des autres parties non connues du rédacteur).
 - R377, méthode 3 : la source écrit d(M_0,D)^2 = ||M_0M||^2 avant de prendre le minimum (abus d'écriture conservé).
 - Fautes de frappe de français corrigées (« On a obtient » L7 p.10, « Prend » L7 p.23).
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention « (hors programme PTSI et PT) » ajoutée : R386, R388, R389, R390, R391, R392.

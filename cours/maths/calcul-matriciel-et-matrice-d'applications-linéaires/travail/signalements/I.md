@@ -42,7 +42,3 @@ ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R38 (L3 p.8) : produits et puissances.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R13, R14, R15.

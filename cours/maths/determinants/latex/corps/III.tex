@@ -61,7 +61,7 @@ On retrouve immédiatement le déterminant d'une matrice triangulaire par dével
 Dans le cas de deux blocs diagonaux, on note $A_1$ et $A_2$ ces blocs.
 
 % [R230]
-\begin{thm}{Déterminant triangulaire par blocs (hors programme PTSI et PT)}{R230}
+\begin{thm}{Déterminant triangulaire par blocs}{R230}
 Soient $r\ge1$, des entiers $p_1,\dots,p_r\ge1$ et des matrices $A_1\in\mathcal M_{p_1}(\K),\dots,A_r\in\mathcal M_{p_r}(\K)$. Alors
 \[\begin{vmatrix}A_1&\star&\cdots&\star\\&\ddots&\ddots&\vdots\\&&\ddots&\star\\&&&A_r\end{vmatrix}=\begin{vmatrix}A_1&&&\\\star&\ddots&&\\\vdots&\ddots&\ddots&\\\star&\cdots&\star&A_r\end{vmatrix}=\det(A_1)\times\cdots\times\det(A_r),\]
 les blocs notés $\star$ étant quelconques. En particulier, le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux.
@@ -70,17 +70,17 @@ les blocs notés $\star$ étant quelconques. En particulier, le déterminant d'u
 \renvoipreuve{R233}
 
 % [R231]
-\begin{prop}{Cas de deux blocs diagonaux (hors programme PTSI et PT)}{R231}
+\begin{prop}{Cas de deux blocs diagonaux}{R231}
 Soient $n,p\ge1$, $A_1\in\mathcal M_n(\K)$, $U\in\mathcal M_{n,p}(\K)$, $A_2\in\mathcal M_p(\K)$ et $A=\begin{pmatrix}A_1&U\\0&A_2\end{pmatrix}$. Alors $\det A=\det A_1\times\det A_2$.
 \end{prop}
 
 % [R232]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Ce résultat est utilisé à tour de bras dès lors qu'il est question de sous-espaces stables.
 \end{encadre}
 
 % [R235]
-\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+\begin{encadre}{Mise en garde}
 En général,
 \[\det\begin{pmatrix}A&B\\C&D\end{pmatrix}\neq\det(A)\det(D)-\det(B)\det(C),\]
 même pour des blocs carrés.
@@ -237,7 +237,7 @@ Les déterminants \textbf{tridiagonaux} sont un exemple typique de développemen
 \subsubsection{Déterminant de Vandermonde}
 
 % [R301]
-\begin{propriete}{Déterminant de Vandermonde et inversibilité (hors programme PTSI et PT)}{R301}
+\begin{propriete}{Déterminant de Vandermonde et inversibilité}{R301}
 Soient $n\ge1$ et $x_1,\dots,x_n\in\K$. On note $V_n(x_1,\dots,x_n)$ le \textbf{déterminant de Vandermonde}
 \[V_n(x_1,\dots,x_n)=\begin{vmatrix}1&x_1&x_1^2&\cdots&x_1^{n-1}\\\vdots&\vdots&\vdots&&\vdots\\1&x_n&x_n^2&\cdots&x_n^{n-1}\end{vmatrix}.\]
 Alors $V_n(x_1,\dots,x_n)=\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)$. En particulier, la matrice de Vandermonde de $x_1,\dots,x_n$ est inversible si et seulement si $x_1,\dots,x_n$ sont deux à deux distincts.
@@ -246,6 +246,6 @@ Alors $V_n(x_1,\dots,x_n)=\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)$. En parti
 \renvoipreuve{R303}
 
 % [R302]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Si l'on veut seulement la condition nécessaire et suffisante d'inversibilité des matrices de Vandermonde, le calcul du déterminant est bien trop compliqué.
 \end{encadre}

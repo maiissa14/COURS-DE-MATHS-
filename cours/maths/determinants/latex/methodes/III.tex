@@ -24,7 +24,7 @@ Ces règles permettent soit de prouver que le déterminant est nul, soit d'intro
 % [R239]
 \begin{methode}{Calcul par triangulation (pivot de Gauss)}{R239}
 \seraccrocheA{III.A.3}
-\Pour calculer un déterminant par triangulation, on le ramène, par des opérations élémentaires sur les lignes ou les colonnes, à un déterminant triangulaire (éventuellement triangulaire par blocs, hors programme PTSI et PT), comme on échelonne un système linéaire ; on fait alors le produit des coefficients diagonaux.
+\Pour calculer un déterminant par triangulation, on le ramène, par des opérations élémentaires sur les lignes ou les colonnes, à un déterminant triangulaire (éventuellement triangulaire par blocs), comme on échelonne un système linéaire ; on fait alors le produit des coefficients diagonaux.
 
 Attention, les opérations du pivot modifient le déterminant (ci-dessous pour les lignes, de même pour les colonnes) :
 \begin{itemize}
@@ -65,7 +65,7 @@ Ainsi $\gamma_{1,1}=+\Delta_{1,1}$, $\gamma_{1,2}=-\Delta_{1,2}$, $\gamma_{2,1}=
 \item Si la somme des coefficients de chaque ligne donne le même résultat, on remplace la première colonne par la somme des colonnes, on annule tous ses coefficients sauf un, puis on développe par rapport à cette colonne.
 \item Pour un déterminant $D_n$ d'ordre $n$, on peut utiliser une méthode implicite : en développant, on met en évidence une relation de récurrence entre $D_n$ et $D_{n-1}$ (ou $D_{n-2}$), puis on trouve le résultat à l'ordre $n$ par un raisonnement en cascade ou par récurrence.
 \end{itemize}
-Pour les matrices triangulaires par blocs, voir le théorème~\ref{e:R230} : son déterminant est le produit des déterminants des blocs diagonaux (hors programme PTSI et PT).
+Pour les matrices triangulaires par blocs, voir le théorème~\ref{e:R230} : son déterminant est le produit des déterminants des blocs diagonaux.
 \end{methode}
 
 % [R280]

@@ -5,10 +5,6 @@
 - Aucune contradiction Cn sur les lignes R95 à R160.
 - Différences de forme : F2 (médiatrice définie par l'équidistance, R104 ; perpendiculaire au milieu en théorème, R105), F4 (distance : minimum et longueur M0H, R153), F8 (ax + by = c de L2 réécrit ax + by + c = 0 : R121, R130, R148, R157 ; les exemples numériques gardent leur forme d'origine).
 
-## Hors programme
-
-- Aucune notion hors programme dans la partie III.
-
 ## Énoncés complétés ou précisés
 
 - R98 (L3 p.19) : « orthogonal à un vecteur de la droite » remplacé par « vecteur directeur » (version L1 p.8, décision du tableau).

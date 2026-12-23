@@ -13,7 +13,7 @@
 - Ker(u - λ id) et Ker(λ id - u) : même ensemble.
 
 ## Hors programme
-Critère retenu : est marquée hors programme une notion, un résultat général ou une technique qui n'apparaît dans aucun des deux programmes et qui n'est pas la simple application d'un résultat qui y figure.
+Critère retenu : voir « Règle « hors programme » en vigueur » en fin de fichier.
 - Hors programme : endomorphismes qui commutent et sous-espaces propres, formule générale des coefficients de χ, matrice compagnon, polynôme caractéristique de l'endomorphisme induit, sous-espace stable d'une matrice réelle, combinaison linéaire de projecteurs, trace des puissances, trigonalisation effective (le programme PT l'exclut), indice de nilpotence et caractérisation des nilpotents, suites récurrentes d'ordre quelconque, systèmes différentiels.
 - Non marqués : transposée et spectre, sommes de lignes, matrice de rang 1, unique valeur propre, puissances (applications directes) ; suites récurrentes d'ordre 2, équation différentielle d'ordre 2 à coefficients constants, éléments nilpotents (programme PTSI) ; théorème spectral (programme PT).
 - Énoncés au programme dont seule la démonstration ne l'est pas : critère de trigonalisabilité (R154), théorème spectral (R132). Aucune mention à côté du titre.
@@ -34,8 +34,7 @@ R26 (E non réduit à 0), R27 et R28 (F et G non réduits à 0), R42 (dimension 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
 - Figure R29 (projection sur F parallèlement à G) faite en TikZ. Rien d'autre n'est modifié.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R24, R25, R88, R89, R115, R156.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R24, R25, R88, R89.
-- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R154.
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : caractérisations d'une somme directe de plus de trois sous-espaces (PT) : R41, R42 ; démonstration de « trigonalisable si et seulement si le polynôme caractéristique est scindé » (PT) : R154 ; trigonalisation effective (PT) : R159 à R163, R174, R182.
+- Mention retirée le 23/12/2026 (dernière révision) : R97, R98, R108, R165, R167, R168, R169, R170, R178, R179, R180, R181, R183.

@@ -36,6 +36,5 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 ## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
 - R454 (L7 p.6) : polynôme caractéristique de la matrice compagnon. Corrigé trouvé : L4 p.8-9 du chapitre réduction des endomorphismes.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R453.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R421, R422, R423, R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436.

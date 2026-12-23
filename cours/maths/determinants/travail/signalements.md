@@ -72,6 +72,9 @@ FIGURE FAITE (TikZ) | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règ
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R54 (L5 p.4) : déterminants, matrices littérales 2×2.
 
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R99.
+
 ## Partie II
 
 # Signalements — partie II
@@ -120,8 +123,8 @@ FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires
 - R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
 - R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R123, R170, R199.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R108, R114, R122, R124, R133, R171, R172, R173, R174, R175, R189, R200, R201.
 
 ## Partie III
 
@@ -191,6 +194,9 @@ FIGURE FAITE (TikZ) | corps/III.tex | R259 | III.B.1 | après le renvoi à la m�
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R248 (L5 p.12) : quatre déterminants par triangulation.
 
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R223, R233.
+
 ## Partie IV
 
 # Signalements — partie IV
@@ -237,8 +243,8 @@ FIGURE FAITE (TikZ) | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R325 (L5 p.17-18) : base selon a, b : « exercice » final non corrigé.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R367, R368.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R359.
 
 ## Partie V
 
@@ -277,8 +283,8 @@ ERREUR | R400 | corps/V.tex | L6 p.5 | « une forme n-alternée » | « une form
 ## Figures
 Aucune figure insérée.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R403.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R369, R370, R371, R372, R373, R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388, R389, R390, R391, R392, R393, R394, R395, R396, R397, R398, R399, R400, R401, R402, R404, R405, R406, R408, R409, R410, R412, R413, R414, R415, R416, R419.
 
 ## Partie VI
 
@@ -320,9 +326,8 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 ## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
 - R454 (L7 p.6) : polynôme caractéristique de la matrice compagnon. Corrigé trouvé : L4 p.8-9 du chapitre réduction des endomorphismes.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R453.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R421, R422, R423, R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436.
 
 ## Partie conversion
 

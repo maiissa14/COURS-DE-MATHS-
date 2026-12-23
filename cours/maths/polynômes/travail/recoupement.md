@@ -7,7 +7,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R1 | Idée de polynôme formel : distinction entre polynôme et fonction polynomiale ; un polynôme peut s'évaluer en un nombre, une matrice, une fonction | remarque | L1:p1,L2:p2,L5:p5 | I.A.1 | mixte |
 | R2 | Polynôme à une indéterminée à coefficients dans K : expression a_0 + a_1 X + … + a_n X^n ; coefficients, indéterminée X, ensemble K[X] | définition | L2:p2,4-5,L3:p1,L4:p1,L5:p5 | I.A.1 | mixte ; version du programme (la construction formelle est à part, R6) ; ERREUR L3 p.1 et L5 p.5 : (a_0,…,a_n) dans K^n pour n+1 coefficients, lire K^(n+1) |
 | R3 | X n'est ni un nombre, ni une valeur, ni une variable : on ne dit pas « posons X = 1 » mais « évaluons en 1 » | mise en garde | L1:p2-3,L4:p1 | I.A.1 | mixte |
-| R4 | Polynômes à plusieurs indéterminées, exemple X^2 + 3XYZ + 5X^2 Y | remarque | L5:p5 | I.A.1 | HP PT/PTSI ; garder L5 |
+| R4 | Polynômes à plusieurs indéterminées, exemple X^2 + 3XYZ + 5X^2 Y | remarque | L5:p5 | I.A.1 | garder L5 |
 | R5 | Écriture somme de k=0 à +infini des a_k X^k : somme en fait finie (les coefficients sont nuls à partir d'un certain rang) | remarque | L1:p2,L2:p4-5 | I.A.1 | mixte |
 | R6 | Construction formelle : polynôme = suite presque nulle d'éléments de K (nulle à partir d'un certain rang) | définition | L1:p1,L2:p3,L5:p5 | I.A.2 | HP PT/PTSI (« la construction de K[X] est hors programme ») ; mixte ; ne pas fusionner avec R2 |
 | R7 | Somme, produit et multiplication par un scalaire de deux suites presque nulles : ce sont encore des polynômes | proposition + preuve | L1:p1-2,L2:p3,28 | I.A.2 | HP PT/PTSI (construction) ; deux preuves : L1 p.2 (sous-groupe, rang 2N) et L2 p.28 (indices n+m) |
@@ -21,7 +21,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R15 | Polynôme constant ; identification de K avec les polynômes constants ; multiplier par le scalaire revient à multiplier par le polynôme constant | définition + remarque | L1:p1,L2:p5,L4:p1,L5:p5 | I.A.4 | mixte |
 | R16 | Monôme : polynôme ayant un seul terme non nul, du type c X^k avec c non nul | définition | L2:p4,L4:p2,L5:p5 | I.A.4 | mixte |
 | R17 | Inclusion de R[X] dans C[X] | remarque | L2:p5,L4:p2 | I.A.4 | mixte |
-| R18 | Vocabulaire (culture générale) : noms selon le degré (affine, quadratique, cubique, quartique, quintique, sextique), le nombre d'indéterminées, le nombre de termes | remarque | L5:p5 | I.A.4 | HP PT/PTSI ; garder L5 |
+| R18 | Vocabulaire (culture générale) : noms selon le degré (affine, quadratique, cubique, quartique, quintique, sextique), le nombre d'indéterminées, le nombre de termes | remarque | L5:p5 | I.A.4 | garder L5 |
 | R19 | Somme de deux polynômes ; compléter par des coefficients nuls si les degrés diffèrent | définition | L1:p1,L2:p3,5,L3:p1,L4:p2,L5:p6 | I.B.1 | mixte |
 | R20 | Produit d'un polynôme par un scalaire | définition | L1:p2,L2:p3,L3:p1,L4:p2,L5:p7 | I.B.1 | mixte ; la preuve de λP = (λ a_k) comme produit par le polynôme constant est en L1 p.2 |
 | R21 | Combinaison linéaire de deux polynômes | définition | L5:p7 | I.B.1 | garder L5 |
@@ -32,14 +32,14 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R26 | Calculer un produit de polynômes en distribuant | méthode | L5:p7 | I.B.2 | garder L5 |
 | R27 | Puissances d'un polynôme, convention P^0 = 1 | définition | L2:p4 | I.B.2 | garder L2 |
 | R28 | Règles de calcul : commutativité, associativité, élément neutre (0 pour +, 1 pour ×), distributivité | proposition + preuve | L1:p2,L2:p3-4,L3:p4,L4:p2,L5:p6-7 | I.B.3 | mixte (forme la plus complète) ; preuve L1 p.2 |
-| R29 | (K[X], +, ×) est un anneau commutatif, de neutres 0 et 1 | théorème + preuve | L1:p2 | I.B.3 | HP PT/PTSI (structure d'anneau) ; garder L1 ; preuve commune avec R28 |
+| R29 | (K[X], +, ×) est un anneau commutatif, de neutres 0 et 1 | théorème + preuve | L1:p2 | I.B.3 | garder L1 ; preuve commune avec R28 |
 | R30 | Formule du binôme dans K[X] | proposition + preuve | L2:p4,L3:p4,L5:p7 | I.B.4 | mixte ; garder les hypothèses de L2 (A, B quelconques, n dans N) ; L5 suppose n non nul, P et Q non nuls (restriction inutile vu la convention P^0 = 1) ; preuve L2 : simple renvoi au cas réel, à signaler |
 | R31 | Identités remarquables : (P+Q)^2, (P-Q)^2, (P+Q)(P-Q) | propriété | L5:p7 | I.B.4 | garder L5 |
 | R32 | Formule de Bernoulli : P^n - Q^n = (P-Q) × somme de k=0 à n-1 des P^k Q^(n-1-k) | propriété | L5:p7 | I.B.4 | garder L5 ; sans preuve dans la source |
 | R33 | Composée P∘Q, notée aussi P(Q) ; somme finie ; P(X) = P ; vocabulaire « composer à droite / à gauche » | définition | L1:p4,L2:p9,L4:p2,L5:p8 | I.B.5 | mixte ; L5 suppose P et Q non nuls (inutile d'après L1, L2, L4) |
 | R34 | Compatibilité : (λA + μB)∘P = λ(A∘P) + μ(B∘P) et (AB)∘P = (A∘P)(B∘P) | propriété | L2:p9 | I.B.5 | garder L2 ; preuve « similaire » à celle de R80 |
 | R35 | Ne pas confondre P(X+1), composée, et le produit de P par X+1, que l'on écrit (X+1)P | mise en garde | L5:p8 | I.B.5 | garder L5 |
-| R36 | Conjugué d'un polynôme de C[X] : on conjugue les coefficients ; conjugué de λP+Q, de PQ, de P∘Q ; le conjugué de X est X | définition + propriété | L1:p5 | I.B.6 | HP PT/PTSI ; garder L1 ; sans preuve dans la source |
+| R36 | Conjugué d'un polynôme de C[X] : on conjugue les coefficients ; conjugué de λP+Q, de PQ, de P∘Q ; le conjugué de X est X | définition + propriété | L1:p5 | I.B.6 | garder L1 ; sans preuve dans la source |
 | R37 | Degré d'un polynôme non nul ; convention deg 0 = -infini | définition | L1:p1,L2:p5,L3:p1,L4:p1,L5:p5 | I.C.1 | mixte ; justification de l'existence du maximum en L2 p.5 ; notation d°P de L3 renommée |
 | R38 | Coefficient dominant d'un polynôme non nul ; le polynôme nul n'en a pas | définition | L1:p1-2,L2:p6,L4:p1,L5:p5 | I.C.1 | mixte |
 | R39 | Polynôme unitaire (ou normalisé) | définition | L1:p1,L2:p6,L4:p2,L5:p5 | I.C.1 | mixte |
@@ -59,7 +59,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R53 | Ce résultat serait bien plus difficile à prouver avec des fonctions ; ni les matrices carrées ni les fonctions de R dans R ne forment un ensemble intègre | remarque | L1:p3,L5:p8 | I.C.6 | mixte |
 | R54 | Deux fonctions non nulles de produit nul : f nulle avant 0 et x^2 après, g l'inverse | exemple | L5:p8 | I.C.6 | garder L5 |
 | R55 | Simplification : si AC = BC et C non nul alors A = B | corollaire + preuve | L2:p7 | I.C.6 | garder L2 |
-| R56 | Valuation d'un polynôme, convention val(0) = +infini ; val(P+Q) au moins min(val P, val Q) ; val(PQ) = val P + val Q | définition + propriété | L5:p5,7-8 | I.C.7 | HP PT/PTSI ; garder L5 ; sans preuve dans la source ; énoncé à compléter : P non nul dans la définition |
+| R56 | Valuation d'un polynôme, convention val(0) = +infini ; val(P+Q) au moins min(val P, val Q) ; val(PQ) = val P + val Q | définition + propriété | L5:p5,7-8 | I.C.7 | garder L5 ; sans preuve dans la source ; énoncé à compléter : P non nul dans la définition |
 | R57 | Divisibilité : B divise A s'il existe Q dans K[X] tel que A = BQ ; diviseur, multiple | définition | L1:p5,L2:p9,L3:p1,L4:p5,L5:p8 | II.A.1 | contradiction C2 : L5 impose B non nul, les autres non ; sinon mixte |
 | R58 | Cas B = 0 (alors A = 0, quotient quelconque) ; si B est non nul le quotient est unique | remarque + preuve | L5:p8 | II.A.1 | garder L5 ; lié à C2 |
 | R59 | (X-1)(X-2) divise (X-1)^2 (X-2)(X^2+X+1) | exemple | L2:p9 | II.A.1 | garder L2 |
@@ -70,8 +70,8 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R64 | Si B divise A, alors λB divise A pour tout scalaire λ non nul | propriété | L5:p8 | II.A.2 | garder L5 |
 | R65 | Réflexivité et transitivité de la divisibilité | propriété | L1:p5,L2:p9,L5:p9 | II.A.2 | mixte |
 | R66 | La divisibilité est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls, pas sur K[X] | propriété | L1:p5 | II.A.2 | garder L1 |
-| R67 | Polynômes associés : A = λB avec λ non nul | définition | L1:p5,L4:p5,L5:p9 | II.A.3 | HP PT/PTSI (terme absent du programme) ; mixte |
-| R68 | A et B sont associés si et seulement si A divise B et B divise A | théorème + preuve | L1:p5,L5:p9 | II.A.3 | HP PT/PTSI ; mixte ; preuve L1 p.5 |
+| R67 | Polynômes associés : A = λB avec λ non nul | définition | L1:p5,L4:p5,L5:p9 | II.A.3 | mixte |
+| R68 | A et B sont associés si et seulement si A divise B et B divise A | théorème + preuve | L1:p5,L5:p9 | II.A.3 | mixte ; preuve L1 p.5 |
 | R69 | Si A et B sont unitaires et se divisent mutuellement, alors A = B | remarque | L5:p9 | II.A.3 | garder L5 |
 | R70 | Théorème de la division euclidienne : A et B dans K[X], B non nul ; existence et unicité de (Q,R) avec A = BQ + R et deg R < deg B ; quotient, reste, dividende, diviseur | théorème + preuve | L1:p5-6,L2:p10,29,L3:p2,L4:p5-6,L5:p9 | II.B.1 | mixte ; trois preuves (L1 p.6 par minimalité du degré, L2 p.29 par récurrence, L4 p.5-6 par récurrence) ; ERREUR L4 p.6 : X^(n-m), lire X^(n+1-m) (3 fois), et hypothèse de récurrence à prendre forte ; ERREUR L4 p.5 : R[X] au lieu de K[X] dans l'unicité |
 | R71 | deg R < deg B signifie R = 0 ou deg R entre 0 et deg B - 1, c'est-à-dire R dans K_(b-1)[X] où b = deg B | remarque | L4:p5,L5:p9 | II.B.1 | mixte ; énoncé à compléter : b au moins 1 pour écrire K_(b-1)[X] |
@@ -84,7 +84,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R78 | Pour A et B dans R[X], A divise B dans C[X] si et seulement si A divise B dans R[X] | théorème + preuve | L1:p6 | II.B.4 | garder L1 ; énoncé à compléter : la preuve divise par A, donc cas A non nul (cas A = 0 immédiat) |
 | R79 | Évaluation de P en α ; somme finie | définition | L1:p3,L2:p8,L5:p6 | III.A.1 | mixte |
 | R80 | L'évaluation respecte combinaisons linéaires et produits : (λP+μQ)(α) = λP(α)+μQ(α), (PQ)(α) = P(α)Q(α) | proposition + preuve | L1:p3,L2:p8,28-29 | III.A.1 | mixte ; preuve L2 p.28-29 |
-| R81 | L'application d'évaluation est linéaire et est un morphisme d'anneaux de K[X] dans K ; P donne la fonction associée est un morphisme d'anneaux | remarque | L1:p3,L2:p8 | III.A.1 | HP PT/PTSI (morphisme d'anneaux) ; mixte |
+| R81 | L'application d'évaluation est linéaire et est un morphisme d'anneaux de K[X] dans K ; P donne la fonction associée est un morphisme d'anneaux | remarque | L1:p3,L2:p8 | III.A.1 | mixte |
 | R82 | Fonction polynomiale associée à un polynôme | définition | L1:p3,L2:p11,L3:p1,L4:p3,L5:p6 | III.A.2 | mixte ; notation avec tilde, souvent omise |
 | R83 | Fonctions associées à P+Q, PQ et P∘Q : somme, produit et composée des fonctions associées | propriété | L1:p3-4,L4:p3 | III.A.2 | mixte |
 | R84 | x donne x^4+5x+10 est la fonction polynomiale associée à X^4+5X+10 | exemple | L2:p11 | III.A.2 | garder L2 |
@@ -147,11 +147,11 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R141 | Fonctions symétriques élémentaires σ_1,…,σ_n ; cas n = 4 détaillé | définition | L1:p10-11,L5:p14 | III.D.4 | HP PT/PTSI ; mixte ; énoncé à placer avant R140 |
 | R142 | Les relations n'expriment pas les racines séparément ; réciproquement, à partir des σ_k, les α_i sont les racines de X^n - σ_1 X^(n-1) + … + (-1)^n σ_n | remarque | L1:p10,L5:p14 | III.D.4 | HP PT/PTSI ; mixte |
 | R143 | Polynôme unitaire de racines xy, xz, yz où x, y, z sont les racines de X^3-3X+4 | exemple + correction | L1:p11 | III.D.4 | HP PT/PTSI ; garder L1 ; ERREUR L1 p.11 : la correction cite X^3-2X+5, lire X^3-3X+4 (σ_2 = -3 et σ_3 = -4 dans la même phrase) |
-| R144 | Problème de l'interpolation | remarque | L1:p12 | III.E.1 | HP PT/PTSI ; garder L1 |
-| R145 | Polynômes de Lagrange L_1,…,L_n de points distincts x_1,…,x_n ; L_i(x_j) = 1 si i = j, 0 sinon ; écriture pour n = 3 | définition + propriété | L1:p12,L2:p35 | III.E.1 | HP PT/PTSI ; mixte ; l'écriture n = 3 va en Annexe B |
-| R146 | Polynôme d'interpolation : la somme des y_i L_i est l'unique P de K_(n-1)[X] tel que P(x_i) = y_i | théorème + preuve | L1:p12 | III.E.2 | HP PT/PTSI ; garder L1 (existence et unicité) |
-| R147 | Tout P de K_(n-1)[X] s'écrit de façon unique somme des P(x_i) L_i | théorème + preuve | L1:p12,L2:p35 | III.E.2 | HP PT/PTSI ; garder L1 ; utilisé dans la preuve de R215 |
-| R148 | Interpolation de sin(xπ/2) aux points 0, 1, 2, 3, 4 | exemple + correction | L1:p12 | III.E.2 | HP PT/PTSI ; garder L1 ; trois figures L1 p.12 (courbes des L_i, de sin(xπ/2), de L_1-L_3) à signaler ; figure faite en TikZ |
+| R144 | Problème de l'interpolation | remarque | L1:p12 | III.E.1 | garder L1 |
+| R145 | Polynômes de Lagrange L_1,…,L_n de points distincts x_1,…,x_n ; L_i(x_j) = 1 si i = j, 0 sinon ; écriture pour n = 3 | définition + propriété | L1:p12,L2:p35 | III.E.1 | mixte ; l'écriture n = 3 va en Annexe B |
+| R146 | Polynôme d'interpolation : la somme des y_i L_i est l'unique P de K_(n-1)[X] tel que P(x_i) = y_i | théorème + preuve | L1:p12 | III.E.2 | garder L1 (existence et unicité) |
+| R147 | Tout P de K_(n-1)[X] s'écrit de façon unique somme des P(x_i) L_i | théorème + preuve | L1:p12,L2:p35 | III.E.2 | garder L1 ; utilisé dans la preuve de R215 |
+| R148 | Interpolation de sin(xπ/2) aux points 0, 1, 2, 3, 4 | exemple + correction | L1:p12 | III.E.2 | garder L1 ; trois figures L1 p.12 (courbes des L_i, de sin(xπ/2), de L_1-L_3) à signaler ; figure faite en TikZ |
 | R149 | Polynôme dérivé P' : dérivée formelle, terme à terme ; réécriture somme de (k+1) a_(k+1) X^k | définition | L1:p4,L2:p16,L3:p1,L4:p3,L5:p10 | IV.A.1 | mixte |
 | R150 | La dérivée formelle ne passe pas par une limite ; pour K = R, la fonction associée à P' est la dérivée de la fonction associée à P | remarque | L1:p4,L2:p16,L4:p3,L5:p10 | IV.A.1 | mixte ; énoncé à compléter : L1 et L4 ne précisent pas K = R (programme : « pour K = R ») |
 | R151 | deg P' = deg P - 1 si P non constant ; P' = 0 si et seulement si P est constant ; deg P' au plus deg P - 1 | théorème + preuve | L1:p4,L2:p16,31,L3:p1,L4:p3,L5:p10 | IV.A.2 | mixte ; preuves L1 p.4 et L2 p.31 ; ERREUR L2 p.31 : « on en déduit que A non nul », lire A' |
@@ -212,7 +212,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R206 | Factoriser X^4+X^2+1 dans R[X], par C[X] puis par identité remarquable | exemple + correction | L3:p7 | V.C.3 | garder L3 (deux rédactions) ; ERREUR L3 p.7 : les facteurs regroupés ne sont pas conjugués, lire (X-e^(iπ/3))(X+e^(2iπ/3)) = X^2-X+1 et (X+e^(iπ/3))(X-e^(2iπ/3)) = X^2+X+1 |
 | R207 | Fonction rationnelle sur une partie infinie de K : f = P/Q avec Q sans zéro sur cette partie ; Q nécessairement non nul | définition + remarque | L2:p22 | VI.A.1 | garder L2 (c'est l'objet du programme) |
 | R208 | Exemples de fonctions rationnelles : (x^3+x^2-1)/((x-1)(x+2)), 1/(z-i), fonctions polynomiales, P/Q hors des zéros de Q | exemple | L2:p22 | VI.A.1 | garder L2 (Ex. 17 à 20) |
-| R209 | Fraction rationnelle F = P/Q d'indéterminée X, ensemble K(X) ; forme irréductible (P et Q premiers entre eux, Q unitaire) | définition | L3:p3 | VI.A.2 | HP PT/PTSI (le programme ne parle que de fonctions rationnelles) ; garder L3 ; « premiers entre eux » n'est pas défini dans les sources : à signaler |
+| R209 | Fraction rationnelle F = P/Q d'indéterminée X, ensemble K(X) ; forme irréductible (P et Q premiers entre eux, Q unitaire) | définition | L3:p3 | VI.A.2 | garder L3 ; « premiers entre eux » n'est pas défini dans les sources : à signaler |
 | R210 | Zéro et pôle d'une fraction irréductible, multiplicité ; fonction à pôles simples | définition | L2:p23,L3:p3 | VI.A.2 | mixte (« pôles simples » est dans le programme) |
 | R211 | Partie entière : existence et unicité de (E,R) avec P/Q = E + R/Q et deg R < deg Q ; E est le quotient de la division de P par Q | proposition + preuve | L2:p22-23,34,L3:p3 | VI.A.3 | mixte ; preuve L2 p.34 |
 | R212 | Partie entière nulle si deg P < deg Q ; sinon deg E = deg P - deg Q | remarque | L2:p23,L3:p8 | VI.A.3 | mixte |
@@ -240,8 +240,8 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R234 | Primitive de (x^3-2x+7)/(x^2+x-2) sur ]-2,1[ | exemple + correction | L2:p25 | VI.D.1 | garder L2 |
 | R235 | Application au calcul de dérivées n-ièmes : décomposer puis dériver chaque terme | méthode | L2:p25 | VI.D.2 | garder L2 ; méthode dégagée de l'exemple 26 |
 | R236 | Dérivée n-ième, n au moins 2, de (x^3-2x+7)/(x^2+x-2) | exemple + correction | L2:p25 | VI.D.2 | garder L2 |
-| R237 | Un polynôme de degré n est déterminé par n+1 nombres : ses coefficients, ou son coefficient dominant et ses n racines complexes, ou n+1 valeurs | remarque | L1:p11 | VII.A.1 | HP PT/PTSI (vue d'ensemble, s'appuie sur Lagrange) ; garder L1 |
-| R238 | Passer des racines aux coefficients est facile, l'inverse non : pas de formule générale par radicaux à partir du degré 5 | remarque | L1:p11 | VII.A.1 | HP PT/PTSI ; garder L1 ; résultat admis |
+| R237 | Un polynôme de degré n est déterminé par n+1 nombres : ses coefficients, ou son coefficient dominant et ses n racines complexes, ou n+1 valeurs | remarque | L1:p11 | VII.A.1 | garder L1 |
+| R238 | Passer des racines aux coefficients est facile, l'inverse non : pas de formule générale par radicaux à partir du degré 5 | remarque | L1:p11 | VII.A.1 | garder L1 ; résultat admis |
 | R239 | Évaluation d'un polynôme en une matrice carrée : P(A), polynôme en A, ensemble K[A] | définition | L1:p13 | VII.B.1 | HP PT/PTSI ; garder L1 |
 | R240 | Le polynôme constant 1 évalué en A donne I_n : pour P = X^2+3, P(A) = A^2+3 I_n | mise en garde | L1:p13 | VII.B.1 | HP PT/PTSI ; garder L1 |
 | R241 | Polynôme annulateur d'une matrice carrée ; on ne dit pas que A est « racine » de P | définition | L1:p13 | VII.B.2 | HP PT/PTSI ; garder L1 |
@@ -251,9 +251,9 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R245 | Calculer l'inverse ou les puissances d'une matrice avec un polynôme annulateur : isoler I_n ; division euclidienne de X^k et évaluation aux racines | méthode | L1:p13 | VII.B.3 | HP PT/PTSI ; garder L1 |
 | R246 | Inverse de ((1,1,1),(1,1,0),(0,1,0)) | exemple + correction | L1:p13 | VII.B.3 | HP PT/PTSI ; garder L1 |
 | R247 | Puissances de ((1,1,1),(1,0,0),(1,0,0)) | exemple + correction | L1:p13 | VII.B.3 | HP PT/PTSI ; garder L1 |
-| R248 | Pour un corps K quelconque, K[X] est intègre ; division euclidienne, factorisation par les racines, rigidité et Lagrange restent vrais | remarque | L1:p14 | VII.C.1 | HP PT/PTSI ; garder L1 |
-| R249 | Calculs de (X+1)^2 et (X+1)^3 dans F_3[X] | exemple | L1:p14 | VII.C.1 | HP PT/PTSI ; garder L1 |
-| R250 | Dans F_p[X], la dérivation pose problème : (X^p)' = 0 ; Taylor et le lien multiplicité-dérivées tombent | mise en garde | L1:p14 | VII.C.1 | HP PT/PTSI ; garder L1 |
-| R251 | Dans F_p[X], l'identification polynôme / fonction tombe : X^p et X ont la même fonction associée | remarque | L1:p14 | VII.C.1 | HP PT/PTSI ; garder L1 |
-| R252 | X^p - X est le produit des X - x, x dans F_p ; X^p-X+1 n'a pas de racine dans F_p | exemple + correction | L1:p14 | VII.C.2 | HP PT/PTSI ; garder L1 |
-| R253 | Toute fonction de F_p dans F_p est polynomiale | théorème + preuve | L1:p14 | VII.C.2 | HP PT/PTSI ; garder L1 ; preuve par les polynômes de Lagrange |
+| R248 | Pour un corps K quelconque, K[X] est intègre ; division euclidienne, factorisation par les racines, rigidité et Lagrange restent vrais | remarque | L1:p14 | VII.C.1 | garder L1 |
+| R249 | Calculs de (X+1)^2 et (X+1)^3 dans F_3[X] | exemple | L1:p14 | VII.C.1 | garder L1 |
+| R250 | Dans F_p[X], la dérivation pose problème : (X^p)' = 0 ; Taylor et le lien multiplicité-dérivées tombent | mise en garde | L1:p14 | VII.C.1 | garder L1 |
+| R251 | Dans F_p[X], l'identification polynôme / fonction tombe : X^p et X ont la même fonction associée | remarque | L1:p14 | VII.C.1 | garder L1 |
+| R252 | X^p - X est le produit des X - x, x dans F_p ; X^p-X+1 n'a pas de racine dans F_p | exemple + correction | L1:p14 | VII.C.2 | garder L1 |
+| R253 | Toute fonction de F_p dans F_p est polynomiale | théorème + preuve | L1:p14 | VII.C.2 | garder L1 ; preuve par les polynômes de Lagrange |

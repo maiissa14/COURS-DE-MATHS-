@@ -101,12 +101,12 @@ Multiplier à droite par $T_{i,j}(\lambda)$ modifie la colonne $C_j$ (et non la 
 \subsubsection{Matrices équivalentes par lignes}
 
 % [R73]
-\begin{defn}{Matrices équivalentes par lignes (hors programme PTSI et PT)}{R73}
+\begin{defn}{Matrices équivalentes par lignes}{R73}
 Soient $A,B\in\mathcal{M}_{n,p}(\K)$. On dit que $A$ et $B$ sont \textbf{équivalentes par lignes} lorsque l'une peut être obtenue à partir de l'autre par une suite finie d'opérations élémentaires sur les lignes. On note alors $A\underset{L}{\sim}B$.
 \end{defn}
 
 % [R74]
-\begin{encadre}{Notation (hors programme PTSI et PT)}
+\begin{encadre}{Notation}
 Pour $A,B\in\mathcal{M}_{n,p}(\K)$, on note $A\sim B$ lorsque $B$ s'obtient à partir de $A$ par un nombre fini d'opérations élémentaires sur les lignes ou sur les colonnes.
 
 Les sources n'emploient pas toutes le symbole $\sim$ dans le même sens (lignes seules, colonnes, ou lignes et colonnes) ; le programme officiel n'en fixe aucun. Dans ce cours, $\underset{L}{\sim}$ désigne les opérations sur les lignes seules et $\sim$ les opérations sur les lignes ou les colonnes.
@@ -115,7 +115,7 @@ Les sources n'emploient pas toutes le symbole $\sim$ dans le même sens (lignes 
 \subsubsection{Formes échelonnées}
 
 % [R75]
-\begin{defn}{Matrice échelonnée, échelonnée réduite par lignes (hors programme PTSI et PT)}{R75}
+\begin{defn}{Matrice échelonnée, échelonnée réduite par lignes}{R75}
 Soit $A\in\mathcal{M}_{n,p}(\K)$. On dit que $A$ est \textbf{échelonnée} (par lignes) lorsque le nombre de zéros commençant une ligne croît strictement ligne par ligne jusqu'à ce qu'il ne reste plus que des zéros.
 
 On dit que $A$ est \textbf{échelonnée réduite} lorsqu'elle est échelonnée et que de plus :
@@ -133,7 +133,7 @@ Avec cette définition, les pivots ne sont pas nécessairement sur la diagonale.
 \renvoiexemple{R76}{forme échelonnée et forme échelonnée réduite}
 
 % [R77]
-\begin{defn}{Matrice échelonnée par rapport aux colonnes (hors programme PTSI et PT)}{R77}
+\begin{defn}{Matrice échelonnée par rapport aux colonnes}{R77}
 Soit $A\in\mathcal{M}_{n,p}(\K)$. On dit que $A$ est \textbf{échelonnée par rapport aux colonnes} lorsque le nombre de zéros commençant une colonne croît strictement colonne après colonne, jusqu'à ce qu'il ne reste plus que des zéros. Autrement dit, la matrice transposée $A^T$ est échelonnée par rapport aux lignes.
 \end{defn}
 
@@ -143,7 +143,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$. On dit que $A$ est \textbf{échelonnée par ra
 \subsubsection{Forme échelonnée réduite d'une matrice}
 
 % [R79]
-\begin{thm}{Existence et unicité de la forme échelonnée réduite (hors programme PTSI et PT)}{R79}
+\begin{thm}{Existence et unicité de la forme échelonnée réduite}{R79}
 Soit $A\in\mathcal{M}_{n,p}(\K)$. Il existe une unique matrice échelonnée réduite $U\in\mathcal{M}_{n,p}(\K)$ obtenue à partir de $A$ par des opérations élémentaires sur les lignes.
 \end{thm}
 \principe{(existence) choisir un pivot dans la première colonne et l'amener en première ligne ; éliminer les termes sous le pivot ; recommencer sur la sous-matrice restante jusqu'à obtenir une forme échelonnée ; rendre les pivots égaux à $1$, puis éliminer les termes au-dessus des pivots. L'unicité est admise.}
@@ -152,7 +152,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$. Il existe une unique matrice échelonnée réd
 Ce théorème permet de se ramener, par des opérations élémentaires, à des matrices dont la structure est beaucoup plus simple : les matrices échelonnées réduites.
 
 % [R80]
-L'algorithme de Gauss fournit un procédé pratique de passage à la forme échelonnée, puis à la forme échelonnée réduite (hors programme PTSI et PT pour la forme réduite).
+L'algorithme de Gauss fournit un procédé pratique de passage à la forme échelonnée, puis à la forme échelonnée réduite.
 \renvoimethode{R80}{algorithme de Gauss}
 
 % [R81]

@@ -54,12 +54,12 @@ Règles HP : voir `decisions.md`. Une ligne « + preuve » donne une balise dans
 | R46 | Résoudre un système échelonné (méthode 5.2) | méthode | L2:p5 | II.C.3 | garder L2 |  |
 | R47 | Résolution de trois systèmes échelonnés à quatre inconnues | exemple | L2:p5 | II.C.3 | garder L2 |  |
 | R48 | Trois systèmes échelonnés à résoudre (mini-exercice 2) | exercice sans correction | L3:p9 | II.C.3 | écarté : sans correction |  |
-| R49 | Système échelonné réduit | définition | L3:p6 | II.C.4 | HP PT/PTSI ; garder L3 |  |
-| R50 | Les systèmes échelonnés réduits sont particulièrement simples à résoudre | remarque | L3:p6 | II.C.4 | HP PT/PTSI ; garder L3 |  |
-| R51 | Résolution d'un système échelonné réduit à quatre inconnues (exemple 7 de L3) | exemple | L3:p7 | II.C.4 | HP PT/PTSI ; garder L3 |  |
+| R49 | Système échelonné réduit | définition | L3:p6 | II.C.4 | garder L3 |  |
+| R50 | Les systèmes échelonnés réduits sont particulièrement simples à résoudre | remarque | L3:p6 | II.C.4 | garder L3 |  |
+| R51 | Résolution d'un système échelonné réduit à quatre inconnues (exemple 7 de L3) | exemple | L3:p7 | II.C.4 | garder L3 |  |
 | R52 | Écrire des systèmes échelonnés, réduits ou non (mini-exercice 1) | exercice sans correction | L3:p9 | II.C.4 | écarté : sans correction |  |
 | R53 | Tout système linéaire est équivalent à un système échelonné (th. 5.4) | théorème | L2:p3,L3:p8 | II.D.1 | garder L2 ; aucune preuve complète dans les sources ; avec la définition R38, vrai à permutation près des inconnues (L2:p6) : à signaler |  |
-| R54 | Tout système linéaire se ramène à un système échelonné réduit | propriété | L3:p8,L3:p9 | II.D.1 | HP PT/PTSI ; garder L3 ; ligne séparée de R53 (conclusion plus forte) |  |
+| R54 | Tout système linéaire se ramène à un système échelonné réduit | propriété | L3:p8,L3:p9 | II.D.1 | garder L3 ; ligne séparée de R53 (conclusion plus forte) |  |
 | R55 | Pivot choisi à une étape de l'algorithme | définition | L1:p13,L2:p6,L3:p8 | II.D.2 | mixte ; L1 et L3 le choisissent dans la colonne de x_1, L2 parmi tous les coefficients non nuls (choix de méthode, pas une contradiction) |  |
 | R56 | Algorithme du pivot, présentation générale : colonne de x_1 nulle ou non, échange, élimination, itération | méthode | L1:p12-14 | II.D.2 | garder L1 |  |
 | R57 | Correspondance entre les solutions de (S) et celles du système réduit à p−1 inconnues, formule (*) | propriété + preuve | L1:p13-14 | II.D.2 | garder L1 ; justification de L1:p14 en Annexe A ; ERREUR (S) pour (S chapeau) |  |
@@ -67,8 +67,8 @@ Règles HP : voir `decisions.md`. Une ligne « + preuve » donne une balise dans
 | R59 | Conseils pratiques pour l'algorithme de Gauss | remarque | L2:p6 | II.D.2 | garder L2 |  |
 | R60 | Résoudre un système linéaire quelconque en deux étapes (méthode 5.4) | méthode | L2:p7 | II.D.2 | garder L2 |  |
 | R61 | Résolution d'un système de 4 équations à 3 inconnues | exemple | L2:p7 | II.D.2 | garder L2 |  |
-| R62 | Du système échelonné au système échelonné réduit : parties A, B et C | méthode | L3:p8-9 | II.D.2 | HP PT/PTSI pour le passage à la forme réduite ; garder L3, étapes tirées de la description sur l'exemple |  |
-| R63 | Pivot de Gauss complet sur un système de 3 équations à 4 inconnues | exemple | L3:p8-9 | II.D.2 | HP PT/PTSI pour la partie B ; garder L3 |  |
+| R62 | Du système échelonné au système échelonné réduit : parties A, B et C | méthode | L3:p8-9 | II.D.2 | garder L3, étapes tirées de la description sur l'exemple |  |
+| R63 | Pivot de Gauss complet sur un système de 3 équations à 4 inconnues | exemple | L3:p8-9 | II.D.2 | garder L3 |  |
 | R64 | Deux systèmes à résoudre par le pivot de Gauss (mini-exercice 4) | exercice sans correction | L3:p10 | II.D.2 | écarté : sans correction |  |
 | R65 | Un système linéaire a aucune, une seule ou une infinité de solutions | théorème | L2:p3,L3:p6 | II.D.3 | mixte (même propriété) ; preuve renvoyée par L3 à un autre chapitre : pas de preuve |  |
 | R66 | Deux solutions différentes donnent une infinité de solutions | remarque | L3:p6 | II.D.3 | garder L3 |  |

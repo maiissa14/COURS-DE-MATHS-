@@ -37,7 +37,3 @@ FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après 
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R321 (L4 p.10) : hyperplan de R^4.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R312, R313, R317.

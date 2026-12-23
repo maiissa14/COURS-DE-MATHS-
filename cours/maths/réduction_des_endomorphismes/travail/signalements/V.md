@@ -42,3 +42,6 @@ ERREUR | R184 | preuves/V.tex | L2:p17 | « donc y(t) = (γ_1 t + γ_2) e^(λt) 
 
 - Aucune figure à extraire, aucun exercice sans correction dans les lignes de la partie V.
 - R177 : la preuve renvoie au théorème R178 (cas ℓ = 2).
+
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R174, R182.

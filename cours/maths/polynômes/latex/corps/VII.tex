@@ -7,7 +7,7 @@ Cette partie rassemble les différentes descriptions d'un polynôme, les polynô
 \subsubsection{Coefficients, racines ou valeurs}
 
 % [R237]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Soit $P\in\C[X]$ non nul de degré $n$. On peut déterminer $P$ entièrement de trois manières.
 \begin{itemize}
 \item Par définition, $P$ est entièrement déterminé par ses coefficients : $P=a_nX^n+\dots+a_1X+a_0$.
@@ -18,7 +18,7 @@ Dans les trois cas, $P$ est entièrement déterminé par une collection de $n+1$
 \end{encadre}
 
 % [R238]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Supposons $P$ unitaire, c'est-à-dire $a_n=1$. Connaître $P$ revient à connaître au choix ses coefficients $a_0,\dots,a_{n-1}$ ou ses racines $\alpha_1,\dots,\alpha_n$. On modifie $P=X^n+a_{n-1}X^{n-1}+\dots+a_0=(X-\alpha_1)\dots(X-\alpha_n)$ quand on modifie l'ordre des coefficients, mais pas quand on modifie l'ordre des racines, indiscernables par commutativité de $\K[X]$. Il y a ainsi autant d'information dans la collection ordonnée des coefficients que dans la collection non ordonnée des racines, alors qu'on manipule $n$ nombres dans les deux cas.
 
 On ne connaît cependant pas $P$ de la même manière selon qu'on connaît les uns ou les autres. Quand on connaît $\alpha_1,\dots,\alpha_n$, il suffit de développer le produit pour calculer $a_0,\dots,a_{n-1}$ : ce sont les relations coefficients-racines, qui donnent à toutes les racines le même rôle. En sens inverse, on ne sait pas calculer les racines à partir des coefficients, et cela est fortement lié à l'indiscernabilité des racines. Des formules exprimant les racines à partir des coefficients à l'aide des symboles $+$, $\times$, $\div$ et $\sqrt[k]{\cdot}$, comme pour les polynômes de degré 2, existent jusqu'au degré $n=4$ ; à partir de $n=5$, un théorème profond (admis) énonce qu'aucune formule ne saurait convenir.
@@ -82,7 +82,7 @@ Dans la suite, $p$ désigne un nombre premier fixé (et non plus un nombre de ra
 \subsubsection{Ce qui est conservé, ce qui est perdu}
 
 % [R248]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Dans cette remarque, $\K$ désigne un corps quelconque. On a construit $\K[X]$ pour $\K\in\{\R,\C\}$, mais n'importe quel corps aurait convenu. Pour tout corps $\K$, l'anneau $\K[X]$ est commutatif intègre et les résultats suivants sont conservés :
 \begin{itemize}
 \item le théorème de la division euclidienne ;
@@ -93,25 +93,25 @@ Dans cette remarque, $\K$ désigne un corps quelconque. On a construit $\K[X]$ p
 Certains phénomènes dépendent tout de même de $\K$.
 \end{encadre}
 % [R249]
-\renvoiexemple{R249}{calculs de puissances à coefficients dans un corps à trois éléments, hors programme PTSI et PT}
+\renvoiexemple{R249}{calculs de puissances à coefficients dans un corps à trois éléments}
 
 % [R250]
-\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+\begin{encadre}{Mise en garde}
 La dérivation pose problème dans $\mathbb F_p[X]$. Par exemple, $(X^p)'=\overline pX^{p-1}=\overline0$ alors que $X^p$ n'est pas constant. Il n'est donc pas vrai que $\deg(P')=\deg(P)-1$ pour tout $P\in\mathbb F_p[X]$ non constant. La formule de Taylor tombe également, et avec elle la possibilité de calculer les multiplicités à partir des polynômes dérivés. En effet, $p$ divise $k!$ pour tout $k\ge p$, donc $\overline{k!}=\overline0$ et on ne peut pas diviser par $\overline0$.
 \end{encadre}
 
 % [R251]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Les fonctions de $\R$ dans $\R$ ne sont pas toutes polynomiales, mais au moins tout polynôme peut être identifié à la fonction polynomiale qui lui est associée. Sur $\mathbb F_p$, c'est l'inverse : toute fonction est polynomiale, mais le théorème d'identification tombe. Par exemple, les polynômes $X^p$ et $X$ sont distincts, mais $x^p=x$ pour tout $x\in\mathbb F_p$ d'après le petit théorème de Fermat.
 \end{encadre}
 
 \subsubsection{Racines et fonctions sur le corps fini}
 
 % [R252]
-\renvoiexemple{R252}{les racines dans le corps fini, hors programme PTSI et PT}
+\renvoiexemple{R252}{les racines dans le corps fini}
 
 % [R253]
-\begin{thm}{Toute fonction est polynomiale (hors programme PTSI et PT)}{R253}
+\begin{thm}{Toute fonction est polynomiale}{R253}
 Le morphisme d'anneaux $P\longmapsto\widetilde P$ est surjectif de $\mathbb F_p[X]$ sur $\mathbb F_p^{\mathbb F_p}$. En d'autres termes, toute fonction de $\mathbb F_p$ dans $\mathbb F_p$ est polynomiale.
 \end{thm}
 \principe{(1) Considérer les polynômes de Lagrange associés aux $p$ éléments de $\mathbb F_p$. (2) Les combiner avec pour coefficients les valeurs de la fonction donnée. (3) Vérifier que la fonction polynomiale obtenue coïncide avec cette fonction.}

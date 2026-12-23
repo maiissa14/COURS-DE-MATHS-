@@ -36,7 +36,3 @@ ERREUR | R153 | preuves/IV.tex | L1 p.4 | preuve étiquetée (iii) | (ii) | num�
 ERREUR | R162 | corps/IV.tex | L5 p.11 | la formule ne convient pas pour le polynôme nul | elle convient aussi | L1 p.4 et L2 p.18, voir C4
 ERREUR | R167 | preuves/IV.tex | L4 p.7 | dernier terme de Q divisé par i! | n! | terme (X−α)^{n−m}, P^{(n)} ; écriture correcte en L4 p.8
 ERREUR | R170 | exemples/IV.tex | L4 p.11-12 | P^n(α) | P^{(n)}(α) | contexte de dérivées
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R154.

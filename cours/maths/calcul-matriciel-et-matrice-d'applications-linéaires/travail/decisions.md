@@ -41,7 +41,7 @@ Sources : L1 à L6. Niveau 1 : programme officiel PTSI (`programme_chapitre.md`)
 
 ## Autres décisions
 
-**D1 : calcul de l'inverse.** Les deux méthodes du programme (système, opérations élémentaires) sont en IV.C.1 et IV.C.2 ; la relation polynomiale est gardée en IV.C.3 (hors programme PTSI et PT).
+**D1 : calcul de l'inverse.** Les deux méthodes du programme (système, opérations élémentaires) sont en IV.C.1 et IV.C.2 ; la relation polynomiale est gardée en IV.C.3.
 
 **D2 : inversibilité à gauche ou à droite.** L1 l'utilise dès le calcul matriciel, le programme la place avec les applications linéaires. L'énoncé est donné en IV.B.4 (R160), ses preuves en VII.C.2 (R279, R280) : à annoncer dans le cours.
 
@@ -89,12 +89,9 @@ ERREUR | R242 | exemples/VI.tex | L6 p.16 | « Soit r_θ la matrice de la rotati
 R28 (L2:p4), R32 (L1:p5,L2:p5,L3:p4), R68 (L2:p10), R158 (L2:p30), R211 (L4:p4), R212 (L4:p4), R217 (L4:p6) (et l'exemple 5 de L3, R34, qui contient les trois dispositions du produit, L3 p.4).
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
-- Mention retirée (programme PT, « Trace ») : .
-- Mention réécrite : .
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R13, R14, R15, R95, R102, R107, R108, R109, R110, R146, R177, R178, R291, R297, R313, R315, R323.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R13, R14, R15 (matrice extraite), R291, R323.
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Aucune exclusion du programme ne porte sur le contenu de ce chapitre au-delà de la définition axiomatique des groupes, qui n'y est pas traitée.
+- Mention retirée le 23/12/2026 (dernière révision) : R73, R74, R75, R76, R77, R78, R79, R80, R81, R98, R159, R290.

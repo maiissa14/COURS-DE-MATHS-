@@ -43,7 +43,3 @@ FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan en
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R86 (L3 p.25) : reconnaître des sous-espaces.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R94, R111.

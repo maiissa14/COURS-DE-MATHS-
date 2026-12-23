@@ -30,3 +30,6 @@ Aucune.
 
 ## Exercices sans correction écartés
 - R86 (L3 p.4) : deux systèmes 2×2 de trois façons + tracé.
+
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R82, R83, R84, R85.

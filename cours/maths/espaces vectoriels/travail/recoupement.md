@@ -188,7 +188,7 @@
 | R184 | Coordonnées (composantes) d'un vecteur dans une base | définition | L1:p19,L2:p3,L3:p51,L4:p11,L7:p1 | III.C.2 | garder L1 | |
 | R185 | Une base est ordonnée : permuter ses vecteurs permute les coordonnées | remarque | L3:p51 | III.C.2 | garder L3 | |
 | R186 | Deux vecteurs sont égaux si et seulement si leurs coordonnées dans une base sont égales | propriété | L7:p6 | III.C.2 | garder L7 | |
-| R187 | Montrer qu'une famille est une base (dimension connue ou non) | méthode | L4:p5,L4:p13,L7:p6 | III.C.2 | garder L7 (18.3) ; le cas « dimension connue » renvoie à V.B.4 ; HP PT/PTSI | |
+| R187 | Montrer qu'une famille est une base (dimension connue ou non) | méthode | L4:p5,L4:p13,L7:p6 | III.C.2 | garder L7 (18.3) ; le cas « dimension connue » renvoie à V.B.4 | |
 | R188 | Montrer que n vecteurs de R^n forment une base : matrice des composantes inversible | méthode | L3:p53 | III.C.2 | garder L3 | |
 | R189 | Trouver une base d'un espace vectoriel donné par des équations | méthode | L4:p4,L7:p6-7 | III.C.2 | garder L7 (18.4), avec la remarque p7 sur les sommes directes | |
 | R190 | Base canonique de K^n ; cas de R^2 et R^3 ; coordonnées | exemple | L1:p19,L3:p52-53,L4:p11,L7:p7 | III.C.3 | garder L1 | |
@@ -276,7 +276,7 @@
 | R272 | En dimension n : une famille libre a au plus n éléments, une génératrice au moins n | proposition + preuve | L3:p57,L4:p5,L4:p13,L6:p5,L7:p2 | V.B.4 | fusion ; preuves L6 p5 et L3 p57 | |
 | R273 | Reformulation : p < n, non génératrice ; p > n, liée | remarque | L6:p5,L7:p2 | V.B.4 | fusion | |
 | R274 | Encadrer la dimension à l'aide d'une famille libre ou génératrice | méthode | L6:p5 | V.B.4 | garder L6 | |
-| R275 | Famille libre maximale, famille génératrice minimale | définition | L7:p2 | V.B.4 | HP PT/PTSI (vocabulaire absent du programme) | |
+| R275 | Famille libre maximale, famille génératrice minimale | définition | L7:p2 | V.B.4 |  | |
 | R276 | En dimension n, équivalence pour une famille de n vecteurs : base, libre, génératrice | théorème + preuve | L3:p58,L4:p5,L4:p13,L6:p6,L6:p16,L7:p2 | V.B.4 | garder L6 ; preuves L6 p16 et L3 p58 | |
 | R277 | (X + 1, 2X^2 − 1, X^3 + X + 1) non génératrice de K_3[X] ; trois vecteurs d'un plan | exemple | L6:p5 | V.B.4 | garder L6 | |
 | R278 | Deux vecteurs non colinéaires d'un plan vectoriel : base | exemple | L6:p6 | V.B.4 | garder L6 | |
@@ -395,7 +395,7 @@
 | R391 | Équation différentielle linéaire du second ordre à coefficients constants | exemple | L5:p18,L7:p4 | VI.D.2 | garder L5, compléter par L7 | |
 | R392 | Système linéaire : X0 + noyau | exemple | L5:p19 | VI.D.2 | garder L5 | |
 | R393 | Suites arithmético-géométriques | exemple | L5:p19 | VI.D.2 | garder L5 | |
-| R394 | P(X + 1) = X P'(X) + 1 dans R[X] | exemple | L7:p12 | VI.D.2 | garder L7 ; utilise le théorème du rang (VIII) ; « sous-espace affine » hors programme PTSI ; HP PT/PTSI | |
+| R394 | P(X + 1) = X P'(X) + 1 dans R[X] | exemple | L7:p12 | VI.D.2 | garder L7 ; utilise le théorème du rang (VIII) ; « sous-espace affine » hors programme PTSI | |
 | R395 | L(E) est stable par combinaison linéaire et par composition | proposition + preuve | L3:p42,L5:p8 | VII.A.1 | garder L5 ; preuve L5 p8 | |
 | R396 | Id est neutre pour la composition ; la composition n'est pas commutative ; endomorphismes qui commutent | remarque | L5:p8-9 | VII.A.1 | garder L5 | |
 | R397 | Deux endomorphismes de R^2 qui ne commutent pas | exemple | L5:p9 | VII.A.1 | garder L5 | |
@@ -516,10 +516,10 @@
 | R512 | Rang d'une matrice : rang de ses vecteurs colonnes | définition | L3:p66,L4:p5,L4:p14 | IX.C.1 | garder L4 | |
 | R513 | Le rang d'une famille est celui de la matrice de ses coordonnées dans une base | propriété | L3:p66 | IX.C.1 | garder L3 | |
 | R514 | Matrice de rang 1 à quatre colonnes | exemple | L3:p66 | IX.C.1 | garder L3 | |
-| R515 | Matrice échelonnée par colonnes ; exemple de forme | définition | L3:p66-67 | IX.C.2 | HP PT/PTSI ; contradiction C4 avec L4 p14 | |
-| R516 | Matrice échelonnée au sens de L4 : zéros sous la diagonale principale | définition | L4:p14 | IX.C.2 | HP PT/PTSI ; contradiction C4 avec L3 p66 | |
-| R517 | Rang d'une matrice échelonnée par colonnes : nombre de colonnes non nulles | proposition + preuve | L3:p67 | IX.C.2 | HP PT/PTSI ; preuve (indication) L3 p67 | |
-| R518 | Rang d'une matrice échelonnée au sens de L4 sans pivot nul : p | théorème | L4:p14 | IX.C.2 | HP PT/PTSI ; indices des pivots incohérents (ERREUR signalée) ; sans preuve | |
+| R515 | Matrice échelonnée par colonnes ; exemple de forme | définition | L3:p66-67 | IX.C.2 | contradiction C4 avec L4 p14 | |
+| R516 | Matrice échelonnée au sens de L4 : zéros sous la diagonale principale | définition | L4:p14 | IX.C.2 | contradiction C4 avec L3 p66 | |
+| R517 | Rang d'une matrice échelonnée par colonnes : nombre de colonnes non nulles | proposition + preuve | L3:p67 | IX.C.2 | preuve (indication) L3 p67 | |
+| R518 | Rang d'une matrice échelonnée au sens de L4 sans pivot nul : p | théorème | L4:p14 | IX.C.2 | indices des pivots incohérents (ERREUR signalée) ; sans preuve | |
 | R519 | Les opérations élémentaires sur les colonnes conservent le rang (et l'espace engendré) | proposition + preuve | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3 ; preuve L3 p67 | |
 | R520 | Retirer une colonne nulle ou combinaison linéaire des autres conserve le rang | théorème | L4:p5,L4:p14 | IX.C.3 | garder L4 ; sans preuve | |
-| R521 | Calculer le rang d'une matrice ou d'une famille par la méthode de Gauss sur les colonnes | méthode | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3, compléter par L4 ; HP PT/PTSI | |
+| R521 | Calculer le rang d'une matrice ou d'une famille par la méthode de Gauss sur les colonnes | méthode | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3, compléter par L4 | |

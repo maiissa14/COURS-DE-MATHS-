@@ -45,6 +45,3 @@ ERREUR | R386 | corps/VI.tex | L7 p4 | « les y_j connus » (ici b_j), indice j 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R352 (L3 p.36 et p.39) : linéarité.
 - R362 (L3 p.43-44) : noyau, image, symétrie, dérivée seconde.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R394.

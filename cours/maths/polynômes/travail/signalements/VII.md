@@ -14,5 +14,5 @@ ERREUR | R244 | preuves/VII.tex | L1 p.13 | coefficients et polynômes dans C | 
 - R245 : méthode composée à partir de la démonstration de L1 p.13 et des exemples R246 et R247.
 - R252 : « +1 » écrit avec la barre (1 de F_p), comme dans le reste du paragraphe.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention « (hors programme PTSI et PT) » ajoutée : R237, R238, R239, R240, R241, R242, R243, R244, R245, R246, R247, R248, R249, R250, R251, R252, R253.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R239, R240, R241, R242, R243, R244, R245, R246, R247.

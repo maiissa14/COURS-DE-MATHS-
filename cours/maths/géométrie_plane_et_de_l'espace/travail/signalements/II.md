@@ -3,9 +3,6 @@
 ## Contradictions
 Aucune dans cette partie. Différences de forme : F5 (les deux formules de polarisation, 1/2 et 1/4, sont gardées), F7 (théorèmes d'orthogonalité et de colinéarité énoncés pour des vecteurs quelconques).
 
-## Hors programme
-R89 (indépendance du déterminant) : mention « (hors programme PTSI et PT) » dans le titre de la boîte. R70 (Cauchy-Schwarz) : au programme PT, sans mention.
-
 ## Énoncés complétés
 - R47, produit scalaire et projeté orthogonal (L2:p1, L3:p9, L4:p3). Ajout : définition de la mesure algébrique sur une droite orientée (MN ou -MN selon le sens). Justification : L2 et L4 emploient la mesure algébrique sur la droite orientée ; L3 distingue les cas « même sens / sens contraires ».
 - R52, vecteurs orthogonaux (L3:p8). Ajout : par convention le vecteur nul est orthogonal à tout vecteur. Justification : usage de L1 et L2 (vecteurs quelconques).
@@ -53,8 +50,3 @@ ERREUR | R79 | corps/II.tex | L4 p.6 | Soient u et v, w deux vecteurs du plan ve
 ERREUR | R79 | preuves/II.tex | L4 p.6 | u,v) = 0 [π] (parenthèse ouvrante absente) | (u,v) = 0 [π] | même écriture dans le sens direct
 ERREUR | R86 | preuves/II.tex | L4 p.7 | det(u,v) = det(xi + yj, xi + yj) | det(u,v) = det(xi + yj, x'i + y'j) | développement de la ligne suivante ; ligne de L4 non reproduite (preuve de L1 gardée), rien à modifier dans le cours
 ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogramme ABCD | la moitié de l'aire du parallélogramme ABDC | D est défini par ABDC parallélogramme
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R70.
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R89.

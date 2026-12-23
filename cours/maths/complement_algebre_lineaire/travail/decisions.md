@@ -20,7 +20,7 @@
 
 ## Hors programme
 
-Règle suivie : les notions du programme PTSI sont des acquis à consolider (objectif explicite du programme PT), elles ne sont donc pas HP. Est HP ce qui est absent des deux programmes, ou déclaré hors programme par une source ou par un programme. Les simples conséquences ou remarques attachées à une notion au programme ne sont pas marquées.
+Règle suivie : voir « Règle « hors programme » en vigueur » en fin de fichier.
 
 - R137 (II.C.4) Réciproque : si la concaténation de bases des F_i est une base de E, alors E = ⊕ F_i : programme PT : pour plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul est hors programme ; le sens direct (base adaptée) est au programme. Mention « (hors programme PTSI et PT) ».
 - R138 (II.C.4) Si la réunion des bases est libre, les F_i sont en somme directe : même raison : autre caractérisation d'une somme directe. Mention « (hors programme PTSI et PT) ».
@@ -109,12 +109,10 @@ Les numéros E1 à E40 du tableau de recoupement renvoient à ces lignes, dans l
 40. ERREUR | R327 | preuves/VII.tex | L1 p11 | « x = λ_1, …, x_{n−p} = λ_{n−p} » ; « ∃λ(λ_1,…) » ; hyperplans notés F_i | « x_1 = λ_1 » ; « ∃(λ_1,…) » ; hyperplans H_i | identification des coordonnées dans la même base
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes. Réécrite pour .
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`. La figure R245 (orbite elliptique) est retirée avec l'exercice R246 qu'elle illustrait.
 - R88 (dimension d'un produit, contradiction C1) : inchangé, choix de l'utilisatrice.
 - Portrait de Gauss (R2) : non fait, impossible en TikZ.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R312, R313, R317.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R312 (noyau d'une forme linéaire).
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : somme de plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul (PT) : R137, R138 ; définition axiomatique des groupes (PTSI, PT) : R155.

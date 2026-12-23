@@ -43,9 +43,6 @@ FIGURE FAITE (TikZ) | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la
 ## Contradictions
 Aucune dans cette partie. Différences de forme : F5 (les deux formules de polarisation, 1/2 et 1/4, sont gardées), F7 (théorèmes d'orthogonalité et de colinéarité énoncés pour des vecteurs quelconques).
 
-## Hors programme
-R89 (indépendance du déterminant) : mention « (hors programme PTSI et PT) » dans le titre de la boîte. R70 (Cauchy-Schwarz) : au programme PT, sans mention.
-
 ## Énoncés complétés
 - R47, produit scalaire et projeté orthogonal (L2:p1, L3:p9, L4:p3). Ajout : définition de la mesure algébrique sur une droite orientée (MN ou -MN selon le sens). Justification : L2 et L4 emploient la mesure algébrique sur la droite orientée ; L3 distingue les cas « même sens / sens contraires ».
 - R52, vecteurs orthogonaux (L3:p8). Ajout : par convention le vecteur nul est orthogonal à tout vecteur. Justification : usage de L1 et L2 (vecteurs quelconques).
@@ -94,11 +91,6 @@ ERREUR | R79 | preuves/II.tex | L4 p.6 | u,v) = 0 [π] (parenthèse ouvrante abs
 ERREUR | R86 | preuves/II.tex | L4 p.7 | det(u,v) = det(xi + yj, xi + yj) | det(u,v) = det(xi + yj, x'i + y'j) | développement de la ligne suivante ; ligne de L4 non reproduite (preuve de L1 gardée), rien à modifier dans le cours
 ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogramme ABCD | la moitié de l'aire du parallélogramme ABDC | D est défini par ABDC parallélogramme
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R70.
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R89.
-
 ## Partie III
 
 # Signalements : partie III (droites du plan)
@@ -107,10 +99,6 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 
 - Aucune contradiction Cn sur les lignes R95 à R160.
 - Différences de forme : F2 (médiatrice définie par l'équidistance, R104 ; perpendiculaire au milieu en théorème, R105), F4 (distance : minimum et longueur M0H, R153), F8 (ax + by = c de L2 réécrit ax + by + c = 0 : R121, R130, R148, R157 ; les exemples numériques gardent leur forme d'origine).
-
-## Hors programme
-
-- Aucune notion hors programme dans la partie III.
 
 ## Énoncés complétés ou précisés
 
@@ -297,9 +285,8 @@ FIGURE FAITE (TikZ) | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une d
 FIGURE FAITE (TikZ) | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
 FIGURE FAITE (TikZ) | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R228, R243, R246, R250, R252.
-- Mention réécrite en « (hors programme PTSI et PT) » : R222, R234, R237, R238.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R234, R237, R238.
 
 ## Partie VI
 
@@ -364,9 +351,8 @@ FIGURE FAITE (TikZ) | corps/VI.tex | R296 | VI.B.3 Trilinéarité et antisymétr
 FIGURE FAITE (TikZ) | methodes/VI.tex | R300 | VI.B.4 Expression dans une base orthonormée directe | à la fin de la méthode « développement selon la première colonne » | L3 p.16 | déterminant développé en trois déterminants annotés
 FIGURE FAITE (TikZ) | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R269, R272, R273, R282, R283, R292, R293, R297.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R307.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R269, R272, R273, R292, R293, R297.
 
 ## Partie VII
 
@@ -424,9 +410,6 @@ ERREUR | R346 | exemples/VII.tex | L5 p.14 | u ∧ AM = 0 (réel) | u ∧ AM = v
 ERREUR | R352 | corps/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | l'énoncé définit D1 = A + Vect(u) et D2 = B + Vect(v)
 ERREUR | R352 | methodes/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | la méthode définit D1 = A + Vect(u) et D2 = B + Vect(v)
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R357, R358, R359.
-
 ## Partie VIII
 
 # Signalements, partie VIII
@@ -465,15 +448,11 @@ FIGURE FAITE (TikZ) | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R3
 
 ## Autres
 
-
 - Aucun énoncé complété au sens des décisions ; R365 réunit L6 (existence, unicité) et L5 (point le plus proche), L5 construisant H comme intersection de la perpendiculaire.
 - R365 : existence et unicité sans preuve dans les sources ; seule la preuve du point le plus proche est donnée. R362, R366, R386, R392 : sans preuve dans les sources.
 - R371 : les renvois vers les autres parties pointent les sections du plan (étiquettes des méthodes des autres parties non connues du rédacteur).
 - R377, méthode 3 : la source écrit d(M_0,D)^2 = ||M_0M||^2 avant de prendre le minimum (abus d'écriture conservé).
 - Fautes de frappe de français corrigées (« On a obtient » L7 p.10, « Prend » L7 p.23).
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention « (hors programme PTSI et PT) » ajoutée : R386, R388, R389, R390, R391, R392.
 
 ## Partie X
 

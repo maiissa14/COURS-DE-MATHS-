@@ -36,5 +36,5 @@ ERREUR | R46 | corps/I.tex | L2 p.6 (principe) | coefficients de P+Q nuls à par
 ## Figures
 FIGURE FAITE (TikZ) | preuves/I.tex | R51 | I.C.5 | juste après l'inégalité « deg(a_{n-1}Q^{n-1}+…+a_0) ≤ (n−1) deg Q < n deg Q » | L1 p.4 | annotation « Inégalité STRICTE ! » fléchant le signe <
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R4, R6, R7, R8, R9, R18, R29, R36, R56.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R6, R7, R8, R9.

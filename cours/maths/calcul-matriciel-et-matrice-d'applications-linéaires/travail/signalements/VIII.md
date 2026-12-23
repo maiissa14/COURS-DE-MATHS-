@@ -30,7 +30,3 @@ Aucune.
 
 ## Exercices sans correction écartés
 - R321 (L6 p.23-24) : changement de base.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R313, R315, R323.

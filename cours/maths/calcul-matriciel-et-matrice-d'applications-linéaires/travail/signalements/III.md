@@ -36,8 +36,3 @@ ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R128 (L3 p.23) : triangulaires, transposées, symétriques, trace.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
-- Mention réécrite en « (hors programme PTSI et PT) » : R98.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R95, R102, R107, R108, R109, R110.

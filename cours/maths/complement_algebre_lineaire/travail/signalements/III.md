@@ -62,5 +62,5 @@ FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « 
 - R180 (L4 p.14) : noyau d'une forme linéaire non nulle.
 - R197 (L3 p.23) : projecteurs associés.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R155.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R155.

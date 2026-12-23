@@ -47,10 +47,6 @@ ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R38 (L3 p.8) : produits et puissances.
 
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R13, R14, R15.
-
 ## Partie II
 
 # Signalements de la partie II
@@ -85,9 +81,6 @@ ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ
 
 ## Figures à extraire
 FIGURE FAITE (TikZ) | corps/II.tex | R68 | II.A.2 Matrices d'opérations élémentaires | après la remarque qui suit la définition des matrices d'opérations élémentaires (R67) | L2 p.10 | forme des matrices de transvection, de dilatation et de permutation
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R73, R74, R75, R76, R77, R78, R79, R80, R81.
 
 ## Partie III
 
@@ -129,11 +122,6 @@ ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R128 (L3 p.23) : triangulaires, transposées, symétriques, trace.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
-- Mention réécrite en « (hors programme PTSI et PT) » : R98.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R95, R102, R107, R108, R109, R110.
 
 ## Partie IV
 
@@ -190,10 +178,6 @@ ERREUR | R154 | preuves/IV.tex | L3 p.18 | « Alors U à la forme suivante » | 
 - R144 (L3 p.10) : inverses.
 - R168 (L3 p.18) : systèmes, matrices d'opérations, échelonnées.
 - R176 (L3 p.12) : inverses numériques, R_θ^{-1}.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R159.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R146, R177, R178.
 
 ## Partie V
 
@@ -319,10 +303,6 @@ Note : L4 p.3 écrit a_1,…,a_n pour les p colonnes (R262) ; la version de L5 �
 ## Exercices sans correction écartés
 - R301 (L6 p.6) : rang.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R290.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R291, R297.
-
 ## Partie VIII
 
 # Signalements — partie VIII
@@ -357,10 +337,6 @@ Aucune.
 
 ## Exercices sans correction écartés
 - R321 (L6 p.23-24) : changement de base.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R313, R315, R323.
 
 ## Partie conversion
 

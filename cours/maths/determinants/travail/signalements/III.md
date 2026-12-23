@@ -63,3 +63,6 @@ FIGURE FAITE (TikZ) | corps/III.tex | R259 | III.B.1 | après le renvoi à la m�
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R248 (L5 p.12) : quatre déterminants par triangulation.
+
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R223, R233.

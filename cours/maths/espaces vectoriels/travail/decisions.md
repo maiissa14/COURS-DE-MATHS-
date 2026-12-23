@@ -19,9 +19,8 @@
 - Familles notées entre accolades (L3) : écrites en n-uplets.
 
 ## Hors programme PTSI et PT
-- Lignes marquées : .
-- Lignes non marquées, car au programme PT (produit d'espaces, produit scalaire de ℝ^n, somme directe de n sous-espaces, hyperplans) :  ; R53 est écarté.
-- Motifs : groupe abélien, combinaisons et Vect d'une partie quelconque, base infinie de 𝕂[X], réunion de sous-espaces, vocabulaire « libre maximale / génératrice minimale », binôme et factorisation pour des endomorphismes, matrices échelonnées (terme absent du programme), preuve de L3 p59-60 déclarée hors programme par la source.
+- Lignes marquées : R2, R194.
+- Motifs : définition axiomatique des groupes, développement théorique en dimension infinie.
 - Les conséquences immédiates d'une notion du programme (remarques, cas particuliers) ne sont pas marquées HP.
 - La partie IX (matrices) appartient à la section « Matrices et applications linéaires » du programme PTSI, pas à celle de ce chapitre : elle n'est pas HP ; elle est gardée car L3 et L4 la traitent.
 
@@ -40,11 +39,10 @@
 - R411 : l'affirmation de L2 n'a pas de preuve.
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 - Figures : les images PNG déjà en place sont gardées.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R35, R94, R111, R254, R399, R400, R401.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R35, R94, R111 (partie quelconque, réunion).
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : définition axiomatique des groupes : R2 ; développement théorique en dimension infinie : R194.
+- Mention retirée le 23/12/2026 (dernière révision) : R187, R275, R394, R515, R516, R517, R518, R521.

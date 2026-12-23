@@ -44,5 +44,5 @@ FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires
 - R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
 - R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R123, R170, R199.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R108, R114, R122, R124, R133, R171, R172, R173, R174, R175, R189, R200, R201.

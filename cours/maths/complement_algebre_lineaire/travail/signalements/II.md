@@ -54,5 +54,5 @@ FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste aprè
 - R104 (L3 p.11) : dimensions de S_n et A_n.
 - R116 (L4 p.8) : base adaptée dans M_2(R).
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R137, R138.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R137, R138.

@@ -48,6 +48,5 @@ FIGURE FAITE (TikZ) | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une d
 FIGURE FAITE (TikZ) | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
 FIGURE FAITE (TikZ) | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R228, R243, R246, R250, R252.
-- Mention réécrite en « (hors programme PTSI et PT) » : R222, R234, R237, R238.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R234, R237, R238.

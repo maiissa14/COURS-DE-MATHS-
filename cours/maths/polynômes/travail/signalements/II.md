@@ -32,7 +32,3 @@ ERREUR | R70 | preuves/II.tex | L4 p.5 | B(Q_1−Q_2) = R_1−R_2 | R_2−R_1 | 
 ERREUR | R70 | preuves/II.tex | L4 p.5 | « ce qui entraîne que deg(R_1−R_2) ≥ deg(B) » | ajouter : si Q_1 ≠ Q_2 | la conclusion de la même phrase est Q_1−Q_2 = 0
 ERREUR | R70 | preuves/II.tex | L4 p.5-6 | P(n) porte sur les polynômes de degré n ∈ N : le cas A = 0 n'est pas traité | ajouter : si A = 0, Q = R = 0 | théorème énoncé pour tout A de K[X]
 ERREUR | R75 | exemples/II.tex | L4 p.10 | Q = 2X^3+3X−1 (2 occurrences) | 2X^2+3X−1 | division posée juste au-dessus
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R67, R68.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R66, R69, R78.

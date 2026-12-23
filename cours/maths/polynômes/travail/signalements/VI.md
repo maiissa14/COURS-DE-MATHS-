@@ -34,6 +34,5 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 ## Figures
 Aucune.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R231, R232.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R215.

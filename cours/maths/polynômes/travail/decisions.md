@@ -28,7 +28,7 @@
 - Décomposition en éléments simples : L3 suppose la fraction irréductible et Q unitaire, L2 non ; L3 ajoute l'unicité, L2 la valeur des coefficients (R215).
 
 ## Règle suivie pour « HP PT/PTSI »
-Marqué hors programme : ce qui est exclu par le programme (construction de K[X], fonctions symétriques élémentaires), ce qu'une source dit hors programme, et toute notion ou tout théorème qui a un nom ou un énoncé propre et n'y figure pas (anneau et morphisme, conjugué d'un polynôme, valuation, polynômes associés, dérivée d'une composée, Lagrange, fraction formelle, polynômes annulateurs, corps finis…). Non marqué : les conséquences immédiates d'une ligne du programme (règles sur la divisibilité, corollaire sur le degré impair, dérivées de X^n…).
+Marqué hors programme : ce qui est exclu noir sur blanc par un programme, et ce qui en découle (règle en fin de fichier).
 Démonstrations hors programme : celle de la décomposition en éléments simples (R215) est gardée avec la mention ; celle de d'Alembert-Gauss (R186) n'est dans aucune source.
 Interpolation de Lagrange placée en III.E, car la preuve de R215 (partie VI) l'utilise.
 
@@ -82,14 +82,9 @@ Voir la fin de `notations.md`.
 - R200 : la preuve de L4 p.9 omet le degré au moins 3 ; celle de L2 p.34 est complète.
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
-- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
-- Mention retirée : .
-- Mention ajoutée (partie VII) : .
-- Mention réécrite : .
 - Tableau de Horner de R94 : remplacé par la figure, qui montre le même tableau.
 
-## Règle « hors programme » précisée (23/12/2026)
-- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
-- Mention retirée : R66, R69, R78, R154, R194, R195, R231, R232.
-- Doute entre « découle du programme » et « hors programme », donc sans mention : R78, R194, R231, R232 (le programme dit seulement que la forme cherchée est fournie).
-- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R215.
+## Règle « hors programme » en vigueur (23/12/2026)
+- Elle remplace toute décision antérieure sur ces mentions : mention seulement si l'un des programmes exclut la notion noir sur blanc, ou si elle en découle. Tout le reste : aucune mention, même absent des deux programmes. Aucun contenu retiré.
+- Exclusions et notions marquées : construction de K[X] (PTSI) : R6 à R9 ; fonctions symétriques élémentaires (PTSI) : R139 à R143 ; démonstration de la décomposition en éléments simples (PTSI) : R215 ; développement sur les polynômes d'endomorphisme (PT), donc polynômes de matrice : R239 à R247.
+- Mention retirée le 23/12/2026 (dernière révision) : R4, R18, R29, R36, R56, R67, R68, R81, R144, R145, R146, R147, R148, R209, R237, R238, R248, R249, R250, R251, R252, R253.

@@ -33,5 +33,5 @@ ERREUR | R400 | corps/V.tex | L6 p.5 | « une forme n-alternée » | « une form
 ## Figures
 Aucune figure insérée.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R403.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R369, R370, R371, R372, R373, R374, R375, R376, R377, R378, R379, R380, R381, R382, R383, R384, R385, R386, R387, R388, R389, R390, R391, R392, R393, R394, R395, R396, R397, R398, R399, R400, R401, R402, R404, R405, R406, R408, R409, R410, R412, R413, R414, R415, R416, R419.

@@ -190,21 +190,21 @@ De façon analogue, on dit qu'une matrice $A\in\mathcal{M}_n(\K)$ est \textbf{ni
 Dans la suite, on note $\nu$ l'indice de nilpotence.
 
 % [R165]
-\begin{defn}{Indice de nilpotence (hors programme PTSI et PT)}{R165}
+\begin{defn}{Indice de nilpotence}{R165}
 Soit $u$ un endomorphisme nilpotent de $E$. On appelle \textbf{indice de nilpotence} de $u$ le plus petit entier $\nu$ tel que $u^\nu=0_{\mathcal{L}(E)}$.
 
 Ainsi $\nu\in\N^*$, $u^\nu=0_{\mathcal{L}(E)}$ et $u^{\nu-1}\neq0_{\mathcal{L}(E)}$. On définit de façon analogue l'indice de nilpotence d'une matrice nilpotente.
 \end{defn}
 
 % [R168]
-\begin{thm}{Majoration de l'indice de nilpotence (hors programme PTSI et PT)}{R168}
+\begin{thm}{Majoration de l'indice de nilpotence}{R168}
 Soit $u$ un endomorphisme nilpotent de $E$, d'indice de nilpotence $\nu$. Alors $\nu\le n=\dim E$. En particulier, $u^n=0_{\mathcal{L}(E)}$.
 \end{thm}
 \principe{(1) choisir $x$ tel que $u^{\nu-1}(x)\neq0_E$ ; (2) montrer que la famille $(x,u(x),\dots,u^{\nu-1}(x))$ est libre en appliquant les puissances de $u$ ; (3) comparer son cardinal à la dimension de $E$.}
 \renvoipreuve{R168}
 
 % [R169]
-\begin{propriete}{Indice de nilpotence maximal (hors programme PTSI et PT)}{R169}
+\begin{propriete}{Indice de nilpotence maximal}{R169}
 Soit $u$ un endomorphisme nilpotent de $E$ d'indice de nilpotence $n=\dim E$, et $x\in E$ tel que $u^{n-1}(x)\neq0_E$. Alors la famille $(u^{n-1}(x),u^{n-2}(x),\dots,u(x),x)$ est une base de $E$, dans laquelle la matrice de $u$ est
 \[N=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&1\\0&\cdots&\cdots&0&0\end{pmatrix}.\]
 Cette matrice est triangulaire supérieure et, si $n\ge2$, elle n'est pas diagonalisable.
@@ -213,7 +213,7 @@ Cette matrice est triangulaire supérieure et, si $n\ge2$, elle n'est pas diagon
 \subsubsection{Caractérisation par la valeur propre 0}
 
 % [R170]
-\begin{thm}{Caractérisation des endomorphismes nilpotents (hors programme PTSI et PT)}{R170}
+\begin{thm}{Caractérisation des endomorphismes nilpotents}{R170}
 Soit $u$ un endomorphisme de $E$. Alors $u$ est nilpotent si et seulement si $u$ est trigonalisable et $0$ est sa seule valeur propre.
 \end{thm}
 \principe{approche matricielle : (1) si la matrice est nilpotente, toute valeur propre complexe est nulle, donc le polynôme caractéristique est $X^n$, scindé ; (2) réciproquement, la matrice est semblable à une matrice triangulaire à diagonale nulle, qui est nilpotente.}

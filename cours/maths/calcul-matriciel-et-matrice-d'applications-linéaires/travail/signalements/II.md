@@ -30,6 +30,3 @@
 
 ## Figures à extraire
 FIGURE FAITE (TikZ) | corps/II.tex | R68 | II.A.2 Matrices d'opérations élémentaires | après la remarque qui suit la définition des matrices d'opérations élémentaires (R67) | L2 p.10 | forme des matrices de transvection, de dilatation et de permutation
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R73, R74, R75, R76, R77, R78, R79, R80, R81.

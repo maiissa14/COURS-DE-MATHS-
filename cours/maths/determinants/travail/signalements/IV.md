@@ -42,5 +42,5 @@ FIGURE FAITE (TikZ) | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R325 (L5 p.17-18) : base selon a, b : « exercice » final non corrigé.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R367, R368.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R359.

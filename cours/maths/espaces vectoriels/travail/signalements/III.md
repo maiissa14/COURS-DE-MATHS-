@@ -52,5 +52,5 @@ FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique 
 - R135 (L3 p.51) : familles génératrices.
 - R151 (L3 p.49) : familles libres.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R187, R194.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R194.

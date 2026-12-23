@@ -111,8 +111,8 @@ FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste aprè
 - R104 (L3 p.11) : dimensions de S_n et A_n.
 - R116 (L4 p.8) : base adaptée dans M_2(R).
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R137, R138.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R137, R138.
 
 ## Partie III
 
@@ -180,8 +180,8 @@ FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « 
 - R180 (L4 p.14) : noyau d'une forme linéaire non nulle.
 - R197 (L3 p.23) : projecteurs associés.
 
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R155.
+## Hors programme
+- Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R155.
 
 ## Partie IV
 
@@ -341,10 +341,6 @@ FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après 
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R321 (L4 p.10) : hyperplan de R^4.
-
-## Hors programme (mentions revues le 23/12/2026)
-
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R312, R313, R317.
 
 ## Partie conversion
 

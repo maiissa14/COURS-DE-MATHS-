@@ -54,8 +54,3 @@ Aucune.
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R281 (L3 p.60) : vrai ou faux en dimension n.
 - R323 (L3 p.63) : Vect, dimensions, supplémentaires.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention retirée (notion au programme de PTSI ou de PT) : R263, R302, R303, R304, R327, R328.
-- Mention réécrite en « (hors programme PTSI et PT) » : R275.
-- Mention retirée avec la règle précisée (découle du programme, ou doute) : R254.

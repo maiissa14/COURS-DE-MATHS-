@@ -45,6 +45,3 @@ FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u
 ## Exercices sans correction écartés
 - R496 (L3 p.9-10) : images, rotations, réflexions, projections.
 - R511 (L3 p.14) : matrices de composées.
-
-## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R515, R516, R517, R518, R521.

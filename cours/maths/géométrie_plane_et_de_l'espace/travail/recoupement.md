@@ -223,7 +223,7 @@
 | R219 | Coordonnées cylindriques : rayon réel de signe quelconque | définition | L7:p3 | V.B.1 | contradiction C4 : garder les deux versions |
 | R220 | Unicité des coordonnées cylindriques hors de l'axe (Oz), cas des points de l'axe | remarque | L5:p4,L7:p3 | V.B.1 | mixte ; convention rayon positif ou nul (C4) |
 | R221 | Coordonnées cylindriques de M et coordonnées polaires de son projeté H | remarque | L5:p4,L6:p5 | V.B.1 | mixte |
-| R222 | Autres systèmes de coordonnées (cylindriques, sphériques) utiles en modélisation | remarque | L6:p1 | V.B.1 | les coordonnées sphériques sont HP PT/PTSI ; simple mention dans la source, sans définition |
+| R222 | Autres systèmes de coordonnées (cylindriques, sphériques) utiles en modélisation | remarque | L6:p1 | V.B.1 | les coordonnées sphériques sont simple mention dans la source, sans définition |
 | R223 | Figure : coordonnées cylindriques d'un point | figure | L5:p4,L6:p5,L7:p3 | V.B.1 | garder L5 ; figure faite en TikZ |
 | R224 | Figure : coupes dans les plans (O,k,OM) et (O,i,j) | figure | L6:p5 | V.B.1 | garder la source unique ; figure faite en TikZ |
 | R225 | Lien entre coordonnées cartésiennes et cylindriques | proposition | L5:p4,L6:p5,L7:p3 | V.B.2 | mixte ; x, y, z en fonction de r, θ, z et formules inverses de L5 (hors de l'axe) |
@@ -283,8 +283,8 @@
 | R279 | Aire dans le plan : plonger le plan dans l'espace ou utiliser le produit mixte | remarque | L3:p17 | VI.A.6 | garder L3 (deux façons de calculer) |
 | R280 | Figure : parallélogramme ABDC, angle et hauteur | figure | L3:p17,L5:p7 | VI.A.6 | garder L5 ; figure faite en TikZ |
 | R281 | Figure : triangle du plan plongé dans l'espace | figure | L3:p17 | VI.A.6 | garder la source unique ; figure faite en TikZ |
-| R282 | Identité de Lagrange | proposition + preuve | L5:p7,L7:p4 | VI.A.7 | HP PT/PTSI ; mixte ; justification de L5 (cos² + sin² = 1) |
-| R283 | Formule du double produit vectoriel | théorème | L3:p14 | VI.A.7 | HP PT/PTSI ; garder L3 (la source la donne à démontrer en exercice, sans preuve) |
+| R282 | Identité de Lagrange | proposition + preuve | L5:p7,L7:p4 | VI.A.7 | mixte ; justification de L5 (cos² + sin² = 1) |
+| R283 | Formule du double produit vectoriel | théorème | L3:p14 | VI.A.7 | garder L3 (la source la donne à démontrer en exercice, sans preuve) |
 | R284 | Produit mixte de trois vecteurs : (u ∧ v)·w | définition | L3:p4,L5:p8,L6:p2 | VI.B.1 | deux définitions de même valeur (voir F1 dans decisions.md) ; version du programme officiel ; E29 (L6 p.2) : écrit « [u,v,w] = (u ∧ v · w), parenthèse mal placée », proposé « [u,v,w] = (u ∧ v)·w » |
 | R285 | Produit mixte de trois vecteurs : u·(v ∧ w) | définition | L3:p14,L7:p7 | VI.B.1 | deux définitions de même valeur (voir F1 dans decisions.md) ; égalité des deux écritures : remarque de L7 |
 | R286 | Le produit mixte est nul si un vecteur est nul ou répété | exemple | L3:p15,L5:p8 | VI.B.1 | mixte ; utilisé par la preuve de la coplanarité |
@@ -358,9 +358,9 @@
 | R354 | Positions relatives de (AB) et de la droite x = y = z selon a et b | exemple | L7:p21 | VII.C.3 | garder la source unique |
 | R355 | Demi-espace ax + by + cz + d supérieur ou égal à 0 | théorème | L3:p24 | VII.C.4 | garder la source unique |
 | R356 | Choisir le bon demi-espace par un point test | méthode | L3:p24 | VII.C.4 | garder la source unique |
-| R357 | Plan médiateur d'un segment | définition | L3:p24 | VII.C.5 | HP PT/PTSI ; garder L3 ; compléter : A et B distincts |
-| R358 | Le plan médiateur est le plan perpendiculaire à (AB) passant par le milieu ; vecteur normal AB | théorème | L3:p24 | VII.C.5 | HP PT/PTSI ; garder L3 |
-| R359 | Plan médiateur : ensemble des M tels que IM·AB = 0 | théorème | L3:p24 | VII.C.5 | HP PT/PTSI ; garder L3 |
+| R357 | Plan médiateur d'un segment | définition | L3:p24 | VII.C.5 | garder L3 ; compléter : A et B distincts |
+| R358 | Le plan médiateur est le plan perpendiculaire à (AB) passant par le milieu ; vecteur normal AB | théorème | L3:p24 | VII.C.5 | garder L3 |
+| R359 | Plan médiateur : ensemble des M tels que IM·AB = 0 | théorème | L3:p24 | VII.C.5 | garder L3 |
 | R360 | Figure : plan médiateur | figure | L3:p24 | VII.C.5 | garder la source unique ; figure faite en TikZ |
 | R361 | Projeté orthogonal d'un point sur une droite de l'espace ; point le plus proche | proposition + preuve | L3:p27,L5:p15 | VIII.A.1 | mixte ; preuve de L5 par Pythagore |
 | R362 | Formule du vecteur AH pour le projeté sur une droite de l'espace | conséquence | L3:p27 | VIII.A.1 | garder la source unique |
@@ -387,13 +387,13 @@
 | R383 | Calculer la distance d'un point à un plan | méthode | L7:p22 | VIII.B.2 | garder L7 ; E47 (L7 p.22) : écrit « d(M0,D) = norme de M0H », proposé « d(M0,P) = norme de M0H » |
 | R384 | Distance de A(2,3,1) au plan 2x + y = 3 | exemple | L5:p17 | VIII.B.2 | garder la source unique |
 | R385 | Distances à x - y + z = 1 et au plan passant par B, C, D (deux méthodes) | exemple | L7:p22-23 | VIII.B.2 | garder L7 ; E48 (L7 p.23) : écrit « normal au plan (ABC) », proposé « normal au plan (BCD) » |
-| R386 | Perpendiculaire commune à deux droites non parallèles : existence, unicité, description | théorème | L7:p12 | VIII.C.1 | HP PT/PTSI ; garder L7 |
+| R386 | Perpendiculaire commune à deux droites non parallèles : existence, unicité, description | théorème | L7:p12 | VIII.C.1 | garder L7 |
 | R387 | Figure : perpendiculaire commune à deux droites | figure | L7:p12 | VIII.C.1 | garder la source unique ; figure faite en TikZ |
-| R388 | Déterminer la perpendiculaire commune à deux droites non parallèles | méthode | L6:p8 | VIII.C.1 | HP PT/PTSI ; garder L6 ; E49 (L6 p.8) : écrit « plan P'(A',u,u ∧ u') », proposé « plan P'(A',u',u ∧ u') » |
-| R389 | Perpendiculaire commune et distance de deux droites données par des équations | exemple | L6:p8-9 | VIII.C.1 | HP PT/PTSI ; garder L6 ; E50 (L6 p.9) : écrit « les coordonnées (x_H',y_H',z_H') du point B », proposé « les coordonnées (x_H',y_H',z_H') du point H' » |
-| R390 | Déterminer une perpendiculaire commune à deux droites parallèles | méthode | L6:p10 | VIII.C.1 | HP PT/PTSI ; garder L6 |
-| R391 | Perpendiculaire commune à deux droites parallèles passant par le milieu de [AB] | exemple | L6:p10 | VIII.C.1 | HP PT/PTSI ; garder L6 ; D' écrit avec une autre police dans la source |
-| R392 | Distance entre deux droites parallèles ou non parallèles | théorème | L6:p9,L7:p12 | VIII.C.2 | HP PT/PTSI ; garder L7 ; L6 applique la formule du second cas ; remarque sur le volume (L7) |
+| R388 | Déterminer la perpendiculaire commune à deux droites non parallèles | méthode | L6:p8 | VIII.C.1 | garder L6 ; E49 (L6 p.8) : écrit « plan P'(A',u,u ∧ u') », proposé « plan P'(A',u',u ∧ u') » |
+| R389 | Perpendiculaire commune et distance de deux droites données par des équations | exemple | L6:p8-9 | VIII.C.1 | garder L6 ; E50 (L6 p.9) : écrit « les coordonnées (x_H',y_H',z_H') du point B », proposé « les coordonnées (x_H',y_H',z_H') du point H' » |
+| R390 | Déterminer une perpendiculaire commune à deux droites parallèles | méthode | L6:p10 | VIII.C.1 | garder L6 |
+| R391 | Perpendiculaire commune à deux droites parallèles passant par le milieu de [AB] | exemple | L6:p10 | VIII.C.1 | garder L6 ; D' écrit avec une autre police dans la source |
+| R392 | Distance entre deux droites parallèles ou non parallèles | théorème | L6:p9,L7:p12 | VIII.C.2 | garder L7 ; L6 applique la formule du second cas ; remarque sur le volume (L7) |
 | R393 | Sphère de centre Ω et de rayon R strictement positif | définition | L5:p18,L7:p12 | IX.A.1 | contradiction C5 : garder les deux versions ; E51 (L7 p.12) : écrit « Soient Ω un point du plan... l'ensemble des points M du plan », proposé « Soient Ω un point de l'espace... l'ensemble des points M de l'espace » |
 | R394 | Sphère de centre Ω et de rayon R positif ou nul | définition | L3:p19 | IX.A.1 | contradiction C5 : garder les deux versions ; L7 p.13 écrit aussi un rayon positif ou nul |
 | R395 | Figure : sphère, centre et rayon | figure | L3:p19 | IX.A.1 | garder la source unique ; figure faite en TikZ |

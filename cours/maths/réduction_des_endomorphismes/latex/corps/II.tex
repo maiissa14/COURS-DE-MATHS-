@@ -324,7 +324,7 @@ Les valeurs propres d'une matrice triangulaire sont exactement ses coefficients 
 \renvoipreuve{R96}
 
 % [R97]
-\begin{thm}{Matrice compagnon (hors programme PTSI et PT)}{R97}
+\begin{thm}{Matrice compagnon}{R97}
 Soit $Q(X)=X^n+c_{n-1}X^{n-1}+\dots+c_1X+c_0\in\K[X]$, avec $n\geq1$. On appelle \textbf{matrice compagnon} de $Q$ la matrice
 \[ A=\begin{pmatrix}0&\cdots&\cdots&0&-c_0\\1&\ddots&&\vdots&\vdots\\0&\ddots&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&1&-c_{n-1}\end{pmatrix}\in\mathcal{M}_n(\K). \]
 Alors $\det(A-XI_n)=(-1)^nQ(X)$, c'est-à-dire $\chi_A=Q$.
@@ -442,7 +442,7 @@ Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\R)$. Alors $A$ possède un sous-espace 
 \subsubsection{Encadrement de la dimension d'un sous-espace propre}
 
 % [R108]
-\begin{thm}{Polynôme caractéristique d'un endomorphisme induit (hors programme PTSI et PT)}{R108}
+\begin{thm}{Polynôme caractéristique d'un endomorphisme induit}{R108}
 Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et $F\neq\{0_E\}$ un sous-espace vectoriel de $E$ stable par $u$. Alors le polynôme caractéristique $\chi_{u_F}$ de l'endomorphisme induit divise $\chi_u$.
 \end{thm}
 \principe{compléter une base de $F$ en une base de $E$ ; la matrice de $u$ est triangulaire par blocs ; factoriser le déterminant.}
