@@ -26,10 +26,10 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 **Que mettre dans la liste** (rien n'est à ouvrir pour l'établir) : toujours le prompt de l'agent ; les scripts qu'il lance (`prompts/outils/`) ; puis les entrées nommées dans son prompt. Quand les noms exacts ne sont pas connus d'avance, donne le dossier ou la désignation : lecteur : `sources/maths/<chapitre>/*.md`, les deux programmes et leurs index, à tous les niveaux (`programme_1.md`, `programme_2.md`, `programme_1.index.md`, `programme_2.index.md`) ; rédaction : ses quatre fichiers de travail, `latex/main.tex` (préambule) et, pour la partie I, `travail/programme_chapitre.md` ; correction : `travail/signalements/*.md`, les `.tex` désignés par les lignes ERREUR, les pages de source citées, `travail/notations.md`, `travail/decisions.md`, `latex/main.tex` ; contrôle : la sortie du script et les fichiers qu'elle désigne. En cas de **relance** seulement, ajoute : rédaction : les fichiers existants de la partie P (`latex/corps/P.tex`, `latex/preuves/P.tex`, `latex/exemples/P.tex`, `latex/methodes/P.tex`, `travail/signalements/P.md`) ; correction : `travail/corrections.md`. Un fichier couvert par une désignation est dans la liste.
 
 **Répartition des fils de rédaction** (d'après les tailles données par le lecteur) :
-- petites parties voisines : un seul fil tant que leurs passages font moins de 90000 octets au total. Message : « Partie : VI, VII. » ;
+- par défaut, un fil par partie ;
 - partie découpée par le lecteur (plus de 90000 octets) : deux fils, l'un après l'autre. Messages : « Partie : III, sous-parties A,B. » puis « Partie : III, sous-parties C,D, suite. »
 
-Dans la liste des fichiers, ajoute les passages de chaque partie confiée.
+Dans la liste des fichiers, ajoute les passages de la partie confiée.
 
 **Relances** : si le contrôle liste des notions manquantes, regroupe-les par partie (le contrôle donne la place de chacune, ex. `R12 (III.B.2)` = partie III), relance la rédaction de chaque partie concernée, l'une après l'autre, avec « Lignes manquantes : R… » ; une fois toutes les parties complétées, relance **une seule** correction (3b) puis **un seul** contrôle, avant le résumé. Annonce toutes les relances en une fois et attends un seul accord ; les règles 2 et 3 s'appliquent.
 
