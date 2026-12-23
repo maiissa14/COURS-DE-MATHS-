@@ -1,0 +1,115 @@
+\partieannexe{V}{Congruences}
+
+% [R150]
+\preuve{Propriété~\ref{e:R150}}{R150}
+Utiliser la définition.
+\finpreuve
+
+% [R151]
+\preuve{Proposition~\ref{e:R151}}{R151}
+C'est le théorème de la division euclidienne.
+\finpreuve
+
+% [R153]
+\preuve{Proposition~\ref{e:R153}}{R153}
+
+\textit{Première preuve.} Supposons \(a\equiv a'\ [n]\) et \(b\equiv b'\ [n]\). Alors \(a'-a\) et \(b'-b\) sont des multiples de \(n\), donc il en est de même de
+\[(a'+b')-(a+b)=(a'-a)+(b'-b)\quad\text{et}\quad a'b'-ab=a'(b'-b)+(a'-a)b.\]
+
+\textit{Deuxième preuve.} Pour la somme, utiliser la définition. Prouvons la propriété multiplicative : \(a\equiv a'\ [n]\), donc il existe \(k\in\Z\) tel que \(a=a'+kn\), et \(b\equiv b'\ [n]\), donc il existe \(k'\in\Z\) tel que \(b\equiv b'+k'n\). Alors
+\[a\times b=(a'+kn)\times(b'+k'n)=a'b'+(a'k'+b'k+kk'n)n,\]
+qui est bien de la forme \(a'b'+k''n\) avec \(k''\in\Z\). Ainsi \(ab\equiv a'b'\ [n]\).
+\finpreuve
+
+% [R154]
+\preuve{Propriété~\ref{e:R154}}{R154}
+C'est une conséquence de la compatibilité avec la multiplication : avec \(b=a\) et \(b'=a'\), on obtient \(a^2\equiv a'^{\,2}\ [n]\). On continue par récurrence.
+\finpreuve
+
+% [R155]
+\preuve{Propriété~\ref{e:R155}}{R155}
+Écrivons \(N\) en base \(10\) : \(N=\overline{a_m\cdots a_1a_0}\) (la barre désigne ici l'écriture en base \(10\) ; \(a_0\) est le chiffre des unités, \(a_1\) celui des dizaines, etc.), de sorte que
+\[N=a_0+10a_1+\cdots+10^ma_m.\]
+Comme \(10\equiv 1\ [9]\), on a, par produit, \(\forall i\in\N\quad 10^i\equiv 1\ [9]\). Donc
+\[N\equiv a_0+a_1+\cdots+a_m\ [9].\]
+Or \(9\mid N\) équivaut à \(N\equiv 0\ [9]\). Ainsi \(9\mid N\) si, et seulement si, \(a_0+a_1+\cdots+a_m\equiv 0\ [9]\), c'est-à-dire si, et seulement si, la somme des chiffres de \(N\) est divisible par \(9\).
+\finpreuve
+
+% [R160]
+\preuve{Proposition~\ref{e:R160}}{R160}
+L'entier \(a\) admet un inverse modulo \(n\) si, et seulement s'il existe \((q,b)\in\Z^2\) tel que \(ab=1+nq\), ce qui, d'après le théorème de Bézout, équivaut à \(a\wedge n=1\).
+\finpreuve
+
+% [R162]
+\preuve{Proposition~\ref{e:R162}}{R162}
+Soit \(x\in\Z\). Le sens direct découle du fait que si \(ax\equiv c\ [n]\), alors, en multipliant de part et d'autre par \(b\), on obtient \(x\equiv bc\ [n]\). Le sens réciproque s'obtient de même en multipliant par \(a\).
+\finpreuve
+
+% [R165]
+\preuve{Proposition~\ref{e:R165}}{R165}
+
+1. On a les équivalences suivantes :
+\[\begin{aligned}
+& x\in\Z \text{ est un solution de l'équation } ax\equiv c\ [n]\\
+\iff{}& \exists k\in\Z\quad ax=c+kn\\
+\iff{}& \exists k\in\Z\quad ax-kn=c\\
+\iff{}& a\wedge n \mid c.
+\end{aligned}\]
+La dernière équivalence vient de l'étude de l'équation \(ax+by=c\) (partie III.E). Nous avons juste transformé l'équation \(ax\equiv c\ [n]\) en l'équation \(ax-kn=c\), étudiée auparavant : seules les notations changent.
+
+2. Supposons qu'il existe des solutions. Notons \(d=a\wedge n\) et écrivons \(a=da'\), \(n=dn'\) et \(c=dc'\) (car, d'après le premier point, \(d\mid c\)). L'équation \(ax-kn=c\), d'inconnues \(x,k\in\Z\), est alors équivalente à l'équation
+\[a'x-kn'=c'.\qquad(\star)\]
+Nous savons résoudre cette équation (partie III.E) : si \((x_0,k_0)\) est une solution particulière de \((\star)\), alors on connaît tous les couples \((x,k)\) solutions. En particulier \(x=x_0+\ell n'\) avec \(\ell\in\Z\) (les \(k\) ne nous intéressent pas ici).
+
+Ainsi les solutions \(x\in\Z\) sont de la forme \(x=x_0+\ell\,\dfrac{n}{a\wedge n}\), \(\ell\in\Z\), où \(x_0\) est une solution particulière de \(ax\equiv c\ [n]\). Et modulo \(n\) cela donne bien \(a\wedge n\) classes distinctes.
+\finpreuve
+
+% [R168]
+\preuve{Proposition~\ref{e:R168}}{R168}
+
+\textit{Première preuve.} Si \(k\in\intn{1}{p-1}\), les égalités
+\[\binom{p}{k}=\frac{\overbrace{p(p-1)(p-2)\cdots}^{k\text{ facteurs}}}{k!}=\frac{p\,\overbrace{(p-1)(p-2)\cdots}^{k-1\text{ facteurs}}}{k\,(k-1)!}=\frac{p}{k}\binom{p-1}{k-1}\]
+donnent \(k\dbinom{p}{k}=p\dbinom{p-1}{k-1}\) et prouvent donc que \(p\) divise \(k\dbinom{p}{k}\). Comme \(p\) et \(k\) sont premiers entre eux, le lemme de Gauss entraîne \(p\mid\dbinom{p}{k}\).
+
+\textit{Deuxième preuve.} On a \(\dbinom{p}{k}=\dfrac{p!}{k!\,(p-k)!}\), donc \(p!=k!\,(p-k)!\dbinom{p}{k}\). Ainsi \(p\mid k!\,(p-k)!\dbinom{p}{k}\). Or, comme \(1\le k\le p-1\), \(p\) ne divise pas \(k!\) (sinon \(p\) divise l'un des facteurs de \(k!\), mais il sont tous \(<p\)). De même, \(p\) ne divise pas \((p-k)!\), donc, par le lemme d'Euclide (Proposition~\ref{e:R112}), \(p\) divise \(\dbinom{p}{k}\).
+\finpreuve
+
+% [R169]
+\preuve{Proposition~\ref{e:R169}}{R169}
+C'est une conséquence immédiate de la formule du binôme de Newton :
+\[(a+b)^p=a^p+\sum_{k=1}^{p-1}\binom{p}{k}a^kb^{p-k}+b^p\equiv a^p+b^p\ [p].\]
+\finpreuve
+
+% [R170]
+\preuve{Corollaire~\ref{e:R170}}{R170}
+
+\textit{Première preuve.} Par compatibilité de la congruence avec la multiplication, la classe de \(a^p\) modulo \(p\) ne dépend que de la classe de \(a\). Comme tout entier relatif est congru modulo \(p\) à un entier naturel d'après la Proposition~\ref{e:R151}, il suffit donc de prouver le résultat lorsque \(a\) est un entier naturel. Démontrons donc par récurrence la propriété \(\mathcal{H}_a\) : « \(a^p\equiv a\ [p]\) ».
+\begin{itemize}
+\item \(\mathcal{H}_0\) est évidente.
+\item Soit \(a\in\N\) ; supposons \(\mathcal{H}_a\). Alors, d'après la Proposition~\ref{e:R169}, \((a+1)^p\equiv a^p+1^p\equiv a^p+1\ [p]\), puis, d'après \(\mathcal{H}_a\),
+\[(a+1)^p\equiv a+1\ [p].\]
+D'où \(\mathcal{H}_{a+1}\).
+\end{itemize}
+
+\textit{Deuxième preuve.} Nous le montrons par récurrence pour les \(a\ge 0\).
+\begin{itemize}
+\item Si \(a=0\), alors \(0\equiv 0\ [p]\).
+\item Fixons \(a\ge 0\) et supposons que \(a^p\equiv a\ [p]\). Calculons \((a+1)^p\) à l'aide de la formule du binôme de Newton :
+\[(a+1)^p=a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}+1.\]
+Réduisons maintenant modulo \(p\) :
+\[\begin{aligned}
+(a+1)^p&\equiv a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}+1\ [p]\\
+&\equiv a^p+1\ [p] &&\text{grâce à la Proposition~\ref{e:R168}}\\
+&\equiv a+1\ [p] &&\text{à cause de l'hypothèse de récurrence.}
+\end{aligned}\]
+\item Par le principe de récurrence, nous avons démontré le petit théorème de Fermat pour tout \(a\ge 0\). Il n'est pas dur d'en déduire le cas des \(a\le 0\).
+\end{itemize}
+\finpreuve
+
+% [R171]
+\preuve{Corollaire~\ref{e:R171}}{R171}
+\begin{itemize}
+\item Comme \(a\) n'est pas multiple de \(p\) premier, on a \(a\wedge p=1\). D'après la Proposition~\ref{e:R162}, il existe \(b\in\Z\) tel que \(ab\equiv 1\ [p]\).
+\item En multipliant la relation \(a^p\equiv a\ [p]\) par \(b\) et en utilisant la compatibilité de la congruence avec la multiplication, on obtient \(a^{p-1}\equiv 1\ [p]\).
+\end{itemize}
+\finpreuve

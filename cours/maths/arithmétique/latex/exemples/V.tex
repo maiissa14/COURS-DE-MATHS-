@@ -1,0 +1,56 @@
+\partieannexe{V}{Congruences}
+
+% [R149]
+\exemple{Quelques congruences (hors programme PTSI et PT)}{R149}
+\begin{itemize}
+\item \(15\equiv 1\ [7]\), \(72\equiv 2\ [7]\), \(3\equiv -11\ [7]\).
+\item \(5x+8\equiv 3\ [5]\) pour tout \(x\in\Z\).
+\item \(11^{20xx}\equiv 1^{20xx}\equiv 1\ [10]\), où \(20xx\) est l'année en cours.
+\end{itemize}
+
+% [R156]
+\exemple{Divisibilité de 488\,889 par 9 (hors programme PTSI et PT)}{R156}
+Soit \(N=488\,889\). Ici \(a_0=9\) est le chiffre des unités, \(a_1=8\) celui des dizaines, etc. Cette écriture décimale signifie
+\[N=4\cdot 10^5+8\cdot 10^4+8\cdot 10^3+8\cdot 10^2+8\cdot 10+9.\]
+D'où
+\[\begin{aligned}
+N&=4\cdot 10^5+8\cdot 10^4+8\cdot 10^3+8\cdot 10^2+8\cdot 10+9\\
+&\equiv 4+8+8+8+8+9\ [9]\\
+&\equiv 45\ [9] \qquad\text{et on refait la somme des chiffres de 45}\\
+&\equiv 9\ [9]\\
+&\equiv 0\ [9].
+\end{aligned}\]
+Ainsi nous savons que \(488\,889\) est divisible par \(9\) sans avoir effectué de division euclidienne.
+
+% [R158]
+\exemple{Calcul de \texorpdfstring{$2^{21}$}{2 puissance 21} modulo 37 (hors programme PTSI et PT)}{R158}
+Les calculs bien menés avec les congruences sont souvent très rapides. On souhaite calculer \(2^{21}\) modulo \(37\) (plus exactement, trouver \(0\le r<37\) tel que \(2^{21}\equiv r\ [37]\)). Plusieurs méthodes :
+\begin{enumerate}
+\item On calcule \(2^{21}\), puis on fait la division euclidienne de \(2^{21}\) par \(37\) : le reste est notre résultat. C'est laborieux !
+\item On calcule successivement les \(2^j\) modulo \(37\) : \(2^1\equiv 2\ [37]\), \(2^2\equiv 4\ [37]\), \(2^3\equiv 8\ [37]\), \(2^4\equiv 16\ [37]\), \(2^5\equiv 32\ [37]\). Ensuite, on n'oublie pas d'utiliser les congruences : \(2^6\equiv 64\equiv 27\ [37]\), \(2^7\equiv 2\cdot 2^6\equiv 2\cdot 27\equiv 54\equiv 17\ [37]\), et ainsi de suite en utilisant le calcul précédent à chaque étape. C'est assez efficace et on peut raffiner : par exemple on trouve \(2^8\equiv 34\ [37]\), mais donc aussi \(2^8\equiv -3\ [37]\), et donc \(2^9\equiv 2\cdot 2^8\equiv 2\cdot(-3)\equiv -6\equiv 31\ [37]\), etc.
+\item Il existe une méthode encore plus efficace : on écrit l'exposant \(21\) en base \(2\), \(21=2^4+2^2+2^0=16+4+1\). Alors \(2^{21}=2^{16}\cdot 2^4\cdot 2^1\). Il est facile de calculer successivement chacun de ces termes, car les exposants sont des puissances de \(2\). Ainsi \(2^8\equiv (2^4)^2\equiv 16^2\equiv 256\equiv 34\equiv -3\ [37]\) et \(2^{16}\equiv\left(2^8\right)^2\equiv(-3)^2\equiv 9\ [37]\). Nous obtenons
+\[2^{21}\equiv 2^{16}\cdot 2^4\cdot 2^1\equiv 9\times 16\times 2\equiv 288\equiv 29\ [37].\]
+\end{enumerate}
+
+% [R164]
+\exemple{Résolution d'une équation modulo 7 (hors programme PTSI et PT)}{R164}
+On cherche à résoudre l'équation \(3x\equiv 2\ [7]\) d'inconnue \(x\in\Z\). Tout d'abord, on observe que \(5\) est inverse de \(3\) modulo \(7\), puisque \(3\times 5=15\equiv 1\ [7]\). Ensuite, d'après la Proposition~\ref{e:R162}, les solutions sont exactement les entiers relatifs congrus à \(10\) modulo \(7\), c'est-à-dire congrus à \(3\) modulo \(7\).
+
+% [R166]
+\exemple{Résolution d'une équation modulo 24 (hors programme PTSI et PT)}{R166}
+Résolvons l'équation \(9x\equiv 6\ [24]\). Comme \(9\wedge 24=3\) divise \(6\), la Proposition~\ref{e:R165} nous affirme qu'il existe des solutions. Nous allons les calculer. (Il est toujours préférable de refaire rapidement les calculs que d'apprendre la formule.) Trouver \(x\) tel que \(9x\equiv 6\ [24]\) est équivalent à trouver \(x\) et \(k\) tels que \(9x=6+24k\). Mise sous la forme \(9x-24k=6\), il s'agit alors d'une équation du type étudié en détail en partie III.E. Il y a bien des solutions car \(9\wedge 24=3\) divise \(6\). En divisant par le PGCD, on obtient l'équation équivalente
+\[3x-8k=2.\]
+Pour le calcul du PGCD et d'une solution particulière, nous utilisons normalement l'algorithme d'Euclide et sa remontée. Ici, il est facile de trouver à la main une solution particulière \((x_0=6,\ k_0=2)\). On termine comme en partie III.E. Si \((x,k)\) est une solution de \(3x-8k=2\), alors, par soustraction, on obtient \(3(x-x_0)-8(k-k_0)=0\) et on trouve \(x=x_0+8\ell\), avec \(\ell\in\Z\) (le terme \(k\) ne nous intéresse pas). Nous avons donc trouvé les \(x\) qui sont solutions de \(3x-8k=2\), ce qui équivaut à \(9x-24k=6\), ce qui équivaut encore à \(9x\equiv 6\ [24]\). Les solutions sont de la forme \(x=6+8\ell\). On préfère les regrouper en trois classes modulo \(24\) :
+\[x_1=6+24\ell,\quad x_2=14+24\ell,\quad x_3=22+24\ell\quad\text{avec }\ell\in\Z.\]
+
+% [R172]
+\exemple{Calcul de \texorpdfstring{$14^{3141}$}{14 puissance 3141} modulo 17 (hors programme PTSI et PT)}{R172}
+Calculons \(14^{3141}\) modulo \(17\). Le nombre \(17\) étant premier, on sait par le petit théorème de Fermat que \(14^{16}\equiv 1\ [17]\). Écrivons la division euclidienne de \(3141\) par \(16\) :
+\[3141=16\times 196+5.\]
+Alors
+\[\begin{aligned}
+14^{3141}&\equiv 14^{16\times 196+5}\equiv 14^{16\times 196}\times 14^5\\
+&\equiv\left(14^{16}\right)^{196}\times 14^5\equiv 1^{196}\times 14^5\\
+&\equiv 14^5\ [17].
+\end{aligned}\]
+Il ne reste plus qu'à calculer \(14^5\) modulo \(17\). Cela peut se faire rapidement : \(14\equiv -3\ [17]\), donc \(14^2\equiv(-3)^2\equiv 9\ [17]\), \(14^3\equiv 14^2\times 14\equiv 9\times(-3)\equiv -27\equiv 7\ [17]\), \(14^5\equiv 14^2\times 14^3\equiv 9\times 7\equiv 63\equiv 12\ [17]\). Conclusion : \(14^{3141}\equiv 14^5\equiv 12\ [17]\).
