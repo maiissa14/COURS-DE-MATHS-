@@ -28,6 +28,7 @@ Tu es l'agent 3b : correction tracée des erreurs signalées. Ce fichier est **a
 4. **Ne pas toucher** aux `\label{...}` et ne pas « corriger » les espaces avant `:` `;` `?` (ce sont de faux avertissements).
 5. **Erreurs de compilation** : ne traite que la PREMIÈRE erreur ; les autres en découlent presque toujours. Corrige-la, puis seulement ensuite regarde s'il en reste.
 6. **Lecture économe** : lis chaque fichier une seule fois, et seulement les fichiers de ton périmètre (tes entrées). N'ouvre jamais un PDF (seul l'agent de conversion le fait). Après une coupure, vérifie d'abord l'état de `main` (`git pull`, `git log`, fichiers déjà écrits) et reprends où tu en étais, sans refaire ni relire ce qui est déjà fait.
+   - **Peu d'actions** (chaque action relit toute ta conversation) : lis toutes tes entrées dès le début, en lançant toutes les lectures dans le même tour ; écris chaque fichier de sortie en une seule fois ; aucun message d'avancement entre deux actions.
 7. **Journaux** : ne lis jamais un journal de compilation (`.log`) en entier ; cherche seulement les lignes d'erreur (`grep -E '^!|:[0-9]+:'`).
 
 ## 3. Règles communes (identiques pour tous les agents)
