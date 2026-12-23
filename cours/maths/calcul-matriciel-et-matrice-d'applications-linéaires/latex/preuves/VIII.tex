@@ -1,0 +1,96 @@
+\partieannexe{VIII}{Changement de bases}
+
+% [R308]
+\preuve{Proposition~\ref{e:R308}}{R308}
+On pose $\mathcal{B}=(e_1,\dots,e_n)$ et $\mathcal{B}'=(e'_1,\dots,e'_n)$. On considère
+\[ \mathrm{Id}_E : (E,\mathcal{B}')\longrightarrow(E,\mathcal{B}),\qquad x\longmapsto \mathrm{Id}_E(x)=x. \]
+Pour tout $j\in\intn{1}{n}$, on a
+\[ \mathrm{Id}_E(e'_j)=e'_j=\sum_{i=1}^{n}a_{i,j}e_i, \]
+et $\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)$ est la matrice dont la $j$-ème colonne est formée des coordonnées de $e'_j$ par rapport à $\mathcal{B}$, soit
+\[ \begin{pmatrix}a_{1,j}\\a_{2,j}\\\vdots\\a_{n,j}\end{pmatrix}. \]
+Cette colonne est la $j$-ème colonne de $P_{\mathcal{B}\to\mathcal{B}'}$.
+\finpreuve
+
+% [R312]
+\preuve{Proposition~\ref{e:R312}}{R312}
+\par\textit{Première preuve.} On a $P_{\mathcal{B}\to\mathcal{B}'}=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)$ et $P_{\mathcal{B}'\to\mathcal{B}}=\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{Id}_E)$. D'après la formule donnant la matrice d'une composée :
+\[ \begin{aligned}
+P_{\mathcal{B}'\to\mathcal{B}}\,P_{\mathcal{B}\to\mathcal{B}'}
+&=\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{Id}_E)\,\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)\\
+&=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}'}(\mathrm{Id}_E\circ\mathrm{Id}_E)=\mathrm{Mat}_{\mathcal{B}'}(\mathrm{Id}_E)=I_n.
+\end{aligned} \]
+D'où le résultat, puisqu'une matrice carrée inversible à gauche est inversible.
+
+\textit{Deuxième preuve.} On a $P_{\mathcal{B}\to\mathcal{B}'}=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)$. Donc, d'après le théorème caractérisant la matrice d'un isomorphisme,
+\[ \left(P_{\mathcal{B}\to\mathcal{B}'}\right)^{-1}=\left(\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)\right)^{-1}=\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{Id}_E^{-1}). \]
+Or $\mathrm{Id}_E^{-1}=\mathrm{Id}_E$, donc
+\[ \left(P_{\mathcal{B}\to\mathcal{B}'}\right)^{-1}=\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{Id}_E)=P_{\mathcal{B}'\to\mathcal{B}}. \]
+\finpreuve
+
+% [R313]
+\preuve{Proposition~\ref{e:R313}}{R313}
+L'application $\mathrm{Id}_E : (E,\mathcal{B}'')\to(E,\mathcal{B})$ se factorise de la façon suivante :
+\[ (E,\mathcal{B}'')\xrightarrow{\ \mathrm{Id}_E\ }(E,\mathcal{B}')\xrightarrow{\ \mathrm{Id}_E\ }(E,\mathcal{B}). \]
+Autrement dit, on écrit $\mathrm{Id}_E=\mathrm{Id}_E\circ\mathrm{Id}_E$. Cette factorisation permet d'écrire l'égalité
+\[ \mathrm{Mat}_{\mathcal{B}'',\mathcal{B}}(\mathrm{Id}_E)=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)\,\mathrm{Mat}_{\mathcal{B}'',\mathcal{B}'}(\mathrm{Id}_E), \]
+soit $P_{\mathcal{B}\to\mathcal{B}''}=P_{\mathcal{B}\to\mathcal{B}'}\,P_{\mathcal{B}'\to\mathcal{B}''}$.
+\finpreuve
+
+% [R316]
+\preuve{Théorème~\ref{e:R316}}{R316}
+\par\textit{Première preuve.} Notons $\mathcal{B}=(e_1,\dots,e_n)$, $\mathcal{B}'=(e'_1,\dots,e'_n)$,
+\[ X=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix},\qquad X'=\begin{pmatrix}x'_1\\\vdots\\x'_n\end{pmatrix},\qquad P=(p_{i,j})_{1\le i,j\le n}. \]
+On a
+\[ x=\sum_{j=1}^{n}x'_je'_j=\sum_{j=1}^{n}x'_j\left(\sum_{i=1}^{n}p_{i,j}e_i\right)=\sum_{i=1}^{n}\left(\sum_{j=1}^{n}p_{i,j}x'_j\right)e_i, \]
+ce qui, par unicité de la décomposition dans la base $\mathcal{B}$, donne
+\[ \forall i\in\intn{1}{n},\quad x_i=\sum_{j=1}^{n}p_{i,j}x'_j,\qquad\text{c'est-à-dire}\quad X=PX'. \]
+
+\textit{Deuxième preuve.} La matrice $P_{\mathcal{B}\to\mathcal{B}'}$ est la matrice de $\mathrm{Id}_E : (E,\mathcal{B}')\to(E,\mathcal{B})$. On utilise que $x=\mathrm{Id}_E(x)$ et la formule donnant les coordonnées de l'image d'un vecteur :
+\[ \begin{aligned}
+X=\mathrm{Mat}_{\mathcal{B}}(x)&=\mathrm{Mat}_{\mathcal{B}}(\mathrm{Id}_E(x))\\
+&=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E)\,\mathrm{Mat}_{\mathcal{B}'}(x)=P_{\mathcal{B}\to\mathcal{B}'}\,X'.
+\end{aligned} \]
+\finpreuve
+
+% [R318]
+\preuve{Théorème~\ref{e:R318}}{R318}
+\par\textit{Première preuve.} Soit $x\in E$. Notons $X=\mathrm{Mat}_{\mathcal{B}_E}(x)$, $X'=\mathrm{Mat}_{\mathcal{B}'_E}(x)$, $Y=\mathrm{Mat}_{\mathcal{B}_F}(u(x))$ et $Y'=\mathrm{Mat}_{\mathcal{B}'_F}(u(x))$.
+\begin{itemize}
+\item Par définition de la matrice $A$, on a $Y=AX$. D'autre part, par définition des matrices $P$ et $Q$, on a $X=PX'$ et $Y=QY'$. La relation $Y=AX$ s'écrit donc $QY'=APX'$, ou encore $Y'=Q^{-1}APX'$.
+\item D'autre part, par définition de la matrice $A'$, on a $Y'=A'X'$. On obtient donc $A'X'=Q^{-1}APX'$.
+\end{itemize}
+Le vecteur $x$ ayant été pris quelconque dans $E$, cette relation est vraie pour toute matrice $X'\in\mathcal{M}_{p,1}(\K)$ (avec $p=\dim E$). On en déduit l'égalité des applications linéaires canoniquement associées aux matrices $A'$ et $Q^{-1}AP$, donc des matrices elles-mêmes : $A'=Q^{-1}AP$.
+
+\textit{Deuxième preuve.} L'application $u : (E,\mathcal{B}'_E)\to(F,\mathcal{B}'_F)$ se factorise de la façon suivante :
+\[ (E,\mathcal{B}'_E)\xrightarrow{\ \mathrm{Id}_E\ }(E,\mathcal{B}_E)\xrightarrow{\ u\ }(F,\mathcal{B}_F)\xrightarrow{\ \mathrm{Id}_F\ }(F,\mathcal{B}'_F), \]
+c'est-à-dire que $u=\mathrm{Id}_F\circ u\circ\mathrm{Id}_E$. On a donc l'égalité de matrices
+\[ \begin{aligned}
+A'&=\mathrm{Mat}_{\mathcal{B}'_E,\mathcal{B}'_F}(u)\\
+&=\mathrm{Mat}_{\mathcal{B}_F,\mathcal{B}'_F}(\mathrm{Id}_F)\,\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)\,\mathrm{Mat}_{\mathcal{B}'_E,\mathcal{B}_E}(\mathrm{Id}_E)\\
+&=P_{\mathcal{B}'_F\to\mathcal{B}_F}\,\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u)\,P_{\mathcal{B}_E\to\mathcal{B}'_E}\\
+&=Q^{-1}AP.
+\end{aligned} \]
+\finpreuve
+
+% [R324]
+\preuve{Proposition~\ref{e:R324}}{R324}
+Puisque $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$ telles que $A=\mathrm{Mat}_{\mathcal{B}}(u)$ et $B=\mathrm{Mat}_{\mathcal{B}'}(u)$, on a $B=P^{-1}AP$ avec $P=P_{\mathcal{B}\to\mathcal{B}'}$.
+\finpreuve
+
+% [R325]
+\preuve{Proposition~\ref{e:R325}}{R325}
+Les matrices $A$ et $B$ étant semblables, on peut considérer $P\in\mathrm{GL}_n(\K)$ telle que $B=P^{-1}AP$. Soit alors $\mathcal{B}'$ la base de $E$ telle que $P_{\mathcal{B}\to\mathcal{B}'}=P$ (toute matrice inversible est une matrice de passage). D'après la formule de changement de base pour les endomorphismes (corollaire~\ref{e:R319}), on a
+\[ \mathrm{Mat}_{\mathcal{B}'}(u)=P^{-1}AP,\qquad\text{et donc}\quad B=\mathrm{Mat}_{\mathcal{B}'}(u). \]
+\finpreuve
+
+% [R327]
+\preuve{Proposition~\ref{e:R327}}{R327}
+\par\textit{Première preuve.} L'associativité du produit matriciel donne, pour tout $m\in\N^*$ :
+\[ \begin{aligned}
+A^m=(PBP^{-1})^m&=\underbrace{(PBP^{-1})\cdots(PBP^{-1})}_{m\text{ facteurs}}\\
+&=PB\underbrace{(P^{-1}P)}_{=I_n}B\cdots B\underbrace{(P^{-1}P)}_{=I_n}BP^{-1}=PB^mP^{-1}.
+\end{aligned} \]
+Une récurrence permet d'établir rigoureusement : $\forall m\in\N$, $A^m=PB^mP^{-1}$.
+
+\textit{Deuxième preuve.} Notons $u\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé à $A$ et $\mathcal{B}_0$ la base canonique de $\K^n$. Si $\mathcal{B}'$ est la base de $\K^n$ telle que $P=P_{\mathcal{B}_0\to\mathcal{B}'}$, alors on a $B=\mathrm{Mat}_{\mathcal{B}'}(u)$. Pour $m\in\N$, on a alors $A^m=\mathrm{Mat}_{\mathcal{B}_0}(u^m)$ et $B^m=\mathrm{Mat}_{\mathcal{B}'}(u^m)$. Par suite, la formule de changement de base pour les endomorphismes donne $A^m=PB^mP^{-1}$.
+\finpreuve

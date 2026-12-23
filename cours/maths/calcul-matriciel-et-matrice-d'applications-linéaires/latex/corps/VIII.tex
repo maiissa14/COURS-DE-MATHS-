@@ -1,0 +1,178 @@
+\section{Changement de bases}
+
+Cette partie étudie comment les coordonnées d'un vecteur et la matrice d'une application linéaire sont transformées lorsque l'on change de bases. Dans la suite, on note $P_{\mathcal{B}\to\mathcal{B}'}$ la matrice de passage d'une base $\mathcal{B}$ à une base $\mathcal{B}'$, $P$ et $Q$ les matrices de passage dans les espaces de départ et d'arrivée, $X'$ les coordonnées d'un vecteur dans la nouvelle base et $A'$ la matrice d'une application linéaire dans les nouvelles bases.
+
+\subsection{Matrices de passage}
+
+\subsubsection{Définition d'une matrice de passage}
+
+% [R307]
+\begin{defn}{Matrice de passage}{R307}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, et soit $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. On appelle \textbf{matrice de passage} de la base $\mathcal{B}$ (l'ancienne base) à la base $\mathcal{B}'$ (la nouvelle base), et on note $P_{\mathcal{B}\to\mathcal{B}'}$, la matrice de la famille $\mathcal{B}'$ dans la base $\mathcal{B}$ :
+\[ P_{\mathcal{B}\to\mathcal{B}'}=\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}'). \]
+C'est la matrice carrée d'ordre $n$ dont la $j$-ème colonne est formée des coordonnées, dans la base $\mathcal{B}$, du $j$-ème vecteur de la base $\mathcal{B}'$.
+\end{defn}
+
+% [R307]
+\begin{encadre}{Remarque}
+Une matrice de passage est toujours une matrice carrée. La matrice de passage $P_{\mathcal{B}\to\mathcal{B}'}$ contient, en colonnes, les coordonnées des vecteurs de la nouvelle base $\mathcal{B}'$ exprimés dans l'ancienne base $\mathcal{B}$ : on l'obtient en écrivant ces coordonnées colonne par colonne.
+\end{encadre}
+
+% [R308]
+\begin{prop}{Matrice de passage et application identité}{R308}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, et soit $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. La matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$ est la matrice de l'application identité $\mathrm{Id}_E : (E,\mathcal{B}')\to(E,\mathcal{B})$, où l'espace de départ est muni de la base $\mathcal{B}'$ et l'espace d'arrivée de la base $\mathcal{B}$ :
+\[ P_{\mathcal{B}\to\mathcal{B}'}=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{Id}_E). \]
+On prendra garde à l'inversion de l'ordre des bases.
+\end{prop}
+\principe{écrire l'image par $\mathrm{Id}_E$ de chaque vecteur de $\mathcal{B}'$ ; la décomposer dans la base $\mathcal{B}$ ; comparer la $j$-ème colonne obtenue avec celle de $P_{\mathcal{B}\to\mathcal{B}'}$.}
+\renvoipreuve{R308}
+
+% [R309]
+\begin{encadre}{Remarque}
+Dans $\K^n$, les vecteurs sont le plus souvent donnés par leur écriture dans la base canonique $\mathcal{B}_0$ : l'écriture d'une matrice de passage du type $P_{\mathcal{B}_0\to\mathcal{B}'}$ se fait alors sans aucun calcul. Cette remarque vaut aussi pour $\K_n[X]$ et $\mathcal{M}_{n,p}(\K)$.
+\end{encadre}
+
+% [R310]
+\renvoiexemple{R310}{deux matrices de passage dans $\R^2$}
+% [R311]
+\renvoiexemple{R311}{matrice de passage entre deux bases de $\R^2$}
+
+\subsubsection{Propriétés des matrices de passage}
+
+% [R312]
+\begin{prop}{Inversibilité d'une matrice de passage}{R312}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, et soit $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. La matrice de passage $P_{\mathcal{B}\to\mathcal{B}'}$ est inversible, et son inverse est la matrice de passage de $\mathcal{B}'$ à $\mathcal{B}$ :
+\[ \left(P_{\mathcal{B}\to\mathcal{B}'}\right)^{-1}=P_{\mathcal{B}'\to\mathcal{B}}. \]
+\end{prop}
+\principe{interpréter les deux matrices de passage comme des matrices de $\mathrm{Id}_E$ ; utiliser la matrice d'une composée (ou d'un isomorphisme réciproque) ; conclure avec $\mathrm{Id}_E\circ\mathrm{Id}_E=\mathrm{Id}_E$.}
+\renvoipreuve{R312}
+
+% [R313]
+\begin{prop}{Relation entre trois bases (hors programme PTSI)}{R313}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, et soit $\mathcal{B}$, $\mathcal{B}'$ et $\mathcal{B}''$ trois bases de $E$. Alors
+\[ P_{\mathcal{B}\to\mathcal{B}''}=P_{\mathcal{B}\to\mathcal{B}'}\,P_{\mathcal{B}'\to\mathcal{B}''}. \]
+\end{prop}
+\principe{écrire $\mathrm{Id}_E=\mathrm{Id}_E\circ\mathrm{Id}_E$ en munissant successivement $E$ des bases $\mathcal{B}''$, $\mathcal{B}'$ et $\mathcal{B}$ ; traduire la composée par un produit de matrices.}
+\renvoipreuve{R313}
+
+% [R314]
+\begin{encadre}{Remarque}
+Toute matrice inversible est une matrice de passage. Soit $A\in\mathrm{GL}_n(\K)$ et $\mathcal{B}$ une base de $E$, espace vectoriel de dimension $n$.
+\begin{itemize}
+\item Il existe une base $\mathcal{B}'$ de $E$ telle que $A=P_{\mathcal{B}\to\mathcal{B}'}$. En effet, soit $\mathcal{B}'$ la famille dont la matrice dans la base $\mathcal{B}$ est $A$ (c'est-à-dire la famille dont le $j$-ème vecteur a pour coordonnées dans $\mathcal{B}$ la $j$-ème colonne de $A$) : $\mathcal{B}'$ est une base de $E$ car $A$ est inversible, et $A=P_{\mathcal{B}\to\mathcal{B}'}$.
+\item Il existe une base $\mathcal{B}'$ de $E$ telle que $A=P_{\mathcal{B}'\to\mathcal{B}}$. En effet, selon le premier point, on peut considérer une base $\mathcal{B}'$ de $E$ telle que $A^{-1}=P_{\mathcal{B}\to\mathcal{B}'}$. D'après la proposition~\ref{e:R312}, on a alors $A=P_{\mathcal{B}'\to\mathcal{B}}$.
+\end{itemize}
+\end{encadre}
+
+% [R315]
+\renvoiexemple{R315}{matrice de passage entre deux bases de $\R^3$}
+
+\subsection{Formules de changement de base}
+
+\subsubsection{Coordonnées d'un vecteur}
+
+% [R316]
+\begin{thm}{Changement de base pour un vecteur}{R316}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$, et $x\in E$. On note $X=\mathrm{Mat}_{\mathcal{B}}(x)$, $X'=\mathrm{Mat}_{\mathcal{B}'}(x)$ et $P=P_{\mathcal{B}\to\mathcal{B}'}$. Alors
+\[ X=PX', \qquad\text{ou, de manière équivalente,}\qquad X'=P^{-1}X. \]
+\end{thm}
+\principe{partir de l'expression de $x$ dans la base $\mathcal{B}'$, puis exprimer chaque vecteur de $\mathcal{B}'$ dans la base $\mathcal{B}$ (ou écrire $x=\mathrm{Id}_E(x)$) ; identifier les coordonnées.}
+\renvoipreuve{R316}
+
+% [R317]
+\begin{encadre}{Mise en garde}
+La matrice de passage $P_{\mathcal{B}\to\mathcal{B}'}$ donne les coordonnées des vecteurs de $\mathcal{B}'$ dans la base $\mathcal{B}$, mais elle permet d'obtenir les coordonnées dans $\mathcal{B}$ (anciennes) d'un vecteur de $E$ à partir de ses coordonnées dans $\mathcal{B}'$ (nouvelles), et non l'inverse. Notez bien l'ordre.
+\end{encadre}
+
+\subsubsection{Matrice d'une application linéaire}
+
+% [R318]
+\begin{thm}{Changement de bases pour une application linéaire}{R318}
+Soit $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies respectives $p$ et $n$, et $u\in\mathcal{L}(E,F)$. Soit $\mathcal{B}_E$ et $\mathcal{B}'_E$ deux bases de $E$, et $\mathcal{B}_F$ et $\mathcal{B}'_F$ deux bases de $F$. On note
+\[ A=\mathrm{Mat}_{\mathcal{B}_E,\mathcal{B}_F}(u),\quad A'=\mathrm{Mat}_{\mathcal{B}'_E,\mathcal{B}'_F}(u),\quad P=P_{\mathcal{B}_E\to\mathcal{B}'_E},\quad Q=P_{\mathcal{B}_F\to\mathcal{B}'_F}. \]
+Alors
+\[ A'=Q^{-1}AP. \]
+\end{thm}
+\principe{relier les coordonnées de $x$ et de $u(x)$ dans les anciennes et les nouvelles bases, ou factoriser $u=\mathrm{Id}_F\circ u\circ\mathrm{Id}_E$ ; traduire matriciellement ; identifier.}
+\renvoipreuve{R318}
+
+\subsubsection{Matrice d'un endomorphisme}
+
+% [R319]
+\begin{corol}{Changement de base pour un endomorphisme}{R319}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$, et $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. On note $A=\mathrm{Mat}_{\mathcal{B}}(u)$, $A'=\mathrm{Mat}_{\mathcal{B}'}(u)$ et $P=P_{\mathcal{B}\to\mathcal{B}'}$. Alors
+\[ A'=P^{-1}AP. \]
+\end{corol}
+
+C'est le cas particulier du théorème~\ref{e:R318} obtenu pour un endomorphisme.
+
+% [R320]
+\renvoiexemple{R320}{un endomorphisme de $\R^3$ diagonal dans une nouvelle base}
+% [R321]
+\renvoiexemple{R321}{mini-exercices de changement de base dans $\R^2$ et $\R^3$}
+
+\subsection{Matrices semblables}
+
+\subsubsection{Définition et premières propriétés}
+
+% [R322]
+\begin{defn}{Matrices semblables}{R322}
+Soit $(A,B)\in\mathcal{M}_n(\K)^2$. On dit que la matrice $B$ est \textbf{semblable} à la matrice $A$ lorsqu'il existe une matrice inversible $P\in\mathrm{GL}_n(\K)$ telle que
+\[ B=P^{-1}AP. \]
+\end{defn}
+
+% [R323]
+\begin{prop}{La similitude est une relation d'équivalence (hors programme PTSI)}{R323}
+La relation « être semblable » est une relation d'équivalence dans $\mathcal{M}_n(\K)$ : pour tout $(A,B,C)\in\mathcal{M}_n(\K)^3$,
+\begin{itemize}
+\item elle est \textbf{réflexive} : la matrice $A$ est semblable à elle-même ;
+\item elle est \textbf{symétrique} : si $A$ est semblable à $B$, alors $B$ est semblable à $A$ ;
+\item elle est \textbf{transitive} : si $A$ est semblable à $B$, et $B$ est semblable à $C$, alors $A$ est semblable à $C$.
+\end{itemize}
+\end{prop}
+
+% [R323]
+\begin{encadre}{Vocabulaire}
+Compte tenu de ces propriétés, on peut dire indifféremment que la matrice $A$ est semblable à la matrice $B$ ou que les matrices $A$ et $B$ sont semblables.
+\end{encadre}
+
+\subsubsection{Interprétation par les endomorphismes}
+
+% [R324]
+\begin{prop}{Deux matrices d'un même endomorphisme sont semblables}{R324}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$, et $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. Si $A=\mathrm{Mat}_{\mathcal{B}}(u)$ et $B=\mathrm{Mat}_{\mathcal{B}'}(u)$, alors $A$ et $B$ sont semblables.
+\end{prop}
+\principe{appliquer la formule de changement de base pour les endomorphismes avec la matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$.}
+\renvoipreuve{R324}
+
+% [R325]
+\begin{prop}{Une matrice semblable représente le même endomorphisme}{R325}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, $u\in\mathcal{L}(E)$, $\mathcal{B}$ une base de $E$ et $A=\mathrm{Mat}_{\mathcal{B}}(u)$. Si $B\in\mathcal{M}_n(\K)$ est une matrice semblable à $A$, alors il existe une base $\mathcal{B}'$ de $E$ telle que $B=\mathrm{Mat}_{\mathcal{B}'}(u)$.
+\end{prop}
+\principe{écrire $B=P^{-1}AP$ ; choisir la base $\mathcal{B}'$ telle que $P_{\mathcal{B}\to\mathcal{B}'}=P$ ; appliquer la formule de changement de base.}
+\renvoipreuve{R325}
+
+% [R326]
+\begin{encadre}{Remarque}
+Les matrices d'un même endomorphisme dans des bases différentes sont semblables, et réciproquement deux matrices semblables représentent le même endomorphisme, exprimé dans des bases différentes. C'est essentiellement ainsi qu'il faut comprendre le fait que deux matrices sont semblables. En particulier, deux matrices $A$ et $B$ sont semblables si elles représentent le même endomorphisme de $\K^n$ dans des bases différentes.
+\end{encadre}
+
+\subsubsection{Puissances et réduction à une matrice simple}
+
+% [R327]
+\begin{prop}{Puissances de deux matrices semblables}{R327}
+Soit $A$ et $B$ dans $\mathcal{M}_n(\K)$ et $P\in\mathrm{GL}_n(\K)$ telles que $A=PBP^{-1}$. Alors
+\[ \forall m\in\N,\qquad A^m=PB^mP^{-1}. \]
+\end{prop}
+\principe{écrire $A^m$ comme un produit de $m$ facteurs $PBP^{-1}$ et simplifier les produits $P^{-1}P$ par associativité (ou interpréter $A^m$ et $B^m$ comme les matrices de $u^m$ dans deux bases).}
+\renvoipreuve{R327}
+
+% [R327]
+\begin{encadre}{Remarque}
+Si $B^m$ est aisée à calculer (par exemple si $B$ est diagonale), cela offre un moyen efficace de calculer $A^m$.
+\end{encadre}
+
+% [R328]
+\renvoiexemple{R328}{matrice vérifiant $A^2=A$}
+% [R329]
+\renvoiexemple{R329}{matrice vérifiant $A^2=I_n$}

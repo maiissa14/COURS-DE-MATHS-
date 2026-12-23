@@ -1,0 +1,89 @@
+\partieannexe{VIII}{Changement de bases}
+
+% [R310]
+\exemple{Deux matrices de passage dans \texorpdfstring{$\R^2$}{R2}}{R310}
+Dans $\R^2$, notons $\mathcal{B}_0=(e_1,e_2)$ la base canonique et $\mathcal{B}'=(e'_1,e'_2)$ avec
+\[ e'_1=\begin{pmatrix}3\\2\end{pmatrix}\quad\text{et}\quad e'_2=\begin{pmatrix}1\\-1\end{pmatrix}. \]
+Les vecteurs $e'_1$ et $e'_2$ n'étant pas colinéaires, $\mathcal{B}'$ est bien une base de $\R^2$.
+\begin{itemize}
+\item La matrice de passage $P_{\mathcal{B}_0\to\mathcal{B}'}$ s'écrit immédiatement :
+\[ P_{\mathcal{B}_0\to\mathcal{B}'}=\begin{pmatrix}3&1\\2&-1\end{pmatrix}. \]
+\item Pour déterminer la matrice de passage $P_{\mathcal{B}'\to\mathcal{B}_0}$, décomposons $e_1$ et $e_2$ dans la base $\mathcal{B}'$ :
+\[ e_1=\frac15(e'_1+2e'_2)\quad\text{et}\quad e_2=\frac15(e'_1-3e'_2). \]
+Par suite,
+\[ P_{\mathcal{B}'\to\mathcal{B}_0}=\frac15\begin{pmatrix}1&1\\2&-3\end{pmatrix}. \]
+\end{itemize}
+
+% [R311]
+\exemple{Matrice de passage entre deux bases de \texorpdfstring{$\R^2$}{R2}}{R311}
+Soit l'espace vectoriel réel $\R^2$. On considère
+\[ e_1=\begin{pmatrix}1\\0\end{pmatrix},\quad e_2=\begin{pmatrix}1\\1\end{pmatrix},\qquad e'_1=\begin{pmatrix}1\\2\end{pmatrix},\quad e'_2=\begin{pmatrix}5\\4\end{pmatrix}, \]
+la base $\mathcal{B}=(e_1,e_2)$ et la base $\mathcal{B}'=(e'_1,e'_2)$. Quelle est la matrice de passage de la base $\mathcal{B}$ vers la base $\mathcal{B}'$ ? Il faut exprimer $e'_1$ et $e'_2$ en fonction de $(e_1,e_2)$. On calcule que
+\[ e'_1=-e_1+2e_2=\begin{pmatrix}-1\\2\end{pmatrix}_{\mathcal{B}},\qquad e'_2=e_1+4e_2=\begin{pmatrix}1\\4\end{pmatrix}_{\mathcal{B}}. \]
+La matrice de passage est donc
+\[ P_{\mathcal{B}\to\mathcal{B}'}=\begin{pmatrix}-1&1\\2&4\end{pmatrix}. \]
+
+% [R315]
+\exemple{Matrice de passage entre deux bases de \texorpdfstring{$\R^3$}{R3}}{R315}
+Soit $E=\R^3$ muni de sa base canonique $\mathcal{B}_0$. Définissons
+\[ \mathcal{B}=\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\-1\\0\end{pmatrix},\begin{pmatrix}3\\2\\-1\end{pmatrix}\right)\quad\text{et}\quad\mathcal{B}'=\left(\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\-1\end{pmatrix}\right). \]
+Quelle est la matrice de passage de $\mathcal{B}$ vers $\mathcal{B}'$ ? On a d'abord
+\[ P_{\mathcal{B}_0\to\mathcal{B}}=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}\quad\text{et}\quad P_{\mathcal{B}_0\to\mathcal{B}'}=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}. \]
+La relation entre trois bases (proposition~\ref{e:R313}, hors programme PTSI) implique que $P_{\mathcal{B}_0\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}\,P_{\mathcal{B}\to\mathcal{B}'}$. Donc on a $P_{\mathcal{B}\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}^{-1}\,P_{\mathcal{B}_0\to\mathcal{B}'}$. En appliquant la méthode de Gauss pour calculer $P_{\mathcal{B}_0\to\mathcal{B}}^{-1}$, on trouve alors
+\[ \begin{aligned}
+P_{\mathcal{B}\to\mathcal{B}'}
+&=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}^{-1}\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}\\
+&=\begin{pmatrix}1&0&3\\1&-1&1\\0&0&-1\end{pmatrix}\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}
+=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}.
+\end{aligned} \]
+
+% [R320]
+\exemple{Un endomorphisme de \texorpdfstring{$\R^3$}{R3} diagonal dans une nouvelle base}{R320}
+Reprenons les deux bases $\mathcal{B}$ et $\mathcal{B}'$ de $\R^3$ de l'exemple précédent sur les matrices de passage dans $\R^3$ :
+\[ \mathcal{B}=\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\-1\\0\end{pmatrix},\begin{pmatrix}3\\2\\-1\end{pmatrix}\right)\quad\text{et}\quad\mathcal{B}'=\left(\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\-1\end{pmatrix}\right). \]
+Soit $u:\R^3\to\R^3$ l'application linéaire dont la matrice dans la base $\mathcal{B}$ est
+\[ A=\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&0&-6\\-2&2&-7\\0&0&3\end{pmatrix}. \]
+Que vaut la matrice de $u$ dans la base $\mathcal{B}'$, $A'=\mathrm{Mat}_{\mathcal{B}'}(u)$ ?
+\begin{enumerate}
+\item Nous avions calculé que la matrice de passage de $\mathcal{B}$ vers $\mathcal{B}'$ était
+\[ P=P_{\mathcal{B}\to\mathcal{B}'}=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}. \]
+\item On calcule aussi
+\[ P^{-1}=\begin{pmatrix}1&0&3\\2&-1&5\\0&0&1\end{pmatrix}. \]
+\item On applique la formule du changement de base pour un endomorphisme :
+\[ \begin{aligned}
+A'=P^{-1}AP&=\begin{pmatrix}1&0&3\\2&-1&5\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&-6\\-2&2&-7\\0&0&3\end{pmatrix}\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}\\
+&=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}.
+\end{aligned} \]
+\end{enumerate}
+C'est souvent l'intérêt des changements de base : se ramener à une matrice plus simple. Ici par exemple, il est facile de calculer les puissances $A'^m$, pour en déduire les $A^m$.
+
+% [R321]
+\exemple{Mini-exercices de changement de base}{R321}
+\begin{enumerate}
+\item Soit $u:\R^2\to\R^2$ définie par $u(x_1,x_2)=(2x_1+x_2,\,3x_1-2x_2)$. Soit $x=\begin{pmatrix}3\\-4\end{pmatrix}\in\R^2$, avec ses coordonnées dans la base canonique $\mathcal{B}_0$ de $\R^2$. Soit
+\[ \mathcal{B}'=\left(\begin{pmatrix}3\\2\end{pmatrix},\begin{pmatrix}2\\2\end{pmatrix}\right) \]
+une autre base de $\R^2$.
+\begin{enumerate}
+\item Calculer la matrice de $u$ dans la base canonique.
+\item Calculer les coordonnées de $u(x)$ dans la base canonique.
+\item Calculer la matrice de passage de $\mathcal{B}_0$ à $\mathcal{B}'$.
+\item En déduire les coordonnées de $x$ dans la base $\mathcal{B}'$, et de $u(x)$ dans la base $\mathcal{B}'$.
+\item Calculer la matrice de $u$ dans la base $\mathcal{B}'$.
+\end{enumerate}
+\item Même exercice dans $\R^3$ avec $u:\R^3\to\R^3$, $u(x_1,x_2,x_3)=(x_1-2x_2,\,x_2-2x_3,\,x_3-2x_1)$, $x=\begin{pmatrix}3\\-2\\1\end{pmatrix}\in\R^3$ et
+\[ \mathcal{B}'=\left(\begin{pmatrix}0\\1\\2\end{pmatrix},\begin{pmatrix}2\\0\\1\end{pmatrix},\begin{pmatrix}1\\2\\0\end{pmatrix}\right). \]
+\end{enumerate}
+
+% [R328]
+\exemple{Matrice vérifiant \texorpdfstring{$A^2=A$}{A2 = A} (projecteur)}{R328}
+Soit $A\in\mathcal{M}_n(\K)$ vérifiant $A^2=A$. En notant $\pi\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé à $A$, on a $\pi^2=\pi$, autrement dit $\pi$ est un projecteur. Par suite, les deux sous-espaces vectoriels $\mathrm{Ker}(\pi-\mathrm{Id}_{\K^n})$ et $\mathrm{Ker}(\pi)$ sont supplémentaires dans $E$. En notant $r=\mathrm{rg}(A)=\mathrm{rg}(\pi)$, si $\mathcal{B}=(e_1,\dots,e_r,e_{r+1},\dots,e_n)$ est une base de $\K^n$ adaptée à la décomposition $\K^n=\mathrm{Ker}(\pi-\mathrm{Id}_{\K^n})\oplus\mathrm{Ker}(\pi)$, on a alors
+\[ \mathrm{Mat}_{\mathcal{B}}(\pi)=D\quad\text{où}\quad D=\mathrm{Diag}(\underbrace{1,\dots,1}_{r\text{ termes}},0,\dots,0). \]
+Ainsi, les matrices $A$ et $D$ sont semblables.
+
+% [R329]
+\exemple{Matrice vérifiant \texorpdfstring{$A^2=I_n$}{A2 = In} (symétrie)}{R329}
+Sur le même principe, si $A\in\mathcal{M}_n(\K)$ vérifie $A^2=I_n$, alors l'endomorphisme $s$ canoniquement associé à $A$ vérifie $s^2=\mathrm{Id}_{\K^n}$, donc est une symétrie. Par suite, on a
+\[ \K^n=\mathrm{Ker}(s-\mathrm{Id}_{\K^n})\oplus\mathrm{Ker}(s+\mathrm{Id}_{\K^n}). \]
+Si $\mathcal{B}$ est une base adaptée à cette décomposition, alors on a
+\[ \mathrm{Mat}_{\mathcal{B}}(s)=D\quad\text{où}\quad D=\mathrm{Diag}(\underbrace{1,\dots,1}_{r\text{ termes}},-1,\dots,-1)\quad\text{avec}\quad r=\dim\mathrm{Ker}(s-\mathrm{Id}_{\K^n}). \]
+Ainsi, les deux matrices $A$ et $D$ sont semblables.
