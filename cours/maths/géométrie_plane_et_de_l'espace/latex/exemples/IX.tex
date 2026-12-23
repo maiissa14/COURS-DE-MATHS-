@@ -1,0 +1,47 @@
+\partieannexe{IX}{Sphères}
+
+% [R403]
+\exemple{Identifier une sphère}{R403}
+Dans un repère orthonormé, l'équation cartésienne $x^2+y^2+z^2+2x-4y+6z=0$ se réécrit
+\[(x+1)^2-1+(y-2)^2-4+(z+3)^2-9=0,\]
+soit
+\[(x+1)^2+(y-2)^2+(z+3)^2=14.\]
+Il s'agit donc d'une équation cartésienne de la sphère de centre $\Omega(-1,2,-3)$ et de rayon $\sqrt{14}$.
+
+% [R409]
+\exemple{Plans et droites par rapport à une sphère selon un paramètre}{R409}
+On considère, dans un repère orthonormé, la sphère $\mathcal S$ d'équation cartésienne $x^2+y^2+z^2+4x-2y+2z+2=0$, le point $A(0,0,b)$ et le vecteur $\vec u(2,1,1)$.
+\begin{enumerate}
+\item Déterminer la position relative des plans $\mathcal P_a:x+y+z=a$ par rapport à $\mathcal S$ en fonction du réel $a$.
+\item Déterminer la position relative des droites $\mathcal D_b=A+\mathrm{Vect}(\vec u)$ par rapport à $\mathcal S$ en fonction du réel $b$.
+\end{enumerate}
+\textbf{Solution.} Remarquons tout d'abord que l'on a
+\[x^2+y^2+z^2+4x-2y+2z+2=0\iff(x+2)^2+(y-1)^2+(z+1)^2=2^2,\]
+donc que $\mathcal S$ est la sphère de centre $\Omega(-2,1,-1)$ et de rayon $R=2$.
+
+\textbf{1.} Calculons la distance de $\Omega$ à $\mathcal P_a$ :
+\[d(\Omega,\mathcal P_a)=\frac{\lvert -2+1-1-a\rvert}{\lVert\vec n(1,1,1)\rVert}=\frac{\lvert 2+a\rvert}{\sqrt3}.\]
+On compare alors $d(\Omega,\mathcal P_a)$ et $R$ et on obtient :
+\[\begin{aligned}
+d(\Omega,\mathcal P_a)<R&\iff\frac{\lvert 2+a\rvert}{\sqrt3}<2\iff\lvert 2+a\rvert<2\sqrt3\\
+&\iff-2-2\sqrt3<a<-2+2\sqrt3.
+\end{aligned}\]
+Conclusion : si $a=-2\pm2\sqrt3$, alors $\mathcal P_a$ est tangent à $\mathcal S$ ; si $a\in\,]-2-2\sqrt3,-2+2\sqrt3[$, alors $\mathcal P_a\cap\mathcal S$ est un cercle ; et si $a\notin[-2-2\sqrt3,-2+2\sqrt3]$, alors $\mathcal P_a\cap\mathcal S=\varnothing$.
+
+\textbf{2.} La distance de $\Omega$ à $\mathcal D_b$ vaut :
+\[\begin{aligned}
+d(\Omega,\mathcal D_b)&=\frac{\lVert\overrightarrow{A\Omega}(-2,1,-1-b)\wedge\vec u(2,1,1)\rVert}{\lVert\vec u\rVert})=\frac{\lVert\vec n(2+b,-2b,-4)\rVert}{\sqrt6}\\
+&=\frac{\sqrt{5b^2+4b+20}}{\sqrt6}.
+\end{aligned}\]
+On compare alors $d(\Omega,\mathcal D_b)$ et $R$ et on obtient :
+\[\begin{aligned}
+d(\Omega,\mathcal D_b)<R&\iff\frac{\sqrt{5b^2+4b+20}}{\sqrt6}<2\iff5b^2+4b-4<0\\
+&\iff\frac{-2-2\sqrt6}{5}<b<\frac{-2+2\sqrt6}{5}.
+\end{aligned}\]
+Conclusion : si $b=\dfrac{-2\pm2\sqrt6}{5}$, alors $\mathcal D_b$ est tangente à $\mathcal S$ ; si $b\in\left]\dfrac{-2-2\sqrt6}{5},\dfrac{-2+2\sqrt6}{5}\right[$, alors $\mathcal D_b\cap\mathcal S$ est réduit à deux points ; et si $b\notin\left[\dfrac{-2-2\sqrt6}{5},\dfrac{-2+2\sqrt6}{5}\right]$, alors $\mathcal D_b\cap\mathcal S=\varnothing$.
+
+% [R415]
+\exemple{Sphère tangente à deux droites non coplanaires en deux points donnés}{R415}
+Si $\mathcal D_1$, passant par $A_1$, et $\mathcal D_2$, passant par $A_2$, sont deux droites non coplanaires de l'espace, comment trouver la sphère tangente à $\mathcal D_1$ en $A_1$ et tangente à $\mathcal D_2$ en $A_2$ ?
+
+\textbf{Solution.} On trouve d'abord les équations cartésiennes des plans $\mathcal P_1$ et $\mathcal P_2$ orthogonaux à $\mathcal D_1$ et $\mathcal D_2$ en $A_1$ et $A_2$ respectivement, grâce à un produit scalaire. On trouve le plan médiateur de $[A_1A_2]$ grâce encore à un produit scalaire (faire intervenir le milieu), et l'intersection de ces trois plans donne le centre $\Omega$ de la sphère en résolvant un système linéaire. Le rayon vaudra $R=\Omega A_1$.

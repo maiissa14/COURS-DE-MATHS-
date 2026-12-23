@@ -1,0 +1,26 @@
+\partieannexe{IX}{Sphères}
+
+% [R406]
+\preuve{Proposition~\ref{e:R406}}{R406}
+Soit $M$ un point de $\mathcal P$. Le théorème de Pythagore permet d'écrire :
+\[\Omega M^2=\Omega H^2+HM^2=d^2(\Omega,\mathcal P)+HM^2.\]
+Donc $M$ appartient à la sphère $\mathcal S$ si et seulement si $HM^2=R^2-d^2(\Omega,\mathcal P)$.
+
+Ainsi :
+\begin{itemize}
+\item si $d(\Omega,\mathcal P)>R$, alors $\mathcal P\cap\mathcal S=\varnothing$ ;
+\item si $d(\Omega,\mathcal P)=R$, alors $\mathcal P\cap\mathcal S=\{H\}$ ;
+\item si $d(\Omega,\mathcal P)<R$, alors $\mathcal P\cap\mathcal S$ est le cercle inclus dans le plan $\mathcal P$, de centre $H$ et de rayon $\sqrt{R^2-d^2(\Omega,\mathcal P)}$.
+\end{itemize}
+\finpreuve
+
+% [R416]
+\preuve{Proposition~\ref{e:R416}}{R416}
+Si $\Omega_1=\Omega_2$, alors soit $R_1=R_2$ et les sphères sont confondues, soit elles sont d'intersection vide.
+
+Supposons désormais $\Omega_1\neq\Omega_2$. On se place dans un repère orthonormé adapté centré en $\Omega_1$, tel que $\Omega_2$ ait pour coordonnées $(\delta,0,0)$ avec $\delta=\Omega_1\Omega_2>0$. On est donc ramené à déterminer les solutions du système
+\[\begin{cases}x^2+y^2+z^2=R_1^2\\(x-\delta)^2+y^2+z^2=R_2^2\end{cases}\]
+qui est équivalent à
+\[\begin{cases}x^2+y^2+z^2=R_1^2\\2\delta x=\delta^2+R_1^2-R_2^2,\end{cases}\]
+ce qui correspond à l'intersection de $\mathcal S_1$ et d'un plan $\mathcal P$. On est alors ramené au problème de l'intersection d'une sphère et d'un plan (proposition~\ref{e:R406}), ce qui permet d'obtenir que l'intersection de $\mathcal S_1$ et $\mathcal S_2$ est un cercle, un point ou l'ensemble vide.
+\finpreuve
