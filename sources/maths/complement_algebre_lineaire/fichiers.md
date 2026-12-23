@@ -7,3 +7,4 @@
 | L3 | complément d'algèbre linéaire 3.pdf | Complément d'algèbre linéaire | toutes (1-29) |
 | L4 | complément d'algèbre linéaire 4.pdf | Complément d'algèbre linéaire | toutes (1-22) |
 | L5 | complément d'algèbre linéaire 5.pdf | Complément d'algèbre linéaire | toutes (1-11) |
+| L6 | complément .pdf | Chapitre 2 : Compléments d'algèbre linéaire | toutes (1-31) |
