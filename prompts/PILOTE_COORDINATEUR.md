@@ -42,7 +42,7 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 1. **Dépôt des sources** : les `.md` de l'utilisatrice sont déjà sur `main`. Fil court, sans lire aucun PDF : « Dans `sources/maths/<chapitre>/`, renomme (`git mv`) les fichiers `.md` de l'utilisatrice (liste exacte : <fichiers>) en `L1.md`, `L2.md`…, sauf s'ils le sont déjà. Écris `fichiers.md` (clé | nom du fichier | titre | pages utiles, d'après ce qu'elle t'a donné : <titres et pages>). Vérifie par script que chaque `.md` a une balise `<!-- p. N -->` par page et signale les `[ILLISIBLE]` et les `[FIGURE …]`. Ne corrige ni ne relis le contenu. Commit sur `main`. Chapitre : <chapitre>. Niveau : <N>. Les programmes sont déjà convertis : `sources/maths/programme_1.md`, `programme_2.md`. »
    Après ce dépôt, **PAUSE** : montre à l'utilisatrice les pages illisibles et les balises manquantes avant de continuer.
 1 bis. **Conversion par Claude** (PDF sans `.md`) : « Suis le prompt `prompts/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF dans `sources_pdf/<chapitre>/` : <clé, nom de fichier, titre, pages utiles>. »
-   Ensuite, même **PAUSE** : montre la liste des pages relues en image et les pages illisibles.
+   Ensuite, même **PAUSE** : montre la liste des pages relues en image, les pages illisibles et les balises manquantes.
 2. **Extraction** : supprimée, ne rien envoyer.
 3. **Lecteur** : « Suis le prompt `prompts/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
 4. **Rédaction** : « Suis le prompt `prompts/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
