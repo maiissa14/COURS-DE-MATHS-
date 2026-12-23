@@ -57,6 +57,7 @@ Les lignes en double (partie, conversion, lecteur) sont traitées une seule fois
 | 48 | R211 | preuves/VII.tex | L2 p.3 | (Q,R) ∈ 𝕂[X] | 𝕂[X]² | couple |
 | 49 | R217 | preuves/VII.tex | L2 p.4 | (Q,R) ∈ 𝕂[X] | 𝕂[X]² | couple |
 | 50 | R251 | corps/VIII.tex | L2 p.13 | ε_(i,1) | ε_(1,1) (+ mention) | légende de la même matrice |
+| 51 | R170, R171 | preuves/V.tex, corps/V.tex | — | preuve de R170 (Annexe A, partie V) recopiée à l'identique dans la preuve de R171 (partie VII) | copie de la partie V retirée ; le renvoi de R170 pointe vers la preuve de R171 (`pr:R171`) | doublon (demande explicite ; pas une erreur de la source) |
 
 ## Signalées non corrigées
 
