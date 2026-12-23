@@ -57,7 +57,7 @@ Seuls le nom et le prénom de l'utilisateur peuvent apparaître dans le dépôt.
 Une ligne par erreur ou incohérence interne d'une source : `ERREUR | Rn | fichier .tex | source+page | texte actuel | correction proposée | indice dans la source`. Exemple : énoncé sur X³−3X+4 mais preuve sur X³−2X+5.
 
 ### Économie
-Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Coût de la compilation** : ne lis JAMAIS un journal complet (`.log`) ; seul le script `controle.py` affiche les quelques lignes d'erreur `fichier:ligne`. Sans erreur, rien d'autre n'est lu ; avec erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
+Lis le minimum : ne relis jamais un PDF converti, ne relis pas un fichier que tu viens d'écrire, ne compile pas pour contrôler la mise en page. **Compilation** : aucun agent ne compile, l'utilisatrice le fait dans Overleaf. Ne lis JAMAIS un journal complet (`.log`) ; si elle signale une erreur, n'ouvre que les quelques lignes du fichier concerné. Réponse finale : 10 lignes maximum.
 
 ## 4. Complément mathématiques
 - **Niveau** : 1 = PTSI, 2 = PT ou L2. Le programme officiel du niveau est `sources/maths/programme_N.md`.
