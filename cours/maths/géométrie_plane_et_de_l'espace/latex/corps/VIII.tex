@@ -1,0 +1,190 @@
+\section{Projections et distances dans l'espace}
+
+Cette partie traite du projeté orthogonal d'un point sur une droite ou sur un plan de l'espace, des distances qui s'en déduisent, puis de la perpendiculaire commune à deux droites.
+
+Dans la suite, on note $M_0$ le point que l'on projette ou dont on mesure la distance, et $H$ son projeté orthogonal.
+
+\subsection{Projeté orthogonal d'un point}
+
+\subsubsection{Projeté sur une droite}
+
+% [R361]
+\begin{prop}{Projeté orthogonal sur une droite, point le plus proche}{R361}
+Soit $\mathcal D$ une droite et $M_0$ un point de l'espace. Dans un plan contenant $M_0$ et $\mathcal D$, la droite passant par $M_0$ et perpendiculaire à $\mathcal D$ coupe $\mathcal D$ en un point $H$, appelé \textbf{projeté orthogonal} du point $M_0$ sur la droite $\mathcal D$.
+
+Alors, pour tout point $M$ de $\mathcal D$, $M_0M\ge M_0H$, avec égalité si, et seulement si, $M=H$. Le point $H$ est donc le point de $\mathcal D$ le plus proche de $M_0$.
+\end{prop}
+\principe{constater que $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux pour $M\in\mathcal D$ ; appliquer le théorème de Pythagore ; en déduire l'inégalité et le cas d'égalité.}
+\renvoipreuve{R361}
+\renvoiexemple{R364}{projeté sur une droite paramétrée}
+
+% [R362]
+\begin{corol}{Vecteur AH pour le projeté sur une droite}{R362}
+Soit $\mathcal D$ la droite de l'espace passant par $A$ et de vecteur directeur $\vec u$, $M_0$ un point et $H$ le projeté orthogonal de $M_0$ sur $\mathcal D$. Alors
+\[\overrightarrow{AH}=\frac{\vec u\cdot\overrightarrow{AM_0}}{\lVert\vec u\rVert^2}\,\vec u.\]
+Cela permet de déterminer les coordonnées de $H$ si besoin.
+
+Si le vecteur directeur $\vec u$ de $\mathcal D$ est unitaire, alors $\overrightarrow{AH}=(\vec u\cdot\overrightarrow{AM_0})\,\vec u$.
+\end{corol}
+
+% [R363]
+\begin{center}
+\textit{Figure à extraire : L5, page 15, projeté orthogonal $H$ d'un point sur la droite $\mathcal D$ et distance du point à la droite.}
+\end{center}
+
+\subsubsection{Projeté sur un plan}
+
+% [R365]
+\begin{prop}{Projeté orthogonal sur un plan : existence, unicité, point le plus proche}{R365}
+Soit $\mathcal P$ un plan et $M_0$ un point de l'espace. Il existe un unique point $H$ tel que
+\[H\in\mathcal P\qquad\text{et}\qquad\overrightarrow{HM_0}\perp\vec{\mathcal P}.\]
+Ce point $H$, intersection avec $\mathcal P$ de la droite passant par $M_0$ et perpendiculaire à $\mathcal P$, est appelé le \textbf{projeté orthogonal} de $M_0$ sur $\mathcal P$.
+
+De plus, pour tout point $M$ de $\mathcal P$, $M_0M\ge M_0H$, avec égalité si, et seulement si, $M=H$ : le point $H$ est le point de $\mathcal P$ le plus proche de $M_0$.
+\end{prop}
+\principe{constater que $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux pour $M\in\mathcal P$ ; appliquer le théorème de Pythagore ; en déduire que la distance est minimale uniquement en $H$.}
+\renvoipreuve{R365}
+
+% [R366]
+\begin{corol}{Vecteur MH pour le projeté sur un plan}{R366}
+Soit $\mathcal P$ un plan de vecteur normal $\vec n$, $A$ un point de $\mathcal P$, $M_0$ un point et $H$ le projeté orthogonal de $M_0$ sur $\mathcal P$. Alors
+\[\overrightarrow{M_0H}=\frac{\vec n\cdot\overrightarrow{M_0A}}{\lVert\vec n\rVert^2}\,\vec n.\]
+Cela permet de déterminer les coordonnées de $H$ si besoin.
+
+\begin{itemize}
+\item Si le vecteur normal $\vec n$ à $\mathcal P$ est unitaire, alors $\overrightarrow{M_0H}=(\vec n\cdot\overrightarrow{M_0A})\,\vec n$.
+\item Si les vecteurs directeurs $\vec u$ et $\vec v$ de $\mathcal P$ sont unitaires et orthogonaux, alors $\overrightarrow{M_0H}=[\overrightarrow{M_0A},\vec u,\vec v]\,(\vec u\wedge\vec v)$.
+\end{itemize}
+\end{corol}
+
+% [R367]
+\begin{center}
+\textit{Figure à extraire : L5, page 16, projeté orthogonal $H$ d'un point sur le plan $\mathcal P$ et point $M$ du plan.}
+\end{center}
+
+% [R368]
+\renvoimethode{R368}{projeté orthogonal sur un plan ou une droite}
+% [R369]
+\renvoiexemple{R369}{projeté sur un plan}
+% [R370]
+\renvoiexemple{R370}{projetés sur un plan puis sur une droite}
+
+% [R371]
+\begin{encadre}{Remarque}
+Savoir-faire de géométrie analytique de l'espace à maîtriser :
+\begin{itemize}
+\item déterminer une équation cartésienne d'une sphère connaissant son centre et son rayon aussi bien que son diamètre (voir IX.A) ;
+\item déterminer l'ensemble des points de l'espace d'équation cartésienne $x^2+y^2+z^2+ax+by+cz+d=0$ (voir IX.A) ;
+\item déterminer une représentation paramétrique d'une droite, aussi bien que deux équations cartésiennes, connaissant un point et un vecteur directeur, ou un point et un vecteur normal (voir VII.B) ;
+\item déterminer un point, un vecteur directeur et un vecteur normal d'une droite connaissant une représentation paramétrique ou des équations cartésiennes (voir VII.B) ;
+\item déterminer une représentation paramétrique aussi bien qu'une équation cartésienne d'un plan, connaissant un point et deux vecteurs directeurs, ou un point et un vecteur normal (voir VII.A) ;
+\item déterminer un point, un vecteur directeur et un vecteur normal d'un plan connaissant une représentation paramétrique ou une équation cartésienne (voir VII.A) ;
+\item déterminer une équation cartésienne du plan médiateur d'un segment (voir VII.C) ;
+\item calculer la distance d'un point à une droite ou à un plan (méthodes M\ref{me:R375} et M\ref{me:R383}) ;
+\item calculer les coordonnées du projeté orthogonal d'un point sur une droite ou sur un plan (méthode M\ref{me:R368}).
+\end{itemize}
+\end{encadre}
+
+\subsection{Distance d'un point}
+
+\subsubsection{Distance à une droite}
+
+% [R372]
+\begin{defn}{Distance d'un point à une droite}{R372}
+Soit $\mathcal D$ une droite de l'espace, $M_0$ un point et $H$ le projeté orthogonal de $M_0$ sur $\mathcal D$. On appelle \textbf{distance du point $M_0$ à la droite $\mathcal D$}, notée $d(M_0,\mathcal D)$, la distance $M_0H$. C'est la plus petite distance entre $M_0$ et un point de $\mathcal D$.
+\end{defn}
+
+% [R373]
+\begin{prop}{Formule de la distance d'un point à une droite}{R373}
+Soit $\mathcal D=A+\mathrm{Vect}(\vec u)$ la droite passant par $A$ et dirigée par le vecteur non nul $\vec u$, $M_0$ un point de l'espace et $H$ son projeté orthogonal sur $\mathcal D$. Alors
+\[d(M_0,\mathcal D)=M_0H=\frac{\lVert\overrightarrow{AM_0}\wedge\vec u\rVert}{\lVert\vec u\rVert}.\]
+\end{prop}
+\principe{introduire le projeté orthogonal $H$ ; calculer l'aire d'un parallélogramme de deux façons, ou décomposer $\overrightarrow{AM_0}$ par la relation de Chasles ; diviser par $\lVert\vec u\rVert$.}
+\renvoipreuve{R373}
+% [R375]
+\renvoimethode{R375}{distance d'un point à une droite}
+% [R376]
+\renvoiexemple{R376}{distance à une droite paramétrée}
+% [R377]
+\renvoiexemple{R377}{trois méthodes}
+
+\subsubsection{Distance à un plan}
+
+% [R378]
+\begin{defn}{Distance d'un point à un plan}{R378}
+Soit $\mathcal P$ un plan de l'espace et $M_0$ un point. On appelle \textbf{distance du point $M_0$ au plan $\mathcal P$}, notée $d(M_0,\mathcal P)$, la plus petite distance entre $M_0$ et un point de $\mathcal P$ :
+\[d(M_0,\mathcal P)=\min\{M_0M\;;\;M\in\mathcal P\}.\]
+De manière équivalente, c'est la longueur $M_0H$, où $H$ est le projeté orthogonal de $M_0$ sur $\mathcal P$.
+\end{defn}
+
+% [R379]
+\begin{prop}{Distance d'un point à un plan donné par une équation cartésienne}{R379}
+On se place dans un repère orthonormé de l'espace. Soient $(a,b,c)\in\R^3\setminus\{(0,0,0)\}$, $d\in\R$, $\mathcal P$ le plan d'équation cartésienne $ax+by+cz+d=0$ et $M_0(x_0,y_0,z_0)$ un point de l'espace. Alors
+\[d(M,\mathcal P)=\frac{\lvert ax_0+by_0+cz_0+d\rvert}{\sqrt{a^2+b^2+c^2}}.\]
+\end{prop}
+\principe{écrire les coordonnées de $H$ à l'aide du vecteur normal $\vec n(a,b,c)$ ; traduire $H\in\mathcal P$ pour obtenir le paramètre ; calculer la longueur $M_0H$.}
+\renvoipreuve{R379}
+
+% [R380]
+\begin{prop}{Distance d'un point à un plan par le produit mixte}{R380}
+Soit $\mathcal P=A+\mathrm{Vect}(\vec u,\vec v)$ un plan et $M_0$ un point de l'espace. La distance de $M_0$ à $\mathcal P$ est donnée par
+\[d(A,\mathcal P)=\frac{\bigl\lvert[\vec u,\vec v,\overrightarrow{AM_0}]\bigr\rvert}{\lVert\vec u\wedge\vec v\rVert}.\]
+\end{prop}
+\principe{introduire la hauteur $M_0H$ ; calculer de deux façons le volume d'un parallélépipède (ou décomposer $\overrightarrow{AM_0}$) ; diviser par l'aire de la base $\lVert\vec u\wedge\vec v\rVert$.}
+\renvoipreuve{R380}
+
+% [R382]
+\begin{prop}{Distance d'un point à un plan par un vecteur normal}{R382}
+Soit $\mathcal P$ le plan passant par un point $A$ et normal à un vecteur $\vec n$ non nul, et $M_0$ un point de l'espace. Alors
+\[d(M_0,\mathcal P)=\frac{\lvert\vec n\cdot\overrightarrow{AM_0}\rvert}{\lVert\vec n\rVert}.\]
+\end{prop}
+\principe{introduire le projeté orthogonal $H$ ; décomposer $\overrightarrow{AM_0}$ par $H$ ; utiliser l'orthogonalité et la colinéarité avec $\vec n$.}
+\renvoipreuve{R382}
+% [R383]
+\renvoimethode{R383}{distance d'un point à un plan}
+% [R384]
+\renvoiexemple{R384}{distance à un plan}
+% [R385]
+\renvoiexemple{R385}{deux méthodes}
+
+\subsection{Couples de droites}
+
+\subsubsection{Perpendiculaire commune}
+
+% [R386]
+\begin{thm}{Perpendiculaire commune à deux droites non parallèles}{R386}
+Soient $\mathcal D_1$ et $\mathcal D_2$ deux droites non parallèles de l'espace, passant respectivement par $A_1$ et $A_2$ et dirigées respectivement par $\vec u_1$ et $\vec u_2$. Alors il existe une unique droite $\Delta$ rencontrant orthogonalement $\mathcal D_1$ et $\mathcal D_2$. Cette droite est appelée la \textbf{perpendiculaire commune} à $\mathcal D_1$ et $\mathcal D_2$, et
+\[\Delta=\mathcal P_1\cap\mathcal P_2,\]
+où $\mathcal P_1=A_1+\mathrm{Vect}(\vec u_1,\vec u_1\wedge\vec u_2)$ et $\mathcal P_2=A_2+\mathrm{Vect}(\vec u_2,\vec u_1\wedge\vec u_2)$.
+\end{thm}
+
+% [R387]
+\begin{center}
+\textit{Figure à extraire : L7, page 12, droites $\mathcal D_1$ et $\mathcal D_2$, plans $\mathcal P_1$ et $\mathcal P_2$, perpendiculaire commune $\Delta$ dirigée par $\vec u_1\wedge\vec u_2$.}
+\end{center}
+
+% [R388]
+\renvoimethode{R388}{perpendiculaire commune, droites non parallèles}
+% [R389]
+\renvoiexemple{R389}{droites données par des équations}
+% [R390]
+\renvoimethode{R390}{perpendiculaire commune, droites parallèles}
+% [R391]
+\renvoiexemple{R391}{droites parallèles}
+
+\subsubsection{Distance entre deux droites}
+
+% [R392]
+\begin{thm}{Distance entre deux droites}{R392}
+Soient $\mathcal D_1$ et $\mathcal D_2$ deux droites passant respectivement par $A_1$ et $A_2$, et dirigées respectivement par $\vec u_1$ et $\vec u_2$. La \textbf{distance entre les deux droites} $\mathcal D_1$ et $\mathcal D_2$ est la distance $H_1H_2$, où $H_1$ et $H_2$ sont les intersections de la (ou d'une) perpendiculaire commune à $\mathcal D_1$ et $\mathcal D_2$ avec $\mathcal D_1$ et $\mathcal D_2$.
+\begin{itemize}
+\item Si $\mathcal D_1$ et $\mathcal D_2$ sont parallèles, alors
+\[d(\mathcal D_1,\mathcal D_2)=\frac{\lVert\overrightarrow{A_1A_2}\wedge\vec u_1\rVert}{\lVert\vec u_1\rVert}=\frac{\lVert\overrightarrow{A_1A_2}\wedge\vec u_2\rVert}{\lVert\vec u_2\rVert}.\]
+\item Si $\mathcal D_1$ et $\mathcal D_2$ ne sont pas parallèles, alors
+\[d(\mathcal D_1,\mathcal D_2)=\frac{\bigl\lvert[\vec u_1,\vec u_2,\overrightarrow{A_1A_2}]\bigr\rvert}{\lVert\vec u_1\wedge\vec u_2\rVert}.\]
+\end{itemize}
+\end{thm}
+
+\begin{encadre}{Remarque}
+La deuxième formule découle de la formule du volume du parallélépipède construit à l'aide des vecteurs $\overrightarrow{A_1A_2}$, $\vec u_1$ et $\vec u_2$.
+\end{encadre}
