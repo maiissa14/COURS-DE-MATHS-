@@ -43,6 +43,9 @@ Fichiers relatifs à `latex/`. Les lignes ERREUR en double entre fichiers de sig
 | 37 | R176 | preuves/V.tex | L2 p13 | A admet deux racines simples | A admet deux valeurs propres simples | ce sont les racines de χ_A |
 | 38 | R183 | corps/V.tex | L2 p16 | U = (y, y', …, y^{(n−1)}) | U = (x, x', …, x^{(n−1)}) (mention ajoutée) | l'équation porte sur x |
 | 39 | R184 | preuves/V.tex | L2 p17 | donc y(t) = (γ_1 t + γ_2)e^{λt} | donc w_1(t) = … | système en w_1, w_2 |
+| 40 | R64 | exemples/II.tex | L1 p24 | « A serait semblable à 4I_3 : impossible » | « tr(A)=7=4+4+λ, donc λ=−1≠4 » | la trace suffit à exclure une troisième valeur propre égale à 4, sans supposer A diagonalisable |
+| 41 | R173 | exemples/V.tex | L1 p26 | matrice intermédiaire de P^{-1} incorrecte | matrice intermédiaire corrigée, cohérente avec le facteur 1/2 et la matrice finale | vérification de la multiplication et cohérence avec la forme finale de P^{-1} |
+| 42 | R176 | corps/V.tex, preuves/V.tex | L2 p13 | cas de racine double sans distinguer λ=0 | racine double non nulle : y_k=(α+kβ)λ^k ; racine double nulle : b=c=0, y_0,y_1 arbitraires et y_k=0 pour k≥2 | le cas λ=0 ne satisfait pas la formule générale et doit être traité séparément |
 
 ## Signalées non corrigées
 
@@ -62,7 +65,3 @@ Fichiers relatifs à `latex/`. Les lignes ERREUR en double entre fichiers de sig
 | 11 | — | corps/IV.tex | L2 p11 | indice de nilpotence : « entiers p » au lieu de k | inchangé | déjà correct (ν) |
 | 12 | — | corps/V.tex | L2 p13 | théorème 6.32 : « l'équation » non définie | inchangé | l'énoncé du cours définit l'équation caractéristique |
 | 13 | — | corps/V.tex, preuves/V.tex | L2 p15 | C_i ∈ R puis C_i ∈ K | inchangé | déjà cohérent (γ_i ∈ K) |
-
-| 14 | R64 | exemples/II.tex | L1 p24 | « A serait semblable à 4I_3 : impossible » | « tr(A)=7=4+4+λ, donc λ=−1≠4 » | la trace suffit à exclure une troisième valeur propre égale à 4, sans supposer A diagonalisable |
-| 15 | R173 | exemples/V.tex | L1 p26 | matrice intermédiaire de P^{-1} incorrecte | matrice intermédiaire corrigée, cohérente avec le facteur 1/2 et la matrice finale | vérification de la multiplication et cohérence avec la forme finale de P^{-1} |
-| 16 | R176 | corps/V.tex, preuves/V.tex | L2 p13 | cas de racine double sans distinguer λ=0 | racine double non nulle : y_k=(α+kβ)λ^k ; racine double nulle : b=c=0, y_0,y_1 arbitraires et y_k=0 pour k≥2 | le cas λ=0 ne satisfait pas la formule générale et doit être traité séparément |
