@@ -80,9 +80,9 @@ ce qui montre le résultat pour $k+1$.
 Comme précédemment, on peut supposer les $a_i$ tous non nuls.
 \begin{itemize}
 \item Le résultat est immédiat si $k=1$, puisqu'alors $d=|a_1|$ et qu'il suffit donc de prendre $u_1=\pm1$.
-\item Soit $k\in\N^*$. Supposons le résultat vrai pour tout $k$-uplet d'entiers non nuls. Considérons $k+1$ entiers non nuls $a_1,a_1,\dots,a_{k+1}$. Notons $d'$ le PGCD de $(a_1,\dots,a_k)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1,\dots,u'_k$ tels que $d'=a_1u'_1+\cdots+a_ku'_k$. D'autre part, en notant
+\item Soit $k\in\N^*$. Supposons le résultat vrai pour tout $k$-uplet d'entiers non nuls. Considérons $k+1$ entiers non nuls $a_1,a_2,\dots,a_{k+1}$. Notons $d'$ le PGCD de $(a_1,\dots,a_k)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1,\dots,u'_k$ tels que $d'=a_1u'_1+\cdots+a_ku'_k$. D'autre part, en notant
 \[d=a_1\wedge\cdots\wedge a_{k+1}=(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1}=d'\wedge a_{k+1},\]
-l'identité de Bézout (théorème~\ref{e:R77}) nous fournit $(u_{k+1},v_{k+1})\in\Z^2$ tels que $d'v_{k+1}+a_{k+1}u_{k+1}=d$. On obtient alors
+l'identité de Bézout (théorème~\ref{e:R63}) nous fournit $(u_{k+1},v_{k+1})\in\Z^2$ tels que $d'v_{k+1}+a_{k+1}u_{k+1}=d$. On obtient alors
 \[d=a_1u_1+\cdots+a_{k+1}u_{k+1}\quad\text{avec}\quad\forall i\in\intn{1}{k}\quad u_i=u'_iv_{k+1}.\]
 \end{itemize}
 \finpreuve
@@ -113,8 +113,8 @@ et $b$ est strictement positif (car $b_0$ et $d$ le sont). D'autre part, d'aprè
 % [R100]
 \preuve{Proposition~\ref{e:R100} (hors programme PTSI et PT)}{R100}
 Supposons $a\wedge b=1$. Tout d'abord, $ab$ est un multiple de $a$ et $b$. Il reste à montrer que
-\[\forall n\in\N\quad (a\mid n\ \text{et}\ b\mid n)\implies ab\mid n.\]
-Soit $n$ un multiple de $a$ et $b$. Alors il existe $k\in\N$ tel que $n=ka$, et $b$ divise donc $ka$. Comme il est premier avec $a$, il divise $k$. En écrivant $k=k'b$, on obtient $n=k'(ab)$.
+\[\forall n\in\Z\quad (a\mid n\ \text{et}\ b\mid n)\implies ab\mid n.\]
+Soit $n$ un multiple de $a$ et $b$. Alors il existe $k\in\Z$ tel que $n=ka$, et $b$ divise donc $ka$. Comme il est premier avec $a$, il divise $k$. En écrivant $k=k'b$, on obtient $n=k'(ab)$.
 \finpreuve
 
 % [R101]

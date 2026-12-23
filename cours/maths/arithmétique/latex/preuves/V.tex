@@ -16,7 +16,7 @@ C'est le théorème de la division euclidienne.
 \textit{Première preuve.} Supposons \(a\equiv a'\ [n]\) et \(b\equiv b'\ [n]\). Alors \(a'-a\) et \(b'-b\) sont des multiples de \(n\), donc il en est de même de
 \[(a'+b')-(a+b)=(a'-a)+(b'-b)\quad\text{et}\quad a'b'-ab=a'(b'-b)+(a'-a)b.\]
 
-\textit{Deuxième preuve.} Pour la somme, utiliser la définition. Prouvons la propriété multiplicative : \(a\equiv a'\ [n]\), donc il existe \(k\in\Z\) tel que \(a=a'+kn\), et \(b\equiv b'\ [n]\), donc il existe \(k'\in\Z\) tel que \(b\equiv b'+k'n\). Alors
+\textit{Deuxième preuve.} Pour la somme, utiliser la définition. Prouvons la propriété multiplicative : \(a\equiv a'\ [n]\), donc il existe \(k\in\Z\) tel que \(a=a'+kn\), et \(b\equiv b'\ [n]\), donc il existe \(k'\in\Z\) tel que \(b=b'+k'n\). Alors
 \[a\times b=(a'+kn)\times(b'+k'n)=a'b'+(a'k'+b'k+kk'n)n,\]
 qui est bien de la forme \(a'b'+k''n\) avec \(k''\in\Z\). Ainsi \(ab\equiv a'b'\ [n]\).
 \finpreuve
@@ -50,7 +50,7 @@ Soit \(x\in\Z\). Le sens direct découle du fait que si \(ax\equiv c\ [n]\), alo
 
 1. On a les équivalences suivantes :
 \[\begin{aligned}
-& x\in\Z \text{ est un solution de l'équation } ax\equiv c\ [n]\\
+& x\in\Z \text{ est une solution de l'équation } ax\equiv c\ [n]\\
 \iff{}& \exists k\in\Z\quad ax=c+kn\\
 \iff{}& \exists k\in\Z\quad ax-kn=c\\
 \iff{}& a\wedge n \mid c.
@@ -71,7 +71,7 @@ Ainsi les solutions \(x\in\Z\) sont de la forme \(x=x_0+\ell\,\dfrac{n}{a\wedge 
 \[\binom{p}{k}=\frac{\overbrace{p(p-1)(p-2)\cdots}^{k\text{ facteurs}}}{k!}=\frac{p\,\overbrace{(p-1)(p-2)\cdots}^{k-1\text{ facteurs}}}{k\,(k-1)!}=\frac{p}{k}\binom{p-1}{k-1}\]
 donnent \(k\dbinom{p}{k}=p\dbinom{p-1}{k-1}\) et prouvent donc que \(p\) divise \(k\dbinom{p}{k}\). Comme \(p\) et \(k\) sont premiers entre eux, le lemme de Gauss entraîne \(p\mid\dbinom{p}{k}\).
 
-\textit{Deuxième preuve.} On a \(\dbinom{p}{k}=\dfrac{p!}{k!\,(p-k)!}\), donc \(p!=k!\,(p-k)!\dbinom{p}{k}\). Ainsi \(p\mid k!\,(p-k)!\dbinom{p}{k}\). Or, comme \(1\le k\le p-1\), \(p\) ne divise pas \(k!\) (sinon \(p\) divise l'un des facteurs de \(k!\), mais il sont tous \(<p\)). De même, \(p\) ne divise pas \((p-k)!\), donc, par le lemme d'Euclide (Proposition~\ref{e:R112}), \(p\) divise \(\dbinom{p}{k}\).
+\textit{Deuxième preuve.} On a \(\dbinom{p}{k}=\dfrac{p!}{k!\,(p-k)!}\), donc \(p!=k!\,(p-k)!\dbinom{p}{k}\). Ainsi \(p\mid k!\,(p-k)!\dbinom{p}{k}\). Or, comme \(1\le k\le p-1\), \(p\) ne divise pas \(k!\) (sinon \(p\) divise l'un des facteurs de \(k!\), mais ils sont tous \(<p\)). De même, \(p\) ne divise pas \((p-k)!\), donc, par le lemme d'Euclide (Proposition~\ref{e:R112}), \(p\) divise \(\dbinom{p}{k}\).
 \finpreuve
 
 % [R169]
@@ -95,10 +95,10 @@ D'où \(\mathcal{H}_{a+1}\).
 \begin{itemize}
 \item Si \(a=0\), alors \(0\equiv 0\ [p]\).
 \item Fixons \(a\ge 0\) et supposons que \(a^p\equiv a\ [p]\). Calculons \((a+1)^p\) à l'aide de la formule du binôme de Newton :
-\[(a+1)^p=a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}+1.\]
+\[(a+1)^p=a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}a+1.\]
 Réduisons maintenant modulo \(p\) :
 \[\begin{aligned}
-(a+1)^p&\equiv a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}+1\ [p]\\
+(a+1)^p&\equiv a^p+\binom{p}{p-1}a^{p-1}+\binom{p}{p-2}a^{p-2}+\cdots+\binom{p}{1}a+1\ [p]\\
 &\equiv a^p+1\ [p] &&\text{grâce à la Proposition~\ref{e:R168}}\\
 &\equiv a+1\ [p] &&\text{à cause de l'hypothèse de récurrence.}
 \end{aligned}\]
@@ -109,7 +109,7 @@ Réduisons maintenant modulo \(p\) :
 % [R171]
 \preuve{Corollaire~\ref{e:R171}}{R171}
 \begin{itemize}
-\item Comme \(a\) n'est pas multiple de \(p\) premier, on a \(a\wedge p=1\). D'après la Proposition~\ref{e:R162}, il existe \(b\in\Z\) tel que \(ab\equiv 1\ [p]\).
+\item Comme \(a\) n'est pas multiple de \(p\) premier, on a \(a\wedge p=1\). D'après la Proposition~\ref{e:R160}, il existe \(b\in\Z\) tel que \(ab\equiv 1\ [p]\).
 \item En multipliant la relation \(a^p\equiv a\ [p]\) par \(b\) et en utilisant la compatibilité de la congruence avec la multiplication, on obtient \(a^{p-1}\equiv 1\ [p]\).
 \end{itemize}
 \finpreuve
