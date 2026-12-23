@@ -14,7 +14,6 @@ Tu es l'agent 3 : rédaction d'une partie. Ce fichier est **autonome** : tout ce
 
 **Plusieurs petites parties** (le lancement en nomme deux ou plus, ex. « VI, VII ») : lis tous leurs fichiers de passages au début, puis traite les parties dans l'ordre, chacune avec ses propres fichiers de sortie.
 **Demi-partie** (ex. « III, sous-parties A,B ») : ton fichier de passages est `travail/passages/III.A-B.md` ; tes sorties gardent le nom de la partie (`III.tex`, `III.md`). Si le lancement dit « suite », les fichiers de la partie existent déjà : ajoute à la fin avec `cat >> fichier <<'EOF'`, sans les lire et sans répéter les titres de partie (partie, `\partieannexe`).
-**Extrait coupé** : « […] » marque des lignes non copiées. Si un énoncé ou une preuve est visiblement incomplet, ouvre seulement la page concernée dans `sources/M/C/<clé>.md` (autorisé) et signale-le.
 
 ### Marche à suivre
 0. **Partie I seulement : les attendus.** Écris `latex/attendus.tex` à partir de `travail/programme_chapitre.md` : la section du chapitre **en entier** (toutes les rubriques, contenus et capacités), recopiée sans rien omettre ni ajouter, sans la partie « Autres mentions », dans `\begin{programme}{Attendus du programme officiel (PTSI)}…\end{programme}` (PT au niveau 2 ; pour le niveau 1/2, un encadré par programme). Avant de finir, compare les titres de rubriques **et les capacités** de `attendus.tex` à ceux de `programme_chapitre.md` : aucune ne doit manquer.

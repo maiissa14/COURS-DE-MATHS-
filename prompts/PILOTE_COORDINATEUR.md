@@ -29,7 +29,7 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 - petites parties voisines : un seul fil tant que leurs passages font moins de 90000 octets au total. Message : « Partie : VI, VII. » ;
 - partie découpée par le lecteur (plus de 90000 octets) : deux fils, l'un après l'autre. Messages : « Partie : III, sous-parties A,B. » puis « Partie : III, sous-parties C,D, suite. »
 
-Dans la liste des fichiers, ajoute les passages de chaque partie confiée et « la page de source d'un extrait coupé, si besoin ».
+Dans la liste des fichiers, ajoute les passages de chaque partie confiée.
 
 **Relances** : si le contrôle liste des notions manquantes, regroupe-les par partie (le contrôle donne la place de chacune, ex. `R12 (III.B.2)` = partie III), relance la rédaction de chaque partie concernée, l'une après l'autre, avec « Lignes manquantes : R… » ; une fois toutes les parties complétées, relance **une seule** correction (3b) puis **un seul** contrôle, avant le résumé. Annonce toutes les relances en une fois et attends un seul accord ; les règles 2 et 3 s'appliquent.
 
