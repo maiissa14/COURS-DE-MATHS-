@@ -1,0 +1,88 @@
+\partieannexe{V}{Factorisation dans \texorpdfstring{$\C[X]$ et $\R[X]$}{C[X] et R[X]}}
+
+% [R180]
+\preuve{Propriété~\ref{e:R180}}{R180}
+Soit $P$ un polynôme de degré $1$. Considérons des polynômes $A$ et $B$ tels que $P=AB$. On a alors $\deg A+\deg B=\deg P=1$. Comme $\deg A$ et $\deg B$ sont des entiers positifs, on en déduit $\deg A=0$ ou $\deg B=0$, autrement dit au moins l'un des deux polynômes $A$ et $B$ est constant. Cela prouve que $P$ est irréductible.
+\finpreuve
+
+% [R181]
+\preuve{Propriété~\ref{e:R181}}{R181}
+Si $\deg P\ge2$ et si $P$ possède une racine $\alpha\in\K$, alors on peut trouver $Q\in\K[X]$ tel que $P=(X-\alpha)Q$ et $\deg Q=\deg P-1\ge1$, ce qui montre que $P$ n'est pas irréductible.
+\finpreuve
+
+% [R184]
+\preuve{Théorème~\ref{e:R184}}{R184}
+Montrons par récurrence sur $n\ge1$ la propriété $H_n$ : « tout polynôme de degré $n$ est le produit de polynômes irréductibles ».
+
+\textbf{Initialisation.} La propriété $H_1$ est vraie car tout polynôme de degré $1$ est irréductible.
+
+\textbf{Hérédité.} Soit $n\ge2$. Supposons $H_0,\dots,H_{n-1}$ et montrons $H_n$. Soit $P$ un polynôme de degré $n$. Montrons que $P$ est le produit de polynômes irréductibles.
+\begin{itemize}
+\item Si $P$ est irréductible, alors $P$ est le produit d'un seul polynôme irréductible : lui-même.
+\item Sinon, on peut trouver deux polynômes non constants $A$ et $B$ tels que $P=AB$. Les polynômes $A$ et $B$ étant alors de degré au plus $n-1$, l'hypothèse de récurrence assure que $A$ et $B$ sont produits de polynômes irréductibles, donc $P$ aussi.
+\end{itemize}
+\finpreuve
+
+% [R188]
+\preuve{Proposition~\ref{e:R188}}{R188}
+Les polynômes de degré $1$ sont irréductibles (propriété~\ref{e:R180}). Réciproquement, un polynôme irréductible $P$ est non constant par définition et possède donc une racine $\alpha\in\C$ d'après le théorème de d'Alembert-Gauss. On peut donc trouver un polynôme $Q\in\C[X]$ tel que $P=(X-\alpha)Q$. Par irréductibilité de $P$, on doit avoir $\deg Q=0$, et donc $\deg P=1$.
+\finpreuve
+
+% [R190]
+\preuve{Corollaire~\ref{e:R190}}{R190}
+C'est une conséquence du fait que tout polynôme s'écrit comme produit d'irréductibles (théorème~\ref{e:R184}) et du fait que les irréductibles de $\C[X]$ sont de degré $1$ (proposition~\ref{e:R188}).
+\finpreuve
+
+% [R195]
+\preuve{Proposition~\ref{e:R195}}{R195}
+Sens $P\in\R[X]\implies\bigl(\forall z\in\C,\ P(\overline z)=\overline{P(z)}\bigr)$. Pour tout polynôme $P\in\R[X]$, on a, d'après les propriétés de la conjugaison des nombres complexes, $\overline{P(z)}=P(\overline z)$ pour tout $z\in\C$.
+\finpreuve
+
+% [R196]
+\preuve{Théorème~\ref{e:R196}}{R196}
+
+\textbf{Première preuve.} L'application $Q\longmapsto\overline Q$ est un automorphisme d'anneau de $\C[X]$, donc pour tout $k\in\N$ :
+\[\begin{aligned}
+(X-\alpha)^k\ \text{divise}\ P&\iff\exists Q\in\C[X],\ P=(X-\alpha)^kQ\\
+&\iff\exists Q\in\C[X],\ \overline P=\overline{(X-\alpha)^kQ}\\
+&\iff\exists Q\in\C[X],\ \overline P=(X-\overline\alpha)^k\,\overline Q\\
+&\iff(X-\overline\alpha)^k\ \text{divise}\ \overline P,
+\end{aligned}\]
+donc en effet, $\alpha$ et $\overline\alpha$ ont la même multiplicité dans $P$ (puisque $\overline P=P$).
+
+\textbf{Deuxième preuve.} Pour tout polynôme $B\in\R[X]$, on a, d'après les propriétés de la conjugaison des nombres complexes, $\overline{B(\alpha)}=B(\overline\alpha)$. En particulier, $\alpha$ est racine de $B$ si, et seulement si, son conjugué $\overline\alpha$ l'est. En appliquant cette propriété aux différents polynômes dérivés de $P$, on a la suite d'équivalences :
+\[\begin{aligned}
+\alpha\ \text{racine d'ordre $m$ de}\ P&\iff P(\alpha)=P'(\alpha)=\dots=P^{m-1}(\alpha)=0\ \text{et}\ P^{m}(\alpha)\neq0\\
+&\iff\overline{P(\alpha)}=\overline{P'(\alpha)}=\dots=\overline{P^{m-1}(\alpha)}=0\ \text{et}\ \overline{P^{m}(\alpha)}\neq0\\
+&\iff P(\overline\alpha)=P'(\overline\alpha)=\dots=P^{m-1}(\overline\alpha)=0\ \text{et}\ P^{m}(\overline\alpha)\neq0\\
+&\iff\overline\alpha\ \text{racine d'ordre $m$ de}\ P.
+\end{aligned}\]
+\finpreuve
+
+% [R200]
+\preuve{Proposition~\ref{e:R200}}{R200}
+
+\textbf{Première preuve.}
+\begin{itemize}
+\item D'après la propriété~\ref{e:R180}, tout polynôme de degré $1$ est irréductible.
+\item Les polynômes de degré $2$ ayant un discriminant strictement négatif sont irréductibles car, n'admettant pas de racines réelles, ils ne possèdent aucun diviseur de degré $1$. En revanche, un polynôme de discriminant positif ou nul possède au moins une racine $\alpha\in\R$, donc n'est pas irréductible car il est divisible par $X-\alpha$.
+\item Il reste à prouver que si $P\in\R[X]$ est de degré au moins $3$, il n'est pas irréductible. Soit $P$ un tel polynôme. D'après le théorème de d'Alembert-Gauss, $P$ admet au moins une racine complexe $z_1$.
+\begin{itemize}
+\item Si $z_1\in\R$, alors $P$ est divisible par $X-z_1$.
+\item Si $z_1\in\C\setminus\R$, alors comme $P$ est à coefficients réels, $\overline{z_1}$ est aussi racine de $P$. Mais alors $P$ est divisible par le polynôme
+\[(X-z_1)(X-\overline{z_1})=X^2-2\,\mathrm{Re}(z_1)X+|z_1|^2,\]
+puisque $\overline{z_1}\neq z_1$ vu que $z_1$ n'est pas réel. Donc $P$ n'est pas irréductible, puisqu'il admet un diviseur de degré $2$ (et $1\le2<\deg P$).
+\end{itemize}
+\end{itemize}
+
+\textbf{Deuxième preuve.} Par définition, les polynômes de degré $1$ sont irréductibles ; de même, un trinôme du second degré est irréductible si, et seulement si, il n'a pas de racine réelle, autrement dit si, et seulement si, son discriminant $\Delta$ est strictement négatif.
+\finpreuve
+
+% [R201]
+\preuve{Théorème~\ref{e:R201}}{R201}
+D'après le corollaire~\ref{e:R190}, $P$ est scindé sur $\C$ et ses racines sont ou réelles, ou complexes deux à deux conjuguées (théorème~\ref{e:R196}). On peut donc écrire :
+\[\begin{aligned}P={}&a_n(X-\alpha_1)^{m_1}\cdots(X-\alpha_p)^{m_p}\\&\times(X-z_1)^{s_1}(X-\overline{z_1})^{s_1}\cdots(X-z_q)^{s_q}(X-\overline{z_q})^{s_q},\end{aligned}\]
+où les $\alpha_i$ sont les racines réelles distinctes de multiplicité $m_i$ et les $z_j$ sont les racines complexes non réelles de multiplicité $s_j$ de $P$. On a, pour tout $j\in\intn{1}{q}$ :
+\[\begin{aligned}X^2+\beta_jX+\gamma_j&=(X-z_j)(X-\overline{z_j})=X^2-(z_j+\overline{z_j})X+z_j\overline{z_j}\\&=X^2-2\,\mathrm{Re}(z_j)+|z_j|^2,\end{aligned}\]
+et il est clair que le discriminant de ce trinôme est strictement négatif car il n'admet pas de racine réelle. D'où la conclusion.
+\finpreuve

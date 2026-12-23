@@ -1,0 +1,209 @@
+\section{Factorisation dans \texorpdfstring{$\C[X]$ et $\R[X]$}{C[X] et R[X]}}
+
+Cette partie décrit les briques élémentaires, les polynômes irréductibles, puis la factorisation des polynômes dans $\C[X]$ et dans $\R[X]$.
+
+\subsection{Polynômes irréductibles}
+
+\subsubsection{Définition}
+
+% [R177]
+\begin{defn}{Polynôme irréductible}{R177}
+Soit $P\in\K[X]$. On dit que $P$ est \textbf{irréductible} (dans $\K[X]$) lorsqu'il est non constant et que :
+\[\forall (A,B)\in\K[X]^2,\quad P=AB\implies(\deg A=0\ \text{ou}\ \deg B=0).\]
+\textbf{Reformulations.} Un polynôme non constant $P$ est :
+\begin{itemize}
+\item non irréductible si, et seulement s'il peut s'écrire comme produit de deux polynômes non constants ;
+\item irréductible si, et seulement s'il ne possède aucun diviseur non constant $Q$ tel que $\deg Q<\deg P$ ;
+\item irréductible si, et seulement si ses seuls diviseurs sont les polynômes constants non nuls et les polynômes associés à $P$, c'est-à-dire les $\lambda P$ avec $\lambda\in\K^*$.
+\end{itemize}
+\end{defn}
+
+% [R178]
+\begin{encadre}{Remarque}
+On remarquera l'analogie de cette notion avec celle concernant les nombres premiers dans $\N$ : un entier $p$ est premier si $p\ge2$ et si :
+\[\forall(a,b)\in\N^2,\quad p=ab\implies(a=1\ \text{ou}\ b=1).\]
+\end{encadre}
+
+% [R179]
+\begin{encadre}{Mise en garde}
+Certains polynômes peuvent être irréductibles dans $\R[X]$ et pas irréductibles dans $\C[X]$. Il est donc impératif de préciser : « irréductible dans\dots ».
+\end{encadre}
+
+\subsubsection{Irréductibilité, degré et racines}
+
+% [R180]
+\begin{propriete}{Polynômes de degré 1}{R180}
+Tout polynôme de $\K[X]$ de degré $1$ est irréductible dans $\K[X]$.
+\end{propriete}
+\principe{on écrit le polynôme comme un produit $BC$ ; l'additivité des degrés donne $\deg B+\deg C=1$ ; l'un des deux facteurs est donc constant.}
+\renvoipreuve{R180}
+
+% [R181]
+\begin{propriete}{Irréductibles et racines}{R181}
+Soit $P\in\K[X]$ un polynôme irréductible tel que $\deg P\ge2$. Alors $P$ n'a pas de racine dans $\K$.
+\end{propriete}
+\principe{par contraposée, une racine $\alpha$ permet de factoriser $X-\alpha$ ; le cofacteur est de degré $\deg P-1\ge1$ ; $P$ n'est donc pas irréductible.}
+\renvoipreuve{R181}
+
+% [R182]
+\renvoiexemple{R182}{irréductibilité de $X^2+1$}
+% [R183]
+\renvoiexemple{R183}{un polynôme sans racine réelle peut être réductible}
+
+\subsubsection{Décomposition en produit d'irréductibles}
+
+% [R184]
+\begin{thm}{Décomposition en produit d'irréductibles}{R184}
+Dans $\K[X]$, tout polynôme non constant est le produit de polynômes irréductibles.
+
+Quitte à mettre en facteur le coefficient dominant du polynôme considéré, les polynômes irréductibles intervenant dans le produit peuvent être pris unitaires.
+\end{thm}
+\principe{récurrence forte sur le degré ; un polynôme irréductible est le produit d'un seul facteur ; sinon il est le produit de deux polynômes non constants de degrés plus petits, auxquels on applique l'hypothèse de récurrence.}
+\renvoipreuve{R184}
+
+% [R185]
+\renvoimethode{R185}{montrer une divisibilité par les décompositions en irréductibles}
+
+\subsection{Factorisation dans \texorpdfstring{$\C[X]$}{C[X]}}
+
+\subsubsection{Théorème de d'Alembert-Gauss}
+
+% [R186]
+\begin{thm}{Théorème de d'Alembert-Gauss, ou théorème fondamental de l'algèbre}{R186}
+Tout polynôme non constant de $\C[X]$ possède au moins une racine dans $\C$.
+\end{thm}
+Ce théorème est admis (démonstration hors programme) : il nécessite pour sa démonstration, malgré son nom, des outils d'analyse, en dehors de l'algèbre.
+
+\begin{encadre}{Remarque}
+Jean Le Rond d'Alembert (1717-1783) en a donné une première démonstration malheureusement incomplète. La première démonstration rigoureuse est due à Carl-Friedrich Gauss (1777-1855).
+\end{encadre}
+
+% [R187]
+\begin{encadre}{Mise en garde}
+Le théorème est faux sur $\R$ : un polynôme non nul de $\R[X]$ peut ne pas avoir de racine \emph{réelle}, par exemple le polynôme $X^2+1$. Cependant, tout polynôme à coefficients réels est aussi un polynôme à coefficients complexes et, par suite, admet au moins une racine dans $\C$ s'il est non constant.
+
+Ainsi $X^2+1$ n'est pas scindé sur $\R$, mais il est scindé sur $\C$ car $X^2+1=(X-\mathrm{i})(X+\mathrm{i})$.
+\end{encadre}
+
+\subsubsection{Polynômes irréductibles de \texorpdfstring{$\C[X]$}{C[X]}}
+
+% [R188]
+\begin{prop}{Irréductibles de \texorpdfstring{$\C[X]$}{C[X]}}{R188}
+Les polynômes irréductibles de $\C[X]$ sont exactement les polynômes de degré $1$.
+\end{prop}
+\principe{les polynômes de degré $1$ sont irréductibles ; réciproquement, un irréductible possède une racine complexe par d'Alembert-Gauss ; on factorise $X-\alpha$ et l'irréductibilité impose un cofacteur constant.}
+\renvoipreuve{R188}
+
+\subsubsection{Théorème de factorisation dans \texorpdfstring{$\C[X]$}{C[X]}}
+
+% [R189]
+\begin{thm}{Nombre de racines complexes}{R189}
+Soit $P\in\C[X]$ un polynôme non nul de degré $n$. Alors $P$ possède exactement $n$ racines dans $\C$, comptées avec multiplicité.
+\end{thm}
+
+% [R190]
+\begin{corol}{Polynômes complexes scindés}{R190}
+Tout polynôme non nul de $\C[X]$ est scindé sur $\C$.
+\end{corol}
+\principe{tout polynôme non constant est un produit d'irréductibles ; dans $\C[X]$, ces irréductibles sont de degré $1$.}
+\renvoipreuve{R190}
+
+\begin{encadre}{Remarque}
+Certaines sources réservent la notion de polynôme scindé aux polynômes non constants et énoncent alors : tout polynôme non constant de $\C[X]$ est scindé sur $\C$. La version retenue ici, qui inclut les constantes non nulles, est celle de l'énoncé principal ; le programme officiel mentionne « polynôme scindé » sans trancher ce point.
+\end{encadre}
+
+% [R191]
+\begin{thm}{Factorisation dans \texorpdfstring{$\C[X]$}{C[X]}}{R191}
+Soit $P\in\C[X]$ un polynôme non nul de degré $n$. On note $a_n$ son coefficient dominant, $\alpha_1,\dots,\alpha_p$ ses racines complexes deux à deux distinctes et $m_1,\dots,m_p$ leurs multiplicités respectives. Alors :
+\[P=a_n\prod_{k=1}^{p}(X-\alpha_k)^{m_k}\qquad\text{avec}\qquad\sum_{k=1}^{p}m_k=n.\]
+Cette factorisation est unique à l'ordre des facteurs près.
+\end{thm}
+
+% [R192]
+\renvoimethode{R192}{factoriser dans $\C[X]$}
+% [R193]
+\renvoiexemple{R193}{quatre factorisations dans $\C[X]$}
+
+\subsubsection{Divisibilité et racines complexes}
+
+% [R194]
+\begin{thm}{Divisibilité dans \texorpdfstring{$\C[X]$}{C[X]} et racines (hors programme PTSI)}{R194}
+Soient $A,B\in\C[X]$ non nuls. Alors $A$ divise $B$ si, et seulement si, pour tout $\alpha\in\C$, la multiplicité de $\alpha$ dans $A$ est inférieure ou égale à sa multiplicité dans $B$.
+\end{thm}
+Ce théorème ramène toute question de divisibilité à une comparaison de multiplicités, mais une telle réduction n'est possible que dans $\C[X]$ car, grâce au théorème de d'Alembert-Gauss, on connaît tout d'un polynôme complexe quand on connaît son coefficient dominant, ses racines et leurs multiplicités. Ici, les coefficients dominants ne servent à rien car la relation de divisibilité n'y est pas sensible.
+
+\subsection{Factorisation dans \texorpdfstring{$\R[X]$}{R[X]}}
+
+\subsubsection{Racines complexes conjuguées}
+
+% [R195]
+\begin{prop}{Caractérisation des polynômes réels (hors programme PTSI)}{R195}
+Soit $P\in\C[X]$. Alors :
+\[\bigl(\forall z\in\C,\ P(\overline z)=\overline{P(z)}\bigr)\iff P\in\R[X].\]
+\end{prop}
+\principe{pour le sens $P\in\R[X]$ implique l'égalité, on utilise les propriétés de la conjugaison des nombres complexes (somme et produit).}
+\renvoipreuve{R195}
+
+% [R196]
+\begin{thm}{Racines conjuguées d'un polynôme réel}{R196}
+Soient $P\in\R[X]$ un polynôme non nul, $\alpha\in\C$ et $m\in\N$. Alors :
+\[\alpha\ \text{est racine de $P$ de multiplicité $m$}\iff\overline\alpha\ \text{est racine de $P$ de multiplicité $m$}.\]
+Les racines de $P$ se regroupent ainsi en deux classes : les racines réelles, et les paires de racines complexes non réelles conjuguées deux à deux.
+\end{thm}
+\principe{la conjugaison respecte les sommes et les produits, donc la divisibilité par $(X-\alpha)^k$ ; on peut aussi caractériser la multiplicité par les dérivées successives, qui sont elles aussi à coefficients réels.}
+\renvoipreuve{R196}
+
+% [R197]
+\begin{encadre}{Mise en garde}
+Si $P\in\C[X]$ et $\alpha$ est une racine complexe de $P$, alors $\overline\alpha$ n'est pas nécessairement une racine de $P$.
+\end{encadre}
+
+% [R198]
+\renvoiexemple{R198}{divisibilité par $X^2+X+1$}
+% [R199]
+\renvoimethode{R199}{utiliser la racine conjuguée}
+
+\subsubsection{Polynômes irréductibles de \texorpdfstring{$\R[X]$}{R[X]}}
+
+% [R200]
+\begin{prop}{Irréductibles de \texorpdfstring{$\R[X]$}{R[X]}}{R200}
+Les polynômes irréductibles de $\R[X]$ sont exactement :
+\begin{itemize}
+\item les polynômes de degré $1$ ;
+\item les polynômes de degré $2$ dont le discriminant est strictement négatif (c'est-à-dire sans racine réelle).
+\end{itemize}
+\end{prop}
+\principe{le degré $1$ est acquis ; en degré $2$, on discute selon l'existence d'une racine réelle ; en degré au moins $3$, d'Alembert-Gauss fournit une racine complexe, qui donne un diviseur de degré $1$, ou de degré $2$ avec sa conjuguée.}
+\renvoipreuve{R200}
+
+\subsubsection{Théorème de factorisation dans \texorpdfstring{$\R[X]$}{R[X]}}
+
+% [R201]
+\begin{thm}{Factorisation dans \texorpdfstring{$\R[X]$}{R[X]}}{R201}
+Soit $P\in\R[X]$ un polynôme non nul, de coefficient dominant $a_n$. Alors $P$ s'écrit, de façon unique à l'ordre des facteurs près :
+\[P=a_n\prod_{i=1}^{p}(X-\alpha_i)^{m_i}\prod_{j=1}^{q}(X^2+\beta_jX+\gamma_j)^{s_j},\]
+où :
+\begin{itemize}
+\item $p,q\in\N$ ;
+\item $\alpha_1,\dots,\alpha_p$ sont les racines réelles deux à deux distinctes de $P$, de multiplicités respectives $m_1,\dots,m_p$ ;
+\item les $X^2+\beta_jX+\gamma_j\in\R[X]$ sont deux à deux distincts et irréductibles, c'est-à-dire $\beta_j^2-4\gamma_j<0$ ;
+\item pour tout $j\in\intn{1}{q}$, $s_j$ est un entier naturel non nul.
+\end{itemize}
+En particulier, tout polynôme non nul de $\R[X]$ est, à une constante multiplicative près, un produit de polynômes réels de degré $1$ et/ou de polynômes réels de degré $2$ sans racines réelles.
+\end{thm}
+\principe{on factorise $P$ dans $\C[X]$ ; les racines non réelles sont deux à deux conjuguées, avec la même multiplicité ; on regroupe chaque paire en un trinôme réel de discriminant strictement négatif.}
+\renvoipreuve{R201}
+
+% [R202]
+\begin{corol}{Polynômes de degré impair}{R202}
+Tout polynôme de $\R[X]$ de degré impair admet au moins une racine réelle.
+\end{corol}
+
+% [R203]
+\renvoimethode{R203}{factoriser dans $\R[X]$}
+% [R204]
+\renvoiexemple{R204}{factorisation de $X^4+1$ dans $\R[X]$}
+% [R205]
+\renvoiexemple{R205}{factorisation de $X^3-1$ dans $\R[X]$}
+% [R206]
+\renvoiexemple{R206}{factorisation de $X^4+X^2+1$ dans $\R[X]$}
