@@ -50,4 +50,4 @@ Cardinal d’un ensemble fini.                                       Notations |
                                                                    de cardinal est hors programme.
 ```
 
-Programme PT (programme_2.md) : recherche de « arithmétique », « PGCD », « PPCM », « Bézout », « Gauss », « Fermat », « congruence », « nombre premier », « divisibilité », « valuation », « entier naturel » : aucune mention utile au chapitre.
+Programme PT (programme_2.md) : recherche de « arithmétique », « PGCD », « PPCM », « Bézout », « Gauss », « Fermat », « congruence », « nombre premier », « divisibilité », « valuation », « entier naturel », « cryptage », « diophantienne » : aucune mention utile au chapitre.

@@ -35,12 +35,15 @@ III. Bézout, entiers premiers entre eux et Gauss
     1. Lemme de Gauss
     2. Forme irréductible d'un rationnel
     3. Relation entre PGCD et PPCM
+  E. Équation ax + by = c
+    1. Existence et forme des solutions
+    2. Résolution pratique
 IV. Nombres premiers
   A. Définition et propriétés
     1. Définition
     2. Nombres premiers et divisibilité
     3. Diviseurs premiers et infinité des nombres premiers
-    4. Crible d'Ératosthène
+    4. Crible d'Ératosthène et test de primalité
   B. Décomposition en facteurs premiers
     1. Existence et unicité
     2. Autres écritures
@@ -53,7 +56,9 @@ V. Congruences
     3. Compatibilité avec les opérations
   B. Inverse modulo n
     1. Définition et existence
-    2. Résolution d'une équation de congruence
+    2. Équation de congruence avec un coefficient inversible
+    3. Équation de congruence : cas général
   C. Petit théorème de Fermat
     1. Coefficients binomiaux et puissance d'une somme
     2. Petit théorème de Fermat
+    3. Application au cryptage

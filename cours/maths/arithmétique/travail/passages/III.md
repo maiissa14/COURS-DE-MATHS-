@@ -1,34 +1,48 @@
 # Partie III : lignes du tableau
 
-| R48 | Existence de coefficients de Bézout : au + bv = a ∧ b | théorème + définition + preuve | L2:p6,20 | III.A.1 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R49 | Non-unicité des coefficients de Bézout : (u - b, v + a) convient aussi | remarque | L2:p6 | III.A.1 | garder L2 ; HP PT/PTSI |
-| R50 | Obtention des coefficients de Bézout en remontant l'algorithme d'Euclide (algorithme général a_0, ..., a_N) | méthode | L2:p6-7 | III.A.2 | garder L2 ; HP PT/PTSI |
-| R51 | Coefficients de Bézout de 19 et 7 | exemple | L2:p7 | III.A.2 | garder L2 ; lettre d = reste, à annoncer (voir notations.md) ; HP PT/PTSI |
-| R52 | Schéma de la remontée de l'algorithme d'Euclide pour 19 et 7 | figure | L2:p7 | III.A.2 | figure à extraire, dans l'exemple R51 (Annexe B) ; HP PT/PTSI |
-| R53 | Entiers premiers entre eux : a ∧ b = 1 | définition | L2:p8 | III.B.1 | garder L2 |
-| R54 | a et b premiers entre eux : tout diviseur de a est premier avec tout diviseur de b | propriété | L2:p8 | III.B.1 | garder L2 ; dite « immédiate », pas de preuve dans la source |
-| R55 | Identité de Bézout : a et b premiers entre eux si et seulement s'il existe (u,v) ∈ ℤ² avec au + bv = 1 | théorème + preuve | L2:p8,20 | III.B.1 | garder L2 ; HP PT/PTSI |
-| R56 | Deux entiers consécutifs sont premiers entre eux | exemple | L2:p8 | III.B.1 | garder L2 ; HP PT/PTSI (repose sur R55) |
-| R57 | d = a ∧ b : il existe a' et b' premiers entre eux tels que a = da', b = db' | proposition + preuve | L2:p8,20 | III.B.2 | garder L2 ; énoncé sans mention ; principe de démonstration donné ; démonstration HP PT/PTSI (utilise Bézout) |
-| R58 | Écriture sous forme irréductible d'une fraction a/b, (a,b) ∈ ℕ × ℕ* ; a' ∧ b' = 1 par maximalité du PGCD | exemple + définition + preuve | L1:p4 | III.B.2 | garder L1 ; propriété générale démontrée : énoncé et définition de « fraction irréductible » au corps, preuve à l'Annexe A ; preuve sans Bézout, sans mention |
-| R59 | Se ramener à deux entiers premiers entre eux en divisant par a ∧ b | méthode | L2:p8 | III.B.2 | garder L2 |
-| R60 | Réciproque : a = ka', b = kb', a' ∧ b' = 1, k ∈ ℕ* : a ∧ b = k | remarque | L2:p8 | III.B.2 | garder L2 ; découle de R31 |
-| R61 | a ∧ b = a ∧ c = 1 entraîne a ∧ (bc) = 1 | proposition + preuve | L2:p8,21 | III.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R62 | Un produit est premier avec a si et seulement si chacun de ses facteurs l'est | corollaire + preuve | L2:p8,21 | III.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R63 | a et b premiers entre eux : a^m ∧ b^n = 1 pour tout (m,n) ∈ ℕ² | corollaire | L2:p8 | III.B.3 | garder L2 ; pas de preuve dans la source ; HP PT/PTSI |
-| R64 | PGCD d'une famille finie non nulle (a_1, ..., a_k) d'entiers relatifs | définition | L2:p9 | III.C.1 | garder L2 ; HP PT/PTSI |
-| R65 | Famille finie : existence du PGCD ; cas k = 1 ; on peut supprimer les a_i nuls | remarque | L2:p9 | III.C.1 | garder L2 ; HP PT/PTSI |
-| R66 | 𝒟(d) est l'intersection des 𝒟(a_i) | proposition + preuve | L2:p9,21 | III.C.1 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R67 | Notation a_1 ∧ ... ∧ a_k et calcul du PGCD par récurrence | notation + propriété | L2:p9 | III.C.1 | garder L2 ; coquille signalée (ERREUR) ; HP PT/PTSI |
-| R68 | Identité de Bézout pour k entiers : d = a_1 u_1 + ... + a_k u_k | proposition + preuve | L2:p9,21 | III.C.2 | garder L2 ; principe de démonstration donné ; deux erreurs signalées dans la preuve ; HP PT/PTSI |
-| R69 | Entiers premiers entre eux dans leur ensemble | définition | L2:p10 | III.C.3 | garder L2 ; énoncé à compléter : k ∈ ℕ* et famille non toute nulle (contexte de R64) ; HP PT/PTSI |
-| R70 | Ne pas confondre avec « premiers entre eux deux à deux » (définition) ; deux à deux entraîne dans leur ensemble, réciproque fausse | mise en garde + définition | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
-| R71 | 6, 10 et 15 : premiers entre eux dans leur ensemble, pas deux à deux | exemple | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
-| R72 | Identité de Bézout : premiers entre eux dans leur ensemble si et seulement si la somme des u_i a_i vaut 1 | proposition + preuve | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
-| R73 | Lemme de Gauss : a divise bc et a ∧ b = 1 entraînent a divise c | théorème + preuve | L2:p12,22 | III.D.1 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R74 | Forme irréductible d'un rationnel : existence, toute autre écriture est multiple, unicité | proposition + définition + preuve | L2:p12,22 | III.D.2 | garder L2 ; trois points à garder ; principe de démonstration donné ; HP PT/PTSI (repose sur Gauss) |
-| R75 | a et b naturels non nuls premiers entre eux : a ∨ b = ab, et a divise n et b divise n entraînent ab divise n | proposition + preuve | L2:p12,22 | III.D.3 | garder L2 ; énoncé pour n ∈ ℤ, preuve pour n ∈ ℕ (ERREUR signalée) ; énoncé sans mention ; démonstration HP PT/PTSI (utilise Gauss) |
-| R76 | (a ∨ b)(a ∧ b) = ab pour a, b naturels non nuls | proposition + preuve | L2:p12,16,22 | III.D.3 | garder L2 ; énoncé sans mention ; deux preuves : première (p22, par R75, démonstration HP PT/PTSI), deuxième (Ex. 14 p16, par les exposants min et max, sans mention, renvoyer à R99) |
+| R63 | Existence de coefficients de Bézout : au + bv = a ∧ b | théorème + définition + preuve | L2:p6,20,L4:p4 | III.A.1 | mixte (énoncés identiques) ; preuve de L2 ; L4 dit seulement que la preuve découle de l'algorithme d'Euclide ; principe de démonstration donné ; HP PT/PTSI |
+| R64 | Non-unicité des coefficients de Bézout : (u - b, v + a) convient aussi | remarque | L2:p6,L4:p4 | III.A.1 | garder L2 (L4 l'affirme sans justification) ; HP PT/PTSI |
+| R65 | d divise a et d divise b entraînent d divise a ∧ b | corollaire + preuve | L4:p4-5 | III.A.1 | garder L4 ; même implication que dans R35 et R43, gardée à part car démontrée par Bézout pour des entiers relatifs ; énoncé sans mention ; démonstration HP PT/PTSI (utilise Bézout) |
+| R66 | 4 divise 16 et 24, donc 4 divise 16 ∧ 24 = 8 | exemple | L4:p4 | III.A.1 | garder L4 |
+| R67 | Obtention des coefficients de Bézout en remontant l'algorithme d'Euclide (algorithme général a_0, ..., a_N) | méthode | L2:p6-7,L4:p4 | III.A.2 | mixte : algorithme général de L2, présentation en deux colonnes « de bas en haut » de L4 ; HP PT/PTSI |
+| R68 | Remontée de l'algorithme : reformater chaque ligne avant de remplacer le reste suivant ; vérifier le résultat final | remarque | L4:p4 | III.A.2 | garder L4 ; l'illustration sur 600 et 124 va avec R71 ; HP PT/PTSI |
+| R69 | Coefficients de Bézout de 19 et 7 | exemple | L2:p7 | III.A.2 | garder L2 ; lettre d = reste, à annoncer (voir notations.md) ; HP PT/PTSI |
+| R70 | Schéma de la remontée de l'algorithme d'Euclide pour 19 et 7 | figure | L2:p7 | III.A.2 | figure à extraire, dans l'exemple R69 (Annexe B) ; HP PT/PTSI |
+| R71 | Coefficients de Bézout de 600 et 124 : 600 × 6 + 124 × (-29) = 4 | exemple | L4:p4 | III.A.2 | garder L4 ; HP PT/PTSI |
+| R72 | Flèche en U : descente puis remontée de l'algorithme d'Euclide pour 600 et 124 | figure | L4:p4 | III.A.2 | figure à extraire, dans l'exemple R71 (Annexe B) ; HP PT/PTSI |
+| R73 | Coefficients de Bézout de 9945 et 3003 : 9945 × (-16) + 3003 × 53 = 39 | exemple | L4:p4 | III.A.2 | garder L4 : le résultat est donné, deux lignes de la remontée sont laissées en pointillés, ne pas les compléter ; HP PT/PTSI |
+| R74 | Flèche en U : descente puis remontée de l'algorithme d'Euclide pour 9945 et 3003 | figure | L4:p4 | III.A.2 | figure à extraire, dans l'exemple R73 (Annexe B) ; HP PT/PTSI |
+| R75 | Entiers premiers entre eux : a ∧ b = 1 | définition | L2:p8,L4:p3 | III.B.1 | mixte (même définition) |
+| R76 | a et b premiers entre eux : tout diviseur de a est premier avec tout diviseur de b | propriété | L2:p8 | III.B.1 | garder L2 ; dite « immédiate », pas de preuve dans la source |
+| R77 | Identité de Bézout : a et b premiers entre eux si et seulement s'il existe (u,v) ∈ ℤ² avec au + bv = 1 | théorème + preuve | L2:p8,20,L4:p5 | III.B.1 | mixte (énoncés identiques) ; deux preuves : première L2 p20, deuxième L4 p5 (réciproque par « a ∧ b divise 1 ») ; HP PT/PTSI |
+| R78 | Deux entiers consécutifs sont premiers entre eux | exemple | L2:p8,L4:p3 | III.B.1 | mixte ; énoncé sans mention ; deux justifications : première L4 p3 (diviseur commun, sans Bézout, sans mention), deuxième L2 p8 (identité de Bézout), démonstration HP PT/PTSI |
+| R79 | au + bv = d n'entraîne pas d = a ∧ b : on sait seulement que a ∧ b divise d | mise en garde | L4:p5 | III.B.1 | garder L4 ; HP PT/PTSI |
+| R80 | 12 × 1 + 8 × 3 = 36 alors que 12 ∧ 8 = 4 | exemple | L4:p5 | III.B.1 | garder L4 ; HP PT/PTSI (illustre R79) |
+| R81 | d = a ∧ b : il existe a' et b' premiers entre eux tels que a = da', b = db' | proposition + preuve | L2:p8,20,L4:p3 | III.B.2 | mixte ; L4 le donne en exemple (Ex. 7), sans preuve ; énoncé sans mention ; principe de démonstration donné ; démonstration HP PT/PTSI (utilise Bézout) |
+| R82 | Écriture sous forme irréductible d'une fraction a/b, (a,b) ∈ ℕ × ℕ* ; a' ∧ b' = 1 par maximalité du PGCD | exemple + définition + preuve | L1:p4 | III.B.2 | garder L1 ; propriété générale démontrée : énoncé et définition de « fraction irréductible » au corps, preuve à l'Annexe A ; preuve sans Bézout, sans mention |
+| R83 | Se ramener à deux entiers premiers entre eux en divisant par a ∧ b | méthode | L2:p8,L4:p3 | III.B.2 | mixte |
+| R84 | Réciproque : a = ka', b = kb', a' ∧ b' = 1, k ∈ ℕ* : a ∧ b = k | remarque | L2:p8 | III.B.2 | garder L2 ; découle de R38 |
+| R85 | a ∧ b = a ∧ c = 1 entraîne a ∧ (bc) = 1 | proposition + preuve | L2:p8,21 | III.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
+| R86 | Un produit est premier avec a si et seulement si chacun de ses facteurs l'est | corollaire + preuve | L2:p8,21 | III.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
+| R87 | a et b premiers entre eux : a^m ∧ b^n = 1 pour tout (m,n) ∈ ℕ² | corollaire | L2:p8 | III.B.3 | garder L2 ; pas de preuve dans la source ; HP PT/PTSI |
+| R88 | PGCD d'une famille finie non nulle (a_1, ..., a_k) d'entiers relatifs | définition | L2:p9 | III.C.1 | garder L2 ; HP PT/PTSI |
+| R89 | Famille finie : existence du PGCD ; cas k = 1 ; on peut supprimer les a_i nuls | remarque | L2:p9 | III.C.1 | garder L2 ; HP PT/PTSI |
+| R90 | 𝒟(d) est l'intersection des 𝒟(a_i) | proposition + preuve | L2:p9,21 | III.C.1 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
+| R91 | Notation a_1 ∧ ... ∧ a_k et calcul du PGCD par récurrence | notation + propriété | L2:p9 | III.C.1 | garder L2 ; coquille signalée (ERREUR) ; HP PT/PTSI |
+| R92 | Identité de Bézout pour k entiers : d = a_1 u_1 + ... + a_k u_k | proposition + preuve | L2:p9,21 | III.C.2 | garder L2 ; principe de démonstration donné ; deux erreurs signalées dans la preuve ; HP PT/PTSI |
+| R93 | Entiers premiers entre eux dans leur ensemble | définition | L2:p10 | III.C.3 | garder L2 ; énoncé à compléter : k ∈ ℕ* et famille non toute nulle (contexte de R88) ; HP PT/PTSI |
+| R94 | Ne pas confondre avec « premiers entre eux deux à deux » (définition) ; deux à deux entraîne dans leur ensemble, réciproque fausse | mise en garde + définition | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
+| R95 | 6, 10 et 15 : premiers entre eux dans leur ensemble, pas deux à deux | exemple | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
+| R96 | Identité de Bézout : premiers entre eux dans leur ensemble si et seulement si la somme des u_i a_i vaut 1 | proposition + preuve | L2:p10 | III.C.3 | garder L2 ; HP PT/PTSI |
+| R97 | Lemme de Gauss : a divise bc et a ∧ b = 1 entraînent a divise c | théorème + preuve | L2:p12,22,L4:p5 | III.D.1 | mixte (énoncés identiques, preuves identiques) ; principe de démonstration donné ; HP PT/PTSI |
+| R98 | 4 divise 7c et 4 ∧ 7 = 1, donc 4 divise c | exemple | L4:p5 | III.D.1 | garder L4 ; HP PT/PTSI |
+| R99 | Forme irréductible d'un rationnel : existence, toute autre écriture est multiple, unicité | proposition + définition + preuve | L2:p12,22 | III.D.2 | garder L2 ; trois points à garder ; principe de démonstration donné ; HP PT/PTSI (repose sur Gauss) |
+| R100 | a et b naturels non nuls premiers entre eux : a ∨ b = ab, et a divise n et b divise n entraînent ab divise n | proposition + preuve | L2:p12,22 | III.D.3 | garder L2 ; énoncé pour n ∈ ℤ, preuve pour n ∈ ℕ (ERREUR signalée) ; énoncé sans mention ; démonstration HP PT/PTSI (utilise Gauss) |
+| R101 | (a ∨ b)(a ∧ b) = ab pour a, b naturels non nuls | proposition + preuve | L2:p12,16,22 | III.D.3 | garder L2 ; énoncé sans mention ; deux preuves : première (p22, par R100, démonstration HP PT/PTSI), deuxième (Ex. 14 p16, par les exposants min et max, sans mention, renvoyer à R139) |
+| R102 | (a ∧ b)(a ∨ b) = valeur absolue de ab, pour deux entiers relatifs non tous les deux nuls | proposition + preuve | L4:p6 | III.D.3 | garder L4 ; ligne séparée de R101 (cadre ℤ) ; preuve de L4 rédigée pour a > 0 et b > 0 ; si a = 0 ou b = 0, convention R53 ; énoncé sans mention ; démonstration HP PT/PTSI (utilise Gauss) |
+| R103 | Équation ax + by = c dans ℤ² : solutions si et seulement si a ∧ b divise c ; forme (x_0 + αk, y_0 + βk), k ∈ ℤ | proposition | L4:p5 | III.E.1 | garder L4 ; énoncé à compléter : (a, b) ≠ (0, 0) ; pas de preuve générale dans la source (point 1 « conséquence de Bézout », point 2 vu sur l'exemple R105) : ne pas en écrire ; HP PT/PTSI |
+| R104 | Résoudre ax + by = c en trois étapes : existence par l'algorithme d'Euclide, solution particulière par la remontée, toutes les solutions par différence, simplification par le PGCD et lemme de Gauss | méthode | L4:p5-6 | III.E.2 | garder L4 ; méthode tirée des étapes nommées de l'exemple R105 ; garder l'avertissement « ne pas oublier de simplifier par le PGCD » et la vérification finale avec une valeur de k ; HP PT/PTSI |
+| R105 | Résolution de 161x + 368y = 115 : (35 - 16k, -15 + 7k), k ∈ ℤ | exemple | L4:p5-6 | III.E.2 | garder L4 ; HP PT/PTSI |
 
 # Passages sources
 
@@ -400,3 +414,178 @@ $$a\mid acu+bcv=c.$$
 **Hérédité** Soit $n\geqslant3$ tel que $H_k$ soit vérifiée pour tout $k\in[\![2,n-1]\!]$.
 Si $n$ est un nombre premier, comme pour l’initialisation, il n’y a rien à faire.
 Sinon, il existe $(a,b)\in[\![2,n-1]\!]^2$ tel que $n=ab$. Par hypothèse de récurrence forte, $a$ et $b$ sont des produits de nombres premiers donc $n$ l’est aussi.
+
+## L4 p. 3
+- Soit $d$ un diviseur de $b$ et de $r$. Alors $d$ divise aussi $bq + r = a$. $\square$
+
+**Algorithme d'Euclide.**
+On souhaite calculer le pgcd de $a, b \in \mathbb{N}^*$. On peut supposer $a \ge b$. On calcule des divisions euclidiennes successives. Le pgcd sera le dernier reste non nul.
+- division de $a$ par $b$, $a = bq_1 + r_1$. Par le lemme 1, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r_1)$ et si $r_1 = 0$ alors $\mathrm{pgcd}(a,b) = b$ sinon on continue :
+- $b = r_1 q_2 + r_2$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r_1) = \mathrm{pgcd}(r_1,r_2)$,
+- $r_1 = r_2 q_3 + r_3$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_2,r_3)$,
+- ...
+- $r_{k-2} = r_{k-1} q_k + r_k$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_{k-1},r_k)$,
+- $r_{k-1} = r_k q_k + 0$. $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_k,0) = r_k$.
+
+Comme à chaque étape le reste est plus petit que le quotient on sait que $0 \le r_{i+1} < r_i$. Ainsi l'algorithme se termine car nous sommes sûrs d'obtenir un reste nul, les restes formant une suite décroissante d'entiers positifs ou nuls : $b > r_1 > r_2 > \cdots \ge 0$.
+
+Exemple 4.
+Calculons le pgcd de $a = 600$ et $b = 124$.
+$$\begin{aligned} 600 &= 124 \times 4 + 104 \\ 124 &= 104 \times 1 + 20 \\ 104 &= 20 \times 5 + \mathbf{4} \\ 20 &= 4 \times 5 + 0 \end{aligned}$$
+[FIGURE p.3 : flèches obliques sur les divisions de l'Exemple 4, montrant que le diviseur et le reste d'une ligne deviennent le dividende et le diviseur de la ligne suivante ; dernier reste non nul 4 en rouge]
+
+Ainsi $\mathrm{pgcd}(600,124) = 4$.
+Voici un exemple plus compliqué :
+
+Exemple 5.
+Calculons $\mathrm{pgcd}(9945,3003)$.
+$$\begin{aligned} 9945 &= 3003 \times 3 + 936 \\ 3003 &= 936 \times 3 + 195 \\ 936 &= 195 \times 4 + 156 \\ 195 &= 156 \times 1 + \mathbf{39} \\ 156 &= 39 \times 4 + 0 \end{aligned}$$
+Ainsi $\mathrm{pgcd}(9945,3003) = 39$.
+
+1.4. Nombres premiers entre eux
+
+Définition 3.
+Deux entiers $a, b$ sont **premiers entre eux** si $\mathrm{pgcd}(a,b) = 1$.
+
+Exemple 6.
+Pour tout $a \in \mathbb{Z}$, $a$ et $a+1$ sont premiers entre eux. En effet soit $d$ un diviseur commun à $a$ et à $a+1$. Alors $d$ divise aussi $a+1-a$. Donc $d$ divise 1 mais alors $d = -1$ ou $d = +1$. Le plus grand diviseur de $a$ et $a+1$ est donc 1. Et donc $\mathrm{pgcd}(a,a+1) = 1$.
+
+Si deux entiers ne sont pas premiers entre eux, on peut s'y ramener en divisant par leur pgcd :
+
+Exemple 7.
+Pour deux entiers quelconques $a, b \in \mathbb{Z}$, notons $d = \mathrm{pgcd}(a,b)$. La décomposition suivante est souvent utile :
+$$\boxed{\begin{cases} a = a'd \\ b = b'd \end{cases} \quad \text{avec} \quad a', b' \in \mathbb{Z} \text{ et } \mathrm{pgcd}(a',b') = 1}$$
+
+Mini-exercices.
+1. Écrire la division euclidienne de 111 111 par $20xx$, où $20xx$ est l'année en cours.
+2. Montrer qu'un diviseur positif de 10 008 et de 10 014 appartient nécessairement à $\{1,2,3,6\}$.
+
+## L4 p. 4
+3. Calculer $\mathrm{pgcd}(560,133)$, $\mathrm{pgcd}(12\,121,789)$, $\mathrm{pgcd}(99\,999,1110)$.
+4. Trouver tous les entiers $1 \le a \le 50$ tels que $a$ et 50 soient premiers entre eux. Même question avec 52.
+
+2. Théorème de Bézout
+
+2.1. Théorème de Bézout
+
+Théorème 2 (Théorème de Bézout).
+Soient $a, b$ des entiers. Il existe des entiers $u, v \in \mathbb{Z}$ tels que
+$$\boxed{au + bv = \mathrm{pgcd}(a,b)}$$
+
+La preuve découle de l'algorithme d'Euclide. Les entiers $u, v$ ne sont pas uniques. Les entiers $u, v$ sont des **coefficients de Bézout**. Ils s'obtiennent en « remontant » l'algorithme d'Euclide.
+
+Exemple 8.
+Calculons les coefficients de Bézout pour $a = 600$ et $b = 124$. Nous reprenons les calculs effectués pour trouver $\mathrm{pgcd}(600,124) = 4$. La partie gauche est l'algorithme d'Euclide. La partie droite s'obtient de *bas en haut*. On exprime le pgcd à l'aide de la dernière ligne où le reste est non nul. Puis on remplace le reste de la ligne précédente, et ainsi de suite jusqu'à arriver à la première ligne.
+
+Partie gauche :
+$$\begin{aligned} 600 &= 124 \times 4 + 104 \\ 124 &= 104 \times 1 + 20 \\ 104 &= 20 \times 5 + \mathbf{4} \\ 20 &= 4 \times 5 + 0 \end{aligned}$$
+Partie droite (en face des trois premières lignes) :
+$$4 = \begin{cases} 600 \times 6 + 124 \times (-29) \\ 124 \times (-5) + (600 - 124 \times 4) \times 6 \end{cases}$$
+$$4 = \begin{cases} 124 \times (-5) + 104 \times 6 \\ 104 - (124 - 104 \times 1) \times 5 \end{cases}$$
+$$4 = \; 104 - 20 \times 5$$
+[FIGURE p.4 : flèche en U rouge entre les deux parties de l'Exemple 8 : on descend l'algorithme d'Euclide puis on remonte pour obtenir les coefficients]
+
+Ainsi pour $u = 6$ et $v = -29$ alors $600 \times 6 + 124 \times (-29) = 4$.
+
+Remarque.
+- Soignez vos calculs et leur présentation. C'est un algorithme : vous devez aboutir au bon résultat ! Dans la partie droite, il faut à chaque ligne bien la reformater. Par exemple $104 - (124 - 104 \times 1) \times 5$ se réécrit en $124 \times (-5) + 104 \times 6$ afin de pouvoir remplacer ensuite 104.
+- N'oubliez pas de vérifier vos calculs ! C'est rapide et vous serez certains que vos calculs sont exacts. Ici on vérifie à la fin que $600 \times 6 + 124 \times (-29) = 4$.
+
+Exemple 9.
+Calculons les coefficients de Bézout correspondant à $\mathrm{pgcd}(9945,3003) = 39$.
+$$\begin{aligned} 9945 &= 3003 \times 3 + 936 & 39 &= 9945 \times (-16) + 3003 \times 53 \\ 3003 &= 936 \times 3 + 195 & 39 &= \cdots \\ 936 &= 195 \times 4 + 156 & 39 &= \cdots \\ 195 &= 156 \times 1 + \mathbf{39} & 39 &= 195 - 156 \times 1 \\ 156 &= 39 \times 4 + 0 & & \end{aligned}$$
+[FIGURE p.4 : flèche en U rouge entre les deux colonnes de l'Exemple 9 (descente puis remontée)]
+
+À vous de finir les calculs. On obtient $9945 \times (-16) + 3003 \times 53 = 39$.
+
+2.2. Corollaires du théorème de Bézout
+
+Corollaire 1.
+Si $d|a$ et $d|b$ alors $d \,|\, \mathrm{pgcd}(a,b)$.
+
+Exemple : $4|16$ et $4|24$ donc 4 doit diviser $\mathrm{pgcd}(16,24)$ qui effectivement vaut 8.
+
+## L4 p. 5
+Démonstration. Comme $d|au$ et $d|bv$ donc $d|au+bv$. Par le théorème de Bézout $d|\mathrm{pgcd}(a,b)$. $\square$
+
+Corollaire 2.
+Soient $a, b$ deux entiers. $a$ et $b$ sont premiers entre eux **si et seulement si** il existe $u, v \in \mathbb{Z}$ tels que
+$$\boxed{au + bv = 1}$$
+
+Démonstration. Le sens $\Rightarrow$ est une conséquence du théorème de Bézout.
+Pour le sens $\Leftarrow$ on suppose qu'il existe $u, v$ tels que $au + bv = 1$. Comme $\mathrm{pgcd}(a,b)|a$ alors $\mathrm{pgcd}(a,b)|au$. De même $\mathrm{pgcd}(a,b)|bv$. Donc $\mathrm{pgcd}(a,b)|au+bv = 1$. Donc $\mathrm{pgcd}(a,b) = 1$. $\square$
+
+Remarque.
+Si on trouve deux entiers $u', v'$ tels que $au' + bv' = d$, cela n'implique **pas** que $d = \mathrm{pgcd}(a,b)$. On sait seulement alors que $\mathrm{pgcd}(a,b)|d$. Par exemple $a = 12$, $b = 8$ ; $12 \times 1 + 8 \times 3 = 36$ et $\mathrm{pgcd}(a,b) = 4$.
+
+Corollaire 3 (Lemme de Gauss).
+Soient $a, b, c \in \mathbb{Z}$.
+$$\boxed{\text{Si } a|bc \text{ et } \mathrm{pgcd}(a,b) = 1 \text{ alors } a|c}$$
+
+Exemple : si $4|7 \times c$, et comme 4 et 7 sont premiers entre eux, alors $4|c$.
+
+Démonstration. Comme $\mathrm{pgcd}(a,b) = 1$ alors il existe $u, v \in \mathbb{Z}$ tels que $au + bv = 1$. On multiplie cette égalité par $c$ pour obtenir $acu + bcv = c$. Mais $a|acu$ et par hypothèse $a|bcv$ donc $a$ divise $acu + bcv = c$. $\square$
+
+2.3. Équations $ax + by = c$
+
+Proposition 1.
+Considérons l'équation
+$$ax + by = c \qquad (E)$$
+où $a, b, c \in \mathbb{Z}$.
+1. L'équation $(E)$ possède des solutions $(x,y) \in \mathbb{Z}^2$ si et seulement si $\mathrm{pgcd}(a,b)|c$.
+2. Si $\mathrm{pgcd}(a,b)|c$ alors il existe même une infinité de solutions entières et elles sont exactement les $(x,y) = (x_0 + \alpha k, y_0 + \beta k)$ avec $x_0, y_0, \alpha, \beta \in \mathbb{Z}$ fixés et $k$ parcourant $\mathbb{Z}$.
+
+Le premier point est une conséquence du théorème de Bézout. Nous allons voir sur un exemple comment prouver le second point et calculer explicitement les solutions. Il est bon de refaire toutes les étapes de la démonstration à chaque fois.
+
+Exemple 10.
+Trouver les solutions entières de
+$$161x + 368y = 115 \qquad (E)$$
+- **Première étape. Y a-t-il des solutions ? L'algorithme d'Euclide.** On effectue l'algorithme d'Euclide pour calculer le pgcd de $a = 161$ et $b = 368$.
+$$\begin{aligned} 368 &= 161 \times 2 + 46 \\ 161 &= 46 \times 3 + \mathbf{23} \\ 46 &= 23 \times 2 + 0 \end{aligned}$$
+Donc $\mathrm{pgcd}(368,161) = 23$. Comme $115 = 5 \times 23$ alors $\mathrm{pgcd}(368,161)|115$. Par le théorème de Bézout, l'équation $(E)$ admet des solutions entières.
+- **Deuxième étape. Trouver une solution particulière : la remontée de l'algorithme d'Euclide.** On effectue la remontée de l'algorithme d'Euclide pour calculer les coefficients de Bézout.
+En face des divisions ci-dessus :
+$$23 = \begin{cases} 161 \times 7 + 368 \times (-3) \\ 161 + (368 - 2 \times 161) \times (-3) \end{cases}$$
+$$23 = 161 - 3 \times 46$$
+
+## L4 p. 6
+On trouve donc $161 \times 7 + 368 \times (-3) = 23$. Comme $115 = 5 \times 23$ en multipliant par 5 on obtient :
+$$161 \times 35 + 368 \times (-15) = 115$$
+Ainsi $(x_0,y_0) = (35,-15)$ est une **solution particulière** de $(E)$.
+- **Troisième étape. Recherche de toutes les solutions.** Soit $(x,y) \in \mathbb{Z}^2$ une solution de $(E)$. Nous savons que $(x_0,y_0)$ est aussi solution. Ainsi :
+$$161x + 368y = 115 \quad \text{et} \quad 161x_0 + 368y_0 = 115$$
+(on n'a aucun intérêt à remplacer $x_0$ et $y_0$ par leurs valeurs). La différence de ces deux égalités conduit à
+$$\begin{aligned} & 161 \times (x - x_0) + 368 \times (y - y_0) = 0 \\ \implies\ & 23 \times 7 \times (x - x_0) + 23 \times 16 \times (y - y_0) = 0 \\ \implies\ & 7(x - x_0) = -16(y - y_0) \qquad (*) \end{aligned}$$
+Nous avons simplifié par 23 qui est le pgcd de 161 et 368. (Attention, n'oubliez surtout pas cette simplification, sinon la suite du raisonnement serait fausse.)
+Ainsi $7|16(y - y_0)$, or $\mathrm{pgcd}(7,16) = 1$ donc par le lemme de Gauss $7|y - y_0$. Il existe donc $k \in \mathbb{Z}$ tel que $y - y_0 = 7 \times k$. Repartant de l'équation $(*)$ : $7(x - x_0) = -16(y - y_0)$. On obtient maintenant $7(x - x_0) = -16 \times 7 \times k$. D'où $x - x_0 = -16k$. (C'est le même $k$ pour $x$ et pour $y$.) Nous avons donc $(x,y) = (x_0 - 16k, y_0 + 7k)$. Il n'est pas dur de voir que tout couple de cette forme est solution de l'équation $(E)$. Il reste donc juste à substituer $(x_0,y_0)$ par sa valeur et nous obtenons :
+$$\boxed{\text{Les solutions entières de } 161x + 368y = 115 \text{ sont les } (x,y) = (35 - 16k, -15 + 7k),\ k \text{ parcourant } \mathbb{Z}.}$$
+
+Pour se rassurer, prenez une valeur de $k$ au hasard et vérifiez que vous obtenez bien une solution de l'équation.
+
+2.4. ppcm
+
+Définition 4.
+Le $\mathrm{ppcm}(a,b)$ (**plus petit multiple commun**) est le plus petit entier $\ge 0$ divisible par $a$ et par $b$.
+
+Par exemple $\mathrm{ppcm}(12,9) = 36$.
+Le pgcd et le ppcm sont liés par la formule suivante :
+
+Proposition 2.
+Si $a, b$ sont des entiers (non tous les deux nuls) alors
+$$\boxed{\mathrm{pgcd}(a,b) \times \mathrm{ppcm}(a,b) = |ab|}$$
+
+Démonstration. Posons $d = \mathrm{pgcd}(a,b)$ et $m = \frac{|ab|}{\mathrm{pgcd}(a,b)}$. Pour simplifier on suppose $a > 0$ et $b > 0$. On écrit $a = da'$ et $b = db'$. Alors $ab = d^2 a'b'$ et donc $m = da'b'$. Ainsi $m = ab' = a'b$ est un multiple de $a$ et de $b$.
+Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$ alors $n = ka = \ell b$ donc $kda' = \ell db'$ et $ka' = \ell b'$. Or $\mathrm{pgcd}(a',b') = 1$ et $a'|\ell b'$ donc $a'|\ell$. Donc $a'b|\ell b$ et ainsi $m = a'b|\ell b = n$. $\square$
+
+Voici un autre résultat concernant le ppcm qui se démontre en utilisant la décomposition en facteurs premiers :
+
+Proposition 3.
+Si $a|c$ et $b|c$ alors $\mathrm{ppcm}(a,b)|c$.
+
+Il serait faux de penser que $ab|c$. Par exemple $6|36$, $9|36$ mais $6 \times 9$ ne divise pas 36. Par contre $\mathrm{ppcm}(6,9) = 18$ divise bien 36.
+
+Mini-exercices.
+1. Calculer les coefficients de Bézout correspondant à $\mathrm{pgcd}(560,133)$, $\mathrm{pgcd}(12\,121,789)$.
+2. Montrer à l'aide d'un corollaire du théorème de Bézout que $\mathrm{pgcd}(a,a+1) = 1$.
+3. Résoudre les équations : $407x + 129y = 1$ ; $720x + 54y = 6$ ; $216x + 92y = 8$.
+4. Trouver les couples $(a,b)$ vérifiant $\mathrm{pgcd}(a,b) = 12$ et $\mathrm{ppcm}(a,b) = 360$.

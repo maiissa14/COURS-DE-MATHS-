@@ -1,31 +1,42 @@
 # Partie II : lignes du tableau
 
-| R22 | Existence du plus grand diviseur commun de deux entiers naturels non tous les deux nuls (partie non vide et majorée) | propriété + preuve | L1:p3,L2:p4 | II.A.1 | mixte (même argument) |
-| R23 | PGCD de deux entiers naturels non tous les deux nuls, noté a ∧ b | définition | L1:p3,L2:p4 | II.A.1 | mixte (énoncés identiques) ; version du programme PTSI |
-| R24 | Le PGCD de deux entiers naturels non tous les deux nuls est supérieur ou égal à 1 | remarque | L1:p3,L2:p4 | II.A.1 | mixte ; préciser « naturels » (L2) |
-| R25 | PGCD de 12 et 15 par les listes de diviseurs | exemple | L1:p3,L2:p4 | II.A.1 | mixte |
-| R26 | a naturel non nul : a ∧ 0 = a | exemple | L1:p3,L2:p4 | II.A.1 | mixte |
-| R27 | Lemme : a = bq + r, b ≠ 0 : mêmes diviseurs communs, a ∧ b = b ∧ r | lemme + preuve | L1:p4,8,L2:p4,19 | II.A.2 | mixte (énoncés identiques ; 𝒟 au sens de ℤ, vrai aussi avec 𝒟_ℕ) |
-| R28 | Caractérisation du PGCD : 𝒟(d) = 𝒟(a) ∩ 𝒟(b), et unicité de d ∈ ℕ* | théorème + preuve | L2:p4,20 | II.A.2 | garder L2 ; principe de démonstration donné |
-| R29 | Convention 0 ∧ 0 = 0 | remarque | L2:p4 | II.A.2 | garder L2 ; convention en plus de R23 (le programme définit le PGCD quand l'un au moins est non nul) |
-| R30 | Déterminer un PGCD : exhiber un diviseur commun d tel que tout diviseur commun divise d | méthode | L2:p5 | II.A.2 | garder L2 |
-| R31 | (ka) ∧ (kb) = k (a ∧ b) pour k ∈ ℕ* | proposition + preuve | L2:p5,20 | II.A.2 | garder L2 ; principe de démonstration donné |
-| R32 | Le PGCD est le plus grand diviseur commun pour l'ordre naturel et pour la divisibilité | remarque | L2:p5 | II.A.2 | garder L2 |
-| R33 | Cas a = b = 0 : 0 est le plus grand diviseur commun pour la divisibilité, sens de la convention | remarque | L2:p5 | II.A.2 | garder L2 |
-| R34 | PGCD de deux entiers relatifs : PGCD des valeurs absolues | définition | L2:p6 | II.A.3 | garder L2 |
-| R35 | Caractérisation du PGCD de deux entiers relatifs : unique d ∈ ℕ tel que 𝒟(d) = 𝒟(a) ∩ 𝒟(b) | propriété | L2:p6 | II.A.3 | garder L2 ; pas de preuve détaillée dans la source |
-| R36 | PPCM de deux entiers naturels non nuls, noté a ∨ b (avec justification de l'existence) | définition + preuve | L1:p4,L2:p10 | II.B.1 | mixte (énoncés identiques) ; au programme PTSI |
-| R37 | Le PPCM est-il aussi le plus petit pour la divisibilité ? (question résolue par R38) | remarque | L2:p10 | II.B.1 | garder L2 |
-| R38 | Caractérisation du PPCM : a et b divisent n équivaut à m divise n, et unicité de m ∈ ℕ | théorème + preuve | L2:p11,22 | II.B.2 | garder L2 ; principe de démonstration donné |
-| R39 | Déterminer un PPCM : exhiber un multiple commun m qui divise tout multiple commun | méthode | L2:p11 | II.B.2 | garder L2 |
-| R40 | (ka) ∨ (kb) = k (a ∨ b) pour a, b, k ∈ ℕ* | propriété + preuve | L2:p11 | II.B.2 | garder L2 ; donnée comme « Ex. 6 » mais c'est une propriété générale démontrée : énoncé au corps, preuve à l'Annexe A |
-| R41 | PPCM de deux entiers relatifs non nuls et caractérisation dans ℤ | remarque + définition | L2:p11 | II.B.3 | garder L2 |
-| R42 | Convention a ∨ b = 0 si a = 0 ou b = 0 ; caractérisation encore vérifiée | remarque | L2:p11 | II.B.3 | garder L2 |
-| R43 | Algorithme d'Euclide : principe (remplacer (a,b) par (b,r)) et programme Python | méthode | L1:p4,L2:p5 | II.C.1 | mixte ; au programme PTSI ; le programme Python est identique dans L1 et L2 |
-| R44 | Calcul de 782 ∧ 221 par l'algorithme d'Euclide | exemple | L1:p4 | II.C.1 | garder L1 |
-| R45 | Cas b = 0 (aucune division) et cas a < b (échange de a et b) | remarque | L2:p6 | II.C.2 | garder L2 |
-| R46 | Terminaison de l'algorithme d'Euclide | remarque | L1:p4,L2:p6 | II.C.2 | mixte ; L1 précise que b est positif à partir de la première itération |
-| R47 | Le PGCD est le dernier reste non nul | remarque | L1:p4,L2:p6 | II.C.2 | mixte ; à lire avec R45 (si b = 0, aucune division) |
+| R26 | Existence du plus grand diviseur commun de deux entiers naturels non tous les deux nuls (partie non vide et majorée) | propriété + preuve | L1:p3,L2:p4 | II.A.1 | mixte (même argument) |
+| R27 | PGCD de deux entiers naturels non tous les deux nuls, noté a ∧ b | définition | L1:p3,L2:p4 | II.A.1 | mixte (énoncés identiques) ; version du programme PTSI |
+| R28 | Le PGCD de deux entiers naturels non tous les deux nuls est supérieur ou égal à 1 | remarque | L1:p3,L2:p4 | II.A.1 | mixte ; préciser « naturels » (L2) |
+| R29 | PGCD de 12 et 15 par les listes de diviseurs | exemple | L1:p3,L2:p4 | II.A.1 | mixte |
+| R30 | PGCD de 21 et 14 (7), de 12 et 32 (4), de 21 et 26 (1) | exemple | L4:p2 | II.A.1 | garder L4 |
+| R31 | a naturel non nul : a ∧ 0 = a | exemple | L1:p3,L2:p4,L4:p2 | II.A.1 | mixte ; L4 écrit « pour tout a ≥ 0 » : le cas a = 0 demande la convention R36 (ERREUR signalée) |
+| R32 | a ∧ (ka) = a pour k ∈ ℤ et a ≥ 0 ; a ∧ 1 = 1 | exemple | L4:p2 | II.A.1 | garder L4 ; le cas a = 0 de la première égalité demande la convention R36 (ERREUR signalée) |
+| R33 | Lemme : a = bq + r, b ≠ 0 : mêmes diviseurs communs, a ∧ b = b ∧ r | lemme + preuve | L1:p4,8,L2:p4,19,L4:p2-3 | II.A.2 | mixte : énoncé de L1 et L2 (q et r naturels quelconques), plus général que celui de L4 (division euclidienne, a et b non nuls) ; 𝒟 au sens de ℤ, vrai aussi avec 𝒟_ℕ ; deux preuves : première L1 et L2 (inclusions), deuxième L4 (diviseur d) |
+| R34 | a ∧ b = b ∧ (a - qb) pour tout q ∈ ℤ ; le quotient euclidien est choisi pour optimiser l'algorithme | remarque | L4:p2 | II.A.2 | garder L4 ; pas de preuve dans la source ; énoncé à compléter : a, b ∈ ℕ* (contexte du lemme 1 de L4) |
+| R35 | Caractérisation du PGCD : 𝒟(d) = 𝒟(a) ∩ 𝒟(b), et unicité de d ∈ ℕ* | théorème + preuve | L2:p4,20 | II.A.2 | garder L2 ; principe de démonstration donné |
+| R36 | Convention 0 ∧ 0 = 0 | remarque | L2:p4 | II.A.2 | garder L2 ; convention en plus de R27 (le programme définit le PGCD quand l'un au moins est non nul) |
+| R37 | Déterminer un PGCD : exhiber un diviseur commun d tel que tout diviseur commun divise d | méthode | L2:p5 | II.A.2 | garder L2 |
+| R38 | (ka) ∧ (kb) = k (a ∧ b) pour k ∈ ℕ* | proposition + preuve | L2:p5,20 | II.A.2 | garder L2 ; principe de démonstration donné |
+| R39 | Le PGCD est le plus grand diviseur commun pour l'ordre naturel et pour la divisibilité | remarque | L2:p5 | II.A.2 | garder L2 |
+| R40 | Cas a = b = 0 : 0 est le plus grand diviseur commun pour la divisibilité, sens de la convention | remarque | L2:p5 | II.A.2 | garder L2 |
+| R41 | PGCD de deux entiers relatifs : PGCD des valeurs absolues | définition | L2:p6 | II.A.3 | garder L2 |
+| R42 | PGCD de deux entiers relatifs non tous les deux nuls : plus grand entier qui divise à la fois a et b | définition | L4:p2 | II.A.3 | garder L4 ; ligne séparée de R41 (définition directe dans ℤ, sans valeur absolue) ; même PGCD ; signaler la notation pgcd(a, b) |
+| R43 | Caractérisation du PGCD de deux entiers relatifs : unique d ∈ ℕ tel que 𝒟(d) = 𝒟(a) ∩ 𝒟(b) | propriété | L2:p6 | II.A.3 | garder L2 ; pas de preuve détaillée dans la source |
+| R44 | PPCM de deux entiers naturels non nuls, noté a ∨ b (avec justification de l'existence) | définition + preuve | L1:p4,L2:p10,L4:p6 | II.B.1 | mixte : énoncé de L1 et L2 (« strictement positifs ») ; L4 écrit « plus petit entier ≥ 0 », ce qui donnerait toujours 0 (ERREUR signalée) ; au programme PTSI |
+| R45 | 12 ∨ 9 = 36 | exemple | L4:p6 | II.B.1 | garder L4 |
+| R46 | Le PPCM est-il aussi le plus petit pour la divisibilité ? (question résolue par R47) | remarque | L2:p10 | II.B.1 | garder L2 |
+| R47 | Caractérisation du PPCM : a et b divisent n équivaut à m divise n, et unicité de m ∈ ℕ | théorème + preuve | L2:p11,22,L4:p6 | II.B.2 | garder L2 ; la Prop. 3 de L4 (a divise c et b divise c entraînent a ∨ b divise c) est le sens direct, sans preuve (L4 dit seulement qu'elle se démontre par la décomposition en facteurs premiers) ; principe de démonstration donné |
+| R48 | a divise c et b divise c n'entraînent pas ab divise c | mise en garde | L4:p6 | II.B.2 | garder L4 ; renvoyer à R100 (vrai si a et b sont premiers entre eux) |
+| R49 | 6 et 9 divisent 36, 6 × 9 ne divise pas 36, mais 6 ∨ 9 = 18 divise 36 | exemple | L4:p6 | II.B.2 | garder L4 |
+| R50 | Déterminer un PPCM : exhiber un multiple commun m qui divise tout multiple commun | méthode | L2:p11 | II.B.2 | garder L2 |
+| R51 | (ka) ∨ (kb) = k (a ∨ b) pour a, b, k ∈ ℕ* | propriété + preuve | L2:p11 | II.B.2 | garder L2 ; donnée comme « Ex. 6 » mais c'est une propriété générale démontrée : énoncé au corps, preuve à l'Annexe A |
+| R52 | PPCM de deux entiers relatifs non nuls et caractérisation dans ℤ | remarque + définition | L2:p11 | II.B.3 | garder L2 |
+| R53 | Convention a ∨ b = 0 si a = 0 ou b = 0 ; caractérisation encore vérifiée | remarque | L2:p11 | II.B.3 | garder L2 |
+| R54 | Algorithme d'Euclide : principe (remplacer (a,b) par (b,r)) et programme Python | méthode | L1:p4,L2:p5 | II.C.1 | mixte ; au programme PTSI ; le programme Python est identique dans L1 et L2 |
+| R55 | Algorithme d'Euclide à la main : divisions euclidiennes successives jusqu'à un reste nul, égalités des PGCD à chaque étape | méthode | L4:p3 | II.C.1 | garder L4 ; ligne séparée de R54 (écriture par la suite des restes) ; restes notés a_0, a_1, ... (voir notations.md) ; au programme PTSI |
+| R56 | Calcul de 782 ∧ 221 par l'algorithme d'Euclide | exemple | L1:p4 | II.C.1 | garder L1 |
+| R57 | Calcul de 600 ∧ 124 par l'algorithme d'Euclide (résultat 4) | exemple | L4:p3 | II.C.1 | garder L4 |
+| R58 | Flèches entre les divisions successives : diviseur et reste deviennent dividende et diviseur | figure | L4:p3 | II.C.1 | figure à extraire, dans l'exemple R57 (Annexe B) |
+| R59 | Calcul de 9945 ∧ 3003 par l'algorithme d'Euclide (résultat 39) | exemple | L4:p3 | II.C.1 | garder L4 |
+| R60 | Cas b = 0 (aucune division) et cas a < b (échange de a et b) | remarque | L2:p6 | II.C.2 | garder L2 |
+| R61 | Terminaison de l'algorithme d'Euclide | remarque | L1:p4,L2:p6,L4:p3 | II.C.2 | mixte ; L1 précise que b est positif à partir de la première itération ; L4 : suite strictement décroissante de restes positifs ou nuls (ERREUR signalée : « plus petit que le quotient ») |
+| R62 | Le PGCD est le dernier reste non nul | remarque | L1:p4,L2:p6,L4:p3 | II.C.2 | mixte ; à lire avec R60 (si b = 0, aucune division) |
 
 # Passages sources
 
@@ -408,3 +419,129 @@ $$a\mid acu+bcv=c.$$
 **Hérédité** Soit $n\geqslant3$ tel que $H_k$ soit vérifiée pour tout $k\in[\![2,n-1]\!]$.
 Si $n$ est un nombre premier, comme pour l’initialisation, il n’y a rien à faire.
 Sinon, il existe $(a,b)\in[\![2,n-1]\!]^2$ tel que $n=ab$. Par hypothèse de récurrence forte, $a$ et $b$ sont des produits de nombres premiers donc $n$ l’est aussi.
+
+## L4 p. 2
+Terminologie : $q$ est le **quotient** et $r$ est le **reste**.
+Nous avons donc l'équivalence : $r = 0$ si et seulement si $b$ divise $a$.
+
+Exemple 2.
+Pour calculer $q$ et $r$ on pose la division « classique ». Si $a = 6789$ et $b = 34$ alors
+$$6789 = 34 \times 199 + 23$$
+On a bien $0 \le 23 < 34$ (sinon c'est que l'on n'a pas été assez loin dans les calculs).
+
+[FIGURE p.2 : division euclidienne posée de 6789 par 34 (retraits successifs 34, 306, 306 ; restes partiels 338, 329 ; quotient 199 ; reste 23), à côté du schéma légendé « dividende, diviseur, quotient, reste »]
+
+Démonstration.
+**Existence.** On peut supposer $a \ge 0$ pour simplifier. Soit $\mathcal{N} = \{n \in \mathbb{N} \mid bn \le a\}$. C'est un ensemble non vide car $n = 0 \in \mathcal{N}$. De plus pour $n \in \mathcal{N}$, on a $n \le a$. Il y a donc un nombre fini d'éléments dans $\mathcal{N}$, notons $q = \max \mathcal{N}$ le plus grand élément.
+Alors $qb \le a$ car $q \in \mathcal{N}$, et $(q+1)b > a$ car $q+1 \notin \mathcal{N}$, donc
+$$qb \le a < (q+1)b = qb + b.$$
+On définit alors $r = a - qb$, $r$ vérifie alors $0 \le r = a - qb < b$.
+**Unicité.** Supposons que $q', r'$ soient deux entiers qui vérifient les conditions du théorème. Tout d'abord $a = bq + r = bq' + r'$ et donc $b(q - q') = r' - r$. D'autre part $0 \le r' < b$ et $0 \le r < b$ donc $-b < r' - r < b$ (notez au passage la manipulation des inégalités). Mais $r' - r = b(q - q')$ donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$ et donc $q = q'$. Repartant de $r' - r = b(q - q')$ on obtient maintenant $r = r'$. $\square$
+
+1.2. pgcd de deux entiers
+
+Définition 2.
+Soient $a, b \in \mathbb{Z}$ deux entiers, non tous les deux nuls. Le plus grand entier qui divise à la fois $a$ et $b$ s'appelle le **plus grand diviseur commun** de $a$, $b$ et se note $\mathrm{pgcd}(a,b)$.
+
+Exemple 3.
+- $\mathrm{pgcd}(21,14) = 7$, $\mathrm{pgcd}(12,32) = 4$, $\mathrm{pgcd}(21,26) = 1$.
+- $\mathrm{pgcd}(a,ka) = a$, pour tout $k \in \mathbb{Z}$ et $a \ge 0$.
+- Cas particuliers. Pour tout $a \ge 0$ : $\mathrm{pgcd}(a,0) = a$ et $\mathrm{pgcd}(a,1) = 1$.
+
+1.3. Algorithme d'Euclide
+
+Lemme 1.
+Soient $a, b \in \mathbb{N}^*$. Écrivons la division euclidienne $a = bq + r$. Alors
+$$\boxed{\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r)}$$
+
+En fait on a même $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b, a - qb)$ pour tout $q \in \mathbb{Z}$. Mais pour optimiser l'algorithme d'Euclide on applique le lemme avec $q$ le quotient.
+
+Démonstration. Nous allons montrer que les diviseurs de $a$ et de $b$ sont exactement les mêmes que les diviseurs de $b$ et $r$. Cela impliquera le résultat car les plus grands diviseurs seront bien sûr les mêmes.
+- Soit $d$ un diviseur de $a$ et de $b$. Alors $d$ divise $b$ donc aussi $bq$, en plus $d$ divise $a$ donc $d$ divise $a - bq = r$.
+
+## L4 p. 3
+- Soit $d$ un diviseur de $b$ et de $r$. Alors $d$ divise aussi $bq + r = a$. $\square$
+
+**Algorithme d'Euclide.**
+On souhaite calculer le pgcd de $a, b \in \mathbb{N}^*$. On peut supposer $a \ge b$. On calcule des divisions euclidiennes successives. Le pgcd sera le dernier reste non nul.
+- division de $a$ par $b$, $a = bq_1 + r_1$. Par le lemme 1, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r_1)$ et si $r_1 = 0$ alors $\mathrm{pgcd}(a,b) = b$ sinon on continue :
+- $b = r_1 q_2 + r_2$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r_1) = \mathrm{pgcd}(r_1,r_2)$,
+- $r_1 = r_2 q_3 + r_3$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_2,r_3)$,
+- ...
+- $r_{k-2} = r_{k-1} q_k + r_k$, $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_{k-1},r_k)$,
+- $r_{k-1} = r_k q_k + 0$. $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(r_k,0) = r_k$.
+
+Comme à chaque étape le reste est plus petit que le quotient on sait que $0 \le r_{i+1} < r_i$. Ainsi l'algorithme se termine car nous sommes sûrs d'obtenir un reste nul, les restes formant une suite décroissante d'entiers positifs ou nuls : $b > r_1 > r_2 > \cdots \ge 0$.
+
+Exemple 4.
+Calculons le pgcd de $a = 600$ et $b = 124$.
+$$\begin{aligned} 600 &= 124 \times 4 + 104 \\ 124 &= 104 \times 1 + 20 \\ 104 &= 20 \times 5 + \mathbf{4} \\ 20 &= 4 \times 5 + 0 \end{aligned}$$
+[FIGURE p.3 : flèches obliques sur les divisions de l'Exemple 4, montrant que le diviseur et le reste d'une ligne deviennent le dividende et le diviseur de la ligne suivante ; dernier reste non nul 4 en rouge]
+
+Ainsi $\mathrm{pgcd}(600,124) = 4$.
+Voici un exemple plus compliqué :
+
+Exemple 5.
+Calculons $\mathrm{pgcd}(9945,3003)$.
+$$\begin{aligned} 9945 &= 3003 \times 3 + 936 \\ 3003 &= 936 \times 3 + 195 \\ 936 &= 195 \times 4 + 156 \\ 195 &= 156 \times 1 + \mathbf{39} \\ 156 &= 39 \times 4 + 0 \end{aligned}$$
+Ainsi $\mathrm{pgcd}(9945,3003) = 39$.
+
+1.4. Nombres premiers entre eux
+
+Définition 3.
+Deux entiers $a, b$ sont **premiers entre eux** si $\mathrm{pgcd}(a,b) = 1$.
+
+Exemple 6.
+Pour tout $a \in \mathbb{Z}$, $a$ et $a+1$ sont premiers entre eux. En effet soit $d$ un diviseur commun à $a$ et à $a+1$. Alors $d$ divise aussi $a+1-a$. Donc $d$ divise 1 mais alors $d = -1$ ou $d = +1$. Le plus grand diviseur de $a$ et $a+1$ est donc 1. Et donc $\mathrm{pgcd}(a,a+1) = 1$.
+
+Si deux entiers ne sont pas premiers entre eux, on peut s'y ramener en divisant par leur pgcd :
+
+Exemple 7.
+Pour deux entiers quelconques $a, b \in \mathbb{Z}$, notons $d = \mathrm{pgcd}(a,b)$. La décomposition suivante est souvent utile :
+$$\boxed{\begin{cases} a = a'd \\ b = b'd \end{cases} \quad \text{avec} \quad a', b' \in \mathbb{Z} \text{ et } \mathrm{pgcd}(a',b') = 1}$$
+
+Mini-exercices.
+1. Écrire la division euclidienne de 111 111 par $20xx$, où $20xx$ est l'année en cours.
+2. Montrer qu'un diviseur positif de 10 008 et de 10 014 appartient nécessairement à $\{1,2,3,6\}$.
+
+## L4 p. 6
+On trouve donc $161 \times 7 + 368 \times (-3) = 23$. Comme $115 = 5 \times 23$ en multipliant par 5 on obtient :
+$$161 \times 35 + 368 \times (-15) = 115$$
+Ainsi $(x_0,y_0) = (35,-15)$ est une **solution particulière** de $(E)$.
+- **Troisième étape. Recherche de toutes les solutions.** Soit $(x,y) \in \mathbb{Z}^2$ une solution de $(E)$. Nous savons que $(x_0,y_0)$ est aussi solution. Ainsi :
+$$161x + 368y = 115 \quad \text{et} \quad 161x_0 + 368y_0 = 115$$
+(on n'a aucun intérêt à remplacer $x_0$ et $y_0$ par leurs valeurs). La différence de ces deux égalités conduit à
+$$\begin{aligned} & 161 \times (x - x_0) + 368 \times (y - y_0) = 0 \\ \implies\ & 23 \times 7 \times (x - x_0) + 23 \times 16 \times (y - y_0) = 0 \\ \implies\ & 7(x - x_0) = -16(y - y_0) \qquad (*) \end{aligned}$$
+Nous avons simplifié par 23 qui est le pgcd de 161 et 368. (Attention, n'oubliez surtout pas cette simplification, sinon la suite du raisonnement serait fausse.)
+Ainsi $7|16(y - y_0)$, or $\mathrm{pgcd}(7,16) = 1$ donc par le lemme de Gauss $7|y - y_0$. Il existe donc $k \in \mathbb{Z}$ tel que $y - y_0 = 7 \times k$. Repartant de l'équation $(*)$ : $7(x - x_0) = -16(y - y_0)$. On obtient maintenant $7(x - x_0) = -16 \times 7 \times k$. D'où $x - x_0 = -16k$. (C'est le même $k$ pour $x$ et pour $y$.) Nous avons donc $(x,y) = (x_0 - 16k, y_0 + 7k)$. Il n'est pas dur de voir que tout couple de cette forme est solution de l'équation $(E)$. Il reste donc juste à substituer $(x_0,y_0)$ par sa valeur et nous obtenons :
+$$\boxed{\text{Les solutions entières de } 161x + 368y = 115 \text{ sont les } (x,y) = (35 - 16k, -15 + 7k),\ k \text{ parcourant } \mathbb{Z}.}$$
+
+Pour se rassurer, prenez une valeur de $k$ au hasard et vérifiez que vous obtenez bien une solution de l'équation.
+
+2.4. ppcm
+
+Définition 4.
+Le $\mathrm{ppcm}(a,b)$ (**plus petit multiple commun**) est le plus petit entier $\ge 0$ divisible par $a$ et par $b$.
+
+Par exemple $\mathrm{ppcm}(12,9) = 36$.
+Le pgcd et le ppcm sont liés par la formule suivante :
+
+Proposition 2.
+Si $a, b$ sont des entiers (non tous les deux nuls) alors
+$$\boxed{\mathrm{pgcd}(a,b) \times \mathrm{ppcm}(a,b) = |ab|}$$
+
+Démonstration. Posons $d = \mathrm{pgcd}(a,b)$ et $m = \frac{|ab|}{\mathrm{pgcd}(a,b)}$. Pour simplifier on suppose $a > 0$ et $b > 0$. On écrit $a = da'$ et $b = db'$. Alors $ab = d^2 a'b'$ et donc $m = da'b'$. Ainsi $m = ab' = a'b$ est un multiple de $a$ et de $b$.
+Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$ alors $n = ka = \ell b$ donc $kda' = \ell db'$ et $ka' = \ell b'$. Or $\mathrm{pgcd}(a',b') = 1$ et $a'|\ell b'$ donc $a'|\ell$. Donc $a'b|\ell b$ et ainsi $m = a'b|\ell b = n$. $\square$
+
+Voici un autre résultat concernant le ppcm qui se démontre en utilisant la décomposition en facteurs premiers :
+
+Proposition 3.
+Si $a|c$ et $b|c$ alors $\mathrm{ppcm}(a,b)|c$.
+
+Il serait faux de penser que $ab|c$. Par exemple $6|36$, $9|36$ mais $6 \times 9$ ne divise pas 36. Par contre $\mathrm{ppcm}(6,9) = 18$ divise bien 36.
+
+Mini-exercices.
+1. Calculer les coefficients de Bézout correspondant à $\mathrm{pgcd}(560,133)$, $\mathrm{pgcd}(12\,121,789)$.
+2. Montrer à l'aide d'un corollaire du théorème de Bézout que $\mathrm{pgcd}(a,a+1) = 1$.
+3. Résoudre les équations : $407x + 129y = 1$ ; $720x + 54y = 6$ ; $216x + 92y = 8$.
+4. Trouver les couples $(a,b)$ vérifiant $\mathrm{pgcd}(a,b) = 12$ et $\mathrm{ppcm}(a,b) = 360$.

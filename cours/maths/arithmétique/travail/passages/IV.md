@@ -1,33 +1,46 @@
 # Partie IV : lignes du tableau
 
-| R77 | Nombre premier : entier naturel différent de 1 dont les seuls diviseurs positifs sont 1 et lui-même | définition | L1:p5,L2:p12 | IV.A.1 | mixte ; garder « positifs » (L2) |
-| R78 | Exemples de nombres premiers : 2, 3, 5, 7, 11, 65 537, 314 159, 2 718 281 | exemple | L1:p5,L2:p12 | IV.A.1 | mixte |
-| R79 | Ensemble 𝒫 des nombres premiers | notation | L1:p5,L2:p12 | IV.A.1 | mixte |
-| R80 | p premier est premier avec tout entier qu'il ne divise pas ; en particulier avec 1, ..., p-1 | proposition + preuve | L2:p13 | IV.A.2 | garder L2 |
-| R81 | Deux nombres premiers distincts sont premiers entre eux | exemple | L2:p13 | IV.A.2 | garder L2 |
-| R82 | Un nombre premier divise un produit si et seulement s'il divise l'un des facteurs | corollaire + preuve | L2:p13 | IV.A.2 | garder L2 ; HP PT/PTSI (repose sur R62) |
-| R83 | Contre-exemple : 6 divise 4 × 3 sans diviser 4 ni 3 | exemple | L2:p13 | IV.A.2 | garder L2 ; HP PT/PTSI (illustre R82) |
-| R84 | Reconnaître un nombre premier (p = ab entraîne a = 1 ou b = 1) ; n ≥ 2 non premier si et seulement si n = ab avec a, b entre 2 et n-1 | méthode | L1:p5,L2:p13 | IV.A.2 | mixte : L2 contient les deux critères, L1 le second |
-| R85 | Tout entier n ≥ 2 est un produit de nombres premiers | proposition + preuve | L1:p5,8,L2:p13,22 | IV.A.3 | mixte (énoncés et preuves identiques) ; principe de démonstration donné ; démonstration HP PT/PTSI (existence de la décomposition) |
-| R86 | Tout entier n ≥ 2 admet un diviseur premier | corollaire | L1:p5,L2:p13 | IV.A.3 | mixte ; pas de preuve dans les sources |
-| R87 | L'ensemble des nombres premiers est infini | proposition + preuve | L1:p5,8,L2:p13,23 | IV.A.3 | mixte (énoncés et preuves identiques) ; principe de démonstration donné ; au programme PTSI |
-| R88 | Montrer que des entiers sont premiers entre eux : aucun diviseur premier commun | méthode | L2:p13 | IV.A.3 | garder L2 |
-| R89 | Crible d'Ératosthène | méthode | L2:p14 | IV.A.4 | garder L2 |
-| R90 | Théorème de décomposition en facteurs premiers : existence et unicité ; facteurs premiers de n | théorème + définition + preuve | L1:p5,L2:p14,23 | IV.B.1 | mixte ; énoncé au programme PTSI, sans mention ; démonstration HP PT/PTSI (écrite noir sur blanc) ; L1 ne donne pas la preuve d'unicité, L2 oui |
-| R91 | Autres écritures : exposants nuls permis ; écriture de 1 ; deux entiers avec les mêmes nombres premiers | remarque | L1:p6,L2:p14 | IV.B.2 | mixte |
-| R92 | Décomposition de 7007 | exemple | L1:p6,L2:p14 | IV.B.1 | mixte |
-| R93 | Valuation p-adique v_p(n) (avec justification de l'existence) | définition + preuve | L2:p15 | IV.B.3 | garder L2 ; HP PT/PTSI |
-| R94 | v_p(n) = k si et seulement si n = p^k q avec q ∈ ℕ* premier avec p | lemme + preuve | L2:p15 | IV.B.3 | garder L2 ; HP PT/PTSI |
-| R95 | Valuations et décomposition : v_{p_i}(n) = α_i ; n est le produit des p^{v_p(n)} pour p ∈ 𝒫 | remarque + preuve | L2:p15 | IV.B.3 | garder L2 ; coquille signalée (ERREUR) ; HP PT/PTSI |
-| R96 | Valuations de 7007 ; v_p(1) = 0 | exemple | L2:p15 | IV.B.3 | garder L2 (Ex. 11 et Ex. 12, deux exemples) ; HP PT/PTSI |
-| R97 | v_p(ab) = v_p(a) + v_p(b) | proposition + preuve | L2:p15,23 | IV.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
-| R98 | b divise a si et seulement si v_p(b) ≤ v_p(a) pour tout p ; v_p du PGCD (min) et du PPCM (max) | proposition + preuve | L2:p16,23 | IV.B.3 | garder L2 ; HP PT/PTSI |
-| R99 | PGCD et PPCM par la décomposition : produits des p_i^min et des p_i^max | proposition + preuve | L1:p6,9,L2:p16 | IV.B.4 | mixte ; au programme PTSI ; première preuve : L1 p9 ; deuxième façon : conséquence de R98 (L2 p16, HP PT/PTSI) |
-| R100 | Divisibilité par les exposants : a divise b si et seulement si α_i ≤ β_i pour tout i | propriété | L2:p16 | IV.B.4 | garder L2 ; conséquence de R98 ; ligne séparée de R101 |
-| R101 | Diviseurs de n = p_1^α_1 ... p_k^α_k : exposants δ_i entre 0 et α_i | proposition + preuve | L1:p6,9,L2:p16 | IV.B.4 | garder L1 (énoncé, principe et preuve) ; L2 le donne en exemple (Ex. 13), « diviseurs positifs » ; coquille de L2 signalée (ERREUR) |
-| R102 | Nombre de diviseurs positifs de n : produit des (1 + α_i) | propriété + preuve | L1:p6,L2:p16 | IV.B.4 | mixte ; énoncé à compléter : diviseurs positifs (L2) |
-| R103 | Deux méthodes pour le PGCD : algorithme d'Euclide ou décomposition (même si un seul des deux nombres se décompose facilement) | méthode | L1:p7,L2:p16 | IV.B.4 | mixte |
-| R104 | PGCD de 201387 et 3000 par la décomposition | exemple | L1:p7,L2:p16 | IV.B.4 | mixte |
+| R106 | Nombre premier : entier naturel différent de 1 dont les seuls diviseurs positifs sont 1 et lui-même | définition | L1:p5,L2:p12,L4:p7 | IV.A.1 | mixte ; garder « positifs » (L2, L4) |
+| R107 | Exemples de nombres premiers : 2, 3, 5, 7, 11, 65 537, 314 159, 2 718 281 | exemple | L1:p5,L2:p12,L4:p7 | IV.A.1 | mixte |
+| R108 | 4 = 2 × 2, 6 = 2 × 3 et 8 = 2 × 4 ne sont pas premiers | exemple | L4:p7 | IV.A.1 | garder L4 |
+| R109 | Ensemble 𝒫 des nombres premiers | notation | L1:p5,L2:p12 | IV.A.1 | mixte |
+| R110 | p premier est premier avec tout entier qu'il ne divise pas ; en particulier avec 1, ..., p-1 | proposition + preuve | L2:p13 | IV.A.2 | garder L2 |
+| R111 | Deux nombres premiers distincts sont premiers entre eux | exemple | L2:p13 | IV.A.2 | garder L2 |
+| R112 | Lemme d'Euclide : p premier et p divise ab entraînent p divise a ou p divise b | proposition + preuve | L3:p5,L4:p8 | IV.A.2 | garder L4 ; ligne séparée de R113 (deux facteurs, un seul sens) ; preuve par le lemme de Gauss ; L3 p5 ne fait que le nommer ; HP PT/PTSI |
+| R113 | Un nombre premier divise un produit si et seulement s'il divise l'un des facteurs | corollaire + preuve | L2:p13 | IV.A.2 | garder L2 ; HP PT/PTSI (repose sur R86) |
+| R114 | Contre-exemple : 6 divise 4 × 3 sans diviser 4 ni 3 | exemple | L2:p13 | IV.A.2 | garder L2 ; HP PT/PTSI (illustre R113) |
+| R115 | p premier : racine carrée de p est irrationnelle | propriété + preuve | L4:p8 | IV.A.2 | garder L4 ; donnée comme « Ex. 11 » mais propriété générale démontrée : énoncé au corps, preuve à l'Annexe A ; énoncé sans mention ; démonstration HP PT/PTSI (utilise le lemme d'Euclide R112) |
+| R116 | Reconnaître un nombre premier (p = ab entraîne a = 1 ou b = 1) ; n ≥ 2 non premier si et seulement si n = ab avec a, b entre 2 et n-1 | méthode | L1:p5,L2:p13 | IV.A.2 | mixte : L2 contient les deux critères, L1 le second |
+| R117 | Tout entier n ≥ 2 est un produit de nombres premiers | proposition + preuve | L1:p5,8,L2:p13,22,L4:p7 | IV.A.3 | mixte (énoncés et preuves identiques dans L1 et L2) ; L4 p7 le dit en introduction : les nombres premiers sont les « briques élémentaires » des entiers ; principe de démonstration donné ; démonstration HP PT/PTSI (existence de la décomposition) |
+| R118 | Tout entier n ≥ 2 admet un diviseur premier | corollaire + preuve | L1:p5,L2:p13,L4:p7 | IV.A.3 | mixte ; corollaire de R117 dans L1 et L2 (sans preuve), lemme avec preuve dans L4 (plus petit diviseur supérieur ou égal à 2) : garder la preuve de L4, sans mention |
+| R119 | L'ensemble des nombres premiers est infini | proposition + preuve | L1:p5,8,L2:p13,23,L4:p7 | IV.A.3 | mixte (énoncés identiques) ; principe de démonstration donné ; deux preuves : première L1 et L2 (diviseur premier de n! + 1), deuxième L4 (par l'absurde, produit de tous les nombres premiers plus 1) ; au programme PTSI |
+| R120 | Montrer que des entiers sont premiers entre eux : aucun diviseur premier commun | méthode | L2:p13 | IV.A.3 | garder L2 |
+| R121 | Crible d'Ératosthène | méthode | L2:p14,L4:p7 | IV.A.4 | mixte : étapes numérotées de L2, justifications de L4 (pourquoi le premier nombre restant est premier) |
+| R122 | Crible d'Ératosthène de 2 à 25 | exemple | L4:p7 | IV.A.4 | garder L4 |
+| R123 | Crible d'Ératosthène de 2 à 25 : quatre états successifs de la liste | figure | L4:p7 | IV.A.4 | quatre figures à extraire, dans l'exemple R122 (Annexe B) ; la dernière s'arrête à 23 (signalé) |
+| R124 | Si n n'est pas premier, un de ses facteurs est inférieur ou égal à la racine carrée de n | propriété + preuve | L4:p8 | IV.A.4 | garder L4 ; énoncé à compléter : n ≥ 2 et facteur ≥ 2 |
+| R125 | Tester si n est premier : essayer seulement les diviseurs premiers inférieurs ou égaux à la racine carrée de n (pour n ≤ 100 : 2, 3, 5, 7) | méthode | L4:p8 | IV.A.4 | garder L4 |
+| R126 | 89 est premier (pas divisible par 2, 3, 5, 7) | exemple | L4:p8 | IV.A.4 | garder L4 |
+| R127 | Théorème de décomposition en facteurs premiers : existence et unicité ; facteurs premiers de n | théorème + définition + preuve | L1:p5,L2:p14,23,L3:p2,L4:p8 | IV.B.1 | mixte (énoncés identiques) ; énoncé au programme PTSI, sans mention ; démonstration HP PT/PTSI (écrite noir sur blanc) ; L1 ne donne pas la preuve d'unicité ; deux preuves : première L2 p23, deuxième L4 p8 (existence par récurrence sur n, unicité par récurrence sur la somme des exposants) ; L3 p2 : simple rappel, analogie avec les polynômes non reprise |
+| R128 | Pourquoi 1 n'est pas un nombre premier : sinon la décomposition ne serait plus unique (24 = 2^3 × 3 = 1 × 2^3 × 3) | remarque | L4:p8 | IV.B.1 | garder L4 |
+| R129 | Décomposition de 7007 | exemple | L1:p6,L2:p14 | IV.B.1 | mixte |
+| R130 | 24 = 2^3 × 3 ; 36 = 2^2 × 9 n'est pas la décomposition en facteurs premiers, c'est 2^2 × 3^2 | exemple | L4:p8 | IV.B.1 | garder L4 |
+| R131 | Autres écritures : exposants nuls permis ; écriture de 1 ; deux entiers avec les mêmes nombres premiers | remarque | L1:p6,L2:p14 | IV.B.2 | mixte |
+| R132 | Valuation p-adique v_p(n) (avec justification de l'existence) | définition + preuve | L2:p15 | IV.B.3 | garder L2 ; HP PT/PTSI |
+| R133 | v_p(n) = k si et seulement si n = p^k q avec q ∈ ℕ* premier avec p | lemme + preuve | L2:p15 | IV.B.3 | garder L2 ; HP PT/PTSI |
+| R134 | Valuations et décomposition : v_{p_i}(n) = α_i ; n est le produit des p^{v_p(n)} pour p ∈ 𝒫 | remarque + preuve | L2:p15 | IV.B.3 | garder L2 ; coquille signalée (ERREUR) ; HP PT/PTSI |
+| R135 | Valuations de 7007 ; v_p(1) = 0 | exemple | L2:p15 | IV.B.3 | garder L2 (Ex. 11 et Ex. 12, deux exemples) ; HP PT/PTSI |
+| R136 | v_p(ab) = v_p(a) + v_p(b) | proposition + preuve | L2:p15,23 | IV.B.3 | garder L2 ; principe de démonstration donné ; HP PT/PTSI |
+| R137 | Le lemme d'Euclide donne l'additivité des valuations p-adiques, dont découle l'unicité de la décomposition en facteurs premiers | remarque | L3:p5 | IV.B.3 | garder L3, sans la comparaison avec les polynômes ; autre voie que celle de L2 (R136 par R133, unicité de R127 par R113) ; HP PT/PTSI |
+| R138 | b divise a si et seulement si v_p(b) ≤ v_p(a) pour tout p ; v_p du PGCD (min) et du PPCM (max) | proposition + preuve | L2:p16,23 | IV.B.3 | garder L2 ; HP PT/PTSI |
+| R139 | PGCD et PPCM par la décomposition : produits des p_i^min et des p_i^max | proposition + preuve | L1:p6,9,L2:p16,L4:p9 | IV.B.4 | mixte ; au programme PTSI ; L4 l'énonce sur l'exemple R146 ; première preuve : L1 p9 ; deuxième façon : conséquence de R138 (L2 p16, HP PT/PTSI) |
+| R140 | Divisibilité par les exposants : a divise b si et seulement si α_i ≤ β_i pour tout i | propriété | L2:p16 | IV.B.4 | garder L2 ; conséquence de R138 ; ligne séparée de R141 |
+| R141 | Diviseurs de n = p_1^α_1 ... p_k^α_k : exposants δ_i entre 0 et α_i | proposition + preuve | L1:p6,9,L2:p16 | IV.B.4 | garder L1 (énoncé, principe et preuve) ; L2 le donne en exemple (Ex. 13), « diviseurs positifs » ; coquille de L2 signalée (ERREUR) |
+| R142 | Nombre de diviseurs positifs de n : produit des (1 + α_i) | propriété + preuve | L1:p6,L2:p16 | IV.B.4 | mixte ; énoncé à compléter : diviseurs positifs (L2) |
+| R143 | Deux méthodes pour le PGCD : algorithme d'Euclide ou décomposition (même si un seul des deux nombres se décompose facilement) | méthode | L1:p7,L2:p16,L3:p5 | IV.B.4 | mixte ; L3 p5 rappelle seulement que la factorisation évite l'algorithme |
+| R144 | Calculer PGCD et PPCM par la décomposition : réécrire les deux nombres avec les mêmes facteurs premiers (exposants nuls), prendre le plus petit exposant pour le PGCD, le plus grand pour le PPCM | méthode | L4:p9 | IV.B.4 | garder L4 ; application au programme PTSI |
+| R145 | PGCD de 201387 et 3000 par la décomposition | exemple | L1:p7,L2:p16 | IV.B.4 | mixte |
+| R146 | PGCD (12) et PPCM (12 600) de 504 et 300 par la décomposition | exemple | L4:p9 | IV.B.4 | garder L4 |
 
 # Passages sources
 
@@ -413,3 +426,147 @@ Par suite $\forall i\in[\![1,r]\!]\quad\alpha_i=\beta_i$, ce qui montre l’unic
    ce qui prouve que tous ces ensembles sont finis.
    Le premier point prouve que $d$ est un diviseur de $a$ et $b$ et que tout diviseur commun à $a$ et $b$ divise $d$. Donc $d=a\wedge b$.
    De la même façon, on a $m=a\vee b$.
+
+## L3 p. 2
+Le résultat suivant est un théorème d'EXISTENCE facile à démontrer. Il montre que les polynômes irréductibles sont l'analogue polynomial des nombres premiers dans $\mathbb{Z}$. Nous aurons plus tard un théorème d'unicité.
+
+## L3 p. 5
+Au chapitre « Arithmétique des entiers », le lemme d'Euclide nous a permis de montrer l'additivité des valuations $p$-adiques et l'unicité de la factorisation première en a découlé aussitôt. La même piste peut être suivie dans $\mathbb{K}[X]$ — simplement, on ne parle pas de valuations $P$-adiques pour les polynômes.
+
+Quand on connaît la factorisation irréductible de deux polynômes $A$ et $B$, on peut déterminer $A \wedge B$ et $A \vee B$ sans utiliser l'algorithme de Bézout, exactement comme dans $\mathbb{Z}$.
+
+## L4 p. 7
+3. Nombres premiers
+
+Les nombres premiers sont –en quelque sorte– les briques élémentaires des entiers : tout entier s'écrit comme produit de nombres premiers.
+
+3.1. Une infinité de nombres premiers
+
+Définition 5.
+Un **nombre premier** $p$ est un entier $\ge 2$ dont les seuls diviseurs positifs sont 1 et $p$.
+
+Exemples : 2, 3, 5, 7, 11 sont premiers, $4 = 2 \times 2$, $6 = 2 \times 3$, $8 = 2 \times 4$ ne sont pas premiers.
+
+Lemme 2.
+Tout entier $n \ge 2$ admet un diviseur qui est un nombre premier.
+
+Démonstration. Soit $\mathcal{D}$ l'ensemble des diviseurs de $n$ qui sont $\ge 2$ :
+$$\mathcal{D} = \{k \ge 2 \mid k|n\}.$$
+L'ensemble $\mathcal{D}$ est non vide (car $n \in \mathcal{D}$), notons alors $p = \min \mathcal{D}$.
+Supposons, par l'absurde, que $p$ ne soit pas un nombre premier alors $p$ admet un diviseur $q$ tel que $1 < q < p$ mais alors $q$ est aussi un diviseur de $n$ et donc $q \in \mathcal{D}$ avec $q < p$. Ce qui donne une contradiction car $p$ est le minimum. Conclusion : $p$ est un nombre premier. Et comme $p \in \mathcal{D}$, $p$ divise $n$. $\square$
+
+Proposition 4.
+Il existe une infinité de nombres premiers.
+
+Démonstration. Par l'absurde, supposons qu'il n'y ait qu'un nombre fini de nombres premiers que l'on note $p_1 = 2$, $p_2 = 3$, $p_3$,..., $p_n$. Considérons l'entier $N = p_1 \times p_2 \times \cdots \times p_n + 1$. Soit $p$ un diviseur premier de $N$ (un tel $p$ existe par le lemme précédent), alors d'une part $p$ est l'un des entiers $p_i$ donc $p|p_1 \times \cdots \times p_n$, d'autre part $p|N$ donc $p$ divise la différence $N - p_1 \times \cdots \times p_n = 1$. Cela implique que $p = 1$, ce qui contredit que $p$ soit un nombre premier.
+Cette contradiction nous permet de conclure qu'il existe une infinité de nombres premiers. $\square$
+
+3.2. Eratosthène et Euclide
+
+Comment trouver les nombres premiers ? Le **crible d'Eratosthène** permet de trouver les premiers nombres premiers. Pour cela on écrit les premiers entiers : pour notre exemple de 2 à 25.
+
+2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Rappelons-nous qu'un diviseur positif d'un entier $n$ est inférieur ou égal à $n$. Donc 2 ne peut avoir comme diviseurs que 1 et 2 et est donc premier. On entoure 2. Ensuite on raye (ici en grisé) tous les multiples suivants de 2 qui ne seront donc pas premiers (car divisible par 2) :
+
+[FIGURE p.7 : crible, étape 1 : liste de 2 à 25, 2 entouré, les autres multiples de 2 grisés]
+
+Le premier nombre restant de la liste est 3 et est nécessairement premier : il n'est pas divisible par un diviseur plus petit (sinon il serait rayé). On entoure 3 et on raye tous les multiples de 3 (6, 9, 12, ...).
+
+[FIGURE p.7 : crible, étape 2 : 2 et 3 entourés, multiples de 2 et de 3 grisés]
+
+Le premier nombre restant est 5 et est donc premier. On raye les multiples de 5.
+
+[FIGURE p.7 : crible, étape 3 : 2, 3 et 5 entourés, multiples de 2, 3 et 5 grisés]
+
+7 est donc premier, on raye les multiples de 7 (ici pas de nouveaux nombres à barrer). Ainsi de suite : 11, 13, 17, 19, 23 sont premiers.
+
+[FIGURE p.7 : crible terminé : 2, 3, 5, 7, 11, 13, 17, 19, 23 entourés, les autres nombres jusqu'à 23 grisés (la ligne s'arrête à 23)]
+
+## L4 p. 8
+Remarque.
+Si un nombre $n$ n'est pas premier alors un de ses facteurs est $\le \sqrt{n}$. En effet si $n = a \times b$ avec $a, b \ge 2$ alors $a \le \sqrt{n}$ ou $b \le \sqrt{n}$ (réfléchissez par l'absurde !). Par exemple pour tester si un nombre $\le 100$ est premier il suffit de tester les diviseurs $\le 10$. Et comme il suffit de tester les diviseurs premiers, il suffit en fait de tester la divisibilité par 2, 3, 5 et 7.
+Exemple : 89 n'est pas divisible par 2, 3, 5, 7 et est donc un nombre premier.
+
+Proposition 5 (Lemme d'Euclide).
+Soit $p$ un nombre premier. Si $p|ab$ alors $p|a$ ou $p|b$.
+
+Démonstration. Si $p$ ne divise pas $a$ alors $p$ et $a$ sont premiers entre eux (en effet les diviseurs de $p$ sont 1 et $p$, mais seul 1 divise aussi $a$, donc $\mathrm{pgcd}(a,p) = 1$). Ainsi par le lemme de Gauss $p|b$. $\square$
+
+Exemple 11.
+Si $p$ est un nombre premier, $\sqrt{p}$ n'est pas un nombre rationnel.
+La preuve se fait par l'absurde : écrivons $\sqrt{p} = \frac{a}{b}$ avec $a \in \mathbb{Z}$, $b \in \mathbb{N}^*$ et $\mathrm{pgcd}(a,b) = 1$. Alors $p = \frac{a^2}{b^2}$ donc $pb^2 = a^2$. Ainsi $p|a^2$ donc par le lemme d'Euclide $p|a$. On peut alors écrire $a = pa'$ avec $a'$ un entier. De l'équation $pb^2 = a^2$ on tire alors $b^2 = pa'^2$. Ainsi $p|b^2$ et donc $p|b$. Maintenant $p|a$ et $p|b$ donc $a$ et $b$ ne sont pas premiers entre eux. Ce qui contredit $\mathrm{pgcd}(a,b) = 1$. Conclusion $\sqrt{p}$ n'est pas rationnel.
+
+3.3. Décomposition en facteurs premiers
+
+Théorème 3.
+Soit $n \ge 2$ un entier. Il existe des nombres premiers $p_1 < p_2 < \cdots < p_r$ et des exposants entiers $\alpha_1, \alpha_2, \ldots, \alpha_r \ge 1$ tels que :
+$$n = p_1^{\alpha_1} \times p_2^{\alpha_2} \times \cdots \times p_r^{\alpha_r}.$$
+De plus les $p_i$ et les $\alpha_i$ ($i = 1, \ldots, r$) sont uniques.
+
+Exemple : $24 = 2^3 \times 3$ est la décomposition en facteurs premiers. Par contre $36 = 2^2 \times 9$ n'est pas la décomposition en facteurs premiers, c'est $2^2 \times 3^2$.
+
+Remarque.
+La principale raison pour laquelle on choisit de dire que 1 n'est pas un nombre premier, c'est que sinon il n'y aurait plus unicité de la décomposition : $24 = 2^3 \times 3 = 1 \times 2^3 \times 3 = 1^2 \times 2^3 \times 3 = \cdots$
+
+Démonstration.
+**Existence.** Nous allons démontrer l'existence de la décomposition par une récurrence sur $n$.
+L'entier $n = 2$ est déjà décomposé. Soit $n \ge 3$, supposons que tout entier $< n$ admette une décomposition en facteurs premiers. Notons $p_1$ le plus petit nombre premier divisant $n$ (voir le lemme 2). Si $n$ est un nombre premier alors $n = p_1$ et c'est fini. Sinon on définit l'entier $n' = \frac{n}{p_1} < n$ et on applique notre hypothèse de récurrence à $n'$ qui admet une décomposition en facteurs premiers. Alors $n = p_1 \times n'$ admet aussi une décomposition.
+
+**Unicité.** Nous allons démontrer qu'une telle décomposition est unique en effectuant cette fois une récurrence sur la somme des exposants $\sigma = \sum_{i=1}^r \alpha_i$.
+Si $\sigma = 1$ cela signifie $n = p_1$ qui est bien l'unique écriture possible.
+Soit $\sigma \ge 2$. On suppose que les entiers dont la somme des exposants est $< \sigma$ ont une unique décomposition. Soit $n$ un entier dont la somme des exposants vaut $\sigma$. Écrivons le avec deux décompositions :
+$$n = p_1^{\alpha_1} \times p_2^{\alpha_2} \times \cdots \times p_r^{\alpha_r} = q_1^{\beta_1} \times q_2^{\beta_2} \times \cdots \times q_s^{\beta_s}.$$
+(On a $p_1 < p_2 < \cdots$ et $q_1 < q_2 < \cdots$.)
+Si $p_1 < q_1$ alors $p_1 < q_j$ pour tous les $j = 1, \ldots, s$. Ainsi $p_1$ divise $p_1^{\alpha_1} \times p_2^{\alpha_2} \times \cdots \times p_r^{\alpha_r} = n$ mais ne divise pas $q_1^{\beta_1} \times q_2^{\beta_2} \times \cdots \times q_s^{\beta_s} = n$. Ce qui est absurde. Donc $p_1 \ge q_1$.
+Si $p_1 > q_1$ un même raisonnement conduit aussi à une contradiction. On conclut que $p_1 = q_1$. On pose alors
+$$n' = \frac{n}{p_1} = p_1^{\alpha_1 - 1} \times p_2^{\alpha_2} \times \cdots \times p_r^{\alpha_r} = q_1^{\beta_1 - 1} \times q_2^{\beta_2} \times \cdots \times q_s^{\beta_s}$$
+L'hypothèse de récurrence qui s'applique à $n'$ implique que ces deux décompositions sont les mêmes. Ainsi $r = s$ et $p_i = q_i$, $\alpha_i = \beta_i$, $i = 1, \ldots, r$. $\square$
+
+## L4 p. 9
+Exemple 12.
+$$504 = 2^3 \times 3^2 \times 7, \quad 300 = 2^2 \times 3 \times 5^2.$$
+Pour calculer le pgcd on réécrit ces décompositions :
+$$504 = 2^3 \times 3^2 \times 5^0 \times 7^1, \quad 300 = 2^2 \times 3^1 \times 5^2 \times 7^0.$$
+Le pgcd est le nombre obtenu en prenant le plus petit exposant de chaque facteur premier :
+$$\mathrm{pgcd}(504,300) = 2^2 \times 3^1 \times 5^0 \times 7^0 = 12.$$
+Pour le ppcm on prend le plus grand exposant de chaque facteur premier :
+$$\mathrm{ppcm}(504,300) = 2^3 \times 3^2 \times 5^2 \times 7^1 = 12\,600$$
+
+Mini-exercices.
+1. Montrer que $n! + 1$ n'est divisible par aucun des entiers $2, 3, \ldots, n$. Est-ce toujours un nombre premier ?
+2. Trouver tous les nombres premiers $\le 103$.
+3. Décomposer $a = 2\,340$ et $b = 15\,288$ en facteurs premiers. Calculer leur pgcd et leur ppcm.
+4. Décomposer 48 400 en produit de facteurs premiers. Combien 48 400 admet-il de diviseurs ?
+5. Soient $a, b \ge 0$. À l'aide de la décomposition en facteurs premiers, reprouver la formule $\mathrm{pgcd}(a,b) \times \mathrm{ppcm}(a,b) = a \times b$.
+
+4. Congruences
+
+4.1. Définition
+
+Définition 6.
+Soit $n \ge 2$ un entier. On dit que $a$ est **congru** à $b$ **modulo** $n$, si $n$ divise $b - a$. On note alors
+$$a \equiv b \pmod n.$$
+
+On note aussi parfois $a = b \pmod n$ ou $a \equiv b[n]$. Une autre formulation est
+$$\boxed{a \equiv b \pmod n \iff \exists k \in \mathbb{Z} \quad a = b + kn.}$$
+
+Remarquez que $n$ divise $a$ si et seulement si $a \equiv 0 \pmod n$.
+
+Proposition 6.
+1. La relation « congru modulo $n$ » est une relation d'équivalence :
+   - (Réflexivité) $a \equiv a \pmod n$,
+   - (Symétrie) si $a \equiv b \pmod n$ alors $b \equiv a \pmod n$,
+   - (Transitivité) si $a \equiv b \pmod n$ et $b \equiv c \pmod n$ alors $a \equiv c \pmod n$.
+2. Si $a \equiv b \pmod n$ et $c \equiv d \pmod n$ alors $a + c \equiv b + d \pmod n$.
+3. Si $a \equiv b \pmod n$ et $c \equiv d \pmod n$ alors $a \times c \equiv b \times d \pmod n$.
+4. Si $a \equiv b \pmod n$ alors pour tout $k \ge 0$, $a^k \equiv b^k \pmod n$.
+
+Exemple 13.
+- $15 \equiv 1 \pmod 7$, $72 \equiv 2 \pmod 7$, $3 \equiv -11 \pmod 7$,
+- $5x + 8 \equiv 3 \pmod 5$ pour tout $x \in \mathbb{Z}$,
+- $11^{20xx} \equiv 1^{20xx} \equiv 1 \pmod{10}$, où $20xx$ est l'année en cours.
+
+Démonstration.
+1. Utiliser la définition.
+2. Idem.
