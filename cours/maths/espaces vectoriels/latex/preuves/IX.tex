@@ -1,0 +1,54 @@
+\partieannexe{IX}{Applications linéaires et matrices}
+
+% [R497]
+\preuve{Proposition~\ref{e:R497}}{R497}
+Pour un vecteur $X\in\R^q$, on a
+\[(u\circ v)(X)=u\bigl(v(X)\bigr)=u(BX)=A(BX)=(AB)X.\]
+Donc la matrice associée à $u\circ v$ est $C=AB$.
+\finpreuve
+
+% [R501]
+\preuve{Théorème~\ref{e:R501}}{R501}
+L'application $u$ est définie par $u(X)=AX$. La preuve est une conséquence directe du théorème~\ref{e:R503}.
+\begin{itemize}
+\item Si $A$ est inversible, alors pour tout vecteur $Y$ le système $AX=Y$ a une unique solution $X$ ; autrement dit, pour tout $Y$, il existe un unique $X$ tel que $u(X)=AX=Y$. L'application $u$ est donc bijective.
+\item Si $A$ n'est pas inversible, alors il existe un vecteur $X$ non nul tel que $AX=0$. En conséquence, on a $X\neq0$ mais $u(X)=u(0)=0$. L'application $u$ n'est pas injective, donc pas bijective.
+\end{itemize}
+\finpreuve
+
+% [R502]
+\preuve{Corollaire~\ref{e:R502}}{R502}
+L'application $u$ est définie par $u(X)=AX$. Si $u$ est bijective, alors d'une part $u(X)=Y\iff X=u^{-1}(Y)$, et d'autre part $AX=Y\iff X=A^{-1}Y$. Par conséquent, la matrice de $u^{-1}$ est $A^{-1}$.
+\finpreuve
+
+% [R507,R508]
+\preuve{Théorème~\ref{e:R507} et corollaire~\ref{e:R508}}{R507}
+Supposons $u:\R^p\to\R^n$ linéaire, et soit $A$ sa matrice. On a
+\[u(x+y)=A(x+y)=Ax+Ay=u(x)+u(y)\quad\text{et}\quad u(\lambda x)=A(\lambda x)=\lambda Ax=\lambda u(x).\]
+Réciproquement, soit $u:\R^p\to\R^n$ une application qui vérifie (i) et (ii). Nous devons construire une matrice $A$ telle que $u(X)=AX$. Notons d'abord que (i) implique que $u(x_1+x_2+\dots+x_r)=u(x_1)+u(x_2)+\dots+u(x_r)$. Notons $(e_1,\dots,e_p)$ les vecteurs de la base canonique de $\R^p$. Soit $A$ la matrice $n\times p$ dont les colonnes sont $u(e_1),u(e_2),\dots,u(e_p)$.
+
+Pour $X\in\R^p$ de coordonnées $\lambda_1,\dots,\lambda_p$, on a $X=\lambda_1e_1+\lambda_2e_2+\dots+\lambda_pe_p$, et donc
+\[\begin{aligned}
+AX&=A(\lambda_1e_1+\dots+\lambda_pe_p)=A\lambda_1e_1+\dots+A\lambda_pe_p\\
+&=\lambda_1Ae_1+\dots+\lambda_pAe_p=\lambda_1u(e_1)+\dots+\lambda_pu(e_p)\\
+&=u(\lambda_1e_1)+\dots+u(\lambda_pe_p)=u(\lambda_1e_1+\dots+\lambda_pe_p)=u(X).
+\end{aligned}\]
+On a alors $u(X)=AX$, et $u$ est bien une application linéaire (de matrice $A$).
+\finpreuve
+
+% [R517]
+\preuve{Proposition~\ref{e:R517}}{R517}
+La preuve consiste à remarquer que les vecteurs colonnes non nuls sont linéairement indépendants, ce qui, au vu de la forme échelonnée de la matrice, est facile.
+\finpreuve
+
+% [R519]
+\preuve{Proposition~\ref{e:R519}}{R519}
+Les opérations 1 et 3 sont faciles. Pour simplifier l'écriture de la démonstration de l'opération 2, montrons que l'opération $C_1\leftarrow C_1+\lambda C_2$ ne change pas le rang. L'opération $C_1\leftarrow C_1+\lambda C_2$ change la matrice $A$ en une matrice $B$ dont les vecteurs colonnes sont $C_1+\lambda C_2,C_2,C_3,\dots,C_p$. Il s'agit de montrer que les sous-espaces
+\[F=\mathrm{Vect}(C_1,C_2,\dots,C_p)\quad\text{et}\quad G=\mathrm{Vect}(C_1+\lambda C_2,C_2,C_3,\dots,C_p)\]
+ont la même dimension. Nous allons montrer qu'ils sont égaux.
+\begin{itemize}
+\item Tout générateur de $G$ est une combinaison linéaire des $C_i$, donc $G\subset F$.
+\item Pour montrer que $F\subset G$, il suffit de montrer que $C_1$ est combinaison linéaire des générateurs de $G$, ce qui s'écrit : $C_1=(C_1+\lambda C_2)-\lambda C_2$.
+\end{itemize}
+Conclusion : $F=G$, et donc $\dim F=\dim G$.
+\finpreuve
