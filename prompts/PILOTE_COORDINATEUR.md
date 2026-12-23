@@ -14,15 +14,18 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 ## Règles du chef de chapitre
 1. Envoie d'abord un seul message : le plan avec le modèle et l'effort de chaque agent, et attends un seul « oui ». Ne lance rien avant.
 2. Lance les agents avec l'outil Agent (jamais un « fork »), un à la fois, avec le modèle et l'effort du tableau (demande de l'utilisatrice). Attends la réponse d'un agent avant de lancer le suivant. À **chaque** lancement (relances comprises), écris d'abord une ligne dans ton fil : « Lancement : agent | modèle | effort ».
-3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste exacte des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète), puis « Modèle réel : … » (le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ton prompt ; « inconnu » si tu ne le sais pas). »
+3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète), puis « Modèle réel : … » (le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ton prompt ; « inconnu » si tu ne le sais pas). »
 4. Si c'est Claude qui convertit les PDF : juste après la conversion et avant le lecteur, l'agent de conversion relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige les `.md` et liste ces pages ; montre cette liste à la pause.
-4 bis. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
-5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, la ligne de lancement (règle 2), le bilan après chaque agent (règle 8), la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
-6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Aucun agent ne compile (elle compile dans Overleaf). Si elle signale des erreurs : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
-7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
-8. Aucun fichier à la fin : ne joins et ne fabrique ni zip ni pièce jointe pour l'utilisatrice ; elle va chercher elle-même les fichiers dans le dépôt.
-8. Après **chaque** agent (relances comprises), avant de lancer le suivant : un bilan d'une ligne dans ton fil, jamais envoyé au coordinateur : agent | modèle et effort demandés au lancement | modèle réel, recopié de sa déclaration « Modèle réel » (« non déclaré » si elle manque ; signale tout écart avec le modèle demandé) | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes, sans ouvrir aucun fichier, sans lancer d'agent pour cela et sans attendre de réponse.
-9. Ne fournis aucun fichier à l'utilisatrice, ni à la fin ni en cours de route (ni pièce jointe, ni zip, ni copie dans les fichiers du projet) : elle va les chercher elle-même dans GitHub. Les fichiers sont écrits et poussés sur `main` comme d'habitude ; les agents n'en envoient pas non plus.
+5. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
+6. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, la ligne de lancement (règle 2), le bilan après chaque agent (règle 9), la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
+7. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Aucun agent ne compile (elle compile dans Overleaf). Si elle signale des erreurs : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
+8. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
+9. Après **chaque** agent (relances comprises), avant de lancer le suivant : un bilan d'une ligne dans ton fil, jamais envoyé au coordinateur : agent | modèle et effort demandés au lancement | modèle réel, recopié de sa déclaration « Modèle réel » (« non déclaré » si elle manque ; signale tout écart avec le modèle demandé) | fichiers lus selon sa déclaration « Fichiers ouverts » | resté dans la liste donnée : oui, non (lesquels en trop) ou inconnu (pas de déclaration). Compare seulement les deux listes (une désignation couvre tous ses fichiers), sans ouvrir aucun fichier, sans lancer d'agent pour cela et sans attendre de réponse.
+10. Aucun fichier à la fin : ne joins et ne fabrique ni zip ni pièce jointe pour l'utilisatrice ; elle va chercher elle-même les fichiers dans le dépôt. Les fichiers sont écrits et poussés sur `main` comme d'habitude ; les agents n'en envoient pas non plus.
+
+**Que mettre dans la liste** (rien n'est à ouvrir pour l'établir) : toujours le prompt de l'agent ; les scripts qu'il lance (`prompts/outils/`) ; puis les entrées nommées dans son prompt. Quand les noms exacts ne sont pas connus d'avance, donne le dossier ou la désignation : lecteur : `sources/maths/<chapitre>/*.md`, les programmes et leurs index ; rédaction : ses quatre fichiers de travail, `latex/main.tex` (préambule) et, pour la partie I, `travail/programme_chapitre.md` ; correction : `travail/signalements/*.md`, les `.tex` désignés par les lignes ERREUR, les pages de source citées, `travail/notations.md`, `travail/decisions.md`, `latex/main.tex` ; contrôle : la sortie du script et les fichiers qu'elle désigne. Un fichier couvert par une désignation est dans la liste.
+
+**Relances** : si le contrôle liste des notions manquantes, relance la rédaction de la partie concernée avec « Lignes manquantes : R… », puis relance la correction (3b) et le contrôle, avant le résumé. Annonce la relance et attends son accord ; les règles 2 et 3 s'appliquent.
 
 ## Ordre des fils
 
@@ -30,12 +33,11 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 |---|---|---|---|
 | 1 | **Dépôt des sources** (ses `.md` sont dans `sources/maths/<chapitre>/`) | toujours en premier | Sonnet 5.6, bas |
 | 1 bis | `1_conversion.md` : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, s'il n'y a que des PDF dans `sources_pdf/<chapitre>/` ; avant le lecteur | Sonnet 5.6, moyen |
-| 2 | ~~Extraction~~ : **supprimée** (décision de l'utilisatrice). Ne jamais lancer `2a_extraction.md`, même au-delà de 40 pages ; le lecteur lit les `.md` directement | jamais | aucun |
-| 3 | `2b_lecteur.md` | après le dépôt des sources | Opus 5.6, moyen |
-| 4 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
-| 5 | `3b_correction.md` | une fois, après toutes les parties | Sonnet 5.6, moyen |
-| 6 | `4_controle.md` | après la correction | Sonnet 5.6, bas |
-| 7 | `5_resume.md` | tout à la fin, lecture seule | Haiku 5.5, bas |
+| 2 | `2b_lecteur.md` | après le dépôt des sources | Opus 5.6, moyen |
+| 3 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
+| 4 | `3b_correction.md` | une fois, après toutes les parties | Sonnet 5.6, moyen |
+| 5 | `4_controle.md` | après la correction | Sonnet 5.6, bas |
+| 6 | `5_resume.md` | tout à la fin, lecture seule | Haiku 5.5, bas |
 
 ## Messages courts à envoyer
 
@@ -45,12 +47,11 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
    Après ce dépôt, **PAUSE** : montre à l'utilisatrice les pages illisibles et les balises manquantes avant de continuer.
 1 bis. **Conversion par Claude** (PDF sans `.md`) : « Suis le prompt `prompts/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF dans `sources_pdf/<chapitre>/` : <clé, nom de fichier, titre, pages utiles>. »
    Ensuite, même **PAUSE** : montre la liste des pages relues en image, les pages illisibles et les balises manquantes.
-2. **Extraction** : supprimée, ne rien envoyer.
-3. **Lecteur** : « Suis le prompt `prompts/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
-4. **Rédaction** : « Suis le prompt `prompts/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
-5. **Correction** : « Suis le prompt `prompts/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-6. **Contrôle** : « Suis le prompt `prompts/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
-7. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
+2. **Lecteur** : « Suis le prompt `prompts/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
+3. **Rédaction** : « Suis le prompt `prompts/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
+4. **Correction** : « Suis le prompt `prompts/3b_correction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+5. **Contrôle** : « Suis le prompt `prompts/4_controle.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. »
+6. **Résumé** : « Suis le prompt `prompts/5_resume.md`. Matière : maths. Chapitre : <chapitre>. »
 
 ## À la fin
 Transmets à l'utilisatrice la réponse du résumé (agent 5). Dans le même message, ajoute un tableau récapitulatif, une ligne par sous-agent lancé (relances comprises) : agent | modèle demandé | modèle réel déclaré | effort demandé. Tout est déjà sur `main` ; le PDF se génère chez elle (Overleaf ou CorTeX).

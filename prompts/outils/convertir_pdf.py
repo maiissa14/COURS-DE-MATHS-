@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convertit un PDF en .md avec marqueurs de page et liste les pages douteuses.
-Usage : python3 convertir_pdf.py FICHIER.pdf SORTIE.md [a-b]
+Usage : python3 convertir_pdf.py FICHIER.pdf SORTIE.md [pages]   (pages : « 5 », « 3-9 » ou « 3-5,9 »)
 Produit SORTIE.md (<!-- p. N --> avant chaque page, N = numéro de page du PDF)
 et SORTIE.douteuses.txt (une ligne par page à relire en image : N raison).
 OCR local (tesseract, français) seulement pour les pages sans texte, si tesseract est installé."""
@@ -12,13 +12,19 @@ def run(cmd):
 pdf, out = sys.argv[1], sys.argv[2]
 info = run(["pdfinfo", pdf])
 n = int(re.search(r"Pages:\s+(\d+)", info).group(1))
-a, b = 1, n
+pages = list(range(1, n + 1))
 if len(sys.argv) > 3:
-    a, b = map(int, sys.argv[3].split("-"))
+    choix = set()
+    for part in sys.argv[3].split(","):
+        lo, _, hi = part.strip().partition("-")
+        choix.update(range(int(lo), int(hi or lo) + 1))
+    pages = sorted(choix)
+    if not pages or pages[0] < 1 or pages[-1] > n:
+        sys.exit(f"Pages demandées hors du PDF (1 à {n}) : {sys.argv[3]}")
 tess = shutil.which("tesseract")
 bad = re.compile(r"[€®¢§¥£]|\(cid:")
 md, flags = [], []
-for p in range(a, b + 1):
+for p in pages:
     txt = run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), pdf, "-"]).strip()
     raison = None
     if len(txt) < 150:
@@ -40,4 +46,4 @@ for p in range(a, b + 1):
     md.append(f"<!-- p. {p} -->\n{txt}\n")
 open(out, "w", encoding="utf-8").write("\n".join(md))
 open(re.sub(r"\.md$", "", out) + ".douteuses.txt", "w").write("".join(f"{p} {r}\n" for p, r in flags))
-print(f"{pdf}: {b-a+1} pages, {len(flags)} douteuses")
+print(f"{pdf}: {len(pages)} pages, {len(flags)} douteuses")
