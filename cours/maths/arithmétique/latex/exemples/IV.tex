@@ -76,3 +76,65 @@ Le PGCD est le nombre obtenu en prenant le plus petit exposant de chaque facteur
 \[504\wedge 300=2^2\times 3^1\times 5^0\times 7^0=12.\]
 Pour le PPCM, on prend le plus grand exposant de chaque facteur premier :
 \[504\vee 300=2^3\times 3^2\times 5^2\times 7^1=12\,600.\]
+
+% [ME9]
+\exemple{Mini-exercice : l'entier \texorpdfstring{$n!+1$}{n! + 1}}{ME9}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Montrer que $n!+1$ n'est divisible par aucun des entiers $2,3,\ldots,n$. Est-ce toujours un nombre premier ?
+
+\textit{Solution.} Soit $k\in\intn{2}{n}$. Supposons que $k$ divise $n!+1$. Comme $k$ divise aussi $n!$, il divise la différence $(n!+1)-n!=1$, ce qui est impossible puisque $k\ge2$. Donc $k$ ne divise pas $n!+1$.
+
+L'entier $n!+1$ n'est pas toujours premier : pour $n=4$, on a $4!+1=25=5\times5$.
+
+% [ME10]
+\exemple{Mini-exercice : les nombres premiers inférieurs ou égaux à 103}{ME10}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Trouver tous les nombres premiers inférieurs ou égaux à $103$.
+
+\textit{Solution.} Comme $\sqrt{103}<11$, un entier $n\le103$ qui n'est pas premier (avec $n\ge2$) a un diviseur premier inférieur ou égal à $\sqrt{n}<11$ (propriété~\ref{e:R124} et corollaire~\ref{e:R118}), c'est-à-dire $2$, $3$, $5$ ou $7$. On garde donc $2$, $3$, $5$, $7$ et, parmi les entiers de $8$ à $103$, ceux qui ne sont divisibles par aucun de ces quatre nombres. On obtient les $27$ nombres premiers suivants :
+\[\begin{aligned}
+&2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29,\ 31,\ 37,\ 41,\ 43,\\
+&47,\ 53,\ 59,\ 61,\ 67,\ 71,\ 73,\ 79,\ 83,\ 89,\ 97,\ 101,\ 103.
+\end{aligned}\]
+
+% [ME11]
+\exemple{Mini-exercice : PGCD et PPCM de 2\,340 et 15\,288}{ME11}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Décomposer $a=2\,340$ et $b=15\,288$ en facteurs premiers. Calculer leur PGCD et leur PPCM.
+
+\textit{Solution.} On a
+\[a=2^2\times3^2\times5\times13,\qquad b=2^3\times3\times7^2\times13.\]
+On réécrit ces décompositions avec les mêmes facteurs premiers :
+\[a=2^2\times3^2\times5^1\times7^0\times13^1,\qquad b=2^3\times3^1\times5^0\times7^2\times13^1.\]
+D'après la proposition~\ref{e:R139},
+\[\begin{aligned}
+a\wedge b&=2^2\times3\times13=156,\\
+a\vee b&=2^3\times3^2\times5\times7^2\times13=229\,320.
+\end{aligned}\]
+
+% [ME12]
+\exemple{Mini-exercice : nombre de diviseurs de 48\,400}{ME12}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Décomposer $48\,400$ en produit de facteurs premiers. Combien $48\,400$ admet-il de diviseurs ?
+
+\textit{Solution.} On a $48\,400=484\times100=(2^2\times11^2)\times(2^2\times5^2)$, donc
+\[48\,400=2^4\times5^2\times11^2.\]
+D'après la propriété~\ref{e:R142}, le nombre de diviseurs positifs de $48\,400$ est
+\[(4+1)(2+1)(2+1)=45.\]
+(En comptant aussi les diviseurs négatifs, il y en a $90$ dans $\Z$.)
+
+% [ME13]
+\exemple{Mini-exercice : retour sur la formule reliant PGCD et PPCM}{ME13}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Soient $a,b\ge0$ des entiers. À l'aide de la décomposition en facteurs premiers, reprouver la formule $(a\wedge b)(a\vee b)=ab$.
+
+\textit{Solution.} Si $a=0$ ou $b=0$, alors $ab=0$ et, par convention, $a\vee b=0$ : les deux membres sont nuls (lorsque $a=b=0$, on utilise aussi la convention $0\wedge0=0$).
+
+Supposons $a$ et $b$ non nuls. On écrit $a=p_1^{\alpha_1}\cdots p_r^{\alpha_r}$ et $b=p_1^{\beta_1}\cdots p_r^{\beta_r}$ avec les mêmes nombres premiers distincts et des exposants éventuellement nuls. D'après la proposition~\ref{e:R139},
+\[(a\wedge b)(a\vee b)=\prod_{i=1}^{r}p_i^{\min(\alpha_i,\beta_i)+\max(\alpha_i,\beta_i)}.\]
+Or $\min(\alpha_i,\beta_i)+\max(\alpha_i,\beta_i)=\alpha_i+\beta_i$. Le membre de droite vaut donc $\displaystyle\prod_{i=1}^{r}p_i^{\alpha_i}p_i^{\beta_i}=ab$.

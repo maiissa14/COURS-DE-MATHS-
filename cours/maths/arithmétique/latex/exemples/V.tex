@@ -54,3 +54,57 @@ Alors
 &\equiv 14^5\ [17].
 \end{aligned}\]
 Il ne reste plus qu'à calculer \(14^5\) modulo \(17\). Cela peut se faire rapidement : \(14\equiv -3\ [17]\), donc \(14^2\equiv(-3)^2\equiv 9\ [17]\), \(14^3\equiv 14^2\times 14\equiv 9\times(-3)\equiv -27\equiv 7\ [17]\), \(14^5\equiv 14^2\times 14^3\equiv 9\times 7\equiv 63\equiv 12\ [17]\). Conclusion : \(14^{3141}\equiv 14^5\equiv 12\ [17]\).
+
+% [ME14]
+\exemple{Mini-exercice : restes modulo 10, 11 et 12 (hors programme PTSI et PT)}{ME14}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Calculer les restes modulo $10$ de $122+455$, $122\times455$ et $122^{455}$. Mêmes calculs modulo $11$, puis modulo $12$.
+
+\textit{Solution.} On réduit d'abord $122$ et $455$, puis on utilise la compatibilité des congruences avec la somme, le produit et les puissances.
+
+\textbf{Modulo 10.} On a \(122\equiv2\) et \(455\equiv5\ [10]\). Donc \(122+455\equiv7\) et \(122\times455\equiv10\equiv0\ [10]\). De plus \(2^5=32\equiv2\ [10]\), donc \(2^{j+4}\equiv2^j\ [10]\) pour tout \(j\ge1\). Comme \(455=4\times113+3\), on obtient \(122^{455}\equiv2^{455}\equiv2^3\equiv8\ [10]\). Les restes sont \(7\), \(0\) et \(8\).
+
+\textbf{Modulo 11.} On a \(122\equiv1\) et \(455\equiv4\ [11]\). Donc \(122+455\equiv5\), \(122\times455\equiv4\) et \(122^{455}\equiv1^{455}\equiv1\ [11]\). Les restes sont \(5\), \(4\) et \(1\).
+
+\textbf{Modulo 12.} On a \(122\equiv2\) et \(455\equiv11\ [12]\). Donc \(122+455\equiv13\equiv1\) et \(122\times455\equiv22\equiv10\ [12]\). De plus \(2^4=16\equiv4=2^2\ [12]\), donc \(2^{j+2}\equiv2^j\ [12]\) pour tout \(j\ge2\). Comme \(455=3+2\times226\), on obtient \(122^{455}\equiv2^{455}\equiv2^3\equiv8\ [12]\). Les restes sont \(1\), \(10\) et \(8\).
+
+% [ME15]
+\exemple{Mini-exercice : critère de divisibilité par 3 (hors programme PTSI et PT)}{ME15}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Démontrer qu'un entier naturel est divisible par $3$ si, et seulement si, la somme de ses chiffres est divisible par $3$.
+
+\textit{Solution.} Soit \(N\) un entier naturel, de chiffres \(a_0,a_1,\ldots,a_m\) en base \(10\) (\(a_0\) étant le chiffre des unités) :
+\[N=a_0+10a_1+\cdots+10^ma_m.\]
+Comme \(10\equiv1\ [3]\), on a \(10^i\equiv1\ [3]\) pour tout \(i\in\N\), donc
+\[N\equiv a_0+a_1+\cdots+a_m\ [3].\]
+Ainsi \(N\equiv0\ [3]\) si, et seulement si, \(a_0+a_1+\cdots+a_m\equiv0\ [3]\) : \(N\) est divisible par \(3\) si, et seulement si, la somme de ses chiffres est divisible par \(3\).
+
+% [ME16]
+\exemple{Mini-exercice : \texorpdfstring{$3^{10}$}{3 puissance 10} modulo 23 (hors programme PTSI et PT)}{ME16}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Calculer \(3^{10}\) modulo \(23\).
+
+\textit{Solution.} On a \(3^3=27\equiv4\ [23]\), donc \(3^9=(3^3)^3\equiv4^3\equiv64\equiv18\ [23]\). Par suite \(3^{10}\equiv18\times3\equiv54\equiv8\ [23]\).
+
+% [ME17]
+\exemple{Mini-exercice : \texorpdfstring{$3^{100}$}{3 puissance 100} modulo 23 (hors programme PTSI et PT)}{ME17}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Calculer \(3^{100}\) modulo \(23\).
+
+\textit{Solution.} Le nombre \(23\) est premier et ne divise pas \(3\), donc, d'après le petit théorème de Fermat (corollaire~\ref{e:R171}), \(3^{22}\equiv1\ [23]\). Comme \(100=22\times4+12\),
+\[3^{100}\equiv\left(3^{22}\right)^4\times3^{12}\equiv3^{12}\ [23].\]
+Or \(3^{10}\equiv8\ [23]\) (exercice précédent), donc \(3^{12}\equiv8\times9\equiv72\equiv3\ [23]\). Ainsi \(3^{100}\equiv3\ [23]\).
+
+% [ME18]
+\exemple{Mini-exercice : deux équations de congruence (hors programme PTSI et PT)}{ME18}
+\textcolor{grissource}{(solution ajoutée par rapport à la source)}
+
+\textit{Énoncé.} Résoudre les équations \(3x\equiv4\ [7]\) et \(4x\equiv14\ [30]\), d'inconnue \(x\in\Z\).
+
+\textit{Solution.} \textbf{Équation \(3x\equiv4\ [7]\).} Comme \(3\times5=15\equiv1\ [7]\), l'entier \(5\) est inverse de \(3\) modulo \(7\). D'après la Proposition~\ref{e:R162}, les solutions sont les entiers \(x\) tels que \(x\equiv5\times4\equiv20\equiv6\ [7]\), c'est-à-dire \(x=6+7\ell\), \(\ell\in\Z\).
+
+\textbf{Équation \(4x\equiv14\ [30]\).} Comme \(4\wedge30=2\) divise \(14\), il existe des solutions (Proposition~\ref{e:R165}). Or \(x_0=11\) convient, puisque \(4\times11=44\equiv14\ [30]\). Les solutions sont donc les entiers \(x=11+15\ell\), \(\ell\in\Z\), ce qui fait deux classes modulo \(30\) : celles de \(11\) et de \(26\).

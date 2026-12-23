@@ -84,6 +84,8 @@ Un entier $a$ a les mêmes diviseurs et les mêmes multiples que son opposé $-a
 \begin{propriete}{Transitivité de la divisibilité}{R11}
 Soient $a, b, c \in \Z$. On suppose que $a \mid b$ et $b \mid c$. Alors $a \mid c$.
 \end{propriete}
+\principe{écrire $b$ comme multiple de $a$, puis $c$ comme multiple de $b$, et substituer.}
+\renvoipreuve{R11}
 
 % [R12]
 \begin{prop}{Entiers associés}{R12}
@@ -110,6 +112,8 @@ Soient $a, b, d \in \Z$. On suppose que $d \mid a$ et $d \mid b$. Alors, pour to
 \begin{propriete}{Divisibilité d’une somme}{R15}
 Soient $a, b, c \in \Z$. On suppose que $a \mid b$ et $a \mid c$. Alors $a \mid b + c$.
 \end{propriete}
+\principe{appliquer la proposition~\ref{e:R14} avec les deux coefficients égaux à $1$.}
+\renvoipreuve{R15}
 
 % [R16]
 \begin{prop}{Multiplication par un entier non nul}{R16}
@@ -150,6 +154,7 @@ L’entier $q$ est appelé \textbf{quotient de la division euclidienne} de $a$ p
 
 % [R20,R21]
 \renvoiexemple{R20}{division euclidienne de 6789 par 34}
+\renvoiexemple{ME1}{mini-exercice : division de 111\,111 par 2026}
 
 % [R22]
 \begin{encadre}{Remarque}
@@ -160,6 +165,8 @@ Soient $a \in \Z$, $b \in \N^*$ et $q$ le quotient de la division euclidienne de
 \begin{encadre}{Remarque}
 Si $(a, b) \in \N \times \N^*$, le quotient de la division euclidienne de $a$ par $b$ est un entier naturel.
 \end{encadre}
+\principe{comparer avec la division euclidienne dans $\N$, à l’aide de l’unicité dans $\Z$.}
+\renvoipreuve{R23}
 
 \subsubsection{Critère de divisibilité par le reste}
 

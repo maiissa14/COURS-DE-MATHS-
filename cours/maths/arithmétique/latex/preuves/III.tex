@@ -135,7 +135,29 @@ Or, pour tout couple d'entiers $(\alpha,\beta)$, on a $\max(\alpha,\beta)+\min(\
 
 % [R102]
 \preuve{Proposition~\ref{e:R102} (hors programme PTSI et PT)}{R102}
-Posons $d=a\wedge b$ et $m=\dfrac{|ab|}{a\wedge b}$. Si $a=0$ ou $b=0$, les deux membres de la formule sont nuls, avec la convention adoptée pour le PPCM lorsque l'un des entiers est nul. Pour simplifier, on suppose ensuite $a>0$ et $b>0$. On écrit $a=da'$ et $b=db'$. Alors $ab=d^2a'b'$ et donc $m=da'b'$. Ainsi $m=ab'=a'b$ est un multiple de $a$ et de $b$.
+Posons $d=a\wedge b$ et $m=\dfrac{|ab|}{a\wedge b}$. Si $a=0$ ou $b=0$, les deux membres de la formule sont nuls, avec la convention adoptée pour le PPCM lorsque l'un des entiers est nul. En effet, $|ab|=0$ et cette convention donne $a\vee b=0$, donc $(a\wedge b)(a\vee b)=0=|ab|$ \corrsource. Pour simplifier, on suppose ensuite $a>0$ et $b>0$. On écrit $a=da'$ et $b=db'$. Alors $ab=d^2a'b'$ et donc $m=da'b'$. Ainsi $m=ab'=a'b$ est un multiple de $a$ et de $b$.
 
 Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$, alors $n=ka=k'b$, donc $kda'=k'db'$ et $ka'=k'b'$. Or $a'\wedge b'=1$ et $a'\mid k'b'$, donc $a'\mid k'$. Donc $a'b\mid k'b$, et ainsi $m=a'b\mid k'b=n$.
+
+\textit{Cas où $a$ ou $b$ est strictement négatif, l'autre étant non nul} \corrsource. D'après les définitions~\ref{e:R41} et~\ref{e:R52}, on a $a\wedge b=|a|\wedge|b|$ et $a\vee b=|a|\vee|b|$. Les entiers $|a|$ et $|b|$ étant strictement positifs, ce qui précède donne
+\[(a\wedge b)(a\vee b)=(|a|\wedge|b|)(|a|\vee|b|)=|a|\,|b|=|ab|.\]
+\finpreuve
+
+% [R103]
+\preuve{Proposition~\ref{e:R103} (hors programme PTSI et PT)}{R103}
+\corrsource Posons $d=a\wedge b$ ; on a $d\neq0$ puisque $(a,b)\neq(0,0)$.
+\begin{enumerate}
+\item Si $(x,y)$ est une solution de $(E)$, alors $d$ divise $a$ et $b$, donc $d$ divise $ax+by=c$ (proposition~\ref{e:R14}). Réciproquement, si $d\mid c$, écrivons $c=dc'$ avec $c'\in\Z$. D'après le théorème~\ref{e:R63}, il existe $(u,v)\in\Z^2$ tel que $au+bv=d$. Alors $a(uc')+b(vc')=dc'=c$ : le couple $(uc',vc')$ est solution de $(E)$.
+\item Supposons $d\mid c$ et soit $(x_0,y_0)$ une solution de $(E)$, qui existe d'après le premier point. D'après la proposition~\ref{e:R81}, on peut écrire $a=da'$ et $b=db'$ avec $a'\wedge b'=1$. Un couple $(x,y)\in\Z^2$ est solution de $(E)$ si, et seulement si, $a(x-x_0)+b(y-y_0)=0$, c'est-à-dire, après division par $d\neq0$,
+\[a'(x-x_0)=-b'(y-y_0).\]
+
+Soit $(x,y)$ une solution. L'entier $a'$ divise $b'(y-y_0)$ et $a'\wedge b'=1$, donc, d'après le théorème~\ref{e:R97}, $a'$ divise $y-y_0$ : il existe $k\in\Z$ tel que $y-y_0=a'k$. On a alors $a'(x-x_0)=-b'a'k$.
+\begin{itemize}
+\item Si $a'\neq0$, on simplifie par $a'$ : $x-x_0=-b'k$. Ainsi $(x,y)=(x_0-b'k,\;y_0+a'k)$.
+\item Si $a'=0$, alors $y=y_0$ et $|b'|=a'\wedge b'=1$. Il existe donc $k\in\Z$ tel que $x=x_0-b'k$, et l'on a encore $(x,y)=(x_0-b'k,\;y_0+a'k)$.
+\end{itemize}
+Réciproquement, pour tout $k\in\Z$,
+\[a(x_0-b'k)+b(y_0+a'k)=ax_0+by_0+dk\,(-a'b'+b'a')=c.\]
+Les solutions de $(E)$ sont donc exactement les couples $(x_0+\alpha k,\;y_0+\beta k)$, $k\in\Z$, avec $\alpha=-b'$ et $\beta=a'$. Comme $a'$ et $b'$ ne sont pas tous les deux nuls, des valeurs distinctes de $k$ donnent des couples distincts : il y a une infinité de solutions.
+\end{enumerate}
 \finpreuve
