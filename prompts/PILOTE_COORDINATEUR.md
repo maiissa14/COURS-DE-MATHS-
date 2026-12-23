@@ -15,7 +15,7 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 1. Envoie d'abord un seul message : le plan avec le modèle et l'effort de chaque agent, et attends un seul « oui ». Ne lance rien avant.
 2. Lance les agents avec l'outil Agent (jamais un « fork »), un à la fois, avec le modèle et l'effort du tableau (demande de l'utilisatrice). Attends la réponse d'un agent avant de lancer le suivant.
 3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète), puis « Modèle réel : … » (le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ton prompt ; « inconnu » si tu ne le sais pas). »
-4. Si c'est Claude qui convertit les PDF : juste après la conversion et avant le lecteur, l'agent de conversion relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige les `.md` et liste ces pages ; montre cette liste à la pause.
+4. Si c'est Claude qui convertit les PDF : **un agent de conversion par PDF** (`L1`, puis `L2`…), l'un après l'autre : chacun ne garde en mémoire que son PDF. Pour connaître le nombre de pages, lance une seule fois `pdfinfo` sur tous les PDF. Un PDF de plus de 40 pages : un agent par plage de 40 pages au maximum (« pages 1-40 », puis « pages 41-80, suite »). Avant de finir, chaque agent relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige son `.md` et liste ces pages ; montre les listes réunies à la pause, après le dernier PDF.
 5. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
 6. **Chef silencieux** (chaque message fait relire toute ta conversation) : n'ouvre aucun autre fichier et ne relis pas le travail des agents. Entre deux agents, n'écris rien : ni ligne de lancement, ni bilan, ni liste de progression. Écris à l'utilisatrice seulement pour le plan, la pause, un problème qui demande son attention (échec d'un agent, modèle réel différent du modèle demandé, fichier ouvert hors liste) et la fin.
 7. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Aucun agent ne compile (elle compile dans Overleaf). Si elle signale des erreurs : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
@@ -25,12 +25,6 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 
 **Que mettre dans la liste** (rien n'est à ouvrir pour l'établir) : toujours le prompt de l'agent ; les scripts qu'il lance (`prompts/outils/`) ; puis les entrées nommées dans son prompt. Quand les noms exacts ne sont pas connus d'avance, donne le dossier ou la désignation : lecteur : `sources/maths/<chapitre>/*.md`, les deux programmes et leurs index, à tous les niveaux (`programme_1.md`, `programme_2.md`, `programme_1.index.md`, `programme_2.index.md`) ; rédaction : ses quatre fichiers de travail, `latex/main.tex` (préambule) et, pour la partie I, `travail/programme_chapitre.md` ; correction : `travail/signalements/*.md`, les `.tex` désignés par les lignes ERREUR, les pages de source citées, `travail/notations.md`, `travail/decisions.md`, `latex/main.tex` ; contrôle : la sortie du script et les fichiers qu'elle désigne. En cas de **relance** seulement, ajoute : rédaction : les fichiers existants de la partie P (`latex/corps/P.tex`, `latex/preuves/P.tex`, `latex/exemples/P.tex`, `latex/methodes/P.tex`, `travail/signalements/P.md`) ; correction : `travail/corrections.md`. Un fichier couvert par une désignation est dans la liste.
 
-**Répartition des fils de rédaction** (d'après les tailles données par le lecteur) :
-- par défaut, un fil par partie ;
-- partie découpée par le lecteur (plus de 90000 octets) : deux fils, l'un après l'autre. Messages : « Partie : III, sous-parties A,B. » puis « Partie : III, sous-parties C,D, suite. »
-
-Dans la liste des fichiers, ajoute les passages de la partie confiée.
-
 **Relances** : si le contrôle liste des notions manquantes, regroupe-les par partie (le contrôle donne la place de chacune, ex. `R12 (III.B.2)` = partie III), relance la rédaction de chaque partie concernée, l'une après l'autre, avec « Lignes manquantes : R… » ; une fois toutes les parties complétées, relance **une seule** correction (3b) puis **un seul** contrôle, avant le résumé. Annonce toutes les relances en une fois et attends un seul accord ; les règles 2 et 3 s'appliquent.
 
 ## Ordre des fils
@@ -38,9 +32,9 @@ Dans la liste des fichiers, ajoute les passages de la partie confiée.
 | Ordre | Prompt | Quand | Modèle, effort |
 |---|---|---|---|
 | 1 | **Dépôt des sources** (ses `.md` sont dans `sources/maths/<chapitre>/`) | toujours en premier | Sonnet 5.6, bas |
-| 1 bis | `1_conversion.md` : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, s'il n'y a que des PDF dans `sources_pdf/<chapitre>/` ; avant le lecteur | Sonnet 5.6, moyen |
+| 1 bis | `1_conversion.md`, **un agent par PDF** : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, s'il n'y a que des PDF dans `sources_pdf/<chapitre>/` ; avant le lecteur | Sonnet 5.6, moyen |
 | 2 | `2b_lecteur.md` | après le dépôt des sources | Opus 5.6, moyen |
-| 3 | `3_redaction.md` | selon la répartition ci-dessous, l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
+| 3 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
 | 4 | `3b_correction.md` | une fois, après toutes les parties | Sonnet 5.6, moyen |
 | 5 | `4_controle.md` | après la correction | Sonnet 5.6, bas |
 | 6 | `5_resume.md` | tout à la fin, lecture seule | Haiku 5.5, bas |
@@ -51,7 +45,7 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 
 1. **Dépôt des sources** : les `.md` de l'utilisatrice sont déjà sur `main`. Fil court, sans lire aucun PDF : « Dans `sources/maths/<chapitre>/`, renomme (`git mv`) les fichiers `.md` de l'utilisatrice (liste exacte : <fichiers>) en `L1.md`, `L2.md`…, sauf s'ils le sont déjà. Écris `fichiers.md` (clé | nom du fichier | titre | pages utiles, d'après ce qu'elle t'a donné : <titres et pages>). Vérifie par script que chaque `.md` a une balise `<!-- p. N -->` par page et signale les `[ILLISIBLE]` et les `[FIGURE …]`. Ne corrige ni ne relis le contenu. Commit sur `main`. Chapitre : <chapitre>. Niveau : <N>. Les programmes sont déjà convertis : `sources/maths/programme_1.md`, `programme_2.md`. »
    Après ce dépôt, **PAUSE** : montre à l'utilisatrice les pages illisibles et les balises manquantes avant de continuer.
-1 bis. **Conversion par Claude** (PDF sans `.md`) : « Suis le prompt `prompts/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF dans `sources_pdf/<chapitre>/` : <clé, nom de fichier, titre, pages utiles>. »
+1 bis. **Conversion par Claude** (PDF sans `.md`) : « Suis le prompt `prompts/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF dans `sources_pdf/<chapitre>/` : <clé, nom de fichier, titre, pages utiles>. » Un seul PDF par message.
    Ensuite, même **PAUSE** : montre la liste des pages relues en image, les pages illisibles et les balises manquantes.
 2. **Lecteur** : « Suis le prompt `prompts/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
 3. **Rédaction** : « Suis le prompt `prompts/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
