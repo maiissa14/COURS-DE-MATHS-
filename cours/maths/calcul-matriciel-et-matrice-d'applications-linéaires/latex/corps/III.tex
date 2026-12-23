@@ -1,0 +1,266 @@
+\section{Matrices carrées}
+
+On étudie les matrices carrées d'ordre $n$ : leurs puissances, puis quelques formes particulières.
+
+\subsection{Calcul dans l'ensemble des matrices carrées}
+
+\subsubsection{Matrice identité}
+
+% [R85]
+\begin{defn}{Matrice identité}{R85}
+Soit $n\in\N^*$. On appelle \textbf{symbole de Kronecker}, et on note $\delta_{i,j}$, le nombre défini par
+\[\delta_{i,j}=\begin{cases}1&\text{si }i=j\\0&\text{si }i\ne j.\end{cases}\]
+On appelle \textbf{matrice identité} de taille $n$, notée $I_n$, la matrice de $\mathcal{M}_n(\K)$
+\[I_n=(\delta_{i,j})_{1\le i,j\le n}=\sum_{k=1}^{n}E_{k,k}=\begin{pmatrix}1&0&\cdots&0\\0&1&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&1\end{pmatrix}.\]
+Ses coefficients diagonaux valent $1$ et tous ses autres coefficients valent $0$.
+\end{defn}
+
+% [R86]
+\begin{prop}{Élément neutre pour le produit}{R86}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Alors
+\[I_nA=A\qquad\text{et}\qquad AI_p=A.\]
+En particulier, pour tout $M\in\mathcal{M}_n(\K)$, on a $MI_n=I_nM=M$ : la matrice $I_n$ est élément neutre de $\mathcal{M}_n(\K)$ pour le produit matriciel. Elle joue dans le calcul matriciel un rôle analogue à celui du nombre $1$ pour les réels.
+\end{prop}
+\principe{calculer le coefficient d'indice $(i,j)$ de $AI_p$ à l'aide du symbole de Kronecker ; dans la somme, seul le terme $k=j$ subsiste. L'égalité $I_nA=A$ se démontre de la même façon.}
+\renvoipreuve{R86}
+
+\subsubsection{Stabilité et non-commutativité}
+
+% [R87]
+\begin{thm}{Stabilité et non-commutativité}{R87}
+Soit $n\in\N^*$.
+\begin{enumerate}
+\item Pour tous $A,B\in\mathcal{M}_n(\K)$ et tous $\lambda,\mu\in\K$, on a $\lambda A+\mu B\in\mathcal{M}_n(\K)$ et $AB\in\mathcal{M}_n(\K)$ : toute combinaison linéaire et tout produit de matrices carrées d'ordre $n$ est une matrice carrée d'ordre $n$.
+\item Lorsque $n\ge2$, le produit matriciel n'est pas commutatif sur $\mathcal{M}_n(\K)$ : il existe $A,B\in\mathcal{M}_n(\K)$ telles que $AB\ne BA$.
+\end{enumerate}
+\end{thm}
+% [R88]
+\renvoiexemple{R88}{deux matrices élémentaires qui ne commutent pas}
+
+% [R89]
+\begin{encadre}{Remarque}
+L'application $\mathcal{M}_1(\K)\longrightarrow\K$, $\begin{pmatrix}a\end{pmatrix}\longmapsto a$ est une bijection. Dans la pratique, on identifie $\mathcal{M}_1(\K)$ à $\K$.
+\end{encadre}
+
+\subsubsection{Puissances d'une matrice}
+
+% [R90]
+\begin{defn}{Puissances d'une matrice carrée}{R90}
+Soit $A\in\mathcal{M}_n(\K)$. On appelle \textbf{puissances successives} de $A$ les matrices définies par $A^0=I_n$ et, pour tout $m\in\N$, $A^{m+1}=A^m\times A$. Autrement dit, pour $m\in\N^*$,
+\[A^m=\underbrace{A\times A\times\cdots\times A}_{m\text{ facteurs}}.\]
+\end{defn}
+
+% [R91]
+\begin{propriete}{Règles de calcul sur les puissances}{R91}
+Soit $A\in\mathcal{M}_n(\K)$. Pour tous $m,m'\in\N$,
+\[A^mA^{m'}=A^{m+m'}\qquad\text{et}\qquad (A^m)^{m'}=A^{mm'}.\]
+\end{propriete}
+% [R92]
+\renvoiexemple{R92}{une matrice vérifiant une relation entre son carré et elle-même}
+
+\subsubsection{Formule du binôme et factorisation}
+
+% [R93]
+\begin{defn}{Matrices qui commutent}{R93}
+Soient $A,B\in\mathcal{M}_n(\K)$. On dit que $A$ et $B$ \textbf{commutent} lorsque $AB=BA$.
+\end{defn}
+
+% [R94]
+\begin{thm}{Formule du binôme de Newton}{R94}
+Soient $A,B\in\mathcal{M}_n(\K)$. On suppose que $AB=BA$. Alors, pour tout $m\in\N$,
+\[(A+B)^m=\sum_{k=0}^{m}\binom{m}{k}A^kB^{m-k}=\sum_{k=0}^{m}\binom{m}{k}A^{m-k}B^{k},\]
+où $\binom{m}{k}$ désigne le coefficient du binôme.
+\end{thm}
+\principe{la démonstration est analogue à celle faite dans le cas réel.}
+\renvoipreuve{R94}
+
+% [R95]
+\begin{prop}{Factorisation de \texorpdfstring{$A^m-B^m$}{Am - Bm} (hors programme PTSI)}{R95}
+Soient $A,B\in\mathcal{M}_n(\K)$. On suppose que $AB=BA$. Alors, pour tout $m\in\N$,
+\[A^m-B^m=(A-B)\sum_{k=0}^{m-1}A^kB^{m-1-k},\]
+ce qui s'écrit aussi $A^{m+1}-B^{m+1}=(A-B)\displaystyle\sum_{k=0}^{m}A^kB^{m-k}$.
+\end{prop}
+\principe{la démonstration est analogue à celle faite dans le cas réel.}
+\renvoipreuve{R95}
+
+% [R96]
+\begin{encadre}{Mise en garde}
+Pour $n\ge2$, le produit matriciel n'étant pas commutatif sur $\mathcal{M}_n(\K)$, il est indispensable, avant d'appliquer la formule du binôme ou la factorisation de $A^m-B^m$, de vérifier que $A$ et $B$ commutent. Les identités usuelles sont fausses en général : $(A+B)^2$ ne vaut en général pas $A^2+2AB+B^2$, on sait seulement que
+\[(A+B)^2=A^2+AB+BA+B^2.\]
+\end{encadre}
+
+\subsubsection{Matrices nilpotentes}
+
+% [R97]
+\begin{defn}{Matrice nilpotente}{R97}
+Soit $A\in\mathcal{M}_n(\K)$. On dit que $A$ est \textbf{nilpotente} lorsqu'il existe $m\in\N^*$ tel que $A^m=0$.
+\end{defn}
+\begin{encadre}{Remarque}
+D'autres sources formulent cette notion autrement : une matrice $N$ est dite nilpotente d'ordre $k_0$ si et seulement si $N^{k_0}=0$ et $N^{k_0-1}\ne0$ ; ou bien nilpotente s'il existe $m\in\N$ tel que $N^m=0$. Le programme officiel ne fixe pas la définition ; on retient celle ci-dessus.
+\end{encadre}
+
+% [R98]
+\begin{encadre}{Remarque (hors programme PTSI)}
+Si $A\in\mathcal{M}_n(\K)$ est nilpotente, alors l'ensemble $\{m\in\N^*:A^m=0\}$ est une partie non vide de $\N$, donc possède un plus petit élément $k_0$. Cet entier $k_0$ est appelé \textbf{l'indice de nilpotence} de $A$. Il vérifie
+\[\forall m\in\intn{0}{k_0-1},\ A^m\ne0\qquad\text{et}\qquad\forall m\ge k_0,\ A^m=\underbrace{A^{k_0}}_{=0}A^{m-k_0}=0.\]
+Il est clair que $k_0$ est un entier au moins égal à $2$ (car $N^0=I_n$ par convention).
+\end{encadre}
+% [R99]
+\renvoiexemple{R99}{matrices nilpotentes d'ordre 2 et 3}
+% [R100]
+\renvoiexemple{R100}{les matrices élémentaires sont-elles nilpotentes ?}
+
+% [R101]
+\begin{encadre}{Remarque}
+Certaines matrices nilpotentes « se devinent » : elles sont triangulaires avec la diagonale principale composée seulement de zéros. Pour d'autres, il faut faire le produit.
+\end{encadre}
+
+\subsubsection{Calcul de puissances et suites de matrices}
+
+% [R102]
+\renvoimethode{R102}{calculer les puissances d'une matrice carrée}
+% [R103]
+\renvoiexemple{R103}{puissances de la matrice dont tous les coefficients valent 1}
+% [R104]
+\renvoiexemple{R104}{puissances par conjecture et récurrence}
+% [R105]
+\renvoiexemple{R105}{puissances d'une matrice triangulaire d'ordre 3 par le binôme}
+% [R106]
+\renvoiexemple{R106}{puissances d'une matrice triangulaire d'ordre 4 par le binôme}
+% [R107]
+\renvoiexemple{R107}{puissances par une relation polynomiale, hors programme PTSI}
+% [R108]
+\renvoimethode{R108}{terme général d'une suite de matrices colonnes, hors programme PTSI}
+% [R109]
+\renvoiexemple{R109}{suite de matrices colonnes avec une matrice d'ordre 2, hors programme PTSI}
+% [R110]
+\renvoimethode{R110}{suites récurrentes doubles et imbriquées, hors programme PTSI}
+
+\subsection{Matrices carrées particulières}
+
+\subsubsection{Matrices diagonales et scalaires}
+
+% [R111]
+\begin{defn}{Matrice diagonale}{R111}
+Soit $A=(a_{i,j})_{1\le i,j\le n}\in\mathcal{M}_n(\K)$. On dit que $A$ est \textbf{diagonale} lorsque
+\[\forall(i,j)\in\intn{1}{n}^2,\quad i\ne j\implies a_{i,j}=0.\]
+Autrement dit, $A$ est à la fois triangulaire inférieure et triangulaire supérieure.
+
+On note $\mathcal{D}_n(\K)$ l'ensemble des matrices diagonales d'ordre $n$, et $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$ la matrice diagonale
+\[\mathrm{Diag}(\lambda_1,\dots,\lambda_n)=\begin{pmatrix}\lambda_1&&(0)\\&\ddots&\\(0)&&\lambda_n\end{pmatrix}.\]
+\end{defn}
+
+% [R112]
+\begin{defn}{Matrice scalaire}{R112}
+Soit $A\in\mathcal{M}_n(\K)$. On dit que $A$ est \textbf{scalaire} lorsqu'il existe $\lambda\in\K$ tel que $A=\lambda I_n$.
+\end{defn}
+% [R113]
+\renvoiexemple{R113}{matrices diagonales}
+
+% [R114]
+\begin{encadre}{Remarque}
+En particulier, une matrice scalaire est diagonale. Les matrices scalaires commutent avec toutes les autres : en effet, pour $\lambda\in\K$ et $A\in\mathcal{M}_n(\K)$, on a $(\lambda I_n)M=\lambda M=M(\lambda I_n)$.
+
+Plus généralement, pour $\lambda\in\K$ et $A\in\mathcal{M}_{n,p}(\K)$, on a $(\lambda I_n)A=\lambda A$ et $A(\lambda I_p)=\lambda A$.
+\end{encadre}
+
+% [R115]
+\begin{prop}{Produit de matrices diagonales}{R115}
+Soient $A=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$ et $B=\mathrm{Diag}(\mu_1,\dots,\mu_n)$ deux matrices diagonales de $\mathcal{M}_n(\K)$. Alors leur produit est une matrice diagonale, elles commutent, et
+\[AB=BA=\mathrm{Diag}(\lambda_1\mu_1,\dots,\lambda_n\mu_n).\]
+\end{prop}
+\principe{écrire le produit matriciel coefficient par coefficient.}
+\renvoipreuve{R115}
+% [R116]
+\renvoiexemple{R116}{produit de deux matrices diagonales d'ordre 3}
+
+% [R117]
+\begin{corol}{Puissances d'une matrice diagonale}{R117}
+Soit $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)\in\mathcal{M}_n(\K)$. Alors, pour tout $m\in\N$,
+\[D^m=\mathrm{Diag}(\lambda_1^m,\dots,\lambda_n^m).\]
+\end{corol}
+\principe{raisonner par récurrence sur $m$.}
+\renvoipreuve{R117}
+
+\subsubsection{Matrices triangulaires}
+
+% [R118]
+\begin{defn}{Matrices triangulaires}{R118}
+Soit $A=(a_{i,j})_{1\le i,j\le n}\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item On dit que $A$ est \textbf{triangulaire supérieure} lorsque ses coefficients situés en dessous de la diagonale sont nuls : $\forall(i,j)\in\intn{1}{n}^2$, $i>j\implies a_{i,j}=0$.
+\item On dit que $A$ est \textbf{triangulaire inférieure} lorsque ses coefficients situés au-dessus de la diagonale sont nuls : $\forall(i,j)\in\intn{1}{n}^2$, $i<j\implies a_{i,j}=0$.
+\end{itemize}
+Une matrice carrée est dite \textbf{triangulaire} lorsqu'elle est triangulaire supérieure ou triangulaire inférieure. On note $\mathcal{T}_n^+(\K)$ l'ensemble des matrices triangulaires supérieures et $\mathcal{T}_n^-(\K)$ l'ensemble des matrices triangulaires inférieures de $\mathcal{M}_n(\K)$.
+\end{defn}
+% [R119]
+\renvoiexemple{R119}{matrices triangulaires}
+
+% [R120]
+\begin{encadre}{Remarque}
+Une matrice est triangulaire inférieure si, et seulement si, sa transposée est triangulaire supérieure, et réciproquement. On a
+\[\mathcal{T}_n^+(\K)\cap\mathcal{T}_n^-(\K)=\mathcal{D}_n(\K).\]
+Les ensembles $\mathcal{T}_n^+(\K)$ et $\mathcal{T}_n^-(\K)$ contiennent la matrice nulle et sont stables par combinaison linéaire : ce sont des sous-espaces vectoriels de $\mathcal{M}_n(\K)$.
+\end{encadre}
+
+% [R121]
+\begin{prop}{Produit de matrices triangulaires}{R121}
+Les ensembles $\mathcal{T}_n^+(\K)$ et $\mathcal{T}_n^-(\K)$ sont stables par produit : le produit de deux matrices triangulaires supérieures (respectivement inférieures) est une matrice triangulaire supérieure (respectivement inférieure).
+\end{prop}
+\principe{pour des matrices triangulaires supérieures, montrer que dans chaque coefficient situé sous la diagonale tous les termes de la somme sont nuls ; pour des matrices triangulaires inférieures, se ramener au cas précédent par transposition.}
+\renvoipreuve{R121}
+
+% [R122]
+\begin{encadre}{Remarque}
+Si $A$ et $B$ sont deux matrices triangulaires supérieures (ou deux matrices triangulaires inférieures), alors la diagonale du produit $AB$ est le produit terme à terme des deux diagonales :
+\[\forall i\in\intn{1}{n},\quad[AB]_{i,i}=[A]_{i,i}[B]_{i,i}.\]
+\end{encadre}
+
+\subsubsection{Matrices symétriques et antisymétriques}
+
+% [R123]
+\begin{defn}{Matrices symétriques et antisymétriques}{R123}
+Soit $A=(a_{i,j})_{1\le i,j\le n}\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item On dit que $A$ est \textbf{symétrique} lorsque $A^T=A$, c'est-à-dire : $\forall(i,j)\in\intn{1}{n}^2$, $a_{i,j}=a_{j,i}$. Les coefficients sont donc symétriques par rapport à la diagonale.
+\item On dit que $A$ est \textbf{antisymétrique} lorsque $A^T=-A$, c'est-à-dire : $\forall(i,j)\in\intn{1}{n}^2$, $a_{i,j}=-a_{j,i}$.
+\end{itemize}
+On note $\mathcal{S}_n(\K)$ l'ensemble des matrices symétriques et $\mathcal{A}_n(\K)$ l'ensemble des matrices antisymétriques de $\mathcal{M}_n(\K)$.
+\end{defn}
+% [R124]
+\renvoiexemple{R124}{matrices symétriques et antisymétriques}
+% [R125]
+\renvoiexemple{R125}{les produits d'une matrice et de sa transposée}
+
+% [R126]
+\begin{encadre}{Remarque}
+Les coefficients diagonaux d'une matrice antisymétrique sont tous nuls. On a
+\[\mathcal{S}_n(\K)\cap\mathcal{A}_n(\K)=\{0\}.\]
+\end{encadre}
+% [R127]
+\renvoiexemple{R127}{toute matrice carrée est, de manière unique, somme d'une matrice symétrique et d'une matrice antisymétrique}
+% [R128]
+\renvoiexemple{R128}{mini-exercices : triangulaires, transposées, symétriques, trace}
+
+\subsubsection{Trace d'une matrice carrée}
+
+% [R129]
+\begin{defn}{Trace (hors programme PTSI)}{R129}
+Soit $A=(a_{i,j})_{1\le i,j\le n}\in\mathcal{M}_n(\K)$. Les coefficients $a_{1,1},a_{2,2},\dots,a_{n,n}$ sont appelés les \textbf{éléments diagonaux} de $A$, et $(a_{1,1},a_{2,2},\dots,a_{n,n})$ sa \textbf{diagonale principale}. On appelle \textbf{trace} de $A$ le nombre obtenu en additionnant les éléments diagonaux de $A$ :
+\[\mathrm{tr}(A)=a_{1,1}+a_{2,2}+\cdots+a_{n,n}=\sum_{k=1}^{n}a_{k,k}.\]
+\end{defn}
+% [R130]
+\renvoiexemple{R130}{calculs de traces, hors programme PTSI}
+
+% [R131]
+\begin{thm}{Propriétés de la trace (hors programme PTSI)}{R131}
+Soient $A,B\in\mathcal{M}_n(\K)$. Alors :
+\begin{enumerate}
+\item $\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B)$ ;
+\item pour tout $\lambda\in\K$, $\mathrm{tr}(\lambda A)=\lambda\,\mathrm{tr}(A)$ ;
+\item $\mathrm{tr}(A^T)=\mathrm{tr}(A)$ ;
+\item $\mathrm{tr}(AB)=\mathrm{tr}(BA)$.
+\end{enumerate}
+\end{thm}
+\principe{lire les deux premières propriétés sur les éléments diagonaux ; remarquer que la transposition ne change pas la diagonale ; pour la dernière, écrire $\mathrm{tr}(AB)$ comme une somme de tous les produits $a_{i,k}b_{k,i}$ et la réordonner.}
+\renvoipreuve{R131}

@@ -1,0 +1,77 @@
+\partieannexe{III}{Matrices carrées}
+
+% [R86]
+\preuve{Proposition~\ref{e:R86}}{R86}
+Soit $A\in\mathcal{M}_{n,p}(\K)$ de terme général $a_{i,j}$. La matrice identité $I_p$ est telle que tous les éléments de la diagonale principale sont égaux à $1$, les autres étant tous nuls : son terme général est $\delta_{i,j}$, avec $i$ et $j$ compris entre $1$ et $p$.
+
+La matrice produit $AI_p$ appartient à $\mathcal{M}_{n,p}(\K)$ et son terme général est
+\[[AI_p]_{i,j}=\sum_{k=1}^{p}a_{i,k}\delta_{k,j}.\]
+Dans cette somme, $i$ et $j$ sont fixés et $k$ prend toutes les valeurs comprises entre $1$ et $p$. Si $k\ne j$ alors $\delta_{k,j}=0$, et si $k=j$ alors $\delta_{k,j}=1$. Donc, dans la somme, tous les termes correspondant à des valeurs de $k$ différentes de $j$ sont nuls et il reste
+\[[AI_p]_{i,j}=a_{i,j}\delta_{j,j}=a_{i,j}\times1=a_{i,j}.\]
+Les matrices $AI_p$ et $A$ ont le même terme général et sont donc égales. L'égalité $I_nA=A$ se démontre de la même façon.
+\finpreuve
+
+% [R94]
+\preuve{Théorème~\ref{e:R94}}{R94}
+La démonstration est analogue à celle de la formule du binôme pour $(a+b)^m$, avec $a,b\in\R$.
+\finpreuve
+
+% [R95]
+\preuve{Proposition~\ref{e:R95}}{R95}
+La démonstration est analogue à celle faite dans le cas réel.
+\finpreuve
+
+% [R115]
+\preuve{Proposition~\ref{e:R115}}{R115}
+C'est immédiat, en écrivant le produit matriciel.
+\finpreuve
+
+% [R117]
+\preuve{Corollaire~\ref{e:R117}}{R117}
+On le vérifie par récurrence sur $m$.
+\finpreuve
+
+% [R121]
+\preuve{Proposition~\ref{e:R121}}{R121}
+\textbf{Cas des matrices triangulaires supérieures.} Soit $(A,B)\in\mathcal{T}_n^+(\K)^2$. En notant $a_{i,j}$ et $b_{i,j}$ les coefficients des matrices $A$ et $B$, on a, pour $1\le j<i\le n$ :
+\[[AB]_{i,j}=\sum_{k=1}^{n}a_{i,k}\,b_{k,j}.\qquad(\ast)\]
+Soit $k\in\intn{1}{n}$ :
+\begin{itemize}
+\item si $k>j$, alors $b_{k,j}=0$ car $B$ est triangulaire supérieure ;
+\item si $k\le j$, alors $k<i$ (puisque $j<i$) et donc $a_{i,k}=0$ car $A$ est triangulaire supérieure.
+\end{itemize}
+Donc tous les termes intervenant dans la somme de la relation $(\ast)$ sont nuls, et l'on en déduit que $[AB]_{i,j}$ est nul. Par suite, $AB$ est une matrice triangulaire supérieure.
+
+On peut de plus remarquer que, pour tout $i\in\intn{1}{n}$, $[AB]_{i,i}=a_{i,i}\,b_{i,i}$.
+
+\textbf{Cas des matrices triangulaires inférieures.} Si $(A,B)\in\mathcal{T}_n^-(\K)^2$, alors la relation
+\[AB=\left((AB)^T\right)^T=(B^TA^T)^T\]
+donne, d'après le point précédent, que $AB$ est la transposée d'une matrice triangulaire supérieure, donc est triangulaire inférieure.
+\finpreuve
+
+% [R131]
+\preuve{Théorème~\ref{e:R131}}{R131}
+\begin{enumerate}
+\item Pour tout $i\in\intn{1}{n}$, le coefficient $(i,i)$ de $A+B$ est $a_{i,i}+b_{i,i}$. Ainsi, on a bien $\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B)$.
+\item On a $\mathrm{tr}(\lambda A)=\lambda a_{1,1}+\cdots+\lambda a_{n,n}=\lambda(a_{1,1}+\cdots+a_{n,n})=\lambda\,\mathrm{tr}(A)$.
+\item Comme la transposition ne change pas les éléments diagonaux, la trace de $A$ est égale à la trace de $A^T$.
+\item Par définition, $[AB]_{i,i}=a_{i,1}b_{1,i}+a_{i,2}b_{2,i}+\cdots+a_{i,n}b_{n,i}$. Ainsi,
+\[\begin{aligned}
+\mathrm{tr}(AB)={}&a_{1,1}b_{1,1}+a_{1,2}b_{2,1}+\cdots+a_{1,n}b_{n,1}\\
+&+a_{2,1}b_{1,2}+a_{2,2}b_{2,2}+\cdots+a_{2,n}b_{n,2}\\
+&+\cdots\\
+&+a_{n,1}b_{1,n}+a_{n,2}b_{2,n}+\cdots+a_{n,n}b_{n,n}.
+\end{aligned}\]
+On peut réarranger les termes pour obtenir
+\[\begin{aligned}
+\mathrm{tr}(AB)={}&a_{1,1}b_{1,1}+a_{2,1}b_{1,2}+\cdots+a_{n,1}b_{1,n}\\
+&+a_{1,2}b_{2,1}+a_{2,2}b_{2,2}+\cdots+a_{n,2}b_{2,n}\\
+&+\cdots\\
+&+a_{1,n}b_{n,1}+a_{2,n}b_{n,2}+\cdots+a_{n,n}b_{n,n}.
+\end{aligned}\]
+En utilisant la commutativité de la multiplication dans $\K$, la première ligne devient
+\[b_{1,1}a_{1,1}+b_{1,2}a_{2,1}+\cdots+b_{1,n}a_{n,1},\]
+qui vaut le coefficient $[BA]_{1,1}$. En faisant de même avec les autres lignes, on voit finalement que
+\[\mathrm{tr}(AB)=[BA]_{1,1}+\cdots+[BA]_{n,n}=\mathrm{tr}(BA).\]
+\end{enumerate}
+\finpreuve

@@ -1,0 +1,37 @@
+\partieannexe{III}{Matrices carrées}
+
+% [R102]
+\begin{methode}{Calculer les puissances d'une matrice carrée}{R102}
+\seraccrocheA{III.A.6}
+\Pour calculer les puissances successives d'une matrice carrée $A\in\mathcal{M}_n(\K)$, plusieurs pistes sont possibles.
+\begin{itemize}
+\item \textbf{Par récurrence} : calculer les premières puissances de $A$, puis conjecturer l'expression de $A^m$ en fonction de $m$ et enfin démontrer cette formule par récurrence.
+\item \textbf{À l'aide de la formule du binôme de Newton} : décomposer $A$ sous la forme $A=D+N$, somme de deux matrices qui commutent, une matrice $D$ diagonale et une matrice $N$ nilpotente. On a alors
+\[A^m=(D+N)^m\ \sum_{k=0}^{m}\binom{m}{k}N^kD^{m-k}.\]
+\item \textbf{En utilisant une relation polynomiale (hors programme PTSI)} : partir d'une relation polynomiale simple vérifiée par $A$, c'est-à-dire d'une égalité écrivant $A^d$ comme combinaison linéaire de $A^{d-1},\dots,A,I_n$. On établit une relation de récurrence en partant de $A^{d+1}=AA^d$.
+\end{itemize}
+\end{methode}
+
+% [R108]
+\begin{methode}{Terme général d'une suite de matrices colonnes (hors programme PTSI)}{R108}
+\seraccrocheA{III.A.6}
+\Pour expliciter le terme général d'une suite $(U_m)_{m\in\N}$ de matrices colonnes de taille $n\times1$ définie par son premier terme $U_0$ et la relation de récurrence $U_{m+1}=AU_m$, où $A$ est une matrice carrée d'ordre $n$ :
+\begin{enumerate}
+\item on observe que, pour tout $m\in\N$, $U_m=A^mU_0$ ;
+\item il ne reste plus dès lors qu'à calculer la puissance $m$-ième de la matrice $A$.
+\end{enumerate}
+\end{methode}
+
+% [R110]
+\begin{methode}{Suites récurrentes doubles et suites imbriquées (hors programme PTSI)}{R110}
+\seraccrocheA{III.A.6}
+\Pour étudier des suites récurrentes (doubles, triples, etc.) ou des suites récurrentes linéaires imbriquées, on les traduit par une suite de matrices colonnes.
+\begin{itemize}
+\item Soit $(u_m)$ la suite définie par ses deux premiers termes et la relation : $\forall m\in\N$, $u_{m+2}=au_{m+1}+bu_m$. On introduit $U_m=\begin{pmatrix}u_m\\u_{m+1}\end{pmatrix}$, de sorte que $U_0=\begin{pmatrix}u_0\\u_1\end{pmatrix}$ et
+\[\forall m\in\N,\quad U_{m+1}=\begin{pmatrix}0&1\\b&a\end{pmatrix}U_m.\]
+\item Soient $(u_m)$ et $(v_m)$ définies par leurs premiers termes $u_0$, $v_0$ et la relation
+\[\forall m\in\N,\quad\left\{\begin{array}{rcl}u_{m+1}&=&au_m+bv_m\\v_{m+1}&=&cu_m+dv_m.\end{array}\right.\]
+On introduit $U_m=\begin{pmatrix}u_m\\v_m\end{pmatrix}$, de sorte que $U_0=\begin{pmatrix}u_0\\v_0\end{pmatrix}$ et
+\[\forall m\in\N,\quad U_{m+1}=\begin{pmatrix}a&b\\c&d\end{pmatrix}U_m.\]
+\end{itemize}
+\end{methode}
