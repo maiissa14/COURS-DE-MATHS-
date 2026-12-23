@@ -34,8 +34,8 @@ ERREUR | R114 | corps/II.tex | L4:p8 | Vect(u) « est une droite vectorielle » 
 - R83 : notations T_n^+ et T_n^- de L1, absentes de notations.md.
 
 ## Figures à extraire
-FIGURE | exemples/II.tex | R74 | II.A.4 | après l'exemple « Droite d'équation x + y = 0 » (R73) | L3:p23 | droite F passant par l'origine | insérée
-FIGURE | exemples/II.tex | R81 | II.A.4 | après l'exemple « Parties qui ne sont pas des sous-espaces vectoriels » (R80) | L3:p23 | trois sous-ensembles F1, F2, F3 de R² | insérée
-FIGURE | exemples/II.tex | R92 | II.B.1 | après l'exemple « Droite de R³, intersection de deux plans » (R91) | L3:p27 | intersection des plans F et G suivant la droite D | insérée
-FIGURE | exemples/II.tex | R97 | II.B.2 | après l'exemple « Réunion des deux axes de R² » (R96) | L3:p28 | réunion de deux axes : (0,1) + (1,0) = (1,1) | insérée
-FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan engendrés » (R115) | L3:p33 | droite Vect(u) et plan Vect(u, v) | insérée
+FIGURE | exemples/II.tex | R74 | II.A.4 | après l'exemple « Droite d'équation x + y = 0 » (R73) | L3:p23 | droite F passant par l'origine ; convertie en niveaux de gris | insérée
+FIGURE | exemples/II.tex | R81 | II.A.4 | après l'exemple « Parties qui ne sont pas des sous-espaces vectoriels » (R80) | L3:p23 | trois sous-ensembles F1, F2, F3 de R² ; convertie en niveaux de gris | insérée
+FIGURE | exemples/II.tex | R92 | II.B.1 | après l'exemple « Droite de R³, intersection de deux plans » (R91) | L3:p27 | intersection des plans F et G suivant la droite D ; convertie en niveaux de gris ; droite 𝒟 → D | insérée
+FIGURE | exemples/II.tex | R97 | II.B.2 | après l'exemple « Réunion des deux axes de R² » (R96) | L3:p28 | réunion de deux axes : (0,1) + (1,0) = (1,1) ; convertie en niveaux de gris | insérée
+FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan engendrés » (R115) | L3:p33 | droite Vect(x) et plan Vect(x_1, x_2) ; convertie en niveaux de gris ; u → x ; u, v → x_1, x_2 ; « 𝕂 = Vect(x) » laissé tel quel, À VÉRIFIER (𝕂x attendu ?) | insérée

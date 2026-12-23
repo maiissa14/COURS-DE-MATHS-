@@ -33,11 +33,11 @@
 - R38, R39 (L1 p5) : affirmations données sans justification.
 
 ## Figures à extraire
-FIGURE | exemples/I.tex | R17 | I.B.1 | après l'exemple R16 (couples de réels) | L3 p16 | somme et multiple de vecteurs dans R^2
-FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (balise [FIGURE] ajoutée dans la source à la relecture)
-FIGURE | corps/I.tex | R45 | I.D.1 | après l'encadré « Petites dimensions » | L3 p1 | point et vecteur de l'espace
-FIGURE | corps/I.tex | R48 | I.D.1 | après la définition des opérations sur R^n | L3 p2 | somme, multiple, opposé dans R^2
-FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deux vecteurs (parallélogramme)
+FIGURE | exemples/I.tex | R17 | I.B.1 | après l'exemple R16 (couples de réels) | L3 p16 | somme et multiple de vecteurs dans R^2 ; convertie en niveaux de gris ; lettres u, v conservées, À VÉRIFIER (x, y sont déjà les coordonnées dans l'exemple)
+FIGURE | exemples/I.tex | R20 | I.B.1 | dans l'exemple R20, après « a, b, c sont des réels non tous nuls » | L3 p17 | plan passant par l'origine (balise [FIGURE] ajoutée dans la source à la relecture) ; convertie en niveaux de gris
+FIGURE | corps/I.tex | R45 | I.D.1 | après l'encadré « Petites dimensions » | L3 p1 | point et vecteur de l'espace ; convertie en niveaux de gris
+FIGURE | corps/I.tex | R48 | I.D.1 | après la définition des opérations sur R^n | L3 p2 | somme, multiple, opposé dans R^2 ; convertie en niveaux de gris ; u, v → x, y (x+y, λ·x, −x)
+FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deux vecteurs (parallélogramme) ; convertie en niveaux de gris ; u, v → x, y (x+y)
 
 ## Erreurs repérées
 - Aucune.
@@ -80,11 +80,11 @@ ERREUR | R114 | corps/II.tex | L4:p8 | Vect(u) « est une droite vectorielle » 
 - R83 : notations T_n^+ et T_n^- de L1, absentes de notations.md.
 
 ## Figures à extraire
-FIGURE | exemples/II.tex | R74 | II.A.4 | après l'exemple « Droite d'équation x + y = 0 » (R73) | L3:p23 | droite F passant par l'origine
-FIGURE | exemples/II.tex | R81 | II.A.4 | après l'exemple « Parties qui ne sont pas des sous-espaces vectoriels » (R80) | L3:p23 | trois sous-ensembles F1, F2, F3 de R²
-FIGURE | exemples/II.tex | R92 | II.B.1 | après l'exemple « Droite de R³, intersection de deux plans » (R91) | L3:p27 | intersection des plans F et G suivant la droite D
-FIGURE | exemples/II.tex | R97 | II.B.2 | après l'exemple « Réunion des deux axes de R² » (R96) | L3:p28 | réunion de deux axes : (0,1) + (1,0) = (1,1)
-FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan engendrés » (R115) | L3:p33 | droite Vect(u) et plan Vect(u, v)
+FIGURE | exemples/II.tex | R74 | II.A.4 | après l'exemple « Droite d'équation x + y = 0 » (R73) | L3:p23 | droite F passant par l'origine ; convertie en niveaux de gris
+FIGURE | exemples/II.tex | R81 | II.A.4 | après l'exemple « Parties qui ne sont pas des sous-espaces vectoriels » (R80) | L3:p23 | trois sous-ensembles F1, F2, F3 de R² ; convertie en niveaux de gris
+FIGURE | exemples/II.tex | R92 | II.B.1 | après l'exemple « Droite de R³, intersection de deux plans » (R91) | L3:p27 | intersection des plans F et G suivant la droite D ; convertie en niveaux de gris ; droite 𝒟 → D
+FIGURE | exemples/II.tex | R97 | II.B.2 | après l'exemple « Réunion des deux axes de R² » (R96) | L3:p28 | réunion de deux axes : (0,1) + (1,0) = (1,1) ; convertie en niveaux de gris
+FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan engendrés » (R115) | L3:p33 | droite Vect(x) et plan Vect(x_1, x_2) ; convertie en niveaux de gris ; u → x ; u, v → x_1, x_2 ; « 𝕂 = Vect(x) » laissé tel quel, À VÉRIFIER (𝕂x attendu ?)
 
 ## Partie III
 
@@ -120,13 +120,13 @@ ERREUR | R192 | exemples/III.tex (non recopiée : version L1 retenue) | L4 p11 |
 - Aucun : les familles de R135 (L3 p51) et R151 (L3 p49) ont été relues en image et recopiées.
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R157 | III.B.2 | après l'encadré « Interprétation géométrique » | L3 p48 | dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires
-FIGURE | corps/III.tex | R158 | III.B.2 | après la figure R157 | L4 p11 | deux vecteurs dans un plan : famille libre
-FIGURE | corps/III.tex | R159 | III.B.2 | après la figure R158 | L4 p11 | deux vecteurs colinéaires sur une droite : famille liée
-FIGURE | corps/III.tex | R160 | III.B.2 | après la figure R159 | L4 p11 | deux vecteurs dans un plan et un troisième hors du plan : famille libre
-FIGURE | corps/III.tex | R161 | III.B.2 | après la figure R160 | L4 p11 | trois vecteurs coplanaires : famille liée
-FIGURE | corps/III.tex | R183 | III.C.1 | après la remarque sur le repère (R182) | L3 p51 | décomposition d'un vecteur dans le plan
-FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique de K^n (R190) | L3 p52 | coordonnées dans une base de ℝ² et base canonique de ℝ³
+FIGURE | corps/III.tex | R157 | III.B.2 | après l'encadré « Interprétation géométrique » | L3 p48 | dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires ; convertie en niveaux de gris ; v_1, v_2, v_3 → x_1, x_2, x_3
+FIGURE | corps/III.tex | R158 | III.B.2 | après la figure R157 | L4 p11 | deux vecteurs dans un plan : famille libre ; déjà en niveaux de gris ; u, v → x, y
+FIGURE | corps/III.tex | R159 | III.B.2 | après la figure R158 | L4 p11 | deux vecteurs colinéaires sur une droite : famille liée ; déjà en niveaux de gris ; u, v → x, y
+FIGURE | corps/III.tex | R160 | III.B.2 | après la figure R159 | L4 p11 | deux vecteurs dans un plan et un troisième hors du plan : famille libre ; déjà en niveaux de gris ; u, v, w → x, y, z
+FIGURE | corps/III.tex | R161 | III.B.2 | après la figure R160 | L4 p11 | trois vecteurs coplanaires : famille liée ; déjà en niveaux de gris ; u, v, w → x, y, z
+FIGURE | corps/III.tex | R183 | III.C.1 | après la remarque sur le repère (R182) | L3 p51 | décomposition d'un vecteur dans le plan ; convertie en niveaux de gris ; v → x ; v_1, v_2 → e_1, e_2
+FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique de K^n (R190) | L3 p52 | coordonnées dans une base de ℝ² et base canonique de ℝ³ ; convertie en niveaux de gris ; v → x ; v_1, v_2 → x_1, x_2 ; x e_1, y e_2 → μ_1 e_1, μ_2 e_2 (À VÉRIFIER)
 
 ## Changements de notation
 - Nombre de vecteurs noté p ; vecteurs x_i ; coefficients et coordonnées λ_i, μ_i ; bases (e_i).
@@ -162,12 +162,12 @@ FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique 
 - R227 : ensembles P, I en lettres rondes ; E = R^R.
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R204 | IV.A.1 | après la remarque « caractérisation des vecteurs de F+G » | L3 p28 | Somme F + G de deux droites (plan)
-FIGURE | exemples/IV.tex | R211 | IV.A.2 | exemple « Somme de deux axes », après la définition de F et G | L3 p29 | Somme F + G de deux droites de R^3
-FIGURE | exemples/IV.tex | R213 | IV.A.2 | exemple « Somme de deux plans », après la définition de F et G | L3 p30 | Deux plans F et G de R^3
-FIGURE | corps/IV.tex | R222 | IV.C.1 | après la définition des sous-espaces supplémentaires | L2 p2 | Décomposition d'un vecteur x en x_F et x_G
-FIGURE | exemples/IV.tex | R231 | IV.C.2 | exemple « Droites du plan », après le point 1 | L3 p31 | Droites supplémentaires F, G et G' de R^2
-FIGURE | exemples/IV.tex | R233 | IV.C.2 | exemple « Un plan et une droite de l'espace », après la question | L3 p31 | Plan F et droite G supplémentaires dans R^3
+FIGURE | corps/IV.tex | R204 | IV.A.1 | après la remarque « caractérisation des vecteurs de F+G » | L3 p28 | Somme F + G de deux droites (plan) ; convertie en niveaux de gris
+FIGURE | exemples/IV.tex | R211 | IV.A.2 | exemple « Somme de deux axes », après la définition de F et G | L3 p29 | Somme F + G de deux droites de R^3 ; convertie en niveaux de gris
+FIGURE | exemples/IV.tex | R213 | IV.A.2 | exemple « Somme de deux plans », après la définition de F et G | L3 p30 | Deux plans F et G de R^3 ; convertie en niveaux de gris
+FIGURE | corps/IV.tex | R222 | IV.C.1 | après la définition des sous-espaces supplémentaires | L2 p2 | Décomposition d'un vecteur x en x_F et x_G ; convertie en niveaux de gris
+FIGURE | exemples/IV.tex | R231 | IV.C.2 | exemple « Droites du plan », après le point 1 | L3 p31 | Droites supplémentaires F, G et G' de R^2 ; convertie en niveaux de gris
+FIGURE | exemples/IV.tex | R233 | IV.C.2 | exemple « Un plan et une droite de l'espace », après la question | L3 p31 | Plan F et droite G supplémentaires dans R^3 ; convertie en niveaux de gris
 
 ## Partie IX
 
@@ -209,15 +209,15 @@ ERREUR | R518 | corps/IX.tex | L4 p14 | « a_{i,i} ≠ 0 pour tout i ∈ ⟦1;n�
 - Translation (R489) : vecteur (u_0, v_0) → (t_1, t_2), application f → τ (u et v désignent des applications linéaires).
 
 ## Figures à extraire
-FIGURE | exemples/IX.tex | R484 | IX.A.2 | après la matrice de la réflexion par rapport à (Oy) | L3 p6 | Réflexion par rapport à l'axe (Oy)
-FIGURE | exemples/IX.tex | R485 | IX.A.2 | après la matrice de la réflexion par rapport à (Ox) | L3 p6 | Réflexion par rapport à l'axe (Ox)
-FIGURE | exemples/IX.tex | R486 | IX.A.2 | après la matrice de la réflexion par rapport à y = x | L3 p6 | Réflexion par rapport à la droite y = x
-FIGURE | exemples/IX.tex | R488 | IX.A.2 | après la matrice de l'homothétie | L3 p7 | Homothétie de rapport λ
-FIGURE | exemples/IX.tex | R491 | IX.A.2 | après « Soit u la rotation d'angle θ, centrée à l'origine. » | L3 p7 | Rotation d'angle θ
-FIGURE | exemples/IX.tex | R493 | IX.A.2 | au début de l'exemple des projections orthogonales | L3 p8 | Projection orthogonale sur l'axe (Ox)
-FIGURE | exemples/IX.tex | R494 | IX.A.2 | après la matrice de la projection sur (Oxy) | L3 p9 | Projection orthogonale sur le plan (Oxy)
-FIGURE | exemples/IX.tex | R500 | IX.B.1 | après « Voici, pour X = (1,0), les images u(X), v(X), u∘v(X), v∘u(X). » | L3 p10 | Images de X par u, v, u∘v et v∘u
-FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u. » | L3 p11 | Projection sur (Ox), non injective ni surjective
+FIGURE | exemples/IX.tex | R484 | IX.A.2 | après la matrice de la réflexion par rapport à (Oy) | L3 p6 | Réflexion par rapport à l'axe (Oy) ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R485 | IX.A.2 | après la matrice de la réflexion par rapport à (Ox) | L3 p6 | Réflexion par rapport à l'axe (Ox) ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R486 | IX.A.2 | après la matrice de la réflexion par rapport à y = x | L3 p6 | Réflexion par rapport à la droite y = x ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R488 | IX.A.2 | après la matrice de l'homothétie | L3 p7 | Homothétie de rapport λ ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R491 | IX.A.2 | après « Soit u la rotation d'angle θ, centrée à l'origine. » | L3 p7 | Rotation d'angle θ ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R493 | IX.A.2 | au début de l'exemple des projections orthogonales | L3 p8 | Projection orthogonale sur l'axe (Ox) ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R494 | IX.A.2 | après la matrice de la projection sur (Oxy) | L3 p9 | Projection orthogonale sur le plan (Oxy) ; convertie en niveaux de gris
+FIGURE | exemples/IX.tex | R500 | IX.B.1 | après « Voici, pour X = (1,0), les images u(X), v(X), u∘v(X), v∘u(X). » | L3 p10 | Images de X par u, v, u∘v et v∘u ; convertie en niveaux de gris ; f, g → u, v
+FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u. » | L3 p11 | Projection sur (Ox), non injective ni surjective ; convertie en niveaux de gris
 
 ## Partie V
 
@@ -361,13 +361,13 @@ Aucun.
 - R443 : matrice M renommée A.
 
 ## Figures à extraire
-FIGURE | corps/VII.tex | R412 | VII.C.1 | après la définition « Homothétie » (R407) | L3 p37 | symétrie centrale et homothétie
-FIGURE | corps/VII.tex | R414 | VII.C.2 | après la définition « Projection » (R413) | L5 p11 | projection p(x) sur E_1 parallèlement à E_2
-FIGURE | corps/VII.tex | R415 | VII.C.2 | après la figure R414 | L3 p37 | projection p sur E_1 parallèlement à E_2
-FIGURE | corps/VII.tex | R416 | VII.C.2 | après la figure R415 | L2 p5 | projection p(x) et symétrique s(x) par rapport au plan E_1, parallèlement à la droite E_2
-FIGURE | corps/VII.tex | R418 | VII.C.2 | après la proposition R417 et son renvoi à la preuve | L3 p41 | projection p (noyau et image)
-FIGURE | exemples/VII.tex | R429 | VII.C.2 | après l'exemple R428 | L3 p38 | projeté p(x, y, z) sur le plan E_1 parallèlement à E_2
-FIGURE | corps/VII.tex | R432 | VII.C.3 | après la définition « Symétrie » (R431) | L5 p13 | symétrie s(x) par rapport à E_1 parallèlement à E_2
+FIGURE | corps/VII.tex | R412 | VII.C.1 | après la définition « Homothétie » (R407) | L3 p37 | symétrie centrale et homothétie ; convertie en niveaux de gris ; u → x ; f, f_λ → u, u_λ
+FIGURE | corps/VII.tex | R414 | VII.C.2 | après la définition « Projection » (R413) | L5 p11 | projection p(x) sur E_1 parallèlement à E_2 ; déjà en niveaux de gris ; F_1, F_2 → E_1, E_2
+FIGURE | corps/VII.tex | R415 | VII.C.2 | après la figure R414 | L3 p37 | projection p sur E_1 parallèlement à E_2 ; convertie en niveaux de gris ; F, G → E_1, E_2 ; u, v, w → x, x_1, x_2
+FIGURE | corps/VII.tex | R416 | VII.C.2 | après la figure R415 | L2 p5 | projection p(x) et symétrique s(x) par rapport au plan E_1, parallèlement à la droite E_2 ; convertie en niveaux de gris ; F, G → E_1, E_2 ; fond gris supprimé
+FIGURE | corps/VII.tex | R418 | VII.C.2 | après la proposition R417 et son renvoi à la preuve | L3 p41 | projection p (noyau et image) ; convertie en niveaux de gris ; F, G → E_1, E_2 ; u, v, w → x, x_1, x_2
+FIGURE | exemples/VII.tex | R429 | VII.C.2 | après l'exemple R428 | L3 p38 | projeté p(x, y, z) sur le plan E_1 parallèlement à E_2 ; convertie en niveaux de gris ; F, G → E_1, E_2
+FIGURE | corps/VII.tex | R432 | VII.C.3 | après la définition « Symétrie » (R431) | L5 p13 | symétrie s(x) par rapport à E_1 parallèlement à E_2 ; déjà en niveaux de gris ; F_1, F_2 → E_1, E_2
 
 ## Partie VIII
 

@@ -30,13 +30,13 @@ ERREUR | R192 | exemples/III.tex (non recopiée : version L1 retenue) | L4 p11 |
 - Aucun : les familles de R135 (L3 p51) et R151 (L3 p49) ont été relues en image et recopiées.
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R157 | III.B.2 | après l'encadré « Interprétation géométrique » | L3 p48 | dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires | insérée
-FIGURE | corps/III.tex | R158 | III.B.2 | après la figure R157 | L4 p11 | deux vecteurs dans un plan : famille libre | insérée
-FIGURE | corps/III.tex | R159 | III.B.2 | après la figure R158 | L4 p11 | deux vecteurs colinéaires sur une droite : famille liée | insérée
-FIGURE | corps/III.tex | R160 | III.B.2 | après la figure R159 | L4 p11 | deux vecteurs dans un plan et un troisième hors du plan : famille libre | insérée
-FIGURE | corps/III.tex | R161 | III.B.2 | après la figure R160 | L4 p11 | trois vecteurs coplanaires : famille liée | insérée
-FIGURE | corps/III.tex | R183 | III.C.1 | après la remarque sur le repère (R182) | L3 p51 | décomposition d'un vecteur dans le plan | insérée
-FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique de K^n (R190) | L3 p52 | coordonnées dans une base de ℝ² et base canonique de ℝ³ | insérée
+FIGURE | corps/III.tex | R157 | III.B.2 | après l'encadré « Interprétation géométrique » | L3 p48 | dépendance linéaire : vecteurs colinéaires et vecteurs coplanaires ; convertie en niveaux de gris ; v_1, v_2, v_3 → x_1, x_2, x_3 | insérée
+FIGURE | corps/III.tex | R158 | III.B.2 | après la figure R157 | L4 p11 | deux vecteurs dans un plan : famille libre ; déjà en niveaux de gris ; u, v → x, y | insérée
+FIGURE | corps/III.tex | R159 | III.B.2 | après la figure R158 | L4 p11 | deux vecteurs colinéaires sur une droite : famille liée ; déjà en niveaux de gris ; u, v → x, y | insérée
+FIGURE | corps/III.tex | R160 | III.B.2 | après la figure R159 | L4 p11 | deux vecteurs dans un plan et un troisième hors du plan : famille libre ; déjà en niveaux de gris ; u, v, w → x, y, z | insérée
+FIGURE | corps/III.tex | R161 | III.B.2 | après la figure R160 | L4 p11 | trois vecteurs coplanaires : famille liée ; déjà en niveaux de gris ; u, v, w → x, y, z | insérée
+FIGURE | corps/III.tex | R183 | III.C.1 | après la remarque sur le repère (R182) | L3 p51 | décomposition d'un vecteur dans le plan ; convertie en niveaux de gris ; v → x ; v_1, v_2 → e_1, e_2 | insérée
+FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique de K^n (R190) | L3 p52 | coordonnées dans une base de ℝ² et base canonique de ℝ³ ; convertie en niveaux de gris ; v → x ; v_1, v_2 → x_1, x_2 ; x e_1, y e_2 → μ_1 e_1, μ_2 e_2 (À VÉRIFIER) | insérée
 
 ## Changements de notation
 - Nombre de vecteurs noté p ; vecteurs x_i ; coefficients et coordonnées λ_i, μ_i ; bases (e_i).
