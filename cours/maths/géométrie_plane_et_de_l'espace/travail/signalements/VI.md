@@ -27,7 +27,6 @@
 - Renvois aux pages et exercices des livres remplacés par les numéros du cours ou supprimés.
 
 ## Exemples sans correction, résultats sans preuve
-
 - R267 (L5 p.7, L7 p.5) : exemple sans correction dans la source (résultats seulement énoncés).
 - R283 (L3 p.14) : formule du double produit vectoriel donnée comme exercice, sans preuve.
 - R304, R306, R307, R262 : aucune preuve dans les sources.
@@ -46,16 +45,19 @@ ERREUR | R292 | corps/VI.tex | L6 p.2 | Le produit vectoriel est trilinéaire et
 
 ## Figures à extraire
 
-FIGURE | corps/VI.tex | R254 | VI.A.1 Définition géométrique | après la proposition « Droite et plan orthogonaux » | L5 p.6 | plan Vect(u,v) et droite Vect(n) orthogonale
-FIGURE | corps/VI.tex | R258 | VI.A.1 Définition géométrique | après le renvoi à la méthode « interpréter un produit vectoriel » | L6 p.6 | parallélogramme engendré par u et v, vecteur u ∧ v orthogonal au plan
-FIGURE | corps/VI.tex | R259 | VI.A.1 Définition géométrique | après la figure R258 | L3 p.13 | main droite : u, v, u ∧ v
-FIGURE | corps/VI.tex | R266 | VI.A.3 Bases orthonormées directes | après la propriété « Construction d'une base orthonormée directe » | L5 p.7 | base orthonormée directe (i, j, i ∧ j)
-FIGURE | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après le calcul de la norme de n | L5 p.21 | repère (O,x,y,z) avec u, v, n, w et les angles
-FIGURE | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après « ce qui conclut » | L5 p.21 | rotation dans le plan (i,j) envoyant sur w et n
-FIGURE | corps/VI.tex | R280 | VI.A.6 Calculs d'aires | après le principe et le renvoi du théorème « Aire d'un parallélogramme » | L5 p.7 | parallélogramme ABDC, angle et hauteur
-FIGURE | corps/VI.tex | R281 | VI.A.6 Calculs d'aires | après la remarque sur l'aire dans le plan | L3 p.17 | triangle du plan plongé dans l'espace
-FIGURE | corps/VI.tex | R291 | VI.B.2 Interprétation en volume | après le renvoi à la méthode « interpréter un produit mixte » | L5 p.9 | parallélépipède construit sur A, B, C, D avec la normale n
-FIGURE | corps/VI.tex | R294 | VI.B.3 Trilinéarité et antisymétrie | après la proposition « Antisymétrie du produit mixte » et son renvoi | L5 p.10 | flèches repérant les vecteurs échangés
-FIGURE | corps/VI.tex | R296 | VI.B.3 Trilinéarité et antisymétrie | à la fin de l'encadré « Rappel » (permutation circulaire) | L3 p.16 | flèches circulaires illustrant la permutation
-FIGURE | methodes/VI.tex | R300 | VI.B.4 Expression dans une base orthonormée directe | à la fin de la méthode « développement selon la première colonne » | L3 p.16 | déterminant développé en trois déterminants annotés
-FIGURE | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
+FIGURE FAITE (TikZ) | corps/VI.tex | R254 | VI.A.1 Définition géométrique | après la proposition « Droite et plan orthogonaux » | L5 p.6 | plan Vect(u,v) et droite Vect(n) orthogonale
+FIGURE FAITE (TikZ) | corps/VI.tex | R258 | VI.A.1 Définition géométrique | après le renvoi à la méthode « interpréter un produit vectoriel » | L6 p.6 | parallélogramme engendré par u et v, vecteur u ∧ v orthogonal au plan
+FIGURE FAITE (TikZ) | corps/VI.tex | R259 | VI.A.1 Définition géométrique | après la figure R258 | L3 p.13 | main droite : u, v, u ∧ v
+FIGURE FAITE (TikZ) | corps/VI.tex | R266 | VI.A.3 Bases orthonormées directes | après la propriété « Construction d'une base orthonormée directe » | L5 p.7 | base orthonormée directe (i, j, i ∧ j)
+FIGURE FAITE (TikZ) | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après le calcul de la norme de n | L5 p.21 | repère (O,x,y,z) avec u, v, n, w et les angles
+FIGURE FAITE (TikZ) | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après « ce qui conclut » | L5 p.21 | rotation dans le plan (i,j) envoyant sur w et n
+FIGURE FAITE (TikZ) | corps/VI.tex | R280 | VI.A.6 Calculs d'aires | après le principe et le renvoi du théorème « Aire d'un parallélogramme » | L5 p.7 | parallélogramme ABDC, angle et hauteur
+FIGURE FAITE (TikZ) | corps/VI.tex | R281 | VI.A.6 Calculs d'aires | après la remarque sur l'aire dans le plan | L3 p.17 | triangle du plan plongé dans l'espace
+FIGURE FAITE (TikZ) | corps/VI.tex | R291 | VI.B.2 Interprétation en volume | après le renvoi à la méthode « interpréter un produit mixte » | L5 p.9 | parallélépipède construit sur A, B, C, D avec la normale n
+FIGURE FAITE (TikZ) | corps/VI.tex | R294 | VI.B.3 Trilinéarité et antisymétrie | après la proposition « Antisymétrie du produit mixte » et son renvoi | L5 p.10 | flèches repérant les vecteurs échangés
+FIGURE FAITE (TikZ) | corps/VI.tex | R296 | VI.B.3 Trilinéarité et antisymétrie | à la fin de l'encadré « Rappel » (permutation circulaire) | L3 p.16 | flèches circulaires illustrant la permutation
+FIGURE FAITE (TikZ) | methodes/VI.tex | R300 | VI.B.4 Expression dans une base orthonormée directe | à la fin de la méthode « développement selon la première colonne » | L3 p.16 | déterminant développé en trois déterminants annotés
+FIGURE FAITE (TikZ) | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R269, R272, R273, R282, R283, R292, R293, R297, R307.

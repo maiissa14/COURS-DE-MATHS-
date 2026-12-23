@@ -45,6 +45,7 @@ Mention « (corrigé par rapport à la source) » : commande `\corrsource`.
 | 39 | R221 | exemples/VI.tex | L3 p.9 | 5X+7 | 5X+3 | identité de la même ligne |
 | 40 | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q (mention) | produit indexé jusqu'à q |
 | 41 | R244 | preuves/VII.tex | L1 p.13 | C dans la preuve | K | énoncé sur K |
+| 42 | mise en page (sans Rn) | corps/I.tex, corps/IV.tex, preuves/IV.tex | cours (pas la source) | \\og … \\fg (commandes non définies : guillemets absents du PDF) | « … » | 22 erreurs de compilation |
 
 ## Doublons dans `signalements/conversion.md`
 Ses lignes R1 à R15 sont des numéros d'ordre, pas des notions. Toutes reprennent une correction ci-dessus : R1→R143, R2→R218, R3→R221, R4→R167, R5→R201, R6→R75, R7→R198, R8 et R9→R193, R10→R232, R11→R120, R12→R118, R13→R2 et R44, R14→R140, R15→R128.

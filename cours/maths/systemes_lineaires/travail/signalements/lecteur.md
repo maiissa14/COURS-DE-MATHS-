@@ -22,10 +22,10 @@ C1 : deux définitions de « système échelonné » (R38, R39), programme silen
 - R53 : avec la définition de L2, le théorème suppose une permutation éventuelle des inconnues, admise par la méthode 5.3 (L2 p.6).
 
 ## Figure
-FIGURE | corps/IV.tex | R103 | IV.C.1 | après l'énoncé des trois cas (R102) | L3 p.2 | Droites sécantes, parallèles, confondues
+FIGURE FAITE (TikZ) | corps/IV.tex | R103 | IV.C.1 | après l'énoncé des trois cas (R102) | L3 p.2 | Droites sécantes, parallèles, confondues
 
 ## Exercices sans correction et manques
-- Sans correction dans les sources : R26, R32, R37, R48, R52, R64, R67, R68, R86, R89, R93.
+- Sans correction dans les sources : R26 (gardé, l'énoncé donne le résultat), R37, R48, R52, R64, R67, R68, R86, R89, R93 (écartés). R32 : corrigé trouvé, L1 p.28.
 - Sans exemple dans les sources : méthode R111 (intersection d'une droite et d'un plan).
 - Énoncés sans preuve dans les sources : R25, R35, R45, R53, R65, R69, R75, R76, R78, R79, R82.
 - Passages illisibles : aucun.

@@ -1,0 +1,102 @@
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)},x=0.75cm,y=0.8cm]
+\draw[->,>=stealth] (-0.45,0) -- (4.75,0);
+\draw[->,>=stealth] (0,-1.35) -- (0,1.6);
+\draw (1,0.06) -- (1,-0.06);
+\draw (2,0.06) -- (2,-0.06);
+\draw (3,0.06) -- (3,-0.06);
+\draw (4,0.06) -- (4,-0.06);
+\draw (0.1,-1) -- (-0.1,-1);
+\draw (0.1,1) -- (-0.1,1);
+\begin{scope}
+\clip (-0.4,-1.4) rectangle (4.4,1.55);
+\draw[thick,domain=-0.3:4.3,samples=150] plot (\x,{((\x-1)*(\x-2)*(\x-3)*(\x-4))/(24)});
+\end{scope}
+\fill (0,1) circle (1.6pt);
+\fill (1,0) circle (1.6pt);
+\fill (2,0) circle (1.6pt);
+\fill (3,0) circle (1.6pt);
+\fill (4,0) circle (1.6pt);
+\node at (2,-1.8) {$y=L_0(x)$};
+\end{scope}
+\begin{scope}[shift={(5.1,0)},x=0.75cm,y=0.8cm]
+\draw[->,>=stealth] (-0.45,0) -- (4.75,0);
+\draw[->,>=stealth] (0,-1.35) -- (0,1.6);
+\draw (1,0.06) -- (1,-0.06);
+\draw (2,0.06) -- (2,-0.06);
+\draw (3,0.06) -- (3,-0.06);
+\draw (4,0.06) -- (4,-0.06);
+\draw (0.1,-1) -- (-0.1,-1);
+\draw (0.1,1) -- (-0.1,1);
+\begin{scope}
+\clip (-0.4,-1.4) rectangle (4.4,1.55);
+\draw[thick,domain=-0.3:4.3,samples=150] plot (\x,{((\x-0)*(\x-2)*(\x-3)*(\x-4))/(-6)});
+\end{scope}
+\fill (0,0) circle (1.6pt);
+\fill (1,1) circle (1.6pt);
+\fill (2,0) circle (1.6pt);
+\fill (3,0) circle (1.6pt);
+\fill (4,0) circle (1.6pt);
+\node at (2,-1.8) {$y=L_1(x)$};
+\end{scope}
+\begin{scope}[shift={(10.2,0)},x=0.75cm,y=0.8cm]
+\draw[->,>=stealth] (-0.45,0) -- (4.75,0);
+\draw[->,>=stealth] (0,-1.35) -- (0,1.6);
+\draw (1,0.06) -- (1,-0.06);
+\draw (2,0.06) -- (2,-0.06);
+\draw (3,0.06) -- (3,-0.06);
+\draw (4,0.06) -- (4,-0.06);
+\draw (0.1,-1) -- (-0.1,-1);
+\draw (0.1,1) -- (-0.1,1);
+\begin{scope}
+\clip (-0.4,-1.4) rectangle (4.4,1.55);
+\draw[thick,domain=-0.3:4.3,samples=150] plot (\x,{((\x-0)*(\x-1)*(\x-3)*(\x-4))/(4)});
+\end{scope}
+\fill (0,0) circle (1.6pt);
+\fill (1,0) circle (1.6pt);
+\fill (2,1) circle (1.6pt);
+\fill (3,0) circle (1.6pt);
+\fill (4,0) circle (1.6pt);
+\node at (2,-1.8) {$y=L_2(x)$};
+\end{scope}
+\begin{scope}[shift={(2.55,-3.9)},x=0.75cm,y=0.8cm]
+\draw[->,>=stealth] (-0.45,0) -- (4.75,0);
+\draw[->,>=stealth] (0,-1.35) -- (0,1.6);
+\draw (1,0.06) -- (1,-0.06);
+\draw (2,0.06) -- (2,-0.06);
+\draw (3,0.06) -- (3,-0.06);
+\draw (4,0.06) -- (4,-0.06);
+\draw (0.1,-1) -- (-0.1,-1);
+\draw (0.1,1) -- (-0.1,1);
+\begin{scope}
+\clip (-0.4,-1.4) rectangle (4.4,1.55);
+\draw[thick,domain=-0.3:4.3,samples=150] plot (\x,{((\x-0)*(\x-1)*(\x-2)*(\x-4))/(-6)});
+\end{scope}
+\fill (0,0) circle (1.6pt);
+\fill (1,0) circle (1.6pt);
+\fill (2,0) circle (1.6pt);
+\fill (3,1) circle (1.6pt);
+\fill (4,0) circle (1.6pt);
+\node at (2,-1.8) {$y=L_3(x)$};
+\end{scope}
+\begin{scope}[shift={(7.65,-3.9)},x=0.75cm,y=0.8cm]
+\draw[->,>=stealth] (-0.45,0) -- (4.75,0);
+\draw[->,>=stealth] (0,-1.35) -- (0,1.6);
+\draw (1,0.06) -- (1,-0.06);
+\draw (2,0.06) -- (2,-0.06);
+\draw (3,0.06) -- (3,-0.06);
+\draw (4,0.06) -- (4,-0.06);
+\draw (0.1,-1) -- (-0.1,-1);
+\draw (0.1,1) -- (-0.1,1);
+\begin{scope}
+\clip (-0.4,-1.4) rectangle (4.4,1.55);
+\draw[thick,domain=-0.3:4.3,samples=150] plot (\x,{((\x-0)*(\x-1)*(\x-2)*(\x-3))/(24)});
+\end{scope}
+\fill (0,0) circle (1.6pt);
+\fill (1,0) circle (1.6pt);
+\fill (2,0) circle (1.6pt);
+\fill (3,0) circle (1.6pt);
+\fill (4,1) circle (1.6pt);
+\node at (2,-1.8) {$y=L_4(x)$};
+\end{scope}
+\end{tikzpicture}%

@@ -27,14 +27,14 @@ Aucune erreur (format ERREUR) repérée dans les passages de la partie I. Aucune
 - R36 : le renvoi « (Exo 16.1) » de L1 n'est pas recopié.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R3 | I.A.1 | après la remarque sur B = A + u | L1 p.1 | parallélogramme ABDC avec ses diagonales, côtés AB et CD portant u
-FIGURE | corps/I.tex | R8 | I.A.2 | après la définition de l'angle orienté (R7) | L1 p.1 | angle orienté (u, v) et sens positif
-FIGURE | corps/I.tex | R13 | I.A.3 | après la mise en garde R12 | L1 p.2 | vecteurs colinéaires u et v = (3/2)u
-FIGURE | corps/I.tex | R17 | I.B.1 | après la propriété R16 | L1 p.2 | décomposition w = x u + y v (parallélogramme)
-FIGURE | corps/I.tex | R21 | I.B.2 | après la définition des coordonnées d'un point (R20) | L4 p.2 | repère oblique, point M et ses coordonnées
-FIGURE | corps/I.tex | R21 | I.B.2 | après la figure du repère oblique | L4 p.2 | repère orthonormé, point M de coordonnées x, y
-FIGURE | corps/I.tex | R22 | I.B.2 | après les figures de R21 | L1 p.3 | repère orthonormé direct du plan
-FIGURE | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la non-unicité (R34) | L1 p.3 | point M de coordonnées polaires (r, θ) et vecteur u_θ
+FIGURE FAITE (TikZ) | corps/I.tex | R3 | I.A.1 | après la remarque sur B = A + u | L1 p.1 | parallélogramme ABDC avec ses diagonales, côtés AB et CD portant u
+FIGURE FAITE (TikZ) | corps/I.tex | R8 | I.A.2 | après la définition de l'angle orienté (R7) | L1 p.1 | angle orienté (u, v) et sens positif
+FIGURE FAITE (TikZ) | corps/I.tex | R13 | I.A.3 | après la mise en garde R12 | L1 p.2 | vecteurs colinéaires u et v = (3/2)u
+FIGURE FAITE (TikZ) | corps/I.tex | R17 | I.B.1 | après la propriété R16 | L1 p.2 | décomposition w = x u + y v (parallélogramme)
+FIGURE FAITE (TikZ) | corps/I.tex | R21 | I.B.2 | après la définition des coordonnées d'un point (R20) | L4 p.2 | repère oblique, point M et ses coordonnées
+FIGURE FAITE (TikZ) | corps/I.tex | R21 | I.B.2 | après la figure du repère oblique | L4 p.2 | repère orthonormé, point M de coordonnées x, y
+FIGURE FAITE (TikZ) | corps/I.tex | R22 | I.B.2 | après les figures de R21 | L1 p.3 | repère orthonormé direct du plan
+FIGURE FAITE (TikZ) | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la non-unicité (R34) | L1 p.3 | point M de coordonnées polaires (r, θ) et vecteur u_θ
 
 ## Partie II
 
@@ -44,7 +44,7 @@ FIGURE | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la non-unicité
 Aucune dans cette partie. Différences de forme : F5 (les deux formules de polarisation, 1/2 et 1/4, sont gardées), F7 (théorèmes d'orthogonalité et de colinéarité énoncés pour des vecteurs quelconques).
 
 ## Hors programme
-R70 (inégalité de Cauchy-Schwarz) et R89 (indépendance du déterminant) : mention « (hors programme PTSI) » dans le titre de la boîte.
+R89 (indépendance du déterminant) : mention « (hors programme PTSI et PT) » dans le titre de la boîte. R70 (Cauchy-Schwarz) : au programme PT, sans mention.
 
 ## Énoncés complétés
 - R47, produit scalaire et projeté orthogonal (L2:p1, L3:p9, L4:p3). Ajout : définition de la mesure algébrique sur une droite orientée (MN ou -MN selon le sens). Justification : L2 et L4 emploient la mesure algébrique sur la droite orientée ; L3 distingue les cas « même sens / sens contraires ».
@@ -72,17 +72,17 @@ R70 (inégalité de Cauchy-Schwarz) et R89 (indépendance du déterminant) : men
 Aucun.
 
 ## Figures à extraire
-FIGURE | exemples/II.tex | R45 | II.A.1 | après l'exemple « Produit scalaire dans un triangle équilatéral » | L1 p.4 | triangle équilatéral et angle π/3
-FIGURE | corps/II.tex | R49 | II.A.2 | après la proposition « Produit scalaire et projeté orthogonal » (R47) | L3 p.9 | projeté H de C sur (AB), deux configurations
-FIGURE | corps/II.tex | R50 | II.A.2 | après le corollaire « Projetés dans un triangle » (R48) | L3 p.9 | triangle ABC et projetés H et K
-FIGURE | corps/II.tex | R57 | II.A.3 | après la remarque sur le triangle rectangle (R56) | L1 p.6 | triangle ABC rectangle en A
-FIGURE | preuves/II.tex | R60 | II.A.4 | à la fin de la preuve du lemme R59 | L1 p.17 | lemme du produit scalaire, x = ‖v‖ cos θ
-FIGURE | corps/II.tex | R69 | II.A.6 | après la proposition « Identité du parallélogramme » (R68) | L1 p.6 | parallélogramme ABCD et ses diagonales
-FIGURE | exemples/II.tex | R75 | II.B.1 | après l'exemple R74 | L1 p.6 | angles (i,j) et (j,i)
-FIGURE | corps/II.tex | R77 | II.B.2 | après la proposition « Aire orientée d'un parallélogramme » (R76) | L1 p.7 | parallélogramme construit sur u et v, hauteur, deux orientations
-FIGURE | preuves/II.tex | R84 | II.B.4 | à la fin de la preuve du lemme R83 | L1 p.17 | lemme du produit mixte, y = ‖v‖ sin θ
-FIGURE | corps/II.tex | R88 | II.B.5 | après la remarque sur le produit en croix (R87) | L3 p.12 | schéma du produit en croix
-FIGURE | exemples/II.tex | R94 | II.C.1 | après l'exemple R93 | L1 p.8 | triangle ABC complété en parallélogramme
+FIGURE FAITE (TikZ) | exemples/II.tex | R45 | II.A.1 | après l'exemple « Produit scalaire dans un triangle équilatéral » | L1 p.4 | triangle équilatéral et angle π/3
+FIGURE FAITE (TikZ) | corps/II.tex | R49 | II.A.2 | après la proposition « Produit scalaire et projeté orthogonal » (R47) | L3 p.9 | projeté H de C sur (AB), deux configurations
+FIGURE FAITE (TikZ) | corps/II.tex | R50 | II.A.2 | après le corollaire « Projetés dans un triangle » (R48) | L3 p.9 | triangle ABC et projetés H et K
+FIGURE FAITE (TikZ) | corps/II.tex | R57 | II.A.3 | après la remarque sur le triangle rectangle (R56) | L1 p.6 | triangle ABC rectangle en A
+FIGURE FAITE (TikZ) | preuves/II.tex | R60 | II.A.4 | à la fin de la preuve du lemme R59 | L1 p.17 | lemme du produit scalaire, x = ‖v‖ cos θ
+FIGURE FAITE (TikZ) | corps/II.tex | R69 | II.A.6 | après la proposition « Identité du parallélogramme » (R68) | L1 p.6 | parallélogramme ABCD et ses diagonales
+FIGURE FAITE (TikZ) | exemples/II.tex | R75 | II.B.1 | après l'exemple R74 | L1 p.6 | angles (i,j) et (j,i)
+FIGURE FAITE (TikZ) | corps/II.tex | R77 | II.B.2 | après la proposition « Aire orientée d'un parallélogramme » (R76) | L1 p.7 | parallélogramme construit sur u et v, hauteur, deux orientations
+FIGURE FAITE (TikZ) | preuves/II.tex | R84 | II.B.4 | à la fin de la preuve du lemme R83 | L1 p.17 | lemme du produit mixte, y = ‖v‖ sin θ
+FIGURE FAITE (TikZ) | corps/II.tex | R88 | II.B.5 | après la remarque sur le produit en croix (R87) | L3 p.12 | schéma du produit en croix
+FIGURE FAITE (TikZ) | exemples/II.tex | R94 | II.C.1 | après l'exemple R93 | L1 p.8 | triangle ABC complété en parallélogramme
 
 ## Erreurs des sources
 ERREUR | R62 | preuves/II.tex | L4 p.4 | u·v = (xi + yj)·(xi + yj) = xx'(i·i) + ... | u·v = (xi + yj)·(x'i + y'j) = xx'(i·i) + ... | la suite du calcul et l'énoncé donnent xx' + yy' ; preuve de L4 non reproduite (décision : garder L1), rien à modifier dans le cours
@@ -93,6 +93,10 @@ ERREUR | R79 | corps/II.tex | L4 p.6 | Soient u et v, w deux vecteurs du plan ve
 ERREUR | R79 | preuves/II.tex | L4 p.6 | u,v) = 0 [π] (parenthèse ouvrante absente) | (u,v) = 0 [π] | même écriture dans le sens direct
 ERREUR | R86 | preuves/II.tex | L4 p.7 | det(u,v) = det(xi + yj, xi + yj) | det(u,v) = det(xi + yj, x'i + y'j) | développement de la ligne suivante ; ligne de L4 non reproduite (preuve de L1 gardée), rien à modifier dans le cours
 ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogramme ABCD | la moitié de l'aire du parallélogramme ABDC | D est défini par ABDC parallélogramme
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R70.
+- Mention réécrite en « (hors programme PTSI et PT) » : R89.
 
 ## Partie III
 
@@ -105,7 +109,7 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 
 ## Hors programme
 
-- Aucune ligne HP PTSI dans la partie III.
+- Aucune notion hors programme dans la partie III.
 
 ## Énoncés complétés ou précisés
 
@@ -127,7 +131,6 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 - Aucun.
 
 ## Exemples sans correction ou incomplets
-
 - R122 (L2 p.5) : le système d'équations paramétriques annoncé n'est pas écrit dans la source.
 - R117 à R120, R125 à R127, R131, R150 à R152, R158 à R160 : corrigés présents.
 
@@ -146,14 +149,14 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 
 ## Figures à extraire
 
-FIGURE | corps/III.tex | R100 | III.A.2 Vecteur normal | après la proposition R99 et son renvoi à la preuve | L1 p.8 | droite D passant par A, vecteur directeur u et vecteur normal n
-FIGURE | corps/III.tex | R107 | III.A.4 Médiatrice d'un segment | après le théorème R106 | L3 p.20 | médiatrice de [AB] passant par le milieu I, point M équidistant de A et de B
-FIGURE | corps/III.tex | R111 | III.B.1 Représentation paramétrique | après la proposition R110 et son renvoi à la preuve | L1 p.10 | droite D passant par A et B, vecteur AB
-FIGURE | corps/III.tex | R139 | III.C.3 Régionnement du plan | après la remarque R138 | L1 p.11 | droites L_0 (par A) et L_k0, vecteur u, demi-plan hachuré
-FIGURE | corps/III.tex | R141 | III.C.3 Régionnement du plan | après la proposition R140 | L1 p.9 | droite D, vecteur u, points M et N dans les deux demi-plans
-FIGURE | corps/III.tex | R146 | III.D.1 Projeté orthogonal sur une droite | après la proposition R145 et son renvoi à la preuve | L1 p.12 | point M_0, droite D, projeté H, point M de D, distance de M_0 à D
-FIGURE | corps/III.tex | R149 | III.D.1 Projeté orthogonal sur une droite | après le renvoi à la méthode R148 | L3 p.27 | schémas du projeté H dans les trois situations (droite du plan, plan, droite de l'espace) ; figure à rappeler en VIII
-FIGURE | corps/III.tex | R156 | III.D.2 Distance d'un point à une droite | après la proposition R155 et son renvoi à la preuve | L1 p.13 | parallélogramme construit sur u et AM_0, hauteur M_0H
+FIGURE FAITE (TikZ) | corps/III.tex | R100 | III.A.2 Vecteur normal | après la proposition R99 et son renvoi à la preuve | L1 p.8 | droite D passant par A, vecteur directeur u et vecteur normal n
+FIGURE FAITE (TikZ) | corps/III.tex | R107 | III.A.4 Médiatrice d'un segment | après le théorème R106 | L3 p.20 | médiatrice de [AB] passant par le milieu I, point M équidistant de A et de B
+FIGURE FAITE (TikZ) | corps/III.tex | R111 | III.B.1 Représentation paramétrique | après la proposition R110 et son renvoi à la preuve | L1 p.10 | droite D passant par A et B, vecteur AB
+FIGURE FAITE (TikZ) | corps/III.tex | R139 | III.C.3 Régionnement du plan | après la remarque R138 | L1 p.11 | droites L_0 (par A) et L_k0, vecteur u, demi-plan hachuré
+FIGURE FAITE (TikZ) | corps/III.tex | R141 | III.C.3 Régionnement du plan | après la proposition R140 | L1 p.9 | droite D, vecteur u, points M et N dans les deux demi-plans
+FIGURE FAITE (TikZ) | corps/III.tex | R146 | III.D.1 Projeté orthogonal sur une droite | après la proposition R145 et son renvoi à la preuve | L1 p.12 | point M_0, droite D, projeté H, point M de D, distance de M_0 à D
+FIGURE FAITE (TikZ) | corps/III.tex | R149 | III.D.1 Projeté orthogonal sur une droite | après le renvoi à la méthode R148 | L3 p.27 | schémas du projeté H dans les trois situations (droite du plan, plan, droite de l'espace) ; figure à rappeler en VIII
+FIGURE FAITE (TikZ) | corps/III.tex | R156 | III.D.2 Distance d'un point à une droite | après la proposition R155 et son renvoi à la preuve | L1 p.13 | parallélogramme construit sur u et AM_0, hauteur M_0H
 
 ## Erreurs repérées (recopiées telles quelles, non corrigées)
 
@@ -193,14 +196,14 @@ ERREUR | R187 | exemples/IV.tex | L4 p.16 | d(M,D3) = ... | d(Ω,D3) = ... | le 
 ERREUR | R190 | corps/IV.tex | L3 p.21 | M appartient à C si et seulement si AM·AΩ = 0 | M appartient à la tangente à C en A si et seulement si AM·AΩ = 0 | titre « Tangente à un cercle », définition juste au-dessus et L1 p.15
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R164 | IV.A.1 | après la définition « Diamètre d'un cercle » | L1 p.13 | cercle C(Ω,R), diamètre [AB] et rayon R
-FIGURE | corps/IV.tex | R175 | IV.A.3 | après le renvoi à la preuve de la représentation paramétrique | L2 p.4 | cercle de centre Ω, rayon R, point M repéré par l'angle θ
-FIGURE | corps/IV.tex | R178 | IV.A.4 | après le rappel du collège | L1 p.15 | cercle de diamètre [AB], centre Ω, triangle AMB rectangle en M
-FIGURE | exemples/IV.tex | R182 | IV.A.5 | après l'exemple « Cercle circonscrit à un triangle » | L1 p.14 | triangle ABC, cercle circonscrit de centre Ω et médiatrices
-FIGURE | corps/IV.tex | R184 | IV.B.1 | après le renvoi à la preuve de l'intersection droite et cercle | L1 p.15 | trois positions relatives d'une droite et d'un cercle
-FIGURE | preuves/IV.tex | R185 | IV.B.1 | après la preuve de l'intersection droite et cercle | L1 p.18 | cercle, droite D, point M, projeté H, distance, rayon
-FIGURE | corps/IV.tex | R194 | IV.B.3 | après le renvoi à la preuve de l'intersection de deux cercles | L1 p.16 | deux cercles sécants en A et B, droite D
-FIGURE | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de deux cercles » | L1 p.16 | cercles C1 et C2, droite D, points M1 et M2
+FIGURE FAITE (TikZ) | corps/IV.tex | R164 | IV.A.1 | après la définition « Diamètre d'un cercle » | L1 p.13 | cercle C(Ω,R), diamètre [AB] et rayon R
+FIGURE FAITE (TikZ) | corps/IV.tex | R175 | IV.A.3 | après le renvoi à la preuve de la représentation paramétrique | L2 p.4 | cercle de centre Ω, rayon R, point M repéré par l'angle θ
+FIGURE FAITE (TikZ) | corps/IV.tex | R178 | IV.A.4 | après le rappel du collège | L1 p.15 | cercle de diamètre [AB], centre Ω, triangle AMB rectangle en M
+FIGURE FAITE (TikZ) | exemples/IV.tex | R182 | IV.A.5 | après l'exemple « Cercle circonscrit à un triangle » | L1 p.14 | triangle ABC, cercle circonscrit de centre Ω et médiatrices
+FIGURE FAITE (TikZ) | corps/IV.tex | R184 | IV.B.1 | après le renvoi à la preuve de l'intersection droite et cercle | L1 p.15 | trois positions relatives d'une droite et d'un cercle
+FIGURE FAITE (TikZ) | preuves/IV.tex | R185 | IV.B.1 | après la preuve de l'intersection droite et cercle | L1 p.18 | cercle, droite D, point M, projeté H, distance, rayon
+FIGURE FAITE (TikZ) | corps/IV.tex | R194 | IV.B.3 | après le renvoi à la preuve de l'intersection de deux cercles | L1 p.16 | deux cercles sécants en A et B, droite D
+FIGURE FAITE (TikZ) | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de deux cercles » | L1 p.16 | cercles C1 et C2, droite D, points M1 et M2
 
 ## Partie IX
 
@@ -216,7 +219,7 @@ FIGURE | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de d
 - R412, caractérisation du plan tangent (L3 p.24) : même ajout R > 0, même justification.
 - R416, intersection de deux sphères : la remarque tirée de L6 p.4 précise « cercle (pour deux sphères non confondues) », à cause du cas des sphères confondues traité par L5 p.19.
 
-## Lignes marquées HP PTSI seul (aucune mention dans le cours)
+## Lignes sans mention hors programme (au programme)
 - R396, boule de centre Ω et de rayon R.
 - R397, inéquation cartésienne d'une boule.
 
@@ -232,9 +235,9 @@ FIGURE | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de d
 - Renvoi « Exo 17.10 » (L5 p.19) non recopié.
 
 ## Figures à extraire
-FIGURE | latex/corps/IX.tex | R395 | IX.A.1 Sphère et boule | après la remarque sur les deux définitions de la sphère | L3 p.19 | sphère de centre Ω et de rayon R, point M
-FIGURE | latex/corps/IX.tex | R407 | IX.B.1 Sphère et plan | après le renvoi à la preuve de la proposition « Intersection d'une sphère et d'un plan » | L5 p.18 | coupe d'une sphère S de centre Ω par un plan P
-FIGURE | latex/corps/IX.tex | R413 | IX.B.2 Plan tangent à une sphère | après le corollaire « Caractérisation du plan tangent en un point » | L3 p.24 | sphère de centre Ω et plan tangent en A
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R395 | IX.A.1 Sphère et boule | après la remarque sur les deux définitions de la sphère | L3 p.19 | sphère de centre Ω et de rayon R, point M
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R407 | IX.B.1 Sphère et plan | après le renvoi à la preuve de la proposition « Intersection d'une sphère et d'un plan » | L5 p.18 | coupe d'une sphère S de centre Ω par un plan P
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R413 | IX.B.2 Plan tangent à une sphère | après le corollaire « Caractérisation du plan tangent en un point » | L3 p.24 | sphère de centre Ω et plan tangent en A
 
 ## Erreurs repérées
 ERREUR | R393 | corps/IX.tex | L7 p.12 | Soient Ω un point du plan... l'ensemble des points M du plan | Soient Ω un point de l'espace... l'ensemble des points M de l'espace | titre « Sphère » et proposition 16.24
@@ -268,7 +271,6 @@ ERREUR | R252 | corps/V.tex | L3 p.11 | coordonnées de deux vecteurs i = (a,b) 
 - R247 (L3 p.11) : u non nul pour la formule avec le cosinus (l'angle n'est défini que pour des vecteurs non nuls).
 
 ## Exemples sans correction
-
 - R241 (L5 p.6, L3 p.8) : identités énoncées sans démonstration (L5 renvoie à un exercice absent des sources).
 
 ## Changements de notation
@@ -283,16 +285,20 @@ ERREUR | R252 | corps/V.tex | L3 p.11 | coordonnées de deux vecteurs i = (a,b) 
 
 ## Figures à extraire
 
-FIGURE | corps/V.tex | R206 | V.A.2 Coplanarité, bases et repères | après la remarque sur le parallélépipède (suit R205) | L3 p.9 | décomposition d'un vecteur dans une base de l'espace
-FIGURE | corps/V.tex | R208 | V.A.2 Coplanarité, bases et repères | après la définition des bases orthonormées (R207) | L5 p.3 | règle des trois doigts de la main droite
-FIGURE | corps/V.tex | R211 | V.A.3 Coordonnées d'un point | après la définition des coordonnées cartésiennes (R210) | L7 p.2 | coordonnées cartésiennes d'un point de l'espace
-FIGURE | corps/V.tex | R223 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la remarque sur les autres systèmes (R222) | L5 p.4 | coordonnées cylindriques d'un point
-FIGURE | corps/V.tex | R224 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la figure R223 | L6 p.5 | deux coupes, plans (O,k,OM) et (O,i,j)
-FIGURE | corps/V.tex | R229 | V.B.3 Orientation d'un plan de l'espace | après la définition R228 | L6 p.5 | plan orienté par sa normale
-FIGURE | preuves/V.tex | R236 | V.C.2 Orthogonalité, symétrie et bilinéarité | à la fin de la preuve du lemme R235 (Annexe A) | L5 p.20 | lemme du produit scalaire dans l'espace
-FIGURE | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une droite | après la définition R244 | L3 p.10 | décomposition selon un plan et une droite
-FIGURE | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
-FIGURE | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
+FIGURE FAITE (TikZ) | corps/V.tex | R206 | V.A.2 Coplanarité, bases et repères | après la remarque sur le parallélépipède (suit R205) | L3 p.9 | décomposition d'un vecteur dans une base de l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R208 | V.A.2 Coplanarité, bases et repères | après la définition des bases orthonormées (R207) | L5 p.3 | règle des trois doigts de la main droite
+FIGURE FAITE (TikZ) | corps/V.tex | R211 | V.A.3 Coordonnées d'un point | après la définition des coordonnées cartésiennes (R210) | L7 p.2 | coordonnées cartésiennes d'un point de l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R223 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la remarque sur les autres systèmes (R222) | L5 p.4 | coordonnées cylindriques d'un point
+FIGURE FAITE (TikZ) | corps/V.tex | R224 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la figure R223 | L6 p.5 | deux coupes, plans (O,k,OM) et (O,i,j)
+FIGURE FAITE (TikZ) | corps/V.tex | R229 | V.B.3 Orientation d'un plan de l'espace | après la définition R228 | L6 p.5 | plan orienté par sa normale
+FIGURE FAITE (TikZ) | preuves/V.tex | R236 | V.C.2 Orthogonalité, symétrie et bilinéarité | à la fin de la preuve du lemme R235 (Annexe A) | L5 p.20 | lemme du produit scalaire dans l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une droite | après la définition R244 | L3 p.10 | décomposition selon un plan et une droite
+FIGURE FAITE (TikZ) | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
+FIGURE FAITE (TikZ) | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R228, R243, R246, R250, R252.
+- Mention réécrite en « (hors programme PTSI et PT) » : R222, R234, R237, R238.
 
 ## Partie VI
 
@@ -325,7 +331,6 @@ FIGURE | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le 
 - Renvois aux pages et exercices des livres remplacés par les numéros du cours ou supprimés.
 
 ## Exemples sans correction, résultats sans preuve
-
 - R267 (L5 p.7, L7 p.5) : exemple sans correction dans la source (résultats seulement énoncés).
 - R283 (L3 p.14) : formule du double produit vectoriel donnée comme exercice, sans preuve.
 - R304, R306, R307, R262 : aucune preuve dans les sources.
@@ -344,19 +349,22 @@ ERREUR | R292 | corps/VI.tex | L6 p.2 | Le produit vectoriel est trilinéaire et
 
 ## Figures à extraire
 
-FIGURE | corps/VI.tex | R254 | VI.A.1 Définition géométrique | après la proposition « Droite et plan orthogonaux » | L5 p.6 | plan Vect(u,v) et droite Vect(n) orthogonale
-FIGURE | corps/VI.tex | R258 | VI.A.1 Définition géométrique | après le renvoi à la méthode « interpréter un produit vectoriel » | L6 p.6 | parallélogramme engendré par u et v, vecteur u ∧ v orthogonal au plan
-FIGURE | corps/VI.tex | R259 | VI.A.1 Définition géométrique | après la figure R258 | L3 p.13 | main droite : u, v, u ∧ v
-FIGURE | corps/VI.tex | R266 | VI.A.3 Bases orthonormées directes | après la propriété « Construction d'une base orthonormée directe » | L5 p.7 | base orthonormée directe (i, j, i ∧ j)
-FIGURE | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après le calcul de la norme de n | L5 p.21 | repère (O,x,y,z) avec u, v, n, w et les angles
-FIGURE | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après « ce qui conclut » | L5 p.21 | rotation dans le plan (i,j) envoyant sur w et n
-FIGURE | corps/VI.tex | R280 | VI.A.6 Calculs d'aires | après le principe et le renvoi du théorème « Aire d'un parallélogramme » | L5 p.7 | parallélogramme ABDC, angle et hauteur
-FIGURE | corps/VI.tex | R281 | VI.A.6 Calculs d'aires | après la remarque sur l'aire dans le plan | L3 p.17 | triangle du plan plongé dans l'espace
-FIGURE | corps/VI.tex | R291 | VI.B.2 Interprétation en volume | après le renvoi à la méthode « interpréter un produit mixte » | L5 p.9 | parallélépipède construit sur A, B, C, D avec la normale n
-FIGURE | corps/VI.tex | R294 | VI.B.3 Trilinéarité et antisymétrie | après la proposition « Antisymétrie du produit mixte » et son renvoi | L5 p.10 | flèches repérant les vecteurs échangés
-FIGURE | corps/VI.tex | R296 | VI.B.3 Trilinéarité et antisymétrie | à la fin de l'encadré « Rappel » (permutation circulaire) | L3 p.16 | flèches circulaires illustrant la permutation
-FIGURE | methodes/VI.tex | R300 | VI.B.4 Expression dans une base orthonormée directe | à la fin de la méthode « développement selon la première colonne » | L3 p.16 | déterminant développé en trois déterminants annotés
-FIGURE | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
+FIGURE FAITE (TikZ) | corps/VI.tex | R254 | VI.A.1 Définition géométrique | après la proposition « Droite et plan orthogonaux » | L5 p.6 | plan Vect(u,v) et droite Vect(n) orthogonale
+FIGURE FAITE (TikZ) | corps/VI.tex | R258 | VI.A.1 Définition géométrique | après le renvoi à la méthode « interpréter un produit vectoriel » | L6 p.6 | parallélogramme engendré par u et v, vecteur u ∧ v orthogonal au plan
+FIGURE FAITE (TikZ) | corps/VI.tex | R259 | VI.A.1 Définition géométrique | après la figure R258 | L3 p.13 | main droite : u, v, u ∧ v
+FIGURE FAITE (TikZ) | corps/VI.tex | R266 | VI.A.3 Bases orthonormées directes | après la propriété « Construction d'une base orthonormée directe » | L5 p.7 | base orthonormée directe (i, j, i ∧ j)
+FIGURE FAITE (TikZ) | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après le calcul de la norme de n | L5 p.21 | repère (O,x,y,z) avec u, v, n, w et les angles
+FIGURE FAITE (TikZ) | preuves/VI.tex | R271 | VI.A.4 Antisymétrie et bilinéarité | preuve du lemme, après « ce qui conclut » | L5 p.21 | rotation dans le plan (i,j) envoyant sur w et n
+FIGURE FAITE (TikZ) | corps/VI.tex | R280 | VI.A.6 Calculs d'aires | après le principe et le renvoi du théorème « Aire d'un parallélogramme » | L5 p.7 | parallélogramme ABDC, angle et hauteur
+FIGURE FAITE (TikZ) | corps/VI.tex | R281 | VI.A.6 Calculs d'aires | après la remarque sur l'aire dans le plan | L3 p.17 | triangle du plan plongé dans l'espace
+FIGURE FAITE (TikZ) | corps/VI.tex | R291 | VI.B.2 Interprétation en volume | après le renvoi à la méthode « interpréter un produit mixte » | L5 p.9 | parallélépipède construit sur A, B, C, D avec la normale n
+FIGURE FAITE (TikZ) | corps/VI.tex | R294 | VI.B.3 Trilinéarité et antisymétrie | après la proposition « Antisymétrie du produit mixte » et son renvoi | L5 p.10 | flèches repérant les vecteurs échangés
+FIGURE FAITE (TikZ) | corps/VI.tex | R296 | VI.B.3 Trilinéarité et antisymétrie | à la fin de l'encadré « Rappel » (permutation circulaire) | L3 p.16 | flèches circulaires illustrant la permutation
+FIGURE FAITE (TikZ) | methodes/VI.tex | R300 | VI.B.4 Expression dans une base orthonormée directe | à la fin de la méthode « développement selon la première colonne » | L3 p.16 | déterminant développé en trois déterminants annotés
+FIGURE FAITE (TikZ) | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R269, R272, R273, R282, R283, R292, R293, R297, R307.
 
 ## Partie VII
 
@@ -382,7 +390,6 @@ Aucune contradiction Cn dans les lignes R308 à R360.
 R313, R318, R333, R336, R338 (admis par L5 p.14), R339 (admis par L5 p.14), R355, R358, R359. La preuve de R315 reprend les justifications de L5 p.12-13 ; le paragraphe de L3 p.25 sur la non-proportionnalité sert de preuve à R340.
 
 ## Passages illisibles, exemples sans correction
-
 Aucun. L6 p.3 écrit « Si u et u sont les vecteurs de coordonnées » (R317) : coquille non reproduite, l'énoncé mixte ne reprend pas cette phrase.
 
 ## Changements de notation
@@ -395,12 +402,12 @@ Aucun. L6 p.3 écrit « Si u et u sont les vecteurs de coordonnées » (R317) : 
 
 ## Figures à extraire
 
-FIGURE | corps/VII.tex | R314 | VII.A.2 | après la remarque « Tout vecteur u qui vérifie u·n = 0 est parallèle au plan » | L5 p.11 | plan A+Vect(u,v), point M et droite A+Vect(n)
-FIGURE | corps/VII.tex | R314 | VII.A.2 | juste après la figure de la page 11 | L5 p.12 | plan (ABC) avec la normale AB∧AC
-FIGURE | methodes/VII.tex | R325 | VII.A.5 | dans la méthode « Déterminer une équation cartésienne d'un plan », après la liste des trois cas | L6 p.7 | trois définitions d'un plan (point et normale ; point et deux vecteurs ; trois points)
-FIGURE | corps/VII.tex | R341 | VII.B.3 | après le renvoi à la preuve de la remarque sur la non-proportionnalité | L5 p.14 | deux plans sécants suivant D, normales n, n' et n∧n'
-FIGURE | corps/VII.tex | R342 | VII.B.3 | juste après la figure des deux plans sécants | L3 p.25 | deux plans parallèles et leurs normales n et n'
-FIGURE | corps/VII.tex | R360 | VII.C.5 | après le théorème « Caractérisation du plan médiateur d'un segment » | L3 p.24 | plan médiateur de [AB], milieu I, point M équidistant de A et B (hors programme PTSI)
+FIGURE FAITE (TikZ) | corps/VII.tex | R314 | VII.A.2 | après la remarque « Tout vecteur u qui vérifie u·n = 0 est parallèle au plan » | L5 p.11 | plan A+Vect(u,v), point M et droite A+Vect(n)
+FIGURE FAITE (TikZ) | corps/VII.tex | R314 | VII.A.2 | juste après la figure de la page 11 | L5 p.12 | plan (ABC) avec la normale AB∧AC
+FIGURE FAITE (TikZ) | methodes/VII.tex | R325 | VII.A.5 | dans la méthode « Déterminer une équation cartésienne d'un plan », après la liste des trois cas | L6 p.7 | trois définitions d'un plan (point et normale ; point et deux vecteurs ; trois points)
+FIGURE FAITE (TikZ) | corps/VII.tex | R341 | VII.B.3 | après le renvoi à la preuve de la remarque sur la non-proportionnalité | L5 p.14 | deux plans sécants suivant D, normales n, n' et n∧n'
+FIGURE FAITE (TikZ) | corps/VII.tex | R342 | VII.B.3 | juste après la figure des deux plans sécants | L3 p.25 | deux plans parallèles et leurs normales n et n'
+FIGURE FAITE (TikZ) | corps/VII.tex | R360 | VII.C.5 | après le théorème « Caractérisation du plan médiateur d'un segment » | L3 p.24 | plan médiateur de [AB], milieu I, point M équidistant de A et B (hors programme PTSI)
 
 ## Erreurs et incohérences des sources (recopiées telles quelles)
 
@@ -414,6 +421,9 @@ ERREUR | R333 | corps/VII.tex | L7 p.10 | la donnée de deux points non alignés
 ERREUR | R346 | exemples/VII.tex | L5 p.14 | u ∧ AM = 0 (réel) | u ∧ AM = vecteur nul | un produit vectoriel est un vecteur
 ERREUR | R352 | corps/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | l'énoncé définit D1 = A + Vect(u) et D2 = B + Vect(v)
 ERREUR | R352 | methodes/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | la méthode définit D1 = A + Vect(u) et D2 = B + Vect(v)
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R357, R358, R359.
 
 ## Partie VIII
 
@@ -436,11 +446,11 @@ ERREUR | R389 | exemples/VIII.tex | L6 p.9 | les coordonnées (x_{H_2},y_{H_2},z
 
 ## Figures à extraire
 
-FIGURE | corps/VIII.tex | R363 | VIII.A.1 | après la conséquence sur le vecteur AH (R362) | L5 p.15 | projeté orthogonal d'un point sur une droite et distance
-FIGURE | corps/VIII.tex | R367 | VIII.A.2 | après la conséquence sur le vecteur MH (R366) | L5 p.16 | projeté orthogonal d'un point sur un plan
-FIGURE | preuves/VIII.tex | R374 | VIII.B.1 | à la fin de la première preuve de R373 | L5 p.16 | parallélogramme construit sur u et AM0
-FIGURE | preuves/VIII.tex | R381 | VIII.B.2 | à la fin de la première preuve de R380 | L5 p.17 | parallélépipède et hauteur
-FIGURE | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 | perpendiculaire commune à deux droites
+FIGURE FAITE (TikZ) | corps/VIII.tex | R363 | VIII.A.1 | après la conséquence sur le vecteur AH (R362) | L5 p.15 | projeté orthogonal d'un point sur une droite et distance
+FIGURE FAITE (TikZ) | corps/VIII.tex | R367 | VIII.A.2 | après la conséquence sur le vecteur MH (R366) | L5 p.16 | projeté orthogonal d'un point sur un plan
+FIGURE FAITE (TikZ) | preuves/VIII.tex | R374 | VIII.B.1 | à la fin de la première preuve de R373 | L5 p.16 | parallélogramme construit sur u et AM0
+FIGURE FAITE (TikZ) | preuves/VIII.tex | R381 | VIII.B.2 | à la fin de la première preuve de R380 | L5 p.17 | parallélépipède et hauteur
+FIGURE FAITE (TikZ) | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 | perpendiculaire commune à deux droites
 
 ## Changements de notation
 
@@ -453,7 +463,6 @@ FIGURE | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 
 
 ## Autres
 
-- Lignes marquées `HP PTSI` seul (ancienne marque du tableau) : R386, R388, R389, R390, R391, R392 ; conformément à la règle actuelle, aucune mention hors programme dans le cours. Même marque pour le plan médiateur (R357, partie VII) cité dans la remarque R371 : pas de mention.
 
 - Aucun énoncé complété au sens des décisions ; R365 réunit L6 (existence, unicité) et L5 (point le plus proche), L5 construisant H comme intersection de la perpendiculaire.
 - R365 : existence et unicité sans preuve dans les sources ; seule la preuve du point le plus proche est donnée. R362, R366, R386, R392 : sans preuve dans les sources.
@@ -461,13 +470,16 @@ FIGURE | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 
 - R377, méthode 3 : la source écrit d(M_0,D)^2 = ||M_0M||^2 avant de prendre le minimum (abus d'écriture conservé).
 - Fautes de frappe de français corrigées (« On a obtient » L7 p.10, « Prend » L7 p.23).
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention « (hors programme PTSI et PT) » ajoutée : R386, R388, R389, R390, R391, R392.
+
 ## Partie X
 
 # Signalements : partie X (Transformations vectorielles)
 
 19 lignes traitées (R417 à R435). Aucune contradiction, aucun passage illisible, aucun exercice écarté, aucune erreur de source repérée. Les passages ne donnent ni preuve, ni exemple, ni méthode pour ces lignes.
 
-## Lignes marquées `HP PTSI` seul (aucune mention dans le cours, règle de l'agent 3)
+## Lignes sans mention hors programme (au programme)
 
 R420, R421, R422, R424, R425, R426, R427, R429, R430, R431, R433, R434, R435.
 
@@ -492,10 +504,10 @@ R420, R421, R422, R424, R425, R426, R427, R429, R430, R431, R433, R434, R435.
 
 ## Figures à extraire
 
-FIGURE | corps/X.tex | R418 | X.A.1 | après la définition « Rotation vectorielle du plan » (R417) | L4 p. 8 | vecteur u et son image v = r(u), angle θ
-FIGURE | corps/X.tex | R423 | X.A.2 | après la définition « Symétrie vectorielle du plan » (R422) | L4 p. 9 | symétrie d'axe D dirigé par K, vecteurs u et v = s(u), angles α égaux
-FIGURE | corps/X.tex | R428 | X.B.1 | après la définition « Rotation vectorielle de l'espace » (R427) | L7 p. 13 | rotation d'axe D orienté par K, vecteurs u, r(u), p(u), r_θ(p(u)), angle θ
-FIGURE | corps/X.tex | R432 | X.B.2 | après la définition « Réflexion vectorielle de l'espace » (R431) | L7 p. 14 | réflexion par rapport au plan P de normale K : u, p(u), s(u)
+FIGURE FAITE (TikZ) | corps/X.tex | R418 | X.A.1 | après la définition « Rotation vectorielle du plan » (R417) | L4 p. 8 | vecteur u et son image v = r(u), angle θ
+FIGURE FAITE (TikZ) | corps/X.tex | R423 | X.A.2 | après la définition « Symétrie vectorielle du plan » (R422) | L4 p. 9 | symétrie d'axe D dirigé par K, vecteurs u et v = s(u), angles α égaux
+FIGURE FAITE (TikZ) | corps/X.tex | R428 | X.B.1 | après la définition « Rotation vectorielle de l'espace » (R427) | L7 p. 13 | rotation d'axe D orienté par K, vecteurs u, r(u), p(u), r_θ(p(u)), angle θ
+FIGURE FAITE (TikZ) | corps/X.tex | R432 | X.B.2 | après la définition « Réflexion vectorielle de l'espace » (R431) | L7 p. 14 | réflexion par rapport au plan P de normale K : u, p(u), s(u)
 
 ## Partie conversion
 

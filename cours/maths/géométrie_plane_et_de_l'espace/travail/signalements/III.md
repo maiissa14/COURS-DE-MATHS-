@@ -7,7 +7,7 @@
 
 ## Hors programme
 
-- Aucune ligne HP PTSI dans la partie III.
+- Aucune notion hors programme dans la partie III.
 
 ## Énoncés complétés ou précisés
 
@@ -29,7 +29,6 @@
 - Aucun.
 
 ## Exemples sans correction ou incomplets
-
 - R122 (L2 p.5) : le système d'équations paramétriques annoncé n'est pas écrit dans la source.
 - R117 à R120, R125 à R127, R131, R150 à R152, R158 à R160 : corrigés présents.
 
@@ -48,14 +47,14 @@
 
 ## Figures à extraire
 
-FIGURE | corps/III.tex | R100 | III.A.2 Vecteur normal | après la proposition R99 et son renvoi à la preuve | L1 p.8 | droite D passant par A, vecteur directeur u et vecteur normal n
-FIGURE | corps/III.tex | R107 | III.A.4 Médiatrice d'un segment | après le théorème R106 | L3 p.20 | médiatrice de [AB] passant par le milieu I, point M équidistant de A et de B
-FIGURE | corps/III.tex | R111 | III.B.1 Représentation paramétrique | après la proposition R110 et son renvoi à la preuve | L1 p.10 | droite D passant par A et B, vecteur AB
-FIGURE | corps/III.tex | R139 | III.C.3 Régionnement du plan | après la remarque R138 | L1 p.11 | droites L_0 (par A) et L_k0, vecteur u, demi-plan hachuré
-FIGURE | corps/III.tex | R141 | III.C.3 Régionnement du plan | après la proposition R140 | L1 p.9 | droite D, vecteur u, points M et N dans les deux demi-plans
-FIGURE | corps/III.tex | R146 | III.D.1 Projeté orthogonal sur une droite | après la proposition R145 et son renvoi à la preuve | L1 p.12 | point M_0, droite D, projeté H, point M de D, distance de M_0 à D
-FIGURE | corps/III.tex | R149 | III.D.1 Projeté orthogonal sur une droite | après le renvoi à la méthode R148 | L3 p.27 | schémas du projeté H dans les trois situations (droite du plan, plan, droite de l'espace) ; figure à rappeler en VIII
-FIGURE | corps/III.tex | R156 | III.D.2 Distance d'un point à une droite | après la proposition R155 et son renvoi à la preuve | L1 p.13 | parallélogramme construit sur u et AM_0, hauteur M_0H
+FIGURE FAITE (TikZ) | corps/III.tex | R100 | III.A.2 Vecteur normal | après la proposition R99 et son renvoi à la preuve | L1 p.8 | droite D passant par A, vecteur directeur u et vecteur normal n
+FIGURE FAITE (TikZ) | corps/III.tex | R107 | III.A.4 Médiatrice d'un segment | après le théorème R106 | L3 p.20 | médiatrice de [AB] passant par le milieu I, point M équidistant de A et de B
+FIGURE FAITE (TikZ) | corps/III.tex | R111 | III.B.1 Représentation paramétrique | après la proposition R110 et son renvoi à la preuve | L1 p.10 | droite D passant par A et B, vecteur AB
+FIGURE FAITE (TikZ) | corps/III.tex | R139 | III.C.3 Régionnement du plan | après la remarque R138 | L1 p.11 | droites L_0 (par A) et L_k0, vecteur u, demi-plan hachuré
+FIGURE FAITE (TikZ) | corps/III.tex | R141 | III.C.3 Régionnement du plan | après la proposition R140 | L1 p.9 | droite D, vecteur u, points M et N dans les deux demi-plans
+FIGURE FAITE (TikZ) | corps/III.tex | R146 | III.D.1 Projeté orthogonal sur une droite | après la proposition R145 et son renvoi à la preuve | L1 p.12 | point M_0, droite D, projeté H, point M de D, distance de M_0 à D
+FIGURE FAITE (TikZ) | corps/III.tex | R149 | III.D.1 Projeté orthogonal sur une droite | après le renvoi à la méthode R148 | L3 p.27 | schémas du projeté H dans les trois situations (droite du plan, plan, droite de l'espace) ; figure à rappeler en VIII
+FIGURE FAITE (TikZ) | corps/III.tex | R156 | III.D.2 Distance d'un point à une droite | après la proposition R155 et son renvoi à la preuve | L1 p.13 | parallélogramme construit sur u et AM_0, hauteur M_0H
 
 ## Erreurs repérées (recopiées telles quelles, non corrigées)
 

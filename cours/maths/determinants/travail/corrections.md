@@ -1,6 +1,6 @@
 # Corrections — Déterminants
 
-35 corrections appliquées, 3 signalements non corrigés. La mention « (corrigé par rapport à la source) » figure dans le cours pour R58, R70, R279, R284, R400, R446 et R452.
+36 corrections appliquées, 2 signalements non corrigés. La mention « (corrigé par rapport à la source) » figure dans le cours pour R58, R70, R279, R284, R400, R446 et R452.
 
 ## Corrigées
 
@@ -41,11 +41,11 @@
 | 36 | R446 | corps/VI.tex | L5 p.19 | « pour 1 ⩽ j ⩽ n » | « pour 1 ⩽ j ⩽ p » | les vecteurs sont v₁, …, v_p |
 | 37 | R450 | preuves/VI.tex | L6 p.11 | « P ∈ GL_n(ℂ) » | « P ∈ GL_n(𝕂) » | A et B sont dans M_n(𝕂), semblables dans M_n(𝕂) |
 | 38 | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition sur n | ajouter « pour n ⩾ 2 » (si n = 1, sp(J) = {1}) | χ_J = X^{n−1}(X − n) |
+| 27 | R256 | figures/R256.tex | L3 p.8 | ligne i de la matrice : a_{i,1}, a_{i,j}, a_{i,1} | a_{i,1}, a_{i,j}, a_{i,n} | corrigé en dessinant la figure |
 
 ## Signalées non corrigées
 
 | n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |
 |---|---|---|---|---|---|---|
 | 14 | R118 | corps/II.tex | L3 p.4 | « linéarité par rapport à la première ligne » (non reprise : énoncé rédigé pour la colonne j, selon la décision) | « première colonne » | rien à corriger : la phrase de la source n'est pas reprise dans le cours |
-| 27 | R256 | corps/III.tex (figure) | L3 p.8 | ligne i de la matrice : a_{i,1}, a_{i,j}, a_{i,1} | a_{i,1}, a_{i,j}, a_{i,n} | la figure n'est pas encore extraite (texte « Figure à extraire » seul) ; à corriger lors de l'extraction |
 | 32 | R354 | corps/IV.tex | L4 p.11 | « f ∈ GL(E) est un automorphisme si et seulement si… » | « f ∈ L(E) » | rien à corriger : le cours écrit déjà « f ∈ L(E) » |

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=stealth,scale=0.72]
+\draw[black!30,very thin] (-1,-1) grid (3,3);
+\draw[->] (-1,0) -- (3.3,0);
+\draw[->] (0,-1) -- (0,3.3);
+\fill[black!18,fill opacity=0.8] (0,0) -- (0.000,1.500) -- (2.000,1.500) -- (2.000,0.000) -- cycle;
+\draw (0.000,1.500) -- (2.000,1.500) -- (2.000,0.000);
+\draw[->,very thick] (0.000,0.000) -- (0.000,1.500) node[left] {};
+\draw[->,very thick] (0.000,0.000) -- (2.000,0.000) node[below] {};
+\node at (1.00,-1.60) {$\det=-3$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[>=stealth,scale=0.72]
+\draw[black!30,very thin] (-1,-1) grid (3,3);
+\draw[->] (-1,0) -- (3.3,0);
+\draw[->] (0,-1) -- (0,3.3);
+\fill[black!18,fill opacity=0.8] (0,0) -- (2.000,0.500) -- (2.000,1.500) -- (0.000,1.000) -- cycle;
+\draw (2.000,0.500) -- (2.000,1.500) -- (0.000,1.000);
+\draw[->,very thick] (0.000,0.000) -- (2.000,0.500) node[below right] {};
+\draw[->,very thick] (0.000,0.000) -- (0.000,1.000) node[left] {};
+\node at (1.00,-1.60) {$\det=2$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[>=stealth,scale=0.72]
+\draw[black!30,very thin] (-2,-1) grid (3,4);
+\draw[->] (-2,0) -- (3.3,0);
+\draw[->] (0,-1) -- (0,4.3);
+\fill[black!18,fill opacity=0.8] (0,0) -- (1.813,0.845) -- (0.967,2.658) -- (-0.845,1.813) -- cycle;
+\draw (1.813,0.845) -- (0.967,2.658) -- (-0.845,1.813);
+\draw[->,very thick] (0.000,0.000) -- (1.813,0.845) node[right] {};
+\draw[->,very thick] (0.000,0.000) -- (-0.845,1.813) node[left] {};
+\node at (0.50,-1.60) {$\det=4$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[>=stealth,scale=0.72]
+\draw[black!30,very thin] (-1,-1) grid (3,3);
+\draw[->] (-1,0) -- (3.3,0);
+\draw[->] (0,-1) -- (0,3.3);
+\fill[black!18,fill opacity=0.8] (0,0) -- (2.000,0.500) -- (2.500,2.500) -- (0.500,2.000) -- cycle;
+\draw (2.000,0.500) -- (2.500,2.500) -- (0.500,2.000);
+\draw[->,very thick] (0.000,0.000) -- (2.000,0.500) node[below right] {};
+\draw[->,very thick] (0.000,0.000) -- (0.500,2.000) node[above left] {};
+\node at (1.00,-1.60) {$\det=\frac{15}{4}$};
+\end{tikzpicture}

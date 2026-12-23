@@ -30,3 +30,6 @@ R26 (E non réduit à 0), R27 et R28 (F et G non réduits à 0), R42 (dimension 
 - Preuves identiques dans plusieurs sources : une seule rédigée, la plus complète. Preuves différentes : « Première preuve », « Deuxième preuve ».
 - Les erreurs repérées dans les sources sont indiquées (mot ERREUR) dans la colonne « décision » du tableau ; le fil de rédaction les recopie dans ses signalements au format prévu.
 - Page 1 de L1 (couverture) et portrait de L2 p1 : non repris.
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Figure R29 (projection sur F parallèlement à G) faite en TikZ. Rien d'autre n'est modifié.

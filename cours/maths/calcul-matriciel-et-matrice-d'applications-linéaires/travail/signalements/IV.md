@@ -27,7 +27,7 @@ C6 (R150, R152) : définition de L2/L5 (« de Cramer » = matrice inversible) re
 - Renvois des sources à des pages, exemples ou exercices absents omis (dont exercice 19.12 de R175).
 
 ## Exemples et exercices sans correction
-R144 (L3 p.10), R168 (L3 p.18, le point 3 marqué hors programme PTSI), R176 (L3 p.12). R135 (L2 p.19) : inverses donnés sans calcul.
+R135 (L2 p.19) : inverses donnés sans calcul.
 
 ## Changements de notation
 - Matrices d'opérations E_i, L_i (L1, L2) et produit E : G_i et G. Matrice échelonnée T (L1) : R. M (L2) : B. Coefficients alpha_k (L2) : lambda_k.
@@ -36,7 +36,7 @@ R144 (L3 p.10), R168 (L3 p.18, le point 3 marqué hors programme PTSI), R176 (L3
 - R150, R151 : second membre B (L3) noté Y ; R163 : E_k (L5) noté F_k.
 
 ## Figures
-FIGURE | preuves/IV.tex | R158 | IV.B.3 | preuve de la proposition R157, à la fin de l'étape 3 | L2 p.30 | matrice illustrant l'étape 3 de l'algorithme du pivot
+FIGURE FAITE (TikZ) | preuves/IV.tex | R158 | IV.B.3 | preuve de la proposition R157, à la fin de l'étape 3 | L2 p.30 | matrice illustrant l'étape 3 de l'algorithme du pivot
 
 ## Erreurs des sources (recopiées telles quelles)
 ERREUR | R171 | exemples/IV.tex | L1 p.9 | « L_2 ↔ L_2 » | « L_1 ↔ L_2 » | la matrice suivante a échangé les lignes 1 et 2
@@ -46,3 +46,11 @@ ERREUR | R178 | exemples/IV.tex | L1 p.10 | « A = (matrice A)(matrice A²)(matr
 ERREUR | R180 | exemples/IV.tex | L1 p.10 | « En vertu du théorème 12.14, ces opérations préservent l'inversibilité » | renvoyer à l'inversibilité d'un produit de matrices inversibles (ou au corollaire sur les opérations élémentaires) | le théorème 12.14 porte sur l'inversibilité à gauche ou à droite
 ERREUR | R163 | preuves/IV.tex | L2 p.31 | « permettant transformer A en I_n » | « permettant de transformer A en I_n » | coquille
 ERREUR | R154 | preuves/IV.tex | L3 p.18 | « Alors U à la forme suivante » | « Alors U a la forme suivante » | coquille
+
+## Exercices sans correction écartés
+- R144 (L3 p.10) : inverses.
+- R168 (L3 p.18) : systèmes, matrices d'opérations, échelonnées.
+- R176 (L3 p.12) : inverses numériques, R_θ^{-1}.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R146, R159, R177, R178.

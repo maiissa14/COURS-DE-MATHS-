@@ -22,11 +22,11 @@ Aucune contradiction propre à la partie III.
 ## Preuves
 - Aucune preuve dans les sources pour R75, R76, R78, R79, R82 : preuves/III.tex ne contient qu'un commentaire, sans principe ni renvoi.
 
-## Exemples sans correction
-- R86 (L3:p4, mini-exercice 1) : énoncé seul en Annexe B.
-
 ## Figures
 Aucune figure à extraire (R86 demande à l'élève de tracer les droites, la source ne fournit pas de tracé).
 
 ## Erreurs repérées
 Aucune.
+
+## Exercices sans correction écartés
+- R86 (L3 p.4) : deux systèmes 2×2 de trois façons + tracé.

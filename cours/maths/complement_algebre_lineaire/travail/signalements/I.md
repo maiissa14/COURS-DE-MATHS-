@@ -20,13 +20,13 @@ Aucune contradiction Cn dans la partie I.
 - R20 : E_{a,b} noté F_{a,b} ; suites (u_n) notées (x_k). R53, R59 : sous-espace E noté F. R67 : plan P noté Π (P désigne un polynôme).
 
 ## Exemples sans correction dans les sources
-R15, R16, R17, R18, R19, R20, R21, R22, R43, R59, R60, R66, R67, R72, R77. (R29, R42, R48 : résultats donnés sans justification.)
+R15 à R20 : gardés, l'énoncé donne le résultat. (R29, R42, R48 : résultats donnés sans justification.)
 
 ## Preuves
 Aucune démonstration dans les sources pour la partie I : preuves/I.tex ne contient qu'un commentaire.
 
 ## Figures
-FIGURE | corps/I.tex | R2 | I.A.1 | juste après l'encadré « Introduction historique » | L3 p1 | portrait de Carl Friedrich Gauss
+FIGURE | corps/I.tex | R2 | I.A.1 | juste après l'encadré « Introduction historique » | L3 p1 | portrait de Carl Friedrich Gauss (non faite : portrait, impossible en TikZ)
 
 ## Erreurs (recopiées telles quelles)
 ERREUR | R4 | corps/I.tex | L4 p1 | commutativité « ∀(x,y) ∈ E » | « ∀(x,y) ∈ E² » | les autres axiomes sur deux vecteurs portent sur E²
@@ -37,3 +37,14 @@ ERREUR | R34 | corps/I.tex | L3 p4 | « (u_1) est libre si et seulement si x ≠
 ERREUR | R48 | exemples/I.tex | L3 p8 | « base ℝ » ; « Mat_B' = (2 ; −1) » | « base de ℝ² » ; « Mat_B'((2,1)) = (2 ; −1) » | décomposition de (2,1) dans les deux bases
 ERREUR | R53 | exemples/I.tex | L5 p8 | « Soit i ∈ ⟦1,n⟧ » | « i ∈ ⟦0,n−1⟧ » | famille étudiée (I_n, A, …, A^{n−1})
 ERREUR | R65 | (non reproduite) | L3 p6 | « dim M_n[X] = n² » | « dim M_n(𝕂) = n² » | version L4 retenue (np), rien à corriger dans le cours
+
+## Exercices sans correction écartés
+- R21 (L3 p.3) : suites géométriques : espace vectoriel ?.
+- R22 (L4 p.3) : trois ensembles à tester.
+- R43 (L4 p.4) : trois vecteurs : libre ou liée ?.
+- R59 (L3 p.5) : extraire une base.
+- R60 (L3 p.5) : compléter (X², X²+1).
+- R66 (L3 p.6) : bases : triangulaires, P(2)=P(4)=0.
+- R67 (L3 p.6) : droite et plan de suites.
+- R72 (L3 p.6) : base de R^4 ; non-base de M_2(R).
+- R77 (L4 p.7) : rang de (exp, ch, sh).

@@ -20,7 +20,6 @@ Aucune contradiction Cn dans les lignes R308 à R360.
 R313, R318, R333, R336, R338 (admis par L5 p.14), R339 (admis par L5 p.14), R355, R358, R359. La preuve de R315 reprend les justifications de L5 p.12-13 ; le paragraphe de L3 p.25 sur la non-proportionnalité sert de preuve à R340.
 
 ## Passages illisibles, exemples sans correction
-
 Aucun. L6 p.3 écrit « Si u et u sont les vecteurs de coordonnées » (R317) : coquille non reproduite, l'énoncé mixte ne reprend pas cette phrase.
 
 ## Changements de notation
@@ -33,12 +32,12 @@ Aucun. L6 p.3 écrit « Si u et u sont les vecteurs de coordonnées » (R317) : 
 
 ## Figures à extraire
 
-FIGURE | corps/VII.tex | R314 | VII.A.2 | après la remarque « Tout vecteur u qui vérifie u·n = 0 est parallèle au plan » | L5 p.11 | plan A+Vect(u,v), point M et droite A+Vect(n)
-FIGURE | corps/VII.tex | R314 | VII.A.2 | juste après la figure de la page 11 | L5 p.12 | plan (ABC) avec la normale AB∧AC
-FIGURE | methodes/VII.tex | R325 | VII.A.5 | dans la méthode « Déterminer une équation cartésienne d'un plan », après la liste des trois cas | L6 p.7 | trois définitions d'un plan (point et normale ; point et deux vecteurs ; trois points)
-FIGURE | corps/VII.tex | R341 | VII.B.3 | après le renvoi à la preuve de la remarque sur la non-proportionnalité | L5 p.14 | deux plans sécants suivant D, normales n, n' et n∧n'
-FIGURE | corps/VII.tex | R342 | VII.B.3 | juste après la figure des deux plans sécants | L3 p.25 | deux plans parallèles et leurs normales n et n'
-FIGURE | corps/VII.tex | R360 | VII.C.5 | après le théorème « Caractérisation du plan médiateur d'un segment » | L3 p.24 | plan médiateur de [AB], milieu I, point M équidistant de A et B (hors programme PTSI)
+FIGURE FAITE (TikZ) | corps/VII.tex | R314 | VII.A.2 | après la remarque « Tout vecteur u qui vérifie u·n = 0 est parallèle au plan » | L5 p.11 | plan A+Vect(u,v), point M et droite A+Vect(n)
+FIGURE FAITE (TikZ) | corps/VII.tex | R314 | VII.A.2 | juste après la figure de la page 11 | L5 p.12 | plan (ABC) avec la normale AB∧AC
+FIGURE FAITE (TikZ) | methodes/VII.tex | R325 | VII.A.5 | dans la méthode « Déterminer une équation cartésienne d'un plan », après la liste des trois cas | L6 p.7 | trois définitions d'un plan (point et normale ; point et deux vecteurs ; trois points)
+FIGURE FAITE (TikZ) | corps/VII.tex | R341 | VII.B.3 | après le renvoi à la preuve de la remarque sur la non-proportionnalité | L5 p.14 | deux plans sécants suivant D, normales n, n' et n∧n'
+FIGURE FAITE (TikZ) | corps/VII.tex | R342 | VII.B.3 | juste après la figure des deux plans sécants | L3 p.25 | deux plans parallèles et leurs normales n et n'
+FIGURE FAITE (TikZ) | corps/VII.tex | R360 | VII.C.5 | après le théorème « Caractérisation du plan médiateur d'un segment » | L3 p.24 | plan médiateur de [AB], milieu I, point M équidistant de A et B (hors programme PTSI)
 
 ## Erreurs et incohérences des sources (recopiées telles quelles)
 
@@ -52,3 +51,6 @@ ERREUR | R333 | corps/VII.tex | L7 p.10 | la donnée de deux points non alignés
 ERREUR | R346 | exemples/VII.tex | L5 p.14 | u ∧ AM = 0 (réel) | u ∧ AM = vecteur nul | un produit vectoriel est un vecteur
 ERREUR | R352 | corps/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | l'énoncé définit D1 = A + Vect(u) et D2 = B + Vect(v)
 ERREUR | R352 | methodes/VII.tex | L7 p.21 | D parallèle à D', D orthogonale à D', D et D' coplanaires | D1 et D2 à la place de D et D' | la méthode définit D1 = A + Vect(u) et D2 = B + Vect(v)
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R357, R358, R359.

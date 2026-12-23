@@ -21,9 +21,13 @@ On obtient ainsi $x=2$, $y=4$ et $z=-1$ et l'unique solution du système est $(2
 \exemple{Revenir au système de départ}{R32}
 Si l'on passe d'un système $(S)$ par une des trois opérations élémentaires à un système $(S')$, alors quelle opération permet de passer de $(S')$ à $(S)$ ?
 
-% [R37]
-\exemple{Un système triangulaire à $n$ inconnues}{R37}
-Résoudre le système à $n$ équations et $n$ inconnues dont les équations sont $(L_i) : x_i-x_{i+1}=1$ pour $i=1,\dots,n-1$ et $(L_n) : x_n=1$.
+\begin{itemize}
+\item Pour un échange de deux lignes, c'est évident que $(S)$ et $(S')$ ont les mêmes solutions.
+\item Pour une transvection $L_i\leftarrow L_i+\lambda L_j$ ($\lambda\in\K$, $i\neq j$), on passe de $(S')$ à $(S)$ en appliquant la transvection $L_i\leftarrow L_i-\lambda L_j$.
+\item Pour une dilatation $L_i\leftarrow\lambda L_i$ ($\lambda\neq0$), on passe de $(S')$ à $(S)$ par la dilatation $L_i\leftarrow\dfrac{1}{\lambda}L_i$.
+\end{itemize}
+
+% [R37] écarté : sans correction
 
 % [R40]
 \exemple{Systèmes échelonnés ou non}{R40}
@@ -44,10 +48,7 @@ Résolvons dans $\R^4=\{(x,y,z,w)\}$ les systèmes échelonnés suivants :
 Ainsi $\mathcal{S}_3=\{(2-\frac52w,\,w,\,\frac32-\frac12w,\,w)\,;\ w\in\R\}$.
 \end{enumerate}
 
-% [R48]
-\exemple{Systèmes échelonnés à résoudre}{R48}
-Résoudre les systèmes échelonnés suivants :
-\[\left\{\begin{array}{rcl}2x_1-x_2+x_4&=&1\\ x_2+x_3-2x_4&=&3\\ 2x_3+x_4&=&4\\ x_4&=&-2\end{array}\right.\quad\left\{\begin{array}{rcl}x_1+x_2+x_4&=&0\\ x_2+x_3&=&0\\ 2x_3+x_4&=&0\end{array}\right.\quad\left\{\begin{array}{rcl}x_1+2x_2+x_4&=&0\\ 2x_3-3x_4&=&0\end{array}\right.\]
+% [R48] écarté : sans correction
 
 % [R51]
 \exemple{Résolution d'un système échelonné réduit (hors programme PTSI et PT)}{R51}
@@ -58,9 +59,7 @@ Ce système se résout trivialement en
 En d'autres termes, pour toute valeur de $x_3$ réelle, les valeurs de $x_1$, $x_2$ et $x_4$ calculées ci-dessus fournissent une solution du système, et on les a ainsi toutes obtenues. On peut donc décrire entièrement l'ensemble des solutions :
 \[\mathcal{S}=\{(25-2x_3,\,16+2x_3,\,x_3,\,1)\mid x_3\in\R\}.\]
 
-% [R52]
-\exemple{Écrire des systèmes échelonnés (hors programme PTSI et PT)}{R52}
-Écrire un système linéaire à 4 équations et 5 inconnues qui soit échelonné mais pas réduit. Idem avec échelonné, non réduit, dont tous les coefficients sont $0$ ou $+1$. Idem avec échelonné et réduit.
+% [R52] écarté : sans correction
 
 % [R61]
 \exemple{Un système de 4 équations à 3 inconnues}{R61}
@@ -105,19 +104,11 @@ Le système est sous forme échelonnée réduite.
 Ce qui permet d'obtenir toutes les solutions du système :
 \[\mathcal{S}=\{(4x_4-2,\,3x_4+3,\,-5x_4+4,\,x_4)\mid x_4\in\R\}.\]
 
-% [R64]
-\exemple{Deux systèmes à résoudre par le pivot de Gauss}{R64}
-Résoudre les systèmes linéaires suivants par la méthode du pivot de Gauss :
-\[\left\{\begin{array}{rcl}2x+y+z&=&3\\ x-y+3z&=&8\\ x+2y-z&=&-3\end{array}\right.\qquad\left\{\begin{array}{rcl}2x_1+4x_2-6x_3-2x_4&=&2\\ 3x_1+6x_2-7x_3+4x_4&=&2\\ 5x_1+10x_2-11x_3+6x_4&=&3\end{array}\right.\]
+% [R64] écarté : sans correction
 
-% [R67]
-\exemple{Construire des systèmes selon leur nombre de solutions}{R67}
-Écrire un système linéaire de 4 équations et 3 inconnues qui n'a aucune solution. Idem avec une infinité de solutions. Idem avec une solution unique.
+% [R67] écarté : sans correction
 
-% [R68]
-\exemple{Trois systèmes à résoudre}{R68}
-Résoudre les systèmes suivants :
-\[\left\{\begin{array}{rcl}x_1+2x_2+3x_3+4x_4&=&0\\ x_2+2x_3+3x_4&=&9\\ x_3+2x_4&=&0\end{array}\right.\quad\left\{\begin{array}{rcl}x_1+2x_2+3x_3&=&1\\ x_1+x_2+x_3&=&2\\ x_1-x_2+x_3&=&3\end{array}\right.\quad\left\{\begin{array}{rcl}x_1+x_2&=&1\\ x_2+x_3&=&2\\ x_3+x_4&=&3\\ x_1+2x_2+2x_3+x_4&=&0\end{array}\right.\]
+% [R68] écarté : sans correction
 
 % [R70]
 \exemple{Un système homogène de 4 équations à 5 inconnues}{R70}

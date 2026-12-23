@@ -23,10 +23,6 @@ ERREUR | R518 | corps/IX.tex | L4 p14 | « a_{i,i} ≠ 0 pour tout i ∈ ⟦1;n�
 - R503, R513, R518, R520 : pas de preuve dans les sources.
 - R508 : preuve commune avec R507 (étiquette pr:R507).
 
-## Exemples sans correction
-- R496 (L3 p9-10) : 5 mini-exercices sans correction.
-- R511 (L3 p14) : 2 mini-exercices sans correction.
-
 ## Passages dégradés (relus en image)
 - L3 p10, 11 et 14 : relus sur le PDF, transcription corrigée. Matrices A, B, C, D de R499, énoncés et matrices de R497 à R506 confirmés ; R511 confirmé (angles 2π/3 et π/2, plan (Oxz), axe (Oy)). Aucun écart avec `latex/` ; aucune erreur de la source constatée sur ces pages.
 
@@ -45,3 +41,10 @@ FIGURE | exemples/IX.tex | R493 | IX.A.2 | au début de l'exemple des projection
 FIGURE | exemples/IX.tex | R494 | IX.A.2 | après la matrice de la projection sur (Oxy) | L3 p9 | Projection orthogonale sur le plan (Oxy) ; convertie en niveaux de gris | insérée
 FIGURE | exemples/IX.tex | R500 | IX.B.1 | après « Voici, pour X = (1,0), les images u(X), v(X), u∘v(X), v∘u(X). » | L3 p10 | Images de X par u, v, u∘v et v∘u ; convertie en niveaux de gris ; f, g → u, v | insérée
 FIGURE | exemples/IX.tex | R506 | IX.B.2 | après « … n'est dans l'image de u. » | L3 p11 | Projection sur (Ox), non injective ni surjective ; convertie en niveaux de gris | insérée
+
+## Exercices sans correction écartés
+- R496 (L3 p.9-10) : images, rotations, réflexions, projections.
+- R511 (L3 p.14) : matrices de composées.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R515, R516, R517, R518, R521.

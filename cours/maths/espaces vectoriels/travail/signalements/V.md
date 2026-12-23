@@ -31,7 +31,6 @@ ERREUR | R246 | non recopié (version L3 retenue) | L4 p12 | « on peut trouver 
 
 ## Exemples sans correction ou sans justification
 - R244 (L3 p57) : aucune justification.
-- R252 (L3 p56), R281 (L3 p60), R323 (L3 p63) : exercices sans correction ; vecteurs de R252 et R323 et énoncé de R281 confirmés en image.
 - R278, R299 (L6 p6, L3 p61) : affirmés sans justification.
 - R268, R280, R290 : vecteurs colonnes confirmés en image.
 
@@ -48,3 +47,14 @@ ERREUR | R246 | non recopié (version L3 retenue) | L4 p12 | « on peut trouver 
 
 ## Figures
 Aucune.
+
+## Exercices sans correction écartés
+- R252 (L3 p.56) : extraire, compléter, bases.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R281 (L3 p.60) : vrai ou faux en dimension n.
+- R323 (L3 p.63) : Vect, dimensions, supplémentaires.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R263, R302, R303, R304, R327, R328.
+- Mention réécrite en « (hors programme PTSI et PT) » : R254, R275.

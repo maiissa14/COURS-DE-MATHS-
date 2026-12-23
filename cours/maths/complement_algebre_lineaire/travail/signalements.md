@@ -24,13 +24,13 @@ Aucune contradiction Cn dans la partie I.
 - R20 : E_{a,b} noté F_{a,b} ; suites (u_n) notées (x_k). R53, R59 : sous-espace E noté F. R67 : plan P noté Π (P désigne un polynôme).
 
 ## Exemples sans correction dans les sources
-R15, R16, R17, R18, R19, R20, R21, R22, R43, R59, R60, R66, R67, R72, R77. (R29, R42, R48 : résultats donnés sans justification.)
+R15 à R20 : gardés, l'énoncé donne le résultat. (R29, R42, R48 : résultats donnés sans justification.)
 
 ## Preuves
 Aucune démonstration dans les sources pour la partie I : preuves/I.tex ne contient qu'un commentaire.
 
 ## Figures
-FIGURE | corps/I.tex | R2 | I.A.1 | juste après l'encadré « Introduction historique » | L3 p1 | portrait de Carl Friedrich Gauss
+FIGURE | corps/I.tex | R2 | I.A.1 | juste après l'encadré « Introduction historique » | L3 p1 | portrait de Carl Friedrich Gauss (non faite : portrait, impossible en TikZ)
 
 ## Erreurs (recopiées telles quelles)
 ERREUR | R4 | corps/I.tex | L4 p1 | commutativité « ∀(x,y) ∈ E » | « ∀(x,y) ∈ E² » | les autres axiomes sur deux vecteurs portent sur E²
@@ -41,6 +41,17 @@ ERREUR | R34 | corps/I.tex | L3 p4 | « (u_1) est libre si et seulement si x ≠
 ERREUR | R48 | exemples/I.tex | L3 p8 | « base ℝ » ; « Mat_B' = (2 ; −1) » | « base de ℝ² » ; « Mat_B'((2,1)) = (2 ; −1) » | décomposition de (2,1) dans les deux bases
 ERREUR | R53 | exemples/I.tex | L5 p8 | « Soit i ∈ ⟦1,n⟧ » | « i ∈ ⟦0,n−1⟧ » | famille étudiée (I_n, A, …, A^{n−1})
 ERREUR | R65 | (non reproduite) | L3 p6 | « dim M_n[X] = n² » | « dim M_n(𝕂) = n² » | version L4 retenue (np), rien à corriger dans le cours
+
+## Exercices sans correction écartés
+- R21 (L3 p.3) : suites géométriques : espace vectoriel ?.
+- R22 (L4 p.3) : trois ensembles à tester.
+- R43 (L4 p.4) : trois vecteurs : libre ou liée ?.
+- R59 (L3 p.5) : extraire une base.
+- R60 (L3 p.5) : compléter (X², X²+1).
+- R66 (L3 p.6) : bases : triangulaires, P(2)=P(4)=0.
+- R67 (L3 p.6) : droite et plan de suites.
+- R72 (L3 p.6) : base de R^4 ; non-base de M_2(R).
+- R77 (L4 p.7) : rang de (exp, ch, sh).
 
 ## Partie II
 
@@ -82,11 +93,26 @@ ERREUR | R65 | (non reproduite) | L3 p6 | « dim M_n[X] = n² » | « dim M_n(�
 - R138 (L1 p7) : la preuve s'arrête à « les coefficients sont tous nuls », sans conclure que les composantes sont nulles.
 - R118 (L5 p2) : la preuve n'est qu'une indication (non vide, stable par combinaison linéaire).
 
-## Exemples sans correction
-R90, R104, R113, R114, R115, R116, R130, R134, R135.
-
 ## Figure à extraire
-FIGURE | corps/II.tex | R126 | Somme directe (II.C.2) | juste après la mise en garde « intersection nulle deux à deux » | L1 p4 | trois droites vectorielles D_1, D_2, D_3 et les deux décompositions d'un vecteur x
+FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste après la mise en garde « intersection nulle deux à deux » | L1 p4 | trois droites vectorielles D_1, D_2, D_3 et les deux décompositions d'un vecteur x
+
+## Exercices sans correction écartés
+- R90 (L4 p.7) : dimension et base de produits.
+- R113 (L3 p.11) : plan et droite supplémentaires.
+- R114 (L3 p.11) : deux sev de R^4.
+- R115 (L3 p.11) : supplémentaire dans R_4[X].
+- R134 (L3 p.12 / L4 p.9) : trois sev de fonctions supplémentaires.
+- R135 (L3 p.13) : décomposition en trois noyaux.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R130 (L1 p.4 et p.13) : trois droites du plan, somme non directe. Corrigé trouvé : L4 p.9.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R104 (L3 p.11) : dimensions de S_n et A_n.
+- R116 (L4 p.8) : base adaptée dans M_2(R).
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R137, R138.
 
 ## Partie III
 
@@ -130,16 +156,32 @@ ERREUR | R189 | preuves/III.tex | L3 p25 | « Mat_B(λI_n) est inversible » | �
 (Coquille d'orthographe « si f est g » de L3 p14 écrite « si f et g ».)
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R192 | III.C.2 | après la remarque qui suit la définition « Projecteur » | L4 p21 | projection sur F parallèlement à G
-FIGURE | corps/III.tex | R200 | III.C.3 | après la définition « Symétrie vectorielle » | L4 p22 (autre version : L3 p24) | symétrie par rapport à F parallèlement à G
-
-## Exemples sans correction
-R157, R163, R164, R177, R180, R187, R190, R196, R197, R198, R205, R206
+FIGURE FAITE (TikZ) | corps/III.tex | R192 | III.C.2 | après la remarque qui suit la définition « Projecteur » | L4 p21 | projection sur F parallèlement à G
+FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « Symétrie vectorielle » | L4 p22 (autre version : L3 p24) | symétrie par rapport à F parallèlement à G
 
 ## Points à vérifier par le contrôle
 - R149 : le point dim ℒ(E,F) = dim E × dim F (L3 p14) est placé ici avec son idée de preuve ; vérifier qu'il n'est pas répété en partie IV.
 - R189 : la seule preuve des sources (L3 p25) suppose E de dimension finie ; l'énoncé reste général.
 - Matrices en base adaptée des projecteurs et symétries, trace et rang (L3 p23-25, L4 p20-22) : non reprises ici, parties IV.C et VI.
+
+## Exercices sans correction écartés
+- R157 (L4 p.13) : (f-2id)(f-3id)=0 : inverse.
+- R163 (L3 p.15) : noyau et injectivité.
+- R164 (L4 p.12) : injective non surjective.
+- R177 (L3 p.16) : rang de deux endomorphismes.
+- R187 (L3 p.17) : suites récurrentes d'ordre 3.
+- R190 (L3 p.22) : endomorphismes avec (x,h(x)) liée.
+- R196 (L3 p.23) : projecteur du plan.
+- R198 (L4 p.21) : projecteur sur une droite du plan.
+- R205 (L3 p.24) : symétrie, matrice 3x3.
+- R206 (L4 p.22) : reconnaître une symétrie.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R180 (L4 p.14) : noyau d'une forme linéaire non nulle.
+- R197 (L3 p.23) : projecteurs associés.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R155.
 
 ## Partie IV
 
@@ -164,10 +206,6 @@ Aucune.
 - R246 : repères (F, u, v) et (F, i, j) conservés (figure de la source) ; F désigne ici un foyer.
 
 ## Figures
-FIGURE | exemples/IV.tex | R245 | IV.B.2 | dans l'exemple R246, après la première phrase (« …(pas le centre). ») | L3 p9 | photographie d'un astre et de sa trajectoire elliptique ; graphique d'une ellipse avec un foyer
-
-## Exemples sans correction
-R209, R210, R218, R228, R229, R237, R238, R239, R240, R246, R251, R257
 
 ## Erreurs
 ERREUR | R207 | corps/IV.tex | L3 p19 | « f(e_j) = ∑ a_ij e_i » | « ∑ a_ij v_i » | la base d'arrivée est (v_1,…,v_n) (E23)
@@ -177,6 +215,23 @@ ERREUR | R244 | corps/IV.tex | L3 p21 | « X' = Mat_ℬ'(x') » ; « P ∈ GL_n(
 ERREUR | R244 | preuves/IV.tex | L3 p8 | « ∑_{i=1}^n x'_j e'_j » | « ∑_{j=1}^n x'_j e'_j » | la somme externe porte sur j
 ERREUR | R249 | corps/IV.tex | L2 p3 | « P = Mat_{ℬ,ℬ'}(u) » | « P = P_{ℬ,ℬ'} » | formule de changement de base L3 p21, L4 p18 (E26)
 ERREUR | R258 | corps/IV.tex | L4 p20 | « Mat_ℬ(h_λ) = λI_p » | « λI_n », n = dim E | L3 p22 (E27)
+
+## Exercices sans correction écartés
+- R210 (L4 p.15) : matrice dans les bases canoniques.
+- R218 (L4 p.16) : automorphisme et réciproque.
+- R228 (L3 p.22) : noyau et image par la matrice.
+- R229 (L4 p.17) : XP' − 2P dans une autre base.
+- R237 (L3 p.9) : rang d'une famille de polynômes.
+- R238 (L3 p.22) : image et rang.
+- R239 (L4 p.17) : noyau, image, rang de deux matrices.
+- R240 (L4 p.17) : AB = diag(0,9,9).
+- R245 (L3 p.9) : photographie et orbite.
+- R246 (L3 p.9) : orbite elliptique.
+- R251 (L4 p.18) : diagonalisation et puissances.
+- R257 (L4 p.19) : matrices semblables.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R209 (L3 p.19) : matrices dans plusieurs bases.
 
 ## Partie V
 
@@ -195,9 +250,6 @@ Aucune.
 ## Passages incomplets
 - R265 (L2:p6, manuscrit) : les deux sommes intermédiaires du calcul de u(P) sont notées « … X^k » ; remplacées par « les autres termes sont de degré au plus n ».
 
-## Exemples sans correction
-R273 (L4:p20), R281 (L3:p27), R282 (L4:p20).
-
 ## Figures à extraire
 Aucune.
 
@@ -209,6 +261,11 @@ Aucune.
 ERREUR | R278 | exemples/V.tex | L3 p26 | « f(a,b,0) = (a−b, a+b, 0) = ae_1 + be_2 » | « = (a−b)e_1 + (a+b)e_2 » | calcul fait dans l'exemple précédent, même page
 ERREUR | R278 | exemples/V.tex | L3 p26 | « ℝ^3 + F ⊕ Vect(e_3) » ; « Mat_B(e_1,e_2,e_3) = … » | « ℝ^3 = F ⊕ Vect(e_3) » ; « Mat_B(f) = … » | phrase précédente de l'exemple
 ERREUR | R281 | exemples/V.tex | L3 p27 | « l'endomorphisme f ∈ ℝ_4[X] » ; « supplémentaires dans E » | « f ∈ L(ℝ_4[X]) » ; « dans ℝ^4 » | f est donné par sa matrice ; f ∈ L(ℝ^4) dans la question 1
+
+## Exercices sans correction écartés
+- R273 (L4 p.20) : sev stable et automorphisme induit.
+- R281 (L3 p.27) : sev stables lus sur une matrice.
+- R282 (L4 p.20) : sev stables par deux matrices.
 
 ## Partie VI
 
@@ -229,10 +286,6 @@ ERREUR | R304 | exemples/VI.tex | L3 p25 | colonnes de Mat_ℬ(s) notées p(e_i)
 - R302 (L3 p25, L4 p21) : ajout « E de dimension finie, p projecteur » (contexte de l'exercice et de la matrice en base adaptée).
 - R303 (L3 p25, L4 p21-22) : ajout du cadre E = F ⊕ G, dim(E) = n, d = dim(F) (définition de la symétrie et base adaptée).
 
-## Exemples sans correction
-
-R296 (L3 p18, exercice 75), R297 (L4 p19, exercice 19).
-
 ## Changements de notation
 
 - Tr → tr ; endomorphisme u, g → f ; homothétie f → h_λ ; C_{i,j}, D_{i,j} → c_{i,j}, d_{i,j} ; E_ij → E_{i,j} ; A^T → A^⊤.
@@ -242,6 +295,10 @@ R296 (L3 p18, exercice 75), R297 (L4 p19, exercice 19).
 ## Autres
 
 - R304 : les matrices en base adaptée de L3 p25, dessinées avec accolades et noms de colonnes, sont écrites avec diag(…).
+
+## Exercices sans correction écartés
+- R296 (L3 p.18) : traces de matrices semblables.
+- R297 (L4 p.19) : matrices non semblables.
 
 ## Partie VII
 
@@ -267,18 +324,26 @@ ERREUR | R327 | preuves/VII.tex | L1 p11 | « x = λ_1, …, x_{n−p} = λ_{n�
 - R312 (L3 p28) : la réciproque de la deuxième preuve se réduit à « appliquer le théorème du rang ».
 - R314 (L3 p28) : la deuxième preuve ne traite que le passage de φ à l'équation.
 
-## Exemples sans correction
-R321, R331, R333, R334
-
 ## Figures à extraire
-FIGURE | corps/VII.tex | R306 | VII.A.1 | après la remarque qui suit la définition d'un hyperplan | L4 p10 | hyperplan de ℝ^3 : plan et droite supplémentaire
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | exemple « Intersections de droites et de plans », après les cas du a. | L1 p10 | deux droites sécantes ; droites confondues
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du b. | L1 p10 | deux plans sécants ; plans confondus
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du c. | L1 p10 | trois plans : point, droite, confondus
+FIGURE FAITE (TikZ) | corps/VII.tex | R306 | VII.A.1 | après la remarque qui suit la définition d'un hyperplan | L4 p10 | hyperplan de ℝ^3 : plan et droite supplémentaire
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | exemple « Intersections de droites et de plans », après les cas du a. | L1 p10 | deux droites sécantes ; droites confondues
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du b. | L1 p10 | deux plans sécants ; plans confondus
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du c. | L1 p10 | trois plans : point, droite, confondus
 
 ## Notations
 - F (L4, L5) → H pour les hyperplans ; ϕ → φ ; u (L3, vecteur directeur de la droite) → x, puis x_0 dans la preuve de R312 ; x' conservé pour un second vecteur.
 - Bases de L1 (h_i, f_i) → u_i ; u, v, w (L5) → u_1, u_2, u_3 ; u, v (L1 p13) → u_1, u.
+
+## Exercices sans correction écartés
+- R331 (L4 p.11) : F = Vect(P,Q), deux hyperplans.
+- R333 (L1 p.11) : cinq systèmes.
+- R334 (L1 p.11) : système à quatre inconnues.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R321 (L4 p.10) : hyperplan de R^4.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R312, R313, R317.
 
 ## Partie conversion
 

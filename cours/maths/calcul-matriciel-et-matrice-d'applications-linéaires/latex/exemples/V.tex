@@ -95,17 +95,11 @@ Soit $u:\R^2\to\R^2$ définie par $u(x,y)=(x-y,\,x+y)$. Une façon simple de mon
 Ainsi $\mathrm{Ker}\,u=\{(0,0)\}$ est réduit au vecteur nul, ce qui prouve que $u$ est injective et donc, par le théorème~\ref{e:R200}, que $u$ est un isomorphisme.
 
 % [R202]
-\exemple{Mini-exercices : applications linéaires, noyau, image, rang}{R202}
-\begin{enumerate}
-\item Soit $(e_1,e_2,e_3)$ la base canonique de $\R^3$. Donner l'expression de $u(x,y,z)$, où $u:\R^3\to\R^3$ est l'application linéaire qui envoie $e_1$ sur son opposé, qui envoie $e_2$ sur le vecteur nul et qui envoie $e_3$ sur la somme des trois vecteurs $e_1,e_2,e_3$.
-\item Soit $u:\R^3\to\R^2$ définie par $u(x,y,z)=(x-2y-3z,\,2y+3z)$. Calculer une base du noyau de $u$, une base de l'image de $u$ et vérifier le théorème du rang.
-\item Même question avec $u:\R^3\to\R^3$ définie par $u(x,y,z)=(-y+z,\,x+z,\,x+y)$.
-\item Même question avec l'application linéaire $u:\R_n[X]\to\R_n[X]$ qui à $X^k$ associe $X^{k-1}$ pour $1\le k\le n$ et qui à $1$ associe $0$.
-\item Lorsque c'est possible, calculer la dimension du noyau, le rang, et dire si $u$ peut être injective, surjective, bijective :
+\exemple{Injectivité, surjectivité en dimensions égales}{R202}
+Calculer la dimension du noyau, le rang, et dire si $u$ est bijective :
 \begin{itemize}
-\item une application linéaire surjective $u:\R^7\to\R^4$ ;
-\item une application linéaire injective $u:\R^5\to\R^8$ ;
 \item une application linéaire surjective $u:\R^4\to\R^4$ ;
 \item une application linéaire injective $u:\R^6\to\R^6$.
 \end{itemize}
-\end{enumerate}
+\textit{Réponse :} en dimensions égales, injectivité, surjectivité et bijectivité sont équivalentes (théorème~\ref{e:R200}) : les deux applications sont bijectives ; leurs noyaux sont de dimension $0$ et leurs rangs valent $4$ et $6$.
+

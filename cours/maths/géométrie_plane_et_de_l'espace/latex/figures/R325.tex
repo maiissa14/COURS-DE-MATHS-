@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=stealth,line join=round]
+\def\plan{\fill[gray!12] (0,0) -- (3.3,0) -- (4.5,1.6) -- (1.2,1.6) -- cycle;
+  \draw (0,0) -- (3.3,0) -- (4.5,1.6) -- (1.2,1.6) -- cycle;
+  \node at (3.6,1.35) {$\mathcal P$};}
+\begin{scope}
+  \plan
+  \draw[->,very thick] (2.2,0.7) -- (2.2,2.7) node[right] {$\vec n\,(a,b,c)$};
+  \draw (2.2,0.95) -- (2.45,0.95) -- (2.45,0.7);
+  \fill (2.2,0.7) circle (1.5pt) node[left] {$A$};
+  \node at (2.2,-0.6) {$\mathcal P:\ \overrightarrow{AM}\cdot\vec n=0$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+  \plan
+  \draw[->,very thick] (1.7,0.7) -- (3,0.45) node[right] {$\vec u$};
+  \draw[->,very thick] (1.7,0.7) -- (2.6,1.25) node[left=3pt] {$\vec v$};
+  \fill (1.7,0.7) circle (1.5pt) node[left] {$A$};
+  \node at (2.2,-0.6) {$\mathcal P:\ [\overrightarrow{AM},\vec u,\vec v]=0$};
+\end{scope}
+\begin{scope}[xshift=10cm]
+  \plan
+  \draw[thick,fill=gray!40] (1.4,0.9) -- (2.6,0.4) -- (2.9,1.25) -- cycle;
+  \fill (1.4,0.9) circle (1.5pt) node[left] {$A$};
+  \fill (2.6,0.4) circle (1.5pt) node[right] {$B$};
+  \fill (2.9,1.25) circle (1.5pt) node[right] {$C$};
+  \node at (2.2,-0.6) {$\mathcal P:\ [\overrightarrow{AM},\overrightarrow{AB},\overrightarrow{AC}]=0$};
+\end{scope}
+\end{tikzpicture}

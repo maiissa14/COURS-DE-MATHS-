@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=stealth,line join=round,x={(-0.5cm,-0.35cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+% A=(0,0,0), u=(0,3.6,0), v=(-2.6,0.6,0), AM0=(-1.5,1.8,2.8), H=(-1.5,1.8,0)
+\coordinate (A) at (0,0,0);
+\coordinate (U) at (0,3.6,0);
+\coordinate (V) at (-2.6,0.6,0);
+\coordinate (UV) at (-2.6,4.2,0);
+\coordinate (M) at (-1.5,1.8,2.8);
+\coordinate (MU) at (-1.5,5.4,2.8);
+\coordinate (MV) at (-4.1,2.4,2.8);
+\coordinate (MUV) at (-4.1,6,2.8);
+\coordinate (H) at (-1.5,1.8,0);
+\draw[dashed] (A) -- (V) -- (UV) (V) -- (MV);
+\draw (A) -- (U) -- (UV) -- (MUV) -- (MU) -- (M) -- (A) (U) -- (MU) (M) -- (MV) -- (MUV);
+\draw[->,very thick] (A) -- (U) node[midway,below] {$\vec u$};
+\draw[->,very thick,dashed] (A) -- (V) node[right] {$\vec v$};
+\draw[thick,dashed] (M) -- (H);
+\draw (-1.5,1.8,0.25) -- (-1.5,2.05,0.25) -- (-1.5,2.05,0);
+\fill (A) circle (1.5pt) node[left] {$A$};
+\fill (M) circle (1.5pt) node[above] {$M_0$};
+\fill (H) circle (1.5pt) node[below] {$H$};
+\end{tikzpicture}

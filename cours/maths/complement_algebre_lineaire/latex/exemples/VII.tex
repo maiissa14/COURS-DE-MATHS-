@@ -19,7 +19,7 @@ Donner les hyperplans de : a. $\R$ ; b. $\R^2$ ; c. $\R^3$ ; d. $\R_1[X]$ ; e. $
 \end{itemize}
 
 % [R313]
-\exemple{Hyperplans de $\R^2$ et $\R^3$ vus comme noyaux (hors programme PT)}{R313}
+\exemple{Hyperplans de $\R^2$ et $\R^3$ vus comme noyaux (hors programme PTSI et PT)}{R313}
 \begin{itemize}
 \item Dans $\R^2$, les hyperplans sont les droites vectorielles. Une droite vectorielle $D$ du plan est définie par une équation linéaire $ax+by=0$ (ici $(-b,a)\in\R^2$ est un vecteur directeur, c'est-à-dire une base, de la droite). On peut également voir $D$ comme le noyau de la forme linéaire $\varphi:(x,y)\in\R^2\mapsto ax+by$.
 \item Dans $\R^3$, les hyperplans sont les plans vectoriels. Un plan vectoriel $P$ est défini par une équation linéaire $ax+by+cz=0$ avec $(a,b,c)\in\R^3$. On peut également voir $P$ comme le noyau de la forme linéaire $\varphi:(x,y,z)\in\R^3\mapsto ax+by+cz$.
@@ -46,7 +46,9 @@ b. Soit $u=\begin{pmatrix}x\\y\end{pmatrix}\in\R^2$ (coordonnées dans $\mathcal
 
 % [R321]
 \exemple{Un hyperplan de $\R^4$}{R321}
-Soit $F=\{(x,y,z,t)\in\R^4\,/\,3x-y+2z+t=0\}$. Montrer que $F$ est un hyperplan de $\R^4$. Donner deux droites supplémentaires de $F$.
+Soit $F=\{(x,y,z,t)\in\R^4\,/\,3x-y+2z+t=0\}$. Montrer que $F$ est un hyperplan de $\R^4$.
+
+Dans la base canonique, $F$ est défini par une seule équation $a_1x_1+\dots+a_4x_4=0$ avec $(a_1,a_2,a_3,a_4)=(3,-1,2,1)\neq0$ : c'est un hyperplan de $\R^4$.
 
 % [R325]
 \exemple{Intersections de droites et de plans}{R325}
@@ -58,7 +60,7 @@ a. Soit $E$ un espace vectoriel de dimension $2$. L'intersection de deux droites
 \item Cas 2 : la dimension est $1$ si les deux droites sont confondues.
 \end{itemize}
 % [R326]
-\begin{center}\textit{Figure à extraire : L1, page 10, « cas 1 : deux droites $D$ et $D'$ sécantes ; cas 2 : une droite $D=D'$ ».}\end{center}
+\begin{center}\input{figures/R326a}\end{center}
 
 b. Soit $E$ un espace vectoriel de dimension $3$. L'intersection de deux plans vectoriels de $E$ a une dimension dans $\intn{3-2}{3-1}=\intn{1}{2}$.
 \begin{itemize}
@@ -66,7 +68,7 @@ b. Soit $E$ un espace vectoriel de dimension $3$. L'intersection de deux plans v
 \item Cas 2 : la dimension est $2$ si les deux plans sont confondus.
 \end{itemize}
 % [R326]
-\begin{center}\textit{Figure à extraire : L1, page 10, « cas 1 : deux plans $P$ et $P'$ sécants selon la droite $P\cap P'$ ; cas 2 : un plan $P=P'$ ».}\end{center}
+\begin{center}\input{figures/R326b}\end{center}
 
 c. Soit $E$ un espace vectoriel de dimension $3$. L'intersection de trois plans vectoriels de $E$ a une dimension dans $\intn{3-3}{3-1}=\intn{0}{2}$.
 \begin{itemize}
@@ -75,28 +77,15 @@ c. Soit $E$ un espace vectoriel de dimension $3$. L'intersection de trois plans 
 \item Cas 3 : la dimension est $2$ si les trois plans sont confondus.
 \end{itemize}
 % [R326]
-\begin{center}\textit{Figure à extraire : L1, page 10, « cas 1 : trois plans $P$, $P'$, $P''$ d'intersection réduite à un point ; cas 2 : trois plans contenant une même droite ; cas 3 : un plan $P=P'=P''$ ».}\end{center}
+\begin{center}\input{figures/R326c}\end{center}
 
 % [R330]
 \exemple{L'axe des abscisses de $\R^3$}{R330}
 Dans $\R^3$, le système $\begin{cases}y=0\\z=0\end{cases}$ définit l'axe des abscisses.
 
-% [R331]
-\exemple{Un plan de $\R_3[X]$}{R331}
-Dans $\R_3[X]$, on pose $F=\mathrm{Vect}(P,Q)$, où $P=X^3+5X^2+3$ et $Q=X^2-X+2$. Montrer que $F$ est l'intersection de deux hyperplans de $\R_3[X]$, dont on donnera des équations.
+% [R331] écarté : sans correction
 
-% [R333]
-\exemple{Résolution géométrique de cinq systèmes}{R333}
-Déterminer géométriquement l'ensemble des solutions des systèmes suivants :
+% [R333] écarté : sans correction
 
-a. $\begin{cases}x+2y=3\\2x+4y=1\end{cases}$\quad
-b. $\begin{cases}x+2y=3\\2x-y=1\end{cases}$\quad
-c. $\begin{cases}x+2y=3\\2x+4y=6\end{cases}$
+% [R334] écarté : sans correction
 
-d. $\begin{cases}x+y-z=1\\2x+y+z=0\\3x+2y+z=1\end{cases}$\quad
-e. $\begin{cases}2x+y-z=1\\3x+3y-z=2\\2x+4y=2\end{cases}$
-
-% [R334]
-\exemple{Un système à quatre inconnues}{R334}
-Résoudre le système suivant et en donner une interprétation géométrique :
-\[\begin{cases}3x+4y+z+2t=3\\6x+8y+2z+5t=7\\9x+12y+3z+10t=13\end{cases}\]

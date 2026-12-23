@@ -113,10 +113,9 @@ La triangulation est particulièrement utile pour obtenir une expression factori
 \renvoiexemple{R245}{Gauss-Jordan sur les colonnes, ordre 2}
 \renvoiexemple{R246}{opérations sur les lignes, ordre 4}
 \renvoiexemple{R247}{opérations sur les colonnes}
-\renvoiexemple{R248}{quatre déterminants par triangulation}
+\renvoiexemple{R248}{un déterminant par triangulation}
 \renvoiexemple{R249}{pivot, ordre 4}
 \renvoiexemple{R250}{ordre 4, réponse donnée}
-\renvoiexemple{R251}{déterminant numérique d'ordre 4}
 
 \subsection{Développement par rapport à une ligne ou une colonne}
 
@@ -129,10 +128,10 @@ Soient $n\ge2$, $A\in\mathcal M_n(\K)$ et $(i,j)\in\intn1n^2$. On note $A_{i,j}\
 On note $\Delta_{i,j}=\det A_{i,j}$ le déterminant de cette matrice extraite.
 
 % [R256]
-\textit{Figure à extraire : L3, page 8, déterminant de $A$ dans lequel la ligne $i$ et la colonne $j$ sont barrées.}
+\begin{center}\input{figures/R256}\end{center}
 
 % [R257]
-\textit{Figure à extraire : L5, page 13, matrice $A$ dont la ligne $i$ et la colonne $j$ sont grisées.}
+\begin{center}\input{figures/R257}\end{center}
 
 % [R254]
 \begin{defn}{Mineur et cofacteur}{R254}
@@ -154,10 +153,9 @@ Les deux définitions précédentes du mot « mineur » sont contradictoires. Le
 \renvoimethode{R258}{signes des cofacteurs en échiquier}
 
 % [R259]
-\textit{Figure à extraire : L3, page 8, tableau des signes avec la légende « Toujours un $+$ pour le 1er coefficient : $(-1)^{1+1}$ ».}
+\begin{center}\input{figures/R259}\end{center}
 \renvoiexemple{R260}{deux déterminants extraits}
 \renvoiexemple{R261}{matrices extraites et cofacteurs}
-\renvoiexemple{R262}{mineurs, cofacteurs, déterminant et inverse}
 
 \subsubsection{Formules de développement}
 
@@ -191,8 +189,6 @@ Un déterminant de taille $n$ peut être calculé comme une combinaison linéair
 \renvoiexemple{R274}{ordre 4 suivant la deuxième colonne}
 \renvoiexemple{R275}{coefficients de 1 à 9}
 \renvoiexemple{R276}{développement suivant la deuxième ligne}
-\renvoiexemple{R277}{deux développements bien choisis}
-\renvoiexemple{R278}{ordre 4 et déterminant antidiagonal}
 
 \subsubsection{Stratégies de calcul}
 
@@ -219,7 +215,6 @@ En règle générale, il vaut mieux privilégier la méthode du pivot, qui fourn
 \renvoiexemple{R290}{développements avec des zéros}
 \renvoiexemple{R291}{ordre 3 en $a,b$}
 \renvoiexemple{R292}{ordre 4, pivot et développement}
-\renvoiexemple{R293}{ordre 5 à paramètres}
 \renvoiexemple{R294}{ordre 4 en $a,b,c$}
 
 \subsection{Déterminants classiques}

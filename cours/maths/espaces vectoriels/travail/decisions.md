@@ -18,9 +18,10 @@
 - L4 p13 écrit dim ℂ = 1 sans corps, L6 p4 distingue dim_ℝ ℂ = 2 et dim_ℂ ℂ = 1 : cohérent si 𝕂 = ℂ ; écrire la version de L6.
 - Familles notées entre accolades (L3) : écrites en n-uplets.
 
-## Hors programme PTSI
-- Lignes marquées : R2, R29, R35, R51, R52, R53, R94, R111, R194, R254, R275, R302, R303, R304, R327, R328, R399, R400, R401, R515, R516, R517, R518.
-- Motifs : groupe abélien, combinaisons et Vect d'une partie quelconque, base infinie de 𝕂[X], produit d'espaces vectoriels, produit scalaire de ℝ^n, réunion de sous-espaces, hyperplans, somme directe de n sous-espaces, vocabulaire « libre maximale / génératrice minimale », binôme et factorisation pour des endomorphismes, matrices échelonnées (terme absent du programme), preuve de L3 p59-60 déclarée hors programme par la source.
+## Hors programme PTSI et PT
+- Lignes marquées : .
+- Lignes non marquées, car au programme PT (produit d'espaces, produit scalaire de ℝ^n, somme directe de n sous-espaces, hyperplans) :  ; R53 est écarté.
+- Motifs : groupe abélien, combinaisons et Vect d'une partie quelconque, base infinie de 𝕂[X], réunion de sous-espaces, vocabulaire « libre maximale / génératrice minimale », binôme et factorisation pour des endomorphismes, matrices échelonnées (terme absent du programme), preuve de L3 p59-60 déclarée hors programme par la source.
 - Les conséquences immédiates d'une notion du programme (remarques, cas particuliers) ne sont pas marquées HP.
 - La partie IX (matrices) appartient à la section « Matrices et applications linéaires » du programme PTSI, pas à celle de ce chapitre : elle n'est pas HP ; elle est gardée car L3 et L4 la traitent.
 
@@ -37,3 +38,8 @@
 - R327 : somme directe de n sous-espaces jamais définie : signaler.
 - R387 : préciser le cas de l'ensemble vide.
 - R411 : l'affirmation de L2 n'a pas de preuve.
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
+- Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
+- Figures : les images PNG déjà en place sont gardées.

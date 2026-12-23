@@ -8,17 +8,9 @@ $\det(\vec\imath,\vec\jmath)=1$ et $\det(\vec\jmath,\vec\imath)=-1$.
 \exemple{Déterminants nuls}{R30}
 $\det(\vec\imath,\vec\imath)=\det(\vec\jmath,\vec\jmath)=0$.
 
-% [R31]
-\exemple{Aire et angle orienté}{R31}
-Soient $\vec u=-\vec\imath+2\vec\jmath$ et $\vec v=3\vec\imath+\vec\jmath$. Calculer l'aire du parallélogramme engendré par $\vec u$ et $\vec v$ et la mesure de l'angle orienté $(\vec u,\vec v)$.
+% [R31] écarté : sans correction
 
-\textit{Aucune correction n'est donnée dans la source.}
-
-% [R32]
-\exemple{Aire d'un parallélogramme}{R32}
-Calculer l'aire du parallélogramme défini par les vecteurs $\begin{pmatrix}7\\3\end{pmatrix}$ et $\begin{pmatrix}1\\4\end{pmatrix}$.
-
-\textit{Aucune correction n'est donnée dans la source.}
+% [R32] écarté : sans correction
 
 % [R49]
 \exemple{Calcul d'un déterminant d'ordre 2}{R49}
@@ -45,29 +37,18 @@ Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ avec $(a,b,c,d)\in\R^4$. À quelle
 \rubrique{Correction.}
 $A$ est inversible $\iff\det(A)\neq0\iff ad-bc\neq0$.
 
-% [R53]
-\exemple{Opérations sur des matrices numériques d'ordre 2}{R53}
-Pour $A=\begin{pmatrix}1&2\\5&3\end{pmatrix}$ et $B=\begin{pmatrix}-7&8\\-9&5\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
-
-\textit{Aucune correction n'est donnée dans la source.}
+% [R53] écarté : sans correction
 
 % [R54]
-\exemple{Opérations sur des matrices littérales d'ordre 2}{R54}
-Pour $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $B=\begin{pmatrix}a'&0\\c'&d'\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
+\exemple{Déterminants de matrices littérales d'ordre 2}{R54}
+Pour $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $B=\begin{pmatrix}a'&0\\c'&d'\end{pmatrix}$, calculer les déterminants de $A$, $B$ et $A^\top$.
 
-\textit{Aucune correction n'est donnée dans la source.}
+\rubrique{Correction.}
+$\det(A)=ad-bc$, $\det(B)=a'd'$ (matrice triangulaire) et $\det(A^\top)=\det(A)=ad-bc$.
 
-% [R67]
-\exemple{Volume et distance d'un point à un plan}{R67}
-Soient les points $A(-1,0,2)$, $B(1,1,1)$, $C(2,-1,2)$ et $D(2,1,0)$. Calculer le volume du parallélépipède engendré par $(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})$ et la distance de $D$ à $(ABC)$.
+% [R67] écarté : sans correction
 
-\textit{Aucune correction n'est donnée dans la source.}
-
-% [R68]
-\exemple{Volume d'un parallélépipède}{R68}
-Calculer le volume du parallélépipède défini par les vecteurs $(2,1,1)^\top$, $(1,1,4)^\top$, $(1,3,1)^\top$.
-
-\textit{Aucune correction n'est donnée dans la source.}
+% [R68] écarté : sans correction
 
 % [R71]
 \exemple{Linéarité et échange de deux vecteurs}{R71}
@@ -87,27 +68,23 @@ Calculons le déterminant de la matrice $A=\begin{pmatrix}2&1&0\\1&-1&3\\3&2&1\e
 \[\det(A)=2\times(-1)\times1+1\times3\times3+0\times1\times2-3\times(-1)\times0-2\times3\times2-1\times1\times1=-6.\]
 
 % [R83]
-\textit{Figure à extraire : source L5, page 2, légende « Règle de Sarrus appliquée à l'exemple, diagonales tracées ».}
+\begin{center}\input{figures/R83}\end{center}
 
 % [R88]
 \exemple{Déterminant de l'identité d'ordre 3}{R88}
 $\det(I_3)=1$.
 
-% [R89]
-\exemple{Opérations sur des matrices d'ordre 3}{R89}
-Pour $A=\begin{pmatrix}2&0&1\\2&-1&2\\3&1&0\end{pmatrix}$ et $B=\begin{pmatrix}1&2&3\\0&2&2\\0&0&3\end{pmatrix}$, calculer les déterminants de $A$, $B$, $A\times B$, $A+B$, $A^{-1}$, $\lambda A$, $A^\top$.
-
-\textit{Aucune correction n'est donnée dans la source.}
+% [R89] écarté : sans correction
 
 % [R97]
 \exemple{Aires orientées de quatre parallélogrammes}{R97}
 % [R96]
-\textit{Figure à extraire : source L6, page 6, légende « Quatre parallélogrammes quadrillés et leurs déterminants ».}
+\begin{center}\input{figures/R96}\end{center}
 \[\begin{vmatrix}0&2\\\frac32&0\end{vmatrix}=-3\qquad\begin{vmatrix}2&0\\\frac12&1\end{vmatrix}=2\qquad\begin{vmatrix}2\cos\theta&-2\sin\theta\\2\sin\theta&2\cos\theta\end{vmatrix}=4\qquad\begin{vmatrix}2&\frac12\\\frac12&2\end{vmatrix}=\frac{15}4\]
 
 % [R104]
 \exemple{Calculs d'aires et de volumes orientés}{R104}
 % [R103]
-\textit{Figure à extraire : source L6, page 1, légende « Trois dessins illustrant la multilinéarité ».}
+\begin{center}\input{figures/R103}\end{center}
 \[\det_{\mathcal B}\Bigl(2e_2,\frac{3e_1}2\Bigr)=2\times\frac32\det_{\mathcal B}(e_2,e_1)=-3\det_{\mathcal B}(\mathcal B)=-3,\]
 \[\det_{\mathcal B}(2\vec u,2\vec v,2\vec w)=2^3\det_{\mathcal B}(\vec u,\vec v,\vec w),\qquad\det_{\mathcal B}(\vec u+\vec u\,',\vec v)=\det_{\mathcal B}(\vec u,\vec v)+\det_{\mathcal B}(\vec u\,',\vec v).\]

@@ -140,7 +140,7 @@ Pour tout $n\ge2$ :
 \[\prod_{\omega\in\mathbb U_n}\omega=(-1)^{n-1}\qquad\text{et}\qquad\sum_{\omega\in\mathbb U_n}\omega=0.\]
 
 % [R143]
-\exemple{Polynôme de racines $xy$, $xz$, $yz$ (hors programme PTSI)}{R143}
+\exemple{Polynôme de racines $xy$, $xz$, $yz$ (hors programme PTSI et PT)}{R143}
 Le polynôme $X^3-3X+4$ est scindé sur $\C$ d'après le théorème de d'Alembert-Gauss (mais pas forcément sur $\R$) ; notons $x$, $y$ et $z$ ses trois racines complexes comptées avec multiplicité. L'unique polynôme unitaire de degré $3$ dont les racines sont $xy$, $xz$ et $yz$ est alors le polynôme $X^3+3X^2-16$. On arrive au résultat sans avoir jamais eu la moindre idée de ce que valent $x$, $y$ et $z$.
 
 \textit{Solution.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-3X+4$ s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
@@ -150,7 +150,7 @@ Le polynôme $X^3-3X+4$ est scindé sur $\C$ d'après le théorème de d'Alember
 \end{aligned}\]
 
 % [R145]
-\exemple{Polynômes de Lagrange pour trois points (hors programme PTSI)}{R145}
+\exemple{Polynômes de Lagrange pour trois points (hors programme PTSI et PT)}{R145}
 Pour $n=3$ :
 \[\begin{aligned}
 L_1&=\frac{(X-x_2)(X-x_3)}{(x_1-x_2)(x_1-x_3)},\qquad L_2=\frac{(X-x_1)(X-x_3)}{(x_2-x_1)(x_2-x_3)},\\
@@ -158,7 +158,7 @@ L_3&=\frac{(X-x_1)(X-x_2)}{(x_3-x_1)(x_3-x_2)}.
 \end{aligned}\]
 
 % [R148]
-\exemple{Interpolation d'une fonction sinus (hors programme PTSI)}{R148}
+\exemple{Interpolation d'une fonction sinus (hors programme PTSI et PT)}{R148}
 Notons $f$ la fonction $x\longmapsto\sin\dfrac{x\pi}{2}$ sur $[0,4]$, pour laquelle $f(0)=f(2)=f(4)=0$, $f(1)=1$ et $f(3)=-1$. Notons ensuite $L_0,\dots,L_4$ les polynômes de Lagrange de $0,\dots,4$. Le polynôme d'interpolation de Lagrange de $f$ aux points $0,\dots,4$ vaut alors $f(0)L_0+\dots+f(4)L_4=L_1-L_3$. Or
 \[L_1=-\frac16X(X-2)(X-3)(X-4)\quad\text{et}\quad L_3=-\frac16X(X-1)(X-2)(X-4),\]
 donc
@@ -168,8 +168,8 @@ L_1-L_3&=-\frac16X(X-2)(X-3)(X-4)+\frac16X(X-1)(X-2)(X-4)\\
 \end{aligned}\]
 
 % [R148]
-\par\smallskip\noindent\textit{Figure à extraire : L1, page 12, cinq courbes des polynômes de Lagrange $y=L_0(x)$, …, $y=L_4(x)$ avec les points d'interpolation.}
+\begin{center}\input{figures/R148a}\end{center}
 
-\par\smallskip\noindent\textit{Figure à extraire : L1, page 12, courbe de $y=\sin\frac{x\pi}{2}$ (pointillés) avec les points d'interpolation.}
+\begin{center}\input{figures/R148b}\end{center}
 
-\par\smallskip\noindent\textit{Figure à extraire : L1, page 12, courbe de $y=L_1(x)-L_3(x)$ avec les points d'interpolation.}
+\begin{center}\input{figures/R148c}\end{center}

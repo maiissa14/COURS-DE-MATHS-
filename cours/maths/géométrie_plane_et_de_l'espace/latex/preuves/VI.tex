@@ -2,7 +2,7 @@
 
 % [R269]
 \preuve{Proposition~\ref{e:R269} (antisymétrie du produit vectoriel)}{R269}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 \textbf{Première preuve.} Le résultat est immédiat si $\vec u$ et $\vec v$ sont colinéaires. S'ils ne sont pas colinéaires, alors $\vec u\wedge\vec v$ et $\vec v\wedge\vec u$ ont même direction, même norme et sont de sens contraires. Donc $\vec u\wedge\vec v=-\vec v\wedge\vec u$.
 
@@ -31,20 +31,20 @@ Supposons dans la suite $\vec u$ et $\vec v$ non colinéaires. Le vecteur $\vec 
 
 % [R271]
 \begin{center}
-\textit{Figure à extraire : L5, p.~21, repère $(O,x,y,z)$ avec $\vec u$, $\vec v$, $\vec n$, $\vec w$ et les angles.}
+\input{figures/R271a}
 \end{center}
 
 De plus, la base $(\vec u,\vec v,\vec n)$ est directe puisque $\vec u$ et $\vec k$ sont colinéaires de même sens, que $(\vec\imath,\vec\jmath,\vec k)$ est directe et que les vecteurs $\vec w$ et $\vec n$ se déduisent respectivement de $\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\imath$ et de $\lVert\vec u\rVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\jmath$ par une même rotation dans le plan $(Oxy)$. Par définition, on a donc $\vec u\wedge\vec v=\vec n$, ce qui conclut.
 
 % [R271]
 \begin{center}
-\textit{Figure à extraire : L5, p.~21, rotation dans le plan $(\vec\imath,\vec\jmath)$ envoyant les vecteurs sur $\vec w$ et $\vec n$.}
+\input{figures/R271b}
 \end{center}
 \finpreuve
 
 % [R272]
 \preuve{Proposition~\ref{e:R272} (bilinéarité du produit vectoriel)}{R272}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 \textbf{Première preuve.} Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs ainsi que $\lambda$ et $\mu$ deux réels. Notons $(x,y,z)$ et $(x',y',z')$ les coordonnées de $\vec v$ et $\vec w$ dans la base $(\vec\imath,\vec\jmath,\vec k)$ du lemme~\ref{e:R270}. Alors le vecteur $\lambda\vec v+\mu\vec w$ a pour coordonnées $(\lambda x+\mu x',\lambda y+\mu y',\lambda z+\mu z')$ dans la base $(\vec\imath,\vec\jmath,\vec k)$ et, d'après le lemme, on a :
 \[
@@ -80,7 +80,7 @@ pour finir de montrer la bilinéarité.
 
 % [R273]
 \preuve{Proposition~\ref{e:R273} (expression du produit vectoriel)}{R273}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 \textbf{Première preuve.} On utilise les produits vectoriels des vecteurs de la base (exemple page~\pageref{ex:R267}). La bilinéarité et l'antisymétrie du produit vectoriel donnent alors :
 \[
@@ -128,7 +128,7 @@ Le triangle $ABC$ se complète en un parallélogramme $ABDC$, d'aire $\lVert\ove
 \finpreuve
 
 % [R282]
-\preuve{Proposition~\ref{e:R282} (identité de Lagrange, hors programme PTSI)}{R282}
+\preuve{Proposition~\ref{e:R282} (identité de Lagrange, hors programme PTSI et PT)}{R282}
 La propriété $\cos^2+\sin^2=1$, appliquée à l'angle $(\vec u,\vec v)$, implique que, pour tous vecteurs $\vec u$ et $\vec v$ :
 \[
 \lVert\vec u\wedge\vec v\rVert^2+(\vec u\cdot\vec v)^2=\lVert\vec u\rVert^2\lVert\vec v\rVert^2.
@@ -145,7 +145,7 @@ Le volume du parallélépipède est le produit de l'aire $\mathcal A$ du parall�
 
 % [R292]
 \preuve{Proposition~\ref{e:R292} (trilinéarité du produit mixte)}{R292}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 On a
 \[
@@ -161,7 +161,7 @@ Les deux points restants se démontrent de la même façon.
 
 % [R293]
 \preuve{Proposition~\ref{e:R293} (antisymétrie du produit mixte)}{R293}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 En reprenant la formule de la proposition~\ref{e:R297}, on a :
 \[
@@ -175,7 +175,7 @@ et l'on procède de même pour obtenir les deux autres relations.
 
 % [R297]
 \preuve{Proposition~\ref{e:R297} (expression du produit mixte)}{R297}
-\textit{(Démonstration hors programme PTSI.)}
+\textit{(Démonstration hors programme PTSI et PT.)}
 
 Le résultat découle de l'expression du produit scalaire et du produit vectoriel dans une base orthonormée directe, qui donnent :
 \[

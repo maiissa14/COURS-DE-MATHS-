@@ -41,7 +41,7 @@ Sources : L1 à L6. Niveau 1 : programme officiel PTSI (`programme_chapitre.md`)
 
 ## Autres décisions
 
-**D1 : calcul de l'inverse.** Les deux méthodes du programme (système, opérations élémentaires) sont en IV.C.1 et IV.C.2 ; la relation polynomiale est gardée en IV.C.3 (HP PTSI).
+**D1 : calcul de l'inverse.** Les deux méthodes du programme (système, opérations élémentaires) sont en IV.C.1 et IV.C.2 ; la relation polynomiale est gardée en IV.C.3 (hors programme PTSI et PT).
 
 **D2 : inversibilité à gauche ou à droite.** L1 l'utilise dès le calcul matriciel, le programme la place avec les applications linéaires. L'énoncé est donné en IV.B.4 (R160), ses preuves en VII.C.2 (R279, R280) : à annoncer dans le cours.
 
@@ -51,7 +51,7 @@ Sources : L1 à L6. Niveau 1 : programme officiel PTSI (`programme_chapitre.md`)
 
 **D5 : systèmes linéaires.** La partie « systèmes linéaires » de L2 est écartée (demande de l'utilisatrice). Les passages de L1, L3, L4 et L5 sur l'écriture matricielle et le lien avec le rang sont gardés (II.C et VII.E).
 
-**D6 : exercices.** Les mini-exercices de L3 et L6 sont gardés sous forme d'énoncés (R23, R38, R128, R144, R168, R176, R202, R229, R301, R321), Annexe B, sans correction dans les sources : à signaler. Les renvois « Mise en œuvre : exercice… » de L1 et L4 et les renvois à des pages ou exercices de L2 et L5 visent des textes absents : à omettre.
+**D6 : exercices.** Les mini-exercices de L3 et L6 sans correction sont écartés (R23, R144, R168, R176, R301, R321) ou réduits aux questions dont la réponse est dans les sources ou le cours (R38, R128, R202, R229). Les renvois « Mise en œuvre : exercice… » de L1 et L4 et les renvois à des pages ou exercices de L2 et L5 visent des textes absents : à omettre.
 
 **D7 : exposants.** L'exposant d'une puissance est noté m partout, car p désigne le nombre de colonnes. Les suites de matrices colonnes sont donc notées U_m.
 
@@ -85,5 +85,11 @@ ERREUR | R262 | preuves/VII.tex | L5 p.9 | « Notons u l'endomorphisme canonique
 ERREUR | R189 | preuves/V.tex | L6 p.7 | « Si (x_1,…,x_n) (resp. y = (y_1,…,y_n)) » | « Si x = (x_1,…,x_n) (resp. y = …) » | parallèle avec y
 ERREUR | R242 | exemples/VI.tex | L6 p.16 | « Soit r_θ la matrice de la rotation d'angle θ » | « Soit r_θ la rotation d'angle θ » | la phrase suivante parle de la matrice de r_θ
 
-## Figures à extraire
+## Figures (faites en TikZ, `latex/figures/`)
 R28 (L2:p4), R32 (L1:p5,L2:p5,L3:p4), R68 (L2:p10), R158 (L2:p30), R211 (L4:p4), R212 (L4:p4), R217 (L4:p6) (et l'exemple 5 de L3, R34, qui contient les trois dispositions du produit, L3 p.4).
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
+- Mention retirée (programme PT, « Trace ») : .
+- Mention réécrite : .
+- Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.

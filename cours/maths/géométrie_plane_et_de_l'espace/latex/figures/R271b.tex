@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=stealth]
+\draw[->] (0,0) -- (4.4,0) node[right] {$\vec\imath$};
+\draw[->] (0,0) -- (0,3.6) node[right] {$\vec\jmath$};
+\draw[->,thick] (0,0) -- (2.8,0) node[below] {$\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\imath$};
+\draw[->,thick] (0,0) -- (0,2.3) node[right] {$\lVert\vec u\rVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\jmath$};
+\draw[->,very thick] (0,0) -- (35:2.8) node[right] {$\vec w$};
+\draw[->,very thick] (0,0) -- (125:2.3) node[left] {$\vec n$};
+\draw[->,dotted,thick] (2.8,0) arc (0:35:2.8);
+\draw[->,dotted,thick] (0,2.3) arc (90:125:2.3);
+\draw[->] (0.9,0) arc (0:35:0.9);
+\draw[->] (0,0.9) arc (90:125:0.9);
+\draw (17.5:0.8) -- (17.5:1) (107.5:0.8) -- (107.5:1);
+\draw[fill=white] (0,0) circle (0.16); \fill (0,0) circle (1.3pt);
+\node[below left] at (-0.05,-0.05) {$\vec k$};
+\end{tikzpicture}

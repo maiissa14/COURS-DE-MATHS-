@@ -11,12 +11,11 @@ ERREUR | R247 | exemples/VI.tex | L4 p.7 | u^(-1)(aX²+bX+c) = (a+b-2c)X² + (2a
 ERREUR | R251 | exemples/VI.tex | L5 p.7 | la famille est une base de K^n, n non nul quelconque | supposer n ≥ 2 | pour n = 1 la famille est réduite au vecteur nul et J - I_1 = 0
 
 ## Figures à extraire
-FIGURE | corps/VI.tex | R211 | VI.A.2 | après « … il peut être utile de retenir le schéma suivant. » | L4 p.4 | matrice d'une famille annotée (vecteurs au-dessus des colonnes, base en face des lignes)
-FIGURE | corps/VI.tex | R212 | VI.A.2 | après « … et l'on retrouve les trois points de vue suivants. » | L4 p.4 | triangle équation vectorielle, équation matricielle, système linéaire
-FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma suivant. » | L4 p.6 | matrice d'une application linéaire annotée (images au-dessus des colonnes, base d'arrivée en face des lignes)
+FIGURE FAITE (TikZ) | corps/VI.tex | R211 | VI.A.2 | après « … il peut être utile de retenir le schéma suivant. » | L4 p.4 | matrice d'une famille annotée (vecteurs au-dessus des colonnes, base en face des lignes)
+FIGURE FAITE (TikZ) | corps/VI.tex | R212 | VI.A.2 | après « … et l'on retrouve les trois points de vue suivants. » | L4 p.4 | triangle équation vectorielle, équation matricielle, système linéaire
+FIGURE FAITE (TikZ) | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma suivant. » | L4 p.6 | matrice d'une application linéaire annotée (images au-dessus des colonnes, base d'arrivée en face des lignes)
 
 ## Exemples et exercices sans correction
-- R229 (L6 p.17-18) : mini-exercices sans correction.
 - R245 (L6 p.17) : le second calcul (BA)^(-1) = A^(-1)B^(-1) est laissé en points de suspension dans la source.
 - R250 (L4 p.5) : « on vérifie que rg(A) = 3 » sans détail.
 - R251 (L5 p.7) : l'inversibilité de J - I_n renvoie à un exercice (19.12) absent des sources ; renvoi omis.
@@ -43,3 +42,6 @@ FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma su
 - R229 : f_i → u_i (f_i désigne les vecteurs de la base d'arrivée).
 - R236 : indices renommés (colonne j, sommation k).
 - Annoncé dans le cours : E de dimension n (un seul espace, VI.A) puis E de dimension p et F de dimension n (VI.B et suivantes).
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R229 (L6 p.17-18) : symétries, projections, rotations.

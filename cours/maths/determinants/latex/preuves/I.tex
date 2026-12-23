@@ -7,14 +7,14 @@ Traitons le cas de la dimension 2. Notons $\vec u=\begin{pmatrix}a\\c\end{pmatri
 Le résultat est vrai si $\vec u=\begin{pmatrix}a\\0\end{pmatrix}$ et $\vec v=\begin{pmatrix}0\\d\end{pmatrix}$. En effet, on a alors affaire à un rectangle de côtés $|a|$ et $|d|$, donc d'aire $|ad|$, alors que le déterminant de la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$.
 
 % [R27]
-\textit{Figure à extraire : source L5, page 3, légende « Rectangle de côtés $a$ et $d$ dans un repère ».}
+\begin{center}\input{figures/R27}\end{center}
 
 Si les vecteurs $\vec u$ et $\vec v$ sont colinéaires, alors le parallélogramme est aplati, donc d'aire nulle ; on calcule facilement que lorsque deux vecteurs sont colinéaires, leur déterminant est nul.
 
 Dans la suite, on suppose que les vecteurs ne sont pas colinéaires. Si $a\neq0$, alors $\vec v\,'=\vec v-\dfrac ba\vec u$ est un vecteur vertical : $\vec v\,'=\begin{pmatrix}0\\d-\frac bac\end{pmatrix}$. L'opération consistant à remplacer $\vec v$ par $\vec v\,'$ ne change pas l'aire du parallélogramme (c'est comme si on avait coupé un triangle et qu'on l'avait collé à la place d'un autre triangle).
 
 % [R28]
-\textit{Figure à extraire : source L5, page 3, légende « Transformation d'un parallélogramme en un parallélogramme de même aire ».}
+\begin{center}\input{figures/R28}\end{center}
 
 Cette opération ne change pas non plus le déterminant, car on a toujours :
 \[\det(\vec u,\vec v\,')=\det\begin{pmatrix}a&0\\c&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
@@ -22,7 +22,7 @@ On pose alors $\vec u\,'=\begin{pmatrix}a\\0\end{pmatrix}$ : c'est un vecteur ho
 \[\det(\vec u\,',\vec v\,')=\det\begin{pmatrix}a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\]
 
 % [R29]
-\textit{Figure à extraire : source L5, page 4, légende « Parallélogramme ramené à un rectangle ».}
+\begin{center}\input{figures/R29}\end{center}
 
 On s'est donc ramené au premier cas d'un rectangle aux côtés parallèles aux axes, pour lequel le résultat est déjà acquis. Le cas tridimensionnel se traite de façon analogue.
 \finpreuve

@@ -15,10 +15,6 @@ ERREUR | R304 | exemples/VI.tex | L3 p25 | colonnes de Mat_ℬ(s) notées p(e_i)
 - R302 (L3 p25, L4 p21) : ajout « E de dimension finie, p projecteur » (contexte de l'exercice et de la matrice en base adaptée).
 - R303 (L3 p25, L4 p21-22) : ajout du cadre E = F ⊕ G, dim(E) = n, d = dim(F) (définition de la symétrie et base adaptée).
 
-## Exemples sans correction
-
-R296 (L3 p18, exercice 75), R297 (L4 p19, exercice 19).
-
 ## Changements de notation
 
 - Tr → tr ; endomorphisme u, g → f ; homothétie f → h_λ ; C_{i,j}, D_{i,j} → c_{i,j}, d_{i,j} ; E_ij → E_{i,j} ; A^T → A^⊤.
@@ -28,3 +24,7 @@ R296 (L3 p18, exercice 75), R297 (L4 p19, exercice 19).
 ## Autres
 
 - R304 : les matrices en base adaptée de L3 p25, dessinées avec accolades et noms de colonnes, sont écrites avec diag(…).
+
+## Exercices sans correction écartés
+- R296 (L3 p.18) : traces de matrices semblables.
+- R297 (L4 p.19) : matrices non semblables.

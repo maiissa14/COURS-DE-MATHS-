@@ -75,7 +75,7 @@ où $\binom{m}{k}$ désigne le coefficient du binôme.
 \renvoipreuve{R94}
 
 % [R95]
-\begin{prop}{Factorisation de \texorpdfstring{$A^m-B^m$}{Am - Bm} (hors programme PTSI)}{R95}
+\begin{prop}{Factorisation de \texorpdfstring{$A^m-B^m$}{Am - Bm} (hors programme PTSI et PT)}{R95}
 Soient $A,B\in\mathcal{M}_n(\K)$. On suppose que $AB=BA$. Alors, pour tout $m\in\N$,
 \[A^m-B^m=(A-B)\sum_{k=0}^{m-1}A^kB^{m-1-k},\]
 ce qui s'écrit aussi $A^{m+1}-B^{m+1}=(A-B)\displaystyle\sum_{k=0}^{m}A^kB^{m-k}$.
@@ -100,7 +100,7 @@ D'autres sources formulent cette notion autrement : une matrice $N$ est dite nil
 \end{encadre}
 
 % [R98]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Si $A\in\mathcal{M}_n(\K)$ est nilpotente, alors l'ensemble $\{m\in\N^*:A^m=0\}$ est une partie non vide de $\N$, donc possède un plus petit élément $k_0$. Cet entier $k_0$ est appelé \textbf{l'indice de nilpotence} de $A$. Il vérifie
 \[\forall m\in\intn{0}{k_0-1},\ A^m\ne0\qquad\text{et}\qquad\forall m\ge k_0,\ A^m=\underbrace{A^{k_0}}_{=0}A^{m-k_0}=0.\]
 Il est clair que $k_0$ est un entier au moins égal à $1$ (car $A^0=I_n$ par convention), et au moins égal à $2$ si $A$ est non nulle. \corrsource
@@ -128,13 +128,13 @@ Certaines matrices nilpotentes « se devinent » : elles sont triangulaires avec
 % [R106]
 \renvoiexemple{R106}{puissances d'une matrice triangulaire d'ordre 4 par le binôme}
 % [R107]
-\renvoiexemple{R107}{puissances par une relation polynomiale, hors programme PTSI}
+\renvoiexemple{R107}{puissances par une relation polynomiale, hors programme PTSI et PT}
 % [R108]
-\renvoimethode{R108}{terme général d'une suite de matrices colonnes, hors programme PTSI}
+\renvoimethode{R108}{terme général d'une suite de matrices colonnes, hors programme PTSI et PT}
 % [R109]
-\renvoiexemple{R109}{suite de matrices colonnes avec une matrice d'ordre 2, hors programme PTSI}
+\renvoiexemple{R109}{suite de matrices colonnes avec une matrice d'ordre 2, hors programme PTSI et PT}
 % [R110]
-\renvoimethode{R110}{suites récurrentes doubles et imbriquées, hors programme PTSI}
+\renvoimethode{R110}{suites récurrentes doubles et imbriquées, hors programme PTSI et PT}
 
 \subsection{Matrices carrées particulières}
 
@@ -240,20 +240,20 @@ Les coefficients diagonaux d'une matrice antisymétrique sont tous nuls. On a
 % [R127]
 \renvoiexemple{R127}{toute matrice carrée est, de manière unique, somme d'une matrice symétrique et d'une matrice antisymétrique}
 % [R128]
-\renvoiexemple{R128}{mini-exercices : triangulaires, transposées, symétriques, trace}
+\renvoiexemple{R128}{triangulaires, transposées, symétriques}
 
 \subsubsection{Trace d'une matrice carrée}
 
 % [R129]
-\begin{defn}{Trace (hors programme PTSI)}{R129}
+\begin{defn}{Trace}{R129}
 Soit $A=(a_{i,j})_{1\le i,j\le n}\in\mathcal{M}_n(\K)$. Les coefficients $a_{1,1},a_{2,2},\dots,a_{n,n}$ sont appelés les \textbf{éléments diagonaux} de $A$, et $(a_{1,1},a_{2,2},\dots,a_{n,n})$ sa \textbf{diagonale principale}. On appelle \textbf{trace} de $A$ le nombre obtenu en additionnant les éléments diagonaux de $A$ :
 \[\mathrm{tr}(A)=a_{1,1}+a_{2,2}+\cdots+a_{n,n}=\sum_{k=1}^{n}a_{k,k}.\]
 \end{defn}
 % [R130]
-\renvoiexemple{R130}{calculs de traces, hors programme PTSI}
+\renvoiexemple{R130}{calculs de traces}
 
 % [R131]
-\begin{thm}{Propriétés de la trace (hors programme PTSI)}{R131}
+\begin{thm}{Propriétés de la trace}{R131}
 Soient $A,B\in\mathcal{M}_n(\K)$. Alors :
 \begin{enumerate}
 \item $\mathrm{tr}(A+B)=\mathrm{tr}(A)+\mathrm{tr}(B)$ ;

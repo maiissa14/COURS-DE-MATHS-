@@ -1,33 +1,29 @@
 \partieannexe{I}{Espaces vectoriels}
 
 % [R4]
-\exemple{Mini-exercices sur les axiomes}{R4}
+\exemple{Exercices sur les axiomes}{R4}
 \begin{enumerate}
 \item Vérifier les 8 axiomes qui font de $\R^3$ un \R-espace vectoriel.
+
+\textit{Réponse :} c'est le cas $n=3$ de l'exemple page~\pageref{ex:R18}.
 \item Idem pour une droite $\mathcal{D}$ de $\R^3$ passant par l'origine, définie par
-\[
-\begin{cases}ax+by+cz=0\\ a'x+b'y+c'z=0.\end{cases}
-\]
-\item Justifier que les ensembles suivants ne sont pas des espaces vectoriels : $\{(x,y)\in\R^2\mid xy=0\}$ ; $\{(x,y)\in\R^2\mid x=1\}$ ; $\{(x,y)\in\R^2\mid x\ge0 \text{ et } y\ge0\}$ ; $\{(x,y)\in\R^2\mid -1\le x\le1 \text{ et } -1\le y\le1\}$.
-\item Montrer par récurrence que si les $x_i$ sont des éléments d'un \K-espace vectoriel $E$, alors pour tous $\lambda_i\in\K$ : $\lambda_1x_1+\lambda_2x_2+\dots+\lambda_px_p\in E$.
+\[\begin{cases}ax+by+cz=0\\ a'x+b'y+c'z=0.\end{cases}\]
+
+\textit{Réponse :} c'est l'ensemble des solutions d'un système linéaire homogène : théorèmes~\ref{e:R70} et~\ref{e:R67}.
+\item Justifier que $\{(x,y)\in\R^2\mid xy=0\}$ et $\{(x,y)\in\R^2\mid x\ge0 \text{ et } y\ge0\}$ ne sont pas des espaces vectoriels.
+
+\textit{Réponse :} pour le premier (ensemble des $(x,y)$ tels que $x=0$ ou $y=0$), les vecteurs $(1,0)$ et $(0,1)$ lui appartiennent, mais pas leur somme $(1,1)$. Pour le second, $(1,1)$ lui appartient mais, pour $\lambda=-1$, le vecteur $(-1,-1)$ ne lui appartient pas.
 \end{enumerate}
 
 % [R14]
-\exemple{Mini-exercices : espaces vectoriels et soustraction}{R14}
+\exemple{Espaces vectoriels et soustraction}{R14}
 \begin{enumerate}
-\item Justifier si les objets suivants sont des espaces vectoriels.
-  \begin{enumerate}[label=(\alph*)]
-  \item L'ensemble des fonctions réelles sur $[0,1]$, continues, positives ou nulles, pour l'addition et le produit par un réel.
-  \item L'ensemble des fonctions réelles sur \R{} vérifiant $\displaystyle\lim_{x\to+\infty}f(x)=0$, pour les mêmes opérations.
-  \item L'ensemble des fonctions sur \R{} telles que $f(3)=7$.
-  \item L'ensemble $\R_+^*$ pour les opérations $x\oplus y=xy$ et $\lambda\cdot x=x^{\lambda}$ $(\lambda\in\R)$.
-  \item L'ensemble des points $(x,y)$ de $\R^2$ vérifiant $\sin(x+y)=0$.
-  \item L'ensemble des vecteurs $(x,y,z)$ de $\R^3$ orthogonaux au vecteur $(-1,3,-2)$.
-  \item L'ensemble des fonctions de classe $\mathcal{C}^2$ vérifiant $f''+f=0$.
-  \item L'ensemble des fonctions continues sur $[0,1]$ vérifiant $\displaystyle\int_0^1f(x)\sin x\,\mathrm{d}x=0$.
-  \item L'ensemble des matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\R)$ vérifiant $a+d=0$.
-  \end{enumerate}
+\item L'ensemble des fonctions de classe $\mathcal{C}^2$ vérifiant $f''+f=0$ est-il un espace vectoriel ?
+
+\textit{Réponse :} oui, c'est un plan vectoriel (exemple page~\pageref{ex:R270}).
 \item Prouver les propriétés de la soustraction : $\lambda\cdot(x-y)=\lambda\cdot x-\lambda\cdot y$ et $(\lambda-\mu)\cdot x=\lambda\cdot x-\mu\cdot x$.
+
+\textit{Réponse :} voir la propriété~\ref{e:R13}.
 \end{enumerate}
 
 % [R16]
@@ -171,11 +167,5 @@ Soient $x_1=(1,2,-1)$ et $x_2=(6,4,2)$. Montrons que $z=(4,-1,8)$ n'est pas une 
 \]
 Or ce système n'a aucune solution. Donc il n'existe pas $\lambda,\mu\in\R$ tels que $z=\lambda x_1+\mu x_2$.
 
-% [R53]
-\exemple{Mini-exercices sur les vecteurs et le produit scalaire}{R53}
-\begin{enumerate}
-\item Faire un dessin pour chacune des 8 propriétés qui font de $\R^2$ un espace vectoriel.
-\item Faire la même chose pour $\R^3$.
-\item (hors programme PTSI) Montrer que le produit scalaire vérifie $\langle x,y\rangle=\langle y,x\rangle$, $\langle x+y,z\rangle=\langle x,z\rangle+\langle y,z\rangle$, $\langle\lambda x,y\rangle=\lambda\langle x,y\rangle$ pour tous $x,y,z\in\R^n$ et $\lambda\in\R$.
-\item (hors programme PTSI) Soit $x\in\R^n$. Montrer que $\langle x,x\rangle\ge0$. Montrer que $\langle x,x\rangle=0$ si et seulement si $x$ est le vecteur nul.
-\end{enumerate}
+% [R53] écarté : sans correction
+

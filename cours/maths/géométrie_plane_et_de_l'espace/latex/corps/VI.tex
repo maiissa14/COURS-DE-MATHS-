@@ -17,7 +17,7 @@ Soient $\vec u$ et $\vec v$ deux vecteurs \textbf{non colinéaires} de l'espace.
 
 % [R254]
 \begin{center}
-\textit{Figure à extraire : L5, p.~6, plan $\mathrm{Vect}(\vec u,\vec v)$ et droite $\mathrm{Vect}(\vec n)$ orthogonale.}
+\input{figures/R254}
 \end{center}
 
 Un vecteur est entièrement déterminé par la donnée de sa norme, de sa direction et de son sens.
@@ -51,12 +51,12 @@ Autre écriture, lorsque $\vec u$ et $\vec v$ sont non colinéaires : $\vec u\we
 
 % [R258]
 \begin{center}
-\textit{Figure à extraire : L6, p.~6, parallélogramme engendré par $\vec u$ et $\vec v$ et vecteur $\vec u\wedge\vec v$ orthogonal au plan.}
+\input{figures/R258}
 \end{center}
 
 % [R259]
 \begin{center}
-\textit{Figure à extraire : L3, p.~13, main droite : pouce $\vec u$, index $\vec v$, majeur $\vec u\wedge\vec v$.}
+\input{figures/R259}
 \end{center}
 
 % [R260]
@@ -116,7 +116,7 @@ Plus précisément, soit $(\vec u,\vec v,\vec w)$ une base orthonormée.
 
 % [R266]
 \begin{center}
-\textit{Figure à extraire : L5, p.~7, base orthonormée directe $(\vec\imath,\vec\jmath,\vec\imath\wedge\vec\jmath)$.}
+\input{figures/R266}
 \end{center}
 
 % [R267]
@@ -220,7 +220,7 @@ Soient $\vec u$ et $\vec v$ deux vecteurs non nuls de l'espace. Le parallélogra
 
 % [R280]
 \begin{center}
-\textit{Figure à extraire : L5, p.~7, parallélogramme $ABDC$, angle $(\overrightarrow{AB},\overrightarrow{AC})$ et hauteur.}
+\input{figures/R280}
 \end{center}
 
 % [R278]
@@ -246,13 +246,13 @@ On a alors deux façons de calculer l'aire d'un parallélogramme (ou d'un triang
 
 % [R281]
 \begin{center}
-\textit{Figure à extraire : L3, p.~17, triangle $ABC$ dans le plan $(O,\vec\imath,\vec\jmath)$ plongé dans l'espace avec $\vec k$.}
+\input{figures/R281}
 \end{center}
 
 \subsubsection{Identité de Lagrange et double produit vectoriel}
 
 % [R282]
-\begin{prop}{Identité de Lagrange (hors programme PTSI)}{R282}
+\begin{prop}{Identité de Lagrange (hors programme PTSI et PT)}{R282}
 Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace,
 \[
 \lVert\vec u\wedge\vec v\rVert^2+(\vec u\cdot\vec v)^2=\lVert\vec u\rVert^2\,\lVert\vec v\rVert^2.
@@ -262,7 +262,7 @@ Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace,
 \renvoipreuve{R282}
 
 % [R283]
-\begin{thm}{Formule du double produit vectoriel (hors programme PTSI)}{R283}
+\begin{thm}{Formule du double produit vectoriel (hors programme PTSI et PT)}{R283}
 Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Alors
 \[
 \vec u\wedge(\vec v\wedge\vec w)=(\vec u\cdot\vec w)\,\vec v-(\vec u\cdot\vec v)\,\vec w.
@@ -325,7 +325,7 @@ Le programme officiel présente cette interprétation en termes de \textbf{volum
 
 % [R291]
 \begin{center}
-\textit{Figure à extraire : L5, p.~9, parallélépipède construit sur $A$, $B$, $C$, $D$ avec la normale $\vec n$.}
+\input{figures/R291}
 \end{center}
 
 \subsubsection{Trilinéarité et antisymétrie}
@@ -361,7 +361,7 @@ Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. Lorsqu'on éch
 
 % [R294]
 \begin{center}
-\textit{Figure à extraire : L5, p.~10, flèches sous les formules repérant les deux vecteurs échangés.}
+\input{figures/R294}
 \end{center}
 
 % [R295]
@@ -379,7 +379,7 @@ Trois des six permutations donnent donc un produit mixte égal à une valeur $p$
 On appelle \textbf{permutation circulaire} d'éléments d'une liste $(x_1,x_2,x_3,\dots,x_n)$ un « roulement » de ces éléments. Par exemple, une permutation circulaire de $(x_1,x_2,x_3,x_4)$ est $(x_2,x_3,x_4,x_1)$, ou encore $(x_4,x_1,x_2,x_3)$. Cela revient à choisir un quadruplet dans la liste $x_1, x_2, x_3, x_4, x_1, x_2, x_3,\dots$
 
 \begin{center}
-\textit{Figure à extraire : L3, p.~16, flèches circulaires illustrant la permutation.}
+\input{figures/R296}
 \end{center}
 \end{encadre}
 
@@ -446,7 +446,7 @@ Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs non coplanaires de l'espace
 \end{prop}
 
 % [R307]
-\begin{thm}{Indépendance de la base orthonormée directe (hors programme PTSI)}{R307}
+\begin{thm}{Indépendance de la base orthonormée directe (hors programme PTSI et PT)}{R307}
 Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace, de coordonnées respectives $(x,y,z)$, $(x',y',z')$, $(x'',y'',z'')$ dans une base orthonormée directe. Le déterminant des composantes
 \[
 \begin{vmatrix}x&x'&x''\\y&y'&y''\\z&z'&z''\end{vmatrix}

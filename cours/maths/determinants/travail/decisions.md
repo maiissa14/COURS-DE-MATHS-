@@ -5,7 +5,7 @@
 - **C2 — Matrice triangulaire par blocs** (R230, R231, R279). L2 p.6 dit que son déterminant est le produit des coefficients diagonaux ; L6 p.8, L7 p.4 et L8 p.4 disent que c'est le produit des déterminants des blocs diagonaux. Programme silencieux. Version de référence : L6, L7, L8. La phrase de L2 est une erreur interne déjà signalée par l'extraction : la recopier telle quelle dans la méthode R279 avec un signalement ERREUR, que l'agent 3b corrigera.
 
 ## Choix de fond
-- **D1 — Niveau 1/2.** Le contenu « Déterminants » est le même dans les deux programmes. Mentions : « (hors programme PTSI et PT) » si absent des deux, « (hors programme PTSI) » pour le polynôme caractéristique, présent au programme PT.
+- **D1 — Niveau 1/2.** Le contenu « Déterminants » est le même dans les deux programmes. Mentions : « (hors programme PTSI et PT) » si absent des deux ; aucune mention sinon, donc aucune pour le polynôme caractéristique, présent au programme PT.
 - **D2 — Valeurs de n.** L1 et L8 supposent n ≥ 2, L4 aussi, L5 et L6 prennent n ≥ 1. Forme retenue : n ≥ 1, avec det (a) = a pour n = 1 (L5 p.7). Les énoncés qui demandent n ≥ 2 le disent (R214 à R217).
 - **D3 — Caractérisation du déterminant** (R112, R113). L5 p.4 remplace l'antisymétrie par « deux colonnes identiques donnent 0 ». Énoncés équivalents sur ℝ et ℂ, donc pas de contradiction, mais deux lignes. Version du programme officiel : antisymétrie (R112).
 - **D4 — Scalaire dans une dilatation** (R152, R208). L3, L5 et L8 supposent λ non nul ; L1, L2, L4, L6 et L7 non. Différence de forme : énoncé pour tout λ de 𝕂. Préciser que l'opération n'est élémentaire (réversible) que si λ est non nul.
@@ -40,3 +40,9 @@ Lignes marquées « énoncé à compléter » dans le tableau : écrire le cadre
 
 ## Chemins
 Les fichiers `recoupement.md`, `notations.md`, `corps/`, `preuves/`, etc. placés directement dans `cours/maths/determinants/` sont ceux de l'ancienne version : ne pas les lire. La version à jour est dans `travail/` et `latex/`.
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
+- Mention retirée (polynôme caractéristique, programme PT) : .
+- Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
+- Figures dessinées d'après leur description, les PDF n'étant pas dans le dépôt. Portraits de Vandermonde (R2) et de Cardan (R4) : non faits, impossibles en TikZ.

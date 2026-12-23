@@ -99,8 +99,6 @@ La propriété~\ref{e:R88} (produit des dimensions) contredit la propriété~\re
 \begin{encadre}{Construction d'une base}
 En dimension finie, à partir d'une base de chaque espace $E_i$, on construit, comme pour deux espaces, une base de $E_1\times\dots\times E_m$.
 \end{encadre}
-% [R90]
-\renvoiexemple{R90}{dimension et base d'un produit}
 
 \subsection{Somme de deux sous-espaces vectoriels}
 
@@ -188,7 +186,7 @@ On note $\mathcal S_n(\K)=\{M\in\mathcal M_n(\K)\mid M^\top=M\}$ et $\mathcal A_
 De plus, $M\in\mathcal M_n(\K)\mapsto M^\top$ est la symétrie par rapport à $\mathcal S_n(\K)$ parallèlement à $\mathcal A_n(\K)$.
 \end{propriete}
 % [R104]
-\renvoiexemple{R104}{dimensions des matrices symétriques et antisymétriques}
+\renvoiexemple{R104}{matrices symétriques et antisymétriques}
 
 \subsubsection{Cas de la dimension finie}
 
@@ -243,14 +241,8 @@ Soient $E$ un \K-espace vectoriel de dimension finie et $F$, $G$ deux sous-espac
 \item $\dim E=\dim F+\dim G$ et le vecteur nul se décompose de façon unique comme somme d'un vecteur de $F$ et d'un vecteur de $G$.
 \end{enumerate}
 \end{corol}
-% [R113]
-\renvoiexemple{R113}{un plan et une droite supplémentaires}
-% [R114]
-\renvoiexemple{R114}{deux sous-espaces de dimension 4 à étudier}
-% [R115]
-\renvoiexemple{R115}{supplémentaire dans un espace de polynômes}
 % [R116]
-\renvoiexemple{R116}{base adaptée dans les matrices d'ordre 2}
+\renvoiexemple{R116}{un sous-espace de matrices d'ordre 2}
 
 \subsection{Somme d'un nombre fini de sous-espaces vectoriels}
 
@@ -321,7 +313,7 @@ On ne peut pas se contenter de l'intersection nulle deux à deux (ou de la somme
 
 % [R126]
 \begin{center}
-\textit{Figure à extraire : L1, page 4, trois droites vectorielles $D_1$, $D_2$, $D_3$ du plan et les deux décompositions d'un vecteur $x$.}
+\input{figures/R126}
 \end{center}
 % [R127]
 \renvoiexemple{R127}{trois droites distinctes du plan}
@@ -358,10 +350,6 @@ Les propositions suivantes sont équivalentes :
 \begin{encadre}{Attention}
 Montrer que le seul vecteur nul se décompose de façon unique ne suffit pas pour démontrer que $E$ est somme directe des $F_i$.
 \end{encadre}
-% [R134]
-\renvoiexemple{R134}{trois sous-espaces supplémentaires de fonctions}
-% [R135]
-\renvoiexemple{R135}{décomposition en trois noyaux}
 
 \subsubsection{Base adaptée et dimension}
 
@@ -375,12 +363,12 @@ Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}
 \renvoipreuve{R136}
 
 % [R137]
-\begin{thm}{Réciproque (hors programme PT)}{R137}
+\begin{thm}{Réciproque (hors programme PTSI et PT)}{R137}
 Soient $E$ un \K-espace vectoriel de dimension finie et, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ une base de $F_i$. Si la concaténation $\mathcal B=(\mathcal B_1,\dots,\mathcal B_m)$ est une base de $E$, alors $E=F_1\oplus\dots\oplus F_m$.
 \end{thm}
 
 % [R138]
-\begin{propriete}{Famille libre et somme directe (hors programme PT)}{R138}
+\begin{propriete}{Famille libre et somme directe (hors programme PTSI et PT)}{R138}
 Soient $E$ un \K-espace vectoriel de dimension finie, $(F_i)_{i\in\intn{1}{m}}$ une famille de sous-espaces vectoriels de $E$ et, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ une base de $F_i$. Si la concaténation des bases $\mathcal B_i$ est une famille libre de $E$, alors $\mathrm{Vect}(\mathcal B_1),\dots,\mathrm{Vect}(\mathcal B_m)$ sont en somme directe.
 \end{propriete}
 \principe{écrire le vecteur nul comme somme de vecteurs des $\mathrm{Vect}(\mathcal B_i)$ ; le voir comme combinaison linéaire des vecteurs de la concaténation ; utiliser la liberté.}

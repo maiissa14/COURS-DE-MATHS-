@@ -15,11 +15,8 @@ ERREUR | R354 | corps/IV.tex | L4 p.11 | « f ∈ GL(E) est un automorphisme si 
 - R315, R354, R355 (L2 p.5) : la matrice A, non introduite dans L2, n'est pas reprise ici ; l'énoncé porte sur la famille ou sur f, avec leur cadre.
 - R360 (L7 p.6) : mise sous la forme « les assertions suivantes sont équivalentes ».
 
-## Exemples sans correction
-R310 (L8 p.6), R326 (L5 p.21), R327 (L8 p.4), R328 (L8 p.7), R363 (L8 p.7). Dans R325 (L5 p.18), l'exercice « a³+b³=0 ssi a=−b » n'est pas corrigé.
-
 ## Figures
-FIGURE | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parallélogramme et son image », avant l'exemple R366 | L6 p.12 | quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme
+FIGURE FAITE (TikZ) | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parallélogramme et son image », avant l'exemple R366 | L6 p.12 | quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme
 
 ## Changements de notation
 - Base canonique notée B0 (B2 dans L6).
@@ -34,3 +31,13 @@ FIGURE | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parall�
 - R364 : la phrase sur le facteur det(f) résume le texte de L6 p.12.
 - À vérifier au contrôle : la preuve de la caractérisation des bases de L6 p.6 (par la formule de changement de base) ne figure dans aucune ligne de la partie IV. Elle doit se trouver dans les lignes de la partie V.
 - Passages illisibles : aucun. Aucune page hors du passage n'a été ouverte.
+
+## Exercices sans correction écartés
+- R310 (L8 p.6) : base de R² et déterminant.
+- R326 (L5 p.21) : base selon a, b.
+- R327 (L8 p.4) : engendrer R³ selon m.
+- R328 (L8 p.7) : compléter une base de R_2[X].
+- R363 (L8 p.7) : automorphisme de R_3[X].
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R325 (L5 p.17-18) : base selon a, b : « exercice » final non corrigé.

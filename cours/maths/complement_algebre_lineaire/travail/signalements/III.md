@@ -38,13 +38,29 @@ ERREUR | R189 | preuves/III.tex | L3 p25 | « Mat_B(λI_n) est inversible » | �
 (Coquille d'orthographe « si f est g » de L3 p14 écrite « si f et g ».)
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R192 | III.C.2 | après la remarque qui suit la définition « Projecteur » | L4 p21 | projection sur F parallèlement à G
-FIGURE | corps/III.tex | R200 | III.C.3 | après la définition « Symétrie vectorielle » | L4 p22 (autre version : L3 p24) | symétrie par rapport à F parallèlement à G
-
-## Exemples sans correction
-R157, R163, R164, R177, R180, R187, R190, R196, R197, R198, R205, R206
+FIGURE FAITE (TikZ) | corps/III.tex | R192 | III.C.2 | après la remarque qui suit la définition « Projecteur » | L4 p21 | projection sur F parallèlement à G
+FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « Symétrie vectorielle » | L4 p22 (autre version : L3 p24) | symétrie par rapport à F parallèlement à G
 
 ## Points à vérifier par le contrôle
 - R149 : le point dim ℒ(E,F) = dim E × dim F (L3 p14) est placé ici avec son idée de preuve ; vérifier qu'il n'est pas répété en partie IV.
 - R189 : la seule preuve des sources (L3 p25) suppose E de dimension finie ; l'énoncé reste général.
 - Matrices en base adaptée des projecteurs et symétries, trace et rang (L3 p23-25, L4 p20-22) : non reprises ici, parties IV.C et VI.
+
+## Exercices sans correction écartés
+- R157 (L4 p.13) : (f-2id)(f-3id)=0 : inverse.
+- R163 (L3 p.15) : noyau et injectivité.
+- R164 (L4 p.12) : injective non surjective.
+- R177 (L3 p.16) : rang de deux endomorphismes.
+- R187 (L3 p.17) : suites récurrentes d'ordre 3.
+- R190 (L3 p.22) : endomorphismes avec (x,h(x)) liée.
+- R196 (L3 p.23) : projecteur du plan.
+- R198 (L4 p.21) : projecteur sur une droite du plan.
+- R205 (L3 p.24) : symétrie, matrice 3x3.
+- R206 (L4 p.22) : reconnaître une symétrie.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R180 (L4 p.14) : noyau d'une forme linéaire non nulle.
+- R197 (L3 p.23) : projecteurs associés.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R155.

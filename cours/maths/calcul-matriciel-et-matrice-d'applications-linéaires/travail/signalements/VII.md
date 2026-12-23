@@ -11,7 +11,7 @@
 - R281, R282 (L5:p12, 22) : tailles et hypothèse d'inversibilité de B explicitées, tirées des preuves.
 - R283 (L5:p12) : A dans M_(n,p)(K) précisé.
 - R286 (L6:p3) : somme sur les j de [1,p] différents de i (la source écrit « i ≠ j ») ; conservation de l'espace engendré rattachée aux opérations sur les colonnes (texte et preuve voisins).
-- R290 (L6:p2-3) : définition de « échelonnée par colonnes » rappelée dans l'énoncé (hors programme PTSI).
+- R290 (L6:p2-3) : définition de « échelonnée par colonnes » rappelée dans l'énoncé (hors programme PTSI et PT).
 - R302 à R305 (L5:p19) : notations (S), (S_0), S_0 annoncées ; R305 sous l'hypothèse « X_1 solution ».
 
 ## Preuves et renvois
@@ -20,9 +20,6 @@
 - R283, R288, R304, R273 : la justification d'une phrase donnée par la source est placée en Annexe A.
 - R287 : admis (preuve absente des sources, annoncée hors programme).
 - R271, R277 : renvois à des pages absentes (L5) omis.
-
-## Exemples sans correction
-- R301 (L6:p6) : cinq mini-exercices sans correction.
 
 ## Changements de notation
 - R255 : matrice J de la source notée N, exposant n noté m.
@@ -42,3 +39,9 @@ ERREUR | R268 | preuves/VII.tex | L5 p.22 | « dim Vect(u(e_1),…,u(e_j)) » | 
 ERREUR | R293 | methodes/VII.tex | L4 p.9 | « dans une base B de E_p » | « dans une base B de E » | la famille est formée de vecteurs de l'espace E de dimension n
 
 Note : L4 p.3 écrit a_1,…,a_n pour les p colonnes (R262) ; la version de L5 étant retenue, ce texte n'apparaît pas dans le cours.
+
+## Exercices sans correction écartés
+- R301 (L6 p.6) : rang.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R290, R291, R297.

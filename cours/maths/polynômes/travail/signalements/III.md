@@ -15,12 +15,12 @@ ERREUR | R87 | methodes/III.tex | L5 p.6 | dans la 2e ligne du tableau, coeffici
 ERREUR | R119 | methodes/III.tex | L4 p.11 | (X−α)^k(X−β) divise P si P(β)=0 et les dérivées s'annulent en α (notée ici avec m) | ajouter l'hypothèse α ≠ β | faux si α = β ; nouvelle
 
 ## Figures à extraire
-FIGURE | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après le tableau de la méthode « Évaluer P(α) par la méthode de Horner » | L5 p.6 | accolades sous l'expression de Horner (valeurs intermédiaires)
-FIGURE | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après la figure précédente | L5 p.6 | schéma de Horner en tableau de trois lignes avec flèches
-FIGURE | methodes/III.tex | R94 | III.B.2 Racine et divisibilité par X − α | après le tableau des coefficients de Q | L5 p.10 | tableau de Horner avec flèches obliques
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après le calcul de L_1 − L_3 | L1 p.12 | cinq courbes des polynômes de Lagrange L_0 à L_4
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de sin(xπ/2) avec les points d'interpolation
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de L_1 − L_3 avec les points d'interpolation
+FIGURE FAITE (TikZ) | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après le tableau de la méthode « Évaluer P(α) par la méthode de Horner » | L5 p.6 | accolades sous l'expression de Horner (valeurs intermédiaires)
+FIGURE FAITE (TikZ) | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après la figure précédente | L5 p.6 | schéma de Horner en tableau de trois lignes avec flèches
+FIGURE FAITE (TikZ) | methodes/III.tex | R94 | III.B.2 Racine et divisibilité par X − α | après le tableau des coefficients de Q | L5 p.10 | tableau de Horner avec flèches obliques
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après le calcul de L_1 − L_3 | L1 p.12 | cinq courbes des polynômes de Lagrange L_0 à L_4
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de sin(xπ/2) avec les points d'interpolation
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de L_1 − L_3 avec les points d'interpolation
 
 ## Contradictions traitées
 - C3 (R128) : énoncé principal de L1 et L2 (les constantes non nulles sont scindées) ; version « non constant » (L4) mentionnée en remarque.
@@ -54,3 +54,7 @@ FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la
 - III.D.3 : S et Π (s et p dans L2, L3 ; S et P dans L5), annoncé dans le cours.
 - III.E : n est le nombre de points, annoncé dans le cours.
 - R143 : x, y, z de la source conservés.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R111.
+- Mention réécrite en « (hors programme PTSI et PT) » : R81, R139, R140, R141, R142, R143, R144, R145, R146, R147, R148.

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)},>=stealth]
+\coordinate (O) at (0,0,0);
+\draw (-1.8,-2,0)--(2.6,-2,0)--(2.6,4.4,0)--(-1.8,4.4,0)--cycle;
+\node at (2.1,-1.4,0) {$\mathcal P$};
+\draw[dashed] (0,0,-1.17)--(O);
+\draw (0,0,-2)--(0,0,-1.17) (O)--(0,0,3.6) node[right] {$\mathcal D$};
+\draw[dashed] (1.2,3,0)--(1.2,3,2.6)--(0,0,2.6);
+\draw[->,very thick] (O)--(1.2,3,2.6);
+\node[above left] at (0.6,1.5,1.3) {$\vec u$};
+\draw[->,very thick] (O)--(1.2,3,0) node[below right] {$\vec v=p_{\mathcal P}(\vec u)$};
+\draw[->,very thick] (O)--(0,0,2.6) node[left] {$\vec w=p_{\mathcal D}(\vec u)$};
+\end{tikzpicture}

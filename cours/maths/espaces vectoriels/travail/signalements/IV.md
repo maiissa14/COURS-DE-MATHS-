@@ -8,7 +8,6 @@
 - R208 (L4 p9) : E, les vecteurs et les familles repris tels quels ; aucune hypothèse ajoutée ; pas de preuve dans la source.
 
 ## Exemples sans correction ou incomplets
-- R234 (L3 p34) : trois mini-exercices sans correction.
 - R228 (L1 p11) : l'existence et l'unicité de la décomposition sont affirmées avec un renvoi à un autre chapitre (exemple 21 p. 680), non démontrées dans la source.
 
 ## Changements de notation
@@ -26,3 +25,9 @@ FIGURE | exemples/IV.tex | R213 | IV.A.2 | exemple « Somme de deux plans », ap
 FIGURE | corps/IV.tex | R222 | IV.C.1 | après la définition des sous-espaces supplémentaires | L2 p2 | Décomposition d'un vecteur x en x_F et x_G ; convertie en niveaux de gris | insérée
 FIGURE | exemples/IV.tex | R231 | IV.C.2 | exemple « Droites du plan », après le point 1 | L3 p31 | Droites supplémentaires F, G et G' de R^2 ; convertie en niveaux de gris | insérée
 FIGURE | exemples/IV.tex | R233 | IV.C.2 | exemple « Un plan et une droite de l'espace », après la question | L3 p31 | Plan F et droite G supplémentaires dans R^3 ; convertie en niveaux de gris | insérée
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R232 (L3 p.31-32) : plan et droite supplémentaires. Corrigé trouvé : L3 p.31-32.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R234 (L3 p.34) : sommes et supplémentaires.

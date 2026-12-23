@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=stealth,line join=round,x={(-0.5cm,-0.35cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+\pgfmathsetmacro\ax{2.3*cos(-10)}\pgfmathsetmacro\ay{2.3*sin(-10)}
+\pgfmathsetmacro\bx{2.3*cos(95)}\pgfmathsetmacro\by{2.3*sin(95)}
+\def\h{2.6}
+\fill[gray!12] (-2.8,-3,0) -- (3,-3,0) -- (3,3.4,0) -- (-2.8,3.4,0) -- cycle;
+\draw (-2.8,-3,0) -- (3,-3,0) -- (3,3.4,0) -- (-2.8,3.4,0) -- cycle;
+\draw[dashed] (0,0,-1.1) -- (0,0,0);
+\draw (0,0,-2) -- (0,0,-1.1) node[right] {$\mathcal D$};
+\draw (0,0,0) -- (0,0,3.6);
+\draw[->,very thick] (0,0,0) -- (0,0,1.2) node[right] {$\vec K$};
+\draw[dashed] (\ax,\ay,0) -- (\ax,\ay,\h) -- (0,0,\h) -- (\bx,\by,\h) -- (\bx,\by,0);
+\draw[->,very thick] (0,0,0) -- (\ax,\ay,0) node[below] {$p(\vec u)$};
+\draw[->,very thick] (0,0,0) -- (\bx,\by,0) node[below right] {$r_\theta(p(\vec u))$};
+\draw[->,very thick] (0,0,0) -- (\ax,\ay,\h) node[left] {$\vec u$};
+\draw[->,very thick] (0,0,0) -- (\bx,\by,\h) node[right] {$r(\vec u)$};
+\draw[->] plot[domain=-10:95,samples=30] ({0.9*cos(\x)},{0.9*sin(\x)},0);
+\draw[->] plot[domain=-10:95,samples=30] ({0.9*cos(\x)},{0.9*sin(\x)},\h);
+\node at ({1.45*cos(45)},{1.45*sin(45)},0) {$\theta$};
+\node at ({1.3*cos(45)},{1.3*sin(45)},\h) {$\theta$};
+\node[above right] at (0,0,\h) {$\vec u-p(\vec u)$};
+\node at (-2.1,2.8,0) {$\mathcal P$};
+\end{tikzpicture}

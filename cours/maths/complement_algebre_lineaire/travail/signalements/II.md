@@ -36,8 +36,23 @@
 - R138 (L1 p7) : la preuve s'arrête à « les coefficients sont tous nuls », sans conclure que les composantes sont nulles.
 - R118 (L5 p2) : la preuve n'est qu'une indication (non vide, stable par combinaison linéaire).
 
-## Exemples sans correction
-R90, R104, R113, R114, R115, R116, R130, R134, R135.
-
 ## Figure à extraire
-FIGURE | corps/II.tex | R126 | Somme directe (II.C.2) | juste après la mise en garde « intersection nulle deux à deux » | L1 p4 | trois droites vectorielles D_1, D_2, D_3 et les deux décompositions d'un vecteur x
+FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste après la mise en garde « intersection nulle deux à deux » | L1 p4 | trois droites vectorielles D_1, D_2, D_3 et les deux décompositions d'un vecteur x
+
+## Exercices sans correction écartés
+- R90 (L4 p.7) : dimension et base de produits.
+- R113 (L3 p.11) : plan et droite supplémentaires.
+- R114 (L3 p.11) : deux sev de R^4.
+- R115 (L3 p.11) : supplémentaire dans R_4[X].
+- R134 (L3 p.12 / L4 p.9) : trois sev de fonctions supplémentaires.
+- R135 (L3 p.13) : décomposition en trois noyaux.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R130 (L1 p.4 et p.13) : trois droites du plan, somme non directe. Corrigé trouvé : L4 p.9.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R104 (L3 p.11) : dimensions de S_n et A_n.
+- R116 (L4 p.8) : base adaptée dans M_2(R).
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R137, R138.

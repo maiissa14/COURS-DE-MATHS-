@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth]
+\coordinate (O) at (0,0); \coordinate (M) at (55:4);
+\draw[->] (-0.5,0)--(3.4,0); \draw[->] (0,-0.5)--(0,3.6);
+\draw (O)--(M);
+\draw[->,very thick] (O)--(1.4,0) node[midway,below] {$\vec\imath$};
+\draw[->,very thick] (O)--(0,1.4) node[midway,left] {$\vec\jmath$};
+\draw[->,very thick] (O)--(55:1.6) node[right] {$\vec u_\theta$};
+\draw[->] (0.6,0) arc (0:55:0.6); \node at (25:0.88) {$\theta$};
+\node[below left] at (O) {$O$}; \fill (M) circle (1.3pt) node[above right] {$M$};
+\node[above left] at (55:2.8) {$r$};
+\end{tikzpicture}

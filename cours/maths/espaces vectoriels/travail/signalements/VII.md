@@ -3,9 +3,6 @@
 ## Contradictions
 Aucune.
 
-## Hors programme PTSI
-- R399, R400, R401 : marqués « (hors programme PTSI) ».
-
 ## Énoncés complétés
 - R409 (L2 p5, L5 p10) : ajout du cadre « Soit λ ∈ 𝕂 » ; contexte de la définition.
 - R419 (L2 p5, L3 p37) : hypothèse explicitée « p projecteur de E » ; contexte de L3.
@@ -44,3 +41,6 @@ FIGURE | corps/VII.tex | R416 | VII.C.2 | après la figure R415 | L2 p5 | projec
 FIGURE | corps/VII.tex | R418 | VII.C.2 | après la proposition R417 et son renvoi à la preuve | L3 p41 | projection p (noyau et image) ; convertie en niveaux de gris ; F, G → E_1, E_2 ; u, v, w → x, x_1, x_2 | insérée
 FIGURE | exemples/VII.tex | R429 | VII.C.2 | après l'exemple R428 | L3 p38 | projeté p(x, y, z) sur le plan E_1 parallèlement à E_2 ; convertie en niveaux de gris ; F, G → E_1, E_2 | insérée
 FIGURE | corps/VII.tex | R432 | VII.C.3 | après la définition « Symétrie » (R431) | L5 p13 | symétrie s(x) par rapport à E_1 parallèlement à E_2 ; déjà en niveaux de gris ; F_1, F_2 → E_1, E_2 | insérée
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R399, R400, R401.

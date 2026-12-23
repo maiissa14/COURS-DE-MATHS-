@@ -95,7 +95,7 @@ Soit $(a,b,c)\in\R^3$. Déterminons le rang de la matrice $A=\begin{pmatrix}1&2&
 \[L_2\leftarrow L_2-2L_1,\quad L_3\leftarrow L_3-3L_1\quad\text{et}\quad L_4\leftarrow L_4-a\,L_1\]
 transforment $A$ en la matrice (qui a même rang que $A$) :
 \[\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\0&-2&-4&-6\\0&b-2a&-2a&c-4a\end{pmatrix}.\]
-La proposition~\ref{e:R291} (hors programme PTSI) offre alors $\mathrm{rg}\,A=1+\mathrm{rg}\,A_1$ avec
+La proposition~\ref{e:R291} (hors programme PTSI et PT) offre alors $\mathrm{rg}\,A=1+\mathrm{rg}\,A_1$ avec
 \[A_1=\begin{pmatrix}-1&-2&-3\\-2&-4&-6\\b-2a&-2a&c-4a\end{pmatrix}.\]
 Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3+(b-2a)L_1$ transforment alors $A_1$ en la matrice :
 \[\begin{pmatrix}-1&-2&-3\\0&0&0\\0&2(a-b)&2a-3b+c\end{pmatrix}.\]
@@ -138,15 +138,7 @@ Par des opérations élémentaires sur les colonnes, on obtient :
 \[\begin{pmatrix}1&2&3&-1\\2&0&2&2\\3&6&1&2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&-4&4\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&0\end{pmatrix}.\]
 La famille $(v_1,v_2,v_3,v_4)$ est donc de rang 3. Cela signifie que $\mathrm{Vect}(v_1,v_2,v_3,v_4)$ est un sous-espace vectoriel de dimension 3 de $\R^3$. On a donc $\mathrm{Vect}(v_1,v_2,v_3,v_4)=\R^3$. Autrement dit, la famille $(v_1,v_2,v_3,v_4)$ engendre $\R^3$.
 
-% [R301]
-\exemple{Mini-exercices sur le rang}{R301}
-\begin{enumerate}
-\item Quel est le rang de la famille de vecteurs $\left(\begin{pmatrix}1\\2\\1\end{pmatrix},\begin{pmatrix}3\\4\\2\end{pmatrix},\begin{pmatrix}0\\-2\\-1\end{pmatrix},\begin{pmatrix}2\\2\\1\end{pmatrix}\right)$ ? Même question pour $\left(\begin{pmatrix}1\\t\\1\end{pmatrix},\begin{pmatrix}t\\1\\t\end{pmatrix},\begin{pmatrix}1\\1\\t\end{pmatrix}\right)$ en fonction du paramètre $t\in\R$.
-\item Mettre sous forme échelonnée par rapport aux colonnes la matrice $\begin{pmatrix}1&2&-4&-2&-1\\0&-2&4&2&0\\1&1&-2&-1&1\end{pmatrix}$. Calculer son rang. Idem avec $\begin{pmatrix}1&7&2&5\\-2&1&1&5\\-1&2&1&4\\1&4&1&2\end{pmatrix}$.
-\item Calculer le rang de $\begin{pmatrix}2&4&-5&-7\\-1&3&1&2\\1&a&-2&b\end{pmatrix}$ en fonction de $a$ et $b$.
-\item Calculer les rangs précédents en utilisant les vecteurs lignes.
-\item Soit $u:E\to F$ une application linéaire. Quelle inégalité relie $\mathrm{rg}(u(v_1),\dots,u(v_p))$ et $\mathrm{rg}(v_1,\dots,v_p)$ ? Que se passe-t-il si $u$ est injective ?
-\end{enumerate}
+% [R301] écarté : sans correction
 
 % [R306]
 \exemple{Équation de l'image d'une matrice d'ordre 3}{R306}

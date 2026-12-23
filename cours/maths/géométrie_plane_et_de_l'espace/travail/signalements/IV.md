@@ -21,11 +21,11 @@ ERREUR | R187 | exemples/IV.tex | L4 p.16 | d(M,D3) = ... | d(Ω,D3) = ... | le 
 ERREUR | R190 | corps/IV.tex | L3 p.21 | M appartient à C si et seulement si AM·AΩ = 0 | M appartient à la tangente à C en A si et seulement si AM·AΩ = 0 | titre « Tangente à un cercle », définition juste au-dessus et L1 p.15
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R164 | IV.A.1 | après la définition « Diamètre d'un cercle » | L1 p.13 | cercle C(Ω,R), diamètre [AB] et rayon R
-FIGURE | corps/IV.tex | R175 | IV.A.3 | après le renvoi à la preuve de la représentation paramétrique | L2 p.4 | cercle de centre Ω, rayon R, point M repéré par l'angle θ
-FIGURE | corps/IV.tex | R178 | IV.A.4 | après le rappel du collège | L1 p.15 | cercle de diamètre [AB], centre Ω, triangle AMB rectangle en M
-FIGURE | exemples/IV.tex | R182 | IV.A.5 | après l'exemple « Cercle circonscrit à un triangle » | L1 p.14 | triangle ABC, cercle circonscrit de centre Ω et médiatrices
-FIGURE | corps/IV.tex | R184 | IV.B.1 | après le renvoi à la preuve de l'intersection droite et cercle | L1 p.15 | trois positions relatives d'une droite et d'un cercle
-FIGURE | preuves/IV.tex | R185 | IV.B.1 | après la preuve de l'intersection droite et cercle | L1 p.18 | cercle, droite D, point M, projeté H, distance, rayon
-FIGURE | corps/IV.tex | R194 | IV.B.3 | après le renvoi à la preuve de l'intersection de deux cercles | L1 p.16 | deux cercles sécants en A et B, droite D
-FIGURE | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de deux cercles » | L1 p.16 | cercles C1 et C2, droite D, points M1 et M2
+FIGURE FAITE (TikZ) | corps/IV.tex | R164 | IV.A.1 | après la définition « Diamètre d'un cercle » | L1 p.13 | cercle C(Ω,R), diamètre [AB] et rayon R
+FIGURE FAITE (TikZ) | corps/IV.tex | R175 | IV.A.3 | après le renvoi à la preuve de la représentation paramétrique | L2 p.4 | cercle de centre Ω, rayon R, point M repéré par l'angle θ
+FIGURE FAITE (TikZ) | corps/IV.tex | R178 | IV.A.4 | après le rappel du collège | L1 p.15 | cercle de diamètre [AB], centre Ω, triangle AMB rectangle en M
+FIGURE FAITE (TikZ) | exemples/IV.tex | R182 | IV.A.5 | après l'exemple « Cercle circonscrit à un triangle » | L1 p.14 | triangle ABC, cercle circonscrit de centre Ω et médiatrices
+FIGURE FAITE (TikZ) | corps/IV.tex | R184 | IV.B.1 | après le renvoi à la preuve de l'intersection droite et cercle | L1 p.15 | trois positions relatives d'une droite et d'un cercle
+FIGURE FAITE (TikZ) | preuves/IV.tex | R185 | IV.B.1 | après la preuve de l'intersection droite et cercle | L1 p.18 | cercle, droite D, point M, projeté H, distance, rayon
+FIGURE FAITE (TikZ) | corps/IV.tex | R194 | IV.B.3 | après le renvoi à la preuve de l'intersection de deux cercles | L1 p.16 | deux cercles sécants en A et B, droite D
+FIGURE FAITE (TikZ) | exemples/IV.tex | R197 | IV.B.3 | après l'exemple « Intersection de deux cercles » | L1 p.16 | cercles C1 et C2, droite D, points M1 et M2

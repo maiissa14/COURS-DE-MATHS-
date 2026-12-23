@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=stealth,scale=1.7]
+\draw (-1.4,0) -- (2.4,0);
+\draw (0,-1.35) -- (0,1.35);
+\draw[thick] (0,0) circle (1);
+\draw[thick] (1,0) circle (1);
+\draw (0.5,-1.35) -- (0.5,1.35) node[right] {$\mathcal D$};
+\draw[->,very thick] (0,0) -- (1,0) node[above left] {$\vec\imath$};
+\draw[->,very thick] (0,0) -- (0,1) node[above left] {$\vec\jmath$};
+\fill (0.5,{sqrt(3)/2}) circle (0.9pt) node[right=3pt] {$M_1$};
+\fill (0.5,{-sqrt(3)/2}) circle (0.9pt) node[right=3pt] {$M_2$};
+\node[below left] at (0,0) {$O$};
+\node at (-0.95,-0.85) {$\mathcal C_1$};
+\node at (1.95,-0.85) {$\mathcal C_2$};
+\end{tikzpicture}

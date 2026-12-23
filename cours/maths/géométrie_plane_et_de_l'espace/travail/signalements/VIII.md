@@ -17,11 +17,11 @@ ERREUR | R389 | exemples/VIII.tex | L6 p.9 | les coordonnées (x_{H_2},y_{H_2},z
 
 ## Figures à extraire
 
-FIGURE | corps/VIII.tex | R363 | VIII.A.1 | après la conséquence sur le vecteur AH (R362) | L5 p.15 | projeté orthogonal d'un point sur une droite et distance
-FIGURE | corps/VIII.tex | R367 | VIII.A.2 | après la conséquence sur le vecteur MH (R366) | L5 p.16 | projeté orthogonal d'un point sur un plan
-FIGURE | preuves/VIII.tex | R374 | VIII.B.1 | à la fin de la première preuve de R373 | L5 p.16 | parallélogramme construit sur u et AM0
-FIGURE | preuves/VIII.tex | R381 | VIII.B.2 | à la fin de la première preuve de R380 | L5 p.17 | parallélépipède et hauteur
-FIGURE | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 | perpendiculaire commune à deux droites
+FIGURE FAITE (TikZ) | corps/VIII.tex | R363 | VIII.A.1 | après la conséquence sur le vecteur AH (R362) | L5 p.15 | projeté orthogonal d'un point sur une droite et distance
+FIGURE FAITE (TikZ) | corps/VIII.tex | R367 | VIII.A.2 | après la conséquence sur le vecteur MH (R366) | L5 p.16 | projeté orthogonal d'un point sur un plan
+FIGURE FAITE (TikZ) | preuves/VIII.tex | R374 | VIII.B.1 | à la fin de la première preuve de R373 | L5 p.16 | parallélogramme construit sur u et AM0
+FIGURE FAITE (TikZ) | preuves/VIII.tex | R381 | VIII.B.2 | à la fin de la première preuve de R380 | L5 p.17 | parallélépipède et hauteur
+FIGURE FAITE (TikZ) | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 | perpendiculaire commune à deux droites
 
 ## Changements de notation
 
@@ -34,10 +34,12 @@ FIGURE | corps/VIII.tex | R387 | VIII.C.1 | après le théorème R386 | L7 p.12 
 
 ## Autres
 
-- Lignes marquées `HP PTSI` seul (ancienne marque du tableau) : R386, R388, R389, R390, R391, R392 ; conformément à la règle actuelle, aucune mention hors programme dans le cours. Même marque pour le plan médiateur (R357, partie VII) cité dans la remarque R371 : pas de mention.
 
 - Aucun énoncé complété au sens des décisions ; R365 réunit L6 (existence, unicité) et L5 (point le plus proche), L5 construisant H comme intersection de la perpendiculaire.
 - R365 : existence et unicité sans preuve dans les sources ; seule la preuve du point le plus proche est donnée. R362, R366, R386, R392 : sans preuve dans les sources.
 - R371 : les renvois vers les autres parties pointent les sections du plan (étiquettes des méthodes des autres parties non connues du rédacteur).
 - R377, méthode 3 : la source écrit d(M_0,D)^2 = ||M_0M||^2 avant de prendre le minimum (abus d'écriture conservé).
 - Fautes de frappe de français corrigées (« On a obtient » L7 p.10, « Prend » L7 p.23).
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention « (hors programme PTSI et PT) » ajoutée : R386, R388, R389, R390, R391, R392.

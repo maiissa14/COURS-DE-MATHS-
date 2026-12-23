@@ -10,7 +10,7 @@
 - R412, caractérisation du plan tangent (L3 p.24) : même ajout R > 0, même justification.
 - R416, intersection de deux sphères : la remarque tirée de L6 p.4 précise « cercle (pour deux sphères non confondues) », à cause du cas des sphères confondues traité par L5 p.19.
 
-## Lignes marquées HP PTSI seul (aucune mention dans le cours)
+## Lignes sans mention hors programme (au programme)
 - R396, boule de centre Ω et de rayon R.
 - R397, inéquation cartésienne d'une boule.
 
@@ -26,9 +26,9 @@
 - Renvoi « Exo 17.10 » (L5 p.19) non recopié.
 
 ## Figures à extraire
-FIGURE | latex/corps/IX.tex | R395 | IX.A.1 Sphère et boule | après la remarque sur les deux définitions de la sphère | L3 p.19 | sphère de centre Ω et de rayon R, point M
-FIGURE | latex/corps/IX.tex | R407 | IX.B.1 Sphère et plan | après le renvoi à la preuve de la proposition « Intersection d'une sphère et d'un plan » | L5 p.18 | coupe d'une sphère S de centre Ω par un plan P
-FIGURE | latex/corps/IX.tex | R413 | IX.B.2 Plan tangent à une sphère | après le corollaire « Caractérisation du plan tangent en un point » | L3 p.24 | sphère de centre Ω et plan tangent en A
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R395 | IX.A.1 Sphère et boule | après la remarque sur les deux définitions de la sphère | L3 p.19 | sphère de centre Ω et de rayon R, point M
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R407 | IX.B.1 Sphère et plan | après le renvoi à la preuve de la proposition « Intersection d'une sphère et d'un plan » | L5 p.18 | coupe d'une sphère S de centre Ω par un plan P
+FIGURE FAITE (TikZ) | latex/corps/IX.tex | R413 | IX.B.2 Plan tangent à une sphère | après le corollaire « Caractérisation du plan tangent en un point » | L3 p.24 | sphère de centre Ω et plan tangent en A
 
 ## Erreurs repérées
 ERREUR | R393 | corps/IX.tex | L7 p.12 | Soient Ω un point du plan... l'ensemble des points M du plan | Soient Ω un point de l'espace... l'ensemble des points M de l'espace | titre « Sphère » et proposition 16.24

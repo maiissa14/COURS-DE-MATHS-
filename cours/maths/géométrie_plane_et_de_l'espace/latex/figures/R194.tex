@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+% cercles de centres (0,0) et (2,0) ; intersection en x=1.8
+\pgfmathsetmacro{\h}{1}
+\pgfmathsetmacro{\Ra}{sqrt(1.8*1.8+1)}
+\pgfmathsetmacro{\Rb}{sqrt(0.2*0.2+1)}
+\draw[thick] (0,0) circle (\Ra);
+\draw[thick] (2,0) circle (\Rb);
+\draw (1.8,-2.4)--(1.8,2.4) node[right] {$\mathcal D$};
+\fill (1.8,\h) circle (1.5pt) node[above right=1pt] {$A$};
+\fill (1.8,-\h) circle (1.5pt) node[below right=1pt] {$B$};
+\node at (215:2.45) {$\mathcal C_1$};
+\node at (3.4,0) {$\mathcal C_2$};
+\end{tikzpicture}

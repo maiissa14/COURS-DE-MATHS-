@@ -4,7 +4,7 @@
 Aucune dans cette partie. Différences de forme : F5 (les deux formules de polarisation, 1/2 et 1/4, sont gardées), F7 (théorèmes d'orthogonalité et de colinéarité énoncés pour des vecteurs quelconques).
 
 ## Hors programme
-R70 (inégalité de Cauchy-Schwarz) et R89 (indépendance du déterminant) : mention « (hors programme PTSI) » dans le titre de la boîte.
+R89 (indépendance du déterminant) : mention « (hors programme PTSI et PT) » dans le titre de la boîte. R70 (Cauchy-Schwarz) : au programme PT, sans mention.
 
 ## Énoncés complétés
 - R47, produit scalaire et projeté orthogonal (L2:p1, L3:p9, L4:p3). Ajout : définition de la mesure algébrique sur une droite orientée (MN ou -MN selon le sens). Justification : L2 et L4 emploient la mesure algébrique sur la droite orientée ; L3 distingue les cas « même sens / sens contraires ».
@@ -32,17 +32,17 @@ R70 (inégalité de Cauchy-Schwarz) et R89 (indépendance du déterminant) : men
 Aucun.
 
 ## Figures à extraire
-FIGURE | exemples/II.tex | R45 | II.A.1 | après l'exemple « Produit scalaire dans un triangle équilatéral » | L1 p.4 | triangle équilatéral et angle π/3
-FIGURE | corps/II.tex | R49 | II.A.2 | après la proposition « Produit scalaire et projeté orthogonal » (R47) | L3 p.9 | projeté H de C sur (AB), deux configurations
-FIGURE | corps/II.tex | R50 | II.A.2 | après le corollaire « Projetés dans un triangle » (R48) | L3 p.9 | triangle ABC et projetés H et K
-FIGURE | corps/II.tex | R57 | II.A.3 | après la remarque sur le triangle rectangle (R56) | L1 p.6 | triangle ABC rectangle en A
-FIGURE | preuves/II.tex | R60 | II.A.4 | à la fin de la preuve du lemme R59 | L1 p.17 | lemme du produit scalaire, x = ‖v‖ cos θ
-FIGURE | corps/II.tex | R69 | II.A.6 | après la proposition « Identité du parallélogramme » (R68) | L1 p.6 | parallélogramme ABCD et ses diagonales
-FIGURE | exemples/II.tex | R75 | II.B.1 | après l'exemple R74 | L1 p.6 | angles (i,j) et (j,i)
-FIGURE | corps/II.tex | R77 | II.B.2 | après la proposition « Aire orientée d'un parallélogramme » (R76) | L1 p.7 | parallélogramme construit sur u et v, hauteur, deux orientations
-FIGURE | preuves/II.tex | R84 | II.B.4 | à la fin de la preuve du lemme R83 | L1 p.17 | lemme du produit mixte, y = ‖v‖ sin θ
-FIGURE | corps/II.tex | R88 | II.B.5 | après la remarque sur le produit en croix (R87) | L3 p.12 | schéma du produit en croix
-FIGURE | exemples/II.tex | R94 | II.C.1 | après l'exemple R93 | L1 p.8 | triangle ABC complété en parallélogramme
+FIGURE FAITE (TikZ) | exemples/II.tex | R45 | II.A.1 | après l'exemple « Produit scalaire dans un triangle équilatéral » | L1 p.4 | triangle équilatéral et angle π/3
+FIGURE FAITE (TikZ) | corps/II.tex | R49 | II.A.2 | après la proposition « Produit scalaire et projeté orthogonal » (R47) | L3 p.9 | projeté H de C sur (AB), deux configurations
+FIGURE FAITE (TikZ) | corps/II.tex | R50 | II.A.2 | après le corollaire « Projetés dans un triangle » (R48) | L3 p.9 | triangle ABC et projetés H et K
+FIGURE FAITE (TikZ) | corps/II.tex | R57 | II.A.3 | après la remarque sur le triangle rectangle (R56) | L1 p.6 | triangle ABC rectangle en A
+FIGURE FAITE (TikZ) | preuves/II.tex | R60 | II.A.4 | à la fin de la preuve du lemme R59 | L1 p.17 | lemme du produit scalaire, x = ‖v‖ cos θ
+FIGURE FAITE (TikZ) | corps/II.tex | R69 | II.A.6 | après la proposition « Identité du parallélogramme » (R68) | L1 p.6 | parallélogramme ABCD et ses diagonales
+FIGURE FAITE (TikZ) | exemples/II.tex | R75 | II.B.1 | après l'exemple R74 | L1 p.6 | angles (i,j) et (j,i)
+FIGURE FAITE (TikZ) | corps/II.tex | R77 | II.B.2 | après la proposition « Aire orientée d'un parallélogramme » (R76) | L1 p.7 | parallélogramme construit sur u et v, hauteur, deux orientations
+FIGURE FAITE (TikZ) | preuves/II.tex | R84 | II.B.4 | à la fin de la preuve du lemme R83 | L1 p.17 | lemme du produit mixte, y = ‖v‖ sin θ
+FIGURE FAITE (TikZ) | corps/II.tex | R88 | II.B.5 | après la remarque sur le produit en croix (R87) | L3 p.12 | schéma du produit en croix
+FIGURE FAITE (TikZ) | exemples/II.tex | R94 | II.C.1 | après l'exemple R93 | L1 p.8 | triangle ABC complété en parallélogramme
 
 ## Erreurs des sources
 ERREUR | R62 | preuves/II.tex | L4 p.4 | u·v = (xi + yj)·(xi + yj) = xx'(i·i) + ... | u·v = (xi + yj)·(x'i + y'j) = xx'(i·i) + ... | la suite du calcul et l'énoncé donnent xx' + yy' ; preuve de L4 non reproduite (décision : garder L1), rien à modifier dans le cours
@@ -53,3 +53,7 @@ ERREUR | R79 | corps/II.tex | L4 p.6 | Soient u et v, w deux vecteurs du plan ve
 ERREUR | R79 | preuves/II.tex | L4 p.6 | u,v) = 0 [π] (parenthèse ouvrante absente) | (u,v) = 0 [π] | même écriture dans le sens direct
 ERREUR | R86 | preuves/II.tex | L4 p.7 | det(u,v) = det(xi + yj, xi + yj) | det(u,v) = det(xi + yj, x'i + y'j) | développement de la ligne suivante ; ligne de L4 non reproduite (preuve de L1 gardée), rien à modifier dans le cours
 ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogramme ABCD | la moitié de l'aire du parallélogramme ABDC | D est défini par ABDC parallélogramme
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R70.
+- Mention réécrite en « (hors programme PTSI et PT) » : R89.

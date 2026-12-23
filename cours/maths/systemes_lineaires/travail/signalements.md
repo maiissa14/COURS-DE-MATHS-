@@ -54,9 +54,6 @@ ERREUR | R63 | exemples/II.tex | L3:p8 | « sur le deuxième ligne » | « sur l
 - R69 : déduit de R54 par la source, sans preuve détaillée ; aucune preuve ajoutée.
 - Sans preuve dans les sources : R35, R45, R53, R54, R65, R69.
 
-## Exercices sans correction (Annexe B, énoncés seuls)
-R32, R37, R48, R52, R64, R67, R68.
-
 ## Changements de notation
 - (S tilde) pour le système obtenu par opération élémentaire (L1:p28) devient (S') ; μ (dilatation) devient λ.
 - Méthode 5.4 (L2:p7) : le système échelonné (S) devient (E).
@@ -64,6 +61,17 @@ R32, R37, R48, R52, R64, R67, R68.
 
 ## Figures
 Aucune figure dans les lignes de la partie II.
+
+## Exercices sans correction écartés
+- R37 (L3 p.6) : système triangulaire x_i − x_{i+1} = 1.
+- R48 (L3 p.9) : trois systèmes échelonnés.
+- R52 (L3 p.9) : écrire des systèmes échelonnés 4×5 (HP).
+- R64 (L3 p.10) : deux systèmes au pivot de Gauss.
+- R67 (L3 p.6) : construire des systèmes 4×3 (0, une infinité, 1 solution).
+- R68 (L3 p.6) : trois systèmes à résoudre.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R32 (L3 p.9) : opération inverse. Corrigé trouvé : L1 p.28.
 
 ## Partie III
 
@@ -91,14 +99,14 @@ Aucune contradiction propre à la partie III.
 ## Preuves
 - Aucune preuve dans les sources pour R75, R76, R78, R79, R82 : preuves/III.tex ne contient qu'un commentaire, sans principe ni renvoi.
 
-## Exemples sans correction
-- R86 (L3:p4, mini-exercice 1) : énoncé seul en Annexe B.
-
 ## Figures
 Aucune figure à extraire (R86 demande à l'élève de tracer les droites, la source ne fournit pas de tracé).
 
 ## Erreurs repérées
 Aucune.
+
+## Exercices sans correction écartés
+- R86 (L3 p.4) : deux systèmes 2×2 de trois façons + tracé.
 
 ## Partie IV
 
@@ -114,11 +122,9 @@ Aucune.
 - R105 (L3:p2) : « et distincts » est déjà dans la source ; aucune hypothèse ajoutée.
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R103 | IV.C.1 | après la propriété « Intersection de deux droites du plan » (R102) | L3:p2 | trois repères : droites sécantes, parallèles, confondues
+FIGURE FAITE (TikZ) | corps/IV.tex | R103 | IV.C.1 | après la propriété « Intersection de deux droites du plan » (R102) | L3:p2 | trois repères : droites sécantes, parallèles, confondues
 
 ## Exemples sans correction
-- R89 (L3:p4, L3:p10) : mini-exercices 2 et 5, énoncés seuls.
-- R93 (L3:p4) : mini-exercice 3, énoncés seuls.
 - R111 : la méthode 5.9 n'a aucun exemple dans les sources.
 
 ## Preuves
@@ -134,6 +140,10 @@ Aucune preuve dans les sources pour la partie IV : preuves/IV.tex ne contient qu
 
 ## Erreurs repérées
 ERREUR | R92 | exemples/IV.tex | L2:p9 | troisième ligne du deuxième système annotée « L1 ↔ L1 » | « L3 ↔ L1 » | la première ligne porte « L1 ↔ L3 » : il s'agit de l'échange des lignes 1 et 3
+
+## Exercices sans correction écartés
+- R89 (L3 p.4 et p.10) : paramètres au second membre.
+- R93 (L3 p.4) : discussion selon t.
 
 ## Partie conversion
 
@@ -177,10 +187,10 @@ C1 : deux définitions de « système échelonné » (R38, R39), programme silen
 - R53 : avec la définition de L2, le théorème suppose une permutation éventuelle des inconnues, admise par la méthode 5.3 (L2 p.6).
 
 ## Figure
-FIGURE | corps/IV.tex | R103 | IV.C.1 | après l'énoncé des trois cas (R102) | L3 p.2 | Droites sécantes, parallèles, confondues
+FIGURE FAITE (TikZ) | corps/IV.tex | R103 | IV.C.1 | après l'énoncé des trois cas (R102) | L3 p.2 | Droites sécantes, parallèles, confondues
 
 ## Exercices sans correction et manques
-- Sans correction dans les sources : R26, R32, R37, R48, R52, R64, R67, R68, R86, R89, R93.
+- Sans correction dans les sources : R26 (gardé, l'énoncé donne le résultat), R37, R48, R52, R64, R67, R68, R86, R89, R93 (écartés). R32 : corrigé trouvé, L1 p.28.
 - Sans exemple dans les sources : méthode R111 (intersection d'une droite et d'un plan).
 - Énoncés sans preuve dans les sources : R25, R35, R45, R53, R65, R69, R75, R76, R78, R79, R82.
 - Passages illisibles : aucun.

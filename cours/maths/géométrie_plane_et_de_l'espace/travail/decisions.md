@@ -19,7 +19,7 @@
 - **F7, vecteurs « non nuls » ou quelconques** dans les critères d'orthogonalité et de colinéarité : la forme générale (L1, L2, L5) est la plus complète ; le vecteur nul est colinéaire et orthogonal à tout vecteur.
 - **F8, équations** : ax + by = c (L2) contre ax + by + c = 0 (les autres) ; attention au signe de c dans la distance.
 
-## Hors programme PTSI (35 lignes marquées `HP PTSI`)
+## Hors programme PTSI et PT (20 lignes marquées `HP PT/PTSI`)
 
 - R70 : Inégalité de Cauchy-Schwarz dans le plan, cas d'égalité
 - R89 : Le déterminant de deux vecteurs ne dépend pas de la base orthonormée directe choisie
@@ -41,25 +41,10 @@
 - R390 : Déterminer une perpendiculaire commune à deux droites parallèles
 - R391 : Perpendiculaire commune à deux droites parallèles passant par le milieu de [AB]
 - R392 : Distance entre deux droites parallèles ou non parallèles
-- R396 : Boule de centre Ω et de rayon R
-- R397 : Inéquation cartésienne d'une boule
-- R420 : Les rotations du plan conservent orthogonalité et colinéarité ; image d'un cercle, d'une droite
-- R421 : Produit et inverse de matrices de rotation du plan
-- R422 : Symétrie vectorielle du plan d'axe D
-- R424 : Matrice de symétrie du plan
-- R425 : Les symétries du plan conservent orthogonalité et colinéarité ; image d'un cercle, d'une droite
-- R426 : Produit et inverse de matrices de symétrie du plan
-- R427 : Rotation vectorielle de l'espace d'axe orienté
-- R429 : Matrice de rotation de l'espace dans une base orthonormée directe adaptée
-- R430 : Propriétés des rotations de l'espace
-- R431 : Réflexion vectorielle de l'espace par rapport à un plan
-- R433 : Matrice d'une réflexion de l'espace
-- R434 : Propriétés des réflexions de l'espace
-- R435 : Symétrie par rapport à une droite vectorielle : rotation d'angle π
 
 Choix faits, à connaître :
-- Inégalité de Cauchy-Schwarz : absente de la section et du reste du programme, donc marquée. Inégalité triangulaire : au programme (module d'un nombre complexe, cas d'égalité), non marquée.
-- Rotation vectorielle du plan et sa matrice : au programme comme exemple de matrice d'application linéaire, non marquées. Le reste de la partie X est marqué.
+- Inégalité de Cauchy-Schwarz : au programme PT, non marquée. Inégalité triangulaire : au programme (module d'un nombre complexe, cas d'égalité), non marquée.
+- Rotation vectorielle du plan et sa matrice : au programme comme exemple de matrice d'application linéaire, non marquées. Le reste de la partie X (isométries du plan et de l'espace) est au programme PT, non marqué. Boule : au programme, non marquée.
 - Déterminant de deux ou trois vecteurs : seul le théorème d'indépendance de la base est marqué, car L3 le dit hors programme. Le mot « déterminant » comme synonyme de produit mixte n'est pas marqué.
 - Médiatrice, théorème de Pythagore, cercle circonscrit : acquis du collège, non marqués. Plan médiateur : marqué.
 - Symétrie, bilinéarité, trilinéarité et expressions en coordonnées dans l'espace : énoncés au programme, démonstrations hors programme. Les preuves des sources sont gardées, avec cette mention à l'Annexe A.
@@ -169,5 +154,13 @@ Recopiées telles quelles et signalées par le rédacteur ; l'agent 3b les corri
 - Résultat sans preuve dans les sources : R283 (L3 p. 14), donné comme exercice.
 - Renvois « Exo 16.x », « Exo 17.x » (L1, L5) et « Mise en œuvre : exercice… » (L2, L6) : exercices absents des sources, à ne pas recopier.
 - Renvois à des pages ou à des numéros de propositions des livres (L1, L5, L2, L6) : à remplacer par les numéros du cours.
-- Passages illisibles : aucune marque d'illisibilité dans les sept textes convertis ; les remarques de conversion sont dans `signalements/conversion.md`. Les figures n'y sont que décrites : toutes sont à extraire.
+- Passages illisibles : aucune marque d'illisibilité dans les sept textes convertis ; les remarques de conversion sont dans `signalements/conversion.md`. Les figures n'y sont que décrites : elles sont faites en TikZ (`latex/figures/`).
 - Pages sans notion propre : L3 p. 1, 2 et 28 (couverture, titre, page vide), L5 p. 1 (sommaire).
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
+- Mention retirée : .
+- Mention ajoutée : .
+- Mention réécrite (y compris démonstrations) : .
+- Titres raccourcis, car la mention faisait déborder le cartouche : R358, R386, R388, R390.
+- Mains des figures R208 et R259 remplacées par des trièdres.

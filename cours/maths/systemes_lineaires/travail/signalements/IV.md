@@ -10,11 +10,9 @@ Aucune.
 - R105 (L3:p2) : « et distincts » est déjà dans la source ; aucune hypothèse ajoutée.
 
 ## Figures à extraire
-FIGURE | corps/IV.tex | R103 | IV.C.1 | après la propriété « Intersection de deux droites du plan » (R102) | L3:p2 | trois repères : droites sécantes, parallèles, confondues
+FIGURE FAITE (TikZ) | corps/IV.tex | R103 | IV.C.1 | après la propriété « Intersection de deux droites du plan » (R102) | L3:p2 | trois repères : droites sécantes, parallèles, confondues
 
 ## Exemples sans correction
-- R89 (L3:p4, L3:p10) : mini-exercices 2 et 5, énoncés seuls.
-- R93 (L3:p4) : mini-exercice 3, énoncés seuls.
 - R111 : la méthode 5.9 n'a aucun exemple dans les sources.
 
 ## Preuves
@@ -30,3 +28,7 @@ Aucune preuve dans les sources pour la partie IV : preuves/IV.tex ne contient qu
 
 ## Erreurs repérées
 ERREUR | R92 | exemples/IV.tex | L2:p9 | troisième ligne du deuxième système annotée « L1 ↔ L1 » | « L3 ↔ L1 » | la première ligne porte « L1 ↔ L3 » : il s'agit de l'échange des lignes 1 et 3
+
+## Exercices sans correction écartés
+- R89 (L3 p.4 et p.10) : paramètres au second membre.
+- R93 (L3 p.4) : discussion selon t.

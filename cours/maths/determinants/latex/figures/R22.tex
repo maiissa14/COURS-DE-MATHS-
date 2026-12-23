@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=stealth,scale=1.1]
+\fill[black!10] (0,0) -- (-1.400,1.900) -- (-5.400,1.900) -- (-4.000,0.000) -- cycle;
+\draw (-1.400,1.900) -- (-5.400,1.900) -- (-4.000,0.000);
+\draw[->,very thick] (0.000,0.000) -- (-4.000,0.000) node[below] {$\vec v$};
+\draw[->,very thick] (0.000,0.000) -- (-1.400,1.900) node[above] {$\vec u$};
+\draw[dashed] (-1.400,1.900) -- (-1.400,0.000) node[midway,left] {$h$};
+\draw (-1.4,0.22) -- (-1.62,0.22) -- (-1.62,0);
+\draw[->] (-0.326,0.443) arc (126.38:180.00:0.55);
+\node at (-0.714,0.361) {$\theta$};
+\node at (-3.4,0.95) {$\mathcal A$};
+\fill (0,0) circle (1.2pt);
+\node at (-2.6,-1.2) {$\sin\theta=\dfrac{h}{\|\vec u\|}$};
+\end{tikzpicture}

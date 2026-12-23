@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+% triangle équilatéral de côté 3, A à droite
+\pgfmathsetmacro\bx{3*cos(165)}\pgfmathsetmacro\by{3*sin(165)}
+\pgfmathsetmacro\cx{3*cos(225)}\pgfmathsetmacro\cy{3*sin(225)}
+\draw[thick] (0,0) -- (\bx,\by) -- (\cx,\cy) -- cycle;
+\draw (165:0.6) arc (165:225:0.6);
+\node at (195:1.05) {$\pi/3$};
+\node[right] at (0,0) {$A$};
+\node[above] at (\bx,\by) {$B$ ou $C$};
+\node[below] at (\cx,\cy) {$C$ ou $B$};
+\end{tikzpicture}

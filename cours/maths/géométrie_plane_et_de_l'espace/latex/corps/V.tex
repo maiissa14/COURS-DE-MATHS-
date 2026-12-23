@@ -74,7 +74,7 @@ Les vecteurs $\vec\imath$, $\vec\jmath$ et $\vec k$ forment un parallélépipèd
 \end{encadre}
 
 % [R206]
-\textit{Figure à extraire : L3, p.~9, décomposition d'un vecteur dans une base de l'espace (parallélépipède construit sur les trois vecteurs de base).}
+\begin{center}\input{figures/R206}\end{center}
 
 % [R207]
 \begin{defn}{Bases orthogonale, orthonormée, orthonormée directe}{R207}
@@ -88,7 +88,7 @@ Soit $(\vec\imath,\vec\jmath,\vec k)$ une base de l'espace. On dit que c'est :
 \end{defn}
 
 % [R208]
-\textit{Figure à extraire : L5, p.~3, règle des trois doigts de la main droite, trièdre direct $(O,\vec\imath,\vec\jmath,\vec k)$.}
+\begin{center}\input{figures/R208}\end{center}
 
 % [R209]
 \begin{defn}{Repère de l'espace}{R209}
@@ -107,7 +107,7 @@ Le réel $x$ est l'\textbf{abscisse} de $M$, $y$ son \textbf{ordonnée} et $z$ s
 \end{defn}
 
 % [R211]
-\textit{Figure à extraire : L7, p.~2, coordonnées cartésiennes d'un point de l'espace (repère, point $M$, projeté, coordonnées $x$, $y$, $z$).}
+\begin{center}\input{figures/R211}\end{center}
 
 % [R212]
 \begin{encadre}{Remarque}
@@ -185,15 +185,15 @@ Soit $H$ le projeté orthogonal de $M$ sur le plan $(Oxy)$, muni du repère orth
 \end{encadre}
 
 % [R222]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 D'autres systèmes de coordonnées (cylindriques ou sphériques) trouvent leur utilité davantage en modélisation des phénomènes physiques, par exemple.
 \end{encadre}
 
 % [R223]
-\textit{Figure à extraire : L5, p.~4, coordonnées cylindriques d'un point $M$ (axes, projeté $H$, rayon, angle, cote).}
+\begin{center}\input{figures/R223}\end{center}
 
 % [R224]
-\textit{Figure à extraire : L6, p.~5, coupes dans les plans $(O,\vec k,\overrightarrow{OM})$ et $(O,\vec\imath,\vec\jmath)$.}
+\begin{center}\input{figures/R224}\end{center}
 
 \subsubsection{Passage entre coordonnées cartésiennes et cylindriques}
 
@@ -214,12 +214,12 @@ Réciproquement, si $M$ n'appartient pas à l'axe $(Oz)$ et si $r\geq0$ :
 \subsubsection{Orientation d'un plan de l'espace}
 
 % [R228]
-\begin{defn}{Orientation d'un plan par un vecteur normal (hors programme PTSI)}{R228}
+\begin{defn}{Orientation d'un plan par un vecteur normal}{R228}
 Soient $\mathcal P$ un plan et $\vec n$ un vecteur orthogonal à ce plan. On dit que \textbf{le vecteur $\vec n$ oriente le plan $\mathcal P$} en indiquant le sens de parcours positif des angles : il s'agit du sens trigonométrique lorsque l'on regarde le plan $\mathcal P$ « par dessus », le vecteur $\vec n$ pointant du plan vers notre œil.
 \end{defn}
 
 % [R229]
-\textit{Figure à extraire : L6, p.~5, plan $\mathcal P$ orienté par sa normale $\vec n$, sens positif.}
+\begin{center}\input{figures/R229}\end{center}
 
 \subsection{Produit scalaire}
 
@@ -322,7 +322,7 @@ Relation de Pythagore \corrsource :
 \end{encadre}
 
 % [R243]
-\begin{prop}{Inégalité de Cauchy-Schwarz (hors programme PTSI)}{R243}
+\begin{prop}{Inégalité de Cauchy-Schwarz}{R243}
 Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace, $|\vec u\cdot\vec v|\leq\lVert\vec u\rVert\,\lVert\vec v\rVert$, avec :
 \begin{itemize}
 \item $|\vec u\cdot\vec v|=\lVert\vec u\rVert\,\lVert\vec v\rVert\iff\vec u$ et $\vec v$ sont colinéaires ;
@@ -344,10 +344,10 @@ On dit qu'on a \textbf{décomposé} $\vec u$ selon $\mathcal P$ et $\mathcal D$.
 \end{defn}
 
 % [R245]
-\textit{Figure à extraire : L3, p.~10, décomposition d'un vecteur selon un plan et une droite orthogonale.}
+\begin{center}\input{figures/R245}\end{center}
 
 % [R246]
-\begin{thm}{Linéarité de la projection orthogonale (hors programme PTSI)}{R246}
+\begin{thm}{Linéarité de la projection orthogonale}{R246}
 On appelle \textbf{projection orthogonale} l'application $p$ qui à un vecteur de l'espace associe son projeté orthogonal sur un plan ou une droite. Cette application est \textbf{linéaire} : pour tous vecteurs $\vec u$, $\vec v$ et tout réel $\lambda$,
 \[p(\vec u+\vec v)=p(\vec u)+p(\vec v)\quad\text{et}\quad p(\lambda\vec u)=\lambda\,p(\vec u),\]
 ou, de façon équivalente, pour tout $(\lambda,\mu)\in\R^2$ : $p(\lambda\vec u+\mu\vec v)=\lambda\,p(\vec u)+\mu\,p(\vec v)$.
@@ -367,7 +367,7 @@ Soient $\mathcal D$ un axe dirigé par un vecteur $\vec\imath$ \textbf{normé} e
 \end{thm}
 
 % [R248]
-\textit{Figure à extraire : L3, p.~11, projection d'un vecteur sur un axe.}
+\begin{center}\input{figures/R248}\end{center}
 
 % [R249]
 \begin{thm}{Coordonnées dans une base orthonormée de l'espace}{R249}
@@ -381,15 +381,15 @@ c'est-à-dire que les coordonnées de $\vec u$ dans cette base sont $(\vec u\cdo
 On n'apprendra pas par cœur ce résultat ; on retiendra le moyen d'y parvenir.
 
 % [R250]
-\begin{thm}{Formules de changement de base orthonormée dans le plan (hors programme PTSI)}{R250}
+\begin{thm}{Formules de changement de base orthonormée dans le plan}{R250}
 Soit $\mathcal B=(\vec\imath,\vec\jmath)$ une base orthonormée du plan. Soient $\vec\imath'=a\,\vec\imath+b\,\vec\jmath$ et $\vec\jmath'=a'\,\vec\imath+b'\,\vec\jmath$ deux vecteurs \textbf{orthogonaux} et \textbf{normés} du plan. Soit $\vec u=x\vec\imath+y\vec\jmath$ un vecteur quelconque du plan. Alors les coordonnées $(x',y')$ de $\vec u$ dans la base orthonormée $\mathcal B'=(\vec\imath',\vec\jmath')$ sont
 \[\begin{cases}x'=ax+by\\y'=a'x+b'y\end{cases}\qquad\text{soit}\qquad\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}a&b\\a'&b'\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.\]
 \end{thm}
 
 % [R251]
-\textit{Figure à extraire : L3, p.~11, changement de base orthonormée (cercle unité, les deux bases, coordonnées dans chacune).}
+\begin{center}\input{figures/R251}\end{center}
 
 % [R252]
-\begin{thm}{Inverse d'une matrice de base orthonormée (hors programme PTSI)}{R252}
+\begin{thm}{Inverse d'une matrice de base orthonormée}{R252}
 Soit $A=\begin{pmatrix}a&a'\\b&b'\end{pmatrix}$ la matrice dont les colonnes sont les coordonnées de deux vecteurs $\vec\imath'=\begin{pmatrix}a\\b\end{pmatrix}$ et $\vec\jmath'=\begin{pmatrix}a'\\b'\end{pmatrix}$ \corrsource formant une \textbf{base orthonormée}. Alors $A$ est inversible et $A^{-1}={}^{t}\!A$.
 \end{thm}

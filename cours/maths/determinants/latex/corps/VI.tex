@@ -80,8 +80,6 @@ La méthode de Cramer n'est pas la plus efficace pour résoudre un système, mai
 \end{encadre}
 % [R436]
 \renvoiexemple{R436}{système d'ordre 3 par la règle de Cramer}
-% [R437]
-\renvoiexemple{R437}{système linéaire à paramètre}
 
 \subsection{Rang et mineurs}
 
@@ -111,8 +109,6 @@ Ce théorème se démontre à l'aide de sa version améliorée, le théorème~\r
 \renvoipreuve{R447}
 % [R444]
 \renvoiexemple{R444}{rang selon un paramètre}
-% [R445]
-\renvoiexemple{R445}{rang selon deux paramètres}
 
 % [R441]
 \begin{propriete}{Rang de la transposée}{R441}
@@ -140,12 +136,12 @@ Dans la suite, $X$ désigne une indéterminée, et un vecteur propre est noté p
 \subsubsection{Polynôme caractéristique d'une matrice}
 
 % [R448]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque}
 La notion de polynôme caractéristique n'est pas au programme de première année, mais il est utile de la connaître dès maintenant ; on la retrouve en deuxième année.
 \end{encadre}
 
 % [R449]
-\begin{thm}{Polynôme caractéristique d'une matrice (hors programme PTSI)}{R449}
+\begin{thm}{Polynôme caractéristique d'une matrice}{R449}
 Soit $A\in\mathcal M_n(\K)$. Le polynôme $\chi_A(X)=\det(XI_n-A)$ est appelé le \textbf{polynôme caractéristique} de $A$.
 \begin{enumerate}[label=(\roman*)]
 \item \textbf{Degré et coefficient dominant :} $\chi_A$ est unitaire de degré $n$.
@@ -166,7 +162,7 @@ Soit $A\in\mathcal M_n(\K)$. Le polynôme $\chi_A(X)=\det(XI_n-A)$ est appelé l
 \subsubsection{Polynôme caractéristique d'un endomorphisme}
 
 % [R455]
-\begin{thm}{Polynôme caractéristique d'un endomorphisme (hors programme PTSI)}{R455}
+\begin{thm}{Polynôme caractéristique d'un endomorphisme}{R455}
 Soient $E$ un $\K$-espace vectoriel de dimension $n\ge1$ et $f\in\mathcal L(E)$.
 \begin{enumerate}[label=(\roman*)]
 \item \textbf{Définition :} le polynôme caractéristique de $\mathrm{Mat}_{\mathcal B}(f)$ ne dépend pas de la base $\mathcal B$ de $E$ choisie pour le calculer. On l'appelle le \textbf{polynôme caractéristique de $f$}, noté $\chi_f$. Pour tout $x\in\K$ : $\chi_f(x)=\det(x\,\mathrm{id}_E-f)$.

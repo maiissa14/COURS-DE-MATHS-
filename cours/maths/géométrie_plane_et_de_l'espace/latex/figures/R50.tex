@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=stealth]
+% C=(5,3), K projeté de B=(3.6,0) sur (AC) : K = (AB.AC/AC^2) C
+\pgfmathsetmacro{\t}{3.6*5/34}
+\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (5,3); \coordinate (H) at (5,0);
+\coordinate (K) at ({5*\t},{3*\t});
+\draw (-0.3,0)--(5.6,0);
+\draw[thick] (A)--(C)--(B) (A)--(B);
+\draw[dashed] (C)--(H) (B)--(K);
+\draw (4.78,0)--(4.78,0.22)--(5,0.22);
+% angle droit en K : directions (-5,-3)/sqrt34 et (B-K)
+\draw ({5*\t-0.189},{3*\t-0.113}) -- ({5*\t-0.076},{3*\t-0.302}) -- ({5*\t+0.113},{3*\t-0.189});
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (H) {$H$}; \node[above left] at (K) {$K$};
+\foreach \P in {A,B,C,H,K} \fill (\P) circle (1.2pt);
+\end{tikzpicture}

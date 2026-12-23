@@ -29,15 +29,14 @@ ERREUR | R256 | corps/III.tex (figure) | L3 p.8 | ligne i de la matrice : a_{i,1
 - R301 (L6 p.12, présenté en exemple) : énoncé en propriété avec la formule produit et la condition d'inversibilité ; corps ℂ de la source écrit 𝕂.
 
 ## Exemples sans correction (ou sans détail)
-- Sans correction : R229, R248, R251, R262, R277, R278, R293.
 - Réponse seule : R250, R276.
 - R294 (L3 p.13) : calcul sans énoncé, inachevé, avec seulement le résultat annoté −abc(a+b+c).
 - R290 (L3 p.14) : le 2e déterminant est en partie vide dans la source ; complété tel que transcrit dans le passage.
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R256 | III.B.1 | après la notation Δ_{i,j} (R253) | L3 p.8 | ligne i et colonne j barrées
-FIGURE | corps/III.tex | R257 | III.B.1 | après la figure R256 | L5 p.13 | matrice avec ligne i et colonne j grisées
-FIGURE | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des signes (R258) | L3 p.8 | tableau des signes avec « toujours un + »
+FIGURE FAITE (TikZ) | corps/III.tex | R256 | III.B.1 | après la notation Δ_{i,j} (R253) | L3 p.8 | ligne i et colonne j barrées
+FIGURE FAITE (TikZ) | corps/III.tex | R257 | III.B.1 | après la figure R256 | L5 p.13 | matrice avec ligne i et colonne j grisées
+FIGURE FAITE (TikZ) | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des signes (R258) | L3 p.8 | tableau des signes avec « toujours un + »
 
 ## Changements de notation
 - Mineurs et cofacteurs : Δ_{i,j} (déterminant extrait), γ_{i,j} (cofacteur, au lieu de C_{ij} de L5) ; formules de L2 réécrites avec ces notations.
@@ -51,3 +50,16 @@ FIGURE | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des si
 - Aucune page manquante : aucune source hors du passage n'a été ouverte.
 - Renvois vers d'autres parties écrits en texte (II.A.2, II.A.4, II.C.1, partie V).
 - R241 : précision « avec λ ≠ 0 » ajoutée pour la multiplication par λ (D4).
+
+## Exercices sans correction écartés
+- R251 (L8 p.4) : déterminant numérique d'ordre 4.
+- R262 (L5 p.15) : mineurs, cofacteurs, inverse de A et B.
+- R277 (L5 p.16) : deux déterminants par développement.
+- R278 (L8 p.5) : ordre 4 et antidiagonal (a_1…a_n).
+- R293 (L8 p.5) : ordre 5, a sur la diagonale, b ailleurs.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R229 (L5 p.16) : déterminant triangulaire par développement. Corrigé trouvé : L4 p.9-10.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R248 (L5 p.12) : quatre déterminants par triangulation.

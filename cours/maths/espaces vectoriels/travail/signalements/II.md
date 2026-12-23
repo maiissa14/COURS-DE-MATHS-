@@ -19,8 +19,6 @@ ERREUR | R114 | corps/II.tex | L4:p8 | Vect(u) « est une droite vectorielle » 
 - R76, R78 (partiellement), R82, R83 (sauf matrices symétriques) : affirmations sans démonstration complète dans la source.
 - R77 (L1:p6) : renvoi de la source à son « chapitre 8 », remplacé par « un chapitre antérieur ».
 - R79 : suites convergentes affirmées sans preuve.
-- R86 (L3:p25) : neuf ensembles, aucune correction.
-- R99 (L3:p28) : deux mini-exercices, aucune correction.
 - R94 (L1:p8) : sans preuve (renvoi à un exercice absent des sources).
 
 ## Passages dégradés, vérifiés en image (lectures confirmées)
@@ -39,3 +37,12 @@ FIGURE | exemples/II.tex | R81 | II.A.4 | après l'exemple « Parties qui ne son
 FIGURE | exemples/II.tex | R92 | II.B.1 | après l'exemple « Droite de R³, intersection de deux plans » (R91) | L3:p27 | intersection des plans F et G suivant la droite D ; convertie en niveaux de gris ; droite 𝒟 → D | insérée
 FIGURE | exemples/II.tex | R97 | II.B.2 | après l'exemple « Réunion des deux axes de R² » (R96) | L3:p28 | réunion de deux axes : (0,1) + (1,0) = (1,1) ; convertie en niveaux de gris | insérée
 FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan engendrés » (R115) | L3:p33 | droite Vect(x) et plan Vect(x_1, x_2) ; convertie en niveaux de gris ; u → x ; u, v → x_1, x_2 ; « 𝕂 = Vect(x) » laissé tel quel, À VÉRIFIER (𝕂x attendu ?) | insérée
+
+## Exercices sans correction écartés
+- R99 (L3 p.28) : colinéarité et combinaisons avec paramètre.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R86 (L3 p.25) : reconnaître des sous-espaces.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R94, R111.

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)},>=stealth]
+\coordinate (O) at (0,0,0);
+\draw[->] (O)--(3.8,0,0); \draw[->] (O)--(0,4,0); \draw[->] (O)--(0,0,3.6);
+\draw[dashed] (2.8,0,0)--(2.8,3,0)--(0,3,0) (O)--(2.8,3,0)--(2.8,3,2.8)--(0,0,2.8);
+\draw[->,thick] (O)--(2.8,3,2.8);
+\draw[->,very thick] (O)--(1.2,0,0) node[above left] {$\vec\imath$};
+\draw[->,very thick] (O)--(0,1.1,0) node[above] {$\vec\jmath$};
+\draw[->,very thick] (O)--(0,0,1.1) node[left] {$\vec k$};
+\fill (2.8,3,2.8) circle (1.5pt) node[above right] {$M$};
+\fill (2.8,3,0) circle (1.5pt) node[below right] {$H$};
+\node[above left] at (2.8,0,0) {$x$};
+\node[above right] at (0,3,0) {$y$};
+\node[left] at (0,0,2.8) {$z$};
+\node[above left] at (O) {$O$};
+\end{tikzpicture}

@@ -22,12 +22,12 @@
 
 Règle suivie : les notions du programme PTSI sont des acquis à consolider (objectif explicite du programme PT), elles ne sont donc pas HP. Est HP ce qui est absent des deux programmes, ou déclaré hors programme par une source ou par un programme. Les simples conséquences ou remarques attachées à une notion au programme ne sont pas marquées.
 
-- R137 (II.C.4) Réciproque : si la concaténation de bases des F_i est une base de E, alors E = ⊕ F_i : programme PT : pour plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul est hors programme ; le sens direct (base adaptée) est au programme. Mention « (hors programme PT) ».
-- R138 (II.C.4) Si la réunion des bases est libre, les F_i sont en somme directe : même raison : autre caractérisation d'une somme directe. Mention « (hors programme PT) ».
-- R155 (III.A.2) Groupe linéaire : loi, neutre, symétrique (notion de groupe) : programme PTSI : « la définition axiomatique des groupes est hors programme ». Mention « (hors programme PT) ».
-- R312 (VII.B.1) Hyperplan ⟺ noyau d'une forme linéaire non nulle : L1 p8 : « n'est pas explicitement au programme ». Mention « (hors programme PT) ».
-- R313 (VII.B.1) Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires : application du résultat précédent. Mention « (hors programme PT) ».
-- R317 (VII.B.2) Unicité de l'équation à un coefficient multiplicatif près : résultat absent des deux programmes. Mention « (hors programme PT) ».
+- R137 (II.C.4) Réciproque : si la concaténation de bases des F_i est une base de E, alors E = ⊕ F_i : programme PT : pour plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul est hors programme ; le sens direct (base adaptée) est au programme. Mention « (hors programme PTSI et PT) ».
+- R138 (II.C.4) Si la réunion des bases est libre, les F_i sont en somme directe : même raison : autre caractérisation d'une somme directe. Mention « (hors programme PTSI et PT) ».
+- R155 (III.A.2) Groupe linéaire : loi, neutre, symétrique (notion de groupe) : programme PTSI : « la définition axiomatique des groupes est hors programme ». Mention « (hors programme PTSI et PT) ».
+- R312 (VII.B.1) Hyperplan ⟺ noyau d'une forme linéaire non nulle : L1 p8 : « n'est pas explicitement au programme ». Mention « (hors programme PTSI et PT) ».
+- R313 (VII.B.1) Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires : application du résultat précédent. Mention « (hors programme PTSI et PT) ».
+- R317 (VII.B.2) Unicité de l'équation à un coefficient multiplicatif près : résultat absent des deux programmes. Mention « (hors programme PTSI et PT) ».
 
 ## Énoncés à compléter (à signaler par le rédacteur)
 
@@ -61,7 +61,7 @@ Couvertures unies (L1 p1, L2 p1), page quadrillée vierge (L1 p14), sceau du lyc
 
 ## Exemples sans correction dans les sources
 
-R15, R16, R17, R18, R19, R20, R21, R22, R43, R59, R60, R66, R67, R72, R77, R90, R104, R113, R114, R115, R116, R130, R134, R135, R157, R163, R164, R177, R180, R187, R190, R196, R197, R198, R205, R206, R209, R210, R218, R228, R229, R237, R238, R239, R240, R246, R251, R257, R273, R281, R282, R296, R297, R321, R331, R333, R334
+Écartés, complétés ou réduits : voir « Mise à niveau » en fin de fichier et `signalements/`. Restent en Annexe B, car leur énoncé donne le résultat : R15, R16, R17, R18, R19, R20.
 
 ## Erreurs relevées dans les sources (recopiées telles quelles, corrigées par l'agent 3b)
 
@@ -107,3 +107,9 @@ Les numéros E1 à E40 du tableau de recoupement renvoient à ces lignes, dans l
 38. ERREUR | R314 | corps/VII.tex | L3 p28 | « il existe des scalaires (a_1,…,a_n) ∈ K^n » | « … non tous nuls » | L1 p9, L4 p10, L5 p4
 39. ERREUR | R322 | preuves/VII.tex | L1 p10 | hérédité pour p ∈ ⟦1,n⟧ ; formule de Grassmann mal parenthésée (« dim(∩H_{p+1}) + H_{p+1} ») ; « ≥ n−1 » sous dim(H_{p+1}) | p ∈ ⟦1,n−1⟧ ; dim((H_1 ∩ … ∩ H_p) + H_{p+1}) ; « = n−1 » | L3 p29 écrit la formule complète
 40. ERREUR | R327 | preuves/VII.tex | L1 p11 | « x = λ_1, …, x_{n−p} = λ_{n−p} » ; « ∃λ(λ_1,…) » ; hyperplans notés F_i | « x_1 = λ_1 » ; « ∃(λ_1,…) » ; hyperplans H_i | identification des coordonnées dans la même base
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes. Réécrite pour .
+- Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`. La figure R245 (orbite elliptique) est retirée avec l'exercice R246 qu'elle illustrait.
+- R88 (dimension d'un produit, contradiction C1) : inchangé, choix de l'utilisatrice.
+- Portrait de Gauss (R2) : non fait, impossible en TikZ.

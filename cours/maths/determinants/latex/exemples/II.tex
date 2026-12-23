@@ -55,13 +55,16 @@ De plus :
 \exemple{Opposé de l'identité}{R147}
 En utilisant la linéarité du déterminant, calculer $\det(-I_n)$.
 
-\textit{Aucune correction n'est donnée dans la source.}
+\rubrique{Correction.}
+En utilisant la linéarité du déterminant par rapport à chacune des colonnes, $\det(\lambda I_n)=\lambda^n$. Ainsi $\det(-I_n)=(-1)^n$.
 
 % [R148]
 \exemple{Déterminant d'un multiple de A}{R148}
 Pour $A\in\mathcal M_n(\K)$, calculer $\det(\lambda A)$ en fonction de $\det A$.
 
-\textit{Aucune correction n'est donnée dans la source.}
+\rubrique{Correction.}
+$\det(\lambda A)=\lambda^n\det A$. En effet, en utilisant la linéarité du déterminant par rapport à chacune des colonnes $C_1,\dots,C_n$ de $A$ :
+\[\det(\lambda A)=\det(\lambda C_1,\dots,\lambda C_n)=\lambda\det(C_1,\lambda C_2,\dots,\lambda C_n)=\dots=\lambda^n\det(A).\]
 
 % [R162]
 \exemple{Compléter après des opérations sur les colonnes}{R162}
@@ -85,7 +88,8 @@ b)
 \exemple{Invariance par ajout d'une combinaison linéaire}{R164}
 Montrer que le déterminant reste invariant par l'opération $C_i\leftarrow C_i+\sum\limits_{j=1,\,j\ne i}^n\lambda_jC_j$ (on ajoute à une colonne de $A$ une combinaison linéaire des autres colonnes de $A$).
 
-\textit{Aucune correction n'est donnée dans la source.}
+\rubrique{Correction.}
+\[\begin{aligned}&\det\Bigl(C_1,\dots,C_{i-1},C_i+\sum_{j=1,\,j\ne i}^n\lambda_jC_j,C_{i+1},\dots,C_n\Bigr)\\&\quad=\det(C_1,\dots,C_i,\dots,C_n)+\sum_{j=1,\,j\ne i}^n\lambda_j\det(C_1,\dots,C_{i-1},C_j,C_{i+1},\dots,C_n)\\&\quad=\det A+\sum_{j=1,\,j\ne i}^n\lambda_j\times0=\det A.\end{aligned}\]
 
 % [R169]
 \exemple{Déterminant d'une matrice de transvection}{R169}
@@ -120,8 +124,5 @@ puisque $n$ est impair. Donc $\det A=0$.
 \exemple{Une matrice et sa transposée}{R210}
 \[\det\begin{pmatrix}1&2\\3&4\end{pmatrix}=-2,\qquad\det\begin{pmatrix}1&2\\3&4\end{pmatrix}^{\!\top}=\det\begin{pmatrix}1&3\\2&4\end{pmatrix}=-2.\]
 
-% [R211]
-\exemple{Inverses, transposées et produits}{R211}
-Soient $A=\begin{pmatrix}a&1&3\\0&b&2\\0&0&c\end{pmatrix}$ et $B=\begin{pmatrix}1&0&2\\0&d&0\\-2&0&1\end{pmatrix}$. Calculer, lorsque c'est possible, les déterminants des matrices $A$, $B$, $A^{-1}$, $B^{-1}$, $A^\top$, $B^\top$, $AB$, $BA$.
+% [R211] écarté : sans correction
 
-\textit{Aucune correction n'est donnée dans la source.}

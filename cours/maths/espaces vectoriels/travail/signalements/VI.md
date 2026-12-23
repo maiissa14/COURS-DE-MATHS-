@@ -15,8 +15,6 @@ Aucune contradiction Cn dans les lignes de la partie VI.
 - R337 : la source (L5 p3) indique seulement « une récurrence immédiate » ; reprise telle quelle en Annexe A.
 
 ## Exemples sans correction
-- R352 : mini-exercices L3 p36 et p39 (Annexe B).
-- R362 : mini-exercices L3 p43-44 (Annexe B).
 - R351 : la linéarité de l'espérance est annoncée sans justification (L5 p5).
 
 ## Passages lus d'après le contexte
@@ -43,3 +41,10 @@ ERREUR | R372 | exemples/VI.tex | L2 p11 | « (E_0) ⟺ système de second membr
 ERREUR | R373 | exemples/VI.tex | L3 p40 | « x = −x'/2, y' = y, z = 0 » puis « u(−x'/2, y', 0) » | « x = −x'/2, y = y', z = 0 » | on choisit l'antécédent (x, y, z), y' est donné
 ERREUR | R386 | corps/VI.tex | L7 p4 | deuxième ligne du système : « a_{2,1}x1 + a_{1,2}x2 + … + a_{1,p}xp » | « a_{2,1}x1 + a_{2,2}x2 + … + a_{2,p}xp » | première et dernière lignes du système
 ERREUR | R386 | corps/VI.tex | L7 p4 | « les y_j connus » (ici b_j), indice j | indice i (b_i) | les seconds membres sont indexés par le numéro de la ligne
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R352 (L3 p.36 et p.39) : linéarité.
+- R362 (L3 p.43-44) : noyau, image, symétrie, dérivée seconde.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R394.

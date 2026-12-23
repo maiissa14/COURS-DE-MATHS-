@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (A) at (-10:2.2);
+\coordinate (B) at (110:2.2);
+\coordinate (C) at (195:2.2);
+\draw (O) circle (2.2);
+\draw[thick] (A) node[right] {$A$} -- (B) node[above] {$B$} -- (C) node[left] {$C$} -- cycle;
+% médiatrices de [AB] (direction 50 degrés) et de [AC] (direction -87,5 degrés)
+\draw (230:1.2) -- (50:2.5);
+\draw (92.5:1.2) -- (-87.5:2.5);
+% angles droits aux milieux
+\begin{scope}[shift={(50:{2.2*cos(60)})},rotate=50]
+  \draw (-0.2,0) -- (-0.2,0.2) -- (0,0.2);
+\end{scope}
+\begin{scope}[shift={(-87.5:{2.2*cos(77.5)})},rotate=-87.5]
+  \draw (-0.2,0) -- (-0.2,0.2) -- (0,0.2);
+\end{scope}
+\fill (O) circle (1.5pt) node[left=2pt] {$\Omega$};
+\end{tikzpicture}

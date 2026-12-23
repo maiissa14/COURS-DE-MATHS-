@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0);
+\coordinate (M) at (60:2);
+\draw[thick] (0,0) circle (2);
+\draw (A)--(B)--(M)--cycle;
+% angle droit en M : directions unitaires vers A (210 deg) et vers B (300 deg)
+\draw (M)++(210:0.27) -- ++(300:0.27) -- ++(30:0.27);
+\fill (0,0) circle (1.5pt) node[below] {$\Omega$};
+\fill (A) circle (1.5pt) node[left] {$A$};
+\fill (B) circle (1.5pt) node[right] {$B$};
+\fill (M) circle (1.5pt) node[above right] {$M$};
+\node at (-45:2.35) {$\mathcal C$};
+\end{tikzpicture}

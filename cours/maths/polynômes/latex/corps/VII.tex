@@ -7,7 +7,7 @@ Cette partie rassemble les différentes descriptions d'un polynôme, les polynô
 \subsubsection{Coefficients, racines ou valeurs}
 
 % [R237]
-\begin{encadre}{Remarque}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Soit $P\in\C[X]$ non nul de degré $n$. On peut déterminer $P$ entièrement de trois manières.
 \begin{itemize}
 \item Par définition, $P$ est entièrement déterminé par ses coefficients : $P=a_nX^n+\dots+a_1X+a_0$.
@@ -18,7 +18,7 @@ Dans les trois cas, $P$ est entièrement déterminé par une collection de $n+1$
 \end{encadre}
 
 % [R238]
-\begin{encadre}{Remarque}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Supposons $P$ unitaire, c'est-à-dire $a_n=1$. Connaître $P$ revient à connaître au choix ses coefficients $a_0,\dots,a_{n-1}$ ou ses racines $\alpha_1,\dots,\alpha_n$. On modifie $P=X^n+a_{n-1}X^{n-1}+\dots+a_0=(X-\alpha_1)\dots(X-\alpha_n)$ quand on modifie l'ordre des coefficients, mais pas quand on modifie l'ordre des racines, indiscernables par commutativité de $\K[X]$. Il y a ainsi autant d'information dans la collection ordonnée des coefficients que dans la collection non ordonnée des racines, alors qu'on manipule $n$ nombres dans les deux cas.
 
 On ne connaît cependant pas $P$ de la même manière selon qu'on connaît les uns ou les autres. Quand on connaît $\alpha_1,\dots,\alpha_n$, il suffit de développer le produit pour calculer $a_0,\dots,a_{n-1}$ : ce sont les relations coefficients-racines, qui donnent à toutes les racines le même rôle. En sens inverse, on ne sait pas calculer les racines à partir des coefficients, et cela est fortement lié à l'indiscernabilité des racines. Des formules exprimant les racines à partir des coefficients à l'aide des symboles $+$, $\times$, $\div$ et $\sqrt[k]{\cdot}$, comme pour les polynômes de degré 2, existent jusqu'au degré $n=4$ ; à partir de $n=5$, un théorème profond (admis) énonce qu'aucune formule ne saurait convenir.
@@ -31,34 +31,34 @@ Dans la suite, on note $A$ une matrice carrée, $n$ sa taille et $\Pi$ un polyn�
 \subsubsection{Polynôme en une matrice}
 
 % [R239]
-\begin{defn}{Évaluation d'un polynôme en une matrice}{R239}
+\begin{defn}{Évaluation d'un polynôme en une matrice (hors programme PTSI et PT)}{R239}
 Soit $A\in\mathcal M_n(\K)$. Pour tout $P=\sum_{k=0}^{+\infty}a_kX^k\in\K[X]$, on pose
 \[P(A)=\sum_{k=0}^{+\infty}a_kA^k.\]
 Le résultat de cette \textbf{évaluation en $A$} est une matrice carrée et non pas un polynôme ; on dit que cette matrice carrée est un \textbf{polynôme en $A$}. L'ensemble des polynômes en $A$ est noté $\K[A]$.
 \end{defn}
 
 % [R240]
-\begin{encadre}{Mise en garde}
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
 Évalué en $A$, le polynôme constant $1$ se change en $I_n$. Par exemple, si $P=X^2+3$, alors $P(A)=A^2+3I_n$.
 \end{encadre}
 
 \subsubsection{Polynôme annulateur}
 
 % [R241]
-\begin{defn}{Polynôme annulateur}{R241}
+\begin{defn}{Polynôme annulateur (hors programme PTSI et PT)}{R241}
 Soit $A\in\mathcal M_n(\K)$. On appelle \textbf{polynôme annulateur de $A$} tout polynôme $P\in\K[X]$ pour lequel $P(A)=0$.
 
 On dit aussi que $A$ \textbf{annule} $P$, mais jamais que $A$ est « racine de $P$ » : les racines sont des éléments de $\K$.
 \end{defn}
 % [R242]
-\renvoiexemple{R242}{un polynôme annulateur de degré 3}
+\renvoiexemple{R242}{un polynôme annulateur de degré 3, hors programme PTSI et PT}
 % [R243]
-\renvoiexemple{R243}{polynôme annulateur d'une matrice de taille 2}
+\renvoiexemple{R243}{polynôme annulateur d'une matrice de taille 2, hors programme PTSI et PT}
 
 \subsubsection{Inverse et puissances}
 
 % [R244]
-\begin{thm}{Deux remarques sur les polynômes annulateurs}{R244}
+\begin{thm}{Deux remarques sur les polynômes annulateurs (hors programme PTSI et PT)}{R244}
 Soit $A\in\mathcal M_n(\K)$.
 \begin{enumerate}[label=(\roman*)]
 \item Si $A$ possède un polynôme annulateur de degré $d$, alors tout polynôme en $A$ est combinaison linéaire des puissances $I_n,A,A^2,\dots,A^{d-1}$.
@@ -69,11 +69,11 @@ Soit $A\in\mathcal M_n(\K)$.
 \renvoipreuve{R244}
 
 % [R245]
-\renvoimethode{R245}{inverse et puissances d'une matrice}
+\renvoimethode{R245}{inverse et puissances d'une matrice, hors programme PTSI et PT}
 % [R246]
-\renvoiexemple{R246}{inverse d'une matrice}
+\renvoiexemple{R246}{inverse d'une matrice, hors programme PTSI et PT}
 % [R247]
-\renvoiexemple{R247}{puissances d'une matrice}
+\renvoiexemple{R247}{puissances d'une matrice, hors programme PTSI et PT}
 
 \subsection{Polynômes à coefficients dans un corps fini}
 
@@ -82,7 +82,7 @@ Dans la suite, $p$ désigne un nombre premier fixé (et non plus un nombre de ra
 \subsubsection{Ce qui est conservé, ce qui est perdu}
 
 % [R248]
-\begin{encadre}{Remarque}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Dans cette remarque, $\K$ désigne un corps quelconque. On a construit $\K[X]$ pour $\K\in\{\R,\C\}$, mais n'importe quel corps aurait convenu. Pour tout corps $\K$, l'anneau $\K[X]$ est commutatif intègre et les résultats suivants sont conservés :
 \begin{itemize}
 \item le théorème de la division euclidienne ;
@@ -93,25 +93,25 @@ Dans cette remarque, $\K$ désigne un corps quelconque. On a construit $\K[X]$ p
 Certains phénomènes dépendent tout de même de $\K$.
 \end{encadre}
 % [R249]
-\renvoiexemple{R249}{calculs de puissances à coefficients dans un corps à trois éléments}
+\renvoiexemple{R249}{calculs de puissances à coefficients dans un corps à trois éléments, hors programme PTSI et PT}
 
 % [R250]
-\begin{encadre}{Mise en garde}
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
 La dérivation pose problème dans $\mathbb F_p[X]$. Par exemple, $(X^p)'=\overline pX^{p-1}=\overline0$ alors que $X^p$ n'est pas constant. Il n'est donc pas vrai que $\deg(P')=\deg(P)-1$ pour tout $P\in\mathbb F_p[X]$ non constant. La formule de Taylor tombe également, et avec elle la possibilité de calculer les multiplicités à partir des polynômes dérivés. En effet, $p$ divise $k!$ pour tout $k\ge p$, donc $\overline{k!}=\overline0$ et on ne peut pas diviser par $\overline0$.
 \end{encadre}
 
 % [R251]
-\begin{encadre}{Remarque}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Les fonctions de $\R$ dans $\R$ ne sont pas toutes polynomiales, mais au moins tout polynôme peut être identifié à la fonction polynomiale qui lui est associée. Sur $\mathbb F_p$, c'est l'inverse : toute fonction est polynomiale, mais le théorème d'identification tombe. Par exemple, les polynômes $X^p$ et $X$ sont distincts, mais $x^p=x$ pour tout $x\in\mathbb F_p$ d'après le petit théorème de Fermat.
 \end{encadre}
 
 \subsubsection{Racines et fonctions sur le corps fini}
 
 % [R252]
-\renvoiexemple{R252}{les racines dans le corps fini}
+\renvoiexemple{R252}{les racines dans le corps fini, hors programme PTSI et PT}
 
 % [R253]
-\begin{thm}{Toute fonction est polynomiale}{R253}
+\begin{thm}{Toute fonction est polynomiale (hors programme PTSI et PT)}{R253}
 Le morphisme d'anneaux $P\longmapsto\widetilde P$ est surjectif de $\mathbb F_p[X]$ sur $\mathbb F_p^{\mathbb F_p}$. En d'autres termes, toute fonction de $\mathbb F_p$ dans $\mathbb F_p$ est polynomiale.
 \end{thm}
 \principe{(1) Considérer les polynômes de Lagrange associés aux $p$ éléments de $\mathbb F_p$. (2) Les combiner avec pour coefficients les valeurs de la fonction donnée. (3) Vérifier que la fonction polynomiale obtenue coïncide avec cette fonction.}

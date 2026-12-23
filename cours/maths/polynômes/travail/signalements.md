@@ -38,7 +38,10 @@ ERREUR | R46 | corps/I.tex | L2 p.6 (principe) | coefficients de P+Q nuls à par
 - R1 : la matrice de L2 p.2, notée A, est notée M.
 
 ## Figures
-FIGURE | preuves/I.tex | R51 | I.C.5 | juste après l'inégalité « deg(a_{n-1}Q^{n-1}+…+a_0) ≤ (n−1) deg Q < n deg Q » | L1 p.4 | annotation « Inégalité STRICTE ! » fléchant le signe <
+FIGURE FAITE (TikZ) | preuves/I.tex | R51 | I.C.5 | juste après l'inégalité « deg(a_{n-1}Q^{n-1}+…+a_0) ≤ (n−1) deg Q < n deg Q » | L1 p.4 | annotation « Inégalité STRICTE ! » fléchant le signe <
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R4, R6, R7, R8, R9, R18, R29, R36, R56.
 
 ## Partie II
 
@@ -63,10 +66,10 @@ FIGURE | preuves/I.tex | R51 | I.C.5 | juste après l'inégalité « deg(a_{n-1}
 - R62, R63, R64, R65, R66, R69, R71 : aucune preuve dans les sources.
 
 ## Figures
-FIGURE | exemples/II.tex | R73 | II.B.2 | après le paragraphe « Correction » de l'exemple « Division par un polynôme de degré 2 » | L2 p.10 | division euclidienne posée de 2X^5−3X^4+3X^3+5X+1 par X^2+2
-FIGURE | exemples/II.tex | R74 | II.B.2 | après « Correction. » de l'exemple « Division avec des puissances absentes » | L3 p.5 | division euclidienne posée de A par B
-FIGURE | exemples/II.tex | R75 | II.B.2 | après « On pose la division : » de l'exemple « Division par un trinôme » | L4 p.10 | division euclidienne posée de A par B
-FIGURE | methodes/II.tex | R72 | II.B.2 | à la fin de la méthode « Poser une division euclidienne », après la dernière étape | L5 p.9 | disposition de la division euclidienne posée
+FIGURE FAITE (TikZ) | exemples/II.tex | R73 | II.B.2 | après le paragraphe « Correction » de l'exemple « Division par un polynôme de degré 2 » | L2 p.10 | division euclidienne posée de 2X^5−3X^4+3X^3+5X+1 par X^2+2
+FIGURE FAITE (TikZ) | exemples/II.tex | R74 | II.B.2 | après « Correction. » de l'exemple « Division avec des puissances absentes » | L3 p.5 | division euclidienne posée de A par B
+FIGURE FAITE (TikZ) | exemples/II.tex | R75 | II.B.2 | après « On pose la division : » de l'exemple « Division par un trinôme » | L4 p.10 | division euclidienne posée de A par B
+FIGURE FAITE (TikZ) | methodes/II.tex | R72 | II.B.2 | à la fin de la méthode « Poser une division euclidienne », après la dernière étape | L5 p.9 | disposition de la division euclidienne posée
 
 ## Erreurs des sources (recopiées telles quelles)
 ERREUR | R70 | preuves/II.tex | L4 p.6 | A_1 = A − B(a_{n+1}/b_m)X^{n−m} (3 occurrences de X^{n−m}) | X^{n+1−m} | A est de degré n+1 et ce terme doit disparaître
@@ -76,6 +79,9 @@ ERREUR | R70 | preuves/II.tex | L4 p.5 | B(Q_1−Q_2) = R_1−R_2 | R_2−R_1 | 
 ERREUR | R70 | preuves/II.tex | L4 p.5 | « ce qui entraîne que deg(R_1−R_2) ≥ deg(B) » | ajouter : si Q_1 ≠ Q_2 | la conclusion de la même phrase est Q_1−Q_2 = 0
 ERREUR | R70 | preuves/II.tex | L4 p.5-6 | P(n) porte sur les polynômes de degré n ∈ N : le cas A = 0 n'est pas traité | ajouter : si A = 0, Q = R = 0 | théorème énoncé pour tout A de K[X]
 ERREUR | R75 | exemples/II.tex | L4 p.10 | Q = 2X^3+3X−1 (2 occurrences) | 2X^2+3X−1 | division posée juste au-dessus
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R66, R67, R68, R69, R78.
 
 ## Partie III
 
@@ -96,12 +102,12 @@ ERREUR | R87 | methodes/III.tex | L5 p.6 | dans la 2e ligne du tableau, coeffici
 ERREUR | R119 | methodes/III.tex | L4 p.11 | (X−α)^k(X−β) divise P si P(β)=0 et les dérivées s'annulent en α (notée ici avec m) | ajouter l'hypothèse α ≠ β | faux si α = β ; nouvelle
 
 ## Figures à extraire
-FIGURE | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après le tableau de la méthode « Évaluer P(α) par la méthode de Horner » | L5 p.6 | accolades sous l'expression de Horner (valeurs intermédiaires)
-FIGURE | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après la figure précédente | L5 p.6 | schéma de Horner en tableau de trois lignes avec flèches
-FIGURE | methodes/III.tex | R94 | III.B.2 Racine et divisibilité par X − α | après le tableau des coefficients de Q | L5 p.10 | tableau de Horner avec flèches obliques
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après le calcul de L_1 − L_3 | L1 p.12 | cinq courbes des polynômes de Lagrange L_0 à L_4
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de sin(xπ/2) avec les points d'interpolation
-FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de L_1 − L_3 avec les points d'interpolation
+FIGURE FAITE (TikZ) | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après le tableau de la méthode « Évaluer P(α) par la méthode de Horner » | L5 p.6 | accolades sous l'expression de Horner (valeurs intermédiaires)
+FIGURE FAITE (TikZ) | methodes/III.tex | R87 | III.A.3 Méthode de Horner | après la figure précédente | L5 p.6 | schéma de Horner en tableau de trois lignes avec flèches
+FIGURE FAITE (TikZ) | methodes/III.tex | R94 | III.B.2 Racine et divisibilité par X − α | après le tableau des coefficients de Q | L5 p.10 | tableau de Horner avec flèches obliques
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après le calcul de L_1 − L_3 | L1 p.12 | cinq courbes des polynômes de Lagrange L_0 à L_4
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de sin(xπ/2) avec les points d'interpolation
+FIGURE FAITE (TikZ) | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la figure précédente | L1 p.12 | courbe de L_1 − L_3 avec les points d'interpolation
 
 ## Contradictions traitées
 - C3 (R128) : énoncé principal de L1 et L2 (les constantes non nulles sont scindées) ; version « non constant » (L4) mentionnée en remarque.
@@ -135,6 +141,10 @@ FIGURE | exemples/III.tex | R148 | III.E.2 Polynôme d'interpolation | après la
 - III.D.3 : S et Π (s et p dans L2, L3 ; S et P dans L5), annoncé dans le cours.
 - III.E : n est le nombre de points, annoncé dans le cours.
 - R143 : x, y, z de la source conservés.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R111.
+- Mention réécrite en « (hors programme PTSI et PT) » : R81, R139, R140, R141, R142, R143, R144, R145, R146, R147, R148.
 
 ## Partie IV
 
@@ -177,6 +187,9 @@ ERREUR | R162 | corps/IV.tex | L5 p.11 | la formule ne convient pas pour le poly
 ERREUR | R167 | preuves/IV.tex | L4 p.7 | dernier terme de Q divisé par i! | n! | terme (X−α)^{n−m}, P^{(n)} ; écriture correcte en L4 p.8
 ERREUR | R170 | exemples/IV.tex | L4 p.11-12 | P^n(α) | P^{(n)}(α) | contexte de dérivées
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R154.
+
 ## Partie V
 
 # Signalements : partie V
@@ -216,6 +229,9 @@ ERREUR | R198 | exemples/V.tex | L4 p.11 | 5+3α+α²−2α−4 | α remplacé p
 ERREUR | R201 | preuves/V.tex | L4 p.9 | X²−2Re(z_j)+|z_j|² | X²−2Re(z_j)X+|z_j|² | développement qui précède
 ERREUR | R206 | exemples/V.tex | L3 p.7 | (X−e^{iπ/3})(X−e^{2iπ/3}) = X²−X+1 et (X+e^{iπ/3})(X+e^{2iπ/3}) = X²+X+1 | (X−e^{iπ/3})(X+e^{2iπ/3}) et (X+e^{iπ/3})(X−e^{2iπ/3}) | le conjugué de e^{iπ/3} est −e^{2iπ/3}
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R194, R195.
+
 ## Partie VI
 
 # Signalements : partie VI
@@ -237,7 +253,7 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 
 ## Points à vérifier
 - R209 (L3 p.3) : « premiers entre eux » n'est défini dans aucune source.
-- R210 : porte sur les fractions de R209 (hors programme PTSI) mais n'est pas marquée hors programme au tableau.
+- R210 : porte sur les fractions de R209 (hors programme PTSI et PT) mais n'est pas marquée hors programme au tableau.
 - R229 (L3 p.10) : le « degré » d'une fraction rationnelle n'est pas défini.
 - R222 (L2 p.25) : la remarque renvoie à l'exercice 20.28, absent des sources ; renvoi non recopié.
 - R215 : la preuve renvoie à la partie III.E (polynômes de Lagrange), sans étiquette précise.
@@ -254,15 +270,15 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 ## Figures
 Aucune.
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215, R231, R232.
+
 ## Partie VII
 
 # Signalements : partie VII
 
 ## Erreurs des sources (recopiées telles quelles)
 ERREUR | R244 | preuves/VII.tex | L1 p.13 | coefficients et polynômes dans C | dans K | énoncé sur K, preuve sur C
-
-## Hors programme
-Lignes R237 à R253 marquées « HP PTSI » seul dans le tableau : aucune mention dans le cours (seul « HP PT/PTSI » en donne une). À revoir si ces notions sont aussi absentes du programme PT (polynômes annulateurs, corps finis notamment).
 
 ## Changements de notation
 - VII.A : coefficient dominant a_n et racines α_1, …, α_n (λ_i dans L1).
@@ -274,6 +290,9 @@ Lignes R237 à R253 marquées « HP PTSI » seul dans le tableau : aucune mentio
 - R243 : vérification laissée au lecteur dans la source, non rédigée.
 - R245 : méthode composée à partir de la démonstration de L1 p.13 et des exemples R246 et R247.
 - R252 : « +1 » écrit avec la barre (1 de F_p), comme dans le reste du paragraphe.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention « (hors programme PTSI et PT) » ajoutée : R237, R238, R239, R240, R241, R242, R243, R244, R245, R246, R247, R248, R249, R250, R251, R252, R253.
 
 ## Partie conversion
 

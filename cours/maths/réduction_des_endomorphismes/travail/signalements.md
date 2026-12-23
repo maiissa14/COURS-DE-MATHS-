@@ -46,7 +46,7 @@ ERREUR | R45 | latex/preuves/I.tex | L5 p5 | « famille de n−1 vecteurs » | f
 - Matrice par blocs (R23) : R, S ; dimension q.
 
 ## Figures
-FIGURE | latex/corps/I.tex | R29 | I.B.4 | juste après le renvoi de preuve de la propriété « Éléments propres d'un projecteur » (R27) | L1 p19 | schéma d'une projection : plan F = Im p, droite G = Ker p, 0_E, x, x_F, x_G
+FIGURE FAITE (TikZ) | latex/corps/I.tex | R29 | I.B.4 | juste après le renvoi de preuve de la propriété « Éléments propres d'un projecteur » (R27) | L1 p19 | schéma d'une projection : plan F = Im p, droite G = Ker p, 0_E, x, x_F, x_G
 
 ## Partie II
 

@@ -13,9 +13,6 @@ Aucune.
 ## Passages incomplets
 - R265 (L2:p6, manuscrit) : les deux sommes intermédiaires du calcul de u(P) sont notées « … X^k » ; remplacées par « les autres termes sont de degré au plus n ».
 
-## Exemples sans correction
-R273 (L4:p20), R281 (L3:p27), R282 (L4:p20).
-
 ## Figures à extraire
 Aucune.
 
@@ -27,3 +24,8 @@ Aucune.
 ERREUR | R278 | exemples/V.tex | L3 p26 | « f(a,b,0) = (a−b, a+b, 0) = ae_1 + be_2 » | « = (a−b)e_1 + (a+b)e_2 » | calcul fait dans l'exemple précédent, même page
 ERREUR | R278 | exemples/V.tex | L3 p26 | « ℝ^3 + F ⊕ Vect(e_3) » ; « Mat_B(e_1,e_2,e_3) = … » | « ℝ^3 = F ⊕ Vect(e_3) » ; « Mat_B(f) = … » | phrase précédente de l'exemple
 ERREUR | R281 | exemples/V.tex | L3 p27 | « l'endomorphisme f ∈ ℝ_4[X] » ; « supplémentaires dans E » | « f ∈ L(ℝ_4[X]) » ; « dans ℝ^4 » | f est donné par sa matrice ; f ∈ L(ℝ^4) dans la question 1
+
+## Exercices sans correction écartés
+- R273 (L4 p.20) : sev stable et automorphisme induit.
+- R281 (L3 p.27) : sev stables lus sur une matrice.
+- R282 (L4 p.20) : sev stables par deux matrices.

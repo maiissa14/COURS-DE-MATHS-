@@ -25,7 +25,6 @@
 - R12 (L4 p4, p7) : symboles rétablis, conformes à l'énoncé pris dans L1 et L3.
 
 ## Exemples sans correction
-- R4 (L3 p18), R14 (L3 p21-22), R53 (L3 p4) : mini-exercices sans correction.
 - R38, R39 (L1 p5) : affirmations données sans justification.
 
 ## Figures à extraire
@@ -37,3 +36,14 @@ FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deu
 
 ## Erreurs repérées
 - Aucune.
+
+## Exercices sans correction écartés
+- R53 (L3 p.4) : dessins, propriétés du produit scalaire.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R4 (L3 p.18) : axiomes, droite, contre-exemples, récurrence.
+- R14 (L3 p.21-22) : espaces vectoriels ou non ; soustraction.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R29, R51, R52.
+- Mention réécrite en « (hors programme PTSI et PT) » : R2, R35.

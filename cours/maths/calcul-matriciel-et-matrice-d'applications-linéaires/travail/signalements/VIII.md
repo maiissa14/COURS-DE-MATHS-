@@ -12,9 +12,6 @@ Aucune dans cette partie.
 - R325 (L5 p.18) : ajout « E de dimension finie n » ; justification : A et B sont dans M_n(K) et A est la matrice de u.
 - R327 (L5 p.17-18) : cadre explicite A, B dans M_n(K), P dans GL_n(K), A = PBP^(-1), m dans N ; justification : remarque p.17 et Ex. 20 p.18.
 
-## Exemples sans correction
-- R321 (L6 p.23-24) : mini-exercices (2 énoncés), aucune correction dans la source.
-
 ## Preuves
 - R323 (L6 p.23) : aucune preuve dans la source (« c'est un bon exercice de montrer… ») ; ni principe ni renvoi.
 - R312, R316, R318 (preuves) : les renvois des sources à des propositions numérotées (matrice d'une composée, matrice d'un isomorphisme, image d'un vecteur, inversibilité à gauche) sont remplacés par leur énoncé en mots.
@@ -30,3 +27,9 @@ Aucune dans cette partie.
 
 ## Figures à extraire
 Aucune.
+
+## Exercices sans correction écartés
+- R321 (L6 p.23-24) : changement de base.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R313, R315, R323.

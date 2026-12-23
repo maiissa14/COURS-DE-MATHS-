@@ -25,9 +25,6 @@ ERREUR | R118 | corps/II.tex | L3 p.4 | « linéarité par rapport à la premiè
 - R117, R118 : quantificateurs sur C'_j, λ, μ.
 - R169 (L1 p.3) : la matrice de transvection T_{i,j,λ} est décrite en toutes lettres (coefficient (i,j) égal à λ), la notation n'étant pas définie dans le passage.
 
-## Exemples sans correction
-R147, R148, R164, R211 (L5).
-
 ## Ajouts de rédaction
 - R191 : la valeur det A = −9 vient du calcul de L3 p.12 (exemple 1.3.2). Dans ce calcul, l'étape C3 ← 3C3 + 2C2 multiplie le déterminant par 3 alors que la source écrit diag(−1, 3, 3) ; la valeur finale −9 est juste. À traiter si l'exemple 1.3.2 est repris ailleurs.
 - R174 : « vecteur colonne non nul X » (la source omet « non nul »).
@@ -37,4 +34,12 @@ R147, R148, R164, R211 (L5).
 Det → det (L2) ; A^T → A^⊤ ; f → φ ; matrices élémentaires E → Q (annoncé en II.C.2) ; matrice obtenue A' → B (L5) ; dans R124, matrices A', A'' → B, M ; colonnes de B et variables de R175 → C'_j et U_k ; base canonique B_n → B.
 
 ## Figures à extraire
-FIGURE | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires | après la définition « Matrices des opérations élémentaires sur les colonnes » | L5 p.9 | Représentation des matrices élémentaires de transvection et d'échange
+FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires | après la définition « Matrices des opérations élémentaires sur les colonnes » | L5 p.9 | Représentation des matrices élémentaires de transvection et d'échange
+
+## Exercices sans correction écartés
+- R211 (L5 p.12) : A, B, inverses, transposées, produits.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R147 (L5 p.9) : det(−I_n). Corrigé trouvé : L1 p.11.
+- R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
+- R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.

@@ -78,15 +78,7 @@ L'application $u:\R^3\to\R^3$, $\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin
 De même, les réflexions par rapport aux plans $(Oxz)$ (à gauche) et $(Oyz)$ (à droite) sont données par les matrices :
 \[\begin{pmatrix}1&0&0\\0&-1&0\\0&0&1\end{pmatrix}\qquad\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}.\]
 
-% [R496]
-\exemple{Mini-exercices sur les matrices}{R496}
-\begin{enumerate}
-\item Soit $A=\begin{pmatrix}1&2\\1&3\end{pmatrix}$ et soit $u$ l'application linéaire associée. Calculer et dessiner l'image par $u$ de $\begin{pmatrix}1\\0\end{pmatrix}$, puis de $\begin{pmatrix}0\\1\end{pmatrix}$ et plus généralement de $\begin{pmatrix}x\\y\end{pmatrix}$. Dessiner l'image par $u$ du carré de sommets $\begin{pmatrix}0\\0\end{pmatrix}$, $\begin{pmatrix}1\\0\end{pmatrix}$, $\begin{pmatrix}1\\1\end{pmatrix}$, $\begin{pmatrix}0\\1\end{pmatrix}$. Dessiner l'image par $u$ du cercle inscrit dans ce carré.
-\item Soit $A=\begin{pmatrix}1&2&-1\\0&1&0\\2&1&1\end{pmatrix}$ et soit $u$ l'application linéaire associée. Calculer l'image par $u$ de $\begin{pmatrix}1\\0\\0\end{pmatrix}$, $\begin{pmatrix}0\\1\\0\end{pmatrix}$, $\begin{pmatrix}0\\0\\1\end{pmatrix}$ et plus généralement de $\begin{pmatrix}x\\y\\z\end{pmatrix}$.
-\item Écrire la matrice de la rotation du plan d'angle $\frac{\pi}{4}$ centrée à l'origine. Idem dans l'espace avec la rotation d'angle $\frac{\pi}{4}$ d'axe $(Ox)$.
-\item Écrire la matrice de la réflexion du plan par rapport à la droite $(y=-x)$. Idem dans l'espace avec la réflexion par rapport au plan d'équation $(y=-x)$.
-\item Écrire la matrice de la projection orthogonale de l'espace sur l'axe $(Oy)$.
-\end{enumerate}
+% [R496] écarté : sans correction
 
 % [R499]
 \exemple{Les deux composées d'une réflexion et d'une rotation}{R499}
@@ -134,12 +126,7 @@ Soit $u:\R^2\to\R^2$ la réflexion par rapport à la droite $(y=x)$ et soit $v$ 
 Donc la matrice de $u\circ v$ est :
 \[\mathrm{Mat}(u\circ v)=\begin{pmatrix}1/2&\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix}.\]
 
-% [R511]
-\exemple{Mini-exercices sur les composées}{R511}
-\begin{enumerate}
-\item Soit $u$ la réflexion du plan par rapport à l'axe $(Ox)$ et soit $v$ la rotation d'angle $\frac{2\pi}{3}$ centrée à l'origine. Calculer la matrice de $u\circ v$ de deux façons différentes (produit de matrices et image de la base canonique). Cette matrice est-elle inversible ? Si oui, calculer l'inverse. Interprétation géométrique. Même question avec $v\circ u$.
-\item Soit $u$ la projection orthogonale de l'espace sur le plan $(Oxz)$ et soit $v$ la rotation d'angle $\frac{\pi}{2}$ d'axe $(Oy)$. Calculer la matrice de $u\circ v$ de deux façons différentes (produit de matrices et image de la base canonique). Cette matrice est-elle inversible ? Si oui, calculer l'inverse. Interprétation géométrique. Même question avec $v\circ u$.
-\end{enumerate}
+% [R511] écarté : sans correction
 
 % [R514]
 \exemple{Une matrice de rang 1}{R514}
@@ -148,7 +135,7 @@ Le rang de la matrice $A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in
 Tous ces vecteurs sont colinéaires à $C_1$, donc le rang de la famille $(C_1,C_2,C_3,C_4)$ est $1$, et ainsi $\mathrm{rg}(A)=1$.
 
 % [R515]
-\exemple{Forme d'une matrice échelonnée par colonnes (hors programme PTSI)}{R515}
+\exemple{Forme d'une matrice échelonnée par colonnes (hors programme PTSI et PT)}{R515}
 Voici un exemple d'une matrice échelonnée par colonnes ; les $*$ désignent des coefficients quelconques, les $+$ des coefficients non nuls :
 \[\begin{pmatrix}+&0&0&0&0&0\\ *&0&0&0&0&0\\ *&+&0&0&0&0\\ *&*&+&0&0&0\\ *&*&*&0&0&0\\ *&*&*&+&0&0\end{pmatrix}.\]
 Ici $4$ colonnes sur $6$ sont non nulles, donc le rang de cette matrice est $4$ (proposition~\ref{e:R517}).

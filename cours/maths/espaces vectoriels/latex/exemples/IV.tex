@@ -134,6 +134,14 @@ Les sous-espaces vectoriels $F$ et $G$ de $\R^3$ définis par
 \[ F=\{(x,y,z)\in\R^3 \mid x-y-z=0\}\qquad\text{et}\qquad G=\{(x,y,z)\in\R^3 \mid y=z=0\} \]
 sont-ils supplémentaires dans $\R^3$ ?
 
+\begin{enumerate}
+\item Il est facile de vérifier que $F\cap G=\{0\}$. En effet, si $(x,y,z)$ appartient à l'intersection de $F$ et de $G$, alors $x-y-z=0$ (car $(x,y,z)\in F$), et $y=z=0$ (car $(x,y,z)\in G$), donc $(x,y,z)=(0,0,0)$.
+\item Il reste à démontrer que $F+G=\R^3$. Soit $(x,y,z)$ un élément quelconque de $\R^3$ ; il faut déterminer $f\in F$ et $g\in G$ tels que $(x,y,z)=f+g$. L'élément $f$ doit être de la forme $f=(y_1+z_1,y_1,z_1)$ et l'élément $g$ de la forme $g=(x_2,0,0)$. On a $(x,y,z)=f+g$ si et seulement si $y_1=y$, $z_1=z$, $x_2=x-y-z$. On a donc
+\[(x,y,z)=(y+z,y,z)+(x-y-z,0,0)\]
+avec $f=(y+z,y,z)$ dans $F$ et $g=(x-y-z,0,0)$ dans $G$.
+\end{enumerate}
+Conclusion : $F\oplus G=\R^3$.
+
 % [R233]
 \begin{center}
 \includegraphics[width=0.45\linewidth]{R233.png}
@@ -148,27 +156,17 @@ avec $(y+z,y,z)$ dans $F$ et $(x-y-z,0,0)$ dans $G$.
 Conclusion : $F\oplus G=\R^3$.
 
 % [R234]
-\exemple{Exercices sur les sommes et les supplémentaires}{R234}
+\exemple{Sommes et supplémentaires}{R234}
 \begin{enumerate}
-\item Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\R^3$ tels que :
-\begin{enumerate}
-\item $F+G=\R^3$ et $F\cap G\neq\{0\}$ ;
-\item $F+G\neq\R^3$ et $F\cap G=\{0\}$ ;
-\item $F+G=\R^3$ et $F\cap G=\{0\}$ ;
-\item $F+G\neq\R^3$ et $F\cap G\neq\{0\}$.
-\end{enumerate}
-\item Soient $F=\{(x,y,z)\in\R^3 \mid x+y+z=0\}$ et $G=\mathrm{Vect}\big((1,1,1)\big)\subset\R^3$.
+\item Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\R^3$ tels que $F+G=\R^3$ et $F\cap G=\{0\}$.
+
+\textit{Réponse :} voir l'exemple page~\pageref{ex:R232}.
+\item Soient $F=\{(x,y,z)\in\R^3 \mid x+y+z=0\}$ et $G=\mathrm{Vect}\big((1,1,1)\big)=\{(x,y,z)\in\R^3\mid x=y=z\}$.
 \begin{enumerate}
 \item Montrer que $F$ est un espace vectoriel. Trouver deux vecteurs $x_1$, $x_2$ tels que $F=\mathrm{Vect}(x_1,x_2)$.
 \item Calculer $F\cap G$ et montrer que $F+G=\R^3$. Que conclure ?
 \end{enumerate}
-\item Soient
-\[ E_{1,1}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad E_{2,2}=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad E_{2,1}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad E_{1,2}=\begin{pmatrix}0&1\\0&0\end{pmatrix} \]
-des matrices de $\mathcal{M}_2(\R)$.
-\begin{enumerate}
-\item Quel est l'espace vectoriel $F$ engendré par $E_{1,1}$ et $E_{2,2}$ ? Même question pour $G$ engendré par $E_{2,1}$ et $E_{1,2}$.
-\item Calculer $F\cap G$. Montrer que $F+G=\mathcal{M}_2(\R)$. Conclure.
-\end{enumerate}
+\textit{Réponses :} $F$ est l'ensemble des solutions d'un système homogène (théorème~\ref{e:R70}) ; $F=\mathrm{Vect}\big((1,1,-2),(-2,1,1)\big)$ (exemple page~\pageref{ex:R300}) ; $F\cap G=\{(0,0,0)\}$ et $F+G=\R^3$ : $F$ et $G$ sont supplémentaires (exemple page~\pageref{ex:R226}).
 \end{enumerate}
 
 % [R237]

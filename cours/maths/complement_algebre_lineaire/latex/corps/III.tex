@@ -95,7 +95,7 @@ Soient $E$ et $F$ deux $\K$-espaces vectoriels.
 \end{defn}
 
 % [R155]
-\begin{encadre}{Remarque (hors programme PT)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 L'ensemble $GL(E)$ des automorphismes a une structure algébrique appelée \emph{groupe} : $GL(E)$ est appelé groupe linéaire. Un groupe est un ensemble muni d'une loi de composition interne associative, admettant un élément neutre et pour laquelle tout élément possède un symétrique. \corrsource Dans le cas de $GL(E)$, la loi interne est la composition : si $f$ et $g$ sont des automorphismes de $E$, alors $f \circ g$ est encore un automorphisme de $E$. On a $f \circ \mathrm{id}_E = f$ : on dit que $\mathrm{id}_E$ est l'élément neutre du groupe $GL(E)$. Chaque automorphisme $f \in GL(E)$ possède un élément symétrique noté $f^{-1}$, c'est-à-dire $f \circ f^{-1} = \mathrm{id}_E = f^{-1} \circ f$.
 \end{encadre}
 
@@ -104,8 +104,6 @@ L'ensemble $GL(E)$ des automorphismes a une structure algébrique appelée \emph
 $GL(E)$ n'est pas un espace vectoriel (considérer par exemple $f - f = 0$ avec $f$ un automorphisme).
 \end{encadre}
 
-% [R157]
-\renvoiexemple{R157}{un automorphisme et son inverse}
 
 \subsubsection{Noyau et image}
 
@@ -156,11 +154,7 @@ Soit $f \in \mathcal{L}(E,F)$. Si $W$ est un sous-espace vectoriel de $F$, alors
 est un sous-espace vectoriel de $E$.
 \end{propriete}
 
-% [R163]
-\renvoiexemple{R163}{noyau et injectivité}
 
-% [R164]
-\renvoiexemple{R164}{application injective non surjective}
 
 \subsubsection{Équations linéaires}
 
@@ -264,8 +258,6 @@ Soient $E$ et $F$ de dimension finie, $f \in \mathcal{L}(E,F)$ et $g \in \mathca
 \end{itemize}
 \end{propriete}
 
-% [R177]
-\renvoiexemple{R177}{rang de deux endomorphismes}
 
 \subsubsection{Théorème du rang}
 
@@ -326,8 +318,6 @@ Attention, les équivalences précédentes ne sont plus vérifiées si $E$ est d
 % [R186]
 \renvoiexemple{R186}{dérivation et décalages de suites}
 
-% [R187]
-\renvoiexemple{R187}{suites à récurrence linéaire d'ordre 3}
 
 \subsection{Endomorphismes remarquables}
 
@@ -348,8 +338,6 @@ Soit $\lambda \in \K$. Si $\lambda \neq 0$, alors $h_\lambda \in GL(E)$ et $h_\l
 \principe{en dimension finie, la matrice $\lambda I_n$ de $h_\lambda$ est inversible, d'inverse $\frac{1}{\lambda} I_n$.}
 \renvoipreuve{R189}
 
-% [R190]
-\renvoiexemple{R190}{endomorphismes qui conservent chaque droite}
 
 \subsubsection{Projecteurs}
 
@@ -367,7 +355,7 @@ Une autre version définit la projection sur $F$ parallèlement à $G$ comme une
 
 % [R192]
 \begin{center}
-Figure à extraire : L4, page 21, « projection sur $F$ parallèlement à $G$ ».
+\input{figures/R192}
 \end{center}
 
 % [R193]
@@ -397,14 +385,10 @@ Soit $p : E \to E$ une application.
 \end{itemize}
 \end{thm}
 
-% [R196]
-\renvoiexemple{R196}{étude d'un projecteur du plan}
 
 % [R197]
-\renvoiexemple{R197}{projecteurs associés}
+\renvoiexemple{R197}{projecteur associé}
 
-% [R198]
-\renvoiexemple{R198}{expression d'un projecteur du plan}
 
 \subsubsection{Symétries}
 
@@ -418,7 +402,7 @@ On appelle \textbf{symétrie} par rapport à $F$ parallèlement à $G$ l'applica
 
 % [R200]
 \begin{center}
-Figure à extraire : L4, page 22, « symétrie par rapport à $F$ parallèlement à $G$ ».
+\input{figures/R200}
 \end{center}
 
 % [R201]
@@ -457,8 +441,4 @@ Soit $s : E \to E$ une application.
 L'application $M \in \mathcal{M}_n(\K) \mapsto M^{\top}$ est la symétrie par rapport à $\mathcal{S}_n(\K)$ parallèlement à $\mathcal{A}_n(\K)$.
 \end{propriete}
 
-% [R205]
-\renvoiexemple{R205}{matrice d'une symétrie}
 
-% [R206]
-\renvoiexemple{R206}{reconnaître une symétrie de l'espace}

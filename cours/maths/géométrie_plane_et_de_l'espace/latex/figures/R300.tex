@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=stealth]
+\def\mat{\foreach \c/\a/\b/\d in {0/x/y/z,0.8/{x'}/{y'}/{z'},1.6/{x''}/{y''}/{z''}}{
+  \node (n) at (\c,1.6) {$\a$}; \node at (\c,0.8) {$\b$}; \node at (\c,0) {$\d$};}
+  \draw (-0.35,-0.35) -- (-0.35,1.95) (2,-0.35) -- (2,1.95);}
+\node[left] at (-0.5,0.8) {$[\vec u,\vec v,\vec w]=$};
+\begin{scope}
+  \mat
+  \draw (0,1.6) circle (0.27);
+  \draw[thick,gray] (0.27,1.6) -- (1.9,1.6) (0,1.33) -- (0,-0.25);
+  \draw[<->,thick] (0.98,0.62) -- (1.42,0.18);
+  \draw[<->,thick] (1.42,0.62) -- (0.98,0.18);
+\end{scope}
+\node at (2.55,0.8) {$-$};
+\begin{scope}[xshift=3.45cm]
+  \mat
+  \draw (0,0.8) circle (0.27);
+  \draw[thick,gray] (0.27,0.8) -- (1.9,0.8) (0,1.07) -- (0,1.85) (0,0.53) -- (0,-0.25);
+  \draw[<->,thick] (0.98,1.38) -- (1.42,0.22);
+  \draw[<->,thick] (1.42,1.38) -- (0.98,0.22);
+\end{scope}
+\node at (6,0.8) {$+$};
+\begin{scope}[xshift=6.9cm]
+  \mat
+  \draw (0,0) circle (0.27);
+  \draw[thick,gray] (0.27,0) -- (1.9,0) (0,0.27) -- (0,1.85);
+  \draw[<->,thick] (0.98,1.42) -- (1.42,0.98);
+  \draw[<->,thick] (1.42,1.42) -- (0.98,0.98);
+\end{scope}
+\end{tikzpicture}

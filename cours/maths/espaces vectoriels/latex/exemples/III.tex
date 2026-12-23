@@ -60,12 +60,14 @@ Montrons que la famille $\mathcal{F}=(x_1,x_2,x_3)$ est génératrice de $\R^3$.
 Si $\mathrm{j}=\mathrm{e}^{2\mathrm{i}\pi/3}$, alors $\mathcal{F}=(1,\mathrm{j})$ engendre le $\R$-espace vectoriel $\C$, puisque les éléments de la famille génératrice $(1,\mathrm{i})$ sont combinaisons linéaires des vecteurs de $\mathcal{F}$ : c'est évident pour $1$ et l'on a $\mathrm{i}=\dfrac{2}{\sqrt3}\cdot\mathrm{j}+\dfrac{1}{\sqrt3}\cdot1$.
 
 % [R135]
-\exemple{Mini-exercices : familles génératrices}{R135}
+\exemple{Familles génératrices}{R135}
 \begin{enumerate}
-\item À quelle condition sur $t\in\R$ la famille $\big((0,t-1),(t,-t),(t^2-t,t-1)\big)$ est-elle une famille génératrice de $\R^2$ ?
-\item Même question avec la famille $\big((1,0,t),(1,t,t^2),(1,t^2,1)\big)$ de $\R^3$.
 \item Montrer qu'une famille de vecteurs contenant une famille génératrice est encore une famille génératrice de $E$.
-\item Dans la suite, on note $F$ un espace vectoriel d'arrivée et $u$ une application linéaire. Montrer que si $u:E\to F$ est une application linéaire surjective et que $(x_1,\dots,x_p)$ est une famille génératrice de $E$, alors $(u(x_1),\dots,u(x_p))$ est une famille génératrice de $F$.
+
+\textit{Réponse :} voir la proposition~\ref{e:R128}.
+\item Montrer que si $u:E\to F$ est une application linéaire surjective et que $(x_1,\dots,x_p)$ est une famille génératrice de $E$, alors $(u(x_1),\dots,u(x_p))$ est une famille génératrice de $F$.
+
+\textit{Réponse :} voir le corollaire~\ref{e:R447}.
 \end{enumerate}
 
 % [R141]
@@ -135,13 +137,12 @@ En particulier, pour $x=0$, cette égalité donne $\lambda=0$. Et pour $x=\frac{
 En revanche, la famille $(\cos^2,\sin^2,1)$ est liée car on a la relation de dépendance linéaire $\cos^2+\sin^2-1=0$. Les coefficients de dépendance linéaire sont $\lambda_1=1$, $\lambda_2=1$, $\lambda_3=-1$.
 
 % [R151]
-\exemple{Mini-exercices : familles libres}{R151}
+\exemple{Familles libres}{R151}
 \begin{enumerate}
-\item Pour quelles valeurs de $t\in\R$ la famille $\big((-1,t),(t^2,-t)\big)$ est-elle une famille libre de $\R^2$ ? Même question avec la famille $\big((1,t,t^2),(t^2,1,1),(1,t,1)\big)$ de $\R^3$.
-\item Montrer que toute famille contenant une famille liée est liée.
-\item Montrer que toute famille incluse dans une famille libre est libre.
-\item Dans la suite, on note $F$ un espace vectoriel d'arrivée et $u$ une application linéaire. Montrer que si $u:E\to F$ est une application linéaire et que $(x_1,\dots,x_p)$ est une famille liée de $E$, alors $(u(x_1),\dots,u(x_p))$ est une famille liée de $F$.
-\item Montrer que si $u:E\to F$ est une application linéaire injective et que $(x_1,\dots,x_p)$ est une famille libre de $E$, alors $(u(x_1),\dots,u(x_p))$ est une famille libre de $F$.
+\item Montrer que toute famille contenant une famille liée est liée. \textit{Réponse :} proposition~\ref{e:R167}.
+\item Montrer que toute famille incluse dans une famille libre est libre. \textit{Réponse :} proposition~\ref{e:R166}.
+\item Montrer que l'image par une application linéaire d'une famille liée est liée. \textit{Réponse :} propriété~\ref{e:R446}.
+\item Montrer que l'image par une application linéaire injective d'une famille libre est libre. \textit{Réponse :} proposition~\ref{e:R448}.
 \end{enumerate}
 
 % [R163]

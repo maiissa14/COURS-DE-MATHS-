@@ -31,9 +31,6 @@ ERREUR | R67 | exemples/I.tex | L8 p.3 | « volume du parallélogramme » | « v
 - R35, R70 | L2 p.4 | ajout : B base canonique et quantification des vecteurs | L2 p.4.
 - R52 | L3 p.13 | la correction cite « exemple 1.3.3 » : seule la conclusion est reprise.
 
-## Exemples sans correction
-R31 (L8 p.2), R32 (L5 p.4), R53 (L5 p.4), R54 (L5 p.4), R67 (L8 p.3), R68 (L5 p.4), R89 (L5 p.4).
-
 ## Changements de notation
 - Vecteurs v₁, v₂, v₃ (L5), x₁, x₂, x₃ (L2), u, v, w (L4, L6) : u⃗, v⃗, w⃗.
 - Disposition (a c ; b d) de L1 ramenée à (a b ; c d).
@@ -41,28 +38,39 @@ R31 (L8 p.2), R32 (L5 p.4), R53 (L5 p.4), R54 (L5 p.4), R67 (L8 p.3), R68 (L5 p.
 - Lettres a…i de L8 (ordre 3) remplacées par a_{i,j}.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R2 | I.A.1 | encadré « Un peu d'histoire » | L2 p.1 | Portrait d'Alexandre Vandermonde
-FIGURE | corps/I.tex | R4 | I.A.1 | encadré « Note historique » | L4 p.1 | Portrait de Jérôme Cardan
-FIGURE | corps/I.tex | R22 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L4 p.2 | Parallélogramme et hauteur $h$, avec $\sin\theta=h/\|\vec u\|$
-FIGURE | corps/I.tex | R23 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L2 p.4 | Parallélogrammes d'aires algébriques $+\mathcal A$ et $-\mathcal A$
-FIGURE | corps/I.tex | R24 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L7 p.1 | Parallélogramme engendré par $\vec u$ et $\vec v$
-FIGURE | corps/I.tex | R25 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L8 p.2 | Aire du parallélogramme dans un repère : valeur absolue du déterminant
-FIGURE | corps/I.tex | R26 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L5 p.2 | Parallélogramme engendré par deux vecteurs dans un repère
-FIGURE | corps/I.tex | R42 | I.B.5 | énoncé « Déterminant d'une matrice d'ordre 2 » | L5 p.1 | Diagonales d'une matrice d'ordre 2
-FIGURE | corps/I.tex | R64 | I.C.2 | énoncé « Parallélépipède défini par trois vecteurs » | L5 p.3 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
-FIGURE | corps/I.tex | R62 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L4 p.5 | Parallélépipède avec normale $\vec n$, hauteur $h$ et angle $\alpha$, $\cos\alpha=h/\|\vec w\|$
-FIGURE | corps/I.tex | R63 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L2 p.4 | Parallélépipède de volume algébrique positif
-FIGURE | corps/I.tex | R65 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L7 p.2 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
-FIGURE | corps/I.tex | R66 | I.C.2 | énoncé « Volume géométrique du parallélépipède » | L8 p.3 | Volume du parallélépipède : valeur absolue du déterminant
-FIGURE | corps/I.tex | R92 | I.D.1 | énoncé « Unité d'aire orientée, unité de volume orienté » | L6 p.1 | Unités d'aire et de volume orientés
-FIGURE | preuves/I.tex | R27 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$. » | L5 p.3 | Rectangle de côtés $a$ et $d$ dans un repère
-FIGURE | preuves/I.tex | R28 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …ngle et qu'on l'avait collé à la place d'un autre triangle). » | L5 p.3 | Transformation d'un parallélogramme en un parallélogramme de même aire
-FIGURE | preuves/I.tex | R29 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\] » | L5 p.4 | Parallélogramme ramené à un rectangle
-FIGURE | exemples/I.tex | R83 | Annexe B, partie I | exemple « Calcul par la règle de Sarrus » | L5 p.2 | Règle de Sarrus appliquée à l'exemple, diagonales tracées
-FIGURE | exemples/I.tex | R96 | Annexe B, partie I | exemple « Aires orientées de quatre parallélogrammes » | L6 p.6 | Quatre parallélogrammes quadrillés et leurs déterminants
-FIGURE | exemples/I.tex | R103 | Annexe B, partie I | exemple « Calculs d'aires et de volumes orientés » | L6 p.1 | Trois dessins illustrant la multilinéarité
-FIGURE | methodes/I.tex | R81 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L1 p.4 | Schéma de la règle de Sarrus, lignes recopiées
-FIGURE | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L5 p.2 | Schéma de la règle de Sarrus, colonnes recopiées
+FIGURE | corps/I.tex | R2 | I.A.1 | encadré « Un peu d'histoire » | L2 p.1 | Portrait d'Alexandre Vandermonde (non faite : portrait, impossible en TikZ)
+FIGURE | corps/I.tex | R4 | I.A.1 | encadré « Note historique » | L4 p.1 | Portrait de Jérôme Cardan (non faite : portrait, impossible en TikZ)
+FIGURE FAITE (TikZ) | corps/I.tex | R22 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L4 p.2 | Parallélogramme et hauteur $h$, avec $\sin\theta=h/\|\vec u\|$
+FIGURE FAITE (TikZ) | corps/I.tex | R23 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L2 p.4 | Parallélogrammes d'aires algébriques $+\mathcal A$ et $-\mathcal A$
+FIGURE FAITE (TikZ) | corps/I.tex | R24 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L7 p.1 | Parallélogramme engendré par $\vec u$ et $\vec v$
+FIGURE FAITE (TikZ) | corps/I.tex | R25 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L8 p.2 | Aire du parallélogramme dans un repère : valeur absolue du déterminant
+FIGURE FAITE (TikZ) | corps/I.tex | R26 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L5 p.2 | Parallélogramme engendré par deux vecteurs dans un repère
+FIGURE FAITE (TikZ) | corps/I.tex | R42 | I.B.5 | énoncé « Déterminant d'une matrice d'ordre 2 » | L5 p.1 | Diagonales d'une matrice d'ordre 2
+FIGURE FAITE (TikZ) | corps/I.tex | R64 | I.C.2 | énoncé « Parallélépipède défini par trois vecteurs » | L5 p.3 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
+FIGURE FAITE (TikZ) | corps/I.tex | R62 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L4 p.5 | Parallélépipède avec normale $\vec n$, hauteur $h$ et angle $\alpha$, $\cos\alpha=h/\|\vec w\|$
+FIGURE FAITE (TikZ) | corps/I.tex | R63 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L2 p.4 | Parallélépipède de volume algébrique positif
+FIGURE FAITE (TikZ) | corps/I.tex | R65 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L7 p.2 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
+FIGURE FAITE (TikZ) | corps/I.tex | R66 | I.C.2 | énoncé « Volume géométrique du parallélépipède » | L8 p.3 | Volume du parallélépipède : valeur absolue du déterminant
+FIGURE FAITE (TikZ) | corps/I.tex | R92 | I.D.1 | énoncé « Unité d'aire orientée, unité de volume orienté » | L6 p.1 | Unités d'aire et de volume orientés
+FIGURE FAITE (TikZ) | preuves/I.tex | R27 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$. » | L5 p.3 | Rectangle de côtés $a$ et $d$ dans un repère
+FIGURE FAITE (TikZ) | preuves/I.tex | R28 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …ngle et qu'on l'avait collé à la place d'un autre triangle). » | L5 p.3 | Transformation d'un parallélogramme en un parallélogramme de même aire
+FIGURE FAITE (TikZ) | preuves/I.tex | R29 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\] » | L5 p.4 | Parallélogramme ramené à un rectangle
+FIGURE FAITE (TikZ) | exemples/I.tex | R83 | Annexe B, partie I | exemple « Calcul par la règle de Sarrus » | L5 p.2 | Règle de Sarrus appliquée à l'exemple, diagonales tracées
+FIGURE FAITE (TikZ) | exemples/I.tex | R96 | Annexe B, partie I | exemple « Aires orientées de quatre parallélogrammes » | L6 p.6 | Quatre parallélogrammes quadrillés et leurs déterminants
+FIGURE FAITE (TikZ) | exemples/I.tex | R103 | Annexe B, partie I | exemple « Calculs d'aires et de volumes orientés » | L6 p.1 | Trois dessins illustrant la multilinéarité
+FIGURE FAITE (TikZ) | methodes/I.tex | R81 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L1 p.4 | Schéma de la règle de Sarrus, lignes recopiées
+FIGURE FAITE (TikZ) | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L5 p.2 | Schéma de la règle de Sarrus, colonnes recopiées
+
+## Exercices sans correction écartés
+- R31 (L8 p.2) : aire et angle orienté.
+- R32 (L5 p.4) : aire du parallélogramme (7,3), (1,4).
+- R53 (L5 p.4) : déterminants, matrices numériques 2×2.
+- R67 (L8 p.3) : volume et distance d'un point à un plan.
+- R68 (L5 p.4) : volume d'un parallélépipède.
+- R89 (L5 p.4) : déterminants, matrices d'ordre 3.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R54 (L5 p.4) : déterminants, matrices littérales 2×2.
 
 ## Partie II
 
@@ -93,9 +101,6 @@ ERREUR | R118 | corps/II.tex | L3 p.4 | « linéarité par rapport à la premiè
 - R117, R118 : quantificateurs sur C'_j, λ, μ.
 - R169 (L1 p.3) : la matrice de transvection T_{i,j,λ} est décrite en toutes lettres (coefficient (i,j) égal à λ), la notation n'étant pas définie dans le passage.
 
-## Exemples sans correction
-R147, R148, R164, R211 (L5).
-
 ## Ajouts de rédaction
 - R191 : la valeur det A = −9 vient du calcul de L3 p.12 (exemple 1.3.2). Dans ce calcul, l'étape C3 ← 3C3 + 2C2 multiplie le déterminant par 3 alors que la source écrit diag(−1, 3, 3) ; la valeur finale −9 est juste. À traiter si l'exemple 1.3.2 est repris ailleurs.
 - R174 : « vecteur colonne non nul X » (la source omet « non nul »).
@@ -105,7 +110,15 @@ R147, R148, R164, R211 (L5).
 Det → det (L2) ; A^T → A^⊤ ; f → φ ; matrices élémentaires E → Q (annoncé en II.C.2) ; matrice obtenue A' → B (L5) ; dans R124, matrices A', A'' → B, M ; colonnes de B et variables de R175 → C'_j et U_k ; base canonique B_n → B.
 
 ## Figures à extraire
-FIGURE | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires | après la définition « Matrices des opérations élémentaires sur les colonnes » | L5 p.9 | Représentation des matrices élémentaires de transvection et d'échange
+FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires | après la définition « Matrices des opérations élémentaires sur les colonnes » | L5 p.9 | Représentation des matrices élémentaires de transvection et d'échange
+
+## Exercices sans correction écartés
+- R211 (L5 p.12) : A, B, inverses, transposées, produits.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R147 (L5 p.9) : det(−I_n). Corrigé trouvé : L1 p.11.
+- R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
+- R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.
 
 ## Partie III
 
@@ -140,15 +153,14 @@ ERREUR | R256 | corps/III.tex (figure) | L3 p.8 | ligne i de la matrice : a_{i,1
 - R301 (L6 p.12, présenté en exemple) : énoncé en propriété avec la formule produit et la condition d'inversibilité ; corps ℂ de la source écrit 𝕂.
 
 ## Exemples sans correction (ou sans détail)
-- Sans correction : R229, R248, R251, R262, R277, R278, R293.
 - Réponse seule : R250, R276.
 - R294 (L3 p.13) : calcul sans énoncé, inachevé, avec seulement le résultat annoté −abc(a+b+c).
 - R290 (L3 p.14) : le 2e déterminant est en partie vide dans la source ; complété tel que transcrit dans le passage.
 
 ## Figures à extraire
-FIGURE | corps/III.tex | R256 | III.B.1 | après la notation Δ_{i,j} (R253) | L3 p.8 | ligne i et colonne j barrées
-FIGURE | corps/III.tex | R257 | III.B.1 | après la figure R256 | L5 p.13 | matrice avec ligne i et colonne j grisées
-FIGURE | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des signes (R258) | L3 p.8 | tableau des signes avec « toujours un + »
+FIGURE FAITE (TikZ) | corps/III.tex | R256 | III.B.1 | après la notation Δ_{i,j} (R253) | L3 p.8 | ligne i et colonne j barrées
+FIGURE FAITE (TikZ) | corps/III.tex | R257 | III.B.1 | après la figure R256 | L5 p.13 | matrice avec ligne i et colonne j grisées
+FIGURE FAITE (TikZ) | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des signes (R258) | L3 p.8 | tableau des signes avec « toujours un + »
 
 ## Changements de notation
 - Mineurs et cofacteurs : Δ_{i,j} (déterminant extrait), γ_{i,j} (cofacteur, au lieu de C_{ij} de L5) ; formules de L2 réécrites avec ces notations.
@@ -162,6 +174,19 @@ FIGURE | corps/III.tex | R259 | III.B.1 | après le renvoi à la méthode des si
 - Aucune page manquante : aucune source hors du passage n'a été ouverte.
 - Renvois vers d'autres parties écrits en texte (II.A.2, II.A.4, II.C.1, partie V).
 - R241 : précision « avec λ ≠ 0 » ajoutée pour la multiplication par λ (D4).
+
+## Exercices sans correction écartés
+- R251 (L8 p.4) : déterminant numérique d'ordre 4.
+- R262 (L5 p.15) : mineurs, cofacteurs, inverse de A et B.
+- R277 (L5 p.16) : deux déterminants par développement.
+- R278 (L8 p.5) : ordre 4 et antidiagonal (a_1…a_n).
+- R293 (L8 p.5) : ordre 5, a sur la diagonale, b ailleurs.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R229 (L5 p.16) : déterminant triangulaire par développement. Corrigé trouvé : L4 p.9-10.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R248 (L5 p.12) : quatre déterminants par triangulation.
 
 ## Partie IV
 
@@ -182,11 +207,8 @@ ERREUR | R354 | corps/IV.tex | L4 p.11 | « f ∈ GL(E) est un automorphisme si 
 - R315, R354, R355 (L2 p.5) : la matrice A, non introduite dans L2, n'est pas reprise ici ; l'énoncé porte sur la famille ou sur f, avec leur cadre.
 - R360 (L7 p.6) : mise sous la forme « les assertions suivantes sont équivalentes ».
 
-## Exemples sans correction
-R310 (L8 p.6), R326 (L5 p.21), R327 (L8 p.4), R328 (L8 p.7), R363 (L8 p.7). Dans R325 (L5 p.18), l'exercice « a³+b³=0 ssi a=−b » n'est pas corrigé.
-
 ## Figures
-FIGURE | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parallélogramme et son image », avant l'exemple R366 | L6 p.12 | quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme
+FIGURE FAITE (TikZ) | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parallélogramme et son image », avant l'exemple R366 | L6 p.12 | quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme
 
 ## Changements de notation
 - Base canonique notée B0 (B2 dans L6).
@@ -201,6 +223,16 @@ FIGURE | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre « Un parall�
 - R364 : la phrase sur le facteur det(f) résume le texte de L6 p.12.
 - À vérifier au contrôle : la preuve de la caractérisation des bases de L6 p.6 (par la formule de changement de base) ne figure dans aucune ligne de la partie IV. Elle doit se trouver dans les lignes de la partie V.
 - Passages illisibles : aucun. Aucune page hors du passage n'a été ouverte.
+
+## Exercices sans correction écartés
+- R310 (L8 p.6) : base de R² et déterminant.
+- R326 (L5 p.21) : base selon a, b.
+- R327 (L8 p.4) : engendrer R³ selon m.
+- R328 (L8 p.7) : compléter une base de R_2[X].
+- R363 (L8 p.7) : automorphisme de R_3[X].
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R325 (L5 p.17-18) : base selon a, b : « exercice » final non corrigé.
 
 ## Partie V
 
@@ -260,7 +292,6 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 
 ## Exemples sans correction détaillée
 - R422 (L6 p.10) : résultat seul.
-- R437 (L5 p.20), R445 (L5 p.21), R454 (L7 p.6) : aucun corrigé.
 
 ## Démonstrations
 - R440 : la source annonce la preuve dans sa section 5.6, qui ne traite explicitement que l'indépendance de p vecteurs (R446). La déduction du théorème sur le rang n'est pas rédigée. Renvoi vers R447.
@@ -272,6 +303,16 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 - R431 : disposition (a b ; c d) (formule de L7 p.6) au lieu de (a c ; b d) de L6 p.11.
 - R448 : « pas au programme de MPSI » écrit « pas au programme de première année ».
 - R447 : « conséquence du théorème 7 » remplacé par « caractérisation des bases par le déterminant » (partie IV).
+
+## Exercices sans correction écartés
+- R437 (L5 p.20) : système à paramètre t.
+- R445 (L5 p.21) : rang selon a, b.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R454 (L7 p.6) : polynôme caractéristique de la matrice compagnon. Corrigé trouvé : L4 p.8-9 du chapitre réduction des endomorphismes.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.
 
 ## Partie conversion
 

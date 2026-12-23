@@ -17,7 +17,6 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 
 ## Exemples sans correction détaillée
 - R422 (L6 p.10) : résultat seul.
-- R437 (L5 p.20), R445 (L5 p.21), R454 (L7 p.6) : aucun corrigé.
 
 ## Démonstrations
 - R440 : la source annonce la preuve dans sa section 5.6, qui ne traite explicitement que l'indépendance de p vecteurs (R446). La déduction du théorème sur le rang n'est pas rédigée. Renvoi vers R447.
@@ -29,3 +28,13 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 - R431 : disposition (a b ; c d) (formule de L7 p.6) au lieu de (a c ; b d) de L6 p.11.
 - R448 : « pas au programme de MPSI » écrit « pas au programme de première année ».
 - R447 : « conséquence du théorème 7 » remplacé par « caractérisation des bases par le déterminant » (partie IV).
+
+## Exercices sans correction écartés
+- R437 (L5 p.20) : système à paramètre t.
+- R445 (L5 p.21) : rang selon a, b.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R454 (L7 p.6) : polynôme caractéristique de la matrice compagnon. Corrigé trouvé : L4 p.8-9 du chapitre réduction des endomorphismes.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.

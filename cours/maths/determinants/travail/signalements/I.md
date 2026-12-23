@@ -27,9 +27,6 @@ ERREUR | R67 | exemples/I.tex | L8 p.3 | « volume du parallélogramme » | « v
 - R35, R70 | L2 p.4 | ajout : B base canonique et quantification des vecteurs | L2 p.4.
 - R52 | L3 p.13 | la correction cite « exemple 1.3.3 » : seule la conclusion est reprise.
 
-## Exemples sans correction
-R31 (L8 p.2), R32 (L5 p.4), R53 (L5 p.4), R54 (L5 p.4), R67 (L8 p.3), R68 (L5 p.4), R89 (L5 p.4).
-
 ## Changements de notation
 - Vecteurs v₁, v₂, v₃ (L5), x₁, x₂, x₃ (L2), u, v, w (L4, L6) : u⃗, v⃗, w⃗.
 - Disposition (a c ; b d) de L1 ramenée à (a b ; c d).
@@ -37,25 +34,36 @@ R31 (L8 p.2), R32 (L5 p.4), R53 (L5 p.4), R54 (L5 p.4), R67 (L8 p.3), R68 (L5 p.
 - Lettres a…i de L8 (ordre 3) remplacées par a_{i,j}.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R2 | I.A.1 | encadré « Un peu d'histoire » | L2 p.1 | Portrait d'Alexandre Vandermonde
-FIGURE | corps/I.tex | R4 | I.A.1 | encadré « Note historique » | L4 p.1 | Portrait de Jérôme Cardan
-FIGURE | corps/I.tex | R22 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L4 p.2 | Parallélogramme et hauteur $h$, avec $\sin\theta=h/\|\vec u\|$
-FIGURE | corps/I.tex | R23 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L2 p.4 | Parallélogrammes d'aires algébriques $+\mathcal A$ et $-\mathcal A$
-FIGURE | corps/I.tex | R24 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L7 p.1 | Parallélogramme engendré par $\vec u$ et $\vec v$
-FIGURE | corps/I.tex | R25 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L8 p.2 | Aire du parallélogramme dans un repère : valeur absolue du déterminant
-FIGURE | corps/I.tex | R26 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L5 p.2 | Parallélogramme engendré par deux vecteurs dans un repère
-FIGURE | corps/I.tex | R42 | I.B.5 | énoncé « Déterminant d'une matrice d'ordre 2 » | L5 p.1 | Diagonales d'une matrice d'ordre 2
-FIGURE | corps/I.tex | R64 | I.C.2 | énoncé « Parallélépipède défini par trois vecteurs » | L5 p.3 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
-FIGURE | corps/I.tex | R62 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L4 p.5 | Parallélépipède avec normale $\vec n$, hauteur $h$ et angle $\alpha$, $\cos\alpha=h/\|\vec w\|$
-FIGURE | corps/I.tex | R63 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L2 p.4 | Parallélépipède de volume algébrique positif
-FIGURE | corps/I.tex | R65 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L7 p.2 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
-FIGURE | corps/I.tex | R66 | I.C.2 | énoncé « Volume géométrique du parallélépipède » | L8 p.3 | Volume du parallélépipède : valeur absolue du déterminant
-FIGURE | corps/I.tex | R92 | I.D.1 | énoncé « Unité d'aire orientée, unité de volume orienté » | L6 p.1 | Unités d'aire et de volume orientés
-FIGURE | preuves/I.tex | R27 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$. » | L5 p.3 | Rectangle de côtés $a$ et $d$ dans un repère
-FIGURE | preuves/I.tex | R28 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …ngle et qu'on l'avait collé à la place d'un autre triangle). » | L5 p.3 | Transformation d'un parallélogramme en un parallélogramme de même aire
-FIGURE | preuves/I.tex | R29 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\] » | L5 p.4 | Parallélogramme ramené à un rectangle
-FIGURE | exemples/I.tex | R83 | Annexe B, partie I | exemple « Calcul par la règle de Sarrus » | L5 p.2 | Règle de Sarrus appliquée à l'exemple, diagonales tracées
-FIGURE | exemples/I.tex | R96 | Annexe B, partie I | exemple « Aires orientées de quatre parallélogrammes » | L6 p.6 | Quatre parallélogrammes quadrillés et leurs déterminants
-FIGURE | exemples/I.tex | R103 | Annexe B, partie I | exemple « Calculs d'aires et de volumes orientés » | L6 p.1 | Trois dessins illustrant la multilinéarité
-FIGURE | methodes/I.tex | R81 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L1 p.4 | Schéma de la règle de Sarrus, lignes recopiées
-FIGURE | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L5 p.2 | Schéma de la règle de Sarrus, colonnes recopiées
+FIGURE | corps/I.tex | R2 | I.A.1 | encadré « Un peu d'histoire » | L2 p.1 | Portrait d'Alexandre Vandermonde (non faite : portrait, impossible en TikZ)
+FIGURE | corps/I.tex | R4 | I.A.1 | encadré « Note historique » | L4 p.1 | Portrait de Jérôme Cardan (non faite : portrait, impossible en TikZ)
+FIGURE FAITE (TikZ) | corps/I.tex | R22 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L4 p.2 | Parallélogramme et hauteur $h$, avec $\sin\theta=h/\|\vec u\|$
+FIGURE FAITE (TikZ) | corps/I.tex | R23 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L2 p.4 | Parallélogrammes d'aires algébriques $+\mathcal A$ et $-\mathcal A$
+FIGURE FAITE (TikZ) | corps/I.tex | R24 | I.B.2 | énoncé « Aire algébrique du parallélogramme » | L7 p.1 | Parallélogramme engendré par $\vec u$ et $\vec v$
+FIGURE FAITE (TikZ) | corps/I.tex | R25 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L8 p.2 | Aire du parallélogramme dans un repère : valeur absolue du déterminant
+FIGURE FAITE (TikZ) | corps/I.tex | R26 | I.B.2 | énoncé « Aire géométrique du parallélogramme » | L5 p.2 | Parallélogramme engendré par deux vecteurs dans un repère
+FIGURE FAITE (TikZ) | corps/I.tex | R42 | I.B.5 | énoncé « Déterminant d'une matrice d'ordre 2 » | L5 p.1 | Diagonales d'une matrice d'ordre 2
+FIGURE FAITE (TikZ) | corps/I.tex | R64 | I.C.2 | énoncé « Parallélépipède défini par trois vecteurs » | L5 p.3 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
+FIGURE FAITE (TikZ) | corps/I.tex | R62 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L4 p.5 | Parallélépipède avec normale $\vec n$, hauteur $h$ et angle $\alpha$, $\cos\alpha=h/\|\vec w\|$
+FIGURE FAITE (TikZ) | corps/I.tex | R63 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L2 p.4 | Parallélépipède de volume algébrique positif
+FIGURE FAITE (TikZ) | corps/I.tex | R65 | I.C.2 | énoncé « Volume algébrique du parallélépipède » | L7 p.2 | Parallélépipède engendré par $\vec u,\vec v,\vec w$
+FIGURE FAITE (TikZ) | corps/I.tex | R66 | I.C.2 | énoncé « Volume géométrique du parallélépipède » | L8 p.3 | Volume du parallélépipède : valeur absolue du déterminant
+FIGURE FAITE (TikZ) | corps/I.tex | R92 | I.D.1 | énoncé « Unité d'aire orientée, unité de volume orienté » | L6 p.1 | Unités d'aire et de volume orientés
+FIGURE FAITE (TikZ) | preuves/I.tex | R27 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$. » | L5 p.3 | Rectangle de côtés $a$ et $d$ dans un repère
+FIGURE FAITE (TikZ) | preuves/I.tex | R28 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …ngle et qu'on l'avait collé à la place d'un autre triangle). » | L5 p.3 | Transformation d'un parallélogramme en un parallélogramme de même aire
+FIGURE FAITE (TikZ) | preuves/I.tex | R29 | Annexe A, partie I | preuve de la propriété « Aire géométrique » (R20), après la phrase « …a&0\\0&d-\frac bac\end{pmatrix}=ad-bc=\det(\vec u,\vec v).\] » | L5 p.4 | Parallélogramme ramené à un rectangle
+FIGURE FAITE (TikZ) | exemples/I.tex | R83 | Annexe B, partie I | exemple « Calcul par la règle de Sarrus » | L5 p.2 | Règle de Sarrus appliquée à l'exemple, diagonales tracées
+FIGURE FAITE (TikZ) | exemples/I.tex | R96 | Annexe B, partie I | exemple « Aires orientées de quatre parallélogrammes » | L6 p.6 | Quatre parallélogrammes quadrillés et leurs déterminants
+FIGURE FAITE (TikZ) | exemples/I.tex | R103 | Annexe B, partie I | exemple « Calculs d'aires et de volumes orientés » | L6 p.1 | Trois dessins illustrant la multilinéarité
+FIGURE FAITE (TikZ) | methodes/I.tex | R81 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L1 p.4 | Schéma de la règle de Sarrus, lignes recopiées
+FIGURE FAITE (TikZ) | methodes/I.tex | R82 | I.C.5 (Annexe C) | méthode « règle de Sarrus » | L5 p.2 | Schéma de la règle de Sarrus, colonnes recopiées
+
+## Exercices sans correction écartés
+- R31 (L8 p.2) : aire et angle orienté.
+- R32 (L5 p.4) : aire du parallélogramme (7,3), (1,4).
+- R53 (L5 p.4) : déterminants, matrices numériques 2×2.
+- R67 (L8 p.3) : volume et distance d'un point à un plan.
+- R68 (L5 p.4) : volume d'un parallélépipède.
+- R89 (L5 p.4) : déterminants, matrices d'ordre 3.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R54 (L5 p.4) : déterminants, matrices littérales 2×2.

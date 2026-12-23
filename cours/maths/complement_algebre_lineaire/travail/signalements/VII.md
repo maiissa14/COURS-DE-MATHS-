@@ -20,15 +20,23 @@ ERREUR | R327 | preuves/VII.tex | L1 p11 | « x = λ_1, …, x_{n−p} = λ_{n�
 - R312 (L3 p28) : la réciproque de la deuxième preuve se réduit à « appliquer le théorème du rang ».
 - R314 (L3 p28) : la deuxième preuve ne traite que le passage de φ à l'équation.
 
-## Exemples sans correction
-R321, R331, R333, R334
-
 ## Figures à extraire
-FIGURE | corps/VII.tex | R306 | VII.A.1 | après la remarque qui suit la définition d'un hyperplan | L4 p10 | hyperplan de ℝ^3 : plan et droite supplémentaire
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | exemple « Intersections de droites et de plans », après les cas du a. | L1 p10 | deux droites sécantes ; droites confondues
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du b. | L1 p10 | deux plans sécants ; plans confondus
-FIGURE | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du c. | L1 p10 | trois plans : point, droite, confondus
+FIGURE FAITE (TikZ) | corps/VII.tex | R306 | VII.A.1 | après la remarque qui suit la définition d'un hyperplan | L4 p10 | hyperplan de ℝ^3 : plan et droite supplémentaire
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | exemple « Intersections de droites et de plans », après les cas du a. | L1 p10 | deux droites sécantes ; droites confondues
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du b. | L1 p10 | deux plans sécants ; plans confondus
+FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après les cas du c. | L1 p10 | trois plans : point, droite, confondus
 
 ## Notations
 - F (L4, L5) → H pour les hyperplans ; ϕ → φ ; u (L3, vecteur directeur de la droite) → x, puis x_0 dans la preuve de R312 ; x' conservé pour un second vecteur.
 - Bases de L1 (h_i, f_i) → u_i ; u, v, w (L5) → u_1, u_2, u_3 ; u, v (L1 p13) → u_1, u.
+
+## Exercices sans correction écartés
+- R331 (L4 p.11) : F = Vect(P,Q), deux hyperplans.
+- R333 (L1 p.11) : cinq systèmes.
+- R334 (L1 p.11) : système à quatre inconnues.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R321 (L4 p.10) : hyperplan de R^4.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R312, R313, R317.

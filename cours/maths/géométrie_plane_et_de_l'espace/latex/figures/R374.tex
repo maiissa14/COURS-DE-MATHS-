@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=stealth]
+\coordinate (A) at (0,0);
+\coordinate (U) at (3.2,1.2);
+\coordinate (M) at (1,2.8);
+\coordinate (S) at (4.2,4);
+\pgfmathsetmacro\t{(3.2*1+1.2*2.8)/(3.2*3.2+1.2*1.2)}
+\coordinate (H) at ({3.2*\t},{1.2*\t});
+\fill[gray!12] (A) -- (U) -- (S) -- (M) -- cycle;
+\draw (-1.3,-0.4875) -- (5.2,1.95) node[right] {$\mathcal D$};
+\draw (U) -- (S) -- (M);
+\draw[->,very thick] (A) -- (M) node[midway,left] {$\overrightarrow{AM_0}$};
+\draw[->,very thick] (A) -- (U) node[below] {$\vec u$};
+\draw[dashed] (M) -- (H);
+\begin{scope}[shift={(H)},rotate=20.556]
+  \draw (-0.22,0) -- (-0.22,0.22) -- (0,0.22);
+\end{scope}
+\fill (A) circle (1.5pt) node[below] {$A$};
+\fill (H) circle (1.5pt) node[below] {$H$};
+\fill (M) circle (1.5pt) node[above left] {$M_0$};
+\node[above right] at (U) {$A+\vec u$};
+\node[above] at (S) {$M_0+\vec u$};
+\end{tikzpicture}

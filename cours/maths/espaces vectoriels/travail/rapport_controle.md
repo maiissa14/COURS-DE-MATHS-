@@ -1,3 +1,3 @@
 Lignes du tableau : 521 ; traitées : 521 ; MANQUANTES : aucune
-signalements.md fusionné (13 fichiers)
-xelatex introuvable : compilation non faite
+Notions hors programme : 17
+signalements.md recréé (13 fichiers)

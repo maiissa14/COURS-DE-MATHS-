@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (U) at (1.2,0.3); \coordinate (V) at (0.4,1);
+\coordinate (X) at (3,0.75); \coordinate (Y) at (1,2.5); \coordinate (W) at (4,3.25);
+\draw[thin] (O)--(X)--(W)--(Y)--cycle;
+\draw[->,very thick] (O)--(W) node[pos=0.55,above left] {$\vec w$};
+\draw[->,very thick] (O)--(U) node[below] {$\vec u$};
+\draw[->,very thick] (O)--(V) node[left] {$\vec v$};
+\node[below right] at (X) {$x\,\vec u$}; \node[above left] at (Y) {$y\,\vec v$};
+\fill (X) circle (1.2pt) (Y) circle (1.2pt);
+\end{tikzpicture}

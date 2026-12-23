@@ -8,7 +8,7 @@ Dans tout le chapitre, $\K$ désigne $\R$ ou $\C$. Cette partie définit les pol
 
 % [R1]
 \begin{encadre}{Remarque}
-La notion de polynôme est une abstraction de celle de fonction polynomiale : un polynôme est à distinguer de la fonction polynomiale associée. C'est une \og recette de calcul \fg{} dont les ingrédients sont les coefficients, que l'on peut appliquer à des nombres, à des matrices carrées, à des fonctions, etc. Ainsi, le polynôme $X^2-X$ peut s'incarner dans la fonction numérique $x\mapsto x^2-x$ (de $\K$ dans $\K$), dans la fonction matricielle $M\mapsto M^2-M$ (de $\mathcal M_n(\K)$ dans $\mathcal M_n(\K)$) ou dans l'opérateur $f\mapsto f^2-f$ (de $\mathcal C(I,\K)$ dans $\mathcal C(I,\K)$). Pour indiquer qu'il s'agit d'un polynôme formel, la variable est notée $X$ à la place de $x$ et prend le nom d'indéterminée.
+La notion de polynôme est une abstraction de celle de fonction polynomiale : un polynôme est à distinguer de la fonction polynomiale associée. C'est une « recette de calcul » dont les ingrédients sont les coefficients, que l'on peut appliquer à des nombres, à des matrices carrées, à des fonctions, etc. Ainsi, le polynôme $X^2-X$ peut s'incarner dans la fonction numérique $x\mapsto x^2-x$ (de $\K$ dans $\K$), dans la fonction matricielle $M\mapsto M^2-M$ (de $\mathcal M_n(\K)$ dans $\mathcal M_n(\K)$) ou dans l'opérateur $f\mapsto f^2-f$ (de $\mathcal C(I,\K)$ dans $\mathcal C(I,\K)$). Pour indiquer qu'il s'agit d'un polynôme formel, la variable est notée $X$ à la place de $x$ et prend le nom d'indéterminée.
 \end{encadre}
 
 % [R2]
@@ -20,11 +20,11 @@ où $n\in\N$ et $(a_0,a_1,\dots,a_n)\in\K^{n+1}$ \corrsource{} sont les \textbf{
 
 % [R3]
 \begin{encadre}{Mise en garde}
-$X$ \textbf{n'est pas un nombre} : ce n'est ni une valeur ni une variable, c'est un objet mathématique à part. On ne dit pas \og posons $X=1$ \fg, mais \og évaluons en $1$ \fg.
+$X$ \textbf{n'est pas un nombre} : ce n'est ni une valeur ni une variable, c'est un objet mathématique à part. On ne dit pas « posons $X=1$ », mais « évaluons en $1$ ».
 \end{encadre}
 
 % [R4]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 On peut aussi trouver des polynômes à plusieurs indéterminées, par exemple $X^2+3XYZ+5X^2Y$.
 \end{encadre}
 
@@ -36,12 +36,12 @@ Il arrive d'écrire un polynôme sous la forme $P=\sum_{k=0}^{+\infty}a_kX^k$. M
 \subsubsection{Construction formelle par les suites presque nulles}
 
 % [R6]
-\begin{defn}{Construction formelle des polynômes (hors programme PTSI)}{R6}
+\begin{defn}{Construction formelle des polynômes (hors programme PTSI et PT)}{R6}
 On appelle \textbf{polynôme} à une indéterminée à coefficients dans $\K$ toute suite presque nulle d'éléments de $\K$, c'est-à-dire toute suite $(a_k)_{k\in\N}$ d'éléments de $\K$ nulle à partir d'un certain rang. Pour tout $k\in\N$, $a_k$ est le \textbf{coefficient de degré} $k$ du polynôme. Ainsi, un polynôme est une suite $(a_0,a_1,\dots,a_n,0,0,\dots)$.
 \end{defn}
 
 % [R7]
-\begin{prop}{Somme, produit, multiplication par un scalaire (hors programme PTSI)}{R7}
+\begin{prop}{Somme, produit, multiplication par un scalaire (hors programme PTSI et PT)}{R7}
 Soient $P=(a_k)_{k\in\N}$ et $Q=(b_k)_{k\in\N}$ deux polynômes et $\lambda\in\K$. Les suites
 \[(a_k+b_k)_{k\in\N},\qquad\Bigl(\sum_{i=0}^{k}a_ib_{k-i}\Bigr)_{k\in\N},\qquad(\lambda a_k)_{k\in\N}\]
 sont des polynômes, notés respectivement $P+Q$, $PQ$ (ou $P\times Q$) et $\lambda P$.
@@ -50,7 +50,7 @@ sont des polynômes, notés respectivement $P+Q$, $PQ$ (ou $P\times Q$) et $\lam
 \renvoipreuve{R7}
 
 % [R8]
-\begin{thm}{Notation polynomiale (hors programme PTSI)}{R8}
+\begin{thm}{Notation polynomiale (hors programme PTSI et PT)}{R8}
 On pose $X=(0,1,0,0,\dots)$. Alors, pour tout $k\in\N$, $X^k=(0,\dots,0,1,0,0,\dots)$, où le $1$ est au rang $k$ (avec la convention $X^0=(1,0,0,\dots)=1$). Tout polynôme $P=(a_k)_{k\in\N}\in\K[X]$ s'écrit de façon unique
 \[P=\sum_{k=0}^{+\infty}a_kX^k,\]
 somme faussement infinie car $(a_k)$ est presque nulle. En outre, pour tout $\lambda\in\K$ : $\lambda P=\sum_{k=0}^{+\infty}\lambda a_kX^k$.
@@ -59,7 +59,7 @@ somme faussement infinie car $(a_k)$ est presque nulle. En outre, pour tout $\la
 \renvoipreuve{R8}
 
 % [R9]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Une fois la notation polynomiale acquise, on oublie que les polynômes ont été construits comme des suites nulles à partir d'un certain rang (d'autres constructions sont possibles) et on utilise exclusivement cette notation. Les fonctions polynomiales sont une chose, les polynômes une autre.
 \end{encadre}
 
@@ -111,7 +111,7 @@ Comme $\R\subset\C$, tout polynôme à coefficients réels peut être vu comme u
 \end{encadre}
 
 % [R18]
-\begin{encadre}{Vocabulaire, culture générale (hors programme PTSI)}
+\begin{encadre}{Vocabulaire, culture générale (hors programme PTSI et PT)}
 Noms selon le degré : $0$, constant ; $1$, affine ; $2$, quadratique ; $3$, cubique ; $4$, quartique ; $5$, quintique ; $6$, sextique\dots{} Noms selon le nombre d'indéterminées (l'arité) : unaire, binaire, ternaire, $4$-aire, $5$-aire\dots{} Noms selon le nombre de termes : monôme, binôme, trinôme\dots
 \end{encadre}
 
@@ -185,7 +185,7 @@ Pour tous $P,Q,T\in\K[X]$ :
 \renvoipreuve{R28}
 
 % [R29]
-\begin{thm}{Anneau des polynômes (hors programme PTSI)}{R29}
+\begin{thm}{Anneau des polynômes (hors programme PTSI et PT)}{R29}
 $(\K[X],+,\times)$ est un anneau commutatif, d'élément neutre additif le polynôme nul $0$ et d'élément neutre multiplicatif le polynôme constant $1$.
 \end{thm}
 \principe{$\K[X]$ est stable par différence et par produit, puis on vérifie les règles de calcul coefficient par coefficient.}
@@ -242,10 +242,10 @@ Il ne faut pas confondre $P(X+1)$, composée de $P$ par $X+1$, avec le produit d
 Dans ce point, $\K=\C$.
 
 % [R36]
-\begin{defn}{Polynôme conjugué (hors programme PTSI)}{R36}
+\begin{defn}{Polynôme conjugué (hors programme PTSI et PT)}{R36}
 Soit $P=\sum_{k=0}^{+\infty}a_kX^k\in\C[X]$. Le \textbf{conjugué} de $P$ est le polynôme $\overline P=\sum_{k=0}^{+\infty}\overline{a_k}X^k$.
 \end{defn}
-\begin{propriete}{Conjugaison et opérations (hors programme PTSI)}{R36b}
+\begin{propriete}{Conjugaison et opérations (hors programme PTSI et PT)}{R36b}
 Pour tous $P,Q\in\C[X]$ et $\lambda\in\C$ :
 \[\overline{\lambda P+Q}=\overline\lambda\,\overline P+\overline Q,\qquad\overline{PQ}=\overline P\,\overline Q,\qquad\overline{P\circ Q}=\overline P\circ\overline Q.\]
 Seuls les coefficients sont conjugués ; en particulier, $\overline X=X$.
@@ -392,10 +392,10 @@ Ce résultat serait nettement plus difficile à prouver avec des fonctions polyn
 \subsubsection{Valuation}
 
 % [R56]
-\begin{defn}{Valuation (hors programme PTSI)}{R56}
+\begin{defn}{Valuation (hors programme PTSI et PT)}{R56}
 Soit $P=\sum_{k=0}^{+\infty}a_kX^k$ un polynôme non nul. On appelle \textbf{valuation} de $P$, notée $\operatorname{val}(P)$, le plus petit entier $k$ tel que $a_k\ne0$. Par convention, $\operatorname{val}(0)=+\infty$.
 \end{defn}
-\begin{propriete}{Valuation d'une somme et d'un produit (hors programme PTSI)}{R56b}
+\begin{propriete}{Valuation d'une somme et d'un produit (hors programme PTSI et PT)}{R56b}
 Pour tous $P,Q\in\K[X]$ :
 \[\operatorname{val}(P+Q)\ge\min(\operatorname{val}P,\operatorname{val}Q)\qquad\text{et}\qquad\operatorname{val}(PQ)=\operatorname{val}P+\operatorname{val}Q.\]
 \end{propriete}

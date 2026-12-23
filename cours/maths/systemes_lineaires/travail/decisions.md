@@ -25,8 +25,13 @@ Le programme PT consolide les acquis de première année sans les répéter : un
 
 ## Éléments des sources non repris
 - Liens vidéo et fiche d'exercices (L3 p. 1), liste des auteurs (L3 p. 10), renvois « Mise en œuvre : exercice 5.x » (L2) et « exercice 19.1 » (L1 p. 14), dont les énoncés ne sont pas dans les sources.
-- Les mini-exercices de L3 sont gardés en Annexe B, énoncés seuls, car ils n'ont pas de correction.
+- Les mini-exercices de L3 sans correction sont écartés (R37, R48, R52, R64, R67, R68, R86, R89, R93). R26 est gardé (l'énoncé donne le résultat), R32 aussi (corrigé trouvé, L1 p.28).
 
 ## Énoncés à compléter (hypothèse déduite du contexte)
 - R2, R6 : coefficients dans $\mathbb{K}$, $n\geqslant1$. R18 : mêmes inconnues. R20 : tailles $A\in\mathcal{M}_{n,p}(\mathbb{K})$, $X\in\mathcal{M}_{p,1}(\mathbb{K})$, $B\in\mathcal{M}_{n,1}(\mathbb{K})$.
 - R27 : système compatible. R30 : coefficient non nul devant $L_i$. R97 : vecteur directeur non nul. R102 : droites parallèles et distinctes.
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Mentions hors programme : déjà conformes, rien à changer.
+- Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
+- Figure R103 dessinée d'après sa description.

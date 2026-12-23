@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)},>=stealth]
+\coordinate (O) at (0,0,0);
+\draw (-1.8,-1,0)--(4,-1,0)--(4,5.4,0)--(-1.8,5.4,0)--cycle;
+\draw[->,very thick] (O)--(1.4,0,0) node[left] {$\vec\imath$};
+\draw[->,very thick] (O)--(0,1.3,0) node[above] {$\vec\jmath$};
+\draw[->,very thick] (O)--(0,0,1.7) node[left] {$\vec k$};
+\node[above left] at (O) {$O$};
+\coordinate (A) at (0.3,4.6,0); \coordinate (B) at (2.8,3.8,0); \coordinate (C) at (1,2.3,0);
+\draw[thick,fill=black!12] (A)--(B)--(C)--cycle;
+\node[above right] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[left] at (C) {$C$};
+\end{tikzpicture}

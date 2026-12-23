@@ -13,8 +13,7 @@
 \[\det_{\mathcal B_0}(\mathcal B)=\begin{vmatrix}1&-1\\2&2\end{vmatrix}=4.\]
 Ce déterminant est non nul, alors $\mathrm{Mat}_{\mathcal B_0}(\mathcal B)$ est inversible, donc $\mathcal B$ est une base. Puisque $u=1u+0v$ et $v=0u+1v$, on a $\mathrm{Mat}_{\mathcal B}(\mathcal B)=\begin{pmatrix}1&0\\0&1\end{pmatrix}$, donc $\det_{\mathcal B}(\mathcal B)=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1$.
 
-% [R310]
-\exemple{Un déterminant dans une base du plan}{R310} Dans $\R^2$, on considère $u_1=(-1,2)$, $u_2=(1,1)$, $v_1=(3,1)$ et $v_2=(2,-3)$. Montrer que $\mathcal B=(u_1,u_2)$ est une base de $\R^2$ et calculer $\det_{\mathcal B}(v_1,v_2)$.
+% [R310] écarté : sans correction
 
 % [R323]
 \exemple{Une famille qui est une base}{R323} Soient $E=\R^3$ et $\mathcal B=(e_1,e_2,e_3)$ une base de $E$. Justifier que la famille $\mathcal F=(u,v,w)$, avec $u=e_1+e_3$, $v=e_2+e_3$ et $w=-e_1+e_2+e_3$, est une base de $E$.
@@ -35,17 +34,13 @@ donc $\mathcal F$ est liée. On a $w=2u-v$.
 
 \textit{Solution.} Il suffit de calculer le déterminant
 \[\begin{vmatrix}0&a&b\\a&b&0\\b&0&a\end{vmatrix}=-a^3-b^3.\]
-Conclusion : si $a^3\neq-b^3$, les trois vecteurs forment une base de $\R^3$ ; si $a^3=-b^3$, les trois vecteurs sont liés. (Exercice : montrer que $a^3+b^3=0$ si et seulement si $a=-b$.)
+Conclusion : si $a^3\neq-b^3$, les trois vecteurs forment une base de $\R^3$ ; si $a^3=-b^3$, les trois vecteurs sont liés.
 
-% [R326]
-\exemple{Base selon deux paramètres, exercice}{R326} Pour quelles valeurs de $a,b\in\R$ les vecteurs suivants forment-ils une base de $\R^3$ ?
-\[\begin{pmatrix}a\\1\\b\end{pmatrix},\quad\begin{pmatrix}2a\\1\\b\end{pmatrix},\quad\begin{pmatrix}3a\\1\\-2b\end{pmatrix}.\]
+% [R326] écarté : sans correction
 
-% [R327]
-\exemple{Engendrer l'espace selon un paramètre}{R327} Soient $u_1=(1,1,m)$, $u_2=(1,m,1)$, $u_3=(m,1,1)$, $\mathcal F=(u_1,u_2,u_3)$ et $H=\mathrm{Vect}(\mathcal F)$. Pour quelles valeurs de $m$ a-t-on $H=\R^3$ ? Préciser $H$ si ce n'est pas le cas.
+% [R327] écarté : sans correction
 
-% [R328]
-\exemple{Compléter une base de polynômes}{R328} Dans la suite, $P$ désigne aussi un polynôme. Trouver l'ensemble des polynômes $P$ tels que $(X^2+1,\,X^2+X,\,P)$ est une base de $\R_2[X]$.
+% [R328] écarté : sans correction
 
 % [R340]
 \exemple{Permutation circulaire d'une base}{R340} Soit $\mathcal B=(e_1,\dots,e_n)$ une base de $E$. L'endomorphisme $f$ de $E$ défini par $f(e_i)=e_{i+1}$ pour tout $i\in\intn{1}{n-1}$ et $f(e_n)=e_1$ a pour matrice dans la base $\mathcal B$ :
@@ -91,11 +86,11 @@ De fil en aiguille, on aboutit à :
 \[D_{n+1}=(-1)^n\cdot(-1)^{n-1}\cdot D_{n-1}=\dots=(-1)^{\frac{n(n+1)}{2}}.\]
 En particulier, $\det(f)$ est non nul : d'après le théorème~\ref{e:R354}, $f$ est un automorphisme de $E$.
 
-% [R363]
-\exemple{Un automorphisme induit sur les polynômes}{R363} Soit $f$ définie sur $\R[X]$ par $f(P)=P(X+1)-P'$. Montrer que $f$ induit un automorphisme de $\R_3[X]$.
+% [R363] écarté : sans correction
 
 % [R365]
-\exemple{Un parallélogramme et son image}{R365} Figure à extraire : L6, page 12, « quadrillages montrant le parallélogramme engendré par deux vecteurs et son image par un endomorphisme ».
+\exemple{Un parallélogramme et son image}{R365} 
+\begin{center}\input{figures/R365}\end{center}
 
 % [R366]
 \exemple{Un endomorphisme qui double les aires}{R366} On note $\mathcal B_0$ la base canonique de $\R^2$ et $f$ l'endomorphisme défini par $f(x,y)=(x+y,\,y-x)$. On considère la famille $(u_1,u_2)$ telle que

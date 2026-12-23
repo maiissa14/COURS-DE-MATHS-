@@ -103,9 +103,9 @@ Soient $E = \R_n[X]$, $F = \R_{n+1}[X]$ et $u : E \to F$, $P(X) \mapsto X P(X)$.
 \end{itemize}
 
 % [R352]
-\exemple{Exercices sur la linéarité}{R352}
+\exemple{Linéarité}{R352}
 \rubrique{Exercice 1.}
-Montrer que les applications $u_i : \R^2 \to \R^2$ suivantes sont linéaires. Caractériser géométriquement ces applications et faire un dessin.
+Montrer que les applications $u_i : \R^2 \to \R^2$ suivantes sont linéaires et les caractériser géométriquement.
 \begin{enumerate}
 \item $u_1(x,y) = (-x,-y)$ ;
 \item $u_2(x,y) = (3x,3y)$ ;
@@ -113,19 +113,17 @@ Montrer que les applications $u_i : \R^2 \to \R^2$ suivantes sont linéaires. Ca
 \item $u_4(x,y) = (-x,y)$ ;
 \item $u_5(x,y) = \Big(\dfrac{\sqrt3}{2}x - \dfrac12 y,\ \dfrac12 x + \dfrac{\sqrt3}{2} y\Big)$.
 \end{enumerate}
+\textit{Réponses :} $u_1$ est la symétrie centrale et $u_2$ l'homothétie de rapport $3$ (définition~\ref{e:R407}, proposition~\ref{e:R408}) ; $u_3$ et $u_4$ sont les réflexions par rapport à $(Ox)$ et à $(Oy)$ (exemple page~\pageref{ex:R483}) ; $u_5$ est la rotation d'angle $\frac{\pi}{6}$ centrée à l'origine (exemple page~\pageref{ex:R490}).
+
 \rubrique{Exercice 2.}
-Les applications suivantes sont-elles linéaires ?
-\begin{enumerate}[label=(\alph*)]
-\item $\R \to \R$, $x \mapsto 3x - 2$ ;
-\item $\R^4 \to \R$, $(x,y,x',y') \mapsto x x' + y y'$ ;
-\item $\mathcal{C}^0(\R,\R) \to \R$, $f \mapsto f(1)$ ;
-\item $\mathcal{C}^1(\R,\R) \to \mathcal{C}^0(\R,\R)$, $f \mapsto f' + f$ ;
-\item $\mathcal{C}^0([0,1],\R) \to \R$, $f \mapsto \displaystyle\int_0^1 |f(t)|\,dt$ ;
-\item $\mathcal{C}^0([0,1],\R) \to \R$, $f \mapsto \displaystyle\max_{x \in [0,1]} f(x)$ ;
-\item $\R_3[X] \to \R_3[X]$, $P(X) \mapsto P(X+1) - P(0)$.
-\end{enumerate}
+L'application $\mathcal{C}^0(\R,\R) \to \R$, $f \mapsto f(1)$, est-elle linéaire ?
+
+\textit{Réponse :} oui (exemple page~\pageref{ex:R348}).
+
 \rubrique{Exercice 3.}
-Soient $u, v : \mathcal{M}_n(\R) \to \mathcal{M}_n(\R)$ définies par $u(A) = \dfrac{A + A^{\mathsf{T}}}{2}$ et $v(A) = \dfrac{A - A^{\mathsf{T}}}{2}$. Montrer que $u$ et $v$ sont des applications linéaires. Montrer que $u(A)$ est une matrice symétrique, $v(A)$ une matrice antisymétrique et que $A = u(A) + v(A)$. En déduire que les matrices symétriques et les matrices antisymétriques sont en somme directe dans $\mathcal{M}_n(\R)$. Caractériser géométriquement $u$ et $v$.
+Les matrices symétriques et antisymétriques sont-elles en somme directe dans $\mathcal{M}_n(\R)$ ?
+
+\textit{Réponse :} oui (exemple page~\pageref{ex:R220}).
 
 % [R360]
 \exemple{Calcul d'une réciproque}{R360}
@@ -139,15 +137,10 @@ Dans l'exemple précédent,
 \[ X = \begin{pmatrix} x \\ y \end{pmatrix}, \qquad A = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}, \qquad A^{-1} = \begin{pmatrix} -1 & 3 \\ 1 & -2 \end{pmatrix}. \]
 
 % [R362]
-\exemple{Exercices sur noyau, image et inverse}{R362}
-\rubrique{Exercice 1.}
-Soit $u : \R^3 \to \R^3$ définie par $u(x,y,z) = (-x,\ y+z,\ 2z)$. Montrer que $u$ est une application linéaire. Calculer $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$. $u$ admet-elle un inverse ? Même question avec $u(x,y,z) = (x-y,\ x+y,\ y)$.
+\exemple{Noyau, image et inverse d'une symétrie}{R362}
+Soient $E$ un espace vectoriel et $E_1, E_2$ deux sous-espaces tels que $E = E_1 \oplus E_2$, et $s$ la symétrie par rapport à $E_1$ parallèlement à $E_2$ : $s(x_1+x_2) = x_1 - x_2$. Montrer que $s$ est linéaire et que $s^2 = \mathrm{Id}_E$. Calculer $\mathrm{Ker}\,s$ et $\mathrm{Im}\,s$. $s$ admet-elle un inverse ?
 
-\rubrique{Exercice 2.}
-Soient $E$ un espace vectoriel et $E_1, E_2$ deux sous-espaces tels que $E = E_1 \oplus E_2$. Chaque $x \in E$ se décompose de manière unique $x = x_1 + x_2$ avec $x_1 \in E_1$ et $x_2 \in E_2$. La symétrie par rapport à $E_1$ parallèlement à $E_2$ est l'application $s : E \to E$ définie par $s(x) = x_1 - x_2$. Faire un dessin. Montrer que $s$ est une application linéaire. Montrer que $s^2 = \mathrm{Id}_E$. Calculer $\mathrm{Ker}\,s$ et $\mathrm{Im}\,s$. $s$ admet-elle un inverse ?
-
-\rubrique{Exercice 3.}
-Soit $u : \R_n[X] \to \R_n[X]$ définie par $P(X) \mapsto P''(X)$ (où $P''$ désigne la dérivée seconde). Montrer que $u$ est une application linéaire. Calculer $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$. $u$ admet-elle un inverse ?
+\textit{Réponse :} $s$ est linéaire (proposition~\ref{e:R434}), $s\circ s=\mathrm{Id}_E$ (théorème~\ref{e:R435}), et $s$ est un automorphisme avec $s^{-1}=s$ (corollaire~\ref{e:R437}) : donc $\mathrm{Ker}\,s=\{0_E\}$ et $\mathrm{Im}\,s=E$.
 
 % [R371]
 \exemple{Noyau et image d'une application de l'espace dans le plan}{R371}
@@ -328,4 +321,4 @@ On en déduit que la famille des polynômes $\big(u_d(1), u_d(X^2), \dots, u_d(X
 Enfin, les polynômes $u_d(1) = 1$ et $u_d(X) = 1$ sont égaux, ou encore $u_d(X-1) = 0$. On en déduit que le noyau $\mathrm{Ker}\,u_d$ n'est pas réduit à $\{0\}$ et donc $\dim \mathrm{Ker}\,u_d = 1$. L'inclusion $\mathrm{Vect}(X-1) \subset \mathrm{Ker}\,u_d$ est alors une égalité, par les dimensions. On conclut que $Q \in \mathrm{Vect}(X-1)$, et donc $\mathrm{Ker}\,u = \mathrm{Vect}(X-1)$.
 
 \rubrique{3. Conclusion.}
-La structure affine de l'équation implique que les solutions forment un sous-espace affine de $\R[X]$ (hors programme PTSI). Plus précisément, il s'agit du sous-espace affine passant par le polynôme constant égal à $1$ et dirigé par $\mathrm{Vect}(X-1)$. Les solutions sont exactement les polynômes $1 + \lambda (X-1)$, lorsque $\lambda$ décrit $\R$.
+La structure affine de l'équation implique que les solutions forment un sous-espace affine de $\R[X]$ (hors programme PTSI et PT). Plus précisément, il s'agit du sous-espace affine passant par le polynôme constant égal à $1$ et dirigé par $\mathrm{Vect}(X-1)$. Les solutions sont exactement les polynômes $1 + \lambda (X-1)$, lorsque $\lambda$ décrit $\R$.

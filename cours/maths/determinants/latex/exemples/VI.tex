@@ -31,10 +31,7 @@ On a $A=\begin{pmatrix}1&0&2\\-3&4&6\\-1&-2&3\end{pmatrix}$, $Y=\begin{pmatrix}6
 et $\det A=44$, $\det A^{(1)}=-40$, $\det A^{(2)}=72$, $\det A^{(3)}=152$. La solution est alors
 \[x_1=\frac{\det A^{(1)}}{\det A}=-\frac{40}{44}=-\frac{10}{11},\quad x_2=\frac{\det A^{(2)}}{\det A}=\frac{72}{44}=\frac{18}{11},\quad x_3=\frac{\det A^{(3)}}{\det A}=\frac{152}{44}=\frac{38}{11}.\]
 
-% [R437]
-\exemple{Système linéaire à paramètre (hors programme PTSI et PT)}{R437}
-Résoudre ce système linéaire, en fonction du paramètre $t\in\R$ :
-\[\begin{cases}ty+z=1\\2x+ty=2\\-y+tz=3.\end{cases}\]
+% [R437] écarté : sans correction
 
 % [R443]
 \exemple{Mineurs d'une matrice à 3 lignes et 4 colonnes (hors programme PTSI et PT)}{R443}
@@ -60,13 +57,10 @@ Par conséquent, si $\alpha\neq2$, ce mineur est non nul et le rang de $M$ est $
 Donc dans ce cas, $M$ est de rang inférieur ou égal à $2$. Or $\begin{vmatrix}1&1\\1&2\end{vmatrix}=1$ (lignes $1$, $2$, colonnes $1$, $2$ de $M$) est un mineur d'ordre $2$ non nul. Donc si $\alpha=2$, le rang de $M$ est $2$.
 \end{itemize}
 
-% [R445]
-\exemple{Rang d'une matrice selon deux paramètres (hors programme PTSI et PT)}{R445}
-Calculer le rang de la matrice suivante selon les paramètres $a,b\in\R$ :
-\[\begin{pmatrix}1&2&b\\0&a&1\\1&0&2\\1&2&1\end{pmatrix}.\]
+% [R445] écarté : sans correction
 
 % [R452]
-\exemple{Polynôme caractéristique de la matrice de uns (hors programme PTSI)}{R452}
+\exemple{Polynôme caractéristique de la matrice de uns}{R452}
 Si on note $J$ la matrice $\begin{pmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{pmatrix}$ de taille $n$, alors $\chi_J=X^{n-1}(X-n)$. A fortiori, pour $n\geqslant2$, $\mathrm{sp}(J)=\{0,n\}$. \corrsource
 
 % [R453]
@@ -76,6 +70,17 @@ Puis, avec $L_2\leftarrow L_2-L_1,\ \dots,\ L_n\leftarrow L_n-L_1$ :
 \[\chi_J=(X-n)\begin{vmatrix}1&-1&-1&\cdots&-1\\0&X&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&X&0\\0&\cdots&\cdots&0&X\end{vmatrix}=X^{n-1}(X-n).\]
 
 % [R454]
-\exemple{Polynôme caractéristique de la matrice compagnon (hors programme PTSI)}{R454}
+\exemple{Polynôme caractéristique de la matrice compagnon}{R454}
 Calculer $\det(xI_p-M)$ où $p\ge2$, $(a_0,\dots,a_{p-1})\in\K^p$, et :
 \[M=\begin{pmatrix}0&0&\cdots&0&-a_0\\1&\ddots&\ddots&\vdots&-a_1\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&1&-a_{p-1}\end{pmatrix}.\]
+
+\rubrique{Correction.}
+\[\det(xI_p-M)=x^p+a_{p-1}x^{p-1}+\dots+a_1x+a_0.\]
+On raisonne par récurrence sur la taille de la matrice, en développant $\det(M-xI_p)$ par rapport à la première ligne. Pour la taille $1$, $\det(M-xI_1)=-a_0-x$. Supposons la formule vraie en taille $p-1$. Alors :
+\[\begin{aligned}
+\det(M-xI_p)&=\begin{vmatrix}-x&0&\cdots&0&-a_0\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-x&\vdots\\0&\cdots&0&1&-x-a_{p-1}\end{vmatrix}\\
+&=(-x)\begin{vmatrix}-x&0&\cdots&0&-a_1\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-x&\vdots\\0&\cdots&0&1&-x-a_{p-1}\end{vmatrix}+(-1)^pa_0\begin{vmatrix}1&-x&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&-x\\0&\cdots&\cdots&0&1\end{vmatrix}\\
+&=(-x)\Big((-1)^{p-1}(x^{p-1}+a_{p-1}x^{p-2}+\dots+a_1)\Big)+(-1)^pa_0\times1\\
+&=(-1)^p(x^p+a_{p-1}x^{p-1}+\dots+a_1x+a_0).
+\end{aligned}\]
+

@@ -85,8 +85,6 @@ Soit $A\in\mathrm{GL}_n(\K)$. Alors $A^T\in\mathrm{GL}_n(\K)$ et $(A^T)^{-1}=(A^
 \principe{vérifier que $(A^{-1})^T$ est un inverse de $A^T$, à gauche et à droite, grâce à la formule de la transposée d'un produit.}
 \renvoipreuve{R143}
 
-% [R144]
-\renvoiexemple{R144}{mini-exercices sur l'inverse}
 
 \subsubsection{Simplification par une matrice inversible}
 
@@ -108,7 +106,7 @@ Lorsque $C$ est une matrice quelconque de $\mathcal{M}_n(\K)$, la relation $AC=B
 \subsubsection{Cas des matrices d'ordre 2}
 
 % [R146]
-\begin{prop}{Inverse d'une matrice d'ordre 2 (hors programme PTSI)}{R146}
+\begin{prop}{Inverse d'une matrice d'ordre 2 (hors programme PTSI et PT)}{R146}
 Soient $a,b,c,d\in\K$ et $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Si $ad-bc\ne0$, alors $A$ est inversible et
 \[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.\]
 \end{prop}
@@ -214,7 +212,7 @@ Soit $A\in\mathrm{GL}_n(\K)$. On peut transformer $A$ en $I_n$ par une suite fin
 \renvoipreuve{R157}
 
 % [R159]
-\begin{thm}{Inversibilité et forme échelonnée réduite (hors programme PTSI)}{R159}
+\begin{thm}{Inversibilité et forme échelonnée réduite (hors programme PTSI et PT)}{R159}
 Soit $A\in\mathcal{M}_n(\K)$. La matrice $A$ est inversible si, et seulement si, sa forme échelonnée réduite est la matrice identité $I_n$.
 \end{thm}
 \principe{noter $U=GA$ la forme échelonnée réduite, où $G$ est un produit de matrices d'opérations élémentaires ; si $U=I_n$, conclure directement ; sinon, la dernière ligne de $U$ est nulle, donc $U$, puis $A$, ne sont pas inversibles.}
@@ -274,8 +272,6 @@ Chacune de ces méthodes permet de savoir si $A$ est inversible ou non et donne,
 \renvoiexemple{R166}{inverse d'une matrice d'ordre 3 par un système}
 % [R167]
 \renvoiexemple{R167}{second calcul d'inverse par un système}
-% [R168]
-\renvoiexemple{R168}{mini-exercices : systèmes, inverses et formes échelonnées}
 
 \subsubsection{Calcul de l'inverse par opérations élémentaires}
 
@@ -307,15 +303,13 @@ Autrement dit, cette même suite d'opérations élémentaires sur les lignes tra
 \end{itemize}
 \end{encadre}
 
-% [R176]
-\renvoiexemple{R176}{mini-exercices : inverses de matrices}
 
 \subsubsection{Calcul de l'inverse par une relation polynomiale}
 
 % [R177]
-\renvoimethode{R177}{inverse par une relation polynomiale, hors programme PTSI}
+\renvoimethode{R177}{inverse par une relation polynomiale, hors programme PTSI et PT}
 % [R178]
-\renvoiexemple{R178}{inverse par une relation de degré 3, hors programme PTSI}
+\renvoiexemple{R178}{inverse par une relation de degré 3, hors programme PTSI et PT}
 
 \subsubsection{Prouver qu'une matrice est inversible ou non}
 

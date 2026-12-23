@@ -19,14 +19,12 @@
 - R50, L2 p.7 : tailles explicites (preuve L2 p.27).
 
 ## Exemples et exercices sans correction
-- R23 (L3 p.3) : mini-exercices, sans correction.
-- R38 (L3 p.8) : mini-exercices, sans correction.
 - R56 (L2 p.17) : simple constat (« on retrouve ainsi »), sans développement.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R28 | I.B.3 Combinaisons linéaires et matrices élémentaires | après le vocabulaire sur « matrice élémentaire » (suite de la définition de E_{i,j}) | L2 p.4 | Schéma de la matrice élémentaire E_{i,j}
-FIGURE | corps/I.tex | R32 | I.C.1 Définition du produit | après la phrase « Dans ce calcul interviennent les coefficients de la i-ème ligne de A et ceux de la j-ème colonne de B. » | L1 p.5 (sinon L2 p.5 ou L3 p.4) | Disposition pratique du produit ligne-colonne
-FIGURE | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la fin de l'exemple « Produit de deux matrices, étape par étape » | L3 p.4 | Trois dispositions du même produit
+FIGURE FAITE (TikZ) | corps/I.tex | R28 | I.B.3 Combinaisons linéaires et matrices élémentaires | après le vocabulaire sur « matrice élémentaire » (suite de la définition de E_{i,j}) | L2 p.4 | Schéma de la matrice élémentaire E_{i,j}
+FIGURE FAITE (TikZ) | corps/I.tex | R32 | I.C.1 Définition du produit | après la phrase « Dans ce calcul interviennent les coefficients de la i-ème ligne de A et ceux de la j-ème colonne de B. » | L1 p.5 (sinon L2 p.5 ou L3 p.4) | Disposition pratique du produit ligne-colonne
+FIGURE FAITE (TikZ) | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la fin de l'exemple « Produit de deux matrices, étape par étape » | L3 p.4 | Trois dispositions du même produit
 
 ## Notations et rédaction
 - α, β (L3) renommés λ, μ (R20, R22, R23) ; dans R23, « nA » (n occurrences) devient « mA » car n désigne le nombre de lignes.
@@ -42,6 +40,15 @@ FIGURE | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la 
 
 ## Erreurs des sources
 ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ de 1 à q, somme pour k de 1 à q » | la première somme porte sur ℓ de 1 à p | ligne précédente : somme pour ℓ de 1 à p de a_{i,ℓ}[BC]_{ℓ,j}
+
+## Exercices sans correction écartés
+- R23 (L3 p.3) : sommes et scalaires.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R38 (L3 p.8) : produits et puissances.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R13, R14, R15.
 
 ## Partie II
 
@@ -76,7 +83,10 @@ ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ
 - R70, R71, R79 : la mention de l'équivalence de matrices dans les preuves utilise le symbole des lignes seules.
 
 ## Figures à extraire
-FIGURE | corps/II.tex | R68 | II.A.2 Matrices d'opérations élémentaires | après la remarque qui suit la définition des matrices d'opérations élémentaires (R67) | L2 p.10 | forme des matrices de transvection, de dilatation et de permutation
+FIGURE FAITE (TikZ) | corps/II.tex | R68 | II.A.2 Matrices d'opérations élémentaires | après la remarque qui suit la définition des matrices d'opérations élémentaires (R67) | L2 p.10 | forme des matrices de transvection, de dilatation et de permutation
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R73, R74, R75, R76, R77, R78, R79, R80, R81.
 
 ## Partie III
 
@@ -92,9 +102,6 @@ FIGURE | corps/II.tex | R68 | II.A.2 Matrices d'opérations élémentaires | apr
 ## Preuves par simple renvoi (D9)
 - R94, R95 : les sources renvoient au cas réel (L2:p15, L3:p7) ; renvoi reproduit sans les numéros de pages de L2.
 - R115, R117 : preuves des sources réduites à une indication (« immédiat », « par récurrence »).
-
-## Exemples sans correction
-- R128 (L3:p23) : six mini-exercices sans correction ; le n° 4 utilise la trace (hors programme PTSI).
 
 ## Figures à extraire
 - Aucune dans cette partie.
@@ -118,6 +125,13 @@ ERREUR | R98 | corps/III.tex | L1 p.6 | « Il est clair que k_0 est un entier au
 ERREUR | R102 | methodes/III.tex | L1 p.6 | « A^m=(D+N)^m Σ_{k=0}^{m} binom(m,k) N^k D^{m-k} » | « A^m=(D+N)^m = Σ_{k=0}^{m} … » | signe = manquant avant la somme
 ERREUR | R105 | exemples/III.tex | L1 p.6 | « (en supposant n ⩾ 2) : A^m = Σ_{k=0}^{n} binom(m,k) I_3^{m-k} N^k » | « (en supposant m ⩾ 2) » et borne supérieure m | la somme suivante va jusqu'à m ; n désigne ici l'exposant dans la source
 ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_n)A=λA=A(λI_n) » | la phrase introduit A et non M
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R128 (L3 p.23) : triangulaires, transposées, symétriques, trace.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
+- Mention réécrite en « (hors programme PTSI et PT) » : R95, R98, R102, R107, R108, R109, R110.
 
 ## Partie IV
 
@@ -150,7 +164,7 @@ C6 (R150, R152) : définition de L2/L5 (« de Cramer » = matrice inversible) re
 - Renvois des sources à des pages, exemples ou exercices absents omis (dont exercice 19.12 de R175).
 
 ## Exemples et exercices sans correction
-R144 (L3 p.10), R168 (L3 p.18, le point 3 marqué hors programme PTSI), R176 (L3 p.12). R135 (L2 p.19) : inverses donnés sans calcul.
+R135 (L2 p.19) : inverses donnés sans calcul.
 
 ## Changements de notation
 - Matrices d'opérations E_i, L_i (L1, L2) et produit E : G_i et G. Matrice échelonnée T (L1) : R. M (L2) : B. Coefficients alpha_k (L2) : lambda_k.
@@ -159,7 +173,7 @@ R144 (L3 p.10), R168 (L3 p.18, le point 3 marqué hors programme PTSI), R176 (L3
 - R150, R151 : second membre B (L3) noté Y ; R163 : E_k (L5) noté F_k.
 
 ## Figures
-FIGURE | preuves/IV.tex | R158 | IV.B.3 | preuve de la proposition R157, à la fin de l'étape 3 | L2 p.30 | matrice illustrant l'étape 3 de l'algorithme du pivot
+FIGURE FAITE (TikZ) | preuves/IV.tex | R158 | IV.B.3 | preuve de la proposition R157, à la fin de l'étape 3 | L2 p.30 | matrice illustrant l'étape 3 de l'algorithme du pivot
 
 ## Erreurs des sources (recopiées telles quelles)
 ERREUR | R171 | exemples/IV.tex | L1 p.9 | « L_2 ↔ L_2 » | « L_1 ↔ L_2 » | la matrice suivante a échangé les lignes 1 et 2
@@ -169,6 +183,14 @@ ERREUR | R178 | exemples/IV.tex | L1 p.10 | « A = (matrice A)(matrice A²)(matr
 ERREUR | R180 | exemples/IV.tex | L1 p.10 | « En vertu du théorème 12.14, ces opérations préservent l'inversibilité » | renvoyer à l'inversibilité d'un produit de matrices inversibles (ou au corollaire sur les opérations élémentaires) | le théorème 12.14 porte sur l'inversibilité à gauche ou à droite
 ERREUR | R163 | preuves/IV.tex | L2 p.31 | « permettant transformer A en I_n » | « permettant de transformer A en I_n » | coquille
 ERREUR | R154 | preuves/IV.tex | L3 p.18 | « Alors U à la forme suivante » | « Alors U a la forme suivante » | coquille
+
+## Exercices sans correction écartés
+- R144 (L3 p.10) : inverses.
+- R168 (L3 p.18) : systèmes, matrices d'opérations, échelonnées.
+- R176 (L3 p.12) : inverses numériques, R_θ^{-1}.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R146, R159, R177, R178.
 
 ## Partie V
 
@@ -186,9 +208,6 @@ ERREUR | R189 | preuves/V.tex | L6 p.7 | « Si (x_1,…,x_n) (resp. y = (y_1,…
 - R192 (L4 p.8, L6 p.7, mixte) : cadre « E de dimension finie, u dans L(E,F) » et « (e_1,…,e_n) base de E » (déduits de la proposition 5 de L6).
 - R195 (L6 p.8) : cadre et forme de définition « On appelle noyau / image » (déduits des puces de la même page).
 
-## Exemples sans correction
-- R202 (L6 p.12) : cinq mini-exercices, aucune correction dans la source.
-
 ## Changements de notation
 - Application linéaire f (L6) notée u partout dans la partie V.
 - Preuve du théorème du rang (R196) : dimension du noyau p renommée r (p désigne un nombre de colonnes), annoncée par « on note » ; base (ε_i) renommée (e'_i) ; scalaires α_i renommés μ_i.
@@ -196,6 +215,9 @@ ERREUR | R189 | preuves/V.tex | L6 p.7 | « Si (x_1,…,x_n) (resp. y = (y_1,…
 ## Divers
 - R196 (L6 p.10) : la preuve dit « nous avons vu que » (u(e_1),…,u(e_n)) est libre lorsque u est injective ; ce résultat n'est pas dans les passages de la partie V. Recopié tel quel.
 - Aucune figure et aucune méthode dans la partie V.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R202 (L6 p.12) : noyau, image, rang.
 
 ## Partie VI
 
@@ -212,12 +234,11 @@ ERREUR | R247 | exemples/VI.tex | L4 p.7 | u^(-1)(aX²+bX+c) = (a+b-2c)X² + (2a
 ERREUR | R251 | exemples/VI.tex | L5 p.7 | la famille est une base de K^n, n non nul quelconque | supposer n ≥ 2 | pour n = 1 la famille est réduite au vecteur nul et J - I_1 = 0
 
 ## Figures à extraire
-FIGURE | corps/VI.tex | R211 | VI.A.2 | après « … il peut être utile de retenir le schéma suivant. » | L4 p.4 | matrice d'une famille annotée (vecteurs au-dessus des colonnes, base en face des lignes)
-FIGURE | corps/VI.tex | R212 | VI.A.2 | après « … et l'on retrouve les trois points de vue suivants. » | L4 p.4 | triangle équation vectorielle, équation matricielle, système linéaire
-FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma suivant. » | L4 p.6 | matrice d'une application linéaire annotée (images au-dessus des colonnes, base d'arrivée en face des lignes)
+FIGURE FAITE (TikZ) | corps/VI.tex | R211 | VI.A.2 | après « … il peut être utile de retenir le schéma suivant. » | L4 p.4 | matrice d'une famille annotée (vecteurs au-dessus des colonnes, base en face des lignes)
+FIGURE FAITE (TikZ) | corps/VI.tex | R212 | VI.A.2 | après « … et l'on retrouve les trois points de vue suivants. » | L4 p.4 | triangle équation vectorielle, équation matricielle, système linéaire
+FIGURE FAITE (TikZ) | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma suivant. » | L4 p.6 | matrice d'une application linéaire annotée (images au-dessus des colonnes, base d'arrivée en face des lignes)
 
 ## Exemples et exercices sans correction
-- R229 (L6 p.17-18) : mini-exercices sans correction.
 - R245 (L6 p.17) : le second calcul (BA)^(-1) = A^(-1)B^(-1) est laissé en points de suspension dans la source.
 - R250 (L4 p.5) : « on vérifie que rg(A) = 3 » sans détail.
 - R251 (L5 p.7) : l'inversibilité de J - I_n renvoie à un exercice (19.12) absent des sources ; renvoi omis.
@@ -245,6 +266,9 @@ FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma su
 - R236 : indices renommés (colonne j, sommation k).
 - Annoncé dans le cours : E de dimension n (un seul espace, VI.A) puis E de dimension p et F de dimension n (VI.B et suivantes).
 
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R229 (L6 p.17-18) : symétries, projections, rotations.
+
 ## Partie VII
 
 # Signalements, partie VII
@@ -260,7 +284,7 @@ FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma su
 - R281, R282 (L5:p12, 22) : tailles et hypothèse d'inversibilité de B explicitées, tirées des preuves.
 - R283 (L5:p12) : A dans M_(n,p)(K) précisé.
 - R286 (L6:p3) : somme sur les j de [1,p] différents de i (la source écrit « i ≠ j ») ; conservation de l'espace engendré rattachée aux opérations sur les colonnes (texte et preuve voisins).
-- R290 (L6:p2-3) : définition de « échelonnée par colonnes » rappelée dans l'énoncé (hors programme PTSI).
+- R290 (L6:p2-3) : définition de « échelonnée par colonnes » rappelée dans l'énoncé (hors programme PTSI et PT).
 - R302 à R305 (L5:p19) : notations (S), (S_0), S_0 annoncées ; R305 sous l'hypothèse « X_1 solution ».
 
 ## Preuves et renvois
@@ -269,9 +293,6 @@ FIGURE | corps/VI.tex | R217 | VI.B.1 | après « … on retiendra le schéma su
 - R283, R288, R304, R273 : la justification d'une phrase donnée par la source est placée en Annexe A.
 - R287 : admis (preuve absente des sources, annoncée hors programme).
 - R271, R277 : renvois à des pages absentes (L5) omis.
-
-## Exemples sans correction
-- R301 (L6:p6) : cinq mini-exercices sans correction.
 
 ## Changements de notation
 - R255 : matrice J de la source notée N, exposant n noté m.
@@ -292,6 +313,12 @@ ERREUR | R293 | methodes/VII.tex | L4 p.9 | « dans une base B de E_p » | « da
 
 Note : L4 p.3 écrit a_1,…,a_n pour les p colonnes (R262) ; la version de L5 étant retenue, ce texte n'apparaît pas dans le cours.
 
+## Exercices sans correction écartés
+- R301 (L6 p.6) : rang.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R290, R291, R297.
+
 ## Partie VIII
 
 # Signalements — partie VIII
@@ -308,9 +335,6 @@ Aucune dans cette partie.
 - R325 (L5 p.18) : ajout « E de dimension finie n » ; justification : A et B sont dans M_n(K) et A est la matrice de u.
 - R327 (L5 p.17-18) : cadre explicite A, B dans M_n(K), P dans GL_n(K), A = PBP^(-1), m dans N ; justification : remarque p.17 et Ex. 20 p.18.
 
-## Exemples sans correction
-- R321 (L6 p.23-24) : mini-exercices (2 énoncés), aucune correction dans la source.
-
 ## Preuves
 - R323 (L6 p.23) : aucune preuve dans la source (« c'est un bon exercice de montrer… ») ; ni principe ni renvoi.
 - R312, R316, R318 (preuves) : les renvois des sources à des propositions numérotées (matrice d'une composée, matrice d'un isomorphisme, image d'un vecteur, inversibilité à gauche) sont remplacés par leur énoncé en mots.
@@ -326,6 +350,12 @@ Aucune dans cette partie.
 
 ## Figures à extraire
 Aucune.
+
+## Exercices sans correction écartés
+- R321 (L6 p.23-24) : changement de base.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R313, R315, R323.
 
 ## Partie conversion
 

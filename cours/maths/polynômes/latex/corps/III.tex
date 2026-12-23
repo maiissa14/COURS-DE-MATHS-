@@ -28,7 +28,7 @@ Soient $P,Q\in\K[X]$ et $(\alpha,\lambda,\mu)\in\K^3$. Alors
 \renvoipreuve{R80}
 
 % [R81]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Pour tout $\alpha\in\K$, l'application d'évaluation $\K[X]\longrightarrow\K$, $P\longmapsto P(\alpha)$ est linéaire ; c'est un morphisme d'anneaux de $\K[X]$ dans $\K$ : elle envoie le polynôme $1$ sur le nombre $1$, et, pour tous $P,Q\in\K[X]$, $(P+Q)(\alpha)=P(\alpha)+Q(\alpha)$ et $(PQ)(\alpha)=P(\alpha)\,Q(\alpha)$.
 
 De même, l'application $P\longmapsto\widetilde P$, qui à un polynôme associe sa fonction polynomiale, est un morphisme d'anneaux de $\K[X]$ dans l'anneau $\K^{\K}$.
@@ -196,7 +196,7 @@ En conséquence, un polynôme de $\K[X]$ est entièrement déterminé par la don
 \renvoipreuve{R110}
 
 % [R111]
-\begin{thm}{Identification polynôme et fonction polynomiale (hors programme PTSI)}{R111}
+\begin{thm}{Identification polynôme et fonction polynomiale}{R111}
 Le morphisme d'anneaux $P\longmapsto\widetilde P$ est injectif de $\K[X]$ dans $\K^{\K}$. En d'autres termes, pour tous $P,Q\in\K[X]$, si les fonctions polynomiales $\widetilde P$ et $\widetilde Q$ sont égales, alors les polynômes $P$ et $Q$ le sont aussi, c'est-à-dire ont les mêmes coefficients.
 \end{thm}
 \principe{montrer que le noyau du morphisme est réduit à $\{0\}$ : un polynôme de fonction associée nulle a une infinité de racines.}
@@ -392,7 +392,7 @@ Autrement dit, les solutions du système sont les couples $(\alpha_1,\alpha_2)\i
 \subsubsection{Relations générales entre coefficients et racines}
 
 % [R139]
-\begin{propriete}{Relations coefficients-racines en degré 3 (hors programme PTSI)}{R139}
+\begin{propriete}{Relations coefficients-racines en degré 3 (hors programme PTSI et PT)}{R139}
 Soit $P=a_3X^3+a_2X^2+a_1X+a_0\in\K[X]$ avec $a_3\neq0$, admettant trois racines $\alpha_1,\alpha_2,\alpha_3$ dans $\K$, comptées avec multiplicité. Alors
 \[\begin{aligned}
 \alpha_1+\alpha_2+\alpha_3&=-\frac{a_2}{a_3},\\
@@ -404,7 +404,7 @@ Soit $P=a_3X^3+a_2X^2+a_1X+a_0\in\K[X]$ avec $a_3\neq0$, admettant trois racines
 \renvoipreuve{R139}
 
 % [R141]
-\begin{defn}{Fonctions symétriques élémentaires (hors programme PTSI)}{R141}
+\begin{defn}{Fonctions symétriques élémentaires (hors programme PTSI et PT)}{R141}
 Soient $n\in\N^*$ et $\alpha_1,\dots,\alpha_n\in\K$. Pour tout $k\in\intn{1}{n}$, on pose
 \[\sigma_k=\sum_{1\le i_1<\dots<i_k\le n}\alpha_{i_1}\cdots\alpha_{i_k}.\]
 Les expressions $\sigma_1,\dots,\sigma_n$ sont appelées les \textbf{fonctions symétriques élémentaires} de $\alpha_1,\dots,\alpha_n$ (« symétriques » parce qu'elles ne dépendent pas de l'ordre dans lequel on a rangé $\alpha_1,\dots,\alpha_n$). Deux d'entre elles sont particulièrement naturelles :
@@ -419,7 +419,7 @@ Dans le cas $n=4$ :
 \end{defn}
 
 % [R140]
-\begin{thm}{Relations coefficients-racines en degré n (hors programme PTSI)}{R140}
+\begin{thm}{Relations coefficients-racines en degré n (hors programme PTSI et PT)}{R140}
 Soit $P=a_nX^n+\dots+a_1X+a_0\in\K[X]$ un polynôme de degré $n\ge1$, scindé sur $\K$, de racines $\alpha_1,\dots,\alpha_n$ comptées avec multiplicité, et soient $\sigma_1,\dots,\sigma_n$ leurs fonctions symétriques élémentaires. Alors
 \[\begin{aligned}
 P=a_n\prod_{i=1}^{n}(X-\alpha_i)&=a_n\big(X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}-\sigma_3X^{n-3}+\dots+(-1)^n\sigma_n\big),\\
@@ -438,7 +438,7 @@ On remarque l'alternance des signes.
 \renvoipreuve{R140}
 
 % [R142]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Les relations coefficients-racines n'expriment pas les racines $\alpha_1,\dots,\alpha_n$ en fonction des coefficients : elles font intervenir des expressions symétriques en les racines, et rien ne permet de privilégier une racine par rapport à une autre. Par identification, on en tire seulement les $\sigma_k$ en fonction de $a_0,\dots,a_n$.
 
 Réciproquement, si l'on connaît $\sigma_1,\dots,\sigma_n$, alors $\alpha_1,\dots,\alpha_n$ sont les racines du polynôme
@@ -454,12 +454,12 @@ Dans la suite de cette sous-partie, on note $n$ le nombre de points d'interpolat
 \subsubsection{Polynômes de Lagrange}
 
 % [R144]
-\begin{encadre}{Remarque : le problème de l'interpolation (hors programme PTSI)}
+\begin{encadre}{Remarque : le problème de l'interpolation (hors programme PTSI et PT)}
 Étant donnés des réels $x_1<\dots<x_n$ et des réels quelconques $y_1,\dots,y_n$, le problème de l'\textbf{interpolation} consiste à construire des fonctions $f:[x_1,x_n]\longrightarrow\R$ telles que $f(x_i)=y_i$ pour tout $i\in\intn{1}{n}$. Il existe bien sûr beaucoup de fonctions de ce genre : on peut par exemple en construire une en reliant linéairement les points de coordonnées $(x_1,y_1),\dots,(x_n,y_n)$. La méthode d'\textbf{interpolation de Lagrange} propose une autre approche.
 \end{encadre}
 
 % [R145]
-\begin{defn}{Polynômes de Lagrange (hors programme PTSI)}{R145}
+\begin{defn}{Polynômes de Lagrange (hors programme PTSI et PT)}{R145}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts. Pour tout $i\in\intn{1}{n}$, on pose
 \[L_i=\prod_{1\le k\le n,\;k\neq i}\frac{X-x_k}{x_i-x_k}.\]
 Les polynômes $L_1,\dots,L_n$ sont appelés les \textbf{polynômes de Lagrange} de $x_1,\dots,x_n$.
@@ -474,7 +474,7 @@ En particulier, $L_i$ admet $x_1,\dots,x_{i-1},x_{i+1},\dots,x_n$ pour racines.
 \subsubsection{Polynôme d'interpolation}
 
 % [R146]
-\begin{thm}{Polynôme d'interpolation de Lagrange (hors programme PTSI)}{R146}
+\begin{thm}{Polynôme d'interpolation de Lagrange (hors programme PTSI et PT)}{R146}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Pour tous $y_1,\dots,y_n\in\K$, le polynôme $y_1L_1+\dots+y_nL_n$ est le seul polynôme $P\in\K_{n-1}[X]$ tel que
 \[\forall i\in\intn{1}{n},\qquad P(x_i)=y_i.\]
 \end{thm}
@@ -482,7 +482,7 @@ Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs poly
 \renvoipreuve{R146}
 
 % [R147]
-\begin{thm}{Détermination d'un polynôme par ses valeurs (hors programme PTSI)}{R147}
+\begin{thm}{Détermination d'un polynôme par ses valeurs (hors programme PTSI et PT)}{R147}
 Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Tout $P\in\K_{n-1}[X]$ s'écrit de façon unique sous la forme $\sum_{i=1}^{n}y_iL_i$ avec $y_1,\dots,y_n\in\K$, et cette écriture est
 \[P=\sum_{i=1}^{n}P(x_i)\,L_i.\]
 \end{thm}

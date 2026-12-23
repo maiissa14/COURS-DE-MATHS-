@@ -70,7 +70,7 @@ D'où
 \[A^m=\begin{pmatrix}1&m&m^2&m(m^2-m+1)\\0&1&2m&m(3m-2)\\0&0&1&3m\\0&0&0&1\end{pmatrix}.\]
 
 % [R107]
-\exemple{Puissances par une relation polynomiale (hors programme PTSI)}{R107}
+\exemple{Puissances par une relation polynomiale (hors programme PTSI et PT)}{R107}
 Soit $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$. On calcule $A^2=\begin{pmatrix}6&5&5\\5&6&5\\5&5&6\end{pmatrix}$ et on remarque que $A^2=5A-4I_3$. Déduisons de cette relation polynomiale l'expression des puissances successives de $A$. On remarque par récurrence qu'il existe deux suites $(u_m)$ et $(v_m)$ telles que
 \[\forall m\in\N,\quad A^m=u_mA+v_mI_3.\]
 Cette relation est évidemment vraie pour $m=0$ en posant $u_0=0$ et $v_0=1$, et pour $m=1$ en posant $u_1=1$ et $v_1=0$. On en déduit alors $A^m$ en exprimant $u_m$ et $v_m$ à l'aide de relations de récurrence d'ordre $2$. On écrit
@@ -89,7 +89,7 @@ A^m&=\frac13(4^m-1)A+\frac43(1-4^{m-1})I_3\\
 \end{aligned}\]
 
 % [R109]
-\exemple{Suite de matrices colonnes avec une matrice d'ordre 2 (hors programme PTSI)}{R109}
+\exemple{Suite de matrices colonnes avec une matrice d'ordre 2 (hors programme PTSI et PT)}{R109}
 Soient $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $A=\begin{pmatrix}7&-12\\4&-7\end{pmatrix}$. On souhaite expliciter le terme de rang $m$ de la suite de matrices colonnes vérifiant : $\forall m\in\N$, $U_{m+1}=AU_m$.
 \begin{enumerate}
 \item On observe que $U_m=A^mU_0$.
@@ -145,18 +145,21 @@ Par exemple, pour $M=\begin{pmatrix}2&10\\8&-3\end{pmatrix}$, on a
 \[M=\underbrace{\begin{pmatrix}2&9\\9&-3\end{pmatrix}}_{\text{symétrique}}+\underbrace{\begin{pmatrix}0&1\\-1&0\end{pmatrix}}_{\text{antisymétrique}}.\]
 
 % [R128]
-\exemple{Mini-exercices : triangulaires, transposées, symétriques, trace}{R128}
+\exemple{Triangulaires, transposées, symétriques}{R128}
 \begin{enumerate}
-\item Montrer que la somme de deux matrices triangulaires supérieures reste triangulaire supérieure. Montrer que c'est aussi valable pour le produit.
-\item Montrer que si $A$ est triangulaire supérieure, alors $A^T$ est triangulaire inférieure. Et si $A$ est diagonale ?
-\item Soit $A=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}$. Calculer $A^TA$, puis $AA^T$.
-\item (Hors programme PTSI.) Soit $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Calculer $\mathrm{tr}(AA^T)$.
-\item Soit $A$ une matrice de taille $2\times2$ inversible. Montrer que si $A$ est symétrique, alors $A^{-1}$ aussi. Et si $A$ est antisymétrique ?
+\item Montrer que la somme et le produit de deux matrices triangulaires supérieures sont triangulaires supérieurs.
+
+\textit{Réponse :} $\mathcal{T}_n^+(\K)$ est un sous-espace vectoriel de $\mathcal{M}_n(\K)$, stable par produit (proposition~\ref{e:R121}).
+\item Montrer que si $A$ est triangulaire supérieure, alors $A^T$ est triangulaire inférieure.
+
+\textit{Réponse :} une matrice est triangulaire inférieure si, et seulement si, sa transposée est triangulaire supérieure.
 \item Montrer que la décomposition d'une matrice sous la forme « symétrique + antisymétrique » est unique.
+
+\textit{Réponse :} voir l'exemple page~\pageref{ex:R127}.
 \end{enumerate}
 
 % [R130]
-\exemple{Calculs de traces (hors programme PTSI)}{R130}
+\exemple{Calculs de traces}{R130}
 \begin{itemize}
 \item Si $A=\begin{pmatrix}2&1\\0&5\end{pmatrix}$, alors $\mathrm{tr}(A)=2+5=7$.
 \item Pour $B=\begin{pmatrix}1&1&2\\5&2&8\\11&0&-10\end{pmatrix}$, $\mathrm{tr}(B)=1+2-10=-7$.

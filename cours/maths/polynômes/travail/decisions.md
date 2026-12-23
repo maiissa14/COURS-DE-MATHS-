@@ -27,7 +27,7 @@
 - Binôme : L5 suppose P et Q non nuls et n non nul ; L2 ne suppose rien (R30).
 - Décomposition en éléments simples : L3 suppose la fraction irréductible et Q unitaire, L2 non ; L3 ajoute l'unicité, L2 la valeur des coefficients (R215).
 
-## Règle suivie pour « HP PTSI »
+## Règle suivie pour « HP PT/PTSI »
 Marqué hors programme : ce qui est exclu par le programme (construction de K[X], fonctions symétriques élémentaires), ce qu'une source dit hors programme, et toute notion ou tout théorème qui a un nom ou un énoncé propre et n'y figure pas (anneau et morphisme, conjugué d'un polynôme, valuation, polynômes associés, dérivée d'une composée, Lagrange, fraction formelle, polynômes annulateurs, corps finis…). Non marqué : les conséquences immédiates d'une ligne du programme (règles sur la divisibilité, corollaire sur le degré impair, dérivées de X^n…).
 Démonstrations hors programme : celle de la décomposition en éléments simples (R215) est gardée avec la mention ; celle de d'Alembert-Gauss (R186) n'est dans aucune source.
 Interpolation de Lagrange placée en III.E, car la preuve de R215 (partie VI) l'utilise.
@@ -80,3 +80,10 @@ Voir la fin de `notations.md`.
 - R30 : renvoi au cas réel. R160 : récurrence seulement citée. R189 : « par récurrence », sans détail.
 - R36, R194, R231, R232, R202, R32 : aucune preuve dans les sources.
 - R200 : la preuve de L4 p.9 omet le degré au moins 3 ; celle de L2 p.34 est complète.
+
+## Mise à niveau avec les prompts actuels (23/12/2026)
+- Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
+- Mention retirée : .
+- Mention ajoutée (partie VII) : .
+- Mention réécrite : .
+- Tableau de Horner de R94 : remplacé par la figure, qui montre le même tableau.

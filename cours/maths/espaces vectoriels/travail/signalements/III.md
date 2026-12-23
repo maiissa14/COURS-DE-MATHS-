@@ -45,5 +45,12 @@ FIGURE | corps/III.tex | R191 | III.C.3 | après le renvoi à la base canonique 
 - R135, R151 : applications linéaires notées u, espace d'arrivée F (annoncé dans l'exemple).
 
 ## Divers
-- Hors programme PTSI : R194 ; le vocabulaire « libre maximale / génératrice minimale » dans la méthode R187.
+- Hors programme PTSI et PT : R194 ; le vocabulaire « libre maximale / génératrice minimale » dans la méthode R187.
 - L3 p51, remarque 3 (l'application 𝕂^n → E définie par une base est un isomorphisme) : aucune ligne dans le tableau de la partie III, non reprise.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R135 (L3 p.51) : familles génératrices.
+- R151 (L3 p.49) : familles libres.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R187, R194.

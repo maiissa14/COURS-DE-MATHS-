@@ -15,14 +15,12 @@
 - R50, L2 p.7 : tailles explicites (preuve L2 p.27).
 
 ## Exemples et exercices sans correction
-- R23 (L3 p.3) : mini-exercices, sans correction.
-- R38 (L3 p.8) : mini-exercices, sans correction.
 - R56 (L2 p.17) : simple constat (« on retrouve ainsi »), sans développement.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R28 | I.B.3 Combinaisons linéaires et matrices élémentaires | après le vocabulaire sur « matrice élémentaire » (suite de la définition de E_{i,j}) | L2 p.4 | Schéma de la matrice élémentaire E_{i,j}
-FIGURE | corps/I.tex | R32 | I.C.1 Définition du produit | après la phrase « Dans ce calcul interviennent les coefficients de la i-ème ligne de A et ceux de la j-ème colonne de B. » | L1 p.5 (sinon L2 p.5 ou L3 p.4) | Disposition pratique du produit ligne-colonne
-FIGURE | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la fin de l'exemple « Produit de deux matrices, étape par étape » | L3 p.4 | Trois dispositions du même produit
+FIGURE FAITE (TikZ) | corps/I.tex | R28 | I.B.3 Combinaisons linéaires et matrices élémentaires | après le vocabulaire sur « matrice élémentaire » (suite de la définition de E_{i,j}) | L2 p.4 | Schéma de la matrice élémentaire E_{i,j}
+FIGURE FAITE (TikZ) | corps/I.tex | R32 | I.C.1 Définition du produit | après la phrase « Dans ce calcul interviennent les coefficients de la i-ème ligne de A et ceux de la j-ème colonne de B. » | L1 p.5 (sinon L2 p.5 ou L3 p.4) | Disposition pratique du produit ligne-colonne
+FIGURE FAITE (TikZ) | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la fin de l'exemple « Produit de deux matrices, étape par étape » | L3 p.4 | Trois dispositions du même produit
 
 ## Notations et rédaction
 - α, β (L3) renommés λ, μ (R20, R22, R23) ; dans R23, « nA » (n occurrences) devient « mA » car n désigne le nombre de lignes.
@@ -38,3 +36,12 @@ FIGURE | exemples/I.tex | R34 | I.C.1 Définition du produit (Annexe B) | à la 
 
 ## Erreurs des sources
 ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ de 1 à q, somme pour k de 1 à q » | la première somme porte sur ℓ de 1 à p | ligne précédente : somme pour ℓ de 1 à p de a_{i,ℓ}[BC]_{ℓ,j}
+
+## Exercices sans correction écartés
+- R23 (L3 p.3) : sommes et scalaires.
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R38 (L3 p.8) : produits et puissances.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R13, R14, R15.

@@ -3,9 +3,9 @@
 | id | notion | nature | sources | place | décision | items |
 |---|---|---|---|---|---|---|
 | R1 | Espace vectoriel sur K : loi interne, loi externe, axiomes | définition | L1:p1-2,L2:p1,L3:p15-16,L4:p2,L4:p4,L4:p6 | I.A.1 | mixte (8 axiomes de L1, applications explicites) ; K = R ou C (programme), L3 prend un corps quelconque ; le mot « groupe » (L2, L4) va en remarque | |
-| R2 | Les axiomes de + font de (E,+) un groupe commutatif (abélien) | remarque | L2:p1,L3:p19,L4:p6 | I.A.1 | HP (définition axiomatique des groupes hors programme PTSI) | |
+| R2 | Les axiomes de + font de (E,+) un groupe commutatif (abélien) | remarque | L2:p1,L3:p19,L4:p6 | I.A.1 | HP PT/PTSI (définition axiomatique des groupes hors programme PTSI) | |
 | R3 | Détail des axiomes : loi interne, loi externe, distributivités, lecture de chaque axiome | remarque | L3:p18-19,L4:p6 | I.A.1 | mixte | |
-| R4 | Mini-exercices L3 p18 : axiomes dans R^3, droite, contre-exemples, récurrence | exercices | L3:p18 | I.A.1 | énoncés sans correction : Annexe B, à signaler | |
+| R4 | Mini-exercices L3 p18 : axiomes dans R^3, droite, contre-exemples, récurrence | exercices | L3:p18 | I.A.1 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R5 | Vecteurs, scalaires, addition, multiplication par un scalaire, vecteur nul, opposé, soustraction | vocabulaire | L1:p2-3,L2:p1,L3:p17-18,L3:p21,L4:p6 | I.A.2 | mixte | |
 | R6 | Écritures λx pour λ·x et 0 pour le vecteur nul de E | notation | L1:p3,L3:p17-18 | I.A.2 | garder L1 | |
 | R7 | Somme de n vecteurs, définie par récurrence ; parenthèses inutiles par associativité | remarque | L1:p3,L3:p18 | I.A.2 | garder L3 | |
@@ -15,7 +15,7 @@
 | R11 | λ·(−x) = −(λ·x) = (−λ)·x ; cas (−1)·x = −x | proposition + preuve | L1:p3,L1:p20,L2:p1,L3:p21 | I.A.4 | garder L1 (plus général) et citer le cas −1 (L2, L3) ; preuves L1 p20 et L3 p21 | |
 | R12 | λ·x = 0 si et seulement si λ = 0 ou x = 0 | proposition + preuve | L1:p3,L2:p1,L3:p21,L4:p4,L4:p7 | I.A.4 | fusion ; preuves L1 p3 et L3 p21 ; symboles perdus dans L4 | |
 | R13 | Règles de la soustraction : λ(x − y) = λx − λy et (λ − µ)x = λx − µx | propriété | L3:p21-22 | I.A.4 | garder L3 ; sans preuve dans la source (posée en mini-exercice p22) | |
-| R14 | Mini-exercices L3 p21-22 : espaces vectoriels ou non, propriétés de la soustraction | exercices | L3:p21-22 | I.A.4 | énoncés sans correction : Annexe B, à signaler | |
+| R14 | Mini-exercices L3 p21-22 : espaces vectoriels ou non, propriétés de la soustraction | exercices | L3:p21-22 | I.A.4 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R15 | K^n est un K-espace vectoriel (n entier non nul) | proposition + preuve | L1:p4,L1:p20,L2:p1,L2:p6,L3:p17,L4:p4,L4:p6 | I.B.1 | garder L1 ; preuve L1 p20 | |
 | R16 | R^2 : lois, vecteur nul, opposé | exemple | L3:p16 | I.B.1 | garder L3 | |
 | R17 | Somme et multiple de vecteurs dans R^2 | figure | L3:p16 | I.B.1 | figure à extraire | |
@@ -30,13 +30,13 @@
 | R26 | K[X] est un K-espace vectoriel | proposition | L1:p4,L2:p1,L2:p6,L3:p21,L4:p4,L4:p6 | I.B.3 | garder L1 ; pas de preuve détaillée (L1 renvoie aux opérations sur les polynômes) | |
 | R27 | Autres espaces : fonctions continues, fonctions dérivables, vecteurs du plan et de l'espace | exemple | L3:p21,L4:p4,L4:p6 | I.B.3 | mixte | |
 | R28 | Reconnaître un espace vectoriel de référence (liste) | méthode | L2:p6,L4:p6 | I.B.3 | garder L2 (méthode 17.1) | |
-| R29 | Le produit E × F de deux K-espaces vectoriels est un K-espace vectoriel | proposition | L2:p1 | I.B.4 | HP ; énoncé à compléter (lois du produit non précisées : à signaler, ne pas inventer) ; sans preuve | |
+| R29 | Le produit E × F de deux K-espaces vectoriels est un K-espace vectoriel | proposition | L2:p1 | I.B.4 | énoncé à compléter (lois du produit non précisées : à signaler, ne pas inventer) ; sans preuve | |
 | R30 | Tout C-espace vectoriel est aussi un R-espace vectoriel par restriction de la loi externe | remarque + preuve | L1:p3 | I.B.5 | garder L1 | |
 | R31 | C est un R-espace vectoriel | exemple | L1:p4,L3:p21 | I.B.5 | garder L1, neutre et opposé de L3 | |
 | R32 | Combinaison linéaire d'une famille finie de vecteurs ; coefficients | définition | L1:p5,L2:p2,L3:p25,L3:p45,L4:p4,L4:p6 | I.C.1 | mixte ; n entier naturel (L1), coefficients (L3) | |
 | R33 | Combinaison linéaire de la famille vide : vecteur nul | convention | L1:p5 | I.C.1 | garder L1 | |
 | R34 | Combinaison linéaire d'une famille finie indexée par un ensemble fini I | remarque | L1:p5 | I.C.1 | garder L1 | |
-| R35 | Combinaison linéaire de vecteurs d'une partie A de E ; c'est toujours une somme finie | définition | L2:p2 | I.C.1 | HP (partie quelconque) | |
+| R35 | Combinaison linéaire de vecteurs d'une partie A de E ; c'est toujours une somme finie | définition | L2:p2 | I.C.1 | HP PT/PTSI (partie quelconque) | |
 | R36 | (2,−3,−4) combinaison linéaire de (1,0,1) et (0,1,2) | exemple | L1:p5 | I.C.2 | garder L1 | |
 | R37 | (3,3,1) combinaison linéaire de (1,1,0) et (1,1,1) ; (2,1) non colinéaire à (1,1) | exemple | L3:p25-26 | I.C.2 | garder L3 | |
 | R38 | Polynômes de degré au plus n : combinaisons linéaires de (1, X, ..., X^n) | exemple | L1:p5 | I.C.2 | garder L1 | |
@@ -52,9 +52,9 @@
 | R48 | Vecteurs de R^2 : somme, multiple, opposé | figure | L3:p2 | I.D.1 | figure à extraire | |
 | R49 | Somme de deux vecteurs (parallélogramme) | figure | L3:p3 | I.D.1 | figure à extraire | |
 | R50 | Vecteur colonne, vecteur ligne, transposée ; compatibilité avec les opérations matricielles | remarque | L3:p3 | I.D.1 | garder L3 | |
-| R51 | Produit scalaire de deux vecteurs de R^n et écriture matricielle | définition | L3:p3 | I.D.2 | HP (le programme ne traite que le plan et l'espace) | |
-| R52 | Coefficients du produit AB : produits scalaires des lignes de A et des colonnes de B | propriété | L3:p3-4 | I.D.2 | HP (produit scalaire de R^n) | |
-| R53 | Mini-exercices L3 p4 : dessins, propriétés du produit scalaire | exercices | L3:p4 | I.D.2 | HP (questions 3 et 4) ; énoncés sans correction : Annexe B, à signaler | |
+| R51 | Produit scalaire de deux vecteurs de R^n et écriture matricielle | définition | L3:p3 | I.D.2 | (le programme ne traite que le plan et l'espace) | |
+| R52 | Coefficients du produit AB : produits scalaires des lignes de A et des colonnes de B | propriété | L3:p3-4 | I.D.2 | (produit scalaire de R^n) | |
+| R53 | Mini-exercices L3 p4 : dessins, propriétés du produit scalaire | exercices | L3:p4 | I.D.2 | écarté : sans correction | |
 | R54 | Sous-espace vectoriel : contient 0, stable par addition et par multiplication par un scalaire | définition | L1:p5,L3:p22,L4:p4 | II.A.1 | fusion L1 et L3 | |
 | R55 | Définition équivalente : partie non vide qui, munie des mêmes lois, est un K-espace vectoriel | remarque | L4:p7 | II.A.1 | garder L4 en remarque (forme équivalente, voir décisions) | |
 | R56 | Sens de chaque condition ; « 0 dans F » peut être remplacé par « F non vide » | remarque | L1:p6,L2:p1,L3:p22,L4:p7 | II.A.1 | mixte | |
@@ -87,7 +87,7 @@
 | R83 | Matrices symétriques, antisymétriques, triangulaires | exemple | L1:p7,L2:p1,L3:p24 | II.A.4 | garder L1, vérification de L3 pour les symétriques | |
 | R84 | Système homogène de trois équations proportionnelles : plan de R^3 | exemple | L3:p25 | II.A.4 | garder L3 | |
 | R85 | Solutions d'un système de 3 équations à 5 inconnues : rédaction complète | exemple | L2:p7 | II.A.4 | garder L2 | |
-| R86 | Mini-exercices L3 p25 : reconnaître des sous-espaces vectoriels | exercices | L3:p25 | II.A.4 | énoncés sans correction : Annexe B, à signaler | |
+| R86 | Mini-exercices L3 p25 : reconnaître des sous-espaces vectoriels | exercices | L3:p25 | II.A.4 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R87 | L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel | proposition + preuve | L1:p7,L3:p27,L4:p4,L4:p8 | II.B.1 | fusion ; preuves L1 p7 et L3 p27 | |
 | R88 | L'intersection d'une famille quelconque de sous-espaces vectoriels est un sous-espace vectoriel | proposition + preuve | L1:p7,L1:p21,L2:p2,L3:p27,L4:p8 | II.B.1 | garder L1 (le cas de n sous-espaces de L4 en est un cas) ; preuve L1 p21 | |
 | R89 | Convention : intersection d'une famille vide de sous-espaces égale à E | remarque | L1:p7 | II.B.1 | garder L1 | |
@@ -95,12 +95,12 @@
 | R91 | Droite de R^3, intersection de deux plans | exemple | L3:p27 | II.B.1 | garder L3 | |
 | R92 | Intersection des plans F et G suivant la droite D | figure | L3:p27 | II.B.1 | figure à extraire | |
 | R93 | La réunion de deux sous-espaces vectoriels n'est pas en général un sous-espace vectoriel | mise en garde | L1:p8,L3:p28,L4:p8 | II.B.2 | garder L1 et L3 ; contradiction C1 avec L4 (« aucun théorème sur la réunion ») | |
-| R94 | F ∪ G est un sous-espace vectoriel si et seulement si F est inclus dans G ou G dans F | propriété | L1:p8 | II.B.2 | HP ; contradiction C1 ; sans preuve (L1 renvoie à un exercice absent des sources) | |
+| R94 | F ∪ G est un sous-espace vectoriel si et seulement si F est inclus dans G ou G dans F | propriété | L1:p8 | II.B.2 | HP PT/PTSI ; contradiction C1 ; sans preuve (L1 renvoie à un exercice absent des sources) | |
 | R95 | Réunion de R et iR dans C | exemple | L1:p8 | II.B.2 | garder L1 | |
 | R96 | Réunion des deux axes de R^2 | exemple | L3:p28 | II.B.2 | garder L3 | |
 | R97 | Réunion de deux axes : (0,1) + (1,0) = (1,1) | figure | L3:p28 | II.B.2 | figure à extraire | |
 | R98 | Le complémentaire d'un sous-espace vectoriel n'est jamais un sous-espace vectoriel | mise en garde | L1:p8 | II.B.2 | garder L1 | |
-| R99 | Mini-exercices L3 p28 : colinéarité et combinaisons linéaires avec paramètre | exercices | L3:p28 | II.B.2 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R99 | Mini-exercices L3 p28 : colinéarité et combinaisons linéaires avec paramètre | exercices | L3:p28 | II.B.2 | écarté : sans correction | |
 | R100 | Vect(x1, ..., xn), ensemble des combinaisons linéaires, est un sous-espace vectoriel ; définition et notation | théorème + preuve | L1:p12,L1:p22,L3:p32,L3:p34,L4:p2,L4:p4,L4:p8 | II.C.1 | garder L1 (n entier naturel) ; preuves L1 p22 et L3 p34 | |
 | R101 | Écriture ensembliste et caractérisation de l'appartenance à Vect(x1, ..., xn) ; chaque xi y appartient | remarque | L1:p12,L3:p32,L4:p8 | II.C.1 | mixte | |
 | R102 | Vect de la famille vide = {0} ; famille indexée par un ensemble fini I | remarque | L1:p12 | II.C.1 | garder L1 | |
@@ -112,7 +112,7 @@
 | R108 | {(x − 2y, 2x + y, 3x − 2y)} = Vect(u, v) | exemple | L1:p13 | II.C.1 | garder L1 | |
 | R109 | Plan x − y − z = 0 : Vect((1,1,0), (1,0,1)) | exemple | L3:p33 | II.C.1 | garder L3 | |
 | R110 | Vect((1,1,1), (1,2,3)) : équations paramétrique et cartésienne | exemple | L3:p33 | II.C.1 | garder L3 | |
-| R111 | Sous-espace vectoriel engendré par une partie quelconque : plus petit sous-espace contenant cette partie | proposition-définition | L2:p2,L3:p33 | II.C.2 | HP (le programme se limite aux familles finies) ; garder L2 | |
+| R111 | Sous-espace vectoriel engendré par une partie quelconque : plus petit sous-espace contenant cette partie | proposition-définition | L2:p2,L3:p33 | II.C.2 | HP PT/PTSI (le programme se limite aux familles finies) ; garder L2 | |
 | R112 | Droite vectorielle engendrée par un vecteur non nul ; notation Ka | définition | L1:p12,L3:p33,L4:p4,L4:p8 | II.C.3 | garder L1 | |
 | R113 | Plan vectoriel : engendré par deux vecteurs non colinéaires | définition | L3:p33,L4:p4,L4:p8 | II.C.3 | garder L4 (vecteurs n'appartenant pas à une même droite vectorielle) | |
 | R114 | Vect(u) et Vect(u, v) sont des sous-espaces vectoriels | remarque | L4:p8 | II.C.3 | garder L4 ; hypothèses manquantes pour parler de droite et de plan (ERREUR signalée) | |
@@ -136,7 +136,7 @@
 | R132 | (1, i, 1 + i) et (1, X, X^2, X^2 − 3X + 1) : sur-familles génératrices | exemple | L1:p14 | III.A.2 | garder L1 | |
 | R133 | (e2 + e3, e1 + e3, e1 + e2) génératrice de R^3 | exemple | L1:p15 | III.A.2 | garder L1 | |
 | R134 | (1, j) engendre le R-espace C | exemple | L1:p15 | III.A.2 | garder L1 ; formule dégradée : i = (2/√3) j + (1/√3) | |
-| R135 | Mini-exercices L3 p51 : familles génératrices avec paramètre, sur-famille, image par une application surjective | exercices | L3:p51 | III.A.2 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R135 | Mini-exercices L3 p51 : familles génératrices avec paramètre, sur-famille, image par une application surjective | exercices | L3:p51 | III.A.2 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R136 | Famille libre ; vecteurs linéairement indépendants | définition | L1:p15,L2:p3,L3:p45,L4:p3-4,L4:p10,L7:p1 | III.B.1 | mixte | |
 | R137 | Famille liée ; vecteurs linéairement dépendants ; relation de dépendance linéaire | définition | L1:p15-16,L2:p3,L3:p45,L4:p4,L4:p10 | III.B.1 | mixte | |
 | R138 | Commentaire : lire « génératrice » et « libre » | remarque | L2:p3,L7:p1 | III.B.1 | garder L2 | |
@@ -152,7 +152,7 @@
 | R148 | Trois vecteurs de R^4 avec 3v1 + v2 − v3 = 0 | exemple | L3:p46 | III.B.1 | garder L3 | |
 | R149 | Trois polynômes liés de R[X] | exemple | L3:p47 | III.B.1 | garder L3 | |
 | R150 | (cos, sin) libre ; (cos^2, sin^2, 1) liée | exemple | L3:p47 | III.B.1 | garder L3 | |
-| R151 | Mini-exercices L3 p49 : familles avec paramètre, sur-famille, sous-famille, images | exercices | L3:p49 | III.B.1 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R151 | Mini-exercices L3 p49 : familles avec paramètre, sur-famille, sous-famille, images | exercices | L3:p49 | III.B.1 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R152 | Famille à un vecteur : libre si et seulement si ce vecteur est non nul | proposition + preuve | L1:p16,L2:p3,L3:p47,L4:p10,L7:p5 | III.B.2 | garder L1 ; justifications L1 p16 et L4 p10 | |
 | R153 | Vecteurs colinéaires (proportionnels) ; mise en garde et remarque sur x = λy | définition | L1:p17,L3:p25 | III.B.2 | contradiction C2 (définition non symétrique de L3 p25) ; garder L1 | |
 | R154 | Famille à deux vecteurs : liée si et seulement si les vecteurs sont colinéaires | proposition + preuve | L1:p17,L1:p22,L2:p3,L3:p47,L4:p10,L7:p5 | III.B.2 | garder L1 ; preuves L1 p22 et L3 p47 | |
@@ -188,20 +188,20 @@
 | R184 | Coordonnées (composantes) d'un vecteur dans une base | définition | L1:p19,L2:p3,L3:p51,L4:p11,L7:p1 | III.C.2 | garder L1 | |
 | R185 | Une base est ordonnée : permuter ses vecteurs permute les coordonnées | remarque | L3:p51 | III.C.2 | garder L3 | |
 | R186 | Deux vecteurs sont égaux si et seulement si leurs coordonnées dans une base sont égales | propriété | L7:p6 | III.C.2 | garder L7 | |
-| R187 | Montrer qu'une famille est une base (dimension connue ou non) | méthode | L4:p5,L4:p13,L7:p6 | III.C.2 | garder L7 (18.3) ; le cas « dimension connue » renvoie à V.B.4 | |
+| R187 | Montrer qu'une famille est une base (dimension connue ou non) | méthode | L4:p5,L4:p13,L7:p6 | III.C.2 | garder L7 (18.3) ; le cas « dimension connue » renvoie à V.B.4 ; HP PT/PTSI | |
 | R188 | Montrer que n vecteurs de R^n forment une base : matrice des composantes inversible | méthode | L3:p53 | III.C.2 | garder L3 | |
 | R189 | Trouver une base d'un espace vectoriel donné par des équations | méthode | L4:p4,L7:p6-7 | III.C.2 | garder L7 (18.4), avec la remarque p7 sur les sommes directes | |
 | R190 | Base canonique de K^n ; cas de R^2 et R^3 ; coordonnées | exemple | L1:p19,L3:p52-53,L4:p11,L7:p7 | III.C.3 | garder L1 | |
 | R191 | Coordonnées dans une base de R^2 et base canonique de R^3 | figure | L3:p52 | III.C.3 | figure à extraire | |
 | R192 | Base canonique de K_n[X] | exemple | L1:p19,L3:p53,L4:p11,L7:p7 | III.C.3 | garder L1 ; L4 écrit K[X] (ERREUR signalée) | |
 | R193 | Base canonique de M_{n,p}(K) ; cas de M_2(R) | exemple | L1:p19,L3:p54,L4:p11,L7:p7 | III.C.3 | garder L1, détail de L3 | |
-| R194 | La famille infinie des X^k est une base de K[X] | remarque | L7:p7 | III.C.3 | HP (familles infinies) | |
+| R194 | La famille infinie des X^k est une base de K[X] | remarque | L7:p7 | III.C.3 | HP PT/PTSI (familles infinies) | |
 | R195 | (1, i) base du R-espace C | exemple | L1:p19 | III.C.3 | garder L1 | |
 | R196 | Autre base de R^2 : (3,1), (1,2) | exemple | L3:p52 | III.C.3 | garder L3 | |
 | R197 | (1,2,1), (2,9,0), (3,3,4) base de R^3 par inversibilité de la matrice | exemple | L3:p52-53 | III.C.3 | garder L3 | |
-| R198 | Application : vecteurs « triangulaires » formant une base de R^n | exemple | L3:p53 | III.C.3 | garder L3 ; sans correction : à signaler | |
+| R198 | Application : vecteurs « triangulaires » formant une base de R^n | exemple | L3:p53 | III.C.3 | garder L3 ; résultat donné dans l'énoncé | |
 | R199 | Autre base de R_n[X] : (1, 1 + X, ..., 1 + X + ... + X^n) | exemple | L3:p53 | III.C.3 | garder L3 | |
-| R200 | Autre base de M_2(R) | exemple | L3:p54 | III.C.3 | garder L3 ; sans correction : à signaler | |
+| R200 | Autre base de M_2(R) | exemple | L3:p54 | III.C.3 | garder L3 ; résultat donné dans l'énoncé | |
 | R201 | Base d'un sous-espace de R^4 donné par deux équations | exemple | L7:p7 | III.C.3 | garder L7 | |
 | R202 | Somme F + G de deux sous-espaces vectoriels | définition | L1:p8,L2:p2,L3:p28,L4:p4,L4:p9 | IV.A.1 | mixte | |
 | R203 | Caractérisation de l'appartenance à F + G ; lecture de L4 | remarque | L4:p4,L4:p9 | IV.A.1 | garder L4 (y compris savoir-faire « justifier qu'un vecteur appartient à F + G ») | |
@@ -233,9 +233,9 @@
 | R229 | Multiples de P et polynômes de degré strictement inférieur à deg P | exemple | L1:p11 | IV.C.2 | garder L1 | |
 | R230 | Droites de R^2 : F et G ; F et G' ; deux droites distinctes | exemple | L3:p31 | IV.C.2 | garder L3 | |
 | R231 | Droites supplémentaires F, G et G' de R^2 | figure | L3:p31 | IV.C.2 | figure à extraire | |
-| R232 | Plan x − y − z = 0 et droite y = z = 0 supplémentaires dans R^3 | exemple | L3:p31-32 | IV.C.2 | garder L3 | |
+| R232 | Plan x − y − z = 0 et droite y = z = 0 supplémentaires dans R^3 | exemple | L3:p31-32 | IV.C.2 | garder L3 ; corrigé trouvé L3 p.31-32 | |
 | R233 | Plan F et droite G supplémentaires dans R^3 | figure | L3:p31 | IV.C.2 | figure à extraire | |
-| R234 | Mini-exercices L3 p34 : sommes, supplémentaires, matrices de M_2(R) | exercices | L3:p34 | IV.C.2 | énoncés sans correction : Annexe B, à signaler | |
+| R234 | Mini-exercices L3 p34 : sommes, supplémentaires, matrices de M_2(R) | exercices | L3:p34 | IV.C.2 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R235 | Un supplémentaire n'est pas unique | mise en garde | L1:p11,L3:p30 | IV.C.3 | fusion | |
 | R236 | Ne pas confondre supplémentaire et complémentaire | mise en garde | L1:p11 | IV.C.3 | garder L1 | |
 | R237 | Deux supplémentaires de la droite y = 0 dans K^2 | exemple | L1:p11 | IV.C.3 | garder L1 | |
@@ -253,9 +253,9 @@
 | R249 | Tout espace vectoriel de dimension finie admet une base | corollaire + preuve | L3:p54,L4:p12,L6:p3,L7:p1 | V.A.2 | garder L6 ({0} compris) ; L3 et L4 supposent E non nul ; preuves L6 p3 et L3 p54 | |
 | R250 | Extraire une base d'une famille génératrice | méthode | L4:p12 | V.A.2 | garder L4 | |
 | R251 | Extraction d'une base d'une famille de cinq polynômes par l'algorithme | exemple | L3:p55-56 | V.A.2 | garder L3 | |
-| R252 | Mini-exercices L3 p56 : extraire, compléter, trouver une base | exercices | L3:p56 | V.A.2 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R252 | Mini-exercices L3 p56 : extraire, compléter, trouver une base | exercices | L3:p56 | V.A.2 | écarté : sans correction | |
 | R253 | Dans un espace engendré par n vecteurs, toute famille de n + 1 vecteurs est liée | lemme + preuve | L4:p3-4,L4:p12,L6:p3,L6:p15 | V.B.1 | garder L6 ; preuve L6 p15 | |
-| R254 | Autre preuve par récurrence du lemme (version de L3) | preuve | L3:p59-60 | V.B.1 | HP selon L3 (« démonstration hors-programme ») ; deuxième preuve du lemme ; indices dégradés | |
+| R254 | Autre preuve par récurrence du lemme (version de L3) | preuve | L3:p59-60 | V.B.1 | HP PT/PTSI selon L3 (« démonstration hors-programme ») ; deuxième preuve du lemme ; indices dégradés | |
 | R255 | Le cardinal d'une famille libre est au plus celui d'une famille génératrice finie | lemme + preuve | L3:p57,L3:p59-60 | V.B.1 | garder L3 ; preuve : voir la récurrence de L3 p59-60 | |
 | R256 | Avec une famille génératrice à n éléments, toute famille d'au moins n + 1 éléments est liée ; familles libres et bases sont finies | conséquence | L4:p4,L4:p12-13 | V.B.1 | garder L4 ; sans preuve | |
 | R257 | Montrer qu'un espace est de dimension infinie | méthode | L6:p3 | V.B.1 | garder L6 | |
@@ -276,13 +276,13 @@
 | R272 | En dimension n : une famille libre a au plus n éléments, une génératrice au moins n | proposition + preuve | L3:p57,L4:p5,L4:p13,L6:p5,L7:p2 | V.B.4 | fusion ; preuves L6 p5 et L3 p57 | |
 | R273 | Reformulation : p < n, non génératrice ; p > n, liée | remarque | L6:p5,L7:p2 | V.B.4 | fusion | |
 | R274 | Encadrer la dimension à l'aide d'une famille libre ou génératrice | méthode | L6:p5 | V.B.4 | garder L6 | |
-| R275 | Famille libre maximale, famille génératrice minimale | définition | L7:p2 | V.B.4 | HP (vocabulaire absent du programme) | |
+| R275 | Famille libre maximale, famille génératrice minimale | définition | L7:p2 | V.B.4 | HP PT/PTSI (vocabulaire absent du programme) | |
 | R276 | En dimension n, équivalence pour une famille de n vecteurs : base, libre, génératrice | théorème + preuve | L3:p58,L4:p5,L4:p13,L6:p6,L6:p16,L7:p2 | V.B.4 | garder L6 ; preuves L6 p16 et L3 p58 | |
 | R277 | (X + 1, 2X^2 − 1, X^3 + X + 1) non génératrice de K_3[X] ; trois vecteurs d'un plan | exemple | L6:p5 | V.B.4 | garder L6 | |
 | R278 | Deux vecteurs non colinéaires d'un plan vectoriel : base | exemple | L6:p6 | V.B.4 | garder L6 | |
 | R279 | Famille de polynômes avec deg P_k = k : base de K_n[X] | exemple | L6:p6 | V.B.4 | garder L6 (bases de polynômes à degrés échelonnés du programme) | |
 | R280 | (1,1,4), (1,3,t), (1,1,t) base de R^3 selon t | exemple | L3:p58-59 | V.B.4 | garder L3 | |
-| R281 | Mini-exercices L3 p60 : vrai ou faux sur les familles en dimension n | exercices | L3:p60 | V.B.4 | énoncés sans correction : Annexe B, à signaler | |
+| R281 | Mini-exercices L3 p60 : vrai ou faux sur les familles en dimension n | exercices | L3:p60 | V.B.4 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R282 | Rang d'une famille finie de vecteurs | définition | L3:p65,L4:p5,L4:p13,L6:p7,L7:p3 | V.C.1 | garder L6 | |
 | R283 | Le rang est au plus le cardinal ; égalité si et seulement si la famille est libre | proposition + preuve | L3:p65-66,L4:p5,L4:p13,L6:p7 | V.C.2 | garder L6 ; justifications L6 p7 et L4 p13 | |
 | R284 | Le rang est au plus dim E | proposition + preuve | L3:p65,L4:p13,L6:p8 | V.C.2 | garder L6 ; justifications L6 p8 et L4 p13 | |
@@ -303,9 +303,9 @@
 | R299 | Deux droites vectorielles : égales ou d'intersection nulle | exemple | L3:p61 | V.D.1 | garder L3 | |
 | R300 | Vect((1,1,−2), (−2,1,1)) = plan x + y + z = 0 | exemple | L6:p7 | V.D.1 | garder L6 | |
 | R301 | Plan 2x − 3y + z = 0 = Vect((1,1,1), (2,1,−1)) | exemple | L3:p61-62 | V.D.1 | garder L3 | |
-| R302 | Hyperplan : sous-espace de dimension n − 1 (n au moins 2) | définition | L3:p61,L4:p4 | V.D.2 | HP ; garder L3 ; L4 cite seulement « hyperplan de K^n » sans le définir | |
-| R303 | Un hyperplan de K^n est un sous-espace vectoriel de K^n | théorème | L4:p4 | V.D.2 | HP ; sans preuve ; avec la définition de L3, immédiat | |
-| R304 | Justifier qu'une partie est un sous-espace vectoriel en reconnaissant un hyperplan | méthode | L4:p4 | V.D.2 | HP ; méthode seulement nommée dans L4 : à signaler (pas de rédaction dans la source) | |
+| R302 | Hyperplan : sous-espace de dimension n − 1 (n au moins 2) | définition | L3:p61,L4:p4 | V.D.2 | garder L3 ; L4 cite seulement « hyperplan de K^n » sans le définir | |
+| R303 | Un hyperplan de K^n est un sous-espace vectoriel de K^n | théorème | L4:p4 | V.D.2 | sans preuve ; avec la définition de L3, immédiat | |
+| R304 | Justifier qu'une partie est un sous-espace vectoriel en reconnaissant un hyperplan | méthode | L4:p4 | V.D.2 | méthode seulement nommée dans L4 : à signaler (pas de rédaction dans la source) | |
 | R305 | Couper une base de E en deux donne deux sous-espaces supplémentaires | proposition + preuve | L6:p8,L6:p16 | V.D.3 | garder L6 (10.1) ; preuve L6 p16 | |
 | R306 | Réciproque de L4 : une famille libre coupée en deux donne deux Vect en somme directe | propriété | L4:p12 | V.D.3 | garder L4 ; sans preuve ; bornes de k à vérifier (k = n) | |
 | R307 | Réunir une base de F et une base de G donne une base de E = F ⊕ G : base adaptée à la décomposition | proposition + preuve | L4:p12,L6:p8,L6:p16-17 | V.D.3 | garder L6 (10.2) ; preuve L6 p16-17 | |
@@ -324,12 +324,12 @@
 | R320 | dim(F + G) est au plus dim F + dim G ; égalité si et seulement si la somme est directe | corollaire + preuve | L6:p10 | V.D.4 | garder L6 ; preuve L6 p10 | |
 | R321 | Intersection de deux plans distincts en dimension 3 | exemple | L6:p10 | V.D.4 | garder L6 | |
 | R322 | Sous-espaces de dimensions 3 et 4 en dimension 6 | exemple | L3:p62 | V.D.4 | garder L3 | |
-| R323 | Mini-exercices L3 p63 : égalité de Vect, dimensions, supplémentaires, hyperplan et droite | exercices | L3:p63 | V.D.4 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R323 | Mini-exercices L3 p63 : égalité de Vect, dimensions, supplémentaires, hyperplan et droite | exercices | L3:p63 | V.D.4 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R324 | Caractérisation dimensionnelle des supplémentaires | théorème + preuve | L4:p5,L4:p15,L6:p10,L6:p17,L7:p2 | V.D.5 | garder L6 ; preuve L6 p17 | |
 | R325 | Montrer que E = F ⊕ G en dimension finie | méthode | L7:p9 | V.D.5 | garder L7 (18.6) | |
 | R326 | K^2 = Vect((1,0)) ⊕ Vect((1,1)) | exemple | L6:p10 | V.D.5 | garder L6 | |
-| R327 | Dimension d'une somme directe de n sous-espaces | corollaire | L4:p15 | V.D.6 | HP ; somme directe de n sous-espaces non définie dans les sources : à signaler ; sans preuve | |
-| R328 | dim(E × F) = dim E + dim F | proposition | L7:p2,L7:p8 | V.D.6 | HP ; sans preuve | |
+| R327 | Dimension d'une somme directe de n sous-espaces | corollaire | L4:p15 | V.D.6 | somme directe de n sous-espaces non définie dans les sources : à signaler ; sans preuve | |
+| R328 | dim(E × F) = dim E + dim F | proposition | L7:p2,L7:p8 | V.D.6 | sans preuve | |
 | R329 | Application linéaire (morphisme) entre deux K-espaces vectoriels | définition | L2:p4,L3:p34,L3:p36,L5:p1-2 | VI.A.1 | garder L5 (deux conditions) ; L2 définit par λx + µy : forme équivalente | |
 | R330 | Endomorphisme, isomorphisme, automorphisme | définition | L2:p4,L3:p36,L3:p43,L5:p2 | VI.A.1 | garder L5 | |
 | R331 | Ensembles L(E, F) et L(E) | notation | L2:p4,L3:p34,L3:p36,L5:p2 | VI.A.1 | garder L5 | |
@@ -353,7 +353,7 @@
 | R349 | P ↦ XP sur les polynômes de degré au plus n | exemple | L3:p38 | VI.A.4 | garder L3 | |
 | R350 | Transposition ; trace | exemple | L3:p38-39,L5:p5 | VI.A.4 | garder L3 et le cadre M_{n,p}(K) de L5 | |
 | R351 | Limite des suites convergentes ; espérance | exemple | L5:p5 | VI.A.4 | garder L5 | |
-| R352 | Mini-exercices L3 p36 et p39 : linéarité, symétriques et antisymétriques | exercices | L3:p36,L3:p39 | VI.A.4 | énoncés sans correction : Annexe B, à signaler | |
+| R352 | Mini-exercices L3 p36 et p39 : linéarité, symétriques et antisymétriques | exercices | L3:p36,L3:p39 | VI.A.4 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R353 | L(E, F) est un K-espace vectoriel | proposition + preuve | L3:p42,L5:p5,L5:p20 | VI.B.1 | garder L5 ; preuves L5 p20 et L3 p42 | |
 | R354 | Toute combinaison linéaire d'applications linéaires est linéaire | corollaire | L2:p4,L5:p5 | VI.B.1 | fusion | |
 | R355 | La composée de deux applications linéaires est linéaire | proposition + preuve | L2:p4,L3:p42-43,L5:p5,L5:p20 | VI.B.2 | garder L5 ; preuves L5 p20 et L3 p43 | |
@@ -363,7 +363,7 @@
 | R359 | Montrer qu'une application est un isomorphisme | méthode | L2:p11 | VI.B.3 | garder L2 (17.10) | |
 | R360 | (x, y) ↦ (2x + 3y, x + y) : calcul de la réciproque | exemple | L3:p43 | VI.B.3 | garder L3 | |
 | R361 | X ↦ AX avec A inversible : réciproque X ↦ A^{-1}X | exemple | L3:p43 | VI.B.3 | garder L3 | |
-| R362 | Mini-exercices L3 p43-44 : noyau, image, inverse, symétrie, dérivée seconde | exercices | L3:p43-44 | VI.B.3 | énoncés sans correction : Annexe B, à signaler | |
+| R362 | Mini-exercices L3 p43-44 : noyau, image, inverse, symétrie, dérivée seconde | exercices | L3:p43-44 | VI.B.3 | ; réduit aux questions dont la réponse est dans les sources ou le cours | |
 | R363 | L'image directe d'un sous-espace vectoriel est un sous-espace vectoriel | proposition + preuve | L2:p4,L3:p39-40,L5:p6,L5:p20 | VI.C.1 | garder L5 ; preuves L5 p20 et L3 p39-40 | |
 | R364 | L'image réciproque d'un sous-espace vectoriel est un sous-espace vectoriel | proposition + preuve | L2:p4,L5:p6,L5:p21 | VI.C.1 | garder L5 ; preuve L5 p21 | |
 | R365 | Noyau d'une application linéaire | définition | L2:p4,L3:p40,L5:p6 | VI.C.2 | garder L5 | |
@@ -395,14 +395,14 @@
 | R391 | Équation différentielle linéaire du second ordre à coefficients constants | exemple | L5:p18,L7:p4 | VI.D.2 | garder L5, compléter par L7 | |
 | R392 | Système linéaire : X0 + noyau | exemple | L5:p19 | VI.D.2 | garder L5 | |
 | R393 | Suites arithmético-géométriques | exemple | L5:p19 | VI.D.2 | garder L5 | |
-| R394 | P(X + 1) = X P'(X) + 1 dans R[X] | exemple | L7:p12 | VI.D.2 | garder L7 ; utilise le théorème du rang (VIII) ; « sous-espace affine » hors programme PTSI | |
+| R394 | P(X + 1) = X P'(X) + 1 dans R[X] | exemple | L7:p12 | VI.D.2 | garder L7 ; utilise le théorème du rang (VIII) ; « sous-espace affine » hors programme PTSI ; HP PT/PTSI | |
 | R395 | L(E) est stable par combinaison linéaire et par composition | proposition + preuve | L3:p42,L5:p8 | VII.A.1 | garder L5 ; preuve L5 p8 | |
 | R396 | Id est neutre pour la composition ; la composition n'est pas commutative ; endomorphismes qui commutent | remarque | L5:p8-9 | VII.A.1 | garder L5 | |
 | R397 | Deux endomorphismes de R^2 qui ne commutent pas | exemple | L5:p9 | VII.A.1 | garder L5 | |
 | R398 | Itérés u^k d'un endomorphisme ; règles de calcul | définition | L5:p9 | VII.A.2 | garder L5 | |
-| R399 | Formule du binôme pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP (non cité pour les endomorphismes) ; L5 renvoie à la preuve du cas réel, absente des sources | |
-| R400 | Factorisation de u^n − v^n pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP ; L5 renvoie à la preuve du cas réel, absente des sources | |
-| R401 | Vérifier que u et v commutent avant d'utiliser ces formules | mise en garde | L5:p9 | VII.A.3 | HP | |
+| R399 | Formule du binôme pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP PT/PTSI (non cité pour les endomorphismes) ; L5 renvoie à la preuve du cas réel, absente des sources | |
+| R400 | Factorisation de u^n − v^n pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP PT/PTSI ; L5 renvoie à la preuve du cas réel, absente des sources | |
+| R401 | Vérifier que u et v commutent avant d'utiliser ces formules | mise en garde | L5:p9 | VII.A.3 | HP PT/PTSI | |
 | R402 | Groupe linéaire GL(E) | définition | L2:p4,L3:p43,L5:p10 | VII.B.1 | garder L5 | |
 | R403 | La réciproque d'un automorphisme est un automorphisme | proposition + preuve | L5:p10 | VII.B.1 | garder L5 ; preuve L5 p10 | |
 | R404 | La composée de deux automorphismes est un automorphisme ; réciproque de la composée | proposition + preuve | L5:p10 | VII.B.1 | garder L5 ; preuve L5 p10 | |
@@ -447,7 +447,7 @@
 | R443 | Transposition : symétrie de M_n(K) | exemple | L5:p14 | VII.C.3 | garder L5 | |
 | R444 | L'image de Vect(e_i) par u est Vect(u(e_i)) | proposition + preuve | L5:p15 | VIII.A.1 | garder L5 ; preuve L5 p15 | |
 | R445 | L'image d'une famille génératrice de E est génératrice de Im u | corollaire + preuve | L5:p15,L7:p3 | VIII.A.1 | garder L5 ; preuve L5 p15 | |
-| R446 | L'image par une application linéaire d'une famille liée est liée | propriété | L3:p49 | VIII.A.1 | énoncé de mini-exercice (n° 4), sans correction : à signaler | |
+| R446 | L'image par une application linéaire d'une famille liée est liée | propriété | L3:p49 | VIII.A.1 | énoncé de mini-exercice (n° 4), résultat donné dans l'énoncé | |
 | R447 | Surjectivité et familles génératrices | corollaire + preuve | L3:p51,L5:p15 | VIII.A.2 | garder L5 ; preuve L5 p15 | |
 | R448 | L'image d'une famille libre par une application injective est libre | proposition + preuve | L3:p49,L5:p15,L5:p22 | VIII.A.2 | garder L5 ; preuve L5 p22 | |
 | R449 | Injectivité, surjectivité, bijectivité lues sur l'image d'une base | corollaire + preuve | L5:p16,L5:p22,L7:p3 | VIII.A.2 | garder L5 ; preuve L5 p22 | |
@@ -497,7 +497,7 @@
 | R493 | Projection orthogonale sur l'axe (Ox) | figure | L3:p8 | IX.A.2 | figure à extraire | |
 | R494 | Projection orthogonale sur le plan (Oxy) | figure | L3:p9 | IX.A.2 | figure à extraire | |
 | R495 | Réflexions de l'espace par rapport aux plans de coordonnées | exemple | L3:p9 | IX.A.2 | garder L3 | |
-| R496 | Mini-exercices L3 p9-10 : images, matrices de rotations, réflexions, projections | exercices | L3:p9-10 | IX.A.2 | énoncés sans correction (formules dégradées) : Annexe B, à signaler | |
+| R496 | Mini-exercices L3 p9-10 : images, matrices de rotations, réflexions, projections | exercices | L3:p9-10 | IX.A.2 | écarté : sans correction | |
 | R497 | La matrice d'une composée est le produit des matrices | proposition + preuve | L3:p10 | IX.B.1 | garder L3 ; preuve L3 p10 | |
 | R498 | La composition n'est pas commutative | remarque | L3:p11 | IX.B.1 | garder L3 | |
 | R499 | Réflexion par rapport à y = x et rotation d'angle π/3 : les deux composées | exemple | L3:p10-11 | IX.B.1 | garder L3 | |
@@ -512,14 +512,14 @@
 | R508 | Colonnes de la matrice : images des vecteurs de la base canonique | corollaire + preuve | L3:p12-13 | IX.B.3 | garder L3 ; preuve contenue dans celle du théorème précédent | |
 | R509 | Matrice d'une application de R^3 dans R^4 | exemple | L3:p12-13 | IX.B.3 | garder L3 | |
 | R510 | Réflexion par rapport à y = x et rotation d'angle π/6 : matrice de la composée | exemple | L3:p13 | IX.B.3 | garder L3 ; « Mat(f) » écrit pour Mat(f ∘ g) (ERREUR signalée) | |
-| R511 | Mini-exercices L3 p14 : matrices de composées | exercices | L3:p14 | IX.B.3 | énoncés sans correction : Annexe B, à signaler | |
+| R511 | Mini-exercices L3 p14 : matrices de composées | exercices | L3:p14 | IX.B.3 | écarté : sans correction | |
 | R512 | Rang d'une matrice : rang de ses vecteurs colonnes | définition | L3:p66,L4:p5,L4:p14 | IX.C.1 | garder L4 | |
 | R513 | Le rang d'une famille est celui de la matrice de ses coordonnées dans une base | propriété | L3:p66 | IX.C.1 | garder L3 | |
 | R514 | Matrice de rang 1 à quatre colonnes | exemple | L3:p66 | IX.C.1 | garder L3 | |
-| R515 | Matrice échelonnée par colonnes ; exemple de forme | définition | L3:p66-67 | IX.C.2 | HP ; contradiction C4 avec L4 p14 | |
-| R516 | Matrice échelonnée au sens de L4 : zéros sous la diagonale principale | définition | L4:p14 | IX.C.2 | HP ; contradiction C4 avec L3 p66 | |
-| R517 | Rang d'une matrice échelonnée par colonnes : nombre de colonnes non nulles | proposition + preuve | L3:p67 | IX.C.2 | HP ; preuve (indication) L3 p67 | |
-| R518 | Rang d'une matrice échelonnée au sens de L4 sans pivot nul : p | théorème | L4:p14 | IX.C.2 | HP ; indices des pivots incohérents (ERREUR signalée) ; sans preuve | |
+| R515 | Matrice échelonnée par colonnes ; exemple de forme | définition | L3:p66-67 | IX.C.2 | HP PT/PTSI ; contradiction C4 avec L4 p14 | |
+| R516 | Matrice échelonnée au sens de L4 : zéros sous la diagonale principale | définition | L4:p14 | IX.C.2 | HP PT/PTSI ; contradiction C4 avec L3 p66 | |
+| R517 | Rang d'une matrice échelonnée par colonnes : nombre de colonnes non nulles | proposition + preuve | L3:p67 | IX.C.2 | HP PT/PTSI ; preuve (indication) L3 p67 | |
+| R518 | Rang d'une matrice échelonnée au sens de L4 sans pivot nul : p | théorème | L4:p14 | IX.C.2 | HP PT/PTSI ; indices des pivots incohérents (ERREUR signalée) ; sans preuve | |
 | R519 | Les opérations élémentaires sur les colonnes conservent le rang (et l'espace engendré) | proposition + preuve | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3 ; preuve L3 p67 | |
 | R520 | Retirer une colonne nulle ou combinaison linéaire des autres conserve le rang | théorème | L4:p5,L4:p14 | IX.C.3 | garder L4 ; sans preuve | |
-| R521 | Calculer le rang d'une matrice ou d'une famille par la méthode de Gauss sur les colonnes | méthode | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3, compléter par L4 | |
+| R521 | Calculer le rang d'une matrice ou d'une famille par la méthode de Gauss sur les colonnes | méthode | L3:p67,L4:p5,L4:p14 | IX.C.3 | garder L3, compléter par L4 ; HP PT/PTSI | |

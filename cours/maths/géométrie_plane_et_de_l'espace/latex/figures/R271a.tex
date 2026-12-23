@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=stealth,line join=round,x={(-0.5cm,-0.35cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.15]
+% w = x i + y j ; n = |u|(-y i + x j) : w tourné de +90 degrés (|u| pris égal à 1 sur le dessin)
+\pgfmathsetmacro\wx{cos(60)}\pgfmathsetmacro\wy{sin(60)}
+\draw[->] (0,0,0) -- (3.8,0,0) node[left] {$x$};
+\draw[->] (0,0,0) -- (0,4,0) node[right] {$y$};
+\draw[->] (0,0,0) -- (0,0,4.2) node[left] {$z$};
+\draw[dashed] (0,0,2.8) -- (2.4*\wx,2.4*\wy,2.8) -- (2.4*\wx,2.4*\wy,0);
+\draw[->,very thick] (0,0,0) -- (2.4*\wx,2.4*\wy,0) node[below right] {$\vec w$};
+\draw[->,very thick] (0,0,0) -- (-2.4*\wy,2.4*\wx,0) node[above right] {$\vec n$};
+\draw[->,very thick] (0,0,0) -- (0,0,1) node[left] {$\vec k$};
+\draw[->,thick] (0,0,0) -- (0,0,1.8) node[left] {$\vec u$};
+\draw[->,very thick] (0,0,0) -- (2.4*\wx,2.4*\wy,2.8) node[right] {$\vec v$};
+% angle droit entre w et n
+\draw ({0.6*\wx},{0.6*\wy},0) -- ({0.6*(\wx-\wy)},{0.6*(\wy+\wx)},0) -- ({-0.6*\wy},{0.6*\wx},0);
+\draw plot[domain=0:40.6,samples=20] ({1.25*sin(\x)*\wx},{1.25*sin(\x)*\wy},{1.25*cos(\x)});
+\node at ({1.75*sin(23)*\wx},{1.75*sin(23)*\wy},{1.75*cos(23)}) {\footnotesize$(\vec u,\vec v)$};
+\draw[->] plot[domain=0:60,samples=20] ({1.1*cos(\x)},{1.1*sin(\x)},0);
+\node[above left] at (0,0,0) {$O$};
+\end{tikzpicture}

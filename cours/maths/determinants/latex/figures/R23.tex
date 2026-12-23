@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=stealth]
+\fill[black!10] (0,0) -- (3.000,0.300) -- (4.000,2.100) -- (1.000,1.800) -- cycle;
+\draw (3.000,0.300) -- (4.000,2.100) -- (1.000,1.800);
+\draw[->,very thick] (0.000,0.000) -- (3.000,0.300) node[below] {$\vec u$};
+\draw[->,very thick] (0.000,0.000) -- (1.000,1.800) node[left] {$\vec v$};
+\draw[->] (0.597,0.060) arc (5.71:60.95:0.60);
+\node at (0.735,0.483) {$\theta$};
+\node at (2.200,1.155) {$+\mathcal A$};
+\end{tikzpicture}\quad\qquad
+\begin{tikzpicture}[>=stealth]
+\fill[black!10] (0,0) -- (1.000,1.800) -- (4.000,2.100) -- (3.000,0.300) -- cycle;
+\draw (1.000,1.800) -- (4.000,2.100) -- (3.000,0.300);
+\draw[->,very thick] (0.000,0.000) -- (1.000,1.800) node[left] {$\vec u$};
+\draw[->,very thick] (0.000,0.000) -- (3.000,0.300) node[below] {$\vec v$};
+\draw[->] (0.291,0.524) arc (60.95:5.71:0.60);
+\node at (0.735,0.483) {$\theta$};
+\node at (2.2,1.155) {$-\mathcal A$};
+\end{tikzpicture}

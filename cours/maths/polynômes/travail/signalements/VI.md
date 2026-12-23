@@ -17,7 +17,7 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 
 ## Points à vérifier
 - R209 (L3 p.3) : « premiers entre eux » n'est défini dans aucune source.
-- R210 : porte sur les fractions de R209 (hors programme PTSI) mais n'est pas marquée hors programme au tableau.
+- R210 : porte sur les fractions de R209 (hors programme PTSI et PT) mais n'est pas marquée hors programme au tableau.
 - R229 (L3 p.10) : le « degré » d'une fraction rationnelle n'est pas défini.
 - R222 (L2 p.25) : la remarque renvoie à l'exercice 20.28, absent des sources ; renvoi non recopié.
 - R215 : la preuve renvoie à la partie III.E (polynômes de Lagrange), sans étiquette précise.
@@ -33,3 +33,6 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 
 ## Figures
 Aucune.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215, R231, R232.

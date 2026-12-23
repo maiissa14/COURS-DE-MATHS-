@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=stealth,scale=1.35]
+\fill[black!12] (0,0) rectangle (1.5,2);
+\draw (1.5,0) -- (1.5,2) -- (0,2);
+\draw[dashed] (0,1) -- (1,1) -- (1,0);
+\draw[->,very thick] (0,0) -- (0,2) node[above] {$2e_2$};
+\draw[->,very thick] (0,0) -- (1.5,0) node[below] {$\frac{3e_1}{2}$};
+\draw[->,thick] (0,0) -- (1,0) node[below] {$e_1$};
+\draw[->,thick] (0,0) -- (0,1) node[left] {$e_2$};
+\end{tikzpicture}\quad\qquad
+\begin{tikzpicture}[>=stealth,scale=0.95]
+\fill[black!8] (0.000,0.000) -- (2.800,0.000) -- (4.810,0.990) -- (2.010,0.990) -- cycle;
+\draw[dashed] (2.010,0.990) -- (4.810,0.990) -- (4.810,0.990);
+\draw[dashed] (2.010,0.990) -- (2.940,3.660);
+\draw (2.800,0.000) -- (4.810,0.990) -- (5.740,3.660) -- (3.730,2.670);
+\draw (0.930,2.670) -- (3.730,2.670) -- (5.740,3.660) -- (2.940,3.660) -- cycle;
+\draw (2.800,0.000) -- (3.730,2.670);
+\draw[->,very thick] (0,0) -- (2.800,0.000) node[below] {$2\vec u$};
+\draw[->,very thick,dashed] (0,0) -- (2.010,0.990) node[below] {$2\vec v$};
+\draw[->,very thick] (0,0) -- (0.930,2.670) node[left] {$2\vec w$};
+\fill (0,0) circle (1.2pt);
+\draw[->,thick] (0,0) -- (1.400,0.000) node[above] {$\vec u$};
+\draw[->,thick] (0,0) -- (1.005,0.495) node[right] {$\vec v$};
+\draw[->,thick] (0,0) -- (0.465,1.335) node[right] {$\vec w$};
+\end{tikzpicture}\quad\qquad
+\begin{tikzpicture}[>=stealth,scale=1.35]
+\fill[black!8] (0,0) -- (1.700,0.100) -- (1.900,1.800) -- (0.200,1.700) -- cycle;
+\fill[black!22] (1.700,0.100) -- (2.500,1.300) -- (2.700,3.000) -- (1.900,1.800) -- cycle;
+\draw (0.200,1.700) -- (1.900,1.800) -- (2.700,3.000) -- (2.500,1.300);
+\draw (1.700,0.100) -- (1.900,1.800);
+\draw[dashed] (0,0) -- (2.500,1.300) -- (2.700,3.000) -- (0.200,1.700);
+\draw[->,very thick] (0.000,0.000) -- (1.700,0.100) node[below] {$\vec u$};
+\draw[->,very thick] (1.700,0.100) -- (2.500,1.300) node[below right] {$\vec u\,'$};
+\draw[->,very thick] (0.000,0.000) -- (0.200,1.700) node[left] {$\vec v$};
+\draw[->,thick] (0.000,0.000) -- (2.500,1.300) node[pos=1.0,right=3pt] {$\vec u+\vec u\,'$};
+\end{tikzpicture}

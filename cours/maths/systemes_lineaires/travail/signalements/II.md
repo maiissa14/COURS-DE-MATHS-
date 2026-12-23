@@ -26,9 +26,6 @@ ERREUR | R63 | exemples/II.tex | L3:p8 | « sur le deuxième ligne » | « sur l
 - R69 : déduit de R54 par la source, sans preuve détaillée ; aucune preuve ajoutée.
 - Sans preuve dans les sources : R35, R45, R53, R54, R65, R69.
 
-## Exercices sans correction (Annexe B, énoncés seuls)
-R32, R37, R48, R52, R64, R67, R68.
-
 ## Changements de notation
 - (S tilde) pour le système obtenu par opération élémentaire (L1:p28) devient (S') ; μ (dilatation) devient λ.
 - Méthode 5.4 (L2:p7) : le système échelonné (S) devient (E).
@@ -36,3 +33,14 @@ R32, R37, R48, R52, R64, R67, R68.
 
 ## Figures
 Aucune figure dans les lignes de la partie II.
+
+## Exercices sans correction écartés
+- R37 (L3 p.6) : système triangulaire x_i − x_{i+1} = 1.
+- R48 (L3 p.9) : trois systèmes échelonnés.
+- R52 (L3 p.9) : écrire des systèmes échelonnés 4×5 (HP).
+- R64 (L3 p.10) : deux systèmes au pivot de Gauss.
+- R67 (L3 p.6) : construire des systèmes 4×3 (0, une infinité, 1 solution).
+- R68 (L3 p.6) : trois systèmes à résoudre.
+
+## Exercices dont le corrigé a été trouvé (ajouté en Annexe B)
+- R32 (L3 p.9) : opération inverse. Corrigé trouvé : L1 p.28.

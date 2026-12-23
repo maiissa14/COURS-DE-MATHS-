@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=stealth,line join=round,x={(-0.55cm,-0.3cm)},y={(1cm,-0.12cm)},z={(0cm,1cm)}]
+% P : y=0 ; P' : x=0 ; D = axe des z
+\fill[gray!12] (-2.4,0,-2) -- (2.4,0,-2) -- (2.4,0,2) -- (-2.4,0,2) -- cycle;
+\draw (-2.4,0,-2) -- (2.4,0,-2) -- (2.4,0,2) -- (-2.4,0,2) -- cycle;
+\draw (0,-2.6,-2) -- (0,2.6,-2) -- (0,2.6,2) -- (0,-2.6,2) -- cycle;
+\draw[thick] (0,0,-2.4) node[right] {$\mathcal D=\mathcal P\cap\mathcal P'$} -- (0,0,2);
+\draw[->,very thick] (0,0,2) -- (0,0,3) node[right] {$\vec n\wedge\vec n'$};
+\draw (1.3,0.25,0.4) -- (1.3,0.25,0.65) -- (1.3,0,0.65);
+\draw[->,very thick] (1.3,0,0.4) -- (1.3,1.4,0.4) node[below] {$\vec n$};
+\draw (0.55,1.5,-0.6) -- (0.55,1.5,-0.25) -- (0,1.5,-0.25);
+\draw[->,very thick] (0,1.5,-0.6) -- (1.6,1.5,-0.6) node[below] {$\vec n'$};
+\node at (1.9,0,1.6) {$\mathcal P$};
+\node at (0,2.2,1.6) {$\mathcal P'$};
+\end{tikzpicture}

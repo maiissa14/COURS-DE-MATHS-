@@ -23,7 +23,6 @@ ERREUR | R252 | corps/V.tex | L3 p.11 | coordonnées de deux vecteurs i = (a,b) 
 - R247 (L3 p.11) : u non nul pour la formule avec le cosinus (l'angle n'est défini que pour des vecteurs non nuls).
 
 ## Exemples sans correction
-
 - R241 (L5 p.6, L3 p.8) : identités énoncées sans démonstration (L5 renvoie à un exercice absent des sources).
 
 ## Changements de notation
@@ -38,13 +37,17 @@ ERREUR | R252 | corps/V.tex | L3 p.11 | coordonnées de deux vecteurs i = (a,b) 
 
 ## Figures à extraire
 
-FIGURE | corps/V.tex | R206 | V.A.2 Coplanarité, bases et repères | après la remarque sur le parallélépipède (suit R205) | L3 p.9 | décomposition d'un vecteur dans une base de l'espace
-FIGURE | corps/V.tex | R208 | V.A.2 Coplanarité, bases et repères | après la définition des bases orthonormées (R207) | L5 p.3 | règle des trois doigts de la main droite
-FIGURE | corps/V.tex | R211 | V.A.3 Coordonnées d'un point | après la définition des coordonnées cartésiennes (R210) | L7 p.2 | coordonnées cartésiennes d'un point de l'espace
-FIGURE | corps/V.tex | R223 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la remarque sur les autres systèmes (R222) | L5 p.4 | coordonnées cylindriques d'un point
-FIGURE | corps/V.tex | R224 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la figure R223 | L6 p.5 | deux coupes, plans (O,k,OM) et (O,i,j)
-FIGURE | corps/V.tex | R229 | V.B.3 Orientation d'un plan de l'espace | après la définition R228 | L6 p.5 | plan orienté par sa normale
-FIGURE | preuves/V.tex | R236 | V.C.2 Orthogonalité, symétrie et bilinéarité | à la fin de la preuve du lemme R235 (Annexe A) | L5 p.20 | lemme du produit scalaire dans l'espace
-FIGURE | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une droite | après la définition R244 | L3 p.10 | décomposition selon un plan et une droite
-FIGURE | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
-FIGURE | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
+FIGURE FAITE (TikZ) | corps/V.tex | R206 | V.A.2 Coplanarité, bases et repères | après la remarque sur le parallélépipède (suit R205) | L3 p.9 | décomposition d'un vecteur dans une base de l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R208 | V.A.2 Coplanarité, bases et repères | après la définition des bases orthonormées (R207) | L5 p.3 | règle des trois doigts de la main droite
+FIGURE FAITE (TikZ) | corps/V.tex | R211 | V.A.3 Coordonnées d'un point | après la définition des coordonnées cartésiennes (R210) | L7 p.2 | coordonnées cartésiennes d'un point de l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R223 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la remarque sur les autres systèmes (R222) | L5 p.4 | coordonnées cylindriques d'un point
+FIGURE FAITE (TikZ) | corps/V.tex | R224 | V.B.1 Repère cylindrique et coordonnées cylindriques | après la figure R223 | L6 p.5 | deux coupes, plans (O,k,OM) et (O,i,j)
+FIGURE FAITE (TikZ) | corps/V.tex | R229 | V.B.3 Orientation d'un plan de l'espace | après la définition R228 | L6 p.5 | plan orienté par sa normale
+FIGURE FAITE (TikZ) | preuves/V.tex | R236 | V.C.2 Orthogonalité, symétrie et bilinéarité | à la fin de la preuve du lemme R235 (Annexe A) | L5 p.20 | lemme du produit scalaire dans l'espace
+FIGURE FAITE (TikZ) | corps/V.tex | R245 | V.D.1 Projection sur un plan ou une droite | après la définition R244 | L3 p.10 | décomposition selon un plan et une droite
+FIGURE FAITE (TikZ) | corps/V.tex | R248 | V.D.2 Projection sur un axe et coordonnées | après le théorème R247 | L3 p.11 | projection d'un vecteur sur un axe
+FIGURE FAITE (TikZ) | corps/V.tex | R251 | V.D.3 Changement de base orthonormée | après le théorème R250 | L3 p.11 | changement de base orthonormée
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R228, R243, R246, R250, R252.
+- Mention réécrite en « (hors programme PTSI et PT) » : R222, R234, R237, R238.

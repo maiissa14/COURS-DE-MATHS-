@@ -11,9 +11,6 @@
 - R94, R95 : les sources renvoient au cas réel (L2:p15, L3:p7) ; renvoi reproduit sans les numéros de pages de L2.
 - R115, R117 : preuves des sources réduites à une indication (« immédiat », « par récurrence »).
 
-## Exemples sans correction
-- R128 (L3:p23) : six mini-exercices sans correction ; le n° 4 utilise la trace (hors programme PTSI).
-
 ## Figures à extraire
 - Aucune dans cette partie.
 
@@ -36,3 +33,10 @@ ERREUR | R98 | corps/III.tex | L1 p.6 | « Il est clair que k_0 est un entier au
 ERREUR | R102 | methodes/III.tex | L1 p.6 | « A^m=(D+N)^m Σ_{k=0}^{m} binom(m,k) N^k D^{m-k} » | « A^m=(D+N)^m = Σ_{k=0}^{m} … » | signe = manquant avant la somme
 ERREUR | R105 | exemples/III.tex | L1 p.6 | « (en supposant n ⩾ 2) : A^m = Σ_{k=0}^{n} binom(m,k) I_3^{m-k} N^k » | « (en supposant m ⩾ 2) » et borne supérieure m | la somme suivante va jusqu'à m ; n désigne ici l'exposant dans la source
 ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_n)A=λA=A(λI_n) » | la phrase introduit A et non M
+
+## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
+- R128 (L3 p.23) : triangulaires, transposées, symétriques, trace.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
+- Mention réécrite en « (hors programme PTSI et PT) » : R95, R98, R102, R107, R108, R109, R110.

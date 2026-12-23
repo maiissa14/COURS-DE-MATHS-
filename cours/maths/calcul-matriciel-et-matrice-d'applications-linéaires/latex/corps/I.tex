@@ -77,13 +77,13 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$ et $(i,j)\in\intn{1}{n}\times\intn{1}{p}$.
 \renvoiexemple{R12}{ligne et colonne d'une matrice à 3 lignes et 4 colonnes}
 
 % [R13]
-\begin{defn}{Matrice extraite (hors programme PTSI)}{R13}
+\begin{defn}{Matrice extraite (hors programme PTSI et PT)}{R13}
 Soit $A\in\mathcal{M}_{n,p}(\K)$. On appelle \textbf{matrice extraite} de $A$, ou \textbf{sous-matrice} de $A$, toute matrice obtenue en supprimant certaines lignes et certaines colonnes de $A$.
 \end{defn}
-\renvoiexemple{R14}{matrice extraite (hors programme PTSI)}
+\renvoiexemple{R14}{matrice extraite (hors programme PTSI et PT)}
 
 % [R15]
-\begin{encadre}{Remarque (hors programme PTSI)}
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
 Par abus de notation, une sous-matrice de $A$ est parfois vue comme une sous-famille de $A$, de la forme $(a_{i,j})_{(i,j)\in I\times J}$, avec $I\subset\intn{1}{n}$ et $J\subset\intn{1}{p}$ non vides.
 \end{encadre}
 
@@ -127,8 +127,6 @@ Soient $A$, $B$ et $C$ trois matrices de $\mathcal{M}_{n,p}(\K)$, et $(\lambda,\
 \end{prop}
 \principe{pour le point 4, on compare les termes généraux des deux membres, puis on utilise les règles de calcul dans $\K$.}
 \renvoipreuve{R22}
-% [R23]
-\renvoiexemple{R23}{exercices sur les sommes et les scalaires}
 
 \subsubsection{Combinaisons linéaires et matrices élémentaires}
 
@@ -162,7 +160,7 @@ Certains auteurs appellent « matrices élémentaires » les matrices des opéra
 \end{encadre}
 
 % [R28]
-Figure à extraire : L2, page 4, « Schéma de la matrice élémentaire $E_{i,j}$ : un $1$ à l'intersection de la ligne $i$ et de la colonne $j$, des zéros partout ailleurs ».
+\begin{center}\input{figures/R28}\end{center}
 
 % [R29]
 \renvoiexemple{R29}{matrices élémentaires de petite taille}
@@ -190,7 +188,7 @@ Sous forme développée :
 Dans ce calcul interviennent les coefficients de la $i$-ème ligne de $A$ et ceux de la $j$-ème colonne de $B$.
 
 % [R32]
-Figure à extraire : L1, page 5, « Disposition pratique du produit ligne-colonne : $B$ en haut à droite (colonne $j$ encadrée), $A$ en bas à gauche (ligne $i$ encadrée), $C=AB$ en bas à droite (coefficient d'indice $(i,j)$ encadré) ».
+\begin{center}\input{figures/R32}\end{center}
 
 % [R33]
 \renvoimethode{R33}{effectuer un produit de deux matrices}
@@ -209,7 +207,7 @@ Calculer le coefficient $[AB]_{i,j}$ d'un produit de matrices revient donc à ca
 % [R37]
 \renvoiexemple{R37}{un produit défini, le produit inverse non défini}
 % [R38]
-\renvoiexemple{R38}{exercices sur le produit et les puissances}
+\renvoiexemple{R38}{puissances d'une matrice scalaire}
 
 \subsubsection{Pièges à éviter}
 

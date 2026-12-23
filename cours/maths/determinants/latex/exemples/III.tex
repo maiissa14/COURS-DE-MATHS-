@@ -26,9 +26,15 @@ Soit $(\lambda_1,\dots,\lambda_n)\in\K^n$. Par linéarité du déterminant selon
 
 % [R229]
 \exemple{Déterminant triangulaire recalculé par développement}{R229}
-En utilisant la formule de développement par rapport à une ligne, recalculer le déterminant d'une matrice triangulaire.
+En utilisant la formule de développement par rapport à une ligne ou une colonne, recalculer le déterminant d'une matrice triangulaire.
 
-(Pas de correction dans la source.)
+\rubrique{Correction.}
+On développe par rapport à la première colonne, puis la deuxième, et ainsi de suite :
+\[\begin{aligned}
+\begin{vmatrix}a_{1,1}&a_{1,2}&\dots&\dots&a_{1,n}\\0&a_{2,2}&\dots&\dots&a_{2,n}\\0&0&\ddots&&\vdots\\\vdots&\vdots&\ddots&\ddots&\vdots\\0&0&\dots&0&a_{n,n}\end{vmatrix}
+&=(-1)^{1+1}a_{1,1}\begin{vmatrix}a_{2,2}&\dots&\dots&a_{2,n}\\0&\ddots&&\vdots\\\vdots&\ddots&\ddots&\vdots\\0&\dots&0&a_{n,n}\end{vmatrix}\\
+&=(-1)^{1+1}a_{1,1}(-1)^{2+2}a_{2,2}\dots(-1)^{n+n}a_{n,n}=\prod_{i=1}^na_{i,i}.
+\end{aligned}\]
 
 % [R236]
 \exemple{Matrices triangulaire et triangulaire par blocs (hors programme PTSI et PT)}{R236}
@@ -89,12 +95,14 @@ Calculer $\det A$, où $A=\begin{pmatrix}0&3&2\\1&-6&6\\5&9&1\end{pmatrix}$.
 \end{aligned}\]
 
 % [R248]
-\exemple{Quatre déterminants par triangulation}{R248}
-Calculer le déterminant de chacune des matrices suivantes en se ramenant par des opérations élémentaires à une matrice triangulaire :
-\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\quad\begin{pmatrix}1&0&6\\3&4&15\\5&6&21\end{pmatrix}\quad\begin{pmatrix}1&1&1\\1&j&j^2\\1&j^2&j\end{pmatrix}\quad\begin{pmatrix}1&2&4&8\\1&3&9&27\\1&4&16&64\\1&5&25&125\end{pmatrix}\]
-avec $j=e^{\frac{2\mathrm i\pi}3}$.
+\exemple{Un déterminant par triangulation}{R248}
+Calculer le déterminant de $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ en se ramenant par des opérations élémentaires à une matrice triangulaire.
 
-(Pas de correction dans la source.)
+\rubrique{Correction.}
+Si $d\neq0$ :
+\[\begin{vmatrix}a&b\\c&d\end{vmatrix}\underset{C_1\leftarrow C_1-\frac cdC_2}{=}\begin{vmatrix}a-\frac{bc}d&b\\0&d\end{vmatrix}=\left(a-\frac{bc}d\right)\times d=ad-bc.\]
+Si $d=0$ :
+\[\begin{vmatrix}a&b\\c&0\end{vmatrix}=-\begin{vmatrix}b&a\\0&c\end{vmatrix}=-bc.\]
 
 % [R249]
 \exemple{Déterminant d'ordre 4 par pivot}{R249}
@@ -114,11 +122,7 @@ Par opérations successives, on trouve $-36$. La famille des vecteurs colonnes d
 
 (La source ne donne que la réponse, sans le détail.)
 
-% [R251]
-\exemple{Déterminant numérique d'ordre 4}{R251}
-Calculer $D=\begin{vmatrix}1&0&1&1\\2&-1&3&0\\-1&3&5&1\\0&2&1&-2\end{vmatrix}$.
-
-(Pas de correction dans la source.)
+% [R251] écarté : sans correction
 
 % [R260]
 \exemple{Deux déterminants extraits d'une matrice d'ordre 3}{R260}
@@ -133,11 +137,7 @@ $A_{1,1}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ (on supprime la ligne 1 et la col
 
 $A_{3,2}=\begin{pmatrix}1&3\\4&1\end{pmatrix}$ (on supprime la ligne 3 et la colonne 2), $\gamma_{3,2}=(-1)^{3+2}\det A_{3,2}=(-1)\times(-11)=11$.
 
-% [R262]
-\exemple{Mineurs, cofacteurs, déterminant et inverse}{R262}
-Soient $A=\begin{pmatrix}2&0&-2\\0&1&-1\\2&0&0\end{pmatrix}$ et $B=\begin{pmatrix}t&0&t\\0&t&0\\-t&0&t\end{pmatrix}$. Calculer les matrices extraites, les mineurs d'ordre 2 et les cofacteurs de chacune des matrices $A$ et $B$. En déduire le déterminant de $A$ et de $B$. En déduire l'inverse de $A$ et de $B$ lorsque c'est possible.
-
-(Pas de correction dans la source.)
+% [R262] écarté : sans correction
 
 % [R269]
 \exemple{Développement suivant la troisième colonne}{R269}
@@ -208,19 +208,9 @@ En développant par rapport à $L_2$, on trouve $\det A=-48$.
 
 Sans calcul, $\det B$ est un polynôme en $x$ de degré au plus $3$.
 
-% [R277]
-\exemple{Deux déterminants par développement bien choisi}{R277}
-Par développement suivant une ligne (ou une colonne) bien choisie, calculer les déterminants :
-\[\begin{vmatrix}1&0&1&2\\0&0&0&1\\1&1&1&0\\0&0&0&-1\end{vmatrix}\qquad\begin{vmatrix}t&0&1&0\\1&t&0&0\\0&1&t&0\\0&0&0&t\end{vmatrix}.\]
+% [R277] écarté : sans correction
 
-(Pas de correction dans la source.)
-
-% [R278]
-\exemple{Déterminant d'ordre 4 et déterminant antidiagonal}{R278}
-Calculer $D=\begin{vmatrix}1&0&-1&5\\0&-1&3&0\\0&1&5&1\\2&0&0&-2\end{vmatrix}$ et
-\[D_n=\begin{vmatrix}0&\cdots&0&a_n\\\vdots&\reflectbox{$\ddots$}&\reflectbox{$\ddots$}&0\\0&a_2&\reflectbox{$\ddots$}&\vdots\\a_1&0&\cdots&0\end{vmatrix}\quad\text{(matrice antidiagonale).}\]
-
-(Pas de correction dans la source.)
+% [R278] écarté : sans correction
 
 % [R289]
 \exemple{Forme factorisée d'un déterminant en $a,b,c$}{R289}
@@ -262,11 +252,7 @@ Pour tous $a,b\in\C$ :
 &=4\times\begin{vmatrix}1&2\\-1&-1\end{vmatrix}\times1=4.
 \end{aligned}\]
 
-% [R293]
-\exemple{Déterminant d'ordre 5 à paramètres}{R293}
-Calculer $D=\begin{vmatrix}a&b&b&b&b\\b&a&b&b&b\\b&b&a&b&b\\b&b&b&a&b\\b&b&b&b&a\end{vmatrix}$.
-
-(Pas de correction dans la source.)
+% [R293] écarté : sans correction
 
 % [R294]
 \exemple{Déterminant d'ordre 4 en $a,b,c$}{R294}

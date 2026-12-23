@@ -23,11 +23,11 @@ Aucune erreur (format ERREUR) repérée dans les passages de la partie I. Aucune
 - R36 : le renvoi « (Exo 16.1) » de L1 n'est pas recopié.
 
 ## Figures à extraire
-FIGURE | corps/I.tex | R3 | I.A.1 | après la remarque sur B = A + u | L1 p.1 | parallélogramme ABDC avec ses diagonales, côtés AB et CD portant u
-FIGURE | corps/I.tex | R8 | I.A.2 | après la définition de l'angle orienté (R7) | L1 p.1 | angle orienté (u, v) et sens positif
-FIGURE | corps/I.tex | R13 | I.A.3 | après la mise en garde R12 | L1 p.2 | vecteurs colinéaires u et v = (3/2)u
-FIGURE | corps/I.tex | R17 | I.B.1 | après la propriété R16 | L1 p.2 | décomposition w = x u + y v (parallélogramme)
-FIGURE | corps/I.tex | R21 | I.B.2 | après la définition des coordonnées d'un point (R20) | L4 p.2 | repère oblique, point M et ses coordonnées
-FIGURE | corps/I.tex | R21 | I.B.2 | après la figure du repère oblique | L4 p.2 | repère orthonormé, point M de coordonnées x, y
-FIGURE | corps/I.tex | R22 | I.B.2 | après les figures de R21 | L1 p.3 | repère orthonormé direct du plan
-FIGURE | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la non-unicité (R34) | L1 p.3 | point M de coordonnées polaires (r, θ) et vecteur u_θ
+FIGURE FAITE (TikZ) | corps/I.tex | R3 | I.A.1 | après la remarque sur B = A + u | L1 p.1 | parallélogramme ABDC avec ses diagonales, côtés AB et CD portant u
+FIGURE FAITE (TikZ) | corps/I.tex | R8 | I.A.2 | après la définition de l'angle orienté (R7) | L1 p.1 | angle orienté (u, v) et sens positif
+FIGURE FAITE (TikZ) | corps/I.tex | R13 | I.A.3 | après la mise en garde R12 | L1 p.2 | vecteurs colinéaires u et v = (3/2)u
+FIGURE FAITE (TikZ) | corps/I.tex | R17 | I.B.1 | après la propriété R16 | L1 p.2 | décomposition w = x u + y v (parallélogramme)
+FIGURE FAITE (TikZ) | corps/I.tex | R21 | I.B.2 | après la définition des coordonnées d'un point (R20) | L4 p.2 | repère oblique, point M et ses coordonnées
+FIGURE FAITE (TikZ) | corps/I.tex | R21 | I.B.2 | après la figure du repère oblique | L4 p.2 | repère orthonormé, point M de coordonnées x, y
+FIGURE FAITE (TikZ) | corps/I.tex | R22 | I.B.2 | après les figures de R21 | L1 p.3 | repère orthonormé direct du plan
+FIGURE FAITE (TikZ) | corps/I.tex | R35 | I.C.1 | après la mise en garde sur la non-unicité (R34) | L1 p.3 | point M de coordonnées polaires (r, θ) et vecteur u_θ
