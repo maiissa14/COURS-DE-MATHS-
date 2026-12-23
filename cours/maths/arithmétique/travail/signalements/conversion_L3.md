@@ -1,4 +1,6 @@
 # Conversion L3
 
-- L3 (arithmétique dans Z ne pas prendre la partie polynômes que arithmétique .pdf), pages 1-12 : aucune page convertie, pas de `sources/maths/arithmétique/L3.md`. Le PDF s'intitule « Arithmétique des polynômes et fractions rationnelles » (C. Bertault, MPSI) et non « Arithmétique dans Z » ; toutes ses pages traitent des polynômes et des fractions rationnelles, que la consigne demande de ne pas prendre. L'arithmétique dans Z n'y est qu'évoquée en comparaison (p. 1, 2, 5), sans contenu à reprendre.
-- À confirmer par l'utilisatrice : bon fichier déposé pour L3 ? (ou un PDF contenant une partie sur l'arithmétique dans Z est-il attendu ?)
+- L3 (arithmétique dans Z ne pas prendre la partie polynômes que arithmétique .pdf), 12 pages relues. Le PDF s'intitule « Arithmétique des polynômes et fractions rationnelles » (C. Bertault, MPSI) et non « Arithmétique dans Z ». Aucune partie sur les entiers : ni définition, ni théorème, ni preuve, ni exemple.
+- Repris dans `L3.md` : seulement les phrases de rappel sur Z des p. 2 (irréductibles, analogue des nombres premiers) et 5 (lemme d'Euclide, valuations p-adiques, unicité de la factorisation première ; PGCD et PPCM par factorisation). La p. 1 renvoie au chapitre « Arithmétique des entiers » sans contenu mathématique : non reprise.
+- Figures : aucune.
+- À confirmer par l'utilisatrice : bon fichier déposé pour L3 ?
