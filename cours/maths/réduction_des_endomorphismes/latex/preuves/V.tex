@@ -1,0 +1,144 @@
+\partieannexe{V}{Applications de la réduction}
+
+% [R171]
+\preuve{Théorème~\ref{e:R171}}{R171}
+\textit{Première preuve.} On raisonne par récurrence sur $k$. Soit $A$ une matrice diagonalisable : il existe $P\in\mathrm{GL}_n(\K)$ et $D$ diagonale telles que $A=PDP^{-1}$.
+
+Initialisation : pour $k=0$, d'une part $A^0=I_n$ ; d'autre part $PD^0P^{-1}=PI_nP^{-1}=PP^{-1}=I_n$.
+
+Hérédité : soit $k\in\N$ tel que $A^k=PD^kP^{-1}$. Montrons que $A^{k+1}=PD^{k+1}P^{-1}$. On a
+\[
+A^{k+1}=A^k\times A=PD^kP^{-1}\times PDP^{-1}=PD^kDP^{-1}=PD^{k+1}P^{-1},
+\]
+donc la propriété est héréditaire. Donc $\forall k\in\N,\ A^k=PD^kP^{-1}$.
+
+\textit{Deuxième preuve.} Comme $D=P^{-1}AP$, on a $A=PDP^{-1}$, donc
+\[
+A^k=(PDP^{-1})^k=\underbrace{(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})}_{k\text{ occurrences}}=PD^kP^{-1}.
+\]
+
+Enfin, $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$ donne $D^k=\mathrm{diag}(\lambda_1^k,\dots,\lambda_n^k)$ : $A^k$ est donc diagonalisable dans la même base que $A$.
+\finpreuve
+
+% [R176]
+\preuve{Théorème~\ref{e:R176}}{R176}
+On suppose $y_0,y_1\in\R$ et on cherche à exprimer $y_k$ en fonction de $k$. Posons $U_k=\begin{pmatrix}y_{k+1}\\y_k\end{pmatrix}$. Alors
+\[
+U_{k+1}=\begin{pmatrix}y_{k+2}\\y_{k+1}\end{pmatrix}=\begin{pmatrix}-\frac{b}{a}y_{k+1}-\frac{c}{a}y_k\\y_{k+1}\end{pmatrix}=\begin{pmatrix}-\frac{b}{a}&-\frac{c}{a}\\1&0\end{pmatrix}U_k=AU_k
+\quad\text{avec}\quad A=\begin{pmatrix}-\frac{b}{a}&-\frac{c}{a}\\1&0\end{pmatrix}.
+\]
+Par récurrence, $U_k=AU_{k-1}=A^2U_{k-2}=\dots=A^kU_0=A^k\begin{pmatrix}y_1\\y_0\end{pmatrix}$. Réduisons $A$ pour déterminer $A^k$ :
+\[
+\chi_A=\begin{vmatrix}X+\frac{b}{a}&\frac{c}{a}\\-1&X\end{vmatrix}=X^2+\frac{b}{a}X+\frac{c}{a},
+\]
+donc les racines de $\chi_A$ sont les solutions de $aX^2+bX+c=0$. Deux possibilités se présentent.
+
+(i) $A$ admet deux racines simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
+\[
+U_k=P\begin{pmatrix}\lambda_1^k&0\\0&\lambda_2^k\end{pmatrix}P^{-1}U_0.
+\]
+Ainsi il existe $\alpha,\beta\in\C$ tels que, pour tout $k\in\N$, $y_k=\alpha\lambda_1^k+\beta\lambda_2^k$.
+
+Lorsque les racines ne sont pas réelles, elles sont conjuguées, notées $\lambda$ et $\overline{\lambda}$ : il existe $(\alpha_0,\beta_0)\in\C^2$ tel que $y_k=\alpha_0\lambda^k+\beta_0\overline{\lambda}^k$. Comme $y_k\in\R$, l'égalité $y_k=\overline{y_k}$ conduit à $\beta_0=\overline{\alpha_0}$. En posant $\lambda=\rho e^{\mathrm{i}\theta}$, on obtient, pour tout $k\in\N$,
+\[
+\begin{aligned}
+y_k&=\rho^k\left(\alpha_0e^{\mathrm{i}k\theta}+\overline{\alpha_0e^{\mathrm{i}k\theta}}\right)=2\rho^k\,\mathrm{Re}\left(\alpha_0e^{\mathrm{i}k\theta}\right)\\
+&=\rho^k\bigl(\alpha\cos(k\theta)+\beta\sin(k\theta)\bigr)\quad\text{avec }\alpha,\beta\in\R.
+\end{aligned}
+\]
+
+(ii) $A$ admet une racine double $\lambda$. Comme $A\neq\lambda I_2$, on a $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
+\[
+U_k=P\begin{pmatrix}\lambda^k&k\lambda^{k-1}\\0&\lambda^k\end{pmatrix}P^{-1}U_0.
+\]
+Il existe $\alpha,\beta\in\R$ tels que, pour tout $k\in\N$, $y_k=(\alpha+k\beta)\lambda^k$.
+\finpreuve
+
+% [R177]
+\preuve{Propriété~\ref{e:R177}}{R177}
+C'est le cas $\ell=2$ du théorème~\ref{e:R178}, dont la preuve figure ci-après.
+\finpreuve
+
+% [R178]
+\preuve{Théorème~\ref{e:R178}}{R178}
+Notons $\mathcal{S}_\ell$ l'ensemble des suites de $\K^{\N}$ qui vérifient la relation $(\ast\ast)$.
+
+\textit{$\mathcal{S}_\ell$ est un espace vectoriel.} La suite nulle vérifie bien la relation $(\ast\ast)$. Soient $(y_k)_{k\in\N}$ et $(z_k)_{k\in\N}$ deux suites de $\mathcal{S}_\ell$ et $\alpha\in\K$. On pose $w_k=\alpha y_k+z_k$ pour tout $k\in\N$ et on montre que $(w_k)_{k\in\N}\in\mathcal{S}_\ell$. Pour tout $k\in\N$,
+\[
+y_{k+\ell}=a_{\ell-1}y_{k+\ell-1}+\dots+a_0y_k\,;\qquad z_{k+\ell}=a_{\ell-1}z_{k+\ell-1}+\dots+a_0z_k.
+\]
+Donc, pour tout $k\in\N$,
+\[
+\begin{aligned}
+w_{k+\ell}=\alpha y_{k+\ell}+z_{k+\ell}&=a_{\ell-1}(\alpha y_{k+\ell-1}+z_{k+\ell-1})+\dots+a_0(\alpha y_k+z_k)\\
+&=a_{\ell-1}w_{k+\ell-1}+a_{\ell-2}w_{k+\ell-2}+\dots+a_0w_k.
+\end{aligned}
+\]
+
+\textit{$\mathcal{S}_\ell$ est de dimension $\ell$.} On établit un isomorphisme entre $\mathcal{S}_\ell$ et $\K^\ell$. Considérons l'application $\Phi:\mathcal{S}_\ell\to\K^\ell$ définie par $\Phi\bigl((y_k)_{k\in\N}\bigr)=(y_0,\dots,y_{\ell-1})$, qui à une suite de $\mathcal{S}_\ell$ associe ses $\ell$ premières valeurs. Cette application est linéaire et toute suite de $\mathcal{S}_\ell$ est entièrement définie par la donnée de $\ell$ conditions initiales. Donc $\Phi$ est un isomorphisme d'espaces vectoriels, ce qui montre que $\mathcal{S}_\ell$ est de dimension $\ell$.
+\finpreuve
+
+% [R167]
+\preuve{Propriété~\ref{e:R167}}{R167}
+On transforme la relation de récurrence scalaire d'ordre $\ell$ en une récurrence vectorielle d'ordre 1. Avec les notations de l'énoncé, $U_{k+1}=AU_k$ pour tout entier $k$, donc $U_k=A^kU_0$. Ceci invite à réduire $A$ pour calculer $A^k$. On remarque que le polynôme caractéristique de $A$ n'est autre que $X^\ell-a_{\ell-1}X^{\ell-1}-\dots-a_1X-a_0$.
+
+Supposons maintenant que $A$ admet $\ell$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in\mathrm{GL}_\ell(\K)$ tels que
+\[
+\begin{pmatrix}y_{k+\ell-1}\\y_{k+\ell-2}\\\vdots\\y_k\end{pmatrix}
+=P\begin{pmatrix}\lambda_1^k&&\\&\ddots&\\&&\lambda_\ell^k\end{pmatrix}P^{-1}
+\begin{pmatrix}y_{\ell-1}\\y_{\ell-2}\\\vdots\\y_0\end{pmatrix}.
+\]
+Ainsi $y_k$ est une combinaison linéaire des $\lambda_i^k$, et l'ensemble des suites vérifiant la relation $(\ast\ast)$ est
+\[
+\mathrm{Vect}\bigl(k\mapsto\lambda_1^k,\dots,k\mapsto\lambda_\ell^k\bigr).
+\]
+Comme cette famille est génératrice et qu'elle comporte $\ell=\dim(\mathcal{S}_\ell)$ vecteurs, c'est une base de $\mathcal{S}_\ell$.
+\finpreuve
+
+% [R180]
+\preuve{Théorème~\ref{e:R180}}{R180}
+Soient $A\in\mathcal{M}_n(\K)$ une matrice diagonalisable et $P\in\mathrm{GL}_n(\K)$ telle que $D=P^{-1}AP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$. Alors
+\[
+U'=AU\iff U'=PDP^{-1}U\iff P^{-1}U'=DP^{-1}U\iff W'=DW\quad\text{avec }W=P^{-1}U.
+\]
+Ainsi, en notant $w_1,\dots,w_n$ les composantes de $W$, pour tout $i\in\intn{1}{n}$, $w_i'(t)=\lambda_iw_i(t)$, donc $w_i(t)=\gamma_ie^{\lambda_it}$ avec $\gamma_i\in\K$. D'où
+\[
+U(t)=PW(t)=P\begin{pmatrix}\gamma_1e^{\lambda_1t}\\\vdots\\\gamma_ne^{\lambda_nt}\end{pmatrix}=\gamma_1e^{\lambda_1t}V_1+\dots+\gamma_ne^{\lambda_nt}V_n,
+\]
+où $V_1,\dots,V_n$ sont les colonnes de $P$.
+\finpreuve
+
+% [R184]
+\preuve{Théorème~\ref{e:R184}}{R184}
+On se ramène à un système d'ordre 1 en posant $U=\begin{pmatrix}x\\x'\end{pmatrix}$ :
+\[
+\begin{pmatrix}x'\\x''\end{pmatrix}=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}\begin{pmatrix}x\\x'\end{pmatrix},\quad\text{soit}\quad U'=AU\quad\text{avec}\quad A=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}.
+\]
+Les valeurs propres de $A$ sont les racines de l'équation caractéristique $aX^2+bX+c=0$. Trois cas sont envisageables.
+
+(i) Si $A$ admet deux valeurs propres réelles distinctes $\lambda_1$ et $\lambda_2$, alors $A$ est diagonalisable : il existe $P\in\mathrm{GL}_2(\R)$ telle que $A=PDP^{-1}$ avec $D=\mathrm{diag}(\lambda_1,\lambda_2)$. Alors
+\[
+U(t)=\begin{pmatrix}x(t)\\x'(t)\end{pmatrix}=\gamma_1e^{\lambda_1t}V_1+\gamma_2e^{\lambda_2t}V_2.
+\]
+Donc $x$ est combinaison linéaire de $t\mapsto e^{\lambda_1t}$ et de $t\mapsto e^{\lambda_2t}$.
+
+(ii) Si $A$ admet deux valeurs propres complexes non réelles conjuguées $\lambda$ et $\overline{\lambda}$, alors $A$ est diagonalisable. On peut donc écrire $x(t)=z_1e^{\lambda t}+z_2e^{\overline{\lambda}t}$ avec $(z_1,z_2)\in\C^2$. Écrivons $\lambda=a_1+\mathrm{i}\,\omega$ avec $\omega\neq0$. Comme les solutions recherchées sont réelles, on a en particulier
+\[
+x(0)=z_1+z_2\in\R\,;\qquad x\left(\frac{\pi}{2\omega}\right)=\mathrm{i}\,e^{\frac{a_1\pi}{2\omega}}(z_1-z_2)\in\R.
+\]
+Ceci conduit à $z=z_1=\overline{z_2}$, puis, avec $(\gamma_1,\gamma_2)\in\R^2$,
+\[
+x(t)=e^{a_1t}\left(ze^{\mathrm{i}\omega t}+\overline{ze^{\mathrm{i}\omega t}}\right)=2e^{a_1t}\,\mathrm{Re}\left(ze^{\mathrm{i}\omega t}\right)=e^{a_1t}\bigl(\gamma_1\cos(\omega t)+\gamma_2\sin(\omega t)\bigr).
+\]
+Ainsi $x$ est une combinaison linéaire (à coefficients réels) de $t\mapsto e^{a_1t}\cos(\omega t)$ et $t\mapsto e^{a_1t}\sin(\omega t)$.
+
+(iii) Si $A$ admet une valeur propre double $\lambda$, alors $A$ n'est pas diagonalisable : en effet, $A$ serait alors semblable, donc égale, à $\lambda I_2$, ce qui n'est pas possible au vu de la forme de $A$. Elle est cependant trigonalisable : il existe même $P\in\mathrm{GL}_2(\R)$ telle que $T=P^{-1}AP$ avec $T=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$. Alors
+\[
+U'=AU\iff U'=PTP^{-1}U\iff P^{-1}U'=TP^{-1}U\iff W'=TW\quad\text{avec }W=P^{-1}U.
+\]
+Le nouveau système est de la forme
+\[
+\begin{cases}w_1'(t)=\lambda w_1(t)+w_2(t)\\w_2'(t)=\lambda w_2(t)\end{cases}
+\]
+On trouve $w_2(t)=\gamma_1e^{\lambda t}$, puis $w_1'(t)=\lambda w_1(t)+\gamma_1e^{\lambda t}$, donc $y(t)=(\gamma_1t+\gamma_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
+\finpreuve
