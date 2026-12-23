@@ -1,0 +1,20 @@
+\partieannexe{II}{Opérations élémentaires et systèmes linéaires}
+
+% [R80]
+\begin{methode}{Algorithme de Gauss (forme réduite hors programme PTSI)}{R80}
+\seraccrocheA{II.B.3}
+\Pour mettre une matrice $A\in\mathcal{M}_{n,p}(\K)$ sous forme échelonnée, puis échelonnée réduite, à l'aide d'opérations élémentaires sur les lignes :
+
+\textbf{A. Forme échelonnée.}
+\begin{enumerate}
+\item \textbf{Choix du pivot.} Inspecter la première colonne. Si elle ne contient que des zéros, passer au point 3. Sinon, choisir un terme non nul, le \textbf{pivot} ; si c'est un terme $a_{i,1}$ avec $i\neq1$, échanger les lignes ($L_1\leftrightarrow L_i$).
+\item \textbf{Élimination.} Sans toucher à la ligne $1$, effectuer pour $i=2,\dots,n$ l'opération $L_i\leftarrow L_i-\frac{a_{i,1}}{a_{1,1}}L_1$ (les coefficients étant ceux de la matrice obtenue après le point 1).
+\item \textbf{Boucle.} Conserver la première colonne. Si le coefficient d'indice $(1,1)$ est non nul, conserver aussi la première ligne et recommencer au point 1 sur la sous-matrice $(n-1)\times(p-1)$ ; sinon, recommencer au point 1 sur la sous-matrice $n\times(p-1)$. Continuer jusqu'à obtenir une matrice échelonnée.
+\end{enumerate}
+
+\textbf{B. Forme échelonnée réduite.}
+\begin{enumerate}
+\item \textbf{Homothéties.} Multiplier chaque ligne non nulle par l'inverse de son premier élément non nul : les pivots valent alors $1$.
+\item \textbf{Élimination.} Éliminer les termes situés au-dessus des pivots, en procédant à partir du bas à droite de la matrice.
+\end{enumerate}
+\end{methode}
