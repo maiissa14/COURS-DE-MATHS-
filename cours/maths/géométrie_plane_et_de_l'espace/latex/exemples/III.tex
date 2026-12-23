@@ -1,0 +1,162 @@
+\partieannexe{III}{Droites du plan}
+
+% [R117]
+\exemple{Droite passant par deux points des axes}{R117}
+Soient $x_A$ et $y_B$ deux réels non nuls. La droite passant par $A(x_A,0)$ et $B(0,y_B)$ a pour équation
+\[ \frac{x}{x_A}+\frac{y}{y_B}=1. \]
+En effet cette équation est l'équation d'une droite puisque $\left(\dfrac1{x_A},\dfrac1{y_B}\right)\neq(0,0)$ et cette droite contient évidemment $A$ et $B$.
+
+% [R118]
+\exemple{Équation de la droite \texorpdfstring{$(AB)$}{(AB)}}{R118}
+Déterminons une équation cartésienne de la droite $(AB)$ où $A(1,-2)$ et $B(2,1)$.
+\[ \begin{aligned}
+M(x,y)\in(AB)&\iff[\overrightarrow{AM},\overrightarrow{AB}]=0\iff\begin{vmatrix}x-1&1\\y+2&3\end{vmatrix}=0\\
+&\iff3x-y=5.
+\end{aligned} \]
+
+% [R119]
+\exemple{Droite définie par un point et un vecteur normal}{R119}
+Déterminons une équation cartésienne de la droite $\mathcal D$ passant par le point $A(-1,2)$ et de vecteur normal $\vec n(2,3)$.
+\[ \begin{aligned}
+M(x,y)\in\mathcal D&\iff\overrightarrow{AM}\cdot\vec n=0\iff\begin{pmatrix}x+1\\y-2\end{pmatrix}\cdot\begin{pmatrix}2\\3\end{pmatrix}=0\\
+&\iff2x+3y=4.
+\end{aligned} \]
+
+% [R120]
+\exemple{Équations cartésiennes de trois droites}{R120}
+Déterminer pour chacune des droites suivantes une équation cartésienne :
+\begin{enumerate}[nosep]
+\item $\mathcal D$ passant par $A(2,3)$ et $B(-1,4)$ ;
+\item $\mathcal D$ passant par $A(2,1)$ et dirigée par $\vec u(-3,-1)$ ;
+\item $\mathcal D$ passant par $A(2,1)$ et orthogonale à l'axe des ordonnées.
+\end{enumerate}
+\textit{Solution.}
+\begin{enumerate}
+\item La droite $\mathcal D$ passant par $A(2,3)$ et $B(-1,4)$ admet pour équation cartésienne :
+\[ [\overrightarrow{AM},\overrightarrow{AB}]=0\iff\begin{vmatrix}x-2&-3\\y-3&1\end{vmatrix}=0\iff x+3y-11=0. \]
+\item La droite $\mathcal D$ passant par $A(2,1)$ et dirigée par $\vec u(-3,-1)$ admet pour équation cartésienne :
+\[ [\overrightarrow{AM},\vec u]=0\iff\begin{vmatrix}x-2&-3\\y-1&-1\end{vmatrix}=0\iff-x+3y-1=0. \]
+\item La droite $\mathcal D$ passant par $A(2,1)$ et orthogonale à l'axe des ordonnées admet pour équation cartésienne :
+\[ \overrightarrow{AM}\cdot\vec\jmath=0\iff(x-2)\times0+(y-1)\times1=0\iff y-1=0. \]
+\end{enumerate}
+
+% [R122]
+\exemple{Point et vecteur directeur de la droite \texorpdfstring{$x+2y=5$}{x+2y=5}}{R122}
+Déterminons un système d'équations paramétriques de la droite $\mathcal D$ d'équation $x+2y=5$.
+\begin{itemize}[nosep]
+\item Le couple $(1,2)$ est solution particulière de l'équation. Donc le point $A(1,2)$ appartient à $\mathcal D$.
+\item L'équation homogène associée est $x+2y=0$. Le couple $(2,-1)$ est une solution non nulle de cette équation, par conséquent le vecteur $\vec u(2,-1)$ est un vecteur directeur de $\mathcal D$.
+\end{itemize}
+
+% [R125]
+\exemple{Équation cartésienne d'une droite paramétrée}{R125}
+Déterminons une équation cartésienne de la droite $\mathcal D$ paramétrée par
+\[ \left\{\begin{aligned}x&=1+2t\\ y&=1+t.\end{aligned}\right. \]
+Un repère de cette droite est $A(1,1)$, $\vec u(2,1)$. Par conséquent, une équation cartésienne de $\mathcal D(A;\vec u)$ est donnée par :
+\[ \begin{aligned}
+M(x,y)\in\mathcal D&\iff[\overrightarrow{AM},\vec u]=0\iff\begin{vmatrix}x-1&2\\y-1&1\end{vmatrix}=0\\
+&\iff x-2y=-1.
+\end{aligned} \]
+
+% [R126]
+\exemple{Représentations paramétriques de deux droites}{R126}
+Déterminer une représentation paramétrique des droites $\mathcal D_1:3x+y-2=0$ et $\mathcal D_2:y-1=0$.
+
+\textit{Solution.} Nous allons traiter chacun des deux exemples avec des méthodes différentes.
+
+\textbf{Droite $\mathcal D_1:3x+y-2=0$.}
+
+\textit{Première méthode.} La droite $\mathcal D_1$ admet pour vecteur directeur $\vec u(-1,3)$ et passe par le point $A(0,2)$, donc elle est caractérisée par la représentation paramétrique suivante :
+\[ \left\{\begin{aligned}x&=-t\\ y&=2+3t,\end{aligned}\right.\qquad t\in\R. \]
+
+\textit{Deuxième méthode.} En posant $x=t$, on obtient $y=2-3t$, d'où la représentation paramétrique suivante (équivalente à la première) :
+\[ \left\{\begin{aligned}x&=t\\ y&=2-3t,\end{aligned}\right.\qquad t\in\R. \]
+
+\textbf{Droite $\mathcal D_2:y-1=0$.}
+
+\textit{Première méthode.} La droite $\mathcal D_2$ admet pour vecteur directeur $\vec u(1,0)$ et passe par le point $A(0,1)$, donc elle est caractérisée par la représentation paramétrique suivante :
+\[ \left\{\begin{aligned}x&=t\\ y&=1,\end{aligned}\right.\qquad t\in\R. \]
+
+\textit{Deuxième méthode.} En posant $x=t$, puisque l'on a $y=1$, on obtient immédiatement la même représentation paramétrique que précédemment.
+
+\textbf{Mise en garde :} on ne pouvait pas ici poser $y=t$ puisque la droite est parallèle à l'axe des abscisses.
+
+% [R127]
+\exemple{Équation cartésienne par deux méthodes}{R127}
+Déterminer une équation cartésienne de la droite
+\[ \mathcal D:\left\{\begin{aligned}x&=3+4t\\ y&=2-t,\end{aligned}\right.\qquad t\in\R. \]
+
+\textit{Première méthode.} Le vecteur $\vec u(4,-1)$ étant un vecteur directeur de $\mathcal D$ et $A(3,2)$ étant un point de $\mathcal D$, une équation cartésienne de $\mathcal D$ est de la forme :
+\[ [\overrightarrow{AM},\vec u]=\begin{vmatrix}x-3&4\\y-2&-1\end{vmatrix}=0\iff x+4y-11=0. \]
+
+\textit{Deuxième méthode.} On élimine le paramètre $t$ entre les deux équations en remarquant que $t=2-y$, ce qui donne :
+\[ x=3+4(2-y)\iff x+4y-11=0. \]
+
+% [R131]
+\exemple{Droites perpendiculaires, strictement parallèles}{R131}
+Déterminer si les droites suivantes sont confondues, parallèles ou perpendiculaires :
+\begin{enumerate}[nosep]
+\item $\mathcal D_1:3x+5y-2=0$ et $\mathcal D_2:-5x+3y+1=0$ ;
+\item $\mathcal D_1:x-y-2=0$ et $\mathcal D_2:-2x+2y+3=0$.
+\end{enumerate}
+\textit{Solution.}
+\begin{enumerate}
+\item Les droites $\mathcal D_1$ et $\mathcal D_2$ sont perpendiculaires car leurs vecteurs normaux respectifs $\vec n_1$ et $\vec n_2$ sont orthogonaux, puisqu'ils vérifient :
+\[ \vec n_1\cdot\vec n_2=\begin{pmatrix}3\\5\end{pmatrix}\cdot\begin{pmatrix}-5\\3\end{pmatrix}=0. \]
+\item Les droites $\mathcal D_1$ et $\mathcal D_2$ sont strictement parallèles car leurs vecteurs normaux respectifs $\vec n_1$ et $\vec n_2$ vérifient :
+\[ [\vec n_1,\vec n_2]=\begin{vmatrix}1&-2\\-1&2\end{vmatrix}=0, \]
+mais $A(2,0)\in\mathcal D_1$ et $A(2,0)\notin\mathcal D_2$.
+\end{enumerate}
+
+% [R150]
+\exemple{Projeté orthogonal sur la droite \texorpdfstring{$2x+y=3$}{2x+y=3}}{R150}
+Soient $\mathcal D$ la droite d'équation cartésienne $2x+y=3$ et $M_0(2,3)$.
+Le vecteur $\vec n(2,1)$ est normal à la droite $\mathcal D$ donc est un vecteur directeur de la perpendiculaire à $\mathcal D$ passant par $M_0$. En notant $H(x_H,y_H)$ le projeté orthogonal de $M_0$ sur $\mathcal D$, il existe $t\in\R$ tel que :
+\[ x_H=2+2t\qquad\text{et}\qquad y_H=3+t. \]
+Le point $H$ appartient à la droite $\mathcal D$ donc :
+\[ 2(2+2t)+(3+t)=3\qquad\text{d'où}\qquad t=-\frac45, \]
+ce qui donne $x_H=\dfrac25$ et $y_H=\dfrac{11}5$.
+
+% [R151]
+\exemple{Projeté orthogonal sur la droite \texorpdfstring{$x-2y=1$}{x-2y=1}}{R151}
+Déterminons le projeté orthogonal de $M_0(x_0,y_0)$ sur la droite $\mathcal D$ d'équation $x-2y=1$.
+\begin{enumerate}
+\item $H$ appartient à la droite $(M_0H)$, perpendiculaire à $\mathcal D$ passant par $M_0$ ; il en résulte qu'il existe $t\in\R$ tel que
+\[ \left\{\begin{aligned}x_H&=x_0+t\\ y_H&=y_0-2t.\end{aligned}\right. \]
+\item Comme $(x_H,y_H)$ vérifie en outre l'équation de $\mathcal D$, il vient
+\[ (x_0+t)-2(y_0-2t)=1\iff5t=1+2y_0-x_0. \]
+\end{enumerate}
+Ainsi, $t=\dfrac{-x_0+2y_0+1}{5}$. En réinjectant dans l'expression de $x_H$ et $y_H$, on trouve que $H$ est le point de coordonnées :
+\[ \left\{\begin{aligned}x_H&=\dfrac{4x_0+2y_0+1}{5}\\[1mm] y_H&=\dfrac{2x_0+2y_0-2}{5}.\end{aligned}\right. \]
+
+% [R152]
+\exemple{Projeté orthogonal sur la droite \texorpdfstring{$x-y=0$}{x-y=0}}{R152}
+Déterminer les coordonnées du projeté orthogonal du point $M_0(1,0)$ sur la droite $\mathcal D:x-y=0$.
+
+\textit{Solution.} Les coordonnées $(x_H,y_H)$ du projeté orthogonal $H$ du point $M_0(1,0)$ sur la droite $\mathcal D$ sont déterminées par :
+\[ \left\{\begin{aligned}&x_H-y_H=0\\ &[\overrightarrow{M_0H},\vec n]=\begin{vmatrix}x_H-1&1\\y_H&-1\end{vmatrix}=-x_H+1-y_H=0\end{aligned}\right.\iff x_H=y_H=\frac12. \]
+
+% [R158]
+\exemple{Distance à la droite \texorpdfstring{$2x+y=3$}{2x+y=3}}{R158}
+Calculons la distance du point $M_0(2,3)$ à la droite $\mathcal D$ d'équation $2x+y=3$, c'est-à-dire la longueur $M_0H$. En reprenant le paramétrage de l'exemple page~\pageref{ex:R150}, le vecteur $\overrightarrow{M_0H}$ a pour coordonnées $(2t,t)$ avec $t=-\dfrac45$, puis :
+\[ M_0H=\sqrt{(2t)^2+t^2}=|t|\sqrt{2^2+1^2}=\frac{4\sqrt5}{5}. \]
+
+% [R159]
+\exemple{Distance à la droite \texorpdfstring{$x-2y=1$}{x-2y=1}}{R159}
+Déterminons la distance du point $M_0(x_0,y_0)$ à la droite $\mathcal D$ d'équation $x-2y=1$ en fonction de $x_0$ et $y_0$. Comme $\mathcal D$ est donnée par une équation cartésienne, nous utilisons l'expression de la distance à partir de cette équation :
+\[ d(M_0,\mathcal D)=\frac{|x_0-2y_0-1|}{\sqrt5}. \]
+
+% [R160]
+\exemple{Distance à la droite \texorpdfstring{$3x+4y-2=0$}{3x+4y-2=0} par trois méthodes}{R160}
+Calculer la distance du point $M_0(1,2)$ à la droite $\mathcal D:3x+4y-2=0$.
+
+\textit{Solution.} Nous allons utiliser trois méthodes pour déterminer cette distance.
+
+\textit{Première méthode.} En remarquant que la droite $\mathcal D$ passe par $A(2,-1)$ et qu'elle est dirigée par $\vec u(-4,3)$, on obtient :
+\[ d(M_0,\mathcal D)=\frac{\big|[\overrightarrow{AM_0},\vec u]\big|}{\lVert\vec u\rVert}=\frac{\left|\begin{vmatrix}-1&-4\\3&3\end{vmatrix}\right|}{\sqrt{(-4)^2+3^2}}=\frac95. \]
+
+\textit{Deuxième méthode.} En remarquant que la droite $\mathcal D$ passe par $A(2,-1)$ et qu'elle admet pour vecteur normal $\vec n(3,4)$, on obtient :
+\[ d(M_0,\mathcal D)=\frac{|\overrightarrow{AM_0}\cdot\vec n|}{\lVert\vec n\rVert}=\frac{\left|\begin{pmatrix}-1\\3\end{pmatrix}\cdot\begin{pmatrix}3\\4\end{pmatrix}\right|}{\sqrt{3^2+4^2}}=\frac95. \]
+
+\textit{Troisième méthode.} En utilisant l'équation cartésienne de la droite $\mathcal D$, on trouve immédiatement :
+\[ d(M_0,\mathcal D)=\frac{|3\times1+4\times2-2|}{\sqrt{3^2+4^2}}=\frac95. \]
