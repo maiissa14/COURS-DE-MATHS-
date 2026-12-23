@@ -1,0 +1,45 @@
+\partieannexe{II}{PGCD et PPCM}
+
+% [R37]
+\begin{methode}{Déterminer un PGCD}{R37}
+\seraccrocheA{II.A.2}
+\Pour déterminer en pratique le PGCD de deux entiers $a$ et $b$ non tous les deux nuls, il suffit d'exhiber un diviseur $d$ commun à $a$ et $b$ qui vérifie l'implication :
+\[\forall n\in\N\quad (n\mid a \text{ et } n\mid b)\implies n\mid d.\]
+L'implication réciproque (indispensable pour déterminer le PGCD d'après le théorème~\ref{e:R35}) est alors une conséquence immédiate du fait que $d$ divise $a$ et $b$.
+\end{methode}
+
+% [R50]
+\begin{methode}{Déterminer un PPCM}{R50}
+\seraccrocheA{II.B.2}
+\Pour déterminer en pratique le PPCM de deux entiers non nuls $a$ et $b$, il suffit d'exhiber un multiple $m$ commun à $a$ et $b$ qui vérifie l'implication :
+\[\forall n\in\N\quad (a\mid n \text{ et } b\mid n)\implies m\mid n.\]
+L'implication réciproque est alors une conséquence immédiate du fait que $a$ et $b$ divisent $m$.
+\end{methode}
+
+% [R54]
+\begin{methode}{Algorithme d'Euclide en Python}{R54}
+\seraccrocheA{II.C.1}
+\Pour calculer un PGCD à l'aide du lemme~\ref{e:R33} et de la division euclidienne : si $b$ est non nul, le PGCD de $a$ et $b$ est le même que celui de $b$ et du reste $r$ de la division euclidienne de $a$ par $b$. Il suffit donc de remplacer $(a,b)$ par $(b,r)$ et de recommencer.
+\begin{verbatim}
+def pgcd(a,b):
+   while b != 0:
+      (a,b) = (b,a%b)
+   return a
+\end{verbatim}
+\end{methode}
+
+% [R55]
+\begin{methode}{Algorithme d'Euclide à la main}{R55}
+\seraccrocheA{II.C.1}
+\Pour calculer le PGCD de $a,b\in\N^*$, on peut supposer $a\ge b$. On calcule des divisions euclidiennes successives. Le PGCD sera le dernier reste non nul.
+
+Dans la suite, on note $a_0=a$, $a_1=b$, puis $a_2,a_3,\ldots,a_N$ les restes successifs non nuls, et $q_1,q_2,\ldots$ les quotients successifs.
+\begin{itemize}
+\item Division de $a_0$ par $a_1$ : $a_0=a_1q_1+a_2$. Par le lemme~\ref{e:R33}, $a\wedge b=a_1\wedge a_2$, et si $a_2=0$ alors $a\wedge b=b$ ; sinon on continue :
+\item $a_1=a_2q_2+a_3$, \quad $a\wedge b=a_1\wedge a_2=a_2\wedge a_3$,
+\item $a_2=a_3q_3+a_4$, \quad $a\wedge b=a_3\wedge a_4$,
+\item \ldots
+\item $a_{N-2}=a_{N-1}q_{N-1}+a_N$, \quad $a\wedge b=a_{N-1}\wedge a_N$,
+\item $a_{N-1}=a_Nq_{N-1}+0$, \quad $a\wedge b=a_N\wedge0=a_N$.
+\end{itemize}
+\end{methode}

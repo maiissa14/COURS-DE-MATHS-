@@ -1,0 +1,218 @@
+\section{PGCD et PPCM}
+
+Cette partie étudie les diviseurs communs et les multiples communs de deux entiers, puis l'algorithme d'Euclide.
+
+\subsection{PGCD de deux entiers}
+
+\subsubsection{Définition du PGCD}
+
+% [R26]
+\begin{propriete}{Existence du plus grand diviseur commun}{R26}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls. Alors l'ensemble $\mathcal{D}(a)\cap\mathcal{D}(b)$ des diviseurs communs à $a$ et $b$ possède un plus grand élément, et celui-ci est supérieur ou égal à $1$.
+\end{propriete}
+\principe{montrer que l'ensemble des diviseurs communs est une partie de $\Z$ non vide, puis qu'elle est majorée.}
+\renvoipreuve{R26}
+
+% [R27]
+\begin{defn}{PGCD de deux entiers naturels}{R27}
+Soient $a$ et $b$ deux entiers naturels \emph{non tous les deux nuls}. On appelle \textbf{PGCD} de $a$ et $b$, noté $a\wedge b$, le plus grand des diviseurs communs à $a$ et $b$.
+\end{defn}
+
+On rencontre aussi la notation $\mathrm{pgcd}(a,b)$ ; dans la suite, on note $a\wedge b$.
+
+% [R28]
+\begin{encadre}{Remarque}
+Deux entiers naturels non tous les deux nuls ont toujours un PGCD supérieur ou égal à $1$.
+\end{encadre}
+
+% [R29]
+\renvoiexemple{R29}{PGCD par les listes de diviseurs}
+
+% [R30]
+\renvoiexemple{R30}{trois calculs de PGCD}
+
+% [R31]
+\renvoiexemple{R31}{PGCD avec zéro}
+
+% [R32]
+\renvoiexemple{R32}{PGCD avec un multiple et avec un}
+
+\subsubsection{Caractérisation du PGCD par la divisibilité}
+
+% [R33]
+\begin{lemme}{Diviseurs communs et division}{R33}
+Soient $a$ et $b$ deux entiers naturels, avec $b\neq0$. On suppose que $a=bq+r$, où $q$ et $r$ sont des entiers naturels. Alors
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(b)\cap\mathcal{D}(r)\]
+et, en particulier, $a\wedge b=b\wedge r$.
+\end{lemme}
+\principe{montrer que les diviseurs communs à $a$ et $b$ sont exactement les diviseurs communs à $b$ et $r$, à l'aide des relations $a=bq+r$ et $r=a-bq$ ; les plus grands d'entre eux sont alors égaux.}
+\renvoipreuve{R33}
+
+% [R34]
+\begin{encadre}{Remarque}
+Soient $a,b\in\N^*$. Pour tout $q\in\Z$, on a $a\wedge b=b\wedge(a-qb)$ (lorsque $a-qb<0$, le PGCD est à prendre au sens de la définition~\ref{e:R41}). Pour optimiser l'algorithme d'Euclide, on choisit pour $q$ le quotient de la division euclidienne de $a$ par $b$.
+\end{encadre}
+
+% [R35]
+\begin{thm}{Caractérisation du PGCD}{R35}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d$ leur PGCD. Alors $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire :
+\[\forall n\in\N\quad (n\mid a \text{ et } n\mid b)\iff n\mid d. \qquad (*)\]
+Le PGCD de $a$ et $b$ est le seul élément $d\in\N^*$ à vérifier l'équivalence $(*)$.
+\end{thm}
+\principe{démontrer par récurrence forte sur $b$ la propriété $\mathcal{H}_b$ : « pour tout $a$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$ », en utilisant la division euclidienne de $a$ par $b$.}
+\renvoipreuve{R35}
+
+% [R36]
+\begin{encadre}{Remarque (convention)}
+Si $a=b=0$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\Z=\mathcal{D}(0)$. On peut donc poser, par convention, $0\wedge0=0$, ce qui permet d'avoir, dans tous les cas :
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b).\]
+\end{encadre}
+
+% [R37]
+\renvoimethode{R37}{déterminer un PGCD}
+
+% [R38]
+\begin{prop}{Factorisation dans un PGCD}{R38}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $k\in\N^*$. Alors :
+\[(ka)\wedge(kb)=k\,(a\wedge b).\]
+\end{prop}
+\principe{noter $d$ le quotient de $(ka)\wedge(kb)$ par $k$, puis vérifier que $d$ divise $a$ et $b$ et que, pour tout $n\in\N$, $(n\mid a \text{ et } n\mid b)\implies n\mid d$.}
+\renvoipreuve{R38}
+
+% [R39]
+\begin{encadre}{Remarque}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d=a\wedge b$. D'après la définition~\ref{e:R27}, $d$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de l'ordre naturel $\le$ de $\N$. De plus, on a l'implication :
+\[n\in\mathcal{D}(a)\cap\mathcal{D}(b)\implies n\mid d,\]
+donc $d$ est aussi le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de la divisibilité. Ainsi, le PGCD de $a$ et $b$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ à la fois pour l'ordre naturel et pour la relation de divisibilité.
+\end{encadre}
+
+% [R40]
+\begin{encadre}{Remarque}
+En revanche, lorsque $a=b=0$, parmi les diviseurs communs à $a$ et $b$ (c'est-à-dire tous les entiers), il n'en existe pas de plus grand pour l'ordre naturel de $\N$, mais $0$ est bien le plus grand d'entre eux pour la relation de divisibilité. La convention $0\wedge0=0$ prend alors tout son sens.
+\end{encadre}
+
+\subsubsection{Extension aux entiers relatifs}
+
+Les diviseurs et les multiples d'un entier $a$ sont les mêmes que ceux de $-a$. On peut donc étendre la définition du PGCD aux entiers relatifs.
+
+% [R41]
+\begin{defn}{PGCD de deux entiers relatifs}{R41}
+Soient $a$ et $b$ deux entiers relatifs. On appelle \textbf{PGCD} de $a$ et $b$, noté $a\wedge b$, le PGCD de $|a|$ et $|b|$.
+\end{defn}
+
+% [R42]
+\begin{defn}{Plus grand diviseur commun dans \texorpdfstring{$\Z$}{Z}}{R42}
+Soient $a,b\in\Z$ deux entiers non tous les deux nuls. On appelle \textbf{plus grand diviseur commun} de $a$ et $b$, noté $a\wedge b$, le plus grand entier qui divise à la fois $a$ et $b$.
+\end{defn}
+
+% [R43]
+\begin{propriete}{Caractérisation du PGCD dans \texorpdfstring{$\Z$}{Z}}{R43}
+Soient $a$ et $b$ deux entiers relatifs. Leur PGCD est l'unique entier naturel $d$ tel que $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire tel que $d$ divise $a$ et $b$ et :
+\[\forall n\in\Z\quad (n\mid a \text{ et } n\mid b)\implies n\mid d.\]
+\end{propriete}
+
+\subsection{PPCM de deux entiers}
+
+\subsubsection{Définition du PPCM}
+
+% [R44]
+\begin{defn}{PPCM de deux entiers naturels}{R44}
+Soient $a$ et $b$ deux entiers naturels non nuls. On appelle \textbf{PPCM} de $a$ et $b$, noté $a\vee b$, le plus petit des multiples \emph{strictement positifs} communs à $a$ et $b$.
+\end{defn}
+\principe{montrer que l'ensemble des multiples communs strictement positifs est une partie non vide de $\N$.}
+\renvoipreuve{R44}
+
+On rencontre aussi la notation $\mathrm{ppcm}(a,b)$ ; dans la suite, on note $a\vee b$.
+
+% [R45]
+\renvoiexemple{R45}{un calcul de PPCM}
+
+% [R46]
+\begin{encadre}{Remarque}
+Soient $a$ et $b$ des entiers naturels non nuls. Le PGCD de $a$ et $b$ est le plus grand des diviseurs positifs communs à $a$ et $b$, aussi bien pour l'ordre naturel de $\N^*$ que pour la divisibilité. Le PPCM est le plus petit des multiples strictement positifs communs à $a$ et $b$. Mais est-il aussi le plus petit pour l'ordre de divisibilité, c'est-à-dire a-t-on :
+\[\forall n\in\N\quad (a\mid n \text{ et } b\mid n)\iff a\vee b\mid n\ ?\]
+Le théorème~\ref{e:R47} répond (positivement) à la question.
+\end{encadre}
+
+\subsubsection{Caractérisation du PPCM par la divisibilité}
+
+% [R47]
+\begin{thm}{Caractérisation du PPCM}{R47}
+Soient $a$ et $b$ des entiers naturels non nuls et $m$ leur PPCM. Les multiples de $m$ sont exactement les multiples communs à $a$ et $b$, c'est-à-dire :
+\[\forall n\in\N\quad (a\mid n \text{ et } b\mid n)\iff m\mid n. \qquad (*)\]
+Le PPCM de $a$ et $b$ est le seul élément $m\in\N$ à vérifier l'équivalence $(*)$.
+\end{thm}
+\principe{montrer que le reste de la division euclidienne par $m$ de tout multiple commun à $a$ et $b$ est nul.}
+\renvoipreuve{R47}
+
+% [R48]
+\begin{encadre}{Mise en garde}
+Si $a\mid n$ et $b\mid n$, il serait faux de penser que $ab\mid n$. C'est en revanche vrai lorsque $a$ et $b$ sont premiers entre eux (voir l'énoncé~\ref{e:R100}).
+\end{encadre}
+
+% [R49]
+\renvoiexemple{R49}{un produit qui ne divise pas}
+
+% [R50]
+\renvoimethode{R50}{déterminer un PPCM}
+
+% [R51]
+\begin{propriete}{Factorisation dans un PPCM}{R51}
+Soient $a,b,k\in\N^*$. Alors :
+\[(ka)\vee(kb)=k\,(a\vee b).\]
+\end{propriete}
+\principe{poser $m=a\vee b$, puis montrer que $km$ est un multiple commun à $ka$ et $kb$ qui divise tout multiple commun à $ka$ et $kb$.}
+\renvoipreuve{R51}
+
+\subsubsection{Extension aux entiers relatifs}
+
+% [R52]
+\begin{defn}{PPCM de deux entiers relatifs}{R52}
+Soient $a$ et $b$ deux entiers relatifs non nuls. On appelle \textbf{PPCM} de $a$ et $b$ le PPCM de $|a|$ et $|b|$. En le notant $m$, on a alors :
+\[\forall n\in\Z\quad (a\mid n \text{ et } b\mid n)\iff m\mid n.\]
+\end{defn}
+
+% [R53]
+\begin{encadre}{Remarque (convention)}
+Lorsque $a=0$ ou $b=0$, on pose par convention $a\vee b=0$, et la propriété caractéristique
+\[\forall n\in\Z\quad (a\mid n \text{ et } b\mid n)\iff a\vee b\mid n\]
+est encore vérifiée.
+\end{encadre}
+
+\subsection{Algorithme d'Euclide}
+
+\subsubsection{Principe et programme Python}
+
+L'algorithme d'Euclide permet de calculer un PGCD à l'aide du lemme~\ref{e:R33} et de la division euclidienne.
+
+% [R54]
+\renvoimethode{R54}{algorithme d'Euclide en Python}
+
+% [R55]
+\renvoimethode{R55}{algorithme d'Euclide à la main}
+
+% [R56]
+\renvoiexemple{R56}{algorithme d'Euclide sur 782 et 221}
+
+% [R57,R58]
+\renvoiexemple{R57}{algorithme d'Euclide sur 600 et 124}
+
+% [R59]
+\renvoiexemple{R59}{algorithme d'Euclide sur 9945 et 3003}
+
+\subsubsection{Terminaison et résultat}
+
+% [R60]
+\begin{encadre}{Remarque}
+Lorsque $b=0$, on n'effectue aucune division et le résultat obtenu est bien $a=a\wedge0$. Lorsque $a<b$, la première division donne $a$ pour reste et l'algorithme commence donc par échanger $a$ et $b$. Par la suite, on a toujours $a>b$.
+\end{encadre}
+
+% [R61]
+\begin{encadre}{Remarque (terminaison)}
+La terminaison de l'algorithme est assurée par le fait que la variable entière $b$ est positive à partir de la première itération, diminue strictement à chaque itération et donc finit par s'annuler. Avec les notations de la méthode M\ref{me:R55}, comme à chaque étape le reste est plus petit que le quotient, on sait que $0\le a_{i+2}<a_{i+1}$. Ainsi l'algorithme se termine car nous sommes sûrs d'obtenir un reste nul, les restes formant une suite décroissante d'entiers positifs ou nuls : $a_1>a_2>a_3>\cdots\ge0$.
+\end{encadre}
+
+% [R62]
+\begin{encadre}{Remarque}
+Le PGCD est alors le dernier reste non nul.
+\end{encadre}

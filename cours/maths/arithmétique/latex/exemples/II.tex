@@ -1,0 +1,61 @@
+\partieannexe{II}{PGCD et PPCM}
+
+% [R29]
+\exemple{PGCD par les listes de diviseurs}{R29}
+L'ensemble des diviseurs positifs de $12$ est $\{1,2,3,4,6,12\}$ et celui de $15$ est $\{1,3,5,15\}$, donc $1$ et $3$ sont les seuls diviseurs positifs communs à $12$ et $15$. Le plus grand d'entre eux est $3$, donc $12\wedge15=3$.
+
+% [R30]
+\exemple{Trois calculs de PGCD}{R30}
+$21\wedge14=7$, \quad $12\wedge32=4$, \quad $21\wedge26=1$.
+
+% [R31]
+\exemple{PGCD avec zéro}{R31}
+Si $a$ est un entier naturel non nul, on a $a\wedge0=a$ puisque $a$ est le plus grand diviseur de $a$ et qu'il divise également $0$.
+
+% [R32]
+\exemple{PGCD avec un multiple et avec un}{R32}
+On a $a\wedge(ka)=a$, pour tout $k\in\Z$ et $a\ge0$. Cas particulier : pour tout $a\ge0$, $a\wedge1=1$.
+
+% [R45]
+\exemple{Un calcul de PPCM}{R45}
+$12\vee9=36$.
+
+% [R49]
+\exemple{Un produit qui ne divise pas}{R49}
+On a $6\mid36$ et $9\mid36$, mais $6\times9$ ne divise pas $36$. Par contre, $6\vee9=18$ divise bien $36$.
+
+% [R56]
+\exemple{Algorithme d'Euclide sur 782 et 221}{R56}
+Calculons $782\wedge221$ en utilisant l'algorithme d'Euclide. On a les divisions euclidiennes successives suivantes :
+\[\begin{aligned}
+782&=3\times221+119, & 221&=119+102,\\
+119&=102+17, & 102&=6\times17+0.
+\end{aligned}\]
+On en déduit :
+\[782\wedge221=221\wedge119=119\wedge102=102\wedge17=17\wedge0=17.\]
+
+% [R57]
+\exemple{Algorithme d'Euclide sur 600 et 124}{R57}
+Calculons le PGCD de $a=600$ et $b=124$.
+\[\begin{aligned}
+600&=124\times4+104\\
+124&=104\times1+20\\
+104&=20\times5+\mathbf{4}\\
+20&=4\times5+0
+\end{aligned}\]
+% [R58]
+\textit{Figure à extraire : L4, page 3, flèches obliques sur les divisions ci-dessus, montrant que le diviseur et le reste d'une ligne deviennent le dividende et le diviseur de la ligne suivante (dernier reste non nul : 4).}
+
+Ainsi $600\wedge124=4$.
+
+% [R59]
+\exemple{Algorithme d'Euclide sur 9945 et 3003}{R59}
+Calculons $9945\wedge3003$.
+\[\begin{aligned}
+9945&=3003\times3+936\\
+3003&=936\times3+195\\
+936&=195\times4+156\\
+195&=156\times1+\mathbf{39}\\
+156&=39\times4+0
+\end{aligned}\]
+Ainsi $9945\wedge3003=39$.

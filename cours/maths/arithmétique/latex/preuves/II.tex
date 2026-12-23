@@ -1,0 +1,62 @@
+\partieannexe{II}{PGCD et PPCM}
+
+% [R26]
+\preuve{Propriété~\ref{e:R26}}{R26}
+L'ensemble des diviseurs communs à $a$ et $b$ est une partie de $\Z$, non vide puisqu'elle contient $1$, et majorée, par exemple, par $\max(a,b)$ (et même par $\min(a,b)$, si $a$ et $b$ sont tous les deux non nuls). Elle possède donc un plus grand élément, supérieur ou égal à $1$.
+\finpreuve
+
+% [R33]
+\preuve{Lemme~\ref{e:R33}}{R33}
+
+\textit{Première preuve.} L'entier $b$ est non nul, donc $a\wedge b=\max\big(\mathcal{D}(a)\cap\mathcal{D}(b)\big)$ et $b\wedge r=\max\big(\mathcal{D}(b)\cap\mathcal{D}(r)\big)$ existent. La relation $a=bq+r$ montre que tout diviseur commun à $b$ et $r$ est un diviseur de $a$ (et de $b$), donc $\mathcal{D}(b)\cap\mathcal{D}(r)\subset\mathcal{D}(a)\cap\mathcal{D}(b)$. L'inclusion réciproque provient de même de la relation $r=a-bq$.
+
+\textit{Deuxième preuve.} Nous allons montrer que les diviseurs communs à $a$ et $b$ sont exactement les mêmes que les diviseurs communs à $b$ et $r$. Cela impliquera le résultat car les plus grands diviseurs seront les mêmes.
+\begin{itemize}
+\item Soit $n$ un diviseur de $a$ et de $b$. Alors $n$ divise $b$, donc aussi $bq$ ; de plus $n$ divise $a$, donc $n$ divise $a-bq=r$.
+\item Soit $n$ un diviseur de $b$ et de $r$. Alors $n$ divise aussi $bq+r=a$.
+\end{itemize}
+\finpreuve
+
+% [R35]
+\preuve{Théorème~\ref{e:R35}}{R35}
+Pour tout $b\in\N$, on définit la propriété $\mathcal{H}_b$ : « pour tout entier naturel $a$ (non nul si $b=0$), on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$ ».
+\begin{itemize}
+\item Supposons $b=0$. Soit $a\in\N^*$ ; alors $d=a\wedge b=a$, donc $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a)=\mathcal{D}(d)$, ce qui prouve $\mathcal{H}_0$.
+\item Soit $b\in\N^*$ ; supposons $\mathcal{H}_r$ pour tout $r\in\N$ tel que $r<b$. Soit $a\in\N$. En considérant le quotient $q$ et le reste $r$ de la division euclidienne de $a$ par $b$ (supposé non nul), on a $a=bq+r$ et $0\le r<b$. L'hypothèse $\mathcal{H}_r$ nous dit que $\mathcal{D}(b)\cap\mathcal{D}(r)=\mathcal{D}(b\wedge r)$ et le lemme~\ref{e:R33} assure alors que :
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(b)\cap\mathcal{D}(r)=\mathcal{D}(b\wedge r)=\mathcal{D}(a\wedge b).\]
+D'où la propriété $\mathcal{H}_b$.
+\end{itemize}
+Enfin, deux entiers naturels $d$ et $d'$ vérifiant $(*)$ sont égaux. En effet, puisque $d\mid d$, on a $d\mid a$ et $d\mid b$ et par suite $d\mid d'$. Par symétrie, on a aussi $d'\mid d$, ce qui prouve que $d$ et $d'$ sont associés puis égaux puisqu'ils sont positifs.
+\finpreuve
+
+% [R38]
+\preuve{Proposition~\ref{e:R38}}{R38}
+\begin{itemize}
+\item Comme $k$ divise $ka$ et $kb$, il divise leur PGCD. On peut donc trouver un entier $d$ tel que $(ka)\wedge(kb)=kd$.
+\item Comme $kd$ divise $ka$ et $kb$, la simplification d'une divisibilité par un entier non nul (partie I) implique que $d$ est un diviseur commun à $a$ et $b$ (on a $k$ non nul par hypothèse).
+\item Montrons que $d$ vérifie l'implication de la méthode M\ref{me:R37}. Soit $n$ un diviseur commun à $a$ et $b$. Alors $kn$ divise $ka$ et $kb$, donc leur PGCD, qui vaut $kd$ d'après le premier point. De la même façon que précédemment, on en déduit que $n$ divise $d$.
+\item Ainsi, $d$ est le PGCD de $a$ et $b$, ce qui donne la relation souhaitée.
+\end{itemize}
+\finpreuve
+
+% [R44]
+\preuve{Définition~\ref{e:R44}}{R44}
+L'ensemble des multiples strictement positifs communs à $a$ et $b$ est une partie de $\N$, non vide car elle contient $ab$, ce qui justifie l'existence de son plus petit élément.
+\finpreuve
+
+% [R47]
+\preuve{Théorème~\ref{e:R47}}{R47}
+\begin{itemize}
+\item Puisque $m$ est un multiple de $a$ et $b$, on a l'implication :
+\[\forall n\in\N\quad m\mid n\implies(a\mid n \text{ et } b\mid n).\]
+\item Soit $n\in\N$ tel que $a\mid n$ et $b\mid n$. En effectuant la division euclidienne de $n$ par $m$, on a l'égalité :
+\[n=qm+r\quad\text{avec}\quad 0\le r<m.\]
+Alors $r=n-qm$ est un multiple commun à $a$ et $b$, positif ou nul et strictement inférieur à $m$. Par définition de $m$, on en déduit $r=0$ et donc $n=qm$ est un multiple de $m$.
+\end{itemize}
+S'il existe deux entiers naturels $m$ et $m'$ vérifiant $(*)$, alors, comme dans le cas du PGCD, on a $m\mid m'$ et $m'\mid m$ puis $m=m'$.
+\finpreuve
+
+% [R51]
+\preuve{Propriété~\ref{e:R51}}{R51}
+Posons $m=a\vee b$. C'est un multiple de $a$ et $b$, donc $km$ est un multiple de $ka$ et $kb$. Soit $n$ un multiple de $ka$ et $kb$. C'est en particulier un multiple de $k$ et l'on peut donc écrire $n=kc$, avec $c\in\N$. On a donc $ka\mid kc$ et $kb\mid kc$, avec $k\neq0$, ce qui prouve que $c$ est un multiple commun à $a$ et $b$. Ainsi, $c$ est un multiple de $m=a\vee b$. Par suite, $n=kc$ est un multiple de $km$. Donc $(ka)\vee(kb)=km=k(a\vee b)$.
+\finpreuve
