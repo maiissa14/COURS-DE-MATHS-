@@ -246,54 +246,42 @@ Soit $f:E\to F$ une application. Pour montrer que $f$ est un isomorphime, vous d
 Montrer qu'un endomorphisme $f:E\to E$ est une homothétie et simple. Il s'agit de démontrer l'existence d'un sclaire $\lambda\in\mathbb{K}$ tel que $\forall x\in E$, $f(x)=\lambda\cdot x$. On peut même se contenter de prouver que pour chaque vecteur $x$ de $E$, $f(x)$ est colinéaire à $x$.
 
 ## L3 p. 34
-ESPACES VECTORIELS                                                           6. APPLICATION LINÉAIRE (DÉBUT) 156
+ESPACES VECTORIELS — 6. APPLICATION LINÉAIRE (DÉBUT) — 156
 
+*Preuve du théorème 4.*
+1. On appelle $F$ l'ensemble des combinaisons linéaires des vecteurs $\{v_1,\dots,v_n\}$.
+(a) $0_E\in F$ car $F$ contient la combinaison linéaire particulière $0v_1+\dots+0v_n$.
+(b) Si $u,v\in F$ alors il existe $\lambda_1,\dots,\lambda_n\in\mathbb{K}$ tels que $u=\lambda_1v_1+\dots+\lambda_nv_n$ et $\mu_1,\dots,\mu_n\in\mathbb{K}$ tels que $v=\mu_1v_1+\dots+\mu_nv_n$. On en déduit que $u+v=(\lambda_1+\mu_1)v_1+\dots+(\lambda_n+\mu_n)v_n$ appartient bien à $F$.
+(c) De même, $\lambda\cdot u=(\lambda\lambda_1)v_1+\dots+(\lambda\lambda_n)v_n\in F$.
+Conclusion : $F$ est un sous-espace vectoriel.
+2. Si $G$ est un sous-espace vectoriel contenant $\{v_1,\dots,v_n\}$, alors il est stable par combinaison linéaire ; il contient donc toute combinaison linéaire des vecteurs $\{v_1,\dots,v_n\}$. Par conséquent $F$ est inclus dans $G$ : $F$ est le plus petit sous-espace (au sens de l'inclusion) contenant $\{v_1,\dots,v_n\}$. □
 
-Preuve du théorème 4.
-1. On appelle F l’ensemble des combinaisons linéaires des vecteurs {v1 , . . . , vn }.
-  (a) 0 E → F car F contient la combinaison linéaire particulière 0v1 + · · · + 0vn .
-  (b) Si u, v → F alors il existe ω1 , . . . , ωn → $ tels que u = ω1 v1 + · · · + ωn vn et µ1 , . . . , µn → $ tels que
-      v = µ1 v1 + · · · + µn vn . On en déduit que u + v = (ω1 + µ1 )v1 + · · · + (ωn + µn )vn appartient bien à F .
-   (c) De même, ω · u = (ωω1 )v1 + · · · + (ωωn )vn → F .
-   Conclusion : F est un sous-espace vectoriel.
-2. Si G est un sous-espace vectoriel contenant {v1 , . . . , vn }, alors il est stable par combinaison linéaire ; il
-   contient donc toute combinaison linéaire des vecteurs {v1 , . . . , vn }. Par conséquent F est inclus dans G :
-   F est le plus petit sous-espace (au sens de l’inclusion) contenant {v1 , . . . , vn }.
-
-
-
-  Mini-exercices.
-  1. Trouver des sous-espaces vectoriels distincts F et G de !3 tels que
-     (a) F + G = !3 et F ∃ G ⇐= {0} ;
-     (b) F + G ⇐= !3 et F ∃ G = {0} ;
-     (c) F + G = !3 et F ∃ G = {0} ;
-    (d) F + G ⇐= !3 et F ∃ G ⇐= {0}.
-                                                                 
-  2. Soient F = (x, y, z) → !3 | x + y + z = 0 et G = Vect (1, 1, 1) ∀ !3 .
-     (a) Montrer que F est un espace vectoriel. Trouver deux vecteurs u, v tels que F = Vect(u, v).
-    (b) Calculer F ∃ G et montrer que F + G = !3 . Que conclure ?
-               ! "         ! "         ! "         ! "
-  3. Soient A = 10 00 , B = 00 01 , C = 00 10 , D = 01 00 des matrices de M2 (!).
-     (a) Quel est l’espace vectoriel F engendré par A et B ? Idem avec G engendré par C et D.
-     (b) Calculer F ∃ G. Montrer que F + G = M2 (!). Conclure.
-
-
+**Mini-exercices.**
+1. Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\mathbb{R}^3$ tels que
+(a) $F+G=\mathbb{R}^3$ et $F\cap G\neq\{0\}$ ;
+(b) $F+G\neq\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(c) $F+G=\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(d) $F+G\neq\mathbb{R}^3$ et $F\cap G\neq\{0\}$.
+2. Soient $F=\{(x,y,z)\in\mathbb{R}^3\mid x+y+z=0\}$ et $G=\mathrm{Vect}\{(1,1,1)\}\subset\mathbb{R}^3$.
+(a) Montrer que $F$ est un espace vectoriel. Trouver deux vecteurs $u,v$ tels que $F=\mathrm{Vect}(u,v)$.
+(b) Calculer $F\cap G$ et montrer que $F+G=\mathbb{R}^3$. Que conclure ?
+3. Soient $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$, $C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $D=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ des matrices de $M_2(\mathbb{R})$.
+(a) Quel est l'espace vectoriel $F$ engendré par $A$ et $B$ ? Idem avec $G$ engendré par $C$ et $D$.
+(b) Calculer $F\cap G$. Montrer que $F+G=M_2(\mathbb{R})$. Conclure.
 
 6. Application linéaire (début)
 
 6.1. Définition
-Nous avons déjà rencontré la notion d’application linéaire dans le cas f : ! p ↑↘ !n (voir le chapitre
-« L’espace vectoriel !n »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-   Définition 6.
-   Soient E et F deux $-espaces vectoriels. Une application f de E dans F est une application linéaire si
-   elle satisfait aux deux conditions suivantes :
-   1. f (u + v) = f (u) + f (v), pour tous u, v → E ;
-   2. f (ω · u) = ω · f (u), pour tout u → E et tout ω → $.
+Nous avons déjà rencontré la notion d'application linéaire dans le cas $f:\mathbb{R}^p\to\mathbb{R}^n$ (voir le chapitre « L'espace vectoriel $\mathbb{R}^n$ »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-Autrement dit : une application est linéaire si elle « respecte » les deux lois d’un espace vectoriel.
+**Définition 6.** Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $f$ de $E$ dans $F$ est une **application linéaire** si elle satisfait aux deux conditions suivantes :
+1. $f(u+v)=f(u)+f(v)$, pour tous $u,v\in E$ ;
+2. $f(\lambda\cdot u)=\lambda\cdot f(u)$, pour tout $u\in E$ et tout $\lambda\in\mathbb{K}$.
 
-Notation. L’ensemble des applications linéaires de E dans F est noté ℜ (E, F ).
+Autrement dit : une application est linéaire si elle « respecte » les deux lois d'un espace vectoriel.
+
+**Notation.** L'ensemble des applications linéaires de $E$ dans $F$ est noté $\mathcal{L}(E,F)$.
 
 ## L3 p. 35
 ESPACES VECTORIELS                                                            6. APPLICATION LINÉAIRE (DÉBUT) 157

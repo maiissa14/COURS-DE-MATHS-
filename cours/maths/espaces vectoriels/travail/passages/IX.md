@@ -47,424 +47,123 @@
 # Passages sources
 
 ## L3 p. 4
-L’ESPACE VECTORIEL !n                                                                      2. EXEMPLES D’APPLICATIONS LINÉAIRES   126
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 126
 
-Remarquons que ceci est aussi le produit matriciel :
-                                                                                     
-                                                                                 b1 j
-                                               !                            "        
-                                                                                b2 j 
-                                                   ai1    ai2     · · · ai p ↓  .  .
-                                                                                .. 
-                                                                                        bp j
+Remarquons que ceci est aussi le produit matriciel : $\begin{pmatrix}a_{i1}&a_{i2}&\cdots&a_{ip}\end{pmatrix}\times\begin{pmatrix}b_{1j}\\ b_{2j}\\ \vdots\\ b_{pj}\end{pmatrix}$.
+Autrement dit, c'est le produit scalaire du $i$-ème vecteur ligne de $A$ avec le $j$-ème vecteur colonne de $B$. Notons $\ell_1,\dots,\ell_n$ les vecteurs lignes formant la matrice $A$, et $c_1,\dots,c_q$ les vecteurs colonnes formant la matrice $B$. On a alors
+$AB=\begin{pmatrix}\langle\ell_1\mid c_1\rangle&\langle\ell_1\mid c_2\rangle&\cdots&\langle\ell_1\mid c_q\rangle\\ \langle\ell_2\mid c_1\rangle&\langle\ell_2\mid c_2\rangle&\cdots&\langle\ell_2\mid c_q\rangle\\ \vdots&\vdots&&\vdots\\ \langle\ell_n\mid c_1\rangle&\langle\ell_n\mid c_2\rangle&\cdots&\langle\ell_n\mid c_q\rangle\end{pmatrix}$.
 
-Autrement dit, c’est le produit scalaire du i-ème vecteur ligne de A avec le j-ème vecteur colonne de B.
-Notons ϑ1 , . . . , ϑn les vecteurs lignes formant la matrice A, et c1 , . . . , cq les vecteurs colonnes formant la
-matrice B. On a alors
-                                                                                   
-                                             ↔ϑ1 | c1 ↗ ↔ϑ1 | c2 ↗ · · · ↔ϑ1 | cq ↗
-                                           ↔ϑ | c ↗ ↔ϑ | c ↗ · · · ↔ϑ | c ↗
-                                            2 1          2    2           2    q 
-                                     AB =       ..         ..               ..     .
-                                                 .          .                .     
-                                                   ↔ϑn | c1 ↗ ↔ϑn | c2 ↗ · · · ↔ϑn | cq ↗
+**Mini-exercices.**
+1. Faire un dessin pour chacune des 8 propriétés qui font de $\mathbb{R}^2$ un espace vectoriel.
+2. Faire la même chose pour $\mathbb{R}^3$.
+3. Montrer que le produit scalaire vérifie $\langle u\mid v\rangle=\langle v\mid u\rangle$, $\langle u+v\mid w\rangle=\langle u\mid w\rangle+\langle v\mid w\rangle$, $\langle\lambda u\mid v\rangle=\lambda\langle u\mid v\rangle$ pour tout $u,v,w\in\mathbb{R}^n$ et $\lambda\in\mathbb{R}$.
+4. Soit $u\in\mathbb{R}^n$. Montrer que $\langle u\mid u\rangle\ge 0$. Montrer $\langle u\mid u\rangle=0$ si et seulement si $u$ est le vecteur nul.
 
-  Mini-exercices.
-  1. Faire un dessin pour chacune des 8 propriétés qui font de !2 un espace vectoriel.
-  2. Faire la même chose pour !3 .
-  3. Montrer que le produit scalaire vérifie ↔u | v↗ = ↔v | u↗, ↔u+ v | w↗ = ↔u | w↗+↔v | w↗, ↔ωu | v↗ = ω↔u | v↗
-     pour tout u, v, w → !n et ω → !.
-  4. Soit u → !n . Montrer que ↔u | u↗ ↭ 0. Montrer ↔u | u↗ = 0 si et seulement si u est le vecteur nul.
+2. Exemples d'applications linéaires
 
-
-
-
-2. Exemples d’applications linéaires
-Soient
-                            f1 : ! p ↑↘ !                f2 : ! p ↑↘ !               ...          f n : ! p ↑↘ !
-n fonctions de p variables réelles à valeurs réelles ; chaque f i est une fonction :
-
-                                f i : ! p ↑↘ !,              (x 1 , x 2 , . . . , x p ) ≃↘ f i (x 1 , . . . , x p )
-
-On construit une application
-                                                             f : ! p ↑↘ !n
-définie par
-                                                       !                                                         "
-                               f (x 1 , . . . , x p ) = f1 (x 1 , . . . , x p ), . . . , f n (x 1 , . . . , x p ) .
-
-
+Soient $f_1:\mathbb{R}^p\to\mathbb{R}$, $f_2:\mathbb{R}^p\to\mathbb{R}$, ..., $f_n:\mathbb{R}^p\to\mathbb{R}$ $n$ fonctions de $p$ variables réelles à valeurs réelles ; chaque $f_i$ est une fonction : $f_i:\mathbb{R}^p\to\mathbb{R}$, $(x_1,x_2,\dots,x_p)\mapsto f_i(x_1,\dots,x_p)$.
+On construit une application $f:\mathbb{R}^p\to\mathbb{R}^n$ définie par $f(x_1,\dots,x_p)=\big(f_1(x_1,\dots,x_p),\dots,f_n(x_1,\dots,x_p)\big)$.
 
 2.1. Applications linéaires
 
-   Définition 2.
-   Une application f : ! p ↑↘ !n définie par f (x 1 , . . . , x p ) = ( y1 , . . . , yn ) est dite une application linéaire
-   si                       
-                            
-                              y1 = a11 x 1 + a12 x 2 + · · · + a1p x p
-                            
-                             y = a x + a x + ··· + a x
-                                  2      21 1              22 2                            2p p
-                                ..        ..                 ..                             ..
-                            
-                                .         .                  .                              .
-                            
-                            
-                               yn = an1 x 1 + an2 x 2 + · · · + anp x p .
+**Définition 2.**
+Une application $f:\mathbb{R}^p\to\mathbb{R}^n$ définie par $f(x_1,\dots,x_p)=(y_1,\dots,y_n)$ est dite une **application linéaire** si
+$\begin{cases}y_1=a_{11}x_1+a_{12}x_2+\dots+a_{1p}x_p\\ y_2=a_{21}x_1+a_{22}x_2+\dots+a_{2p}x_p\\ \vdots\\ y_n=a_{n1}x_1+a_{n2}x_2+\dots+a_{np}x_p.\end{cases}$
 
 ## L3 p. 5
-L’ESPACE VECTORIEL !n                                                                 2. EXEMPLES D’APPLICATIONS LINÉAIRES   127
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 127
 
 En notation matricielle, on a
-                                                                                       
-                                      x1    y1     a11                   a12     · · · a1p     x1
-                                     x   y  a                       a22     · · · a2p   x 2 
-                                                                                            
-                                     2   2   21                                               
-                                  f  . = . = .                       ..            ..   ..  ,
-                                     ..   ..   ..                     .             .  . 
-                                          xp            yn         an1   an2 · · · anp         xp
-                                        
-                           x1
-                           .. 
-ou encore, si on note X =  .  et A → Mn,p (!) la matrice (ai j ),
-                                    xp
+$f\begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_p\end{pmatrix}=\begin{pmatrix}y_1\\ y_2\\ \vdots\\ y_n\end{pmatrix}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1p}\\ a_{21}&a_{22}&\cdots&a_{2p}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{np}\end{pmatrix}\begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_p\end{pmatrix}$,
+ou encore, si on note $X=\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}$ et $A\in M_{n,p}(\mathbb{R})$ la matrice $(a_{ij})$, $\boxed{f(X)=AX}$.
 
+Autrement dit, une application linéaire $\mathbb{R}^p\to\mathbb{R}^n$ peut s'écrire $X\mapsto AX$. La matrice $A\in M_{n,p}(\mathbb{R})$ est appelée la **matrice de l'application linéaire** $f$.
 
-                                                                 f (X ) = AX .
+**Remarque.**
+- On a toujours $f(0,\dots,0)=(0,\dots,0)$. Si on note $0$ pour le vecteur nul dans $\mathbb{R}^p$ et aussi dans $\mathbb{R}^n$, alors une application linéaire vérifie toujours $f(0)=0$.
+- Le nom complet de la matrice $A$ est : la matrice de l'application linéaire $f$ de la base canonique de $\mathbb{R}^p$ vers la base canonique de $\mathbb{R}^n$ !
 
+**Exemple 1.**
+La fonction $f:\mathbb{R}^4\to\mathbb{R}^3$ définie par
+$\begin{cases}y_1=-2x_1+5x_2+2x_3-7x_4\\ y_2=4x_1+2x_2-3x_3+3x_4\\ y_3=7x_1-3x_2+9x_3\end{cases}$
+s'exprime sous forme matricielle comme suit :
+$\begin{pmatrix}y_1\\ y_2\\ y_3\end{pmatrix}=\begin{pmatrix}-2&5&2&-7\\ 4&2&-3&3\\ 7&-3&9&0\end{pmatrix}\begin{pmatrix}x_1\\ x_2\\ x_3\\ x_4\end{pmatrix}$.
 
-Autrement dit, une application linéaire ! p ↘ !n peut s’écrire X ≃↘ AX . La matrice A → Mn,p (!) est appelée
-la matrice de l’application linéaire f .
-Remarque.
- • On a toujours f (0, . . . , 0) = (0, . . . , 0). Si on note 0 pour le vecteur nul dans ! p et aussi dans !n , alors
-   une application linéaire vérifie toujours f (0) = 0.
- • Le nom complet de la matrice A est : la matrice de l’application linéaire f de la base canonique de ! p
-   vers la base canonique de !n !
+**Exemple 2.**
+- Pour l'application linéaire identité $\mathbb{R}^n\to\mathbb{R}^n$, $(x_1,\dots,x_n)\mapsto(x_1,\dots,x_n)$, sa matrice associée est l'identité $I_n$ (car $I_nX=X$).
+- Pour l'application linéaire nulle $\mathbb{R}^p\to\mathbb{R}^n$, $(x_1,\dots,x_p)\mapsto(0,\dots,0)$, sa matrice associée est la matrice nulle $0_{n,p}$ (car $0_{n,p}X=0$).
 
-Exemple 1.
-La fonction f : !4 ↑↘ !3 définie par
-                                  
-                                   y1 = ↑2x 1 + 5x 2 + 2x 3 ↑ 7x 4
-                                     y2 = 4x 1 + 2x 2 ↑ 3x 3 + 3x 4
-                                  
-                                     y3 = 7x 1 ↑ 3x 2 + 9x 3
-s’exprime sous forme matricielle comme suit :
-                                                                                            
-                                                                                      x1
-                                            y1      ↑2             5 2 ↑7                x2
-                                           y2  =  4            2 ↑3 3                .
-                                                                                        x 
-                                                                                           3
-                                               y3            7    ↑3 9 0
-                                                                                          x4
+2.2. Exemples d'applications linéaires
 
-Exemple 2.
- • Pour l’application linéaire identité !n ↘ !n , (x 1 , . . . , x n ) ≃↘ (x 1 , . . . , x n ), sa matrice associée est l’identité
-   I n (car I n X = X ).
- • Pour l’application linéaire nulle ! p ↘ !n , (x 1 , . . . , x p ) ≃↘ (0, . . . , 0), sa matrice associée est la matrice
-   nulle 0n,p (car 0n,p X = 0).
-
-
-2.2. Exemples d’applications linéaires
-
-Réflexion par rapport à l’axe (O y)
-
-La fonction
-                                                                         - . - .
-                                                        2         2       x    ↑x
-                                                    f : ! ↑↘ !              ≃↘
-                                                                          y     y
-est la réflexion par rapport à l’axe des ordonnées (O y), et sa matrice est
-                              -        .              -        .- . - .
-                                 ↑1 0                   ↑1 0      x       ↑x
-                                              car                     =       .
-                                  0 1                    0 1      y         y
+**Réflexion par rapport à l'axe $(Oy)$**
+La fonction $f:\mathbb{R}^2\to\mathbb{R}^2$, $\begin{pmatrix}x\\ y\end{pmatrix}\mapsto\begin{pmatrix}-x\\ y\end{pmatrix}$ est la réflexion par rapport à l'axe des ordonnées $(Oy)$, et sa matrice est $\begin{pmatrix}-1&0\\ 0&1\end{pmatrix}$ car $\begin{pmatrix}-1&0\\ 0&1\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix}=\begin{pmatrix}-x\\ y\end{pmatrix}$.
 
 ## L3 p. 6
-L’ESPACE VECTORIEL !n                                             2. EXEMPLES D’APPLICATIONS LINÉAIRES   128
-
-                                                           y
-                           -        .                                             - .
-                               ↑x                                                  x
-                                y                                                  y
-
-
-
-
-                                                       O                           x
-
-
-
-Réflexion par rapport à l’axe (O x)
-
-La réflexion par rapport à l’axe des abscisses (O x) est donnée par la matrice
-                                                  -       .
-                                                    1 0
-                                                            .
-                                                    0 ↑1
-
-                                            y
-                                                                 - .
-                                                                  x
-                                                                  y
-
-
-
-
-                                        O                                     x
-
-
-
-                                                                 -        .
-                                                                      x
-                                                                     ↑y
-
-
-
-
-Réflexion par rapport à la droite ( y = x)
-
-La réflexion par rapport à la droite ( y = x) est donnée par
-                                                          - . - .
-                                             2      2      x    y
-                                        f : ! ↑↘ ! ,         ≃↘
-                                                           y    x
-et sa matrice est                                  -       .
-                                                       0 1
-                                                             .
-                                                       1 0
-
-                                            y
-                                             - .
-                                              y
-                                                                 ( y = x)
-                                              x
-
-
-
-                                                                 - .
-                                                                  x
-                                                                  y
-
-
-                                        O                                 x
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 128
 
 [FIGURE p.6 : réflexion par rapport à l'axe (Oy) : (x,y) et (−x,y)]
+
+**Réflexion par rapport à l'axe $(Ox)$**
+La réflexion par rapport à l'axe des abscisses $(Ox)$ est donnée par la matrice $\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$.
+
 [FIGURE p.6 : réflexion par rapport à l'axe (Ox)]
+
+**Réflexion par rapport à la droite $(y=x)$**
+La réflexion par rapport à la droite $(y=x)$ est donnée par $f:\mathbb{R}^2\to\mathbb{R}^2$, $\begin{pmatrix}x\\ y\end{pmatrix}\mapsto\begin{pmatrix}y\\ x\end{pmatrix}$ et sa matrice est $\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$.
+
 [FIGURE p.6 : réflexion par rapport à la droite y=x]
 
 ## L3 p. 7
-L’ESPACE VECTORIEL !n                                                                         2. EXEMPLES D’APPLICATIONS LINÉAIRES       129
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 129
 
-Homothéties
-
-L’homothétie de rapport ω centrée à l’origine est :
-                                                                                 - . - .
-                                                          2              2        x    ωx
-                                                  f : ! ↑↘ ! ,                      ≃↘    .
-                                                                                  y    ωy
-                           !x"       !         "! x "
-                                         ω 0
-On peut donc écrire f        y   =       0 ω      y     . Alors la matrice de l’homothétie est :
-                                                                   -     .
-                                                                     ω 0
-                                                                           .
-                                                                     0 ω
-
-                                                                y                    -        .
-                                                                                         ωx
-                                                                                         ωy
-
-                                                                        - .
-                                                                         x
-                                                                         y
-
-
-                                                        O                                                  x
-
-
-
-
-Remarque.
-                            !u "
-La translation de vecteur v00 est l’application
-                                                - . - . - . -                     .
-                                  2      2         x      x      u0        x + u0
-                              f :! ↘! ,               ≃↘      +        =            .
-                                                   y      y      v0        y + v0
-                                                         !u " ! "
-Si c’est une translation de vecteur non nul, c’est-à-dire v00 ⇐= 00 , alors ce n’est pas une application linéaire,
-       ! " ! "
-car f 00 ⇐= 00 .
-
-
-Rotations
-
-Soit f : !2 ↑↘ !2 la rotation d’angle ϖ , centrée à l’origine.
-
-                                                                         - ⇒.
-                                                                          x
-                                                                    y
-                                                                          y⇒
-
-
-
-                                                                                              - .
-                                                                                               x
-                                                                                               y
-
-                                                                         ϖ
-                                                                                 r
-                                                                             ϱ
-                                                            O                                          x
-
-
-
-                !x"                                                                           !x"
-Si le vecteur    y    fait un angle ϱ avec l’horizontale et que le point                          y   est à une distance r de l’origine, alors
-                                                  
-                                                     x = r cos ϱ
-                                                                     .
-                                                     y = r sin ϱ
+**Homothéties**
+L'homothétie de rapport $\lambda$ centrée à l'origine est : $f:\mathbb{R}^2\to\mathbb{R}^2$, $\begin{pmatrix}x\\ y\end{pmatrix}\mapsto\begin{pmatrix}\lambda x\\ \lambda y\end{pmatrix}$.
+On peut donc écrire $f\begin{pmatrix}x\\ y\end{pmatrix}=\begin{pmatrix}\lambda&0\\ 0&\lambda\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix}$. Alors la matrice de l'homothétie est : $\begin{pmatrix}\lambda&0\\ 0&\lambda\end{pmatrix}$.
 
 [FIGURE p.7 : homothétie de rapport λ]
+
+**Remarque.** La translation de vecteur $\begin{pmatrix}u_0\\ v_0\end{pmatrix}$ est l'application $f:\mathbb{R}^2\to\mathbb{R}^2$, $\begin{pmatrix}x\\ y\end{pmatrix}\mapsto\begin{pmatrix}x\\ y\end{pmatrix}+\begin{pmatrix}u_0\\ v_0\end{pmatrix}=\begin{pmatrix}x+u_0\\ y+v_0\end{pmatrix}$.
+Si c'est une translation de vecteur non nul, c'est-à-dire $\begin{pmatrix}u_0\\ v_0\end{pmatrix}\neq\begin{pmatrix}0\\ 0\end{pmatrix}$, alors **ce n'est pas** une application linéaire, car $f\begin{pmatrix}0\\ 0\end{pmatrix}\neq\begin{pmatrix}0\\ 0\end{pmatrix}$.
+
+**Rotations**
+Soit $f:\mathbb{R}^2\to\mathbb{R}^2$ la rotation d'angle $\theta$, centrée à l'origine.
+
 [FIGURE p.7 : rotation d'angle θ]
 
+Si le vecteur $\begin{pmatrix}x\\ y\end{pmatrix}$ fait un angle $\alpha$ avec l'horizontale et que le point $\begin{pmatrix}x\\ y\end{pmatrix}$ est à une distance $r$ de l'origine, alors $\begin{cases}x=r\cos\alpha\\ y=r\sin\alpha\end{cases}$.
+
 ## L3 p. 8
-L’ESPACE VECTORIEL !n                                                         2. EXEMPLES D’APPLICATIONS LINÉAIRES   130
-      ⇒                        !x"
-      x
-Si    y⇒    dénote l’image de     y    par la rotation d’angle ϖ , on obtient :
-                                                                 
-                    x⇒ =       r cos(ϱ + ϖ )                          x⇒ =     r cos ϱ cos ϖ ↑ r sin ϱ sin ϖ
-                                                       donc
-                    y⇒ =       r sin(ϱ + ϖ )                          y⇒ =     r cos ϱ sin ϖ + r sin ϱ cos ϖ
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 130
 
-(où l’on a appliqué les formules de trigonométrie pour cos(ϱ + ϖ ) et sin(ϱ + ϖ )).
-On aboutit à
-                                                                         - ⇒. -                      .- .
-                        x⇒ =     x cos ϖ ↑ y sin ϖ                         x     cos ϖ      ↑ sin ϖ     x
-                                                              donc           ⇒ =                           .
-                        y⇒ =     x sin ϖ + y cos ϖ                         y     sin ϖ       cos ϖ      y
+Si $\begin{pmatrix}x'\\ y'\end{pmatrix}$ dénote l'image de $\begin{pmatrix}x\\ y\end{pmatrix}$ par la rotation d'angle $\theta$, on obtient :
+$\begin{cases}x'=r\cos(\alpha+\theta)\\ y'=r\sin(\alpha+\theta)\end{cases}$ donc $\begin{cases}x'=r\cos\alpha\cos\theta-r\sin\alpha\sin\theta\\ y'=r\cos\alpha\sin\theta+r\sin\alpha\cos\theta\end{cases}$
+(où l'on a appliqué les formules de trigonométrie pour $\cos(\alpha+\theta)$ et $\sin(\alpha+\theta)$).
+On aboutit à $\begin{cases}x'=x\cos\theta-y\sin\theta\\ y'=x\sin\theta+y\cos\theta\end{cases}$ donc $\begin{pmatrix}x'\\ y'\end{pmatrix}=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix}$.
+Autrement dit, la rotation d'angle $\theta$ est donnée par la matrice $\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$.
 
-Autrement dit, la rotation d’angle ϖ est donnée par la matrice
-                                            -               .
-                                              cos ϖ ↑ sin ϖ
-                                                              .
-                                              sin ϖ   cos ϖ
-
-
-
-
-Projections orthogonales
-
-                                                   y
-
-
-                                                                             - .
-                                                                              x
-                                                                              y
-
-
-
-
-                                                                             - .        x
-                                               O                              x
-                                                                              0
-
-
-
-
-L’application
-                                                                      - . - .
-                                                       2      2        x    x
-                                               f : ! ↑↘ ! ,              ≃↘
-                                                                       y    0
-
-est la projection orthogonale sur l’axe (O x). C’est une application linéaire donnée par la matrice
-                                                   -     .
-                                                     1 0
-                                                           .
-                                                     0 0
-
-L’application linéaire
-                                                                         
-                                                                        x        x
-                                               f : !3 ↑↘ !3 ,          y  ≃↘  y 
-                                                                        z        0
-
-est la projection orthogonale sur le plan (O x y) et sa matrice est
-                                                         
-                                                  1 0 0
-                                                0 1 0 .
-                                                  0 0 0
+**Projections orthogonales**
 
 [FIGURE p.8 : projection orthogonale sur l'axe (Ox)]
 
+L'application $f:\mathbb{R}^2\to\mathbb{R}^2$, $\begin{pmatrix}x\\ y\end{pmatrix}\mapsto\begin{pmatrix}x\\ 0\end{pmatrix}$ est la projection orthogonale sur l'axe $(Ox)$. C'est une application linéaire donnée par la matrice $\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$.
+L'application linéaire $f:\mathbb{R}^3\to\mathbb{R}^3$, $\begin{pmatrix}x\\ y\\ z\end{pmatrix}\mapsto\begin{pmatrix}x\\ y\\ 0\end{pmatrix}$ est la projection orthogonale sur le plan $(Oxy)$ et sa matrice est $\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&0\end{pmatrix}$.
+
 ## L3 p. 9
-L’ESPACE VECTORIEL !n                                              2. EXEMPLES D’APPLICATIONS LINÉAIRES   131
-
-                                             z
-
-                                                           
-                                                            x
-                                                           y
-                                                            z
-
-
-
-
-                                         O
-                                                                                  y
-
-                                                           
-                                                            x
-                                                           y
-                                                            0
-                          x
-
-De même, la projection orthogonale sur le plan (O xz) est donnée par la matrice de gauche ; la projection
-orthogonale sur le plan (O yz) par la matrice de droite :
-                                                            
-                                        1 0 0             0 0 0
-                                      0 0 0           0 1 0 .
-                                        0 0 1             0 0 1
-
-Réflexions dans l’espace
-
-L’application
-                                                            
-                                                           x        x
-                                     f : !3 ↑↘ !3 ,       y  ≃↘  y 
-                                                           z         ↑z
-est la réflexion par rapport au plan (O x y). C’est une application linéaire et sa matrice est
-                                                           
-                                                  1 0 0
-                                                0 1 0  .
-                                                  0 0 ↑1
-De même, les réflexions par rapport aux plans (O xz) (à gauche) et (O yz) (à droite) sont données par les
-matrices :                                                       
-                                   1 0 0                  ↑1 0 0
-                                 0 ↑1 0                0 1 0 .
-                                   0 0 1                   0 0 1
-
-  Mini-exercices.
-               ! "                                                                                    ! "
-  1. Soit A = 11 23 et soit f l’application linéaire associée. Calculer et dessiner l’image par f de 10 ,
-          ! "                          ! "                                               ! "! "! "! "
-     puis 01 et plus généralement de xy . Dessiner l’image par f du carré de sommets 00 10 11 01 .
-     Dessiner l’image par f du cercle inscrit dans ce carré.
-               1 2 ↑1                                                                  1 0 0
-  2. Soit A = 0 1 0 et soit f l’application linéaire associée. Calculer l’image par f de 0 , 1 , 0 et
-                21 1       x                                                            0    0    1
-     plus généralement de    y  .
-                              z
-  3. Écrire la matrice de la rotation du plan d’angle ς4 centrée à l’origine. Idem dans l’espace avec la
-     rotation d’angle ς4 d’axe (O x).
-  4. Écrire la matrice de la réflexion du plan par rapport à la droite ( y = ↑x). Idem dans l’espace avec la
-     réflexion par rapport au plan d’équation ( y = ↑x).
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 2. EXEMPLES D'APPLICATIONS LINÉAIRES — 131
 
 [FIGURE p.9 : projection orthogonale sur le plan (Oxy)]
+
+De même, la projection orthogonale sur le plan $(Oxz)$ est donnée par la matrice de gauche ; la projection orthogonale sur le plan $(Oyz)$ par la matrice de droite : $\begin{pmatrix}1&0&0\\ 0&0&0\\ 0&0&1\end{pmatrix}$ $\begin{pmatrix}0&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}$.
+
+**Réflexions dans l'espace**
+L'application $f:\mathbb{R}^3\to\mathbb{R}^3$, $\begin{pmatrix}x\\ y\\ z\end{pmatrix}\mapsto\begin{pmatrix}x\\ y\\ -z\end{pmatrix}$ est la réflexion par rapport au plan $(Oxy)$. C'est une application linéaire et sa matrice est $\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&-1\end{pmatrix}$.
+De même, les réflexions par rapport aux plans $(Oxz)$ (à gauche) et $(Oyz)$ (à droite) sont données par les matrices : $\begin{pmatrix}1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}$ $\begin{pmatrix}-1&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}$.
+
+**Mini-exercices.**
+1. Soit $A=\begin{pmatrix}1&2\\ 1&3\end{pmatrix}$ et soit $f$ l'application linéaire associée. Calculer et dessiner l'image par $f$ de $\begin{pmatrix}1\\ 0\end{pmatrix}$, puis $\begin{pmatrix}0\\ 1\end{pmatrix}$ et plus généralement de $\begin{pmatrix}x\\ y\end{pmatrix}$. Dessiner l'image par $f$ du carré de sommets $\begin{pmatrix}0\\ 0\end{pmatrix}\begin{pmatrix}1\\ 0\end{pmatrix}\begin{pmatrix}1\\ 1\end{pmatrix}\begin{pmatrix}0\\ 1\end{pmatrix}$. Dessiner l'image par $f$ du cercle inscrit dans ce carré.
+2. Soit $A=\begin{pmatrix}1&2&-1\\ 0&1&0\\ 2&1&1\end{pmatrix}$ et soit $f$ l'application linéaire associée. Calculer l'image par $f$ de $\begin{pmatrix}1\\ 0\\ 0\end{pmatrix}$, $\begin{pmatrix}0\\ 1\\ 0\end{pmatrix}$, $\begin{pmatrix}0\\ 0\\ 1\end{pmatrix}$ et plus généralement de $\begin{pmatrix}x\\ y\\ z\end{pmatrix}$.
+3. Écrire la matrice de la rotation du plan d'angle $\frac{\pi}{4}$ centrée à l'origine. Idem dans l'espace avec la rotation d'angle $\frac{\pi}{4}$ d'axe $(Ox)$.
+4. Écrire la matrice de la réflexion du plan par rapport à la droite $(y=-x)$. Idem dans l'espace avec la réflexion par rapport au plan d'équation $(y=-x)$.
 
 ## L3 p. 10
 L’ESPACE VECTORIEL !n                                                    3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES   132
@@ -608,142 +307,57 @@ matrices :
 [FIGURE p.11 : projection sur (Ox), non injective ni surjective]
 
 ## L3 p. 12
-L’ESPACE VECTORIEL !n                                               3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES       134
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 134
 
-   Théorème 3.
-   Les assertions suivantes sont équivalentes :
-    (i) La matrice A est inversible.- .                           -0.
-                                       0
-    (ii) Le système linéaire AX = ... a une unique solution X = ... .
-                                  0                                 0
-    (iii) Pour tout second membre Y , le système linéaire AX = Y a une unique solution X .
+**Théorème 3.** Les assertions suivantes sont équivalentes :
+(i) La matrice $A$ est inversible.
+(ii) Le système linéaire $AX=\begin{pmatrix}0\\ \vdots\\ 0\end{pmatrix}$ a une unique solution $X=\begin{pmatrix}0\\ \vdots\\ 0\end{pmatrix}$.
+(iii) Pour tout second membre $Y$, le système linéaire $AX=Y$ a une unique solution $X$.
 
 Voici donc la preuve du théorème 2.
 
-
-Démonstration. • Si A est inversible, alors pour tout vecteur Y le système AX = Y a une unique solution
-   X , autrement dit pour tout Y , il existe un unique X tel que f (X ) = AX = Y . f est donc bijective.
- • Si A n’est pas inversible, alors il existe un vecteur X non nul tel que AX = 0. En conséquence on a X ⇐= 0
-   mais f (X ) = f (0) = 0. f n’est pas injective donc pas bijective.
-
-
-
+*Démonstration.*
+- Si $A$ est inversible, alors pour tout vecteur $Y$ le système $AX=Y$ a une unique solution $X$, autrement dit pour tout $Y$, il existe un unique $X$ tel que $f(X)=AX=Y$. $f$ est donc bijective.
+- Si $A$ n'est pas inversible, alors il existe un vecteur $X$ non nul tel que $AX=0$. En conséquence on a $X\neq 0$ mais $f(X)=f(0)=0$. $f$ n'est pas injective donc pas bijective. □
 
 3.3. Caractérisation des applications linéaires
 
-   Théorème 4.
-   Une application f : ! p ↑↘ !n est linéaire si et seulement si pour tous les vecteurs u, v de ! p et pour tout
-   scalaire ω → !, on a
-  (i) f (u + v) = f (u) + f (v),
-  (ii) f (ωu) = ω f (u) .
+**Théorème 4.** Une application $f:\mathbb{R}^p\to\mathbb{R}^n$ est linéaire si et seulement si pour tous les vecteurs $u,v$ de $\mathbb{R}^p$ et pour tout scalaire $\lambda\in\mathbb{R}$, on a
+(i) $f(u+v)=f(u)+f(v)$,
+(ii) $f(\lambda u)=\lambda f(u)$.
 
-Dans le cadre général des espaces vectoriels, ce sont ces deux propriétés (i) et (ii) qui définissent une
-application linéaire.
+Dans le cadre général des espaces vectoriels, ce sont ces deux propriétés (i) et (ii) qui définissent une application linéaire.
 
-   Définition 3.
-   Les vecteurs                                           
-                                                         0                       
-                                          1               1                       0
-                                         0                                     .. 
-                                                                               
-                                   e1 =  .       e 2 =  0       ···      ep =  . 
-                                         ..            .                       0
-                                                          .. 
-                                           0                                        1
-                                                   0
-   sont appelés les vecteurs de la base canonique de ! p .
+**Définition 3.** Les vecteurs
+$e_1=\begin{pmatrix}1\\ 0\\ \vdots\\ 0\end{pmatrix}$, $e_2=\begin{pmatrix}0\\ 1\\ 0\\ \vdots\\ 0\end{pmatrix}$, …, $e_p=\begin{pmatrix}0\\ \vdots\\ 0\\ 1\end{pmatrix}$
+sont appelés les **vecteurs de la base canonique** de $\mathbb{R}^p$.
 
 La démonstration du théorème impliquera :
 
-   Corollaire 2.
-   Soit f : ! p ↑↘ !n une application linéaire, et soient e1 , . . . , e p les vecteurs de base canonique de ! p . Alors
-   la matrice de f (dans les bases canoniques de ! p vers !n ) est donnée par
-                                               !                                   "
-                                     Mat( f ) = f (e1 ) f (e2 ) · · · f (e p ) ;
-  autrement dit les vecteurs colonnes de Mat( f ) sont les images par f des vecteurs de la base canonique
-  (e1 , . . . , e p ).
+**Corollaire 2.** Soit $f:\mathbb{R}^p\to\mathbb{R}^n$ une application linéaire, et soient $e_1,\dots,e_p$ les vecteurs de base canonique de $\mathbb{R}^p$. Alors la matrice de $f$ (dans les bases canoniques de $\mathbb{R}^p$ vers $\mathbb{R}^n$) est donnée par
+$\mathrm{Mat}(f)=\begin{pmatrix}f(e_1)&f(e_2)&\cdots&f(e_p)\end{pmatrix}$ ;
+autrement dit les vecteurs colonnes de $\mathrm{Mat}(f)$ sont les images par $f$ des vecteurs de la base canonique $(e_1,\dots,e_p)$.
 
-
-Exemple 6.
+**Exemple 6.**
 
 ## L3 p. 13
-L’ESPACE VECTORIEL !n                                                              3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES   135
+L'ESPACE VECTORIEL $\mathbb{R}^n$ — 3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES — 135
 
-Considérons l’application linéaire f : !3 ↘ !4 définie par
-                                     
-                                     
-                                        y1 = 2x 1 +x 2       ↑x 3
-                                     
-                                         y2 = ↑x 1 ↑4x 2
-                                     
-                                        y3 = 5x 1 +x 2       +x 3
-                                     
-                                         y4 =           3x 2 +2x 3 .
-                                                         1 0 0
-Calculons les images des vecteurs de la base canonique 0 , 1 , 0 :
-                                                                             0          0        1
-                                                                                                      
-                               2                              1                                      ↑1
-                           1   ↑1                        0    ↑4                                0    0
-                      f  0 = 
-                               5
-                                                       f 1 = 
-                                                                1
-                                                                                               f  0 =     
-                                                                                                          1 .
-                           0                               0                                        1
-                                 0                                3                                        2
-Donc la matrice de f est :
-                                                                    
-                                                              2 1 ↑1
-                                                            ↑1 ↑4 0 
-                                                 Mat( f ) = 
-                                                            5
-                                                                     .
-                                                                1  1
-                                                              0 3  2
-Exemple 7.
-Soit f : !2 ↘ !2 la réflexion par rapport à la droite ( y = x) et soit g la rotation du plan d’angle ς6 centrée
-                                                                                                           ! "
-à l’origine. Calculons la matrice de l’application f ⇑ g. La base canonique de !2 est formée des vecteurs 10
-   ! "
-et 01 .
-                          - .     ⇓   1                                   - .     1  ⇓ 
-                                     3                                                ↑      3
-                            1                                                  0
-                     f ⇑g      = f 21 = ⇓23                              f ⇑g     = f ⇓32 = 21
-                            0       2    2
-                                                                               1       2    ↑2
-Donc la matrice de f ⇑ g est :
-                                                                                ⇓      
-                                                                        1          3
-                                                    Mat( f ) =         ⇓2         2
-                                                                                            .
-                                                                         3
-                                                                        2        ↑ 12
+Considérons l'application linéaire $f:\mathbb{R}^3\to\mathbb{R}^4$ définie par
+$\begin{cases}y_1=2x_1+x_2-x_3\\ y_2=-x_1-4x_2\\ y_3=5x_1+x_2+x_3\\ y_4=3x_2+2x_3.\end{cases}$
+Calculons les images des vecteurs de la base canonique $\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}$ :
+$f\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}2\\-1\\5\\0\end{pmatrix}$, $f\begin{pmatrix}0\\1\\0\end{pmatrix}=\begin{pmatrix}1\\-4\\1\\3\end{pmatrix}$, $f\begin{pmatrix}0\\0\\1\end{pmatrix}=\begin{pmatrix}-1\\0\\1\\2\end{pmatrix}$.
+Donc la matrice de $f$ est : $\mathrm{Mat}(f)=\begin{pmatrix}2&1&-1\\-1&-4&0\\5&1&1\\0&3&2\end{pmatrix}$.
+
+**Exemple 7.** Soit $f:\mathbb{R}^2\to\mathbb{R}^2$ la réflexion par rapport à la droite $(y=x)$ et soit $g$ la rotation du plan d'angle $\frac{\pi}{6}$ centrée à l'origine. Calculons la matrice de l'application $f\circ g$. La base canonique de $\mathbb{R}^2$ est formée des vecteurs $\begin{pmatrix}1\\0\end{pmatrix}$ et $\begin{pmatrix}0\\1\end{pmatrix}$.
+$f\circ g\begin{pmatrix}1\\0\end{pmatrix}=f\begin{pmatrix}\sqrt3/2\\1/2\end{pmatrix}=\begin{pmatrix}1/2\\\sqrt3/2\end{pmatrix}$, $f\circ g\begin{pmatrix}0\\1\end{pmatrix}=f\begin{pmatrix}-1/2\\\sqrt3/2\end{pmatrix}=\begin{pmatrix}\sqrt3/2\\-1/2\end{pmatrix}$.
+Donc la matrice de $f\circ g$ est : $\mathrm{Mat}(f)=\begin{pmatrix}1/2&\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix}$.
 Voici la preuve du théorème 4.
 
-Démonstration. Supposons f : ! p ↑↘ !n linéaire, et soit A sa matrice. On a f (u + v) = A(u + v) = Au + Av =
-f (u) + f (v) et f (ωu) = A(ωu) = ωAu = ω f (u).
-Réciproquement, soit f : ! p ↑↘ !n une application qui vérifie (i) et (ii). Nous devons construire une matrice
-A telle que f (u) = Au. Notons d’abord que (i) implique que f (v1 + v2 + · · · + vr ) = f (v1 ) + f (v2 ) + · · · + f (vr ).
-Notons (e1 , . . . , e p ) les vecteurs de la base canonique de ! p .
-Soit A la matrice n ↓ p dont les colonnes sont
-                                                    f (e1 ), f (e2 ), . . . , f (e p ).
-                                            
-                                    x1
-                                   x 
-                                    2
-                      Pour     X =  .  → !p ,                alors             X = x 1 e1 + x 2 e2 + · · · + x p e p
-                                    .. 
-                                        xp
-et donc
-                                   AX        = A(x 1 e1 + x 2 e2 + · · · + x p e p )
-                                             = Ax 1 e1 + Ax 2 e2 + · · · + Ax p e p
-                                             =    x 1 Ae1 + x 2 Ae2 + · · · + x p Ae p
-                                             =    x 1 f (e1 ) + x 2 f (e2 ) + · · · + x p f (e p )
-                                             =    f (x 1 e1 ) + f (x 2 e2 ) + · · · + f (x p e p )
-                                             =    f (x 1 e1 + x 2 e2 + · · · + x p e p ) = f (X ).
+*Démonstration.* Supposons $f:\mathbb{R}^p\to\mathbb{R}^n$ linéaire, et soit $A$ sa matrice. On a $f(u+v)=A(u+v)=Au+Av=f(u)+f(v)$ et $f(\lambda u)=A(\lambda u)=\lambda Au=\lambda f(u)$.
+Réciproquement, soit $f:\mathbb{R}^p\to\mathbb{R}^n$ une application qui vérifie (i) et (ii). Nous devons construire une matrice $A$ telle que $f(u)=Au$. Notons d'abord que (i) implique que $f(v_1+v_2+\dots+v_r)=f(v_1)+f(v_2)+\dots+f(v_r)$. Notons $(e_1,\dots,e_p)$ les vecteurs de la base canonique de $\mathbb{R}^p$. Soit $A$ la matrice $n\times p$ dont les colonnes sont $f(e_1),f(e_2),\dots,f(e_p)$.
+Pour $X=\begin{pmatrix}x_1\\x_2\\\vdots\\x_p\end{pmatrix}\in\mathbb{R}^p$, alors $X=x_1e_1+x_2e_2+\dots+x_pe_p$, et donc
+$AX=A(x_1e_1+\dots+x_pe_p)=Ax_1e_1+\dots+Ax_pe_p=x_1Ae_1+\dots+x_pAe_p=x_1f(e_1)+\dots+x_pf(e_p)=f(x_1e_1)+\dots+f(x_pe_p)=f(x_1e_1+\dots+x_pe_p)=f(X)$.
 
 ## L3 p. 14
 L’ESPACE VECTORIEL !n                                          3. PROPRIÉTÉS DES APPLICATIONS LINÉAIRES   136
@@ -770,234 +384,127 @@ Auteurs du chapitre
  • révisé et reformaté par Arnaud Bodin, relu par Vianney Combet.
 
 ## L3 p. 66
-MATRICES ET APPLICATIONS LINÉAIRES                                            1. RANG D’UNE FAMILLE DE VECTEURS     188
+MATRICES ET APPLICATIONS LINÉAIRES — 1. RANG D'UNE FAMILLE DE VECTEURS — 188
 
-Remarque.
- • Le rang d’une famille vaut 0 si et seulement si tous les vecteurs sont nuls.
- • Le rang d’une famille {v1 , . . . , vp } vaut p si et seulement si la famille {v1 , . . . , vp } est libre.
+**Remarque.**
+- Le rang d'une famille vaut 0 si et seulement si tous les vecteurs sont nuls.
+- Le rang d'une famille $\{v_1,\dots,v_p\}$ vaut $p$ si et seulement si la famille $\{v_1,\dots,v_p\}$ est libre.
 
-Exemple 1.
-Quel est le rang de la famille {v1 , v2 , v3 } suivante dans l’espace vectoriel !4 ?
-                                                                              
-                                             1                0                 ↑1
-                                            0              1              1
-                                      v1 = 
-                                            1
-                                                      v2 = 
-                                                             1
-                                                                        v3 = 
-                                                                              0
-                                                                                   
+**Exemple 1.** Quel est le rang de la famille $\{v_1,v_2,v_3\}$ suivante dans l'espace vectoriel $\mathbb{R}^4$ ?
+$v_1=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$, $v_2=\begin{pmatrix}0\\1\\1\\1\end{pmatrix}$, $v_3=\begin{pmatrix}-1\\1\\0\\1\end{pmatrix}$
+- Ce sont des vecteurs de $\mathbb{R}^4$ donc $\mathrm{rg}(v_1,v_2,v_3)\le4$.
+- Mais comme il n'y a que 3 vecteurs alors $\mathrm{rg}(v_1,v_2,v_3)\le3$.
+- Le vecteur $v_1$ est non nul donc $\mathrm{rg}(v_1,v_2,v_3)\ge1$.
+- Il est clair que $v_1$ et $v_2$ sont linéairement indépendants donc $\mathrm{rg}(v_1,v_2,v_3)\ge\mathrm{rg}(v_1,v_2)=2$.
+Il reste donc à déterminer si le rang vaut 2 ou 3. On cherche si la famille $\{v_1,v_2,v_3\}$ est libre ou liée en résolvant le système linéaire $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$. On trouve $v_1-v_2+v_3=0$. La famille est donc liée. Ainsi $\mathrm{Vect}(v_1,v_2,v_3)=\mathrm{Vect}(v_1,v_2)$, donc $\mathrm{rg}(v_1,v_2,v_3)=\dim\mathrm{Vect}(v_1,v_2,v_3)=2$.
 
-                                              0                   1                1
-
- • Ce sont des vecteurs de !4 donc rg(v1 , v2 , v3 ) ↫ 4.
- • Mais comme il n’y a que 3 vecteurs alors rg(v1 , v2 , v3 ) ↫ 3.
- • Le vecteur v1 est non nul donc rg(v1 , v2 , v3 ) ↭ 1.
- • Il est clair que v1 et v2 sont linéairement indépendants donc rg(v1 , v2 , v3 ) ↭ rg(v1 , v2 ) = 2.
-Il reste donc à déterminer si le rang vaut 2 ou 3. On cherche si la famille {v1 , v2 , v3 } est libre ou liée en
-résolvant le système linéaire ω1 v1 + ω2 v2 + ω3 v3 = 0. On trouve v1 ↑ v2 + v3 = 0. La famille est donc liée.
-Ainsi Vect(v1 , v2 , v3 ) = Vect(v1 , v2 ), donc rg(v1 , v2 , v3 ) = dim Vect(v1 , v2 , v3 ) = 2.
-
-
-
-1.2. Rang d’une matrice
+1.2. Rang d'une matrice
 
 Une matrice peut être vue comme une juxtaposition de vecteurs colonnes.
 
-   Définition 2.
-   On définit le rang d’une matrice comme étant le rang de ses vecteurs colonnes.
+**Définition 2.** On définit le **rang** d'une matrice comme étant le rang de ses vecteurs colonnes.
 
+**Exemple 2.** Le rang de la matrice $A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in M_{2,4}(\mathbb{K})$ est par définition le rang de la famille de vecteurs de $\mathbb{K}^2$ : $\left\{v_1=\begin{pmatrix}1\\2\end{pmatrix},v_2=\begin{pmatrix}2\\4\end{pmatrix},v_3=\begin{pmatrix}-1/2\\-1\end{pmatrix},v_4=\begin{pmatrix}0\\0\end{pmatrix}\right\}$. Tous ces vecteurs sont colinéaires à $v_1$, donc le rang de la famille $\{v_1,v_2,v_3,v_4\}$ est 1 et ainsi $\mathrm{rg}A=1$.
+Réciproquement, on se donne une famille de $p$ vecteurs $\{v_1,\dots,v_p\}$ d'un espace vectoriel $E$ de dimension $n$. Fixons une base $\mathcal{B}=\{e_1,\dots,e_n\}$ de $E$. Chaque vecteur $v_j$ se décompose dans la base $\mathcal{B}$ : $v_j=a_{1j}e_1+\dots+a_{ij}e_i+\dots+a_{nj}e_n$, ce que l'on note $v_j=\begin{pmatrix}a_{1j}\\\vdots\\a_{ij}\\\vdots\\a_{nj}\end{pmatrix}_{\mathcal{B}}$. En juxtaposant ces vecteurs colonnes, on obtient une matrice $A\in M_{n,p}(\mathbb{K})$. Le rang de la famille $\{v_1,\dots,v_p\}$ est égal au rang de la matrice $A$.
 
-Exemple 2.
-Le rang de la matrice
-                                                  -         .
-                                              1 2 ↑ 12 0
-                                         A=                   → M2,4 ($)
-                                              2 4 ↑1 0
-                                                            F     ! "      ! "        1       ! "G
-est par définition le rang de la famille de vecteurs de $2 : v1 = 12 , v2 = 24 , v3 = ↑ 2 , v4 = 00 . Tous
-                                                                                                    ↑1
-ces vecteurs sont colinéaires à v1 , donc le rang de la famille {v1 , v2 , v3 , v4 } est 1 et ainsi rg A = 1.
-Réciproquement, on se donne une famille de p vecteurs {v1 , . . . , vp } d’un espace vectoriel E de dimension
-n. Fixons une base ⊥ = {e1 , . . . , en } de E. Chaque vecteur v j se décompose dans la base ⊥ : v j = a1 j e1 +
-                                                            a1 j 
-                                                              .
-                                                            .. 
-· · · + ai j ei + · · · + an j en , ce que l’on note v j =  i j 
-                                                            a      . En juxtaposant ces vecteurs colonnes, on obtient une
-                                                              .. 
-                                                               .
-                                                       an j   ⊥
-matrice A → Mn,p ($). Le rang de la famille {v1 , . . . , vp } est égal au rang de la matrice A.
+**Définition 3.** On dit qu'une matrice est **échelonnée** par rapport aux colonnes si le nombre de zéros commençant une colonne croît strictement colonne après colonne, jusqu'à ce qu'il ne reste plus que des zéros. Autrement dit, la matrice transposée est échelonnée par rapport aux lignes.
 
-   Définition 3.
-   On dit qu’une matrice est échelonnée par rapport aux colonnes si le nombre de zéros commençant une
-   colonne croît strictement colonne après colonne, jusqu’à ce qu’il ne reste plus que des zéros. Autrement
-   dit, la matrice transposée est échelonnée par rapport aux lignes.
-
-Voici un exemple d’une matrice échelonnée par colonnes ; les △ désignent des coefficients quelconques, les +
+Voici un exemple d'une matrice échelonnée par colonnes ; les $*$ désignent des coefficients quelconques, les $+$
 
 ## L3 p. 67
-MATRICES ET APPLICATIONS LINÉAIRES                                             1. RANG D’UNE FAMILLE DE VECTEURS        189
+MATRICES ET APPLICATIONS LINÉAIRES — 1. RANG D'UNE FAMILLE DE VECTEURS — 189
 
-des coefficients non nuls :                                               
-                                           + 0 0 0 0                     0
-                                        △ 0 0 0 0                       0
-                                                                          
-                                                                          
-                                        △ + 0 0 0                       0
-                                                                          
-                                        △ △ + 0 0                       0
-                                                                          
-                                        △ △ △ 0 0                       0
-                                           △ △ △ + 0                     0
-Le rang d’une matrice échelonnée est très simple à calculer.
+des coefficients non nuls :
+$\begin{pmatrix}+&0&0&0&0&0\\*&0&0&0&0&0\\*&+&0&0&0&0\\*&*&+&0&0&0\\*&*&*&0&0&0\\*&*&*&+&0&0\end{pmatrix}$
+Le rang d'une matrice échelonnée est très simple à calculer.
 
-   Proposition 2.
-   Le rang d’une matrice échelonnée par colonnes est égal au nombre de colonnes non nulles.
+**Proposition 2.** Le rang d'une matrice échelonnée par colonnes est égal au nombre de colonnes non nulles.
 
-Par exemple, dans la matrice échelonnée donnée en exemple ci-dessus, 4 colonnes sur 6 sont non nulles,
-donc le rang de cette matrice est 4.
-La preuve de cette proposition consiste à remarquer que les vecteurs colonnes non nuls sont linéairement
-indépendants, ce qui au vu de la forme échelonnée de la matrice est facile.
-
+Par exemple, dans la matrice échelonnée donnée en exemple ci-dessus, 4 colonnes sur 6 sont non nulles, donc le rang de cette matrice est 4.
+La preuve de cette proposition consiste à remarquer que les vecteurs colonnes non nuls sont linéairement indépendants, ce qui au vu de la forme échelonnée de la matrice est facile.
 
 1.3. Opérations conservant le rang
 
-   Proposition 3.
-   Le rang d’une matrice ayant les colonnes C1 , C2 , . . . , C p n’est pas modifié par les trois opérations élémentaires
-   suivantes sur les vecteurs :
-    1. Ci ← ωCi avec ω ⇐= 0 : on peut multiplier une colonne par un scalaire non nul.
-    2. Ci ← Ci + ωC j avec ω → $ (et j ⇐= i) : on peut ajouter à la colonne Ci un multiple d’une autre colonne C j .
-    3. Ci ↔ C j : on peut échanger deux colonnes.
-                                         E
-Plus généralement, l’opération Ci ← Ci + i⇐= j ω j C j conserve le rang de la matrice.
-On a même un résultat plus fort, comme vous le verrez dans la preuve : l’espace vectoriel engendré par les
-vecteurs colonnes est conservé par ces opérations.
+**Proposition 3.** Le rang d'une matrice ayant les colonnes $C_1,C_2,\dots,C_p$ n'est pas modifié par les trois opérations élémentaires suivantes sur les vecteurs :
+1. $C_i\leftarrow\lambda C_i$ avec $\lambda\neq0$ : on peut multiplier une colonne par un scalaire non nul.
+2. $C_i\leftarrow C_i+\lambda C_j$ avec $\lambda\in\mathbb{K}$ (et $j\neq i$) : on peut ajouter à la colonne $C_i$ un multiple d'une autre colonne $C_j$.
+3. $C_i\longleftrightarrow C_j$ : on peut échanger deux colonnes.
 
-Démonstration. Le premier et troisième point de la proposition sont faciles.
-Pour simplifier l’écriture de la démonstration du deuxième point, montrons que l’opération C1 ← C1 + ωC2
-ne change pas le rang. Notons vi le vecteur correspondant à la colonne Ci d’une matrice A. L’opération
-sur les colonnes C1 ← C1 + ωC2 change la matrice A en une matrice A⇒ dont les vecteurs colonnes sont :
-v1 + ωv2 , v2 , v3 , . . . , vp .
-Il s’agit de montrer que les sous-espaces F = Vect(v1 , v2 , . . . , vp ) et G = Vect(v1 + ωv2 , v2 , v3 , . . . , vp ) ont la
-même dimension. Nous allons montrer qu’ils sont égaux !
- • Tout générateur de G est une combinaison linéaire des vi , donc G ∀ F .
- • Pour montrer que F ∀ G, il suffit de montrer v1 est combinaison linéaire des générateurs de G, ce qui
-     s’écrit : v1 = (v1 + ωv2 ) ↑ ωv2 .
-Conclusion : F = G et donc dim F = dim G.
+Plus généralement, l'opération $C_i\leftarrow C_i+\sum_{i\neq j}\lambda_jC_j$ conserve le rang de la matrice.
+On a même un résultat plus fort, comme vous le verrez dans la preuve : l'espace vectoriel engendré par les vecteurs colonnes est conservé par ces opérations.
 
-Méthodologie. Comment calculer le rang d’une matrice ou d’un système de vecteurs ?
-Il s’agit d’appliquer la méthode de Gauss sur les colonnes de la matrice A (considérée comme une juxtaposition
-de vecteurs colonnes). Le principe de la méthode de Gauss affirme que par les opérations élémentaires
-Ci ← ωCi , Ci ← Ci + ωC j , Ci ↔ C j , on transforme la matrice A en une matrice échelonnée par rapport aux
-colonnes. Le rang de la matrice est alors le nombre de colonnes non nulles.
-Remarque : la méthode de Gauss classique concerne les opérations sur les lignes et aboutit à une matrice
-échelonnée par rapport aux lignes. Les opérations sur les colonnes de A correspondent aux opérations sur
-les lignes de la matrice transposée AT .
+*Démonstration.* Le premier et troisième point de la proposition sont faciles. Pour simplifier l'écriture de la démonstration du deuxième point, montrons que l'opération $C_1\leftarrow C_1+\lambda C_2$ ne change pas le rang. Notons $v_i$ le vecteur correspondant à la colonne $C_i$ d'une matrice $A$. L'opération sur les colonnes $C_1\leftarrow C_1+\lambda C_2$ change la matrice $A$ en une matrice $A'$ dont les vecteurs colonnes sont : $v_1+\lambda v_2,v_2,v_3,\dots,v_p$. Il s'agit de montrer que les sous-espaces $F=\mathrm{Vect}(v_1,v_2,\dots,v_p)$ et $G=\mathrm{Vect}(v_1+\lambda v_2,v_2,v_3,\dots,v_p)$ ont la même dimension. Nous allons montrer qu'ils sont égaux !
+- Tout générateur de $G$ est une combinaison linéaire des $v_i$, donc $G\subset F$.
+- Pour montrer que $F\subset G$, il suffit de montrer $v_1$ est combinaison linéaire des générateurs de $G$, ce qui s'écrit : $v_1=(v_1+\lambda v_2)-\lambda v_2$.
+Conclusion : $F=G$ et donc $\dim F=\dim G$. □
+
+**Méthodologie.** Comment calculer le rang d'une matrice ou d'un système de vecteurs ? Il s'agit d'appliquer la méthode de Gauss sur les colonnes de la matrice $A$ (considérée comme une juxtaposition de vecteurs colonnes). Le principe de la méthode de Gauss affirme que par les opérations élémentaires $C_i\leftarrow\lambda C_i$, $C_i\leftarrow C_i+\lambda C_j$, $C_i\longleftrightarrow C_j$, on transforme la matrice $A$ en une matrice échelonnée par rapport aux colonnes. Le rang de la matrice est alors le nombre de colonnes non nulles.
+Remarque : la méthode de Gauss classique concerne les opérations sur les lignes et aboutit à une matrice échelonnée par rapport aux lignes. Les opérations sur les colonnes de $A$ correspondent aux opérations sur les lignes de la matrice transposée $A^T$.
 
 ## L4 p. 5
-− Th : Théorème de la dimension. Toutes les bases d'un espace vectoriel non nul, de dimension finie, sont finies et ont le même
-nombre de vecteurs.
-− Déf : Dimension d'un espace vectoriel.
-− Th : Soit E un espace vectoriel de dimension n et F une famille de p vecteurs.
-Si F est une famille génératrice de E, alors p  n et si F est libre, alors p  n.
-− Th : Soit E un espace vectoriel de dimension n et F une famille de n vecteurs.
-F est une base ssi F est une famille libre ssi F est une famille génératrice de E.
-− Déf : Rang d'une famille de vecteurs.
-− Th : Soit F une famille de n vecteurs.
-          • F est libre ssi rg(F) = n.
-          • F est une famille génératrice de E ssi rg(F) = dim E.
-− Th : On ne change pas le rang d'une famille de vecteurs :
-          (i) en changeant l'ordre des vecteurs.
-          (ii) en multipliant un vecteur par un scalaire non nul.
-          (iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs.
-          (iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
-− Déf : Rang d'une matrice.
-− Th : On ne change pas le rang d'une matrice :
-          (i) en échangeant deux colonnes de la matrice.
-          (ii) en multipliant une colonne par un scalaire non nul.
-          (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
-          (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
-− Th : Soit E un espace vectoriel de dimension finie et F un sous-espace vectoriel de E.
-          • dim F  dim E.
-          • E = F  dim E = dim F.
-− Th : Formule de Grassmann.
-− Th : Soit E un espace vectoriel de dimension finie. Tout sous-espace vectoriel F de E admet un supplémentaire G.
-On a F  G = E et dim F + dim G = dim E.
-                            𝐸 =𝐹+𝐺                        𝐹 ∩ 𝐺 = {0}
-− Prop : E = F  G  {                                {                           .
-                            dim 𝐸 = dim 𝐹 + dim 𝐺         dim 𝐸 = dim 𝐹 + dim 𝐺
+- Th : Théorème de la dimension. Toutes les bases d'un espace vectoriel non nul, de dimension finie, sont finies et ont le même nombre de vecteurs.
+- Déf : Dimension d'un espace vectoriel.
+- Th : Soit $E$ un espace vectoriel de dimension $n$ et $F$ une famille de $p$ vecteurs. Si $F$ est une famille génératrice de $E$, alors $p\ge n$ et si $F$ est libre, alors $p\le n$.
+- Th : Soit $E$ un espace vectoriel de dimension $n$ et $F$ une famille de $n$ vecteurs. $F$ est une base ssi $F$ est une famille libre ssi $F$ est une famille génératrice de $E$.
+- Déf : Rang d'une famille de vecteurs.
+- Th : Soit $F$ une famille de $n$ vecteurs. $F$ est libre ssi $\mathrm{rg}(F)=n$. $F$ est une famille génératrice de $E$ ssi $\mathrm{rg}(F)=\dim E$.
+- Th : On ne change pas le rang d'une famille de vecteurs : (i) en changeant l'ordre des vecteurs ; (ii) en multipliant un vecteur par un scalaire non nul ; (iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs ; (iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
+- Déf : Rang d'une matrice.
+- Th : On ne change pas le rang d'une matrice : (i) en échangeant deux colonnes de la matrice ; (ii) en multipliant une colonne par un scalaire non nul ; (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes ; (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
+- Th : Soit $E$ un espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. $\dim F\le\dim E$. $E=F\iff\dim E=\dim F$.
+- Th : Formule de Grassmann.
+- Th : Soit $E$ un espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ admet un supplémentaire $G$. On a $F\oplus G=E$ et $\dim F+\dim G=\dim E$.
+- Prop : $E=F\oplus G\iff\{E=F+G \text{ et } \dim E=\dim F+\dim G\}\iff\{F\cap G=\{0\} \text{ et } \dim E=\dim F+\dim G\}$.
+
 SAVOIR-FAIRE
-• Démontrer qu'une famille de vecteurs est libre.
-• Démontrer qu'une famille de vecteurs est génératrice d'un espace vectoriel.
-• Démontrer qu'une famille est une base d'un espace vectoriel.
-• Déterminer la dimension d'un espace vectoriel.
-• Calculer le rang d'une famille de vecteurs.
-• Calculer le rang d'une matrice.
-• Construire un supplémentaire d'un sous-espace vectoriel dans un espace vectoriel.
-
-
-
-
-                                                                                                                       5
+- Démontrer qu'une famille de vecteurs est libre.
+- Démontrer qu'une famille de vecteurs est génératrice d'un espace vectoriel.
+- Démontrer qu'une famille est une base d'un espace vectoriel.
+- Déterminer la dimension d'un espace vectoriel.
+- Calculer le rang d'une famille de vecteurs.
+- Calculer le rang d'une matrice.
+- Construire un supplémentaire d'un sous-espace vectoriel dans un espace vectoriel.
 
 ## L4 p. 14
-3. 5.    Rang d'une matrice
-Définition : Rang d'une matrice
-Soit A  Mn,p(K) une matrice à n lignes et p colonnes.
-On note C1, C2, …, Cp les vecteurs colonnes de A que l'on considère comme des vecteurs de K n.
-On appelle rang de la matrice A et on note rg(A) le rang de la famille formée par ses vecteurs.
+3.5. Rang d'une matrice
 
-Théorème
+**Définition : Rang d'une matrice**
+Soit $A\in M_{n,p}(K)$ une matrice à $n$ lignes et $p$ colonnes. On note $C_1,C_2,\dots,C_p$ les vecteurs colonnes de $A$ que l'on considère comme des vecteurs de $K^n$. On appelle **rang de la matrice $A$** et on note $\mathrm{rg}(A)$ le rang de la famille formée par ses vecteurs.
+
+**Théorème**
 On ne change pas le rang d'une matrice :
-        (i) en échangeant deux colonnes de la matrice.
-        (ii) en multipliant une colonne par un scalaire non nul.
-        (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
-        (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
+(i) en échangeant deux colonnes de la matrice.
+(ii) en multipliant une colonne par un scalaire non nul.
+(iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
+(iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
 
-Plus généralement, pour calculer le rang d'une matrice, on ajoutera aux colonnes de la matrice un multiple d'une autre colonne
-pour faire apparaître des zéros suivant le même principe que celui qu'on utilise pour calculer des déterminants.
-L'objectif est de se ramener à une matrice échelonnée.
-Une matrice de Mn,p(K) échelonnée présente donc un « triangle » de zéros au-dessous de la diagonale principale.
-On notera que n  p. Le cas n = p correspond à une matrice triangulaire supérieure.
+Plus généralement, pour calculer le rang d'une matrice, on ajoutera aux colonnes de la matrice un multiple d'une autre colonne pour faire apparaître des zéros suivant le même principe que celui qu'on utilise pour calculer des déterminants. L'objectif est de se ramener à une matrice échelonnée. Une matrice de $M_{n,p}(K)$ échelonnée présente donc un « triangle » de zéros au-dessous de la diagonale principale. On notera que $n\ge p$. Le cas $n=p$ correspond à une matrice triangulaire supérieure.
 
-Théorème
-Soit A une matrice échelonnée de Mn,p(K). On suppose que ai,i  0 pour tout i  ⟦1; 𝑛⟧. Alors rg(A) = p.
-Autrement dit, le rang d'une matrice échelonnée de p colonnes, dont aucun pivot n'est nul, a pour rang p.
+**Théorème**
+Soit $A$ une matrice échelonnée de $M_{n,p}(K)$. On suppose que $a_{i,i}\neq 0$ pour tout $i\in[\![1;n]\!]$. Alors $\mathrm{rg}(A)=p$.
+**Autrement dit**, le rang d'une matrice échelonnée de $p$ colonnes, dont aucun pivot n'est nul, a pour rang $p$.
 
 4. Sous-espace vectoriel de dimension finie
-       4. 2. Dimension d'un sous-espace vectoriel
-Théorème
-Soit E un K-espace vectoriel de dimension finie.
-Tout sous-espace vectoriel F de E est alors de dimension finie et dim F  dim E.
+4.2. Dimension d'un sous-espace vectoriel
 
-Remarque : L'espace usuel que l'on peut identifier à ℝ 3, est de dimension 3.
-Un sous-espace vectoriel de ℝ 3 sera donc de dimension 0, 1, 2 ou 3.
-Ainsi ℝ 3 a pour seuls sous-espaces vectoriels {0E}, les droites vectorielles, les plans vectoriels et ℝ 3.
+**Théorème**
+Soit $E$ un $K$-espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ est alors de dimension finie et $\dim F\le\dim E$.
 
-Théorème
-Si E et F sont deux K-espaces vectoriels de dimension finie.
-Alors E = F  F  E et dim F = dim E.
-Autrement dit, Soit E un K-espace vectoriel et F un sous-espace vectoriel de E, alors E = F  dim E = dim F.
+Remarque : L'espace usuel que l'on peut identifier à $\mathbb{R}^3$, est de dimension 3. Un sous-espace vectoriel de $\mathbb{R}^3$ sera donc de dimension 0, 1, 2 ou 3. Ainsi $\mathbb{R}^3$ a pour seuls sous-espaces vectoriels $\{0_E\}$, les droites vectorielles, les plans vectoriels et $\mathbb{R}^3$.
 
-         4. 3.    Dimension d'une somme de sous-espaces vectoriels
-Théorème : Formule de Grassmann
-Soit E un K-espace vectoriel de dimension finie et F et G deux sous-espaces vectoriels de E.
-Alors F + G est de dimension finie et dim (F + G) = dim F + dim G − dim (F  G).
+**Théorème**
+Si $E$ et $F$ sont deux $K$-espaces vectoriels de **dimension finie**. Alors $E=F\iff F\subset E$ et $\dim F=\dim E$.
+**Autrement dit**, Soit $E$ un $K$-espace vectoriel et $F$ un sous-espace vectoriel de $E$, alors $E=F\iff\dim E=\dim F$.
 
-Théorème
-Soit E un K-espace vectoriel de dimension finie et F et G deux sous-espaces vectoriels de E en somme directe.
-Alors dim(F  G) = dim F + dim G.
+4.3. Dimension d'une somme de sous-espaces vectoriels
 
-         4. 4.    Supplémentaires
-Théorème
-Soit E un espace vectoriel de dimension finie.
-Tout sous-espace vectoriel F de E admet un supplémentaire G.
-On a F  G = E et dim F + dim G = dim E.
+**Théorème : Formule de Grassmann**
+Soit $E$ un $K$-espace vectoriel de **dimension finie** et $F$ et $G$ deux sous-espaces vectoriels de $E$. Alors $F+G$ est de dimension finie et $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$.
 
+**Théorème**
+Soit $E$ un $K$-espace vectoriel de **dimension finie** et $F$ et $G$ deux sous-espaces vectoriels de $E$ en somme directe. Alors $\dim(F\oplus G)=\dim F+\dim G$.
 
+4.4. Supplémentaires
 
-
-                                                                                                                      14
+**Théorème**
+Soit $E$ un espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ admet un supplémentaire $G$. On a $F\oplus G=E$ et $\dim F+\dim G=\dim E$.

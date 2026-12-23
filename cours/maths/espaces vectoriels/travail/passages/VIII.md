@@ -39,208 +39,82 @@
 # Passages sources
 
 ## L3 p. 49
-DIMENSION FINIE                                                                                 2. FAMILLE GÉNÉRATRICE   171
+DIMENSION FINIE — 2. FAMILLE GÉNÉRATRICE — 171
 
-  Mini-exercices.
-                                         !        " ! 2 "
-  1. Pour quelles valeurs de t → !,           ↑1
-                                               t
-                                                      t
-                                                    , ↑t    est une famille libre de !2 ? Même question avec la famille
-     # 1 $ # 2 $  
-             t     1
-        t
-         2
-              1    t   de !3 .
-         t      1    1
-  2. Montrer que toute famille contenant une famille liée est liée.
-  3. Montrer que toute famille inclue dans une famille libre est libre.
-  4. Montrer que si f : E ↘ F est une application linéaire et que {v1 , . . . , vp } est une famille liée de E, alors
-     { f (v1 ), . . . , f (vp )} est une famille liée de F .
-  5. Montrer que si f : E ↘ F est une application linéaire injective et que {v1 , . . . , vp } est une famille libre
-     de E, alors { f (v1 ), . . . , f (vp )} est une famille libre de F .
-
-
+**Mini-exercices.**
+1. Pour quelles valeurs de $t\in\mathbb{R}$, $\left\{\begin{pmatrix}-1\\t\end{pmatrix},\begin{pmatrix}t^2\\-t\end{pmatrix}\right\}$ est une famille libre de $\mathbb{R}^2$ ? Même question avec la famille $\left\{\begin{pmatrix}1\\t\\t^2\end{pmatrix}\begin{pmatrix}t^2\\1\\1\end{pmatrix}\begin{pmatrix}1\\t\\1\end{pmatrix}\right\}$ de $\mathbb{R}^3$.
+2. Montrer que toute famille contenant une famille liée est liée.
+3. Montrer que toute famille inclue dans une famille libre est libre.
+4. Montrer que si $f:E\to F$ est une application linéaire et que $\{v_1,\dots,v_p\}$ est une famille liée de $E$, alors $\{f(v_1),\dots,f(v_p)\}$ est une famille liée de $F$.
+5. Montrer que si $f:E\to F$ est une application linéaire *injective* et que $\{v_1,\dots,v_p\}$ est une famille libre de $E$, alors $\{f(v_1),\dots,f(v_p)\}$ est une famille libre de $F$.
 
 2. Famille génératrice
-Soit E un espace vectoriel sur un corps $.
 
+Soit $E$ un espace vectoriel sur un corps $\mathbb{K}$.
 
 2.1. Définition
 
-   Définition 3.
-   Soient v1 , . . . , vp des vecteurs de E. La famille {v1 , . . . , vp } est une famille génératrice de l’espace vectoriel
-   E si tout vecteur de E est une combinaison linéaire des vecteurs v1 , . . . , vp .
-   Ce qui peut s’écrire aussi :
-                                ∞v → E         ℑω1 , . . . , ω p → $       v = ω1 v1 + · · · + ω p vp
+**Définition 3.** Soient $v_1,\dots,v_p$ des vecteurs de $E$. La famille $\{v_1,\dots,v_p\}$ est une **famille génératrice** de l'espace vectoriel $E$ si tout vecteur de $E$ est une combinaison linéaire des vecteurs $v_1,\dots,v_p$. Ce qui peut s'écrire aussi : $\forall v\in E\quad\exists\lambda_1,\dots,\lambda_p\in\mathbb{K}\quad v=\lambda_1v_1+\dots+\lambda_pv_p$.
 
-On dit aussi que la famille {v1 , . . . , vp } engendre l’espace vectoriel E.
-Cette notion est bien sûr liée à la notion de sous-espace vectoriel engendré : les vecteurs {v1 , . . . , vp } forment
-une famille génératrice de E si et seulement si E = Vect(v1 , . . . , vp ).
-
+On dit aussi que la famille $\{v_1,\dots,v_p\}$ **engendre** l'espace vectoriel $E$. Cette notion est bien sûr liée à la notion de sous-espace vectoriel engendré : les vecteurs $\{v_1,\dots,v_p\}$ forment une famille génératrice de $E$ si et seulement si $E=\mathrm{Vect}(v_1,\dots,v_p)$.
 
 2.2. Exemples
-Exemple 6.                               1        0     0
-Considérons par exemple les vecteurs v1 = 0 , v2 = 1 et v3 = 0 de E = !3 . La famille {v1 , v2 , v3 } est
-                                x       0          0        1
-génératrice car tout vecteur v = y de !3 peut s’écrire
-                                 z
-                                     x     1     0  0
-                                       y = x 0 + y 1 +z 0 .
-                                               z           0           0        1
-Les coefficients sont ici ω1 = x, ω2 = y, ω3 = z.
-Exemple 7.                                 1        1
-Soient maintenant les vecteurs v1 = 1 , v2 = 2 de E = !3 . Les vecteurs {v1 , v2 } ne forment pas une
-                                             1         3      0
-famille génératrice de !3 . Par exemple, le vecteur v = 1 n’est pas dans Vect(v1 , v2 ). En effet, si c’était
-                                                                0                           0    1    1
-le cas, alors il existerait ω1 , ω2 → ! tels que v = ω1 v1 + ω2 v2 . Ce qui s’écrirait aussi 1 = ω1 1 + ω2 2 ,
-                                                                                             0      1      3
-d’où le système linéaire :
-                                                
-                                                 ω1 + ω2 = 0
-                                                   ω1 + 2ω2 = 1
-                                                
-                                                   ω1 + 3ω2 = 0
-Ce système n’a pas de solution. (La première et la dernière ligne impliquent ω1 = 0, ω2 = 0, ce qui est
-incompatible avec la deuxième.)
+
+**Exemple 6.** Considérons par exemple les vecteurs $v_1=\begin{pmatrix}1\\0\\0\end{pmatrix}$, $v_2=\begin{pmatrix}0\\1\\0\end{pmatrix}$ et $v_3=\begin{pmatrix}0\\0\\1\end{pmatrix}$ de $E=\mathbb{R}^3$. La famille $\{v_1,v_2,v_3\}$ est génératrice car tout vecteur $v=\begin{pmatrix}x\\y\\z\end{pmatrix}$ de $\mathbb{R}^3$ peut s'écrire $\begin{pmatrix}x\\y\\z\end{pmatrix}=x\begin{pmatrix}1\\0\\0\end{pmatrix}+y\begin{pmatrix}0\\1\\0\end{pmatrix}+z\begin{pmatrix}0\\0\\1\end{pmatrix}$. Les coefficients sont ici $\lambda_1=x$, $\lambda_2=y$, $\lambda_3=z$.
+
+**Exemple 7.** Soient maintenant les vecteurs $v_1=\begin{pmatrix}1\\1\\1\end{pmatrix}$, $v_2=\begin{pmatrix}1\\2\\3\end{pmatrix}$ de $E=\mathbb{R}^3$. Les vecteurs $\{v_1,v_2\}$ *ne forment pas* une famille génératrice de $\mathbb{R}^3$. Par exemple, le vecteur $v=\begin{pmatrix}0\\1\\0\end{pmatrix}$ n'est pas dans $\mathrm{Vect}(v_1,v_2)$. En effet, si c'était le cas, alors il existerait $\lambda_1,\lambda_2\in\mathbb{R}$ tels que $v=\lambda_1v_1+\lambda_2v_2$. Ce qui s'écrirait aussi $\begin{pmatrix}0\\1\\0\end{pmatrix}=\lambda_1\begin{pmatrix}1\\1\\1\end{pmatrix}+\lambda_2\begin{pmatrix}1\\2\\3\end{pmatrix}$, d'où le système linéaire : $\begin{cases}\lambda_1+\lambda_2=0\\\lambda_1+2\lambda_2=1\\\lambda_1+3\lambda_2=0\end{cases}$
+Ce système n'a pas de solution. (La première et la dernière ligne impliquent $\lambda_1=0,\lambda_2=0$, ce qui est incompatible avec la deuxième.)
 
 ## L3 p. 51
-DIMENSION FINIE                                                                                    3. BASE   173
+DIMENSION FINIE — 3. BASE — 173
 
-  Mini-exercices.
-                                              !     "         ! 2 "
-  1. À quelle condition sur t → !, la famille t↑10          t
-                                                       , ( ↑t ) tt↑1
-                                                                  ↑t  est une famille génératrice de !2 ?
-                                       # 1 $ # 1 $
-                                        1
-  2. Même question avec la famille      0    t
-                                              2
-                                                  t2       de !3 .
-                                              t        t   1
-  3. Montrer qu’une famille de vecteurs contenant une famille génératrice est encore une famille génératrice
-     de E.
-  4. Montrer que si f : E ↘ F est une application linéaire surjective et que {v1 , . . . , vp } est une famille
-                                                     
-     génératrice de E , alors f (v1 ), . . . , f (vp ) est une famille génératrice de F .
-
-
+**Mini-exercices.**
+1. À quelle condition sur $t\in\mathbb{R}$, la famille $\left\{\begin{pmatrix}0\\t-1\end{pmatrix},\begin{pmatrix}t\\-t\end{pmatrix}\begin{pmatrix}t^2-t\\t-1\end{pmatrix}\right\}$ est une famille génératrice de $\mathbb{R}^2$ ?
+2. Même question avec la famille $\left\{\begin{pmatrix}1\\0\\t\end{pmatrix}\begin{pmatrix}1\\t\\t^2\end{pmatrix}\begin{pmatrix}1\\t^2\\1\end{pmatrix}\right\}$ de $\mathbb{R}^3$.
+3. Montrer qu'une famille de vecteurs contenant une famille génératrice est encore une famille génératrice de $E$.
+4. Montrer que si $f:E\to F$ est une application linéaire *surjective* et que $\{v_1,\dots,v_p\}$ est une famille génératrice de $E$, alors $\{f(v_1),\dots,f(v_p)\}$ est une famille génératrice de $F$.
 
 3. Base
-La notion de base généralise la notion de repère. Dans !2 , un repère est donné par un couple de vecteurs
-non colinéaires. Dans !3 , un repère est donné par un triplet de vecteurs non coplanaires. Dans un repère,
-un vecteur se décompose suivant les vecteurs d’une base. Il en sera de même pour une base d’un espace
-vectoriel.
-                                                                         v = ω1 v1 + ω2 v2
 
-
-
-
-                                    ω2 v2
-
-
-
-                               v2
-                                                                       ω1 v1
-
-                                                  v1
-
-
-
-3.1. Définition
-
-   Définition 4 (Base d’un espace vectoriel).
-   Soit E un $-espace vectoriel. Une famille ⊥ = (v1 , v2 , . . . , vn ) de vecteurs de E est une base de E si ⊥
-   est une famille libre et génératrice.
-
-   Théorème 2.
-   Soit ⊥ = (v1 , v2 , . . . , vn ) une base de l’espace vectoriel E. Tout vecteur v → E s’exprime de façon unique
-   comme combinaison linéaire d’éléments de ⊥. Autrement dit, il existe des scalaires ω1 , . . . , ωn → $ uniques
-   tels que :
-                                              v = ω1 v1 + ω2 v2 + · · · + ωn vn .
-
-Remarque.
-1. (ω1 , . . . , ωn ) s’appellent les coordonnées du vecteur v dans la base ⊥.
-2. Il faut observer que pour une base ⊥ = (v1 , v2 , . . . , vn ) on introduit un ordre sur les vecteurs. Bien
-   sûr, si on permutait les vecteurs on obtiendrait toujours une base, mais il faudrait aussi permuter les
-   coordonnées.
-3. Notez que l’application
-                                         φ : $n ↘ E
-                                    (ω1 , ω2 , . . . , ωn ) ≃↘ ω1 v1 + ω2 v2 + · · · + ωn vn
+La notion de base généralise la notion de repère. Dans $\mathbb{R}^2$, un repère est donné par un couple de vecteurs non colinéaires. Dans $\mathbb{R}^3$, un repère est donné par un triplet de vecteurs non coplanaires. Dans un repère, un vecteur se décompose suivant les vecteurs d'une base. Il en sera de même pour une base d'un espace vectoriel.
 
 [FIGURE p.51 : décomposition v=λ1v1+λ2v2 dans le plan]
 
+3.1. Définition
+
+**Définition 4** (Base d'un espace vectoriel). Soit $E$ un $\mathbb{K}$-espace vectoriel. Une famille $\mathcal{B}=(v_1,v_2,\dots,v_n)$ de vecteurs de $E$ est une **base** de $E$ si $\mathcal{B}$ est une famille libre **et** génératrice.
+
+**Théorème 2.** Soit $\mathcal{B}=(v_1,v_2,\dots,v_n)$ une base de l'espace vectoriel $E$. Tout vecteur $v\in E$ s'exprime de façon unique comme combinaison linéaire d'éléments de $\mathcal{B}$. Autrement dit, il **existe** des scalaires $\lambda_1,\dots,\lambda_n\in\mathbb{K}$ **uniques** tels que : $v=\lambda_1v_1+\lambda_2v_2+\dots+\lambda_nv_n$.
+
+**Remarque.**
+1. $(\lambda_1,\dots,\lambda_n)$ s'appellent les **coordonnées** du vecteur $v$ dans la base $\mathcal{B}$.
+2. Il faut observer que pour une base $\mathcal{B}=(v_1,v_2,\dots,v_n)$ on introduit un **ordre** sur les vecteurs. Bien sûr, si on permutait les vecteurs on obtiendrait toujours une base, mais il faudrait aussi permuter les coordonnées.
+3. Notez que l'application $\phi:\mathbb{K}^n\to E$, $(\lambda_1,\lambda_2,\dots,\lambda_n)\mapsto\lambda_1v_1+\lambda_2v_2+\dots+\lambda_nv_n$
+
 ## L3 p. 52
-DIMENSION FINIE                                                                                                       3. BASE   174
+DIMENSION FINIE — 3. BASE — 174
 
-   est un isomorphisme de l’espace vectoriel $n vers l’espace vectoriel E.
+est un isomorphisme de l'espace vectoriel $\mathbb{K}^n$ vers l'espace vectoriel $E$.
 
-Preuve du théorème 2.
- • Par définition, ⊥ est une famille génératrice de E, donc pour tout v → E il existe ω1 , . . . , ωn → $ tels que
-                                                       v = ω1 v1 + ω2 v2 + · · · + ωn vn .
-   Cela prouve la partie existence.
- • Il reste à montrer l’unicité des ω1 , ω2 , . . . , ωn . Soient µ1 , µ2 , . . . , µn → $ d’autres scalaires tels que v =
-   µ1 v1 +µ2 v2 +· · ·+µn vn . Alors, par différence on a : (ω1 ↑µ1 )v1 +(ω2 ↑µ2 )v2 +· · ·+(ωn ↑µn )vn = 0. Comme
-   ⊥ = {v1 , . . . , vn } est une famille libre, ceci implique ω1 ↑ µ1 = 0, ω2 ↑ µ2 = 0, . . . , ωn ↑ µn = 0 et
-   donc ω1 = µ1 , ω2 = µ2 , . . . , ωn = µn .
-
-
-
+*Preuve du théorème 2.*
+- Par définition, $\mathcal{B}$ est une famille génératrice de $E$, donc pour tout $v\in E$ il existe $\lambda_1,\dots,\lambda_n\in\mathbb{K}$ tels que $v=\lambda_1v_1+\lambda_2v_2+\dots+\lambda_nv_n$. Cela prouve la partie existence.
+- Il reste à montrer l'unicité des $\lambda_1,\lambda_2,\dots,\lambda_n$. Soient $\mu_1,\mu_2,\dots,\mu_n\in\mathbb{K}$ d'autres scalaires tels que $v=\mu_1v_1+\mu_2v_2+\dots+\mu_nv_n$. Alors, par différence on a : $(\lambda_1-\mu_1)v_1+(\lambda_2-\mu_2)v_2+\dots+(\lambda_n-\mu_n)v_n=0$. Comme $\mathcal{B}=\{v_1,\dots,v_n\}$ est une famille libre, ceci implique $\lambda_1-\mu_1=0$, $\lambda_2-\mu_2=0$, …, $\lambda_n-\mu_n=0$ et donc $\lambda_1=\mu_1$, $\lambda_2=\mu_2$, …, $\lambda_n=\mu_n$. □
 
 3.2. Exemples
-Exemple 10.
-                                   ! "             ! "
-1. Soient les vecteurs e1 =         1
-                                    0    et e2 =       0
-                                                       1    . Alors (e1 , e2 ) est une base de !2 , appelée base canonique de
-   !2 .
-                                   ! "             ! "
-2. Soient les vecteurs v1 =         3
-                                    1    et v2 =       1
-                                                       2    . Alors (v1 , v2 ) forment aussi une base de !2 .
 
-               y e2                                v = ω1 v1 + ω2 v2
-
-                                                                                                         e3
-
-                           ω2 v2
-
-
-
-                      v2
-                                                                ω1 v1
-                e2                                                                                                     e2
-                                    v1
-                            e1                                               x e1            e1
-                                        1            0            0
-3. De même dans !3 , si e1 =             0    , e2 =    1    , e3 =     0   , alors (e1 , e2 , e3 ) forment la base canonique de !3 .
-                                         0              0               1
-
-Exemple 11.          2          3
-             1
-Soient v1 = 2 , v2 = 9 et v3 = 3 . Montrons que la famille ⊥ = (v1 , v2 , v3 ) est une base de !3 .
-             1           0           4
-Dans les deux premiers points, nous ramenons le problème à l’étude d’un système linéaire.
-                                                                      # a1 $
-1. Montrons d’abord que ⊥ est une famille génératrice de !3 . Soit v = aa2 un vecteur quelconque de !3 .
-                                                                         3
-   On cherche ω1 , ω2 , ω3 → ! tels que
-                                                            v = ω1 v1 + ω2 v2 + ω3 v3 .
-   Ceci se reformule comme suit :
-                                                                  
-                        a1         1        2        3     ω1 + 2ω2 + 3ω3
-                       a2  = ω1 2 + ω2 9 + ω3 3 = 2ω1 + 9ω2 + 3ω3  .
-                        a3         1        0        4        ω1 + 4ω3
-   Ceci conduit au système suivant :
-                                   
-                                    ω1 + 2ω2 + 3ω3 = a1
-                                     2ω1 + 9ω2 + 3ω3 = a2                                                                        (S)
-                                   
-                                      ω1       + 4ω3 = a3 .
-   Il nous restera à montrer que ce système a une solution ω1 , ω2 , ω3 .
+**Exemple 10.**
+1. Soient les vecteurs $e_1=\begin{pmatrix}1\\0\end{pmatrix}$ et $e_2=\begin{pmatrix}0\\1\end{pmatrix}$. Alors $(e_1,e_2)$ est une base de $\mathbb{R}^2$, appelée **base canonique** de $\mathbb{R}^2$.
+2. Soient les vecteurs $v_1=\begin{pmatrix}3\\1\end{pmatrix}$ et $v_2=\begin{pmatrix}1\\2\end{pmatrix}$. Alors $(v_1,v_2)$ forment aussi une base de $\mathbb{R}^2$.
 
 [FIGURE p.52 : coordonnées dans une base de R^2 et base canonique de R^3]
+
+3. De même dans $\mathbb{R}^3$, si $e_1=\begin{pmatrix}1\\0\\0\end{pmatrix}$, $e_2=\begin{pmatrix}0\\1\\0\end{pmatrix}$, $e_3=\begin{pmatrix}0\\0\\1\end{pmatrix}$, alors $(e_1,e_2,e_3)$ forment la **base canonique** de $\mathbb{R}^3$.
+
+**Exemple 11.** Soient $v_1=\begin{pmatrix}1\\2\\1\end{pmatrix}$, $v_2=\begin{pmatrix}2\\9\\0\end{pmatrix}$ et $v_3=\begin{pmatrix}3\\3\\4\end{pmatrix}$. Montrons que la famille $\mathcal{B}=(v_1,v_2,v_3)$ est une base de $\mathbb{R}^3$. Dans les deux premiers points, nous ramenons le problème à l'étude d'un système linéaire.
+1. Montrons d'abord que $\mathcal{B}$ est une famille génératrice de $\mathbb{R}^3$. Soit $v=\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}$ un vecteur quelconque de $\mathbb{R}^3$. On cherche $\lambda_1,\lambda_2,\lambda_3\in\mathbb{R}$ tels que $v=\lambda_1v_1+\lambda_2v_2+\lambda_3v_3$. Ceci se reformule comme suit :
+$\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}=\lambda_1\begin{pmatrix}1\\2\\1\end{pmatrix}+\lambda_2\begin{pmatrix}2\\9\\0\end{pmatrix}+\lambda_3\begin{pmatrix}3\\3\\4\end{pmatrix}=\begin{pmatrix}\lambda_1+2\lambda_2+3\lambda_3\\2\lambda_1+9\lambda_2+3\lambda_3\\\lambda_1+4\lambda_3\end{pmatrix}$.
+Ceci conduit au système suivant : (S) $\begin{cases}\lambda_1+2\lambda_2+3\lambda_3=a_1\\2\lambda_1+9\lambda_2+3\lambda_3=a_2\\\lambda_1+4\lambda_3=a_3.\end{cases}$
+Il nous restera à montrer que ce système a une solution $\lambda_1,\lambda_2,\lambda_3$.
 
 ## L5 p. 15
 III Applications linéaires et familles de vecteurs

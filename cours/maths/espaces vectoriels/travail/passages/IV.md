@@ -442,68 +442,24 @@ En posant $g:x\mapsto\dfrac{f(x)+f(-x)}{2}$ et $h:x\mapsto\dfrac{f(x)-f(-x)}{2}$
 En guise d'illustration, on sait que la fonction exponentielle se décompose donc d'une seule façon en une fonction paire plus une fonction impaire. Voici cette décomposition : $\exp=\mathrm{ch}+\mathrm{sh}$.
 
 ## L3 p. 28
-ESPACES VECTORIELS                                                                 5. SOUS-ESPACE VECTORIEL (FIN) 150
+ESPACES VECTORIELS — 5. SOUS-ESPACE VECTORIEL (FIN) — 150
 
+**Remarque.** La réunion de deux sous-espaces vectoriels de $E$ n'est pas en général un sous-espace vectoriel de $E$. Prenons par exemple $E=\mathbb{R}^2$. Considérons les sous-espaces vectoriels $F=\{(x,y)\mid x=0\}$ et $G=\{(x,y)\mid y=0\}$. Alors $F\cup G$ n'est pas un sous-espace vectoriel de $\mathbb{R}^2$. Par exemple, $(0,1)+(1,0)=(1,1)$ est la somme d'un élément de $F$ et d'un élément de $G$, mais n'est pas dans $F\cup G$.
 
-Remarque.
-La réunion de deux sous-espaces vectoriels de E n’est pas en général un sous-espace vectoriel de E. Prenons
-                                                                                                          
-par exemple E = !2 . Considérons les sous-espaces vectoriels F = (x, y) | x = 0 et G = (x, y) | y = 0 .
-Alors F ¬ G n’est pas un sous-espace vectoriel de !2 . Par exemple, (0, 1) + (1, 0) = (1, 1) est la somme d’un
-élément de F et d’un élément de G, mais n’est pas dans F ¬ G.
+[FIGURE p.28 : réunion de deux axes : (0,1)+(1,0)=(1,1)]
 
-
-
-                                                  F
-
-
-
-                                                                   (1, 1)
-
-                                         (0, 1)
-                                                                             G
-                                             0        (1, 0)
-
-
-
-
-  Mini-exercices.
-                                                      # ↑2 $             ⇓ 
-                                                          ⇓            ↑4 2
-  1. Peut-on trouver t → ! tel que les vecteurs   2 et                   4t
-                                                                         ⇓    soient colinéaires ?
-                                                 t                      2 2
-                                              1                                 1   ↑1 
-  2. Peut-on trouver t → ! tel que le vecteur 3t soit une combinaison linéaire de 3 et 1 ?
-                                                      t                                              2   ↑1
-
-
-
+**Mini-exercices.**
+1. Peut-on trouver $t\in\mathbb{R}$ tel que les vecteurs $\begin{pmatrix}-2\\\sqrt2\\t\end{pmatrix}$ et $\begin{pmatrix}-4\sqrt2\\4t\\2\sqrt2\end{pmatrix}$ soient colinéaires ?
+2. Peut-on trouver $t\in\mathbb{R}$ tel que le vecteur $\begin{pmatrix}1\\3t\\t\end{pmatrix}$ soit une combinaison linéaire de $\begin{pmatrix}1\\3\\2\end{pmatrix}$ et $\begin{pmatrix}-1\\1\\-1\end{pmatrix}$ ?
 
 5. Sous-espace vectoriel (fin)
 
 5.1. Somme de deux sous-espaces vectoriels
-Comme la réunion de deux sous-espaces vectoriels F et G n’est pas en général un sous-espace vectoriel, il
-est utile de connaître les sous-espaces vectoriels qui contiennent à la fois les deux sous-espaces vectoriels F
-et G, et en particulier le plus petit d’entre eux (au sens de l’inclusion).
 
-   Définition 4 (Définition de la somme de deux sous-espaces).
-   Soient F et G deux sous-espaces vectoriels d’un $-espace vectoriel E. L’ensemble de tous les éléments
-   u + v, où u est un élément de F et v un élément de G, est appelé somme des sous-espaces vectoriels F et
-   G. Cette somme est notée F + G. On a donc
-                                                                    
-                                        F + G = u + v | u → F, v → G .
+Comme la réunion de deux sous-espaces vectoriels $F$ et $G$ n'est pas en général un sous-espace vectoriel, il est utile de connaître les sous-espaces vectoriels qui contiennent à la fois les deux sous-espaces vectoriels $F$ et $G$, et en particulier le plus petit d'entre eux (au sens de l'inclusion).
 
+**Définition 4** (Définition de la somme de deux sous-espaces). Soient $F$ et $G$ deux sous-espaces vectoriels d'un $\mathbb{K}$-espace vectoriel $E$. L'ensemble de tous les éléments $u+v$, où $u$ est un élément de $F$ et $v$ un élément de $G$, est appelé **somme** des sous-espaces vectoriels $F$ et $G$. Cette somme est notée $F+G$. On a donc $F+G=\{u+v\mid u\in F,v\in G\}$.
 
-                                                               G
-
-
-                                                                    F +G
-
-
-                                                                            F
-
-[FIGURE p.28 : réunion de deux axes : (0,1)+(1,0)=(1,1)]
 [FIGURE p.28 : somme F+G de deux droites (plan)]
 
 ## L3 p. 29
@@ -741,174 +697,140 @@ On a donc
            u → Vect(v1 , . . . , vn )   ⇔↖    il existe ω1 , . . . , ωn → $   tels que u = ω1 v1 + · · · + ωn vn
 
 ## L3 p. 34
-ESPACES VECTORIELS                                                           6. APPLICATION LINÉAIRE (DÉBUT) 156
+ESPACES VECTORIELS — 6. APPLICATION LINÉAIRE (DÉBUT) — 156
 
+*Preuve du théorème 4.*
+1. On appelle $F$ l'ensemble des combinaisons linéaires des vecteurs $\{v_1,\dots,v_n\}$.
+(a) $0_E\in F$ car $F$ contient la combinaison linéaire particulière $0v_1+\dots+0v_n$.
+(b) Si $u,v\in F$ alors il existe $\lambda_1,\dots,\lambda_n\in\mathbb{K}$ tels que $u=\lambda_1v_1+\dots+\lambda_nv_n$ et $\mu_1,\dots,\mu_n\in\mathbb{K}$ tels que $v=\mu_1v_1+\dots+\mu_nv_n$. On en déduit que $u+v=(\lambda_1+\mu_1)v_1+\dots+(\lambda_n+\mu_n)v_n$ appartient bien à $F$.
+(c) De même, $\lambda\cdot u=(\lambda\lambda_1)v_1+\dots+(\lambda\lambda_n)v_n\in F$.
+Conclusion : $F$ est un sous-espace vectoriel.
+2. Si $G$ est un sous-espace vectoriel contenant $\{v_1,\dots,v_n\}$, alors il est stable par combinaison linéaire ; il contient donc toute combinaison linéaire des vecteurs $\{v_1,\dots,v_n\}$. Par conséquent $F$ est inclus dans $G$ : $F$ est le plus petit sous-espace (au sens de l'inclusion) contenant $\{v_1,\dots,v_n\}$. □
 
-Preuve du théorème 4.
-1. On appelle F l’ensemble des combinaisons linéaires des vecteurs {v1 , . . . , vn }.
-  (a) 0 E → F car F contient la combinaison linéaire particulière 0v1 + · · · + 0vn .
-  (b) Si u, v → F alors il existe ω1 , . . . , ωn → $ tels que u = ω1 v1 + · · · + ωn vn et µ1 , . . . , µn → $ tels que
-      v = µ1 v1 + · · · + µn vn . On en déduit que u + v = (ω1 + µ1 )v1 + · · · + (ωn + µn )vn appartient bien à F .
-   (c) De même, ω · u = (ωω1 )v1 + · · · + (ωωn )vn → F .
-   Conclusion : F est un sous-espace vectoriel.
-2. Si G est un sous-espace vectoriel contenant {v1 , . . . , vn }, alors il est stable par combinaison linéaire ; il
-   contient donc toute combinaison linéaire des vecteurs {v1 , . . . , vn }. Par conséquent F est inclus dans G :
-   F est le plus petit sous-espace (au sens de l’inclusion) contenant {v1 , . . . , vn }.
-
-
-
-  Mini-exercices.
-  1. Trouver des sous-espaces vectoriels distincts F et G de !3 tels que
-     (a) F + G = !3 et F ∃ G ⇐= {0} ;
-     (b) F + G ⇐= !3 et F ∃ G = {0} ;
-     (c) F + G = !3 et F ∃ G = {0} ;
-    (d) F + G ⇐= !3 et F ∃ G ⇐= {0}.
-                                                                 
-  2. Soient F = (x, y, z) → !3 | x + y + z = 0 et G = Vect (1, 1, 1) ∀ !3 .
-     (a) Montrer que F est un espace vectoriel. Trouver deux vecteurs u, v tels que F = Vect(u, v).
-    (b) Calculer F ∃ G et montrer que F + G = !3 . Que conclure ?
-               ! "         ! "         ! "         ! "
-  3. Soient A = 10 00 , B = 00 01 , C = 00 10 , D = 01 00 des matrices de M2 (!).
-     (a) Quel est l’espace vectoriel F engendré par A et B ? Idem avec G engendré par C et D.
-     (b) Calculer F ∃ G. Montrer que F + G = M2 (!). Conclure.
-
-
+**Mini-exercices.**
+1. Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\mathbb{R}^3$ tels que
+(a) $F+G=\mathbb{R}^3$ et $F\cap G\neq\{0\}$ ;
+(b) $F+G\neq\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(c) $F+G=\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(d) $F+G\neq\mathbb{R}^3$ et $F\cap G\neq\{0\}$.
+2. Soient $F=\{(x,y,z)\in\mathbb{R}^3\mid x+y+z=0\}$ et $G=\mathrm{Vect}\{(1,1,1)\}\subset\mathbb{R}^3$.
+(a) Montrer que $F$ est un espace vectoriel. Trouver deux vecteurs $u,v$ tels que $F=\mathrm{Vect}(u,v)$.
+(b) Calculer $F\cap G$ et montrer que $F+G=\mathbb{R}^3$. Que conclure ?
+3. Soient $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$, $C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $D=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ des matrices de $M_2(\mathbb{R})$.
+(a) Quel est l'espace vectoriel $F$ engendré par $A$ et $B$ ? Idem avec $G$ engendré par $C$ et $D$.
+(b) Calculer $F\cap G$. Montrer que $F+G=M_2(\mathbb{R})$. Conclure.
 
 6. Application linéaire (début)
 
 6.1. Définition
-Nous avons déjà rencontré la notion d’application linéaire dans le cas f : ! p ↑↘ !n (voir le chapitre
-« L’espace vectoriel !n »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-   Définition 6.
-   Soient E et F deux $-espaces vectoriels. Une application f de E dans F est une application linéaire si
-   elle satisfait aux deux conditions suivantes :
-   1. f (u + v) = f (u) + f (v), pour tous u, v → E ;
-   2. f (ω · u) = ω · f (u), pour tout u → E et tout ω → $.
+Nous avons déjà rencontré la notion d'application linéaire dans le cas $f:\mathbb{R}^p\to\mathbb{R}^n$ (voir le chapitre « L'espace vectoriel $\mathbb{R}^n$ »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-Autrement dit : une application est linéaire si elle « respecte » les deux lois d’un espace vectoriel.
+**Définition 6.** Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $f$ de $E$ dans $F$ est une **application linéaire** si elle satisfait aux deux conditions suivantes :
+1. $f(u+v)=f(u)+f(v)$, pour tous $u,v\in E$ ;
+2. $f(\lambda\cdot u)=\lambda\cdot f(u)$, pour tout $u\in E$ et tout $\lambda\in\mathbb{K}$.
 
-Notation. L’ensemble des applications linéaires de E dans F est noté ℜ (E, F ).
+Autrement dit : une application est linéaire si elle « respecte » les deux lois d'un espace vectoriel.
+
+**Notation.** L'ensemble des applications linéaires de $E$ dans $F$ est noté $\mathcal{L}(E,F)$.
 
 ## L4 p. 4
 En résumé
 
-A. Espaces vectoriels
-CONNAÎTRE
-− Déf : Espace vectoriel.
-− Th : Des ℝ-espaces vectoriels :
-         l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, ℝ, ℂ, ℝ n, ℝ[X], F(ℝ ; ℝ), F(ℕ ; ℝ), Mn,p(ℝ).
-− Th : Des ℂ-espaces vectoriels : ℂ, ℂ n, ℂ[X], F(ℝ ; ℂ), F(ℕ ; ℂ), Mn,p(ℂ).
-− Déf : Combinaison linéaire de vecteurs.
-− Th : Soit E un K-espace vectoriel, u  E et   K. u = 0   = 0 ou u = 0.
-− Déf : Sous-espace vectoriel.
-− Th : Caractérisation d'un sous-espace vectoriel F par F non vide et F stable par combinaison linéaire.
-− Th : ℝn[X] est un sous-espace vectoriel de ℝ[X].
-− Déf : Hyperplan de K n.
-− Th : Un hyperplan est un sous-espace vectoriel de K n.
-− Th : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Th : L'ensemble des combinaisons linéaires de n vecteurs de E est un sous-espace vectoriel de E.
-− Déf : Droite vectorielle, plan vectoriel.
-− Déf : Famille génératrice d'un espace vectoriel.
-− Th : Soit F une famille génératrice d'un espace vectoriel E. Les familles suivantes restent des familles génératrices de E :
-         • en échangeant deux vecteurs.
-         • En multipliant un vecteur par un scalaire non nul.
-         • En ajoutant à un vecteur une combinaison linéaire des autres.
-         • En retirant un vecteur qui soit combinaison linéaire des autres.
-− Déf : Somme de deux sous-espaces vectoriels.
-− Th : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Déf : Somme directe.
-− Th : Caractérisation de la somme directe par l'intersection nulle.
-− Déf : Sous espaces vectoriels supplémentaires dans E.
-− Th : Caractérisation de sous-espaces vectoriels supplémentaires de E par unicité de la décomposition.
-− Th : F et G sont deux sous-espaces vectoriels supplémentaires de E  E = F + G et F  G = {0}.
-SAVOIR-FAIRE
-• Démontrer que F est un sous-espace vectoriel de E car 0  F et F stable par combinaison linéaire.
-• Justifier que F n'est pas un sous-espace vectoriel de E en montrant que 0  F.
-• Justifier que F n'est pas un sous-espace vectoriel de E en trouvant une combinaison linéaire de vecteurs de F qui n'est pas dans F.
-• Justifier que F est un sous-espace vectoriel de K n en reconnaissant un hyperplan.
-• Justifier que F est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
-• Justifier que F est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
-• Déterminer une famille génératrice d'un espace vectoriel.
-• Justifier qu'un vecteur appartient à F + G.
-• Justifier qu'une somme de sous-espaces vectoriels est directe.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est E et
-que l'intersection est réduite au vecteur nul.
+A. Espaces vectoriels — CONNAÎTRE
+- Déf : Espace vectoriel.
+- Th : Des $\mathbb{R}$-espaces vectoriels : l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{R}^n$, $\mathbb{R}[X]$, $F(\mathbb{R};\mathbb{R})$, $F(\mathbb{N};\mathbb{R})$, $M_{n,p}(\mathbb{R})$.
+- Th : Des $\mathbb{C}$-espaces vectoriels : $\mathbb{C}$, $\mathbb{C}^n$, $\mathbb{C}[X]$, $F(\mathbb{R};\mathbb{C})$, $F(\mathbb{N};\mathbb{C})$, $M_{n,p}(\mathbb{C})$.
+- Déf : Combinaison linéaire de vecteurs.
+- Th : Soit $E$ un $K$-espace vectoriel, $u\in E$ et $\lambda\in K$. $\lambda u=0\iff\lambda=0$ ou $u=0$.
+- Déf : Sous-espace vectoriel.
+- Th : Caractérisation d'un sous-espace vectoriel $F$ par $F$ non vide et $F$ stable par combinaison linéaire.
+- Th : $\mathbb{R}_n[X]$ est un sous-espace vectoriel de $\mathbb{R}[X]$.
+- Déf : Hyperplan de $K^n$.
+- Th : Un hyperplan est un sous-espace vectoriel de $K^n$.
+- [Th] : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- [Th] : L'ensemble des combinaisons linéaires de $n$ vecteurs de $E$ est un sous-espace vectoriel de $E$.
+- Déf : Droite vectorielle, plan vectoriel.
+- Déf : Famille génératrice d'un espace vectoriel.
+- Th : Soit $F$ une famille génératrice d'un espace vectoriel $E$. Les familles suivantes restent des familles génératrices de $E$ : en échangeant deux vecteurs ; en multipliant un vecteur par un scalaire non nul ; en ajoutant à un vecteur une combinaison linéaire des autres ; en retirant un vecteur qui soit combinaison linéaire des autres.
+- Déf : Somme de deux sous-espaces vectoriels.
+- [Th] : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- Déf : Somme directe.
+- Th : Caractérisation de la somme directe par l'intersection nulle.
+- Déf : Sous espaces vectoriels supplémentaires dans $E$.
+- Th : Caractérisation de sous-espaces vectoriels supplémentaires de $E$ par unicité de la décomposition.
+- Th : $F$ et $G$ sont deux sous-espaces vectoriels supplémentaires de $E\iff E=F+G$ et $F\cap G=\{0\}$.
 
-B. Espaces vectoriels de dimension finie
-CONNAÎTRE
-− Déf : Famille libre.
-− Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
-− Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
-− Déf : Famille liée.
-− Déf : Base.
-− Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre et génératrice.
-− Prop : Soit B une famille de vecteurs et F = Vect(B). B est une base de F ssi B est une famille libre de F.
-− Déf : Espace vectoriel de dimension finie.
-− Th : Théorème de la base extraite.
-− Th : Théorème de la base incomplète.
-− Prop : Une famille de n+1 vecteurs qui sont combinaison linéaire de n vecteurs, est liée.
-− Prop : Si un espace vectoriel possède une famille génératrice à n éléments, alors toute famille d'au moins n+1 éléments est liée.
-                                                                                                                       4
+SAVOIR-FAIRE
+- Démontrer que $F$ est un sous-espace vectoriel de $E$ car $0\in F$ et $F$ stable par combinaison linéaire.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en montrant que $0\notin F$.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en trouvant une combinaison linéaire de vecteurs de $F$ qui n'est pas dans $F$.
+- Justifier que $F$ est un sous-espace vectoriel de $K^n$ en reconnaissant un hyperplan.
+- Justifier que $F$ est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
+- Justifier que $F$ est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
+- Déterminer une famille génératrice d'un espace vectoriel.
+- Justifier qu'un vecteur appartient à $F+G$.
+- Justifier qu'une somme de sous-espaces vectoriels est directe.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est $E$ et que l'intersection est réduite au vecteur nul.
+
+B. Espaces vectoriels de dimension finie — CONNAÎTRE
+- Déf : Famille libre.
+- Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
+- Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
+- Déf : Famille liée.
+- Déf : Base.
+- Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre **et** génératrice.
+- Prop : Soit $B$ une famille de vecteurs et $F=\mathrm{Vect}(B)$. B est une base de $F$ ssi $B$ est une famille libre de $F$.
+- Déf : Espace vectoriel de dimension finie.
+- Th : Théorème de la base extraite.
+- Th : Théorème de la base incomplète.
+- Prop : Une famille de $n+1$ vecteurs qui sont combinaison linéaire de $n$ vecteurs, est liée.
+- Prop : Si un espace vectoriel possède une famille génératrice à $n$ éléments, alors toute famille d'au moins $n+1$ éléments est liée.
 
 ## L4 p. 9
-Théorème
-Soit E un K-espace vectoriel et F = (u1, u2, …, un) une famille génératrice de E.
-Alors les familles suivantes sont encore génératrices de E :
-(i) La famille obtenue en échangeant deux vecteurs de F.
-(ii) La famille obtenue en multipliant un vecteur de F par un scalaire non nul.
-(iii) La famille obtenue en ajoutant à un des vecteurs de F une combinaison linéaire des autres.
-(iv) La famille obtenue en retirant de F un vecteur qui serait combinaison linéaire des autres.
+**Théorème**
+Soit $E$ un $K$-espace vectoriel et $F=(u_1,\dots,u_n)$ une famille génératrice de $E$. Alors les familles suivantes sont encore génératrices de $E$ :
+(i) La famille obtenue en échangeant deux vecteurs de $F$.
+(ii) La famille obtenue en multipliant un vecteur de $F$ par un scalaire non nul.
+(iii) La famille obtenue en ajoutant à un des vecteurs de $F$ une combinaison linéaire des autres.
+(iv) La famille obtenue en retirant de $F$ un vecteur qui serait combinaison linéaire des autres.
 
-Remarque : On peut aussi ajouter à une famille génératrice des vecteurs qui sont des combinaisons linéaires des autres.
-Mais cela présente, on le verra, peu d'intérêt !
+Remarque : On peut aussi ajouter à une famille génératrice des vecteurs qui sont des combinaisons linéaires des autres. Mais cela présente, on le verra, peu d'intérêt !
 
 5. Somme de sous-espaces vectoriels
-      5. 1. Définition
-Définition : Somme de sous-espaces vectoriels
-Soit E un K-espace vectoriel et F et G deux sous-espaces vectoriels de E.
-On appelle somme de F et de G l'ensemble noté F + G des vecteurs qui
-sont la somme d'un vecteur de F et d'un vecteur de G :
-F + G = {u  E / u = f + g avec f  F et g  G}.
-Autrement dit, F + G est l'ensemble des combinaisons linéaires des vecteurs de F et de G.
+5.1. Définition
 
-Remarque : Si dans un exercice, on dit que u  F + G, alors on peut écrire immédiatement que u = f + g avec f  F et g  G.
+**Définition : Somme de sous-espaces vectoriels**
+Soit $E$ un $K$-espace vectoriel et $F$ et $G$ deux sous-espaces vectoriels de $E$. On appelle **somme de $F$ et de $G$** l'ensemble noté $F+G$ des vecteurs qui sont la somme d'un vecteur de $F$ et d'un vecteur de $G$ : $F+G=\{u\in E / u=f+g \text{ avec } f\in F \text{ et } g\in G\}$.
+**Autrement dit**, $F+G$ est l'ensemble des **combinaisons linéaires** des vecteurs de $F$ et de $G$.
 
-Caractérisation
-En d'autres termes, les vecteurs de la somme F + G sont caractérisés par :
-         u  F + G   f  F,  g  G, u = f + g.
+Remarque : Si dans un exercice, on dit que $u\in F+G$, alors on peut écrire immédiatement que $u=f+g$ avec $f\in F$ et $g\in G$.
 
-Théorème
-Soit E un K-espace vectoriel. Soit F et G deux sous-espaces vectoriels de E.
-La somme F + G est un sous-espace vectoriel de E.
+**Caractérisation**
+En d'autres termes, les vecteurs de la somme $F+G$ sont caractérisés par : $u\in F+G\iff\exists f\in F$, $\exists g\in G$, $u=f+g$.
 
-Théorème
-Soit E un K-espace vectoriel. Soit F = Vect(u1 ; … ; un) et G = Vect(v1 ; … ; vp) deux sous-espaces vectoriels de E.
-Alors F + G = Vect(u1 ; … ; un ; v1 ; … ; vp).
+**Théorème**
+Soit $E$ un $K$-espace vectoriel. Soit $F$ et $G$ deux sous-espaces vectoriels de $E$. La somme $F+G$ est un sous-espace vectoriel de $E$.
 
-        5. 2.    Somme directe
-Définition : Somme directe
-Soit E un K-espace vectoriel. Soit F et G deux sous-espaces vectoriels de E.
-On dit que la somme F + G est directe si tout vecteur de F + G se décompose de manière unique comme la
-somme d'un élément de F et d'un élément de G.
-Lorsque F et G sont en somme directe, on note F + G = F  G.
+**Théorème**
+Soit $E$ un $K$-espace vectoriel. Soit $F=\mathrm{Vect}(u_1;\dots;u_n)$ et $G=\mathrm{Vect}(v_1;\dots;v_p)$ deux sous-espaces vectoriels de $E$. Alors $F+G=\mathrm{Vect}(u_1;\dots;u_n;v_1;\dots;v_p)$.
 
-Théorème : Caractérisation de la somme directe
-Soit E un K-espace vectoriel et F et G deux sous-espaces vectoriels de E.
-F + G est une somme directe  F  G = {0}.
+5.2. Somme directe
 
-        5. 3.    Sous-espaces vectoriels supplémentaires
-Définition : Sous-espaces vectoriels supplémentaires
-Soit E un K-espace vectoriel et F et G deux sous-espaces vectoriels de E.
-On dit que F et G sont supplémentaires dans E si la somme F + G est directe et vaut E.
-On a donc F et G supplémentaires  F  G = E.
-On dit aussi que G est un supplémentaire de F dans E.
+**Définition : Somme directe**
+Soit $E$ un $K$-espace vectoriel. Soit $F$ et $G$ deux sous-espaces vectoriels de $E$. On dit que la somme $F+G$ est **directe** si tout vecteur de $F+G$ se décompose de manière **unique** comme la somme d'un élément de $F$ et d'un élément de $G$.
+Lorsque $F$ et $G$ sont en somme directe, on note $F+G=F\oplus G$.
 
-Théorème : Caractérisations des sous-espaces vectoriels supplémentaires
-Soit F et G deux sous-espaces vectoriels d'un espace vectoriel E.
-• F et G sont supplémentaires dans E ssi  u  E, il existe un unique couple de vecteurs f  F et g  G tel que u = f + g.
-• F et G sont supplémentaires dans E ssi E = F + G et F  G = {0}.
+**Théorème : Caractérisation de la somme directe**
+Soit $E$ un $K$-espace vectoriel et $F$ et $G$ deux sous-espaces vectoriels de $E$. $F+G$ est une somme directe $\iff F\cap G=\{0\}$.
 
+5.3. Sous-espaces vectoriels supplémentaires
 
-                                                                                                                          9
+**Définition : Sous-espaces vectoriels supplémentaires**
+Soit $E$ un $K$-espace vectoriel et $F$ et $G$ deux sous-espaces vectoriels de $E$. On dit que $F$ et $G$ sont **supplémentaires dans $E$** si la somme $F+G$ est directe et vaut $E$. On a donc $F$ et $G$ supplémentaires $\iff F\oplus G=E$. On dit aussi que $G$ est un supplémentaire de $F$ **dans $E$**.
+
+**Théorème : Caractérisations des sous-espaces vectoriels supplémentaires**
+Soit $F$ et $G$ deux sous-espaces vectoriels d'un espace vectoriel $E$.
+- $F$ et $G$ sont supplémentaires **dans $E$** ssi $\forall u\in E$, il existe un **unique** couple de vecteurs $f\in F$ et $g\in G$ tel que $u=f+g$.
+- $F$ et $G$ sont supplémentaires **dans $E$** ssi $E=F+G$ et $F\cap G=\{0\}$.

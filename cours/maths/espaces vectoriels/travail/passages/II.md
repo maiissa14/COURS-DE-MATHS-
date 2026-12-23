@@ -694,59 +694,39 @@ En posant $g:x\mapsto\dfrac{f(x)+f(-x)}{2}$ et $h:x\mapsto\dfrac{f(x)-f(-x)}{2}$
 En guise d'illustration, on sait que la fonction exponentielle se décompose donc d'une seule façon en une fonction paire plus une fonction impaire. Voici cette décomposition : $\exp=\mathrm{ch}+\mathrm{sh}$.
 
 ## L3 p. 22
-ESPACES VECTORIELS                                                        3. SOUS-ESPACE VECTORIEL (DÉBUT) 144
+ESPACES VECTORIELS — 3. SOUS-ESPACE VECTORIEL (DÉBUT) — 144
 
-
-    (b) L’ensemble des fonctions réelles sur ! vérifiant lim x↘+∋ f (x) = 0 pour les mêmes opérations.
-     (c) L’ensemble des fonctions sur ! telles que f (3) = 7.
-    (d) L’ensemble !△+ pour les opérations x ▽ y = x y et ω · x = x ω (ω → !).
-    (e) L’ensemble des points (x, y) de !2 vérifiant sin(x + y) = 0.
-     (f) L’ensemble des vecteurs (x, y, z) de !3 orthogonaux au vecteur (↑1, 3, ↑2).
-    (g) L’ensemble des fonctions de classe ̸ 2 vérifiant f ⇒⇒ + f = 0.
-                                                                 1
-    (h) L’ensemble des fonctions continues sur [0, 1] vérifiant 0 f (x) sin x d x = 0.
-                                ! "
-     (i) L’ensemble des matrices ac db → M2 (!) vérifiant a + d = 0.
-  2. Prouver les propriétés de la soustraction : ω · (u ↑ v) = ω · u ↑ ω · v et (ω ↑ µ) · u = ω · u ↑ µ · u.
-
-
-
+(b) L'ensemble des fonctions réelles sur $\mathbb{R}$ vérifiant $\lim_{x\to+\infty}f(x)=0$ pour les mêmes opérations.
+(c) L'ensemble des fonctions sur $\mathbb{R}$ telles que $f(3)=7$.
+(d) L'ensemble $\mathbb{R}_+^*$ pour les opérations $x\oplus y=xy$ et $\lambda\cdot x=x^\lambda$ ($\lambda\in\mathbb{R}$).
+(e) L'ensemble des points $(x,y)$ de $\mathbb{R}^2$ vérifiant $\sin(x+y)=0$.
+(f) L'ensemble des vecteurs $(x,y,z)$ de $\mathbb{R}^3$ orthogonaux au vecteur $(-1,3,-2)$.
+(g) L'ensemble des fonctions de classe $\mathcal{C}^2$ vérifiant $f''+f=0$.
+(h) L'ensemble des fonctions continues sur $[0,1]$ vérifiant $\int_0^1f(x)\sin x\,dx=0$.
+(i) L'ensemble des matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(\mathbb{R})$ vérifiant $a+d=0$.
+2. Prouver les propriétés de la soustraction : $\lambda\cdot(u-v)=\lambda\cdot u-\lambda\cdot v$ et $(\lambda-\mu)\cdot u=\lambda\cdot u-\mu\cdot u$.
 
 3. Sous-espace vectoriel (début)
 
-Il est vite fatiguant de vérifier les 8 axiomes qui font d’un ensemble un espace vectoriel. Heureusement, il
-existe une manière rapide et efficace de prouver qu’un ensemble est un espace vectoriel : grâce à la notion
-de sous-espace vectoriel.
+Il est vite fatiguant de vérifier les 8 axiomes qui font d'un ensemble un espace vectoriel. Heureusement, il existe une manière rapide et efficace de prouver qu'un ensemble est un espace vectoriel : grâce à la notion de sous-espace vectoriel.
 
+3.1. Définition d'un sous-espace vectoriel
 
+**Définition 2.** Soit $E$ un $\mathbb{K}$-espace vectoriel. Une partie $F$ de $E$ est appelée un **sous-espace vectoriel** si :
+- $0_E\in F$,
+- $u+v\in F$ pour tous $u,v\in F$,
+- $\lambda\cdot u\in F$ pour tout $\lambda\in\mathbb{K}$ et tout $u\in F$.
 
+**Remarque.** Expliquons chaque condition.
+- La première condition signifie que le vecteur nul de $E$ doit aussi être dans $F$. En fait il suffit même de prouver que $F$ est non vide.
+- La deuxième condition, c'est dire que $F$ est stable pour l'addition : la somme $u+v$ de deux vecteurs $u,v$ de $F$ est bien sûr un vecteur de $E$ (car $E$ est un espace vectoriel), mais ici on exige que $u+v$ soit un élément de $F$.
+- La troisième condition, c'est dire que $F$ est stable pour la multiplication par un scalaire.
 
-3.1. Définition d’un sous-espace vectoriel
-
-   Définition 2.
-   Soit E un $-espace vectoriel. Une partie F de E est appelée un sous-espace vectoriel si :
-    • 0E → F ,
-    • u + v → F pour tous u, v → F ,
-    • ω · u → F pour tout ω → $ et tout u → F .
-
-
-Remarque.
-Expliquons chaque condition.
-• La première condition signifie que le vecteur nul de E doit aussi être dans F . En fait il suffit même de
-  prouver que F est non vide.
-• La deuxième condition, c’est dire que F est stable pour l’addition : la somme u + v de deux vecteurs u, v
-  de F est bien sûr un vecteur de E (car E est un espace vectoriel), mais ici on exige que u + v soit un
-  élément de F .
-• La troisième condition, c’est dire que F est stable pour la multiplication par un scalaire.
-
-Exemple 7 (Exemples immédiats).
-                                        
-1. L’ensemble F = (x, y) → !2 | x + y = 0 est un sous-espace vectoriel de !2 . En effet :
-
-  (a) (0, 0) → F ,
-  (b) si u = (x 1 , y1 ) et v = (x 2 , y2 ) appartiennent à F , alors x 1 + y1 = 0 et x 2 + y2 = 0 donc (x 1 + x 2 ) +
-      ( y1 + y2 ) = 0 et ainsi u + v = (x 1 + x 2 , y1 + y2 ) appartient à F ,
-  (c) si u = (x, y) → F et ω → !, alors x + y = 0 donc ωx + ω y = 0, d’où ωu → F .
+**Exemple 7** (Exemples immédiats).
+1. L'ensemble $F=\{(x,y)\in\mathbb{R}^2\mid x+y=0\}$ est un sous-espace vectoriel de $\mathbb{R}^2$. En effet :
+(a) $(0,0)\in F$,
+(b) si $u=(x_1,y_1)$ et $v=(x_2,y_2)$ appartiennent à $F$, alors $x_1+y_1=0$ et $x_2+y_2=0$ donc $(x_1+x_2)+(y_1+y_2)=0$ et ainsi $u+v=(x_1+x_2,y_1+y_2)$ appartient à $F$,
+(c) si $u=(x,y)\in F$ et $\lambda\in\mathbb{R}$, alors $x+y=0$ donc $\lambda x+\lambda y=0$, d'où $\lambda u\in F$.
 
 ## L3 p. 23
 ESPACES VECTORIELS                                                     3. SOUS-ESPACE VECTORIEL (DÉBUT) 145
@@ -809,186 +789,92 @@ sous-espace vectoriel de E. Il y a seulement trois propriétés à vérifier au 
 [FIGURE p.23 : trois sous-ensembles de R^2 F1, F2, F3 qui ne sont pas des sous-espaces]
 
 ## L3 p. 24
-ESPACES VECTORIELS                                                       3. SOUS-ESPACE VECTORIEL (DÉBUT) 146
+ESPACES VECTORIELS — 3. SOUS-ESPACE VECTORIEL (DÉBUT) — 146
 
+**Exemple 9.**
+1. Est-ce que l'ensemble des fonctions paires (puis des fonctions impaires) forme un espace vectoriel (sur $\mathbb{R}$ avec les lois usuelles sur les fonctions) ?
+Notons $\mathcal{P}$ l'ensemble des fonctions paires et $\mathcal{I}$ l'ensemble des fonctions impaires. Ce sont deux sous-ensembles de l'espace vectoriel $\mathcal{F}(\mathbb{R},\mathbb{R})$ des fonctions.
+$\mathcal{P}=\{f\in\mathcal{F}(\mathbb{R},\mathbb{R})\mid\forall x\in\mathbb{R},f(-x)=f(x)\}$
+$\mathcal{I}=\{f\in\mathcal{F}(\mathbb{R},\mathbb{R})\mid\forall x\in\mathbb{R},f(-x)=-f(x)\}$
+$\mathcal{P}$ et $\mathcal{I}$ sont des sous-espaces vectoriels de $\mathcal{F}(\mathbb{R},\mathbb{R})$. C'est très simple à vérifier, par exemple pour $\mathcal{P}$ :
+(a) la fonction nulle est une fonction paire,
+(b) si $f,g\in\mathcal{P}$ alors $f+g\in\mathcal{P}$,
+(c) si $f\in\mathcal{P}$ et si $\lambda\in\mathbb{R}$ alors $\lambda f\in\mathcal{P}$.
+Par le théorème 1, $\mathcal{P}$ est un espace vectoriel (de même pour $\mathcal{I}$).
+2. Est-ce que l'ensemble $\mathcal{S}_n$ des matrices symétriques de taille $n$ est un espace vectoriel (sur $\mathbb{R}$ avec les lois usuelles sur les matrices) ?
+$\mathcal{S}_n$ est un sous-ensemble de l'espace vectoriel $M_n(\mathbb{R})$. Et c'est même un sous-espace vectoriel. Il suffit en effet de vérifier que la matrice nulle est symétrique, que la somme de deux matrices symétriques est encore symétrique et finalement que le produit d'une matrice symétrique par un scalaire est une matrice symétrique. Par le théorème 1, $\mathcal{S}_n$ est un espace vectoriel.
 
-Exemple 9.
-1. Est-ce que l’ensemble des fonctions paires (puis des fonctions impaires) forme un espace vectoriel (sur
-   ! avec les lois usuelles sur les fonctions) ?
-   Notons ↙ l’ensemble des fonctions paires et 7 l’ensemble des fonctions impaires. Ce sont deux sous-
-   ensembles de l’espace vectoriel ′ (!, !) des fonctions.
-                                                                          
-                              ↙ = f → ′ (!, !) | ∞x → !, f (↑x) = f (x)
-                                                                            
-                              7 = f → ′ (!, !) | ∞x → !, f (↑x) = ↑ f (x)
-   ↙ et 7 sont des sous-espaces vectoriels de ′ (!, !). C’est très simple à vérifier, par exemple pour ↙ :
-  (a) la fonction nulle est une fonction paire,
-  (b) si f , g → ↙ alors f + g → ↙ ,
-   (c) si f → ↙ et si ω → ! alors ω f → ↙ .
-   Par le théorème 1, ↙ est un espace vectoriel (de même pour 7 ).
-2. Est-ce que l’ensemble ∈n des matrices symétriques de taille n est un espace vectoriel (sur ! avec les lois
-   usuelles sur les matrices) ?
-   ∈n est un sous-ensemble de l’espace vectoriel Mn (!). Et c’est même un sous-espace vectoriel. Il suffit en
-   effet de vérifier que la matrice nulle est symétrique, que la somme de deux matrices symétriques est
-   encore symétrique et finalement que le produit d’une matrice symétrique par un scalaire est une matrice
-   symétrique. Par le théorème 1, ∈n est un espace vectoriel.
+*Preuve du théorème 1.* Soit $F$ un sous-espace vectoriel d'un espace vectoriel $(E,+,\cdot)$. La stabilité de $F$ pour les deux lois permet de munir cet ensemble d'une loi de composition interne et d'une loi de composition externe, en restreignant à $F$ les opérations définies dans $E$. Les propriétés de commutativité et d'associativité de l'addition, ainsi que les quatre axiomes relatifs à la loi externe sont vérifiés, car ils sont satisfaits dans $E$ donc en particulier dans $F$, qui est inclus dans $E$.
+L'existence d'un élément neutre découle de la définition de sous-espace vectoriel. Il reste seulement à justifier que si $u\in F$, alors son symétrique $-u$ appartient à $F$.
+Fixons $u\in F$. Comme on a aussi $u\in E$ et que $E$ est un espace vectoriel alors il existe un élément de $E$, noté $-u$, tel que $u+(-u)=0_E$. Comme $u$ est élément de $F$, alors pour $\lambda=-1$, $(-1)u\in F$. Et ainsi $-u$ appartient à $F$. □
 
-Preuve du théorème 1. Soit F un sous-espace vectoriel d’un espace vectoriel (E, +, ·). La stabilité de F pour
-les deux lois permet de munir cet ensemble d’une loi de composition interne et d’une loi de composition
-externe, en restreignant à F les opérations définies dans E. Les propriétés de commutativité et d’associativité
-de l’addition, ainsi que les quatre axiomes relatifs à la loi externe sont vérifiés, car ils sont satisfaits dans E
-donc en particulier dans F , qui est inclus dans E.
-L’existence d’un élément neutre découle de la définition de sous-espace vectoriel. Il reste seulement à justifier
-que si u → F , alors son symétrique ↑u appartient à F .
-Fixons u → F . Comme on a aussi u → E et que E est un espace vectoriel alors il existe un élément de E, noté
-↑u, tel que u + (↑u) = 0 E . Comme u est élément de F , alors pour ω = ↑1, (↑1)u → F . Et ainsi ↑u appartient
-à F.
-
-
-Un autre exemple d’espace vectoriel est donné par l’ensemble des solutions d’un système linéaire homogène.
-Soit AX = 0 un système de n équations à p inconnues :
-                                                                  
-                                     a11 . . . a1p       x1         0
-                                  ..          ..     ..   .. 
-                                  .            .    .  =  . 
-                                       an1 . . . anp         xp          0
+Un autre exemple d'espace vectoriel est donné par l'ensemble des solutions d'un système linéaire homogène. Soit $AX=0$ un système de $n$ équations à $p$ inconnues :
+$\begin{pmatrix}a_{11}&\dots&a_{1p}\\\vdots&&\vdots\\a_{n1}&\dots&a_{np}\end{pmatrix}\begin{pmatrix}x_1\\\vdots\\x_p\end{pmatrix}=\begin{pmatrix}0\\\vdots\\0\end{pmatrix}$
 On a alors
 
-   Théorème 2.
-   Soit A → Mn,p (!). Soit AX = 0 un système d’équations linéaires homogènes à p variables. Alors l’ensemble
-   des vecteurs solutions est un sous-espace vectoriel de ! p .
+**Théorème 2.** Soit $A\in M_{n,p}(\mathbb{R})$. Soit $AX=0$ un système d'équations linéaires homogènes à $p$ variables. Alors l'ensemble des vecteurs solutions est un sous-espace vectoriel de $\mathbb{R}^p$.
 
-Démonstration. Soit F l’ensemble des vecteurs X → ! p solutions de l’équation AX = 0. Vérifions que F est
-un sous-espace vectoriel de ! p .
- • Le vecteur 0 est un élément de F .
- • F est stable par addition : si X et X ⇒ sont des vecteurs solutions, alors AX = 0 et AX ⇒ = 0, donc
-   A(X + X ⇒ ) = AX + AX ⇒ = 0, et ainsi X + X ⇒ → F .
+*Démonstration.* Soit $F$ l'ensemble des vecteurs $X\in\mathbb{R}^p$ solutions de l'équation $AX=0$. Vérifions que $F$ est un sous-espace vectoriel de $\mathbb{R}^p$.
+- Le vecteur 0 est un élément de $F$.
+- $F$ est stable par addition : si $X$ et $X'$ sont des vecteurs solutions, alors $AX=0$ et $AX'=0$, donc $A(X+X')=AX+AX'=0$, et ainsi $X+X'\in F$.
 
 ## L3 p. 25
-ESPACES VECTORIELS                                                         4. SOUS-ESPACE VECTORIEL (MILIEU) 147
+ESPACES VECTORIELS — 4. SOUS-ESPACE VECTORIEL (MILIEU) — 147
 
+- $F$ est stable par multiplication par un scalaire : si $X$ est un vecteur solution, on a aussi $A(\lambda X)=\lambda(AX)=\lambda0=0$, ceci pour tout $\lambda\in\mathbb{R}$. Donc $\lambda X\in F$. □
 
- • F est stable par multiplication par un scalaire : si X est un vecteur solution, on a aussi A(ωX ) = ω(AX ) =
-   ω0 = 0, ceci pour tout ω → !. Donc ωX → F .
+**Exemple 10.** Considérons le système
+$\begin{pmatrix}1&-2&3\\2&-4&6\\3&-6&9\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}$.
+L'ensemble des solutions $F\subset\mathbb{R}^3$ de ce système est : $F=\{(x=2s-3t,y=s,z=t)\mid s,t\in\mathbb{R}\}$.
+Par le théorème 2, $F$ est un sous-espace vectoriel de $\mathbb{R}^3$. Donc par le théorème 1, $F$ est un espace vectoriel.
+Une autre façon de voir les choses est d'écrire que les éléments de $F$ sont ceux qui vérifient l'équation $(x=2y-3z)$. Autrement dit, $F$ est d'équation $(x-2y+3z=0)$. L'ensemble des solutions $F$ est donc un plan passant par l'origine. Nous avons déjà vu que ceci est un espace vectoriel.
 
-
-
-Exemple 10.
-Considérons le système
-                                                         
-                                         1 ↑2 3     x       0
-                                        2 ↑4 6   y  =  0  .
-                                         3 ↑6 9     z       0
-L’ensemble des solutions F ∀ !3 de ce système est :
-                                                                        
-                               F = (x = 2s ↑ 3t, y = s, z = t) | s, t → ! .
-Par le théorème 2, F est un sous-espace vectoriel de !3 . Donc par le théorème 1, F est un espace vectoriel.
-Une autre façon de voir les choses est d’écrire que les éléments de F sont ceux qui vérifient l’équation
-(x = 2 y ↑ 3z). Autrement dit, F est d’équation (x ↑ 2 y + 3z = 0). L’ensemble des solutions F est donc un
-plan passant par l’origine. Nous avons déjà vu que ceci est un espace vectoriel.
-
-  Mini-exercices.
-  Parmi les ensembles suivants, reconnaître ceux qui sont des sous-espaces vectoriels :
-                                
-  1. (x, y, z) → !3 | x + y = 0
-                                       
-  2. (x, y, z, t) → !4 | x = t et y = z
-                           
-  3. (x, y, z) → !3 | z = 1
-                                 
-  4. (x, y) → !2 | x 2 + x y ↭ 0
-                                
-  5. (x, y) → !2 | x 2 + y 2 ↭ 1
-                              
-  6. f → ′ (!, !) | f (0) = 1
-                              
-  7. f → ′ (!, !) | f (1) = 0
-                                      
-  8. f → ′ (!, !) | f est croissante
-                                 
-  9. (un )n→& | (un ) tend vers 0
-
-
+**Mini-exercices.** Parmi les ensembles suivants, reconnaître ceux qui sont des sous-espaces vectoriels :
+1. $\{(x,y,z)\in\mathbb{R}^3\mid x+y=0\}$
+2. $\{(x,y,z,t)\in\mathbb{R}^4\mid x=t \text{ et } y=z\}$
+3. $\{(x,y,z)\in\mathbb{R}^3\mid z=1\}$
+4. $\{(x,y)\in\mathbb{R}^2\mid x^2+xy\ge0\}$
+5. $\{(x,y)\in\mathbb{R}^2\mid x^2+y^2\ge1\}$
+6. $\{f\in\mathcal{F}(\mathbb{R},\mathbb{R})\mid f(0)=1\}$
+7. $\{f\in\mathcal{F}(\mathbb{R},\mathbb{R})\mid f(1)=0\}$
+8. $\{f\in\mathcal{F}(\mathbb{R},\mathbb{R})\mid f \text{ est croissante}\}$
+9. $\{(u_n)_{n\in\mathbb{N}}\mid(u_n)\text{ tend vers }0\}$
 
 4. Sous-espace vectoriel (milieu)
 
 4.1. Combinaisons linéaires
 
-   Définition 3.
-   Soit n ↭ 1 un entier, soient v1 , v2 , . . . , vn , n vecteurs d’un espace vectoriel E. Tout vecteur de la forme
-                                            u = ω1 v1 + ω2 v2 + · · · + ωn vn
-   (où ω1 , ω2 , . . . , ωn sont des éléments de $) est appelé combinaison linéaire des vecteurs v1 , v2 , . . . , vn .
-   Les scalaires ω1 , ω2 , . . . , ωn sont appelés coefficients de la combinaison linéaire.
+**Définition 3.** Soit $n\ge1$ un entier, soient $v_1,v_2,\dots,v_n$, $n$ vecteurs d'un espace vectoriel $E$. Tout vecteur de la forme $u=\lambda_1v_1+\lambda_2v_2+\dots+\lambda_nv_n$ (où $\lambda_1,\lambda_2,\dots,\lambda_n$ sont des éléments de $\mathbb{K}$) est appelé **combinaison linéaire** des vecteurs $v_1,v_2,\dots,v_n$. Les scalaires $\lambda_1,\lambda_2,\dots,\lambda_n$ sont appelés **coefficients** de la combinaison linéaire.
 
-Remarque : Si n = 1, alors u = ω1 v1 et on dit que u est colinéaire à v1 .
-Exemple 11.
-1. Dans le !-espace vectoriel !3 , (3, 3, 1) est combinaison linéaire des vecteurs (1, 1, 0) et (1, 1, 1) car on a
-   l’égalité
-                                            (3, 3, 1) = 2(1, 1, 0) + (1, 1, 1).
+*Remarque :* Si $n=1$, alors $u=\lambda_1v_1$ et on dit que $u$ est **colinéaire** à $v_1$.
+
+**Exemple 11.**
+1. Dans le $\mathbb{R}$-espace vectoriel $\mathbb{R}^3$, $(3,3,1)$ est combinaison linéaire des vecteurs $(1,1,0)$ et $(1,1,1)$ car on a l'égalité $(3,3,1)=2(1,1,0)+(1,1,1)$.
 
 ## L3 p. 26
-ESPACES VECTORIELS                                                       4. SOUS-ESPACE VECTORIEL (MILIEU) 148
+ESPACES VECTORIELS — 4. SOUS-ESPACE VECTORIEL (MILIEU) — 148
 
+2. Dans le $\mathbb{R}$-espace vectoriel $\mathbb{R}^2$, le vecteur $u=(2,1)$ *n'est pas* colinéaire au vecteur $v_1=(1,1)$ car s'il l'était, il existerait un réel $\lambda$ tel que $u=\lambda v_1$, ce qui équivaudrait à l'égalité $(2,1)=(\lambda,\lambda)$.
+3. Soit $E=\mathcal{F}(\mathbb{R},\mathbb{R})$ l'espace vectoriel des fonctions réelles. Soient $f_0,f_1,f_2$ et $f_3$ les fonctions définies par : $\forall x\in\mathbb{R}$, $f_0(x)=1$, $f_1(x)=x$, $f_2(x)=x^2$, $f_3(x)=x^3$. Alors la fonction $f$ définie par $\forall x\in\mathbb{R}$, $f(x)=x^3-2x^2-7x-4$ est combinaison linéaire des fonctions $f_0,f_1,f_2,f_3$ puisque l'on a l'égalité $f=f_3-2f_2-7f_1-4f_0$.
+4. Dans $M_{2,3}(\mathbb{R})$, on considère $A=\begin{pmatrix}1&1&3\\0&-1&4\end{pmatrix}$. On peut écrire $A$ naturellement sous la forme suivante d'une combinaison linéaire de matrices élémentaires (des zéros partout, sauf un 1) :
+$A=\begin{pmatrix}1&0&0\\0&0&0\end{pmatrix}+\begin{pmatrix}0&1&0\\0&0&0\end{pmatrix}+3\begin{pmatrix}0&0&1\\0&0&0\end{pmatrix}-\begin{pmatrix}0&0&0\\0&1&0\end{pmatrix}+4\begin{pmatrix}0&0&0\\0&0&1\end{pmatrix}$.
 
-2. Dans le !-espace vectoriel !2 , le vecteur u = (2, 1) n’est pas colinéaire au vecteur v1 = (1, 1) car s’il
-   l’était, il existerait un réel ω tel que u = ωv1 , ce qui équivaudrait à l’égalité (2, 1) = (ω, ω).
-3. Soit E = ′ (!, !) l’espace vectoriel des fonctions réelles. Soient f0 , f1 , f2 et f3 les fonctions définies par :
-                            ∞x → !     f0 (x) = 1, f1 (x) = x, f2 (x) = x 2 , f3 (x) = x 3 .
-   Alors la fonction f définie par
-                                        ∞x → !     f (x) = x 3 ↑ 2x 2 ↑ 7x ↑ 4
-   est combinaison linéaire des fonctions f0 , f1 , f2 , f3 puisque l’on a l’égalité
-                                         f = f3 ↑ 2 f2 ↑ 7 f1 ↑ 4 f0 .
-                                       -      .
-                                    1 1 3
-4. Dans M2,3 (!), on considère A =              . On peut écrire A naturellement sous la forme suivante
-                                    0 ↑1 4
-   d’une combinaison linéaire de matrices élémentaires (des zéros partout, sauf un 1) :
-                     -        . -           .     -          . -         .    -         .
-                       1 0 0       0 1 0            0 0 1           0 0 0       0 0 0
-                A=              +             +3               ↑           +4             .
-                       0 0 0       0 0 0            0 0 0           0 1 0       0 0 1
 Voici deux exemples plus compliqués.
-Exemple 12.
-           1        6                                   9
-Soient u = 2 et v = 4 deux vecteurs de !3 . Montrons que w = 2 est combinaison linéaire de u et v.
-           ↑1           2                                    7
-On cherche donc ω et µ tels que w = ωu + µv :
-                                                             
-                       9          1        6    ω       6µ      ω + 6µ
-                     2 = ω  2  + µ 4 =  2ω  + 4µ =  2ω + 4µ  .
-                       7         ↑1        2   ↑ω       2µ      ↑ω + 2µ
-On a donc                                 
-                                           9 = ω + 6µ
-                                            2 = 2ω + 4µ
-                                          
-                                            7 = ↑ω + 2µ.
-Une solution de ce système est (ω = ↑3, µ = 2), ce qui implique que w est combinaison linéaire de u et v.
-On vérifie que l’on a bien
-                                                         
-                                        9           1         6
-                                     2 = ↑3  2  + 2 4 .
-                                        7          ↑1         2
-Exemple 13.
-           1     6                   4 
-Soient u = 2 et v = 4 . Montrons que w = ↑1 n’est pas une combinaison linéaire de u et v. L’égalité
-           ↑1        2                    8
-                                                      
-                4       1        6                           4 = ω + 6µ
-             ↑1 = ω  2  + µ 4 équivaut au système       ↑1 = 2ω + 4µ
-                                                            
-                8      ↑1        2                              8 = ↑ω + 2µ.
-Or ce système n’a aucune solution. Donc il n’existe pas ω, µ → ! tels que w = ωu + µv.
 
+**Exemple 12.** Soient $u=\begin{pmatrix}1\\2\\-1\end{pmatrix}$ et $v=\begin{pmatrix}6\\4\\2\end{pmatrix}$ deux vecteurs de $\mathbb{R}^3$. Montrons que $w=\begin{pmatrix}9\\2\\7\end{pmatrix}$ est combinaison linéaire de $u$ et $v$. On cherche donc $\lambda$ et $\mu$ tels que $w=\lambda u+\mu v$ :
+$\begin{pmatrix}9\\2\\7\end{pmatrix}=\lambda\begin{pmatrix}1\\2\\-1\end{pmatrix}+\mu\begin{pmatrix}6\\4\\2\end{pmatrix}=\begin{pmatrix}\lambda+6\mu\\2\lambda+4\mu\\-\lambda+2\mu\end{pmatrix}$.
+On a donc $\begin{cases}9=\lambda+6\mu\\2=2\lambda+4\mu\\7=-\lambda+2\mu.\end{cases}$
+Une solution de ce système est $(\lambda=-3,\mu=2)$, ce qui implique que $w$ est combinaison linéaire de $u$ et $v$. On vérifie que l'on a bien $\begin{pmatrix}9\\2\\7\end{pmatrix}=-3\begin{pmatrix}1\\2\\-1\end{pmatrix}+2\begin{pmatrix}6\\4\\2\end{pmatrix}$.
 
-4.2. Caractérisation d’un sous-espace vectoriel
+**Exemple 13.** Soient $u=\begin{pmatrix}1\\2\\-1\end{pmatrix}$ et $v=\begin{pmatrix}6\\4\\2\end{pmatrix}$. Montrons que $w=\begin{pmatrix}4\\-1\\8\end{pmatrix}$ n'est pas une combinaison linéaire de $u$ et $v$. L'égalité $\begin{pmatrix}4\\-1\\8\end{pmatrix}=\lambda\begin{pmatrix}1\\2\\-1\end{pmatrix}+\mu\begin{pmatrix}6\\4\\2\end{pmatrix}$ équivaut au système $\begin{cases}4=\lambda+6\mu\\-1=2\lambda+4\mu\\8=-\lambda+2\mu.\end{cases}$
+Or ce système n'a aucune solution. Donc il n'existe pas $\lambda,\mu\in\mathbb{R}$ tels que $w=\lambda u+\mu v$.
 
-   Théorème 3 (Caractérisation d’un sous-espace par la notion de combinaison linéaire).
-   Soient E un $-espace vectoriel et F une partie non vide de E. F est un sous-espace vectoriel de E si et seulement
-   si
-                              ωu + µv → F        pour tous u, v → F    et tous ω, µ → $.
-   Autrement dit si et seulement si toute combinaison linéaire de deux éléments de F appartient à F .
+4.2. Caractérisation d'un sous-espace vectoriel
 
-Démonstration.
+**Théorème 3** (Caractérisation d'un sous-espace par la notion de combinaison linéaire). Soient $E$ un $\mathbb{K}$-espace vectoriel et $F$ une partie non vide de $E$. $F$ est un sous-espace vectoriel de $E$ si et seulement si $\lambda u+\mu v\in F$ pour tous $u,v\in F$ et tous $\lambda,\mu\in\mathbb{K}$.
+Autrement dit si et seulement si toute combinaison linéaire de deux éléments de $F$ appartient à $F$.
+
+*Démonstration.*
 
 ## L3 p. 27
 ESPACES VECTORIELS                                                      4. SOUS-ESPACE VECTORIEL (MILIEU) 149
@@ -1050,68 +936,24 @@ sous-espace vectoriel de !3 , c’est une droite vectorielle.
 [FIGURE p.27 : intersection des plans F et G suivant la droite D]
 
 ## L3 p. 28
-ESPACES VECTORIELS                                                                 5. SOUS-ESPACE VECTORIEL (FIN) 150
+ESPACES VECTORIELS — 5. SOUS-ESPACE VECTORIEL (FIN) — 150
 
+**Remarque.** La réunion de deux sous-espaces vectoriels de $E$ n'est pas en général un sous-espace vectoriel de $E$. Prenons par exemple $E=\mathbb{R}^2$. Considérons les sous-espaces vectoriels $F=\{(x,y)\mid x=0\}$ et $G=\{(x,y)\mid y=0\}$. Alors $F\cup G$ n'est pas un sous-espace vectoriel de $\mathbb{R}^2$. Par exemple, $(0,1)+(1,0)=(1,1)$ est la somme d'un élément de $F$ et d'un élément de $G$, mais n'est pas dans $F\cup G$.
 
-Remarque.
-La réunion de deux sous-espaces vectoriels de E n’est pas en général un sous-espace vectoriel de E. Prenons
-                                                                                                          
-par exemple E = !2 . Considérons les sous-espaces vectoriels F = (x, y) | x = 0 et G = (x, y) | y = 0 .
-Alors F ¬ G n’est pas un sous-espace vectoriel de !2 . Par exemple, (0, 1) + (1, 0) = (1, 1) est la somme d’un
-élément de F et d’un élément de G, mais n’est pas dans F ¬ G.
+[FIGURE p.28 : réunion de deux axes : (0,1)+(1,0)=(1,1)]
 
-
-
-                                                  F
-
-
-
-                                                                   (1, 1)
-
-                                         (0, 1)
-                                                                             G
-                                             0        (1, 0)
-
-
-
-
-  Mini-exercices.
-                                                      # ↑2 $             ⇓ 
-                                                          ⇓            ↑4 2
-  1. Peut-on trouver t → ! tel que les vecteurs   2 et                   4t
-                                                                         ⇓    soient colinéaires ?
-                                                 t                      2 2
-                                              1                                 1   ↑1 
-  2. Peut-on trouver t → ! tel que le vecteur 3t soit une combinaison linéaire de 3 et 1 ?
-                                                      t                                              2   ↑1
-
-
-
+**Mini-exercices.**
+1. Peut-on trouver $t\in\mathbb{R}$ tel que les vecteurs $\begin{pmatrix}-2\\\sqrt2\\t\end{pmatrix}$ et $\begin{pmatrix}-4\sqrt2\\4t\\2\sqrt2\end{pmatrix}$ soient colinéaires ?
+2. Peut-on trouver $t\in\mathbb{R}$ tel que le vecteur $\begin{pmatrix}1\\3t\\t\end{pmatrix}$ soit une combinaison linéaire de $\begin{pmatrix}1\\3\\2\end{pmatrix}$ et $\begin{pmatrix}-1\\1\\-1\end{pmatrix}$ ?
 
 5. Sous-espace vectoriel (fin)
 
 5.1. Somme de deux sous-espaces vectoriels
-Comme la réunion de deux sous-espaces vectoriels F et G n’est pas en général un sous-espace vectoriel, il
-est utile de connaître les sous-espaces vectoriels qui contiennent à la fois les deux sous-espaces vectoriels F
-et G, et en particulier le plus petit d’entre eux (au sens de l’inclusion).
 
-   Définition 4 (Définition de la somme de deux sous-espaces).
-   Soient F et G deux sous-espaces vectoriels d’un $-espace vectoriel E. L’ensemble de tous les éléments
-   u + v, où u est un élément de F et v un élément de G, est appelé somme des sous-espaces vectoriels F et
-   G. Cette somme est notée F + G. On a donc
-                                                                    
-                                        F + G = u + v | u → F, v → G .
+Comme la réunion de deux sous-espaces vectoriels $F$ et $G$ n'est pas en général un sous-espace vectoriel, il est utile de connaître les sous-espaces vectoriels qui contiennent à la fois les deux sous-espaces vectoriels $F$ et $G$, et en particulier le plus petit d'entre eux (au sens de l'inclusion).
 
+**Définition 4** (Définition de la somme de deux sous-espaces). Soient $F$ et $G$ deux sous-espaces vectoriels d'un $\mathbb{K}$-espace vectoriel $E$. L'ensemble de tous les éléments $u+v$, où $u$ est un élément de $F$ et $v$ un élément de $G$, est appelé **somme** des sous-espaces vectoriels $F$ et $G$. Cette somme est notée $F+G$. On a donc $F+G=\{u+v\mid u\in F,v\in G\}$.
 
-                                                               G
-
-
-                                                                    F +G
-
-
-                                                                            F
-
-[FIGURE p.28 : réunion de deux axes : (0,1)+(1,0)=(1,1)]
 [FIGURE p.28 : somme F+G de deux droites (plan)]
 
 ## L3 p. 32
@@ -1169,351 +1011,231 @@ On a donc
            u → Vect(v1 , . . . , vn )   ⇔↖    il existe ω1 , . . . , ωn → $   tels que u = ω1 v1 + · · · + ωn vn
 
 ## L3 p. 33
-ESPACES VECTORIELS                                                                 5. SOUS-ESPACE VECTORIEL (FIN) 155
+ESPACES VECTORIELS — 5. SOUS-ESPACE VECTORIEL (FIN) — 155
 
+**Remarque.**
+- Dire que $\mathrm{Vect}(v_1,\dots,v_n)$ est le plus petit sous-espace vectoriel de $E$ contenant les vecteurs $v_1,\dots,v_n$ signifie que si $F$ est un sous-espace vectoriel de $E$ contenant aussi les vecteurs $v_1,\dots,v_n$ alors $\mathrm{Vect}(v_1,\dots,v_n)\subset F$.
+- Plus généralement, on peut définir le sous-espace vectoriel engendré par une partie $\mathcal{V}$ quelconque (non nécessairement finie) d'un espace vectoriel : $\mathrm{Vect}\,\mathcal{V}$ est le plus petit sous-espace vectoriel contenant $\mathcal{V}$.
 
-Remarque.
- • Dire que Vect(v1 , . . . , vn ) est le plus petit sous-espace vectoriel de E contenant les vecteurs v1 , . . . , vn signi-
-   fie que si F est un sous-espace vectoriel de E contenant aussi les vecteurs v1 , . . . , vn alors Vect(v1 , . . . , vn ) ∀
-   F.
- • Plus  généralement, on peut définir le sous-espace vectoriel engendré par une partie ; quelconque (non
-   nécessairement finie) d’un espace vectoriel : Vect ; est le plus petit sous-espace vectoriel contenant ; .
-Exemple 20.
-1. E étant un $-espace vectoriel, et u un élément quelconque de E, l’ensemble Vect(u) = {ωu | ω → $} est
-   le sous-espace vectoriel de E engendré par u. Il est souvent noté $u. Si u n’est pas le vecteur nul, on
-   parle d’une droite vectorielle.
-
-                                                     $ = Vect(u)
-
-
-
-                                                                                        v           u
-                                u                                                             0
-                      0
-
-
-                                                                                                          Vect(u, v)
-
-                                                                          
-2. Si u et v sont deux vecteurs de E, alors Vect(u, v) = ωu + µv | ω, µ → $ . Si u et v ne sont pas colinéaires,
-   alors Vect(u, v) est un plan vectoriel.
-               1         1
-3. Soient u = 1 et v = 2 deux vecteurs de !3 . Déterminons ↙ = Vect(u, v).
-                  1                 3
-                          x                             x
-                            y       → Vect(u, v)   ⇔↖       y      = ωu + µv pour certains ω, µ → !
-                            z                              xz       1    1
-                                                   ⇔↖       y      =ω 1 +µ 2
-                                                 z        1        3
-                                                  x = ω+µ
-                                          ⇔↖        y = ω + 2µ
-                                                 
-                                                    z = ω + 3µ
-    Nous obtenons bien une équation paramétrique du plan ↙ passant par l’origine et contenant les vecteurs
-    u et v. On sait en trouver une équation cartésienne : (x ↑ 2 y + z = 0).
-
-Exemple 21.
-Soient E l’espace vectoriel des applications de ! dans ! et f0 , f1 , f2 les applications définies par :
-                                     ∞x → !        f0 (x) = 1, f1 (x) = x et f2 (x) = x 2 .
-Le sous-espace vectoriel de E engendré par { f0 , f1 , f2 } est l’espace vectoriel des fonctions polynômes f de
-degré inférieur ou égal à 2, c’est-à-dire de la forme f (x) = a x 2 + b x + c.
-
-Méthodologie. On peut démontrer qu’une partie F d’un espace vectoriel E est un sous-espace vectoriel de
-E en montrant que F est égal à l’ensemble des combinaisons linéaires d’un nombre fini de vecteurs de E.
-Exemple 22.
-                                                  
-Est-ce que F = (x, y, z) → !3 | x ↑ y ↑ z = 0 est un sous-espace vectoriel de !3 ?
-Un triplet de !3 est élément de F si et seulement si x = y + z. Donc u est élément de F si et seulement s’il
-peut s’écrire u = ( y + z, y, z). Or, on a l’égalité
-                                     ( y + z, y, z) = y(1, 1, 0) + z(1, 0, 1).
-                                                                               
-Donc F est l’ensemble des combinaisons linéaires de (1, 1, 0), (1, 0, 1) . C’est le sous-espace vectoriel
-                                                              
-engendré par (1, 1, 0), (1, 0, 1) : F = Vect (1, 1, 0), (1, 0, 1) . C’est bien un plan vectoriel (un plan passant
-par l’origine).
+**Exemple 20.**
+1. $E$ étant un $\mathbb{K}$-espace vectoriel, et $u$ un élément quelconque de $E$, l'ensemble $\mathrm{Vect}(u)=\{\lambda u\mid\lambda\in\mathbb{K}\}$ est le sous-espace vectoriel de $E$ engendré par $u$. Il est souvent noté $\mathbb{K}u$. Si $u$ n'est pas le vecteur nul, on parle d'une **droite vectorielle**.
 
 [FIGURE p.33 : droite Vect(u) et plan Vect(u,v)]
 
+2. Si $u$ et $v$ sont deux vecteurs de $E$, alors $\mathrm{Vect}(u,v)=\{\lambda u+\mu v\mid\lambda,\mu\in\mathbb{K}\}$. Si $u$ et $v$ ne sont pas colinéaires, alors $\mathrm{Vect}(u,v)$ est un **plan vectoriel**.
+3. Soient $u=\begin{pmatrix}1\\1\\1\end{pmatrix}$ et $v=\begin{pmatrix}1\\2\\3\end{pmatrix}$ deux vecteurs de $\mathbb{R}^3$. Déterminons $\mathcal{P}=\mathrm{Vect}(u,v)$.
+$\begin{pmatrix}x\\y\\z\end{pmatrix}\in\mathrm{Vect}(u,v)\iff\begin{pmatrix}x\\y\\z\end{pmatrix}=\lambda u+\mu v$ pour certains $\lambda,\mu\in\mathbb{R}$ $\iff\begin{pmatrix}x\\y\\z\end{pmatrix}=\lambda\begin{pmatrix}1\\1\\1\end{pmatrix}+\mu\begin{pmatrix}1\\2\\3\end{pmatrix}$ $\iff\begin{cases}x=\lambda+\mu\\y=\lambda+2\mu\\z=\lambda+3\mu\end{cases}$
+Nous obtenons bien une équation paramétrique du plan $\mathcal{P}$ passant par l'origine et contenant les vecteurs $u$ et $v$. On sait en trouver une équation cartésienne : $(x-2y+z=0)$.
+
+**Exemple 21.** Soient $E$ l'espace vectoriel des applications de $\mathbb{R}$ dans $\mathbb{R}$ et $f_0,f_1,f_2$ les applications définies par : $\forall x\in\mathbb{R}$, $f_0(x)=1$, $f_1(x)=x$ et $f_2(x)=x^2$. Le sous-espace vectoriel de $E$ engendré par $\{f_0,f_1,f_2\}$ est l'espace vectoriel des fonctions polynômes $f$ de degré inférieur ou égal à 2, c'est-à-dire de la forme $f(x)=ax^2+bx+c$.
+
+**Méthodologie.** On peut démontrer qu'une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$ en montrant que $F$ est égal à l'ensemble des combinaisons linéaires d'un nombre fini de vecteurs de $E$.
+
+**Exemple 22.** Est-ce que $F=\{(x,y,z)\in\mathbb{R}^3\mid x-y-z=0\}$ est un sous-espace vectoriel de $\mathbb{R}^3$ ?
+Un triplet de $\mathbb{R}^3$ est élément de $F$ si et seulement si $x=y+z$. Donc $u$ est élément de $F$ si et seulement s'il peut s'écrire $u=(y+z,y,z)$. Or, on a l'égalité $(y+z,y,z)=y(1,1,0)+z(1,0,1)$. Donc $F$ est l'ensemble des combinaisons linéaires de $\{(1,1,0),(1,0,1)\}$. C'est le sous-espace vectoriel engendré par $\{(1,1,0),(1,0,1)\}$ : $F=\mathrm{Vect}\{(1,1,0),(1,0,1)\}$. C'est bien un plan vectoriel (un plan passant par l'origine).
+
 ## L3 p. 34
-ESPACES VECTORIELS                                                           6. APPLICATION LINÉAIRE (DÉBUT) 156
+ESPACES VECTORIELS — 6. APPLICATION LINÉAIRE (DÉBUT) — 156
 
+*Preuve du théorème 4.*
+1. On appelle $F$ l'ensemble des combinaisons linéaires des vecteurs $\{v_1,\dots,v_n\}$.
+(a) $0_E\in F$ car $F$ contient la combinaison linéaire particulière $0v_1+\dots+0v_n$.
+(b) Si $u,v\in F$ alors il existe $\lambda_1,\dots,\lambda_n\in\mathbb{K}$ tels que $u=\lambda_1v_1+\dots+\lambda_nv_n$ et $\mu_1,\dots,\mu_n\in\mathbb{K}$ tels que $v=\mu_1v_1+\dots+\mu_nv_n$. On en déduit que $u+v=(\lambda_1+\mu_1)v_1+\dots+(\lambda_n+\mu_n)v_n$ appartient bien à $F$.
+(c) De même, $\lambda\cdot u=(\lambda\lambda_1)v_1+\dots+(\lambda\lambda_n)v_n\in F$.
+Conclusion : $F$ est un sous-espace vectoriel.
+2. Si $G$ est un sous-espace vectoriel contenant $\{v_1,\dots,v_n\}$, alors il est stable par combinaison linéaire ; il contient donc toute combinaison linéaire des vecteurs $\{v_1,\dots,v_n\}$. Par conséquent $F$ est inclus dans $G$ : $F$ est le plus petit sous-espace (au sens de l'inclusion) contenant $\{v_1,\dots,v_n\}$. □
 
-Preuve du théorème 4.
-1. On appelle F l’ensemble des combinaisons linéaires des vecteurs {v1 , . . . , vn }.
-  (a) 0 E → F car F contient la combinaison linéaire particulière 0v1 + · · · + 0vn .
-  (b) Si u, v → F alors il existe ω1 , . . . , ωn → $ tels que u = ω1 v1 + · · · + ωn vn et µ1 , . . . , µn → $ tels que
-      v = µ1 v1 + · · · + µn vn . On en déduit que u + v = (ω1 + µ1 )v1 + · · · + (ωn + µn )vn appartient bien à F .
-   (c) De même, ω · u = (ωω1 )v1 + · · · + (ωωn )vn → F .
-   Conclusion : F est un sous-espace vectoriel.
-2. Si G est un sous-espace vectoriel contenant {v1 , . . . , vn }, alors il est stable par combinaison linéaire ; il
-   contient donc toute combinaison linéaire des vecteurs {v1 , . . . , vn }. Par conséquent F est inclus dans G :
-   F est le plus petit sous-espace (au sens de l’inclusion) contenant {v1 , . . . , vn }.
-
-
-
-  Mini-exercices.
-  1. Trouver des sous-espaces vectoriels distincts F et G de !3 tels que
-     (a) F + G = !3 et F ∃ G ⇐= {0} ;
-     (b) F + G ⇐= !3 et F ∃ G = {0} ;
-     (c) F + G = !3 et F ∃ G = {0} ;
-    (d) F + G ⇐= !3 et F ∃ G ⇐= {0}.
-                                                                 
-  2. Soient F = (x, y, z) → !3 | x + y + z = 0 et G = Vect (1, 1, 1) ∀ !3 .
-     (a) Montrer que F est un espace vectoriel. Trouver deux vecteurs u, v tels que F = Vect(u, v).
-    (b) Calculer F ∃ G et montrer que F + G = !3 . Que conclure ?
-               ! "         ! "         ! "         ! "
-  3. Soient A = 10 00 , B = 00 01 , C = 00 10 , D = 01 00 des matrices de M2 (!).
-     (a) Quel est l’espace vectoriel F engendré par A et B ? Idem avec G engendré par C et D.
-     (b) Calculer F ∃ G. Montrer que F + G = M2 (!). Conclure.
-
-
+**Mini-exercices.**
+1. Trouver des sous-espaces vectoriels distincts $F$ et $G$ de $\mathbb{R}^3$ tels que
+(a) $F+G=\mathbb{R}^3$ et $F\cap G\neq\{0\}$ ;
+(b) $F+G\neq\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(c) $F+G=\mathbb{R}^3$ et $F\cap G=\{0\}$ ;
+(d) $F+G\neq\mathbb{R}^3$ et $F\cap G\neq\{0\}$.
+2. Soient $F=\{(x,y,z)\in\mathbb{R}^3\mid x+y+z=0\}$ et $G=\mathrm{Vect}\{(1,1,1)\}\subset\mathbb{R}^3$.
+(a) Montrer que $F$ est un espace vectoriel. Trouver deux vecteurs $u,v$ tels que $F=\mathrm{Vect}(u,v)$.
+(b) Calculer $F\cap G$ et montrer que $F+G=\mathbb{R}^3$. Que conclure ?
+3. Soient $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$, $C=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $D=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ des matrices de $M_2(\mathbb{R})$.
+(a) Quel est l'espace vectoriel $F$ engendré par $A$ et $B$ ? Idem avec $G$ engendré par $C$ et $D$.
+(b) Calculer $F\cap G$. Montrer que $F+G=M_2(\mathbb{R})$. Conclure.
 
 6. Application linéaire (début)
 
 6.1. Définition
-Nous avons déjà rencontré la notion d’application linéaire dans le cas f : ! p ↑↘ !n (voir le chapitre
-« L’espace vectoriel !n »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-   Définition 6.
-   Soient E et F deux $-espaces vectoriels. Une application f de E dans F est une application linéaire si
-   elle satisfait aux deux conditions suivantes :
-   1. f (u + v) = f (u) + f (v), pour tous u, v → E ;
-   2. f (ω · u) = ω · f (u), pour tout u → E et tout ω → $.
+Nous avons déjà rencontré la notion d'application linéaire dans le cas $f:\mathbb{R}^p\to\mathbb{R}^n$ (voir le chapitre « L'espace vectoriel $\mathbb{R}^n$ »). Cette notion se généralise à des espaces vectoriels quelconques.
 
-Autrement dit : une application est linéaire si elle « respecte » les deux lois d’un espace vectoriel.
+**Définition 6.** Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $f$ de $E$ dans $F$ est une **application linéaire** si elle satisfait aux deux conditions suivantes :
+1. $f(u+v)=f(u)+f(v)$, pour tous $u,v\in E$ ;
+2. $f(\lambda\cdot u)=\lambda\cdot f(u)$, pour tout $u\in E$ et tout $\lambda\in\mathbb{K}$.
 
-Notation. L’ensemble des applications linéaires de E dans F est noté ℜ (E, F ).
+Autrement dit : une application est linéaire si elle « respecte » les deux lois d'un espace vectoriel.
+
+**Notation.** L'ensemble des applications linéaires de $E$ dans $F$ est noté $\mathcal{L}(E,F)$.
 
 ## L4 p. 2
-Révisions 3 PTSI           ALGÈBRE LINÉAIRE
-A. Espaces vectoriels
-Programme
+Révisions 3 PTSI — ALGÈBRE LINÉAIRE
 
-                     CONTENUS                                         CAPACITES & COMMENTAIRES
+A. Espaces vectoriels
+
+Programme (CONTENUS | CAPACITES & COMMENTAIRES)
+
 a) Espaces vectoriels
-Structure de K-espace vectoriel.                          Espaces : K n, K[X], Mn,p(K).
-Espace vectoriel des fonctions d'un ensemble dans un      Espace K , cas particulier K ℕ.
-espace vectoriel.
-Combinaison linéaire d'une famille finie de vecteurs.
+- Structure de $K$-espace vectoriel. Espace vectoriel des fonctions d'un ensemble dans un espace vectoriel. Combinaison linéaire d'une famille finie de vecteurs. | Espaces : $K^n$, $K[X]$, $M_{n,p}(K)$. Espace $K^\Omega$, cas particulier $K^{\mathbb{N}}$.
+
 b) Sous-espaces vectoriels
-Sous-espaces : définition, caractérisation.               Sous-espace nul. Droite vectorielle.
-                                                          Plan vectoriel de ℝ 3.
-Intersection d'une famille de sous-espaces vectoriels.    Sous-espace Kn[X] de K[X].
-Sous-espace vectoriel engendré par une famille finie de   Notation Vect(Xi)i  I.
-vecteurs.                                                 Tout sous-espace vectoriel contenant les xi contient
-                                                          Vect(xi)i  I.
+- Sous-espaces : définition, caractérisation. Intersection d'une famille de sous-espaces vectoriels. Sous-espace vectoriel engendré par une famille finie de vecteurs. | Sous-espace nul. Droite vectorielle. Plan vectoriel de $\mathbb{R}^3$. Sous-espace $K_n[X]$ de $K[X]$. Notation $\mathrm{Vect}(X_i)_{i\in I}$. Tout sous-espace vectoriel contenant les $x_i$ contient $\mathrm{Vect}(x_i)_{i\in I}$.
+
 d) Somme de deux sous-espaces
-Somme de deux sous-espaces.
-Somme directe de deux sous-espaces. Caractérisation       La somme F + G est directe si la décomposition de tout
-par l'intersection.                                       vecteur de F + G comme somme d'un élément de F et d'un
-                                                          élément de G est unique.
-Sous-espaces supplémentaires.                             On incite les étudiants à se représenter les espaces
-                                                          supplémentaires par une figure en dimension 2 et 3.
+- Somme de deux sous-espaces. Somme directe de deux sous-espaces. Caractérisation par l'intersection. Sous-espaces supplémentaires. | La somme $F+G$ est directe si la décomposition de tout vecteur de $F+G$ comme somme d'un élément de $F$ et d'un élément de $G$ est unique. On incite les étudiants à se représenter les espaces supplémentaires par une figure en dimension 2 et 3.
 
 Sommaire
-
-1. Espace vectoriel
-         1. 1.   Définition
-         1. 2.   Exemples d'espaces vectoriels
-         1. 3.   Combinaison linéaire
-2. Sous-espace vectoriel
-         2. 1.   Définition
-         2. 2.   Caractérisation
+1. Espace vectoriel : 1.1 Définition ; 1.2 Exemples d'espaces vectoriels ; 1.3 Combinaison linéaire
+2. Sous-espace vectoriel : 2.1 Définition ; 2.2 Caractérisation
 3. Intersection de sous-espaces vectoriels
-4. Sous-espace vectoriel engendré par une famille finie de vecteurs
-         4. 1.   Vect
-         4. 2.   Famille génératrice d'un espace vectoriel
-5. Somme de sous-espaces vectoriels
-         5. 1.   Définition
-         5. 2.   Somme directe
-         5. 3.   Sous-espaces vectoriels supplémentaires
-
-
-
-
-                                                                                                                   2
+4. Sous-espace vectoriel engendré par une famille finie de vecteurs : 4.1 Vect ; 4.2 Famille génératrice d'un espace vectoriel
+5. Somme de sous-espaces vectoriels : 5.1 Définition ; 5.2 Somme directe ; 5.3 Sous-espaces vectoriels supplémentaires
 
 ## L4 p. 4
 En résumé
 
-A. Espaces vectoriels
-CONNAÎTRE
-− Déf : Espace vectoriel.
-− Th : Des ℝ-espaces vectoriels :
-         l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, ℝ, ℂ, ℝ n, ℝ[X], F(ℝ ; ℝ), F(ℕ ; ℝ), Mn,p(ℝ).
-− Th : Des ℂ-espaces vectoriels : ℂ, ℂ n, ℂ[X], F(ℝ ; ℂ), F(ℕ ; ℂ), Mn,p(ℂ).
-− Déf : Combinaison linéaire de vecteurs.
-− Th : Soit E un K-espace vectoriel, u  E et   K. u = 0   = 0 ou u = 0.
-− Déf : Sous-espace vectoriel.
-− Th : Caractérisation d'un sous-espace vectoriel F par F non vide et F stable par combinaison linéaire.
-− Th : ℝn[X] est un sous-espace vectoriel de ℝ[X].
-− Déf : Hyperplan de K n.
-− Th : Un hyperplan est un sous-espace vectoriel de K n.
-− Th : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Th : L'ensemble des combinaisons linéaires de n vecteurs de E est un sous-espace vectoriel de E.
-− Déf : Droite vectorielle, plan vectoriel.
-− Déf : Famille génératrice d'un espace vectoriel.
-− Th : Soit F une famille génératrice d'un espace vectoriel E. Les familles suivantes restent des familles génératrices de E :
-         • en échangeant deux vecteurs.
-         • En multipliant un vecteur par un scalaire non nul.
-         • En ajoutant à un vecteur une combinaison linéaire des autres.
-         • En retirant un vecteur qui soit combinaison linéaire des autres.
-− Déf : Somme de deux sous-espaces vectoriels.
-− Th : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Déf : Somme directe.
-− Th : Caractérisation de la somme directe par l'intersection nulle.
-− Déf : Sous espaces vectoriels supplémentaires dans E.
-− Th : Caractérisation de sous-espaces vectoriels supplémentaires de E par unicité de la décomposition.
-− Th : F et G sont deux sous-espaces vectoriels supplémentaires de E  E = F + G et F  G = {0}.
-SAVOIR-FAIRE
-• Démontrer que F est un sous-espace vectoriel de E car 0  F et F stable par combinaison linéaire.
-• Justifier que F n'est pas un sous-espace vectoriel de E en montrant que 0  F.
-• Justifier que F n'est pas un sous-espace vectoriel de E en trouvant une combinaison linéaire de vecteurs de F qui n'est pas dans F.
-• Justifier que F est un sous-espace vectoriel de K n en reconnaissant un hyperplan.
-• Justifier que F est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
-• Justifier que F est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
-• Déterminer une famille génératrice d'un espace vectoriel.
-• Justifier qu'un vecteur appartient à F + G.
-• Justifier qu'une somme de sous-espaces vectoriels est directe.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est E et
-que l'intersection est réduite au vecteur nul.
+A. Espaces vectoriels — CONNAÎTRE
+- Déf : Espace vectoriel.
+- Th : Des $\mathbb{R}$-espaces vectoriels : l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{R}^n$, $\mathbb{R}[X]$, $F(\mathbb{R};\mathbb{R})$, $F(\mathbb{N};\mathbb{R})$, $M_{n,p}(\mathbb{R})$.
+- Th : Des $\mathbb{C}$-espaces vectoriels : $\mathbb{C}$, $\mathbb{C}^n$, $\mathbb{C}[X]$, $F(\mathbb{R};\mathbb{C})$, $F(\mathbb{N};\mathbb{C})$, $M_{n,p}(\mathbb{C})$.
+- Déf : Combinaison linéaire de vecteurs.
+- Th : Soit $E$ un $K$-espace vectoriel, $u\in E$ et $\lambda\in K$. $\lambda u=0\iff\lambda=0$ ou $u=0$.
+- Déf : Sous-espace vectoriel.
+- Th : Caractérisation d'un sous-espace vectoriel $F$ par $F$ non vide et $F$ stable par combinaison linéaire.
+- Th : $\mathbb{R}_n[X]$ est un sous-espace vectoriel de $\mathbb{R}[X]$.
+- Déf : Hyperplan de $K^n$.
+- Th : Un hyperplan est un sous-espace vectoriel de $K^n$.
+- [Th] : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- [Th] : L'ensemble des combinaisons linéaires de $n$ vecteurs de $E$ est un sous-espace vectoriel de $E$.
+- Déf : Droite vectorielle, plan vectoriel.
+- Déf : Famille génératrice d'un espace vectoriel.
+- Th : Soit $F$ une famille génératrice d'un espace vectoriel $E$. Les familles suivantes restent des familles génératrices de $E$ : en échangeant deux vecteurs ; en multipliant un vecteur par un scalaire non nul ; en ajoutant à un vecteur une combinaison linéaire des autres ; en retirant un vecteur qui soit combinaison linéaire des autres.
+- Déf : Somme de deux sous-espaces vectoriels.
+- [Th] : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- Déf : Somme directe.
+- Th : Caractérisation de la somme directe par l'intersection nulle.
+- Déf : Sous espaces vectoriels supplémentaires dans $E$.
+- Th : Caractérisation de sous-espaces vectoriels supplémentaires de $E$ par unicité de la décomposition.
+- Th : $F$ et $G$ sont deux sous-espaces vectoriels supplémentaires de $E\iff E=F+G$ et $F\cap G=\{0\}$.
 
-B. Espaces vectoriels de dimension finie
-CONNAÎTRE
-− Déf : Famille libre.
-− Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
-− Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
-− Déf : Famille liée.
-− Déf : Base.
-− Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre et génératrice.
-− Prop : Soit B une famille de vecteurs et F = Vect(B). B est une base de F ssi B est une famille libre de F.
-− Déf : Espace vectoriel de dimension finie.
-− Th : Théorème de la base extraite.
-− Th : Théorème de la base incomplète.
-− Prop : Une famille de n+1 vecteurs qui sont combinaison linéaire de n vecteurs, est liée.
-− Prop : Si un espace vectoriel possède une famille génératrice à n éléments, alors toute famille d'au moins n+1 éléments est liée.
-                                                                                                                       4
+SAVOIR-FAIRE
+- Démontrer que $F$ est un sous-espace vectoriel de $E$ car $0\in F$ et $F$ stable par combinaison linéaire.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en montrant que $0\notin F$.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en trouvant une combinaison linéaire de vecteurs de $F$ qui n'est pas dans $F$.
+- Justifier que $F$ est un sous-espace vectoriel de $K^n$ en reconnaissant un hyperplan.
+- Justifier que $F$ est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
+- Justifier que $F$ est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
+- Déterminer une famille génératrice d'un espace vectoriel.
+- Justifier qu'un vecteur appartient à $F+G$.
+- Justifier qu'une somme de sous-espaces vectoriels est directe.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est $E$ et que l'intersection est réduite au vecteur nul.
+
+B. Espaces vectoriels de dimension finie — CONNAÎTRE
+- Déf : Famille libre.
+- Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
+- Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
+- Déf : Famille liée.
+- Déf : Base.
+- Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre **et** génératrice.
+- Prop : Soit $B$ une famille de vecteurs et $F=\mathrm{Vect}(B)$. B est une base de $F$ ssi $B$ est une famille libre de $F$.
+- Déf : Espace vectoriel de dimension finie.
+- Th : Théorème de la base extraite.
+- Th : Théorème de la base incomplète.
+- Prop : Une famille de $n+1$ vecteurs qui sont combinaison linéaire de $n$ vecteurs, est liée.
+- Prop : Si un espace vectoriel possède une famille génératrice à $n$ éléments, alors toute famille d'au moins $n+1$ éléments est liée.
 
 ## L4 p. 7
-Définition : Stabilité d'un ensemble par combinaison linéaire
-Soit F un ensemble.
-F est stable par combinaison linéaire si
- (u ; v)  F 2,  (λ ; µ)  F 2, λu + µv  F.
-Autrement dit, un ensemble est stable par combinaison linéaire si toute combinaison d'éléments de F est un élément de F.
+**Définition : Stabilité d'un ensemble par combinaison linéaire**
+Soit $F$ un **ensemble**. $F$ est **stable par combinaison linéaire** si $\forall(u;v)\in F^2$, $\forall(\lambda;\mu)\in F^2$, $\lambda u+\mu v\in F$.
+**Autrement dit**, un ensemble est stable par combinaison linéaire si toute combinaison d'éléments de $F$ est un élément de $F$.
 
-Méthode
-Pour démontrer qu'un ensemble F est stable par combinaison linéaire, on prend deux éléments u et v de F.
-On écrit alors immédiatement ce que cela signifie.
-On prend deux scalaires λ et µ de K et on forme une combinaison linéaire λu + µv.
-Il est souvent utile de lui donner un nom. Par exemple : w = λu + µv.
-On démontre que w  F.
-Il peut être utile d'écrire, même au brouillon, ce que signifie le fait que w  F.
+**Méthode**
+Pour démontrer qu'un ensemble $F$ est stable par combinaison linéaire, on prend deux éléments $u$ et $v$ de $F$. On écrit alors immédiatement ce que cela signifie. On prend deux scalaires $\lambda$ et $\mu$ de $K$ et on forme une combinaison linéaire $\lambda u+\mu v$. Il est souvent utile de lui donner un nom. Par exemple : $w=\lambda u+\mu v$. On démontre que $w\in F$. Il peut être utile d'écrire, même au brouillon, ce que signifie le fait que $w\in F$.
 
-Théorème
-Soit E un K-espace vectoriel. Soit u  E, Soit   K.
-u = 0E  ( = 0K ou u = 0E).
+**Théorème**
+Soit $E$ un $K$-espace vectoriel. Soit $u\in E$, soit $\lambda\in K$. $\lambda u=0_E\iff(\lambda=0_K$ ou $u=0_E)$.
 
 2. Sous-espace vectoriel
-       2. 1. Définition
-Définition : Sous-espace vectoriel
-Soit E un K-espace vectoriel. On dit que F est un sous-espace vectoriel de E si
-F est un sous-ensemble non vide de E, qui, muni des mêmes lois que E, est un K-espace vectoriel.
+2.1. Définition
 
-Méthode
-Pour démontrer qu'un ensemble F est un K-espace vectoriel, on démontre que c'est un sous-espace vectoriel d'un
-K-espace vectoriel qui le contient. Il existe plusieurs méthodes pour y arriver.
+**Définition : Sous-espace vectoriel**
+Soit $E$ un $K$-espace vectoriel. On dit que $F$ est un **sous-espace vectoriel de $E$** si $F$ est un sous-ensemble non vide de $E$, qui, muni des mêmes lois que $E$, est un $K$-espace vectoriel.
 
-         2. 2.    Caractérisation
-Pour démontrer qu'un ensemble F est un K-espace vectoriel, on démontre que c'est un sous-espace vectoriel d'un
-K-espace vectoriel connu. Afin de ne pas redémontrer les 10 propriétés, on va se contenter de démontrer que :
-        • F n'est pas vide (qu'il contient le vecteur nul).
-        • F est stable par combinaison linéaire (c'est-à-dire que si u et v sont dans F, alors toute combinaison linéaire
-        de u et v l'est aussi.
+**Méthode**
+Pour démontrer qu'un ensemble $F$ est un $K$-espace vectoriel, on démontre que c'est un sous-espace vectoriel d'un $K$-espace vectoriel qui le contient. Il existe plusieurs méthodes pour y arriver.
 
-Théorème (Méthode 1)
-Soit E un K-espace vectoriel et F  E.
-F est un sous-espace vectoriel de E si                         F est non vide. On parle de la non-vacuité de F.
-          F  .                                              
-           (u ; v)  F 2,  ( ; µ)  K 2, u + µv  F.       F est stable par combinaison linéaire.
-                                                               On parle de la stabilité par combinaison linéaire de F.
-Remarques : • Quand cela n'est pas immédiat, l'hypothèse « F  E » est à vérifier.
-Dans la définition F = {f  F(ℝ ; ℝ) / f ʼ + f = 0}, il est évident que F est une partie de F(ℝ ; ℝ), par définition-même de F.
-Dans la définition F = {P  K[X] / 𝑃̃ (1) = 0 et 4P(X) = (X − 1)P ʼ(X) + P ʼʼ(X)}, il est évident que F est une partie de K[X],
-par définition-même de F, mais démontrer que P  K4[X] est loin d'être évident !
-• Pour vérifier que F est non vide, on vérifiera qu'il contient le vecteur nul de E.
-• Un ensemble qui ne contient pas le vecteur nul n'est pas un espace vectoriel.
+2.2. Caractérisation
 
-Méthode
-Soit E un espace vectoriel. Soit F un sous-ensemble de E.
-Pour démontrer qu'un ensemble F n'est pas un espace vectoriel de E, on vérifie si le vecteur nul appartient ou non à F.
-         (i) si 0E  F, on conclut que F n’est pas un sous-espace vectoriel de E.
-          (ii) si 0E  F, on cherche une combinaison linéaire de deux vecteurs u et v de F, fixes, la plus simple possible
-         qui n'est pas dans F.
+Pour démontrer qu'un ensemble $F$ est un $K$-espace vectoriel, on démontre que c'est un sous-espace vectoriel d'un $K$-espace vectoriel connu. Afin de ne pas redémontrer les 10 propriétés, on va se contenter de démontrer que :
+- $F$ n'est pas vide (qu'il contient le vecteur nul).
+- $F$ est stable par combinaison linéaire (c'est-à-dire que si $u$ et $v$ sont dans $F$, alors toute combinaison linéaire de $u$ et $v$ l'est aussi).
 
-Théorème
-L'ensemble Kn[X] des polynômes de degrés inférieurs ou égaux à n, à coefficients dans K, est un K-
-espace vectoriel, sous-espace vectoriel de K[X].
+**Théorème (Méthode 1)**
+Soit $E$ un $K$-espace vectoriel et $F\subset E$. $F$ est un sous-espace vectoriel de $E$ si
+1. $F\neq\emptyset$. ($F$ est non vide. On parle de la **non-vacuité** de $F$.)
+2. $\forall(u;v)\in F^2$, $\forall(\lambda;\mu)\in K^2$, $\lambda u+\mu v\in F$. ($F$ est stable par combinaison linéaire. On parle de la **stabilité par combinaison linéaire** de $F$.)
 
-                                                                                                                             7
+Remarques :
+- Quand cela n'est pas immédiat, l'hypothèse « $F\subset E$ » est à vérifier. Dans la définition $F=\{f\in F(\mathbb{R};\mathbb{R}) / f'+f=0\}$, il est évident que $F$ est une partie de $F(\mathbb{R};\mathbb{R})$, par définition-même de $F$. Dans la définition $F=\{P\in K[X] / \tilde P(1)=0 \text{ et } 4P(X)=(X-1)P'(X)+P''(X)\}$, il est évident que $F$ est une partie de $K[X]$, par définition-même de $F$, mais démontrer que $P\in K_4[X]$ est loin d'être évident !
+- Pour vérifier que $F$ est non vide, on vérifiera qu'il contient le vecteur nul de $E$.
+- Un ensemble qui ne contient pas le vecteur nul n'est pas un espace vectoriel.
+
+**Méthode**
+Soit $E$ un espace vectoriel. Soit $F$ un sous-ensemble de $E$. Pour démontrer qu'un ensemble $F$ **n'est pas** un espace vectoriel de $E$, on vérifie si le vecteur nul appartient ou non à $F$.
+(i) **si $0_E\notin F$**, on conclut que $F$ n'est pas un sous-espace vectoriel de $E$.
+(ii) **si $0_E\in F$**, on cherche une combinaison linéaire de deux vecteurs $u$ et $v$ de $F$, **fixes**, la plus simple possible qui n'est pas dans $F$.
+
+**Théorème**
+L'ensemble $K_n[X]$ des polynômes de degrés inférieurs ou égaux à $n$, à coefficients dans $K$, est un $K$-espace vectoriel, sous-espace vectoriel de $K[X]$.
 
 ## L4 p. 8
 3. Intersection de sous-espaces vectoriels
-Théorème : Intersection de sous-espaces vectoriels
-Soit E un K-espace vectoriel.
-• L'intersection de deux sous-espaces vectoriels de E est un sous-espace vectoriel de E.
-• Soit n  ℕ, n  2. L'intersection de n sous-espaces vectoriels de E est un sous-espace vectoriel de E.
 
-Méthode 3
-Pour démontrer qu'un ensemble F est un sous-espace vectoriel d'un espace vectoriel E, on peut démontrer que F est
-l'intersection de sous-espaces vectoriels de E.
+**Théorème : Intersection de sous-espaces vectoriels**
+Soit $E$ un $K$-espace vectoriel.
+- L'intersection de deux sous-espaces vectoriels de $E$ est un sous-espace vectoriel de $E$.
+- Soit $n\in\mathbb{N}$, $n\ge 2$. L'intersection de $n$ sous-espaces vectoriels de $E$ est un sous-espace vectoriel de $E$.
 
-ATTENTION ‼ ‼ ‼
-Il n’y a aucun théorème sur la réunion de deux sous-espaces vectoriels.
+**Méthode 3**
+Pour démontrer qu'un ensemble $F$ est un sous-espace vectoriel d'un espace vectoriel $E$, on peut démontrer que $F$ est **l'intersection** de sous-espaces vectoriels de $E$.
+
+**ATTENTION !! !! !!** Il n'y a aucun théorème sur la **réunion de deux sous-espaces vectoriels**.
 
 4. Sous-espace vectoriel engendré par une famille finie de vecteurs
-       4. 1. Vect
-Théorème : Sous-espace vectoriel engendré par une famille finie de vecteurs
-Soit n  ℕ*. Soit E un K-espace vectoriel et u1, u2, … , un, des vecteurs de E.
-L'ensemble des combinaisons linéaires de u1, u2, … , un est un sous-espace vectoriel de E.
+4.1. Vect
 
-Vocabulaire et caractérisation
-L'ensemble des combinaisons linéaires des vecteurs u1, u2, …, un est appelé espace vectoriel engendré par (u1, u2, … , un).
-On le note Vect(u1, u2, … , un).
-(u1 ; … ; un) est appelée famille génératrice de Vect(u1 ; … ; un).
-ie Vect(u1, u2, … , un) = {a1u1 + a2u2 + … + anun / (a1 , a2 , … , an)  K n}.
-                        = {u  E /  (a1 , a2 , … , an)  K n, u = a1u1 + a2u2 + … + anun }.
-Autrement dit, on a la caractérisation suivante :
-          u  Vect(u1, u2, … , un)   (a1 , a2 , … , an)  K n, u = a1u1 + a2u2 + … + anun.
-On peut aussi donner un nom à la famille de vecteurs, par exemple F. Et définir ainsi Vect(F).
-Remarque : Il faudra alors faire très attention à bien former ses lettres en écrivant par exemple F = Vect(F).
+**Théorème : Sous-espace vectoriel engendré par une famille finie de vecteurs**
+Soit $n\in\mathbb{N}^*$. Soit $E$ un $K$-espace vectoriel et $u_1,\dots,u_n$ des vecteurs de $E$. L'ensemble des combinaisons linéaires de $u_1,\dots,u_n$ est un sous-espace vectoriel de $E$.
 
-Conséquences immédiates
-Soit E un K-espace vectoriel.
-• Soit u  E. Vect(u) = {au / a  K} est un sous-espace vectoriel de E.
-C'est une droite vectorielle de E.
-• Soit (u ; v)  E 2. Vect(u ; v) = {au + bv / (a ; b)  K 2} est un sous-espace vectoriel de E.
-C'est un plan vectoriel de E.
+**Vocabulaire et caractérisation**
+L'ensemble des combinaisons linéaires des vecteurs $u_1,\dots,u_n$ est appelé **espace vectoriel engendré par** $(u_1,\dots,u_n)$. On le note $\mathrm{Vect}(u_1,\dots,u_n)$. $(u_1;\dots;u_n)$ est appelée **famille génératrice** de $\mathrm{Vect}(u_1;\dots;u_n)$.
+ie $\mathrm{Vect}(u_1,\dots,u_n)=\{a_1u_1+\dots+a_nu_n / (a_1,\dots,a_n)\in K^n\}=\{u\in E / \exists(a_1,\dots,a_n)\in K^n, u=a_1u_1+\dots+a_nu_n\}$.
+**Autrement dit**, on a la **caractérisation** suivante : $u\in\mathrm{Vect}(u_1,\dots,u_n)\iff\exists(a_1,\dots,a_n)\in K^n$, $u=a_1u_1+\dots+a_nu_n$.
+On peut aussi donner un nom à la famille de vecteurs, par exemple $F$. Et définir ainsi $\mathrm{Vect}(F)$.
+Remarque : Il faudra alors faire très attention à bien former ses lettres en écrivant par exemple $F=\mathrm{Vect}(F)$ (dans le PDF, la famille est notée d'une lettre F ornée, distincte de la lettre du sous-espace).
 
-Méthode 4
-Pour démontrer qu'un ensemble F est un sous-espace vectoriel d'un K-espace vectoriel E, on peut démontrer que F est
-engendré par des vecteurs de E.
-Autrement dit, que tout vecteur de F s'écrit comme combinaison linéaire de vecteurs de E.
-On prend un vecteur quelconque de F et on cherche à le décomposer comme une combinaison linéaire de vecteurs fixes de E.
+**Conséquences immédiates**
+Soit $E$ un $K$-espace vectoriel.
+- Soit $u\in E$. $\mathrm{Vect}(u)=\{au / a\in K\}$ est un sous-espace vectoriel de $E$. C'est une droite vectorielle de $E$.
+- Soit $(u;v)\in E^2$. $\mathrm{Vect}(u;v)=\{au+bv / (a;b)\in K^2\}$ est un sous-espace vectoriel de $E$. C'est un plan vectoriel de $E$.
 
-Définition : Droite vectorielle
-Soit E un K-espace vectoriel.
-On appelle droite vectorielle de E, tout ensemble de vecteurs engendré par un seul vecteur non nul de E.
+**Méthode 4**
+Pour démontrer qu'un ensemble $F$ est un sous-espace vectoriel d'un $K$-espace vectoriel $E$, on peut démontrer que $F$ est **engendré par** des vecteurs de $E$.
+**Autrement dit**, que tout vecteur de $F$ s'écrit comme combinaison linéaire de vecteurs de $E$. On prend un vecteur quelconque de $F$ et on cherche à le décomposer comme une combinaison linéaire de vecteurs fixes de $E$.
 
-Définition : Plan vectoriel
-Soit E un K-espace vectoriel.
-On appelle plan vectoriel de E, tout ensemble de vecteurs engendré par deux vecteurs de E,
-vecteurs n'appartenant pas à la même droite vectorielle.
+**Définition : Droite vectorielle**
+Soit $E$ un $K$-espace vectoriel. On appelle droite vectorielle de $E$, tout ensemble de vecteurs engendré par un seul vecteur non nul de $E$.
 
-         4. 2.    Famille génératrice d'un espace vectoriel
-Définition : Famille génératrice d'un espace vectoriel
-Soit E un K-espace vectoriel. Soit n  ℕ*.
-On dit que les vecteurs u1, u2, …, un forment une famille génératrice de E (ou qu'ils engendrent E) si E est
-un K-espace vectoriel engendré par u1, u2, …, un, ie si E = Vect(u1, u2, …, un).
-Autrement dit, si tout vecteur de E est une combinaison linéaire de u1, u2, …, un.
-                                                                                                                      8
+**Définition : Plan vectoriel**
+Soit $E$ un $K$-espace vectoriel. On appelle plan vectoriel de $E$, tout ensemble de vecteurs engendré par deux vecteurs de $E$, vecteurs n'appartenant pas à la même droite vectorielle.
+
+4.2. Famille génératrice d'un espace vectoriel
+
+**Définition : Famille génératrice d'un espace vectoriel**
+Soit $E$ un $K$-espace vectoriel. Soit $n\in\mathbb{N}^*$. On dit que les vecteurs $u_1,\dots,u_n$ forment une **famille génératrice de $E$** (ou qu'ils engendrent $E$) si $E$ est un $K$-espace vectoriel engendré par $u_1,\dots,u_n$, ie si $E=\mathrm{Vect}(u_1,\dots,u_n)$.
+**Autrement dit**, si tout vecteur de $E$ est une combinaison linéaire de $u_1,\dots,u_n$.

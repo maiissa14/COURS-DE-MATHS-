@@ -246,470 +246,235 @@ Partons de ℜ = ∅ et cherchons ′ ∀ ℵ telle que ′ soit une base de E.
                                                 P1 + P2 ↑ P4 ↑ P5 = 0,
 
 ## L3 p. 56
-DIMENSION FINIE                                                          4. DIMENSION D’UN ESPACE VECTORIEL         178
+DIMENSION FINIE — 4. DIMENSION D'UN ESPACE VECTORIEL — 178
 
-   ce qui prouve que la famille {P1 , P2 , P4 , P5 } est liée. Donc avec les notations de l’algorithme, s = 3 et
-   ℜ3 = {P1 , P2 , P4 } est une base de E.
+ce qui prouve que la famille $\{P_1,P_2,P_4,P_5\}$ est liée. Donc avec les notations de l'algorithme, $s=3$ et $\mathcal{L}_3=\{P_1,P_2,P_4\}$ est une base de $E$.
 
-  Mini-exercices.
-                                                                                            ! "        ! "
-  1. Trouver toutes les façons d’obtenir une base de !2 avec les vecteurs suivants : v1 = ↑1            3
-                                                                                             ↑3 , v2 = 3 ,
-         ! "       ! "       ! "
-     v3 = 00 , v4 = 20 , v5 = 26 .
-                                                                   2      2       ↑1         1 
-  2. Montrer que la famille {v1 , v2 , v3 , v4 } des vecteurs v1 = 1 , v2 = 3 , v3 = 2 , v4 = 1 est
-                                                                       ↑3           ↑1            4            ↑1
-     une famille génératrice du sous-espace vectoriel d’équation 2x ↑ y + z = 0 de !3 . En extraire une
-     base.
-  3. Déterminer une base du sous-espace vectoriel E1 de !3 d’équation x + 3 y ↑ 2z = 0. Compléter cette
-     base en une base de !3 . Idem avec E2 vérifiant les deux équations x + 3 y ↑ 2z = 0 et y = z.
-  4. Donner une base de l’espace vectoriel des matrices 3 ↓ 3 ayant une diagonale nulle. Idem avec l’espace
-     vectoriel des polynômes P → !n [X ] vérifiant P(0) = 0, P ⇒ (0) = 0.
+**Mini-exercices.**
+1. Trouver toutes les façons d'obtenir une base de $\mathbb{R}^2$ avec les vecteurs suivants : $v_1=\begin{pmatrix}-1\\-3\end{pmatrix}$, $v_2=\begin{pmatrix}3\\3\end{pmatrix}$, $v_3=\begin{pmatrix}0\\0\end{pmatrix}$, $v_4=\begin{pmatrix}2\\0\end{pmatrix}$, $v_5=\begin{pmatrix}2\\6\end{pmatrix}$.
+2. Montrer que la famille $\{v_1,v_2,v_3,v_4\}$ des vecteurs $v_1=\begin{pmatrix}2\\1\\-3\end{pmatrix}$, $v_2=\begin{pmatrix}2\\3\\-1\end{pmatrix}$, $v_3=\begin{pmatrix}-1\\2\\4\end{pmatrix}$, $v_4=\begin{pmatrix}1\\1\\-1\end{pmatrix}$ est une famille génératrice du sous-espace vectoriel d'équation $2x-y+z=0$ de $\mathbb{R}^3$. En extraire une base.
+3. Déterminer une base du sous-espace vectoriel $E_1$ de $\mathbb{R}^3$ d'équation $x+3y-2z=0$. Compléter cette base en une base de $\mathbb{R}^3$. Idem avec $E_2$ vérifiant les deux équations $x+3y-2z=0$ et $y=z$.
+4. Donner une base de l'espace vectoriel des matrices $3\times3$ ayant une diagonale nulle. Idem avec l'espace vectoriel des polynômes $P\in\mathbb{R}_n[X]$ vérifiant $P(0)=0$, $P'(0)=0$.
 
-
-
-4. Dimension d’un espace vectoriel
+4. Dimension d'un espace vectoriel
 
 4.1. Définition
 
-   Définition 5.
-   Un $-espace vectoriel E admettant une base ayant un nombre fini d’éléments est dit de dimension finie.
+**Définition 5.** Un $\mathbb{K}$-espace vectoriel $E$ admettant une base ayant un nombre fini d'éléments est dit de **dimension finie**.
 
-Par le théorème 3 d’existence d’une base, c’est équivalent à l’existence d’une famille finie génératrice.
-On va pouvoir parler de la dimension d’un espace vectoriel grâce au théorème suivant :
+Par le théorème 3 d'existence d'une base, c'est équivalent à l'existence d'une famille finie génératrice.
+On va pouvoir parler de **la** dimension d'un espace vectoriel grâce au théorème suivant :
 
-   Théorème 6 (Théorème de la dimension).
-   Toutes les bases d’un espace vectoriel E de dimension finie ont le même nombre d’éléments.
+**Théorème 6** (Théorème de la dimension). Toutes les bases d'un espace vectoriel $E$ de dimension finie ont le même nombre d'éléments.
 
 Nous détaillerons la preuve un peu plus loin.
 
-   Définition 6.
-   La dimension d’un espace vectoriel de dimension finie E, notée dim E, est par définition le nombre
-   d’éléments d’une base de E.
+**Définition 6.** La **dimension** d'un espace vectoriel de dimension finie $E$, notée $\dim E$, est par définition le nombre d'éléments d'une base de $E$.
 
-Méthodologie. Pour déterminer la dimension d’un espace vectoriel, il suffit de trouver une base de E (une
-famille à la fois libre et génératrice) : le cardinal (nombre d’éléments) de cette famille donne la dimension
-de E. Le théorème 6 de la dimension prouve que même si on choisissait une base différente alors ces deux
-bases auraient le même nombre d’éléments.
-Convention. On convient d’attribuer à l’espace vectoriel {0} la dimension 0.
-
+**Méthodologie.** Pour déterminer la dimension d'un espace vectoriel, il suffit de trouver une base de $E$ (une famille à la fois libre et génératrice) : le cardinal (nombre d'éléments) de cette famille donne la dimension de $E$. Le théorème 6 de la dimension prouve que même si on choisissait une base différente alors ces deux bases auraient le même nombre d'éléments.
+**Convention.** On convient d'attribuer à l'espace vectoriel $\{0\}$ la dimension 0.
 
 4.2. Exemples
-Exemple 15.
-                              !! " ! ""
-1. La base canonique de !2 est 10 , 01 . La dimension de !2 est donc 2.
-               !! " ! ""
-2. Les vecteurs 21 , 11 forment aussi une base de !2 , et illustrent qu’une autre base contient le même
-   nombre d’éléments.
-3. Plus généralement, $n est de dimension n, car par exemple sa base canonique (e1 , e2 , . . . , en ) contient n
-   éléments.
-4. dim !n [X ] = n + 1 car une base de !n [X ] est (1, X , X 2 , . . . , X n ), qui contient n + 1 éléments.
+
+**Exemple 15.**
+1. La base canonique de $\mathbb{R}^2$ est $\left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix}\right)$. La dimension de $\mathbb{R}^2$ est donc 2.
+2. Les vecteurs $\left(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right)$ forment aussi une base de $\mathbb{R}^2$, et illustrent qu'une autre base contient le même nombre d'éléments.
+3. Plus généralement, $\mathbb{K}^n$ est de dimension $n$, car par exemple sa base canonique $(e_1,e_2,\dots,e_n)$ contient $n$ éléments.
+4. $\dim\mathbb{R}_n[X]=n+1$ car une base de $\mathbb{R}_n[X]$ est $(1,X,X^2,\dots,X^n)$, qui contient $n+1$ éléments.
 
 ## L3 p. 57
-DIMENSION FINIE                                                                4. DIMENSION D’UN ESPACE VECTORIEL   179
+DIMENSION FINIE — 4. DIMENSION D'UN ESPACE VECTORIEL — 179
 
-Exemple 16.
-Les espaces vectoriels suivants ne sont pas de dimension finie :
- • ![X ] : l’espace vectoriel de tous les polynômes,
- • ′ (!, !) : l’espace vectoriel des fonctions de ! dans !,
- • ∈ = ′ (&, !) : l’espace vectoriel des suites réelles.
-Exemple 17.
-Nous avons vu que l’ensemble des solutions d’un système d’équations linéaires homogène est un espace
-vectoriel. On considère par exemple le système
-                          
-                          
-                            2x 1 + 2x 2 ↑ x 3               + x5 = 0
-                          
-                             ↑x 1 ↑ x 2 + 2x 3 ↑ 3x 4 + x 5 = 0
-                          
-                             x 1 + x 2 ↑ 2x 3               ↑ x5 = 0
-                          
-                                               x 3 + x 4 + x 5 = 0.
-On vérifie que la solution générale de ce système est
-                        x 1 = ↑s ↑ t        x2 = s        x 3 = ↑t           x4 = 0         x5 = t .
-Donc les vecteurs solutions s’écrivent sous la forme
-                           x 1  - ↑s↑t .  ↑s  - ↑t .                     ↑1          ↑1 
-                            x2          s             s         0              1           0
-                            x3
-                            x4
-                                 =     ↑t     =       0   +     ↑t     =s      0     +t    ↑1      .
-                                       0              0         0              0           0
-                            x5          t             0          t             0           1
-Ceci montre que les vecteurs
-                                               ↑1                          ↑1 
-                                                  1                          0
-                                       v1 =       0        et        v2 =    ↑1
-                                                  0                          0
-                                                  0                          1
-engendrent l’espace des solutions du système. D’autre part, on vérifie que v1 et v2 sont linéairement
-indépendants. Donc (v1 , v2 ) est une base de l’espace des solutions du système. Ceci montre que cet espace
-vectoriel est de dimension 2.
+**Exemple 16.** Les espaces vectoriels suivants ne sont pas de dimension finie :
+- $\mathbb{R}[X]$ : l'espace vectoriel de tous les polynômes,
+- $\mathcal{F}(\mathbb{R},\mathbb{R})$ : l'espace vectoriel des fonctions de $\mathbb{R}$ dans $\mathbb{R}$,
+- $\mathcal{S}=\mathcal{F}(\mathbb{N},\mathbb{R})$ : l'espace vectoriel des suites réelles.
 
+**Exemple 17.** Nous avons vu que l'ensemble des solutions d'un système d'équations linéaires **homogène** est un espace vectoriel. On considère par exemple le système
+$\begin{cases}2x_1+2x_2-x_3+x_5=0\\-x_1-x_2+2x_3-3x_4+x_5=0\\x_1+x_2-2x_3-x_5=0\\x_3+x_4+x_5=0.\end{cases}$
+On vérifie que la solution générale de ce système est $x_1=-s-t$, $x_2=s$, $x_3=-t$, $x_4=0$, $x_5=t$.
+Donc les vecteurs solutions s'écrivent sous la forme
+$\begin{pmatrix}x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix}=\begin{pmatrix}-s-t\\s\\-t\\0\\t\end{pmatrix}=\begin{pmatrix}-s\\s\\0\\0\\0\end{pmatrix}+\begin{pmatrix}-t\\0\\-t\\0\\t\end{pmatrix}=s\begin{pmatrix}-1\\1\\0\\0\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\-1\\0\\1\end{pmatrix}$.
+Ceci montre que les vecteurs $v_1=\begin{pmatrix}-1\\1\\0\\0\\0\end{pmatrix}$ et $v_2=\begin{pmatrix}-1\\0\\-1\\0\\1\end{pmatrix}$ engendrent l'espace des solutions du système. D'autre part, on vérifie que $v_1$ et $v_2$ sont linéairement indépendants. Donc $(v_1,v_2)$ est une base de l'espace des solutions du système. Ceci montre que cet espace vectoriel est de dimension 2.
 
 4.3. Compléments
-Lorsqu’un espace vectoriel est de dimension finie, le fait de connaître sa dimension est une information très
-riche ; les propriétés suivantes montrent comment exploiter cette information.
-Le schéma de preuve sera : Lemme 1 =↖ Proposition 5 =↖ Théorème 6.
 
-   Lemme 1.
-   Soit E un espace vectoriel. Soit ℜ une famille libre et soit ℵ une famille génératrice finie de E. Alors
-   Card ℜ ↫ Card ℵ .
+Lorsqu'un espace vectoriel est de dimension finie, le fait de connaître sa dimension est une information très riche ; les propriétés suivantes montrent comment exploiter cette information.
+Le schéma de preuve sera : Lemme 1 $\Longrightarrow$ Proposition 5 $\Longrightarrow$ Théorème 6.
 
+**Lemme 1.** Soit $E$ un espace vectoriel. Soit $\mathcal{L}$ une famille libre et soit $\mathcal{G}$ une famille génératrice finie de $E$. Alors $\mathrm{Card}\,\mathcal{L}\le\mathrm{Card}\,\mathcal{G}$.
 
 Ce lemme implique le résultat important :
 
-   Proposition 5.
-   Soit E un $-espace vectoriel admettant une base ayant n éléments. Alors :
-   1. Toute famille libre de E a au plus n éléments.
-   2. Toute famille génératrice de E a au moins n éléments.
+**Proposition 5.** Soit $E$ un $\mathbb{K}$-espace vectoriel admettant une base ayant $n$ éléments. Alors :
+1. Toute famille libre de $E$ a au plus $n$ éléments.
+2. Toute famille génératrice de $E$ a au moins $n$ éléments.
 
-En effet, soit ⊥ une base de E telle que Card ⊥ = n.
-1. On applique le lemme 1 à la famille ⊥ considérée génératrice ; alors une famille libre ℜ vérifie
-   Card ℜ ↫ Card ⊥ = n.
-2. On applique le lemme 1 à la famille ⊥ considérée maintenant comme une famille libre, alors une famille
-   génératrice ℵ vérifie n = Card ⊥ ↫ Card ℵ .
+En effet, soit $\mathcal{B}$ une base de $E$ telle que $\mathrm{Card}\,\mathcal{B}=n$.
+1. On applique le lemme 1 à la famille $\mathcal{B}$ considérée génératrice ; alors une famille libre $\mathcal{L}$ vérifie $\mathrm{Card}\,\mathcal{L}\le\mathrm{Card}\,\mathcal{B}=n$.
+2. On applique le lemme 1 à la famille $\mathcal{B}$ considérée maintenant comme une famille libre, alors une famille génératrice $\mathcal{G}$ vérifie $n=\mathrm{Card}\,\mathcal{B}\le\mathrm{Card}\,\mathcal{G}$.
 
 ## L3 p. 58
-DIMENSION FINIE                                                          4. DIMENSION D’UN ESPACE VECTORIEL       180
+DIMENSION FINIE — 4. DIMENSION D'UN ESPACE VECTORIEL — 180
 
 Cette proposition impliquera bien le théorème 6 de la dimension :
 
-   Corollaire 1.
-   Si E est un espace vectoriel admettant une base ayant n éléments, alors toute base de E possède n éléments.
+**Corollaire 1.** Si $E$ est un espace vectoriel admettant une base ayant $n$ éléments, alors toute base de $E$ possède $n$ éléments.
 
-La preuve du corollaire (et donc du théorème 6 de la dimension) est la suivante : par la proposition 5, si ⊥
-est une base quelconque de E, alors ⊥ est à la fois une famille libre et génératrice, donc possède à la fois
-au plus n éléments et au moins n éléments, donc exactement n éléments.
+La preuve du corollaire (et donc du théorème 6 de la dimension) est la suivante : par la proposition 5, si $\mathcal{B}$ est une base quelconque de $E$, alors $\mathcal{B}$ est à la fois une famille libre et génératrice, donc possède à la fois au plus $n$ éléments et au moins $n$ éléments, donc exactement $n$ éléments.
 
 Il reste à énoncer un résultat important et très utile :
 
-   Théorème 7.
-   Soient E un $-espace vectoriel de dimension n, et ′ = (v1 , . . . , vn ) une famille de n vecteurs de E. Il y a
-   équivalence entre :
-    (i) ′ est une base de E,
-    (ii) ′ est une famille libre de E,
-    (iii) ′ est une famille génératrice de E.
+**Théorème 7.** Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension $n$, et $\mathcal{F}=(v_1,\dots,v_n)$ une famille de $n$ vecteurs de $E$. Il y a équivalence entre :
+(i) $\mathcal{F}$ est une base de $E$,
+(ii) $\mathcal{F}$ est une famille libre de $E$,
+(iii) $\mathcal{F}$ est une famille génératrice de $E$.
 
-La preuve sera une conséquence du théorème 6 de la dimension et du théorème 4 de la base incomplète.
-Autrement dit, lorsque le nombre de vecteurs considéré est exactement égal à la dimension de l’espace
-vectoriel, l’une des deux conditions – être libre ou bien génératrice – suffit pour que ces vecteurs déterminent
-une base de E.
+La preuve sera une conséquence du théorème 6 de la dimension et du théorème 4 de la base incomplète. Autrement dit, lorsque le nombre de vecteurs considéré est exactement égal à la dimension de l'espace vectoriel, l'une des deux conditions – être libre ou bien génératrice – suffit pour que ces vecteurs déterminent une base de $E$.
 
-Démonstration.
- • Les implications (i) =↖ (ii) et (i) =↖ (iii) découlent de la définition d’une base.
- • Voici la preuve de (ii) =↖ (i).
-   Si ′ est une famille libre ayant n éléments, alors par le théorème de la base incomplète (théorème 4)
-   il existe une famille ′ ⇒ telle que ′ ¬ ′ ⇒ soit une base de E. D’une part ′ ¬ ′ ⇒ est une base de E qui
-                                                         !       "                             !        "
-   est de dimension n, donc par le théorème 6, Card ′ ¬ ′ ⇒ = n. Mais d’autre part Card ′ ¬ ′ ⇒ =
-   Card ′ + Card ′ ⇒ (par l’algorithme du théorème 4) et par hypothèse Card ′ = n. Donc Card ′ ⇒ = 0, ce
-   qui implique que ′ ⇒ = ∅ et donc que ′ est déjà une base de E.
- • Voici la preuve de (iii) =↖ (i).
-   Par hypothèse, ′ est cette fois une famille génératrice. Toujours par le théorème 4, on peut extraire de
-   cette famille une base ⊥ ∀ ′ . Puis par le théorème 6, Card ⊥ = n, donc n = Card ⊥ ↫ Card ′ = n.
-   Donc ⊥ = ′ et ′ est bien une base.
+*Démonstration.*
+- Les implications (i) $\Longrightarrow$ (ii) et (i) $\Longrightarrow$ (iii) découlent de la définition d'une base.
+- Voici la preuve de (ii) $\Longrightarrow$ (i). Si $\mathcal{F}$ est une famille libre ayant $n$ éléments, alors par le théorème de la base incomplète (théorème 4) il existe une famille $\mathcal{F}'$ telle que $\mathcal{F}\cup\mathcal{F}'$ soit une base de $E$. D'une part $\mathcal{F}\cup\mathcal{F}'$ est une base de $E$ qui est de dimension $n$, donc par le théorème 6, $\mathrm{Card}(\mathcal{F}\cup\mathcal{F}')=n$. Mais d'autre part $\mathrm{Card}(\mathcal{F}\cup\mathcal{F}')=\mathrm{Card}\,\mathcal{F}+\mathrm{Card}\,\mathcal{F}'$ (par l'algorithme du théorème 4) et par hypothèse $\mathrm{Card}\,\mathcal{F}=n$. Donc $\mathrm{Card}\,\mathcal{F}'=0$, ce qui implique que $\mathcal{F}'=\emptyset$ et donc que $\mathcal{F}$ est déjà une base de $E$.
+- Voici la preuve de (iii) $\Longrightarrow$ (i). Par hypothèse, $\mathcal{F}$ est cette fois une famille génératrice. Toujours par le théorème 4, on peut extraire de cette famille une base $\mathcal{B}\subset\mathcal{F}$. Puis par le théorème 6, $\mathrm{Card}\,\mathcal{B}=n$, donc $n=\mathrm{Card}\,\mathcal{B}\le\mathrm{Card}\,\mathcal{F}=n$. Donc $\mathcal{B}=\mathcal{F}$ et $\mathcal{F}$ est bien une base. □
 
-
-
-Exemple 18.
-Pour quelles valeurs de t → ! les vecteurs (v1 , v2 , v3 ) suivants forment une base de !3 ?
-                                                                       
-                                        1                    1             1
-                                  v1 = 1         v2 = 3          v3 = 1
-                                            4                 t                t
- • Nous avons une famille de 3 vecteurs dans l’espace !3 de dimension 3. Donc pour montrer que la famille
-   (v1 , v2 , v3 ) est une base, par le théorème 7, il suffit de montrer que la famille est libre ou bien de montrer
-   qu’elle est génératrice. Dans la pratique, il est souvent plus facile de vérifier qu’une famille est libre.
- • À quelle condition la famille {v1 , v2 , v3 } est libre ? Soient ω1 , ω2 , ω3 → ! tels que ω1 v1 + ω2 v2 + ω3 v3 = 0.
-   Cela implique le système
-                                              
-                                                     ω1 + ω2 + ω3 = 0
-                                                    ω1 + 3ω2 + ω3 = 0 .
-                                              
-                                                 4ω1 + tω2 + tω3 = 0
+**Exemple 18.** Pour quelles valeurs de $t\in\mathbb{R}$ les vecteurs $(v_1,v_2,v_3)$ suivants forment une base de $\mathbb{R}^3$ ?
+$v_1=\begin{pmatrix}1\\1\\4\end{pmatrix}$, $v_2=\begin{pmatrix}1\\3\\t\end{pmatrix}$, $v_3=\begin{pmatrix}1\\1\\t\end{pmatrix}$
+- Nous avons une famille de 3 vecteurs dans l'espace $\mathbb{R}^3$ de dimension 3. Donc pour montrer que la famille $(v_1,v_2,v_3)$ est une base, par le théorème 7, il suffit de montrer que la famille est libre ou bien de montrer qu'elle est génératrice. Dans la pratique, il est souvent plus facile de vérifier qu'une famille est libre.
+- À quelle condition la famille $\{v_1,v_2,v_3\}$ est libre ? Soient $\lambda_1,\lambda_2,\lambda_3\in\mathbb{R}$ tels que $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$. Cela implique le système $\begin{cases}\lambda_1+\lambda_2+\lambda_3=0\\\lambda_1+3\lambda_2+\lambda_3=0\\4\lambda_1+t\lambda_2+t\lambda_3=0\end{cases}$.
 
 ## L3 p. 59
-DIMENSION FINIE                                                                         4. DIMENSION D’UN ESPACE VECTORIEL   181
+DIMENSION FINIE — 4. DIMENSION D'UN ESPACE VECTORIEL — 181
 
-    Ce système est équivalent à :
-                                                                                       
-                                        ω1 + ω2 + ω3 = 0                             ω1 + ω3 = 0
-                                                                                        
-                                                   2ω2 = 0                     ⇔↖          ω2 = 0
-                                                                                 
-                                 (t ↑ 4)ω2 + (t ↑ 4)ω3 = 0                          (t ↑ 4)ω3 = 0
- • Il est clair que si t ⇐= 4, alors la seule solution est (ω1 , ω2 , ω3 ) = (0, 0, 0) et donc {v1 , v2 , v3 } est une
-   famille libre. Si t = 4, alors par exemple (ω1 , ω2 , ω3 ) = (1, 0, ↑1) est une solution non nulle, donc la
-   famille n’est pas libre.
- • Conclusion    : si t ⇐= 4 la famille est libre, donc par le théorème 7 la famille (v1 , v2 , v3 ) est en plus
-   génératrice, donc c’est une base de !3 . Si t = 4, la famille n’est pas libre et n’est donc pas une base.
-
+Ce système est équivalent à : $\begin{cases}\lambda_1+\lambda_2+\lambda_3=0\\2\lambda_2=0\\(t-4)\lambda_2+(t-4)\lambda_3=0\end{cases}\iff\begin{cases}\lambda_1+\lambda_3=0\\\lambda_2=0\\(t-4)\lambda_3=0\end{cases}$
+- Il est clair que si $t\neq4$, alors la seule solution est $(\lambda_1,\lambda_2,\lambda_3)=(0,0,0)$ et donc $\{v_1,v_2,v_3\}$ est une famille libre. Si $t=4$, alors par exemple $(\lambda_1,\lambda_2,\lambda_3)=(1,0,-1)$ est une solution non nulle, donc la famille n'est pas libre.
+- Conclusion : si $t\neq4$ la famille est libre, donc par le théorème 7 la famille $(v_1,v_2,v_3)$ est en plus génératrice, donc c'est une base de $\mathbb{R}^3$. Si $t=4$, la famille n'est pas libre et n'est donc pas une base.
 
 4.4. Preuve
+
 Il nous reste la preuve du lemme 1. La démonstration est délicate et hors-programme.
 
-Démonstration. La preuve de ce lemme se fait en raisonnant par récurrence.
-On démontre par récurrence que, pour tout n ↭ 1, la propriété suivante est vraie : « Dans un espace vectoriel
-engendré par n vecteurs, toute famille ayant n + 1 éléments est liée. »
-Initialisation. On vérifie que la propriété est vraie pour n = 1. Soit E un espace vectoriel engendré par un
-vecteur noté g1 , et soit {v1 , v2 } une famille de E ayant deux éléments. Les vecteurs v1 et v2 peuvent s’écrire
-comme combinaisons linéaires du vecteur g1 ; autrement dit, il existe des scalaires ϱ1 , ϱ2 tels que v1 = ϱ1 g1
-et v2 = ϱ2 g1 , ce qui donne la relation : ϱ2 v1 ↑ ϱ1 v2 = 0 E . En supposant v2 non nul (sinon il est évident que
-{v1 , v2 } est liée), le scalaire ϱ2 est donc non nul. On a trouvé une combinaison linéaire nulle des vecteurs
-v1 , v2 , avec des coefficients non tous nuls. Donc la famille {v1 , v2 } est liée.
-
-Hérédité. On démontre maintenant que si la propriété est vraie au rang n ↑ 1 (n ↭ 2), alors elle vraie au
-rang n. Soit E un espace vectoriel engendré par n vecteurs notés g1 , g2 , . . . , g n , et soit {v1 , v2 , . . . , vn , vn+1 }
-une famille de E ayant n + 1 éléments. Tout vecteur v j , pour j = 1, 2, . . . , n + 1, est combinaison linéaire de
-                                                       j       j        j
-g1 , g2 , . . . , g n , donc il existe des scalaires ϱ1 , ϱ2 , . . . , ϱn tels que :
-                                                           j       j
-                                                 v j = ϱ1 g1 + ϱ2 g2 + · · · + ϱnj g n .
-Remarque. On est contraint d’utiliser ici deux indices i, j pour les scalaires (attention ! j n’est pas un exposant)
-car deux informations sont nécessaires : l’indice j indique qu’il s’agit de la décomposition du vecteur v j , et i
-indique à quel vecteur de la famille génératrice est associé ce coefficient.
-
-En particulier, pour j = n + 1, le vecteur vn+1 s’écrit :
-                                           vn+1 = ϱ1n+1 g1 + ϱ2n+1 g2 + · · · + ϱn+1
-                                                                                 n gn.
-
-Si vn+1 est nul, c’est terminé, la famille est liée ; sinon, vn+1 est non nul, et au moins un des coefficients
-ϱn+1
-  j
-       est non nul. On suppose, pour alléger l’écriture, que ϱn+1          n est non nul (sinon il suffit de changer
-l’ordre des vecteurs). On construit une nouvelle famille de n vecteurs de E de telle sorte que ces vecteurs
-soient combinaisons linéaires de g1 , g2 , . . . , g n↑1 , c’est-à-dire appartiennent au sous-espace engendré par
-{g1 , g2 , . . . , g n↑1 }. Pour j = 1, 2, . . . , n, on définit w j par :
-                                                                       
-                                                                       n
-                                                                                    j
-                                    w j = ϱn+1      j
-                                           n v j ↑ ϱn vn+1 =                 (ϱn+1     j n+1
-                                                                               n ϱk ↑ ϱn ϱk )g k .
-                                                                       k=1
-Le coefficient de g n est nul. Donc w j est bien combinaison linéaire de g1 , g2 , . . . , g n↑1 . On a n vecteurs
-qui appartiennent à un espace vectoriel engendré par n ↑ 1 vecteurs ; on peut appliquer l’hypothèse de
-récurrence : la famille {w1 , w2 , . . . , w n } est liée. Par conséquent, il existe des scalaires non tous nuls ω1 , ω2 ,
-. . ., ωn tels que
-                                                ω1 w1 + ω2 w2 + · · · + ωn w n = 0.
+*Démonstration.* La preuve de ce lemme se fait en raisonnant par récurrence. On démontre par récurrence que, pour tout $n\ge1$, la propriété suivante est vraie : « Dans un espace vectoriel engendré par $n$ vecteurs, toute famille ayant $n+1$ éléments est liée. »
+**Initialisation.** On vérifie que la propriété est vraie pour $n=1$. Soit $E$ un espace vectoriel engendré par un vecteur noté $g_1$, et soit $\{v_1,v_2\}$ une famille de $E$ ayant deux éléments. Les vecteurs $v_1$ et $v_2$ peuvent s'écrire comme combinaisons linéaires du vecteur $g_1$ ; autrement dit, il existe des scalaires $\alpha_1,\alpha_2$ tels que $v_1=\alpha_1g_1$ et $v_2=\alpha_2g_1$, ce qui donne la relation : $\alpha_2v_1-\alpha_1v_2=0_E$. En supposant $v_2$ non nul (sinon il est évident que $\{v_1,v_2\}$ est liée), le scalaire $\alpha_2$ est donc non nul. On a trouvé une combinaison linéaire nulle des vecteurs $v_1,v_2$, avec des coefficients non tous nuls. Donc la famille $\{v_1,v_2\}$ est liée.
+**Hérédité.** On démontre maintenant que si la propriété est vraie au rang $n-1$ ($n\ge2$), alors elle vraie au rang $n$. Soit $E$ un espace vectoriel engendré par $n$ vecteurs notés $g_1,g_2,\dots,g_n$, et soit $\{v_1,v_2,\dots,v_n,v_{n+1}\}$ une famille de $E$ ayant $n+1$ éléments. Tout vecteur $v_j$, pour $j=1,2,\dots,n+1$, est combinaison linéaire de $g_1,\dots,g_n$, donc il existe des scalaires $\alpha_1^j,\alpha_2^j,\dots,\alpha_n^j$ tels que : $v_j=\alpha_1^jg_1+\alpha_2^jg_2+\dots+\alpha_n^jg_n$.
+*Remarque.* On est contraint d'utiliser ici deux indices $i,j$ pour les scalaires (attention ! $j$ n'est pas un exposant) car deux informations sont nécessaires : l'indice $j$ indique qu'il s'agit de la décomposition du vecteur $v_j$, et $i$ indique à quel vecteur de la famille génératrice est associé ce coefficient.
+En particulier, pour $j=n+1$, le vecteur $v_{n+1}$ s'écrit : $v_{n+1}=\alpha_1^{n+1}g_1+\alpha_2^{n+1}g_2+\dots+\alpha_n^{n+1}g_n$.
+Si $v_{n+1}$ est nul, c'est terminé, la famille est liée ; sinon, $v_{n+1}$ est non nul, et au moins un des coefficients $\alpha_j^{n+1}$ est non nul. On suppose, pour alléger l'écriture, que $\alpha_n^{n+1}$ est non nul (sinon il suffit de changer l'ordre des vecteurs). On construit une nouvelle famille de $n$ vecteurs de $E$ de telle sorte que ces vecteurs soient combinaisons linéaires de $g_1,\dots,g_{n-1}$, c'est-à-dire appartiennent au sous-espace engendré par $\{g_1,\dots,g_{n-1}\}$. Pour $j=1,2,\dots,n$, on définit $w_j$ par :
+$w_j=\alpha_n^{n+1}v_j-\alpha_n^jv_{n+1}=\sum_{k=1}^n(\alpha_n^{n+1}\alpha_k^j-\alpha_n^j\alpha_k^{n+1})g_k$.
+Le coefficient de $g_n$ est nul. Donc $w_j$ est bien combinaison linéaire de $g_1,\dots,g_{n-1}$. On a $n$ vecteurs qui appartiennent à un espace vectoriel engendré par $n-1$ vecteurs ; on peut appliquer l'hypothèse de récurrence : la famille $\{w_1,w_2,\dots,w_n\}$ est liée. Par conséquent, il existe des scalaires non tous nuls $\lambda_1,\lambda_2,\dots,\lambda_n$ tels que $\lambda_1w_1+\lambda_2w_2+\dots+\lambda_nw_n=0$.
 
 ## L3 p. 60
-DIMENSION FINIE                                                5. DIMENSION DES SOUS-ESPACES VECTORIELS       182
+DIMENSION FINIE — 5. DIMENSION DES SOUS-ESPACES VECTORIELS — 182
 
-En remplaçant les w j par leur expression en fonction des vecteurs vi , on obtient :
-                   ϱn+1        n+1                n+1            1               n
-                    n ω1 v1 + ϱn ω2 v2 + · · · + ϱn ωn vn ↑ (ω1 ϱn + · · · + ωn ϱn )vn+1 = 0 E
+En remplaçant les $w_j$ par leur expression en fonction des vecteurs $v_i$, on obtient :
+$\alpha_n^{n+1}\lambda_1v_1+\alpha_n^{n+1}\lambda_2v_2+\dots+\alpha_n^{n+1}\lambda_nv_n-(\lambda_1\alpha_n^1+\dots+\lambda_n\alpha_n^n)v_{n+1}=0_E$
+Le coefficient $\alpha_n^{n+1}$ a été supposé non nul et au moins un des scalaires $\lambda_1,\lambda_2,\dots,\lambda_n$ est non nul ; on a donc une combinaison linéaire nulle des vecteurs $v_1,v_2,\dots,v_n,v_{n+1}$ avec des coefficients qui ne sont pas tous nuls, ce qui prouve que ces vecteurs forment une famille liée.
 
-Le coefficient ϱn+1
-                n   a été supposé non nul et au moins un des scalaires ω1 , ω2 , . . . , ωn est non nul ; on a donc
-une combinaison linéaire nulle des vecteurs v1 , v2 , . . . , vn , vn+1 avec des coefficients qui ne sont pas tous
-nuls, ce qui prouve que ces vecteurs forment une famille liée.
+**Conclusion.** La démonstration par récurrence est ainsi achevée. □
 
-Conclusion. La démonstration par récurrence est ainsi achevée.
-
-  Mini-exercices.
-  Dire si les assertions suivantes sont vraies ou fausses. Justifier votre réponse par un résultat du cours ou
-  un contre-exemple :
-  1. Une famille de p ↭ n vecteurs dans un espace vectoriel de dimension n est génératrice.
-  2. Une famille de p > n vecteurs dans un espace vectoriel de dimension n est liée.
-  3. Une famille de p < n vecteurs dans un espace vectoriel de dimension n est libre.
-  4. Une famille génératrice de p ↫ n vecteurs dans un espace vectoriel de dimension n est libre.
-  5. Une famille de p ⇐= n vecteurs dans un espace vectoriel de dimension n n’est pas une base.
-  6. Toute famille libre à p éléments d’un espace vectoriel de dimension n se complète par une famille
-     ayant exactement n ↑ p éléments en une base de E.
-
-
+**Mini-exercices.** Dire si les assertions suivantes sont vraies ou fausses. Justifier votre réponse par un résultat du cours ou un contre-exemple :
+1. Une famille de $p\ge n$ vecteurs dans un espace vectoriel de dimension $n$ est génératrice.
+2. Une famille de $p>n$ vecteurs dans un espace vectoriel de dimension $n$ est liée.
+3. Une famille de $p<n$ vecteurs dans un espace vectoriel de dimension $n$ est libre.
+4. Une famille génératrice de $p\le n$ vecteurs dans un espace vectoriel de dimension $n$ est libre.
+5. Une famille de $p\neq n$ vecteurs dans un espace vectoriel de dimension $n$ n'est pas une base.
+6. Toute famille libre à $p$ éléments d'un espace vectoriel de dimension $n$ se complète par une famille ayant exactement $n-p$ éléments en une base de $E$.
 
 5. Dimension des sous-espaces vectoriels
-Tout sous-espace vectoriel F d’un $-espace vectoriel E étant lui même un $-espace vectoriel, la question est
-de savoir s’il est de dimension finie ou s’il ne l’est pas.
-Prenons l’exemple de l’espace vectoriel E = ′ (!, !) des fonctions de ! dans ! :
- • il contient le sous-espace vectoriel F1 = !n [X ] des (fonctions) polynômes de degré ↫ n, qui est de
-   dimension finie ;
- • et aussi le sous-espace vectoriel F2 = ![X ] de l’ensemble des (fonctions) polynômes, qui lui est de
-   dimension infinie.
 
+Tout sous-espace vectoriel $F$ d'un $\mathbb{K}$-espace vectoriel $E$ étant lui même un $\mathbb{K}$-espace vectoriel, la question est de savoir s'il est de dimension finie ou s'il ne l'est pas.
+Prenons l'exemple de l'espace vectoriel $E=\mathcal{F}(\mathbb{R},\mathbb{R})$ des fonctions de $\mathbb{R}$ dans $\mathbb{R}$ :
+- il contient le sous-espace vectoriel $F_1=\mathbb{R}_n[X]$ des (fonctions) polynômes de degré $\le n$, qui est de dimension finie ;
+- et aussi le sous-espace vectoriel $F_2=\mathbb{R}[X]$ de l'ensemble des (fonctions) polynômes, qui lui est de dimension infinie.
 
-5.1. Dimension d’un sous-espace vectoriel
-Nous allons voir par contre que lorsque E est de dimension finie alors F aussi.
+5.1. Dimension d'un sous-espace vectoriel
 
-   Théorème 8.
-   Soit E un $-espace vectoriel de dimension finie.
-   1. Alors tout sous-espace vectoriel F de E est de dimension finie ;
-   2. dim F ↫ dim E ;
-   3. F = E ⇔↖ dim F = dim E.
+Nous allons voir par contre que lorsque $E$ est de dimension finie alors $F$ aussi.
 
-Démonstration.
- • Soit E un espace vectoriel de dimension n et soit F un sous-espace vectoriel de E. Si F = {0} il n’y a rien
-   à montrer. On suppose donc F ⇐= {0} et soit v un élément non nul de F . La famille {v} est une famille
-   libre de F , donc F contient des familles libres. Toute famille libre d’éléments de F étant une famille libre
-   d’éléments de E (voir la définition des familles libres), alors comme E est de dimension n, toutes les
-   familles libres de F ont au plus n éléments.
+**Théorème 8.** Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie.
+1. Alors tout sous-espace vectoriel $F$ de $E$ est de dimension finie ;
+2. $\dim F\le\dim E$ ;
+3. $F=E\iff\dim F=\dim E$.
+
+*Démonstration.*
+- Soit $E$ un espace vectoriel de dimension $n$ et soit $F$ un sous-espace vectoriel de $E$. Si $F=\{0\}$ il n'y a rien à montrer. On suppose donc $F\neq\{0\}$ et soit $v$ un élément non nul de $F$. La famille $\{v\}$ est une famille libre de $F$, donc $F$ contient des familles libres. Toute famille libre d'éléments de $F$ étant une famille libre d'éléments de $E$ (voir la définition des familles libres), alors comme $E$ est de dimension $n$, toutes les familles libres de $F$ ont au plus $n$ éléments.
 
 ## L3 p. 61
-DIMENSION FINIE                                                      5. DIMENSION DES SOUS-ESPACES VECTORIELS           183
+DIMENSION FINIE — 5. DIMENSION DES SOUS-ESPACES VECTORIELS — 183
 
- • On considère l’ensemble K des entiers k tels qu’il existe une famille libre de F ayant k éléments :
-                                                                                                            D
-              K = k → & | ℑ{v1 , v2 , . . . , vk } ∀ F et {v1 , v2 , . . . , vk } est une famille libre de F
-   Cet ensemble K est non vide (car 1 → K) ; K est un sous-ensemble borné de & (puisque tout élément de
-   K est compris entre 1 et n) donc K admet un maximum. Notons p ce maximum et soit {v1 , v2 , . . . , vp }
-   une famille libre de F ayant p éléments.
- • Montrons que {v1 , v2 , . . . , vp } est aussi génératrice de F . Par l’absurde, s’il existe w un élément de F qui
-   n’est pas dans Vect(v1 , . . . , vp ), alors la famille {v1 , . . . , vp , w} ne peut pas être libre (sinon p ne serait pas
-   le maximum de K). La famille {v1 , . . . , vp , w} est donc liée, mais alors la relation de dépendance linéaire
-   implique que w → Vect(v1 , . . . , vp ), ce qui est une contradiction.
-   Conclusion : (v1 , . . . , vp ) est une famille libre et génératrice, donc est une base de F .
- • On a ainsi démontré simultanément que :
-   — F est de dimension finie (puisque (v1 , v2 , . . . , vp ) est une base de F ).
-   — Ainsi dim F = p, donc dim F ↫ dim E (puisque toute famille libre de F a au plus n éléments).
-   — De plus, lorsque p = n, le p-uplet (v1 , v2 , . . . , vp ), qui est une base de F , est aussi une base de E (car
-       {v1 , v2 , . . . , vp } est alors une famille libre de E ayant exactement n éléments, donc est une base de
-       E). Tout élément de E s’écrit comme une combinaison linéaire de v1 , v2 , . . . , vp , d’où E = F .
-
-
-
+- On considère l'ensemble $K$ des entiers $k$ tels qu'il existe une famille libre de $F$ ayant $k$ éléments : $K=\{k\in\mathbb{N}\mid\exists\{v_1,v_2,\dots,v_k\}\subset F \text{ et } \{v_1,v_2,\dots,v_k\}\text{ est une famille libre de }F\}$. Cet ensemble $K$ est non vide (car $1\in K$) ; $K$ est un sous-ensemble borné de $\mathbb{N}$ (puisque tout élément de $K$ est compris entre 1 et $n$) donc $K$ admet un maximum. Notons $p$ ce maximum et soit $\{v_1,v_2,\dots,v_p\}$ une famille libre de $F$ ayant $p$ éléments.
+- Montrons que $\{v_1,v_2,\dots,v_p\}$ est aussi génératrice de $F$. Par l'absurde, s'il existe $w$ un élément de $F$ qui n'est pas dans $\mathrm{Vect}(v_1,\dots,v_p)$, alors la famille $\{v_1,\dots,v_p,w\}$ ne peut pas être libre (sinon $p$ ne serait pas le maximum de $K$). La famille $\{v_1,\dots,v_p,w\}$ est donc liée, mais alors la relation de dépendance linéaire implique que $w\in\mathrm{Vect}(v_1,\dots,v_p)$, ce qui est une contradiction. Conclusion : $(v_1,\dots,v_p)$ est une famille libre et génératrice, donc est une base de $F$.
+- On a ainsi démontré simultanément que :
+  - $F$ est de dimension finie (puisque $(v_1,v_2,\dots,v_p)$ est une base de $F$).
+  - Ainsi $\dim F=p$, donc $\dim F\le\dim E$ (puisque toute famille libre de $F$ a au plus $n$ éléments).
+  - De plus, lorsque $p=n$, le $p$-uplet $(v_1,v_2,\dots,v_p)$, qui est une base de $F$, est aussi une base de $E$ (car $\{v_1,v_2,\dots,v_p\}$ est alors une famille libre de $E$ ayant exactement $n$ éléments, donc est une base de $E$). Tout élément de $E$ s'écrit comme une combinaison linéaire de $v_1,v_2,\dots,v_p$, d'où $E=F$. □
 
 5.2. Exemples
-Exemple 19.
-Si E est un $-espace vectoriel de dimension 2, les sous-espaces vectoriels de E sont :
- • soit de dimension 0 : c’est alors le sous-espace {0} ;
- • soit de dimension 1 : ce sont les droites vectorielles, c’est-à-dire les sous-espaces $u = Vect{u} engendrés
-    par les vecteurs non nuls u de E ;
- • soit de dimension 2 : c’est alors l’espace E tout entier.
-Vocabulaire. Plus généralement, dans un $-espace vectoriel E de dimension n (n ↭ 2), tout sous-espace
-vectoriel de E de dimension 1 est appelé droite vectorielle de E et tout sous-espace vectoriel de E de
-dimension 2 est appelé plan vectoriel de E. Tout sous-espace vectoriel de E de dimension n ↑ 1 est appelé
-hyperplan de E. Pour n = 3, un hyperplan est un plan vectoriel ; pour n = 2, un hyperplan est une droite
-vectorielle.
+
+**Exemple 19.** Si $E$ est un $\mathbb{K}$-espace vectoriel de dimension 2, les sous-espaces vectoriels de $E$ sont :
+- soit de dimension 0 : c'est alors le sous-espace $\{0\}$ ;
+- soit de dimension 1 : ce sont les droites vectorielles, c'est-à-dire les sous-espaces $\mathbb{K}u=\mathrm{Vect}\{u\}$ engendrés par les vecteurs non nuls $u$ de $E$ ;
+- soit de dimension 2 : c'est alors l'espace $E$ tout entier.
+
+**Vocabulaire.** Plus généralement, dans un $\mathbb{K}$-espace vectoriel $E$ de dimension $n$ ($n\ge2$), tout sous-espace vectoriel de $E$ de dimension 1 est appelé **droite vectorielle** de $E$ et tout sous-espace vectoriel de $E$ de dimension 2 est appelé **plan vectoriel** de $E$. Tout sous-espace vectoriel de $E$ de dimension $n-1$ est appelé **hyperplan** de $E$. Pour $n=3$, un hyperplan est un plan vectoriel ; pour $n=2$, un hyperplan est une droite vectorielle.
 
 Le théorème 8 précédent permet de déduire le corollaire suivant :
 
-   Corollaire 2.
-   Soit E un $-espace vectoriel. Soient F et G deux sous-espaces vectoriels de E. On suppose que F est de
-   dimension finie et que G ∀ F . Alors :
-                                                F = G ⇔↖ dim F = dim G
+**Corollaire 2.** Soit $E$ un $\mathbb{K}$-espace vectoriel. Soient $F$ et $G$ deux sous-espaces vectoriels de $E$. On suppose que $F$ est de dimension finie et que $G\subset F$. Alors : $F=G\iff\dim F=\dim G$.
 
-Autrement dit, sachant qu’un sous-espace est inclus dans un autre, alors pour montrer qu’ils sont égaux il
-suffit de montrer l’égalité des dimensions.
-Exemple 20.
-Deux droites vectorielles F et G sont soit égales, soit d’intersection réduite au vecteur nul.
+Autrement dit, sachant qu'un sous-espace est inclus dans un autre, alors pour montrer qu'ils sont égaux il suffit de montrer l'égalité des dimensions.
 
-Exemple 21.
-Soient les sous-espaces vectoriels de !3 suivants :
-                 x                                                                      1             2 
-            F=     y → !3 | 2x ↑ 3 y + z = 0     et            G = Vect(u, v)      où u =    1    et v =     1     .
-                     z                                                                       1              ↑1
-Est-ce que F = G ?
+**Exemple 20.** Deux droites vectorielles $F$ et $G$ sont soit égales, soit d'intersection réduite au vecteur nul.
+
+**Exemple 21.** Soient les sous-espaces vectoriels de $\mathbb{R}^3$ suivants : $F=\left\{\begin{pmatrix}x\\y\\z\end{pmatrix}\in\mathbb{R}^3\mid2x-3y+z=0\right\}$ et $G=\mathrm{Vect}(u,v)$ où $u=\begin{pmatrix}1\\1\\1\end{pmatrix}$ et $v=\begin{pmatrix}2\\1\\-1\end{pmatrix}$. Est-ce que $F=G$ ?
 
 ## L3 p. 62
-DIMENSION FINIE                                                            5. DIMENSION DES SOUS-ESPACES VECTORIELS   184
+DIMENSION FINIE — 5. DIMENSION DES SOUS-ESPACES VECTORIELS — 184
 
-1. On remarque que les vecteurs u et v ne sont pas colinéaires, donc G est de dimension 2, et de plus ils
-   appartiennent à F , donc G est contenu dans F .
-2. Pour trouver la dimension de F , on pourrait déterminer une base de F et on montrerait alors que la
-                                                                                                         3
-                           il est plus judicieux ici de remarquer que F est contenu strictement dans !
-   dimension de F est 2. Mais
-                              1
-   (par exemple le vecteur 0 de !3 n’est pas dans F ), donc dim F < dim !3 = 3 ; mais puisque F contient
-                           0
-   G alors dim F ↭ dim G = 2, donc la dimension de F ne peut être que 2.
-3. On a donc démontré que G ∀ F et que dim G = dim F , ce qui entraîne G = F .
-
-
+1. On remarque que les vecteurs $u$ et $v$ ne sont pas colinéaires, donc $G$ est de dimension 2, et de plus ils appartiennent à $F$, donc $G$ est contenu dans $F$.
+2. Pour trouver la dimension de $F$, on pourrait déterminer une base de $F$ et on montrerait alors que la dimension de $F$ est 2. Mais il est plus judicieux ici de remarquer que $F$ est contenu strictement dans $\mathbb{R}^3$ (par exemple le vecteur $\begin{pmatrix}1\\0\\0\end{pmatrix}$ de $\mathbb{R}^3$ n'est pas dans $F$), donc $\dim F<\dim\mathbb{R}^3=3$ ; mais puisque $F$ contient $G$ alors $\dim F\ge\dim G=2$, donc la dimension de $F$ ne peut être que 2.
+3. On a donc démontré que $G\subset F$ et que $\dim G=\dim F$, ce qui entraîne $G=F$.
 
 5.3. Théorème des quatre dimensions
 
-   Théorème 9 (Théorème des quatre dimensions).
-   Soient E un espace vectoriel de dimension finie et F, G des sous-espaces vectoriels de E. Alors :
+**Théorème 9** (Théorème des quatre dimensions). Soient $E$ un espace vectoriel de dimension finie et $F,G$ des sous-espaces vectoriels de $E$. Alors : $\boxed{\dim(F+G)=\dim F+\dim G-\dim(F\cap G)}$
 
-                                   dim(F + G) = dim F + dim G ↑ dim(F ∃ G)
+**Corollaire 3.** Si $E=F\oplus G$, alors $\dim E=\dim F+\dim G$.
 
+**Exemple 22.** Dans un espace vectoriel $E$ de dimension 6, on considère deux sous-espaces $F$ et $G$ avec $\dim F=3$ et $\dim G=4$. Que peut-on dire de $F\cap G$ ? de $F+G$ ? Peut-on avoir $F\oplus G=E$ ?
+- $F\cap G$ est un sous-espace vectoriel inclus dans $F$, donc $\dim(F\cap G)\le\dim F=3$. Donc les dimensions possibles pour $F\cap G$ sont pour l'instant $0,1,2,3$.
+- $F+G$ est un sous-espace vectoriel contenant $G$ et inclus dans $E$, donc $4=\dim G\le\dim(F+G)\le\dim E=6$. Donc les dimensions possibles pour $F+G$ sont $4,5,6$.
+- Le théorème 9 des quatre dimensions nous donne la relation : $\dim(F\cap G)=\dim F+\dim G-\dim(F+G)=3+4-\dim(F+G)=7-\dim(F+G)$. Comme $F+G$ est de dimension 4, 5 ou 6, alors la dimension de $F\cap G$ est 3, 2 ou 1.
+- Conclusion : les dimensions possibles pour $F+G$ sont 4, 5 ou 6 ; les dimensions correspondantes pour $F\cap G$ sont alors 3, 2 ou 1. Dans tous les cas, $F\cap G\neq\{0\}$ et en particulier $F$ et $G$ ne sont jamais en somme directe dans $E$.
 
-  Corollaire 3.
-  Si E = F ▽ G, alors dim E = dim F + dim G.
-
-Exemple 22.
-Dans un espace vectoriel E de dimension 6, on considère deux sous-espaces F et G avec dim F = 3 et
-dim G = 4. Que peut-on dire de F ∃ G ? de F + G ? Peut-on avoir F ▽ G = E ?
- • F ∃ G est un sous-espace vectoriel inclus dans F , donc dim(F ∃ G) ↫ dim F = 3. Donc les dimensions
-   possibles pour F ∃ G sont pour l’instant 0, 1, 2, 3.
- • F +G est un sous-espace vectoriel contenant G et inclus dans E, donc 4 = dim G ↫ dim(F +G) ↫ dim E = 6.
-   Donc les dimensions possibles pour F + G sont 4, 5, 6.
- • Le théorème 9 des quatre dimensions nous donne la relation : dim(F ∃G) = dim F +dim G ↑dim(F +G) =
-   3 + 4 ↑ dim(F + G) = 7 ↑ dim(F + G). Comme F + G est de dimension 4, 5 ou 6, alors la dimension de
-   F ∃ G est 3, 2 ou 1.
- • Conclusion  : les dimensions possibles pour F + G sont 4, 5 ou 6 ; les dimensions correspondantes pour
-   F ∃ G sont alors 3, 2 ou 1. Dans tous les cas, F ∃ G ⇐= {0} et en particulier F et G ne sont jamais en
-   somme directe dans E.
 La méthode de la preuve du théorème 9 des quatre dimensions implique aussi :
 
-  Corollaire 4.
-  Tout sous-espace vectoriel F d’un espace vectoriel E de dimension finie admet un supplémentaire.
+**Corollaire 4.** Tout sous-espace vectoriel $F$ d'un espace vectoriel $E$ de dimension finie admet un supplémentaire.
 
-
-Preuve du théorème 9.
- • Notez l’analogie de la formule avec la formule pour les ensembles finis :
-                                  Card(A ¬ B) = Card A + Card B ↑ Card(A ∃ B).
-
-• Nous allons partir d’une base ⊥ F ∃G = {u1 , . . . , u p } de F ∃ G. On commence par compléter ⊥ F ∃G
-  en une base ⊥ F = {u1 , . . . , u p , vp+1 , . . . , vq } de F . On complète ensuite ⊥ F ∃G en une base ⊥G =
-  {u1 , . . . , u p , w p+1 , . . . , w r } de G.
-• Nous allons maintenant montrer que la famille
-                                      {u1 , . . . , u p , vp+1 , . . . , vq , w p+1 , . . . , w r }
-   est une base de F + G. Il est tout d’abord clair que c’est une famille génératrice de F + G (car ⊥ F est une
-   famille génératrice de F et ⊥G est une famille génératrice de G).
+*Preuve du théorème 9.*
+- Notez l'analogie de la formule avec la formule pour les ensembles finis : $\mathrm{Card}(A\cup B)=\mathrm{Card}\,A+\mathrm{Card}\,B-\mathrm{Card}(A\cap B)$.
+- Nous allons partir d'une base $\mathcal{B}_{F\cap G}=\{u_1,\dots,u_p\}$ de $F\cap G$. On commence par compléter $\mathcal{B}_{F\cap G}$ en une base $\mathcal{B}_F=\{u_1,\dots,u_p,v_{p+1},\dots,v_q\}$ de $F$. On complète ensuite $\mathcal{B}_{F\cap G}$ en une base $\mathcal{B}_G=\{u_1,\dots,u_p,w_{p+1},\dots,w_r\}$ de $G$.
+- Nous allons maintenant montrer que la famille $\{u_1,\dots,u_p,v_{p+1},\dots,v_q,w_{p+1},\dots,w_r\}$ est une base de $F+G$. Il est tout d'abord clair que c'est une famille génératrice de $F+G$ (car $\mathcal{B}_F$ est une famille génératrice de $F$ et $\mathcal{B}_G$ est une famille génératrice de $G$).
 
 ## L3 p. 63
-DIMENSION FINIE                                                       5. DIMENSION DES SOUS-ESPACES VECTORIELS           185
+DIMENSION FINIE — 5. DIMENSION DES SOUS-ESPACES VECTORIELS — 185
 
- • Montrons que cette famille est libre. Soit une combinaison linéaire nulle :
-                                    p          q           
-                                                             r
-                                       ϱi ui +      ϕ j vj +    γk w k = 0                                                (1)
-                                           i=1         j=p+1         k=p+1
-               Ep               Eq                  Er
-  On pose u = i=1 ϱi ui , v = j=p+1 ϕ j v j , w = k=p+1 γk w k . Alors d’une part u + v → F (car ⊥ F est une
-  base de F ) mais comme l’équation (1) équivaut à u + v + w = 0, alors u + v = ↑w → G (car w → G).
-                                                                               Eq
-  Maintenant u + v → F ∃ G et aussi bien sûr u → F ∃ G, donc v = j=p+1 ϕ j v j → F ∃ G. Cela implique
-  ϕ j = 0 pour tout j (car les {v j } complètent la base de F ∃ G).
-                                              Ep           Er
-  La combinaison linéaire nulle (1) devient i=1 ϱi ui + k=p+1 γk w k = 0. Or ⊥G est une base de G, donc
-  ϱi = 0 et γk = 0 pour tout i, k. Ainsi ⊥ F +G = {u1 , . . . , u p , vp+1 , . . . , vq , w p+1 , . . . , w r } est une base de
-  F + G.
- • ne reste plus qu’à compter le nombre de vecteurs de chaque base : dim F ∃ G = Card ⊥ F ∃G = p,
-  Il
-  dim F = Card ⊥ F = q, dim G = Card ⊥G = r, dim(F + G) = Card ⊥ F +G = q + r ↑ p. Ce qui prouve bien
-  dim(F + G) = dim F + dim G ↑ dim(F ∃ G).
+- Montrons que cette famille est libre. Soit une combinaison linéaire nulle :
+$\sum_{i=1}^p\alpha_iu_i+\sum_{j=p+1}^q\beta_jv_j+\sum_{k=p+1}^r\gamma_kw_k=0$ (1)
+On pose $u=\sum_{i=1}^p\alpha_iu_i$, $v=\sum_{j=p+1}^q\beta_jv_j$, $w=\sum_{k=p+1}^r\gamma_kw_k$. Alors d'une part $u+v\in F$ (car $\mathcal{B}_F$ est une base de $F$) mais comme l'équation (1) équivaut à $u+v+w=0$, alors $u+v=-w\in G$ (car $w\in G$). Maintenant $u+v\in F\cap G$ et aussi bien sûr $u\in F\cap G$, donc $v=\sum_{j=p+1}^q\beta_jv_j\in F\cap G$. Cela implique $\beta_j=0$ pour tout $j$ (car les $\{v_j\}$ complètent la base de $F\cap G$).
+La combinaison linéaire nulle (1) devient $\sum_{i=1}^p\alpha_iu_i+\sum_{k=p+1}^r\gamma_kw_k=0$. Or $\mathcal{B}_G$ est une base de $G$, donc $\alpha_i=0$ et $\gamma_k=0$ pour tout $i,k$. Ainsi $\mathcal{B}_{F+G}=\{u_1,\dots,u_p,v_{p+1},\dots,v_q,w_{p+1},\dots,w_r\}$ est une base de $F+G$.
+- Il ne reste plus qu'à compter le nombre de vecteurs de chaque base : $\dim F\cap G=\mathrm{Card}\,\mathcal{B}_{F\cap G}=p$, $\dim F=\mathrm{Card}\,\mathcal{B}_F=q$, $\dim G=\mathrm{Card}\,\mathcal{B}_G=r$, $\dim(F+G)=\mathrm{Card}\,\mathcal{B}_{F+G}=q+r-p$. Ce qui prouve bien $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$. □
 
-
-  Mini-exercices.
-                      1   3               ↑7   6 
-  1. Soient F = Vect    2 , ↑1     et G = Vect     7 , 5      . Montrer que F = G.
-                        3     2                    0    11
-                                      1   t           1
-  2. Dans !3 , on considère F = Vect    t  , 1 , G = Vect 1 . Calculer les dimensions de F, G, F ∃G, F +G
-                                       ↑1     1                1
-     en fonction de t → !.
-  3. Dans un espace vectoriel de dimension 7, on considère des sous-espaces F et G vérifiant dim F = 3 et
-     dim G ↫ 2. Que peut-on dire pour dim(F ∃ G) ? Et pour dim(F + G) ?
-  4. Dans un espace vectoriel E de dimension finie, montrer l’équivalence entre : (i) F ▽ G = E ; (ii)
-     F + G = E et dim F + dim G = dim E ; (iii) F ∃ G = {0 E } et dim F + dim G = dim E.
-  5. Soit H un hyperplan dans un espace vectoriel de dimension finie E. Soit v → E \ H. Montrer que H et
-     Vect(v) sont des sous-espaces supplémentaires dans E.
-
-
-
+**Mini-exercices.**
+1. Soient $F=\mathrm{Vect}\left(\begin{pmatrix}1\\2\\3\end{pmatrix},\begin{pmatrix}3\\-1\\2\end{pmatrix}\right)$ et $G=\mathrm{Vect}\left(\begin{pmatrix}-7\\7\\0\end{pmatrix},\begin{pmatrix}6\\5\\11\end{pmatrix}\right)$. Montrer que $F=G$.
+2. Dans $\mathbb{R}^3$, on considère $F=\mathrm{Vect}\left(\begin{pmatrix}1\\t\\-1\end{pmatrix},\begin{pmatrix}t\\1\\1\end{pmatrix}\right)$, $G=\mathrm{Vect}\begin{pmatrix}1\\1\\1\end{pmatrix}$. Calculer les dimensions de $F$, $G$, $F\cap G$, $F+G$ en fonction de $t\in\mathbb{R}$.
+3. Dans un espace vectoriel de dimension 7, on considère des sous-espaces $F$ et $G$ vérifiant $\dim F=3$ et $\dim G\le2$. Que peut-on dire pour $\dim(F\cap G)$ ? Et pour $\dim(F+G)$ ?
+4. Dans un espace vectoriel $E$ de dimension finie, montrer l'équivalence entre : (i) $F\oplus G=E$ ; (ii) $F+G=E$ et $\dim F+\dim G=\dim E$ ; (iii) $F\cap G=\{0_E\}$ et $\dim F+\dim G=\dim E$.
+5. Soit $H$ un hyperplan dans un espace vectoriel de dimension finie $E$. Soit $v\in E\setminus H$. Montrer que $H$ et $\mathrm{Vect}(v)$ sont des sous-espaces supplémentaires dans $E$.
 
 Auteurs du chapitre
- • D’après un cours de Sophie Chemla de l’université Pierre et Marie Curie, reprenant des parties d’un
-   cours de H. Ledret et d’une équipe de l’université de Bordeaux animée par J. Queyrut,
- • et un cours de Eva Bayer-Fluckiger, Philippe Chabloz, Lara Thomas de l’École Polytechnique Fédérale de
-   Lausanne,
- • mixé, révisé et complété par Arnaud Bodin. Relu par Vianney Combet.
+- D'après un cours de Sophie Chemla de l'université Pierre et Marie Curie, reprenant des parties d'un cours de H. Ledret et d'une équipe de l'université de Bordeaux animée par J. Queyrut,
+- et un cours de Eva Bayer-Fluckiger, Philippe Chabloz, Lara Thomas de l'École Polytechnique Fédérale de Lausanne,
+- mixé, révisé et complété par Arnaud Bodin. Relu par Vianney Combet.
 
 ## L3 p. 65
 Chapitre
@@ -756,454 +521,285 @@ découlent directement de la définition.
       l’espace ambiant E.
 
 ## L3 p. 66
-MATRICES ET APPLICATIONS LINÉAIRES                                            1. RANG D’UNE FAMILLE DE VECTEURS     188
+MATRICES ET APPLICATIONS LINÉAIRES — 1. RANG D'UNE FAMILLE DE VECTEURS — 188
 
-Remarque.
- • Le rang d’une famille vaut 0 si et seulement si tous les vecteurs sont nuls.
- • Le rang d’une famille {v1 , . . . , vp } vaut p si et seulement si la famille {v1 , . . . , vp } est libre.
+**Remarque.**
+- Le rang d'une famille vaut 0 si et seulement si tous les vecteurs sont nuls.
+- Le rang d'une famille $\{v_1,\dots,v_p\}$ vaut $p$ si et seulement si la famille $\{v_1,\dots,v_p\}$ est libre.
 
-Exemple 1.
-Quel est le rang de la famille {v1 , v2 , v3 } suivante dans l’espace vectoriel !4 ?
-                                                                              
-                                             1                0                 ↑1
-                                            0              1              1
-                                      v1 = 
-                                            1
-                                                      v2 = 
-                                                             1
-                                                                        v3 = 
-                                                                              0
-                                                                                   
+**Exemple 1.** Quel est le rang de la famille $\{v_1,v_2,v_3\}$ suivante dans l'espace vectoriel $\mathbb{R}^4$ ?
+$v_1=\begin{pmatrix}1\\0\\1\\0\end{pmatrix}$, $v_2=\begin{pmatrix}0\\1\\1\\1\end{pmatrix}$, $v_3=\begin{pmatrix}-1\\1\\0\\1\end{pmatrix}$
+- Ce sont des vecteurs de $\mathbb{R}^4$ donc $\mathrm{rg}(v_1,v_2,v_3)\le4$.
+- Mais comme il n'y a que 3 vecteurs alors $\mathrm{rg}(v_1,v_2,v_3)\le3$.
+- Le vecteur $v_1$ est non nul donc $\mathrm{rg}(v_1,v_2,v_3)\ge1$.
+- Il est clair que $v_1$ et $v_2$ sont linéairement indépendants donc $\mathrm{rg}(v_1,v_2,v_3)\ge\mathrm{rg}(v_1,v_2)=2$.
+Il reste donc à déterminer si le rang vaut 2 ou 3. On cherche si la famille $\{v_1,v_2,v_3\}$ est libre ou liée en résolvant le système linéaire $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$. On trouve $v_1-v_2+v_3=0$. La famille est donc liée. Ainsi $\mathrm{Vect}(v_1,v_2,v_3)=\mathrm{Vect}(v_1,v_2)$, donc $\mathrm{rg}(v_1,v_2,v_3)=\dim\mathrm{Vect}(v_1,v_2,v_3)=2$.
 
-                                              0                   1                1
-
- • Ce sont des vecteurs de !4 donc rg(v1 , v2 , v3 ) ↫ 4.
- • Mais comme il n’y a que 3 vecteurs alors rg(v1 , v2 , v3 ) ↫ 3.
- • Le vecteur v1 est non nul donc rg(v1 , v2 , v3 ) ↭ 1.
- • Il est clair que v1 et v2 sont linéairement indépendants donc rg(v1 , v2 , v3 ) ↭ rg(v1 , v2 ) = 2.
-Il reste donc à déterminer si le rang vaut 2 ou 3. On cherche si la famille {v1 , v2 , v3 } est libre ou liée en
-résolvant le système linéaire ω1 v1 + ω2 v2 + ω3 v3 = 0. On trouve v1 ↑ v2 + v3 = 0. La famille est donc liée.
-Ainsi Vect(v1 , v2 , v3 ) = Vect(v1 , v2 ), donc rg(v1 , v2 , v3 ) = dim Vect(v1 , v2 , v3 ) = 2.
-
-
-
-1.2. Rang d’une matrice
+1.2. Rang d'une matrice
 
 Une matrice peut être vue comme une juxtaposition de vecteurs colonnes.
 
-   Définition 2.
-   On définit le rang d’une matrice comme étant le rang de ses vecteurs colonnes.
+**Définition 2.** On définit le **rang** d'une matrice comme étant le rang de ses vecteurs colonnes.
 
+**Exemple 2.** Le rang de la matrice $A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in M_{2,4}(\mathbb{K})$ est par définition le rang de la famille de vecteurs de $\mathbb{K}^2$ : $\left\{v_1=\begin{pmatrix}1\\2\end{pmatrix},v_2=\begin{pmatrix}2\\4\end{pmatrix},v_3=\begin{pmatrix}-1/2\\-1\end{pmatrix},v_4=\begin{pmatrix}0\\0\end{pmatrix}\right\}$. Tous ces vecteurs sont colinéaires à $v_1$, donc le rang de la famille $\{v_1,v_2,v_3,v_4\}$ est 1 et ainsi $\mathrm{rg}A=1$.
+Réciproquement, on se donne une famille de $p$ vecteurs $\{v_1,\dots,v_p\}$ d'un espace vectoriel $E$ de dimension $n$. Fixons une base $\mathcal{B}=\{e_1,\dots,e_n\}$ de $E$. Chaque vecteur $v_j$ se décompose dans la base $\mathcal{B}$ : $v_j=a_{1j}e_1+\dots+a_{ij}e_i+\dots+a_{nj}e_n$, ce que l'on note $v_j=\begin{pmatrix}a_{1j}\\\vdots\\a_{ij}\\\vdots\\a_{nj}\end{pmatrix}_{\mathcal{B}}$. En juxtaposant ces vecteurs colonnes, on obtient une matrice $A\in M_{n,p}(\mathbb{K})$. Le rang de la famille $\{v_1,\dots,v_p\}$ est égal au rang de la matrice $A$.
 
-Exemple 2.
-Le rang de la matrice
-                                                  -         .
-                                              1 2 ↑ 12 0
-                                         A=                   → M2,4 ($)
-                                              2 4 ↑1 0
-                                                            F     ! "      ! "        1       ! "G
-est par définition le rang de la famille de vecteurs de $2 : v1 = 12 , v2 = 24 , v3 = ↑ 2 , v4 = 00 . Tous
-                                                                                                    ↑1
-ces vecteurs sont colinéaires à v1 , donc le rang de la famille {v1 , v2 , v3 , v4 } est 1 et ainsi rg A = 1.
-Réciproquement, on se donne une famille de p vecteurs {v1 , . . . , vp } d’un espace vectoriel E de dimension
-n. Fixons une base ⊥ = {e1 , . . . , en } de E. Chaque vecteur v j se décompose dans la base ⊥ : v j = a1 j e1 +
-                                                            a1 j 
-                                                              .
-                                                            .. 
-· · · + ai j ei + · · · + an j en , ce que l’on note v j =  i j 
-                                                            a      . En juxtaposant ces vecteurs colonnes, on obtient une
-                                                              .. 
-                                                               .
-                                                       an j   ⊥
-matrice A → Mn,p ($). Le rang de la famille {v1 , . . . , vp } est égal au rang de la matrice A.
+**Définition 3.** On dit qu'une matrice est **échelonnée** par rapport aux colonnes si le nombre de zéros commençant une colonne croît strictement colonne après colonne, jusqu'à ce qu'il ne reste plus que des zéros. Autrement dit, la matrice transposée est échelonnée par rapport aux lignes.
 
-   Définition 3.
-   On dit qu’une matrice est échelonnée par rapport aux colonnes si le nombre de zéros commençant une
-   colonne croît strictement colonne après colonne, jusqu’à ce qu’il ne reste plus que des zéros. Autrement
-   dit, la matrice transposée est échelonnée par rapport aux lignes.
-
-Voici un exemple d’une matrice échelonnée par colonnes ; les △ désignent des coefficients quelconques, les +
+Voici un exemple d'une matrice échelonnée par colonnes ; les $*$ désignent des coefficients quelconques, les $+$
 
 ## L4 p. 3
 B. Espaces vectoriels de dimension finie
-Programme
 
-                      CONTENUS                                               CAPACITES & COMMENTAIRES
+Programme (CONTENUS | CAPACITES & COMMENTAIRES)
+
 b) Familles finies de vecteurs
-Famille génératrice.
-Famille libre, liée.                                             Ajout d'un vecteur à une famille libre.
-                                                                 Liberté d'une famille de polynômes à degrés distincts.
-Base, coordonnées.                                               Bases canoniques de K n, Mn,p(K), Kn[X]. Bases de polynômes
-                                                                 à degrés échelonnées dans Kn[X].
+- Famille génératrice. Famille libre, liée. Base, coordonnées. | Ajout d'un vecteur à une famille libre. Liberté d'une famille de polynômes à degrés distincts. Bases canoniques de $K^n$, $M_{n,p}(K)$, $K_n[X]$. Bases de polynômes à degrés échelonnés dans $K_n[X]$.
+
 a) Existence de bases
-Un espace vectoriel est dit de dimension finie s'il
-possède une famille génératrice finie.
-Si (xi)1  i  n engendre E et si (xi)i  I est libre pour une   Existence de bases en dimension finie.
-certaine partie I de {1 , … , n}, alors il existe une partie     Théorèmes de la base extraite (de toute famille génératrice
-J de {1 , … , n} contenant I pour laquelle (xj)j  J est une     on peut extraire une base), de la base incomplète
-base de E.                                                       (toute famille libre peut être complétée en une base).
+- Un espace vectoriel est dit de dimension finie s'il possède une famille génératrice finie. Si $(x_i)_{1\le i\le n}$ engendre $E$ et si $(x_i)_{i\in I}$ est libre pour une certaine partie $I$ de $\{1,\dots,n\}$, alors il existe une partie $J$ de $\{1,\dots,n\}$ contenant $I$ pour laquelle $(x_j)_{j\in J}$ est une base de $E$. | Existence de bases en dimension finie. Théorèmes de la base extraite (de toute famille génératrice on peut extraire une base), de la base incomplète (toute famille libre peut être complétée en une base).
 
 a) Dimension finie
-Dans un espace engendré par n vecteurs, toute famille
-de n + 1 vecteurs est liée.                                      Dimensions de K n, de Kn[X], de Mn,p(K).
-Dimension d'un espace de dimension finie.
-                                                                 Dimension de l’espace des solutions d’une équation
-                                                                 différentielle linéaire homogène d’ordre 1, de l’espace des
-                                                                 solutions d’une équation différentielle linéaire homogène
-                                                                 d’ordre 2 à coefficients constants, de l’espace des suites
-                                                                 vérifiant une relation de récurrence linéaire homogène
-Dans un espace de dimension n, caractérisation des
-                                                                 d’ordre 2 à coefficients constants.
-bases comme familles libres ou génératrices de n
-vecteurs.
-Rang d'une famille finie de vecteurs.
-d) Sous-espaces et dimension finie
-Dimension d'un sous-espace de dimension finie, cas
-d'égalité.
-Dimension d'une somme de deux sous-espaces : formule
-de Grassmann.
-Tout sous-espace d'un espace de dimension fini possède
-un supplémentaire. Caractérisation dimensionnelle des
-couples de sous-espaces supplémentaires.
-Base adaptée à un sous-espace, à une décomposition en
-somme directe de deux sous-espaces.
+- Dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ vecteurs est liée. Dimension d'un espace de dimension finie. Dans un espace de dimension $n$, caractérisation des bases comme familles libres ou génératrices de $n$ vecteurs. Rang d'une famille finie de vecteurs. | Dimensions de $K^n$, de $K_n[X]$, de $M_{n,p}(K)$. Dimension de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 1, de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 2 à coefficients constants, de l'espace des suites vérifiant une relation de récurrence linéaire homogène d'ordre 2 à coefficients constants.
+
+d) Sous-espaces et dimension (le mot « finie » est barré)
+- Dimension d'un sous-espace de dimension finie, cas d'égalité. Dimension d'une somme de deux sous-espaces : formule de Grassmann. Tout sous-espace d'un espace de dimension fini possède un supplémentaire. Caractérisation dimensionnelle des couples de sous-espaces supplémentaires. Base adaptée à un sous-espace, à une décomposition en somme directe de deux sous-espaces.
 
 Sommaire
-1. Famille libre
-        1. 1.    Définition
-        1. 2.    Famille liée
-        1. 3.    Base
-2. Espace vectoriel de dimension finie
-        2. 1.    Définition
-        2. 2.    Théorème de la base extraite
-        2. 3.    Théorème de la base incomplète
-3. Dimension d'un espace vectoriel / Rang d'une famille
-        3. 1.    Définition
-        3. 3.    Rang d'une famille
-        3. 4.    Calcul du rang
-        3. 5.    Rang d'une matrice
-4. Sous-espace vectoriel de dimension finie
-        4. 2.    Dimension d'un sous-espace vectoriel
-        4. 3.    Dimension d'une somme de sous-espaces vectoriels
-        4. 4.    Supplémentaires
-                                                                                                                               3
+1. Famille libre : 1.1 Définition ; 1.2 Famille liée ; 1.3 Base
+2. Espace vectoriel de dimension finie : 2.1 Définition ; 2.2 Théorème de la base extraite ; 2.3 Théorème de la base incomplète
+3. Dimension d'un espace vectoriel / Rang d'une famille : 3.1 Définition ; 3.3 Rang d'une famille ; 3.4 Calcul du rang ; 3.5 Rang d'une matrice
+4. Sous-espace vectoriel de dimension finie : 4.2 Dimension d'un sous-espace vectoriel ; 4.3 Dimension d'une somme de sous-espaces vectoriels ; 4.4 Supplémentaires
 
 ## L4 p. 4
 En résumé
 
-A. Espaces vectoriels
-CONNAÎTRE
-− Déf : Espace vectoriel.
-− Th : Des ℝ-espaces vectoriels :
-         l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, ℝ, ℂ, ℝ n, ℝ[X], F(ℝ ; ℝ), F(ℕ ; ℝ), Mn,p(ℝ).
-− Th : Des ℂ-espaces vectoriels : ℂ, ℂ n, ℂ[X], F(ℝ ; ℂ), F(ℕ ; ℂ), Mn,p(ℂ).
-− Déf : Combinaison linéaire de vecteurs.
-− Th : Soit E un K-espace vectoriel, u  E et   K. u = 0   = 0 ou u = 0.
-− Déf : Sous-espace vectoriel.
-− Th : Caractérisation d'un sous-espace vectoriel F par F non vide et F stable par combinaison linéaire.
-− Th : ℝn[X] est un sous-espace vectoriel de ℝ[X].
-− Déf : Hyperplan de K n.
-− Th : Un hyperplan est un sous-espace vectoriel de K n.
-− Th : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Th : L'ensemble des combinaisons linéaires de n vecteurs de E est un sous-espace vectoriel de E.
-− Déf : Droite vectorielle, plan vectoriel.
-− Déf : Famille génératrice d'un espace vectoriel.
-− Th : Soit F une famille génératrice d'un espace vectoriel E. Les familles suivantes restent des familles génératrices de E :
-         • en échangeant deux vecteurs.
-         • En multipliant un vecteur par un scalaire non nul.
-         • En ajoutant à un vecteur une combinaison linéaire des autres.
-         • En retirant un vecteur qui soit combinaison linéaire des autres.
-− Déf : Somme de deux sous-espaces vectoriels.
-− Th : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
-− Déf : Somme directe.
-− Th : Caractérisation de la somme directe par l'intersection nulle.
-− Déf : Sous espaces vectoriels supplémentaires dans E.
-− Th : Caractérisation de sous-espaces vectoriels supplémentaires de E par unicité de la décomposition.
-− Th : F et G sont deux sous-espaces vectoriels supplémentaires de E  E = F + G et F  G = {0}.
-SAVOIR-FAIRE
-• Démontrer que F est un sous-espace vectoriel de E car 0  F et F stable par combinaison linéaire.
-• Justifier que F n'est pas un sous-espace vectoriel de E en montrant que 0  F.
-• Justifier que F n'est pas un sous-espace vectoriel de E en trouvant une combinaison linéaire de vecteurs de F qui n'est pas dans F.
-• Justifier que F est un sous-espace vectoriel de K n en reconnaissant un hyperplan.
-• Justifier que F est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
-• Justifier que F est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
-• Déterminer une famille génératrice d'un espace vectoriel.
-• Justifier qu'un vecteur appartient à F + G.
-• Justifier qu'une somme de sous-espaces vectoriels est directe.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
-• Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est E et
-que l'intersection est réduite au vecteur nul.
+A. Espaces vectoriels — CONNAÎTRE
+- Déf : Espace vectoriel.
+- Th : Des $\mathbb{R}$-espaces vectoriels : l'ensemble des vecteurs du plan, l'ensemble des vecteurs de l'espace, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{R}^n$, $\mathbb{R}[X]$, $F(\mathbb{R};\mathbb{R})$, $F(\mathbb{N};\mathbb{R})$, $M_{n,p}(\mathbb{R})$.
+- Th : Des $\mathbb{C}$-espaces vectoriels : $\mathbb{C}$, $\mathbb{C}^n$, $\mathbb{C}[X]$, $F(\mathbb{R};\mathbb{C})$, $F(\mathbb{N};\mathbb{C})$, $M_{n,p}(\mathbb{C})$.
+- Déf : Combinaison linéaire de vecteurs.
+- Th : Soit $E$ un $K$-espace vectoriel, $u\in E$ et $\lambda\in K$. $\lambda u=0\iff\lambda=0$ ou $u=0$.
+- Déf : Sous-espace vectoriel.
+- Th : Caractérisation d'un sous-espace vectoriel $F$ par $F$ non vide et $F$ stable par combinaison linéaire.
+- Th : $\mathbb{R}_n[X]$ est un sous-espace vectoriel de $\mathbb{R}[X]$.
+- Déf : Hyperplan de $K^n$.
+- Th : Un hyperplan est un sous-espace vectoriel de $K^n$.
+- [Th] : L'intersection de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- [Th] : L'ensemble des combinaisons linéaires de $n$ vecteurs de $E$ est un sous-espace vectoriel de $E$.
+- Déf : Droite vectorielle, plan vectoriel.
+- Déf : Famille génératrice d'un espace vectoriel.
+- Th : Soit $F$ une famille génératrice d'un espace vectoriel $E$. Les familles suivantes restent des familles génératrices de $E$ : en échangeant deux vecteurs ; en multipliant un vecteur par un scalaire non nul ; en ajoutant à un vecteur une combinaison linéaire des autres ; en retirant un vecteur qui soit combinaison linéaire des autres.
+- Déf : Somme de deux sous-espaces vectoriels.
+- [Th] : La somme de deux sous-espaces vectoriels est un sous-espace vectoriel.
+- Déf : Somme directe.
+- Th : Caractérisation de la somme directe par l'intersection nulle.
+- Déf : Sous espaces vectoriels supplémentaires dans $E$.
+- Th : Caractérisation de sous-espaces vectoriels supplémentaires de $E$ par unicité de la décomposition.
+- Th : $F$ et $G$ sont deux sous-espaces vectoriels supplémentaires de $E\iff E=F+G$ et $F\cap G=\{0\}$.
 
-B. Espaces vectoriels de dimension finie
-CONNAÎTRE
-− Déf : Famille libre.
-− Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
-− Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
-− Déf : Famille liée.
-− Déf : Base.
-− Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre et génératrice.
-− Prop : Soit B une famille de vecteurs et F = Vect(B). B est une base de F ssi B est une famille libre de F.
-− Déf : Espace vectoriel de dimension finie.
-− Th : Théorème de la base extraite.
-− Th : Théorème de la base incomplète.
-− Prop : Une famille de n+1 vecteurs qui sont combinaison linéaire de n vecteurs, est liée.
-− Prop : Si un espace vectoriel possède une famille génératrice à n éléments, alors toute famille d'au moins n+1 éléments est liée.
-                                                                                                                       4
+SAVOIR-FAIRE
+- Démontrer que $F$ est un sous-espace vectoriel de $E$ car $0\in F$ et $F$ stable par combinaison linéaire.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en montrant que $0\notin F$.
+- Justifier que $F$ n'est pas un sous-espace vectoriel de $E$ en trouvant une combinaison linéaire de vecteurs de $F$ qui n'est pas dans $F$.
+- Justifier que $F$ est un sous-espace vectoriel de $K^n$ en reconnaissant un hyperplan.
+- Justifier que $F$ est un sous-espace vectoriel en reconnaissant une intersection de sous-espaces vectoriels.
+- Justifier que $F$ est un sous-espace vectoriel en montrant qu'il est engendré par une famille finie de vecteurs.
+- Déterminer une famille génératrice d'un espace vectoriel.
+- Justifier qu'un vecteur appartient à $F+G$.
+- Justifier qu'une somme de sous-espaces vectoriels est directe.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel par unicité de la décomposition.
+- Justifier que deux sous-espaces vectoriels sont en somme directe dans un espace vectoriel en montrant que la somme c'est $E$ et que l'intersection est réduite au vecteur nul.
+
+B. Espaces vectoriels de dimension finie — CONNAÎTRE
+- Déf : Famille libre.
+- Prop : Si on enlève un vecteur à une famille libre, elle reste libre.
+- Prop : Toute famille de polynômes de degrés deux à deux distincts est libre.
+- Déf : Famille liée.
+- Déf : Base.
+- Th : Caractérisation : une famille de vecteurs est une base ssi cette famille est libre **et** génératrice.
+- Prop : Soit $B$ une famille de vecteurs et $F=\mathrm{Vect}(B)$. B est une base de $F$ ssi $B$ est une famille libre de $F$.
+- Déf : Espace vectoriel de dimension finie.
+- Th : Théorème de la base extraite.
+- Th : Théorème de la base incomplète.
+- Prop : Une famille de $n+1$ vecteurs qui sont combinaison linéaire de $n$ vecteurs, est liée.
+- Prop : Si un espace vectoriel possède une famille génératrice à $n$ éléments, alors toute famille d'au moins $n+1$ éléments est liée.
 
 ## L4 p. 5
-− Th : Théorème de la dimension. Toutes les bases d'un espace vectoriel non nul, de dimension finie, sont finies et ont le même
-nombre de vecteurs.
-− Déf : Dimension d'un espace vectoriel.
-− Th : Soit E un espace vectoriel de dimension n et F une famille de p vecteurs.
-Si F est une famille génératrice de E, alors p  n et si F est libre, alors p  n.
-− Th : Soit E un espace vectoriel de dimension n et F une famille de n vecteurs.
-F est une base ssi F est une famille libre ssi F est une famille génératrice de E.
-− Déf : Rang d'une famille de vecteurs.
-− Th : Soit F une famille de n vecteurs.
-          • F est libre ssi rg(F) = n.
-          • F est une famille génératrice de E ssi rg(F) = dim E.
-− Th : On ne change pas le rang d'une famille de vecteurs :
-          (i) en changeant l'ordre des vecteurs.
-          (ii) en multipliant un vecteur par un scalaire non nul.
-          (iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs.
-          (iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
-− Déf : Rang d'une matrice.
-− Th : On ne change pas le rang d'une matrice :
-          (i) en échangeant deux colonnes de la matrice.
-          (ii) en multipliant une colonne par un scalaire non nul.
-          (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
-          (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
-− Th : Soit E un espace vectoriel de dimension finie et F un sous-espace vectoriel de E.
-          • dim F  dim E.
-          • E = F  dim E = dim F.
-− Th : Formule de Grassmann.
-− Th : Soit E un espace vectoriel de dimension finie. Tout sous-espace vectoriel F de E admet un supplémentaire G.
-On a F  G = E et dim F + dim G = dim E.
-                            𝐸 =𝐹+𝐺                        𝐹 ∩ 𝐺 = {0}
-− Prop : E = F  G  {                                {                           .
-                            dim 𝐸 = dim 𝐹 + dim 𝐺         dim 𝐸 = dim 𝐹 + dim 𝐺
+- Th : Théorème de la dimension. Toutes les bases d'un espace vectoriel non nul, de dimension finie, sont finies et ont le même nombre de vecteurs.
+- Déf : Dimension d'un espace vectoriel.
+- Th : Soit $E$ un espace vectoriel de dimension $n$ et $F$ une famille de $p$ vecteurs. Si $F$ est une famille génératrice de $E$, alors $p\ge n$ et si $F$ est libre, alors $p\le n$.
+- Th : Soit $E$ un espace vectoriel de dimension $n$ et $F$ une famille de $n$ vecteurs. $F$ est une base ssi $F$ est une famille libre ssi $F$ est une famille génératrice de $E$.
+- Déf : Rang d'une famille de vecteurs.
+- Th : Soit $F$ une famille de $n$ vecteurs. $F$ est libre ssi $\mathrm{rg}(F)=n$. $F$ est une famille génératrice de $E$ ssi $\mathrm{rg}(F)=\dim E$.
+- Th : On ne change pas le rang d'une famille de vecteurs : (i) en changeant l'ordre des vecteurs ; (ii) en multipliant un vecteur par un scalaire non nul ; (iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs ; (iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
+- Déf : Rang d'une matrice.
+- Th : On ne change pas le rang d'une matrice : (i) en échangeant deux colonnes de la matrice ; (ii) en multipliant une colonne par un scalaire non nul ; (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes ; (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
+- Th : Soit $E$ un espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$. $\dim F\le\dim E$. $E=F\iff\dim E=\dim F$.
+- Th : Formule de Grassmann.
+- Th : Soit $E$ un espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ admet un supplémentaire $G$. On a $F\oplus G=E$ et $\dim F+\dim G=\dim E$.
+- Prop : $E=F\oplus G\iff\{E=F+G \text{ et } \dim E=\dim F+\dim G\}\iff\{F\cap G=\{0\} \text{ et } \dim E=\dim F+\dim G\}$.
+
 SAVOIR-FAIRE
-• Démontrer qu'une famille de vecteurs est libre.
-• Démontrer qu'une famille de vecteurs est génératrice d'un espace vectoriel.
-• Démontrer qu'une famille est une base d'un espace vectoriel.
-• Déterminer la dimension d'un espace vectoriel.
-• Calculer le rang d'une famille de vecteurs.
-• Calculer le rang d'une matrice.
-• Construire un supplémentaire d'un sous-espace vectoriel dans un espace vectoriel.
-
-
-
-
-                                                                                                                       5
+- Démontrer qu'une famille de vecteurs est libre.
+- Démontrer qu'une famille de vecteurs est génératrice d'un espace vectoriel.
+- Démontrer qu'une famille est une base d'un espace vectoriel.
+- Déterminer la dimension d'un espace vectoriel.
+- Calculer le rang d'une famille de vecteurs.
+- Calculer le rang d'une matrice.
+- Construire un supplémentaire d'un sous-espace vectoriel dans un espace vectoriel.
 
 ## L4 p. 12
-Propriété : Base adaptée à une somme directe
-Soit E un K-espace vectoriel de dimension n. Soit F et G deux sous-espaces
-vectoriels de E de dimensions respectives p et n − p.
-Notons (f1 ; … ; fp) une base de F et (gp+1 ; … ; gn) une base de G.
-Si E = F  G.
-Alors la famille (f1 ; … ; fp ; gp+1 ; … ; gn) est une base de E.
-On dit que cette base est une base adaptée à la somme directe F  G.
+**Propriété : Base adaptée à une somme directe**
+Soit $E$ un $K$-espace vectoriel de dimension $n$. Soit $F$ et $G$ deux sous-espaces vectoriels de $E$ de dimensions respectives $p$ et $n-p$. Notons $(f_1;\dots;f_p)$ une base de $F$ et $(g_{p+1};\dots;g_n)$ une base de $G$. Si $E=F\oplus G$. Alors la famille $(f_1;\dots;f_p;g_{p+1};\dots;g_n)$ est une base de $E$. On dit que cette base est une base adaptée à la somme directe $F\oplus G$.
 
-Propriété : Réciproque
-Soit E un K-espace vectoriel. Soit n  ℕ et n  2 et k  ⟦1; 𝑛⟧.
-Si (e1 ; … ; ek ; ek+1 ; … en) est une famille libre de E.
-Alors Vect(e1 ; … ; ek) et Vect(ek+1 ; … ; en) sont en somme directe.
+**Propriété : Réciproque**
+Soit $E$ un $K$-espace vectoriel. Soit $n\in\mathbb{N}$ et $n\ge 2$ et $k\in[\![1;n]\!]$. Si $(e_1;\dots;e_k;e_{k+1};\dots;e_n)$ est une famille libre de $E$. Alors $\mathrm{Vect}(e_1;\dots;e_k)$ et $\mathrm{Vect}(e_{k+1};\dots;e_n)$ sont en somme directe.
 
 2. Espace vectoriel de dimension finie
-       2. 1. Définition
-Définition : Espace vectoriel de dimension finie
-• Un espace vectoriel est de dimension finie s'il est engendré par un nombre fini de vecteurs.
-ie s'il admet une famille génératrice finie.
-• Les espaces de dimension finie sont les espaces de la forme Vect(u1, u2, …, un) avec n  ℕ*.
+2.1. Définition
 
-Méthode
-Pour savoir si un espace vectoriel est de dimension finie, on peut l'écrire sous la forme Vect(u1 ; … ; un).
-On peut aussi regarder si une base (et pourquoi pas la base canonique) contient un nombre fini de vecteurs.
+**Définition : Espace vectoriel de dimension finie**
+- Un espace vectoriel est de **dimension finie** s'il est engendré par un nombre fini de vecteurs, ie s'il admet une famille génératrice finie.
+- Les espaces de dimension finie sont les espaces de la forme $\mathrm{Vect}(u_1,\dots,u_n)$ avec $n\in\mathbb{N}^*$.
 
-         2. 2.    Théorème de la base extraite
+**Méthode**
+Pour savoir si un espace vectoriel est de dimension finie, on peut l'écrire sous la forme $\mathrm{Vect}(u_1;\dots;u_n)$. On peut aussi regarder si une base (et pourquoi pas la base canonique) contient un nombre fini de vecteurs.
 
-Par convention, pour l'espace vectoriel nul E = {0E},  est une base de E.
-Dans la suite, on suppose que E  {0E}.
+2.2. Théorème de la base extraite
 
-Théorème : Théorème de la base extraite - Existence d'une base
-Soit E  {0E} un espace vectoriel de dimension finie.
-Alors E possède une base.
-De plus, de toute famille génératrice, on peut extraire une base.
+Par convention, pour l'espace vectoriel nul $E=\{0_E\}$, $\emptyset$ est une base de $E$. Dans la suite, on suppose que $E\neq\{0_E\}$.
 
-Méthode
-Pour extraire une base d'un espace vectoriel, on en détermine une famille génératrice et on enlève un par un
-des vecteurs combinaisons linéaires des autres.
+**Théorème : Théorème de la base extraite - Existence d'une base**
+Soit $E\neq\{0_E\}$ un espace vectoriel de dimension finie. Alors $E$ possède une base. De plus, de toute famille génératrice, on peut extraire une base.
 
-         2. 3.    Théorème de la base incomplète
-A l'inverse, en partant d'une famille libre L = (u1, u2, …, un) de E, on peut la compléter pour obtenir une base de E.
+**Méthode**
+Pour extraire une base d'un espace vectoriel, on en détermine une famille génératrice et on enlève un par un des vecteurs combinaisons linéaires des autres.
 
-Théorème de la base incomplète
-Soit E un K-espace vectoriel de dimension finie, engendré par la famille G = (e1, e2, …, en).
-Soit L = (u1, u2, …, up) une famille libre de E. Alors L peut être complétée par des vecteurs de G pour former une base de E.
-Autrement dit, on peut trouver une base B de E telle que L  B  G.
+2.3. Théorème de la base incomplète
+
+A l'inverse, en partant d'une famille libre $L=(u_1,\dots,u_n)$ de $E$, on peut la compléter pour obtenir une base de $E$.
+
+**Théorème de la base incomplète**
+Soit $E$ un $K$-espace vectoriel de dimension finie, engendré par la famille $G=(e_1,\dots,e_n)$. Soit $L=(u_1,\dots,u_p)$ une famille libre de $E$. Alors $L$ peut être complétée par des vecteurs de $G$ pour former une base de $E$.
+**Autrement dit**, on peut trouver une base $B$ de $E$ telle que $L\subset B\subset G$.
 
 3. Dimension d'un espace vectoriel / Rang d'une famille
-      3. 1. Définition
-Lemme
-Si n + 1 vecteurs sont combinaisons linéaires de n vecteurs, alors ils forment une famille liée.
+3.1. Définition
 
-Conséquence
-Si E admet une famille génératrice à n éléments, alors toute famille d'au moins n + 1 éléments est liée.
-
-
-
-
-                                                                                                                         12
+**Lemme** : Si $n+1$ vecteurs sont combinaisons linéaires de $n$ vecteurs, alors ils forment une famille liée.
+**Conséquence** : Si $E$ admet une famille génératrice à $n$ éléments, alors toute famille d'au moins $n+1$ éléments est liée.
 
 ## L4 p. 13
-Conséquence
-Si E est de dimension finie, toute famille libre est finie.
-Toute base est finie.
+**Conséquence** : Si $E$ est de dimension finie, toute famille libre est finie. Toute base est finie.
 
-Théorème : Théorème de la dimension
-Soit E  {0} un espace vectoriel de dimension finie.
-Alors toutes les bases de E sont finies et ont le même nombre de vecteurs.
+**Théorème : Théorème de la dimension**
+Soit $E\neq\{0\}$ un espace vectoriel de dimension finie. Alors toutes les bases de $E$ sont finies et ont le même nombre de vecteurs.
 
-Définition : Dimension d'un espace vectoriel
-On appelle dimension d'un espace vectoriel E  {0}, le nombre commun d'éléments à toutes les bases de E.
-On le note dim E.
-Par convention, dim {0E} = 0.
-On appelle droite vectorielle tout espace vectoriel de dimension 1 et plan vectoriel tout espace vectoriel de dimension 2.
+**Définition : Dimension d'un espace vectoriel**
+On appelle **dimension d'un espace vectoriel** $E\neq\{0\}$, le nombre commun d'éléments à toutes les bases de $E$. On le note $\dim E$. Par convention, $\dim\{0_E\}=0$. On appelle **droite vectorielle** tout espace vectoriel de dimension 1 et **plan vectoriel** tout espace vectoriel de dimension 2.
 
-Exemples : Des dimensions d'espaces vectoriels à connaître.
-a. dim K n = n. Et en particulier, dim ℝ = 1, dim ℝ 2 = 2, dim ℝ 3 = 3, dim ℂ = 1.
-b. dim Kn[X] = n + 1.                c. dim Mn,p(K) = np.
+Exemples : Des dimensions d'espaces vectoriels **à connaître**.
+a. $\dim K^n=n$. Et en particulier, $\dim\mathbb{R}=1$, $\dim\mathbb{R}^2=2$, $\dim\mathbb{R}^3=3$, $\dim\mathbb{C}=1$.
+b. $\dim K_n[X]=n+1$.
+c. $\dim M_{n,p}(K)=np$.
 
-Théorème
-Soit E un espace vectoriel de dimension n et F = (u1, u2, …, up) une famille de vecteurs de E.
-         (i) Si F est génératrice de E, alors p  n.
-         (ii) Si F est libre, alors p  n.
+**Théorème**
+Soit $E$ un espace vectoriel de dimension $n$ et $F=(u_1,\dots,u_p)$ une famille de vecteurs de $E$.
+(i) Si $F$ est génératrice de $E$, alors $p\ge n$.
+(ii) Si $F$ est libre, alors $p\le n$.
 
-Théorème
-Soit E un espace vectoriel de dimension finie n  ℕ*. Soit F = (u1 , u2 , … , un) une famille de n vecteurs de E.
-Alors F est une base de E ssi F est libre ou génératrice.
-Autrement dit, une famille contenant autant de vecteurs que les bases de E est une base ssi elle est libre ssi elle est génératrice.
+**Théorème**
+Soit $E$ un espace vectoriel de dimension **finie** $n\in\mathbb{N}^*$. Soit $F=(u_1,\dots,u_n)$ une famille de $n$ vecteurs de $E$. Alors $F$ est une base de $E$ ssi $F$ est libre **ou** génératrice.
+**Autrement dit**, une famille contenant autant de vecteurs que les bases de $E$ est une base ssi elle est libre ssi elle est génératrice.
 
-Résumé : Méthodes
-Pour démontrer qu'une famille de vecteurs F est une base de l'espace vectoriel E.
-(i) Montrer que F est une famille libre et génératrice.
-(ii) Si on connaît n = dim E et si F contient n vecteurs, montrer que F est une famille libre (ou génératrice).
+**Résumé : Méthodes**
+Pour démontrer qu'une famille de vecteurs $F$ est une base de l'espace vectoriel $E$.
+(i) Montrer que $F$ est une famille libre et génératrice.
+(ii) Si on connaît $n=\dim E$ et si $F$ contient $n$ vecteurs, montrer que $F$ est une famille libre (ou génératrice).
 
-         3. 3.    Rang d'une famille
-Définition : Rang d'une famille de vecteurs
-Soit F = (u1, u2, …, un) une famille de n vecteurs d'un espace vectoriel E.
-On appelle rang de la famille F, la dimension de l'espace qu'elle engendre, ie Vect(F).
-On note rg(u1, u2, …, un) = dim(Vect(u1, u2, …, un)).
+3.3. Rang d'une famille
 
-Théorème
-Soit u1, u2, …, un  E. Alors
-          (i) (u1, u2, …, un) est libre dans E ssi rg(u1, u2, …, un) = n.
-          (ii) (u1, u2, …, un) est génératrice dans E ssi rg(u1, u2, …, un) = dim E.
+**Définition : Rang d'une famille de vecteurs**
+Soit $F=(u_1,\dots,u_n)$ une famille de $n$ vecteurs d'un espace vectoriel $E$. On appelle **rang de la famille $F$**, la dimension de l'espace qu'elle engendre, ie $\mathrm{Vect}(F)$. On note $\mathrm{rg}(u_1,\dots,u_n)=\dim(\mathrm{Vect}(u_1,\dots,u_n))$.
+
+**Théorème**
+Soit $u_1,\dots,u_n\in E$. Alors
+(i) $(u_1,\dots,u_n)$ est libre dans $E$ ssi $\mathrm{rg}(u_1,\dots,u_n)=n$.
+(ii) $(u_1,\dots,u_n)$ est génératrice dans $E$ ssi $\mathrm{rg}(u_1,\dots,u_n)=\dim E$.
 
 Remarques
-• Comme, par définition, (u1, u2, …, un) est une famille génératrice de Vect(u1, u2, …, un) et que d'une famille
-génératrice, on peut toujours extraire une base, on a rg(u1, u2, …, un)  n.
-• Puisque Vect(u1, u2, …, un)  E, on a aussi rg(u1, u2, …, un)  dim E.
-• Ainsi, si u1, u2, …, un sont des vecteurs de E, alors rg(u1, u2, …, un)  min(n ; dim E)
+- Comme, par définition, $(u_1,\dots,u_n)$ est une famille génératrice de $\mathrm{Vect}(u_1,\dots,u_n)$ et que d'une famille génératrice, on peut toujours extraire une base, on a $\mathrm{rg}(u_1,\dots,u_n)\le n$.
+- Puisque $\mathrm{Vect}(u_1,\dots,u_n)\subset E$, on a aussi $\mathrm{rg}(u_1,\dots,u_n)\le\dim E$.
+- Ainsi, si $u_1,\dots,u_n$ sont des vecteurs de $E$, alors $\mathrm{rg}(u_1,\dots,u_n)\le\min(n;\dim E)$ (encadré).
 
-         3. 4.    Calcul du rang
-Théorème
+3.4. Calcul du rang
+
+**Théorème**
 On ne change pas le rang d'une famille de vecteurs :
-        (i) en changeant l'ordre des vecteurs.
-        (ii) en multipliant un vecteur par un scalaire non nul.
-        (iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs.
-        (iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
-
-                                                                                                                          13
+(i) en changeant l'ordre des vecteurs.
+(ii) en multipliant un vecteur par un scalaire non nul.
+(iii) en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs.
+(iv) en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
 
 ## L4 p. 14
-3. 5.    Rang d'une matrice
-Définition : Rang d'une matrice
-Soit A  Mn,p(K) une matrice à n lignes et p colonnes.
-On note C1, C2, …, Cp les vecteurs colonnes de A que l'on considère comme des vecteurs de K n.
-On appelle rang de la matrice A et on note rg(A) le rang de la famille formée par ses vecteurs.
+3.5. Rang d'une matrice
 
-Théorème
+**Définition : Rang d'une matrice**
+Soit $A\in M_{n,p}(K)$ une matrice à $n$ lignes et $p$ colonnes. On note $C_1,C_2,\dots,C_p$ les vecteurs colonnes de $A$ que l'on considère comme des vecteurs de $K^n$. On appelle **rang de la matrice $A$** et on note $\mathrm{rg}(A)$ le rang de la famille formée par ses vecteurs.
+
+**Théorème**
 On ne change pas le rang d'une matrice :
-        (i) en échangeant deux colonnes de la matrice.
-        (ii) en multipliant une colonne par un scalaire non nul.
-        (iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
-        (iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
+(i) en échangeant deux colonnes de la matrice.
+(ii) en multipliant une colonne par un scalaire non nul.
+(iii) en ajoutant à une colonne une combinaison linéaire des autres colonnes.
+(iv) en enlevant de la matrice une colonne de zéros ou une colonne qui est combinaison linéaire des autres.
 
-Plus généralement, pour calculer le rang d'une matrice, on ajoutera aux colonnes de la matrice un multiple d'une autre colonne
-pour faire apparaître des zéros suivant le même principe que celui qu'on utilise pour calculer des déterminants.
-L'objectif est de se ramener à une matrice échelonnée.
-Une matrice de Mn,p(K) échelonnée présente donc un « triangle » de zéros au-dessous de la diagonale principale.
-On notera que n  p. Le cas n = p correspond à une matrice triangulaire supérieure.
+Plus généralement, pour calculer le rang d'une matrice, on ajoutera aux colonnes de la matrice un multiple d'une autre colonne pour faire apparaître des zéros suivant le même principe que celui qu'on utilise pour calculer des déterminants. L'objectif est de se ramener à une matrice échelonnée. Une matrice de $M_{n,p}(K)$ échelonnée présente donc un « triangle » de zéros au-dessous de la diagonale principale. On notera que $n\ge p$. Le cas $n=p$ correspond à une matrice triangulaire supérieure.
 
-Théorème
-Soit A une matrice échelonnée de Mn,p(K). On suppose que ai,i  0 pour tout i  ⟦1; 𝑛⟧. Alors rg(A) = p.
-Autrement dit, le rang d'une matrice échelonnée de p colonnes, dont aucun pivot n'est nul, a pour rang p.
+**Théorème**
+Soit $A$ une matrice échelonnée de $M_{n,p}(K)$. On suppose que $a_{i,i}\neq 0$ pour tout $i\in[\![1;n]\!]$. Alors $\mathrm{rg}(A)=p$.
+**Autrement dit**, le rang d'une matrice échelonnée de $p$ colonnes, dont aucun pivot n'est nul, a pour rang $p$.
 
 4. Sous-espace vectoriel de dimension finie
-       4. 2. Dimension d'un sous-espace vectoriel
-Théorème
-Soit E un K-espace vectoriel de dimension finie.
-Tout sous-espace vectoriel F de E est alors de dimension finie et dim F  dim E.
+4.2. Dimension d'un sous-espace vectoriel
 
-Remarque : L'espace usuel que l'on peut identifier à ℝ 3, est de dimension 3.
-Un sous-espace vectoriel de ℝ 3 sera donc de dimension 0, 1, 2 ou 3.
-Ainsi ℝ 3 a pour seuls sous-espaces vectoriels {0E}, les droites vectorielles, les plans vectoriels et ℝ 3.
+**Théorème**
+Soit $E$ un $K$-espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ est alors de dimension finie et $\dim F\le\dim E$.
 
-Théorème
-Si E et F sont deux K-espaces vectoriels de dimension finie.
-Alors E = F  F  E et dim F = dim E.
-Autrement dit, Soit E un K-espace vectoriel et F un sous-espace vectoriel de E, alors E = F  dim E = dim F.
+Remarque : L'espace usuel que l'on peut identifier à $\mathbb{R}^3$, est de dimension 3. Un sous-espace vectoriel de $\mathbb{R}^3$ sera donc de dimension 0, 1, 2 ou 3. Ainsi $\mathbb{R}^3$ a pour seuls sous-espaces vectoriels $\{0_E\}$, les droites vectorielles, les plans vectoriels et $\mathbb{R}^3$.
 
-         4. 3.    Dimension d'une somme de sous-espaces vectoriels
-Théorème : Formule de Grassmann
-Soit E un K-espace vectoriel de dimension finie et F et G deux sous-espaces vectoriels de E.
-Alors F + G est de dimension finie et dim (F + G) = dim F + dim G − dim (F  G).
+**Théorème**
+Si $E$ et $F$ sont deux $K$-espaces vectoriels de **dimension finie**. Alors $E=F\iff F\subset E$ et $\dim F=\dim E$.
+**Autrement dit**, Soit $E$ un $K$-espace vectoriel et $F$ un sous-espace vectoriel de $E$, alors $E=F\iff\dim E=\dim F$.
 
-Théorème
-Soit E un K-espace vectoriel de dimension finie et F et G deux sous-espaces vectoriels de E en somme directe.
-Alors dim(F  G) = dim F + dim G.
+4.3. Dimension d'une somme de sous-espaces vectoriels
 
-         4. 4.    Supplémentaires
-Théorème
-Soit E un espace vectoriel de dimension finie.
-Tout sous-espace vectoriel F de E admet un supplémentaire G.
-On a F  G = E et dim F + dim G = dim E.
+**Théorème : Formule de Grassmann**
+Soit $E$ un $K$-espace vectoriel de **dimension finie** et $F$ et $G$ deux sous-espaces vectoriels de $E$. Alors $F+G$ est de dimension finie et $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$.
 
+**Théorème**
+Soit $E$ un $K$-espace vectoriel de **dimension finie** et $F$ et $G$ deux sous-espaces vectoriels de $E$ en somme directe. Alors $\dim(F\oplus G)=\dim F+\dim G$.
 
+4.4. Supplémentaires
 
-
-                                                                                                                      14
+**Théorème**
+Soit $E$ un espace vectoriel de **dimension finie**. Tout sous-espace vectoriel $F$ de $E$ admet un supplémentaire $G$. On a $F\oplus G=E$ et $\dim F+\dim G=\dim E$.
 
 ## L4 p. 15
-Propriété
-Soit B ʼ une base de F et B ʼʼ une base de G.
-FG=E
-                 B ʼ  B ʼʼ base de E.
-                  B ʼ  B ʼʼ = .
+**Propriété**
+Soit $B'$ une base de $F$ et $B''$ une base de $G$. $F\oplus G=E\iff\{B'\cup B''$ base de $E$ et $B'\cap B''=\emptyset\}$.
 
-Corollaire (Généralisation)
-Si E = F1  F2  …  Fn, alors dim E = dim F1 + dim F2 + … + dim Fn.
+**Corollaire (Généralisation)**
+Si $E=F_1\oplus F_2\oplus\dots\oplus F_n$, alors $\dim E=\dim F_1+\dim F_2+\dots+\dim F_n$.
 
-Conséquence
-E=FG
-               E = F + G.
-                dim E = dim F + dim G.
-          
-               F  G = {0 E}.
-                dim E = dim F + dim G.
-car dim(F  G) = 0  F  G = {0E}.
+**Conséquence**
+$E=F\oplus G\iff\{E=F+G$ et $\dim E=\dim F+\dim G\}$
+$\iff\{F\cap G=\{0_E\}$ et $\dim E=\dim F+\dim G\}$.
+car $\dim(F\cap G)=0\iff F\cap G=\{0_E\}$.
 
-Méthode : Construction d'un supplémentaire
-Connaissant une base (e1 ; … ; en) d'un espace vectoriel E, on se donne une famille libre de vecteurs (u1 ; … up).
-On écrit la matrice des composantes des p vecteurs et on l'échelonne. Puis on complète par des vecteurs de la base de
-départ afin d'avoir une matrice échelonnée d'ordre n.
-
-
-
-
-                                                                                                                        15
+**Méthode : Construction d'un supplémentaire**
+Connaissant une base $(e_1;\dots;e_n)$ d'un espace vectoriel $E$, on se donne une famille libre de vecteurs $(u_1;\dots;u_p)$. On écrit la matrice des composantes des $p$ vecteurs et on l'échelonne. Puis on complète par des vecteurs de la base de départ afin d'avoir une matrice échelonnée d'ordre $n$.
 
 ## L6 p. 1
 Chapitre 23 : Dimension finie
