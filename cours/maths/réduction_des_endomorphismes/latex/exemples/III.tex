@@ -60,7 +60,7 @@ Montrer que la matrice $A=\begin{pmatrix}0&3&-1\\2&1&-1\\2&-3&3\end{pmatrix}$ es
 \[\begin{aligned}
 \det(XI_3-A)&=\begin{vmatrix}X&-3&1\\-2&X-1&1\\-2&3&X-3\end{vmatrix}
 \underset{\ell_2\leftarrow\ell_2-\ell_3}{=}\begin{vmatrix}X&-3&1\\0&X-4&4-X\\-2&3&X-3\end{vmatrix}\\
-&=\begin{vmatrix}X&-2&1\\0&0&4-X\\-2&X&X-3\end{vmatrix}
+&\underset{C_2\leftarrow C_2+C_3}{=}\begin{vmatrix}X&-2&1\\0&0&4-X\\-2&X&X-3\end{vmatrix}
 =-(4-X)\begin{vmatrix}X&-2\\-2&X\end{vmatrix}\quad(\text{développement selon }\ell_2)\\
 &=(X-4)(X^2-4)=(X-4)(X-2)(X+2).
 \end{aligned}\]

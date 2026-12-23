@@ -22,7 +22,7 @@ $(\Longleftarrow)$ Raisonnons par récurrence sur la dimension de $E$.
 On a $\chi_B=(X-\lambda)\chi_S$. Le polynôme $\chi_S$ étant scindé, par hypothèse de récurrence, la matrice $S$ est trigonalisable. On peut alors écrire $T_1=P_1^{-1}SP_1$ avec $P_1\in\mathrm{GL}_{n-1}(\K)$ et $T_1$ triangulaire supérieure. Considérons alors la matrice
 \[P=\begin{pmatrix}1&0\\0&P_1\end{pmatrix}\in\mathrm{GL}_n(\K).\]
 En effectuant un produit par blocs, il vient
-\[\begin{aligned}P^{-1}BP&=\begin{pmatrix}1&0\\0&P_1^{-1}\end{pmatrix}\begin{pmatrix}\lambda&R\\0&S\end{pmatrix}\begin{pmatrix}1&0\\0&P_1\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P_1^{-1}BP_1\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T_1\end{pmatrix}.\end{aligned}\]
+\[\begin{aligned}P^{-1}BP&=\begin{pmatrix}1&0\\0&P_1^{-1}\end{pmatrix}\begin{pmatrix}\lambda&R\\0&S\end{pmatrix}\begin{pmatrix}1&0\\0&P_1\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P_1^{-1}SP_1\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T_1\end{pmatrix}.\end{aligned}\]
 Cette dernière matrice est bien triangulaire, ce qui achève la démonstration par récurrence.
 \finpreuve
 

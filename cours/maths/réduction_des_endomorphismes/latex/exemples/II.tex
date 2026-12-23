@@ -47,11 +47,11 @@ Remarque : $4$ est valeur propre (au moins) double. Peut-elle être triple ? Si 
 
 Pour trouver la troisième valeur propre $\lambda$ (on est sûr qu'elle existe) : $\mathrm{tr}(A)=4+4+\lambda$, donc $7=8+\lambda$, donc $\lambda=-1$.
 
-Recherche de $E_{-1}(A)$ : on résout $AV=-1V$, ou $-1V-AV=0$, ou $(1I_3-A)V=0$, avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq0$. Or
+Recherche de $E_{-1}(A)$ : on résout $AV=-1V$, ou $-1V-AV=0$, ou $(-1I_3-A)V=0$, avec $V=\begin{pmatrix}x\\y\\z\end{pmatrix}\neq0$. Or
 \[ -1I_3-A=\begin{pmatrix}-2&0&-3\\1&-5&-1\\-2&0&-3\end{pmatrix} \]
 et
 \[ \begin{cases}x+3z=-x\\-x+4y+z=-y\\2x+2z=-z\end{cases}\iff\begin{cases}2x+3z=0\\-x+5y+z=0\\2x+3z=0\end{cases} \]
-donc $-1$ n'est pas valeur propre.
+donc $-1$ est bien valeur propre.
 
 On cherche la dimension du noyau, donc le rang : on échelonne pour obtenir le nombre de pivots non nuls ; le rang vaut $2$, donc $\dim E_{-1}(A)=1$. Le système équivaut à
 \[ \begin{cases}x=-\frac32z\\y=\frac15\left(-\frac32z-z\right)=-\frac12z\end{cases} \]
@@ -63,11 +63,11 @@ et, avec $z=2$ : $E_{-1}(A)=\mathrm{Vect}\begin{pmatrix}-3\\-1\\2\end{pmatrix}$.
 
 \textbf{Solution.} Dans la base canonique $\mathcal{B}_0=(e_1,e_2,e_3)$ de $\R^3$,
 \[ A=\mathrm{Mat}_{\mathcal{B}_0}(f)=\begin{pmatrix}2&0&0\\1&3&1\\2&8&1\end{pmatrix}. \]
-Polynôme caractéristique de $u$ : $\chi_f(X)=\det(X\,\mathrm{id}-f)=\det(XI_3-A)$, avec
+Polynôme caractéristique de $f$ : $\chi_f(X)=\det(X\,\mathrm{id}-f)=\det(XI_3-A)$, avec
 \[ XI_3-A=\begin{pmatrix}X-2&0&0\\-1&X-3&-1\\-2&-8&X-1\end{pmatrix}. \]
 Donc
 \[ \det(XI_3-A)=(X-2)\begin{vmatrix}X-3&-1\\-8&X-1\end{vmatrix}=(X-2)\bigl[(X-1)(X-3)-8\bigr]=(X-2)(X^2-4X-5). \]
-Donc $\chi_u(X)=(X-2)(X-5)(X+1)$.
+Donc $\chi_f(X)=(X-2)(X-5)(X+1)$.
 
 Ainsi $\mathrm{Sp}(f)=\{-1,2,5\}$ : trois racines simples, $m_{-1}(f)=1$, $m_2(f)=1$, $m_5(f)=1$.
 
@@ -79,7 +79,7 @@ Ainsi $\mathrm{Sp}(f)=\{-1,2,5\}$ : trois racines simples, $m_{-1}(f)=1$, $m_2(f
 \[ A=\mathrm{Mat}_{\mathcal{B}_0}(g)=\begin{pmatrix}0&-1&1\\1&0&-1\\0&0&1\end{pmatrix},\qquad XI_3-A=\begin{pmatrix}X&1&-1\\-1&X&1\\0&0&X-1\end{pmatrix}. \]
 En développant selon la troisième ligne :
 \[ \det(XI_3-A)=(X-1)\begin{vmatrix}X&1\\-1&X\end{vmatrix}=(X-1)(X^2+1)=(X-1)(X+\mathrm{i})(X-\mathrm{i}). \]
-Donc $\chi_u(X)=(X-1)(X+\mathrm{i})(X-\mathrm{i})$ (le degré du polynôme caractéristique est la taille de la matrice).
+Donc $\chi_g(X)=(X-1)(X+\mathrm{i})(X-\mathrm{i})$ (le degré du polynôme caractéristique est la taille de la matrice).
 
 Ainsi $\mathrm{Sp}(g)=\{1\}$ dans $\R$, et $1$ est racine simple ; $\mathrm{Sp}(g)=\{1,\mathrm{i},-\mathrm{i}\}$ dans $\C$.
 
@@ -194,7 +194,7 @@ Si $\chi_u=(X-1)(X-2)^2$, alors $1$ est valeur propre simple de $u$ et $2$ est v
 \[ \det(XI_3-A)=\begin{vmatrix}X-2&1&1\\-2&X-1&2\\-3&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\X-1&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\0&0&X+1\end{vmatrix}. \]
 Donc
 \[ \det(XI_3-A)=(X-1)\begin{vmatrix}X-1&2\\0&X+1\end{vmatrix}=(X-1)\bigl[(X-1)(X+1)\bigr]=(X-1)^2(X+1). \]
-Donc $\mathrm{Sp}(h)=\{1,-1\}$, avec $m_{-1}(h)=2$ et $m_1(h)=1$.
+Donc $\mathrm{Sp}(h)=\{1,-1\}$, avec $m_1(h)=2$ et $m_{-1}(h)=1$.
 
 % [R78]
 \exemple{Une valeur propre triple}{R78}

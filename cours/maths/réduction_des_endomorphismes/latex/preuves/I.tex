@@ -21,10 +21,10 @@ E_\lambda(u)&=\{x\in E\mid u(x)=\lambda x\}=\{x\in E\mid u(x)-\lambda x=0_E\}\\
 
 % [R13]
 \preuve{Théorème~\ref{e:R13}}{R13}
-\textbf{Première preuve.} $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$, or $u=\mathrm{id}_E\in\mathcal{L}(E)$, donc $E_\lambda(u)$ est un sous-espace vectoriel de $E$.
+\textbf{Première preuve.} $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$, or $u-\lambda\,\mathrm{id}_E\in\mathcal{L}(E)$, donc $E_\lambda(u)$ est un sous-espace vectoriel de $E$.
 
 \textbf{Deuxième preuve.} On a $E_\lambda(u)\subset E$, et $0_E\in E_\lambda(u)$ car $u(0_E)=0_E=\lambda 0_E$ ; donc $E_\lambda(u)\neq\varnothing$. Soient $(x,x')\in E_\lambda(u)^2$ et $(\alpha,\beta)\in\K^2$. Montrons que $\alpha x+\beta x'\in E_\lambda(u)$. Comme $u$ est linéaire :
-\[u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\cdot\lambda x+\beta\cdot\lambda x'=x\cdot(\alpha x+\beta x').\]
+\[u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\cdot\lambda x+\beta\cdot\lambda x'=\lambda\cdot(\alpha x+\beta x').\]
 Donc $E_\lambda(u)$ est stable par combinaison linéaire : c'est un sous-espace vectoriel de $E$.
 \finpreuve
 
@@ -33,7 +33,7 @@ Donc $E_\lambda(u)$ est stable par combinaison linéaire : c'est un sous-espace 
 \[\begin{aligned}
 \lambda \text{ valeur propre de } u&\iff\exists x\in E,\ x\neq 0_E,\ u(x)=\lambda x\\
 &\iff\exists x\in E,\ x\neq 0_E,\ x\in E_\lambda(u)=\{y\in E\mid u(y)=\lambda y\}\\
-&\iff E_\lambda(u)=(0_E).
+&\iff E_\lambda(u)\neq\{0_E\}.
 \end{aligned}\]
 \finpreuve
 
@@ -76,9 +76,9 @@ Soit $\lambda\in\mathrm{Sp}(u)$. Pour tout $x\in E_\lambda(u)$, $u(x)=\lambda x$
 
 % [R26]
 \preuve{Propriété~\ref{e:R26}}{R26}
-On a $h:E\to E$, $x\mapsto\kappa x$. Soit $\lambda$ une valeur propre de $h$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $h(x)=\lambda x$, donc $hx=\lambda x$, donc $(\kappa-\lambda)x=0_E$ avec $x\neq 0_E$ ; donc $\kappa-\lambda=0$, donc $\kappa=\lambda$. On a : $\mathrm{Sp}(u)\subset\{\kappa\}$.
+On a $h:E\to E$, $x\mapsto\kappa x$. Soit $\lambda$ une valeur propre de $h$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $h(x)=\lambda x$, donc $\kappa x=\lambda x$, donc $(\kappa-\lambda)x=0_E$ avec $x\neq 0_E$ ; donc $\kappa-\lambda=0$, donc $\kappa=\lambda$. On a : $\mathrm{Sp}(h)\subset\{\kappa\}$.
 
-Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $u(x)=\kappa x$ (1). Or n'importe quel vecteur $x$ de $E$ vérifie (1). Donc $\mathrm{Sp}(u)=\{\kappa\}$.
+Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $h(x)=\kappa x$ (1). Or n'importe quel vecteur $x$ de $E$ vérifie (1). Donc $\mathrm{Sp}(h)=\{\kappa\}$.
 
 Sous-espace propre associé à $\kappa$ : $E_\kappa(h)=E$.
 \finpreuve
@@ -87,11 +87,11 @@ Sous-espace propre associé à $\kappa$ : $E_\kappa(h)=E$.
 \preuve{Propriété~\ref{e:R27}}{R27}
 On a $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$.
 
-Soit $\lambda$ une valeur propre de $p$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$ (caractérisation d'un projecteur), donc $p(x)=\lambda p(x)$, donc $\lambda x=\lambda x\times\lambda x$. Alors $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, et $\lambda-\lambda^2=\lambda(1-\lambda)$ : donc $\lambda=0$ ou $\lambda=1$. Donc $\mathrm{Sp}(u)\subset\{0,1\}$.
+Soit $\lambda$ une valeur propre de $p$ et $x$ un vecteur propre associé ($x\neq 0_E$). Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$ (caractérisation d'un projecteur), donc $p(x)=\lambda p(x)$, donc $\lambda x=\lambda^2x$. Alors $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, et $\lambda-\lambda^2=\lambda(1-\lambda)$ : donc $\lambda=0$ ou $\lambda=1$. Donc $\mathrm{Sp}(p)\subset\{0,1\}$.
 
-Réciproquement, $\forall x\in G$, $p(x)=0_E$, et $\forall x\in F$, $p(x)=x$ (avec $x=x+0_E$, $x\in F$, $0_E\in G$). Donc $1$ est valeur propre de $p$, et $0$ aussi : $\mathrm{Sp}(u)=\{0,1\}$.
+Réciproquement, $\forall x\in G$, $p(x)=0_E$, et $\forall x\in F$, $p(x)=x$ (avec $x=x+0_E$, $x\in F$, $0_E\in G$). Donc $1$ est valeur propre de $p$, et $0$ aussi : $\mathrm{Sp}(p)=\{0,1\}$.
 
-Enfin, $\forall x\in F$, $p(x)=\lambda x$ ; $\forall x\in G$, $p(x)=0x$ ; $E_0(p)=G$ et $E_1(p)=F$. Donc $\mathrm{Sp}(p)=\{0,1\}$, $E_0(p)=G$, $E_1(p)=F$.
+Enfin, $\forall x\in F$, $p(x)=x$ ; $\forall x\in G$, $p(x)=0x$ ; $E_0(p)=G$ et $E_1(p)=F$. Donc $\mathrm{Sp}(p)=\{0,1\}$, $E_0(p)=G$, $E_1(p)=F$.
 \finpreuve
 
 % [R28]
@@ -122,7 +122,7 @@ Comme $x_i\in E_{\lambda_i}(u)$, on a $u(x_i)=\lambda_ix_i$, donc
 \[\lambda_1x_1+\lambda_2x_2+\dots+\lambda_{r-1}x_{r-1}+\lambda_rx_r=0_E.\qquad(2)\]
 On calcule $(2)-\lambda_r(1)$ :
 \[(\lambda_1-\lambda_r)x_1+(\lambda_2-\lambda_r)x_2+\dots+(\lambda_{r-1}-\lambda_r)x_{r-1}=0_E\]
-(le vecteur $x_r$ n'apparaît plus). On applique l'hypothèse de récurrence à la famille de $n-1$ vecteurs $(\lambda_1-\lambda_r)x_1,\dots,(\lambda_{r-1}-\lambda_r)x_{r-1}$, ce qui implique que tous ces vecteurs sont nuls :
+(le vecteur $x_r$ n'apparaît plus). On applique l'hypothèse de récurrence à la famille de $r-1$ vecteurs $(\lambda_1-\lambda_r)x_1,\dots,(\lambda_{r-1}-\lambda_r)x_{r-1}$, ce qui implique que tous ces vecteurs sont nuls :
 \[(\lambda_1-\lambda_r)x_1=0_E,\quad\dots,\quad(\lambda_{r-1}-\lambda_r)x_{r-1}=0_E.\]
 Comme les valeurs propres sont distinctes, $\lambda_i-\lambda_r\neq 0$ pour $i\in\intn{1}{r-1}$. Ainsi $x_1=0_E,\dots,x_{r-1}=0_E$. L'équation (1) implique alors $x_r=0_E$. Cela termine la récurrence.
 \finpreuve

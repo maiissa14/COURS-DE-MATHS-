@@ -34,10 +34,10 @@ En identifiant les colonnes, on obtient : $\forall j\in\intn{1}{n}$, $AV_j=\lamb
 % [R121]
 \preuve{Théorème~\ref{e:R121}}{R121}
 \rubrique{Première preuve.}
-Soit $E$ un $\K$-espace vectoriel de dimension $n\in\N^*\setminus\{1\}$. Soit $F$ et $G$ deux sous-espaces vectoriels de $G$ tels que $F\oplus G=E$, $\dim F=q\in\intn{1}{n-1}$, $\dim G=n-q$, avec $F\neq\{0_E\}$, $F\neq E$, $G\neq\{0_E\}$, $G\neq E$.
+Soit $E$ un $\K$-espace vectoriel de dimension $n\in\N^*\setminus\{1\}$. Soit $F$ et $G$ deux sous-espaces vectoriels de $E$ tels que $F\oplus G=E$, $\dim F=q\in\intn{1}{n-1}$, $\dim G=n-q$, avec $F\neq\{0_E\}$, $F\neq E$, $G\neq\{0_E\}$, $G\neq E$.
 \begin{enumerate}
   \item $h:E\to E$, $x\mapsto\kappa x$, avec $\kappa\in\K$, c'est-à-dire $h=\kappa\,\mathrm{id}_E$. Soit $\mathcal{B}$ une base quelconque de $E$ : $\mathrm{Mat}_{\mathcal{B}}(h)=\kappa I_n=\mathrm{diag}(\kappa,\dots,\kappa)$, donc $h$ est diagonalisable.
-  \item $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$ : $p$ est le projecteur sur $F$ parallèlement à $G$ ($F$ est l'ensemble des vecteurs invariants par $p$). Soit $\mathcal{B}_F=(f_1,\dots,f_q)$ une base de $F$, $\mathcal{B}_G=(g_{q+1},\dots,g_q)$ une base de $G$, et $\mathcal{B}=\mathcal{B}_F\cup\mathcal{B}_G$ une base adaptée à la décomposition en somme directe. Alors
+  \item $p:E\to E$, $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$ : $p$ est le projecteur sur $F$ parallèlement à $G$ ($F$ est l'ensemble des vecteurs invariants par $p$). Soit $\mathcal{B}_F=(f_1,\dots,f_q)$ une base de $F$, $\mathcal{B}_G=(g_{q+1},\dots,g_n)$ une base de $G$, et $\mathcal{B}=\mathcal{B}_F\cup\mathcal{B}_G$ une base adaptée à la décomposition en somme directe. Alors
   \[\mathrm{Mat}_{\mathcal{B}}(p)=\begin{pmatrix}I_q&0\\0&0\end{pmatrix}.\]
   On rappelle que $F=E_1(p)=\mathrm{Ker}(\mathrm{id}_E-p)$ et $G=E_0(p)=\mathrm{Ker}(p)$, donc $p$ est diagonalisable.
   \item $s:E\to E$, $x\mapsto x_F-x_G$ : $s$ est la symétrie par rapport à $F$ parallèlement à $G$ ($F$ est l'ensemble des vecteurs invariants par $s$). On a

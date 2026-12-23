@@ -95,7 +95,7 @@ Ainsi, pour toute matrice $A\in\mathcal{M}_n(\C)$, il existe $P\in\mathrm{GL}_n(
 \begin{itemize}
 \item Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$. On suppose que $\chi_u$ est scindé sur $\K$ : $\chi_u(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_{\lambda_i}(u)}$, les $\lambda_i$ étant deux à deux distincts. Alors
 \[\mathrm{tr}(u)=\sum_{i=1}^{r}m_{\lambda_i}(u)\,\lambda_i\qquad\text{et}\qquad\det(u)=\prod_{i=1}^{r}\lambda_i^{m_{\lambda_i}(u)}.\]
-\item Soit $A\in\mathcal{M}_n(\K)$. On suppose que $\chi_u$ est scindé sur $\K$, c'est-à-dire que $\chi_A(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_{\lambda_i}(A)}$. Alors
+\item Soit $A\in\mathcal{M}_n(\K)$. On suppose que $\chi_A$ \corrsource{} est scindé sur $\K$, c'est-à-dire que $\chi_A(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_{\lambda_i}(A)}$. Alors
 \[\mathrm{tr}(A)=\sum_{i=1}^{r}m_{\lambda_i}(A)\,\lambda_i\qquad\text{et}\qquad\det(A)=\prod_{i=1}^{r}\lambda_i^{m_{\lambda_i}(A)}.\]
 \end{itemize}
 Autrement dit, la trace est la somme des valeurs propres comptées avec leur multiplicité, et le déterminant leur produit.
@@ -159,8 +159,9 @@ On essaie souvent de choisir $(e_1,e_2,e_3)$ de sorte que
 \begin{itemize}
 \item si $\dim E_\lambda(u)=3$, alors $u$ est diagonalisable et $u=\lambda\,\mathrm{id}_E$ ;
 \item si $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$. Dans cette base,
-\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0&\times\\0&\lambda_2&\times\\0&0&\lambda_2\end{pmatrix};\]
-\item si $\dim E_\lambda(u)=1$, la question est plus délicate et sera abordée en fin de chapitre.
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda&0&\times\\0&\lambda&\times\\0&0&\lambda\end{pmatrix};\]
+\corrsource
+\item si $\dim E_\lambda(u)=1$, la question est plus délicate \corrsource.
 \end{itemize}
 \end{enumerate}
 \end{propriete}

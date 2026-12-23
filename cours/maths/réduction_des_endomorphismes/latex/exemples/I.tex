@@ -39,7 +39,7 @@ On a bien
 
 % [R32]
 \exemple{Endomorphisme vérifiant $u^2=-u$}{R32}
-Soit $E$ un $\C$-espace vectoriel de dimension finie $n$. Soit $u:E\to E$ une symétrie, c'est-à-dire un endomorphisme qui vérifie $u^2=-u$. Montrons que, si $A$ est la matrice de $u$ dans une base, $\det(A-XI_n)$ est de la forme $\pm X^a(X+1)^b$ avec $a,b\ge 0$.
+Soit $E$ un $\C$-espace vectoriel de dimension finie $n$. Soit $u:E\to E$ un endomorphisme qui vérifie $u^2=-u$ \corrsource. Montrons que, si $A$ est la matrice de $u$ dans une base, $\det(A-XI_n)$ est de la forme $\pm X^a(X+1)^b$ avec $a,b\ge 0$.
 
 Cherchons quelle peut être une valeur propre de $u$. Soit $\lambda\in\K$ une valeur propre et $x\in E\setminus\{0\}$ un vecteur propre associé. Alors
 \[\begin{aligned}
@@ -89,10 +89,10 @@ Réciproquement, soit $\lambda\in\R$ : $\lambda$ est valeur propre de $\partial$
 
 Soit $\lambda\in\R$ :
 \[f\in E_\lambda(\partial)\iff f'=\lambda f\iff\exists\gamma\in\R,\ f:t\mapsto\gamma e^{\lambda t}\iff f\in\mathrm{Vect}(f_\lambda).\]
-Donc $E_\lambda(\partial)=\mathrm{Vect}(f_\lambda)$ et $E_\lambda(\partial)=1$.
+Donc $E_\lambda(\partial)=\mathrm{Vect}(f_\lambda)$ et $\dim E_\lambda(\partial)=1$.
 
 \textbf{Liberté de la famille des exponentielles.} Tout réel $\lambda$ est valeur propre de $\partial$ et
-\[E_\lambda(\partial)=\mathrm{Ker}(\varphi-\lambda\,\mathrm{id}_E)=\{t\mapsto\gamma e^{\lambda t}\mid\gamma\in\R\}=\mathrm{Vect}(f_\lambda).\]
+\[E_\lambda(\partial)=\mathrm{Ker}(\partial-\lambda\,\mathrm{id}_E)=\{t\mapsto\gamma e^{\lambda t}\mid\gamma\in\R\}=\mathrm{Vect}(f_\lambda).\]
 On en déduit que la famille $(f_\lambda)_{\lambda\in\R}$ est libre : en particulier, si $\lambda_1<\lambda_2<\dots<\lambda_r$, la famille $(f_{\lambda_1},\dots,f_{\lambda_r})$ est libre.
 
 \textit{À retenir :} identifier une famille de vecteurs comme une famille de vecteurs propres peut être efficace pour justifier sa liberté.
@@ -114,7 +114,8 @@ Soient $E=\R[X]$ et $\partial$ l'endomorphisme de $E$ défini par $\partial(Q)=Q
 \[\partial(Q)=\lambda Q\iff\sum_{k=0}^{d-1}(k+1)a_{k+1}X^k=\sum_{k=0}^{d}\lambda a_kX^k\]
 \[\iff\begin{cases}a_1=\lambda a_0&(k=0)\\2a_2=\lambda a_1&(k=1)\\\quad\vdots\\da_d=\lambda a_{d-1}&(k=d-1)\\0=\lambda a_d&(k=d)\end{cases}
 \iff\begin{cases}\lambda=0\\da_d=0\\\quad\vdots\\2a_2=0\\a_1=0\end{cases}
-\iff\lambda=0\text{ et }\deg(Q)=0\iff\lambda=0\text{ et }Q=a_0.\]
+.\]
+Or $d\neq0$ et $a_d\neq0$ : l'égalité $da_d=0$ est impossible. Il n'y a donc aucune solution pour $d\neq0$ ; les solutions sont les constantes ($d=0$), avec $\lambda=0$.
 
 \textbf{Conclusion.} Pour des questions de degré, seul $0$ est valeur propre et $E_0(\partial)=\mathrm{Ker}\,\partial=\R_0[X]=\mathrm{Vect}(1)$.
 

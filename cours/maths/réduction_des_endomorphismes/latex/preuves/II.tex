@@ -52,13 +52,13 @@ Par hypothèse, chaque ligne de $A$ a pour somme $\lambda$, donc $C_1+\dots+C_n=
 
 \textbf{Première preuve.} Notons $A=(a_{i,j})_{1\leq i,j\leq n}$ et $\delta_{i,j}$ le symbole de Kronecker. Alors
 \[ \begin{aligned}
-\chi_A=\det(XI_n-A)&=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
+\chi_A=\det(XI_n-A)&=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&-a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
 &=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i}).
 \end{aligned} \]
 Ainsi $\chi_A$ est bien un polynôme de $\K[X]$, de degré au plus $n$. Le seul terme de degré $n$ apparaît dans la somme lorsque, pour tout $i\in\intn{1}{n}$, $\sigma(i)=i$, c'est-à-dire lorsque $\sigma=\mathrm{id}$. Comme $\varepsilon(\mathrm{id})=1$, le terme correspondant dans la somme est $\prod_{i=1}^{n}(X-a_{i,i})$. Donc $\chi_A$ est de degré $n$ et unitaire.
 
 \textbf{Deuxième preuve.} On raisonne par récurrence, en développant selon la dernière colonne $C_n$ et en supposant que tout déterminant de taille $n-1$ de cette forme est un polynôme de degré $n-1$. On a
-\[ \chi_A(X)=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\\vdots&\ddots&\vdots\\-a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}+\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\Delta_{i,n}, \]
+\[ \chi_A(X)=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\\vdots&\ddots&\vdots\\-a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}+\sum_{i=1}^{n-1}(-1)^{i+n}(-a_{i,n})\Delta_{i,n}, \]
 où $\Delta_{i,n}$ est le déterminant de taille $n-1$
 \[ \Delta_{i,n}=\begin{vmatrix}X-a_{1,1}&\cdots&\cdots&-a_{1,i}&\cdots&-a_{1,n-1}\\\vdots&\ddots&&\vdots&&\vdots\\-a_{i-1,1}&\cdots&X-a_{i-1,i-1}&-a_{i-1,i}&\cdots&-a_{i-1,n-1}\\-a_{i+1,1}&\cdots&-a_{i+1,i-1}&-a_{i+1,i}&\cdots&-a_{i+1,n-1}\\\vdots&&&\vdots&\ddots&\vdots\\-a_{n,1}&\cdots&\cdots&-a_{n,i}&\cdots&-a_{n,n-1}\end{vmatrix}. \]
 En développant selon la colonne $i$, on obtient une combinaison linéaire de déterminants de taille $n-2$, qui sont des polynômes de degrés au plus $n-2$. Le polynôme $\chi_A$ est donc de degré $n$, de coefficient dominant $1$.
@@ -218,7 +218,7 @@ C'est un déterminant triangulaire par blocs. Ainsi $\chi_u=\chi_{u_F}\times\det
 \textbf{Première preuve.} Posons $n=\dim E$ et $q=\dim E_\lambda(u)$. Comme $\lambda$ est une valeur propre, $E_\lambda(u)\neq\{0_E\}$, donc $q\geq1$. Soit $(e_1,\dots,e_q)$ une base de $E_\lambda(u)$ : pour tout $i\in\intn{1}{q}$, $u(e_i)=\lambda e_i$. On complète cette famille en une base $\mathcal{B}$ de $E$. Alors
 \[ \mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda I_q&R\\0&S\end{pmatrix},\qquad R\in\mathcal{M}_{q,n-q}(\K),\ S\in\mathcal{M}_{n-q}(\K). \]
 Le polynôme caractéristique est
-\[ \det(X\,\mathrm{id}_E-u)=\begin{vmatrix}X-\lambda&-R\\0_{n-q,q}&XI_{n-q}-S\end{vmatrix}. \]
+\[ \det(X\,\mathrm{id}_E-u)=\begin{vmatrix}(X-\lambda)I_q&-R\\0_{n-q,q}&XI_{n-q}-S\end{vmatrix}. \]
 En développant successivement par rapport aux $q$ premières colonnes, on obtient
 \[ \det(X\,\mathrm{id}_E-u)=(X-\lambda)^q\times\det(XI_{n-q}-S). \]
 Donc $(X-\lambda)^q$ divise $\chi_u(X)$ : $\lambda$ est racine d'ordre au moins $q$, c'est-à-dire $m_\lambda(u)\geq q$.

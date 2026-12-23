@@ -33,7 +33,7 @@ Par récurrence, $U_k=AU_{k-1}=A^2U_{k-2}=\dots=A^kU_0=A^k\begin{pmatrix}y_1\\y_
 \]
 donc les racines de $\chi_A$ sont les solutions de $aX^2+bX+c=0$. Deux possibilités se présentent.
 
-(i) $A$ admet deux racines simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
+(i) $A$ admet deux valeurs propres simples $\lambda_1$ et $\lambda_2$. Alors $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc
 \[
 U_k=P\begin{pmatrix}\lambda_1^k&0\\0&\lambda_2^k\end{pmatrix}P^{-1}U_0.
 \]
@@ -82,7 +82,7 @@ w_{k+\ell}=\alpha y_{k+\ell}+z_{k+\ell}&=a_{\ell-1}(\alpha y_{k+\ell-1}+z_{k+\el
 \preuve{Propriété~\ref{e:R167}}{R167}
 On transforme la relation de récurrence scalaire d'ordre $\ell$ en une récurrence vectorielle d'ordre 1. Avec les notations de l'énoncé, $U_{k+1}=AU_k$ pour tout entier $k$, donc $U_k=A^kU_0$. Ceci invite à réduire $A$ pour calculer $A^k$. On remarque que le polynôme caractéristique de $A$ n'est autre que $X^\ell-a_{\ell-1}X^{\ell-1}-\dots-a_1X-a_0$.
 
-Supposons maintenant que $A$ admet $\ell$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in\mathrm{GL}_\ell(\K)$ tels que
+Supposons maintenant que $A$ admet $\ell$ valeurs propres simples. Alors $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_\ell\in\K$ et $P\in\mathrm{GL}_\ell(\K)$ tels que
 \[
 \begin{pmatrix}y_{k+\ell-1}\\y_{k+\ell-2}\\\vdots\\y_k\end{pmatrix}
 =P\begin{pmatrix}\lambda_1^k&&\\&\ddots&\\&&\lambda_\ell^k\end{pmatrix}P^{-1}
@@ -140,5 +140,5 @@ Le nouveau système est de la forme
 \[
 \begin{cases}w_1'(t)=\lambda w_1(t)+w_2(t)\\w_2'(t)=\lambda w_2(t)\end{cases}
 \]
-On trouve $w_2(t)=\gamma_1e^{\lambda t}$, puis $w_1'(t)=\lambda w_1(t)+\gamma_1e^{\lambda t}$, donc $y(t)=(\gamma_1t+\gamma_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
+On trouve $w_2(t)=\gamma_1e^{\lambda t}$, puis $w_1'(t)=\lambda w_1(t)+\gamma_1e^{\lambda t}$, donc $w_1(t)=(\gamma_1t+\gamma_2)e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto e^{\lambda t}$ et $t\mapsto te^{\lambda t}$.
 \finpreuve

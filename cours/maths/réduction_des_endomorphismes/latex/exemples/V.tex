@@ -37,25 +37,25 @@ On a $3I_3-A=\begin{pmatrix}-1&-1&1\\-2&-2&2\\-1&-1&1\end{pmatrix}$, avec $C_1+C
 \[
 E_3(A)=\mathrm{Vect}\left(\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right),
 \]
-donc $A$ est diagonalisable sur $\R$. Puis $5I_3-A=\begin{pmatrix}1&-1&1\\-2&0&2\\-1&-1&3\end{pmatrix}$, avec $C_1-2C_2+C_3=0$, donc
+donc $A$ est diagonalisable sur $\R$. Puis $5I_3-A=\begin{pmatrix}1&-1&1\\-2&0&2\\-1&-1&3\end{pmatrix}$, avec $C_1+2C_2+C_3=0$, donc
 \[
-E_5(A)=\mathrm{Vect}\begin{pmatrix}1\\-2\\1\end{pmatrix}.
+E_5(A)=\mathrm{Vect}\begin{pmatrix}1\\2\\1\end{pmatrix}.
 \]
 Donc $A=PDP^{-1}$ avec
 \[
-D=\begin{pmatrix}3&0&0\\0&3&0\\0&0&5\end{pmatrix},\qquad P=\begin{pmatrix}1&0&1\\0&1&-2\\1&1&1\end{pmatrix},
+D=\begin{pmatrix}3&0&0\\0&3&0\\0&0&5\end{pmatrix},\qquad P=\begin{pmatrix}1&0&1\\0&1&2\\1&1&1\end{pmatrix},
 \]
 donc
 \[
-P^{-1}=\frac{1}{-2}\begin{pmatrix}-2&-(-1)&-1\\-2&0&-2\\-1&-1&1\end{pmatrix}=\frac12\begin{pmatrix}2&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}.
+P^{-1}=\frac{1}{-2}\begin{pmatrix}-2&-(-1)&-1\\-2&0&-2\\-1&-1&1\end{pmatrix}=\frac12\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}.
 \]
 Alors
 \[
 \begin{aligned}
 A^k&=PD^kP^{-1}\\
-&=\begin{pmatrix}1&0&1\\0&1&2\\1&1&1\end{pmatrix}\begin{pmatrix}3^k&0&0\\0&3^k&0\\0&0&5^k\end{pmatrix}\frac12\begin{pmatrix}2&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\
-&=\frac12\begin{pmatrix}3^k&0&5^k\\0&3^k&2\times5^k\\5^k&3^k&5^k\end{pmatrix}\begin{pmatrix}2&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\
-&=\frac12\begin{pmatrix}2\times3+5^k&5^k-3^k&3^k-5^k\\-2\times3^k+2\times5^k&2\times5^k&2\times3^k-2\times5^k\\-3+5^k&5^k-3^k&3\times3^k-5^k\end{pmatrix}.
+&=\begin{pmatrix}1&0&1\\0&1&2\\1&1&1\end{pmatrix}\begin{pmatrix}3^k&0&0\\0&3^k&0\\0&0&5^k\end{pmatrix}\frac12\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\
+&=\frac12\begin{pmatrix}3^k&0&5^k\\0&3^k&2\times5^k\\3^k&3^k&5^k\end{pmatrix}\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\
+&=\frac12\begin{pmatrix}3^k+5^k&5^k-3^k&3^k-5^k\\-2\times3^k+2\times5^k&2\times5^k&2\times3^k-2\times5^k\\-3^k+5^k&5^k-3^k&3\times3^k-5^k\end{pmatrix}.
 \end{aligned}
 \]
 
@@ -77,6 +77,6 @@ Or $N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $N^3=0$, donc $N^i=0
 T^k&=\binom{k}{0}N^0(2I_3)^k+\binom{k}{1}N^1(2I_3)^{k-1}+\binom{k}{2}N^2(2I_3)^{k-2}\\
 &=2^kI_3+k2^{k-1}N+\frac{k(k-1)}{2}2^{k-2}N^2\\
 &=\begin{pmatrix}2^k&k2^{k-1}&k2^{k-1}+\frac{k(k-1)}{2}2^{k-2}\\0&2^k&k2^{k-1}\\0&0&2^k\end{pmatrix}
-=\begin{pmatrix}2^k&k2^{k-1}&\\0&2^k&k2^{k-1}\\0&0&0\end{pmatrix}.
+=\begin{pmatrix}2^k&k2^{k-1}&k2^{k-1}+\frac{k(k-1)}{2}2^{k-2}\\0&2^k&k2^{k-1}\\0&0&2^k\end{pmatrix}.
 \end{aligned}
 \]
