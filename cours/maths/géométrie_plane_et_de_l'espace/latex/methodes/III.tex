@@ -44,7 +44,7 @@ on lit directement :
 \Pour une droite $\mathcal D$ dont on connaît une équation cartésienne $ax+by+c=0$, ou une représentation paramétrique $M\in\mathcal D\iff M=A+t\vec u$ avec $t\in\R$ :
 \begin{itemize}
 \item pour passer d'une équation cartésienne à une représentation paramétrique, on détermine son vecteur directeur $\vec u(-b,a)$, puis un point arbitraire $A(x_A,y_A)$ de $\mathcal D$, c'est-à-dire dont les coordonnées vérifient $ax_A+by_A+c=0$, et on obtient $\mathcal D=A+\mathrm{Vect}(\vec u)$ ;
-\item pour passer d'une représentation paramétrique à une équation cartésienne, on détermine son vecteur directeur $\vec u(\alpha,\beta)$ et un point $A$ de la droite ; alors une équation cartésienne de $\mathcal D$ est de la forme $[\overrightarrow{AM},\vec u]$, où $M$ est un point de la droite $\mathcal D$ de coordonnées $(x,y)$.
+\item pour passer d'une représentation paramétrique à une équation cartésienne, on détermine son vecteur directeur $\vec u(\alpha,\beta)$ et un point $A$ de la droite ; alors une équation cartésienne de $\mathcal D$ est de la forme $[\overrightarrow{AM},\vec u]=0$, où $M$ est un point de la droite $\mathcal D$ de coordonnées $(x,y)$.
 \end{itemize}
 \textbf{Méthodes rapides :}
 \begin{itemize}[nosep]
@@ -73,7 +73,7 @@ Lorsque les droites sont parallèles, on distingue les droites confondues des dr
 \item les coordonnées de ce point sont solutions du système de Cramer
 \[ \left\{\begin{aligned}ax+by&=-c\\ a'x+b'y&=-c'\end{aligned}\right. \]
 qui s'écrit aussi
-\[ \left\{\begin{aligned}ax+by+c&=0\\ a'x+b'y+c&=0.\end{aligned}\right. \]
+\[ \left\{\begin{aligned}ax+by+c&=0\\ a'x+b'y+c'&=0.\end{aligned}\right. \]
 \end{itemize}
 \textbf{Remarque :} lorsqu'on connaît une paramétrisation de $\mathcal D'$,
 \[ \left\{\begin{aligned}x&=x_A+\alpha t\\ y&=y_A+\beta t,\end{aligned}\right. \]
@@ -94,7 +94,7 @@ appelée la ligne de niveau $k$ de l'application $M\mapsto\vec u\cdot\overrighta
 \seraccrocheA{III.C.2}
 \Pour déterminer les lignes de niveau de $M\mapsto[\vec u,\overrightarrow{OM}]$, où $\vec u(\alpha,\beta)$ est un vecteur non nul du plan, on note, pour tout $k\in\R$,
 \[ \mathcal L'_k=\{M\mid[\vec u,\overrightarrow{OM}]=k\}, \]
-appelée la ligne de niveau $k$ de l'application $M\mapsto[\vec u,\overrightarrow{OM}]$. C'est une droite dirigée par $\vec u$. Pour déterminer une équation cartésienne de $\mathcal L'_k$, il suffit d'expliciter la relation $\vec u\cdot\overrightarrow{OM}=k$ en coordonnées cartésiennes :
+appelée la ligne de niveau $k$ de l'application $M\mapsto[\vec u,\overrightarrow{OM}]$. C'est une droite dirigée par $\vec u$. Pour déterminer une équation cartésienne de $\mathcal L'_k$, il suffit d'expliciter la relation $[\vec u,\overrightarrow{OM}]=k$ en coordonnées cartésiennes :
 \[ M(x,y)\in\mathcal L'_k\iff[\vec u,\overrightarrow{OM}]=k\iff\begin{vmatrix}\alpha&x\\\beta&y\end{vmatrix}=k\iff\alpha y-\beta x=k. \]
 \end{methode}
 

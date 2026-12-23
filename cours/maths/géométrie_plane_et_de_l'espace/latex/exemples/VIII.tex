@@ -23,9 +23,9 @@ Déterminer la projection orthogonale de $M_0(1,0,1)$ sur le plan $\mathcal P:x+
 \item Le plan $\mathcal P$ admet pour vecteur normal $\vec n(1,2,-1)$, donc le projeté orthogonal $H(x,y,z)$ de $M_0$ sur $\mathcal P$ vérifie les conditions $H\in\mathcal P$ et $\overrightarrow{M_0H}\wedge\vec n=\vec 0$, ce qui se traduit par
 \[\begin{cases}x+2y-z=1\\-y-2z+2=0\\x+z-2=0\\2x-y-2=0\end{cases}\iff\begin{cases}x+2y-z=1\\z=2-x\\y=2x-2.\end{cases}\]
 On en déduit alors $x=\dfrac76$, $y=\dfrac13$, $z=\dfrac56$.
-\item Dans la suite, on note $K(x,y,z)$ le projeté orthogonal de $M_0$ sur $\mathcal D$. Il vérifie les conditions $H\in\mathcal D$ et $\overrightarrow{M_0K}\cdot\vec u=0$. Cela signifie d'une part qu'il existe $t\in\R$ tel que
+\item Dans la suite, on note $K(x,y,z)$ le projeté orthogonal de $M_0$ sur $\mathcal D$. Il vérifie les conditions $K\in\mathcal D$ et $\overrightarrow{M_0K}\cdot\vec u=0$. Cela signifie d'une part qu'il existe $t\in\R$ tel que
 \[\begin{cases}x=2+t\\y=1+2t\\z=t\end{cases}\]
-et d'autre part que $\overrightarrow{M_0K}\cdot\vec u=x+2y+z-2=0$. En reportant les coordonnées de $H$ dans la dernière équation obtenue, il vient $t=-\dfrac13$, ce qui donne $x=2-\dfrac13=\dfrac53$, $y=1-\dfrac23=\dfrac13$, $z=-\dfrac13$.
+et d'autre part que $\overrightarrow{M_0K}\cdot\vec u=x+2y+z-2=0$. En reportant les coordonnées de $K$ dans la dernière équation obtenue, il vient $t=-\dfrac13$, ce qui donne $x=2-\dfrac13=\dfrac53$, $y=1-\dfrac23=\dfrac13$, $z=-\dfrac13$.
 \end{itemize}
 
 % [R376]
@@ -42,9 +42,9 @@ Calculer la distance de $M_0(1,-2,2)$ à la droite
 \textit{Solution.}
 \begin{itemize}
 \item \textbf{Méthode 1 :} à l'aide de la paramétrisation, on obtient que la droite passe par le point $A(0,0,2)$ et qu'elle est dirigée par le vecteur $\vec u(1,-1,1)$. Avec $\overrightarrow{AM_0}(1,-2,0)$ et $\vec n=\overrightarrow{AM_0}\wedge\vec u$, de coordonnées $(-2,-1,1)$, on obtient
-\[d(M_0,\mathcal D)=\frac{\lVert\overrightarrow{AM_0}\wedge\vec u\rVert}{\lVert\vec u\rVert})=\frac{\lVert\vec n\rVert}{\sqrt3}=\frac{\sqrt6}{\sqrt3}=\sqrt2.\]
+\[d(M_0,\mathcal D)=\frac{\lVert\overrightarrow{AM_0}\wedge\vec u\rVert}{\lVert\vec u\rVert}=\frac{\lVert\vec n\rVert}{\sqrt3}=\frac{\sqrt6}{\sqrt3}=\sqrt2.\]
 \item \textbf{Méthode 2 :} si l'on note $H(x,y,z)$ le projeté orthogonal de $M_0$ sur $\mathcal D$, alors d'une part il existe $t_0\in\R$ tel que
-\[\begin{cases}x=t\\y=-t_0\\z=2+t_0\end{cases}\]
+\[\begin{cases}x=t_0\\y=-t_0\\z=2+t_0\end{cases}\]
 et d'autre part $\overrightarrow{M_0H}\cdot\vec u=0$, c'est-à-dire $x-y+z=5$. On obtient ainsi $t_0=1$, ce qui donne $x=1$, $y=-1$, $z=3$. On obtient alors, avec $\overrightarrow{M_0H}(0,1,1)$ :
 \[d(M_0,\mathcal D)=\lVert\overrightarrow{M_0H}\rVert=\sqrt2.\]
 \item \textbf{Méthode 3 :} $d(M_0,\mathcal D)$ est le minimum de la distance de $M_0$ à un point $M$ parcourant $\mathcal D$. Cette distance étant positive, elle sera minimale si, et seulement si, $d(M_0,\mathcal D)^2$ l'est. Or
@@ -75,7 +75,7 @@ Soit $\mathcal P$ le plan d'équation cartésienne $2x+y=3$ et $M_0(2,3,1)$. Cal
 d(M_0,\mathcal P)&=\frac{\bigl\lvert[\overrightarrow{BM_0},\overrightarrow{BC},\overrightarrow{BD}]\bigr\rvert}{\lVert\overrightarrow{BC}\wedge\overrightarrow{BD}\rVert}=\frac{\left\lvert\,\begin{vmatrix}0&-1&-3\\-1&1&1\\0&-3&1\end{vmatrix}\,\right\rvert}{\lVert\overrightarrow{BC}\wedge\overrightarrow{BD}\rVert}\\
 &=\frac{10}{2\sqrt{30}}=\frac{\sqrt{30}}{6}.
 \end{aligned}\]
-\item \textbf{Méthode 2 :} en remarquant que le vecteur $\vec n=\dfrac12\,\overrightarrow{BC}\wedge\overrightarrow{BD}$, de coordonnées $(2,5,1)$, est normal au plan $(ABC)$, on obtient
+\item \textbf{Méthode 2 :} en remarquant que le vecteur $\vec n=\dfrac12\,\overrightarrow{BC}\wedge\overrightarrow{BD}$, de coordonnées $(2,5,1)$, est normal au plan $(BCD)$, on obtient
 \[d(M_0,\mathcal P)=\frac{\lvert\overrightarrow{BM_0}\cdot\vec n\rvert}{\lVert\vec n\rVert}=\frac{\lvert-5\rvert}{\sqrt{30}}=\frac{\sqrt{30}}{6}.\]
 \end{itemize}
 \end{enumerate}
@@ -92,7 +92,7 @@ De la même façon, le plan $\mathcal P_2$ a pour équation cartésienne $-x+4y+
 \[\Delta:\begin{cases}x+8y+17z=10\\-x+4y+7z=13.\end{cases}\]
 La distance entre les deux droites est la distance entre les points $H_1$ et $H_2$, points d'intersection respectifs de $\mathcal D_1$ et $\Delta$, puis de $\mathcal D_2$ et $\Delta$. Les coordonnées $(x_{H_1},y_{H_1},z_{H_1})$ du point $H_1$ vérifient le système de quatre équations
 \[\begin{cases}2x_{H_1}+5y_{H_1}+z_{H_1}=9\\x_{H_1}+3y_{H_1}+2z_{H_1}=5\\x_{H_1}+8y_{H_1}+17z_{H_1}=10\\-x_{H_1}+4y_{H_1}+7z_{H_1}=13\end{cases}\iff\begin{cases}x_{H_1}=-\dfrac{53}{12}\\y_{H_1}=\dfrac{15}{4}\\z_{H_1}=-\dfrac{11}{12}.\end{cases}\]
-De la même façon, les coordonnées $(x_{H_2},y_{H_2},z_{H_2})$ du point $B$ vérifient les équations
+De la même façon, les coordonnées $(x_{H_2},y_{H_2},z_{H_2})$ du point $H_2$ vérifient les équations
 \[\begin{cases}2x_{H_2}+3y_{H_2}-3z_{H_2}=7\\x_{H_2}+2y_{H_2}-z_{H_2}=5\\x_{H_2}+8y_{H_2}+17z_{H_2}=10\\-x_{H_2}+4y_{H_2}+7z_{H_2}=13\end{cases}\iff\begin{cases}x_{H_2}=-\dfrac{17}{4}\\y_{H_2}=\dfrac{49}{12}\\z_{H_2}=-\dfrac{13}{12}.\end{cases}\]
 Finalement, la distance entre les droites $\mathcal D_1$ et $\mathcal D_2$ vaut $H_1H_2=\dfrac{1}{\sqrt6}$. On peut vérifier avec la formule
 \[d(\mathcal D_1,\mathcal D_2)=\frac{\bigl\lvert(\vec u_1\wedge\vec u_2)\cdot\overrightarrow{H_1H_2}\bigr\rvert}{\lVert\vec u_1\wedge\vec u_2\rVert}=\frac{1}{\sqrt6}.\]

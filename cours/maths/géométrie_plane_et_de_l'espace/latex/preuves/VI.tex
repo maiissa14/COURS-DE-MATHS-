@@ -26,7 +26,7 @@ Tout d'abord, le résultat est vrai si les vecteurs $\vec u$ et $\vec v$ sont co
 \end{itemize}
 Supposons dans la suite $\vec u$ et $\vec v$ non colinéaires. Le vecteur $\vec v$ se décompose sous la forme $\vec v=\lVert\vec v\rVert\cos(\vec u,\vec v)\,\vec k+\vec w$, où $\vec w=x\vec\imath+y\vec\jmath$ est un vecteur du plan $(Oxy)$ de norme $\lVert\vec v\rVert\sin(\vec u,\vec v)$. Posons $\vec n=\lVert\vec u\rVert(-y\vec\imath+x\vec\jmath)$ et montrons que $\vec u\wedge\vec v=\vec n$. Le vecteur $\vec n$ est orthogonal aux vecteurs $\vec u$ et $\vec v$ et vérifie :
 \[
-\lVert\vec n\rVert=\lVert\vec u\rVert\sqrt{x^2+y^2}=\lVert\vec u\rVert\,\bigl\lVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec w\bigr\rVert=\lVert\vec u\rVert\,\lVert\vec v\rVert\,\lvert\sin(\vec u,\vec v)\rvert.
+\lVert\vec n\rVert=\lVert\vec u\rVert\sqrt{x^2+y^2}=\lVert\vec u\rVert\,\lVert\vec w\rVert=\lVert\vec u\rVert\,\lVert\vec v\rVert\,\lvert\sin(\vec u,\vec v)\rvert.
 \]
 
 % [R271]
@@ -34,7 +34,7 @@ Supposons dans la suite $\vec u$ et $\vec v$ non colinéaires. Le vecteur $\vec 
 \textit{Figure à extraire : L5, p.~21, repère $(O,x,y,z)$ avec $\vec u$, $\vec v$, $\vec n$, $\vec w$ et les angles.}
 \end{center}
 
-De plus, la base $(\vec u,\vec v,\vec n)$ est directe puisque $\vec u$ et $\vec k$ sont colinéaires de même sens, que $(\vec\imath,\vec\jmath,\vec k)$ est directe et que les vecteurs $\vec w$ et $\vec n$ se déduisent respectivement de $\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\imath$ et de $\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\jmath$ par une même rotation dans le plan $(Oxy)$. Par définition, on a donc $\vec u\wedge\vec v=\vec n$, ce qui conclut.
+De plus, la base $(\vec u,\vec v,\vec n)$ est directe puisque $\vec u$ et $\vec k$ sont colinéaires de même sens, que $(\vec\imath,\vec\jmath,\vec k)$ est directe et que les vecteurs $\vec w$ et $\vec n$ se déduisent respectivement de $\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\imath$ et de $\lVert\vec u\rVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)\,\vec\jmath$ par une même rotation dans le plan $(Oxy)$. Par définition, on a donc $\vec u\wedge\vec v=\vec n$, ce qui conclut.
 
 % [R271]
 \begin{center}
@@ -50,7 +50,7 @@ De plus, la base $(\vec u,\vec v,\vec n)$ est directe puisque $\vec u$ et $\vec 
 \[
 \begin{aligned}
 \vec u\wedge(\lambda\vec v+\mu\vec w)&=\lVert\vec u\rVert\bigl((\lambda x+\mu x')\vec\jmath-(\lambda y+\mu y')\vec\imath\bigr)\\
-&=\lambda(\lVert\vec u\rVert(x\vec\jmath-y\vec\imath)+\mu\lVert\vec u\rVert(x'\vec\jmath-y'\vec\imath)\\
+&=\lambda\lVert\vec u\rVert(x\vec\jmath-y\vec\imath)+\mu\lVert\vec u\rVert(x'\vec\jmath-y'\vec\imath)\\
 &=\lambda\,\vec u\wedge\vec v+\mu\,\vec u\wedge\vec w.
 \end{aligned}
 \]
@@ -67,7 +67,7 @@ Le second point de la proposition est une conséquence directe de la propriété
 ={}&\lambda(\vec u\wedge\vec v)+\mu(\vec u\wedge\vec w),
 \end{aligned}
 \]
-ce qui nous donne l'antisymétrie et la linéarité par rapport à la première variable. Il suffit ensuite d'écrire :
+ce qui nous donne l'antisymétrie et la linéarité par rapport à la seconde variable. Il suffit ensuite d'écrire :
 \[
 \begin{aligned}
 (\lambda\vec u+\mu\vec v)\wedge\vec w&=-\vec w\wedge(\lambda\vec u+\mu\vec v)\\

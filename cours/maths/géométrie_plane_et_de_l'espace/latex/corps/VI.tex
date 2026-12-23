@@ -175,7 +175,7 @@ En particulier :
 
 % [R273]
 \begin{prop}{Expression analytique du produit vectoriel}{R273}
-Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base \textbf{orthonormée directe} de l'espace. Si $\vec u$ et $\vec u$ sont les vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$, alors
+Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base \textbf{orthonormée directe} de l'espace. Si $\vec u$ et $\vec v$ \corrsource sont les vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$, alors
 \[
 \vec u\wedge\vec v=(yz'-y'z)\,\vec\imath-(xz'-x'z)\,\vec\jmath+(xy'-x'y)\,\vec k,
 \]
@@ -276,9 +276,9 @@ Cette formule n'est pas à connaître par cœur, mais il faut savoir qu'elle exi
 
 % [R284]
 \begin{defn}{Produit mixte}{R284}
-Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. On appelle \textbf{produit mixte} de $\vec u$, $\vec v$ et $\vec w$ le réel noté $[\vec u,\vec v,\vec w]$ défini par
+Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace. On appelle \textbf{produit mixte} de $\vec u$, $\vec v$ et $\vec w$ le réel noté $[\vec u,\vec v,\vec w]$ défini par \corrsource
 \[
-[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v\cdot\vec w).
+[\vec u,\vec v,\vec w]=(\vec u\wedge\vec v)\cdot\vec w.
 \]
 \end{defn}
 
@@ -344,7 +344,7 @@ En particulier, le produit mixte est distributif par rapport à chacun des trois
 \[
 [\lambda\vec u,\vec v,\vec w]=[\vec u,\lambda\vec v,\vec w]=[\vec u,\vec v,\lambda\vec w]=\lambda[\vec u,\vec v,\vec w].
 \]
-Le produit vectoriel est trilinéaire et alternée (l'échange de deux vecteurs alterne le signe : $[\vec v,\vec u,\vec w]=-[\vec u,\vec v,\vec w]=[\vec w,\vec v,\vec u]$ par exemple).
+Le produit mixte \corrsource est trilinéaire et alterné (l'échange de deux vecteurs alterne le signe : $[\vec v,\vec u,\vec w]=-[\vec u,\vec v,\vec w]=[\vec w,\vec v,\vec u]$ par exemple).
 \end{prop}
 \principe{on écrit le produit mixte sous la forme $(\vec u\wedge\vec v)\cdot\vec w$, puis on utilise la bilinéarité du produit vectoriel et celle du produit scalaire.}
 \renvoipreuve{R292}

@@ -12,7 +12,7 @@ Soient $\vec u$ et $\vec v$ deux vecteurs de l'espace. On note $\mathrm{Vect}(\v
 \[ \mathrm{Vect}(\vec u,\vec v)=\{\lambda\vec u+\mu\vec v \mid (\lambda,\mu)\in\R^2\}. \]
 Un vecteur de la forme $\lambda\vec u+\mu\vec v$ est appelé une \textbf{combinaison linéaire} de $\vec u$ et $\vec v$.
 
-Soit $\vec u$ et $\vec v$ deux vecteurs non nuls, non coplanaires. On appelle \textbf{plan vectoriel engendré par $\vec u$ et $\vec v$}, et on note $\mathrm{Vect}(\vec u,\vec v)$, l'ensemble des vecteurs coplanaires avec $\vec u$ et $\vec v$, c'est-à-dire l'ensemble des combinaisons linéaires des vecteurs $\vec u$ et $\vec v$. (Lorsque les vecteurs $\vec u$ et $\vec v$ ne sont pas colinéaires, $\mathrm{Vect}(\vec u,\vec v)$ est appelé plan vectoriel.)
+Soit $\vec u$ et $\vec v$ deux vecteurs non nuls, non colinéaires \corrsource. On appelle \textbf{plan vectoriel engendré par $\vec u$ et $\vec v$}, et on note $\mathrm{Vect}(\vec u,\vec v)$, l'ensemble des vecteurs coplanaires avec $\vec u$ et $\vec v$, c'est-à-dire l'ensemble des combinaisons linéaires des vecteurs $\vec u$ et $\vec v$. (Lorsque les vecteurs $\vec u$ et $\vec v$ ne sont pas colinéaires, $\mathrm{Vect}(\vec u,\vec v)$ est appelé plan vectoriel.)
 \end{defn}
 
 % [R309]
@@ -71,14 +71,14 @@ Un plan $\mathcal P$ de l'espace est entièrement déterminé :
 \begin{enumerate}[label=(\roman*)]
 \item soit par la donnée d'un point $A$ et de deux vecteurs $\vec u$ et $\vec v$ non nuls, non colinéaires (dits directeurs) : $\mathcal P=A+\mathrm{Vect}(\vec u,\vec v)$ est l'ensemble des points $M$ pour lesquels le vecteur $\overrightarrow{AM}$ est coplanaire avec les vecteurs $\vec u$ et $\vec v$ :
 \[ M\in\mathcal P\iff[\overrightarrow{AM},\vec u,\vec v]=0 ; \]
-\item soit par la donnée de trois points distincts et non alignés $A$, $B$ et $C$ : $\mathcal P=A+\mathrm{Vect}(\overrightarrow{AB},\overrightarrow{AC})$ est l'ensemble des points $M$ tels que les points $\overrightarrow{AM}$, $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont coplanaires :
+\item soit par la donnée de trois points distincts et non alignés $A$, $B$ et $C$ : $\mathcal P=A+\mathrm{Vect}(\overrightarrow{AB},\overrightarrow{AC})$ est l'ensemble des points $M$ tels que les vecteurs \corrsource $\overrightarrow{AM}$, $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont coplanaires :
 \[ M\in\mathcal P\iff[\overrightarrow{AM},\overrightarrow{AB},\overrightarrow{AC}]=0 ; \]
 \item soit par la donnée d'un point $A$ et d'un vecteur normal $\vec n\neq\vec 0$ :
 \[ M\in\mathcal P\iff\overrightarrow{AM}\cdot\vec n=0. \]
 \end{enumerate}
-En particulier, soit $\mathcal P$ le plan passant par $A$, dirigé par $(\vec u,\vec v)$, de vecteur normal $\vec n$. Pour tout point $M$ du plan, on a
+En particulier, soit $\mathcal P$ le plan passant par $A$, dirigé par $(\vec u,\vec v)$, de vecteur normal $\vec n$. Pour tout point $M$ de l'espace \corrsource, on a
 \[ \begin{aligned}
-M\in\mathcal P &\iff \overrightarrow{AM},\ \vec u \text{ et } \vec v \text{ sont colinéaires} \iff [\overrightarrow{AM},\vec u,\vec v]=0\\
+M\in\mathcal P &\iff \overrightarrow{AM},\ \vec u \text{ et } \vec v \text{ sont coplanaires \corrsource} \iff [\overrightarrow{AM},\vec u,\vec v]=0\\
 &\iff \overrightarrow{AM}\text{ et }\vec n\text{ sont orthogonaux} \iff \overrightarrow{AM}\cdot\vec n=0.
 \end{aligned} \]
 \end{prop}
@@ -93,7 +93,7 @@ Quand on demande de « \textbf{déterminer un plan de l'espace} », on attend : 
 \subsubsection{Représentation paramétrique}
 
 % [R317]
-\begin{thm}{Équations paramétriques d'une droite}{R317}
+\begin{thm}{Équations paramétriques d'un plan}{R317}
 Soient $(O;\vec\imath,\vec\jmath,\vec k)$ un repère quelconque de l'espace (en particulier un repère orthonormé direct), $A(x_A,y_A,z_A)$ un point, et $\vec u(\alpha,\beta,\gamma)\neq\vec 0$, $\vec v(\alpha',\beta',\gamma')\neq\vec 0$ deux vecteurs non colinéaires. Soit $\mathcal P=A+\mathrm{Vect}(\vec u,\vec v)$. Alors, pour tout point $M(x,y,z)$ :
 \[ M\in\mathcal P \iff \exists (s,t)\in\R^2,\quad
 \left\{\begin{aligned}
@@ -101,7 +101,7 @@ x&=x_A+s\alpha+t\alpha'\\
 y&=y_A+s\beta+t\beta'\\
 z&=z_A+s\gamma+t\gamma'
 \end{aligned}\right. \]
-c'est-à-dire $M=A+s\vec u+t\vec v$. Tout plan admet ainsi un système d'équations paramétriques de cette forme, appelé \textbf{représentation paramétrique} (ou paramétrage) du plan.
+c'est-à-dire $M=A+s\vec u+t\vec v$. Tout plan admet ainsi un système d'équations paramétriques de cette forme, appelé \textbf{représentation paramétrique} (ou paramétrage) du plan. \corrsource
 \end{thm}
 \principe{traduire $M\in\mathcal P$ par la coplanarité de $\overrightarrow{AM}$, $\vec u$ et $\vec v$ ; écrire $\overrightarrow{AM}$ comme combinaison linéaire de $\vec u$ et $\vec v$ ; passer aux coordonnées.}
 \renvoipreuve{R317}
@@ -147,7 +147,7 @@ Soit $(a,b,c,d)\in\R^4$.
 
 % [R321]
 \begin{encadre}{Remarque}
-Tout plan passant par l'origine a une équation cartésienne de la forme $ax+by+cz=0$. Toute équation de la forme $ax+by+cz=0$ avec $(a,b,0)\neq(0,0,0)$ est celle d'un plan passant par l'origine.
+Tout plan passant par l'origine a une équation cartésienne de la forme $ax+by+cz=0$. Toute équation de la forme $ax+by+cz=0$ avec $(a,b,c)\neq(0,0,0)$ est celle d'un plan passant par l'origine \corrsource.
 \end{encadre}
 
 % [R322]
@@ -195,7 +195,7 @@ On note $\mathcal D=A+\mathrm{Vect}(\vec u)$ et l'on dit que $\mathcal D$ est la
 \begin{prop}{Caractérisations d'une droite de l'espace}{R333}
 Une droite $\mathcal D$ de l'espace est entièrement déterminée :
 \begin{enumerate}[label=(\roman*)]
-\item soit par la donnée de deux points non alignés $A$ et $B$ : $\mathcal D=A+\mathrm{Vect}(\overrightarrow{AB})$ est l'ensemble des points $M$ tels que les vecteurs $\overrightarrow{AM}$ et $\overrightarrow{AB}$ sont colinéaires ;
+\item soit par la donnée de deux points distincts \corrsource $A$ et $B$ : $\mathcal D=A+\mathrm{Vect}(\overrightarrow{AB})$ est l'ensemble des points $M$ tels que les vecteurs $\overrightarrow{AM}$ et $\overrightarrow{AB}$ sont colinéaires ;
 \item soit par la donnée d'un point $A$ et d'un vecteur $\vec u$ non nul : $\mathcal D=A+\mathrm{Vect}(\vec u)$ est l'ensemble des points $M$ tels que les vecteurs $\overrightarrow{AM}$ et $\vec u$ sont colinéaires ;
 \item soit par la donnée de deux plans non parallèles (sécants) $\mathcal P$ et $\mathcal P'$ : $\mathcal D$ est l'ensemble des points $M$ appartenant à la fois à $\mathcal P$ et à $\mathcal P'$.
 \end{enumerate}
@@ -344,11 +344,11 @@ Soient $\mathcal D=A+\mathrm{Vect}(\vec u)$ une droite et $\mathcal P$ un plan d
 
 % [R352]
 \begin{prop}{Positions relatives de deux droites de l'espace}{R352}
-Soient $\mathcal D_1=A+\mathrm{Vect}(\vec u)$ et $\mathcal D_2=B+\mathrm{Vect}(\vec v)$ deux droites de l'espace. Alors :
+Soient $\mathcal D_1=A+\mathrm{Vect}(\vec u)$ et $\mathcal D_2=B+\mathrm{Vect}(\vec v)$ deux droites de l'espace. Alors \corrsource :
 \begin{enumerate}[label=(\roman*)]
-\item $\mathcal D\parallel\mathcal D'\iff\vec u\wedge\vec v=\vec 0$ (les vecteurs directeurs sont colinéaires) ;
-\item $\mathcal D\perp\mathcal D'\iff\vec u\cdot\vec v=0$ (les vecteurs directeurs sont orthogonaux) ;
-\item $\mathcal D$ et $\mathcal D'$ sont coplanaires $\iff[\overrightarrow{AB},\vec u,\vec v]=0$.
+\item $\mathcal D_1\parallel\mathcal D_2\iff\vec u\wedge\vec v=\vec 0$ (les vecteurs directeurs sont colinéaires) ;
+\item $\mathcal D_1\perp\mathcal D_2\iff\vec u\cdot\vec v=0$ (les vecteurs directeurs sont orthogonaux) ;
+\item $\mathcal D_1$ et $\mathcal D_2$ sont coplanaires $\iff[\overrightarrow{AB},\vec u,\vec v]=0$.
 \end{enumerate}
 \end{prop}
 \renvoimethode{R352}{positions relatives de deux droites}

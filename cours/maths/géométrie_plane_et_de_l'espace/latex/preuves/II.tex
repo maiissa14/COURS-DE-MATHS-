@@ -51,7 +51,7 @@ La formule de polarisation s'en déduit immédiatement.
   Alors $P$ est un trinôme du second degré puisque $\lVert\vec v\rVert^2\neq0$, et pour tout $t\in\R$, $P(t)\geqslant0$. Cela signifie que son discriminant $\Delta$ vérifie :
   \[\Delta=4\left((\vec u\cdot\vec v)^2-\lVert\vec u\rVert^2\times\lVert\vec v\rVert^2\right)\leqslant0.\]
   On en déduit $(\vec u\cdot\vec v)^2\leqslant\lVert\vec u\rVert^2\times\lVert\vec v\rVert^2$, puis finalement :
-  \[\lvert\vec u\cdot\vec v\rvert\leqslant\lVert\vec u\rVert^2\times\lVert\vec v\rVert.\]
+  \[\lvert\vec u\cdot\vec v\rvert\leqslant\lVert\vec u\rVert\times\lVert\vec v\rVert.\]
   \item Le cas d'égalité correspond au cas où $\Delta=0$, c'est-à-dire quand il existe un réel $\lambda$ tel que $\lVert\vec u+\lambda\vec v\rVert^2=0$, ce qui correspond bien au cas où $\vec u$ et $\vec v$ sont liés.
 \end{itemize}
 \finpreuve
@@ -59,7 +59,7 @@ La formule de polarisation s'en déduit immédiatement.
 % [R71]
 \preuve{Proposition~\ref{e:R71}}{R71}
 En utilisant l'inégalité de Cauchy-Schwarz (proposition~\ref{e:R70}), on obtient immédiatement :
-\[\begin{aligned}\lVert\vec u+\vec v\rVert^2&=(\vec u+\vec v)\cdot(\vec u+\vec v)=\lVert\vec u\rVert^2+2(\vec u\cdot\vec v)+\lVert\vec v\rVert^2\\&\leqslant\lVert\vec u\rVert^2+2\lVert\vec u\rVert\times\lVert\vec v\rVert+\lVert\vec v\rVert^2=(\lVert\vec u\rVert+\lVert\vec u\rVert)^2.\end{aligned}\]
+\[\begin{aligned}\lVert\vec u+\vec v\rVert^2&=(\vec u+\vec v)\cdot(\vec u+\vec v)=\lVert\vec u\rVert^2+2(\vec u\cdot\vec v)+\lVert\vec v\rVert^2\\&\leqslant\lVert\vec u\rVert^2+2\lVert\vec u\rVert\times\lVert\vec v\rVert+\lVert\vec v\rVert^2=(\lVert\vec u\rVert+\lVert\vec v\rVert)^2.\end{aligned}\]
 On obtient de plus qu'il y a égalité si, et seulement si, $\vec u\cdot\vec v=\lVert\vec u\rVert\times\lVert\vec v\rVert$, c'est-à-dire si, et seulement si, $\vec u$ et $\vec v$ sont colinéaires (d'après l'inégalité de Cauchy-Schwarz) et de même sens : il existe $\lambda\geqslant0$ tel que $\vec u=\lambda\vec v$ ou $\vec v=\lambda\vec u$ (puisque le second membre de l'égalité est positif).
 \finpreuve
 
@@ -68,7 +68,7 @@ On obtient de plus qu'il y a égalité si, et seulement si, $\vec u\cdot\vec v=\
 Si l'un des deux vecteurs est nul, la proposition découle de la définition. Supposons maintenant que les deux vecteurs sont non nuls.
 \begin{itemize}
   \item ($\Longrightarrow$) Supposons que les vecteurs $\vec u$ et $\vec v$ sont colinéaires. Alors $(\vec u,\vec v)=0\ [\pi]$ et par suite $[\vec u,\vec v]=\lVert\vec u\rVert\,\lVert\vec v\rVert\sin(\vec u,\vec v)=0$.
-  \item ($\Longleftarrow$) Réciproquement, si $[\vec u,\vec v]=0$, alors $\sin(\vec u,\vec v)=0$ puisque $\vec u\neq\vec 0$ et $\vec v\neq\vec 0$. Autrement dit, $\vec u,\vec v)=0\ [\pi]$, ce qui signifie que les vecteurs $\vec u$ et $\vec v$ sont colinéaires.
+  \item ($\Longleftarrow$) Réciproquement, si $[\vec u,\vec v]=0$, alors $\sin(\vec u,\vec v)=0$ puisque $\vec u\neq\vec 0$ et $\vec v\neq\vec 0$. Autrement dit, $(\vec u,\vec v)=0\ [\pi]$, ce qui signifie que les vecteurs $\vec u$ et $\vec v$ sont colinéaires.
 \end{itemize}
 \finpreuve
 

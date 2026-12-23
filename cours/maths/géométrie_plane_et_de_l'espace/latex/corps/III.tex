@@ -319,7 +319,7 @@ Soient $a$, $b$ et $c$ trois réels tels que $(a,b)\neq(0,0)$. Dans un repère q
 
 % [R144]
 \begin{defn}{Projeté orthogonal d'un point sur une droite}{R144}
-Soient $\mathcal D$ une droite et $M_0$ un point de l'espace. La droite passant par $M_0$ et perpendiculaire à la droite $\mathcal D$ coupe celle-ci en un point $H$ appelé \textbf{projeté orthogonal} du point $M_0$ sur la droite $\mathcal D$.
+Soient $\mathcal D$ une droite et $M_0$ un point du plan \corrsource. La droite passant par $M_0$ et perpendiculaire à la droite $\mathcal D$ coupe celle-ci en un point $H$ appelé \textbf{projeté orthogonal} du point $M_0$ sur la droite $\mathcal D$.
 
 Le point $H$ est uniquement déterminé par les deux conditions : $H\in\mathcal D$ et $\overrightarrow{HM_0}$ orthogonal à $\vec{\mathcal D}$.
 \end{defn}
@@ -345,8 +345,8 @@ Cela permet de déterminer les coordonnées de $H$ si besoin.
 
 \begin{encadre}{Remarque}
 \begin{itemize}[nosep]
-\item Si le vecteur normal $\vec n$ à $\mathcal D$ est unitaire, alors $\overrightarrow{M_0H}=\vec n\cdot\overrightarrow{M_0A}$.
-\item Si le vecteur directeur $\vec u$ de $\mathcal D$ est unitaire, alors $\overrightarrow{AH}=\vec u\cdot\overrightarrow{AM_0}$.
+\item Si le vecteur normal $\vec n$ à $\mathcal D$ est unitaire, alors $\overrightarrow{M_0H}=(\vec n\cdot\overrightarrow{M_0A})\,\vec n$ \corrsource.
+\item Si le vecteur directeur $\vec u$ de $\mathcal D$ est unitaire, alors $\overrightarrow{AH}=(\vec u\cdot\overrightarrow{AM_0})\,\vec u$ \corrsource.
 \end{itemize}
 \end{encadre}
 
@@ -386,10 +386,10 @@ Le plan est muni d'un repère \textbf{orthonormé}. Soient $(a,b)\in\R^2\setminu
 
 % [R155]
 \begin{prop}{Distance par le produit mixte ou par un vecteur normal}{R155}
-Soient $\mathcal D=A+\mathrm{Vect}(\vec u)$ une droite, $M_0$ un point du plan et $H$ son projeté orthogonal sur $\mathcal D$. Alors $\big|[\vec u,\overrightarrow{AM_0}]\big|=\lVert\vec u\rVert\,M_0H$, donc la distance de $M_0$ à $\mathcal D$ est donnée par :
-\[ d(A,\mathcal D)=\frac{\big|[\vec u,\overrightarrow{AM_0}]\big|}{\lVert\vec u\rVert}. \]
+Soient $\mathcal D=A+\mathrm{Vect}(\vec u)$ une droite, $M_0$ un point du plan et $H$ son projeté orthogonal sur $\mathcal D$. Alors $\big|[\vec u,\overrightarrow{AM_0}]\big|=\lVert\vec u\rVert\,M_0H$, donc la distance de $M_0$ à $\mathcal D$ est donnée par \corrsource :
+\[ d(M_0,\mathcal D)=\frac{\big|[\vec u,\overrightarrow{AM_0}]\big|}{\lVert\vec u\rVert}. \]
 Si $\vec n$ est un vecteur normal à $\mathcal D$, on a aussi :
-\[ d(A,\mathcal D)=\frac{\big|\vec n\cdot\overrightarrow{AM_0}\big|}{\lVert\vec n\rVert}. \]
+\[ d(M_0,\mathcal D)=\frac{\big|\vec n\cdot\overrightarrow{AM_0}\big|}{\lVert\vec n\rVert}. \]
 \end{prop}
 \principe{calculer de deux façons l'aire du parallélogramme construit sur $\vec u$ et $\overrightarrow{AM_0}$ ; puis choisir le vecteur directeur associé à $\vec n$, de même norme, pour remplacer le produit mixte par un produit scalaire.}
 \renvoipreuve{R155}

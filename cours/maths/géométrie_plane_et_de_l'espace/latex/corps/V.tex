@@ -92,7 +92,7 @@ Soit $(\vec\imath,\vec\jmath,\vec k)$ une base de l'espace. On dit que c'est :
 
 % [R209]
 \begin{defn}{Repère de l'espace}{R209}
-On appelle repère cartésien du plan tout quadruplet $\mathcal R=(O,\vec\imath,\vec\jmath,\vec k)$ où $O$ est un point quelconque de l'espace, appelé \textbf{origine}, et $(\vec\imath,\vec\jmath,\vec k)$ une base de l'espace (trois vecteurs non coplanaires).
+On appelle repère cartésien de l'espace \corrsource tout quadruplet $\mathcal R=(O,\vec\imath,\vec\jmath,\vec k)$ où $O$ est un point quelconque de l'espace, appelé \textbf{origine}, et $(\vec\imath,\vec\jmath,\vec k)$ une base de l'espace (trois vecteurs non coplanaires).
 
 Le repère est dit \textbf{orthonormé} lorsque la base $(\vec\imath,\vec\jmath,\vec k)$ est orthonormée, et \textbf{orthonormé direct} lorsque cette base est orthonormée directe.
 \end{defn}
@@ -283,7 +283,7 @@ En particulier $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$ 
 
 % [R238]
 \begin{prop}{Expression dans une base orthonormée}{R238}
-Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base orthonormée de l'espace. Si $\vec u$ et $\vec u$ sont les vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$, alors
+Soit $\mathcal B=(\vec\imath,\vec\jmath,\vec k)$ une base orthonormée de l'espace. Si $\vec u$ et $\vec v$ \corrsource sont les vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans $\mathcal B$, alors
 \[\vec u\cdot\vec v=xx'+yy'+zz'\qquad\text{et}\qquad\lVert\vec u\rVert=\sqrt{x^2+y^2+z^2}.\]
 \end{prop}
 \principe{écrire les deux vecteurs dans la base ; développer par bilinéarité ; simplifier avec les produits scalaires des vecteurs de base.}
@@ -317,8 +317,8 @@ Pour tous vecteurs $\vec u$ et $\vec v$ de l'espace :
 
 % [R242]
 \begin{encadre}{Remarque}
-Relation de Pythagore :
-\[\vec u\perp\vec v\iff\lVert\vec u+\vec v\rVert=\lVert\vec u\rVert^2+\lVert\vec v\rVert^2.\]
+Relation de Pythagore \corrsource :
+\[\vec u\perp\vec v\iff\lVert\vec u+\vec v\rVert^2=\lVert\vec u\rVert^2+\lVert\vec v\rVert^2.\]
 \end{encadre}
 
 % [R243]
@@ -391,5 +391,5 @@ Soit $\mathcal B=(\vec\imath,\vec\jmath)$ une base orthonormée du plan. Soient 
 
 % [R252]
 \begin{thm}{Inverse d'une matrice de base orthonormée (hors programme PTSI)}{R252}
-Soit $A=\begin{pmatrix}a&a'\\b&b'\end{pmatrix}$ la matrice dont les colonnes sont les coordonnées de deux vecteurs $\vec\imath=\begin{pmatrix}a\\b\end{pmatrix}$ et $\vec\jmath=\begin{pmatrix}a'\\b'\end{pmatrix}$ formant une \textbf{base orthonormée}. Alors $A$ est inversible et $A^{-1}={}^{t}\!A$.
+Soit $A=\begin{pmatrix}a&a'\\b&b'\end{pmatrix}$ la matrice dont les colonnes sont les coordonnées de deux vecteurs $\vec\imath'=\begin{pmatrix}a\\b\end{pmatrix}$ et $\vec\jmath'=\begin{pmatrix}a'\\b'\end{pmatrix}$ \corrsource formant une \textbf{base orthonormée}. Alors $A$ est inversible et $A^{-1}={}^{t}\!A$.
 \end{thm}
