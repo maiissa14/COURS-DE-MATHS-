@@ -56,3 +56,9 @@ FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste aprè
 
 ## Hors programme
 - Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R137, R138.
+
+## Ajouts de la source L6 (R335 à R350)
+- Hors programme PTSI et PT : R341, R345, R346, R348 et le cas d'égalité de R350.
+- Changements de notation : E_i devient F_i, x_i devient u_i ; familles indexées par un ensemble fini I (R335, R340, R341, R345, R346) ou I (R348), annoncé dans le cours ; p (nombre de paquets) devient r.
+- Non repris : renvois de L6 à ses exercices et à ses pages (D11). La remarque dim E = somme des dim F_i (L6 p7) est déjà dans R141.
+- Aucune erreur de source relevée dans la partie II, aucun énoncé complété, aucune nouvelle figure.

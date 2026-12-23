@@ -52,12 +52,21 @@ De plus, si $\displaystyle\sum_{i=1}^p\lambda_iu_i=\sum_{i=p+1}^n\mu_iu_i$, on o
 En conclusion $E=F\oplus G$ : on a construit au moins un supplémentaire de $F$ dans $E$.
 \finpreuve
 
-% [R118]
+% [R118,R338]
 \preuve{Propriété~\ref{e:R118}}{R118}
-On montre que l'ensemble $F_1+\dots+F_m$ est non vide et stable par combinaison linéaire.
+\textit{Première preuve.} On montre que l'ensemble $F_1+\dots+F_m$ est non vide et stable par combinaison linéaire.
+
+\textit{Deuxième preuve.}
+\begin{itemize}
+\item La somme $F_1+\dots+F_m$ est l'image de l'application suivante, dont la linéarité est immédiate :
+\[\Phi:\prod_{i=1}^mF_i\to E,\quad(u_1,\dots,u_m)\mapsto\sum_{i=1}^mu_i.\]
+C'est donc un sous-espace vectoriel de $E$.
+\item Elle contient chacun des $F_i$ : si l'on fixe $i_0\in\intn{1}{m}$, tout vecteur $x\in F_{i_0}$ s'écrit $x=\sum_{i=1}^mu_i$ avec $u_{i_0}=x$ et $u_i=0_E$ pour tout $i\neq i_0$.
+\item Si $H$ est un sous-espace vectoriel de $E$ contenant chacun des $F_i$, alors, pour toute famille $(u_1,\dots,u_m)\in F_1\times\dots\times F_m$, on a $u_i\in H$ pour tout $i$, donc $\sum_{i=1}^mu_i\in H$. Par conséquent, $H$ contient $F_1+\dots+F_m$.
+\end{itemize}
 \finpreuve
 
-% [R122]
+% [R122,R342]
 \preuve{Théorème~\ref{e:R122}}{R122}
 \textit{Première preuve.} Soit $F=F_1+F_2+\dots+F_m$.
 
@@ -72,6 +81,32 @@ Or $0_E$ se décompose de manière unique selon les $F_i$ et $0_E=0_E+\dots+0_E$
 Réciproquement, on suppose que le vecteur nul se décompose de manière unique relativement à la somme $F_1+\dots+F_m$. On considère alors deux décompositions d'un vecteur $x$ :
 \[x=u_1+\dots+u_m=u'_1+\dots+u'_m\in F_1+\dots+F_m\implies(u_1-u'_1)+\dots+(u_m-u'_m)=0_E.\]
 On obtient par hypothèse : $\forall i\in\intn{1}{m}$, $u_i-u'_i=0_E$, c'est-à-dire $u_i=u'_i$.
+
+\textit{Troisième preuve.} Considérons l'application linéaire
+\[\Phi:\prod_{i=1}^mF_i\to\sum_{i=1}^mF_i,\quad(u_1,\dots,u_m)\mapsto\sum_{i=1}^mu_i.\]
+La somme $F_1+\dots+F_m$ est directe si et seulement si $\Phi$ est injective, ce qui revient à dire que son noyau est réduit au vecteur nul.
+\finpreuve
+
+% [R124,R344]
+\preuve{Propriété~\ref{e:R124}}{R124}
+Soit $(u_1,\dots,u_m)\in F_1\times\dots\times F_m$ une famille de vecteurs non nuls, la somme $F_1+\dots+F_m$ étant directe. Si $(\lambda_1,\dots,\lambda_m)\in\K^m$ vérifie $\sum_{i=1}^m\lambda_iu_i=0_E$, alors, comme $\lambda_iu_i\in F_i$ pour tout $i\in\intn{1}{m}$, le caractère direct de la somme assure que $\lambda_iu_i=0_E$ pour tout $i$, puis, le vecteur $u_i$ étant non nul, que $\lambda_i=0$.
+\finpreuve
+
+% [R345]
+\preuve{Propriété~\ref{e:R345}}{R345}
+Notons $\displaystyle F=\sum_{i\in I_1}F_i$ et $\displaystyle G=\sum_{i\in I_2}F_i$.
+\begin{itemize}
+\item Supposons la somme $\displaystyle\sum_{i\in I}F_i$ directe.
+\begin{itemize}
+\item Une « sous-somme » d'une somme directe est directe : les deux sommes $\displaystyle\sum_{i\in I_1}F_i$ et $\displaystyle\sum_{i\in I_2}F_i$ sont donc directes.
+\item Prouvons que $F$ et $G$ sont en somme directe. Soit $x\in F\cap G$ ; montrons que $x=0_E$. Il existe $\displaystyle(u_i)_{i\in I}\in\prod_{i\in I}F_i$ tel que $x=\sum_{i\in I_1}u_i$ et $x=\sum_{i\in I_2}u_i$, ce qui donne
+\[0_E=x-x=\sum_{i\in I_1}u_i+\sum_{i\in I_2}(-u_i).\]
+La somme $\displaystyle\sum_{i\in I}F_i$ est directe et $I$ est la réunion disjointe de $I_1$ et $I_2$ ; on en déduit que $u_i=0_E$ pour tout $i\in I_1$ et $-u_i=0_E$ pour tout $i\in I_2$. Ainsi $u_i=0_E$ pour tout $i\in I$, donc $x=0_E$.
+\end{itemize}
+\item Réciproquement, supposons que les sommes $\displaystyle\sum_{i\in I_1}F_i$, $\displaystyle\sum_{i\in I_2}F_i$ et $F+G$ soient directes. Soit $\displaystyle(u_i)_{i\in I}\in\prod_{i\in I}F_i$ tel que $\displaystyle\sum_{i\in I}u_i=0_E$. On a alors
+\[\underbrace{\sum_{i\in I_1}u_i}_{\in F}+\underbrace{\sum_{i\in I_2}u_i}_{\in G}=0_E.\]
+Comme $F$ et $G$ sont en somme directe, $\displaystyle\sum_{i\in I_1}u_i=\sum_{i\in I_2}u_i=0_E$. Puis, les sommes $\displaystyle\sum_{i\in I_1}F_i$ et $\displaystyle\sum_{i\in I_2}F_i$ étant directes, on obtient $u_i=0_E$ pour tout $i\in I$, d'où le résultat.
+\end{itemize}
 \finpreuve
 
 % [R132]
@@ -79,11 +114,31 @@ On obtient par hypothèse : $\forall i\in\intn{1}{m}$, $u_i-u'_i=0_E$, c'est-à-
 C'est un cas particulier de la caractérisation du théorème~\ref{e:R122}, quand $F=E$.
 \finpreuve
 
-% [R136]
+% [R136,R349]
 \preuve{Propriété~\ref{e:R136}}{R136}
-Soient $E$ un \K-espace vectoriel de dimension finie $n\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$ : $E=F_1\oplus\dots\oplus F_m$. Pour tout $i\in\intn{1}{m}$, soit $\mathcal B_i$ une base de $F_i$, et soit $\mathcal B$ la concaténation des $\mathcal B_i$. Montrons que $\mathcal B$ est une base de $E$.
+\textit{Première preuve.} Soient $E$ un \K-espace vectoriel de dimension finie $n\in\N^*$ et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$ : $E=F_1\oplus\dots\oplus F_m$. Pour tout $i\in\intn{1}{m}$, soit $\mathcal B_i$ une base de $F_i$, et soit $\mathcal B$ la concaténation des $\mathcal B_i$. Montrons que $\mathcal B$ est une base de $E$.
 
 Tout vecteur de $E$ se décompose de façon unique comme somme de vecteurs des $F_i$. Or, pour tout $i\in\intn{1}{m}$, les vecteurs de $F_i$ se décomposent de façon unique comme combinaison linéaire des vecteurs de $\mathcal B_i$, donc de vecteurs de $\mathcal B$. Donc tout vecteur de $E$ se décompose de façon unique comme combinaison linéaire des vecteurs de $\mathcal B$.
+
+\textit{Deuxième preuve.} Pour tout $i\in\intn{1}{m}$, considérons une base $\mathcal B_i=(e_1^i,\dots,e_{d_i}^i)$ de $F_i$ et montrons que la famille
+\[\mathcal B=(e_1^1,\dots,e_{d_1}^1,\dots,e_1^m,\dots,e_{d_m}^m)\]
+est une base de $E$.
+
+\textit{Caractère générateur.} Pour tout $i\in\intn{1}{m}$, la famille $\mathcal B_i$ étant une sous-famille de $\mathcal B$, on a $\mathrm{Vect}(\mathcal B_i)\subset\mathrm{Vect}(\mathcal B)$, c'est-à-dire $F_i\subset\mathrm{Vect}(\mathcal B)$. Par conséquent $\displaystyle\bigoplus_{i=1}^mF_i\subset\mathrm{Vect}(\mathcal B)$, c'est-à-dire $E\subset\mathrm{Vect}(\mathcal B)$ (et donc il y a égalité).
+
+\textit{Liberté.} Soit $(\alpha_j^{(i)})_{1\le i\le m,\,1\le j\le d_i}$ une famille de scalaires telle que $\displaystyle\sum_{i=1}^m\sum_{j=1}^{d_i}\alpha_j^{(i)}e_j^i=0_E$. Pour tout $i\in\intn{1}{m}$, posons $\displaystyle u_i=\sum_{j=1}^{d_i}\alpha_j^{(i)}e_j^i$. On a alors $\displaystyle\sum_{i=1}^m\underbrace{u_i}_{\in F_i}=0_E$. La somme $\displaystyle\bigoplus_{i=1}^mF_i$ étant directe, on a $u_i=0_E$ pour tout $i$, c'est-à-dire $\displaystyle\sum_{j=1}^{d_i}\alpha_j^{(i)}e_j^i=0_E$. Par liberté des familles $\mathcal B_1,\dots,\mathcal B_m$, tous les scalaires $\alpha_j^{(i)}$ sont nuls. D'où la liberté de la famille $\mathcal B$.
+\finpreuve
+
+% [R348]
+\preuve{Propriété~\ref{e:R348}}{R348}
+\begin{itemize}
+\item Soit $x\in E$. Le vecteur $x$ est combinaison linéaire des éléments de la base $\mathcal B$ : on peut trouver des scalaires $(\alpha_i)_{i\in I}$ tels que $x=\sum_{i\in I}\alpha_ie_i$. Puisque $(I_1,\dots,I_r)$ forme un recouvrement disjoint de $I$, on peut écrire
+\[x=\sum_{k=1}^r\underbrace{\sum_{i\in I_k}\alpha_ie_i}_{\in F_k},\]
+ce qui prouve que $\displaystyle x\in\sum_{k=1}^rF_k$. On a donc $\displaystyle\sum_{k=1}^rF_k=E$.
+\item Montrons que la somme est directe. Soit $(u_1,\dots,u_r)\in F_1\times\dots\times F_r$ tel que $\sum_{k=1}^ru_k=0_E$. Pour tout $k\in\intn{1}{r}$, par définition de $F_k$, il existe des scalaires $(\alpha_i)_{i\in I_k}$ tels que $u_k=\sum_{i\in I_k}\alpha_ie_i$. La relation s'écrit alors
+\[\sum_{k=1}^r\Big(\sum_{i\in I_k}\alpha_ie_i\Big)=0_E,\]
+c'est-à-dire, puisque $(I_1,\dots,I_r)$ forme un recouvrement disjoint de $I$, $\sum_{i\in I}\alpha_ie_i=0_E$. Par liberté de la famille $(e_i)_{i\in I}$, tous les coefficients $\alpha_i$ sont nuls, donc tous les $u_k$ sont nuls. D'où le caractère direct de la somme $F_1+\dots+F_r$.
+\end{itemize}
 \finpreuve
 
 % [R138]
@@ -95,6 +150,17 @@ Notons $0_E=u_1+\dots+u_n$ avec $u_1\in\mathrm{Vect}(\mathcal B_1),\dots,u_n\in\
 
 % [R141]
 \preuve{Corollaire~\ref{e:R141}}{R141}
-Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$. De façon immédiate, $\displaystyle\dim E=\dim\bigoplus_{i=1}^mF_i$. Soit $\mathcal B$ une base adaptée à la décomposition en somme directe de $E$. Notons $\mathcal B=(\mathcal B_1,\dots,\mathcal B_m)$ où, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ est une base de $F_i$ (donc $\dim F_i=\mathrm{Card}\,\mathcal B_i$). Or $\mathrm{Card}\,\mathcal B=\sum_{i=1}^m\mathrm{Card}\,\mathcal B_i$, donc
+\textit{Première preuve.} Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}$ une décomposition en somme directe de $E$. De façon immédiate, $\displaystyle\dim E=\dim\bigoplus_{i=1}^mF_i$. Soit $\mathcal B$ une base adaptée à la décomposition en somme directe de $E$. Notons $\mathcal B=(\mathcal B_1,\dots,\mathcal B_m)$ où, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ est une base de $F_i$ (donc $\dim F_i=\mathrm{Card}\,\mathcal B_i$). Or $\mathrm{Card}\,\mathcal B=\sum_{i=1}^m\mathrm{Card}\,\mathcal B_i$, donc
 \[\dim E=\mathrm{Card}\,\mathcal B=\sum_{i=1}^m\mathrm{Card}\,\mathcal B_i=\sum_{i=1}^m\dim F_i.\]
+
+\textit{Deuxième preuve.} C'est le cas d'égalité de la propriété~\ref{e:R350} (voir sa preuve, page~\pageref{pr:R350}).
+\finpreuve
+
+% [R350]
+\preuve{Propriété~\ref{e:R350}}{R350}
+Considérons l'application linéaire surjective
+\[\Phi:\prod_{i=1}^mF_i\to\sum_{i=1}^mF_i,\quad(u_1,\dots,u_m)\mapsto\sum_{i=1}^mu_i.\]
+Le théorème du rang donne $\displaystyle\dim\prod_{i=1}^mF_i=\dim\mathrm{Im}\,\Phi+\dim\mathrm{Ker}\,\Phi$. Comme $\displaystyle\dim\prod_{i=1}^mF_i=\sum_{i=1}^m\dim F_i$ et que $\Phi$ est surjective, on obtient
+\[\sum_{i=1}^m\dim F_i=\dim\Big(\sum_{i=1}^mF_i\Big)+\dim\mathrm{Ker}\,\Phi.\]
+Cela prouve l'inégalité, avec égalité si et seulement si $\Phi$ est injective, c'est-à-dire si et seulement si la somme $F_1+\dots+F_m$ est directe.
 \finpreuve

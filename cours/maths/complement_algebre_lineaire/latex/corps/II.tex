@@ -264,6 +264,10 @@ La somme $F_1+\dots+F_m$ est un sous-espace vectoriel de $E$.
 \end{propriete}
 \principe{montrer que la somme est non vide, puis qu'elle est stable par combinaison linéaire.}
 \renvoipreuve{R118}
+% [R336]
+\renvoiexemple{R336}{trois droites du plan complexe}
+% [R337]
+\renvoiexemple{R337}{matrices nulles hors d'une colonne}
 
 % [R119]
 \begin{encadre}{Remarque}
@@ -273,6 +277,23 @@ Autrement dit, la somme des $F_i$ est l'ensemble des combinaisons linéaires des
 % [R120]
 \begin{encadre}{Remarque}
 La somme des $F_i$ est aussi le plus petit sous-espace vectoriel de $E$ (au sens de l'inclusion) contenant tous les $F_i$.
+\end{encadre}
+\renvoipreuve{R118}
+% [R339]
+\renvoiexemple{R339}{sous-espace engendré par plusieurs vecteurs}
+
+Dans la remarque qui suit, les familles de sous-espaces vectoriels de $E$ sont indexées par des ensembles finis $I$ et $J$ : on note $(F_i)_{i\in I}$ une telle famille et $\displaystyle\sum_{i\in I}F_i$ sa somme.
+
+% [R335]
+\begin{encadre}{Commutativité, associativité et somme vide}
+\begin{itemize}
+\item \textit{Commutativité.} Par commutativité de l'addition dans $E$, une somme de sous-espaces vectoriels ne dépend pas de l'ordre de sommation.
+\item \textit{Associativité.} On a
+\[\Big(\sum_{i\in I}F_i\Big)+\Big(\sum_{i\in J}F_i\Big)=\sum_{i\in I\cup J}F_i\]
+et, plus généralement,
+\[\sum_{k=1}^r\Big(\sum_{i\in I_k}F_i\Big)=\sum_{i\in I_1\cup\dots\cup I_r}F_i.\]
+\item Une somme vide d'éléments de $E$ valant par définition le vecteur nul, on a toujours $\displaystyle\sum_{i\in\varnothing}F_i=\{0_E\}$.
+\end{itemize}
 \end{encadre}
 
 \subsubsection{Somme directe}
@@ -301,10 +322,26 @@ Autrement dit, le vecteur nul se décompose de façon unique selon les $F_i$.
 La somme $F_1+\dots+F_m$ étant un sous-espace vectoriel de $E$, elle contient le vecteur nul, qui s'écrit donc $0_E=u_1+\dots+u_m$ avec $u_i\in F_i$ pour tout $i\in\intn{1}{m}$. Chaque $F_i$ contient aussi le vecteur nul, d'où la décomposition $0_E=0_E+\dots+0_E$. Sans autre hypothèse, le vecteur nul peut avoir plusieurs décompositions : la somme est directe si et seulement si celle-ci est la seule.
 \end{encadre}
 
+Dans les deux remarques qui suivent, $(F_i)_{i\in I}$ désigne une famille finie de sous-espaces vectoriels de $E$.
+
+% [R340]
+\begin{encadre}{Sous-somme d'une somme directe}
+Si $J\subset I$ et si la somme $\displaystyle\sum_{i\in I}F_i$ est directe, alors la somme $\displaystyle\sum_{i\in J}F_i$ l'est aussi. En d'autres termes, une « sous-somme » d'une somme directe est directe.
+\end{encadre}
+
+% [R341]
+\begin{encadre}{Somme directe et application somme (hors programme PTSI et PT)}
+On note
+\[\Phi:\prod_{i\in I}F_i\to\sum_{i\in I}F_i,\quad(u_i)_{i\in I}\mapsto\sum_{i\in I}u_i.\]
+La somme $\displaystyle\sum_{i\in I}F_i$ est directe si et seulement si $\Phi$ est injective. Comme $\Phi$ est linéaire et surjective, cela revient à dire que $\Phi$ est un isomorphisme.
+\end{encadre}
+
 % [R124]
 \begin{propriete}{Liberté dans une somme directe}{R124}
 Si la somme $F_1+\dots+F_m$ est directe, alors toute famille $(u_1,\dots,u_m)\in F_1\times\dots\times F_m$ constituée de vecteurs non nuls est libre.
 \end{propriete}
+\principe{écrire une combinaison linéaire nulle des $u_i$ ; remarquer que $\lambda_iu_i\in F_i$ ; utiliser le caractère direct de la somme, puis $u_i\neq0_E$.}
+\renvoipreuve{R124}
 
 % [R125]
 \begin{encadre}{Attention}
@@ -323,6 +360,26 @@ On ne peut pas se contenter de l'intersection nulle deux à deux (ou de la somme
 \renvoiexemple{R129}{trois sous-espaces de fonctions en somme directe}
 % [R130]
 \renvoiexemple{R130}{trois droites du plan}
+
+Dans la propriété et la remarque qui suivent, $(F_i)_{i\in I}$ désigne une famille finie de sous-espaces vectoriels de $E$.
+
+% [R345]
+\begin{propriete}{Associativité de la somme directe (hors programme PTSI et PT)}{R345}
+Supposons que $I$ s'écrive comme une union disjointe $I=I_1\cup I_2$. La somme $\displaystyle\sum_{i\in I}F_i$ est directe si et seulement si :
+\begin{itemize}
+\item les sommes $\displaystyle\sum_{i\in I_1}F_i$ et $\displaystyle\sum_{i\in I_2}F_i$ sont directes ;
+\item les sous-espaces vectoriels $\displaystyle\bigoplus_{i\in I_1}F_i$ et $\displaystyle\bigoplus_{i\in I_2}F_i$ sont en somme directe.
+\end{itemize}
+On a alors
+\[\Big(\bigoplus_{i\in I_1}F_i\Big)\oplus\Big(\bigoplus_{i\in I_2}F_i\Big)=\bigoplus_{i\in I}F_i.\]
+\end{propriete}
+\principe{pour le sens direct, utiliser qu'une sous-somme d'une somme directe est directe, puis montrer que l'intersection des deux sommes partielles est nulle ; pour la réciproque, couper une décomposition du vecteur nul selon $I_1$ et $I_2$.}
+\renvoipreuve{R345}
+
+% [R346]
+\begin{encadre}{Extension de l'associativité (hors programme PTSI et PT)}
+Par récurrence, le résultat précédent s'étend au cas où $I$ s'écrit comme une union disjointe $I=I_1\cup\dots\cup I_r$.
+\end{encadre}
 
 \subsubsection{Décomposition en somme directe}
 
@@ -345,11 +402,18 @@ Les propositions suivantes sont équivalentes :
 \end{thm}
 \principe{appliquer la caractérisation d'une somme directe par le vecteur nul au cas où la somme est égale à $E$.}
 \renvoipreuve{R132}
+% [R343]
+\renvoiexemple{R343}{droites engendrées par les vecteurs d'une base}
 
 % [R133]
 \begin{encadre}{Attention}
 Montrer que le seul vecteur nul se décompose de façon unique ne suffit pas pour démontrer que $E$ est somme directe des $F_i$.
 \end{encadre}
+
+% [R347]
+\begin{propriete}{Supplémentaire d'un des termes d'une décomposition}{R347}
+Si $\displaystyle E=\bigoplus_{i=1}^mF_i$, alors, pour tout $i\in\intn{1}{m}$, les sous-espaces vectoriels $F_i$ et $\displaystyle\bigoplus_{j\in\intn{1}{m}\setminus\{i\}}F_j$ sont supplémentaires dans $E$.
+\end{propriete}
 
 \subsubsection{Base adaptée et dimension}
 
@@ -366,6 +430,14 @@ Soient $E$ un \K-espace vectoriel de dimension finie et $(F_i)_{i\in\intn{1}{m}}
 \begin{thm}{Réciproque (hors programme PTSI et PT)}{R137}
 Soient $E$ un \K-espace vectoriel de dimension finie et, pour tout $i\in\intn{1}{m}$, $\mathcal B_i$ une base de $F_i$. Si la concaténation $\mathcal B=(\mathcal B_1,\dots,\mathcal B_m)$ est une base de $E$, alors $E=F_1\oplus\dots\oplus F_m$.
 \end{thm}
+
+% [R348]
+\begin{propriete}{Partage d'une base (hors programme PTSI et PT)}{R348}
+Soient $\mathcal B=(e_i)_{i\in I}$ une base de $E$ et $(I_1,\dots,I_r)$ un recouvrement disjoint de $I$. Si, pour tout $k\in\intn{1}{r}$, on pose $F_k=\mathrm{Vect}(e_i)_{i\in I_k}$, alors
+\[E=\bigoplus_{k=1}^rF_k.\]
+\end{propriete}
+\principe{regrouper les termes de la décomposition d'un vecteur dans $\mathcal B$ selon les paquets $I_k$ ; pour le caractère direct, décomposer chaque terme d'une somme nulle et utiliser la liberté de $\mathcal B$.}
+\renvoipreuve{R348}
 
 % [R138]
 \begin{propriete}{Famille libre et somme directe (hors programme PTSI et PT)}{R138}
@@ -397,3 +469,12 @@ En particulier, si $E$ est de dimension finie et si $(F_i)_{i\in\intn{1}{m}}$ es
 \begin{encadre}{Attention}
 La réciproque sur les dimensions est fausse : pour trois droites vectorielles coplanaires de $\R^3$, la somme des dimensions vaut $3$, mais elles ne sont pas en somme directe.
 \end{encadre}
+
+% [R350]
+\begin{propriete}{Dimension d'une somme (cas d'égalité hors programme PTSI et PT)}{R350}
+Si les sous-espaces vectoriels $F_1,\dots,F_m$ de $E$ sont de dimension finie, alors
+\[\dim\Big(\sum_{i=1}^mF_i\Big)\le\sum_{i=1}^m\dim F_i,\]
+avec égalité si et seulement si la somme $F_1+\dots+F_m$ est directe.
+\end{propriete}
+\principe{considérer l'application linéaire surjective $\Phi:(u_1,\dots,u_m)\mapsto u_1+\dots+u_m$ du produit sur la somme ; appliquer le théorème du rang ; l'égalité équivaut à l'injectivité de $\Phi$.}
+\renvoipreuve{R350}

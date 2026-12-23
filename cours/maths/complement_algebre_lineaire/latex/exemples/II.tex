@@ -39,6 +39,24 @@ Considérons $F=\mathrm{Vect}((1,0))$ dans $\R^2$. Alors $G_1=\mathrm{Vect}((0,1
 \exemple{Un sous-espace de matrices d'ordre 2}{R116}
 L'ensemble $F=\Big\{\begin{pmatrix}a&b\\b&a\end{pmatrix}\ \Big|\ (a,b)\in\R^2\Big\}$ est un sous-espace vectoriel de $\mathcal M_2(\R)$.
 
+% [R336]
+\exemple{Trois droites du plan complexe}{R336}
+Dans le \R-espace vectoriel \C, les trois droites vectorielles $F_1=\R$, $F_2=i\R$ et $F_3=\mathrm{Vect}(1+i)$ sont telles que $F_1+F_2+F_3=\C$, puisque $\C=F_1+F_2\subset F_1+F_2+F_3$.
+
+% [R337]
+\exemple{Matrices nulles hors d'une colonne}{R337}
+Dans $\mathcal M_{n,p}(\K)$, notons $F_j$ le sous-espace vectoriel constitué des matrices dont les colonnes sont toutes nulles, sauf éventuellement la $j$-ème. Prouvons que $\displaystyle\sum_{j=1}^pF_j=\mathcal M_{n,p}(\K)$.
+
+Soit $A\in\mathcal M_{n,p}(\K)$. Notons $(C_1,\dots,C_p)$ la famille des colonnes de $A$ et, pour $j\in\intn{1}{p}$, notons $A_j$ la matrice dont la famille des colonnes est $(0,\dots,0,C_j,0,\dots,0)$ ($C_j$ à la $j$-ème place). Alors
+\[A=\sum_{j=1}^pA_j\quad\text{et}\quad\forall j\in\intn{1}{p},\ A_j\in F_j.\]
+D'où $\displaystyle\sum_{j=1}^pF_j=\mathcal M_{n,p}(\K)$.
+
+% [R339]
+\exemple{Sous-espace engendré par plusieurs vecteurs}{R339}
+Soient $a_1,\dots,a_p$ des vecteurs de $E$. Alors
+\[\mathrm{Vect}(a_1,\dots,a_p)=\mathrm{Vect}(a_1)+\dots+\mathrm{Vect}(a_p).\]
+En effet, étant donné un vecteur $x\in E$, un sous-espace vectoriel contient $x$ si et seulement s'il contient $\mathrm{Vect}(x)$. Par conséquent, le plus petit sous-espace vectoriel contenant tous les $a_i$, c'est-à-dire $\mathrm{Vect}(a_1,\dots,a_p)$, est aussi le plus petit sous-espace vectoriel contenant tous les $\mathrm{Vect}(a_i)$, c'est-à-dire $\mathrm{Vect}(a_1)+\dots+\mathrm{Vect}(a_p)$.
+
 % [R127]
 \exemple{Trois droites distinctes du plan}{R127}
 Prenons trois droites vectorielles $D_1$, $D_2$, $D_3$ de $\R^2$, distinctes deux à deux. Un vecteur $x$ de $\R^2$ se décompose au moins de deux façons différentes : $x=u_1+u_2=v_1+u_3$, avec $u_1,v_1\in D_1$, $u_2\in D_2$ et $u_3\in D_3$.
@@ -68,6 +86,15 @@ Justifier que $F_1=\mathrm{Vect}((1,0))$, $F_2=\mathrm{Vect}((0,1))$ et $F_3=\ma
 
 Ces trois droites sont deux à deux en somme directe mais ne sont pas en somme directe, car
 \[(1,1)=(0,0)+(0,0)+(1,1)=(1,0)+(0,1)+(0,0).\]
+
+% [R343]
+\exemple{Droites engendrées par les vecteurs d'une base}{R343}
+Si $E$ est de dimension finie et si $(e_1,\dots,e_n)$ en est une base, alors $\displaystyle E=\bigoplus_{k=1}^n\mathrm{Vect}(e_k)$.
+\begin{itemize}
+\item En effet, $\displaystyle\sum_{k=1}^n\mathrm{Vect}(e_k)=E$ car, pour tout $x\in E$, il existe $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que
+\[x=\sum_{k=1}^n\underbrace{\lambda_ke_k}_{\in\mathrm{Vect}(e_k)}.\]
+\item De plus, si $\displaystyle(u_1,\dots,u_n)\in\prod_{k=1}^n\mathrm{Vect}(e_k)$ est tel que $\sum_{k=1}^nu_k=0_E$, alors, en écrivant chaque $u_k$ sous la forme $\lambda_ke_k$ avec $\lambda_k\in\K$, la relation précédente donne, par liberté de la famille $(e_1,\dots,e_n)$, la nullité de tous les $\lambda_k$, puis de tous les $u_k$. Donc la somme est directe.
+\end{itemize}
 
 % [R134] écarté : sans correction
 
