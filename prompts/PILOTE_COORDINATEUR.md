@@ -6,7 +6,8 @@ Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et l
 1. Envoie d'abord un seul message : le plan avec le modèle et l'effort de chaque agent, et attends un seul « oui ». Ne lance rien avant.
 2. Lance les agents avec l'outil Agent (jamais un « fork »), un à la fois, avec le modèle et l'effort du tableau (demande de l'utilisatrice). Attends la réponse d'un agent avant de lancer le suivant.
 3. À chaque agent : le message court ci-dessous avec le chemin de son prompt (sans recopier le prompt), puis « Lis uniquement : [liste exacte des fichiers]. N'ouvre aucun autre fichier ni aucun PDF (sauf l'agent de conversion). S'il t'en manque un, signale-le. Termine par « Fichiers ouverts : … » (liste complète). »
-4. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
+4. Si c'est Claude qui convertit les PDF : juste après la conversion et avant le lecteur, l'agent de conversion relit en image les seules pages douteuses, incomplètes, illisibles, à formules abîmées ou vides (pas toutes les pages), corrige les `.md` et liste ces pages ; montre cette liste à la pause.
+4 bis. Après le dépôt des sources : **PAUSE** (pages illisibles, balises manquantes) jusqu'à son « oui ».
 5. N'ouvre aucun autre fichier et ne relis pas le travail des agents. Écris à l'utilisatrice seulement pour le plan, la pause, un problème (dont un fichier ouvert hors liste, selon la déclaration de l'agent) et la fin.
 6. Après une coupure, vérifie d'abord sur `main` ce qui est déjà fait (fichiers présents, `git log`) ; ne refais pas une étape terminée. Erreurs de compilation : transmets la **première** seulement (lignes `!` et `fichier:ligne`) à l'agent de contrôle (agent 4), avec son accord. Il n'y a pas d'agent de dépannage.
 7. Aucune donnée personnelle (e-mail, etc.) dans les messages aux agents.
@@ -16,6 +17,7 @@ Le coordinateur crée un seul fil, le chef de chapitre, qui suit ce fichier et l
 | Ordre | Prompt | Quand | Modèle, effort |
 |---|---|---|---|
 | 1 | **Dépôt des sources** (la conversion est faite par l'utilisatrice, hors Claude ; `1_conversion.md` ne sert que si elle le demande) | toujours en premier | Sonnet 5.6, bas |
+| 1 bis | `1_conversion.md` : conversion **et relecture en image** des pages douteuses (règle 4) | à la place de 1, seulement si elle demande à Claude de convertir ; avant le lecteur | Sonnet 5.6, moyen |
 | 2 | ~~Extraction~~ : **supprimée** (décision de l'utilisatrice). Ne jamais lancer `2a_extraction.md`, même au-delà de 40 pages ; le lecteur lit les `.md` directement | jamais | aucun |
 | 3 | `2b_lecteur.md` | après le dépôt des sources | Opus 5.6, moyen |
 | 4 | `3_redaction.md` | un fil par partie du plan (I, puis II, puis…), l'un après l'autre | Sonnet 5.6, moyen (élevé si partie très dense) |
@@ -29,6 +31,8 @@ Remplacer `<chapitre>`, `<N>`, les fichiers et la partie. Niveau : 1 = PTSI, 2 =
 
 1. **Dépôt des sources** (remplace la conversion) : l'utilisatrice a converti ses PDF en `.md` ailleurs et les a mis dans les fichiers du projet. Fil court, sans lire aucun PDF : « Copie dans le dépôt, dans `sources/maths/<chapitre>/`, les fichiers `.md` de l'utilisatrice (liste exacte : <fichiers dans /mnt/project-files/…>), nommés `L1.md`, `L2.md`… Écris `fichiers.md` (clé | nom du fichier | titre | pages utiles, d'après ce qu'elle t'a donné : <titres et pages>). Vérifie par script que chaque `.md` a une balise `<!-- p. N -->` par page et signale les `[ILLISIBLE]` et les `[FIGURE …]`. Ne corrige ni ne relis le contenu. Commit sur `main`. Chapitre : <chapitre>. Niveau : <N>. Les programmes sont déjà convertis : `programme_1.md`, `programme_2.md` dans les fichiers du projet. »
    Après ce dépôt, **PAUSE** : montre à l'utilisatrice les pages illisibles et les balises manquantes avant de continuer.
+1 bis. **Conversion par Claude** (seulement si elle le demande) : « Suis le prompt `/mnt/project-files/prompts_agents_allege/1_conversion.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. PDF : <clé, nom de fichier, titre, pages utiles>. »
+   Ensuite, même **PAUSE** : montre la liste des pages relues en image et les pages illisibles.
 2. **Extraction** : supprimée, ne rien envoyer.
 3. **Lecteur** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/2b_lecteur.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Titre du chapitre : <titre>. »
 4. **Rédaction** : « Suis le prompt `/mnt/project-files/prompts_agents_allege/3_redaction.md`. Matière : maths. Chapitre : <chapitre>. Niveau : <N>. Partie : <I, II…>. »
