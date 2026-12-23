@@ -211,9 +211,33 @@ Soient $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, non réd
 \renvoipreuve{R27}
 
 % [R29]
-\begin{center}
-\textit{Figure à extraire : L1, page 19, schéma d'une projection (plan $F=\mathrm{Im}\,p$, droite $G=\mathrm{Ker}\,p$, point $0_E$, vecteur $x$ et ses composantes $x_F$ et $x_G$).}
-\end{center}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+  % Représentation du sous-espace F
+  \fill[gray!15] (-0.5,-0.1) -- (3.8,-0.1) -- (4.5,1.0) -- (0.2,1.0) -- cycle;
+  \draw[thick] (-0.5,-0.1) -- (3.8,-0.1) -- (4.5,1.0) -- (0.2,1.0) -- cycle;
+  \node at (3.95,0.82) {$F=\operatorname{Im}p$};
+
+  % Direction du noyau G, parallèle à x_G
+  \draw[thick,dashed] (-0.6,-1.0) -- (1.8,3.0);
+  \node[above right] at (1.45,2.35) {$G=\operatorname{Ker}p$};
+
+  % Décomposition x = x_F + x_G
+  \coordinate (O) at (0,0);
+  \coordinate (XF) at (2.4,0.4);
+  \coordinate (X) at (3.0,1.4);
+  \draw[->,very thick] (O) -- (X) node[midway,above left] {$x$};
+  \draw[->,thick,dashed] (O) -- (XF) node[midway,below] {$x_F$};
+  \draw[->,thick,dotted] (XF) -- (X) node[midway,right] {$x_G$};
+
+  \fill (O) circle (1.5pt);
+  \fill (XF) circle (1.5pt);
+  \fill (X) circle (1.5pt);
+  \node[below left] at (O) {$0_E$};
+\end{tikzpicture}
+\caption{Décomposition d'un vecteur selon la somme directe $E=F\oplus G$.}
+\end{figure}
 
 % [R28]
 \begin{propriete}{Éléments propres d'une symétrie}{R28}
