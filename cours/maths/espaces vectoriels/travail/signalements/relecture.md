@@ -1,4 +1,4 @@
-# Relecture en image des pages douteuses (50 pages, 110 dpi)
+# Relecture en image des pages douteuses (49 pages, 110 dpi)
 
 Texte remplacé dans `sources/maths/espaces vectoriels/L*.md`, passages régénérés. Le cours (`latex/`) n'a pas été modifié.
 
