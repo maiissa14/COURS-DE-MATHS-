@@ -16,7 +16,7 @@ ids, hp = {}, []
 for l in open(f"{W}/recoupement.md", encoding="utf-8"):
     c = [x.strip() for x in l.strip().strip("|").split("|")]
     if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
-        ids[c[0]] = c[2]
+        ids[c[0]] = c[4]  # place dans le plan, ex. III.B.2
         if len(c) >= 6 and re.search(r"\bHP\b", c[5]): hp.append(c[0])
 vus = set()
 for f in tex():
@@ -24,7 +24,10 @@ for f in tex():
         vus.update(x.strip() for x in m.group(1).split(","))
 manq = sorted(set(ids) - vus, key=lambda s: int(s[1:]))
 inc = sorted(vus - set(ids))
-rap.append(f"Lignes du tableau : {len(ids)} ; traitées : {len(ids)-len(manq)} ; MANQUANTES : {' '.join(manq) or 'aucune'}")
+if manq and len(manq) == len(ids): txt_manq = "toutes (rien n'est encore rédigé)"
+else: txt_manq = ", ".join(f"{i} ({ids[i]})" for i in manq) or "aucune"
+rap.append(f"Lignes du tableau : {len(ids)} ; traitées : {len(ids)-len(manq)} ; MANQUANTES : {txt_manq}")
+if manq and len(manq) < len(ids): rap.append("Parties à relancer : " + ", ".join(dict.fromkeys(ids[i].split(".")[0] for i in manq)))
 rap.append(f"Notions hors programme : {len(hp)}")
 if inc: rap.append(f"Balises inconnues : {' '.join(inc)}")
 # 2. à faire / interdits
@@ -49,11 +52,13 @@ for i, (c1, r1, n1) in enumerate(rows):
             if r1 == r2 and n1 != n2: rap.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
 # 4. signalements
 parts = sorted(glob.glob(f"{W}/signalements/*.md"))
-if parts:
-    with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:
-        o.write(f"# Signalements : {C}\n\n")
-        for p in parts: o.write(f"## Partie {os.path.basename(p)[:-3]}\n\n" + open(p, encoding="utf-8").read() + "\n")
-    rap.append(f"signalements.md fusionné ({len(parts)} fichiers)")
+textes = [(os.path.basename(p)[:-3], open(p, encoding="utf-8").read()) for p in parts]
+textes = [(nom, t) for nom, t in textes if t.strip()]
+with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:  # toujours recréé : jamais absent ni périmé
+    o.write(f"# Signalements : {C}\n\n")
+    for nom, t in textes: o.write(f"## Partie {nom}\n\n{t}\n")
+    if not textes: o.write("Aucun signalement.\n")
+rap.append(f"signalements.md recréé ({len(textes)} fichiers)" if textes else "signalements.md recréé : aucun signalement")
 # 4b. fichiers auxiliaires interdits, balises équilibrées, formules dans les titres
 for e in glob.glob(f"{L}/main.*") + glob.glob(f"{L}/*/*.aux"):
     if not e.endswith(".tex"): rap.append(f"FICHIER AUXILIAIRE À RETIRER DU DÉPÔT : {e}")
