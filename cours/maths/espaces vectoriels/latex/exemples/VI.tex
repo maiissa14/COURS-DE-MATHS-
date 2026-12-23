@@ -11,7 +11,7 @@
 \exemple{Applications linéaires de K dans K}{R340}
 Déterminons les applications linéaires de $\K$ dans $\K$. Si $u \in \mathcal{L}(\K)$, alors :
 \[ \forall x \in \K,\quad u(x) = u(x \cdot 1) = x\, u(1). \]
-Par conséquent, si l'on pose $\lambda = u(1)$, on a : $\forall x \in E$, $u(x) = \lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda \in \K$, l'application $\K \to \K$, $x \mapsto \lambda x$, est linéaire.
+Par conséquent, si l'on pose $\lambda = u(1)$, on a : $\forall x \in \K$, $u(x) = \lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda \in \K$, l'application $\K \to \K$, $x \mapsto \lambda x$, est linéaire.
 
 % [R341]
 \exemple{Échange des deux coordonnées}{R341}
@@ -47,7 +47,8 @@ Montrons que $u$ est linéaire. Soient $x = (x_1,x_2,x_3)$ et $y = (y_1,y_2,y_3)
 \[ \begin{aligned}
 u(\lambda x + \mu y) &= \big(3(\lambda x_1+\mu y_1) + (\lambda x_2+\mu y_2) - (\lambda x_3+\mu y_3), \\
 &\qquad\ (\lambda x_1+\mu y_1) + (\lambda x_2+\mu y_2) + (\lambda x_3+\mu y_3)\big) \\
-&= (3\lambda x_1 + \lambda x_2 - \lambda x_3) + (3\mu y_1 + \mu y_2 - \mu y_3) \\
+&= (3\lambda x_1 + \lambda x_2 - \lambda x_3,\ \lambda x_1 + \lambda x_2 + \lambda x_3) \\
+&\qquad + (3\mu y_1 + \mu y_2 - \mu y_3,\ \mu y_1 + \mu y_2 + \mu y_3) \\
 &= \lambda (3x_1+x_2-x_3,\ x_1+x_2+x_3) + \mu (3y_1+y_2-y_3,\ y_1+y_2+y_3) \\
 &= \lambda u(x) + \mu u(y).
 \end{aligned} \]
@@ -180,7 +181,7 @@ En conclusion, $\mathrm{Ker}\,u$ est le sous-espace vectoriel de $\R^3$ engendr�
 Soit $y = (y_1,y_2) \in \R^2$. Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si, et seulement si, l'équation vectorielle $(E)$ est compatible, où
 \[ u(x) = y \iff (3x_1+x_2-x_3,\ x_1+x_2+x_3) = (y_1,y_2). \qquad (E) \]
 Cette équation vectorielle se traduit par le système :
-\[ (E_0) \iff \left\{ \begin{aligned} 3x_1+x_2-x_3 &= y_1 \\ x_1+x_2+x_3 &= y_2 \end{aligned} \right.
+\[ (E) \iff \left\{ \begin{aligned} 3x_1+x_2-x_3 &= y_1 \\ x_1+x_2+x_3 &= y_2 \end{aligned} \right.
 \iff \left\{ \begin{aligned} \mathbf{3}x_1+x_2-x_3 &= y_1 \\ \mathbf{2}x_2+4x_3 &= 3y_2-y_1 \end{aligned} \right. \]
 Ce système est échelonné, de rang $2$. Il n'admet aucune équation de compatibilité : il est donc compatible quel que soit le second membre $y = (y_1,y_2) \in \R^2$. Ainsi, $\mathrm{Im}\,u = \R^2$.
 
@@ -198,7 +199,7 @@ Reprenons l'application linéaire $u : \R^3 \to \R^2$, $(x,y,z) \mapsto (-2x,\ y
 Donc $\mathrm{Ker}\,u = \{ (0,-3z,z) \mid z \in \R \}$. Autrement dit, $\mathrm{Ker}\,u = \mathrm{Vect}\big((0,-3,1)\big)$ : c'est une droite vectorielle.
 \item Calculons l'image de $u$. Fixons $(x',y') \in \R^2$.
 \[ (x',y') = u(x,y,z) \iff (-2x,\ y+3z) = (x',y') \iff \left\{ \begin{aligned} -2x &= x' \\ y+3z &= y' \end{aligned} \right. \]
-On peut prendre par exemple $x = -\dfrac{x'}{2}$, $y' = y$, $z = 0$. Conclusion : pour n'importe quel $(x',y') \in \R^2$, on a $u\Big(-\dfrac{x'}{2},\ y',\ 0\Big) = (x',y')$. Donc $\mathrm{Im}\,u = \R^2$, et $u$ est surjective.
+On peut prendre par exemple $x = -\dfrac{x'}{2}$, $y = y'$, $z = 0$. Conclusion : pour n'importe quel $(x',y') \in \R^2$, on a $u\Big(-\dfrac{x'}{2},\ y',\ 0\Big) = (x',y')$. Donc $\mathrm{Im}\,u = \R^2$, et $u$ est surjective.
 \end{itemize}
 
 % [R374]

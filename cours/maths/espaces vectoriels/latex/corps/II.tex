@@ -52,7 +52,7 @@ Pour montrer que $F$ est un sous-espace vectoriel de $E$, il ne faut pas oublier
 \begin{defn}{Partie stable par combinaison linéaire}{R59}
 Soient $E$ un $\K$-espace vectoriel et $F$ une partie de $E$. On dit que $F$ est \textbf{stable par combinaison linéaire} lorsque
 \[\forall(x,y)\in F^2,\ \forall(\lambda,\mu)\in\K^2,\quad \lambda x+\mu y\in F.\]
-Autrement dit, toute combinaison linéaire d'éléments de $F$ est un élément de $F$.
+Autrement dit, toute combinaison linéaire d'éléments de $F$ est un élément de $F$. \corrsource
 \end{defn}
 
 % [R60]
@@ -241,8 +241,8 @@ Les droites et les plans vectoriels seront retrouvés comme les sous-espaces de 
 % [R114]
 \begin{encadre}{Remarque}
 \begin{itemize}
-  \item Soit $x\in E$. $\operatorname{Vect}(x)=\{\lambda x\mid\lambda\in\K\}$ est un sous-espace vectoriel de $E$. C'est une droite vectorielle de $E$.
-  \item Soit $(x_1,x_2)\in E^2$. $\operatorname{Vect}(x_1,x_2)=\{\lambda x_1+\mu x_2\mid(\lambda,\mu)\in\K^2\}$ est un sous-espace vectoriel de $E$. C'est un plan vectoriel de $E$.
+  \item Soit $x\in E$. $\operatorname{Vect}(x)=\{\lambda x\mid\lambda\in\K\}$ est un sous-espace vectoriel de $E$. Si $x\neq0_E$, c'est une droite vectorielle de $E$. \corrsource
+  \item Soit $(x_1,x_2)\in E^2$. $\operatorname{Vect}(x_1,x_2)=\{\lambda x_1+\mu x_2\mid(\lambda,\mu)\in\K^2\}$ est un sous-espace vectoriel de $E$. Si $x_1$ et $x_2$ n'appartiennent pas à une même droite vectorielle, c'est un plan vectoriel de $E$. \corrsource
 \end{itemize}
 \end{encadre}
 \renvoiexemple{R115}{droite et plan engendrés}
