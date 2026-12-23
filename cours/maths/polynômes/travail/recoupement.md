@@ -69,10 +69,10 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R63 | Si A divise B et C divise D, alors AC divise BD ; en particulier A^k divise B^k | propriété | L1:p5 | II.A.2 | garder L1 ; sans preuve dans la source |
 | R64 | Si B divise A, alors λB divise A pour tout scalaire λ non nul | propriété | L5:p8 | II.A.2 | garder L5 |
 | R65 | Réflexivité et transitivité de la divisibilité | propriété | L1:p5,L2:p9,L5:p9 | II.A.2 | mixte |
-| R66 | La divisibilité est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls, pas sur K[X] | propriété | L1:p5 | II.A.2 | HP PT/PTSI ; garder L1 |
+| R66 | La divisibilité est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls, pas sur K[X] | propriété | L1:p5 | II.A.2 | garder L1 |
 | R67 | Polynômes associés : A = λB avec λ non nul | définition | L1:p5,L4:p5,L5:p9 | II.A.3 | HP PT/PTSI (terme absent du programme) ; mixte |
 | R68 | A et B sont associés si et seulement si A divise B et B divise A | théorème + preuve | L1:p5,L5:p9 | II.A.3 | HP PT/PTSI ; mixte ; preuve L1 p.5 |
-| R69 | Si A et B sont unitaires et se divisent mutuellement, alors A = B | remarque | L5:p9 | II.A.3 | HP PT/PTSI ; garder L5 |
+| R69 | Si A et B sont unitaires et se divisent mutuellement, alors A = B | remarque | L5:p9 | II.A.3 | garder L5 |
 | R70 | Théorème de la division euclidienne : A et B dans K[X], B non nul ; existence et unicité de (Q,R) avec A = BQ + R et deg R < deg B ; quotient, reste, dividende, diviseur | théorème + preuve | L1:p5-6,L2:p10,29,L3:p2,L4:p5-6,L5:p9 | II.B.1 | mixte ; trois preuves (L1 p.6 par minimalité du degré, L2 p.29 par récurrence, L4 p.5-6 par récurrence) ; ERREUR L4 p.6 : X^(n-m), lire X^(n+1-m) (3 fois), et hypothèse de récurrence à prendre forte ; ERREUR L4 p.5 : R[X] au lieu de K[X] dans l'unicité |
 | R71 | deg R < deg B signifie R = 0 ou deg R entre 0 et deg B - 1, c'est-à-dire R dans K_(b-1)[X] où b = deg B | remarque | L4:p5,L5:p9 | II.B.1 | mixte ; énoncé à compléter : b au moins 1 pour écrire K_(b-1)[X] |
 | R72 | Algorithme de la division euclidienne : poser la division suivant les puissances décroissantes, laisser les espaces des puissances absentes | méthode | L2:p10,L3:p4,L4:p10,L5:p9 | II.B.2 | mixte ; figure L5 p.9 (disposition) à signaler ; figure faite en TikZ |
@@ -81,7 +81,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R75 | Division de 2X^4+7X^3+11X^2+9X-2 par X^2+2X+3 | exemple + correction | L4:p10 | II.B.2 | garder L4 ; ERREUR L4 p.10 : quotient 2X^3+3X-1 (2 fois), lire 2X^2+3X-1 comme dans la division posée ; figure L4 p.10 à signaler ; figure faite en TikZ |
 | R76 | B (non nul) divise A si et seulement si le reste de la division euclidienne de A par B est nul | proposition + preuve | L2:p10,29,L3:p2,L4:p5,L5:p9 | II.B.3 | mixte ; preuve L2 p.29 |
 | R77 | Montrer que B divise A en effectuant la division euclidienne et en vérifiant que le reste est nul | méthode | L3:p5,L5:p4,10 | II.B.3 | mixte ; premier point de la méthode 16.5 de L3, les autres points sont en R119 et R185 |
-| R78 | Pour A et B dans R[X], A divise B dans C[X] si et seulement si A divise B dans R[X] | théorème + preuve | L1:p6 | II.B.4 | HP PT/PTSI ; garder L1 ; énoncé à compléter : la preuve divise par A, donc cas A non nul (cas A = 0 immédiat) |
+| R78 | Pour A et B dans R[X], A divise B dans C[X] si et seulement si A divise B dans R[X] | théorème + preuve | L1:p6 | II.B.4 | garder L1 ; énoncé à compléter : la preuve divise par A, donc cas A non nul (cas A = 0 immédiat) |
 | R79 | Évaluation de P en α ; somme finie | définition | L1:p3,L2:p8,L5:p6 | III.A.1 | mixte |
 | R80 | L'évaluation respecte combinaisons linéaires et produits : (λP+μQ)(α) = λP(α)+μQ(α), (PQ)(α) = P(α)Q(α) | proposition + preuve | L1:p3,L2:p8,28-29 | III.A.1 | mixte ; preuve L2 p.28-29 |
 | R81 | L'application d'évaluation est linéaire et est un morphisme d'anneaux de K[X] dans K ; P donne la fonction associée est un morphisme d'anneaux | remarque | L1:p3,L2:p8 | III.A.1 | HP PT/PTSI (morphisme d'anneaux) ; mixte |
@@ -157,7 +157,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R151 | deg P' = deg P - 1 si P non constant ; P' = 0 si et seulement si P est constant ; deg P' au plus deg P - 1 | théorème + preuve | L1:p4,L2:p16,31,L3:p1,L4:p3,L5:p10 | IV.A.2 | mixte ; preuves L1 p.4 et L2 p.31 ; ERREUR L2 p.31 : « on en déduit que A non nul », lire A' |
 | R152 | Linéarité de la dérivation, combinaisons linéaires de plusieurs polynômes | proposition + preuve | L1:p4,L2:p16,31,L4:p3,L5:p10 | IV.A.3 | mixte ; preuve L2 p.31 |
 | R153 | Dérivée d'un produit : (PQ)' = P'Q + PQ' | proposition + preuve | L1:p4,L2:p16,32,L4:p3,L5:p10 | IV.A.3 | mixte ; preuves L1 p.4 (coefficients) et L2 p.32 (monômes puis linéarité) ; ERREUR L2 p.32 : « AB = (X^(p+q))' », lire (AB)' ; coquille L1 p.4 : preuve étiquetée (iii) au lieu de (ii) |
-| R154 | Dérivée d'une composée : (P∘Q)' = Q' × (P'∘Q) ; cas (P(X+α))' = P'(X+α) | proposition + preuve | L1:p4,L4:p3 | IV.A.3 | HP PT/PTSI (seuls combinaison linéaire et produit sont cités) ; mixte ; preuve L1 p.4 |
+| R154 | Dérivée d'une composée : (P∘Q)' = Q' × (P'∘Q) ; cas (P(X+α))' = P'(X+α) | proposition + preuve | L1:p4,L4:p3 | IV.A.3 | mixte ; preuve L1 p.4 |
 | R155 | Dérivées successives : P^(0) = P, P^(r+1) = (P^(r))' ; notations P', P'' | définition | L1:p4,L2:p17,L4:p3,L5:p10 | IV.B.1 | mixte |
 | R156 | Linéarité de la dérivée d'ordre r | proposition + preuve | L2:p17,L3:p1 | IV.B.1 | mixte ; preuve L2 p.17 (récurrence) |
 | R157 | Dérivées de X^n : n!/(n-r)! X^(n-r) si r au plus n, 0 sinon ; (X^n)^(n) = n! ; écriture r! C(n,r) X^(n-r) | proposition | L1:p4,L2:p17,L4:p4,L5:p10-11 | IV.B.2 | mixte ; écriture avec coefficient binomial et convention C(n,r) = 0 si r > n : L5 |
@@ -197,8 +197,8 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R191 | Factorisation dans C[X] : P = a_n × produit des (X-α_k)^(m_k) | théorème | L2:p21,L3:p3,L4:p8,L5:p13 | V.B.3 | mixte ; unicité à l'ordre près des facteurs : L3 ; énoncé à compléter : P non nul (absent de L3 et L5) |
 | R192 | Factoriser dans C[X] : résoudre P(z) = 0, multiplicités, somme et produit des racines, racines évidentes, coefficient dominant | méthode | L3:p6,L4:p12,L5:p4,13 | V.B.3 | mixte ; réunir les étapes des trois sources |
 | R193 | Factoriser dans C[X] : X^4+1 ; X^3-1 ; X^2-2X cos α+1 ; X^3+(-3+i)X^2+(3-2i)X-1+i | exemple + correction | L4:p12-13 | V.B.3 | garder L4 ; ERREUR L4 p.13 : discriminant -sin^2 α, lire -4 sin^2 α ; ERREUR L4 p.13 : somme des racines -3+i, lire 3-i |
-| R194 | Dans C[X], A divise B si et seulement si toute racine a dans A une multiplicité au plus égale à sa multiplicité dans B | théorème | L1:p10 | V.B.4 | HP PT/PTSI ; garder L1 ; sans preuve dans la source |
-| R195 | Pour P dans C[X] : P(conjugué de z) = conjugué de P(z) pour tout z si et seulement si P est dans R[X] | proposition | L4:p8 | V.C.1 | HP PT/PTSI ; garder L4 ; le sens « P réel » est prouvé en L2 p.34, l'autre sens est sans preuve |
+| R194 | Dans C[X], A divise B si et seulement si toute racine a dans A une multiplicité au plus égale à sa multiplicité dans B | théorème | L1:p10 | V.B.4 | garder L1 ; sans preuve dans la source |
+| R195 | Pour P dans C[X] : P(conjugué de z) = conjugué de P(z) pour tout z si et seulement si P est dans R[X] | proposition | L4:p8 | V.C.1 | garder L4 ; le sens « P réel » est prouvé en L2 p.34, l'autre sens est sans preuve |
 | R196 | Pour P dans R[X] non nul : α et son conjugué ont la même multiplicité ; racines réelles d'une part, paires de racines conjuguées d'autre part | théorème + preuve | L1:p7-8,L2:p19,34,L4:p8-9,L5:p13 | V.C.1 | mixte ; deux preuves : L1 p.8 (conjugaison des polynômes, R36), L2 p.34 et L4 p.9 (dérivées) ; énoncé à compléter : P non nul ; ERREUR L4 p.9 : P^k écrit pour P^(k) |
 | R197 | Pour P dans C[X] quelconque, le conjugué d'une racine n'est pas forcément racine | mise en garde | L4:p9 | V.C.1 | garder L4 |
 | R198 | 5X^6+3X^4+X^2-2X-4 est divisible par X^2+X+1 | exemple + correction | L4:p11 | V.C.1 | garder L4 ; illustre R119 et la racine conjuguée ; ERREUR L4 p.11 : α non défini, lire j |
@@ -218,7 +218,7 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R212 | Partie entière nulle si deg P < deg Q ; sinon deg E = deg P - deg Q | remarque | L2:p23,L3:p8 | VI.A.3 | mixte |
 | R213 | Déterminer la partie entière : quotient de la division euclidienne de P par Q | méthode | L2:p23,L3:p8 | VI.A.3 | mixte |
 | R214 | Partie entière de x^5/(x^2+x+1) | exemple + correction | L2:p23 | VI.A.3 | garder L2 |
-| R215 | Décomposition en éléments simples quand Q est scindé à racines simples : P/Q = E + somme des λ_k/(x-α_k), avec λ_k = P(α_k)/Q'(α_k) | théorème + preuve | L2:p23,35,L3:p3 | VI.B.1 | mixte ; L2 donne λ_k, L3 l'unicité ; L3 suppose de plus fraction irréductible et Q unitaire (non nécessaire dans L2) ; preuve L2 p.35, à marquer (démonstration hors programme PTSI), utilise R147 ; preuve seule hors programme PTSI et PT |
+| R215 | Décomposition en éléments simples quand Q est scindé à racines simples : P/Q = E + somme des λ_k/(x-α_k), avec λ_k = P(α_k)/Q'(α_k) | théorème + preuve | L2:p23,35,L3:p3 | VI.B.1 | mixte ; L2 donne λ_k, L3 l'unicité ; L3 suppose de plus fraction irréductible et Q unitaire (non nécessaire dans L2) ; preuve L2 p.35, à marquer (démonstration hors programme PTSI), utilise R147 ; démonstration HP PT/PTSI |
 | R216 | Démarche générale de décomposition en éléments simples : simplifier, partie entière, factoriser Q, forme avec coefficients inconnus, coefficients | méthode | L3:p8 | VI.B.1 | garder L3 |
 | R217 | Autre expression : λ_k = P(α_k)/Q_k(α_k) où Q = (X-α_k) Q_k | propriété + preuve | L2:p23,L3:p8 | VI.B.2 | mixte ; preuve L2 p.23 |
 | R218 | Coefficient d'un pôle simple : multiplier par x-α_k, simplifier, évaluer ; choisir P/Q_k si Q factorisé, P/Q' si Q développé | méthode | L2:p24,L3:p8 | VI.B.2 | mixte ; ERREUR L3 p.8 : (X-a_i)P(X)/Q(X), lire (X-α_i) |
@@ -234,8 +234,8 @@ Les preuves vont en Annexe A, les exemples en Annexe B, les méthodes en Annexe 
 | R228 | Décomposer (x+1)/(x^3-1) sur R | exemple + correction | L2:p26 | VI.C.2 | garder L2 |
 | R229 | Autres relations entre coefficients : valeurs simples, limite de x f(x) en l'infini, parité, coefficients conjugués pour des pôles conjugués | méthode | L2:p26-27,L3:p8,10 | VI.C.3 | mixte |
 | R230 | Décomposer (X^2+X-1)/(X(X-1)^2(X^2+1)) sur R | exemple + correction | L3:p10 | VI.C.3 | garder L3 |
-| R231 | Forme de la décomposition quand Q est scindé (pôles multiples) | théorème | L2:p27 | VI.C.4 | HP PT/PTSI (L2 le dit) ; garder L2 ; sans preuve dans la source |
-| R232 | Forme de la décomposition d'une fonction rationnelle réelle dans le cas général | théorème | L2:p27 | VI.C.4 | HP PT/PTSI (L2 le dit) ; garder L2 ; sans preuve ; ERREUR L2 p.27 : R_1,…,R_p, lire R_1,…,R_q |
+| R231 | Forme de la décomposition quand Q est scindé (pôles multiples) | théorème | L2:p27 | VI.C.4 | garder L2 ; sans preuve dans la source |
+| R232 | Forme de la décomposition d'une fonction rationnelle réelle dans le cas général | théorème | L2:p27 | VI.C.4 | garder L2 ; sans preuve ; ERREUR L2 p.27 : R_1,…,R_p, lire R_1,…,R_q |
 | R233 | Application au calcul de primitives : décomposer puis intégrer terme à terme | méthode | L2:p25,L3:p8 | VI.D.1 | mixte ; méthode dégagée de l'exemple 25 de L2 |
 | R234 | Primitive de (x^3-2x+7)/(x^2+x-2) sur ]-2,1[ | exemple + correction | L2:p25 | VI.D.1 | garder L2 |
 | R235 | Application au calcul de dérivées n-ièmes : décomposer puis dériver chaque terme | méthode | L2:p25 | VI.D.2 | garder L2 ; méthode dégagée de l'exemple 26 |

@@ -313,12 +313,12 @@
 | R309 | Méthode : reconnaître un hyperplan | méthode | L5:p7 | VII.A.2 | garder L5 (méthode 1.2) |  |
 | R310 | Vect(u,v,w) avec w = u + v est un hyperplan de ℝ^3 | exemple | L5:p7 | VII.A.2 | garder L5, corrigé |  |
 | R311 | Hyperplans de ℝ, ℝ², ℝ^3, ℝ_1[X], ℝ_2[X] (2.1.1) | exemple | L1:p8,L1:p13 | VII.A.2 | garder L1, corrigé p. 13 |  |
-| R312 | Hyperplan ⟺ noyau d'une forme linéaire non nulle | théorème | L1:p8,L3:p28 | VII.B.1 | mixte ; HP PT/PTSI (dit par L1) ; première preuve L1 p8, deuxième preuve L3 p28 (Annexe A) ; ERREURS E36 et E37 |  |
-| R313 | Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires | exemple | L3:p28 | VII.B.1 | garder L3 ; HP PT/PTSI |  |
+| R312 | Hyperplan ⟺ noyau d'une forme linéaire non nulle | théorème | L1:p8,L3:p28 | VII.B.1 | mixte ; première preuve L1 p8, deuxième preuve L3 p28 (Annexe A) ; ERREURS E36 et E37 |  |
+| R313 | Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires | exemple | L3:p28 | VII.B.1 | garder L3 |  |
 | R314 | Caractérisation des hyperplans par une équation dans une base | théorème | L1:p9,L3:p28,L4:p10,L5:p4 | VII.B.2 | mixte ; première preuve L1 p9, deuxième preuve L3 p28 (Annexe A) ; « non tous nuls » absent de L3 : ERREUR E38 |  |
 | R315 | Une équation de l'hyperplan dans la base B (vocabulaire) | définition | L1:p9,L4:p10,L5:p4 | VII.B.2 | mixte |  |
 | R316 | L'équation dépend de la base | remarque | L1:p9 | VII.B.2 | garder L1 |  |
-| R317 | Unicité de l'équation à un coefficient multiplicatif près | théorème | L5:p4 | VII.B.2 | garder L5 (théorème 1.9) ; HP PT/PTSI |  |
+| R317 | Unicité de l'équation à un coefficient multiplicatif près | théorème | L5:p4 | VII.B.2 | garder L5 (théorème 1.9) |  |
 | R318 | Tout multiple non nul d'une équation est une équation du même hyperplan | remarque | L1:p9,L5:p4 | VII.B.2 | mixte |  |
 | R319 | Équations des hyperplans de 𝕂² et de 𝕂^3 (2.2.1) | exemple | L1:p9,L1:p13 | VII.B.2 | garder L1, corrigé p. 13 |  |
 | R320 | H = Vect(1;1) : équation dans deux bases (2.2.2) | exemple | L1:p9,L1:p13 | VII.B.2 | garder L1, corrigé p. 13 |  |

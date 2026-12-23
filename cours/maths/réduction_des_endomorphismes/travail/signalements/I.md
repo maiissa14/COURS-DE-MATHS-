@@ -43,3 +43,6 @@ ERREUR | R45 | latex/preuves/I.tex | L5 p5 | « famille de n−1 vecteurs » | f
 
 ## Figures
 FIGURE FAITE (TikZ) | latex/corps/I.tex | R29 | I.B.4 | juste après le renvoi de preuve de la propriété « Éléments propres d'un projecteur » (R27) | L1 p19 | schéma d'une projection : plan F = Im p, droite G = Ker p, 0_E, x, x_F, x_G
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R24, R25.

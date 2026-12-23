@@ -43,4 +43,5 @@ FIGURE | exemples/VII.tex | R429 | VII.C.2 | après l'exemple R428 | L3 p38 | pr
 FIGURE | corps/VII.tex | R432 | VII.C.3 | après la définition « Symétrie » (R431) | L5 p13 | symétrie s(x) par rapport à E_1 parallèlement à E_2 ; déjà en niveaux de gris ; F_1, F_2 → E_1, E_2 | insérée
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R399, R400, R401.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R399, R400, R401.

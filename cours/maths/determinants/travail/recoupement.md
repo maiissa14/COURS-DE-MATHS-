@@ -126,8 +126,8 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R120 | Colonne multiple de 5 et différence sur la troisième colonne | exemple | L5:p5 | II.A.3 | garder L5 | L5.33 |
 | R121 | Calcul de deux déterminants par les propriétés de définition | exemple | L3:p4,12 | II.A.3 | garder L3 | L3.13 |
 | R122 | Lecture de la preuve d'existence | remarque | L5:p7 | II.A.4 | garder L5 ; HP PT/PTSI (démonstration pour n ≥ 4) | L5.44 |
-| R123 | Existence du déterminant par récurrence | théorème | L5:p7 | II.A.4 | garder L5 ; HP PT/PTSI (démonstration pour n ≥ 4) ; L5.45 est la notation de la matrice extraite | L5.46,L5.45 |
-| R124 | Existence du déterminant par récurrence | preuve | L5:p8 | II.A.4 | garder L5 ; HP PT/PTSI | L5.47 |
+| R123 | Existence du déterminant par récurrence | théorème | L5:p7 | II.A.4 | garder L5 ; L5.45 est la notation de la matrice extraite | L5.46,L5.45 |
+| R124 | Existence du déterminant par récurrence | preuve | L5:p8 | II.A.4 | garder L5 ; démonstration HP PT/PTSI | L5.47 |
 | R125 | Le résultat ne dépend pas de la ligne choisie | remarque | L5:p9 | II.A.4 | garder L5 | L5.48 |
 | R126 | Déterminants de la matrice nulle et de l'identité | propriété | L5:p5 | II.B.1 | garder L5 | L5.35 |
 | R127 | Une colonne nulle donne un déterminant nul | propriété | L1:p3,L8:p3 | II.B.1 | fusion | L1.13,L8.12 |
@@ -176,8 +176,8 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R170 | Déterminant d'un produit | théorème | L1:p5,L2:p3,L3:p7,L4:p8,L5:p10,L6:p7,L7:p3,L8:p4 | II.D.1 | fusion ; admis au programme (démonstration hors programme PTSI et PT) | L1.32,L2.8,L3.35,L4.45,L5.59,L6.64,L7.26,L8.16 |
 | R171 | Toute application linéaire et antisymétrique par colonnes est un multiple du déterminant | lemme | L1:p13 | II.D.1 | garder L1 ; HP PT/PTSI | L1.82 |
 | R172 | Lemme : application linéaire et antisymétrique par colonnes | preuve | L1:p13 | II.D.1 | garder L1 ; HP PT/PTSI | L1.82 |
-| R173 | Déterminant d'un produit, par le lemme | preuve | L1:p13 | II.D.1 | garder L1 ; HP PT/PTSI | L1.81 |
-| R174 | Déterminant d'un produit, par les matrices élémentaires | preuve | L5:p10 | II.D.1 | garder L5 ; HP PT/PTSI | L5.60 |
+| R173 | Déterminant d'un produit, par le lemme | preuve | L1:p13 | II.D.1 | garder L1 ; démonstration HP PT/PTSI | L1.81 |
+| R174 | Déterminant d'un produit, par les matrices élémentaires | preuve | L5:p10 | II.D.1 | garder L5 ; démonstration HP PT/PTSI | L5.60 |
 | R175 | Premières propriétés du déterminant d'une matrice, version L6 (multilinéarité, produit, inverse, similitude, transposée) | preuve | L6:p7 | II.D.1 | garder L6 ; HP PT/PTSI ; preuve commune aux points II.D.1 à II.D.4, par les formes alternées | L6.68 |
 | R176 | det(AB) = det(BA) | remarque | L1:p5,L3:p7 | II.D.1 | fusion | L1.33,L3.35 |
 | R177 | Déterminant d'une puissance, exposant naturel | propriété | L8:p4 | II.D.1 | garder L8 | L8.16 |
@@ -203,8 +203,8 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R197 | Matrices semblables, version L5 | preuve | L5:p11 | II.D.3 | garder L5 ; exemple de L5 dont la justification sert de preuve | L5.64 |
 | R198 | La réciproque est fausse | mise en garde | L8:p5 | II.D.3 | garder L8 | L8.20 |
 | R199 | Déterminant de la transposée | théorème | L1:p6,L2:p3,L3:p8,L4:p8,L5:p11,L6:p7,L7:p3,L8:p5 | II.D.4 | fusion ; admis au programme (démonstration hors programme PTSI et PT) | L1.41,L2.8,L3.38,L4.45,L5.65,L6.64,L7.26,L8.21 |
-| R200 | Déterminant de la transposée, version L1 | preuve | L1:p13-14 | II.D.4 | garder L1 ; HP PT/PTSI | L1.83 |
-| R201 | Déterminant de la transposée, version L5 | preuve | L5:p12 | II.D.4 | garder L5 ; HP PT/PTSI | L5.66 |
+| R200 | Déterminant de la transposée, version L1 | preuve | L1:p13-14 | II.D.4 | garder L1 ; démonstration HP PT/PTSI | L1.83 |
+| R201 | Déterminant de la transposée, version L5 | preuve | L5:p12 | II.D.4 | garder L5 ; démonstration HP PT/PTSI | L5.66 |
 | R202 | Tout ce qui vaut pour les colonnes vaut pour les lignes | remarque | L1:p6,L2:p7,L3:p8,L4:p8,L5:p12,L6:p7,9,L7:p3,L8:p5 | II.D.4 | fusion ; citer la linéarité par rapport à chaque ligne | L1.40,L2.31,L3.39,L4.48,L5.67,L6.64,L6.74,L7.27,L8.22 |
 | R203 | Deux colonnes ou deux lignes identiques | propriété | L1:p6,L3:p8,L5:p12,L8:p5 | II.D.4 | fusion ; énoncé à compléter (cadre et hypothèses à écrire) | L1.43,L3.39,L5.67,L8.22 |
 | R204 | Échange de deux colonnes ou de deux lignes | propriété | L1:p6,L3:p8,L4:p10,L5:p12,L6:p9,L8:p5 | II.D.4 | fusion ; énoncé à compléter (cadre et hypothèses à écrire) | L1.44,L3.39,L4.61,L5.67,L6.73,L8.22 |
@@ -370,8 +370,8 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R364 | Comment un endomorphisme agit sur un volume orienté | remarque | L6:p12 | IV.B.4 | garder L6 | L6.106 |
 | R365 | Parallélogramme et son image par un endomorphisme | figure | L6:p12 | IV.B.4 | garder L6 ; figure faite en TikZ, Annexe B | L6.107 |
 | R366 | Effet d'un endomorphisme sur les aires (facteur 2) | exemple | L6:p12 | IV.B.4 | garder L6 | L6.108 |
-| R367 | Effet d'un endomorphisme sur le déterminant d'une famille | théorème | L6:p13 | IV.B.4 | garder L6 ; HP PT/PTSI | L6.114 |
-| R368 | Propriétés du déterminant d'un endomorphisme, version L6 (effet, composée, automorphismes) | preuve | L6:p13 | IV.B.4 | garder L6 ; sert aussi à IV.B.2 et IV.B.3 ; partie (i) HP PT/PTSI | L6.117 |
+| R367 | Effet d'un endomorphisme sur le déterminant d'une famille | théorème | L6:p13 | IV.B.4 | garder L6 | L6.114 |
+| R368 | Propriétés du déterminant d'un endomorphisme, version L6 (effet, composée, automorphismes) | preuve | L6:p13 | IV.B.4 | garder L6 ; sert aussi à IV.B.2 et IV.B.3 ; partie (i) | L6.117 |
 | R369 | Groupe symétrique | définition | L6:p3 | V.A.1 | garder L6 ; HP PT/PTSI | L6.24 |
 | R370 | Toute permutation est un produit de transpositions | théorème | L6:p3,L7:p2 | V.A.1 | fusion ; HP PT/PTSI | L6.28,L7.14 |
 | R371 | Toute permutation est un produit de transpositions | preuve | L6:p3 | V.A.1 | garder L6 ; HP PT/PTSI | L6.30 |
@@ -406,7 +406,7 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R400 | Toute forme n-linéaire alternée est un multiple du déterminant | théorème | L6:p5,L7:p3 | V.B.3 | fusion ; HP PT/PTSI ; erreur « n-alternée » déjà signalée | L6.44,L7.19 |
 | R401 | Toute forme n-linéaire alternée est un multiple du déterminant | preuve | L6:p5 | V.B.3 | garder L6 ; HP PT/PTSI | L6.46 |
 | R402 | Droite vectorielle des formes n-linéaires alternées | remarque | L6:p5 | V.B.3 | garder L6 ; HP PT/PTSI | L6.45 |
-| R403 | Déterminants en dimensions 2 et 3 dans une base quelconque, règle de Sarrus | théorème | L6:p5 | V.B.3 | garder L6 ; HP PT/PTSI ; base quelconque, non fusionné avec la partie I | L6.47 |
+| R403 | Déterminants en dimensions 2 et 3 dans une base quelconque, règle de Sarrus | théorème | L6:p5 | V.B.3 | garder L6 ; base quelconque, non fusionné avec la partie I | L6.47 |
 | R404 | Déterminants en dimensions 2 et 3 par les permutations | preuve | L6:p5 | V.B.3 | garder L6 ; HP PT/PTSI | L6.48 |
 | R405 | Déterminant d'une matrice, déterminant de ses colonnes dans la base canonique | définition | L6:p7,L7:p3 | V.B.3 | fusion ; HP PT/PTSI ; D6 | L6.58,L7.24 |
 | R406 | Déterminant d'une matrice par la somme sur les permutations | définition | L6:p7,L7:p3 | V.B.3 | fusion ; HP PT/PTSI ; D6 | L6.59,L7.23 |
@@ -456,7 +456,7 @@ Les doublons d'items sont voulus : un item de source qui regroupe plusieurs rés
 | R450 | Polynôme caractéristique d'une matrice | preuve | L6:p11 | VI.D.1 | garder L6 ; erreur de source déjà signalée | L6.100 |
 | R451 | Chercher les éléments propres avec le polynôme caractéristique | méthode | L6:p11 | VI.D.1 | garder L6 | L6.99 |
 | R452 | Polynôme caractéristique de la matrice de uns | exemple | L6:p12 | VI.D.1 | garder L6 | L6.101 |
-| R453 | Polynôme caractéristique de la matrice de uns | preuve | L6:p12 | VI.D.1 | garder L6 ; HP PT/PTSI ; correction de l'exemple précédent, à rédiger avec lui en Annexe B | L6.102 |
+| R453 | Polynôme caractéristique de la matrice de uns | preuve | L6:p12 | VI.D.1 | garder L6 ; correction de l'exemple précédent, à rédiger avec lui en Annexe B | L6.102 |
 | R454 | Polynôme caractéristique de la matrice compagnon | exemple | L7:p6 | VI.D.1 | garder L7 ; corrigé trouvé L4 p.8-9 du chapitre réduction des endomorphismes | L7.46 |
 | R455 | Polynôme caractéristique d'un endomorphisme | théorème | L6:p13 | VI.D.2 | garder L6 | L6.118 |
 | R456 | Polynôme caractéristique d'un endomorphisme | preuve | L6:p13 | VI.D.2 | garder L6 | L6.119 |

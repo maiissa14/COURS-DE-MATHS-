@@ -33,3 +33,9 @@ R26 (E non réduit à 0), R27 et R28 (F et G non réduits à 0), R42 (dimension 
 
 ## Mise à niveau avec les prompts actuels (23/12/2026)
 - Figure R29 (projection sur F parallèlement à G) faite en TikZ. Rien d'autre n'est modifié.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R24, R25, R88, R89, R115, R156.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R24, R25, R88, R89.
+- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R154.

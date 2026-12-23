@@ -46,3 +46,9 @@ Les fichiers `recoupement.md`, `notations.md`, `corps/`, `preuves/`, etc. placé
 - Mention retirée (polynôme caractéristique, programme PT) : .
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 - Figures dessinées d'après leur description, les PDF n'étant pas dans le dépôt. Portraits de Vandermonde (R2) et de Cardan (R4) : non faits, impossibles en TikZ.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R123, R170, R199, R367, R368, R403, R453.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R367, R403.
+- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R124, R173, R174, R200, R201.

@@ -32,3 +32,6 @@ ERREUR | R400 | corps/V.tex | L6 p.5 | « une forme n-alternée » | « une form
 
 ## Figures
 Aucune figure insérée.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R403.

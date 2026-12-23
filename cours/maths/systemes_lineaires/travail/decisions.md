@@ -35,3 +35,7 @@ Le programme PT consolide les acquis de première année sans les répéter : un
 - Mentions hors programme : déjà conformes, rien à changer.
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 - Figure R103 dessinée d'après sa description.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Aucune mention changée.

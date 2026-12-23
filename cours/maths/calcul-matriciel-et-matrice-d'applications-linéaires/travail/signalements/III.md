@@ -39,4 +39,5 @@ ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
-- Mention réécrite en « (hors programme PTSI et PT) » : R95, R98, R102, R107, R108, R109, R110.
+- Mention réécrite en « (hors programme PTSI et PT) » : R98.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R95, R102, R107, R108, R109, R110.

@@ -43,3 +43,8 @@
 - Règle appliquée : la mention « (hors programme PTSI et PT) » est portée seulement si la notion est absente des deux programmes.
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
 - Figures : les images PNG déjà en place sont gardées.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R35, R94, R111, R254, R399, R400, R401.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R35, R94, R111 (partie quelconque, réunion).

@@ -70,7 +70,7 @@ D'où
 \[A^m=\begin{pmatrix}1&m&m^2&m(m^2-m+1)\\0&1&2m&m(3m-2)\\0&0&1&3m\\0&0&0&1\end{pmatrix}.\]
 
 % [R107]
-\exemple{Puissances par une relation polynomiale (hors programme PTSI et PT)}{R107}
+\exemple{Puissances par une relation polynomiale}{R107}
 Soit $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$. On calcule $A^2=\begin{pmatrix}6&5&5\\5&6&5\\5&5&6\end{pmatrix}$ et on remarque que $A^2=5A-4I_3$. Déduisons de cette relation polynomiale l'expression des puissances successives de $A$. On remarque par récurrence qu'il existe deux suites $(u_m)$ et $(v_m)$ telles que
 \[\forall m\in\N,\quad A^m=u_mA+v_mI_3.\]
 Cette relation est évidemment vraie pour $m=0$ en posant $u_0=0$ et $v_0=1$, et pour $m=1$ en posant $u_1=1$ et $v_1=0$. On en déduit alors $A^m$ en exprimant $u_m$ et $v_m$ à l'aide de relations de récurrence d'ordre $2$. On écrit
@@ -89,7 +89,7 @@ A^m&=\frac13(4^m-1)A+\frac43(1-4^{m-1})I_3\\
 \end{aligned}\]
 
 % [R109]
-\exemple{Suite de matrices colonnes avec une matrice d'ordre 2 (hors programme PTSI et PT)}{R109}
+\exemple{Suite de matrices colonnes avec une matrice d'ordre 2}{R109}
 Soient $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $A=\begin{pmatrix}7&-12\\4&-7\end{pmatrix}$. On souhaite expliciter le terme de rang $m$ de la suite de matrices colonnes vérifiant : $\forall m\in\N$, $U_{m+1}=AU_m$.
 \begin{enumerate}
 \item On observe que $U_m=A^mU_0$.

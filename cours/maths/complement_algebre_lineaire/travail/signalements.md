@@ -343,7 +343,8 @@ FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après 
 - R321 (L4 p.10) : hyperplan de R^4.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R312, R313, R317.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R312, R313, R317.
 
 ## Partie conversion
 

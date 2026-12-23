@@ -56,4 +56,5 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R70.
-- Mention réécrite en « (hors programme PTSI et PT) » : R89.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R89.

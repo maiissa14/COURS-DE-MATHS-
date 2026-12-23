@@ -38,4 +38,5 @@ ERREUR | R167 | preuves/IV.tex | L4 p.7 | dernier terme de Q divisé par i! | n!
 ERREUR | R170 | exemples/IV.tex | L4 p.11-12 | P^n(α) | P^{(n)}(α) | contexte de dérivées
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R154.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R154.

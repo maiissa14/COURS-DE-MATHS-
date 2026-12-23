@@ -48,6 +48,9 @@ ERREUR | R45 | latex/preuves/I.tex | L5 p5 | « famille de n−1 vecteurs » | f
 ## Figures
 FIGURE FAITE (TikZ) | latex/corps/I.tex | R29 | I.B.4 | juste après le renvoi de preuve de la propriété « Éléments propres d'un projecteur » (R27) | L1 p19 | schéma d'une projection : plan F = Im p, droite G = Ker p, 0_E, x, x_F, x_G
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R24, R25.
+
 ## Partie II
 
 # Signalements : partie II
@@ -107,6 +110,9 @@ ERREUR | R99 | latex/corps/II.tex | L2:p5 | « λ racine d'ordre de multiplicit�
 ERREUR | R109 | latex/preuves/II.tex | L1:p11 | bloc supérieur gauche « X - λ » dans le déterminant par blocs | (X - λ)I_q | la matrice de u a pour bloc λI_q
 ERREUR | R111 | latex/exemples/II.tex | L1:p23 | « m_{-1}(h) = 2, m_1(h) = 1 » | m_1(h) = 2 et m_{-1}(h) = 1 | χ_h = (X-1)^2 (X+1)
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R88, R89.
+
 ## Partie III
 
 # Signalements : partie III
@@ -149,6 +155,9 @@ Aucune.
 ERREUR | R121 | preuves/III.tex | L1 p23 | « F et G deux sous-espaces vectoriels de G » | « de E » | on a F ⊕ G = E
 ERREUR | R121 | preuves/III.tex | L1 p23 | « B_G = (g_{m+1}, ..., g_m) » (recopié avec q) | « (g_{m+1}, ..., g_n) », soit (g_{q+1}, ..., g_n) | dim G = n - m
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R115.
+
 ## Partie IV
 
 # Signalements : partie IV
@@ -188,6 +197,9 @@ ERREUR | R146 | corps/IV.tex | L1 p17 | cas matriciel : « On suppose que χ_u e
 ERREUR | R160 | exemples/IV.tex | L1 p25 | « soit une base de R^3 » | base de R^2 | A est de taille 2
 ERREUR | R161 | corps/IV.tex | L2 p11 | racine triple et dim E_λ = 2 : diagonale λ_1, λ_2, λ_2 | λ, λ, λ | « λ est racine triple »
 ERREUR | R161 | corps/IV.tex | L2 p11 | cas dim E_λ = 1 « sera abordée en fin de chapitre » | supprimer l'annonce (ou traiter le cas) | aucun passage ne traite ce cas
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R156.
 
 ## Partie V
 

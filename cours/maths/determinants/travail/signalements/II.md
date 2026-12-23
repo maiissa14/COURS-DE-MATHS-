@@ -43,3 +43,6 @@ FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires
 - R147 (L5 p.9) : det(−I_n). Corrigé trouvé : L1 p.11.
 - R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
 - R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R123, R170, R199.

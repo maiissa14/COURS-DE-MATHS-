@@ -120,6 +120,9 @@ FIGURE FAITE (TikZ) | latex/corps/II.tex | R166 | II.C.2 Matrices élémentaires
 - R148 (L5 p.9) : det(λA). Corrigé trouvé : L4 p.7.
 - R164 (L5 p.9) : invariance par ajout d'une combinaison linéaire. Corrigé trouvé : L3 p.6.
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R123, R170, R199.
+
 ## Partie III
 
 # Signalements — partie III
@@ -234,6 +237,9 @@ FIGURE FAITE (TikZ) | exemples/IV.tex | R365 | IV.B.4 | Annexe B, sous le titre 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R325 (L5 p.17-18) : base selon a, b : « exercice » final non corrigé.
 
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R367, R368.
+
 ## Partie V
 
 # Signalements — partie V
@@ -270,6 +276,9 @@ ERREUR | R400 | corps/V.tex | L6 p.5 | « une forme n-alternée » | « une form
 
 ## Figures
 Aucune figure insérée.
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R403.
 
 ## Partie VI
 
@@ -313,6 +322,7 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R453.
 
 ## Partie conversion
 

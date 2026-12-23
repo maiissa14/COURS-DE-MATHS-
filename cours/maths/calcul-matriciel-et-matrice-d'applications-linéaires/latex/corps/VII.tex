@@ -252,7 +252,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$. Les matrices $A$ et $A^T$ ont même rang :
 \[\mathrm{rg}(A^T)=\mathrm{rg}\,A.\]
 \end{prop}
 
-Ce résultat est admis : sa démonstration est hors programme.
+Ce résultat est admis par le programme.
 
 % [R288]
 \begin{corol}{Rang et lignes d'une matrice}{R288}
@@ -278,7 +278,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$. On suppose que $A$ est échelonnée par colonn
 \renvoiexemple{R290}{matrice échelonnée par colonnes de rang 4}
 
 % [R291]
-\begin{prop}{Réduction de la taille pour le calcul du rang (hors programme PTSI et PT)}{R291}
+\begin{prop}{Réduction de la taille pour le calcul du rang}{R291}
 Soit $A=(a_{i,j})_{1\le i\le n,\,1\le j\le p}\in\mathcal{M}_{n,p}(\K)$ vérifiant $a_{1,1}\neq0$ et $\forall i\in\intn{2}{n},\ a_{i,1}=0$. On note $\tilde{A}$ la sous-matrice $\tilde{A}=(a_{i,j})_{2\le i\le n,\,2\le j\le p}$ :
 \[A=\left(\begin{array}{c|c}a_{1,1}&(\star)\\ \hline 0&\\ \vdots&\tilde{A}\\ 0&\end{array}\right).\]
 Alors $\mathrm{rg}\,A=1+\mathrm{rg}\,\tilde{A}$.

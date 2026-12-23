@@ -53,4 +53,5 @@ ERREUR | R154 | preuves/IV.tex | L3 p.18 | « Alors U à la forme suivante » | 
 - R176 (L3 p.12) : inverses numériques, R_θ^{-1}.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R146, R159, R177, R178.
+- Mention réécrite en « (hors programme PTSI et PT) » : R159.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R146, R177, R178.

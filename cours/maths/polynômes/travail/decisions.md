@@ -87,3 +87,9 @@ Voir la fin de `notations.md`.
 - Mention ajoutée (partie VII) : .
 - Mention réécrite : .
 - Tableau de Horner de R94 : remplacé par la figure, qui montre le même tableau.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R66, R69, R78, R154, R194, R195, R231, R232.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R78, R194, R231, R232 (le programme dit seulement que la forme cherchée est fournie).
+- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R215.

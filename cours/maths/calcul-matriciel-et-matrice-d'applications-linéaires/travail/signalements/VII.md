@@ -44,4 +44,5 @@ Note : L4 p.3 écrit a_1,…,a_n pour les p colonnes (R262) ; la version de L5 �
 - R301 (L6 p.6) : rang.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R290, R291, R297.
+- Mention réécrite en « (hors programme PTSI et PT) » : R290.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R291, R297.

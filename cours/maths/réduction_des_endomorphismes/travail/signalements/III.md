@@ -37,3 +37,6 @@ Aucune.
 ## Erreurs repérées
 ERREUR | R121 | preuves/III.tex | L1 p23 | « F et G deux sous-espaces vectoriels de G » | « de E » | on a F ⊕ G = E
 ERREUR | R121 | preuves/III.tex | L1 p23 | « B_G = (g_{m+1}, ..., g_m) » (recopié avec q) | « (g_{m+1}, ..., g_n) », soit (g_{q+1}, ..., g_n) | dim G = n - m
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R115.

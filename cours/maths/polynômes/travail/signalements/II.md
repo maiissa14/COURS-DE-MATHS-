@@ -34,4 +34,5 @@ ERREUR | R70 | preuves/II.tex | L4 p.5-6 | P(n) porte sur les polynômes de degr
 ERREUR | R75 | exemples/II.tex | L4 p.10 | Q = 2X^3+3X−1 (2 occurrences) | 2X^2+3X−1 | division posée juste au-dessus
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R66, R67, R68, R69, R78.
+- Mention réécrite en « (hors programme PTSI et PT) » : R67, R68.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R66, R69, R78.

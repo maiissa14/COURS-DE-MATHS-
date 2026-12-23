@@ -57,4 +57,5 @@ Aucune.
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R263, R302, R303, R304, R327, R328.
-- Mention réécrite en « (hors programme PTSI et PT) » : R254, R275.
+- Mention réécrite en « (hors programme PTSI et PT) » : R275.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R254.

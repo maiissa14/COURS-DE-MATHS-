@@ -38,3 +38,4 @@ ERREUR | R452 | exemples/VI.tex | L6 p.12 | « sp(J) = {0, n} » sans condition 
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R448, R449, R450, R451, R452, R454, R455, R456.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R453.

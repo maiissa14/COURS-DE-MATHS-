@@ -48,7 +48,8 @@ ERREUR | R47 | preuves/I.tex | L2 p.26 | « [A(BC)]_{i,j} = … = somme pour ℓ
 - R38 (L3 p.8) : produits et puissances.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R13, R14, R15.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R13, R14, R15.
 
 ## Partie II
 
@@ -131,7 +132,8 @@ ERREUR | R114 | corps/III.tex | L2 p.16 | « (λI_n)M=λM=M(λI_n) » | « (λI_
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R129, R130, R131.
-- Mention réécrite en « (hors programme PTSI et PT) » : R95, R98, R102, R107, R108, R109, R110.
+- Mention réécrite en « (hors programme PTSI et PT) » : R98.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R95, R102, R107, R108, R109, R110.
 
 ## Partie IV
 
@@ -190,7 +192,8 @@ ERREUR | R154 | preuves/IV.tex | L3 p.18 | « Alors U à la forme suivante » | 
 - R176 (L3 p.12) : inverses numériques, R_θ^{-1}.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R146, R159, R177, R178.
+- Mention réécrite en « (hors programme PTSI et PT) » : R159.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R146, R177, R178.
 
 ## Partie V
 
@@ -317,7 +320,8 @@ Note : L4 p.3 écrit a_1,…,a_n pour les p colonnes (R262) ; la version de L5 �
 - R301 (L6 p.6) : rang.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R290, R291, R297.
+- Mention réécrite en « (hors programme PTSI et PT) » : R290.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R291, R297.
 
 ## Partie VIII
 
@@ -355,7 +359,8 @@ Aucune.
 - R321 (L6 p.23-24) : changement de base.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R313, R315, R323.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R313, R315, R323.
 
 ## Partie conversion
 

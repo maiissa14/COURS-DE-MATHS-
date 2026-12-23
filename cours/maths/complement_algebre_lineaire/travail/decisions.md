@@ -25,9 +25,9 @@ Règle suivie : les notions du programme PTSI sont des acquis à consolider (obj
 - R137 (II.C.4) Réciproque : si la concaténation de bases des F_i est une base de E, alors E = ⊕ F_i : programme PT : pour plus de trois sous-espaces, toute caractérisation autre que celle du vecteur nul est hors programme ; le sens direct (base adaptée) est au programme. Mention « (hors programme PTSI et PT) ».
 - R138 (II.C.4) Si la réunion des bases est libre, les F_i sont en somme directe : même raison : autre caractérisation d'une somme directe. Mention « (hors programme PTSI et PT) ».
 - R155 (III.A.2) Groupe linéaire : loi, neutre, symétrique (notion de groupe) : programme PTSI : « la définition axiomatique des groupes est hors programme ». Mention « (hors programme PTSI et PT) ».
-- R312 (VII.B.1) Hyperplan ⟺ noyau d'une forme linéaire non nulle : L1 p8 : « n'est pas explicitement au programme ». Mention « (hors programme PTSI et PT) ».
-- R313 (VII.B.1) Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires : application du résultat précédent. Mention « (hors programme PTSI et PT) ».
-- R317 (VII.B.2) Unicité de l'équation à un coefficient multiplicatif près : résultat absent des deux programmes. Mention « (hors programme PTSI et PT) ».
+- R312 (VII.B.1) Hyperplan ⟺ noyau d'une forme linéaire non nulle : L1 p8 : « n'est pas explicitement au programme ». Découle du programme PT (hyperplans) : sans mention.
+- R313 (VII.B.1) Hyperplans de ℝ² et ℝ^3 vus comme noyaux de formes linéaires : application du résultat précédent. Découle du programme PT (hyperplans) : sans mention.
+- R317 (VII.B.2) Unicité de l'équation à un coefficient multiplicatif près : résultat absent des deux programmes. Découle du programme PT (hyperplans) : sans mention.
 
 ## Énoncés à compléter (à signaler par le rédacteur)
 
@@ -113,3 +113,8 @@ Les numéros E1 à E40 du tableau de recoupement renvoient à ces lignes, dans l
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`. La figure R245 (orbite elliptique) est retirée avec l'exercice R246 qu'elle illustrait.
 - R88 (dimension d'un produit, contradiction C1) : inchangé, choix de l'utilisatrice.
 - Portrait de Gauss (R2) : non fait, impossible en TikZ.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R312, R313, R317.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R312 (noyau d'une forme linéaire).

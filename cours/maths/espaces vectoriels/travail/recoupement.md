@@ -36,7 +36,7 @@
 | R32 | Combinaison linéaire d'une famille finie de vecteurs ; coefficients | définition | L1:p5,L2:p2,L3:p25,L3:p45,L4:p4,L4:p6 | I.C.1 | mixte ; n entier naturel (L1), coefficients (L3) | |
 | R33 | Combinaison linéaire de la famille vide : vecteur nul | convention | L1:p5 | I.C.1 | garder L1 | |
 | R34 | Combinaison linéaire d'une famille finie indexée par un ensemble fini I | remarque | L1:p5 | I.C.1 | garder L1 | |
-| R35 | Combinaison linéaire de vecteurs d'une partie A de E ; c'est toujours une somme finie | définition | L2:p2 | I.C.1 | HP PT/PTSI (partie quelconque) | |
+| R35 | Combinaison linéaire de vecteurs d'une partie A de E ; c'est toujours une somme finie | définition | L2:p2 | I.C.1 |  | |
 | R36 | (2,−3,−4) combinaison linéaire de (1,0,1) et (0,1,2) | exemple | L1:p5 | I.C.2 | garder L1 | |
 | R37 | (3,3,1) combinaison linéaire de (1,1,0) et (1,1,1) ; (2,1) non colinéaire à (1,1) | exemple | L3:p25-26 | I.C.2 | garder L3 | |
 | R38 | Polynômes de degré au plus n : combinaisons linéaires de (1, X, ..., X^n) | exemple | L1:p5 | I.C.2 | garder L1 | |
@@ -95,7 +95,7 @@
 | R91 | Droite de R^3, intersection de deux plans | exemple | L3:p27 | II.B.1 | garder L3 | |
 | R92 | Intersection des plans F et G suivant la droite D | figure | L3:p27 | II.B.1 | figure à extraire | |
 | R93 | La réunion de deux sous-espaces vectoriels n'est pas en général un sous-espace vectoriel | mise en garde | L1:p8,L3:p28,L4:p8 | II.B.2 | garder L1 et L3 ; contradiction C1 avec L4 (« aucun théorème sur la réunion ») | |
-| R94 | F ∪ G est un sous-espace vectoriel si et seulement si F est inclus dans G ou G dans F | propriété | L1:p8 | II.B.2 | HP PT/PTSI ; contradiction C1 ; sans preuve (L1 renvoie à un exercice absent des sources) | |
+| R94 | F ∪ G est un sous-espace vectoriel si et seulement si F est inclus dans G ou G dans F | propriété | L1:p8 | II.B.2 | contradiction C1 ; sans preuve (L1 renvoie à un exercice absent des sources) | |
 | R95 | Réunion de R et iR dans C | exemple | L1:p8 | II.B.2 | garder L1 | |
 | R96 | Réunion des deux axes de R^2 | exemple | L3:p28 | II.B.2 | garder L3 | |
 | R97 | Réunion de deux axes : (0,1) + (1,0) = (1,1) | figure | L3:p28 | II.B.2 | figure à extraire | |
@@ -112,7 +112,7 @@
 | R108 | {(x − 2y, 2x + y, 3x − 2y)} = Vect(u, v) | exemple | L1:p13 | II.C.1 | garder L1 | |
 | R109 | Plan x − y − z = 0 : Vect((1,1,0), (1,0,1)) | exemple | L3:p33 | II.C.1 | garder L3 | |
 | R110 | Vect((1,1,1), (1,2,3)) : équations paramétrique et cartésienne | exemple | L3:p33 | II.C.1 | garder L3 | |
-| R111 | Sous-espace vectoriel engendré par une partie quelconque : plus petit sous-espace contenant cette partie | proposition-définition | L2:p2,L3:p33 | II.C.2 | HP PT/PTSI (le programme se limite aux familles finies) ; garder L2 | |
+| R111 | Sous-espace vectoriel engendré par une partie quelconque : plus petit sous-espace contenant cette partie | proposition-définition | L2:p2,L3:p33 | II.C.2 | garder L2 | |
 | R112 | Droite vectorielle engendrée par un vecteur non nul ; notation Ka | définition | L1:p12,L3:p33,L4:p4,L4:p8 | II.C.3 | garder L1 | |
 | R113 | Plan vectoriel : engendré par deux vecteurs non colinéaires | définition | L3:p33,L4:p4,L4:p8 | II.C.3 | garder L4 (vecteurs n'appartenant pas à une même droite vectorielle) | |
 | R114 | Vect(u) et Vect(u, v) sont des sous-espaces vectoriels | remarque | L4:p8 | II.C.3 | garder L4 ; hypothèses manquantes pour parler de droite et de plan (ERREUR signalée) | |
@@ -255,7 +255,7 @@
 | R251 | Extraction d'une base d'une famille de cinq polynômes par l'algorithme | exemple | L3:p55-56 | V.A.2 | garder L3 | |
 | R252 | Mini-exercices L3 p56 : extraire, compléter, trouver une base | exercices | L3:p56 | V.A.2 | écarté : sans correction | |
 | R253 | Dans un espace engendré par n vecteurs, toute famille de n + 1 vecteurs est liée | lemme + preuve | L4:p3-4,L4:p12,L6:p3,L6:p15 | V.B.1 | garder L6 ; preuve L6 p15 | |
-| R254 | Autre preuve par récurrence du lemme (version de L3) | preuve | L3:p59-60 | V.B.1 | HP PT/PTSI selon L3 (« démonstration hors-programme ») ; deuxième preuve du lemme ; indices dégradés | |
+| R254 | Autre preuve par récurrence du lemme (version de L3) | preuve | L3:p59-60 | V.B.1 | selon L3 (« démonstration hors-programme ») ; deuxième preuve du lemme ; indices dégradés | |
 | R255 | Le cardinal d'une famille libre est au plus celui d'une famille génératrice finie | lemme + preuve | L3:p57,L3:p59-60 | V.B.1 | garder L3 ; preuve : voir la récurrence de L3 p59-60 | |
 | R256 | Avec une famille génératrice à n éléments, toute famille d'au moins n + 1 éléments est liée ; familles libres et bases sont finies | conséquence | L4:p4,L4:p12-13 | V.B.1 | garder L4 ; sans preuve | |
 | R257 | Montrer qu'un espace est de dimension infinie | méthode | L6:p3 | V.B.1 | garder L6 | |
@@ -400,9 +400,9 @@
 | R396 | Id est neutre pour la composition ; la composition n'est pas commutative ; endomorphismes qui commutent | remarque | L5:p8-9 | VII.A.1 | garder L5 | |
 | R397 | Deux endomorphismes de R^2 qui ne commutent pas | exemple | L5:p9 | VII.A.1 | garder L5 | |
 | R398 | Itérés u^k d'un endomorphisme ; règles de calcul | définition | L5:p9 | VII.A.2 | garder L5 | |
-| R399 | Formule du binôme pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP PT/PTSI (non cité pour les endomorphismes) ; L5 renvoie à la preuve du cas réel, absente des sources | |
-| R400 | Factorisation de u^n − v^n pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | HP PT/PTSI ; L5 renvoie à la preuve du cas réel, absente des sources | |
-| R401 | Vérifier que u et v commutent avant d'utiliser ces formules | mise en garde | L5:p9 | VII.A.3 | HP PT/PTSI | |
+| R399 | Formule du binôme pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | L5 renvoie à la preuve du cas réel, absente des sources | |
+| R400 | Factorisation de u^n − v^n pour deux endomorphismes qui commutent | proposition | L5:p9 | VII.A.3 | L5 renvoie à la preuve du cas réel, absente des sources | |
+| R401 | Vérifier que u et v commutent avant d'utiliser ces formules | mise en garde | L5:p9 | VII.A.3 |  | |
 | R402 | Groupe linéaire GL(E) | définition | L2:p4,L3:p43,L5:p10 | VII.B.1 | garder L5 | |
 | R403 | La réciproque d'un automorphisme est un automorphisme | proposition + preuve | L5:p10 | VII.B.1 | garder L5 ; preuve L5 p10 | |
 | R404 | La composée de deux automorphismes est un automorphisme ; réciproque de la composée | proposition + preuve | L5:p10 | VII.B.1 | garder L5 ; preuve L5 p10 | |

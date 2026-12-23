@@ -54,3 +54,6 @@ ERREUR | R77 | latex/exemples/II.tex | L1:p21 | « χ_u(X) = (X-1)(X+i)(X-i) » 
 ERREUR | R99 | latex/corps/II.tex | L2:p5 | « λ racine d'ordre de multiplicité m si et seulement si » (i) Q = (X-λ)^m Q_1 ; (ii) Q(λ) = ... = Q^{(m-1)}(λ) = 0 | ajouter Q_1(λ) non nul en (i) et Q^{(m)}(λ) non nul en (ii) (sinon : multiplicité au moins m) | définition « plus grand entier » de L5 p12, rappelée juste avant dans le même encadré
 ERREUR | R109 | latex/preuves/II.tex | L1:p11 | bloc supérieur gauche « X - λ » dans le déterminant par blocs | (X - λ)I_q | la matrice de u a pour bloc λI_q
 ERREUR | R111 | latex/exemples/II.tex | L1:p23 | « m_{-1}(h) = 2, m_1(h) = 1 » | m_1(h) = 2 et m_{-1}(h) = 1 | χ_h = (X-1)^2 (X+1)
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R88, R89.

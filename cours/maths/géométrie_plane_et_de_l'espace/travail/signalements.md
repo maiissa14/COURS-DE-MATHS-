@@ -96,7 +96,8 @@ ERREUR | R93 | exemples/II.tex | L1 p.8 | la moitié de l'aire du parallélogram
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R70.
-- Mention réécrite en « (hors programme PTSI et PT) » : R89.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R89.
 
 ## Partie III
 
@@ -364,7 +365,8 @@ FIGURE FAITE (TikZ) | methodes/VI.tex | R300 | VI.B.4 Expression dans une base o
 FIGURE FAITE (TikZ) | methodes/VI.tex | R301 | VI.B.4 Expression dans une base orthonormée directe | méthode « règle de Sarrus », après la deuxième présentation | L3 p.16 | règle de Sarrus, deux présentations
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R269, R272, R273, R282, R283, R292, R293, R297, R307.
+- Mention réécrite en « (hors programme PTSI et PT) » : R269, R272, R273, R282, R283, R292, R293, R297.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R307.
 
 ## Partie VII
 

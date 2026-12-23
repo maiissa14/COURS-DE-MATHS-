@@ -93,3 +93,8 @@ R28 (L2:p4), R32 (L1:p5,L2:p5,L3:p4), R68 (L2:p10), R158 (L2:p30), R211 (L4:p4),
 - Mention retirée (programme PT, « Trace ») : .
 - Mention réécrite : .
 - Exercices sans correction : corrigé cherché dans tous les manuels du dépôt ; écartés, complétés ou réduits, voir `signalements/` et `recoupement.md`.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R13, R14, R15, R95, R102, R107, R108, R109, R110, R146, R177, R178, R291, R297, R313, R315, R323.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R13, R14, R15 (matrice extraite), R291, R323.

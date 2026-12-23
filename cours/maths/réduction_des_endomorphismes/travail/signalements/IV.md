@@ -35,3 +35,6 @@ ERREUR | R146 | corps/IV.tex | L1 p17 | cas matriciel : « On suppose que χ_u e
 ERREUR | R160 | exemples/IV.tex | L1 p25 | « soit une base de R^3 » | base de R^2 | A est de taille 2
 ERREUR | R161 | corps/IV.tex | L2 p11 | racine triple et dim E_λ = 2 : diagonale λ_1, λ_2, λ_2 | λ, λ, λ | « λ est racine triple »
 ERREUR | R161 | corps/IV.tex | L2 p11 | cas dim E_λ = 1 « sera abordée en fin de chapitre » | supprimer l'annonce (ou traiter le cas) | aucun passage ne traite ce cas
+
+## Hors programme (mentions revues le 23/12/2026)
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R156.

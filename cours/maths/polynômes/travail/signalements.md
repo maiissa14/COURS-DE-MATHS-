@@ -81,7 +81,8 @@ ERREUR | R70 | preuves/II.tex | L4 p.5-6 | P(n) porte sur les polynômes de degr
 ERREUR | R75 | exemples/II.tex | L4 p.10 | Q = 2X^3+3X−1 (2 occurrences) | 2X^2+3X−1 | division posée juste au-dessus
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R66, R67, R68, R69, R78.
+- Mention réécrite en « (hors programme PTSI et PT) » : R67, R68.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R66, R69, R78.
 
 ## Partie III
 
@@ -188,7 +189,8 @@ ERREUR | R167 | preuves/IV.tex | L4 p.7 | dernier terme de Q divisé par i! | n!
 ERREUR | R170 | exemples/IV.tex | L4 p.11-12 | P^n(α) | P^{(n)}(α) | contexte de dérivées
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R154.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R154.
 
 ## Partie V
 
@@ -230,7 +232,8 @@ ERREUR | R201 | preuves/V.tex | L4 p.9 | X²−2Re(z_j)+|z_j|² | X²−2Re(z_j)
 ERREUR | R206 | exemples/V.tex | L3 p.7 | (X−e^{iπ/3})(X−e^{2iπ/3}) = X²−X+1 et (X+e^{iπ/3})(X+e^{2iπ/3}) = X²+X+1 | (X−e^{iπ/3})(X+e^{2iπ/3}) et (X+e^{iπ/3})(X−e^{2iπ/3}) | le conjugué de e^{iπ/3} est −e^{2iπ/3}
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R194, R195.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R194, R195.
 
 ## Partie VI
 
@@ -271,7 +274,8 @@ ERREUR | R232 | corps/VI.tex | L2 p.27 | R_1,…,R_p | R_1,…,R_q | produit ind
 Aucune.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215, R231, R232.
+- Mention réécrite en « (hors programme PTSI et PT) » : R209, R215.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R231, R232.
 
 ## Partie VII
 

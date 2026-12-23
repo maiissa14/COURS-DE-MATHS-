@@ -29,7 +29,7 @@ Soit $E=\R^3$ muni de sa base canonique $\mathcal{B}_0$. Définissons
 \[ \mathcal{B}=\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\-1\\0\end{pmatrix},\begin{pmatrix}3\\2\\-1\end{pmatrix}\right)\quad\text{et}\quad\mathcal{B}'=\left(\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\-1\end{pmatrix}\right). \]
 Quelle est la matrice de passage de $\mathcal{B}$ vers $\mathcal{B}'$ ? On a d'abord
 \[ P_{\mathcal{B}_0\to\mathcal{B}}=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}\quad\text{et}\quad P_{\mathcal{B}_0\to\mathcal{B}'}=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}. \]
-La relation entre trois bases (proposition~\ref{e:R313}, hors programme PTSI et PT) implique que $P_{\mathcal{B}_0\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}\,P_{\mathcal{B}\to\mathcal{B}'}$. Donc on a $P_{\mathcal{B}\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}^{-1}\,P_{\mathcal{B}_0\to\mathcal{B}'}$. En appliquant la méthode de Gauss pour calculer $P_{\mathcal{B}_0\to\mathcal{B}}^{-1}$, on trouve alors
+La relation entre trois bases (proposition~\ref{e:R313}) implique que $P_{\mathcal{B}_0\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}\,P_{\mathcal{B}\to\mathcal{B}'}$. Donc on a $P_{\mathcal{B}\to\mathcal{B}'}=P_{\mathcal{B}_0\to\mathcal{B}}^{-1}\,P_{\mathcal{B}_0\to\mathcal{B}'}$. En appliquant la méthode de Gauss pour calculer $P_{\mathcal{B}_0\to\mathcal{B}}^{-1}$, on trouve alors
 \[ \begin{aligned}
 P_{\mathcal{B}\to\mathcal{B}'}
 &=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}^{-1}\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}\\

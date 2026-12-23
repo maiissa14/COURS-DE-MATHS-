@@ -19,10 +19,9 @@
 - **F7, vecteurs « non nuls » ou quelconques** dans les critères d'orthogonalité et de colinéarité : la forme générale (L1, L2, L5) est la plus complète ; le vecteur nul est colinéaire et orthogonal à tout vecteur.
 - **F8, équations** : ax + by = c (L2) contre ax + by + c = 0 (les autres) ; attention au signe de c dans la distance.
 
-## Hors programme PTSI et PT (20 lignes marquées `HP PT/PTSI`)
+## Hors programme PTSI et PT (18 lignes marquées `HP PT/PTSI`)
 
 - R70 : Inégalité de Cauchy-Schwarz dans le plan, cas d'égalité
-- R89 : Le déterminant de deux vecteurs ne dépend pas de la base orthonormée directe choisie
 - R222 : Autres systèmes de coordonnées (cylindriques, sphériques) utiles en modélisation
 - R228 : Orientation d'un plan de l'espace par un vecteur normal
 - R243 : Inégalité de Cauchy-Schwarz dans l'espace, cas d'égalité
@@ -31,7 +30,6 @@
 - R252 : Matrice dont les colonnes forment une base orthonormée : l'inverse est la transposée
 - R282 : Identité de Lagrange
 - R283 : Formule du double produit vectoriel
-- R307 : Le déterminant de trois vecteurs ne dépend pas de la base orthonormée directe choisie
 - R357 : Plan médiateur d'un segment
 - R358 : Le plan médiateur est le plan perpendiculaire à (AB) passant par le milieu ; vecteur normal AB
 - R359 : Plan médiateur : ensemble des M tels que IM·AB = 0
@@ -45,7 +43,7 @@
 Choix faits, à connaître :
 - Inégalité de Cauchy-Schwarz : au programme PT, non marquée. Inégalité triangulaire : au programme (module d'un nombre complexe, cas d'égalité), non marquée.
 - Rotation vectorielle du plan et sa matrice : au programme comme exemple de matrice d'application linéaire, non marquées. Le reste de la partie X (isométries du plan et de l'espace) est au programme PT, non marqué. Boule : au programme, non marquée.
-- Déterminant de deux ou trois vecteurs : seul le théorème d'indépendance de la base est marqué, car L3 le dit hors programme. Le mot « déterminant » comme synonyme de produit mixte n'est pas marqué.
+- Déterminant de deux ou trois vecteurs : le théorème d'indépendance de la base n'est pas marqué. Le mot « déterminant » comme synonyme de produit mixte n'est pas marqué.
 - Médiatrice, théorème de Pythagore, cercle circonscrit : acquis du collège, non marqués. Plan médiateur : marqué.
 - Symétrie, bilinéarité, trilinéarité et expressions en coordonnées dans l'espace : énoncés au programme, démonstrations hors programme. Les preuves des sources sont gardées, avec cette mention à l'Annexe A.
 
@@ -164,3 +162,9 @@ Recopiées telles quelles et signalées par le rédacteur ; l'agent 3b les corri
 - Mention réécrite (y compris démonstrations) : .
 - Titres raccourcis, car la mention faisait déborder le cartouche : R358, R386, R388, R390.
 - Mains des figures R208 et R259 remplacées par des trièdres.
+
+## Règle « hors programme » précisée (23/12/2026)
+- Sans mention : ce qui est écrit dans un programme, ce qui en découle directement, et les cas douteux. Avec mention : ce qu'un programme exclut noir sur blanc, et ce qui a son propre nom ou théorème sans figurer dans aucun programme.
+- Mention retirée : R89, R307.
+- Doute entre « découle du programme » et « hors programme », donc sans mention : R89, R307 (aucun programme n'en parle ; un manuel les dit hors programme).
+- Démonstrations exclues noir sur blanc par le programme, mention sur la démonstration seulement : R234, R237, R238, R269, R272, R273, R292, R293, R297.

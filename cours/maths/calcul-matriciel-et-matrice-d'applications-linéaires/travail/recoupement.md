@@ -14,9 +14,9 @@
 | R10 | Matrice nulle (définition et notation) | définition | L1:p1,L2:p4,L3:p2 | I.A.2 | mixte ; notation 0_{n,p} (voir notations) |
 | R11 | i-ème ligne et j-ème colonne d'une matrice | définition | L2:p3 | I.A.3 | garder L2 |
 | R12 | Ex. 1 : ligne et colonne d'une matrice 3x4 | exemple | L2:p3 | I.A.3 | garder L2 |
-| R13 | Matrice extraite (sous-matrice) | définition | L2:p3 | I.A.3 | HP PT/PTSI ; garder L2 |
-| R14 | Ex. 2 : matrice extraite | exemple | L2:p3 | I.A.3 | HP PT/PTSI ; garder L2 |
-| R15 | Sous-matrice vue comme sous-famille indexée par I x J | remarque | L2:p3 | I.A.3 | HP PT/PTSI ; garder L2 |
+| R13 | Matrice extraite (sous-matrice) | définition | L2:p3 | I.A.3 | garder L2 |
+| R14 | Ex. 2 : matrice extraite | exemple | L2:p3 | I.A.3 | garder L2 |
+| R15 | Sous-matrice vue comme sous-famille indexée par I x J | remarque | L2:p3 | I.A.3 | garder L2 |
 | R16 | Somme de deux matrices de même taille | définition | L1:p1,L2:p3,L3:p2 | I.B.1 | mixte |
 | R17 | Produit d'une matrice par un scalaire | définition | L1:p1,L2:p3,L3:p3 | I.B.1 | mixte |
 | R18 | Matrice opposée -A, différence A-B | définition | L2:p4,L3:p3 | I.B.1 | mixte (Ex. 4 de L2 inclus : c'est la définition de -A) |
@@ -96,22 +96,22 @@
 | R92 | Ex. 19 : A = CL vérifie A² = λA | exemple | L2:p17 | III.A.3 | garder L2 ; ERREUR (CL au lieu de LC) |
 | R93 | Matrices qui commutent | définition | L2:p15,L3:p7 | III.A.4 | mixte |
 | R94 | Formule du binôme de Newton pour deux matrices qui commutent + preuve | théorème | L1:p3,L2:p15,L3:p7 | III.A.4 | mixte ; hypothèse AB = BA et exposant entier naturel ; preuve : simple renvoi au cas réel dans les sources |
-| R95 | Factorisation de A^m - B^m pour deux matrices qui commutent + preuve | proposition | L1:p3,L2:p15 | III.A.4 | HP PT/PTSI (le programme ne la cite que pour les nombres complexes) ; mixte (L1 : exposant décalé de 1, pure forme) ; preuve : simple renvoi au cas réel |
+| R95 | Factorisation de A^m - B^m pour deux matrices qui commutent + preuve | proposition | L1:p3,L2:p15 | III.A.4 | mixte (L1 : exposant décalé de 1, pure forme) ; preuve : simple renvoi au cas réel |
 | R96 | Vérifier que A et B commutent avant d'appliquer ces formules ; développement de (A+B)² | mise en garde | L2:p15,L3:p7 | III.A.4 | mixte |
 | R97 | Matrice nilpotente | définition | L1:p6,L2:p15,L3:p7 | III.A.5 | garder L2 ; contradiction C4 |
 | R98 | Indice de nilpotence et ses propriétés | remarque | L1:p6,L2:p16 | III.A.5 | HP PT/PTSI ; garder L2 (L1 dit « nilpotente d'ordre p ») ; contradiction C4 |
 | R99 | Ex. 16 et 17 : matrices nilpotentes 2x2 et 3x3 | exemple | L2:p16 | III.A.5 | garder L2 |
 | R100 | Ex. 18 : matrices élémentaires nilpotentes ou non | exemple | L2:p16 | III.A.5 | garder L2 |
 | R101 | Reconnaître une matrice nilpotente (triangulaire à diagonale nulle, sinon calcul du produit) | remarque | L1:p6 | III.A.5 | garder L1 |
-| R102 | Méthode 12.2 : calculer les puissances d'une matrice carrée (récurrence, binôme, relation polynomiale) | méthode | L1:p6,L3:p7 | III.A.6 | garder L1 ; la troisième piste seule (relation polynomiale) est HP PT/PTSI ; ERREUR (signe = manquant) |
+| R102 | Méthode 12.2 : calculer les puissances d'une matrice carrée (récurrence, binôme, relation polynomiale) | méthode | L1:p6,L3:p7 | III.A.6 | garder L1 ; ERREUR (signe = manquant) |
 | R103 | Puissances de la matrice 3x3 dont tous les coefficients valent 1 (récurrence) | exemple | L1:p6 | III.A.6 | garder L1 |
 | R104 | Exemple 9 : puissances d'une matrice 3x3 par conjecture et récurrence | exemple | L3:p7 | III.A.6 | garder L3 |
 | R105 | Puissances d'une matrice triangulaire 3x3 par le binôme | exemple | L1:p6 | III.A.6 | garder L1 ; ERREUR (bornes de la somme) |
 | R106 | Exemple 10 : puissances d'une matrice triangulaire 4x4 par le binôme | exemple | L3:p7-8 | III.A.6 | garder L3 |
-| R107 | Puissances d'une matrice 3x3 par la relation A² = 5A - 4I_3 | exemple | L1:p7 | III.A.6 | HP PT/PTSI ; garder L1 |
-| R108 | Méthode 12.7 : terme général d'une suite de matrices colonnes U_{m+1} = A U_m | méthode | L1:p11 | III.A.6 | HP PT/PTSI ; garder L1 |
-| R109 | Suite de matrices colonnes avec une matrice 2x2 | exemple | L1:p11 | III.A.6 | HP PT/PTSI ; garder L1 |
-| R110 | Suites récurrentes linéaires doubles et suites imbriquées : traduction matricielle | méthode | L1:p11 | III.A.6 | HP PT/PTSI ; garder L1 |
+| R107 | Puissances d'une matrice 3x3 par la relation A² = 5A - 4I_3 | exemple | L1:p7 | III.A.6 | garder L1 |
+| R108 | Méthode 12.7 : terme général d'une suite de matrices colonnes U_{m+1} = A U_m | méthode | L1:p11 | III.A.6 | garder L1 |
+| R109 | Suite de matrices colonnes avec une matrice 2x2 | exemple | L1:p11 | III.A.6 | garder L1 |
+| R110 | Suites récurrentes linéaires doubles et suites imbriquées : traduction matricielle | méthode | L1:p11 | III.A.6 | garder L1 |
 | R111 | Matrice diagonale, notation Diag, ensemble D_n(K) | définition | L1:p3,L2:p16,L3:p19 | III.B.1 | mixte |
 | R112 | Matrice scalaire | définition | L1:p3,L2:p16 | III.B.1 | mixte |
 | R113 | Exemple 17 : matrices diagonales | exemple | L3:p19 | III.B.1 | garder L3 |
@@ -147,7 +147,7 @@
 | R143 | Inverse d'une transposée + preuve | proposition | L1:p4,L2:p20,L3:p21 | IV.A.2 | garder L2 |
 | R144 | Mini-exercices sur l'inverse (3 énoncés) | exercice | L3:p10 | IV.A.2 | écarté : sans correction |
 | R145 | Simplification par une matrice inversible (à gauche, à droite) + preuve | proposition | L2:p19,L3:p10 | IV.A.3 | mixte (énoncer les deux côtés) |
-| R146 | Inverse d'une matrice 2x2 lorsque ad - bc est non nul + preuve | proposition | L3:p10 | IV.A.4 | HP PT/PTSI ; garder L3 |
+| R146 | Inverse d'une matrice 2x2 lorsque ad - bc est non nul + preuve | proposition | L3:p10 | IV.A.4 | garder L3 |
 | R147 | Toute matrice d'opération élémentaire est inversible (inverse explicite) + preuve | proposition | L2:p20,L3:p14 | IV.B.1 | garder L2 |
 | R148 | Inverser une opération élémentaire | remarque | L2:p20,L3:p14 | IV.B.1 | garder L2 |
 | R149 | Les opérations élémentaires préservent l'inversibilité + preuve | corollaire | L2:p20,L1:p10 | IV.B.1 | garder L2 |
@@ -178,8 +178,8 @@
 | R174 | Inverse d'une matrice 3x3 détaillé pas à pas (L3, 4.3) | exemple | L3:p11-12 | IV.C.2 | garder L3 |
 | R175 | Comparaison des deux méthodes, choix d'opérations astucieuses | remarque | L2:p24 | IV.C.2 | garder L2 (le renvoi à l'exercice 19.12, absent des sources, est à omettre) |
 | R176 | Mini-exercices : inverses de matrices numériques et à paramètre (3 énoncés) | exercice | L3:p12 | IV.C.2 | écarté : sans correction |
-| R177 | Méthode 12.5 : inversibilité et inverse par une relation polynomiale | méthode | L1:p10 | IV.C.3 | HP PT/PTSI ; garder L1 ; hypothèse a_0 non nul à mettre dans l'énoncé |
-| R178 | Inverse par la relation A³ - 3A² + A - 5I_3 = 0 | exemple | L1:p10 | IV.C.3 | HP PT/PTSI ; garder L1 |
+| R177 | Méthode 12.5 : inversibilité et inverse par une relation polynomiale | méthode | L1:p10 | IV.C.3 | garder L1 ; hypothèse a_0 non nul à mettre dans l'énoncé |
+| R178 | Inverse par la relation A³ - 3A² + A - 5I_3 = 0 | exemple | L1:p10 | IV.C.3 | garder L1 |
 | R179 | Méthode 12.6 : prouver qu'une matrice est inversible | méthode | L1:p10 | IV.C.4 | garder L1 ; ERREUR (coquille « 'inverse ») |
 | R180 | Étude de l'inversibilité d'une matrice 3x3 par opérations (non inversible) | exemple | L1:p10-11 | IV.C.4 | garder L1 |
 | R181 | Point méthode : prouver qu'une matrice n'est pas inversible | méthode | L2:p21 | IV.C.4 | garder L2 |
@@ -288,17 +288,17 @@
 | R284 | Les opérations élémentaires conservent le rang + preuve | corollaire | L4:p3,L5:p12,L6:p3 | VII.D.1 | mixte ; preuve de L6 (sur les colonnes) |
 | R285 | Lien avec la composition par un isomorphisme | remarque | L5:p12 | VII.D.1 | garder L5 |
 | R286 | Ajouter à une colonne une combinaison linéaire des autres conserve le rang et l'espace engendré par les colonnes | remarque | L6:p3 | VII.D.1 | garder L6 ; énoncé à compléter : la somme porte sur les j différents de i |
-| R287 | Une matrice et sa transposée ont même rang | proposition | L4:p3,L5:p13,L6:p6 | VII.D.2 | mixte ; admis (preuve hors programme d'après L5, absente des sources) |
+| R287 | Une matrice et sa transposée ont même rang | proposition | L4:p3,L5:p13,L6:p6 | VII.D.2 | mixte ; admis (admis par le programme ; preuve absente des sources) |
 | R288 | Le rang de A est le rang de la famille de ses lignes | corollaire | L5:p13,L6:p6 | VII.D.2 | mixte |
 | R289 | Les espaces engendrés par les lignes et par les colonnes ont même dimension mais sont différents | mise en garde | L6:p6 | VII.D.2 | garder L6 |
 | R290 | Rang d'une matrice échelonnée par colonnes + preuve | proposition | L6:p3 | VII.D.3 | HP PT/PTSI ; garder L6 |
-| R291 | Rang d'une matrice de première colonne nulle sous un coefficient non nul : rg A = 1 + rg de la sous-matrice + preuve | proposition | L5:p14 | VII.D.3 | HP PT/PTSI ; garder L5 |
+| R291 | Rang d'une matrice de première colonne nulle sous un coefficient non nul : rg A = 1 + rg de la sous-matrice + preuve | proposition | L5:p14 | VII.D.3 | garder L5 |
 | R292 | Méthode 19.9 : rang d'une matrice par la méthode de Gauss (lignes ou colonnes) | méthode | L4:p9,L5:p13,L6:p3 | VII.D.3 | mixte ; contradiction C7 |
 | R293 | Méthode 19.7 : rang d'une famille de vecteurs | méthode | L4:p9,L6:p3 | VII.D.3 | garder L4 ; ERREUR (base de E_p au lieu de E_n) |
 | R294 | Méthode 19.8 : rang d'une application linéaire | méthode | L4:p8-9 | VII.D.3 | garder L4 |
 | R295 | Rang d'une matrice 4x3 par opérations sur les lignes | exemple | L4:p9 | VII.D.3 | garder L4 |
 | R296 | Ex. 17 : rang d'une matrice 4x4 | exemple | L5:p13 | VII.D.3 | garder L5 |
-| R297 | Ex. 18 : rang d'une matrice 4x4 à trois paramètres | exemple | L5:p14 | VII.D.3 | garder L5 ; utilise la proposition sur rg A = 1 + rg de la sous-matrice (HP PT/PTSI) |
+| R297 | Ex. 18 : rang d'une matrice 4x4 à trois paramètres | exemple | L5:p14 | VII.D.3 | garder L5 ; utilise la proposition sur rg A = 1 + rg de la sous-matrice |
 | R298 | Exemple 3 : rang de cinq vecteurs de R^4 | exemple | L6:p4 | VII.D.3 | garder L6 |
 | R299 | Exemple 4 : famille libre de R^5 par le rang | exemple | L6:p4-5 | VII.D.3 | garder L6 |
 | R300 | Exemple 5 : famille génératrice de R^3 par le rang | exemple | L6:p5 | VII.D.3 | garder L6 |
@@ -314,9 +314,9 @@
 | R310 | Ex. 19 : deux matrices de passage dans R^2 | exemple | L5:p15 | VIII.A.1 | garder L5 |
 | R311 | Exemple 18 : matrice de passage dans R^2 | exemple | L6:p20 | VIII.A.1 | garder L6 |
 | R312 | Inversibilité et inverse d'une matrice de passage + deux preuves | proposition | L4:p2,L5:p16,23,L6:p20 | VIII.A.2 | mixte ; preuves de L5 et L6 |
-| R313 | Relation entre trois bases : produit de deux matrices de passage + preuve | proposition | L6:p20-21 | VIII.A.2 | HP PT/PTSI ; garder L6 |
+| R313 | Relation entre trois bases : produit de deux matrices de passage + preuve | proposition | L6:p20-21 | VIII.A.2 | garder L6 |
 | R314 | Toute matrice inversible est une matrice de passage (de B vers B', de B' vers B) | remarque | L5:p16 | VIII.A.2 | garder L5 (avec justification) |
-| R315 | Exemple 19 : matrice de passage entre deux bases de R^3 | exemple | L6:p21 | VIII.A.2 | garder L6 ; utilise la relation entre trois bases (HP PT/PTSI) |
+| R315 | Exemple 19 : matrice de passage entre deux bases de R^3 | exemple | L6:p21 | VIII.A.2 | garder L6 ; utilise la relation entre trois bases |
 | R316 | Changement de base pour un vecteur : X = PX' + deux preuves | théorème | L4:p2,L5:p15,23,L6:p21 | VIII.B.1 | garder L5 ; L4 écrit la forme équivalente avec l'inverse de P : à donner aussi ; preuves de L5 et L6 |
 | R317 | Sens de la matrice de passage : anciennes coordonnées en fonction des nouvelles | mise en garde | L5:p16,L6:p20-21 | VIII.B.1 | garder L5 |
 | R318 | Changement de bases pour une application linéaire + deux preuves | théorème | L4:p2,L5:p16,L6:p22 | VIII.B.2 | mixte ; preuves de L5 et L6 |
@@ -324,7 +324,7 @@
 | R320 | Exemple 20 : matrice d'un endomorphisme de R^3 dans une base où elle est diagonale | exemple | L6:p22-23 | VIII.B.3 | garder L6 |
 | R321 | Mini-exercices : changement de base dans R^2 et R^3 (2 énoncés) | exercice | L6:p23-24 | VIII.B.3 | écarté : sans correction |
 | R322 | Matrices semblables | définition | L4:p2,L5:p17,L6:p23 | VIII.C.1 | mixte |
-| R323 | La similitude est réflexive, symétrique et transitive | proposition | L6:p23 | VIII.C.1 | HP PT/PTSI ; garder L6 ; sans preuve dans la source (« bon exercice ») ; à signaler |
+| R323 | La similitude est réflexive, symétrique et transitive | proposition | L6:p23 | VIII.C.1 | garder L6 ; sans preuve dans la source (« bon exercice ») ; à signaler |
 | R324 | Deux matrices qui représentent le même endomorphisme sont semblables + preuve | proposition | L4:p2,L5:p17 | VIII.C.2 | garder L5 (preuve dans la remarque) |
 | R325 | Une matrice semblable à la matrice de u est la matrice de u dans une autre base + preuve | proposition | L4:p2,L5:p18,L6:p23 | VIII.C.2 | garder L5 |
 | R326 | Deux matrices semblables représentent le même endomorphisme dans deux bases | remarque | L5:p18,L6:p23 | VIII.C.2 | mixte (reformulation des deux propositions précédentes) |

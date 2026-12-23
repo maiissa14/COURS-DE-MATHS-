@@ -50,7 +50,8 @@ FIGURE | corps/I.tex | R49 | I.D.1 | après la figure R48 | L3 p3 | somme de deu
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R29, R51, R52.
-- Mention réécrite en « (hors programme PTSI et PT) » : R2, R35.
+- Mention réécrite en « (hors programme PTSI et PT) » : R2.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R35.
 
 ## Partie II
 
@@ -101,7 +102,8 @@ FIGURE | exemples/II.tex | R116 | II.C.3 | après l'exemple « Droite et plan en
 - R86 (L3 p.25) : reconnaître des sous-espaces.
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R94, R111.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R94, R111.
 
 ## Partie III
 
@@ -312,7 +314,8 @@ Aucune.
 
 ## Hors programme (mentions revues le 23/12/2026)
 - Mention retirée (notion au programme de PTSI ou de PT) : R263, R302, R303, R304, R327, R328.
-- Mention réécrite en « (hors programme PTSI et PT) » : R254, R275.
+- Mention réécrite en « (hors programme PTSI et PT) » : R275.
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R254.
 
 ## Partie VI
 
@@ -414,7 +417,8 @@ FIGURE | exemples/VII.tex | R429 | VII.C.2 | après l'exemple R428 | L3 p38 | pr
 FIGURE | corps/VII.tex | R432 | VII.C.3 | après la définition « Symétrie » (R431) | L5 p13 | symétrie s(x) par rapport à E_1 parallèlement à E_2 ; déjà en niveaux de gris ; F_1, F_2 → E_1, E_2 | insérée
 
 ## Hors programme (mentions revues le 23/12/2026)
-- Mention réécrite en « (hors programme PTSI et PT) » : R399, R400, R401.
+
+- Mention retirée avec la règle précisée (découle du programme, ou doute) : R399, R400, R401.
 
 ## Partie VIII
 
