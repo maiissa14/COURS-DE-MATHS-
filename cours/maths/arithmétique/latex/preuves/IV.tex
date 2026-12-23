@@ -56,8 +56,6 @@ Cette contradiction nous permet de conclure qu'il existe une infinité de nombre
 % [R124]
 \preuve{Propriété~\ref{e:R124}}{R124}
 En effet, si $n=a\times b$ avec $a,b\ge 2$, alors $a\le\sqrt{n}$ ou $b\le\sqrt{n}$ (raisonner par l'absurde).
-
-\corrsource Détaillons. Comme $n\ge2$ n'est pas premier, il admet, d'après la définition~\ref{e:R106}, un diviseur positif $a$ différent de $1$ et de $n$. On écrit $n=ab$ avec $b\in\N$. Comme $n\neq0$, les entiers $a$ et $b$ sont non nuls ; comme $a\neq1$ et $a\neq n$, on a $a\ge2$ et $b\ge2$. Une telle écriture existe donc. Supposons enfin, par l'absurde, que $a>\sqrt{n}$ et $b>\sqrt{n}$. Alors $n=ab>\sqrt{n}\times\sqrt{n}=n$, ce qui est impossible.
 \finpreuve
 
 % [R127]
@@ -139,10 +137,6 @@ tel que $d'=p_1^{\delta_1}\cdots p_r^{\delta_r}$. On a alors directement $d'\le 
 On démontre de même que $\displaystyle m=\prod_{i=1}^{r}p_i^{\max(\alpha_i,\beta_i)}$ est le PPCM de $a$ et $b$.
 
 \textit{Deuxième preuve (hors programme PTSI et PT).} C'est une conséquence de la proposition~\ref{e:R138}.
-
-\corrsource Détaillons. Soit $i\in\intn{1}{r}$ et $q=\prod_{j\neq i}p_j^{\alpha_j}$. Pour $j\neq i$, le nombre premier $p_i$ ne divise pas $p_j$, donc $p_j\wedge p_i=1$ (proposition~\ref{e:R110}), puis $p_j^{\alpha_j}\wedge p_i=1$ (corollaire~\ref{e:R87}). Ainsi $q\wedge p_i=1$ (corollaire~\ref{e:R86}, le cas $q=1$ étant immédiat). Comme $a=p_i^{\alpha_i}q$, le lemme~\ref{e:R133} donne $v_{p_i}(a)=\alpha_i$. Le même raisonnement, appliqué à un nombre premier $p$ différent de $p_1,\ldots,p_r$ et à $a=p^0a$, donne $v_p(a)=0$. De même, $v_{p_i}(b)=\beta_i$ et $v_p(b)=0$.
-
-D'après la proposition~\ref{e:R138}, on a donc $v_{p_i}(a\wedge b)=\min(\alpha_i,\beta_i)$ et $v_{p_i}(a\vee b)=\max(\alpha_i,\beta_i)$ pour tout $i\in\intn{1}{r}$, tandis que $v_p(a\wedge b)=v_p(a\vee b)=0$ pour les autres nombres premiers $p$. La remarque sur les valuations, selon laquelle tout $n\in\N^*$ vérifie $n=\prod_{p\in\mathcal{P}}p^{v_p(n)}$, donne alors les deux formules annoncées.
 \finpreuve
 
 % [R141]

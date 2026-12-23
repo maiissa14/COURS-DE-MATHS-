@@ -10,11 +10,6 @@ Il existe un entier naturel $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k
 Il existe un entier $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $|k| \geqslant 1$. Ainsi $|b| \leqslant |a|$.
 \finpreuve
 
-% [R11]
-\preuve{Propriété~\ref{e:R11}}{R11}
-\corrsource Comme $a \mid b$ et $b \mid c$, il existe deux entiers relatifs $k$ et $k'$ tels que $b = ka$ et $c = k'b$. Alors $c = (k'k)a$ avec $k'k \in \Z$, donc $a \mid c$.
-\finpreuve
-
 % [R12]
 \preuve{Proposition~\ref{e:R12}}{R12}
 \begin{itemize}
@@ -30,11 +25,6 @@ Il existe un entier $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$
 % [R14]
 \preuve{Proposition~\ref{e:R14}}{R14}
 Supposons que $d$ divise $a$ et $b$. Il existe donc deux entiers $k$ et $k'$ tels que $a = kd$ et $b = k'd$. Alors, pour tout $(u, v) \in \Z^2$, on a $au + bv = (ku + k'v)d$, donc $d$ divise $au + bv$.
-\finpreuve
-
-% [R15]
-\preuve{Propriété~\ref{e:R15}}{R15}
-\corrsource L’entier $a$ divise $b$ et $c$. D’après la proposition~\ref{e:R14} appliquée avec $(u, v) = (1, 1)$, il divise donc $1 \times b + 1 \times c = b + c$.
 \finpreuve
 
 % [R16]
@@ -96,18 +86,7 @@ En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leqslant r < (q+1)b - bq 
 \[ qb \leqslant a < (q+1)b = qb + b. \]
 On définit alors $r = a - qb$ ; $r$ vérifie alors $0 \leqslant r = a - qb < b$.
 
-\textit{Cas $a < 0$} \corrsource. On applique ce qui précède à l’entier $-a > 0$ : il existe des entiers $q_1$ et $r_1$ tels que $-a = bq_1 + r_1$ avec $0 \leqslant r_1 < b$, d’où $a = b(-q_1) - r_1$.
-\begin{itemize}
-\item Si $r_1 = 0$, le couple $(q, r) = (-q_1, 0)$ convient.
-\item Si $r_1 > 0$, alors $a = b(-q_1 - 1) + (b - r_1)$ avec $0 < b - r_1 < b$ : le couple $(q, r) = (-q_1 - 1,\, b - r_1)$ convient.
-\end{itemize}
-
 \textbf{Unicité.} Supposons que $q'$, $r'$ soient deux entiers qui vérifient les conditions du théorème. Tout d’abord $a = bq + r = bq' + r'$ et donc $b(q - q') = r' - r$. D’autre part $0 \leqslant r' < b$ et $0 \leqslant r < b$, donc $-b < r' - r < b$. Mais $r' - r = b(q - q')$, donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$ et donc $q = q'$. Repartant de $r' - r = b(q - q')$, on obtient maintenant $r = r'$.
-\finpreuve
-
-% [R23]
-\preuve{Remarque sur le quotient de deux entiers naturels}{R23}
-\corrsource Soit $(a, b) \in \N \times \N^*$. D’après le théorème~\ref{e:R17}, il existe $(q, r) \in \N^2$ tel que $a = bq + r$ et $0 \leqslant r < b$. Comme $\N \subset \Z$, le couple $(q, r)$ vérifie aussi les conditions du théorème~\ref{e:R19}. Par unicité dans ce dernier, c’est le couple formé du quotient et du reste de la division euclidienne de $a$ par $b$ dans $\Z$. Le quotient $q$ est donc un entier naturel.
 \finpreuve
 
 % [R24]

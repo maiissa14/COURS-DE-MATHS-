@@ -22,43 +22,7 @@ Ainsi $19\times3+7\times(-8)=1$.
 
 % [R70]
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt},
-    entoure/.style={circle, draw=black!60, minimum size=4.8mm}]
-  % descente (à gauche)
-  \foreach \y/\a/\p in {0/19/{2\times 7}, -0.7/7/{1\times 5}, -1.4/5/{2\times 2}}
-  {
-    \node[anchor=east] at (0.35,\y) {$\a$};
-    \node at (0.65,\y) {$=$};
-    \node at (1.2,\y) {$\p$};
-    \node at (1.8,\y) {$+$};
-  }
-  \node[entoure] (g5) at (2.35,0) {$5$};
-  \node[entoure] (g2) at (2.35,-0.7) {$2$};
-  \node at (2.35,-1.4) {$1$};
-  \draw[->, thick] (-0.5,0.1) -- (-0.5,-1.5);
-  % remontée (à droite)
-  \foreach \y in {0,-0.7,-1.4}
-  {
-    \node at (3.9,\y) {$1$};
-    \node at (4.3,\y) {$=$};
-  }
-  \node at (5.1,0) {$3\times 19$};
-  \node at (6.05,0) {$-$};
-  \node at (6.7,0) {$8\times$};
-  \node at (7.3,0) {$7$};
-  \node at (5.1,-0.7) {$-2\times 7$};
-  \node at (6.05,-0.7) {$+$};
-  \node at (6.7,-0.7) {$3\times$};
-  \node[entoure] (d5) at (7.3,-0.7) {$5$};
-  \node at (5.1,-1.4) {$1\times 5$};
-  \node at (6.05,-1.4) {$-$};
-  \node at (6.7,-1.4) {$2\times$};
-  \node[entoure] (d2) at (7.3,-1.4) {$2$};
-  \draw[->, thick] (8.35,-1.5) -- (8.35,0.1);
-  % liaisons entre les entiers entourés
-  \draw[black!60, rounded corners=3pt] (g5.north) -- (2.35,0.5) -- (7.9,0.5) -- (7.9,-0.7) -- (d5.east);
-  \draw[black!60, rounded corners=3pt] (g2.east) -- (2.9,-0.7) -- (2.9,-1.95) -- (7.3,-1.95) -- (d2.south);
-\end{tikzpicture}
+\textit{Figure à extraire : L2, p. 7, schéma de la remontée de l'algorithme d'Euclide pour 19 et 7 (descente à gauche, remontée à droite).}
 \end{center}
 Dans les équations de droite, on remplace l'entier entouré par la valeur tirée de l'équation de gauche correspondante.
 
@@ -79,42 +43,16 @@ Ainsi, pour $u=6$ et $v=-29$, on a $600\times6+124\times(-29)=4$, ce que l'on v�
 
 % [R72]
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
-  \foreach \y/\a/\b/\q/\r in {0/600/124/4/104, -1.1/124/104/1/20,
-      -2.1/104/20/5/{\mathbf{4}}, -2.6/20/4/5/0}
-  {
-    \node[anchor=east] at (0.5,\y) {$\a$};
-    \node at (0.85,\y) {$=$};
-    \node at (1.45,\y) {$\b$};
-    \node at (2.05,\y) {$\times$};
-    \node at (2.4,\y) {$\q$};
-    \node at (2.8,\y) {$+$};
-    \node at (3.4,\y) {$\r$};
-  }
-  % flèche en U : descente puis remontée
-  \draw[->, thick] (4.1,-0.1) .. controls (4.1,-3.25) and (4.9,-3.25) .. (4.9,-0.1);
-  \foreach \y in {0,-1.1,-2.1}
-    \node at (5.55,\y) {$4=$};
-  \draw (6.15,0.42) -- (6,0.42) -- (6,-0.42) -- (6.15,-0.42);
-  \draw (6.15,-0.68) -- (6,-0.68) -- (6,-1.52) -- (6.15,-1.52);
-  \draw (6.15,-1.88) -- (6,-1.88) -- (6,-2.32) -- (6.15,-2.32);
-  \node[anchor=west] at (6.25,0.22) {$600\times 6+124\times(-29)$};
-  \node[anchor=west] at (6.25,-0.22) {$124\times(-5)+(600-124\times 4)\times 6$};
-  \node[anchor=west] at (6.25,-0.88) {$124\times(-5)+104\times 6$};
-  \node[anchor=west] at (6.25,-1.32) {$104-(124-104\times 1)\times 5$};
-  \node[anchor=west] at (6.25,-2.1) {$104-20\times 5$};
-\end{tikzpicture}
+\textit{Figure à extraire : L4, p. 4, flèche en U de l'exemple sur 600 et 124 : descente puis remontée de l'algorithme d'Euclide.}
 \end{center}
 
 % [R73]
 \exemple{Coefficients de Bézout de 9945 et 3003 (hors programme PTSI et PT)}{R73}
-Calculons les coefficients de Bézout correspondant à $9945\wedge3003=39$. Les deux lignes intermédiaires de la remontée, laissées en pointillés par la source, sont complétées ci-dessous \corrsource.
+Calculons les coefficients de Bézout correspondant à $9945\wedge3003=39$. Les lignes en pointillés restent à compléter.
 \[\begin{array}{l|l}
 9945=3003\times3+936 & 39=9945\times(-16)+3003\times53\\
-3003=936\times3+195 & 39=3003\times5+936\times(-16)\\
- & \phantom{39}=936\times(-1)+(3003-936\times3)\times5\\
-936=195\times4+156 & 39=936\times(-1)+195\times5\\
- & \phantom{39}=195-(936-195\times4)\times1\\
+3003=936\times3+195 & 39=\cdots\\
+936=195\times4+156 & 39=\cdots\\
 195=156\times1+\mathbf{39} & 39=195-156\times1\\
 156=39\times4+0 &
 \end{array}\]
@@ -122,29 +60,7 @@ On obtient $9945\times(-16)+3003\times53=39$.
 
 % [R74]
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
-  \foreach \y/\a/\b/\q/\r in {0/9945/3003/3/936, -0.5/3003/936/3/195,
-      -1/936/195/4/156, -1.5/195/156/1/{\mathbf{39}}, -2/156/39/4/0}
-  {
-    \node[anchor=east] at (0.6,\y) {$\a$};
-    \node at (0.95,\y) {$=$};
-    \node at (1.65,\y) {$\b$};
-    \node at (2.35,\y) {$\times$};
-    \node at (2.7,\y) {$\q$};
-    \node at (3.1,\y) {$+$};
-    \node at (3.7,\y) {$\r$};
-  }
-  % flèche en U : descente puis remontée
-  \draw[->, thick] (4.4,-0.1) .. controls (4.4,-2.1) and (5.2,-2.1) .. (5.2,-0.1);
-  \foreach \y/\e in {0/{9945\times(-16)+3003\times 53},
-      -0.5/{3003\times 5+936\times(-16)},
-      -1/{936\times(-1)+195\times 5},
-      -1.5/{195-156\times 1}}
-  {
-    \node at (5.95,\y) {$39=$};
-    \node[anchor=west] at (6.45,\y) {$\e$};
-  }
-\end{tikzpicture}
+\textit{Figure à extraire : L4, p. 4, flèche en U de l'exemple sur 9945 et 3003 : descente puis remontée de l'algorithme d'Euclide.}
 \end{center}
 
 % [R78]
@@ -207,96 +123,3 @@ Ainsi $7\mid16(y-y_0)$. Or $7\wedge16=1$, donc par le lemme de Gauss $7\mid y-y_
 les solutions entières de $161x+368y=115$ sont les couples
 \[(x,y)=(35-16k,\;-15+7k),\qquad k\in\Z.\]
 Pour se rassurer, on peut prendre une valeur de $k$ au hasard et vérifier que l'on obtient bien une solution de l'équation.
-
-% [ME4]
-\exemple{Mini-exercice : entiers premiers avec 50, puis avec 52}{ME4}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Trouver tous les entiers $a$ tels que $1\le a\le50$ et tels que $a$ et $50$ soient premiers entre eux. Même question avec $52$.
-
-\textit{Solution.} Les diviseurs positifs de $50$ sont $1$, $2$, $5$, $10$, $25$ et $50$ : tous, sauf $1$, sont multiples de $2$ ou de $5$. Ainsi $a\wedge50=1$ si, et seulement si, ni $2$ ni $5$ ne divisent $a$. Les entiers cherchés sont donc
-\[\begin{aligned}
-&1,\ 3,\ 7,\ 9,\ 11,\ 13,\ 17,\ 19,\ 21,\ 23,\\
-&27,\ 29,\ 31,\ 33,\ 37,\ 39,\ 41,\ 43,\ 47,\ 49.
-\end{aligned}\]
-
-De même, les diviseurs positifs de $52$ sont $1$, $2$, $4$, $13$, $26$ et $52$ : tous, sauf $1$, sont multiples de $2$ ou de $13$. Il faut donc retirer les nombres pairs, ainsi que $13$ et $39$ :
-\[\begin{aligned}
-&1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 15,\ 17,\ 19,\ 21,\ 23,\ 25,\\
-&27,\ 29,\ 31,\ 33,\ 35,\ 37,\ 41,\ 43,\ 45,\ 47,\ 49.
-\end{aligned}\]
-
-% [ME5]
-\exemple{Mini-exercice : deux calculs de coefficients de Bézout (hors programme PTSI et PT)}{ME5}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Calculer des coefficients de Bézout correspondant à $560\wedge133$ et à $12\,121\wedge789$.
-
-\textit{Solution.} On remonte les divisions de l'algorithme d'Euclide.
-
-Pour $560$ et $133$ : $560=133\times4+28$, $133=28\times4+21$, $28=21\times1+7$, $21=7\times3+0$. Donc
-\[\begin{aligned}
-7&=28-21\\
-&=28-(133-28\times4)=28\times5-133\\
-&=(560-133\times4)\times5-133=560\times5+133\times(-21).
-\end{aligned}\]
-On peut prendre $(u,v)=(5,-21)$.
-
-Pour $12\,121$ et $789$ : $12\,121=789\times15+286$, $789=286\times2+217$, $286=217+69$, $217=69\times3+10$, $69=10\times6+9$, $10=9+1$. Donc
-\[\begin{aligned}
-1&=10-9=10-(69-10\times6)=10\times7-69\\
-&=(217-69\times3)\times7-69=217\times7-69\times22\\
-&=217\times7-(286-217)\times22=217\times29-286\times22\\
-&=(789-286\times2)\times29-286\times22=789\times29-286\times80\\
-&=789\times29-(12\,121-789\times15)\times80=12\,121\times(-80)+789\times1229.
-\end{aligned}\]
-On peut prendre $(u,v)=(-80,1229)$.
-
-% [ME6]
-\exemple{Mini-exercice : PGCD de deux entiers consécutifs (hors programme PTSI et PT)}{ME6}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Montrer à l'aide d'un corollaire du théorème de Bézout que $a\wedge(a+1)=1$ pour tout $a\in\Z$.
-
-\textit{Solution.} On a $1\times(a+1)+(-1)\times a=1$. D'après le théorème~\ref{e:R77}, les entiers $a$ et $a+1$ sont donc premiers entre eux, c'est-à-dire $a\wedge(a+1)=1$.
-
-% [ME7]
-\exemple{Mini-exercice : trois équations en nombres entiers (hors programme PTSI et PT)}{ME7}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Résoudre dans $\Z^2$ les équations $407x+129y=1$, $720x+54y=6$ et $216x+92y=8$.
-
-\textit{Solution.} \textbf{Équation $407x+129y=1$.} L'algorithme d'Euclide donne
-\[407=129\times3+20,\quad 129=20\times6+9,\quad 20=9\times2+2,\quad 9=2\times4+1,\]
-donc $407\wedge129=1$, qui divise $1$. En remontant :
-\[\begin{aligned}
-1&=9-2\times4=9-(20-9\times2)\times4=9\times9-20\times4\\
-&=(129-20\times6)\times9-20\times4=129\times9-20\times58\\
-&=129\times9-(407-129\times3)\times58=407\times(-58)+129\times183.
-\end{aligned}\]
-Ainsi $(x_0,y_0)=(-58,183)$ est une solution particulière. Si $(x,y)$ est solution, on a $407(x+58)=-129(y-183)$. Comme $407\wedge129=1$, le lemme de Gauss donne $407\mid y-183$ : il existe $k\in\Z$ tel que $y=183+407k$, puis $x=-58-129k$. Réciproquement, ces couples sont solutions. Les solutions sont les couples
-\[(x,y)=(-58-129k,\;183+407k),\qquad k\in\Z.\]
-
-\textbf{Équation $720x+54y=6$.} On a $720=54\times13+18$ et $54=18\times3$, donc $720\wedge54=18$. Comme $18$ ne divise pas $6$, l'équation n'a \textbf{aucune solution} entière.
-
-\textbf{Équation $216x+92y=8$.} On a
-\[216=92\times2+32,\quad 92=32\times2+28,\quad 32=28+4,\quad 28=4\times7,\]
-donc $216\wedge92=4$, qui divise $8$. En remontant :
-\[4=32-28=32\times3-92=216\times3+92\times(-7),\]
-puis, en multipliant par $2$ : $216\times6+92\times(-14)=8$. Ainsi $(x_0,y_0)=(6,-14)$ est une solution particulière. En divisant par $4$, $(x,y)$ est solution si, et seulement si, $54(x-6)=-23(y+14)$. Comme $54\wedge23=1$, le lemme de Gauss donne $54\mid y+14$, et l'on obtient les solutions
-\[(x,y)=(6-23k,\;-14+54k),\qquad k\in\Z.\]
-
-% [ME8]
-\exemple{Mini-exercice : couples de PGCD 12 et de PPCM 360}{ME8}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Trouver les couples $(a,b)$ d'entiers vérifiant $a\wedge b=12$ et $a\vee b=360$.
-
-\textit{Solution.} Cherchons d'abord les couples d'entiers naturels ; $a$ et $b$ sont alors non nuls puisque $a\vee b\neq0$. D'après la proposition~\ref{e:R81}, $a=12a'$ et $b=12b'$ avec $a'\wedge b'=1$. D'après la proposition~\ref{e:R101}, $ab=12\times360$, c'est-à-dire $144\,a'b'=4320$, soit $a'b'=30$. Les couples $(a',b')$ d'entiers naturels premiers entre eux de produit $30$ sont
-\[(1,30),\ (2,15),\ (3,10),\ (5,6),\ (6,5),\ (10,3),\ (15,2),\ (30,1).\]
-Réciproquement, pour un tel couple, $a\wedge b=12\,(a'\wedge b')=12$ (proposition~\ref{e:R38}), et la proposition~\ref{e:R101} donne $12\,(a\vee b)=ab=144\times30$, donc $a\vee b=360$. Les couples d'entiers naturels cherchés sont donc
-\[\begin{aligned}
-&(12,360),\ (24,180),\ (36,120),\ (60,72),\\
-&(72,60),\ (120,36),\ (180,24),\ (360,12).
-\end{aligned}\]
-Dans $\Z$, comme $a\wedge b=|a|\wedge|b|$ et $a\vee b=|a|\vee|b|$, on obtient tous les couples en affectant chacune des deux composantes d'un signe quelconque.

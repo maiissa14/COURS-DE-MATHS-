@@ -40,7 +40,6 @@ Dans la remontée, il faut bien reformater chaque ligne avant de remplacer le re
 \renvoiexemple{R69}{coefficients de Bézout de 19 et 7}
 \renvoiexemple{R71}{coefficients de Bézout de 600 et 124}
 \renvoiexemple{R73}{coefficients de Bézout de 9945 et 3003}
-\renvoiexemple{ME5}{mini-exercice : deux calculs de coefficients de Bézout}
 
 \subsection{Entiers premiers entre eux}
 
@@ -50,7 +49,6 @@ Dans la remontée, il faut bien reformater chaque ligne avant de remplacer le re
 \begin{defn}{Entiers premiers entre eux}{R75}
 Soit $a$ et $b$ deux entiers relatifs. On dit que $a$ et $b$ sont \textbf{premiers entre eux} lorsque le seul diviseur positif commun à $a$ et $b$ est $1$, c'est-à-dire lorsque $a\wedge b=1$.
 \end{defn}
-\renvoiexemple{ME4}{mini-exercice : entiers premiers avec 50, puis avec 52}
 
 % [R76]
 \begin{propriete}{Diviseurs d'entiers premiers entre eux}{R76}
@@ -65,7 +63,6 @@ Soit $a$ et $b$ deux entiers relatifs. Alors
 \principe{le sens direct résulte de l'existence des coefficients de Bézout ; pour la réciproque, tout diviseur commun à $a$ et $b$ divise $au+bv=1$.}
 \renvoipreuve{R77}
 \renvoiexemple{R78}{deux entiers consécutifs sont premiers entre eux}
-\renvoiexemple{ME6}{mini-exercice : PGCD de deux entiers consécutifs}
 
 % [R79]
 \begin{encadre}{Mise en garde (hors programme PTSI et PT)}
@@ -248,7 +245,6 @@ Soit $a$ et $b$ deux entiers relatifs non tous les deux nuls. On a
 \end{prop}
 \principe{poser $d=a\wedge b$ et $m=|ab|/d$ ; vérifier que $m$ est un multiple commun à $a$ et $b$ ; montrer, avec le lemme de Gauss, que $m$ divise tout multiple commun.}
 \renvoipreuve{R102}
-\renvoiexemple{ME8}{mini-exercice : couples de PGCD 12 et de PPCM 360}
 
 \subsection{\texorpdfstring{Équation $ax+by=c$}{Équation ax + by = c}}
 
@@ -265,8 +261,6 @@ Soit $(a,b)\in\Z^2\setminus\{(0,0)\}$, $c\in\Z$, et l'équation
 \item Si $a\wedge b$ divise $c$, alors $(E)$ possède une infinité de solutions, qui sont exactement les couples $(x,y)=(x_0+\alpha k,\;y_0+\beta k)$, avec $x_0$, $y_0$, $\alpha$, $\beta$ des entiers fixés et $k$ parcourant $\Z$.
 \end{enumerate}
 \end{prop}
-\principe{le PGCD de $a$ et $b$ divise toute valeur $ax+by$ ; réciproquement, multiplier une relation de Bézout ; pour la forme des solutions, soustraire une solution particulière, diviser par le PGCD et appliquer le lemme de Gauss.}
-\renvoipreuve{R103}
 
 \subsubsection{Résolution pratique}
 
@@ -274,4 +268,3 @@ Soit $(a,b)\in\Z^2\setminus\{(0,0)\}$, $c\in\Z$, et l'équation
 La résolution se mène en trois étapes. Il est bon de refaire toutes les étapes de la démonstration à chaque fois.
 \renvoimethode{R104}{résoudre une équation ax + by = c}
 \renvoiexemple{R105}{résolution de 161x + 368y = 115}
-\renvoiexemple{ME7}{mini-exercice : trois équations en nombres entiers}

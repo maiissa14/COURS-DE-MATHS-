@@ -44,27 +44,7 @@ Calculons le PGCD de $a=600$ et $b=124$.
 20&=4\times5+0
 \end{aligned}\]
 % [R58]
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt}]
-  \foreach \i/\y/\a/\b/\q/\r in {1/0/600/124/4/104, 2/-0.9/124/104/1/20,
-      3/-1.8/104/20/5/{\textcolor{red}{4}}, 4/-2.7/20/4/5/0}
-  {
-    \node (a\i) at (0,\y) {$\a$};
-    \node at (1,\y) {$=$};
-    \node (b\i) at (2,\y) {$\b$};
-    \node at (3,\y) {$\times$};
-    \node at (3.6,\y) {$\q$};
-    \node at (4.3,\y) {$+$};
-    \node (r\i) at (5.2,\y) {$\r$};
-  }
-  % le diviseur devient le dividende de la ligne suivante
-  \draw[->, thick] (b1.south west) -- (a2.north east);
-  \draw[->, thick] (b2.south west) -- (a3.north east);
-  % le reste devient le diviseur de la ligne suivante
-  \draw[->, thick, black!45] (r1.south west) -- (b2.north east);
-  \draw[->, thick, black!45] (r2.south west) -- (b3.north east);
-\end{tikzpicture}
-\end{center}
+\textit{Figure à extraire : L4, page 3, flèches obliques sur les divisions ci-dessus, montrant que le diviseur et le reste d'une ligne deviennent le dividende et le diviseur de la ligne suivante (dernier reste non nul : 4).}
 
 Ainsi $600\wedge124=4$.
 
@@ -79,45 +59,3 @@ Calculons $9945\wedge3003$.
 156&=39\times4+0
 \end{aligned}\]
 Ainsi $9945\wedge3003=39$.
-
-% [ME2]
-\exemple{Mini-exercice : diviseurs communs de 10\,008 et 10\,014}{ME2}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Montrer qu'un diviseur positif de $10\,008$ et de $10\,014$ appartient nécessairement à $\{1,2,3,6\}$.
-
-\textit{Solution.} Soit $d$ un diviseur positif commun à $10\,008$ et $10\,014$. D'après la proposition~\ref{e:R14}, $d$ divise $10\,014-10\,008=6$. Les diviseurs positifs de $6$ sont $1$, $2$, $3$ et $6$, donc $d\in\{1,2,3,6\}$.
-
-% [ME3]
-\exemple{Mini-exercice : trois calculs de PGCD par l'algorithme d'Euclide}{ME3}
-\textcolor{grissource}{(solution ajoutée par rapport à la source)}
-
-\textit{Énoncé.} Calculer $560\wedge133$, $12\,121\wedge789$ et $99\,999\wedge1110$.
-
-\textit{Solution.} On applique l'algorithme d'Euclide ; le PGCD est le dernier reste non nul.
-\[\begin{aligned}
-560&=133\times4+28\\
-133&=28\times4+21\\
-28&=21\times1+\mathbf{7}\\
-21&=7\times3+0
-\end{aligned}\]
-Donc $560\wedge133=7$.
-\[\begin{aligned}
-12\,121&=789\times15+286\\
-789&=286\times2+217\\
-286&=217\times1+69\\
-217&=69\times3+10\\
-69&=10\times6+9\\
-10&=9\times1+\mathbf{1}\\
-9&=1\times9+0
-\end{aligned}\]
-Donc $12\,121\wedge789=1$.
-\[\begin{aligned}
-99\,999&=1110\times90+99\\
-1110&=99\times11+21\\
-99&=21\times4+15\\
-21&=15\times1+6\\
-15&=6\times2+\mathbf{3}\\
-6&=3\times2+0
-\end{aligned}\]
-Donc $99\,999\wedge1110=3$.
