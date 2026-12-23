@@ -1,0 +1,125 @@
+\partieannexe{VII}{Plans et droites de l'espace}
+
+% [R323]
+\begin{methode}{Trouver un point d'un plan d'équation cartésienne donnée}{R323}
+\seraccrocheA{VII.A.5}
+\Pour déterminer les coordonnées d'un point d'un plan dont on connaît une équation cartésienne, on fixe deux composantes et on calcule la troisième. L'idée est de trouver des coordonnées les plus simples possibles (des entiers relatifs). On peut fixer deux coordonnées nulles ; mais si la troisième coordonnée n'appartient pas à $\Z$, alors on change.
+\end{methode}
+
+% [R324]
+\begin{methode}{Déterminer une équation cartésienne d'un plan}{R324}
+\seraccrocheA{VII.A.5}
+\Pour obtenir une équation cartésienne d'un plan $\mathcal P$, tout dépend du mode de définition du plan (on raisonne dans un repère orthonormé direct).
+\begin{itemize}
+\item \textbf{Un point $A(x_A,y_A,z_A)$ et un vecteur normal $\vec n(a,b,c)\neq\vec 0$} : on écrit $\overrightarrow{AM}\cdot\vec n=0$, c'est-à-dire
+\[ \mathcal P:\ a(x-x_A)+b(y-y_A)+c(z-z_A)=0. \]
+On peut aussi écrire $\mathcal P:ax+by+cz+d=0$ puis déterminer $d$ grâce au fait que les coordonnées de $A$ vérifient l'équation.
+\item \textbf{Un point $A(x_A,y_A,z_A)$ et deux vecteurs non colinéaires $\vec u(\alpha,\beta,\gamma)$ et $\vec v(\alpha',\beta',\gamma')$} : on écrit $[\overrightarrow{AM},\vec u,\vec v]=0$, c'est-à-dire
+\[ \begin{vmatrix}x-x_A&\alpha&\alpha'\\y-y_A&\beta&\beta'\\z-z_A&\gamma&\gamma'\end{vmatrix}=0. \]
+\item \textbf{Trois points non alignés $A$, $B$ et $C$} : on écrit $[\overrightarrow{AM},\overrightarrow{AB},\overrightarrow{AC}]=0$, c'est-à-dire que l'on reprend le point précédent avec $\vec u=\overrightarrow{AB}$ et $\vec v=\overrightarrow{AC}$.
+\end{itemize}
+
+% [R325]
+\begin{center}
+\textit{Figure à extraire : L6, p. 7, trois définitions d'un plan (point $A$ et normale $\vec n$ ; point $A$ et vecteurs $\vec u$, $\vec v$ ; trois points $A$, $B$, $C$).}
+\end{center}
+\end{methode}
+
+% [R328]
+\begin{methode}{Passer d'une représentation paramétrique à une équation cartésienne d'un plan}{R328}
+\seraccrocheA{VII.A.6}
+\Pour obtenir une équation cartésienne d'un plan $\mathcal P$ dont on connaît une représentation paramétrique $A+s\vec u+t\vec v$, $(s,t)\in\R^2$ :
+\begin{enumerate}
+\item extraire de la paramétrisation les coordonnées d'un point de passage $A$ du plan ;
+\item extraire aussi deux vecteurs directeurs $\vec u$ et $\vec v$, ou encore un vecteur normal $\vec n=\vec u\wedge\vec v$ au plan ;
+\item enfin, appliquer la méthode M\ref{me:R324}.
+\end{enumerate}
+\textit{Remarque.} On peut aussi utiliser la méthode rapide suivante : on élimine les paramètres $s$ et $t$ entre les trois équations pour ne laisser qu'une seule équation cartésienne. Cela revient à trouver une condition nécessaire et suffisante sur $(x,y,z)$ pour que le système d'équations ait une solution commune en $(s,t)$.
+\end{methode}
+
+% [R330]
+\begin{methode}{Passer d'une équation cartésienne à une représentation paramétrique d'un plan}{R330}
+\seraccrocheA{VII.A.6}
+\Pour obtenir une représentation paramétrique d'un plan $\mathcal P$ dont on connaît une équation cartésienne $ax+by+cz+d=0$ :
+\begin{enumerate}
+\item extraire de l'équation cartésienne $\vec n(a,b,c)$, un vecteur normal au plan, et les coordonnées d'un point de passage $A$ en fixant arbitrairement deux de ses coordonnées ;
+\item chercher un vecteur $\vec u$ tel que $\vec u\perp\vec n$, puis on peut prendre $\vec v=\vec u\wedge\vec n$. Ainsi $\vec u$ et $\vec v$ sont non colinéaires et orthogonaux à $\vec n$, donc ils dirigent le plan $\mathcal P$ ;
+\item écrire la paramétrisation de $\mathcal P$ : $A+s\vec u+t\vec v$, $(s,t)\in\R^2$.
+\end{enumerate}
+\textit{Remarque.} On peut également poser l'une des trois variables égale à $t$, une autre égale à $s$, puis exprimer, si cela est possible, la troisième variable en fonction de $s$ et $t$. Il arrive que cette méthode très rapide ne fonctionne pas si l'on pose une des coordonnées égale à un paramètre alors qu'elle est constante.
+\end{methode}
+
+% [R343]
+\begin{methode}{Passer d'équations cartésiennes à une représentation paramétrique d'une droite}{R343}
+\seraccrocheA{VII.B.4}
+\Pour obtenir une représentation paramétrique d'une droite $\mathcal D$ de système d'équations cartésiennes
+\[ \left\{\begin{aligned} ax+by+cz+d&=0\\ a'x+b'y+c'z+d'&=0 \end{aligned}\right. \]
+\begin{enumerate}
+\item déterminer un vecteur directeur $\vec u=\vec n\wedge\vec n'$ de $\mathcal D$, avec $\vec n(a,b,c)$ et $\vec n'(a',b',c')$ des vecteurs normaux respectifs aux plans d'équations $ax+by+cz+d=0$ et $a'x+b'y+c'z+d'=0$ ;
+\item choisir un point arbitraire $A(x_A,y_A,z_A)$ de $\mathcal D$, c'est-à-dire dont les coordonnées vérifient le système (en prenant par exemple l'une des inconnues égale à $0$) ;
+\item enfin, former une représentation paramétrique de $\mathcal D$ : $A+t\vec u$ où $t\in\R$.
+\end{enumerate}
+\textit{Remarque.} On peut aussi résoudre le système linéaire à l'aide de la méthode du pivot de Gauss, puis fixer l'inconnue secondaire comme étant égale au paramètre $t$. Autrement, on pose l'une des trois variables égale à $t$ et on exprime les deux autres variables en fonction de $t$, si la droite n'est pas parallèle à l'un des plans de coordonnées.
+
+\textit{Mise en garde.} Le choix de la coordonnée que l'on attribue au paramètre $t$ peut ne pas donner de solution si cette coordonnée est constante. Il suffit alors d'en changer pour que cette méthode fonctionne.
+\end{methode}
+
+% [R344]
+\begin{methode}{Passer d'une représentation paramétrique à un système d'équations cartésiennes d'une droite}{R344}
+\seraccrocheA{VII.B.4}
+\Pour obtenir un système d'équations cartésiennes d'une droite $\mathcal D$ dont on connaît une représentation paramétrique $A+t\vec u$, $t\in\R$ :
+\begin{enumerate}
+\item choisir le point $A$ de la droite et son vecteur directeur $\vec u(\alpha,\beta,\gamma)$ ;
+\item un système d'équations cartésiennes de $\mathcal D$ est donné par l'identité $\overrightarrow{AM}\wedge\vec u=\vec 0$, où $M$ est un point de la droite $\mathcal D$ de coordonnées $(x,y,z)$.
+\end{enumerate}
+\textit{Remarque.} On peut aussi utiliser une méthode rapide qui consiste à éliminer le paramètre $t$ entre les trois équations pour ne laisser que deux équations cartésiennes non proportionnelles.
+\end{methode}
+
+% [R345]
+\begin{methode}{Système d'équations cartésiennes d'une droite à l'aide de deux vecteurs normaux}{R345}
+\seraccrocheA{VII.B.4}
+\Pour passer des équations paramétriques
+\[ \left\{\begin{aligned} x&=x_A+t\alpha\\ y&=y_A+t\beta\\ z&=z_A+t\gamma \end{aligned}\right. \]
+à des équations cartésiennes, en notant $A(x_A,y_A,z_A)$ et $\vec u(\alpha,\beta,\gamma)$ :
+\begin{enumerate}
+\item trouver un vecteur $\vec n$ orthogonal à $\vec u$ ;
+\item calculer $\vec n'=\vec n\wedge\vec u$ ;
+\item déterminer des équations des plans $\mathcal P:\overrightarrow{AM}\cdot\vec n=0$ et $\mathcal P':\overrightarrow{AM}\cdot\vec n'=0$ ;
+\item regrouper les deux équations à trois inconnues.
+\end{enumerate}
+\end{methode}
+
+% [R349]
+\begin{methode}{Déterminer les positions relatives de deux plans}{R349}
+\seraccrocheA{VII.C.1}
+\Pour étudier les positions relatives de $\mathcal P:ax+by+cz+d=0$, avec $(a,b,c)\neq(0,0,0)$, et de $\mathcal P':a'x+b'y+c'z+d'=0$, avec $(a',b',c')\neq(0,0,0)$, on note $\vec n$ et $\vec n'$ leurs vecteurs normaux respectifs :
+\begin{itemize}
+\item $\mathcal P\parallel\mathcal P'\iff\vec n\wedge\vec n'=\vec 0$ (les vecteurs normaux sont colinéaires) ;
+\item $\mathcal P\perp\mathcal P'\iff\vec n\cdot\vec n'=0$ (les vecteurs normaux sont orthogonaux).
+\end{itemize}
+\textit{Remarque.} Deux plans $\mathcal P$ et $\mathcal P'$ sont sécants selon une droite si, et seulement si, $\vec n\wedge\vec n'\neq\vec 0$. Dans ce cas, $\vec n\wedge\vec n'$ dirige cette droite et les coordonnées des points de la droite sont solutions du système
+\[ \left\{\begin{aligned} ax+by+cz+d&=0\\ a'x+b'y+c'z+d'&=0 \end{aligned}\right. \]
+qui est de rang $2$.
+\end{methode}
+
+% [R352]
+\begin{methode}{Déterminer les positions relatives de deux droites}{R352}
+\seraccrocheA{VII.C.3}
+\Pour étudier les positions relatives de deux droites $\mathcal D_1=A+\mathrm{Vect}(\vec u)$ et $\mathcal D_2=B+\mathrm{Vect}(\vec v)$ de l'espace, on utilise :
+\begin{itemize}
+\item $\mathcal D\parallel\mathcal D'\iff\vec u\wedge\vec v=\vec 0$ (les vecteurs directeurs sont colinéaires) ;
+\item $\mathcal D\perp\mathcal D'\iff\vec u\cdot\vec v=0$ (les vecteurs directeurs sont orthogonaux) ;
+\item $\mathcal D$ et $\mathcal D'$ sont coplanaires $\iff[\overrightarrow{AB},\vec u,\vec v]=0$.
+\end{itemize}
+\end{methode}
+
+% [R356]
+\begin{methode}{Choisir le bon demi-espace par un point test}{R356}
+\seraccrocheA{VII.C.4}
+\Pour déterminer celui des deux demi-espaces de frontière $\mathcal P:ax+by+cz+d=0$ qui convient à l'inéquation $ax+by+cz+d\ge 0$ :
+\begin{enumerate}
+\item choisir un point $A$ qui n'appartient pas à la frontière (si possible l'origine du repère) ;
+\item vérifier si ses coordonnées vérifient ou non l'inéquation ;
+\item si les coordonnées de $A$ vérifient l'inéquation, le demi-espace est celui de frontière $\mathcal P$ \textbf{contenant} le point $A$ ; sinon, c'est le demi-espace de frontière $\mathcal P$ \textbf{ne contenant pas} le point $A$.
+\end{enumerate}
+\end{methode}

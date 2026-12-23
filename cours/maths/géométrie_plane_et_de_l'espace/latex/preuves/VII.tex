@@ -1,0 +1,82 @@
+\partieannexe{VII}{Plans et droites de l'espace}
+
+% [R312]
+\preuve{Proposition~\ref{e:R312}}{R312}
+Soit $A$ un point de l'espace et $\vec n$ un vecteur non nul. Notons $\vec u$ et $\vec v$ deux vecteurs non colinéaires orthogonaux à $\vec n$. Alors (résultat admis : l'ensemble des vecteurs orthogonaux à $\vec n$ est le plan $\mathrm{Vect}(\vec u,\vec v)$), l'ensemble des points $M$ de l'espace tels que $\overrightarrow{AM}$ et $\vec n$ sont orthogonaux est aussi l'ensemble des points tels que $\vec u$, $\vec v$ et $\overrightarrow{AM}$ sont coplanaires, c'est-à-dire le plan $\mathcal P=A+\mathrm{Vect}(\vec u,\vec v)$. On dit que $\mathcal P$ est le plan passant par $A$ de vecteur normal $\vec n$.
+
+Un point $M(x,y,z)$ appartient donc à $\mathcal P$ si, et seulement si, $\overrightarrow{AM}\cdot\vec n=0$, soit, avec $\vec n(a,b,c)$ en repère orthonormé direct, $a(x-x_A)+b(y-y_A)+c(z-z_A)=0$.
+\finpreuve
+
+% [R315]
+\preuve{Proposition~\ref{e:R315}}{R315}
+\begin{itemize}
+\item Point et deux vecteurs directeurs : un point $M$ de l'espace appartient à $\mathcal P=A+\mathrm{Vect}(\vec u,\vec v)$ si, et seulement si, les vecteurs $\vec u$, $\vec v$ et $\overrightarrow{AM}$ sont coplanaires, c'est-à-dire si, et seulement si, $[\vec u,\vec v,\overrightarrow{AM}]=0$.
+\item Trois points non alignés : le plan $\mathcal P$ passe par $A$ et les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont non colinéaires, donc $\mathcal P=A+\mathrm{Vect}(\overrightarrow{AB},\overrightarrow{AC})$.
+\item Point et vecteur normal : un point $M$ appartient au plan $\mathcal P$ passant par $A$ de vecteur normal $\vec n$ si, et seulement si, les vecteurs $\overrightarrow{AM}$ et $\vec n$ sont orthogonaux, c'est-à-dire si, et seulement si, $\overrightarrow{AM}\cdot\vec n=0$.
+\end{itemize}
+\finpreuve
+
+% [R317]
+\preuve{Théorème~\ref{e:R317}}{R317}
+Soit $M(x,y,z)$ un point de l'espace. On a les équivalences :
+\[ \begin{aligned}
+M\in\mathcal P &\iff \overrightarrow{AM},\ \vec u \text{ et } \vec v \text{ sont coplanaires}\\
+&\iff \exists(s,t)\in\R^2,\ \overrightarrow{AM}=s\vec u+t\vec v\\
+&\iff \exists(s,t)\in\R^2,\
+\left\{\begin{aligned}
+x&=x_A+s\alpha+t\alpha'\\
+y&=y_A+s\beta+t\beta'\\
+z&=z_A+s\gamma+t\gamma'.
+\end{aligned}\right.
+\end{aligned} \]
+\finpreuve
+
+% [R319]
+\preuve{Proposition~\ref{e:R319}}{R319}
+Le plan $\mathcal P=(ABC)$ passe par $A$ et les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont non colinéaires, donc $\mathcal P=A+\mathrm{Vect}(\overrightarrow{AB},\overrightarrow{AC})$. En appliquant la représentation paramétrique à ces deux vecteurs directeurs, on obtient le paramétrage annoncé.
+\finpreuve
+
+% [R320]
+\preuve{Théorème~\ref{e:R320}}{R320}
+\textbf{Sens direct.} Soit $\mathcal P$ le plan passant par $A(x_A,y_A,z_A)$ et de vecteur normal $\vec n(a,b,c)\neq\vec 0$ (repère orthonormé). Pour tout point $M(x,y,z)$ :
+\[ \begin{aligned}
+M\in\mathcal P &\iff \overrightarrow{AM}\perp\vec n\\
+&\iff (x_A-x)a+(y_A-y)b+(z_A-z)c=0\\
+&\iff ax+by+cz-ax_A-by_A-cz_A=0.
+\end{aligned} \]
+
+\textbf{Réciproque.} Soient $(a,b,c)\neq(0,0,0)$, $d\in\R$ et $\mathcal P$ l'ensemble d'équation $ax+by+cz+d=0$.
+\begin{itemize}
+\item Montrons que $\mathcal P$ n'est pas vide. Puisque les réels $a$, $b$ et $c$ ne sont pas tous nuls, on a $a^2+b^2+c^2>0$ et l'on peut poser
+\[ x_A=-\frac{ad}{a^2+b^2+c^2},\quad y_A=-\frac{bd}{a^2+b^2+c^2}\quad\text{et}\quad z_A=-\frac{cd}{a^2+b^2+c^2}. \]
+On a alors $ax_A+by_A+cz_A+d=-\dfrac{d}{a^2+b^2+c^2}(a^2+b^2+c^2)+d=0$. Le point $A(x_A,y_A,z_A)$ appartient donc à $\mathcal P$.
+\item Soit $M(x,y,z)$ un point de l'espace. Le calcul du produit scalaire
+\[ \vec n\cdot\overrightarrow{AM}=a(x-x_A)+b(y-y_A)+c(z-z_A)=ax+by+cz+d \]
+montre que $M$ appartient à $\mathcal P$ si, et seulement si, $\vec n\cdot\overrightarrow{AM}=0$. Ainsi $\mathcal P$ est le plan passant par $A$ de vecteur normal $\vec n$.
+\end{itemize}
+\finpreuve
+
+% [R335]
+\preuve{Théorème~\ref{e:R335}}{R335}
+Soit $M(x,y,z)$ un point de l'espace. On a les équivalences :
+\[ \begin{aligned}
+M\in\mathcal D &\iff \overrightarrow{AM}\text{ et }\vec u\text{ sont colinéaires}\\
+&\iff \exists t\in\R,\ \overrightarrow{AM}=t\vec u\\
+&\iff \exists t\in\R,\
+\left\{\begin{aligned}
+x&=x_A+t\alpha\\
+y&=y_A+t\beta\\
+z&=z_A+t\gamma.
+\end{aligned}\right.
+\end{aligned} \]
+\finpreuve
+
+% [R337]
+\preuve{Proposition~\ref{e:R337}}{R337}
+La droite $\mathcal D=(AB)$ passe par $A$ et le vecteur $\overrightarrow{AB}$ en est un vecteur directeur. Donc $\mathcal D=A+\mathrm{Vect}(\overrightarrow{AB})$, et l'on obtient le paramétrage de la droite $\mathcal D$ en appliquant la représentation paramétrique à ce point et à ce vecteur directeur.
+\finpreuve
+
+% [R340]
+\preuve{Remarque sur la non-proportionnalité des coefficients}{R340}
+Une droite est définie par l'intersection de deux plans non parallèles. Notons $ax+by+cz+d=0$ et $a'x+b'y+c'z+d'=0$ les équations de ces deux plans, avec $(a,b,c)\neq(0,0,0)$ et $(a',b',c')\neq(0,0,0)$. Deux plans se coupent (suivant une droite) si, et seulement s'ils sont non parallèles. Or deux plans sont parallèles si, et seulement s'ils ont des vecteurs normaux colinéaires. Un vecteur normal du premier plan est $\vec n(a,b,c)$ et un vecteur normal du second plan est $\vec n'(a',b',c')$. Donc les deux plans se coupent suivant une droite si, et seulement si, les coordonnées de $\vec n$ et $\vec n'$ ne sont pas proportionnelles.
+\finpreuve
