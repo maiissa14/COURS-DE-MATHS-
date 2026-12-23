@@ -1,0 +1,219 @@
+\section{Trigonalisation}
+
+Lorsqu'un endomorphisme n'est pas diagonalisable, on cherche à le représenter par une matrice triangulaire.
+
+\subsection{Endomorphismes et matrices trigonalisables}
+
+\subsubsection{Endomorphisme trigonalisable}
+
+% [R148]
+\begin{defn}{Endomorphisme trigonalisable}{R148}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$ et $u\in\mathcal{L}(E)$. On dit que $u$ est \textbf{trigonalisable} lorsqu'il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire (supérieure ou inférieure).
+\end{defn}
+
+\begin{encadre}{Deux versions de la définition}
+La version du programme officiel demande une matrice « triangulaire », sans préciser. Une autre version impose une matrice triangulaire \textbf{supérieure}.
+\end{encadre}
+
+% [R149]
+\begin{encadre}{Base de trigonalisation}
+\textbf{Trigonaliser} $u$ consiste à déterminer une \textbf{base de trigonalisation} de $u$, c'est-à-dire une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$ vérifiant
+\[\forall k\in\intn{1}{n},\quad u(e_k)\in\mathrm{Vect}(e_1,\dots,e_k)\]
+(la matrice de $u$ dans $\mathcal{B}$ est alors triangulaire supérieure), ou vérifiant
+\[\forall k\in\intn{1}{n},\quad u(e_k)\in\mathrm{Vect}(e_k,\dots,e_n)\]
+(la matrice de $u$ dans $\mathcal{B}$ est alors triangulaire inférieure). Dans la majorité des cas, on cherche une matrice triangulaire supérieure.
+
+Si $\mathcal{B}$ est une base de trigonalisation de $u$ et $T$ la matrice de $u$ dans $\mathcal{B}$, alors les coefficients diagonaux de $T$ sont les valeurs propres de $u$ comptées avec multiplicité.
+\end{encadre}
+
+% [R150]
+\begin{encadre}{Lien avec la diagonalisation}
+Tout endomorphisme diagonalisable est trigonalisable, mais la réciproque est fausse.
+\end{encadre}
+
+\subsubsection{Matrice trigonalisable}
+
+% [R151]
+\begin{defn}{Matrice trigonalisable}{R151}
+Soit $A\in\mathcal{M}_n(\K)$, $n\ge 1$. On dit que $A$ est \textbf{trigonalisable} (dans $\K$) lorsque $A$ est semblable à une matrice triangulaire (supérieure ou inférieure) de $\mathcal{M}_n(\K)$, c'est-à-dire lorsqu'il existe $P\in\mathrm{GL}_n(\K)$ et $T\in\mathcal{M}_n(\K)$ triangulaire telles que $A=PTP^{-1}$.
+\end{defn}
+
+\begin{encadre}{Remarque}
+La version du programme officiel demande une matrice « triangulaire », sans préciser ; une autre version impose une matrice triangulaire supérieure.
+
+Une matrice réelle $A$ est trigonalisable sur $\R$ (resp. sur $\C$) si la matrice $P$ est réelle (resp. complexe).
+\end{encadre}
+
+% [R152]
+\begin{propriete}{Matrice et endomorphisme trigonalisables}{R152}
+Soit $A\in\mathcal{M}_n(\K)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $A$ est trigonalisable ;
+\item l'endomorphisme de $\K^n$ canoniquement associé à $A$ est trigonalisable ;
+\item tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ dont la matrice dans une base est $A$ est trigonalisable.
+\end{enumerate}
+\end{propriete}
+
+% [R153]
+\begin{encadre}{Diagonale d'une matrice triangulaire semblable}
+Soit $A\in\mathcal{M}_n(\K)$ et $T$ une matrice triangulaire semblable à $A$. Les coefficients diagonaux de $T$ sont nécessairement les valeurs propres de $T$, donc de $A$, avec leur multiplicité.
+\end{encadre}
+\principe{développer le déterminant de la matrice triangulaire $XI_n-T$, puis lire les racines et leurs multiplicités.}
+\renvoipreuve{R153}
+
+\subsection{Caractérisation et conséquences}
+
+\subsubsection{Critère par le polynôme caractéristique}
+
+% [R154]
+\begin{thm}{Caractérisation par le polynôme caractéristique}{R154}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. Alors :
+\begin{itemize}
+\item $u$ est trigonalisable $\iff$ $\chi_u$ est scindé sur $\K$ ;
+\item $A$ est trigonalisable $\iff$ $\chi_A$ est scindé sur $\K$.
+\end{itemize}
+\end{thm}
+\principe{(1) si la matrice est triangulaire, $\chi_u$ est un produit de facteurs de degré 1 ; (2) réciproquement, récurrence sur la dimension ; (3) un vecteur propre, complété en une base, fait apparaître un bloc de taille $n-1$ ; (4) on trigonalise ce bloc et on conclut par un produit par blocs.}
+\renvoipreuve{R154}
+\renvoimethode{R157}{prouver qu'une matrice est trigonalisable}
+\renvoiexemple{R158}{trigonalisabilité d'une matrice à paramètre}
+
+% [R155]
+\begin{corol}{Trigonalisation sur le corps des complexes}{R155}
+Tout endomorphisme d'un $\C$-espace vectoriel de dimension finie est trigonalisable, et toute matrice de $\mathcal{M}_n(\C)$ est trigonalisable.
+
+Ainsi, pour toute matrice $A\in\mathcal{M}_n(\C)$, il existe $P\in\mathrm{GL}_n(\C)$ et une matrice triangulaire $T$, dont la diagonale est constituée des valeurs propres de $A$, telles que
+\[T=P^{-1}AP=\begin{pmatrix}\lambda_1&\times&\times\\0&\ddots&\times\\0&0&\lambda_n\end{pmatrix}.\]
+\end{corol}
+\principe{appliquer le théorème de d'Alembert-Gauss puis le critère par le polynôme caractéristique.}
+\renvoipreuve{R155}
+
+\subsubsection{Trace et déterminant}
+
+% [R146]
+\begin{thm}{Trace, déterminant et valeurs propres}{R146}
+\begin{itemize}
+\item Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$. On suppose que $\chi_u$ est scindé sur $\K$ : $\chi_u(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_{\lambda_i}(u)}$, les $\lambda_i$ étant deux à deux distincts. Alors
+\[\mathrm{tr}(u)=\sum_{i=1}^{r}m_{\lambda_i}(u)\,\lambda_i\qquad\text{et}\qquad\det(u)=\prod_{i=1}^{r}\lambda_i^{m_{\lambda_i}(u)}.\]
+\item Soit $A\in\mathcal{M}_n(\K)$. On suppose que $\chi_u$ est scindé sur $\K$, c'est-à-dire que $\chi_A(X)=\prod_{i=1}^{r}(X-\lambda_i)^{m_{\lambda_i}(A)}$. Alors
+\[\mathrm{tr}(A)=\sum_{i=1}^{r}m_{\lambda_i}(A)\,\lambda_i\qquad\text{et}\qquad\det(A)=\prod_{i=1}^{r}\lambda_i^{m_{\lambda_i}(A)}.\]
+\end{itemize}
+Autrement dit, la trace est la somme des valeurs propres comptées avec leur multiplicité, et le déterminant leur produit.
+\end{thm}
+\principe{(1) la trace et le déterminant ne dépendent pas de la base ; (2) on les lit sur la diagonale d'une matrice triangulaire ; (3) autre voie : identifier les coefficients du polynôme caractéristique avec ceux du produit développé.}
+\renvoipreuve{R146}
+
+\begin{encadre}{Remarque}
+Cette propriété est vraie quand $u$ est diagonalisable.
+\end{encadre}
+
+% [R156]
+\begin{prop}{Trace des puissances (hors programme PTSI et PT)}{R156}
+Soit $A\in\mathcal{M}_n(\K)$ et $\lambda_1,\dots,\lambda_n$ ses valeurs propres complexes, comptées avec leur multiplicité. Alors
+\[\forall k\in\N,\quad\mathrm{tr}(A^k)=\sum_{i=1}^{n}\lambda_i^k=\sum_{\lambda\in\mathrm{Sp}_{\C}(A)}m_\lambda(A)\,\lambda^k.\]
+\end{prop}
+
+C'est la trigonalisabilité de $A$ dans $\mathcal{M}_n(\C)$ qui assure cette égalité.
+
+\subsection{Trigonalisation effective}
+
+\subsubsection{Cas de la dimension 2}
+
+% [R159]
+\begin{propriete}{Formes réduites en dimension 2 (hors programme PTSI et PT)}{R159}
+Soit $E$ un $\K$-espace vectoriel de dimension 2 et $u\in\mathcal{L}(E)$. On suppose que $\chi_u$ est scindé : $\chi_u=(X-\lambda_1)(X-\lambda_2)$.
+\begin{enumerate}
+\item Si $\lambda_1\neq\lambda_2$, alors $u$ est diagonalisable : il existe une base de $E$ dans laquelle
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}.\]
+\item Si $\lambda_1=\lambda_2=\lambda$, alors :
+\begin{itemize}
+\item si $u$ est diagonalisable, $u=\lambda\,\mathrm{id}_E$ ;
+\item sinon, $\dim E_\lambda(u)=1$ et il existe une base $(e_1,e_2)$ de $E$, avec $e_1\in E_\lambda(u)$, dans laquelle
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda&\times\\0&\lambda\end{pmatrix}.\]
+On peut toujours choisir $e_2$ de sorte que $\mathrm{Mat}(u)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$.
+\end{itemize}
+\end{enumerate}
+\end{propriete}
+\principe{(1) des racines simples donnent la diagonalisabilité ; (2) pour une racine double, une matrice diagonalisable est égale à $\lambda I_2$ ; (3) sinon, on complète un vecteur propre en une base.}
+\renvoipreuve{R159}
+% [R160]
+\renvoiexemple{R160}{trigonaliser une matrice de taille 2}
+
+\subsubsection{Cas de la dimension 3}
+
+% [R161]
+\begin{propriete}{Formes réduites en dimension 3 (hors programme PTSI et PT)}{R161}
+Soit $E$ un $\K$-espace vectoriel de dimension 3 et $u\in\mathcal{L}(E)$. On suppose que $\chi_u$ est scindé : $\chi_u=(X-\lambda_1)(X-\lambda_2)(X-\lambda_3)$.
+\begin{enumerate}
+\item Si les $\lambda_i$ sont distincts, alors $u$ est diagonalisable : il existe une base de $E$ dans laquelle
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{pmatrix}.\]
+\item Si $\lambda_1$ est racine simple et si $\lambda_2=\lambda_3$, deux possibilités :
+\begin{itemize}
+\item soit $\dim E_{\lambda_2}(u)=2$ et $u$ est diagonalisable ;
+\item soit $\dim E_{\lambda_2}(u)=1$ et alors $u$ n'est pas diagonalisable. On choisit $e_1\in E_{\lambda_1}(u)$ et $e_2\in E_{\lambda_2}(u)$ non nuls que l'on complète en une base $(e_1,e_2,e_3)$ de $E$. Dans cette base,
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0&\times\\0&\lambda_2&\times\\0&0&\lambda_2\end{pmatrix}.\]
+On essaie souvent de choisir $(e_1,e_2,e_3)$ de sorte que
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{pmatrix}.\]
+\end{itemize}
+\item Si $\lambda$ est racine triple, plusieurs possibilités :
+\begin{itemize}
+\item si $\dim E_\lambda(u)=3$, alors $u$ est diagonalisable et $u=\lambda\,\mathrm{id}_E$ ;
+\item si $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$. Dans cette base,
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda_1&0&\times\\0&\lambda_2&\times\\0&0&\lambda_2\end{pmatrix};\]
+\item si $\dim E_\lambda(u)=1$, la question est plus délicate et sera abordée en fin de chapitre.
+\end{itemize}
+\end{enumerate}
+\end{propriete}
+\principe{(1) distinguer les cas selon la multiplicité des racines ; (2) comparer la dimension des sous-espaces propres à ces multiplicités ; (3) compléter une famille libre de vecteurs propres en une base.}
+\renvoipreuve{R161}
+% [R162]
+\renvoimethode{R162}{trigonaliser une matrice de taille 3 ayant une valeur propre double}
+% [R163]
+\renvoiexemple{R163}{trigonaliser une matrice de taille 3}
+
+\subsection{Endomorphismes nilpotents}
+
+Dans toute cette sous-partie, $E$ désigne un $\K$-espace vectoriel de dimension finie $n\ge 1$.
+
+\subsubsection{Définition et indice de nilpotence}
+
+% [R164]
+\begin{defn}{Endomorphisme nilpotent, matrice nilpotente}{R164}
+On dit qu'un endomorphisme $u$ de $E$ est \textbf{nilpotent} lorsqu'il existe $k\in\N$ tel que $u^k=0_{\mathcal{L}(E)}$.
+
+De façon analogue, on dit qu'une matrice $A\in\mathcal{M}_n(\K)$ est \textbf{nilpotente} lorsqu'il existe $k\in\N$ tel que $A^k=0$.
+\end{defn}
+% [R166]
+\renvoiexemple{R166}{une matrice nilpotente de taille 3}
+
+Dans la suite, on note $\nu$ l'indice de nilpotence.
+
+% [R165]
+\begin{defn}{Indice de nilpotence (hors programme PTSI et PT)}{R165}
+Soit $u$ un endomorphisme nilpotent de $E$. On appelle \textbf{indice de nilpotence} de $u$ le plus petit entier $\nu$ tel que $u^\nu=0_{\mathcal{L}(E)}$.
+
+Ainsi $\nu\in\N^*$, $u^\nu=0_{\mathcal{L}(E)}$ et $u^{\nu-1}\neq0_{\mathcal{L}(E)}$. On définit de façon analogue l'indice de nilpotence d'une matrice nilpotente.
+\end{defn}
+
+% [R168]
+\begin{thm}{Majoration de l'indice de nilpotence (hors programme PTSI et PT)}{R168}
+Soit $u$ un endomorphisme nilpotent de $E$, d'indice de nilpotence $\nu$. Alors $\nu\le n=\dim E$. En particulier, $u^n=0_{\mathcal{L}(E)}$.
+\end{thm}
+\principe{(1) choisir $x$ tel que $u^{\nu-1}(x)\neq0_E$ ; (2) montrer que la famille $(x,u(x),\dots,u^{\nu-1}(x))$ est libre en appliquant les puissances de $u$ ; (3) comparer son cardinal à la dimension de $E$.}
+\renvoipreuve{R168}
+
+% [R169]
+\begin{propriete}{Indice de nilpotence maximal (hors programme PTSI et PT)}{R169}
+Soit $u$ un endomorphisme nilpotent de $E$ d'indice de nilpotence $n=\dim E$, et $x\in E$ tel que $u^{n-1}(x)\neq0_E$. Alors la famille $(u^{n-1}(x),u^{n-2}(x),\dots,u(x),x)$ est une base de $E$, dans laquelle la matrice de $u$ est
+\[N=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&1\\0&\cdots&\cdots&0&0\end{pmatrix}.\]
+Cette matrice est triangulaire supérieure et, si $n\ge2$, elle n'est pas diagonalisable.
+\end{propriete}
+
+\subsubsection{Caractérisation par la valeur propre 0}
+
+% [R170]
+\begin{thm}{Caractérisation des endomorphismes nilpotents (hors programme PTSI et PT)}{R170}
+Soit $u$ un endomorphisme de $E$. Alors $u$ est nilpotent si et seulement si $u$ est trigonalisable et $0$ est sa seule valeur propre.
+\end{thm}
+\principe{approche matricielle : (1) si la matrice est nilpotente, toute valeur propre complexe est nulle, donc le polynôme caractéristique est $X^n$, scindé ; (2) réciproquement, la matrice est semblable à une matrice triangulaire à diagonale nulle, qui est nilpotente.}
+\renvoipreuve{R170}

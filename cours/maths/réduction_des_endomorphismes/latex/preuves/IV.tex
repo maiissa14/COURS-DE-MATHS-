@@ -1,0 +1,91 @@
+\partieannexe{IV}{Trigonalisation}
+
+% [R153]
+\preuve{Diagonale d'une matrice triangulaire semblable}{R153}
+La matrice $T$ étant triangulaire,
+\[\det(XI_n-T)=\prod_{i=1}^{n}(X-t_{i,i}),\]
+où les $t_{i,i}$ sont les coefficients de la diagonale de $T$. Les coefficients diagonaux sont donc nécessairement les valeurs propres de $T$, avec leur multiplicité.
+\finpreuve
+
+% [R154]
+\preuve{Théorème~\ref{e:R154}}{R154}
+$(\Longrightarrow)$ Supposons l'endomorphisme $u$ trigonalisable. Il existe donc une base de $E$ dans laquelle la matrice de $u$ est de la forme
+\[\begin{pmatrix}\lambda_1&\times&\times\\0&\ddots&\times\\0&0&\lambda_n\end{pmatrix}.\]
+Son polynôme caractéristique est alors $\prod_{i=1}^{n}(X-\lambda_i)$ : il est scindé.
+
+$(\Longleftarrow)$ Raisonnons par récurrence sur la dimension de $E$.
+
+\textit{Initialisation.} Le résultat est vrai en dimension 1, puisque toute matrice représentative de $u$ est triangulaire supérieure.
+
+\textit{Hérédité.} Supposons le résultat établi au rang $n-1$ et montrons qu'il est encore vrai au rang $n$. Le polynôme caractéristique de $u$ étant scindé et de degré $n\ge1$, il admet au moins une racine $\lambda$. En notant $e_1$ un vecteur propre associé, que l'on complète en une base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$, la matrice de $u$ dans cette base est de la forme
+\[B=\begin{pmatrix}\lambda&R\\0&S\end{pmatrix}\quad\text{où }S\in\mathcal{M}_{n-1}(\K).\]
+On a $\chi_B=(X-\lambda)\chi_S$. Le polynôme $\chi_S$ étant scindé, par hypothèse de récurrence, la matrice $S$ est trigonalisable. On peut alors écrire $T_1=P_1^{-1}SP_1$ avec $P_1\in\mathrm{GL}_{n-1}(\K)$ et $T_1$ triangulaire supérieure. Considérons alors la matrice
+\[P=\begin{pmatrix}1&0\\0&P_1\end{pmatrix}\in\mathrm{GL}_n(\K).\]
+En effectuant un produit par blocs, il vient
+\[\begin{aligned}P^{-1}BP&=\begin{pmatrix}1&0\\0&P_1^{-1}\end{pmatrix}\begin{pmatrix}\lambda&R\\0&S\end{pmatrix}\begin{pmatrix}1&0\\0&P_1\end{pmatrix}\\&=\begin{pmatrix}\lambda&\bullet\\0&P_1^{-1}BP_1\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T_1\end{pmatrix}.\end{aligned}\]
+Cette dernière matrice est bien triangulaire, ce qui achève la démonstration par récurrence.
+\finpreuve
+
+% [R155]
+\preuve{Corollaire~\ref{e:R155}}{R155}
+Cela vient du théorème de d'Alembert-Gauss : tout polynôme à coefficients complexes est scindé sur $\C$.
+\finpreuve
+
+% [R146]
+\preuve{Théorème~\ref{e:R146}}{R146}
+\textit{Première preuve.} La trace et le déterminant ne dépendent pas de la base choisie. On se place dans une base où la matrice de $u$ est triangulaire supérieure. On a juste à lire les résultats sur la diagonale.
+
+\textit{Deuxième preuve.} Notons $\lambda_1,\dots,\lambda_n$ les valeurs propres comptées avec leur multiplicité. On rappelle que pour toute matrice $A\in\mathcal{M}_n(\K)$ :
+\[\chi_A=X^n-\mathrm{tr}(A)X^{n-1}+\cdots+(-1)^n\det(A).\]
+Il suffit de développer le polynôme caractéristique et d'identifier :
+\[\begin{aligned}\chi_A&=(X-\lambda_1)\times\cdots\times(X-\lambda_n)\\&=X^n-\underbrace{(\lambda_1+\cdots+\lambda_n)}_{=\,\mathrm{tr}(A)}X^{n-1}+\cdots+(-1)^n\underbrace{\lambda_1\times\cdots\times\lambda_n}_{=\,\det(A)}.\end{aligned}\]
+\finpreuve
+
+% [R159]
+\preuve{Propriété~\ref{e:R159}}{R159}
+\textbf{1.} Si $\lambda_1\neq\lambda_2$, comme $\chi_u$ est scindé à racines simples, $u$ est diagonalisable.
+
+\textbf{2.} Si $\lambda_1=\lambda_2=\lambda$ : $u$ est-il diagonalisable ? Si c'est le cas, sa matrice $A$ s'écrit
+\[A=PDP^{-1}=P\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}P^{-1}=\lambda I_2,\]
+et $u$ vaut alors $\lambda\,\mathrm{id}_E$. Sinon, $\dim E_\lambda(u)=1$. Soit $e_1\in E_\lambda(u)$, $e_1\neq0_E$ ; on complète la famille libre $(e_1)$ en une base $(e_1,e_2)$ de $E$. Dans cette base,
+\[\mathrm{Mat}(u)=\begin{pmatrix}\lambda&\times\\0&\lambda\end{pmatrix}.\]
+\finpreuve
+
+% [R161]
+\preuve{Propriété~\ref{e:R161}}{R161}
+\textbf{1.} Si les $\lambda_i$ sont distincts, $\chi_u$ étant scindé à racines simples, $u$ est diagonalisable.
+
+\textbf{2.} Si $\lambda_1$ est racine simple et si $\lambda_2=\lambda_3$ : lorsque $\dim E_{\lambda_2}(u)=2$, $u$ est diagonalisable. Lorsque $\dim E_{\lambda_2}(u)=1$, $u$ n'est pas diagonalisable ; on choisit $e_1\in E_{\lambda_1}(u)$ et $e_2\in E_{\lambda_2}(u)$ non nuls, que l'on complète en une base $(e_1,e_2,e_3)$ de $E$.
+
+\textbf{3.} Si $\lambda$ est racine triple : lorsque $\dim E_\lambda(u)=3$, $u$ est diagonalisable et $u=\lambda\,\mathrm{id}_E$. Lorsque $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$.
+\finpreuve
+
+% [R168]
+\preuve{Théorème~\ref{e:R168}}{R168}
+Soit $\nu$ l'indice de nilpotence de l'endomorphisme nilpotent $u$. Comme $u^{\nu-1}\neq0_{\mathcal{L}(E)}$, il existe $x\in E$ tel que $u^{\nu-1}(x)\neq0_E$. Montrons alors que la famille $(x,u(x),\dots,u^{\nu-1}(x))$ est libre.
+
+Soit pour cela $(\alpha_0,\dots,\alpha_{\nu-1})\in\K^\nu$ tel que
+\[\alpha_0x+\alpha_1u(x)+\cdots+\alpha_{\nu-2}u^{\nu-2}(x)+\alpha_{\nu-1}u^{\nu-1}(x)=0_E.\]
+On applique successivement $u,u^2,\dots,u^{\nu-1}$ de telle sorte que, par nilpotence,
+\[\begin{aligned}
+\alpha_0x+\alpha_1u(x)+\cdots+\alpha_{\nu-2}u^{\nu-2}(x)+\alpha_{\nu-1}u^{\nu-1}(x)&=0_E\\
+\alpha_0u(x)+\alpha_1u^2(x)+\cdots+\alpha_{\nu-2}u^{\nu-1}(x)&=0_E\\
+&\ \,\vdots\\
+\alpha_0u^{\nu-2}(x)+\alpha_1u^{\nu-1}(x)&=0_E\\
+\alpha_0u^{\nu-1}(x)&=0_E
+\end{aligned}\]
+Comme $u^{\nu-1}(x)\neq0_E$, on trouve $\alpha_0=0$ puis, en remontant, on a successivement $\alpha_0=\alpha_1=\cdots=\alpha_{\nu-1}=0$. Nous avons une famille libre de $\nu$ vecteurs. Nécessairement, $\nu\le\dim E$.
+
+On a alors obligatoirement $u^n=0_{\mathcal{L}(E)}$ puisque $\nu\le n$.
+\finpreuve
+
+% [R170]
+\preuve{Théorème~\ref{e:R170}}{R170}
+Démontrons ce résultat par une approche matricielle.
+
+$(\Longrightarrow)$ Supposons la matrice $A$ nilpotente. Quitte à travailler dans $\C$, soit $\lambda$ une valeur propre de $A$ et $V$ un vecteur propre associé. On a $AV=\lambda V$ et une récurrence simple donne $A^nV=\lambda^nV=0$. Comme $V\neq0$, il vient $\lambda=0$. La seule valeur propre complexe de $A$ est $0$. Le polynôme $\chi_A=X^n$ est scindé sur $\R$ comme sur $\C$ : la matrice est trigonalisable.
+
+$(\Longleftarrow)$ Si $A$ est trigonalisable et de valeurs propres toutes nulles, alors $A$ est semblable à
+\[T=\begin{pmatrix}0&\times&\times\\\vdots&\ddots&\times\\0&\cdots&0\end{pmatrix}.\]
+Or $T^n=0$ (via l'endomorphisme de $\K^n$ canoniquement associé). Il s'ensuit que $A^n=0$.
+\finpreuve
