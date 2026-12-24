@@ -34,17 +34,17 @@
 ## Algèbre
 - [ ] M35 Arithmétique dans N Z
 - [x] M36 Polynômes
-- [x] M37 Fractions rationnelles
+[x] M37 Fractions rationnelles
 - [x] M38 Systèmes linéaires
-- [x] M39 Calcul matriciel
+[x] M39 Calcul matriciel
 - [x] M40 Espaces vectoriels
-- [x] M41 Applications linéaires
-- [x] M42 Dimension finie
-- [x] M43 Matrices et représentation matricielle
+[x] M41 Applications linéaires
+[x] M42 Dimension finie
+[x] M43 Matrices et représentation matricielle
 - [x] M44 Compléments d'algèbre linéaire
 - [x] M45 Déterminants
 - [x] M46 Réduction des endomorphismes et des matrices
-- [x] M47 Polynômes d'endomorphismes
+[x] M47 Polynômes d'endomorphismes
 - [ ] M48 Groupes (dont groupe symétrique)
 - [ ] M49 Anneaux et corps
 - [ ] M50 Dualité et formes bilinéaires
