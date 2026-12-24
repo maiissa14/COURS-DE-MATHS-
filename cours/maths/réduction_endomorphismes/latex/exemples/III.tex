@@ -42,6 +42,16 @@ En développant selon la troisième ligne,
 \[\det(XI_3-A)=(X-1)\begin{vmatrix}X&1\\-1&X\end{vmatrix}=(X-1)(X^2+1)=(X-1)(X+i)(X-i).\]
 Donc $\chi_u(X)=(X-1)(X+i)(X-i)$ (le degré du polynôme caractéristique est la taille de la matrice). Ainsi, dans $\R$, $\mathrm{Sp}(u)=\{1\}$ et $1$ est racine simple ; dans $\C$, $\mathrm{Sp}(u)=\{1,i,-i\}$.
 
+% [R284]
+\exemple{Vecteur propre évident et factorisation}{R284}
+Déterminons le spectre de $A=\begin{pmatrix}3&5&-6\\4&7&-9\\3&6&-7\end{pmatrix}$.
+
+Commençons par remarquer que $A\begin{pmatrix}1\\1\\1\end{pmatrix}=2\begin{pmatrix}1\\1\\1\end{pmatrix}$, ce qui montre que $2$ est valeur propre et que la somme des colonnes de $A-2I_3$ est nulle. Cela incite, dans le calcul du polynôme caractéristique, à ajouter à une colonne la somme des autres. Soit $\lambda\in\C$. Ajoutons à la dernière colonne de $A-\lambda I_3$ la somme des deux autres pour factoriser par $2-\lambda$ :
+\[\det(A-\lambda I_3)=\begin{vmatrix}3-\lambda&5&2-\lambda\\4&7-\lambda&2-\lambda\\3&6&2-\lambda\end{vmatrix}=(2-\lambda)\begin{vmatrix}3-\lambda&5&1\\4&7-\lambda&1\\3&6&1\end{vmatrix}.\]
+Les opérations élémentaires $L_1\leftarrow L_1-L_3$ et $L_2\leftarrow L_2-L_3$ donnent ensuite
+\[\det(A-\lambda I_3)=(2-\lambda)\begin{vmatrix}-\lambda&-1&0\\1&1-\lambda&0\\3&6&1\end{vmatrix}=(2-\lambda)\begin{vmatrix}-\lambda&-1\\1&1-\lambda\end{vmatrix}=(2-\lambda)(\lambda^2-\lambda+1).\]
+Ainsi $\chi_A(\lambda)=(-1)^3\det(A-\lambda I_3)=(\lambda-2)(\lambda^2-\lambda+1)$. On a donc $\mathrm{Sp}_{\C}(A)=\{2,-j,-j^2\}$ et $\mathrm{Sp}_{\R}(A)=\{2\}$.
+
 % [R81]
 \exemple{Éléments propres d'un endomorphisme de $\R^3$}{R81}
 Soit $u$ définie sur $\R^3$ par $u(x,y,z)=(2y-z,\;3x-2y,\;-2x+2y+z)$. Déterminons ses éléments propres. En notant $A$ la matrice de $u$ dans la base canonique, il vient
@@ -85,6 +95,9 @@ et $\chi_A(X)=(-1)^2\det(A-XI_2)$. Sur $\C$, les valeurs propres sont $e^{-i\the
 \exemple{Spectre réel vide}{R89}
 Soit $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. On a $\chi_A(X)=\begin{vmatrix}X&-1\\1&X\end{vmatrix}=X^2+1$. Dès lors, sur $\C$, $\mathrm{Sp}(A)=\{i,-i\}$ ; sur $\R$, $\mathrm{Sp}(A)=\varnothing$.
 
+% [R286]
+De même, pour la transposée $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, on a $\det(A-\lambda I_2)=\lambda^2+1$, donc $\mathrm{Sp}_{\C}=\{i,-i\}$ et $\mathrm{Sp}_{\R}=\varnothing$.
+
 % [R37]
 \exemple{Choisir un paramètre pour que $2$ soit valeur propre}{R37}
 Soient $a\in\K$ et $u$ l'endomorphisme de $\K^3$ canoniquement associé à la matrice
@@ -120,6 +133,16 @@ AZ=\lambda Z&\implies A(Y_1+iY_2)=(a+ib)(Y_1+iY_2)\\
 \end{aligned}\]
 En particulier, $AY_1$ et $AY_2$ appartiennent à $\mathrm{Vect}(Y_1,Y_2)$, donc le sous-espace réel $\mathrm{Vect}(Y_1,Y_2)$ est stable par $A$. Or $Y_1$ ou $Y_2$ n'est pas nul, donc $\mathrm{Vect}(Y_1,Y_2)$ est de dimension $1$ ou $2$.
 
+% [R292]
+\exemple{Éléments propres de la transposée d'une matrice compagnon}{R292}
+Dans cet exemple, $P=X^n+c_{n-1}X^{n-1}+\dots+c_1X+c_0$ désigne un polynôme de $\K[X]$. Déterminons les valeurs propres et les vecteurs propres de la transposée de sa matrice compagnon :
+\[A^\top=\begin{pmatrix}0&1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\0&\cdots&\cdots&0&1\\-c_0&\cdots&\cdots&-c_{n-2}&-c_{n-1}\end{pmatrix}\in\mathcal{M}_n(\K).\]
+Soit $\lambda\in\K$. En posant $Y=\begin{pmatrix}y_0\\\vdots\\y_{n-1}\end{pmatrix}$, le système $A^\top Y=\lambda Y$ se traduit par
+\[\forall i\in\intn{0}{n-2},\ y_{i+1}=\lambda y_i\qquad\text{et}\qquad-c_0y_0-\dots-c_{n-1}y_{n-1}=\lambda y_{n-1}.\]
+On a donc $A^\top Y=\lambda Y$ si, et seulement si,
+\[\forall i\in\intn{0}{n-1},\ y_i=\lambda^iy_0\qquad\text{et}\qquad y_0\underbrace{(-c_0-c_1\lambda-\dots-c_{n-1}\lambda^{n-1}-\lambda^n)}_{=-P(\lambda)}=0.\]
+Il y a donc une solution $Y$ non nulle si, et seulement si, $P(\lambda)=0$. Ainsi $\lambda$ est valeur propre de $A^\top$ si, et seulement s'il est racine de $P$, et dans ce cas le sous-espace propre associé est la droite engendrée par le vecteur $\begin{pmatrix}1\\\lambda\\\vdots\\\lambda^{n-1}\end{pmatrix}$.
+
 % [R101]
 \exemple{Lire les multiplicités sur une forme factorisée}{R101}
 Dans cet exemple, $P$ désigne un polynôme.
@@ -142,6 +165,12 @@ Dans cet exemple, $P$ désigne un polynôme.
 % [R105]
 \exemple{Valeur propre simple et valeur propre double}{R105}
 Si $\chi_u(X)=(X-1)(X-2)^2$, alors $1$ est valeur propre simple de $u$ et $2$ est valeur propre double.
+
+% [R295]
+\exemple{Un polynôme caractéristique non scindé sur $\R$}{R295}
+Il existe des endomorphismes d'un espace vectoriel réel de dimension finie dont le polynôme caractéristique n'est pas scindé. Par exemple, la rotation d'angle $\theta\not\equiv0\ [\pi]$ du plan euclidien $\R^2$, de matrice dans la base canonique
+\[A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\]
+a pour polynôme caractéristique $X^2-2X\cos\theta+1$. Il n'est donc pas scindé sur $\R$, puisque ses racines $e^{i\theta}$ et $e^{-i\theta}$ sont non réelles.
 
 % [R80]
 \exemple{Une valeur propre triple avec un sous-espace propre de dimension 2}{R80}
@@ -189,3 +218,15 @@ En notant $A$ la matrice de $u$ dans la base canonique,
 &=(X-1)\bigl[(X-1)(X+1)\bigr]=(X-1)^2(X+1).
 \end{aligned}\]
 Donc $\mathrm{Sp}(u)=\{1,-1\}$, avec $m_1(u)=2$ et $m_{-1}(u)=1$ \corrsource{}.
+
+% [R300]
+\exemple{Une matrice de rang au plus 2}{R300}
+Soient $n\ge2$, $\alpha_1,\dots,\alpha_{n-1}\in\K$ et
+\[A=\left(\begin{array}{ccc|c}&&&\alpha_1\\&0&&\vdots\\&&&\alpha_{n-1}\\\hline\alpha_1&\cdots&\alpha_{n-1}&0\end{array}\right).\]
+Cette matrice est de rang inférieur ou égal à $2$, donc son polynôme caractéristique est de la forme $\chi_A=X^{n-2}(X^2+aX+b)$. Comme la trace de $A$ est nulle, on en déduit $a=0$, mais la valeur de $b$ n'est pas facile à trouver de cette façon. Procédons autrement.
+
+Supposons les $\alpha_i$ non tous nuls (sinon $A=0$ et $\chi_A=X^n$). Ici $E=\K^n$, de base canonique $(\varepsilon_1,\dots,\varepsilon_n)$. Une base de l'image de l'endomorphisme $u$ canoniquement associé à $A$ est donnée par les vecteurs $\varepsilon_n$ et $x_0=u(\varepsilon_n)=\displaystyle\sum_{i=1}^{n-1}\alpha_i\varepsilon_i$. Complétons $(\varepsilon_n,x_0)$ en une base $\mathcal{B}$ de $E$. On a
+\[u(x_0)=\sum_{i=1}^{n-1}\alpha_iu(\varepsilon_i)=\sum_{i=1}^{n-1}\alpha_i^2\,\varepsilon_n,\]
+donc, en posant $\beta=\displaystyle\sum_{i=1}^{n-1}\alpha_i^2$, la matrice de $u$ dans $\mathcal{B}$ est de la forme
+\[M=\left(\begin{array}{cc|c}0&\beta&*\\1&0&\\\hline\multicolumn{2}{c|}{0}&0\end{array}\right).\]
+On a donc $\chi_A=\chi_u=\chi_M=X^{n-2}(X^2-\beta)$.

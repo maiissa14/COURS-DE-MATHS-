@@ -1,12 +1,17 @@
 \partieannexe{III}{Polynôme caractéristique}
 
 % [R69]
-\preuve{Théorème~\ref{e:R68} (hors programme PTSI et PT)}{R68}
+\preuve{Théorème~\ref{e:R68}, première preuve (hors programme PTSI et PT)}{R68}
 On note $\delta_{i,j}$ le symbole de Kronecker et $\mathfrak{S}_n$ le groupe des permutations de $\intn{1}{n}$. On a
 \[\begin{aligned}
 \chi_A&=\det(XI_n-A)=\begin{vmatrix}X-a_{1,1}&-a_{1,2}&\cdots&-a_{1,n}\\-a_{2,1}&X-a_{2,2}&\ddots&\vdots\\\vdots&\ddots&\ddots&-a_{n-1,n}\\-a_{n,1}&\cdots&-a_{n,n-1}&X-a_{n,n}\end{vmatrix}\\
 &=\sum_{\sigma\in\mathfrak{S}_n}\epsilon(\sigma)\prod_{i=1}^{n}(X\delta_{\sigma(i),i}-a_{\sigma(i),i})\in\K[X].
 \end{aligned}\]
+\finpreuve
+
+% [R274]
+\noindent\textbf{Deuxième preuve.}
+Le déterminant d'une matrice est une fonction polynomiale en ses coefficients, et les coefficients de $\lambda I_n-A$ sont polynomiaux en $\lambda$ : $\det(\lambda I_n-A)$ est donc polynomiale en $\lambda$.
 \finpreuve
 
 % [R70]
@@ -28,11 +33,37 @@ Alors
 Par conséquent, $\chi_B(X)=(-1)^n\det(B-XI_n)=(-1)^n\det(A-XI_n)=\chi_A(X)$.
 \finpreuve
 
-% [R73]
+% [R73,R277]
 \preuve{Propriété~\ref{e:R73}}{R73}
 Par invariance du déterminant par transposition,
 \[\chi_{A^\top}(X)=\det(XI_n-A^\top)=\det\bigl((XI_n-A)^\top\bigr)=\det(XI_n-A)=\chi_A(X).\]
 Les matrices $A$ et $A^\top$ ont donc le même spectre.
+\finpreuve
+
+% [R278]
+\preuve{Proposition~\ref{e:R278}}{R278}
+\textit{Cas où $A$ est inversible.} D'après l'égalité $AB=A(BA)A^{-1}$, les matrices $AB$ et $BA$ sont semblables ; elles ont donc le même polynôme caractéristique.
+
+\textit{Cas général.} Pour $t\in\K$, posons $A_t=A-tI_n$. Le polynôme $\chi_A$ étant non nul, il admet un nombre fini de racines : il y a donc une infinité de scalaires $t$ pour lesquels $A_t$ est inversible. Pour de tels $t$, on a $\chi_{A_tB}=\chi_{BA_t}$.
+
+Fixons $\lambda\in\K$. On a donc $\det(A_tB-\lambda I_n)=\det(BA_t-\lambda I_n)$ pour une infinité de scalaires $t$. Les deux fonctions
+\[t\mapsto\det(A_tB-\lambda I_n)\qquad\text{et}\qquad t\mapsto\det(BA_t-\lambda I_n)\]
+sont polynomiales (les coefficients des matrices $A_tB-\lambda I_n$ et $BA_t-\lambda I_n$ sont polynomiaux en $t$) et coïncident sur un ensemble infini : les polynômes associés sont égaux et ont en particulier la même valeur en $0$, ce qui donne
+\[\det(AB-\lambda I_n)=\det(BA-\lambda I_n).\]
+D'où $\chi_{AB}(\lambda)=\chi_{BA}(\lambda)$ pour tout $\lambda\in\K$.
+\finpreuve
+
+% [R281]
+\preuve{Proposition~\ref{e:R281} (cas de deux blocs diagonaux)}{R281}
+Soient $p$ et $q$ les tailles respectives de $A$ et de $D$. Un calcul par blocs donne : $\forall\lambda\in\K$,
+\[\chi_M(\lambda)=\det\begin{pmatrix}\lambda I_p-A&-C\\0&\lambda I_q-D\end{pmatrix}=\chi_A(\lambda)\,\chi_D(\lambda).\]
+\finpreuve
+
+% [R285]
+\preuve{Propriété~\ref{e:R285}}{R285}
+Complétons une base de $\mathrm{Im}\,u$ en une base de $E$. Dans une telle base, la matrice de $u$ a la forme triangulaire
+\[\begin{pmatrix}\alpha_{1,1}&\cdots&\cdots&\alpha_{1,n}\\0&\cdots&\cdots&0\\\vdots&&&\vdots\\0&\cdots&\cdots&0\end{pmatrix}.\]
+Son polynôme caractéristique est donc $X^{n-1}(X-\alpha_{1,1})$ et, comme $\alpha_{1,1}$ est la trace de $u$, on obtient $\chi_u(X)=X^{n-1}(X-\mathrm{tr}\,u)$.
 \finpreuve
 
 % [R82]
@@ -80,11 +111,21 @@ Le calcul de ce déterminant se fait en développant selon la première colonne,
 et l'ensemble des valeurs propres est $\{a_{ii}\mid 1\le i\le n\}$.
 \finpreuve
 
+% [R287]
+\noindent\textbf{Deuxième preuve (valeurs propres seulement).}
+La matrice $A$ est triangulaire (supérieure ou inférieure), de diagonale $(a_{11},\dots,a_{nn})$. Pour tout $\lambda\in\K$, la matrice $A-\lambda I_n$ est triangulaire et a pour diagonale $(a_{11}-\lambda,\dots,a_{nn}-\lambda)$. Or une matrice triangulaire est inversible si, et seulement si, ses coefficients diagonaux sont tous non nuls. Les valeurs propres de $A$ sont donc les éléments de sa diagonale.
+\finpreuve
+
 % [R91]
 \preuve{Proposition~\ref{e:R91}}{R91}
 Le polynôme caractéristique de $u$ est un polynôme de degré $n$. Or un polynôme de degré $n$ a au plus $n$ racines (comptées avec multiplicité) : $u$ admet donc au plus $n$ valeurs propres.
 
 Si $\K=\C$, le polynôme $\chi_u$ est un polynôme complexe non constant, donc admet au moins une racine $\lambda\in\C$ ; alors $\lambda$ est une valeur propre de $u$. De plus, un polynôme de degré $n$ admet exactement $n$ racines complexes comptées avec leur ordre de multiplicité.
+\finpreuve
+
+% [R288]
+\preuve{Propriété~\ref{e:R92}}{R92}
+Soit $A\in\mathcal{M}_n(\R)$, avec $n$ impair. Le polynôme $\chi_A$ est réel, de degré $n$ impair : d'après le théorème des valeurs intermédiaires, il admet au moins une racine réelle. D'après le théorème~\ref{e:R83}, $A$ a donc au moins une valeur propre réelle. Il en est de même pour un endomorphisme d'un $\R$-espace vectoriel de dimension impaire.
 \finpreuve
 
 % [R95]
@@ -169,6 +210,24 @@ la troisième égalité utilisant l'hypothèse de récurrence.
 \textit{Conclusion.} Par le principe de récurrence, la formule est vérifiée pour tout $n\ge1$. Ainsi $\chi_A(X)=(-1)^n\det(A-XI_n)=P(X)$.
 \finpreuve
 
+% [R291]
+\noindent\textbf{Deuxième preuve.}
+Soit $\lambda\in\K$. Calculons le déterminant de
+\[A-\lambda I_n=\begin{pmatrix}-\lambda&0&\cdots&0&-c_0\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-\lambda&-c_{n-2}\\0&\cdots&0&1&-c_{n-1}-\lambda\end{pmatrix}.\]
+Par l'opération $L_1\leftarrow L_1+\lambda L_2+\dots+\lambda^{n-1}L_n$ (qui conserve le déterminant, comme suite de transvections), la matrice $A-\lambda I_n$ se transforme en
+\[\begin{pmatrix}0&0&\cdots&0&\alpha\\1&-\lambda&\ddots&\vdots&-c_1\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-\lambda&-c_{n-2}\\0&\cdots&0&1&-c_{n-1}-\lambda\end{pmatrix},\]
+où $\alpha=-c_0-c_1\lambda-\dots-c_2\lambda^{n-2}-c_{n-1}\lambda^{n-1}-\lambda^n$. Un développement suivant la première ligne donne alors
+\[(-1)^n\chi_A(\lambda)=\det(A-\lambda I_n)=(-1)^{n+1}\alpha.\]
+Le polynôme caractéristique de $A$ est donc $\chi_A=X^n+c_{n-1}X^{n-1}+\dots+c_0=P$.
+\finpreuve
+
+% [R293]
+\preuve{Remarque sur les sous-espaces propres de la transposée d'une matrice compagnon}{R293}
+Pour tout $\lambda\in\K$, la matrice $A^\top-\lambda I_n$ est de la forme suivante (le bloc encadré est formé des $n-1$ premières lignes et des $n-1$ dernières colonnes) :
+\[A^\top=\left(\begin{array}{c|cccc}*&1&0&\cdots&0\\\vdots&*&\ddots&\ddots&\vdots\\\vdots&\vdots&\ddots&\ddots&0\\\vdots&*&\cdots&*&1\\\hline*&\cdots&\cdots&\cdots&*\end{array}\right),\]
+et donc de rang au moins $n-1$, puisque la matrice extraite indiquée ci-dessus est de rang $n-1$, car triangulaire inférieure à coefficients diagonaux tous non nuls.
+\finpreuve
+
 % [R107]
 \preuve{Proposition~\ref{e:R107}}{R107}
 Posons $n=\dim E$ et $p=\dim F$. Considérons une base $\mathcal{B}_F$ de $F$, que l'on complète en une base $\mathcal{B}$ de $E$. Alors
@@ -176,6 +235,13 @@ Posons $n=\dim E$ et $p=\dim F$. Considérons une base $\mathcal{B}_F$ de $F$, q
 et donc
 \[\chi_u(X)=\begin{vmatrix}XI_p-\mathrm{Mat}_{\mathcal{B}_F}(u_F)&-B\\0&XI_{n-p}-C\end{vmatrix}.\]
 C'est un déterminant triangulaire par blocs. Ainsi $\chi_u=\chi_{u_F}\times\det(XI_{n-p}-C)$, donc $\chi_{u_F}$ divise $\chi_u$.
+\finpreuve
+
+% [R298]
+\preuve{Propriété~\ref{e:R298}}{R298}
+Soit $(\mathcal{B}_1,\dots,\mathcal{B}_r)$ une base $\mathcal{B}$ de $E$ adaptée à la décomposition $E=F_1\oplus\dots\oplus F_r$. La matrice de $u$ dans $\mathcal{B}$ est $A=\mathrm{Diag}(A_1,\dots,A_r)$, où $A_i$ est la matrice de $u_{F_i}$ dans la base $\mathcal{B}_i$ de $F_i$. Alors, pour tout $\lambda\in\K$, en notant $n_i=\dim F_i$,
+\[\lambda I_n-A=\mathrm{Diag}(\lambda I_{n_1}-A_1,\dots,\lambda I_{n_r}-A_r).\]
+Le résultat s'ensuit par calcul du déterminant d'une matrice diagonale par blocs.
 \finpreuve
 
 % [R108]
@@ -195,4 +261,9 @@ Soit $p=\dim E_\lambda(u)$.
   \item Il existe $x\neq0_E$ tel que $u(x)=\lambda x$. Comme $E_\lambda(u)\neq\{0_E\}$, $p\ge1$.
   \item De plus, $E_\lambda(u)$ est stable par $u$. L'endomorphisme induit par $u$ sur $E_\lambda(u)$ a pour matrice $\lambda I_p$ dans n'importe quelle base. Son polynôme caractéristique est $(X-\lambda)^p$. D'après la proposition~\ref{e:R107}, $(X-\lambda)^p$ divise $\chi_u$, ce qui assure que $p\le m_\lambda(u)$.
 \end{itemize}
+\finpreuve
+
+% [R299]
+\preuve{Propriété~\ref{e:R299}}{R299}
+Le noyau $\mathrm{Ker}\,u=E_0(u)$ est de dimension supérieure ou égale à $n-q$. D'après le théorème~\ref{e:R108}, $X^{n-q}$ divise donc $\chi_u$.
 \finpreuve

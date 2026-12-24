@@ -57,3 +57,27 @@ ERREUR | R110 | exemples/III.tex | L3:p23 | « m_{−1}(h) = 2, m_1(h) = 1 » | 
 
 ## Renvois entre parties
 - R97 : la version scindée (R157) est seulement annoncée « en partie V », sans \ref.
+
+## Complément (relance R274 à R300 : 27 lignes traitées)
+
+### Énoncés complétés ou précisés
+- R278 (L9:p11) : énoncé tiré de l'exemple 14, mis en proposition.
+- R281 (L9:p11) : précisé « blocs diagonaux carrés » ; seule la preuve à deux blocs figure dans la source (généralisation sans preuve).
+- R285 (L9:p14) : énoncé tiré de l'exemple 19, mis en propriété (dim E = n).
+- R297 (L9:p15) : ajout F ≠ {0_E} (décision) et dimension finie (cadre de la source).
+- R299 (L9:p16) : ajout q ∈ ⟦0, n⟧ (l'exposant n − q doit être un entier naturel) et dim E = n finie.
+- R300 (L9:p16) : ajout n ≥ 2 (exposant n − 2).
+- R288 (L9:p13-14) : preuve de R92 (la source n'invoque que le théorème des valeurs intermédiaires).
+
+### Preuve commune
+- R277 : même argument que la preuve déjà rédigée de R73 ; balise ajoutée à côté, pas de répétition.
+- R291 : argument différent de R98 (opération sur les lignes), rédigé en deuxième preuve.
+
+### Changements de notation
+- R291, R292 : polynôme X^n − a_{n−1}X^{n−1} − … − a_0 de L9 réécrit avec la convention de R98 (c_i = −a_i) ; matrice de R292 notée A^⊤ ; colonne X renommée Y (composantes y_i).
+- R294 : p renommé r, m(λ_i) noté m_i. R298 : E_i, u_i, p renommés F_i, u_{F_i}, r. R299 : r renommé q. R300 : e_i renommés ε_i, e_0 renommé x_0.
+
+### Erreurs et incohérences des sources (complément)
+ERREUR | R291 | preuves/III.tex | L9:p12 | « α = … + a_2 λ^{n−2} + a_{n−1} λ^{n−1} − λ^n » (reproduit avec c_2) | a_{n−2} λ^{n−2} (c_{n−2}) | termes a_0 + a_1 λ + … et dernière colonne a_{n−2}
+ERREUR | R293 | preuves/III.tex | L9:p6 | la matrice affichée est notée « A » (reproduit avec A^⊤) | A − λI_n (ici A^⊤ − λI_n) | la phrase qui précède annonce la forme de A − λI_n
+

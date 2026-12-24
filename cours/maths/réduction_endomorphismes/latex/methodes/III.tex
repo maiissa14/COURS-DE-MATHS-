@@ -21,3 +21,25 @@
   \item Pour chaque valeur propre $\lambda$ de $u$, on détermine une base de $E_\lambda(u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$.
 \end{enumerate}
 \end{methode}
+
+% [R280]
+\begin{methode}{Polynôme caractéristique en taille 2}{R280}
+\seraccrocheA{III.A.3}
+\Pour obtenir le polynôme caractéristique de $A\in\mathcal{M}_2(\K)$, on écrit directement $\chi_A=X^2-(\mathrm{tr}\,A)\,X+\det A$ (propriété~\ref{e:R74}).
+\end{methode}
+
+% [R282]
+\begin{methode}{Choisir entre les deux déterminants}{R282}
+\seraccrocheA{III.A.3}
+\Pour calculer un polynôme caractéristique, il est parfois plus intéressant de calculer $\det(A-\lambda I_n)=(-1)^n\chi_A(\lambda)$ plutôt que $\det(\lambda I_n-A)=\chi_A(\lambda)$.
+\end{methode}
+
+% [R283]
+\begin{methode}{Factoriser par opérations élémentaires}{R283}
+\seraccrocheA{III.A.3}
+\Pour obtenir, dans la mesure du possible, le polynôme caractéristique sous forme factorisée, on calcule dans les cas concrets le déterminant de $A-\lambda I_n$ par opérations élémentaires afin (suivant les cas) :
+\begin{itemize}
+  \item de faire apparaître des facteurs communs dans les lignes ou les colonnes ;
+  \item de se ramener à une matrice triangulaire (au moins en partie).
+\end{itemize}
+\end{methode}

@@ -28,6 +28,16 @@ Deux versions figurent dans les sources : $\det(XI_n-A)$ et $\det(A-XI_n)$. Elle
 La version du programme officiel est la première, $\chi_A(X)=\det(XI_n-A)$ : c'est celle de ce cours.
 \end{encadre}
 
+% [R275]
+\begin{encadre}{Remarque}
+Le polynôme $\chi_A$ est l'unique polynôme tel que : $\forall\lambda\in\K$, $\chi_A(\lambda)=\det(\lambda I_n-A)$. Il y a bien unicité : $\K$ contient $\Q$, qui est infini, et deux polynômes ayant la même fonction polynomiale associée sont égaux. Noter $\chi_A(X)=\det(XI_n-A)$, déterminant d'une matrice à coefficients dans le corps $\K(X)$ des fractions rationnelles, est un léger abus dans le cadre du programme, qui ne définit le déterminant que pour une matrice à coefficients dans un sous-corps de $\C$.
+\end{encadre}
+
+% [R276]
+\begin{encadre}{Remarque}
+Si $A\in\mathcal{M}_n(\R)$, son polynôme caractéristique $\chi_A$ est le même, que l'on considère $A$ comme une matrice réelle ou comme une matrice complexe.
+\end{encadre}
+
 \subsubsection{Matrices semblables et endomorphismes}
 
 % [R70]
@@ -57,12 +67,24 @@ Si $\mathcal{B}$ est une base de $E$ et $A=\mathrm{Mat}_{\mathcal{B}}(u)$, alors
 
 Comme pour les matrices, certaines sources écrivent $\det(A-XI_n)$ ; la version du programme officiel est $\det(X\,\mathrm{id}_E-u)$.
 
+% [R279]
+\begin{encadre}{Mise en garde}
+La notion de polynôme caractéristique d'un endomorphisme n'a aucun sens si $E$ n'est pas de dimension finie.
+\end{encadre}
+
 % [R73]
 \begin{propriete}{Transposée}{R73}
 Soit $A\in\mathcal{M}_n(\K)$. Alors $\chi_{A^\top}=\chi_A$. Par conséquent, $\mathrm{Sp}(A^\top)=\mathrm{Sp}(A)$.
 \end{propriete}
 \principe{utiliser l'invariance du déterminant par transposition.}
 \renvoipreuve{R73}
+
+% [R278]
+\begin{prop}{Polynômes caractéristiques de deux produits}{R278}
+Soient $A,B\in\mathcal{M}_n(\K)$. Alors $\chi_{AB}=\chi_{BA}$.
+\end{prop}
+\principe{si $A$ est inversible, $AB$ et $BA$ sont semblables ; sinon, remplacer $A$ par $A-tI_n$, inversible pour une infinité de scalaires $t$ ; conclure par égalité de fonctions polynomiales en $t$.}
+\renvoipreuve{R278}
 
 \subsubsection{Calcul pratique}
 
@@ -78,6 +100,33 @@ En pratique, on calcule $\chi_u$ à partir d'une matrice de $u$, si possible sou
 \renvoiexemple{R78}{un endomorphisme à trois valeurs propres simples}
 % [R79]
 \renvoiexemple{R79}{spectre sur $\R$ et sur $\C$}
+
+% [R280]
+\renvoimethode{R280}{polynôme caractéristique en taille 2}
+
+% [R281]
+\begin{prop}{Matrice triangulaire par blocs}{R281}
+Soit $M=\begin{pmatrix}A&C\\0&D\end{pmatrix}$ une matrice triangulaire supérieure par blocs, les blocs diagonaux $A$ et $D$ étant carrés. Alors $\chi_M=\chi_A\,\chi_D$.
+
+Plus généralement, le polynôme caractéristique d'une matrice triangulaire (supérieure ou inférieure) par blocs est le produit des polynômes caractéristiques des blocs diagonaux. En particulier, pour des blocs de taille $1$, on retrouve le polynôme caractéristique d'une matrice triangulaire (proposition~\ref{e:R90}).
+\end{prop}
+\principe{la matrice $\lambda I-M$ est encore triangulaire par blocs ; calculer son déterminant par blocs.}
+\renvoipreuve{R281}
+
+% [R282]
+\renvoimethode{R282}{choisir entre les deux déterminants}
+% [R283]
+\renvoimethode{R283}{factoriser par opérations élémentaires}
+% [R284]
+\renvoiexemple{R284}{vecteur propre évident et factorisation}
+
+% [R285]
+\begin{propriete}{Endomorphisme de rang 1}{R285}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u\in\mathcal{L}(E)$ de rang $1$. Alors
+\[\chi_u(X)=X^{n-1}\bigl(X-\mathrm{tr}(u)\bigr).\]
+\end{propriete}
+\principe{compléter une base de $\mathrm{Im}\,u$ en une base de $E$ ; la matrice de $u$ est triangulaire ; son unique coefficient diagonal éventuellement non nul est la trace.}
+\renvoipreuve{R285}
 
 \subsection{Valeurs propres et racines}
 
@@ -188,6 +237,15 @@ En particulier, $u$ admet au plus $n$ valeurs propres deux à deux distinctes. I
 Tout endomorphisme de $\R^n$, avec $n$ impair, admet au moins une valeur propre réelle.
 \end{propriete}
 
+% [R288]
+\principe{le polynôme caractéristique est réel de degré impair ; il a une racine réelle d'après le théorème des valeurs intermédiaires.}
+\renvoipreuve{R92}
+
+% [R289]
+\begin{encadre}{Mise en garde}
+En dimension infinie, un endomorphisme d'un $\C$-espace vectoriel n'admet pas nécessairement de valeur propre : c'est le cas de $P\mapsto XP$ sur $\C[X]$.
+\end{encadre}
+
 % [R67]
 \renvoiexemple{R67}{sous-espace invariant d'une matrice réelle}
 
@@ -235,6 +293,11 @@ Il en est de même pour une matrice $A\in\mathcal{M}_n(\K)$, avec $\mathrm{tr}\,
 Cette proposition est évidente pour une matrice diagonale et se démontre aussi facilement si la matrice est diagonalisable. La version pour un polynôme caractéristique scindé, écrite avec les multiplicités, est reprise en partie~V.
 \end{encadre}
 
+% [R290]
+\begin{encadre}{Remarque}
+Lorsque $n\ge3$, les autres coefficients du polynôme caractéristique n'ont pas d'expression aussi simple. Par convention, un déterminant de taille nulle est égal à $1$ : pour $n=0$, on a donc $\chi_A=1$, qui est bien un polynôme unitaire de degré $0$.
+\end{encadre}
+
 \subsubsection{Matrice compagnon}
 
 Dans ce point, $P$ désigne un polynôme (et non une matrice de passage). On peut se demander si n'importe quel polynôme unitaire est un polynôme caractéristique : la réponse est oui.
@@ -247,6 +310,15 @@ Alors $\chi_A=P$, c'est-à-dire $\det(A-XI_n)=(-1)^nP(X)$.
 \end{prop}
 \principe{raisonner par récurrence sur $n$ ; développer $\det(A-XI_n)$ selon la première ligne ; reconnaître une matrice compagnon de taille $n-1$.}
 \renvoipreuve{R98}
+
+% [R292]
+\renvoiexemple{R292}{éléments propres de la transposée d'une matrice compagnon}
+
+% [R293]
+\begin{encadre}{Remarque}
+Soit $A$ la matrice compagnon de $P$. On peut voir sans calcul que les sous-espaces propres de $A^\top$ sont de dimension $1$.
+\end{encadre}
+\renvoipreuve{R293}
 
 \subsection{Multiplicité d'une valeur propre}
 
@@ -314,6 +386,30 @@ Si $\K=\C$, l'hypothèse est toujours vérifiée.
 Soit $A\in\mathcal{M}_n(\R)$. Si $\lambda$ et $\overline{\lambda}$ sont deux valeurs propres complexes conjuguées de $A$, alors elles ont le même ordre de multiplicité : $m_\lambda(A)=m_{\overline{\lambda}}(A)$.
 \end{prop}
 
+% [R294]
+\begin{encadre}{Ensemble et liste des valeurs propres}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel de dimension finie $n$. Comme pour les polynômes, on distingue soigneusement l'ensemble et la liste des valeurs propres de $u$.
+\begin{itemize}
+  \item L'\textbf{ensemble} des valeurs propres est le spectre de $u$. S'il est égal à $\{\lambda_1,\dots,\lambda_r\}$, avec $\lambda_1,\dots,\lambda_r$ deux à deux distincts, alors
+  \[\chi_u=Q\prod_{i=1}^{r}(X-\lambda_i)^{m_i},\]
+  où $Q\in\K[X]$ n'a pas de racine dans $\K$ et $m_i=m_{\lambda_i}(u)$.
+  \item Une \textbf{liste} des valeurs propres comptées avec ordre de multiplicité est une famille de scalaires répétant les valeurs propres avec leurs multiplicités. Une telle liste est unique à l'ordre près ; si $(\mu_1,\dots,\mu_s)$ en est une, alors
+  \[\chi_u=Q\prod_{i=1}^{s}(X-\mu_i),\]
+  où $Q\in\K[X]$ n'a pas de racine dans $\K$.
+\end{itemize}
+Cette liste est formée des $\lambda_i$ répétés autant de fois que leur multiplicité : à l'ordre près,
+\[(\mu_1,\dots,\mu_s)=(\underbrace{\lambda_1,\dots,\lambda_1}_{m_1\text{ fois}},\dots,\underbrace{\lambda_r,\dots,\lambda_r}_{m_r\text{ fois}}),\qquad\text{donc}\qquad s=m_1+\dots+m_r.\]
+Si $\chi_u$ est scindé, alors $s=n$ et $\displaystyle\chi_u=\prod_{i=1}^{r}(X-\lambda_i)^{m_i}=\prod_{i=1}^{n}(X-\mu_i)$. Par exemple, la diagonale d'une matrice triangulaire constitue une liste de ses valeurs propres, comptées avec leur ordre de multiplicité.
+\end{encadre}
+
+% [R295]
+\renvoiexemple{R295}{un polynôme caractéristique non scindé sur $\R$}
+
+% [R296]
+\begin{encadre}{Mise en garde}
+La notion d'ordre de multiplicité d'une valeur propre n'a pas de sens en dimension infinie.
+\end{encadre}
+
 \subsubsection{Polynôme caractéristique d'un endomorphisme induit}
 
 % [R107]
@@ -323,6 +419,19 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et 
 \end{prop}
 \principe{compléter une base de $F$ en une base de $E$ ; la matrice de $u$ est triangulaire par blocs ; son déterminant caractéristique se factorise.}
 \renvoipreuve{R107}
+
+% [R297]
+\begin{corol}{Spectre d'un endomorphisme induit}{R297}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et $F\neq\{0_E\}$ un sous-espace vectoriel de $E$ stable par $u$. Alors $\mathrm{Sp}(u_F)\subset\mathrm{Sp}(u)$.
+\end{corol}
+
+% [R298]
+\begin{propriete}{Somme directe de sous-espaces stables}{R298}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. On suppose que $E=F_1\oplus\dots\oplus F_r$, où chaque $F_i$ est stable par $u$ ; on note $u_{F_i}$ l'endomorphisme induit. Alors
+\[\chi_u=\prod_{i=1}^{r}\chi_{u_{F_i}}.\]
+\end{propriete}
+\principe{dans une base adaptée à la somme directe, la matrice de $u$ est diagonale par blocs ; calculer le déterminant par blocs.}
+\renvoipreuve{R298}
 
 \subsubsection{Dimension d'un sous-espace propre}
 
@@ -344,3 +453,13 @@ Sous les hypothèses du théorème~\ref{e:R108}, si $\lambda$ est une valeur pro
 \renvoiexemple{R80}{une valeur propre triple avec un sous-espace propre de dimension 2}
 % [R110]
 \renvoiexemple{R110}{valeurs propres et multiplicités}
+
+% [R299]
+\begin{propriete}{Rang et valeur propre nulle}{R299}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$, $u\in\mathcal{L}(E)$ et $q\in\intn{0}{n}$. Si $\mathrm{rg}(u)\le q$, alors $X^{n-q}$ divise $\chi_u$.
+\end{propriete}
+\principe{le noyau de $u$ est de dimension au moins $n-q$ ; la dimension d'un sous-espace propre est majorée par la multiplicité.}
+\renvoipreuve{R299}
+
+% [R300]
+\renvoiexemple{R300}{une matrice de rang au plus 2}
