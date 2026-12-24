@@ -1,0 +1,465 @@
+\partieannexe{IX}{Endomorphismes d'un espace euclidien}
+
+% [R347]
+\preuve{Théorème~\ref{e:R347}}{R347}
+Comme $E$ est un espace euclidien, il possède une base orthonormée $(e_1,\dots,e_n)$. Soit $a\in E$. La forme linéaire $x\mapsto(a\mid x)$ est égale à $\varphi$ si et seulement si elle coïncide avec $\varphi$ sur une base. Donc le vecteur $a$ est solution si et seulement si
+\[\forall i\in\intn{1}{n}\qquad (a\mid e_i)=\varphi(e_i),\]
+c'est-à-dire si et seulement si $a=\displaystyle\sum_{i=1}^{n}\varphi(e_i)\,e_i$, puisque la base est orthonormée. On en déduit qu'il existe un unique vecteur solution : $a=\displaystyle\sum_{i=1}^{n}\varphi(e_i)\,e_i$.
+\finpreuve
+
+% [R349]
+\preuve{Proposition~\ref{e:R349}}{R349}
+Soit $x,y\in E$ et $\lambda\in\R$. Pour tout $e\in E$, on a :
+\[\begin{aligned}
+(x+\lambda y\mid u(e))&=(x\mid u(e))+\lambda\,(y\mid u(e)) &&\text{(bilinéarité du produit scalaire)}\\
+&=(u^*(x)\mid e)+\lambda\,(u^*(y)\mid e) &&\text{(définition de l'adjoint)}\\
+&=(u^*(x)+\lambda u^*(y)\mid e). &&\text{(bilinéarité du produit scalaire)}
+\end{aligned}\]
+On en déduit $u^*(x+\lambda y)=u^*(x)+\lambda u^*(y)$ par définition de l'adjoint.
+\finpreuve
+
+% [R350]
+\preuve{Proposition~\ref{e:R350}}{R350}
+Fixons $u,v\in\mathcal{L}(E)$ et $\lambda\in\R$.
+\begin{itemize}
+  \item Soit $x\in E$. Pour tout $y\in E$, on a :
+  \[\begin{aligned}
+  (x\mid (u+\lambda v)(y))&=(x\mid u(y))+\lambda\,(x\mid v(y)) &&\text{(bilinéarité)}\\
+  &=(u^*(x)\mid y)+\lambda\,(v^*(x)\mid y) &&\text{(définition de l'adjoint)}\\
+  &=((u^*+\lambda v^*)(x)\mid y). &&\text{(bilinéarité)}
+  \end{aligned}\]
+  On en déduit $(u+\lambda v)^*(x)=(u^*+\lambda v^*)(x)$ par définition de l'adjoint, donc $(u+\lambda v)^*=u^*+\lambda v^*$.
+  \item Soit $x\in E$. On a :
+  \[\forall y\in E\qquad (u^*(v^*(x))\mid y)=(v^*(x)\mid u(y))=(x\mid v(u(y))),\]
+  ce qui montre que $(v\circ u)^*(x)=u^*(v^*(x))$ pour tout $x\in E$, donc $(v\circ u)^*=u^*\circ v^*$.
+  \item On a aussi :
+  \[\forall y\in E\qquad (u(x)\mid y)=(x\mid u^*(y)),\]
+  ce qui montre que $u(x)=(u^*)^*(x)$ pour tout $x\in E$, donc $(u^*)^*=u$.
+\end{itemize}
+\finpreuve
+
+% [R352]
+\preuve{Proposition~\ref{e:R352}}{R352}
+Notons $\mathcal{B}=(e_1,\dots,e_n)$, $A=\mathrm{Mat}_{\mathcal{B}}(u)=(a_{i,j})$ et $B=\mathrm{Mat}_{\mathcal{B}}(u^*)=(b_{i,j})$. Par expression des coordonnées dans une base orthonormée et par définition de l'adjoint, on a :
+\[b_{i,j}=(u^*(e_j)\mid e_i)=(e_j\mid u(e_i))=a_{j,i}.\]
+On en déduit $B=A^{\top}$.
+\finpreuve
+
+% [R354]
+\preuve{Corollaire~\ref{e:R354}}{R354}
+C'est une conséquence de la conservation du déterminant, de la trace et du rang par la transposition des matrices carrées.
+\finpreuve
+
+% [R355]
+\preuve{Proposition~\ref{e:R355}}{R355}
+\begin{itemize}
+  \item Soit $x\in E$. On a les équivalences suivantes :
+  \[\begin{aligned}
+  x\in\mathrm{Ker}\,u^*&\iff u^*(x)=0_E\\
+  &\iff\forall y\in E\quad (u^*(x)\mid y)=0\\
+  &\iff\forall y\in E\quad (x\mid u(y))=0\\
+  &\iff\forall z\in\mathrm{Im}\,u\quad (x\mid z)=0\\
+  &\iff x\in(\mathrm{Im}\,u)^{\perp}.
+  \end{aligned}\]
+  \item En passant à l'orthogonal dans l'égalité $\mathrm{Ker}\,u^*=(\mathrm{Im}\,u)^{\perp}$, on obtient $\mathrm{Im}\,u=(\mathrm{Ker}\,u^*)^{\perp}$. Vu que $u^*\in\mathcal{L}(E)$, on peut remplacer $u$ par $u^*$ dans cette égalité. En observant que $(u^*)^*=u$, il vient $\mathrm{Im}\,u^*=(\mathrm{Ker}\,u)^{\perp}$.
+\end{itemize}
+\finpreuve
+
+% [R357]
+\preuve{Proposition~\ref{e:R357}}{R357}
+Soit $x\in F^{\perp}$. Pour tout $y\in F$, on a $u(y)\in F$, puis :
+\[(u^*(x)\mid y)=(x\mid u(y))=0.\]
+On en déduit $u^*(x)\in F^{\perp}$, donc $F^{\perp}$ est stable par $u^*$.
+\finpreuve
+
+% [R359]
+\preuve{Proposition~\ref{e:R359}}{R359}
+\begin{itemize}
+  \item Par caractérisation de l'inversibilité d'une matrice carrée, on a directement :
+  \[A^{\top}A=I_n\iff A\in\mathrm{GL}_n(\R)\ \text{ et }\ A^{\top}=A^{-1}.\]
+  \item Les équivalences suivantes, où $\delta_{i,j}$ désigne le symbole de Kronecker :
+  \[\begin{aligned}
+  A\in O_n(\R)&\iff\forall (i,j)\in\intn{1}{n}^2\quad (A^{\top}A)_{i,j}=\delta_{i,j}\\
+  &\iff\forall (i,j)\in\intn{1}{n}^2\quad \sum_{k=1}^{n}a_{k,i}a_{k,j}=\delta_{i,j}\\
+  &\iff\forall (i,j)\in\intn{1}{n}^2\quad (C_i\mid C_j)=\delta_{i,j}
+  \end{aligned}\]
+  montrent que $A$ est une matrice orthogonale si et seulement si la famille $(C_1,\dots,C_n)$ est une base orthonormée.
+  \item Enfin, $(L_1,\dots,L_n)$ étant la famille des colonnes de $A^{\top}$, d'après le point précédent, c'est une base orthonormée si et seulement si $A^{\top}\in O_n(\R)$, c'est-à-dire si et seulement si $AA^{\top}=I_n$. Par caractérisation de l'inversibilité, on retrouve la propriété (i) qui caractérise que $A\in O_n(\R)$.
+\end{itemize}
+\finpreuve
+
+% [R365]
+\preuve{Proposition~\ref{e:R365}}{R365}
+Posons $A=\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')$, ainsi que $\mathcal{B}=(e_1,\dots,e_n)$ et $\mathcal{B}'=(e_1',\dots,e_n')$. En utilisant l'expression du produit scalaire en fonction des coordonnées dans la base orthonormée $\mathcal{B}$ et en notant $(C_1,\dots,C_n)$ les colonnes de $A$, on obtient que $\mathcal{B}'$ est une base orthonormée de $E$ si et seulement si :
+\[\forall (i,j)\in\intn{1}{n}^2\qquad \sum_{k=1}^{n}a_{k,i}a_{k,j}=\delta_{i,j},\qquad\text{c'est-à-dire}\qquad C_i^{\top}C_j=\delta_{i,j}.\]
+Cette dernière propriété traduit le fait que $(C_1,\dots,C_n)$ est une famille orthonormée de $\R^n$, ou encore que $A\in O_n(\R)$.
+\finpreuve
+
+% [R346]
+\preuve{Propriété~\ref{e:R346}}{R346}
+Considérons une base $\mathcal{B}=(e_1,\dots,e_n)$ de trigonalisation de $u$. Par le procédé d'orthonormalisation de Gram-Schmidt, on peut alors trouver une base orthonormée $\mathcal{B}'=(e_1',\dots,e_n')$ de $E$ telle que
+\[\forall i\in\intn{1}{n}\qquad \mathrm{Vect}(e_1,\dots,e_i)=\mathrm{Vect}(e_1',\dots,e_i').\]
+D'après l'interprétation d'une matrice triangulaire supérieure en termes de sous-espaces stables (voir~\ref{e:R318}), la matrice de $u$ est alors également triangulaire supérieure dans la base $\mathcal{B}'$. Autrement dit, un endomorphisme trigonalisable de $E$ peut être trigonalisé dans une base orthonormée.
+\finpreuve
+
+% [R369]
+\preuve{Remarque sur le déterminant d'une matrice orthogonale}{R369}
+Soit $A\in O_n(\R)$. Alors $A^{\top}A=I_n$, puis, par passage au déterminant et conservation du déterminant par la transposition :
+\[1=\det I_n=\det(A^{\top}A)=\det A^{\top}\det A=(\det A)^2.\]
+On en déduit $\det A\in\{1,-1\}$.
+\finpreuve
+
+% [R372]
+\preuve{Proposition~\ref{e:R372}}{R372}
+Montrons que $O_n(\R)$ et $SO_n(\R)$ sont des sous-groupes de $\mathrm{GL}_n(\R)$.
+\begin{itemize}
+  \item On a déjà les inclusions $SO_n(\R)\subset O_n(\R)\subset\mathrm{GL}_n(\R)$.
+  \item Ensuite, $I_n\in O_n(\R)$ puisque $I_n^{\top}I_n=I_n^2=I_n$, et $I_n\in SO_n(\R)$ car $\det I_n=1$.
+  \item Soit $A,B\in O_n(\R)$. Par propriété de la transposition, on a :
+  \[\begin{aligned}
+  (A^{-1}B)^{\top}A^{-1}B&=B^{\top}(A^{-1})^{\top}A^{-1}B\\
+  &=B^{-1}AA^{-1}B=I_n\qquad (A^{\top}=A^{-1}\text{ et }B^{\top}=B^{-1}),
+  \end{aligned}\]
+  donc $A^{-1}B\in O_n(\R)$.
+  \item Si de plus $A$ et $B$ sont dans $SO_n(\R)$, on a aussi :
+  \[\det(A^{-1}B)=(\det A)^{-1}\det B=1\]
+  puisque $\det A=1$ et $\det B=1$. Donc $A^{-1}B\in SO_n(\R)$.
+\end{itemize}
+\finpreuve
+
+% [R375]
+\preuve{Proposition~\ref{e:R375}}{R375}
+La relation $\mathcal{R}$ est :
+\begin{itemize}
+  \item \textbf{réflexive}, car pour toute base $\mathcal{B}$, on a $\det_{\mathcal{B}}(\mathcal{B})=1$, donc $\mathcal{B}\,\mathcal{R}\,\mathcal{B}$ ;
+  \item \textbf{symétrique}, car pour toutes bases $\mathcal{B}$ et $\mathcal{B}'$, les réels $\det_{\mathcal{B}}(\mathcal{B}')$ et $\det_{\mathcal{B}'}(\mathcal{B})$ sont non nuls et inverses l'un de l'autre, donc de même signe strict ;
+  \item \textbf{transitive}, car pour toutes bases $\mathcal{B}$, $\mathcal{B}'$ et $\mathcal{B}''$, on a
+  \[\det\nolimits_{\mathcal{B}}(\mathcal{B}'')=\det\nolimits_{\mathcal{B}}(\mathcal{B}')\det\nolimits_{\mathcal{B}'}(\mathcal{B}''),\]
+  donc $\det_{\mathcal{B}}(\mathcal{B}'')$ est un réel strictement positif dès que $\mathcal{B}\,\mathcal{R}\,\mathcal{B}'$ et $\mathcal{B}'\,\mathcal{R}\,\mathcal{B}''$.
+\end{itemize}
+Choisissons une base $\mathcal{B}_0=(e_1,\dots,e_n)$ et posons $\mathcal{B}_0'=(-e_1,e_2,\dots,e_n)$. Si $\mathcal{B}$ est une base de $E$, alors deux alternatives sont possibles :
+\begin{itemize}
+  \item $\det_{\mathcal{B}_0}(\mathcal{B})>0$, donc $\mathcal{B}\,\mathcal{R}\,\mathcal{B}_0$ ;
+  \item ou $\det_{\mathcal{B}_0}(\mathcal{B})<0$, et dans ce cas on a
+  \[\det\nolimits_{\mathcal{B}_0'}(\mathcal{B})=\det\nolimits_{\mathcal{B}_0'}(\mathcal{B}_0)\det\nolimits_{\mathcal{B}_0}(\mathcal{B})=-\det\nolimits_{\mathcal{B}_0}(\mathcal{B})>0,\]
+  donc $\mathcal{B}\,\mathcal{R}\,\mathcal{B}_0'$.
+\end{itemize}
+Les bases $\mathcal{B}_0$ et $\mathcal{B}_0'$ ne sont pas en relation, car $\det_{\mathcal{B}_0}(\mathcal{B}_0')=-1<0$ ; donc la relation $\mathcal{R}$ possède exactement deux classes d'équivalence.
+\finpreuve
+
+% [R377]
+\preuve{Proposition~\ref{e:R377}}{R377}
+L'équivalence souhaitée résulte des deux propriétés suivantes :
+\begin{itemize}
+  \item la base $\mathcal{B}'$ est une base orthonormée de $E$ si et seulement si $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')\in O_n(\R)$ ;
+  \item la base $\mathcal{B}'$ a même orientation que $\mathcal{B}$ si et seulement si $\det\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')>0$.
+\end{itemize}
+\finpreuve
+
+% [R379]
+\preuve{Corollaire~\ref{e:R379}}{R379}
+On a $\det\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')=1$, donc $\det_{\mathcal{B}}=\det_{\mathcal{B}'}$ d'après la formule de changement de base pour les déterminants.
+\finpreuve
+
+% [R382]
+\preuve{Proposition~\ref{e:R382}}{R382}
+$S(E)$ est le noyau de l'application linéaire $u\mapsto u-u^*$.
+\finpreuve
+
+% [R383]
+\preuve{Proposition~\ref{e:R383}}{R383}
+On a $\mathrm{Mat}_{\mathcal{B}}(u^*)=\mathrm{Mat}_{\mathcal{B}}(u)^{\top}$, car $\mathcal{B}$ est une base orthonormée ; donc $u^*=u$ si et seulement si $\mathrm{Mat}_{\mathcal{B}}(u)^{\top}=\mathrm{Mat}_{\mathcal{B}}(u)$, soit $\mathrm{Mat}_{\mathcal{B}}(u)\in S_n(\R)$.
+\finpreuve
+
+% [R385]
+\preuve{Composée de deux autoadjoints}{R385}
+Si $u,v\in S(E)$, on a :
+\[v\circ u\in S(E)\iff (v\circ u)^*=v\circ u\iff u^*\circ v^*=v\circ u\iff u\circ v=v\circ u.\]
+Ainsi, la composée $v\circ u$ est autoadjointe si et seulement si $u$ et $v$ commutent.
+\finpreuve
+
+% [R386]
+\preuve{Corollaire~\ref{e:R386}}{R386}
+Soit $\mathcal{B}$ une base orthonormée de $E$. L'application $\mathcal{L}(E)\longrightarrow\mathcal{M}_n(\R)$, $u\longmapsto\mathrm{Mat}_{\mathcal{B}}(u)$ induit un isomorphisme de $S(E)$ sur $S_n(\R)$, donc
+\[\dim S(E)=\dim S_n(\R)=\frac{n(n+1)}{2}.\]
+\finpreuve
+
+% [R387]
+\preuve{Proposition~\ref{e:R387}}{R387}
+La relation $(x\mid u(y))=(u(x)\mid y)$, pour tous $x,y\in E$, montre que :
+\[\forall (x,y)\in F^2\qquad (x\mid u_F(y))=(u_F(x)\mid y).\]
+\finpreuve
+
+% [R389]
+\preuve{Proposition~\ref{e:R389}}{R389}
+\begin{itemize}
+  \item Le premier point est une conséquence directe des définitions.
+  \item Supposons $E=F\oplus G$.
+  \begin{itemize}
+    \item \textbf{Sens direct.} Supposons $F\perp G$. Déjà, on a $G\subset F^{\perp}$. Ensuite, si $x\in F^{\perp}$, on peut noter $x=a+b$ sa décomposition sur la somme directe $F\oplus G$. Comme $b\in G\subset F^{\perp}$, on a $x-b\in F^{\perp}$, donc $(a\mid a)=(x-b\mid a)=0$, puis $a=0_E$ et enfin $x=b\in G$.
+    \item \textbf{Sens réciproque.} C'est une conséquence immédiate du premier point.
+  \end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R391]
+\preuve{Proposition~\ref{e:R391}}{R391}
+Soit $p$ un projecteur de $E$.
+\begin{itemize}
+  \item Supposons que $p$ soit un projecteur orthogonal. Soit $x,y\in E$. On a :
+  \[(p(x)\mid y)=(p(x)\mid p(y)+y-p(y))=(p(x)\mid p(y)),\]
+  puisque $p(x)$ appartient à $\mathrm{Im}\,p$ et $y-p(y)$ à $\mathrm{Ker}\,p=(\mathrm{Im}\,p)^{\perp}$. Le résultat étant symétrique en $(x,y)$, on en déduit :
+  \[(p(x)\mid y)=(p(y)\mid x)=(x\mid p(y)),\]
+  ce qui montre que $p$ est autoadjoint.
+  \item Si $p$ est un projecteur autoadjoint, alors pour tout $(x,y)\in\mathrm{Ker}\,p\times\mathrm{Im}\,p$, on a :
+  \[(x\mid y)=(x\mid p(y))=(p(x)\mid y)=(0_E\mid y)=0.\]
+  Ainsi, $\mathrm{Ker}\,p$ et $\mathrm{Im}\,p$ sont orthogonaux, ce qui prouve que $p$ est un projecteur orthogonal.
+\end{itemize}
+\finpreuve
+
+% [R393]
+\preuve{Lemme~\ref{e:R393} (démonstration hors programme PTSI et PT)}{R393}
+Dans cette preuve, $P_1,\dots,P_m$ désignent des polynômes. Comme $u$ possède un polynôme annulateur dans $\R[X]$, il existe des polynômes unitaires $P_1,\dots,P_m$ de degré $1$ ou $2$ tels que
+\[(P_1\cdots P_m)(u)=0,\qquad\text{c'est-à-dire}\qquad P_1(u)\circ\dots\circ P_m(u)=0,\]
+avec $m\ge1$ puisque $E\neq\{0_E\}$. Parmi les endomorphismes $P_1(u),\dots,P_m(u)$, l'un d'entre eux est donc non injectif. Sans perdre de généralité, on suppose qu'il s'agit de $P_1(u)$ et l'on considère $x\in\mathrm{Ker}\,P_1(u)$ non nul. Comme $P_1$ est de degré inférieur ou égal à $2$, on a $u^2(x)\in\mathrm{Vect}(x,u(x))$. Par conséquent, $\mathrm{Vect}(x,u(x))$ est une droite ou un plan stable par $u$.
+\finpreuve
+
+% [R394]
+\preuve{Proposition~\ref{e:R394}}{R394}
+C'est une conséquence directe de la proposition~\ref{e:R357} et du fait que $u^*=u$.
+\finpreuve
+
+% [R395]
+\preuve{Proposition~\ref{e:R395}}{R395}
+Soit $x$ et $y$ deux vecteurs propres d'un endomorphisme autoadjoint $u$, associés à des valeurs propres différentes $\lambda$ et $\mu$. On a alors :
+\[\lambda\,(x\mid y)=(u(x)\mid y)=(x\mid u(y))=\mu\,(x\mid y),\]
+donc $(\lambda-\mu)(x\mid y)=0$, puis $(x\mid y)=0$ car $\lambda-\mu\neq0$, ce qui prouve que les vecteurs $x$ et $y$ sont orthogonaux.
+\finpreuve
+
+% [R396]
+\preuve{Lemme~\ref{e:R396}}{R396}
+Il suffit de montrer que le polynôme caractéristique de $u$ est scindé dans $\R[X]$. Le résultat est évident si l'espace est une droite. Supposons $E$ de dimension $2$ et fixons $\mathcal{B}$ une base orthonormée de $E$. Alors $\mathrm{Mat}_{\mathcal{B}}(u)$ est une matrice symétrique réelle que l'on peut noter $\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}a&b\\ b&c\end{pmatrix}$. On a ensuite $\chi_u(X)=X^2-(a+c)X+(ac-b^2)$, polynôme du second degré de discriminant
+\[\Delta=(a+c)^2-4(ac-b^2)=(a-c)^2+4b^2\ge0,\]
+donc scindé dans $\R[X]$.
+\finpreuve
+
+% [R397]
+\preuve{Théorème~\ref{e:R397}}{R397}
+\begin{itemize}
+  \item La propriété (ii) implique la propriété (iii) : il suffit de choisir une base orthonormée adaptée à la décomposition $E=\overset{\perp}{\bigoplus\limits_{\lambda\in\mathrm{Sp}(u)}}E_\lambda(u)$.
+  \item Si l'on suppose (iii), alors il existe une base orthonormée $\mathcal{B}$ de $E$ telle que $\mathrm{Mat}_{\mathcal{B}}(u)$ soit diagonale, et en particulier symétrique. D'après la proposition~\ref{e:R383}, on en déduit que $u^*=u$.
+  \item Supposons (i). Le sous-espace vectoriel $G=\overset{\perp}{\bigoplus\limits_{\lambda\in\mathrm{Sp}(u)}}E_\lambda(u)$ est stable par $u$. Son supplémentaire orthogonal $G^{\perp}$ l'est aussi, d'après la proposition~\ref{e:R394}. L'endomorphisme $u_{G^{\perp}}$ induit par $u$ sur $G^{\perp}$ est autoadjoint. Si $G^{\perp}$ n'est pas réduit à $\{0_E\}$, l'endomorphisme autoadjoint $u_{G^{\perp}}$ possède une droite ou un plan stable (lemme~\ref{e:R393}), donc au moins un vecteur propre (lemme~\ref{e:R396}), ce qui contredit $G\cap G^{\perp}=\{0_E\}$, puisque tout vecteur propre de $u_{G^{\perp}}$ appartient aussi à $G$. Il vient alors $G^{\perp}=\{0_E\}$, puis $G=E$.
+\end{itemize}
+\finpreuve
+
+% [R398]
+\preuve{Corollaire~\ref{e:R398} (démonstration hors programme PTSI et PT)}{R398}
+On applique le théorème spectral à l'endomorphisme de $\R^n$ canoniquement associé à la matrice $A$.
+\finpreuve
+
+% [R404]
+\preuve{Proposition~\ref{e:R404}}{R404}
+Fixons $\mathcal{B}=(e_1,\dots,e_n)$ une base orthonormée de vecteurs propres de $u$ et $(\lambda_1,\dots,\lambda_n)$ les valeurs propres associées. Soit $x\in E$, que l'on écrit
+\[x=\sum_{i=1}^{n}x_ie_i.\]
+Alors on a $u(x)=\displaystyle\sum_{i=1}^{n}\lambda_ix_ie_i$, puis, d'après l'expression du produit scalaire dans une base orthonormée :
+\[(x\mid u(x))=\sum_{i=1}^{n}\lambda_ix_i^2.\]
+\begin{itemize}
+  \item Supposons $u\in S^+(E)$. Pour $j\in\intn{1}{n}$, en prenant $x=e_j$ dans ce qui précède, il vient $(e_j\mid u(e_j))=\lambda_j$, donc $\lambda_j\ge0$. Si $u\in S^{++}(E)$, comme le vecteur $e_j$ est non nul, on a $\lambda_j>0$.
+  \item Réciproquement, si l'on suppose que $\mathrm{Sp}(u)\subset\R_+$, on a immédiatement $(x\mid u(x))\ge0$, avec égalité si et seulement si
+  \[\forall i\in\intn{1}{n}\qquad \lambda_ix_i^2=0.\]
+  Ainsi, en supposant que $\mathrm{Sp}(u)\subset\R_+^*$, on a $(x\mid u(x))>0$ dès que le vecteur $x$ est non nul.
+\end{itemize}
+\finpreuve
+
+% [R411]
+\preuve{Proposition~\ref{e:R411}}{R411}
+\begin{itemize}
+  \item Supposons (i) et montrons (ii). D'après une identité de polarisation, on a, pour tous $x,y\in E$ :
+  \[\begin{aligned}
+  (u(x)\mid u(y))&=\tfrac12\left(\|u(x)+u(y)\|^2-\|u(x)\|^2-\|u(y)\|^2\right)\\
+  &=\tfrac12\left(\|x+y\|^2-\|x\|^2-\|y\|^2\right) &&\text{(conservation de la norme)}\\
+  &=(x\mid y). &&\text{(identité de polarisation)}
+  \end{aligned}\]
+  \item Supposons (ii) et montrons (iii). Soit $y\in E$. On a, pour tout $x\in E$ :
+  \[(x\mid (u^*\circ u)(y))=(u(x)\mid u(y))=(x\mid y),\qquad\text{donc}\qquad (x\mid (u^*\circ u)(y)-y)=0,\]
+  ce qui prouve $(x\mid (u^*\circ u)(y)-y)=0$, puis $(u^*\circ u)(y)=y$. On en déduit $u^*\circ u=\mathrm{id}_E$, puis, par caractérisation de l'inversibilité d'un endomorphisme d'un espace vectoriel de dimension finie, on a :
+  \[u\in\mathrm{GL}(E)\qquad\text{et}\qquad u^{-1}=u^*.\]
+  \item Supposons (iii) et montrons (iv). On a alors $\mathrm{Mat}_{\mathcal{B}}(u^*\circ u)=\mathrm{Mat}_{\mathcal{B}}(\mathrm{id}_E)$, puis $\mathrm{Mat}_{\mathcal{B}}(u^*)\,\mathrm{Mat}_{\mathcal{B}}(u)=I_n$ et enfin
+  \[\mathrm{Mat}_{\mathcal{B}}(u)^{\top}\,\mathrm{Mat}_{\mathcal{B}}(u)=I_n,\]
+  ce qui montre que $\mathrm{Mat}_{\mathcal{B}}(u)\in O_n(\R)$.
+  \item Supposons (iv) et montrons (v). Alors la matrice de la famille $u(\mathcal{B})$ dans la base orthonormée $\mathcal{B}$ est une matrice orthogonale. D'après la proposition~\ref{e:R365}, $u(\mathcal{B})$ est une base orthonormée de $E$.
+  \item Supposons (v) et montrons (i). On pose $\mathcal{B}=(e_1,\dots,e_n)$. Soit $x\in E$ dont on note $(x_1,\dots,x_n)$ la famille des coordonnées dans la base $\mathcal{B}$. Par expression de la norme dans une base orthonormée, on a :
+  \[\|x\|=\sqrt{\sum_{i=1}^{n}x_i^2}.\]
+  On a aussi $u(x)=\displaystyle\sum_{i=1}^{n}x_iu(e_i)$ et, par expression de la norme dans la base orthonormée $(u(e_1),\dots,u(e_n))$, il vient :
+  \[\|u(x)\|=\sqrt{\sum_{i=1}^{n}x_i^2}=\|x\|,\]
+  ce qui conclut.
+\end{itemize}
+\finpreuve
+
+% [R412]
+\preuve{Proposition~\ref{e:R412}}{R412}
+C'est une conséquence directe du point (iv) de la proposition~\ref{e:R411} et du fait qu'une matrice orthogonale a pour déterminant $1$ ou $-1$.
+\finpreuve
+
+% [R414]
+\preuve{Proposition~\ref{e:R414}}{R414}
+Puisque $\mathcal{B}$ est une base orthonormée, on a les équivalences suivantes :
+\[\begin{aligned}
+u\in SO(E)&\iff\begin{cases}u\in O(E)\\ \det u=1\end{cases}
+\iff\begin{cases}\mathrm{Mat}_{\mathcal{B}}(u)\in O_n(\R)\\ \det\mathrm{Mat}_{\mathcal{B}}(u)=1\end{cases}\\
+&\iff\mathrm{Mat}_{\mathcal{B}}(u)\in SO_n(\R).
+\end{aligned}\]
+\finpreuve
+
+% [R416]
+\preuve{Proposition~\ref{e:R416} (démonstration hors programme PTSI et PT)}{R416}
+Soit $\mathcal{B}$ une base orthonormée de $E$. L'application $\mathrm{Mat}_{\mathcal{B}}^{-1}$ est un isomorphisme de groupes de $\mathrm{GL}_n(\R)$ vers $\mathrm{GL}(E)$ qui envoie le sous-groupe $O_n(\R)$ (respectivement $SO_n(\R)$) sur $O(E)$ (respectivement $SO(E)$). Comme l'image d'un sous-groupe est un sous-groupe, $O(E)$ et $SO(E)$ sont des sous-groupes de $\mathrm{GL}(E)$.
+\finpreuve
+
+% [R417]
+\preuve{Proposition~\ref{e:R417}}{R417}
+\begin{itemize}
+  \item Supposons $u\in SO(E)$. Comme $u$ est une isométrie vectorielle, $u$ envoie la base orthonormée $\mathcal{B}$ sur une base orthonormée. Par ailleurs, $\det u>0$, donc l'endomorphisme $u$ conserve l'orientation des bases. Ainsi, l'image de $\mathcal{B}$ par $u$ est une base orthonormée directe de $E$.
+  \item Supposons que $u$ envoie la base orthonormée directe $\mathcal{B}$ sur une base orthonormée directe $\mathcal{B}'$. Comme $u$ envoie une base orthonormée sur une base orthonormée, on a $u\in O(E)$. Par ailleurs, $\det u=\det\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')>0$, donc $\det u=1$, ce qui conclut.
+\end{itemize}
+\finpreuve
+
+% [R419]
+\preuve{Proposition~\ref{e:R419}}{R419}
+Notons $F$ le sous-espace par rapport auquel $s$ est la symétrie orthogonale. Soit $x\in E$, dont on note $x=a+b$ la décomposition sur $F\overset{\perp}{\oplus}F^{\perp}$. On a alors $s(x)=a-b$, puis, d'après le théorème de Pythagore :
+\[\|s(x)\|^2=\|a-b\|^2=\|a\|^2+\|b\|^2=\|a+b\|^2=\|x\|^2.\]
+Par positivité de la norme, on a $\|s(x)\|=\|x\|$, donc $s\in O(E)$.
+\finpreuve
+
+% [R422]
+\preuve{Proposition~\ref{e:R422}}{R422}
+\begin{itemize}
+  \item Soit $M=\begin{pmatrix}a&c\\ b&d\end{pmatrix}\in O_2(\R)$. Par orthogonalité des colonnes, il vient $ac+bd=0$, qui se réécrit $\begin{vmatrix}-b&c\\ a&d\end{vmatrix}=0$. Comme la première colonne de ce déterminant est non nulle (car unitaire), il existe $\lambda\in\R$ tel que $(c,d)=\lambda(-b,a)$. Par passage à la norme, il vient $|\lambda|=1$, donc $(c,d)=\pm(-b,a)$ et :
+  \[A=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}\qquad\text{ou}\qquad A=\begin{pmatrix}a&b\\ b&-a\end{pmatrix}.\]
+  Dans le premier cas, on a $\det A=a^2+b^2=1$ et, dans le second cas, on a $\det A=-1$. Par ailleurs, comme $a^2+b^2=1$, il existe $\theta\in\R$ (unique modulo $2\pi$) tel que $a=\cos\theta$ et $b=\sin\theta$, donc :
+  \begin{itemize}
+    \item si $A\in SO_2(\R)$, alors on est dans le premier cas et $A=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ ;
+    \item si $A\in O_2(\R)\setminus SO_2(\R)$, alors on est dans le second cas et $A=\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}$.
+  \end{itemize}
+  \item Les deux sens réciproques sont des vérifications immédiates.
+\end{itemize}
+\finpreuve
+
+% [R423]
+\preuve{Proposition~\ref{e:R423} et proposition~\ref{e:R423m}}{R423}
+\begin{itemize}
+  \item Soit $\theta,\theta'\in\R$. Un calcul direct utilisant les formules d'addition donne :
+  \[R(\theta)R(\theta')=\begin{pmatrix}\cos(\theta+\theta')&-\sin(\theta+\theta')\\ \sin(\theta+\theta')&\cos(\theta+\theta')\end{pmatrix}=R(\theta+\theta'),\]
+  ce qui montre que $R$ est un morphisme de groupes de $(\R,+)$ sur $(SO_2(\R),\times)$.
+  \item La surjectivité découle de la proposition~\ref{e:R422}.
+  \item Un réel $\theta$ appartient au noyau de $R$ si et seulement si $R(\theta)=I_2$, c'est-à-dire si et seulement si
+  \[\cos\theta=1\qquad\text{et}\qquad\sin\theta=0,\]
+  soit $\theta\equiv0\ [2\pi]$. Ainsi, $\mathrm{Ker}\,R=2\pi\Z$.
+\end{itemize}
+\finpreuve
+
+% [R424]
+\preuve{Proposition~\ref{e:R424}}{R424}
+Soit $A,B\in SO_2(\R)$. Il existe $\theta,\theta'\in\R$ tels que $A=R(\theta)$ et $B=R(\theta')$. On a alors :
+\[AB=R(\theta+\theta')=R(\theta'+\theta)=BA.\]
+\finpreuve
+
+% [R425]
+\preuve{Proposition~\ref{e:R425}}{R425}
+Posons $\Psi:SO_2(\R)\longrightarrow\mathbb{U}$, $\begin{pmatrix}a&-b\\ b&a\end{pmatrix}\longmapsto a+ib$. La fonction $\Psi$ est bien définie, injective et surjective. Soit $A=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}$ et $B=\begin{pmatrix}c&-d\\ d&c\end{pmatrix}$ deux matrices orthogonales positives. Alors on a :
+\[AB=\begin{pmatrix}ac-bd&-(bc+ad)\\ bc+ad&ac-bd\end{pmatrix}\qquad\text{et}\qquad (a+ib)(c+id)=(ac-bd)+i(bc+ad),\]
+ce qui achève de montrer que $\Psi$ est un isomorphisme de groupes.
+\finpreuve
+
+% [R426]
+\preuve{Proposition~\ref{e:R426}}{R426}
+Soit $\mathcal{B}_0$ une base orthonormée directe de $E$. La matrice de $u$ dans $\mathcal{B}_0$ appartient à $SO_2(\R)$, donc il existe $\theta\in\R$ (unique modulo $2\pi$) tel que $\mathrm{Mat}_{\mathcal{B}_0}(u)=R(\theta)$. Si $\mathcal{B}$ est une base orthonormée directe de $E$, la matrice $P$ de passage de $\mathcal{B}_0$ à $\mathcal{B}$ est aussi dans $SO_2(\R)$. Comme ce groupe est commutatif, on en déduit :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=P^{-1}R(\theta)P=R(\theta).\]
+\finpreuve
+
+% [R427]
+\preuve{Remarque sur les bases indirectes}{R427}
+Si $\mathcal{B}=(e_1,e_2)$ est une base orthonormée indirecte de $E$ et $u$ une rotation d'angle $\theta$, alors $\mathcal{B}'=(-e_1,e_2)$ est une base orthonormée directe de $E$, donc on a $\mathrm{Mat}_{\mathcal{B}'}(u)=R(\theta)$, puis $\mathrm{Mat}_{\mathcal{B}}(u)=R(-\theta)$ par vérification immédiate.
+\finpreuve
+
+% [R428]
+\preuve{Proposition~\ref{e:R428} et proposition~\ref{e:R428m}}{R428}
+C'est une conséquence directe des propositions~\ref{e:R424} et~\ref{e:R425}.
+\finpreuve
+
+% [R429]
+\preuve{Composée de deux rotations du plan}{R429}
+Soit $u,v\in SO(E)$ deux rotations d'angles respectifs $\theta$ et $\theta'$. Si $\mathcal{B}$ est une base orthonormée directe de $E$, on a :
+\[\mathrm{Mat}_{\mathcal{B}}(u\circ v)=\mathrm{Mat}_{\mathcal{B}}(u)\,\mathrm{Mat}_{\mathcal{B}}(v)=R(\theta)R(\theta')=R(\theta+\theta'),\]
+donc $u\circ v$ est la rotation d'angle $\theta+\theta'$.
+\finpreuve
+
+% [R430]
+\preuve{Proposition~\ref{e:R430}}{R430}
+Soit $\mathcal{B}$ une base orthonormée de $E$. Alors $\mathrm{Mat}_{\mathcal{B}}(u)\in O_2(\R)\setminus SO_2(\R)$, donc est de la forme :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}\in S_2(\R).\]
+On a donc $\chi_u=X^2-1$ et $u\in S(E)$. Le polynôme caractéristique est scindé à racines simples, donc $u$ est diagonalisable et ses sous-espaces propres sont de dimension $1$, et orthogonaux car $u\in S(E)$. On a donc :
+\[E=\mathrm{Ker}(u-\mathrm{id}_E)\overset{\perp}{\oplus}\mathrm{Ker}(u+\mathrm{id}_E)\quad\text{et}\quad\dim\mathrm{Ker}(u-\mathrm{id}_E)=\dim\mathrm{Ker}(u+\mathrm{id}_E)=1.\]
+Ainsi, $u$ est une symétrie orthogonale par rapport à l'hyperplan $\mathrm{Ker}(u-\mathrm{id}_E)$.
+\finpreuve
+
+% [R431]
+\preuve{Proposition~\ref{e:R431}}{R431}
+\begin{itemize}
+  \item \textbf{Existence.} Le vecteur $x$ est unitaire, donc il existe $e_2\in E$ tel que $(x,e_2)$ soit une base orthonormée de $E$. Quitte à remplacer $e_2$ par $-e_2$, on peut supposer que $(x,e_2)$ est une base orthonormée directe de $E$. De même, il existe $e_2'\in E$ tel que $(y,e_2')$ soit une base orthonormée directe de $E$. L'unique endomorphisme $u$ de $E$ qui envoie la base orthonormée directe $(x,e_2)$ sur la base orthonormée directe $(y,e_2')$ est un élément de $SO(E)$ et vérifie $u(x)=y$.
+  \item \textbf{Unicité.} Comme dans la partie existence, fixons $\mathcal{B}=(x,e_2)$ une base orthonormée directe de $E$. Soit $u\in SO(E)$ tel que $u(x)=y$. Notons $\theta$ l'angle de cette rotation et $(a,b)\in\R^2$ tel que $y=ax+be_2$. Comme $\mathcal{B}$ est une base orthonormée directe de $E$, on a $\mathrm{Mat}_{\mathcal{B}}(u)=R(\theta)$, donc $y=\cos\theta\,x+\sin\theta\,e_2$, puis $\cos\theta=a$ et $\sin\theta=b$, ce qui détermine l'angle $\theta$ de façon unique modulo $2\pi$ et achève la preuve de l'unicité.
+\end{itemize}
+\finpreuve
+
+% [R433]
+\preuve{Proposition~\ref{e:R433}}{R433}
+Notons $u$ et $v$ les rotations du plan qui envoient respectivement $\dfrac{x}{\|x\|}$ sur $\dfrac{y}{\|y\|}$ et $\dfrac{y}{\|y\|}$ sur $\dfrac{z}{\|z\|}$. Alors $v\circ u\in SO(E)$ et cette rotation envoie $\dfrac{x}{\|x\|}$ sur $\dfrac{z}{\|z\|}$. Par ailleurs, si $u$ est d'angle $\theta$ et $v$ d'angle $\theta'$, alors $v\circ u$ est la rotation d'angle $\theta+\theta'$, ce qui conclut.
+\finpreuve
+
+% [R434]
+\preuve{Proposition~\ref{e:R434}}{R434}
+La propriété de conservation de la norme reste vraie par restriction à un sous-espace stable.
+\finpreuve
+
+% [R435]
+\preuve{Proposition~\ref{e:R435}}{R435}
+Supposons $F$ stable par $u$. Comme $u\in O(E)$, on a $u^{-1}=u^*$, donc $F^{\perp}$ est stable par $u^{-1}$ (proposition~\ref{e:R357}). On en déduit $u^{-1}(F^{\perp})\subset F^{\perp}$, puis $F^{\perp}\subset u(F^{\perp})$. Comme $u$ est un isomorphisme, $u(F^{\perp})$ et $F^{\perp}$ ont même dimension finie. Par inclusion et égalité des dimensions, il vient $u(F^{\perp})=F^{\perp}$ et, en particulier, $F^{\perp}$ est stable par $u$.
+\finpreuve
+
+% [R436]
+\preuve{Théorème~\ref{e:R436}}{R436}
+On va démontrer le résultat par récurrence sur la dimension de $E$. Si $E$ est de dimension $1$, alors le résultat est trivial. Soit $n\in\N^*$. Supposons le résultat vrai pour toute isométrie d'un espace euclidien de dimension inférieure ou égale à $n-1$, et considérons $u$ une isométrie d'un espace euclidien de dimension $n$.
+\begin{itemize}
+  \item Supposons que $u$ possède une valeur propre réelle $\lambda$. Soit $e_1$ un vecteur propre associé à $\lambda$. On a alors $E=\R e_1\overset{\perp}{\oplus}(\R e_1)^{\perp}$. Comme $\R e_1$ est stable par l'isométrie $u$, son orthogonal aussi. Par hypothèse de récurrence, comme l'endomorphisme induit par $u$ sur $(\R e_1)^{\perp}$ est une isométrie, il existe une base orthonormée de $(\R e_1)^{\perp}$ dans laquelle sa matrice est de la forme annoncée. Il suffit de la compléter avec $\dfrac{e_1}{\|e_1\|}$ pour obtenir une base orthonormée de $E$ dans laquelle la matrice de $u$ est de la forme annoncée. En effet, $u$ étant une isométrie, $\lambda=\pm1$.
+  \item Supposons que $u$ ne possède pas de valeur propre réelle. Alors $u$ possède un plan stable $\Pi$ (lemme~\ref{e:R393}). Soit $\mathcal{B}$ une base orthonormée de $\Pi$ et $u_\Pi$ l'endomorphisme induit par $u$ sur $\Pi$. La matrice $\mathrm{Mat}_{\mathcal{B}}(u)$ est alors une matrice de $O_2(\R)$ sans valeur propre réelle. Or, d'après la proposition~\ref{e:R422}, les matrices de $O_2(\R)$ sont de la forme
+  \[R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}\qquad\text{ou}\qquad\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}.\]
+  Comme $u$ ne possède pas de valeur propre réelle, $u_\Pi$ non plus, et ce n'est donc pas une symétrie. On en déduit que $\mathrm{Mat}_{\mathcal{B}}(u)$ est de la forme $R(\theta)$ avec $\sin\theta\neq0$. Par hypothèse de récurrence, comme l'endomorphisme induit par $u$ sur $\Pi^{\perp}$ est une isométrie, il existe une base orthonormée de $\Pi^{\perp}$ dans laquelle sa matrice est de la forme annoncée. Il suffit de la compléter avec une base orthonormée de $\Pi$ pour obtenir une base orthonormée de $E$ dans laquelle la matrice de $u$ est de la forme annoncée.
+\end{itemize}
+\finpreuve
+
+% [R438]
+\preuve{Proposition~\ref{e:R438}}{R438}
+D'après le théorème de réduction des isométries vectorielles (théorème~\ref{e:R436}), il existe une base orthonormée $\mathcal{B}$ de $E$ telle que :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}I_p&&&&\\&-I_q&&(0)&\\&&R(\theta_1)&&\\&(0)&&\ddots&\\&&&&R(\theta_\ell)\end{pmatrix}\quad\text{avec}\quad(\theta_1,\dots,\theta_\ell)\in(\R\setminus\pi\Z)^{\ell}.\]
+Pour la disjonction de cas qui suit, on observe que $p+q+2\ell=3$ et que $(-1)^q=\det u=1$, donc $q$ est un entier pair, puis $(p,q,\ell)\in\{(3,0,0),(1,0,1),(1,2,0)\}$.
+\begin{itemize}
+  \item Si $(p,q,\ell)=(3,0,0)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=I_3=\begin{pmatrix}1&0\\0&R(0)\end{pmatrix}$.
+  \item Si $(p,q,\ell)=(1,0,1)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&0\\0&R(\theta_1)\end{pmatrix}$.
+  \item Si $(p,q,\ell)=1,2,0)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=\mathrm{Diag}(1,-1,-1)=\begin{pmatrix}1&0\\0&R(\pi)\end{pmatrix}$.
+\end{itemize}
+\finpreuve
+
+% [R440]
+\preuve{Corollaire~\ref{e:R440}}{R440}
+D'après la proposition~\ref{e:R438}, il existe une base orthonormée $\mathcal{B}=(e_1,e_2,e_3)$ telle que :
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}\quad\text{avec}\quad\theta\in\R.\]
+On définit la droite $\Delta$ et le plan $\Pi$ par :
+\[\Delta=\mathrm{Vect}(e_1)\qquad\text{et}\qquad\Pi=\mathrm{Vect}(e_2,e_3).\]
+Par construction, $\Delta$ et $\Pi$ sont orthogonaux, $u_\Delta=\mathrm{id}_\Delta$ et $u_\Pi$ est une rotation du plan $\Pi$, car sa matrice dans la base orthonormée $(e_2,e_3)$ est la matrice de rotation $R(\theta)$.
+\finpreuve
+
+% [R442]
+\preuve{Isométries indirectes en dimension 3}{R442}
+En effet, $u$ conserve la norme, donc $-u$ également, et donc $-u\in O(E)$. Par ailleurs, $\det(-u)=(-1)^3\det u=1$. D'après la proposition~\ref{e:R438}, il existe une base orthonormée $\mathcal{B}$ telle que
+\[\mathrm{Mat}_{\mathcal{B}}(-u)=\begin{pmatrix}1&0\\0&R(\theta)\end{pmatrix},\qquad\text{donc}\qquad\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}-1&0\\0&R(\theta+\pi)\end{pmatrix}.\]
+\finpreuve

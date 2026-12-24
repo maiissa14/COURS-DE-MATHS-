@@ -1,0 +1,766 @@
+\section{Endomorphismes d'un espace euclidien}
+
+Cette partie étudie les endomorphismes d'un espace euclidien liés au produit scalaire : adjoint, endomorphismes autoadjoints et isométries vectorielles.
+
+Dans toute cette partie, sauf mention contraire, $E$ désigne un espace euclidien de dimension $n\ge 1$ dont le produit scalaire est noté $(\,\cdot\mid\cdot\,)$ ; la norme et la distance euclidiennes associées sont notées $\|\cdot\|$ et $d$. Les lettres $F$ et $G$ désignent des sous-espaces vectoriels de $E$. Dans la suite, on note à nouveau $P$ une matrice de passage (orthogonale).
+
+\subsection{Adjoint d'un endomorphisme}
+
+\subsubsection{Théorème de Riesz et définition de l'adjoint}
+
+Pour tout vecteur $a\in E$, l'application $x\mapsto(a\mid x)$ est une forme linéaire sur $E$. Réciproquement, toute forme linéaire sur $E$ est de cette forme.
+
+% [R347]
+\begin{thm}{Représentation de Riesz}{R347}
+Soit $\varphi$ une forme linéaire sur $E$. Il existe un unique vecteur $a\in E$ tel que
+\[\forall x\in E\qquad \varphi(x)=(a\mid x).\]
+Si $(e_1,\dots,e_n)$ est une base orthonormée de $E$, alors $a=\displaystyle\sum_{i=1}^{n}\varphi(e_i)\,e_i$.
+\end{thm}
+\principe{choisir une base orthonormée de $E$ ; la forme $x\mapsto(a\mid x)$ est égale à $\varphi$ si et seulement si elles coïncident sur cette base ; en déduire les coordonnées de $a$, d'où l'existence et l'unicité.}
+\renvoipreuve{R347}
+
+% [R348]
+\begin{defn}{Adjoint d'un endomorphisme}{R348}
+Soit $u\in\mathcal{L}(E)$. Pour tout $x\in E$, l'application $y\mapsto(x\mid u(y))$ est une forme linéaire sur $E$ ; il existe donc un unique vecteur, noté $u^*(x)$, tel que
+\[\forall y\in E\qquad (x\mid u(y))=(u^*(x)\mid y).\]
+L'application $u^*:E\to E$ ainsi définie est appelée \textbf{adjoint} de l'endomorphisme $u$.
+\end{defn}
+
+\subsubsection{Propriétés de l'adjoint}
+
+% [R349]
+\begin{prop}{Linéarité de l'adjoint}{R349}
+Soit $u\in\mathcal{L}(E)$. Alors $u^*\in\mathcal{L}(E)$.
+\end{prop}
+\principe{calculer $(x+\lambda y\mid u(e))$ à l'aide de la définition de l'adjoint ; conclure par unicité du vecteur représentant une forme linéaire.}
+\renvoipreuve{R349}
+
+% [R350]
+\begin{prop}{Propriétés de l'application adjoint}{R350}
+L'application $u\mapsto u^*$ est linéaire sur $\mathcal{L}(E)$. De plus, pour tous $u,v\in\mathcal{L}(E)$,
+\[(v\circ u)^*=u^*\circ v^*\qquad\text{et}\qquad (u^*)^*=u.\]
+\end{prop}
+\principe{pour chacune des trois identités, transformer le produit scalaire jusqu'à faire apparaître la définition de l'adjoint ; conclure par unicité.}
+\renvoipreuve{R350}
+
+% [R351]
+\begin{encadre}{Remarque}
+De la propriété précédente découle que $u\mapsto u^*$ est une symétrie de l'espace vectoriel $\mathcal{L}(E)$.
+\end{encadre}
+
+% [R352]
+\begin{prop}{Matrice de l'adjoint}{R352}
+Soit $u\in\mathcal{L}(E)$ et $\mathcal{B}$ une base orthonormée de $E$. Alors
+\[\mathrm{Mat}_{\mathcal{B}}(u^*)=\mathrm{Mat}_{\mathcal{B}}(u)^{\top}.\]
+\end{prop}
+\principe{exprimer les coefficients de la matrice de $u^*$ comme des produits scalaires dans la base orthonormée, puis utiliser la définition de l'adjoint.}
+\renvoipreuve{R352}
+
+% [R353]
+\begin{encadre}{Remarque}
+On munit $\R^n$ de sa structure euclidienne canonique. Soit $A\in\mathcal{M}_n(\R)$ dont on note $u_A$ l'endomorphisme canoniquement. Alors $(u_A)^*$ est l'endomorphisme canoniquement associé à $A^{\top}$, car la base canonique de $\R^n$ est une base orthonormée.
+\end{encadre}
+
+% [R354]
+\begin{corol}{Déterminant, trace et rang de l'adjoint}{R354}
+Soit $u\in\mathcal{L}(E)$. Alors
+\[\det u^*=\det u,\qquad \mathrm{tr}\,u^*=\mathrm{tr}\,u\qquad\text{et}\qquad \mathrm{rg}\,u^*=\mathrm{rg}\,u.\]
+\end{corol}
+\principe{dans une base orthonormée, la matrice de $u^*$ est la transposée de celle de $u$ ; la transposition conserve le déterminant, la trace et le rang.}
+\renvoipreuve{R354}
+
+\subsubsection{Noyau, image et sous-espaces stables}
+
+% [R355]
+\begin{prop}{Noyau et image de l'adjoint}{R355}
+Soit $u\in\mathcal{L}(E)$. Alors
+\[\mathrm{Ker}\,u^*=(\mathrm{Im}\,u)^{\perp}\qquad\text{et}\qquad \mathrm{Im}\,u^*=(\mathrm{Ker}\,u)^{\perp}.\]
+\end{prop}
+\principe{établir la première égalité par une suite d'équivalences ; passer à l'orthogonal, puis remplacer $u$ par $u^*$.}
+\renvoipreuve{R355}
+
+% [R356]
+\begin{encadre}{Remarque}
+En remplaçant $u$ par $u^*$ et en utilisant $(u^*)^*=u$, on a aussi
+\[\mathrm{Ker}\,u=(\mathrm{Im}\,u^*)^{\perp}\qquad\text{et}\qquad \mathrm{Im}\,u=(\mathrm{Ker}\,u^*)^{\perp}.\]
+\end{encadre}
+
+% [R357]
+\begin{prop}{Orthogonal d'un sous-espace stable}{R357}
+Soit $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Alors $F^{\perp}$ est stable par $u^*$.
+\end{prop}
+\principe{prendre $x\in F^{\perp}$ et $y\in F$, puis faire passer l'adjoint de l'autre côté du produit scalaire.}
+\renvoipreuve{R357}
+
+\subsection{Matrices orthogonales}
+
+\subsubsection{Définition et caractérisations}
+
+% [R358]
+\begin{defn}{Matrice orthogonale}{R358}
+Soit $A\in\mathcal{M}_n(\R)$. On dit que $A$ est une \textbf{matrice orthogonale} lorsque $A^{\top}A=I_n$.
+
+On note $O_n(\R)$, ou $O(n)$, l'ensemble des matrices orthogonales de $\mathcal{M}_n(\R)$.
+\end{defn}
+
+% [R359]
+\begin{prop}{Caractérisations des matrices orthogonales}{R359}
+Soit $A\in\mathcal{M}_n(\R)$ dont on note $C_1,\dots,C_n$ les colonnes et $L_1,\dots,L_n$ les lignes (vues comme des vecteurs de $\R^n$). La matrice $A$ est orthogonale si et seulement si l'une des propriétés équivalentes suivantes est vérifiée :
+\begin{enumerate}[label=(\roman*)]
+  \item $A\in\mathrm{GL}_n(\R)$ et $A^{\top}=A^{-1}$ ;
+  \item la famille $(C_1,\dots,C_n)$ est une base orthonormée de $\R^n$ ;
+  \item la famille $(L_1,\dots,L_n)$ est une base orthonormée de $\R^n$.
+\end{enumerate}
+\end{prop}
+\principe{(i) vient de la caractérisation de l'inversibilité ; les coefficients de $A^{\top}A$ sont les produits scalaires $(C_i\mid C_j)$ ; les lignes de $A$ sont les colonnes de $A^{\top}$.}
+\renvoipreuve{R359}
+
+% [R360]
+\renvoimethode{R360}{montrer qu'une matrice est orthogonale}
+
+% [R361]
+\renvoiexemple{R361}{une matrice non orthogonale de déterminant 1}
+
+% [R362]
+\renvoiexemple{R362}{la matrice $R(\theta)$}
+
+% [R363]
+\renvoiexemple{R363}{permutation des colonnes ou des lignes de $I_n$}
+
+% [R364]
+\renvoiexemple{R364}{coefficient égal à $\pm1$ dans une matrice orthogonale}
+
+\subsubsection{Changement de base orthonormée}
+
+Les matrices de $O_n(\R)$ sont les matrices de changement de base orthonormée dans n'importe quel espace euclidien de dimension $n$.
+
+% [R365]
+\begin{prop}{Bases orthonormées et matrices orthogonales}{R365}
+Soit $\mathcal{B}$ une base orthonormée de $E$ et $\mathcal{B}'$ une famille de $n$ vecteurs de $E$. Alors
+\[\mathcal{B}'\text{ est une base orthonormée}\iff \mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')\in O_n(\R).\]
+\end{prop}
+\principe{exprimer les produits scalaires des vecteurs de $\mathcal{B}'$ à l'aide de leurs coordonnées dans $\mathcal{B}$ ; on obtient les produits scalaires des colonnes de la matrice.}
+\renvoipreuve{R365}
+
+% [R366]
+\begin{defn}{Matrices orthogonalement semblables}{R366}
+Soit $A,B\in\mathcal{M}_n(\R)$. On dit que $A$ et $B$ sont \textbf{orthogonalement semblables} lorsque
+\[\exists P\in O_n(\R)\qquad A=PBP^{-1}.\]
+\end{defn}
+
+% [R367]
+\begin{encadre}{Remarque}
+Deux matrices qui représentent un même endomorphisme dans deux bases orthonormées sont orthogonalement semblables, d'après les formules de changement de base et la proposition~\ref{e:R365}.
+\end{encadre}
+
+% [R368]
+\renvoimethode{R368}{montrer que deux matrices sont orthogonalement semblables}
+
+% [R346]
+\begin{propriete}{Trigonalisation en base orthonormée}{R346}
+On suppose que $u$ est un endomorphisme trigonalisable de l'espace euclidien $E$. Alors il existe une base orthonormée de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure.
+\end{propriete}
+\principe{partir d'une base de trigonalisation ; l'orthonormaliser par le procédé de Gram-Schmidt, qui conserve les sous-espaces engendrés par les premiers vecteurs ; la matrice reste triangulaire supérieure.}
+\renvoipreuve{R346}
+
+\subsubsection{Groupe orthogonal}
+
+% [R369]
+\begin{encadre}{Remarque}
+Si $A\in O_n(\R)$, alors $\det A\in\{1,-1\}$, ce qui justifie la définition qui suit.
+\end{encadre}
+\principe{prendre le déterminant de l'égalité $A^{\top}A=I_n$.}
+\renvoipreuve{R369}
+
+% [R370]
+\begin{defn}{Matrices orthogonales directes et indirectes}{R370}
+Une matrice $A\in O_n(\R)$ est dite :
+\begin{itemize}
+  \item \textbf{positive}, ou \textbf{directe}, lorsque $\det A=1$ ;
+  \item \textbf{négative}, ou \textbf{indirecte}, lorsque $\det A=-1$.
+\end{itemize}
+On note $SO_n(\R)$ l'ensemble des matrices orthogonales positives de $\mathcal{M}_n(\R)$, également appelées \textbf{matrices de rotations}.
+\end{defn}
+
+% [R371]
+\begin{encadre}{Attention}
+La condition $\det A\in\{1,-1\}$ (resp. $\det A=1$) n'est pas une condition \emph{suffisante} d'appartenance à $O_n(\R)$ (resp. $SO_n(\R)$) pour une matrice quelconque de $\mathcal{M}_n(\R)$, comme le montre la matrice $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+\end{encadre}
+\renvoiexemple{R361}{une matrice non orthogonale de déterminant 1}
+
+% [R372]
+\begin{prop}{Groupe orthogonal et groupe spécial orthogonal}{R372}
+Les ensembles $O_n(\R)$ et $SO_n(\R)$ sont des sous-groupes de $\mathrm{GL}_n(\R)$. Ils sont appelés respectivement \textbf{groupe orthogonal d'ordre $n$} et \textbf{groupe spécial orthogonal d'ordre $n$}.
+\end{prop}
+\principe{vérifier les inclusions dans $\mathrm{GL}_n(\R)$ et la présence de $I_n$ ; puis montrer que $A^{-1}B$ reste dans l'ensemble lorsque $A$ et $B$ y sont.}
+\renvoipreuve{R372}
+
+% [R373]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'application $\det$ permet de définir un morphisme de groupes de $(O_n(\R),\times)$ sur $(\R^*,\times)$, et $SO_n(\R)$ est le noyau de ce morphisme.
+\end{encadre}
+
+\subsubsection{Orientation et produit mixte}
+
+Dans les énoncés \ref{e:R374} à \ref{e:R376}, $E$ désigne seulement un espace vectoriel réel de dimension finie non nulle. Si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$, le réel $\det_{\mathcal{B}}(\mathcal{B}')$ est non nul.
+
+% [R374]
+\begin{defn}{Même orientation}{R374}
+Soit $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. On définit sur l'ensemble des bases de $E$ la relation
+\[\mathcal{B}\,\mathcal{R}\,\mathcal{B}'\iff \det\nolimits_{\mathcal{B}}(\mathcal{B}')>0.\]
+Lorsque $\mathcal{B}\,\mathcal{R}\,\mathcal{B}'$, on dit que les bases $\mathcal{B}$ et $\mathcal{B}'$ ont \textbf{même orientation}.
+\end{defn}
+
+% [R375]
+\begin{prop}{Classes d'orientation}{R375}
+La relation $\mathcal{R}$ est une relation d'équivalence sur l'ensemble des bases de $E$. Elle possède exactement deux classes d'équivalence.
+\end{prop}
+\principe{vérifier réflexivité, symétrie et transitivité par les propriétés du déterminant ; changer le signe d'un vecteur d'une base de référence pour obtenir la seconde classe.}
+\renvoipreuve{R375}
+
+% [R376]
+\begin{defn}{Orientation, bases directes et indirectes}{R376}
+\textbf{Orienter} $E$, c'est choisir une classe d'équivalence pour $\mathcal{R}$, donc un représentant $\mathcal{B}_0$ de cette classe. Une telle base $\mathcal{B}_0$ étant fixée, on dit qu'une base $\mathcal{B}$ de $E$ est :
+\begin{itemize}
+  \item \textbf{directe} lorsque $\mathcal{B}\,\mathcal{R}\,\mathcal{B}_0$, c'est-à-dire lorsque $\det_{\mathcal{B}_0}(\mathcal{B})>0$ ;
+  \item \textbf{indirecte} sinon.
+\end{itemize}
+En pratique, dans $\R^n$, on choisit toujours la base canonique comme base directe de référence.
+\end{defn}
+
+Dans la suite de ce point, $E$ est un espace euclidien non nul orienté.
+
+% [R377]
+\begin{prop}{Bases orthonormées de même orientation}{R377}
+Soit $\mathcal{B}$ une base orthonormée de $E$ et $\mathcal{B}'$ une famille de $n$ vecteurs de $E$. Alors $\mathcal{B}'$ est une base orthonormée de même orientation que $\mathcal{B}$ si et seulement si $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}')\in SO_n(\R)$.
+\end{prop}
+\principe{traduire « base orthonormée » par l'appartenance à $O_n(\R)$ et « même orientation » par le signe du déterminant.}
+\renvoipreuve{R377}
+
+% [R378]
+\begin{encadre}{Remarque}
+Les matrices orthogonales positives sont donc les matrices de changement de bases orthonormées directes. En particulier, $A\in SO_n(\R)$ si et seulement si la famille des colonnes de $A$ est une base orthonormée directe de $\R^n$.
+\end{encadre}
+
+% [R379]
+\begin{corol}{Déterminant dans une base orthonormée directe}{R379}
+Soit $\mathcal{B}$ et $\mathcal{B}'$ deux bases orthonormées directes de $E$. Alors
+\[\det\nolimits_{\mathcal{B}}=\det\nolimits_{\mathcal{B}'}.\]
+\end{corol}
+\principe{la matrice de passage a pour déterminant $1$ ; appliquer la formule de changement de base pour les déterminants.}
+\renvoipreuve{R379}
+
+% [R380]
+\begin{defn}{Produit mixte}{R380}
+Soit $(x_1,\dots,x_n)\in E^n$. Le réel $\det_{\mathcal{B}}(x_1,\dots,x_n)$, indépendant de la base orthonormée directe $\mathcal{B}$ choisie, est appelé \textbf{produit mixte} de $(x_1,\dots,x_n)$ ; on le note parfois $[x_1,\dots,x_n]$.
+\end{defn}
+
+\subsection{Endomorphismes autoadjoints et matrices symétriques}
+
+\subsubsection{Définition et propriétés}
+
+% [R381]
+\begin{defn}{Endomorphisme autoadjoint (hors programme PTSI et PT)}{R381}
+Soit $u\in\mathcal{L}(E)$. On dit que $u$ est \textbf{autoadjoint} lorsque $u^*=u$, c'est-à-dire lorsque
+\[\forall (x,y)\in E^2\qquad (x\mid u(y))=(u(x)\mid y).\]
+L'ensemble des endomorphismes autoadjoints de $E$ est noté $S(E)$. Un endomorphisme autoadjoint est parfois appelé \textbf{endomorphisme symétrique}, ce qui explique la notation $S(E)$.
+\end{defn}
+
+% [R382]
+\begin{prop}{Structure de l'ensemble des autoadjoints (hors programme PTSI et PT)}{R382}
+L'ensemble $S(E)$ est un sous-espace vectoriel de $\mathcal{L}(E)$.
+\end{prop}
+\principe{reconnaître $S(E)$ comme le noyau d'une application linéaire.}
+\renvoipreuve{R382}
+
+% [R383]
+\begin{prop}{Matrice d'un autoadjoint (hors programme PTSI et PT)}{R383}
+Soit $\mathcal{B}$ une base orthonormée de $E$ et $u\in\mathcal{L}(E)$. Alors
+\[u\in S(E)\iff \mathrm{Mat}_{\mathcal{B}}(u)\in S_n(\R).\]
+\end{prop}
+\principe{dans une base orthonormée, la matrice de $u^*$ est la transposée de celle de $u$.}
+\renvoipreuve{R383}
+
+% [R384]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+On munit $\R^n$ de sa structure euclidienne canonique, si bien que la base canonique est une base orthonormée. Soit $A\in\mathcal{M}_n(\R)$. L'endomorphisme canoniquement associé à la matrice $A$ est autoadjoint si et seulement si $A\in S_n(\R)$.
+\end{encadre}
+
+% [R385]
+\begin{encadre}{Attention (hors programme PTSI et PT)}
+L'ensemble $S(E)$ n'est en général pas stable par composition : si $u,v\in S(E)$, la composée $v\circ u$ est autoadjointe si et seulement si $u$ et $v$ commutent, et il est facile de trouver un contre-exemple en dimension supérieure ou égale à $2$.
+\end{encadre}
+\principe{calculer $(v\circ u)^*$ et utiliser $u^*=u$, $v^*=v$.}
+\renvoipreuve{R385}
+
+% [R386]
+\begin{corol}{Dimension de l'espace des autoadjoints (hors programme PTSI et PT)}{R386}
+L'espace vectoriel $S(E)$ est de dimension $\dfrac{n(n+1)}{2}$.
+\end{corol}
+\principe{l'application « matrice dans une base orthonormée » induit un isomorphisme de $S(E)$ sur $S_n(\R)$.}
+\renvoipreuve{R386}
+
+% [R387]
+\begin{prop}{Endomorphisme induit par un autoadjoint (hors programme PTSI et PT)}{R387}
+Soit $u\in S(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Alors l'endomorphisme induit $u_F$ est autoadjoint.
+\end{prop}
+\principe{restreindre aux vecteurs de $F$ la relation qui définit un autoadjoint.}
+\renvoipreuve{R387}
+
+\subsubsection{Projecteurs orthogonaux}
+
+% [R388]
+\begin{defn}{Sous-espaces orthogonaux}{R388}
+Soit $F$ et $G$ deux sous-espaces vectoriels de $E$. On dit que $F$ et $G$ sont \textbf{orthogonaux}, et l'on note $F\perp G$, lorsque
+\[\forall (x,y)\in F\times G\qquad (x\mid y)=0.\]
+Dans ce cas, la somme $F+G$ est directe ; on peut la noter $F\overset{\perp}{\oplus}G$.
+\end{defn}
+
+% [R389]
+\begin{prop}{Caractérisations de l'orthogonalité de deux sous-espaces}{R389}
+Soit $F$ et $G$ deux sous-espaces vectoriels de $E$.
+\begin{itemize}
+  \item $F\perp G$ si et seulement si $G\subset F^{\perp}$ ;
+  \item si $E=F\oplus G$, alors $F\perp G\iff G=F^{\perp}$.
+\end{itemize}
+\end{prop}
+\principe{le premier point découle des définitions ; pour le sens direct du second, décomposer un vecteur de $F^{\perp}$ sur $F\oplus G$ et montrer que sa composante sur $F$ est nulle.}
+\renvoipreuve{R389}
+
+% [R390]
+\begin{defn}{Projecteur orthogonal}{R390}
+Soit $p$ un projecteur de $E$. On dit que $p$ est un \textbf{projecteur orthogonal} lorsque $\mathrm{Ker}\,p$ et $\mathrm{Im}\,p$ sont orthogonaux.
+\end{defn}
+\begin{encadre}{Remarque}
+Si $p$ est un projecteur orthogonal, on a la décomposition $E=\mathrm{Im}\,p\overset{\perp}{\oplus}\mathrm{Ker}\,p$, donc $\mathrm{Im}\,p=(\mathrm{Ker}\,p)^{\perp}$ et $\mathrm{Ker}\,p=(\mathrm{Im}\,p)^{\perp}$.
+\end{encadre}
+
+% [R391]
+\begin{prop}{Projecteurs orthogonaux et autoadjoints (hors programme PTSI et PT)}{R391}
+Un projecteur de $E$ est un projecteur orthogonal si et seulement s'il est autoadjoint.
+\end{prop}
+\principe{sens direct : montrer que $(p(x)\mid y)=(p(x)\mid p(y))$, expression symétrique en $(x,y)$ ; réciproque : prendre $x$ dans le noyau et $y$ dans l'image.}
+\renvoipreuve{R391}
+
+% [R392]
+\begin{encadre}{Remarque}
+On munit $\R^n$ de sa structure euclidienne canonique. Soit $A\in\mathcal{M}_n(\R)$. L'endomorphisme canoniquement associé à $A$ est un projecteur orthogonal de $\R^n$ si et seulement si $A^2=A$ et $A\in S_n(\R)$.
+\end{encadre}
+
+\subsubsection{Théorème spectral}
+
+Le résultat suivant a déjà été énoncé sous forme matricielle (voir~\ref{e:R67}) ; on en donne ici une autre démonstration.
+
+% [R393]
+\begin{lemme}{Droite ou plan stable}{R393}
+Soit $u$ un endomorphisme d'un $\R$-espace vectoriel $E$ de dimension finie non nulle. Alors il existe une droite ou un plan de $E$ stable par $u$.
+\end{lemme}
+\principe{utiliser un facteur irréductible d'un polynôme annulateur de $u$.}
+\renvoipreuve{R393}
+
+% [R394]
+\begin{prop}{Orthogonal d'un sous-espace stable par un autoadjoint (hors programme PTSI et PT)}{R394}
+Soit $u\in S(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Alors $F^{\perp}$ est stable par $u$.
+\end{prop}
+\principe{appliquer la proposition~\ref{e:R357} avec $u^*=u$.}
+\renvoipreuve{R394}
+
+% [R395]
+\begin{prop}{Sous-espaces propres d'un autoadjoint (hors programme PTSI et PT)}{R395}
+Les sous-espaces propres d'un endomorphisme autoadjoint sont deux à deux orthogonaux.
+\end{prop}
+\principe{pour deux vecteurs propres associés à des valeurs propres distinctes, calculer $(u(x)\mid y)$ de deux façons.}
+\renvoipreuve{R395}
+
+\begin{prop}{Sous-espaces propres d'une matrice symétrique réelle}{R395m}
+Les sous-espaces propres d'une matrice symétrique réelle sont deux à deux orthogonaux (pour la structure euclidienne canonique de $\R^n$).
+\end{prop}
+
+C'est la traduction matricielle de la proposition précédente : l'endomorphisme canoniquement associé à une matrice symétrique réelle est autoadjoint.
+
+% [R396]
+\begin{lemme}{Vecteur propre en dimension 1 ou 2 (hors programme PTSI et PT)}{R396}
+Tout endomorphisme autoadjoint $u$ d'un espace euclidien $E$ de dimension $1$ ou $2$ possède un vecteur propre.
+\end{lemme}
+\principe{il suffit que le polynôme caractéristique soit scindé sur $\R$ ; en dimension $2$, la matrice dans une base orthonormée est symétrique et le discriminant est positif.}
+\renvoipreuve{R396}
+
+Dans le théorème suivant et dans le reste de la partie, $E_\lambda(u)$ désigne le sous-espace propre de l'endomorphisme $u$ associé à la valeur propre $\lambda$.
+
+% [R397]
+\begin{thm}{Théorème spectral (hors programme PTSI et PT)}{R397}
+Soit $u\in\mathcal{L}(E)$. Les propriétés suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $u$ est autoadjoint ;
+  \item $E=\overset{\perp}{\bigoplus\limits_{\lambda\in\mathrm{Sp}(u)}}E_\lambda(u)$ ;
+  \item il existe une base orthonormée de $E$ diagonalisant $u$.
+\end{enumerate}
+\end{thm}
+\principe{$(ii)\Rightarrow(iii)$ par une base orthonormée adaptée ; $(iii)\Rightarrow(i)$ car une matrice diagonale est symétrique ; pour $(i)\Rightarrow(ii)$, l'orthogonal de la somme des sous-espaces propres est stable ; s'il n'était pas nul, il contiendrait un vecteur propre, ce qui est impossible.}
+\renvoipreuve{R397}
+
+% [R398]
+\begin{corol}{Théorème spectral pour les matrices symétriques réelles}{R398}
+Soit $A\in\mathcal{M}_n(\R)$. La matrice $A$ est symétrique si et seulement si elle est orthogonalement semblable à une matrice diagonale.
+
+Le sens direct (voir~\ref{e:R137}) s'énonce : toute matrice symétrique réelle est \textbf{orthogonalement diagonalisable}.
+\end{corol}
+\principe{appliquer le théorème spectral à l'endomorphisme de $\R^n$ canoniquement associé à $A$.}
+\renvoipreuve{R398}
+
+% [R399]
+\renvoiexemple{R399}{extrema de $x\mapsto(x\mid u(x))$ sur la sphère unité}
+
+% [R400]
+\renvoiexemple{R400}{diagonalisation en base orthonormée d'une matrice $3\times3$}
+
+\subsubsection{Endomorphismes et matrices symétriques positifs}
+
+% [R401]
+\begin{defn}{Autoadjoint positif, défini positif (hors programme PTSI et PT)}{R401}
+Soit $u\in S(E)$.
+\begin{itemize}
+  \item On dit que $u$ est autoadjoint \textbf{positif} lorsque $\forall x\in E\quad (x\mid u(x))\ge0$.
+  \item On dit que $u$ est autoadjoint \textbf{défini positif} lorsque $\forall x\in E\setminus\{0_E\}\quad (x\mid u(x))>0$.
+\end{itemize}
+L'ensemble des endomorphismes autoadjoints positifs (respectivement définis positifs) de $E$ est noté $S^+(E)$ (respectivement $S^{++}(E)$).
+\end{defn}
+
+% [R402]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Si $u\in S^{++}(E)$, alors l'application $(x,y)\mapsto(x\mid u(y))$ est un produit scalaire sur $E$.
+\end{encadre}
+
+% [R403]
+\renvoiexemple{R403}{l'endomorphisme $u^*\circ u$}
+
+% [R404]
+\begin{prop}{Caractérisation spectrale (hors programme PTSI et PT)}{R404}
+Soit $u\in S(E)$. On a les équivalences
+\[u\in S^+(E)\iff \mathrm{Sp}(u)\subset\R_+\qquad\text{et}\qquad u\in S^{++}(E)\iff \mathrm{Sp}(u)\subset\R_+^*.\]
+\end{prop}
+\principe{calculer $(x\mid u(x))$ en décomposant $x$ sur une base orthonormée de vecteurs propres de $u$.}
+\renvoipreuve{R404}
+
+On munit $\R^n$ de sa structure euclidienne canonique. En appliquant les définitions et caractérisations qui précèdent à l'endomorphisme de $\R^n$ canoniquement associé à une matrice, on obtient les définitions suivantes.
+
+% [R405]
+\begin{defn}{Matrice symétrique positive, définie positive}{R405}
+Soit $A\in S_n(\R)$. On dit que $A$ est une matrice :
+\begin{itemize}
+  \item \textbf{symétrique positive} lorsque $\forall Y\in\R^n\quad (Y\mid AY)\ge0$ ;
+  \item \textbf{symétrique définie positive} lorsque $\forall Y\in\R^n\setminus\{0\}\quad (Y\mid AY)>0$.
+\end{itemize}
+On note $S_n^+(\R)$ et $S_n^{++}(\R)$ les ensembles des matrices respectivement symétriques positives et symétriques définies positives.
+\end{defn}
+\begin{propriete}{Caractérisation par le spectre}{R405s}
+Soit $A\in S_n(\R)$. Alors
+\[A\in S_n^+(\R)\iff \mathrm{Sp}(A)\subset\R_+\qquad\text{et}\qquad A\in S_n^{++}(\R)\iff \mathrm{Sp}(A)\subset\R_+^*.\]
+\end{propriete}
+
+% [R406]
+\renvoiexemple{R406}{la matrice nulle}
+
+% [R407]
+\renvoiexemple{R407}{trace et déterminant d'une matrice symétrique définie positive}
+
+% [R408]
+\renvoiexemple{R408}{coefficients diagonaux}
+
+% [R409]
+\renvoiexemple{R409}{matrices symétriques définies positives de taille 2}
+
+\subsection{Isométries vectorielles}
+
+\subsubsection{Définition et caractérisations}
+
+% [R410]
+\begin{defn}{Isométrie vectorielle}{R410}
+Soit $u\in\mathcal{L}(E)$. On dit que $u$ est une \textbf{isométrie vectorielle} lorsqu'il conserve la norme :
+\[\forall x\in E\qquad \|u(x)\|=\|x\|.\]
+On note $O(E)$ l'ensemble des isométries vectorielles de $E$. Une isométrie étant un élément de $\mathrm{GL}(E)$, on parle parfois d'\textbf{automorphisme orthogonal} pour désigner un tel élément, ce qui explique la notation $O(E)$.
+\end{defn}
+
+% [R411]
+\begin{prop}{Caractérisations des isométries vectorielles}{R411}
+Soit $u\in\mathcal{L}(E)$ et $\mathcal{B}$ une base orthonormée de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+  \item $u\in O(E)$ ;
+  \item $\forall (x,y)\in E^2\quad (u(x)\mid u(y))=(x\mid y)$ ;
+  \item $u\in\mathrm{GL}(E)$ et $u^{-1}=u^*$ ;
+  \item $\mathrm{Mat}_{\mathcal{B}}(u)\in O_n(\R)$ ;
+  \item la famille $u(\mathcal{B})$ est une base orthonormée de $E$.
+\end{enumerate}
+\end{prop}
+\principe{démontrer le cycle $(i)\Rightarrow(ii)\Rightarrow(iii)\Rightarrow(iv)\Rightarrow(v)\Rightarrow(i)$ : polarisation, adjoint, matrice de l'adjoint, bases orthonormées, expression de la norme dans une base orthonormée.}
+\renvoipreuve{R411}
+
+\subsubsection{Isométries directes et indirectes}
+
+% [R412]
+\begin{prop}{Déterminant d'une isométrie}{R412}
+Soit $u\in O(E)$. Alors $\det u\in\{-1,1\}$.
+\end{prop}
+\principe{la matrice de $u$ dans une base orthonormée est orthogonale.}
+\renvoipreuve{R412}
+
+% [R413]
+\begin{defn}{Isométries directes et indirectes}{R413}
+Une isométrie vectorielle $u\in O(E)$ est dite :
+\begin{itemize}
+  \item \textbf{positive}, ou \textbf{directe}, lorsque $\det u=1$ ;
+  \item \textbf{négative}, ou \textbf{indirecte}, lorsque $\det u=-1$.
+\end{itemize}
+On note $SO(E)$ l'ensemble des isométries positives de $E$, aussi appelées \textbf{rotations} de $E$.
+\end{defn}
+
+% [R414]
+\begin{prop}{Caractérisation matricielle des isométries directes}{R414}
+Soit $u\in\mathcal{L}(E)$ et $\mathcal{B}$ une base orthonormée de $E$. Alors
+\[u\in SO(E)\iff \mathrm{Mat}_{\mathcal{B}}(u)\in SO_n(\R).\]
+\end{prop}
+\principe{combiner la caractérisation matricielle des isométries et la condition sur le déterminant.}
+\renvoipreuve{R414}
+
+% [R415]
+\begin{corol}{Traduction matricielle}{R415}
+On munit $\R^n$ de sa structure euclidienne canonique. Soit $A\in\mathcal{M}_n(\R)$. La matrice $A$ est orthogonale (respectivement orthogonale positive) si et seulement si l'endomorphisme canoniquement associé à $A$ est une isométrie (respectivement une isométrie directe).
+\end{corol}
+
+% [R416]
+\begin{prop}{Groupe orthogonal d'un espace euclidien}{R416}
+Les ensembles $O(E)$ et $SO(E)$ sont des sous-groupes de $\mathrm{GL}(E)$. Ils sont appelés respectivement \textbf{groupe orthogonal de $E$} et \textbf{groupe spécial orthogonal de $E$}.
+\end{prop}
+\principe{transporter les sous-groupes $O_n(\R)$ et $SO_n(\R)$ par l'isomorphisme qui associe à une matrice l'endomorphisme qu'elle représente.}
+\renvoipreuve{R416}
+
+Dans la propriété suivante, on suppose que $E$ est orienté par le choix d'une base directe de référence.
+
+% [R417]
+\begin{prop}{Isométries directes et bases orthonormées directes}{R417}
+Soit $u\in\mathcal{L}(E)$ et $\mathcal{B}$ une base orthonormée directe de $E$. Alors $u\in SO(E)$ si et seulement si l'image de $\mathcal{B}$ par $u$ est une base orthonormée directe de $E$.
+\end{prop}
+\principe{une isométrie conserve les bases orthonormées et le signe du déterminant traduit la conservation de l'orientation.}
+\renvoipreuve{R417}
+
+\subsubsection{Symétries orthogonales}
+
+% [R418]
+\begin{defn}{Symétrie orthogonale, réflexion}{R418}
+Soit $F$ un sous-espace vectoriel de $E$. On appelle \textbf{symétrie orthogonale} par rapport à $F$ la symétrie par rapport à $F$ parallèlement à $F^{\perp}$.
+\begin{itemize}
+  \item Une symétrie orthogonale par rapport à un hyperplan est appelée \textbf{réflexion}.
+  \item Lorsque $F$ est une droite, la symétrie orthogonale par rapport à $F$ est appelée \textbf{symétrie d'axe $F$}.
+\end{itemize}
+\end{defn}
+
+% [R419]
+\begin{prop}{Les symétries orthogonales sont des isométries}{R419}
+Soit $s$ une symétrie orthogonale de $E$. Alors $s\in O(E)$.
+\end{prop}
+\principe{décomposer $x$ sur $F\overset{\perp}{\oplus}F^{\perp}$, puis appliquer le théorème de Pythagore.}
+\renvoipreuve{R419}
+
+% [R420]
+\renvoiexemple{R420}{une réflexion est une isométrie indirecte}
+
+% [R421]
+\renvoiexemple{R421}{une symétrie isométrique est une symétrie orthogonale}
+
+\subsection{Isométries en dimension 2}
+
+\subsubsection{Matrices orthogonales de taille 2}
+
+Dans la suite, pour $\theta\in\R$, on note $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$.
+
+% [R422]
+\begin{prop}{Description des matrices orthogonales de taille 2}{R422}
+Soit $A\in\mathcal{M}_2(\R)$. Alors :
+\begin{itemize}
+  \item $A\in SO_2(\R)\iff\exists\theta\in\R\quad A=R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ ;
+  \item $A\in O_2(\R)\setminus SO_2(\R)\iff\exists\theta\in\R\quad A=\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}$.
+\end{itemize}
+\end{prop}
+\principe{les colonnes sont orthogonales et unitaires : la seconde est $\pm$ la première tournée d'un quart de tour ; paramétrer la première par un angle.}
+\renvoipreuve{R422}
+
+% [R423]
+\begin{prop}{Produit de deux matrices de rotation}{R423}
+Pour tous $\theta,\theta'\in\R$, $R(\theta)R(\theta')=R(\theta+\theta')$.
+\end{prop}
+\principe{effectuer le produit et utiliser les formules d'addition.}
+\renvoipreuve{R423}
+
+\begin{prop}{Paramétrage du groupe spécial orthogonal du plan (hors programme PTSI et PT)}{R423m}
+L'application
+\[R:(\R,+)\longrightarrow(SO_2(\R),\times),\qquad\theta\longmapsto R(\theta)\]
+est un morphisme de groupes surjectif de noyau $2\pi\Z$.
+\end{prop}
+
+% [R424]
+\begin{prop}{Commutativité en dimension 2}{R424}
+Le groupe $SO_2(\R)$ est commutatif : pour tous $A,B\in SO_2(\R)$, $AB=BA$.
+\end{prop}
+\principe{écrire $A$ et $B$ comme des matrices de rotation ; l'addition des angles est commutative.}
+\renvoipreuve{R424}
+
+Dans la suite, on note $\mathbb{U}$ l'ensemble des nombres complexes de module $1$.
+
+% [R425]
+\begin{prop}{Matrices de rotation et complexes de module 1 (hors programme PTSI et PT)}{R425}
+Le groupe $SO_2(\R)$ est isomorphe au groupe $\mathbb{U}$.
+\end{prop}
+\principe{associer à $\begin{pmatrix}a&-b\\ b&a\end{pmatrix}$ le complexe $a+ib$ ; vérifier que cette application est bijective et respecte les produits.}
+\renvoipreuve{R425}
+
+\subsubsection{Rotations et réflexions du plan}
+
+Dans la suite de la partie IX.E, $E$ désigne un plan euclidien orienté, c'est-à-dire un espace euclidien de dimension $2$ orienté par le choix d'une base directe de référence.
+
+% [R426]
+\begin{prop}{Rotation du plan et son angle}{R426}
+Soit $u\in SO(E)$. Il existe $\theta\in\R$, unique modulo $2\pi$, tel que, pour toute base orthonormée directe $\mathcal{B}$ de $E$,
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}.\]
+Un tel élément de $SO(E)$ est appelé \textbf{rotation d'angle $\theta$}.
+\end{prop}
+\principe{écrire la matrice de $u$ dans une première base orthonormée directe ; les matrices de passage sont dans $SO_2(\R)$, groupe commutatif, donc la matrice ne change pas.}
+\renvoipreuve{R426}
+
+% [R427]
+\begin{encadre}{Remarque}
+Si $\mathcal{B}$ est une base orthonormée indirecte de $E$ et $u$ une rotation d'angle $\theta$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=R(-\theta)$.
+\end{encadre}
+\principe{changer le signe du premier vecteur pour obtenir une base orthonormée directe.}
+\renvoipreuve{R427}
+
+% [R428]
+\begin{prop}{Commutativité des rotations du plan}{R428}
+Le groupe $SO(E)$ est commutatif.
+\end{prop}
+\principe{traduire matriciellement dans une base orthonormée directe : c'est une conséquence des propriétés de $SO_2(\R)$.}
+\renvoipreuve{R428}
+
+\begin{prop}{Rotations du plan et complexes de module 1 (hors programme PTSI et PT)}{R428m}
+Le groupe $SO(E)$ est isomorphe à $\mathbb{U}$.
+\end{prop}
+
+% [R429]
+\begin{encadre}{Remarque}
+Si $u$ et $v$ sont des rotations de $E$ d'angles respectifs $\theta$ et $\theta'$, alors $u\circ v$ est la rotation d'angle $\theta+\theta'$.
+\end{encadre}
+\principe{multiplier les matrices des deux rotations dans une base orthonormée directe.}
+\renvoipreuve{R429}
+
+% [R430]
+\begin{prop}{Isométries indirectes du plan}{R430}
+Soit $u\in O(E)\setminus SO(E)$. Alors $u$ est une réflexion de $E$.
+
+Avec la proposition~\ref{e:R426}, on obtient la classification des isométries vectorielles du plan : rotations et réflexions.
+\end{prop}
+\principe{la matrice de $u$ dans une base orthonormée est symétrique de polynôme caractéristique $X^2-1$ ; $u$ est diagonalisable et ses deux droites propres sont orthogonales.}
+\renvoipreuve{R430}
+
+\subsubsection{Angles orientés}
+
+% [R431]
+\begin{prop}{Rotation envoyant un vecteur unitaire sur un autre}{R431}
+Soit $x$ et $y$ deux vecteurs unitaires de $E$. Il existe une unique rotation $u\in SO(E)$ telle que $u(x)=y$.
+\end{prop}
+\principe{existence : compléter $x$ et $y$ en deux bases orthonormées directes ; unicité : les coordonnées de $y$ déterminent l'angle modulo $2\pi$.}
+\renvoipreuve{R431}
+
+% [R432]
+\begin{defn}{Angle orienté de deux vecteurs}{R432}
+Soit $x$ et $y$ deux vecteurs non nuls du plan $E$. Il existe une unique rotation $u$ telle que $u\left(\dfrac{x}{\|x\|}\right)=\dfrac{y}{\|y\|}$. L'angle de cette rotation est appelé \textbf{angle orienté des vecteurs $x$ et $y$} ; on le note $(x,y)$.
+\end{defn}
+
+% [R433]
+\begin{prop}{Relation de Chasles}{R433}
+Soit $x,y,z$ trois vecteurs non nuls de $E$. Alors
+\[(x,z)=(x,y)+(y,z)\quad[2\pi].\]
+\end{prop}
+\principe{composer la rotation qui envoie la direction de $x$ sur celle de $y$ avec celle qui envoie la direction de $y$ sur celle de $z$.}
+\renvoipreuve{R433}
+
+\subsection{Réduction des isométries vectorielles}
+
+\subsubsection{Sous-espaces stables}
+
+% [R434]
+\begin{prop}{Isométrie induite}{R434}
+Soit $u\in O(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. L'endomorphisme induit $u_F$ est une isométrie vectorielle de $F$.
+\end{prop}
+\principe{la conservation de la norme reste vraie par restriction.}
+\renvoipreuve{R434}
+
+% [R435]
+\begin{prop}{Orthogonal d'un sous-espace stable par une isométrie}{R435}
+Soit $u\in O(E)$ et $F$ un sous-espace vectoriel de $E$. Si $F$ est stable par $u$, alors $F^{\perp}$ est aussi stable par $u$.
+\end{prop}
+\principe{montrer que $F^{\perp}$ est stable par $u^{-1}$, puis utiliser les dimensions.}
+\renvoipreuve{R435}
+
+\subsubsection{Théorème de réduction}
+
+Dans la suite, $p$ et $q$ désignent les tailles des blocs $I$ et $-I$, et $\ell$ le nombre de blocs de rotation.
+
+% [R436]
+\begin{thm}{Réduction des isométries vectorielles}{R436}
+Soit $u\in O(E)$. Il existe une base orthonormée $\mathcal{B}$ de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, avec des blocs diagonaux :
+\begin{itemize}
+  \item de taille $1$, de la forme $(\gamma)$ avec $\gamma\in\{-1,1\}$ ;
+  \item de taille $2$, de la forme $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ avec $\theta\in\R\setminus\pi\Z$.
+\end{itemize}
+Autrement dit, la matrice de $u$ dans une telle base peut se mettre sous la forme
+\[\begin{pmatrix}I_p&&&&\\&-I_q&&(0)&\\&&R(\theta_1)&&\\&(0)&&\ddots&\\&&&&R(\theta_\ell)\end{pmatrix}\quad\text{avec}\quad(\theta_1,\dots,\theta_\ell)\in(\R\setminus\pi\Z)^{\ell}.\]
+\end{thm}
+\principe{récurrence sur la dimension : s'il existe une valeur propre réelle, isoler une droite propre ; sinon, isoler un plan stable sur lequel $u$ agit comme une rotation ; dans les deux cas, l'orthogonal est stable et on lui applique l'hypothèse de récurrence.}
+\renvoipreuve{R436}
+
+% [R437]
+\begin{corol}{Réduction des matrices orthogonales}{R437}
+On munit $\R^n$ de sa structure euclidienne canonique. Toute matrice orthogonale est orthogonalement semblable à une matrice de la forme donnée au théorème~\ref{e:R436}.
+\end{corol}
+
+\subsubsection{Rotations en dimension 3}
+
+Dans la suite, $E$ désigne un espace euclidien de dimension $3$ orienté par le choix d'une base directe de référence.
+
+% [R438]
+\begin{prop}{Réduction d'une isométrie directe en dimension 3}{R438}
+Soit $u\in SO(E)$. Il existe une base orthonormée $\mathcal{B}$ de $E$ et $\theta\in\R$ tels que
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}.\]
+\end{prop}
+\principe{appliquer le théorème de réduction ; le déterminant impose que $q$ soit pair ; examiner les trois cas possibles.}
+\renvoipreuve{R438}
+
+% [R439]
+\begin{corol}{Réduction des matrices de rotation de taille 3}{R439}
+On munit $\R^3$ de sa structure euclidienne canonique. Soit $A\in SO_3(\R)$. Alors $A$ est orthogonalement semblable à une matrice de la forme
+\[\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}\quad\text{avec}\quad\theta\in\R.\]
+\end{corol}
+
+Dans la suite, on note $\Delta$ une droite et $\Pi$ un plan de $E$.
+
+% [R440]
+\begin{corol}{Axe et plan d'une isométrie directe en dimension 3}{R440}
+Si $u$ est une isométrie vectorielle directe de $E$, il existe une droite $\Delta$ et un plan $\Pi$ orthogonal à $\Delta$ tels que $u_\Delta=\mathrm{id}_\Delta$ et tels que $u_\Pi$ soit une rotation.
+\end{corol}
+\principe{dans la base orthonormée de la réduction, prendre pour $\Delta$ la droite engendrée par le premier vecteur et pour $\Pi$ le plan engendré par les deux autres.}
+\renvoipreuve{R440}
+
+% [R441]
+\begin{defn}{Rotation en dimension 3}{R441}
+On dit qu'une isométrie vectorielle directe de $E$, de matrice donnée par la proposition~\ref{e:R438}, est une \textbf{rotation d'angle $\theta$}.
+\end{defn}
+\begin{encadre}{Remarque}
+L'angle $\theta$ de la rotation peut être déterminé, au signe près, par $\mathrm{tr}(u)=1+2\cos\theta$.
+\end{encadre}
+
+% [R442]
+\begin{encadre}{Remarque (isométries indirectes en dimension 3)}
+Si $u\in O(E)\setminus SO(E)$ est une isométrie indirecte, alors $-u\in SO(E)$, et il existe une base orthonormée $\mathcal{B}$ de $E$ et $\theta\in\R$ tels que
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}-1&0\\0&R(\theta+\pi)\end{pmatrix}.\]
+\end{encadre}
+\principe{vérifier que $-u$ est une isométrie de déterminant $1$, puis lui appliquer la réduction des isométries directes.}
+\renvoipreuve{R442}
