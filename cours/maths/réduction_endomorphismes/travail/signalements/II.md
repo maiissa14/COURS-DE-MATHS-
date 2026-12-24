@@ -14,6 +14,19 @@
 - R56, L5 p.3 : λ ∈ Sp(A), comme dans L5.
 - R28 : premier point énoncé pour tout λ ∈ K avec la notation Ker (convention C3).
 
+## Complément L9 (R252 à R273)
+- C7 (R253, spectre en dimension infinie) : définition de R17 gardée ; la version « valeurs spectrales » (L9 p.5) est en mise en garde.
+- C3 (R257, L9 p.2) : E_λ écrit Ker(…) car le scalaire est quelconque.
+- C5 (R264, R265) : hypothèses p ≠ 0, p ≠ id_E, s ≠ ±id_E écrites comme dans L9.
+- R262, L9 p.4 : ajout F ≠ {0_E} (cf. R9) ; l'égalité des sous-espaces propres est écrite « pour une telle valeur propre ». Pas de preuve (« immédiat par définition »).
+- R267, L9 p.4 : nombre de valeurs propres noté r (p dans L9).
+- R268, L9 p.8 : « K' sous-corps de K » ; la preuve donnée par la source ne porte que sur R et C.
+- R269, L9 p.8 : ajout « λ valeur propre réelle de A » ; E_λ^(R) et E_λ^(C) définis par leurs équations.
+- R261 : la preuve cite \ref{e:R13} (partie I) : vérifier que R13 porte bien cette étiquette.
+- R263 : sans preuve dans les sources.
+- R265 : argument différent de la preuve existante de R47 (s = 2p − id), donc ajouté comme deuxième preuve ; R264 ajouté comme troisième preuve de R45.
+- R258, changement de notation : T → τ (décalage), suites (u_n), (v_n) → (w_n) ; colonnes X → Y (R254, R270, R273).
+
 ## Variantes non reprises
 - R50 : L4 p.3 (récurrence sur p, initialisation p = 1 et p = 2) et L7 p.4-5 (même récurrence, initialisation r = 1, hypothèse appliquée aux vecteurs (λ_i − λ_r)v_i) ; seule la preuve de L3 p.9 est reprise.
 - R41 : la preuve d'une ligne de L1 p.3 est identique au point (i) de L3 et n'est pas répétée.

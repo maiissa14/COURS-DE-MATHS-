@@ -26,6 +26,10 @@ A\begin{pmatrix}-1\\-2\\1\end{pmatrix}=\begin{pmatrix}-2\\-4\\2\end{pmatrix},
 \]
 ainsi $u(x)=2x$. Finalement, $x$ est un vecteur propre de $u$ associé à la valeur propre $2$.
 
+% [R255]
+\exemple{Une rotation du plan sans vecteur propre}{R255}
+Une rotation du plan euclidien $\R^2$ d'angle non multiple de $\pi$ ne stabilise aucune droite. Elle n'a donc ni valeur propre, ni vecteur propre.
+
 % [R24]
 \exemple{Dérivation sur $\R[X]$}{R24}
 Soit $\varphi$ l'endomorphisme de $\R[X]$ défini par $\varphi(P)=P'$. Déterminer les valeurs propres de $\varphi$ et les sous-espaces propres associés.
@@ -76,6 +80,24 @@ f\in E_\lambda(\varphi)&\iff\varphi(f)=\lambda f\iff f'=\lambda f\\
 \]
 Donc $E_\lambda(\varphi)=\operatorname{Ker}(\varphi-\lambda\,\mathrm{id}_E)=\operatorname{Vect}(t\mapsto e^{\lambda t})$ et $\dim E_\lambda(\varphi)=1$.
 
+% [R258]
+\exemple{Décalage des suites}{R258}
+Soit $E=\K^{\N}$. Dans cet exemple, on note $\tau$ l'endomorphisme de décalage de $E$, défini par
+\[
+\tau\bigl((w_n)_{n\in\N}\bigr)=(w_{n+1})_{n\in\N}.
+\]
+Déterminons les éléments propres de $\tau$.
+
+Un scalaire $\lambda$ est valeur propre de $\tau$ si et seulement si l'équation $\tau(w)=\lambda w$ a une solution $w=(w_n)_{n\in\N}$ non nulle dans $E$. Or $\tau(w)=\lambda w$ équivaut à
+\[
+\forall n\in\N,\qquad w_{n+1}=\lambda w_n,
+\]
+donc $E_\lambda(\tau)$ est l'ensemble des suites géométriques de raison $\lambda$.
+
+En conclusion, tout $\lambda\in\K$ est valeur propre de $\tau$, le sous-espace propre associé étant la droite vectorielle engendrée par la suite géométrique $(\lambda^n)_{n\in\N}$.
+
+Pour $\lambda=0$, on a $(\lambda^n)_{n\in\N}=(\delta_{0,n})_{n\in\N}=(1,0,0,\dots)$.
+
 % [R35]
 \exemple{Valeurs propres d'un endomorphisme de $\R[X]$}{R35}
 Ici, $X$ est l'indéterminée, et $P$, $Q$ sont des polynômes. Déterminer les valeurs propres de l'endomorphisme $u$ de $\R[X]$ défini par
@@ -116,6 +138,18 @@ En résumé, $\operatorname{Sp}(u)=\{0,2,-2\}$, avec
 E_0(u)=\{(X^2-1)Q\mid Q\in\R[X]\},\quad E_2(u)=\operatorname{Vect}(X^2),\quad E_{-2}(u)=\operatorname{Vect}(X).
 \]
 
+% [R259]
+\exemple{La multiplication par l'indéterminée}{R259}
+Soient $E=\K[X]$ et $u\in\mathcal{L}(E)$ défini par $u(P)=XP$. Un scalaire $\lambda$ est valeur propre de $u$ si et seulement si l'équation $XP=\lambda P$ a une solution non nulle dans $E$. Or, pour $P\neq 0$, on a
+\[
+\deg(XP)=1+\deg P\in\N\qquad\text{et}\qquad\deg(\lambda P)=\begin{cases}\deg P&\text{si }\lambda\neq 0\\-\infty&\text{si }\lambda=0,\end{cases}
+\]
+ce qui rend l'égalité $XP=\lambda P$ impossible, puisque $\deg(\lambda P)<\deg(XP)$. En conclusion, $u$ n'a pas de valeur propre.
+
+% [R260]
+\exemple{Une valeur spectrale qui n'est pas valeur propre}{R260}
+Reprenons l'endomorphisme $u:P\mapsto XP$ de $\K[X]$, qui n'admet pas de valeur propre (page~\pageref{ex:R259}). En particulier, $0$ n'est pas valeur propre de $u$, et pourtant $u$ n'est pas bijectif, puisque son image est contenue dans l'hyperplan d'équation $P(0)=0$. Ainsi $0$ est une valeur spectrale de $u$.
+
 % [R40]
 \exemple{Sous-espace propre de dimension 1 et commutation}{R40}
 Soient $E$ un $\C$-espace vectoriel, $u\in\mathcal{L}(E)$, $\lambda$ une valeur propre de $u$ et $v$ un endomorphisme de $E$ commutant avec $u$. On suppose que $\dim E_\lambda(u)=1$. Montrer que, si $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$, alors $x$ est un vecteur propre de $v$.
@@ -153,6 +187,10 @@ Nous avons bien
 Soit $\varphi:\mathcal{C}^\infty(\R)\to\mathcal{C}^\infty(\R)$, $f\mapsto f'$. Tout réel $\lambda$ est valeur propre de $\varphi$ et $x\mapsto e^{\lambda x}$ est un vecteur propre associé (page~\pageref{ex:R26}). On en déduit que la famille $(x\mapsto e^{\lambda x})_{\lambda\in\R}$ est libre, comme famille de vecteurs propres associés à des valeurs propres deux à deux distinctes (corollaire~\ref{e:R51}).
 
 En particulier, si $\lambda_1<\lambda_2<\dots<\lambda_r$ et $f_i:x\mapsto e^{\lambda_ix}$, la famille $(f_1,\dots,f_r)$ est libre.
+
+% [R266]
+\exemple{Liberté des suites géométriques}{R266}
+En reprenant le décalage $\tau$ des suites (page~\pageref{ex:R258}), on voit que, si $\lambda_1,\dots,\lambda_r$ sont des scalaires deux à deux distincts, la famille de suites géométriques $\bigl((\lambda_1^n)_{n\in\N},\dots,(\lambda_r^n)_{n\in\N}\bigr)$ est libre dans $\K^{\N}$, comme famille de vecteurs propres de $\tau$ (corollaire~\ref{e:R51}). Ainsi, la famille $\bigl((\lambda^n)_{n\in\N}\bigr)_{\lambda\in\K}$ est libre.
 
 % [R54]
 \exemple{Trois valeurs propres et une base de vecteurs propres}{R54}

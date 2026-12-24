@@ -41,6 +41,11 @@ Soient $E$ un $\K$-espace vectoriel (de dimension quelconque) et $u\in\mathcal{L
 \end{itemize}
 \end{defn}
 
+% [R252]
+\begin{encadre}{Remarque}
+Si $E=\{0_E\}$, alors $u$ n'a aucun vecteur propre, donc aucune valeur propre. C'est pourquoi certains énoncés supposent $E\neq\{0_E\}$ (voir la propriété~\ref{e:R44}).
+\end{encadre}
+
 % [R17]
 \begin{defn}{Spectre}{R17}
 Soit $u\in\mathcal{L}(E)$. On appelle \textbf{spectre} de $u$, noté $\operatorname{Sp}(u)$, l'ensemble des valeurs propres de $u$ dans $\K$. On le note $\operatorname{Sp}_{\K}(u)$ lorsqu'il faut préciser le corps de base.
@@ -49,6 +54,11 @@ Soit $u\in\mathcal{L}(E)$. On appelle \textbf{spectre} de $u$, noté $\operatorn
 % [R17]
 \begin{encadre}{Remarque}
 Certaines sources ne définissent le spectre qu'en dimension finie : c'est la version du programme officiel PT (« Spectre d'un endomorphisme en dimension finie »). D'autres le définissent en dimension quelconque : c'est la définition ci-dessus, utilisée aussi dans les exemples en dimension infinie.
+\end{encadre}
+
+% [R253]
+\begin{encadre}{Mise en garde}
+En dimension infinie, on parle parfois du \textbf{spectre} de $u$ pour désigner l'ensemble des scalaires $\lambda$ tels que $u-\lambda\,\mathrm{id}_E$ ne soit pas \emph{bijectif} (les \textbf{valeurs spectrales} de $u$). Cet ensemble est plus grand que l'ensemble des valeurs propres, qui sont les scalaires $\lambda$ tels que $u-\lambda\,\mathrm{id}_E$ ne soit pas \emph{injectif}. Le programme officiel ne définit le spectre qu'en dimension finie, où les deux sens coïncident. Dans tout ce cours, $\operatorname{Sp}(u)$ désigne l'ensemble des valeurs propres.
 \end{encadre}
 
 % [R18]
@@ -75,6 +85,9 @@ Soient $\K$ et $\K'$ deux corps tels que $\K\subset\K'$, et soit $A$ une matrice
 l'inclusion s'entendant pour la matrice $A$ : $\operatorname{Sp}_{\K}(A)\subset\operatorname{Sp}_{\K'}(A)$.
 \end{propriete}
 
+% [R254]
+\renvoimethode{R254}{résoudre l'équation aux éléments propres}
+
 \subsubsection{Droites stables}
 
 % [R22]
@@ -92,6 +105,9 @@ x \text{ est un vecteur propre de } u \iff \text{la droite } \operatorname{Vect}
 
 % [R39]
 \renvoiexemple{R39}{un vecteur propre d'une matrice d'ordre 3}
+
+% [R255]
+\renvoiexemple{R255}{une rotation du plan sans vecteur propre}
 
 \subsection{Sous-espaces propres}
 
@@ -140,6 +156,24 @@ Soit $\lambda$ une valeur propre de $u$. Alors $E_\lambda(u)\neq\{0_E\}$. En par
 Cas particuliers : $E_0(u)=\operatorname{Ker}u$, $E_1(u)=\operatorname{Ker}(\mathrm{id}_E-u)$ et $E_{-1}(u)=\operatorname{Ker}(\mathrm{id}_E+u)$, lorsque $0$, $1$, $-1$ sont valeurs propres. Ainsi, le noyau de $u$ est le sous-espace propre associé à la valeur propre $0$, quand elle existe.
 \end{encadre}
 
+% [R256]
+\begin{propriete}{Sous-espace propre et image}{R256}
+Soit $\lambda$ une valeur propre de $u$ telle que $\lambda\neq 0$. Alors $E_\lambda(u)\subset\operatorname{Im}u$.
+\end{propriete}
+\principe{(1) prendre $x\in E_\lambda(u)$ ; (2) comme $\lambda\neq 0$, écrire $x$ comme l'image par $u$ du vecteur $\frac{1}{\lambda}x$.}
+\renvoipreuve{R256}
+
+% [R257]
+\begin{propriete}{Décalage par une homothétie}{R257}
+Pour tous $\lambda,\mu\in\K$,
+\[
+\operatorname{Ker}\bigl((u+\mu\,\mathrm{id}_E)-\lambda\,\mathrm{id}_E\bigr)=\operatorname{Ker}\bigl(u-(\lambda-\mu)\,\mathrm{id}_E\bigr).
+\]
+Par conséquent, $\lambda$ est une valeur propre de $u+\mu\,\mathrm{id}_E$ si et seulement si $\lambda-\mu$ est une valeur propre de $u$.
+\end{propriete}
+\principe{(1) regrouper les deux homothéties dans $(u+\mu\,\mathrm{id}_E)-\lambda\,\mathrm{id}_E$ ; (2) comparer les noyaux ; (3) conclure sur les valeurs propres.}
+\renvoipreuve{R257}
+
 % [R24]
 \renvoiexemple{R24}{dérivation des polynômes}
 
@@ -148,6 +182,9 @@ Cas particuliers : $E_0(u)=\operatorname{Ker}u$, $E_1(u)=\operatorname{Ker}(\mat
 
 % [R26]
 \renvoiexemple{R26}{dérivation des fonctions de classe $\mathcal{C}^\infty$}
+
+% [R258]
+\renvoiexemple{R258}{décalage des suites}
 
 \subsubsection{Valeurs propres et injectivité}
 
@@ -182,6 +219,12 @@ Soit $\lambda\in\K$. Les assertions suivantes sont équivalentes :
 
 % [R36]
 \renvoimethode{R36}{justifier qu'un scalaire est valeur propre}
+
+% [R259]
+\renvoiexemple{R259}{la multiplication par l'indéterminée}
+
+% [R260]
+\renvoiexemple{R260}{une valeur spectrale qui n'est pas valeur propre}
 
 \subsubsection{Stabilité des sous-espaces propres}
 
@@ -222,6 +265,14 @@ En dimension finie : soient $E$ de dimension $n\in\N^*$, $\lambda$ une valeur pr
 \corrsource
 \end{encadre}
 
+% [R262]
+\begin{prop}{Éléments propres d'un endomorphisme induit}{R262}
+Soit $F$ un sous-espace vectoriel de $E$ stable par $u$, avec $F\neq\{0_E\}$, et soit $u_F$ l'endomorphisme induit par $u$ sur $F$. Alors les valeurs propres de $u_F$ sont les valeurs propres $\lambda$ de $u$ telles que $E_\lambda(u)\cap F\neq\{0_E\}$, et, pour une telle valeur propre,
+\[
+E_\lambda(u_F)=E_\lambda(u)\cap F.
+\]
+\end{prop}
+
 \subsubsection{Homothéties, projecteurs et symétries}
 
 Les énoncés qui suivent utilisent, en dimension finie, des notions définies plus loin : le polynôme caractéristique $\chi_u$ (définition~\ref{e:R72}, page~\pageref{e:R72}), la multiplicité $m_\lambda(u)$ d'une valeur propre (définition~\ref{e:R104}, page~\pageref{e:R104}) et la diagonalisabilité (définition~\ref{e:R111}, page~\pageref{e:R111}).
@@ -238,6 +289,15 @@ Si de plus $E$ est de dimension finie $n$, toute base $\mathcal{B}$ de $E$ est u
 \end{propriete}
 \principe{(1) si $\mu$ est valeur propre, $(\lambda-\mu)x=0_E$ avec $x\neq 0_E$ impose $\mu=\lambda$ ; (2) réciproquement, tout vecteur vérifie $h_\lambda(x)=\lambda x$ ; (3) la matrice de $h_\lambda$ est $\lambda I_n$ dans toute base.}
 \renvoipreuve{R44}
+
+% [R263]
+\begin{propriete}{Caractérisation des homothéties}{R263}
+Soit $u\in\mathcal{L}(E)$. On suppose que, pour tout $x\in E$, $u(x)$ est colinéaire à $x$, c'est-à-dire :
+\[
+\forall x\in E,\quad\exists\lambda\in\K\ \text{(dépendant de $x$)},\quad u(x)=\lambda x.
+\]
+Alors $u$ est une homothétie.
+\end{propriete}
 
 % [R45]
 \begin{propriete}{Projecteur}{R45}
@@ -346,6 +406,9 @@ Soit $u\in\mathcal{L}(E)$. Toute famille de vecteurs propres de $u$ associés à
 % [R52]
 \renvoiexemple{R52}{liberté des exponentielles}
 
+% [R266]
+\renvoiexemple{R266}{liberté des suites géométriques}
+
 % [R52]
 \begin{encadre}{Remarque}
 À retenir : identifier une famille de vecteurs comme une famille de vecteurs propres peut être efficace pour justifier sa liberté.
@@ -361,6 +424,16 @@ En dimension infinie, un endomorphisme peut en revanche avoir une infinité de v
 \end{corol}
 \principe{(1) choisir un vecteur propre par valeur propre : la famille obtenue est libre, donc a au plus $n$ éléments ; (2) autre voie : les valeurs propres sont les racines du polynôme caractéristique, de degré $n$.}
 \renvoipreuve{R53}
+
+% [R267]
+\begin{corol}{Somme des dimensions des sous-espaces propres}{R267}
+On suppose $E$ de dimension finie. Soient $\lambda_1,\dots,\lambda_r$ des valeurs propres de $u$ deux à deux distinctes. Alors
+\[
+\sum_{i=1}^{r}\dim E_{\lambda_i}(u)\leq\dim E.
+\]
+\end{corol}
+\principe{(1) les sous-espaces propres sont en somme directe ; (2) la dimension de cette somme directe est la somme des dimensions et ne dépasse pas $\dim E$.}
+\renvoipreuve{R267}
 
 % [R54]
 \renvoiexemple{R54}{trois valeurs propres et une base de vecteurs propres}
@@ -406,6 +479,51 @@ Soient $A\in\mathcal{M}_n(\K)$ et $\lambda\in\operatorname{Sp}(A)$. Alors
 % [R61]
 \renvoiexemple{R61}{le complexe $j$ comme valeur propre}
 
+% [R268]
+\begin{propriete}{Spectre et sous-corps}{R268}
+Soient $\K'$ un sous-corps du corps $\K$ et $A\in\mathcal{M}_n(\K')$. Alors
+\[
+\operatorname{Sp}_{\K'}(A)=\operatorname{Sp}_{\K}(A)\cap\K'.
+\]
+En particulier, si $A\in\mathcal{M}_n(\R)$, alors $\operatorname{Sp}_{\R}(A)=\operatorname{Sp}_{\C}(A)\cap\R$.
+\end{propriete}
+\principe{(dans le cas de $\R$ et $\C$) (1) $\lambda$ est valeur propre si et seulement si $\det(A-\lambda I_n)=0$ ; (2) pour $\lambda$ réel, ce déterminant est le même que l'on voie $A$ comme réelle ou complexe.}
+\renvoipreuve{R268}
+
+% [R269]
+\begin{propriete}{Sous-espaces propres réel et complexe}{R269}
+Soient $A\in\mathcal{M}_n(\R)$ et $\lambda$ une valeur propre réelle de $A$. On pose
+\[
+E_\lambda^{(\R)}(A)=\{Y\in\mathcal{M}_{n,1}(\R)\mid AY=\lambda Y\},\qquad E_\lambda^{(\C)}(A)=\{Y\in\mathcal{M}_{n,1}(\C)\mid AY=\lambda Y\}.
+\]
+Alors $\dim_{\R}E_\lambda^{(\R)}(A)=\dim_{\C}E_\lambda^{(\C)}(A)$.
+\end{propriete}
+\principe{(1) appliquer le théorème du rang dans chacun des deux cas ; (2) les deux dimensions valent $n-\operatorname{rg}(A-\lambda I_n)$.}
+\renvoipreuve{R269}
+
+% [R270]
+\begin{prop}{Conjugaison pour une matrice réelle}{R270}
+Soient $A\in\mathcal{M}_n(\R)$ et $\lambda\in\C$. Alors
+\[
+\lambda\in\operatorname{Sp}_{\C}(A)\iff\overline{\lambda}\in\operatorname{Sp}_{\C}(A),
+\]
+et, pour tout $Y\in\mathcal{M}_{n,1}(\C)$,
+\[
+Y\in E_\lambda(A)\iff\overline{Y}\in E_{\overline{\lambda}}(A).
+\]
+\end{prop}
+\principe{(1) écrire $AY=\lambda Y$ coefficient par coefficient ; (2) conjuguer, les coefficients de $A$ étant réels.}
+\renvoipreuve{R270}
+
+% [R271]
+\begin{encadre}{Remarque}
+En adaptant la démonstration de la proposition~\ref{e:R270}, on montre que, si $A\in\mathcal{M}_n(\C)$, alors
+\[
+\operatorname{Sp}(\overline{A})=\{\overline{\lambda}\mid\lambda\in\operatorname{Sp}(A)\}
+\]
+et que, pour tout $\lambda\in\operatorname{Sp}(A)$, les éléments de $E_\lambda(A)$ et de $E_{\overline{\lambda}}(\overline{A})$ sont conjugués.
+\end{encadre}
+
 \subsubsection{Lien entre matrice et endomorphisme}
 
 % [R57]
@@ -424,6 +542,21 @@ Toutes les propriétés des éléments propres d'un endomorphisme en dimension f
 \end{propriete}
 \principe{(1) identifier un vecteur de $\K^n$ à la colonne $Y$ de ses coordonnées dans la base canonique ; (2) $AY$ est la colonne des coordonnées de son image ; (3) les équations $AY=\lambda Y$ et $u(x)=\lambda x$ sont alors équivalentes.}
 \renvoipreuve{R57}
+
+% [R272]
+\begin{corol}{Éléments propres de deux matrices semblables}{R272}
+Soient $A,B\in\mathcal{M}_n(\K)$ deux matrices semblables. Alors $\operatorname{Sp}(A)=\operatorname{Sp}(B)$ et, pour tout $\lambda\in\operatorname{Sp}(A)$, $\dim E_\lambda(A)=\dim E_\lambda(B)$.
+\end{corol}
+\principe{(1) deux matrices semblables représentent le même endomorphisme ; (2) les éléments propres d'une matrice représentative correspondent à ceux de l'endomorphisme.}
+\renvoipreuve{R272}
+
+% [R273]
+\begin{encadre}{Remarque}
+Plus précisément, si $A=PBP^{-1}$ avec $P\in\mathrm{GL}_n(\K)$, alors, pour tout $\lambda\in\operatorname{Sp}(B)$,
+\[
+E_\lambda(A)=\{PY\mid Y\in E_\lambda(B)\}.
+\]
+\end{encadre}
 
 \subsubsection{Valeurs propres visibles}
 

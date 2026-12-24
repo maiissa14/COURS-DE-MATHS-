@@ -70,6 +70,20 @@ Comme un vecteur propre $x$ est non nul, dire que $\lambda$ est valeur propre re
 (iii) C'est (ii) en dimension finie : on rappelle qu'en dimension finie, $u$ est injectif si et seulement si $u$ est bijectif.
 \finpreuve
 
+% [R256]
+\preuve{Propriété~\ref{e:R256}}{R256}
+Soit $x\in\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$. Comme $\lambda\neq 0$, on a $x=u\!\left(\dfrac{1}{\lambda}x\right)$, donc $x\in\operatorname{Im}u$.
+\finpreuve
+
+% [R257]
+\preuve{Propriété~\ref{e:R257}}{R257}
+On a
+\[
+\operatorname{Ker}\bigl((u+\mu\,\mathrm{id}_E)-\lambda\,\mathrm{id}_E\bigr)=\operatorname{Ker}\bigl(u-(\lambda-\mu)\,\mathrm{id}_E\bigr),
+\]
+donc $\lambda$ est valeur propre de $u+\mu\,\mathrm{id}_E$ si et seulement si $\lambda-\mu$ est valeur propre de $u$.
+\finpreuve
+
 % [R41]
 \preuve{Propriété~\ref{e:R41}}{R41}
 Soient $\lambda$ une valeur propre de $u$ et $E_\lambda(u)=\{x\in E\mid u(x)=\lambda x\}$ le sous-espace propre associé.
@@ -97,6 +111,11 @@ u(v(x))=v(u(x))=\lambda v(x).
 Ainsi $v(x)\in E_\lambda(u)$.
 \finpreuve
 
+% [R261]
+\preuve{Proposition~\ref{e:R42} (deuxième preuve)}{R261}
+Soit $\lambda$ une valeur propre de $u$. Comme $u$ et $v$ commutent, il en est de même de $u-\lambda\,\mathrm{id}_E$ et $v$. Or le noyau d'un endomorphisme est stable par tout endomorphisme qui commute avec lui (voir~\ref{e:R13}) : $E_\lambda(u)=\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)$ est donc stable par $v$.
+\finpreuve
+
 % [R44]
 \preuve{Propriété~\ref{e:R44}}{R44}
 \textit{Valeur propre et sous-espace propre.} Soient $\mu$ une valeur propre de $h_\lambda$ et $x$ un vecteur propre associé à $\mu$ ($x\neq 0_E$). Alors $h_\lambda(x)=\mu x$, donc $\lambda x=\mu x$, donc $(\lambda-\mu)x=0_E$ avec $x\neq 0_E$, donc $\lambda-\mu=0$, donc $\lambda=\mu$. On a : $\operatorname{Sp}(h_\lambda)\subset\{\lambda\}$.
@@ -122,6 +141,13 @@ Ici, l'ensemble des vecteurs propres associés à $1$ est $F\setminus\{0_E\}$, e
 
 Réciproquement (voir la première preuve) : $\forall x\in F$, $p(x)=x$ ; $\forall x\in G$, $p(x)=0x$. Donc $E_0(p)=G$, $E_1(p)=F$ et $\operatorname{Sp}(p)=\{0,1\}$.
 
+% [R264]
+\textit{Troisième preuve} (par le lien avec l'image). Si $\lambda$ est une valeur propre non nulle de $p$, alors $E_\lambda(p)\subset\operatorname{Im}p$ (propriété~\ref{e:R256}), donc $\lambda=1$, puisque $p$ coïncide avec l'identité sur son image. Il ne peut donc y avoir que deux valeurs propres, $0$ et $1$, avec
+\[
+E_0(p)=\operatorname{Ker}p\qquad\text{et}\qquad E_1(p)=\operatorname{Ker}(p-\mathrm{id}_E)=\operatorname{Im}p.
+\]
+Réciproquement, si $p\neq\mathrm{id}_E$ et $p\neq 0$, on a $\operatorname{Ker}p\neq\{0_E\}$ et $\operatorname{Im}p\neq\{0_E\}$, donc $0$ et $1$ sont les valeurs propres de $p$.
+
 \textit{Diagonalisabilité} (dimension finie). Comme $E=F\oplus G$, la réunion d'une base de vecteurs propres de $E_1(p)$ et d'une base de vecteurs propres de $E_0(p)$ forme une base de vecteurs propres de $E$. Donc $p$ est diagonalisable.
 \finpreuve
 
@@ -138,6 +164,15 @@ Comme $s(s(x))=x$, il vient $(\lambda^2-1)x=0_E$ avec $x\neq 0_E$, donc $\lambda
 Réciproquement : comme $\forall x\in F$, $s(x)=x$, on a $1\in\operatorname{Sp}(s)$ et $E_1(s)=F$ ; comme $\forall x\in G$, $s(x)=-x$, on a $-1\in\operatorname{Sp}(s)$ et $E_{-1}(s)=G$. Donc $\operatorname{Sp}(s)=\{-1,1\}$.
 
 \textit{Diagonalisabilité} (dimension finie). De façon semblable au cas du projecteur, la réunion d'une base de $F=\operatorname{Ker}(s-\mathrm{id}_E)=E_1(s)$ et d'une base de $G=\operatorname{Ker}(s+\mathrm{id}_E)=E_{-1}(s)$ forme une base de vecteurs propres de $E$ : $s$ est diagonalisable.
+\finpreuve
+
+% [R265]
+\preuve{Propriété~\ref{e:R47} (deuxième preuve)}{R265}
+Soit $p$ le projecteur d'image $F$ et de noyau $G$. On a $s=2p-\mathrm{id}_E$. Ainsi, la relation $s(x)=\lambda x$ équivaut à
+\[
+p(x)=\frac{\lambda+1}{2}\,x.
+\]
+On déduit de ce qui a été prouvé sur les projecteurs (propriété~\ref{e:R45}) que, si $s\neq\pm\mathrm{id}_E$, alors $s$ admet pour valeurs propres $1$ et $-1$, et que les sous-espaces propres associés sont respectivement $F$ et $G$.
 \finpreuve
 
 % [R49]
@@ -202,12 +237,43 @@ Les valeurs propres étant distinctes, $\lambda_i-\lambda_r\neq 0$ pour $i\in\in
 \textit{Deuxième preuve} (par le polynôme caractéristique, étudié dans la partie III). Le polynôme caractéristique de $u$ (ou de $A$) est de degré $n$, donc admet au plus $n$ racines dans $\K$ ; or ces racines sont les valeurs propres.
 \finpreuve
 
+% [R267]
+\preuve{Corollaire~\ref{e:R267}}{R267}
+Les $E_{\lambda_i}(u)$ étant en somme directe (théorème~\ref{e:R50}), on a
+\[
+\sum_{i=1}^{r}\dim E_{\lambda_i}(u)=\dim\bigoplus_{i=1}^{r}E_{\lambda_i}(u)\leq\dim E.
+\]
+\finpreuve
+
 % [R56]
 \preuve{Propriété~\ref{e:R56}}{R56}
 On a $E_\lambda(A)=\operatorname{Ker}(\lambda I_n-A)$. D'après le théorème du rang,
 \[
 \dim\operatorname{Ker}(\lambda I_n-A)=n-\dim\operatorname{Im}(\lambda I_n-A)=n-\operatorname{rg}(\lambda I_n-A).
 \]
+\finpreuve
+
+% [R268]
+\preuve{Propriété~\ref{e:R268}}{R268}
+(Cas $\K'=\R$ et $\K=\C$.) Soient $A\in\mathcal{M}_n(\R)$ et $\lambda\in\R$. Le scalaire $\lambda$ est valeur propre de $A$ si et seulement si $A-\lambda I_n$ n'est pas inversible, c'est-à-dire si et seulement si $\det(A-\lambda I_n)=0$. Or, pour $\lambda\in\R$, le déterminant de $A-\lambda I_n$ est le même que l'on considère cette matrice comme réelle ou complexe. Donc $\operatorname{Sp}_{\R}(A)=\operatorname{Sp}_{\C}(A)\cap\R$.
+\finpreuve
+
+% [R269]
+\preuve{Propriété~\ref{e:R269}}{R269}
+D'après le théorème du rang, chacune des deux dimensions $\dim_{\R}E_\lambda^{(\R)}(A)$ et $\dim_{\C}E_\lambda^{(\C)}(A)$ est égale à $n-\operatorname{rg}(A-\lambda I_n)$.
+\finpreuve
+
+% [R270]
+\preuve{Proposition~\ref{e:R270}}{R270}
+Pour $Y\in\mathcal{M}_{n,1}(\C)$ de coefficients $y_1,\dots,y_n$, on note $\overline{Y}$ la colonne de coefficients $\overline{y_1},\dots,\overline{y_n}$. En notant $a_{i,j}$ les coefficients de $A$, l'égalité $AY=\lambda Y$ se traduit par
+\[
+\forall i\in\intn{1}{n},\qquad\sum_{j=1}^{n}a_{i,j}y_j=\lambda y_i.
+\]
+Par conjugaison de ces relations, en tenant compte du fait que les $a_{i,j}$ sont réels, on obtient
+\[
+AY=\lambda Y\iff A\overline{Y}=\overline{\lambda}\,\overline{Y},
+\]
+ce qui donne les deux résultats.
 \finpreuve
 
 % [R57]
@@ -217,6 +283,11 @@ On a $E_\lambda(A)=\operatorname{Ker}(\lambda I_n-A)$. D'après le théorème du
 u:\K^n\to\K^n,\quad x\mapsto u(x),\qquad\text{avec } Y=\operatorname{Mat}_{\mathcal{B}_0}(x),\ AY=\operatorname{Mat}_{\mathcal{B}_0}(u(x)).
 \]
 On a donc $AY=\lambda Y\iff u(x)=\lambda x$.
+\finpreuve
+
+% [R272]
+\preuve{Corollaire~\ref{e:R272}}{R272}
+Deux matrices semblables représentent le même endomorphisme. Or, si $A$ représente $u$ dans une base $\mathcal{B}$, alors $\operatorname{Sp}(A)=\operatorname{Sp}(u)$ et, pour $x\in E$ de colonne de coordonnées $Y$, on a $u(x)=\lambda x\iff AY=\lambda Y$ (propriété~\ref{e:R57}). D'où le résultat.
 \finpreuve
 
 % [R62]
