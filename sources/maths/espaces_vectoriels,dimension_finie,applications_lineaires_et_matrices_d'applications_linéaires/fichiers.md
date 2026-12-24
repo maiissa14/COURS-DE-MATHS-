@@ -7,3 +7,4 @@
 | L5 | dim finie . .pdf | Maths MPSI-MP2I, 6e éd. : dimension finie | toutes (24 pages) |
 | L6 | dim finie 2 .pdf | Mathématiques PTSI, Ellipses 2021 (Nguyen et al.) : dimension finie | toutes (12 pages) |
 | L7 | ev dim finie appli 3.pdf | Exo7 : espaces vectoriels, dimension finie, applications linéaires | toutes (67 pages) |
+| L8 | ev dim finie 4.pdf | Cours : espaces vectoriels et dimension finie | toutes (15 pages) |
