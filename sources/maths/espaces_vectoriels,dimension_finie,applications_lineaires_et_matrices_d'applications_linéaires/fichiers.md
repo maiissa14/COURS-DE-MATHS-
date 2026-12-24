@@ -15,3 +15,4 @@
 | L13 | matrices dappli ..pdf | Maths MPSI-MP2I, 6e éd. : matrices d'applications linéaires | toutes (27 pages) |
 | L14 | matrices dappli 2 .pdf | Maths Tout-en-un PTSI, 2e édition (Deschamps et al.) : matrices d'applications linéaires | toutes (23 pages) |
 | L15 | matrices dappli 3 .pdf | Exo7 : matrices et applications linéaires | toutes (24 pages) |
+| L16 | matrices dappli 4.pdf | Cours : représentation matricielle des applications linéaires | toutes (12 pages) |
