@@ -1,0 +1,87 @@
+\partieannexe{VIII}{Polynômes d'endomorphismes et de matrices carrées}
+
+% [R403]
+\exemple{Indice de nilpotence de l'endomorphisme nul}{R403}
+L'endomorphisme nul est nilpotent. Si $E\neq\{0_E\}$, son indice de nilpotence vaut $1$.
+
+% [R404]
+\exemple{Matrices élémentaires nilpotentes}{R404}
+Pour tout $(i,j)\in\intn{1}{n}^2$ tel que $i\neq j$, la matrice élémentaire $E_{i,j}$ est non nulle et vérifie $E_{i,j}^2=0_n$ : elle est donc nilpotente d'indice $2$.
+
+% [R405]
+\exemple{Deux matrices $3\times3$ nilpotentes d'indice 3}{R405}
+Les matrices
+\[A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\quad\text{et}\quad B=\begin{pmatrix}2&-1&2\\-1&1&-1\\-3&2&-3\end{pmatrix}\]
+vérifient
+\[A^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}\quad\text{et}\quad B^2=\begin{pmatrix}-1&1&-1\\0&0&0\\1&-1&1\end{pmatrix},\quad\text{puis}\quad A^3=B^3=0_3.\]
+Elles sont donc nilpotentes d'indice $3$.
+
+% [R406]
+\exemple{Une matrice $4\times4$ nilpotente d'indice 2}{R406}
+La matrice
+\[A=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix}\]
+est non nulle et vérifie $A^2=0_4$. Elle est donc nilpotente d'indice $2$.
+
+% [R408]
+\exemple{Dérivation sur les polynômes de degré au plus $n$}{R408}
+Dans $\K_n[X]$, considérons la dérivation $D:P\mapsto P'$. On a $\forall P\in\K_n[X],\ D^{n+1}(P)=P^{(n+1)}=0$, et $D^n(X^n)=n!\neq0$. Par conséquent, $D^{n+1}=0$ et $D^n\neq0$ : $D$ est nilpotent d'indice $n+1$.
+
+% [R424]
+\exemple{Un endomorphisme sans polynôme annulateur non nul (hors programme PT)}{R424}
+Dans $E=\K[X]$, considérons l'endomorphisme $f:P\mapsto XP$. Pour tout $n\in\N$, la famille $(\mathrm{id}_E(1),f(1),\dots,f^n(1))$, qui n'est rien d'autre que $(1,X,\dots,X^n)$, est libre. Par conséquent, la famille $(\mathrm{id}_E,f,\dots,f^n)$ est libre également, ce qui entraîne que $f$ ne possède pas de polynôme annulateur de degré au plus $n$. Puisque $n$ a été pris quelconque dans $\N$, cela prouve que $f$ ne possède aucun polynôme annulateur non nul.
+
+% [R426]
+\exemple{Calcul d'un inverse avec un polynôme annulateur (hors programme PT)}{R426}
+Supposons que $f\in\mathcal{L}(E)$ vérifie $f^3-2f^2+4f-5\,\mathrm{id}_E=0$. On a alors $f\circ(f^2-2f+4\,\mathrm{id}_E)=5\,\mathrm{id}_E$, c'est-à-dire
+\[f\circ\left(\frac{f^2-2f+4\,\mathrm{id}_E}{5}\right)=\mathrm{id}_E.\]
+Puisque $f$ et $\frac15(f^2-2f+4\,\mathrm{id}_E)$ commutent, $f$ est bijectif et $f^{-1}=\frac15(f^2-2f+4\,\mathrm{id}_E)$.
+
+% [R430]
+\exemple{Polynôme minimal d'une homothétie (hors programme PT)}{R430}
+Si $E\neq\{0_E\}$, alors, pour $\lambda\in\K$, l'homothétie $\lambda\,\mathrm{id}_E$ admet $X-\lambda$ comme polynôme minimal.
+
+% [R431]
+\exemple{Polynôme minimal d'un projecteur (hors programme PT)}{R431}
+Dans cet exemple, $p$ désigne un projecteur. Un projecteur $p\in\mathcal{L}(E)$ vérifiant $p^2=p$, ou encore $p^2-p=0$, il possède $X^2-X$ comme polynôme annulateur. Par conséquent, le polynôme minimal de $p$, étant un diviseur unitaire de $X^2-X=X(X-1)$, vaut $X$, $X-1$ ou $X^2-X$. Dans le cas où $p\neq0$ et $p\neq\mathrm{id}_E$, on a $\pi_p=X^2-X$.
+
+% [R432]
+\exemple{Polynôme minimal d'une symétrie (hors programme PT)}{R432}
+Sur le même principe, une symétrie $s\in\mathcal{L}(E)$ vérifie $s^2-\mathrm{id}_E=0$, donc possède $X^2-1$ comme polynôme annulateur. Si de plus $s\neq\pm\,\mathrm{id}_E$, alors $\pi_s=X^2-1$.
+
+% [R433]
+\exemple{Polynôme minimal d'un endomorphisme nilpotent (hors programme PT)}{R433}
+Un endomorphisme $f\in\mathcal{L}(E)$ est nilpotent s'il admet un polynôme annulateur de la forme $X^k$ avec $k\in\N^*$. Alors, le polynôme minimal en étant un diviseur unitaire, il est de la forme $\pi_f=X^p$ avec $p\in\N$. Il est alors immédiat que $p$ est l'indice de nilpotence de $f$.
+
+% [R434]
+\exemple{Polynôme minimal d'une matrice compagnon (hors programme PT)}{R434}
+Soit $(a_0,\dots,a_{d-1})\in\K^d$. Considérons la matrice compagnon du polynôme $P=X^d-\sum_{k=0}^{d-1}a_kX^k$ :
+\[A=\begin{pmatrix}0&&(0)&a_0\\1&\ddots&&\vdots\\&\ddots&0&\vdots\\(0)&&1&a_{d-1}\end{pmatrix}.\]
+Montrons que le polynôme minimal de $A$ est $\pi_A=P$. On sait que $\pi_A=\pi_{f_A}$, où $f_A$ est l'endomorphisme de $\K^d$ canoniquement associé à $A$.
+\begin{itemize}
+\item En notant $\mathcal{B}=(e_1,\dots,e_d)$ la base canonique de $\K^d$, on a $\mathcal{B}=(e_1,f_A(e_1),\dots,f_A^{d-1}(e_1))$. Par liberté de cette famille, on déduit que la famille $(\mathrm{id}_{\K^d},f_A,\dots,f_A^{d-1})$ est libre. Par conséquent, $\pi_{f_A}$ est de degré au moins $d$.
+\item Le polynôme $P$ étant unitaire et de degré $d$, pour conclure que $\pi_{f_A}=P$, il suffit de prouver que $P$ est annulateur de $f_A$, ce qui peut se faire en prouvant que l'endomorphisme $P(f_A)$ est nul sur la base $\mathcal{B}$. C'est le cas car, par définition de $P$, $P(f_A)(e_1)=0$, puis
+\[\forall k\in\intn{1}{d},\quad P(f_A)(e_k)=P(f_A^{k-1}(e_1))=f_A^{k-1}\big(\underbrace{P(f_A)(e_1)}_{=0}\big)=0.\]
+\end{itemize}
+
+% [R437]
+\exemple{Calcul des puissances de $f$ (hors programme PT)}{R437}
+Supposons que $f\in\mathcal{L}(E)$ admette comme polynôme minimal $\pi_f=X^2-3X+2$. Alors la famille $(\mathrm{id}_E,f)$ est une base de $\K[f]$. Pour $n\in\N$, déterminons l'expression de $f^n$ dans cette base. Écrivons la division euclidienne de $X^n$ par $\pi_f$ :
+\[X^n=\pi_fQ+R\quad\text{avec}\quad\deg R<2.\qquad(\star)\]
+En évaluant cette relation en $f$, cela donne $f^n=R(f)$. Pour déterminer $R$, remarquons que $\pi_f(1)=\pi_f(2)=0$. La relation $(\star)$ donne alors $R(1)=1$ et $R(2)=2^n$, ce qui permet de déterminer $R$ puisque $\deg R\le1$. On obtient $R=(2^n-1)X+(2-2^n)$, puis
+\[f^n=(2-2^n)\,\mathrm{id}_E+(2^n-1)f.\]
+
+% [R440]
+\exemple{Suites récurrentes linéaires d'ordre 2 (hors programme PT)}{R440}
+Soit $(a,b)\in\K^2$. Si l'on note $\mathcal{S}$ l'ensemble des suites $u$ telles que $\forall n\in\N,\ u_{n+2}=au_{n+1}+bu_n$, alors on a $S=\mathrm{Ker}(P(T))$ avec $P=X^2-aX-b$ et $T:\K^{\N}\to\K^{\N}$, $u\mapsto(u_{n+1})_{n\in\N}$.
+
+Si le polynôme $P$ a deux racines distinctes $r_1$ et $r_2$, alors $P=(X-r_1)(X-r_2)$ ; les polynômes $X-r_1$ et $X-r_2$ étant premiers entre eux, le lemme des noyaux donne
+\[\mathcal{S}=\mathrm{Ker}(T-r_1\,\mathrm{id})\oplus\mathrm{Ker}(T-r_2\,\mathrm{id})=\{(\lambda r_1^n+\mu r_2^n)_{n\in\N}\mid(\lambda,\mu)\in\K^2\}.\]
+On retrouve ainsi le résultat obtenu en première année.
+
+% [R441]
+\exemple{Équation différentielle linéaire d'ordre 2 (hors programme PT)}{R441}
+Soit $(a,b)\in\K^2$. Considérons l'ensemble $\mathcal{S}$ des fonctions $y$ deux fois dérivables sur $\R$ telles que $y''+ay'+by=0$. Il est aisé de montrer que tout élément de $\mathcal{S}$ est de classe $\mathcal{C}^{\infty}$ sur $\R$. Ainsi, $\mathcal{S}$ est le noyau de l'endomorphisme $Q(D)$, avec $Q=X^2+aX+b$ et $D:\mathcal{C}^{\infty}(\R,\K)\to\mathcal{C}^{\infty}(\R,\K)$, $y\mapsto y'$.
+
+Si le polynôme $Q$ a deux racines distinctes $r_1$ et $r_2$, alors le lemme des noyaux donne
+\[\mathcal{S}=\mathrm{Ker}(D-r_1\,\mathrm{id})\oplus\mathrm{Ker}(D-r_2\,\mathrm{id})=\{x\mapsto\lambda e^{r_1x}+\mu e^{r_2x}\mid(\lambda,\mu)\in\K^2\}.\]
+On retrouve donc le résultat obtenu en première année.

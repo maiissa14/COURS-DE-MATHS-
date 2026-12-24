@@ -1,0 +1,24 @@
+\partieannexe{VIII}{Polynômes d'endomorphismes et de matrices carrées}
+
+% [R425]
+\begin{methode}{Inverser un endomorphisme avec un polynôme annulateur (hors programme PT)}{R425}
+\seraccrocheA{VIII.C.1}
+\Pour montrer qu'un endomorphisme $f$ est bijectif et calculer son inverse, lorsque $f$ admet un polynôme annulateur $P\in\K[X]$ dont $0$ n'est pas racine (c'est-à-dire ayant un terme constant non nul) :
+\begin{enumerate}
+\item écrire $P=\alpha+XQ$ avec $\alpha\in\K^*$ ;
+\item évaluer en $f$ : $\underbrace{P(f)}_{=0}=\alpha\,\mathrm{id}_E+f\circ Q(f)$, puis $f\circ\dfrac{-Q(f)}{\alpha}=\mathrm{id}_E$ ;
+\item les endomorphismes $f$ et $-\dfrac{Q(f)}{\alpha}$ commutent (ce sont deux polynômes en $f$) : $f$ est donc bijectif et $f^{-1}=-\dfrac{Q(f)}{\alpha}$.
+\end{enumerate}
+\end{methode}
+
+% [R436]
+\begin{methode}{Exprimer un polynôme en \texorpdfstring{$f$}{f} par division euclidienne (hors programme PT)}{R436}
+\seraccrocheA{VIII.C.3}
+\Pour exprimer $P(f)$, avec $P\in\K[X]$, lorsque $f$ admet un polynôme minimal de degré $d$ :
+\begin{enumerate}
+\item écrire la division euclidienne de $P$ par $\pi_f$ : $P=\pi_fQ+R$ avec $\deg R<d$ ;
+\item évaluer en $f$ : $P(f)=R(f)$ ;
+\item la connaissance du reste $R$ donne alors la décomposition de $P(f)$ dans la base $(\mathrm{id}_E,f,\dots,f^{d-1})$ de $\K[f]$.
+\end{enumerate}
+\rubrique{Cas d'un polynôme annulateur quelconque.} Si l'on dispose d'un polynôme annulateur de $f$ de degré $d$, même s'il ne s'agit pas du polynôme minimal, la technique précédente s'applique : $R(f)$ est alors une expression de $P(f)$ comme combinaison linéaire de $\mathrm{id}_E,f,\dots,f^{d-1}$ (sans propriété d'unicité de l'écriture, car \emph{a priori} $(\mathrm{id}_E,f,\dots,f^{d-1})$ n'est pas une base de $\K[f]$).
+\end{methode}

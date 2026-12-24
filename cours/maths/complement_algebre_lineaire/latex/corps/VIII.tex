@@ -1,0 +1,268 @@
+\section{Polynômes d'endomorphismes et de matrices carrées}
+
+Cette partie étudie les endomorphismes et matrices nilpotents, puis les polynômes d'endomorphismes et de matrices carrées.
+
+\subsection{Endomorphismes et matrices nilpotents}
+
+\subsubsection{Définition et premières propriétés}
+
+% [R400]
+\begin{encadre}{Remarque}
+Les itérés $f^k$, $k\in\N$, d'un endomorphisme $f\in\mathcal{L}(E)$ ont été définis en III.A.1. On dispose des règles de compatibilité suivantes :
+\[\forall (k,\ell)\in\N^2,\quad f^k\circ f^\ell=f^\ell\circ f^k=f^{k+\ell}.\]
+Tout cela s'adapte à une matrice $A\in\mathcal{M}_n(\K)$ en remplaçant la composition par le produit matriciel (avec $A^0=I_n$).
+\end{encadre}
+
+% [R401]
+\begin{defn}{Nilpotence, indice de nilpotence}{R401}
+Soit $f\in\mathcal{L}(E)$. On dit que $f$ est \textbf{nilpotent} lorsqu'il existe $k\in\N$ tel que $f^k=0$. Le plus petit de ces entiers est alors appelé \textbf{indice de nilpotence} de $f$.
+
+On a la même définition pour une matrice carrée $A\in\mathcal{M}_n(\K)$.
+\end{defn}
+
+% [R402]
+\begin{encadre}{Remarques}
+\begin{itemize}
+\item Si $f$ est injectif, alors, comme composée d'injections, chaque itéré de $f$ l'est aussi. De même, si $f$ est surjectif, chaque itéré de $f$ l'est aussi. Par conséquent, si $E\neq\{0_E\}$, un endomorphisme nilpotent n'est ni injectif ni surjectif.
+\item On rappelle que $f^0=\mathrm{id}_E$. Par conséquent, sauf si $E=\{0_E\}$, un indice de nilpotence vaut au moins $1$.
+\item Si $f$ est nilpotent d'indice $p$, alors, par linéarité de $f$, on a $\forall k\ge p,\ f^k=0$.
+\item Étudier la nilpotence d'une matrice $A\in\mathcal{M}_n(\K)$ revient à étudier la nilpotence de son endomorphisme canoniquement associé.
+\end{itemize}
+\end{encadre}
+
+% [R403]
+\renvoiexemple{R403}{indice de nilpotence de l'endomorphisme nul}
+
+% [R404]
+\renvoiexemple{R404}{matrices élémentaires nilpotentes}
+
+% [R405]
+\renvoiexemple{R405}{deux matrices $3\times3$ nilpotentes d'indice 3}
+
+% [R406]
+\renvoiexemple{R406}{une matrice $4\times4$ nilpotente d'indice 2}
+
+% [R407]
+\begin{encadre}{Mise en garde}
+La matrice $A$ de l'exemple de la page~\pageref{ex:R405} et celle de l'exemple de la page~\pageref{ex:R406} sont toutes les deux de rang $2$, mais n'ont pas le même indice de nilpotence. Il n'y a donc pas de lien immédiat entre le rang et l'indice de nilpotence.
+\end{encadre}
+
+% [R408]
+\renvoiexemple{R408}{la dérivation sur les polynômes de degré au plus $n$}
+
+% [R409]
+\begin{encadre}{Mise en garde}
+En revanche, la dérivation $D$, en tant qu'endomorphisme de $\K[X]$, vérifie $\forall P\in\K[X],\ \exists n\in\N,\ D^n(P)=0$, mais n'est pas nilpotente, car pour tout $n\in\N$ on a $D^n\neq0$ (par exemple, $D^n(X^n)\neq0$).
+\end{encadre}
+
+% [R410]
+\begin{encadre}{Remarque}
+Soient $f\in\mathcal{L}(E)$ et $p\in\N$. Si $f^p=0$, alors $\mathrm{id}_E-f$ est bijectif et
+\[(\mathrm{id}_E-f)^{-1}=\sum_{k=0}^{p-1}f^k.\]
+\end{encadre}
+\principe{calculer $(\mathrm{id}_E-f)\circ\sum_{k=0}^{p-1}f^k$, qui vaut $\mathrm{id}_E-f^p$ ; utiliser $f^p=0$, puis la commutation des deux facteurs.}
+\renvoipreuve{R410}
+
+\subsubsection{Indice de nilpotence et dimension}
+
+% [R411]
+\begin{thm}{Majoration de l'indice de nilpotence}{R411}
+On suppose $E$ de dimension finie $n\in\N^*$.
+\begin{itemize}
+\item Si $f\in\mathcal{L}(E)$ est nilpotent d'indice $p$, alors $p\le n$.
+\item Si $A\in\mathcal{M}_n(\K)$ est nilpotente, alors son indice de nilpotence vaut au plus $n$, et donc $A^n=0$.
+\end{itemize}
+\end{thm}
+\principe{choisir $x\in E\setminus\mathrm{Ker}(f^{p-1})$ ; montrer que la famille $(x,f(x),\dots,f^{p-1}(x))$ est libre ; comparer son cardinal $p$ à la dimension $n$.}
+\renvoipreuve{R411}
+
+% [R412]
+\begin{encadre}{Vocabulaire}
+On suppose $E$ de dimension $n$. On dit qu'un endomorphisme nilpotent de $E$ est d'\textbf{indice maximal} lorsque son indice de nilpotence vaut $n$.
+\end{encadre}
+
+\begin{propriete}{Endomorphisme nilpotent d'indice maximal}{R412}
+On suppose $E$ de dimension $n\in\N^*$. Soient $f\in\mathcal{L}(E)$ nilpotent d'indice maximal et $x\in E\setminus\mathrm{Ker}(f^{n-1})$. Alors la famille $(x,f(x),\dots,f^{n-1}(x))$ est une base de $E$, et la matrice de $f$ dans cette base est
+\[\begin{pmatrix}0&\cdots&\cdots&0\\1&\ddots&&\vdots\\&\ddots&\ddots&\vdots\\(0)&&1&0\end{pmatrix}.\]
+\end{propriete}
+\principe{justifier l'existence de $x$ par $f^{n-1}\neq0$ ; en déduire que la famille est libre ; conclure avec son cardinal, puis lire les images des vecteurs de la base.}
+\renvoipreuve{R412}
+
+% [R413]
+\begin{defn}{Matrice triangulaire stricte}{R413}
+Soit $A\in\mathcal{M}_n(\K)$. On dit que $A$ est \textbf{triangulaire inférieure stricte} lorsqu'elle est triangulaire inférieure à coefficients diagonaux tous nuls. De même, on dit que $A$ est \textbf{triangulaire supérieure stricte} lorsqu'elle est triangulaire supérieure à coefficients diagonaux tous nuls.
+\end{defn}
+
+% [R414]
+\begin{encadre}{Remarque}
+Toute matrice triangulaire supérieure stricte ou inférieure stricte est nilpotente. Ce résultat sera vu dans le chapitre de réduction.
+\end{encadre}
+
+\subsection{Substitution polynomiale (hors programme PT)}
+
+\subsubsection{Polynômes d'un endomorphisme, d'une matrice}
+
+% [R415]
+\begin{defn}{Polynôme d'endomorphisme, polynôme de matrice (hors programme PT)}{R415}
+Soit $P=\sum_{k=0}^{m}a_kX^k\in\K[X]$, et soient $f\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item On note $P(f)$ l'endomorphisme $P(f)=\sum_{k=0}^{m}a_kf^k=a_0\,\mathrm{id}_E+a_1f+\dots+a_mf^m\in\mathcal{L}(E)$.
+\item On note $P(A)$ la matrice $P(A)=\sum_{k=0}^{m}a_kA^k=a_0I_n+a_1A+\dots+a_mA^m\in\mathcal{M}_n(\K)$.
+\end{itemize}
+On appelle \textbf{polynôme en $f$} tout endomorphisme de la forme $P(f)$, et \textbf{polynôme en $A$} toute matrice de la forme $P(A)$, avec $P\in\K[X]$. L'ensemble des polynômes en $f$ (respectivement en $A$) est noté $\K[f]$ (respectivement $\K[A]$).
+\end{defn}
+
+% [R416]
+\begin{thm}{Morphismes de substitution (hors programme PT)}{R416}
+Soient $f\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. Les deux applications
+\[\K[X]\to\mathcal{L}(E),\ P\mapsto P(f)\qquad\text{et}\qquad\K[X]\to\mathcal{M}_n(\K),\ P\mapsto P(A)\]
+sont des morphismes d'algèbres.
+\end{thm}
+\principe{pour la première application, $1(f)=\mathrm{id}_E$ et la linéarité de $f\mapsto P(f)$ sont immédiates ; il reste à vérifier que $\forall(P,Q)\in\K[X]^2,\ P(f)\circ Q(f)=(PQ)(f)$.}
+\renvoipreuve{R416}
+
+% [R417]
+\begin{corol}{Commutation des polynômes (hors programme PT)}{R417}
+Soient $f\in\mathcal{L}(E)$, $A\in\mathcal{M}_n(\K)$ et $(P,Q)\in\K[X]^2$. Puisque $PQ=QP$, les endomorphismes $P(f)$ et $Q(f)$ commutent, et les matrices $P(A)$ et $Q(A)$ commutent.
+\end{corol}
+
+\subsubsection{Sous-espace cyclique et matrice compagnon}
+
+Le sous-espace cyclique $E_x$ engendré par un vecteur $x$ a été défini en V.A.1.
+
+% [R418]
+\begin{thm}{Base d'un sous-espace cyclique (hors programme PT)}{R418}
+On suppose $E$ de dimension finie. Soient $f\in\mathcal{L}(E)$, $x\in E\setminus\{0_E\}$ et
+\[E_x=\mathrm{Vect}\{f^k(x)\mid k\in\N\}=\{P(f)(x)\mid P\in\K[X]\}.\]
+Soit $d$ le plus grand entier tel que la famille $(x,f(x),\dots,f^{d-1}(x))$ soit libre (on a $d\ge1$ car $x\neq0_E$, et $d\le\dim(E)$). Alors $\mathcal{B}=(x,f(x),\dots,f^{d-1}(x))$ est une base de $E_x$.
+\end{thm}
+\principe{écrire $f^d(x)$ comme combinaison linéaire de $\mathcal{B}$, ce qui fournit un polynôme $P$ de degré $d$ tel que $P(f)(x)=0_E$ ; effectuer la division euclidienne de $X^\ell$ par $P$ ; en déduire que $\mathcal{B}$ est génératrice.}
+\renvoipreuve{R418}
+
+% [R419]
+\begin{encadre}{Remarque (hors programme PT)}
+Avec les notations précédentes, on a $E_x=\{R(f)(x)\mid R\in\K_{d-1}[X]\}$.
+\end{encadre}
+
+\begin{defn}{Matrice compagnon (hors programme PT)}{R419}
+Avec les notations précédentes, soit $(a_0,\dots,a_{d-1})\in\K^d$ tel que $f^d(x)=\sum_{k=0}^{d-1}a_kf^k(x)$. Dans la base $\mathcal{B}$ de $E_x$, l'endomorphisme induit par $f$ sur $E_x$ a pour matrice
+\[\begin{pmatrix}0&&(0)&a_0\\1&\ddots&&\vdots\\&\ddots&0&\vdots\\(0)&&1&a_{d-1}\end{pmatrix}.\]
+Une telle matrice s'appelle \textbf{matrice compagnon} du polynôme $X^d-\sum_{k=0}^{d-1}a_kX^k$.
+\end{defn}
+
+\subsection{Polynômes annulateurs (hors programme PT)}
+
+Ce qui suit est énoncé pour un endomorphisme $f\in\mathcal{L}(E)$, mais s'adapte sans difficulté à une matrice $A\in\mathcal{M}_n(\K)$.
+
+\subsubsection{Idéal annulateur}
+
+% [R420]
+\begin{defn}{Polynôme annulateur (hors programme PT)}{R420}
+Soit $f\in\mathcal{L}(E)$. On dit qu'un polynôme $P\in\K[X]$ est \textbf{annulateur} de $f$ lorsque $P(f)=0$.
+\end{defn}
+
+% [R421]
+\begin{propriete}{Idéal annulateur (hors programme PT)}{R421}
+Soit $f\in\mathcal{L}(E)$. L'ensemble des polynômes annulateurs de $f$ est un idéal de $\K[X]$. On l'appelle l'\textbf{idéal annulateur} de $f$.
+\end{propriete}
+\principe{reconnaître cet ensemble comme le noyau du morphisme $P\mapsto P(f)$.}
+\renvoipreuve{R421}
+
+% [R422]
+\begin{encadre}{Remarques (hors programme PT)}
+\begin{itemize}
+\item Si $E\neq\{0_E\}$, alors pour tout $f\in\mathcal{L}(E)$ on a $1(f)=\mathrm{id}_E\neq0$ ; par conséquent, l'idéal annulateur de $f$ n'est pas égal à $\K[X]$.
+\item Si $E$ est de dimension finie $n$, alors $\dim(\mathcal{L}(E))=n^2$. Par conséquent, la famille $(\mathrm{id}_E,f,\dots,f^{n^2})$, de cardinal $n^2+1$, est liée. Cela garantit l'existence d'un polynôme annulateur non nul de $f$ (de degré au plus $n^2$), autrement dit que l'idéal annulateur de $f$ est non nul (c'est-à-dire non réduit à $\{0\}$). On verra, comme conséquence du théorème de Cayley-Hamilton, que $f$ admet un polynôme annulateur de degré $n$.
+\end{itemize}
+\end{encadre}
+
+% [R423]
+\begin{encadre}{Mise en garde (hors programme PT)}
+En revanche, dans un espace de dimension infinie, rien ne garantit \emph{a priori} l'existence d'un polynôme annulateur non nul.
+\end{encadre}
+
+% [R424]
+\renvoiexemple{R424}{un endomorphisme sans polynôme annulateur non nul}
+
+% [R425]
+\renvoimethode{R425}{inverser un endomorphisme avec un polynôme annulateur}
+
+% [R426]
+\renvoiexemple{R426}{calcul d'un inverse avec un polynôme annulateur}
+
+\subsubsection{Polynôme minimal}
+
+On rappelle que, dans $\K[X]$, tout idéal est de la forme $R\,\K[X]$ avec $R\in\K[X]$.
+
+% [R427]
+\begin{defn}{Polynôme minimal (hors programme PT)}{R427}
+Soit $f\in\mathcal{L}(E)$. On suppose que l'idéal annulateur de $f$ est non trivial (c'est-à-dire que $f$ possède un polynôme annulateur non nul). On appelle \textbf{polynôme minimal} de $f$, et l'on note $\pi_f$, le générateur unitaire de l'idéal annulateur de $f$.
+\end{defn}
+
+% [R428]
+\begin{propriete}{Multiples du polynôme minimal (hors programme PT)}{R428}
+Soit $f\in\mathcal{L}(E)$. Si $f$ admet un polynôme minimal, alors tout polynôme annulateur de $f$ en est un multiple.
+\end{propriete}
+
+% [R429]
+\begin{encadre}{Remarque (hors programme PT)}
+Si $E$ est de dimension finie et si $A\in\mathcal{M}_n(\K)$ représente $f\in\mathcal{L}(E)$ dans une base, alors $\pi_A=\pi_f$.
+\end{encadre}
+
+% [R430]
+\renvoiexemple{R430}{polynôme minimal d'une homothétie}
+
+% [R431]
+\renvoiexemple{R431}{polynôme minimal d'un projecteur}
+
+% [R432]
+\renvoiexemple{R432}{polynôme minimal d'une symétrie}
+
+% [R433]
+\renvoiexemple{R433}{polynôme minimal d'un endomorphisme nilpotent}
+
+% [R434]
+\renvoiexemple{R434}{polynôme minimal d'une matrice compagnon}
+
+\subsubsection{Base de l'algèbre des polynômes en un endomorphisme}
+
+% [R435]
+\begin{thm}{\texorpdfstring{Base de $\K[f]$}{Base de K[f]} (hors programme PT)}{R435}
+Soit $f\in\mathcal{L}(E)$. On suppose que $f$ admet un polynôme minimal $\pi_f$ et l'on note $d$ son degré. Alors la famille $(\mathrm{id}_E,f,\dots,f^{d-1})$ est une base de $\K[f]$.
+\end{thm}
+\principe{considérer $\varphi:P\mapsto P(f)$, dont le noyau est formé des multiples de $\pi_f$ ; montrer par division euclidienne que $\K_{d-1}[X]$ en est un supplémentaire ; transporter la base canonique de $\K_{d-1}[X]$ sur $\mathrm{Im}(\varphi)=\K[f]$.}
+\renvoipreuve{R435}
+
+% [R436]
+\renvoimethode{R436}{exprimer un polynôme en $f$ par division euclidienne}
+
+% [R437]
+\renvoiexemple{R437}{calcul des puissances de $f$}
+
+\subsection{Lemme de décomposition des noyaux (hors programme PT)}
+
+\subsubsection{Énoncé}
+
+% [R438]
+\begin{thm}{Lemme de décomposition des noyaux (hors programme PT)}{R438}
+Soient $f\in\mathcal{L}(E)$, $r\in\N^*$ et $P_1,\dots,P_r$ des polynômes de $\K[X]$ deux à deux premiers entre eux. Alors, en notant $P=\prod_{k=1}^{r}P_k$, on a
+\[\mathrm{Ker}(P(f))=\bigoplus_{k=1}^{r}\mathrm{Ker}(P_k(f)).\]
+\end{thm}
+\principe{traiter le cas $r=2$ grâce à la relation de Bézout ; effectuer ensuite une récurrence sur $r$.}
+\renvoipreuve{R438}
+
+% [R439]
+\begin{corol}{Décomposition associée à un polynôme annulateur (hors programme PT)}{R439}
+Soient $f\in\mathcal{L}(E)$ et $P$ un polynôme annulateur non nul de $f$. Si $P=\prod_{k=1}^{r}P_k$ avec $P_1,\dots,P_r$ deux à deux premiers entre eux, alors
+\[E=\bigoplus_{k=1}^{r}\mathrm{Ker}(P_k(f)).\]
+\end{corol}
+
+\subsubsection{Applications}
+
+Le lemme des noyaux permet de retrouver des résultats de première année sur les suites récurrentes et les équations différentielles.
+
+% [R440]
+\renvoiexemple{R440}{suites récurrentes linéaires d'ordre 2}
+
+% [R441]
+\renvoiexemple{R441}{équation différentielle linéaire d'ordre 2}
