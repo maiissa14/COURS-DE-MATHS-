@@ -36,3 +36,26 @@ Toutes les pages 1-40 ont été relues et retranscrites à partir de l'image (l'
 - [FIGURE p.37 : symétrie centrale $f(u)=-u$ et homothétie $f_\lambda(u)=\lambda\cdot u$]
 - [FIGURE p.37 : projection sur $F$ parallèlement à $G$ : $u=v+w$, $v=p(u)$]
 - [FIGURE p.38 : projection du point $(x,y,z)$ sur le plan $F$ parallèlement à la droite $G$]
+
+# Signalements : conversion L7 (suite, pages 41-67)
+
+Toutes les pages 41-67 ont été relues et retranscrites à partir de l'image. Aucune page illisible ; la page 64 est blanche dans la source. En-têtes courants non recopiés.
+
+## Erreurs et incohérences de la source (recopiées telles quelles)
+- ERREUR | Rn | (à attribuer) | L7 p.49 | « toute famille inclue dans une famille libre » | incluse | faute d'orthographe
+- ERREUR | Rn | (à attribuer) | L7 p.55 | « est construite partir de » | est construite à partir de | mot manquant
+- ERREUR | Rn | (à attribuer) | L7 p.59 | « alors elle vraie au rang n » | alors elle est vraie au rang n | mot manquant
+- ERREUR | Rn | (à attribuer) | L7 p.60 | « étant lui même » | lui-même | trait d'union manquant
+- ERREUR | Rn | (à attribuer) | L7 p.67 | « il suffit de montrer v1 est combinaison linéaire » | montrer que v1 est | mot manquant
+- ERREUR | Rn | (à attribuer) | L7 p.67 | « l’opération C_i ← C_i + Σ_{i≠j} λ_j C_j » | somme sur j ≠ i | l'indice de sommation est j
+
+## Remarque
+- p.59 : la source qualifie elle-même la démonstration du lemme 1 de « hors-programme » (à confronter aux programmes officiels).
+
+## Figures (non reproduites)
+- [FIGURE p.41 : projection sur $F$ parallèlement à $G$ : droites $F$ et $G$, vecteur $u$ décomposé en $w$ sur $G$ et $v=p(u)$ sur $F$]
+- [FIGURE p.48 : une droite passant par $0$ portant les deux vecteurs colinéaires $v_1$ et $v_2$]
+- [FIGURE p.48 : repère $(e_1,e_2,e_3)$ de l'espace et trois vecteurs coplanaires $v_1$, $v_2$, $v_3$]
+- [FIGURE p.51 : décomposition $v=\lambda_1v_1+\lambda_2v_2$ d'un vecteur du plan suivant $v_1$, $v_2$ (parallélogramme)]
+- [FIGURE p.52 : dans le plan, $v=\lambda_1v_1+\lambda_2v_2$ décomposé sur $(v_1,v_2)$ et sur la base canonique $(e_1,e_2)$]
+- [FIGURE p.52 : les trois vecteurs $e_1$, $e_2$, $e_3$ de la base canonique de l'espace]
