@@ -37,3 +37,25 @@ ERREUR | R251 | corps/VIII.tex | L2 p.13 | dans Mat(u), premier coefficient sur-
 
 ## Figures
 FIGURE | corps/VIII.tex | R241 | VIII.C.2 | après le théorème R240 (et son renvoi à la preuve) | L2 p.10 (même schéma p.12) | schéma du bloc triangulaire T_i : λ_i sur la diagonale, triangle grisé au-dessus, rien en dessous
+
+## Relance : lignes R335 à R345
+
+### Énoncés complétés
+- R338 (L9 p.23-24) : ajout des tailles A ∈ M_p(K), B ∈ M_{n−p}(K), C ∈ M_{p,n−p}(K), 1 ≤ p ≤ n−1 (contexte : « A ∈ M_p(K) », matrice triangulaire par blocs carrée).
+- R341 (L9 p.29) : E de dimension finie n (contexte p.24 : début de la section IV de L9).
+- R342 (L9 p.30) : χ_u scindé rappelé dans la remarque.
+
+### Points à vérifier
+- R343 (L9 p.35) : même argument que la preuve de L2 (R236 : χ_u = produit des χ des induits, χ de l'induit sur F_λ égal à (X−λ)^{dim F_λ}) ; non répétée, balise ajoutée à côté de R236. Différences de détail non reprises : L9 utilise la décomposition complète en tous les F_λ (au lieu de F_λ ⊕ Ker Q(u)) et la nilpotence de u_λ − λ id (au lieu de l'unicité de la valeur propre).
+- R340 : la preuve établit (i) ⟺ (iii) ; l'équivalence avec (ii) (corollaire 40 de L9) n'y est pas démontrée à part. Elle complète le point « R233 : pas de preuve détaillée » ci-dessus, qui n'est plus d'actualité.
+- R335, R336, R341 : preuves de résultats d'autres parties (R50, R313, R169), citées « Résultat n » faute de connaître la nature de l'énoncé ; références à e:R50, e:R169, e:R208, e:R313, e:R226 non vérifiées (autres fichiers non ouverts). R341 : l'énoncé prouvé est la proposition 41 de L9, à comparer à la formulation de R169.
+- R345 : l'unicité, renvoyée par L9 à l'exercice 3.35, n'est pas reprise (elle figure dans la preuve de R249).
+- R337 : la ligne « généralise R99 » n'est pas mentionnée dans le cours.
+
+### Changements de notation
+- R335 : p valeurs propres → r.
+- R337 : ordre N → q ; S_n → 𝔖_n (S_n désigne les matrices symétriques) ; base (e_j) → (ε_j) ; Id → id.
+- R338, R339 : transposée en ^⊤ ; p est la taille du bloc A (changement local).
+- R340 : polynôme Π → P ; matrices de passage P, Q → S, S'.
+- R344 : matrice de passage P → S ; inconnue X → Y.
+- R345 : d, n → δ, ν.

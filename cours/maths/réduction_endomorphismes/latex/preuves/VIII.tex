@@ -17,6 +17,13 @@ $\bullet$ Montrons enfin que $\mathrm{Ker}\big((P_1P_2)(u)\big)\subset\mathrm{Ke
 Ainsi $x_1\in\mathrm{Ker}(P_2(u))$ et $x_2\in\mathrm{Ker}(P_1(u))$.
 \finpreuve
 
+% [R335]
+\preuve{Résultat~\ref{e:R50}, par le lemme des noyaux (hors programme PTSI et PT)}{R335}
+Soient $\lambda_1,\ldots,\lambda_r$ des valeurs propres de $u$ deux à deux distinctes. Les polynômes $X-\lambda_1,\ldots,X-\lambda_r$ sont premiers entre eux deux à deux, puisqu'irréductibles, unitaires et distincts. En posant $P=(X-\lambda_1)\cdots(X-\lambda_r)$, le lemme des noyaux (théorème~\ref{e:R226}) donne
+\[\mathrm{Ker}\big(P(u)\big)=\bigoplus_{i=1}^{r}\mathrm{Ker}(u-\lambda_i\mathrm{id}_E),\]
+ce qui montre que les sous-espaces propres $E_{\lambda_i}(u)=\mathrm{Ker}(u-\lambda_i\mathrm{id}_E)$ sont en somme directe.
+\finpreuve
+
 % [R228]
 \preuve{Théorème~\ref{e:R228}}{R228}
 
@@ -48,9 +55,69 @@ D'autre part, les valeurs propres étant distinctes, les sous-espaces propres so
 c'est-à-dire que $A$ est diagonalisable.
 \finpreuve
 
+% [R336]
+\preuve{Résultat~\ref{e:R313}, par un polynôme annulateur (hors programme PTSI et PT)}{R336}
+Si $A$ est diagonalisable, on peut trouver un polynôme $P$ scindé à racines simples tel que $P(A)=0$. Alors $P(A^{\top})=P(A)^{\top}=0$, ce qui prouve que $A^{\top}$ est diagonalisable. La réciproque s'obtient en appliquant ce résultat à $A^{\top}$.
+\finpreuve
+
 % [R232]
 \preuve{Corollaire~\ref{e:R231} (hors programme PTSI et PT)}{R232}
 On a $\pi_u(u)=0$, donc $\pi_u(u_F)=0$ : le polynôme $\pi_u$ annule $u_F$, et donc $\pi_{u_F}$ divise $\pi_u$. Puisque $u$ est diagonalisable, $\pi_u$ est scindé à racines simples sur $\K$, et tous ses diviseurs le sont aussi. En particulier, $\pi_{u_F}$ est scindé à racines simples, donc $u_F$ est diagonalisable.
+\finpreuve
+
+% [R338]
+\preuve{Propriété~\ref{e:R338}, première preuve (hors programme PTSI et PT)}{R338}
+Considérons un polynôme $P$ scindé à racines simples annulateur de $M$. Par opérations par blocs, on a
+\[0=P(M)=\begin{pmatrix}P(A)&\ast\\0&P(B)\end{pmatrix}.\]
+Ainsi $A$ et $B$ sont annulées par le polynôme $P$, scindé à racines simples, donc sont diagonalisables.
+\finpreuve
+
+% [R339]
+\preuve{Propriété~\ref{e:R338}, deuxième preuve}{R339}
+$\bullet$ La matrice $A$ représente l'endomorphisme induit, sur le sous-espace vectoriel engendré par les $p$ premiers vecteurs de la base canonique, par l'endomorphisme canoniquement associé à $M$. Donc, par le corollaire~\ref{e:R231}, elle est diagonalisable.
+
+$\bullet$ Pour $B$, ce n'est pas aussi direct, car elle n'est pas directement la matrice d'un endomorphisme induit. Mais on peut faire le même raisonnement avec la transposée
+\[M^{\top}=\begin{pmatrix}A^{\top}&0\\C^{\top}&B^{\top}\end{pmatrix}\]
+(diagonalisable d'après le résultat~\ref{e:R313}) pour montrer que $B^{\top}$ est diagonalisable, puis utiliser de nouveau le résultat~\ref{e:R313}.
+\finpreuve
+
+% [R340]
+\preuve{Proposition~\ref{e:R233} (hors programme PTSI et PT)}{R340}
+Montrons que $u$ est trigonalisable si, et seulement s'il possède un polynôme annulateur scindé.
+
+[$\Longrightarrow$] Si $u$ est trigonalisable, son polynôme caractéristique est scindé, et il est annulateur d'après le théorème de Cayley-Hamilton.
+
+[$\Longleftarrow$] Procédons par récurrence. Posons, pour $n\in\N^*$ :
+
+$\bullet$ $H_n$ : \og Tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ annulé par un polynôme scindé est trigonalisable. \fg{}
+
+$\bullet$ $H'_n$ : \og Toute matrice de $\mathcal{M}_n(\K)$ annulée par un polynôme scindé est trigonalisable. \fg{}
+
+\textit{Initialisation.} $H_1$ est immédiat.
+
+\textit{Hérédité.} Soit $n\geq 1$ ; supposons $H'_n$. Soient $E$ un $\K$-espace vectoriel de dimension $n+1$, $P$ un polynôme scindé et $u\in\mathcal{L}(E)$ tel que $P(u)=0$. Le polynôme minimal de $u$ divise $P$, donc est scindé. D'autre part, il est non constant puisque $\dim E\geq 1$. Il admet donc au moins une racine $\lambda$, qui est une valeur propre de $u$. Prenons un vecteur propre associé et complétons-le en une base $\mathcal{B}$ de $E$, de sorte que
+\[\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\qquad\text{avec}\quad L\in\mathcal{M}_{1,n}(\K)\text{ et }A\in\mathcal{M}_n(\K).\]
+On a alors
+\[0=P\big(\mathrm{Mat}_{\mathcal{B}}(u)\big)=\begin{pmatrix}P(\lambda)&\ast\\0&P(A)\end{pmatrix},\qquad\text{donc}\quad P(A)=0.\]
+La matrice $A$ est ainsi annulée par le polynôme scindé $P$ ; donc, d'après $H'_n$, il existe $S\in\mathrm{GL}_n(\K)$ telle que $S^{-1}AS$ soit triangulaire supérieure. Notons
+\[S'=\begin{pmatrix}1&0\\0&S\end{pmatrix}.\]
+C'est une matrice inversible de $\mathcal{M}_{n+1}(\K)$, d'inverse $S'^{-1}=\begin{pmatrix}1&0\\0&S^{-1}\end{pmatrix}$ (il suffit de vérifier que le produit vaut $I_{n+1}$). Un produit par blocs donne alors
+\[\begin{aligned}
+S'^{-1}\,\mathrm{Mat}_{\mathcal{B}}(u)\,S'&=\begin{pmatrix}1&0\\0&S^{-1}\end{pmatrix}\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\begin{pmatrix}1&0\\0&S\end{pmatrix}\\
+&=\begin{pmatrix}\lambda&L\\0&S^{-1}A\end{pmatrix}\begin{pmatrix}1&0\\0&S\end{pmatrix}=\begin{pmatrix}\lambda&LS\\0&S^{-1}AS\end{pmatrix}.
+\end{aligned}\]
+Ainsi $S'^{-1}\,\mathrm{Mat}_{\mathcal{B}}(u)\,S'$, qui est la matrice de $u$ dans une certaine base de $E$, est triangulaire supérieure : $u$ est trigonalisable. Cela prouve $H_{n+1}$.
+\finpreuve
+
+% [R341]
+\preuve{Résultat~\ref{e:R169}, par les polynômes annulateurs (hors programme PTSI et PT)}{R341}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. Montrons que $u$ est nilpotent si, et seulement s'il est trigonalisable et toutes ses valeurs propres sont nulles.
+
+[$\Longrightarrow$] Un endomorphisme nilpotent est annulé par un polynôme scindé de la forme $X^k$, donc est trigonalisable (proposition~\ref{e:R233}). D'autre part, ses valeurs propres sont racines de $X^k$ (résultat~\ref{e:R208}), donc sont toutes nulles.
+
+[$\Longleftarrow$] Soit $u$ un endomorphisme trigonalisable ayant toutes ses valeurs propres nulles. Son polynôme caractéristique est donc $X^n$ et, d'après le théorème de Cayley-Hamilton, $u^n=0$, ce qui prouve que $u$ est nilpotent.
+
+La traduction matricielle est la suivante : une matrice est nilpotente si, et seulement si, elle est semblable à une matrice triangulaire supérieure stricte.
 \finpreuve
 
 % [R235]
@@ -60,7 +127,7 @@ Les facteurs $(X-\lambda_i)^{m_i}$ de $\chi_u$ sont deux à deux premiers entre 
 C'est une décomposition de $E$ en somme directe de sous-espaces stables par $u$.
 \finpreuve
 
-% [R236]
+% [R236,R343]
 \preuve{Proposition~\ref{e:R236}}{R236}
 Avec les notations déjà introduites, $\chi_u=(X-\lambda)^mQ$, où $(X-\lambda)^m$ et $Q$ sont premiers entre eux. D'où $E=F_\lambda(u)\oplus\mathrm{Ker}(Q(u))$. Notons respectivement $v$ et $w$ les endomorphismes induits par $u$ sur les sous-espaces stables $F_\lambda(u)$ et $\mathrm{Ker}(Q(u))$. Remarquons que :
 
@@ -131,4 +198,13 @@ $\bullet$ \textit{Unicité.} Soit $(\delta',\nu')\in\mathcal{L}(E)^2$ vérifiant
   \item $\delta$ et $\delta'$ étant de plus diagonalisables, ils sont co-diagonalisables (proposition~\ref{e:R242}). Ainsi, $\delta-\delta'=\nu'-\nu$ est diagonalisable.
   \item Mais $\nu'-\nu$ est aussi la différence de deux endomorphismes nilpotents qui commutent, donc est lui-même nilpotent. Sa diagonalisabilité entraîne $\delta-\delta'=\nu'-\nu=0_{\mathcal{L}(E)}$.
 \end{enumerate}
+\finpreuve
+
+% [R345]
+\preuve{Théorème~\ref{e:R249}, deuxième preuve de l'existence (hors programme PTSI et PT)}{R345}
+Supposons $\chi_u$ scindé. Le théorème~\ref{e:R240} fournit une base $\mathcal{B}$ de $E$ dans laquelle la matrice de $u$ est $A=\mathrm{Diag}(T_1,\ldots,T_r)$, où chaque matrice $T_i$ est la somme d'une matrice scalaire $D_i$ et d'une matrice triangulaire supérieure stricte $N_i$. En prenant $D=\mathrm{Diag}(D_1,\ldots,D_r)$ et $N=\mathrm{Diag}(N_1,\ldots,N_r)$, on obtient $A=D+N$, avec $D$ diagonale et $N$ triangulaire supérieure stricte, donc nilpotente.
+
+De plus, pour tout $i\in\intn{1}{r}$, on a $D_iN_i=N_iD_i$ puisque $D_i$ est scalaire. Donc, par produit de matrices diagonales par blocs, $DN=ND$.
+
+En notant $\delta$ (resp. $\nu$) l'endomorphisme de $E$ dont la matrice dans $\mathcal{B}$ est $D$ (resp. $N$), on obtient $u=\delta+\nu$, avec $\delta$ diagonalisable et $\nu$ nilpotent commutant avec $\delta$.
 \finpreuve

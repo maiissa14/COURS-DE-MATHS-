@@ -33,6 +33,10 @@ Soient $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à d
 et chacun des sous-espaces $\mathrm{Ker}\big(P_i(u)\big)$ est stable par $u$.
 \end{corol}
 
+% [R335]
+Le lemme des noyaux redonne le fait que les sous-espaces propres associés à des valeurs propres deux à deux distinctes sont en somme directe (résultat~\ref{e:R50}).
+\renvoipreuve{R335}
+
 \subsection{Diagonalisation}
 
 \subsubsection{Critère par les polynômes annulateurs}
@@ -62,6 +66,13 @@ Il est inutile de chercher le polynôme minimal si l'on dispose d'un polynôme a
 % [R230]
 \renvoiexemple{R230}{une matrice non diagonalisable}
 
+% [R336]
+Le théorème~\ref{e:R228} permet aussi de retrouver qu'une matrice $A\in\mathcal{M}_n(\K)$ est diagonalisable si, et seulement si, sa transposée $A^{\top}$ l'est (résultat~\ref{e:R313}).
+\renvoipreuve{R336}
+
+% [R337]
+\renvoiexemple{R337}{matrices de permutation}
+
 \subsubsection{Endomorphisme induit}
 
 % [R231]
@@ -71,6 +82,17 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et 
 % [R232]
 \principe{un polynôme annulateur de $u$ annule aussi $u_F$ ; le polynôme minimal de $u$ est scindé à racines simples ; on conclut par le critère de diagonalisabilité.}
 \renvoipreuve{R232}
+
+% [R338]
+\begin{propriete}{Matrice triangulaire par blocs diagonalisable}{R338}
+Soient $p\in\intn{1}{n-1}$, $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_{n-p}(\K)$, $C\in\mathcal{M}_{p,n-p}(\K)$ et
+\[M=\begin{pmatrix}A&C\\0&B\end{pmatrix}\in\mathcal{M}_n(\K).\]
+On suppose que $M$ est diagonalisable. Alors $A$ et $B$ sont diagonalisables.
+\end{propriete}
+\principe{un polynôme scindé à racines simples qui annule $M$ annule aussi les blocs diagonaux $A$ et $B$ ; on peut aussi voir $A$, puis la transposée de $B$, comme des matrices d'endomorphismes induits.}
+\renvoipreuve{R338}
+% [R339]
+\renvoipreuve{R339}
 
 \subsection{Sous-espaces caractéristiques}
 
@@ -85,6 +107,13 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. 
   \item $u$ admet un polynôme annulateur scindé sur $\K$.
 \end{enumerate}
 \end{prop}
+% [R340]
+\principe{si $u$ est trigonalisable, son polynôme caractéristique est scindé et annule $u$ (Cayley-Hamilton) ; réciproquement, raisonner par récurrence sur la dimension : un vecteur propre fournit la première colonne, et le bloc restant est annulé par le même polynôme.}
+\renvoipreuve{R340}
+
+% [R341]
+Ce critère fournit une autre démonstration de la caractérisation des endomorphismes nilpotents (résultat~\ref{e:R169}).
+\renvoipreuve{R341}
 
 % [R234]
 \begin{defn}{Sous-espace caractéristique (hors programme PTSI et PT)}{R234}
@@ -129,6 +158,12 @@ Alors, pour tout $i\in\intn{1}{r}$,
 \principe{appliquer le lemme des noyaux à $\chi_u$ et à $\pi_u$ ; utiliser l'inclusion des noyaux, puis égaliser les dimensions.}
 \renvoipreuve{R238}
 
+% [R342]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Si $\chi_u$ est scindé, $\pi_u$ divise $\chi_u$, donc s'écrit $\pi_u=\prod_{i=1}^{r}(X-\lambda_i)^{d_i}$ avec $d_i\leq m_i$ pour tout $i\in\intn{1}{r}$. On a donc également
+\[E=\bigoplus_{i=1}^{r}\mathrm{Ker}\big((u-\lambda_i\mathrm{id}_E)^{d_i}\big).\]
+\end{encadre}
+
 \subsubsection{Réduction par blocs triangulaires}
 
 % [R239]
@@ -161,6 +196,9 @@ T_i=
 \end{tikzpicture}
 \in\mathcal{M}_{m_i}(\K)
 \]
+
+% [R344]
+\renvoiexemple{R344}{réduction par blocs d'une matrice de taille 3}
 
 \subsection{Endomorphismes qui commutent}
 
@@ -233,6 +271,8 @@ Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$ admettant un polynôme ann
 \end{thm}
 \principe{existence : recoller, sur chaque sous-espace caractéristique, l'homothétie de rapport $\lambda_i$ et la partie nilpotente à l'aide des projecteurs $p_i$ ; unicité : un autre couple $(\delta',\nu')$ commute avec $(\delta,\nu)$ ; alors $\delta-\delta'=\nu'-\nu$ est à la fois diagonalisable et nilpotent, donc nul.}
 \renvoipreuve{R249}
+% [R345]
+\renvoipreuve{R345}
 
 % [R250]
 \begin{encadre}{Remarque (hors programme PTSI et PT)}
