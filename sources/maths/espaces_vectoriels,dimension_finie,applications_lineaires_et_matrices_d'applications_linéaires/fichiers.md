@@ -12,3 +12,4 @@
 | L10 | appli..pdf | Maths MPSI-MP2I, 6e éd. : applications linéaires | toutes (24 pages) |
 | L11 | appli 5.pdf | Cours : applications linéaires | toutes (23 pages) |
 | L12 | matrices dappli 1 .pdf | Mathématiques PTSI, Ellipses 2021 (Nguyen et al.) : matrices d'applications linéaires | toutes (9 pages) |
+| L13 | matrices dappli ..pdf | Maths MPSI-MP2I, 6e éd. : matrices d'applications linéaires | toutes (27 pages) |
