@@ -56,6 +56,19 @@ ERREUR | R10 | exemples/I.tex | L1 p.4 | « La matrice de f dans cette base » |
 - R56, L5 p.3 : λ ∈ Sp(A), comme dans L5.
 - R28 : premier point énoncé pour tout λ ∈ K avec la notation Ker (convention C3).
 
+## Complément L9 (R252 à R273)
+- C7 (R253, spectre en dimension infinie) : définition de R17 gardée ; la version « valeurs spectrales » (L9 p.5) est en mise en garde.
+- C3 (R257, L9 p.2) : E_λ écrit Ker(…) car le scalaire est quelconque.
+- C5 (R264, R265) : hypothèses p ≠ 0, p ≠ id_E, s ≠ ±id_E écrites comme dans L9.
+- R262, L9 p.4 : ajout F ≠ {0_E} (cf. R9) ; l'égalité des sous-espaces propres est écrite « pour une telle valeur propre ». Pas de preuve (« immédiat par définition »).
+- R267, L9 p.4 : nombre de valeurs propres noté r (p dans L9).
+- R268, L9 p.8 : « K' sous-corps de K » ; la preuve donnée par la source ne porte que sur R et C.
+- R269, L9 p.8 : ajout « λ valeur propre réelle de A » ; E_λ^(R) et E_λ^(C) définis par leurs équations.
+- R261 : la preuve cite \ref{e:R13} (partie I) : vérifier que R13 porte bien cette étiquette.
+- R263 : sans preuve dans les sources.
+- R265 : argument différent de la preuve existante de R47 (s = 2p − id), donc ajouté comme deuxième preuve ; R264 ajouté comme troisième preuve de R45.
+- R258, changement de notation : T → τ (décalage), suites (u_n), (v_n) → (w_n) ; colonnes X → Y (R254, R270, R273).
+
 ## Variantes non reprises
 - R50 : L4 p.3 (récurrence sur p, initialisation p = 1 et p = 2) et L7 p.4-5 (même récurrence, initialisation r = 1, hypothèse appliquée aux vecteurs (λ_i − λ_r)v_i) ; seule la preuve de L3 p.9 est reprise.
 - R41 : la preuve d'une ligne de L1 p.3 est identique au point (i) de L3 et n'est pas répétée.
@@ -155,6 +168,30 @@ ERREUR | R110 | exemples/III.tex | L3:p23 | « m_{−1}(h) = 2, m_1(h) = 1 » | 
 ## Renvois entre parties
 - R97 : la version scindée (R157) est seulement annoncée « en partie V », sans \ref.
 
+## Complément (relance R274 à R300 : 27 lignes traitées)
+
+### Énoncés complétés ou précisés
+- R278 (L9:p11) : énoncé tiré de l'exemple 14, mis en proposition.
+- R281 (L9:p11) : précisé « blocs diagonaux carrés » ; seule la preuve à deux blocs figure dans la source (généralisation sans preuve).
+- R285 (L9:p14) : énoncé tiré de l'exemple 19, mis en propriété (dim E = n).
+- R297 (L9:p15) : ajout F ≠ {0_E} (décision) et dimension finie (cadre de la source).
+- R299 (L9:p16) : ajout q ∈ ⟦0, n⟧ (l'exposant n − q doit être un entier naturel) et dim E = n finie.
+- R300 (L9:p16) : ajout n ≥ 2 (exposant n − 2).
+- R288 (L9:p13-14) : preuve de R92 (la source n'invoque que le théorème des valeurs intermédiaires).
+
+### Preuve commune
+- R277 : même argument que la preuve déjà rédigée de R73 ; balise ajoutée à côté, pas de répétition.
+- R291 : argument différent de R98 (opération sur les lignes), rédigé en deuxième preuve.
+
+### Changements de notation
+- R291, R292 : polynôme X^n − a_{n−1}X^{n−1} − … − a_0 de L9 réécrit avec la convention de R98 (c_i = −a_i) ; matrice de R292 notée A^⊤ ; colonne X renommée Y (composantes y_i).
+- R294 : p renommé r, m(λ_i) noté m_i. R298 : E_i, u_i, p renommés F_i, u_{F_i}, r. R299 : r renommé q. R300 : e_i renommés ε_i, e_0 renommé x_0.
+
+### Erreurs et incohérences des sources (complément)
+ERREUR | R291 | preuves/III.tex | L9:p12 | « α = … + a_2 λ^{n−2} + a_{n−1} λ^{n−1} − λ^n » (reproduit avec c_2) | a_{n−2} λ^{n−2} (c_{n−2}) | termes a_0 + a_1 λ + … et dernière colonne a_{n−2}
+ERREUR | R293 | preuves/III.tex | L9:p6 | la matrice affichée est notée « A » (reproduit avec A^⊤) | A − λI_n (ici A^⊤ − λI_n) | la phrase qui précède annonce la forme de A − λI_n
+
+
 ## Partie IV
 
 # Signalements : partie IV
@@ -207,6 +244,66 @@ ERREUR | R131 | preuves/IV.tex | L3 p.23 | x_G ∈ F | x_G ∈ G | p projecteur 
 ERREUR | R143 | exemples/IV.tex | L3 p.25 | passage au troisième déterminant sans opération indiquée | ajouter C_2 ← C_2 + C_3 | la deuxième colonne devient (−2, 0, X)
 ERREUR | R114 | preuves/IV.tex | L7 p.11 | la réciproque ne traite que l'endomorphisme canoniquement associé à A | pour u de matrice A dans une base B, prendre pour Y_i les coordonnées dans B des vecteurs propres | l'énoncé (L7 p.10) porte sur toute base B
 
+## Relance R301 à R317 (compléments L9 et L10)
+- R302 (L9 p.21) : énoncé complété (E de dimension finie, sous-espaces stables F_i, somme non nécessairement directe), d'après la remarque et l'exemple 31 ; sous-espaces notés F_1, …, F_r (source : E_1, …, E_p).
+- R303 (L9 p.21) : f notée u, matrice variable M, hyperplan H noté F, droite D notée G.
+- R304 (L9 p.22 et p.33) : ajoutée comme « Troisième preuve » du théorème R121 (argument différent des deux premières) ; le principe de démonstration de la source n'est pas répété.
+- R307 (L9 p.20-21) : k annoncé comme paramètre complexe ; base canonique notée ε_i ; matrice par blocs laissée sans nom (M dans la source).
+- R309 (L9 p.33) : seule la partie « sous-espaces de dimension 1 » est démontrée ; l'argument de diagonalisabilité est celui de R124, non répété.
+- R314 : preuve placée sous la propriété R135 (étiquette de preuve R135) ; version endomorphisme ajoutée en remarque à côté de R135.
+- R315 : énoncé sous la forme « si A est diagonalisable, alors A = λI_n ».
+- R316 (L10 p.9) : renvoi textuel à la partie V pour les matrices nilpotentes, sans numéro (R330, non ouvert).
+- R317 (L9 p.19) : vecteurs U, V renommés Y_1, Y_2.
+- Aucune erreur de source repérée dans R301 à R317.
+
+## Partie IX
+
+# Signalements : partie IX (R346 à R442)
+
+## Erreurs et incohérences des sources (recopiées telles quelles)
+
+ERREUR | R353 | corps/IX.tex | L10 p.2 | « dont on note u_A l'endomorphisme canoniquement » (φ_A dans la source) | « dont on note u_A l'endomorphisme canoniquement associé » | la phrase suivante dit « canoniquement associé à A^T »
+ERREUR | R373 | corps/IX.tex | L10 p.19 | « morphisme de groupes de (O_n(ℝ),×) sur (ℝ*,×) » | « de (O_n(ℝ),×) dans (ℝ*,×) » | det ne prend que les valeurs ±1 sur O_n(ℝ) (L10 p.4)
+ERREUR | R411 | preuves/IX.tex | L10 p.22 | « donc (x ∣ (u*∘u)(y) − y) = 0, ce qui prouve (x ∣ (u*∘u)(y) − y) = 0 puis (u*∘u)(y) = y » | supprimer la répétition : « donc (x ∣ (u*∘u)(y) − y) = 0 pour tout x, ce qui prouve (u*∘u)(y) = y » | la même égalité est écrite deux fois
+ERREUR | R422 | preuves/IX.tex | L10 p.23 | « Soit M = (a c ; b d) ∈ O_2(ℝ) » puis « A = … » | « Soit A = (a c ; b d) ∈ O_2(ℝ) » | la suite de la preuve et l'énoncé nomment la matrice A
+ERREUR | R436 | preuves/IX.tex | L10 p.25 | « La matrice Mat_B(u) est alors une matrice de O_2(ℝ) » et « Mat_B(u) est de la forme R(θ) » | Mat_B(u_Π) aux deux endroits | 𝓑 est une base orthonormée du plan Π et l'induit u_Π vient d'être introduit
+ERREUR | R438 | preuves/IX.tex | L10 p.25 | « (p,q,ℓ) = 1,2,0) » | « (p,q,ℓ) = (1,2,0) » | parenthèse ouvrante manquante
+
+## Énoncés complétés ou réorganisés
+- Cadre de la partie (L10 p.1) : E euclidien, n ≥ 1, F et G sous-espaces (decisions.md §7).
+- R346 (L9 p.25) : mis sous forme de propriété (u trigonalisable ⟹ base orthonormée de trigonalisation triangulaire supérieure), d'après la dernière phrase de l'exemple 39.
+- R347 (L10 p.1) : ajout de a = Σ φ(e_i) e_i dans l'énoncé (tiré de la preuve).
+- R405 (L10 p.11) : définition et caractérisation spectrale séparées (la seconde vient de R404).
+- R411 (L10 p.12) : base orthonormée fixée avant les cinq assertions.
+- R416, preuve (L10 p.23) : ajout de « Soit 𝓑 une base orthonormée de E » (nécessaire, contexte des propositions 26 et 28).
+- R419, preuve (L10 p.23) : ajout de « Notons F le sous-espace… ».
+- R421 (L10 p.13) : conclusion « s est une symétrie orthogonale » placée en tête de l'exemple.
+- R441 (L10 p.17) : « une telle isométrie » remplacé par la référence explicite à la forme matricielle de R438.
+- R395 : version « matrice symétrique réelle » ajoutée sans mention HP (étiquette R395m), déduite par R384 (decisions.md).
+- Étiquettes supplémentaires : R395m, R405s, R423m, R428m (énoncés scindés pour placer la mention HP ou séparer définition et propriété).
+
+## Changements de notation
+- P redevient une matrice de passage orthogonale (annoncé).
+- φ_A → u_A (R353) ; u' → u_{G^⊥} (R397) ; ũ → u_Π (R436) ; isomorphisme φ → Ψ (R425).
+- 𝓒 = (f_i) → 𝓑' = (e_i') (R346) ; produit mixte [x_1,…,x_n] ; vecteurs propres Y_1, Y_2, Y_3 (R400) ; base canonique ε_i (R408) ; x, Ax → Y, AY (R405).
+- Polynômes P_1,…,P_r → P_1,…,P_m, annoncé (R393) ; indice de sommation k → i ; la matrice (cos θ sin θ ; sin θ −cos θ) n'est plus nommée S(θ) (R436).
+- Tailles de blocs p, q, nombre ℓ de blocs de rotation, droite Δ et plan Π (annoncés).
+
+## Contradictions
+- Aucune nouvelle dans la partie IX. « Positive / directe » et « autoadjoint / symétrique » : les deux vocabulaires donnés.
+
+## À vérifier
+- Renvois vers d'autres parties : \ref{e:R67}, \ref{e:R137}, \ref{e:R318} (étiquettes non vérifiées, fichiers des autres parties non ouverts).
+- L10 p.9 : la « Remarque » (symétrie = condition suffisante de diagonalisabilité) et l'« Attention » (matrice complexe symétrique (i 1 ; 1 −i) non diagonalisable) n'ont pas de ligne dans la partie IX : non retranscrites ici, à vérifier dans IV.C.3.
+- Au programme PT (section B, d) mais sans ligne dans la partie IX : orientation d'une droite ou d'un plan, rotation d'axe orienté et d'angle donnés, détermination de l'axe et de l'angle d'une rotation.
+- attendus.tex : parenthèse isolée de l'extraction du PDF retirée après « A = PDP^{-1} » ; l'extrait « A - Structure préhilbertienne (rappels) » n'est pas recopié (autre section).
+
+## Figures
+- Aucune figure à extraire (L10 p.1 : médaillon décoratif, non reproduit).
+
+## Exercices sans correction
+- Aucun parmi les lignes de la partie.
+
 ## Partie V
 
 # Signalements : partie V
@@ -250,6 +347,16 @@ ERREUR | R65 | exemples/V.tex | L3:p24 | « ou (I_3 − A)Y = 0 » | (−I_3 −
 ERREUR | R65 | exemples/V.tex | L3:p24 | « donc −1 n'est pas valeur propre » | −1 est valeur propre | la suite trouve dim E_{−1}(A) = 1
 ERREUR | R65 | exemples/V.tex | L3:p24 | 4 triple ⇒ A semblable à 4I_3 | 4 triple donnerait tr(A) = 12, or tr(A) = 7 | un polynôme caractéristique (X−4)^3 n'impose pas A semblable à 4I_3
 ERREUR | R164 | exemples/V.tex | L3:p25 | « soit une base de ℝ^3 » (signalé sous R163 dans le tableau) | base de ℝ^2 | les vecteurs ont deux composantes
+
+## Complément R318 à R330 (relance)
+- C2 (R318, R319) : L9 définit « trigonalisable » avec « triangulaire supérieure » ; R319 (base renversée) montre l'équivalence avec la version du programme.
+- Énoncé complété : R323 (L9:p27), F ≠ {0_E} ajouté (R9 : l'induit n'est considéré que sur F non nul).
+- Énoncé complété : R318 (L9:p24), « B base de E » précisé ; R327 (L9:p3), « E de dimension quelconque » (cadre différent de celui de la partie) précisé ; R322, A dans M_n(K) (L9:p24).
+- Changements de notation : R325, vecteurs u, v, w → Y_1, Y_2, Y_3 ; colonne X → Y ; coefficients α, β, γ → a, b, c. R326, bloc A → A' ; taille p du bloc λI → q = dim E_λ(u), annoncé (p est l'indice de nilpotence).
+- R320 : la preuve modèle (R114, partie IV) n'est pas dans mes passages ; rédigée comme un renvoi à R114, conformément à la source.
+- R328 : la preuve de L9 utilise « un polynôme annulateur scindé entraîne trigonalisable » (partie VII ou VIII), cité sans numéro.
+- À vérifier : les étiquettes e:R73, e:R107, e:R114, e:R135 (autres parties) citées dans preuves/V.tex existent bien.
+- Aucune nouvelle erreur, figure ni exercice écarté.
 
 ## Partie VI
 
@@ -309,6 +416,7 @@ ERREUR | R211 | preuves/VII.tex | L2 p.3 | « ∃(Q,R) ∈ 𝕂[X] » (deuxième
 ERREUR | R217 | preuves/VII.tex | L2 p.4 | « ∃(Q,R) ∈ 𝕂[X] » | « ∃(Q,R) ∈ 𝕂[X]² » | même glissement que R204
 ERREUR | R205 | preuves/VII.tex | L1 p.8 | « Soit x est vecteur propre » | « Soit x un vecteur propre » | faute de rédaction
 ERREUR | R220 | preuves/VII.tex | L2 p.6 | deuxième preuve : « π_u | (X−λ_1)^{m_1}×⋯×(X−λ_r)^{m_r} » sans hypothèse | supposer χ_u scindé (déjà ajouté dans le titre de la preuve, decisions.md §5) | cette écriture n'est justifiée que si χ_u est scindé
+ERREUR | R333 | preuves/VII.tex | L9 p.34 | « ((u−λ_1 id_E)∘⋯∘(u−λ_n id_E))(u) = 0 » | « (u−λ_1 id_E)∘⋯∘(u−λ_n id_E) = 0 » | le membre de gauche est déjà un endomorphisme, et la ligne conclut χ_u(u) = 0
 
 ## Contradictions et conventions
 
@@ -335,6 +443,12 @@ ERREUR | R220 | preuves/VII.tex | L2 p.6 | deuxième preuve : « π_u | (X−λ_
 - M → A ; matrice de l'induit notée A_F ; dimension de F dans les preuves de R208 : q (au lieu de p).
 - Preuves de R208 : vecteurs v_k → b_k ; coefficients λ_k → a_k ; R203 et R217 : λ_k → a_k.
 - R195 : f, g → v, w. R188 : K_n[u] → 𝕂_k[u]. R223 : matrices nommées A_1, A_2, A_3.
+- R332 : vecteurs propres X_0, X_1, X_2 → Y_0, Y_1, Y_2 (X est réservé à l'indéterminée).
+
+## Preuves ajoutées (relance R331 à R334)
+
+- R333 : troisième preuve du théorème R208 (trigonalisation) ; la « autre démonstration » de L9 p.34 reprend l'idée de la preuve déjà rédigée et n'est pas répétée.
+- R334 : troisième preuve du théorème R220 (argument différent de la réciproque de L1), valable en dimension quelconque dès que π_u existe.
 
 ## Renvois vers d'autres parties
 
@@ -386,6 +500,28 @@ ERREUR | R251 | corps/VIII.tex | L2 p.13 | dans Mat(u), premier coefficient sur-
 
 ## Figures
 FIGURE | corps/VIII.tex | R241 | VIII.C.2 | après le théorème R240 (et son renvoi à la preuve) | L2 p.10 (même schéma p.12) | schéma du bloc triangulaire T_i : λ_i sur la diagonale, triangle grisé au-dessus, rien en dessous
+
+## Relance : lignes R335 à R345
+
+### Énoncés complétés
+- R338 (L9 p.23-24) : ajout des tailles A ∈ M_p(K), B ∈ M_{n−p}(K), C ∈ M_{p,n−p}(K), 1 ≤ p ≤ n−1 (contexte : « A ∈ M_p(K) », matrice triangulaire par blocs carrée).
+- R341 (L9 p.29) : E de dimension finie n (contexte p.24 : début de la section IV de L9).
+- R342 (L9 p.30) : χ_u scindé rappelé dans la remarque.
+
+### Points à vérifier
+- R343 (L9 p.35) : même argument que la preuve de L2 (R236 : χ_u = produit des χ des induits, χ de l'induit sur F_λ égal à (X−λ)^{dim F_λ}) ; non répétée, balise ajoutée à côté de R236. Différences de détail non reprises : L9 utilise la décomposition complète en tous les F_λ (au lieu de F_λ ⊕ Ker Q(u)) et la nilpotence de u_λ − λ id (au lieu de l'unicité de la valeur propre).
+- R340 : la preuve établit (i) ⟺ (iii) ; l'équivalence avec (ii) (corollaire 40 de L9) n'y est pas démontrée à part. Elle complète le point « R233 : pas de preuve détaillée » ci-dessus, qui n'est plus d'actualité.
+- R335, R336, R341 : preuves de résultats d'autres parties (R50, R313, R169), citées « Résultat n » faute de connaître la nature de l'énoncé ; références à e:R50, e:R169, e:R208, e:R313, e:R226 non vérifiées (autres fichiers non ouverts). R341 : l'énoncé prouvé est la proposition 41 de L9, à comparer à la formulation de R169.
+- R345 : l'unicité, renvoyée par L9 à l'exercice 3.35, n'est pas reprise (elle figure dans la preuve de R249).
+- R337 : la ligne « généralise R99 » n'est pas mentionnée dans le cours.
+
+### Changements de notation
+- R335 : p valeurs propres → r.
+- R337 : ordre N → q ; S_n → 𝔖_n (S_n désigne les matrices symétriques) ; base (e_j) → (ε_j) ; Id → id.
+- R338, R339 : transposée en ^⊤ ; p est la taille du bloc A (changement local).
+- R340 : polynôme Π → P ; matrices de passage P, Q → S, S'.
+- R344 : matrice de passage P → S ; inconnue X → Y.
+- R345 : d, n → δ, ν.
 
 ## Partie conversion_L1
 
