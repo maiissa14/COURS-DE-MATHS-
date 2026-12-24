@@ -1,5 +1,24 @@
 \partieannexe{V}{Sous-espaces stables}
 
+% [R389]
+\exemple{Homothéties et stabilité de tous les sous-espaces}{R389}
+Une homothétie de $E$ stabilise tous les sous-espaces vectoriels de $E$. Les homothéties sont d'ailleurs les seuls endomorphismes de $E$ possédant cette propriété.
+
+% [R390]
+\exemple{Une rotation du plan sans droite stable}{R390}
+Il existe des endomorphismes de $E$ ne stabilisant que $\{0_E\}$ et $E$. C'est par exemple le cas d'une rotation vectorielle $f$ d'angle $\theta \notin \pi\Z$ du plan euclidien $\R^2$, c'est-à-dire
+\[ f : \R^2 \to \R^2, \quad \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} \mapsto R_\theta \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}, \quad \text{avec } R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}. \]
+
+\textit{Solution.} Supposons que $f$ stabilise un sous-espace vectoriel de $\R^2$ différent de $\{0\}$ et de $\R^2$ ; il s'agit alors d'une droite. En notant $x$ un vecteur directeur de cette droite, on a $f(x) \in \mathrm{Vect}(x)$, d'où l'existence d'un réel $\lambda$ tel que $f(x) = \lambda x$. Le vecteur $x$ est alors dans le noyau de la matrice $R_\theta - \lambda I_2$, qui est par conséquent non inversible. Or, on a
+\[ R_\theta - \lambda I_2 = \begin{pmatrix} \cos\theta - \lambda & -\sin\theta \\ \sin\theta & \cos\theta - \lambda \end{pmatrix}, \]
+puis
+\[ \det(R_\theta - \lambda I_2) = \underbrace{(\cos\theta - \lambda)^2}_{\ge 0} + \underbrace{\sin^2\theta}_{>0} > 0, \]
+ce qui est contradictoire.
+
+% [R393]
+\exemple{Stabilité d'une droite}{R393}
+Soient $f \in \mathcal{L}(E)$ et $x$ un vecteur non nul de $E$. La droite $\K x$ est stable par $f$ si, et seulement si, $f(x) \in \K x$, c'est-à-dire s'il existe $\lambda \in \K$ tel que $f(x) = \lambda x$. Dans ce cas, si $\lambda \ne 0$, c'est-à-dire si $x \notin \mathrm{Ker}(f)$, alors $f(\K x) = \K x$.
+
 % [R265]
 \exemple{Stabilité de \texorpdfstring{$\K_n[X]$}{Kn[X]}}{R265}
 Soient $n \in \N$ et $f : \K[X] \to \K[X]$, $P \mapsto (X^2-1)P' - (nX-1)P$. Montrer que $\K_n[X]$ est stable par $f$.
@@ -48,6 +67,18 @@ Plus généralement, supposons que $F \subset E$ est stable par $f$. On note $\m
 \[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} \mathrm{Mat}(f_F) & * \\ 0_{n-p,p} & * \end{pmatrix}. \]
 Si l'on suppose de plus que le supplémentaire $G$ construit est stable par $f$, on obtient dans une base adaptée $\mathcal{B} = \mathcal{B}_F \cup \mathcal{B}_G$ :
 \[ \mathrm{Mat}_{\mathcal{B}}(f) = \begin{pmatrix} \mathrm{Mat}(f_F) & 0_{p,n-p} \\ 0_{n-p,p} & \mathrm{Mat}(f_G) \end{pmatrix}. \]
+
+% [R397]
+\exemple{Stabilité et matrice triangulaire supérieure}{R397}
+Soient $\mathcal{B} = (e_1,\dots,e_n)$ une base de $E$ et $f \in \mathcal{L}(E)$. Pour tout $i \in \intn{1}{n}$, on note ici $F_i = \mathrm{Vect}(e_1,\dots,e_i)$.
+\begin{itemize}
+  \item La matrice de $f$ dans la base $\mathcal{B}$ est triangulaire supérieure si, et seulement si, $\forall i \in \intn{1}{n}$, $f(e_i) \in F_i$, c'est-à-dire si, et seulement si, $f$ laisse stable chacun des $F_i$.
+  \item On retrouve le fait que, si $\mathrm{Mat}_{\mathcal{B}}(f)$ est triangulaire supérieure et si $f$ est bijectif, alors $\mathrm{Mat}_{\mathcal{B}}(f^{-1})$ est également triangulaire supérieure. En effet, si c'est le cas, alors pour tout $i \in \intn{1}{n}$, on a $f(F_i) \subset F_i$ puis, comme $f$ est bijectif, $\dim(f(F_i)) = \dim(F_i)$, donc $f(F_i) = F_i$ et enfin $F_i = f^{-1}(f(F_i)) = f^{-1}(F_i)$.
+\end{itemize}
+
+% [R399]
+\exemple{Matrice diagonale et droites stables}{R399}
+Soient $\mathcal{B} = (e_1,\dots,e_n)$ une base de $E$ et $f \in \mathcal{L}(E)$. La matrice de $f$ dans la base $\mathcal{B}$ est diagonale si, et seulement si, $f$ stabilise chaque droite $\mathrm{Vect}(e_i)$, pour $i \in \intn{1}{n}$.
 
 % [R281] écarté : sans correction
 

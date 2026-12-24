@@ -29,3 +29,18 @@ ERREUR | R281 | exemples/V.tex | L3 p27 | « l'endomorphisme f ∈ ℝ_4[X] » ;
 - R273 (L4 p.20) : sev stable et automorphisme induit.
 - R281 (L3 p.27) : sev stables lus sur une matrice.
 - R282 (L4 p.20) : sev stables par deux matrices.
+
+## Ajouts de la source L6 (R386 à R399)
+
+Énoncés complétés :
+- R387 (L6:p15) : cadre écrit (f ∈ ℒ(E), F et G sous-espaces vectoriels de E stables par f) ; énoncé sur deux sous-espaces. Déduit de la définition 4 voisine. Sans preuve dans la source.
+- R388 (L6:p15) : cadre écrit (f ∈ ℒ(E), F sous-espace vectoriel de E). Sans preuve dans la source.
+- R395 (L6:p16) : p ∈ ⟦1, n−1⟧ ajouté, pour que les quatre blocs existent. La preuve du second point est seulement annoncée « analogue » dans la source.
+- R398 (L6:p17) : f ∈ ℒ(E) écrit dans l'énoncé.
+
+Exemples sans correction :
+- R389 (L6:p15) : la réciproque (seules les homothéties stabilisent tous les sous-espaces) est affirmée sans preuve (exercice absent du PDF).
+- R399 (L6:p18) : équivalence affirmée sans preuve.
+- R394 (L6:p16) : stabilité et minimalité de E_x affirmées sans preuve.
+
+Changements de notation : u → f, v → g, E_i → F_i ; blocs (A B ; D C) au lieu de (A C ; B D) ; r → p ; projection p → q ; famille génératrice indexée par ⟦1, k⟧ (R392).

@@ -1,5 +1,19 @@
 \partieannexe{V}{Sous-espaces stables}
 
+% [R391]
+\preuve{Proposition~\ref{e:R391}}{R391}
+Supposons que $f$ et $g$ commutent.
+\begin{itemize}
+  \item Soit $x \in \mathrm{Ker}(g)$ ; on a $g(f(x)) = (g \circ f)(x) = (f \circ g)(x) = f(0_E) = 0_E$ par linéarité de $f$, donc $f(x) \in \mathrm{Ker}(g)$. Ainsi, $\mathrm{Ker}(g)$ est stable par $f$.
+  \item En utilisant le fait que $f$ et $g$ commutent, on a $f(\mathrm{Im}(g)) = \mathrm{Im}(f \circ g) = \mathrm{Im}(g \circ f) \subset \mathrm{Im}(g)$, d'où le caractère stable de $\mathrm{Im}(g)$ par $f$.
+\end{itemize}
+\finpreuve
+
+% [R392]
+\preuve{Proposition~\ref{e:R392}}{R392}
+Puisque $F = \mathrm{Vect}(u_1,\dots,u_k)$, on a $f(F) = \mathrm{Vect}(f(u_1),\dots,f(u_k))$. Par conséquent, on a $f(F) \subset F$ si, et seulement si, $\forall i \in \intn{1}{k}$, $f(u_i) \in F$.
+\finpreuve
+
 % [R268]
 \preuve{Proposition~\ref{e:R268}}{R268}
 Soient $E$ un \K-espace vectoriel, $F$ un sous-espace vectoriel de $E$ et $f \in \mathcal{L}(E)$. Supposons que $F$ est stable par $f$.
@@ -25,4 +39,18 @@ et cette dernière assertion équivaut à
 0 & \cdots & 0 & \times & \cdots & \times
 \end{pmatrix}, \]
 les $p$ premières lignes correspondant à $e_1,\dots,e_p$, les $n-p$ dernières à $e_{p+1},\dots,e_n$, et les $p$ premières colonnes à $f(e_1),\dots,f(e_p)$.
+\finpreuve
+
+% [R395]
+\preuve{Théorème~\ref{e:R395}}{R395}
+Notons $F = \mathrm{Vect}(e_1,\dots,e_p)$. Pour $x \in E$, si l'on écrit $\mathrm{Mat}_{\mathcal{B}}(x) = \begin{pmatrix} X \\ Y \end{pmatrix}$ avec $(X,Y) \in \K^p \times \K^{n-p}$, l'appartenance de $x$ à $F$ se traduit par $Y = 0$. Pour $x \in F$, on a :
+\[ \mathrm{Mat}_{\mathcal{B}}(f(x)) = \begin{pmatrix} A & B \\ D & C \end{pmatrix} \begin{pmatrix} X \\ 0 \end{pmatrix} = \begin{pmatrix} AX \\ DX \end{pmatrix}, \quad \text{donc} \quad f(x) \in F \iff DX = 0. \]
+Le sous-espace vectoriel $F$ est donc stable par $f$ si, et seulement si, $DX = 0$ pour tout $X \in \K^p$, autrement dit $D = 0$.
+
+Démonstration analogue pour la stabilité de $\mathrm{Vect}(e_{p+1},\dots,e_n)$.
+\finpreuve
+
+% [R398]
+\preuve{Théorème~\ref{e:R398}}{R398}
+Pour $i \in \intn{1}{m}$, notons $\mathcal{B}_i$ la base de $F_i$ extraite de $\mathcal{B}$ ; le sous-espace $F_i$ est alors stable par $f$ si, et seulement si, les vecteurs de $\mathcal{B}_i$ ont pour image par $f$ un vecteur de $F_i$, c'est-à-dire une combinaison linéaire de vecteurs de $\mathcal{B}_i$. D'où l'équivalence annoncée et l'interprétation des blocs diagonaux $A_i$.
 \finpreuve
