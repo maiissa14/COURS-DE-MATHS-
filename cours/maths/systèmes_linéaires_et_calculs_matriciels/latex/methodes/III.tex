@@ -57,7 +57,7 @@ Si une ligne nulle apparaît, on la supprime. On obtient un système équivalent
 
 \item \textbf{Sous-système.} On voit apparaître l'équation $(E_1):\ \hat a_{1,1}x_1+\dots+\hat a_{1,p}x_p=\hat b_1$ et le système $(\hat S)$, à $p-1$ inconnues, formé par les $n-1$ dernières lignes. Un $p$-uplet $(x_1,\dots,x_p)$ est solution de $(S)$ si et seulement si $(x_2,\dots,x_p)$ est solution de $(\hat S)$ et $(x_1,\dots,x_p)$ est solution de $(E_1)$. Comme $\hat a_{1,1}\neq0$, à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$ :
 \[\left(\frac1{\hat a_{1,1}}\big(\hat b_1-\hat a_{1,2}x_2-\dots-\hat a_{1,p}x_p\big),\;x_2,\dots,x_p\right).\qquad(*)\]
-L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(S)$.
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme $(*)$, avec $(x_2,\dots,x_p)$ solution de $(\hat S)$.
 
 \item \textbf{Itération.} Il reste à résoudre $(\hat S)$, en itérant le procédé.
 
@@ -65,7 +65,7 @@ L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme
 \textit{Figure à extraire : L3, p.~8, reprise sur le sous-système : nouveau pivot puis élimination sous ce pivot.}
 \end{enumerate}
 
-\textbf{Écriture avec exposants.} On peut aussi noter, après avoir placé le pivot, $a_{i,j}^{(1)}$ et $b_i^{(1)}$ les coefficients obtenus (avec $a_{1,1}^{(1)}\neq0$), effectuer pour $i\in\intn{2}{n}$ l'opération $L_i\leftarrow L_i-\dfrac{a_{i_1}^{(1)}}{a_{1,1}^{(1)}}L_1$, puis noter $a_{i,j}^{(2)}$ et $b_i^{(2)}$ les coefficients du sous-système des lignes $2$ à $n$. Si ce sous-système a tous ses coefficients nuls, le système est échelonné ; sinon on lui applique la même procédure.
+\textbf{Écriture avec exposants.} On peut aussi noter, après avoir placé le pivot, $a_{i,j}^{(1)}$ et $b_i^{(1)}$ les coefficients obtenus (avec $a_{1,1}^{(1)}\neq0$), effectuer pour $i\in\intn{2}{n}$ l'opération $L_i\leftarrow L_i-\dfrac{a_{i,1}^{(1)}}{a_{1,1}^{(1)}}L_1$, puis noter $a_{i,j}^{(2)}$ et $b_i^{(2)}$ les coefficients du sous-système des lignes $2$ à $n$. Si ce sous-système a tous ses coefficients nuls, le système est échelonné ; sinon on lui applique la même procédure.
 
 Le résultat final est une \textbf{forme échelonnée} du système.
 

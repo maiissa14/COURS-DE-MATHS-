@@ -46,7 +46,7 @@ Les relations suivantes prouvent que $A^\top$ est inversible, d'inverse $(A^{-1}
 Pour plus de clarté, supposons $L_1(A)$ combinaison linéaire des lignes $L_2(A),\dots,L_n(A)$. Ainsi $L_1(A)=\sum\limits_{k=2}^{n}\lambda_kL_k(A)$ pour certains $\lambda_2,\dots,\lambda_n\in\K$, donc
 \[ \begin{pmatrix}1&-\lambda_2&\cdots&-\lambda_n\end{pmatrix}A=L_1(A)-\sum_{k=2}^{n}\lambda_kL_k(A)=\begin{pmatrix}0&\cdots&0\end{pmatrix}. \]
 Or si $A$ est inversible, on peut multiplier cette égalité par $A^{-1}$ à droite :
-\[ \begin{pmatrix}1&-\lambda_1&\cdots&-\lambda_n\end{pmatrix}=\begin{pmatrix}0&\cdots&0\end{pmatrix}, \]
+\[ \begin{pmatrix}1&-\lambda_2&\cdots&-\lambda_n\end{pmatrix}=\begin{pmatrix}0&\cdots&0\end{pmatrix}, \]
 mais il en découle que $1=0$. Conclusion : $A$ n'est pas inversible.
 \finpreuve
 
@@ -193,7 +193,7 @@ Notons $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$.
 \rubrique{Deuxième preuve.} Si $\lambda_1,\dots,\lambda_n$ sont tous non nuls :
 \[ \mathrm{Diag}(\lambda_1,\dots,\lambda_n)\,\mathrm{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})=\mathrm{Diag}(1,\dots,1)=I_n \]
 et
-\[ \mathrm{Diag}(\lambda_1,\dots,\lambda_n)\,\mathrm{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})=I_n, \]
+\[ \mathrm{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})\,\mathrm{Diag}(\lambda_1,\dots,\lambda_n)=I_n, \]
 donc $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$ est inversible d'inverse $\mathrm{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})$. Réciproquement, si l'un des nombres $\lambda_1,\dots,\lambda_n$ est nul, la matrice n'est pas inversible car l'une de ses colonnes est nulle.
 \finpreuve
 
@@ -227,7 +227,7 @@ Soit à présent $B\in\mathcal M_n(\K)$ triangulaire inférieure. Alors $B^\top$
 
 % [R316]
 \preuve{Proposition~\ref{e:R316}}{R316}
-\rubrique{Première preuve.} La relation $(A^\top)^{-1}=(A^{-1})^\top$ permet, quitte à transposer, de montrer le résultat uniquement pour des matrices triangulaires supérieures. Soit donc $A\in\mathcal T_n^+(\K)\cap\mathrm{GL}_n(\K)$. Appliquons la méthode d'inversion d'une matrice par opérations élémentaires (propriété~\ref{e:R273}) : on obtient $A^{-1}$ en effectuant, sur la matrice $I_n$, les mêmes opérations élémentaires que celles permettant transformer $A$ en $I_n$. Puisque $A$ est triangulaire supérieure, seules les deux dernières étapes de l'algorithme sont à réaliser :
+\rubrique{Première preuve.} La relation $(A^\top)^{-1}=(A^{-1})^\top$ permet, quitte à transposer, de montrer le résultat uniquement pour des matrices triangulaires supérieures. Soit donc $A\in\mathcal T_n^+(\K)\cap\mathrm{GL}_n(\K)$. Appliquons la méthode d'inversion d'une matrice par opérations élémentaires (propriété~\ref{e:R273}) : on obtient $A^{-1}$ en effectuant, sur la matrice $I_n$, les mêmes opérations élémentaires que celles permettant de transformer $A$ en $I_n$. Puisque $A$ est triangulaire supérieure, seules les deux dernières étapes de l'algorithme sont à réaliser :
 \begin{itemize}
 \item rendre les coefficients diagonaux égaux à $1$ ; pour cela, on réalise des dilatations ;
 \item annuler tous les coefficients situés strictement au dessus de la diagonale ; pour cela, on réalise des transvections de la forme $L_i\leftarrow L_i+\lambda L_j$ avec $i<j$.

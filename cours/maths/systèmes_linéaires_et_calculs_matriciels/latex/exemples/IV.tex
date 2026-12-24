@@ -45,7 +45,7 @@ A^k&=\frac13(4^k-1)A+\frac43(1-4^{k-1})I_3\\
 \exemple{Produit d'une colonne par une ligne}{R191}
 Soit $(C,L)\in\mathcal M_{n,1}(\K)\times\mathcal M_{1,n}(\K)$ ; posons $A=CL$. Montrons qu'il existe un scalaire $\lambda$ tel que $A^2=\lambda A$. Par propriété du produit matriciel, on peut écrire :
 \[A^2=(CL)^2=(CL)(CL)=C(LC)L.\]
-Or, la matrice $CL$ appartient à $\mathcal M_1(\K)$ ; c'est en particulier une matrice scalaire, de la forme $\lambda I_1$. On a alors, en utilisant la remarque sur les matrices scalaires :
+Or, la matrice $LC$ appartient à $\mathcal M_1(\K)$ ; c'est en particulier une matrice scalaire, de la forme $\lambda I_1$. On a alors, en utilisant la remarque sur les matrices scalaires :
 \[A^2=\lambda(CL)=\lambda A.\]
 
 % [R195]
@@ -72,9 +72,9 @@ Parmi les matrices élémentaires de $\mathcal M_n(\K)$, celles qui ne sont pas 
 \exemple{Identité plus matrice nilpotente d'indice 3}{R203}
 Posons $A=\begin{pmatrix}1&2&6\\0&1&2\\0&0&1\end{pmatrix}$. On écrit
 \[A=I_3+N\qquad\text{où}\qquad N=\begin{pmatrix}0&2&6\\0&0&2\\0&0&0\end{pmatrix}.\]
-Un calcul rapide de $N^2$ et $N^3$ montre que la matrice $N$ est nilpotente d'indice 3. On peut remarquer (et ceci est valable pour toute matrice nilpotente d'indice 3) que $N^k=0$ pour $k\ge3$. Comme $I_3$ et $N$ commutent (car $I_3N=NI_3=N$), on peut appliquer la formule du binôme (en supposant $n\ge2$) :
+Un calcul rapide de $N^2$ et $N^3$ montre que la matrice $N$ est nilpotente d'indice 3. On peut remarquer (et ceci est valable pour toute matrice nilpotente d'indice 3) que $N^k=0$ pour $k\ge3$. Comme $I_3$ et $N$ commutent (car $I_3N=NI_3=N$), on peut appliquer la formule du binôme (en supposant $k\ge2$) :
 \[\begin{aligned}
-A^k&=\sum_{\ell=0}^{n}\binom{k}{\ell}I_3^{k-\ell}N^\ell=\sum_{\ell=0}^{k}\binom{k}{\ell}N^\ell\\
+A^k&=\sum_{\ell=0}^{k}\binom{k}{\ell}I_3^{k-\ell}N^\ell=\sum_{\ell=0}^{k}\binom{k}{\ell}N^\ell\\
 &=\binom{k}{0}I_3+\binom{k}{1}N+\binom{k}{2}N^2.
 \end{aligned}\]
 On en déduit

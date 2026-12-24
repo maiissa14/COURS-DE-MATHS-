@@ -14,7 +14,7 @@ Notons $L_1,\dots,L_n$ les lignes de la matrice $A\in\mathcal M_{n,p}(\K)$.
   \[\begin{aligned}P_{i,j}A&=(I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i})A\\&=A-E_{i,i}A-E_{j,j}A+E_{i,j}A+E_{j,i}A.\end{aligned}\]
   \begin{itemize}
     \item Pour $k\in\intn{1}{n}\setminus\{i,j\}$, les $k$-ièmes lignes des matrices $E_{i,i}A$, $E_{j,j}A$, $E_{i,j}A$ et $E_{j,i}A$ sont nulles ; par conséquent, la $k$-ième ligne de $P_{i,j}A$ vaut $L_k$ ;
-    \item les $i$-èmes lignes des matrices $E_{j,j}A$ et $E_{j,i}A$ sont nulles, tandis que les $i$-èmes lignes de $E_{i,i}A$ et $E_{i,j}A$ et valent respectivement $L_i$ et $L_j$ ; par conséquent, la $i$-ème ligne de $P_{i,j}A$ vaut $L_i-L_i+L_j$, c'est-à-dire $L_j$ ;
+    \item les $i$-èmes lignes des matrices $E_{j,j}A$ et $E_{j,i}A$ sont nulles, tandis que les $i$-èmes lignes de $E_{i,i}A$ et $E_{i,j}A$ valent respectivement $L_i$ et $L_j$ ; par conséquent, la $i$-ème ligne de $P_{i,j}A$ vaut $L_i-L_i+L_j$, c'est-à-dire $L_j$ ;
     \item par un raisonnement analogue, la $j$-ème ligne de $P_{i,j}A$ vaut $L_j-L_j+L_i$, c'est-à-dire $L_i$.
   \end{itemize}
   Ainsi, la matrice $P_{i,j}A$ est bien obtenue à partir de $A$ par l'échange $L_i\leftrightarrow L_j$.
@@ -61,7 +61,7 @@ Au terme de cette deuxième itération de la boucle, on aura obtenu une matrice 
 \[\begin{pmatrix}a^1_{1,1}&a^1_{1,2}&\cdots&a^1_{1,j}&\cdots&a^1_{1,p}\\0&a^2_{2,2}&\cdots&a^2_{2,j}&\cdots&a^2_{2,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&a^2_{i,j}&\cdots&a^2_{i,p}\\\vdots&\vdots&&\vdots&&\vdots\\0&0&\cdots&a^2_{n,j}&\cdots&a^2_{n,p}\end{pmatrix}\underset{L}{\sim}A,\]
 et ainsi de suite.
 
-Comme chaque itération de la boucle travaille sur une matrice qui a une colonne de moins que la précédente, alors au bout d'au plus $p-1$ itérations de la boucle, on aura obtenu une matrice échelonnée.
+Comme chaque itération de la boucle travaille sur une matrice qui a une colonne de moins que la précédente, alors au bout d'au plus $p$ itérations de la boucle, on aura obtenu une matrice échelonnée.
 
 \textbf{Partie B. Passage à une forme échelonnée réduite.}
 

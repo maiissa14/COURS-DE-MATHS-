@@ -71,10 +71,10 @@ et on en déduit que $A^{-1}=M$.
 \exemple{Gauss-Jordan sur la matrice du premier exemple}{R291}
 Reprenons $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$.
 \[ \left(\begin{array}{ccc|ccc}3&2&-1&1&0&0\\1&-1&1&0&1&0\\2&-2&1&0&0&1\end{array}\right) \]
-\[ \xrightarrow{L_2\leftrightarrow L_2}\left(\begin{array}{ccc|ccc}1&-1&1&0&1&0\\3&2&-1&1&0&0\\2&-2&1&0&0&1\end{array}\right) \]
+\[ \xrightarrow{L_1\leftrightarrow L_2}\left(\begin{array}{ccc|ccc}1&-1&1&0&1&0\\3&2&-1&1&0&0\\2&-2&1&0&0&1\end{array}\right) \]
 \[ \xrightarrow{L_2\leftarrow L_2-3L_1,\ L_3\leftarrow L_3-2L_1}\left(\begin{array}{ccc|ccc}\mathbf{1}&-1&1&0&1&0\\0&\mathbf{5}&-4&1&-3&0\\0&0&\mathbf{-1}&0&-2&1\end{array}\right) \]
 \[ \xrightarrow{L_3\leftarrow -L_3}\left(\begin{array}{ccc|ccc}1&-1&1&0&1&0\\0&5&-4&1&-3&0\\0&0&1&0&2&-1\end{array}\right) \]
-\[ \xrightarrow{L_1\leftarrow L_1-L_3,\ L_2\leftarrow L_2+4L_3}\left(\begin{array}{ccc|ccc}1&-1&1&0&-1&1\\0&5&0&1&5&-4\\0&0&1&0&2&-1\end{array}\right) \]
+\[ \xrightarrow{L_1\leftarrow L_1-L_3,\ L_2\leftarrow L_2+4L_3}\left(\begin{array}{ccc|ccc}1&-1&0&0&-1&1\\0&5&0&1&5&-4\\0&0&1&0&2&-1\end{array}\right) \]
 \[ \xrightarrow{L_2\leftarrow\frac15L_2}\left(\begin{array}{ccc|ccc}1&-1&0&0&-1&1\\0&1&0&\frac15&1&-\frac45\\0&0&1&0&2&-1\end{array}\right) \]
 \[ \xrightarrow{L_1\leftarrow L_1+L_2}\left(\begin{array}{ccc|ccc}1&0&0&\frac15&0&\frac15\\0&1&0&\frac15&1&-\frac45\\0&0&1&0&2&-1\end{array}\right) \]
 Ainsi $A$ est inversible et nous retrouvons l'expression de $A^{-1}$ précédemment obtenue.
@@ -123,7 +123,7 @@ Conclusion : $A$ est inversible et $A^{-1}=\dfrac12\begin{pmatrix}5&-4&1\\-4&6&-
 
 % [R295]
 \exemple{Diagonale nulle et une astuce}{R295}
-Considérons $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse. Au début du processus, on constate qu'en ajoutant à la dernière ligne les deux autres, puis en divisant par $2$, on obtient une ligne remplie de $1$, ce qui facile la suite du processus.
+Considérons $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse. Au début du processus, on constate qu'en ajoutant à la dernière ligne les deux autres, puis en divisant par $2$, on obtient une ligne remplie de $1$, ce qui facilite la suite du processus.
 \[ (A\mid I_3)=\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&0&0&0&1\end{array}\right) \]
 \[ \xrightarrow{L_3\leftarrow\frac12(L_1+L_2+L_3)}\left(\begin{array}{ccc|ccc}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&1&\frac12&\frac12&\frac12\end{array}\right) \]
 \[ \xrightarrow{L_1\leftarrow L_1-L_3,\ L_2\leftarrow L_2-L_3}\left(\begin{array}{ccc|ccc}-1&0&0&\frac12&-\frac12&-\frac12\\0&-1&0&-\frac12&\frac12&-\frac12\\1&1&1&\frac12&\frac12&\frac12\end{array}\right) \]
