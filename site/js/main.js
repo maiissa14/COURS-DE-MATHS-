@@ -104,7 +104,7 @@ class App {
     this.livingWear = loadLivingWear(); // books wear as you read them (an option in Settings)
     this.strongThrough = loadStrongThrough(); // the other side's print shows more than it would (another)
     this.handledCache = new WeakMap();
-    this.theme = WALLS.some((w) => w.key === pref('theme', 'light')) ? pref('theme', 'light') : 'light';
+    this.theme = WALLS.some((w) => w.key === pref('theme', 'color')) ? pref('theme', 'color') : 'color';
     this.dirty = 3;
     this.lastT = performance.now() / 1000;
     this.pending = null;
@@ -139,10 +139,17 @@ class App {
     this.resize();
     this.bindInput();
     await this.loadLibrary();
-    this.lighting.restore(); // the room light left on last time
-    this.ui.syncLight(this.lighting);
     store.persist();
-    syncCatalogue(this).catch((err) => console.error('catalogue', err));
+    // les livres d'abord, l'éclairage ensuite : ses animations ralentiraient leur chargement
+    syncCatalogue(this)
+      .catch((err) => console.error('catalogue', err))
+      .finally(() => {
+        this.lighting.restore();
+        this.ui.syncLight(this.lighting);
+        const e = this.shelf.entries[this.shelf.selected];
+        if (e && !this.reader.isOpen) this.setTheme(e.look);
+        this.invalidate();
+      });
     requestAnimationFrame((t) => this.frame(t));
     setTimeout(() => this.reader.warm(), 1500); // the open book's parts and shaders, before the first one opens
   }

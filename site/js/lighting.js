@@ -29,6 +29,7 @@ export const LIGHTS = {
 };
 
 const LS_KEY = 'folio.light.v1';
+const L_SUN_DIM = LIGHTS.sun.brightness[0];
 function defaults() {
   const s = {};
   for (const [id, L] of Object.entries(LIGHTS)) {
@@ -41,7 +42,9 @@ function defaults() {
     s[id].brightness = L.brightness[2];
     if (L.liveliness) s[id].liveliness = L.liveliness[2];
   }
-  return { choice: 'candle', room: null, day: 1, dark: false, settings: s };
+  // l'ambiance à la première visite : fenêtre ensoleillée à 20 h, au plus doux, et bougie allumée
+  Object.assign(s.sun, { time: 20, brightness: L_SUN_DIM });
+  return { choice: 'sun', room: 'sun', candle: true, day: 1, dark: false, settings: s };
 }
 
 export const DIM = [0.2, 1]; // how far the day can be turned down when no light is on
@@ -76,7 +79,8 @@ export class Lighting {
       const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
       if (saved) {
         if (LIGHTS[saved.choice]) d.choice = saved.choice;
-        if (LIGHTS[saved.room] && !LIGHTS[saved.room].timer) d.room = saved.room;
+        d.room = LIGHTS[saved.room] && !LIGHTS[saved.room].timer ? saved.room : null; // (éteinte : elle le reste)
+        d.candle = saved.candle ?? d.candle;
         if (saved.day >= DIM[0] && saved.day <= DIM[1]) d.day = saved.day;
         d.dark = !!saved.dark;
         for (const id in d.settings) Object.assign(d.settings[id], (saved.settings || {})[id] || {});
@@ -97,9 +101,11 @@ export class Lighting {
   /** At start-up: the room light that was on last time comes back on. */
   restore() {
     this.dayMoved = this.store.day < 1;
-    if (!this.store.room) return;
-    this.stand(this.source(this.store.room));
-    this.source(this.store.room).start(Infinity);
+    if (this.store.room) {
+      this.stand(this.source(this.store.room));
+      this.source(this.store.room).start(Infinity);
+    }
+    if (this.store.candle) this.lightCandle(this.app.ui.minutes);
   }
 
   get choice() {
@@ -209,6 +215,8 @@ export class Lighting {
     this.sittingStart = this.pagesRead;
     if (!this.candleLit) this.stand(this.candle);
     this.candle.start(minutes * 60);
+    this.store.candle = true;
+    this.save();
     this.app.invalidate();
   }
   addCandleTime(minutes) {
@@ -216,6 +224,8 @@ export class Lighting {
   }
   snuffCandle() {
     if (this.sources.candle) this.sources.candle.stop('snuffed');
+    this.store.candle = false;
+    this.save();
   }
   /** A page turned: the air it moves reaches the flames. */
   gust(dir, strength) {
