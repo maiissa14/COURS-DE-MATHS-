@@ -1,0 +1,483 @@
+\partieannexe{VIII}{Matrices et applications linéaires}
+
+% [R746]
+\exemple{Matrices d'un même vecteur dans deux bases}{R746}
+Plaçons-nous dans $\R^2$. Les vecteurs $v_1=(1,1)$ et $v_2=(1,-1)$ étant non colinéaires, la famille $\mathcal B'=(v_1,v_2)$ est libre ; de cardinal $2$, c'est une base de $\R^2$. Notons $\mathcal B_0=(e_1,e_2)$ la base canonique de $\R^2$. Le vecteur $x=(5,1)$ s'écrivant $x=5e_1+e_2$ et $x=3v_1+2v_2$, on a
+\[\operatorname{Mat}_{\mathcal B_0}(x)=\begin{pmatrix}5\\1\end{pmatrix}\qquad\text{et}\qquad\operatorname{Mat}_{\mathcal B'}(x)=\begin{pmatrix}3\\2\end{pmatrix}.\]
+
+% [R747]
+\exemple{Matrice d'un vecteur dans la base canonique}{R747}
+Plaçons-nous dans $\K^n$ muni de sa base canonique $\mathcal B_0=(e_1,\dots,e_n)$. Soit $x=(x_1,\dots,x_n)\in\K^n$ et $X=\operatorname{Mat}_{\mathcal B_0}(x)$. Comme $x=\sum_{k=1}^{n}x_ke_k$, on a simplement
+\[X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}.\]
+
+% [R754]
+\exemple{Trois vecteurs formant une base}{R754}
+Soient $E$ un $\K$-espace vectoriel de dimension $3$ et $\mathcal B=(e_1,e_2,e_3)$ une base de $E$. On pose
+\[v_1=e_1+e_2+e_3,\qquad v_2=2e_1-e_2-e_3,\qquad v_3=-e_1+2e_2-e_3.\]
+Montrons que $\mathcal F=(v_1,v_2,v_3)$ est une base de $E$ avec les outils du calcul matriciel.
+\begin{enumerate}
+\item La matrice de $\mathcal F$ dans la base $\mathcal B$ est
+\[M=\operatorname{Mat}_{\mathcal B}(\mathcal F)=\begin{pmatrix}1&2&-1\\1&-1&2\\1&-1&-1\end{pmatrix}.\]
+\item On vérifie que $\operatorname{rg}(M)=3$. Par conséquent $M$ est inversible. D'après la caractérisation matricielle des bases (théorème~\ref{e:R750}), $\mathcal F$ est une base de $E$.
+\end{enumerate}
+
+% [R755]
+\exemple{Une base de \texorpdfstring{$\K^n$}{K\textasciicircum n} de matrice \texorpdfstring{$M-I_n$}{M - I\_n}}{R755}
+On se place dans $\K^n$, de base canonique $\mathcal B_0=(e_1,\dots,e_n)$. Justifions que la famille $\mathcal F=\Big(\sum_{j\neq i}e_j\Big)_{1\le i\le n}$ est une base de $\K^n$. En notant $M\in\mathcal M_n(\K)$ la matrice dont tous les coefficients valent $1$, on a
+\[\operatorname{Mat}_{\mathcal B_0}(\mathcal F)=M-I_n.\]
+On montre alors que cette matrice est inversible, ce qui prouve que $\mathcal F$ est une base.
+
+% [R762]
+\exemple{Écriture matricielle d'une application de \texorpdfstring{$\R^4$ dans $\R^3$}{R\textasciicircum 4 dans R\textasciicircum 3}}{R762}
+L'application $u:\R^4\to\R^3$ définie par
+\[\begin{cases}y_1=-2x_1+5x_2+2x_3-7x_4\\ y_2=4x_1+2x_2-3x_3+3x_4\\ y_3=7x_1-3x_2+9x_3\end{cases}\]
+s'exprime sous forme matricielle :
+\[\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}=\begin{pmatrix}-2&5&2&-7\\4&2&-3&3\\7&-3&9&0\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}.\]
+
+% [R763]
+\exemple{Matrices de l'identité et de l'application nulle}{R763}
+\begin{itemize}
+\item Pour l'identité $\R^n\to\R^n$, $(x_1,\dots,x_n)\mapsto(x_1,\dots,x_n)$, la matrice est $I_n$ (car $I_nX=X$).
+\item Pour l'application linéaire nulle $\R^p\to\R^n$, $(x_1,\dots,x_p)\mapsto(0,\dots,0)$, la matrice est la matrice nulle $0_{n,p}$ (car $0_{n,p}X=0$).
+\end{itemize}
+
+% [R764]
+\exemple{Matrice de \texorpdfstring{$P\mapsto(2X+1)P+(1-X^2)P'$}{P -> (2X+1)P + (1-X\textasciicircum 2)P'}}{R764}
+Soient $E=\R_2[X]$ et $u$ défini par $u(P)=(2X+1)P+(1-X^2)P'$ pour tout $P\in E$. On vérifie aisément que $u$ est un endomorphisme de $E$. Pour déterminer sa matrice dans la base canonique $\mathcal B=(1,X,X^2)$, on calcule les images de ces vecteurs :
+\[\begin{aligned}u(1)&=2X+1=1\cdot1+2\cdot X+0\cdot X^2,\\ u(X)&=X^2+X+1=1\cdot1+1\cdot X+1\cdot X^2,\\ u(X^2)&=X^2+2X=0\cdot1+2\cdot X+1\cdot X^2.\end{aligned}\]
+En rangeant en colonnes les coordonnées, il vient
+\[\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}1&1&0\\2&1&2\\0&1&1\end{pmatrix}.\]
+
+% [R765]
+\exemple{Une application de \texorpdfstring{$\K^3$ dans $\K^2$}{K\textasciicircum 3 dans K\textasciicircum 2}}{R765}
+Notons $\mathcal C_0$ la base canonique de $\K^2$ et $\mathcal B_0=(e_1,e_2,e_3)$ celle de $\K^3$. Soit $u\in\mathcal L(\K^3,\K^2)$ défini par
+\[u:\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\mapsto\begin{pmatrix}x_1+x_2+x_3\\x_1+2x_2+3x_3\end{pmatrix}.\]
+On a $u(e_1)=\begin{pmatrix}1\\1\end{pmatrix}$, $u(e_2)=\begin{pmatrix}1\\2\end{pmatrix}$ et $u(e_3)=\begin{pmatrix}1\\3\end{pmatrix}$, donc
+\[\operatorname{Mat}_{\mathcal B_0,\mathcal C_0}(u)=\begin{pmatrix}1&1&1\\1&2&3\end{pmatrix}.\]
+
+% [R766]
+\exemple{Matrice de \texorpdfstring{$P\mapsto(P(a),P'(a),P''(a))$}{P -> (P(a), P'(a), P''(a))}}{R766}
+Soit $a\in\K$. L'application linéaire $u:\K_2[X]\to\K^3$, $P\mapsto\big(P(a),P'(a),P''(a)\big)$, vérifie $u(1)=(1,0,0)$, $u(X)=(a,1,0)$ et $u(X^2)=(a^2,2a,2)$. Par suite, la matrice de $u$ dans les bases canoniques de $\K_2[X]$ et $\K^3$ est
+\[\begin{pmatrix}1&a&a^2\\0&1&2a\\0&0&2\end{pmatrix}.\]
+
+% [R767]
+\exemple{Matrice de l'identité dans toute base}{R767}
+Pour tout $\K$-espace vectoriel $E$ de dimension $n$ et toute base $\mathcal B$ de $E$ : $\operatorname{Mat}_{\mathcal B}(\mathrm{id}_E)=I_n$. Attention : ce n'est plus vrai si la base d'arrivée est différente de la base de départ.
+
+% [R768]
+\exemple{Matrice de \texorpdfstring{$(x_1+x_2,x_1-x_2)$}{(x1+x2, x1-x2)}}{R768}
+Notons $\mathcal B_0=(e_1,e_2)$ la base canonique de $\K^2$ et $u$ l'endomorphisme de $\K^2$ défini par $u:\begin{pmatrix}x_1\\x_2\end{pmatrix}\mapsto\begin{pmatrix}x_1+x_2\\x_1-x_2\end{pmatrix}$. On a $u(e_1)=\begin{pmatrix}1\\1\end{pmatrix}$ et $u(e_2)=\begin{pmatrix}1\\-1\end{pmatrix}$, donc
+\[\operatorname{Mat}_{\mathcal B_0}(u)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.\]
+
+% [R769]
+\exemple{Matrice d'une similitude directe}{R769}
+On voit $\C$ comme un $\R$-espace vectoriel de dimension $2$, muni de la base $(1,i)$. Pour $(a,b)\in\R^2$, la similitude directe $u:\C\to\C$, $z\mapsto(a+ib)z$, est un endomorphisme de $\C$. Puisque $u(1)=a+bi$ et $u(i)=-b+ai$, la matrice de $u$ dans la base $(1,i)$ est
+\[\operatorname{Mat}_{(1,i)}(u)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}.\]
+
+% [R770]
+\exemple{Matrice de la dérivation de \texorpdfstring{$\K_3[X]$}{K\_3[X]}}{R770}
+Notons $\mathcal B_0=(1,X,X^2,X^3)$ la base canonique de $\K_3[X]$. L'endomorphisme $u:P\mapsto P'$ vérifie $u(1)=0$, $u(X)=1$, $u(X^2)=2X$ et $u(X^3)=3X^2$, donc
+\[\operatorname{Mat}_{\mathcal B_0}(u)=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\\0&0&0&0\end{pmatrix}.\]
+
+% [R771]
+\exemple{Une même application dans deux couples de bases}{R771}
+Soit $u:\R^3\to\R^2$ définie par $u(x_1,x_2,x_3)=(x_1+x_2-x_3,\ x_1-2x_2+3x_3)$. En identifiant vecteurs lignes et vecteurs colonnes, $u$ peut être vue comme $\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\mapsto\begin{pmatrix}x_1+x_2-x_3\\x_1-2x_2+3x_3\end{pmatrix}$. Soient $\mathcal B=(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $\mathcal C=(f_1,f_2)$ celle de $\R^2$.
+\begin{enumerate}
+\item On a $u(e_1)=(1,1)=f_1+f_2$, $u(e_2)=(1,-2)=f_1-2f_2$ et $u(e_3)=(-1,3)=-f_1+3f_2$. Ainsi
+\[\operatorname{Mat}_{\mathcal B,\mathcal C}(u)=\begin{pmatrix}1&1&-1\\1&-2&3\end{pmatrix}.\]
+\item Changeons maintenant de bases. Soient $e'_1=(1,1,0)$, $e'_2=(1,0,1)$, $e'_3=(0,1,1)$, $f'_1=(1,0)$ et $f'_2=(1,1)$. On montre facilement que $\mathcal B'=(e'_1,e'_2,e'_3)$ est une base de $\R^3$ et $\mathcal C'=(f'_1,f'_2)$ une base de $\R^2$. Comme $u(e'_1)=(2,-1)=3f'_1-f'_2$, $u(e'_2)=(0,4)=-4f'_1+4f'_2$ et $u(e'_3)=(0,1)=-f'_1+f'_2$ :
+\[\operatorname{Mat}_{\mathcal B',\mathcal C'}(u)=\begin{pmatrix}3&-4&-1\\-1&4&1\end{pmatrix}.\]
+\end{enumerate}
+Cet exemple illustre le fait que la matrice dépend du choix des bases.
+
+% [R772]
+\exemple{Homothéties et symétrie centrale en dimension \texorpdfstring{$n$}{n}}{R772}
+Soient $E$ de dimension $n$ et $\mathcal B$ une base de $E$.
+\begin{itemize}
+\item Pour l'homothétie $\lambda\,\mathrm{id}_E$ de rapport $\lambda\in\K$ : $\operatorname{Mat}_{\mathcal B}(\lambda\,\mathrm{id}_E)=\lambda I_n$.
+\item Pour la symétrie centrale $s:x\mapsto-x$ : $\operatorname{Mat}_{\mathcal B}(s)=-I_n$.
+\end{itemize}
+
+% [R773]
+\exemple{Lecture d'un endomorphisme donné par sa matrice}{R773}
+Soit $u$ l'endomorphisme de $\R_2[X]$ de matrice $\begin{pmatrix}1&0&2\\3&1&4\\0&4&5\end{pmatrix}$ dans la base canonique. Il faut comprendre que $u(1)=3X+1$, $u(X)=4X^2+X$ et $u(X^2)=5X^2+4X+2$.
+
+% [R774]
+\exemple{Matrice de \texorpdfstring{$P\mapsto XP'+P(1)$}{P -> XP' + P(1)}}{R774}
+En notant $u$ l'endomorphisme $P\mapsto XP'+P(1)$ de $\R_2[X]$, on a $u(1)=1$, $u(X)=X+1$ et $u(X^2)=2X^2+1$, donc
+\[\operatorname{Mat}_{(1,X,X^2)}(u)=\begin{pmatrix}1&1&1\\0&1&0\\0&0&2\end{pmatrix}.\]
+
+% [R775]
+\exemple{Réflexions du plan}{R775}
+\textbf{Par rapport à l'axe $(Oy)$.} La fonction $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(-x_1,x_2)$, est la réflexion par rapport à l'axe des ordonnées $(Oy)$, et sa matrice est $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$, car $\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}-x_1\\x_2\end{pmatrix}$.
+
+% [R776]
+\textit{Figure à extraire : L7, p. 6, réflexion par rapport à l'axe $(Oy)$.}
+
+\textbf{Par rapport à l'axe $(Ox)$.} La réflexion par rapport à l'axe des abscisses $(Ox)$ est donnée par la matrice $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+
+% [R776]
+\textit{Figure à extraire : L7, p. 6, réflexion par rapport à l'axe $(Ox)$.}
+
+\textbf{Par rapport à la droite $(y=x)$.} La réflexion par rapport à la droite $(y=x)$ est donnée par $u:(x_1,x_2)\mapsto(x_2,x_1)$, et sa matrice est $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+
+% [R776]
+\textit{Figure à extraire : L7, p. 6, réflexion par rapport à la droite $(y=x)$.}
+
+% [R777]
+\exemple{Matrice d'une homothétie du plan}{R777}
+L'homothétie de rapport $\lambda$ centrée à l'origine est $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(\lambda x_1,\lambda x_2)$. On peut écrire $u\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}$ : sa matrice est $\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}$.
+
+% [R778]
+\textit{Figure à extraire : L7, p. 7, homothétie de centre $O$.}
+
+% [R780]
+\exemple{Matrice d'une rotation du plan}{R780}
+Soit $r_\theta:\R^2\to\R^2$ la rotation d'angle $\theta$ centrée à l'origine.
+
+% [R781]
+\textit{Figure à extraire : L7, p. 7, rotation d'angle $\theta$.}
+
+Si le vecteur $(x_1,x_2)$ fait un angle $\alpha$ avec l'horizontale et si le point correspondant est à une distance $\rho$ de l'origine, alors $x_1=\rho\cos\alpha$ et $x_2=\rho\sin\alpha$. En notant $(y_1,y_2)$ l'image de $(x_1,x_2)$ par $r_\theta$, on obtient $y_1=\rho\cos(\alpha+\theta)$ et $y_2=\rho\sin(\alpha+\theta)$, donc, par les formules de trigonométrie :
+\[\begin{cases}y_1=\rho\cos\alpha\cos\theta-\rho\sin\alpha\sin\theta\\ y_2=\rho\cos\alpha\sin\theta+\rho\sin\alpha\cos\theta\end{cases}\qquad\text{c'est-à-dire}\qquad\begin{cases}y_1=x_1\cos\theta-x_2\sin\theta\\ y_2=x_1\sin\theta+x_2\cos\theta.\end{cases}\]
+Ainsi, dans la base canonique $\mathcal B_0=(e_1,e_2)$,
+\[\operatorname{Mat}_{\mathcal B_0}(r_\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\]
+ce qui revient à dire que $r_\theta(e_1)=\cos\theta\,e_1+\sin\theta\,e_2$ et $r_\theta(e_2)=-\sin\theta\,e_1+\cos\theta\,e_2$.
+
+% [R782]
+\exemple{Matrices de projections orthogonales}{R782}
+L'application $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(x_1,0)$, est la projection orthogonale sur l'axe $(Ox)$. C'est une application linéaire de matrice $\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
+
+% [R783]
+\textit{Figure à extraire : L7, p. 8, projection orthogonale sur l'axe $(Ox)$.}
+
+L'application $u:\R^3\to\R^3$, $(x_1,x_2,x_3)\mapsto(x_1,x_2,0)$, est la projection orthogonale sur le plan $(Oxy)$, de matrice $\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$.
+
+% [R783]
+\textit{Figure à extraire : L7, p. 9, projection orthogonale sur le plan $(Oxy)$.}
+
+De même, la projection orthogonale sur le plan $(Oxz)$ est donnée par la matrice de gauche, la projection orthogonale sur le plan $(Oyz)$ par celle de droite :
+\[\begin{pmatrix}1&0&0\\0&0&0\\0&0&1\end{pmatrix}\qquad\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}.\]
+
+% [R784]
+\exemple{Réflexions dans l'espace}{R784}
+L'application $u:\R^3\to\R^3$, $(x_1,x_2,x_3)\mapsto(x_1,x_2,-x_3)$, est la réflexion par rapport au plan $(Oxy)$. C'est une application linéaire de matrice $\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}$. De même, les réflexions par rapport aux plans $(Oxz)$ (à gauche) et $(Oyz)$ (à droite) sont données par les matrices
+\[\begin{pmatrix}1&0&0\\0&-1&0\\0&0&1\end{pmatrix}\qquad\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}.\]
+
+% [R786]
+\exemple{Matrices d'une projection et d'une symétrie}{R786}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $F_1$ et $F_2$ deux sous-espaces supplémentaires de $E$ de dimensions $n_1$ et $n_2$, et $\mathcal B$ une base de $E$ adaptée à la décomposition $E=F_1\oplus F_2$. Notons $p$ la projection sur $F_1$ parallèlement à $F_2$ et $s$ la symétrie par rapport à $F_1$ parallèlement à $F_2$. Alors
+\[\operatorname{Mat}_{\mathcal B}(p)=\begin{pmatrix}I_{n_1}&0\\0&0_{n_2}\end{pmatrix}\qquad\text{et}\qquad\operatorname{Mat}_{\mathcal B}(s)=\begin{pmatrix}I_{n_1}&0\\0&-I_{n_2}\end{pmatrix}.\]
+\par
+\renvoipreuve{R787}
+
+% [R788]
+\exemple{Matrice diagonale par blocs et polynôme annulateur (hors programme PTSI et PT)}{R788}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $u\in\mathcal L(E)$ et $P_1,P_2\in\K[X]$ premiers entre eux, tels que $P_1P_2$ annule $u$.
+\begin{itemize}
+\item D'après le lemme de décomposition des noyaux, $E=\operatorname{Ker}P_1(u)\oplus\operatorname{Ker}P_2(u)$. Posons $n_1=\dim\operatorname{Ker}P_1(u)$ et $n_2=\dim\operatorname{Ker}P_2(u)$, donnons-nous une base $(e_1,\dots,e_{n_1})$ de $\operatorname{Ker}P_1(u)$ et une base $(e_{n_1+1},\dots,e_{n_1+n_2})$ de $\operatorname{Ker}P_2(u)$, et notons $\mathcal B$ leur concaténation. Comme $u$ commute à $P_1(u)$ et à $P_2(u)$, les sous-espaces $\operatorname{Ker}P_1(u)$ et $\operatorname{Ker}P_2(u)$ sont stables par $u$, ce qui permet de poser $A_1$ et $A_2$ les matrices, dans ces bases, des restrictions de $u$ à $\operatorname{Ker}P_1(u)$ et $\operatorname{Ker}P_2(u)$. Alors
+\[\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}A_1&0\\0&A_2\end{pmatrix}.\]
+Si l'on sait couper un polynôme annulateur de $u$ en morceaux, on sait couper $u$ lui-même en morceaux.
+\item Supposons de plus $P_1=X-\lambda_1$ et $P_2=X-\lambda_2$ avec $\lambda_1\neq\lambda_2$, de sorte que $n_1=\dim\operatorname{Ker}(u-\lambda_1\mathrm{id}_E)$ et $n_2=\dim\operatorname{Ker}(u-\lambda_2\mathrm{id}_E)$. Pour tout $x\in\operatorname{Ker}(u-\lambda_1\mathrm{id}_E)$, $u(x)=\lambda_1x$, donc $A_1=\lambda_1I_{n_1}$, et de même $A_2=\lambda_2I_{n_2}$. A fortiori,
+\[\operatorname{Mat}_{\mathcal B}(u)=\mathrm{diag}(\lambda_1,\dots,\lambda_1,\lambda_2,\dots,\lambda_2).\]
+On dit qu'on a \emph{diagonalisé} $u$.
+\end{itemize}
+
+% [R790]
+\exemple{Endomorphisme nilpotent d'indice 2 en dimension 2}{R790}
+Soient $E$ un $\K$-espace vectoriel de dimension $2$ et $u\in\mathcal L(E)$. Si $u$ est nilpotent d'indice $2$, alors $u$ a pour matrice $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dans une certaine base de $E$.
+
+On cherche une base $(e_1,e_2)$ de $E$ pour laquelle $u(e_1)=0_E$ et $u(e_2)=e_1$. Si une telle base existe, on peut aussi l'écrire $(u(e_2),e_2)$, où $e_2$ vérifie $u(e_2)=e_1\neq0_E$, c'est-à-dire $e_2\notin\operatorname{Ker}u$. Un tel choix est possible : $u\neq0_{\mathcal L(E)}$ car $u$ est nilpotent d'indice $2$, donc $\operatorname{Ker}u\neq E$. Donnons-nous donc $e_2\in E\setminus\operatorname{Ker}u$ et posons $e_1=u(e_2)$. Si $(e_1,e_2)$ est une base de $E$, alors $\operatorname{Mat}_{(e_1,e_2)}(u)=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, car $u(e_1)=u^2(e_2)=0_E$ et $u(e_2)=e_1$ par construction. Pour une raison de dimension, il reste à montrer la liberté de $(e_1,e_2)$. Soient $\lambda,\mu\in\K$ tels que $\lambda e_1+\mu e_2=0_E$. Après composition par $u$, $\mu e_1=0_E$ ; or $e_1\neq0_E$, donc $\mu=0$. En retour, $\lambda e_1=0_E$, donc $\lambda=0$.
+
+% [R798]
+\exemple{Composées d'une réflexion et d'une rotation}{R798}
+Soient $u$ la réflexion du plan par rapport à la droite $(y=x)$ et $v$ la rotation d'angle $\theta=\frac\pi3$ centrée à l'origine. Les matrices sont
+\[A=\operatorname{Mat}(u)=\begin{pmatrix}0&1\\1&0\end{pmatrix}\quad\text{et}\quad B=\operatorname{Mat}(v)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\frac12&-\frac{\sqrt3}2\\\frac{\sqrt3}2&\frac12\end{pmatrix}.\]
+Voici, pour $X=\begin{pmatrix}1\\0\end{pmatrix}$, les images $u(X)$, $v(X)$, $u\circ v(X)$ et $v\circ u(X)$.
+
+% [R799]
+\textit{Figure à extraire : L7, p. 10, images du point $X$ par $u$, $v$, $u\circ v$ et $v\circ u$, avec la droite $(y=x)$ et les angles $\pi/3$.}
+
+On a
+\[\operatorname{Mat}(u\circ v)=AB=\begin{pmatrix}\frac{\sqrt3}2&\frac12\\\frac12&-\frac{\sqrt3}2\end{pmatrix},\qquad\operatorname{Mat}(v\circ u)=BA=\begin{pmatrix}-\frac{\sqrt3}2&\frac12\\\frac12&\frac{\sqrt3}2\end{pmatrix}.\]
+Les matrices $AB$ et $BA$ sont distinctes : la composition des applications linéaires, comme la multiplication des matrices, n'est pas commutative en général.
+
+% [R804]
+\exemple{Composée de deux rotations}{R804}
+On se place dans le plan vectoriel usuel, rapporté à une base orthonormée directe $\mathcal B=(e_1,e_2)$.
+\begin{enumerate}
+\item Déterminons la matrice $A_\theta$ de $r_\theta$ dans $\mathcal B$. On a
+\[r_\theta(e_1)=\cos\theta\,e_1+\sin\theta\,e_2,\qquad r_\theta(e_1)=-\sin\theta\,e_1+\cos\theta\,e_2.\]
+On en déduit que $A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.
+\item Déterminons la matrice de la composée de deux rotations d'angles $\theta$ et $\theta'$. En effectuant le produit et en utilisant les formules d'addition, il vient
+\[A_\theta\times A_{\theta'}=\begin{pmatrix}\cos(\theta+\theta')&-\sin(\theta+\theta')\\\sin(\theta+\theta')&\cos(\theta+\theta')\end{pmatrix}=A_{\theta+\theta'}.\]
+\end{enumerate}
+Ainsi, la composée de deux rotations vectorielles est une rotation vectorielle.
+
+% [R806]
+\exemple{Matrice d'une composée calculée de deux façons}{R806}
+Soient $u:\R^2\to\R^3$ et $v:\R^3\to\R^2$ linéaires, $\mathcal B=(e_1,e_2)$, $\mathcal C=(f_1,f_2,f_3)$ et $\mathcal D=(g_1,g_2)$ des bases respectives de $\R^2$, $\R^3$ et $\R^2$. On suppose connues
+\[A=\operatorname{Mat}_{\mathcal B,\mathcal C}(u)=\begin{pmatrix}1&0\\1&1\\0&2\end{pmatrix},\qquad B=\operatorname{Mat}_{\mathcal C,\mathcal D}(v)=\begin{pmatrix}2&-1&0\\3&1&2\end{pmatrix}.\]
+Calculons $\operatorname{Mat}_{\mathcal B,\mathcal D}(v\circ u)$ de deux façons.
+\begin{enumerate}
+\item \textbf{Par la définition.} Les colonnes de $A$ donnent $u(e_1)=f_1+f_2$ et $u(e_2)=f_2+2f_3$ ; celles de $B$ donnent $v(f_1)=2g_1+3g_2$, $v(f_2)=-g_1+g_2$ et $v(f_3)=2g_2$. Donc
+\[v\circ u(e_1)=v(f_1)+v(f_2)=g_1+4g_2,\qquad v\circ u(e_2)=v(f_2)+2v(f_3)=-g_1+5g_2.\]
+Ainsi $\operatorname{Mat}_{\mathcal B,\mathcal D}(v\circ u)=\begin{pmatrix}1&-1\\4&5\end{pmatrix}$, matrice de taille $2\times2$ (les espaces de départ et d'arrivée de $v\circ u$ sont $\R^2$).
+\item \textbf{Par le produit.}
+\[\operatorname{Mat}_{\mathcal B,\mathcal D}(v\circ u)=BA=\begin{pmatrix}2&-1&0\\3&1&2\end{pmatrix}\begin{pmatrix}1&0\\1&1\\0&2\end{pmatrix}=\begin{pmatrix}1&-1\\4&5\end{pmatrix}.\]
+\end{enumerate}
+Cet exemple met en évidence le gain en quantité de calculs obtenu en passant par les matrices.
+
+% [R808]
+\exemple{Puissances d'une rotation}{R808}
+La matrice de $r_\theta^k$ est
+\[\operatorname{Mat}_{\mathcal B}(r_\theta^k)=\big(\operatorname{Mat}_{\mathcal B}(r_\theta)\big)^k=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}^k.\]
+Un calcul par récurrence montre ensuite que
+\[\operatorname{Mat}_{\mathcal B}(r_\theta^k)=\begin{pmatrix}\cos(k\theta)&-\sin(k\theta)\\\sin(k\theta)&\cos(k\theta)\end{pmatrix},\]
+qui est la matrice de la rotation d'angle $k\theta$ : composer $k$ fois la rotation d'angle $\theta$ revient à effectuer une rotation d'angle $k\theta$.
+
+% [R810]
+\exemple{Une symétrie de \texorpdfstring{$\R_3[X]$}{R\_3[X]}}{R810}
+L'endomorphisme $u$ de $\R_3[X]$ dont la matrice dans la base canonique est
+\[A=\begin{pmatrix}0&0&1&-1\\-1&1&1&-1\\0&2&1&-2\\-1&2&1&-2\end{pmatrix}\]
+est la symétrie par rapport à $\operatorname{Vect}(X^3+X^2+X,X^2+1)$ parallèlement à $\operatorname{Vect}(X^3+X+1,X^3+X^2)$.
+\begin{itemize}
+\item Par définition, $u$ est linéaire. Montrer que c'est une symétrie revient donc à montrer que $u^2=\mathrm{id}_{\R_3[X]}$, ou encore matriciellement que $A^2=I_4$, ce qui est très facile à vérifier.
+\item Étudions le sous-espace $\operatorname{Ker}(\omega-\mathrm{id}_{\R_3[X]})$ de $\R_3[X]$ par rapport auquel $\omega$ est une symétrie. On a
+\[\begin{aligned}\operatorname{Ker}(A-I_4)&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&2&1&-3\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&0&1&-1\end{pmatrix}\quad(L_4\leftarrow L_4-L_3)\\&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\0&2&0&-2\end{pmatrix}=\{(x_1,x_2,x_3,x_4)\in\R^4\mid x_1=x_3-x_4\text{ et }x_2=x_4\}\\&=\operatorname{Vect}\big((1,0,1,0),(-1,1,0,1)\big),\end{aligned}\]
+donc $\operatorname{Ker}(u-\mathrm{id}_{\R_3[X]})=\operatorname{Vect}(X^2+1,X^3+X-1)$ après réincarnation dans $\R_3[X]$ (attention à l'ordre des vecteurs de la base canonique).
+\item On montre de même que $\operatorname{Ker}(u+\mathrm{id}_{\R_3[X]})=\operatorname{Vect}(X^3+X+1,X^3+X^2)$.
+\end{itemize}
+
+% [R814]
+\exemple{Réciproque d'une rotation}{R814}
+Soit $u=r_\theta$. Alors $u^{-1}$ est la rotation d'angle $-\theta$. On a $\operatorname{Mat}(u)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, et
+\[\operatorname{Mat}(u^{-1})=\big(\operatorname{Mat}(u)\big)^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\cos(-\theta)&-\sin(-\theta)\\\sin(-\theta)&\cos(-\theta)\end{pmatrix}.\]
+
+% [R815]
+\exemple{Une projection ni injective ni surjective}{R815}
+Soit $u:\R^2\to\R^2$ la projection sur l'axe $(Ox)$. Alors $u$ n'est pas injective : pour $x_1$ fixé et tout $x_2\in\R$, $u(x_1,x_2)=(x_1,0)$. L'application $u$ n'est pas non plus surjective : aucun point en dehors de l'axe $(Ox)$ n'est dans l'image de $u$.
+
+% [R816]
+\textit{Figure à extraire : L7, p. 11, points de même abscisse projetés sur le même point.}
+
+La matrice de $u$ est $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ; elle n'est pas inversible.
+
+% [R817]
+\exemple{Un automorphisme de \texorpdfstring{$\R^2$}{R\textasciicircum 2}}{R817}
+L'application $(x_1,x_2)\mapsto(3x_1+x_2,\,5x_1+2x_2)$ est un automorphisme de $\R^2$. Sa réciproque est $(x_1,x_2)\mapsto(2x_1-x_2,\,-5x_1+3x_2)$, car $\begin{pmatrix}3&1\\5&2\end{pmatrix}$ est inversible d'inverse $\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$.
+
+% [R821]
+\exemple{Réciproque d'un automorphisme de \texorpdfstring{$\R_2[X]$}{R\_2[X]}}{R821}
+Reprenons l'endomorphisme $u$ de $\R_2[X]$ défini par $u(P)=(2X+1)P+(1-X^2)P'$. Montrons que $u$ est un automorphisme et déterminons sa réciproque.
+\begin{itemize}
+\item La matrice $M=\operatorname{Mat}_{\mathcal B}(u)$ est inversible et on montre, à l'aide des systèmes linéaires ou de l'algorithme de Gauss-Jordan, que
+\[M^{-1}=\operatorname{Mat}_{\mathcal B}(u^{-1})=\frac13\begin{pmatrix}1&1&-2\\2&-1&2\\-2&1&1\end{pmatrix}.\]
+\item En conséquence, $u\in\mathrm{GL}(\R_2[X])$ est un automorphisme et la matrice de $u^{-1}$ dans la base canonique est $M^{-1}$.
+\item On en déduit l'image d'un polynôme $P(X)=aX^2+bX+X$ par $u^{-1}$ en effectuant le produit matriciel $M^{-1}\times\begin{pmatrix}a\\b\\c\end{pmatrix}$. Il en résulte que
+\[u^{-1}(aX^2+bX+c)=(a+b-2c)X^2+(2a-b+2c)X-(2a-b-c).\]
+\end{itemize}
+
+% [R822]
+\exemple{Réciproque de la composée d'une rotation et d'une réflexion}{R822}
+Soient $r_{\pi/6}$ la rotation d'angle $\frac\pi6$ centrée à l'origine et $s$ la réflexion par rapport à la droite $(y=x)$. Cherchons la matrice de $(s\circ r_{\pi/6})^{-1}$ dans la base canonique $\mathcal B_0$ de $\R^2$.
+\begin{itemize}
+\item On a $A=\operatorname{Mat}_{\mathcal B_0}(r_{\pi/6})=\begin{pmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{pmatrix}$ et $B=\operatorname{Mat}_{\mathcal B_0}(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+\item La matrice de $s\circ r_{\pi/6}$ est $BA=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix}$.
+\item La matrice de $(s\circ r_{\pi/6})^{-1}$ est $(BA)^{-1}=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix}$. On aurait aussi pu calculer $(BA)^{-1}=A^{-1}B^{-1}$.
+\item On note que $(BA)^{-1}=BA$, ce qui signifie que $(s\circ r_{\pi/6})^{-1}=s\circ r_{\pi/6}$ : $s\circ r_{\pi/6}$ est son propre inverse.
+\end{itemize}
+
+% [R833]
+\exemple{Matrice d'une application de \texorpdfstring{$\R^3$ dans $\R^4$}{R\textasciicircum 3 dans R\textasciicircum 4}}{R833}
+Considérons $u:\R^3\to\R^4$ définie par
+\[\begin{cases}y_1=2x_1+x_2-x_3\\ y_2=-x_1-4x_2\\ y_3=5x_1+x_2+x_3\\ y_4=3x_2+2x_3.\end{cases}\]
+Les images des vecteurs de la base canonique sont
+\[u\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}2\\-1\\5\\0\end{pmatrix},\quad u\begin{pmatrix}0\\1\\0\end{pmatrix}=\begin{pmatrix}1\\-4\\1\\3\end{pmatrix},\quad u\begin{pmatrix}0\\0\\1\end{pmatrix}=\begin{pmatrix}-1\\0\\1\\2\end{pmatrix}.\]
+Donc
+\[\operatorname{Mat}(u)=\begin{pmatrix}2&1&-1\\-1&-4&0\\5&1&1\\0&3&2\end{pmatrix}.\]
+
+% [R834]
+\exemple{Composée par les images de la base canonique}{R834}
+Soient $u$ la réflexion du plan par rapport à la droite $(y=x)$ et $v$ la rotation d'angle $\frac\pi6$ centrée à l'origine. Calculons la matrice de $u\circ v$. La base canonique de $\R^2$ est formée de $\begin{pmatrix}1\\0\end{pmatrix}$ et $\begin{pmatrix}0\\1\end{pmatrix}$.
+\[u\circ v\begin{pmatrix}1\\0\end{pmatrix}=u\begin{pmatrix}\frac{\sqrt3}2\\\frac12\end{pmatrix}=\begin{pmatrix}\frac12\\\frac{\sqrt3}2\end{pmatrix},\qquad u\circ v\begin{pmatrix}0\\1\end{pmatrix}=u\begin{pmatrix}-\frac12\\\frac{\sqrt3}2\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}2\\-\frac12\end{pmatrix}.\]
+Donc la matrice de $u\circ v$ est
+\[\operatorname{Mat}(u)=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix}.\]
+
+% [R836]
+\exemple{Application associée à une matrice \texorpdfstring{$2\times3$}{2x3}}{R836}
+L'application linéaire canoniquement associée à $\begin{pmatrix}0&1&2\\3&4&5\end{pmatrix}$ est l'application $(x_1,x_2,x_3)\mapsto(x_2+2x_3,\;3x_1+4x_2+5x_3)$ de $\R^3$ dans $\R^2$.
+
+% [R838]
+\exemple{Puissances d'une matrice par son endomorphisme associé}{R838}
+Calculons les puissances de la matrice $M=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}$. Voici comment l'endomorphisme $u$ canoniquement associé à $M$ et ses itérés transforment la base canonique $(e_1,e_2,e_3,e_4)$ de $\R^4$ (chaque flèche représente une application de $u$) :
+\[\begin{array}{ccccccccc}e_1&\mapsto&0&\mapsto&0&\mapsto&0&\mapsto&0\\ e_2&\mapsto&e_1&\mapsto&0&\mapsto&0&\mapsto&0\\ e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0&\mapsto&0\\ e_4&\mapsto&e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0.\end{array}\]
+Cela se traduit matriciellement par
+\[M^2=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad M^3=\begin{pmatrix}0&0&0&1\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\]
+puis $M^k=0$ pour tout $k\ge4$.
+
+% [R840]
+\exemple{Matrice d'une application associée dans d'autres bases}{R840}
+On note $u$ l'application linéaire canoniquement associée à la matrice $\begin{pmatrix}1&0\\1&1\\-1&1\end{pmatrix}$, $\mathcal B'=\big((0,1),(1,0)\big)$ et $\mathcal C'=\big((1,1,1),(1,1,0),(1,0,0)\big)$. Alors $\mathcal B'$ et $\mathcal C'$ sont des bases de $\R^2$ et $\R^3$, et
+\[\operatorname{Mat}_{\mathcal B',\mathcal C'}(u)=\begin{pmatrix}1&-1\\0&2\\-1&0\end{pmatrix}.\]
+En résumé, si l'on change les bases, on change la matrice.
+\begin{itemize}
+\item $\mathcal B'$ est une base de $\R^2$ car sa matrice $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ dans la base canonique est inversible (d'inverse elle-même). On procède de même avec $\mathcal C'$, de matrice $\begin{pmatrix}1&1&1\\1&1&0\\1&0&0\end{pmatrix}$, inversible car triangulaire à coefficients diagonaux non nuls après échange des première et troisième colonnes.
+\item Ensuite $u(0,1)=(0,1,1)=(1,1,1)-(1,0,0)$, et de même $u(1,0)=(1,1,-1)=-(1,1,1)+2(1,1,0)$. Les coordonnées de $u(0,1)$ dans $\mathcal C'$ sont donc $(1,0,-1)$ et celles de $u(1,0)$ sont $(-1,2,0)$.
+\end{itemize}
+
+% [R845]
+\exemple{Une matrice de rang 1}{R845}
+Le rang de
+\[A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in\mathcal M_{2,4}(\K)\]
+est le rang de la famille des vecteurs de $\K^2$ : $v_1=(1,2)$, $v_2=(2,4)$, $v_3=\big(-\tfrac12,-1\big)$, $v_4=(0,0)$. Tous sont colinéaires à $v_1$, donc le rang de la famille est $1$, et ainsi $\operatorname{rg}A=1$.
+
+% [R849]
+\exemple{Image d'une matrice \texorpdfstring{$3\times4$}{3x4}}{R849}
+\[\begin{aligned}\operatorname{Im}\begin{pmatrix}1&2&4&0\\1&-1&0&1\\2&1&4&1\end{pmatrix}&=\operatorname{Im}\begin{pmatrix}1&0&0&0\\1&3&4&1\\2&3&4&1\end{pmatrix}\quad(C_2\leftarrow2C_1-C_2,\ C_3\leftarrow4C_1-C_3)\\&=\operatorname{Im}\begin{pmatrix}1&0\\1&1\\2&1\end{pmatrix}=\operatorname{Im}\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}\quad(C_1\leftarrow C_1-C_2)\\&=\operatorname{Vect}\big((1,0,1),(0,1,1)\big).\end{aligned}\]
+
+% [R851]
+\exemple{Noyau d'une matrice}{R851}
+\[\begin{aligned}\operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&-1&0&1\\2&1&1&1\end{pmatrix}&=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&2&1&0\\2&1&1&1\end{pmatrix}\quad(L_2\leftarrow L_3-L_2)\\&=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\2&1&1&1\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&-1&0&1\end{pmatrix}\quad(L_2\leftarrow L_2-L_1)\\&=\{(x_1,x_2,x_3,x_4)\in\R^4\mid x_3=-x_1-2x_2\text{ et }x_4=-x_1+x_2\}\\&=\operatorname{Vect}\big((1,0,-1,-1),(0,1,-2,1)\big).\end{aligned}\]
+Le noyau d'une matrice se lit parfois bien sur ses coefficients. Notons $A=\begin{pmatrix}1&2&3&-6\\0&1&1&-2\\1&1&2&-4\end{pmatrix}$ et $C_1,C_2,C_3,C_4$ ses colonnes.
+\begin{itemize}
+\item $C_3=C_1+C_2$, donc $C_1+C_2-C_3=0$, donc $(1,1,-1,0)\in\operatorname{Ker}A$.
+\item De même, $C_1+C_2+C_3+C_4=0$, donc $(1,1,1,1)\in\operatorname{Ker}A$.
+\end{itemize}
+
+% [R859]
+\exemple{Noyau, rang et image d'un endomorphisme de \texorpdfstring{$\R^3$}{R\textasciicircum 3}}{R859}
+Soit $u$ l'endomorphisme de $\R^3$ canoniquement associé à $A=\begin{pmatrix}-1&1&1\\3&-2&-4\\-2&1&3\end{pmatrix}$.
+\begin{enumerate}
+\item \textbf{Noyau.} Pour $(x_1,x_2,x_3)\in\R^3$ :
+\[\begin{aligned}(x_1,x_2,x_3)\in\operatorname{Ker}u&\iff\begin{cases}-x_1+x_2+x_3=0\\3x_1-2x_2-4x_3=0\\-2x_1+x_2+3x_3=0\end{cases}\iff\begin{cases}-x_1+x_2+x_3=0\\x_2-x_3=0\\-x_2+x_3=0\end{cases}\\&\iff\begin{cases}x_1=2x_3\\x_2=x_3.\end{cases}\end{aligned}\]
+Ainsi $\operatorname{Ker}u=\operatorname{Vect}\big((2,1,1)\big)$ ; ce vecteur, non nul, forme une base de $\operatorname{Ker}u$.
+\item D'après la formule du rang, $\operatorname{rg}u=2$.
+\item On sait que $\operatorname{Im}u=\operatorname{Vect}\big((-1,3,-2),(1,-2,1),(1,-4,3)\big)$. Les vecteurs $v_1=(-1,3,-2)$ et $v_2=(1,-2,1)$ forment une famille libre (ils sont visiblement non colinéaires) de $\operatorname{Im}u$ : c'est une base de $\operatorname{Im}u$.
+\end{enumerate}
+
+% [R860]
+\exemple{Noyau d'une matrice \texorpdfstring{$3\times3$}{3x3}}{R860}
+Soit $A=\begin{pmatrix}1&4&3\\-1&4&2\\3&-4&-1\end{pmatrix}\in\mathcal M_3(\R)$. Pour $X\in\R^3$ de coefficients $x_1,x_2,x_3$ :
+\[X\in\operatorname{Ker}A\iff AX=0\iff\begin{cases}x_1+4x_2+3x_3=0\\-x_1+4x_2+2x_3=0\\3x_1-4x_2-x_3=0.\end{cases}\]
+La résolution de ce système homogène donne $\operatorname{Ker}A=\operatorname{Vect}\begin{pmatrix}4\\5\\-8\end{pmatrix}$.
+
+% [R862]
+\exemple{Inverse d'une matrice triangulaire inversible}{R862}
+Retrouvons que l'inverse d'une matrice triangulaire inversible est encore triangulaire. Quitte à transposer, soit $A\in\mathcal M_n(\K)$ triangulaire supérieure inversible. Notons $u\in\mathcal L(\K^n)$ canoniquement associé à $A$, $\mathcal B_0=(e_1,\dots,e_n)$ la base canonique de $\K^n$ et, pour $k\in\intn{1}{n}$, $F_k=\operatorname{Vect}(e_1,\dots,e_k)$. Le caractère triangulaire supérieur de $A$ s'interprète par la stabilité par $u$ de chaque $F_k$. Pour prouver que $A^{-1}$ est encore triangulaire supérieure, prouvons que $u^{-1}$, canoniquement associé à $A^{-1}$, laisse stable chaque $F_k$. Soit $x\in F_k$. Par stabilité de $F_k$ par $u$, $u(e_i)\in F_k$ pour tout $i\in\intn{1}{k}$. Par injectivité de $u$, la famille $(u(e_1),\dots,u(e_k))$ est libre ; comme son cardinal vaut la dimension de $F_k$, c'en est une base. Par suite, $x=\sum_{i=1}^{k}\lambda_iu(e_i)$, et par linéarité de $u$, $x=u\big(\sum_{i=1}^{k}\lambda_ie_i\big)$. Cette relation explicite l'image de $x$ par $u^{-1}$ :
+\[u^{-1}(x)=\sum_{i=1}^{k}\lambda_ie_i\in F_k.\]
+
+% [R868]
+\exemple{Inversibilité par le système \texorpdfstring{$AX=0$}{AX = 0}}{R868}
+Prouvons que $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$ est inversible, en montrant que $AX=0$ a pour unique solution la solution nulle. Soit $(x_1,x_2,x_3)\in\R^3$ solution de
+\[\begin{cases}2x_1+x_2+x_3=0\\x_1+2x_2+x_3=0\\x_1+x_2+2x_3=0.\end{cases}\]
+En faisant la somme des trois équations puis en divisant par $4$, on obtient $x_1+x_2+x_3=0$. En retranchant cette équation aux trois équations initiales, on obtient immédiatement $x_1=x_2=x_3=0$.
+
+% [R869]
+\exemple{Critère d'inversibilité d'une matrice triangulaire}{R869}
+Une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont non nuls. Quitte à transposer, soit
+\[A=\begin{pmatrix}\lambda_1&&(\star)\\&\ddots&\\(0)&&\lambda_n\end{pmatrix}\in\mathcal T_n^+(\K).\]
+\begin{itemize}
+\item Le système $AX=0$ est triangulaire homogène. Si les $\lambda_i$ sont tous non nuls, on voit, en le résolvant du bas vers le haut, qu'il admet pour unique solution la solution nulle : $A$ est inversible d'après la propriété~\ref{e:R856}.
+\item S'il existe $i_0\in\intn{1}{n}$ tel que $\lambda_{i_0}=0$, la famille des $i_0$ premières colonnes de $A$ est liée, car c'est une famille de $i_0$ vecteurs de $\K^n$ appartenant au sous-espace de dimension $i_0-1$ engendré par les $i_0-1$ premiers vecteurs de la base canonique. Donc $A$ n'est pas inversible.
+\end{itemize}
+
+% [R873]
+\exemple{Bases de l'image et du noyau d'une matrice de rang 1}{R873}
+Soit $A=\begin{pmatrix}1&2&5\\1&2&5\end{pmatrix}$.
+\begin{itemize}
+\item L'image de $A$ est engendrée par ses colonnes, toutes proportionnelles au vecteur non nul $v=\begin{pmatrix}1\\1\end{pmatrix}$ : $\operatorname{rg}(A)=1$, et la famille $(v)$ est une base de $\operatorname{Im}A$.
+\item La matrice ayant $3$ colonnes, le théorème du rang donne $\dim\operatorname{Ker}A=3-\operatorname{rg}A=2$. En notant $C_1,C_2,C_3$ les colonnes, on constate que $2C_1-C_2=0$ et $5C_1-C_3=0$. Les deux vecteurs $\begin{pmatrix}2\\-1\\0\end{pmatrix}$ et $\begin{pmatrix}5\\0\\-1\end{pmatrix}$ appartiennent donc à $\operatorname{Ker}A$ ; non colinéaires, ils forment une base de $\operatorname{Ker}A$.
+\end{itemize}
+
+% [R874]
+\exemple{Noyau et image d'un endomorphisme en dimension 3}{R874}
+Soient $E$ de dimension $3$, $\mathcal B=(e_1,e_2,e_3)$ une base de $E$ et $u$ l'endomorphisme de $E$ de matrice
+\[A=\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}1&2&1\\2&3&1\\1&1&0\end{pmatrix}.\]
+Pour $x=x_1e_1+x_2e_2+x_3e_3$, de colonne de coordonnées $X$ :
+\[x\in\operatorname{Ker}u\iff AX=0\iff\begin{cases}x_1+2x_2+x_3=0\\2x_1+3x_2+x_3=0\\x_1+x_2=0.\end{cases}\]
+La méthode du pivot de Gauss donne
+\[\operatorname{Ker}u=\{x\in E\mid x_1+2x_2+x_3=0\text{ et }x_2+x_3=0\}=\operatorname{Vect}(e_1-e_2+e_3).\]
+Le noyau est donc de dimension $1$. Par le théorème du rang, $\operatorname{Im}u$ est de dimension $2$. Les deux premières colonnes de $A$ étant linéairement indépendantes, les vecteurs correspondants engendrent l'image :
+\[\operatorname{Im}u=\operatorname{Vect}(e_1+2e_2+e_3,\;2e_1+3e_2+e_3).\]
+
+% [R875]
+\exemple{Image et noyau d'un endomorphisme de \texorpdfstring{$\R_2[X]$}{R\_2[X]}}{R875}
+On note $u$ l'endomorphisme de $\R_2[X]$ de matrice $A=\begin{pmatrix}3&3&6\\0&1&2\\0&2&4\end{pmatrix}$ dans la base canonique. Alors $\operatorname{Im}u=\operatorname{Vect}(1,2X^2+X)$ et $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+D'abord,
+\[\begin{aligned}\operatorname{Im}u&=\operatorname{Vect}(u(1),u(X),u(X^2))=\operatorname{Vect}(3,\,2X^2+X+3,\,4X^2+2X+6)\\&=\operatorname{Vect}(1,2X^2+X+3)=\operatorname{Vect}(1,2X^2+X).\end{aligned}\]
+Ensuite, pour $P=aX^2+bX+c\in\R_2[X]$ :
+\[P\in\operatorname{Ker}u\iff\begin{pmatrix}3&3&6\\0&1&2\\0&2&4\end{pmatrix}\begin{pmatrix}c\\b\\a\end{pmatrix}=0\iff\begin{cases}3c+3b+6a=0\\b+2a=0\\2b+4a=0.\end{cases}\]
+L'opération $L_1\leftarrow L_1-3L_2$ donne $c=0$ et $b=-2a$, c'est-à-dire $P=aX^2-2aX$. Donc $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+On pouvait aussi calculer d'abord $\operatorname{Ker}A$, qui habite dans $\R^3$, puis le transporter dans $\R_2[X]$ :
+\[\operatorname{Ker}A=\operatorname{Ker}\begin{pmatrix}3&0&0\\0&1&2\\0&0&0\end{pmatrix}\quad(L_1\leftarrow L_1-3L_2,\ L_3\leftarrow L_3-2L_2)=\operatorname{Vect}\big((0,-2,1)\big),\]
+donc de nouveau $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+% [R877]
+\exemple{Une matrice échelonnée par colonnes}{R877}
+Ici, les $*$ désignent des coefficients quelconques et les $+$ des coefficients non nuls :
+\[\begin{pmatrix}+&0&0&0&0&0\\ *&0&0&0&0&0\\ *&+&0&0&0&0\\ *&*&+&0&0&0\\ *&*&*&0&0&0\\ *&*&*&+&0&0\end{pmatrix}.\]
+Quatre colonnes sur six sont non nulles, donc le rang de cette matrice est $4$.
+
+% [R887]
+\exemple{Rang d'une matrice et dimension d'un espace de polynômes}{R887}
+\[\begin{aligned}\operatorname{rg}\begin{pmatrix}0&0&1&3\\1&0&-1&2\\0&0&1&2\\-2&4&-4&1\\-1&0&3&0\end{pmatrix}&=\operatorname{rg}\begin{pmatrix}0&0&1&3\\0&1&-1&2\\0&0&1&2\\4&-2&-4&1\\0&-1&3&0\end{pmatrix}\quad(C_1\leftrightarrow C_2)\\&=\operatorname{rg}\begin{pmatrix}4&-2&-4&1\\0&1&-1&2\\0&0&1&2\\0&0&1&3\\0&-1&3&0\end{pmatrix}\quad(L_1\leftrightarrow L_4)\\&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\0&1&2\\0&1&3\\-1&3&0\end{pmatrix}\\&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\0&1&2\\0&1&3\\0&1&1\end{pmatrix}\quad\big(L_4\leftarrow\tfrac12L_1+\tfrac12L_4\big)\\&=2+\operatorname{rg}\begin{pmatrix}1&2\\1&3\\1&1\end{pmatrix}=2+2=4.\end{aligned}\]
+Il découle de ce calcul, après écriture matricielle dans la base canonique $(1,X,X^2,X^3,X^4)$, que
+\[\dim\operatorname{Vect}(-X^4-2X^3+X,\;X^3,\;3X^4-4X^3+X^2-X+1,\;X^3+2X^2+2X+3)=4.\]
+
+% [R891]
+\exemple{Rang d'une matrice par la méthode de Gauss}{R891}
+\[\begin{aligned}\operatorname{rg}\begin{pmatrix}2&-3&-4\\3&1&5\\-1&0&-1\\0&2&4\end{pmatrix}&=\operatorname{rg}\begin{pmatrix}1&0&1\\2&-3&-4\\3&1&5\\0&2&4\end{pmatrix}=\operatorname{rg}\begin{pmatrix}1&0&1\\0&-3&-6\\0&1&2\\0&2&4\end{pmatrix}\\&=\operatorname{rg}\begin{pmatrix}1&0&1\\0&1&2\\0&0&0\\0&0&0\end{pmatrix}=2.\end{aligned}\]
+
+% [R896]
+\exemple{Rang par opérations sur les lignes}{R896}
+Déterminons le rang de $A=\begin{pmatrix}1&2&-1&3\\2&1&0&4\\4&5&-2&10\\3&0&1&5\end{pmatrix}$. Les opérations $L_2\leftarrow L_2-2L_1$, $L_3\leftarrow L_3-4L_1$ et $L_4\leftarrow L_4-3L_1$ transforment $A$ en la matrice suivante, de même rang :
+\[\begin{pmatrix}1&2&-1&3\\0&-3&2&-2\\0&-3&2&-2\\0&-6&4&-4\end{pmatrix}.\]
+Les opérations $L_3\leftarrow L_3-L_2$ et $L_4\leftarrow L_4-2L_2$ donnent alors
+\[\begin{pmatrix}1&2&-1&3\\0&-3&2&-2\\0&0&0&0\\0&0&0&0\end{pmatrix}.\]
+Cette matrice est de rang $2$ (les deux premières lignes ne sont pas proportionnelles et les deux dernières sont nulles), donc $\operatorname{rg}A=2$.
+
+% [R898]
+\exemple{Rang d'une matrice dépendant de paramètres}{R898}
+Soit $(a,b,c)\in\R^3$ et $A=\begin{pmatrix}1&2&3&4\\2&3&4&5\\3&4&5&6\\a&b&a&c\end{pmatrix}$. Les opérations $L_2\leftarrow L_2-2L_1$, $L_3\leftarrow L_3-3L_1$ et $L_4\leftarrow L_4-aL_1$ transforment $A$ en la matrice, de même rang,
+\[\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\0&-2&-4&-6\\0&b-2a&-2a&c-4a\end{pmatrix}.\]
+La propriété~\ref{e:R897} donne alors $\operatorname{rg}A=1+\operatorname{rg}A_1$ avec $A_1=\begin{pmatrix}-1&-2&-3\\-2&-4&-6\\b-2a&-2a&c-4a\end{pmatrix}$. Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3+(b-2a)L_1$ transforment $A_1$ en
+\[\begin{pmatrix}-1&-2&-3\\0&0&0\\0&2(a-b)&2a-3b+c\end{pmatrix}.\]
+On en déduit $\operatorname{rg}A_1=1+\operatorname{rg}A_2$ avec $A_2=\begin{pmatrix}0&0\\2(a-b)&2a-3b+c\end{pmatrix}$. Finalement :
+\begin{itemize}
+\item si $a=b$ et $2a-3b+c=0$, c'est-à-dire si $a=b=c$, alors $\operatorname{rg}A_2=0$ et $\operatorname{rg}A=2$ ;
+\item sinon, $\operatorname{rg}A_2=1$ et donc $\operatorname{rg}A=3$.
+\end{itemize}
+
+% [R900]
+\exemple{Rang de cinq vecteurs de \texorpdfstring{$\R^4$}{R\textasciicircum 4}}{R900}
+Quel est le rang de la famille $v_1=(1,1,1,1)$, $v_2=(-1,2,0,1)$, $v_3=(3,2,-1,-3)$, $v_4=(3,5,0,-1)$, $v_5=(3,8,1,1)$ ? On est ramené au rang d'une matrice. Les opérations $C_2\leftarrow C_2+C_1$, $C_3\leftarrow C_3-3C_1$, $C_4\leftarrow C_4-3C_1$, $C_5\leftarrow C_5-3C_1$ donnent des zéros sur la première ligne à droite du premier pivot :
+\[\begin{pmatrix}1&-1&3&3&3\\1&2&2&5&8\\1&0&-1&0&1\\1&1&-3&-1&1\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&3&-1&2&5\\1&1&-4&-3&-2\\1&2&-6&-4&-2\end{pmatrix}.\]
+L'échange $C_2\leftrightarrow C_3$ place le coefficient $-1$ en position de pivot et évite les fractions :
+\[\sim\begin{pmatrix}1&0&0&0&0\\1&-1&3&2&5\\1&-4&1&-3&-2\\1&-6&2&-4&-2\end{pmatrix}.\]
+Les opérations $C_3\leftarrow C_3+3C_2$, $C_4\leftarrow C_4+2C_2$, $C_5\leftarrow C_5+5C_2$, puis $C_4\leftarrow C_4-C_3$ et $C_5\leftarrow C_5-2C_3$, donnent
+\[\sim\begin{pmatrix}1&0&0&0&0\\1&-1&0&0&0\\1&-4&-11&-11&-22\\1&-6&-16&-16&-32\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\1&-1&0&0&0\\1&-4&-11&0&0\\1&-6&-16&0&0\end{pmatrix}.\]
+Il y a $3$ colonnes non nulles : le rang de la famille est $3$. On a même démontré que
+\[\operatorname{Vect}(v_1,\dots,v_5)=\operatorname{Vect}\big((1,1,1,1),(0,-1,-4,-6),(0,0,-11,-16)\big).\]
+
+% [R901]
+\exemple{Une famille libre de \texorpdfstring{$\R^5$}{R\textasciicircum 5}}{R901}
+Soient $v_1=(1,2,1,2,0)$, $v_2=(1,0,1,4,4)$ et $v_3=(1,1,1,0,0)$. Montrons que $(v_1,v_2,v_3)$ est libre en calculant son rang, c'est-à-dire celui d'une matrice. Par des opérations élémentaires sur les colonnes :
+\[\begin{pmatrix}1&1&1\\2&0&1\\1&1&1\\2&4&0\\0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-2&-1\\1&0&0\\2&2&-2\\0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-1&-1\\1&0&0\\2&1&-2\\0&2&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\2&-1&0\\1&0&0\\2&1&-3\\0&2&-2\end{pmatrix}.\]
+La dernière matrice est échelonnée par colonnes et ses $3$ colonnes sont non nulles : la famille, formée de $3$ vecteurs, est de rang $3$, donc libre dans $\R^5$.
+
+% [R902]
+\exemple{Quatre vecteurs engendrant \texorpdfstring{$\R^3$}{R\textasciicircum 3}}{R902}
+Soient $v_1=(1,2,3)$, $v_2=(2,0,6)$, $v_3=(3,2,1)$ et $v_4=(-1,2,2)$. Montrons que $(v_1,v_2,v_3,v_4)$ engendre $\R^3$ en calculant son rang :
+\[\begin{pmatrix}1&2&3&-1\\2&0&2&2\\3&6&1&2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&-4&4\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&5\end{pmatrix}\sim\begin{pmatrix}1&0&0&0\\2&-4&0&0\\3&0&-8&0\end{pmatrix}.\]
+La famille est donc de rang $3$ : $\operatorname{Vect}(v_1,v_2,v_3,v_4)$ est un sous-espace de dimension $3$ de $\R^3$, donc égal à $\R^3$.
+
+% [R904]
+\exemple{Une matrice extraite}{R904}
+La matrice $\begin{pmatrix}4&10\\5&11\end{pmatrix}$ est extraite de $\begin{pmatrix}1&4&7&10\\2&5&8&11\\3&6&9&12\end{pmatrix}$ : on a retenu les lignes $1$ et $2$ et les colonnes $2$ et $4$.
+
+% [R908]
+\exemple{Minoration d'un rang}{R908}
+On a $\operatorname{rg}\begin{pmatrix}1&1&2&0\\2&3&1&0\\1&0&3&1\\3&0&0&2\end{pmatrix}\ge3$, car la matrice extraite $\begin{pmatrix}3&1&0\\0&3&1\\0&0&2\end{pmatrix}$ est inversible.

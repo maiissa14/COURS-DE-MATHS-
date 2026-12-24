@@ -1,0 +1,136 @@
+\partieannexe{VIII}{Matrices et applications linéaires}
+
+% [R751]
+\begin{methode}{Construire la matrice d'une famille de vecteurs}{R751}
+\seraccrocheA{VIII.A.2}
+\Pour déterminer la matrice $A=\operatorname{Mat}_{\mathcal B}(v_1,\dots,v_p)$ d'une famille de $p$ vecteurs de $E$, de dimension $n$, dans une base $\mathcal B=(e_1,\dots,e_n)$ de $E$ :
+\begin{enumerate}
+\item décomposer chaque $v_j$ dans la base $\mathcal B$ : $v_j=a_{1,j}e_1+\dots+a_{n,j}e_n$ ;
+\item ranger les coordonnées de ces vecteurs \textbf{en colonnes} :
+\[A=\begin{pmatrix}a_{1,1}&a_{1,2}&\dots&a_{1,p}\\a_{2,1}&a_{2,2}&\dots&a_{2,p}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\dots&a_{n,p}\end{pmatrix}.\]
+\end{enumerate}
+Inversement, pour interpréter une matrice $A\in\mathcal M_{n,p}(\K)$ comme matrice d'une famille : la première colonne contient les coordonnées de $v_1$ dans $\mathcal B$, la deuxième celles de $v_2$, etc.
+\end{methode}
+
+% [R753]
+\begin{methode}{Montrer qu'une famille est une base avec sa matrice}{R753}
+\seraccrocheA{VIII.A.2}
+\Pour montrer qu'une famille $\mathcal F=(v_1,\dots,v_n)$ de $n$ vecteurs d'un espace $E$ de dimension $n$ est une base de $E$ :
+\begin{enumerate}
+\item construire la matrice $A=\operatorname{Mat}_{\mathcal B}(\mathcal F)$ de $\mathcal F$ dans une base $\mathcal B$ de $E$ ;
+\item montrer que $A$ est inversible et conclure par la caractérisation matricielle des bases (théorème~\ref{e:R750}).
+\end{enumerate}
+Plus généralement, si $A\in\mathcal M_{n,p}(\K)$ est la matrice d'une famille de $p$ vecteurs, l'étude du système $AX=0$ (ou $AX=Y$) permet de savoir si la famille est libre (ou génératrice).
+\end{methode}
+
+% [R758]
+\begin{methode}{Construire la matrice d'une application linéaire}{R758}
+\seraccrocheA{VIII.A.3}
+Une application linéaire $u\in\mathcal L(E,F)$ est entièrement déterminée par les images des vecteurs d'une base $\mathcal B=(e_1,\dots,e_p)$ de $E$, elles-mêmes déterminées par leurs coordonnées dans une base $\mathcal C=(f_1,\dots,f_n)$ de $F$.
+
+\Pour déterminer $A=\operatorname{Mat}_{\mathcal B,\mathcal C}(u)$ connaissant les images des vecteurs de la base :
+\begin{enumerate}
+\item décomposer $u(e_1),\dots,u(e_p)$ dans $\mathcal C$ : $u(e_j)=a_{1,j}f_1+a_{2,j}f_2+\dots+a_{n,j}f_n$ ;
+\item ranger les coordonnées de ces $p$ vecteurs \textbf{en colonnes} :
+\[A=\begin{pmatrix}a_{1,1}&a_{1,2}&\dots&a_{1,p}\\a_{2,1}&a_{2,2}&\dots&a_{2,p}\\\vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\dots&a_{n,p}\end{pmatrix}.\]
+\end{enumerate}
+En pratique, il faut savoir construire la matrice d'une application linéaire dans des bases $\mathcal B$ et $\mathcal C$, et inversement interpréter une matrice $A\in\mathcal M_{n,p}(\K)$ comme matrice d'une telle application.
+\end{methode}
+
+% [R803]
+\begin{methode}{Déterminer la matrice d'une composée ou d'une puissance}{R803}
+\seraccrocheA{VIII.B.2}
+\Pour obtenir la matrice de $v\circ u$, avec $u\in\mathcal L(E,F)$, $v\in\mathcal L(F,G)$ et des bases $\mathcal B$, $\mathcal C$, $\mathcal D$ de $E$, $F$, $G$ :
+\begin{enumerate}
+\item déterminer $A=\operatorname{Mat}_{\mathcal B,\mathcal C}(u)$ et $B=\operatorname{Mat}_{\mathcal C,\mathcal D}(v)$ ;
+\item conclure : $\operatorname{Mat}_{\mathcal B,\mathcal D}(v\circ u)=BA$.
+\end{enumerate}
+En particulier, si $u\in\mathcal L(E)$ a pour matrice $A$ dans la base $\mathcal B$, la matrice de $u^k=u\circ\dots\circ u$ dans $\mathcal B$ est $A^k$.
+\end{methode}
+
+% [R820]
+\begin{methode}{Utiliser la matrice d'une application linéaire}{R820}
+\seraccrocheA{VIII.B.3}
+\Pour exploiter la matrice d'une application linéaire $u$, lorsqu'elle est connue : le calcul vectoriel se ramène à du calcul matriciel. On pourra ainsi :
+\begin{itemize}
+\item calculer l'image d'un vecteur par $u$ (formule $Y=AX$) ;
+\item vérifier une relation polynomiale ;
+\item déterminer si $u$ est un isomorphisme et déterminer son isomorphisme réciproque (inverse de la matrice).
+\end{itemize}
+\end{methode}
+
+% [R848]
+\begin{methode}{Calculer l'image d'une matrice par opérations sur les colonnes}{R848}
+\seraccrocheA{VIII.C.2}
+\Pour calculer $\operatorname{Im}A=\operatorname{Vect}(C_1,\dots,C_p)$, on utilise le fait qu'un Vect n'est pas modifié quand on permute les vecteurs ou qu'on remplace un vecteur $x$ par une combinaison linéaire faisant intervenir les autres, à condition de ne pas faire disparaître $x$ complètement. L'image d'une matrice se calcule donc rapidement par des opérations élémentaires sur les colonnes.
+\end{methode}
+
+% [R850]
+\begin{methode}{Calculer le noyau d'une matrice par opérations sur les lignes}{R850}
+\seraccrocheA{VIII.C.2}
+\Pour calculer $\operatorname{Ker}A$, on résout le système linéaire homogène $AX=0$, naturellement par des opérations élémentaires sur les équations. Matriciellement, il revient au même d'effectuer ces opérations sur les lignes de $A$, et l'on peut préférer procéder ainsi, à condition de bien comprendre ce que cachent les calculs.
+\end{methode}
+
+% [R858]
+\begin{methode}{Déterminer noyau, rang et image d'une matrice carrée}{R858}
+\seraccrocheA{VIII.C.2}
+\Pour $A\in\mathcal M_n(\K)$, d'endomorphisme canoniquement associé $u\in\mathcal L(\K^n)$ :
+\begin{enumerate}
+\item étudier d'abord le noyau : $\operatorname{Ker}u$ est l'ensemble des solutions du système homogène $AX=0$, d'inconnue $X\in\mathcal M_{n,1}(\K)$ ; on le résout par l'algorithme de Gauss-Jordan et l'on en déduit une base de $\operatorname{Ker}u$, donc sa dimension ;
+\item en déduire le rang par la formule du rang : $\operatorname{rg}(u)=n-\dim(\operatorname{Ker}u)$ ;
+\item les colonnes de $A$ forment une famille génératrice de $\operatorname{Im}u$ ; connaissant $\operatorname{rg}(u)=\dim\operatorname{Im}u$, on extrait aisément de cette famille une base de $\operatorname{Im}u$.
+\end{enumerate}
+\end{methode}
+
+% [R867]
+\begin{methode}{Montrer qu'une matrice est inversible}{R867}
+\seraccrocheA{VIII.C.2}
+\Pour montrer que $A\in\mathcal M_n(\K)$ est inversible, au choix :
+\begin{itemize}
+\item montrer que ses colonnes forment une base de $\K^n$ ; comme il y en a $n$, il suffit qu'elles forment une famille libre ;
+\item comme $A$ est inversible si et seulement si sa transposée l'est, montrer que ses lignes forment une famille libre ;
+\item montrer que le système $AX=0$ a pour unique solution la solution nulle.
+\end{itemize}
+\end{methode}
+
+% [R883]
+\begin{methode}{Calculer le rang par la méthode de Gauss sur les colonnes}{R883}
+\seraccrocheA{VIII.C.3}
+\Pour calculer le rang d'une matrice (ou d'une famille de vecteurs), on cherche à la transformer, par opérations élémentaires, en une matrice dont le rang est plus simple à déterminer. Sur les colonnes de $A$ (vue comme juxtaposition de vecteurs colonnes), les opérations $C_i\leftarrow\lambda C_i$ ($\lambda\neq0$), $C_i\leftarrow C_i+\lambda C_j$ ($j\neq i$) et $C_i\leftrightarrow C_j$ transforment $A$ en une matrice échelonnée par rapport aux colonnes ; le rang est alors le nombre de colonnes non nulles.
+
+La méthode de Gauss classique porte sur les lignes et aboutit à une matrice échelonnée par rapport aux lignes : les opérations sur les colonnes de $A$ correspondent aux opérations sur les lignes de $A^\top$.
+\end{methode}
+
+% [R886]
+\begin{methode}{Algorithme du pivot pour le rang}{R886}
+\seraccrocheA{VIII.C.3}
+\Pour calculer le rang de $A\in\mathcal M_{n,p}(\K)$, on ramène ce rang à celui d'une matrice plus petite, et l'on répète le procédé à l'identique jusqu'au résultat. On peut ici mélanger librement les opérations sur les lignes et sur les colonnes.
+\begin{enumerate}[start=0]
+\item Si $A=0$, alors $\operatorname{rg}(A)=0$ et l'algorithme s'arrête.
+\item Sinon, un coefficient $a$ de $A$ au moins est non nul : on le prend comme pivot et on le place en position $(1,1)$ par une éventuelle permutation des lignes et des colonnes.
+\item Avec ce pivot, on annule par des opérations sur les lignes tous les termes de la première colonne situés sous $a$ ; puis par des opérations sur les colonnes tous les termes de la première ligne à droite de $a$ (cette deuxième série d'opérations est en pratique cachée : on ne l'écrit jamais).
+\item La première colonne obtenue n'est pas combinaison linéaire des autres, donc la sous-matrice $A'$ obtenue en oubliant la première ligne et la première colonne vérifie $\operatorname{rg}(A')=\operatorname{rg}(A)-1$. L'algorithme se termine car $A'$ est strictement plus petite que $A$.
+\end{enumerate}
+Schématiquement, $\operatorname{rg}(A)=\operatorname{rg}\left(\begin{array}{c|c}a&0\cdots0\\\hline0&\\[-1ex]\vdots&A'\\0&\end{array}\right)=\operatorname{rg}(A')+1$.
+
+À l'aide d'opérations élémentaires sur les lignes (ou sur les colonnes), on échelonne ainsi $A$ de proche en proche jusqu'à obtenir sa \textbf{réduite de Gauss} $R$, matrice échelonnée dont les coefficients diagonaux $a_{i,i}$, pour $1\le i\le r$, sont non nuls et dont les lignes suivantes (resp. les colonnes suivantes) sont nulles. Comme le rang est préservé, $\operatorname{rg}(A)=\operatorname{rg}(R)=r$.
+\end{methode}
+
+% [R889]
+\begin{methode}{Calculer le rang d'une famille ou d'une application linéaire}{R889}
+\seraccrocheA{VIII.C.3}
+Tout calcul de rang se ramène à celui d'une matrice.
+
+\Pour calculer le rang d'une famille $\mathcal F$ de $p$ vecteurs d'un espace $E$ de dimension $n$ :
+\begin{enumerate}
+\item déterminer la matrice $A$ de $\mathcal F$ dans une base $\mathcal B$ de l'espace de dimension $p$ ;
+\item calculer le rang $r$ de $A$ par la méthode de Gauss ;
+\item conclure : $\operatorname{rg}(\mathcal F)=\operatorname{rg}(A)=r$.
+\end{enumerate}
+\textbf{Pour} calculer le rang d'une application linéaire $u\in\mathcal L(E,F)$ :
+\begin{enumerate}
+\item déterminer la matrice $A$ de $u$ relative à des bases $\mathcal B$ de $E$ et $\mathcal C$ de $F$ ;
+\item calculer le rang $r$ de $A$ par la méthode de Gauss ;
+\item conclure : $\operatorname{rg}(u)=\operatorname{rg}(A)=r$.
+\end{enumerate}
+\end{methode}
