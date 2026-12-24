@@ -1,0 +1,53 @@
+\partieannexe{III}{Familles de vecteurs}
+
+% [R192]
+\begin{methode}{Montrer qu'une famille est génératrice}{R192}
+\seraccrocheA{III.A.1}
+\Pour montrer qu'une famille $\mathcal F=(v_1,\dots,v_p)$ engendre $E$, c'est-à-dire que tout vecteur de $E$ est combinaison linéaire de $v_1,\dots,v_p$ :
+\begin{enumerate}
+\item Soit $x\in E$ arbitraire. On cherche des scalaires $\lambda_1,\dots,\lambda_p$ tels que $\lambda_1v_1+\lambda_2v_2+\dots+\lambda_pv_p=x$.
+\item On traduit cette égalité vectorielle ; on obtient (souvent) un système linéaire.
+\item On montre que ce système est compatible, c'est-à-dire qu'il possède au moins une solution (que l'on ne cherche pas à calculer). Pour cela, on peut l'échelonner.
+\end{enumerate}
+Ainsi tout vecteur $x$ de $E$ est combinaison linéaire des vecteurs de $\mathcal F$ : la famille est génératrice de $E$.
+
+\emph{Remarque.} Si la dimension de $E$ est connue (voir la partie IV), une condition nécessaire pour que $\mathcal F$ soit génératrice est que $\mathrm{Card}\,\mathcal F$ soit supérieur à $\dim E$. Ainsi, si $p=\mathrm{Card}\,F<\dim E$, alors $\mathcal F$ ne peut être génératrice.
+\end{methode}
+
+% [R211]
+\begin{methode}{Montrer qu'une famille finie est libre}{R211}
+\seraccrocheA{III.B.1}
+\Pour montrer qu'une famille $\mathcal F=(v_1,\dots,v_p)$ est libre, on applique la définition à la lettre :
+\begin{enumerate}
+\item Soit $(\lambda_1,\dots,\lambda_p)\in\K^p$ tel que $\lambda_1v_1+\lambda_2v_2+\dots+\lambda_pv_p=0_E$.
+\item On traduit cette égalité vectorielle (on obtient souvent un système linéaire homogène, d'inconnues $\lambda_1,\dots,\lambda_p$).
+\item On montre que la seule solution est $\lambda_1=\dots=\lambda_p=0$.
+\end{enumerate}
+La seule combinaison linéaire des $v_i$ qui donne le vecteur nul est alors la combinaison triviale : la famille $\mathcal F$ est libre.
+
+\emph{Remarques.} Si $p=1$, $(v_1)$ est libre si et seulement si $v_1\neq0_E$ ; si $p=2$, $(v_1,v_2)$ est libre si et seulement si $v_1$ et $v_2$ ne sont pas colinéaires. Dès que $p\ge3$, on a recours à la définition. Si la dimension de $E$ est connue (voir la partie IV), une condition nécessaire pour que $\mathcal F$ soit libre est que $\mathrm{Card}\,\mathcal F$ soit inférieur à $\dim E$. Ainsi, si $p=\mathrm{Card}\,F>\dim E$, alors $\mathcal F$ est forcément liée.
+\end{methode}
+
+% [R245]
+\begin{methode}{Identification des coefficients sur une famille libre}{R245}
+\seraccrocheA{III.B.3}
+\Pour comparer deux vecteurs exprimés en fonction des vecteurs d'une famille \textbf{libre} : les deux vecteurs sont égaux si et seulement si l'on peut identifier les coefficients des différents vecteurs de la famille.
+\end{methode}
+
+% [R249]
+\begin{methode}{Montrer qu'une famille indexée par \texorpdfstring{$\N$}{N} est libre (hors programme PTSI et PT)}{R249}
+\seraccrocheA{III.B.4}
+\Pour montrer qu'une famille $(v_i)_{i\in\N}$ est libre, il suffit de vérifier que toutes les familles $(v_i)_{i\in\intn0n}$, avec $n\in\N$, sont libres, car toute partie finie de $\N$ est contenue dans une partie de la forme $\intn0n$.
+\end{methode}
+
+% [R254]
+\begin{methode}{Montrer qu'une partie est libre}{R254}
+\seraccrocheA{III.B.4}
+\Pour montrer qu'une partie $A$ est libre, il suffit de vérifier que, pour tout $n\in\N^*$ et pour toute partie $\{a_1,\dots,a_n\}$ de $A$ à $n$ éléments (donc deux à deux distincts), la famille $(a_1,\dots,a_n)$ est libre.
+\end{methode}
+
+% [R255]
+\begin{methode}{Montrer qu'une partie est liée}{R255}
+\seraccrocheA{III.B.4}
+\Pour montrer qu'une partie $A$ est liée, il suffit de montrer qu'il existe un entier $n\in\N^*$ et des éléments $a_1,\dots,a_n$ de $A$ deux à deux distincts tels que la famille $(a_1,\dots,a_n)$ soit liée.
+\end{methode}
