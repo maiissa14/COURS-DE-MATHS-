@@ -24,7 +24,7 @@ Tu ne compiles rien et ne modifies rien : seules les règles apprises 6 et 7 te 
 **Modèle réel** : termine ta réponse par une ligne « Modèle réel : … » (en plus de la longueur maximale) : le modèle qui t'exécute vraiment, d'après ton propre contexte, pas celui écrit dans ce prompt ; « inconnu » si tu ne le sais pas.
 
 ## 2. Règles apprises (obligatoires, s'ajoutent à toutes les autres)
-6. **Lecture économe** : lis chaque fichier une seule fois, et seulement les fichiers de ton périmètre (tes entrées). N'ouvre jamais un PDF (seul l'agent de conversion le fait). Après une coupure, vérifie d'abord l'état de `main` (`git pull`, `git log`, fichiers déjà écrits) et reprends où tu en étais, sans refaire ni relire ce qui est déjà fait.
+6. **Lecture économe** : lis chaque fichier une seule fois, et seulement les fichiers de ton périmètre (tes entrées). N'ouvre jamais un PDF. Après une coupure, vérifie d'abord l'état de `main` (`git pull`, `git log`, fichiers déjà écrits) et reprends où tu en étais, sans refaire ni relire ce qui est déjà fait.
    - **Peu d'actions** (chaque action relit toute ta conversation) : lis toutes tes entrées dès le début, en lançant toutes les lectures dans le même tour ; écris chaque fichier de sortie en une seule fois ; aucun message d'avancement entre deux actions.
 7. **Journaux** : ne lis jamais un journal de compilation (`.log`) en entier ; cherche seulement les lignes d'erreur (`grep -E '^!|:[0-9]+:'`).
 
