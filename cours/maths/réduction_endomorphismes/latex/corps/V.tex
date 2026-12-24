@@ -20,6 +20,21 @@ ou bien
 La définition ci-dessus, où la matrice est « triangulaire » (supérieure ou inférieure), est la version du programme officiel. Une autre version impose que la matrice soit triangulaire \textbf{supérieure}, pour un endomorphisme comme pour une matrice. Dans la majorité des cas, on cherche d'ailleurs une matrice triangulaire supérieure.
 \end{encadre}
 
+% [R318]
+\begin{propriete}{Interprétation géométrique}{R318}
+Soit $\mathcal{B}=(e_1,\dots,e_n)$ une base de $E$.
+\begin{itemize}
+\item La matrice $\operatorname{Mat}_{\mathcal{B}}(u)$ est triangulaire supérieure si et seulement si, pour tout $i\in\intn{0}{n}$, le sous-espace $\operatorname{Vect}(e_1,\dots,e_i)$ est stable par $u$.
+\item Par conséquent, $u$ est trigonalisable si et seulement s'il existe des sous-espaces $F_0,\dots,F_n$ de $E$, stables par $u$, tels que
+\[\forall i\in\intn{0}{n},\ \dim F_i=i\qquad\text{et}\qquad\forall i\in\intn{1}{n},\ F_{i-1}\subset F_i.\]
+\end{itemize}
+\end{propriete}
+
+% [R319]
+\begin{encadre}{Remarque}
+On aurait pu aussi choisir la forme triangulaire inférieure : cela revient au même. En effet, si la matrice de $u$ dans la base $(e_1,e_2,\dots,e_n)$ est triangulaire supérieure, alors la matrice de $u$ dans la base $(e_n,e_{n-1},\dots,e_1)$ est triangulaire inférieure (attention : ce n'est pas la transposée !).
+\end{encadre}
+
 % [R148]
 \begin{defn}{Matrice trigonalisable}{R148}
 Soit $A\in\mathcal{M}_n(\K)$. On dit que $A$ est \textbf{trigonalisable} (sur $\K$) lorsqu'elle est semblable à une matrice triangulaire de $\mathcal{M}_n(\K)$, c'est-à-dire lorsqu'il existe $P\in GL_n(\K)$ et $T\in\mathcal{M}_n(\K)$ triangulaire telles que
@@ -49,6 +64,10 @@ Soit $A\in\mathcal{M}_n(\K)$. Les propositions suivantes sont équivalentes :
 \end{enumerate}
 \end{prop}
 
+% [R320]
+\principe{(1) On reprend la démonstration du lien entre matrice et endomorphisme pour la diagonalisabilité. (2) On y remplace « diagonalisable » par « trigonalisable » et « diagonale » par « triangulaire supérieure ».}
+\renvoipreuve{R320}
+
 \subsubsection{Critère de trigonalisabilité}
 
 % [R152]
@@ -63,6 +82,11 @@ Soient $u$ un endomorphisme de $E$ et $A\in\mathcal{M}_n(\K)$.
 \principe{(1) Sens direct : dans une base de trigonalisation, $\chi_u$ est un produit de facteurs de degré $1$. (2) Réciproque : récurrence sur la dimension. (3) Un vecteur propre complété en une base donne une matrice par blocs. (4) On trigonalise le bloc restant par hypothèse de récurrence.}
 \renvoipreuve{R153}
 
+% [R321]
+\begin{encadre}{Remarque}
+On voit de plus, en adaptant la démonstration, que si $\chi_u$ est scindé sur $\K$, alors, quel que soit l'ordre dans lequel on écrit la liste $(\lambda_1,\dots,\lambda_n)$ des valeurs propres de $u$, comptées avec leur multiplicité, on peut trouver une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure avec $(\lambda_1,\dots,\lambda_n)$ pour diagonale.
+\end{encadre}
+
 % [R154]
 \begin{corol}{Cas complexe}{R154}
 Tout endomorphisme d'un $\C$-espace vectoriel de dimension finie est trigonalisable. Toute matrice de $\mathcal{M}_n(\C)$ est trigonalisable.
@@ -73,6 +97,20 @@ Ainsi, pour toute matrice $A\in\mathcal{M}_n(\C)$, il existe une matrice triangu
 \principe{(1) D'après le théorème de d'Alembert-Gauss, tout polynôme à coefficients complexes est scindé sur $\C$. (2) On applique le critère de trigonalisabilité.}
 \renvoipreuve{R154}
 
+% [R322]
+\begin{propriete}{Transposée}{R322}
+Soit $A\in\mathcal{M}_n(\K)$. Alors $A$ est trigonalisable si et seulement si sa transposée $A^\top$ est trigonalisable.
+\end{propriete}
+\principe{(1) Une matrice et sa transposée ont le même polynôme caractéristique. (2) On applique le critère de trigonalisabilité.}
+\renvoipreuve{R322}
+
+% [R323]
+\begin{propriete}{Endomorphisme induit}{R323}
+Soient $u$ un endomorphisme trigonalisable de $E$ et $F$ un sous-espace vectoriel de $E$, $F\neq\{0_E\}$, stable par $u$. Alors l'endomorphisme induit $u_F$ est trigonalisable.
+\end{propriete}
+\principe{(1) Le polynôme caractéristique de $u_F$ divise celui de $u$, qui est scindé. (2) Il est donc scindé, et on applique le critère de trigonalisabilité.}
+\renvoipreuve{R323}
+
 % [R155]
 \renvoimethode{R155}{prouver qu'une matrice est trigonalisable}
 
@@ -81,6 +119,9 @@ Ainsi, pour toute matrice $A\in\mathcal{M}_n(\C)$, il existe une matrice triangu
 
 % [R163]
 \renvoiexemple{R163}{matrice trigonalisable et non diagonalisable}
+
+% [R324]
+\renvoiexemple{R324}{une matrice d'ordre 3 trigonalisable et non diagonalisable}
 
 \subsubsection{Trace et déterminant}
 
@@ -167,6 +208,14 @@ On suppose $\dim E=3$ et $\chi_u$ scindé, $\chi_u=(X-\lambda_1)(X-\lambda_2)(X-
 % [R162]
 \renvoiexemple{R162}{trigonalisation complète d'une matrice d'ordre 3}
 
+% [R325]
+\renvoiexemple{R325}{trigonalisation de cette matrice d'ordre 3}
+
+\subsubsection{En dimension \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}
+
+% [R326]
+\renvoimethode{R326}{trigonaliser à partir d'un vecteur propre}
+
 \subsection{Endomorphismes nilpotents}
 
 Dans la suite, on note $p$ l'indice de nilpotence et $N$ une matrice nilpotente.
@@ -199,6 +248,13 @@ Cette matrice est triangulaire supérieure et, si $n\ge2$, elle n'est pas diagon
 
 \subsubsection{Caractérisation}
 
+% [R327]
+\begin{propriete}{Valeurs propres d'un endomorphisme nilpotent}{R327}
+Soient $E$ un $\K$-espace vectoriel de dimension quelconque et $u$ un endomorphisme nilpotent de $E$. Alors $u$ n'admet pas d'autre valeur propre que $0$. De plus, si $E\neq\{0_E\}$, alors $0$ est valeur propre de $u$.
+\end{propriete}
+\principe{(1) Pour un vecteur propre $x$ associé à $\lambda$, on a $u^k(x)=\lambda^kx$. (2) La nilpotence impose $\lambda=0$. (3) Un endomorphisme nilpotent n'est pas injectif.}
+\renvoipreuve{R327}
+
 % [R169]
 \begin{prop}{Caractérisation des endomorphismes nilpotents}{R169}
 L'endomorphisme $u$ est nilpotent si et seulement s'il est trigonalisable et si $0$ est sa seule valeur propre. En particulier, on a alors $\chi_u=X^n$.
@@ -212,3 +268,27 @@ Soit $A\in\mathcal{M}_n(\C)$. Alors $A$ est nilpotente si et seulement si $\chi_
 \end{prop}
 \principe{(1) Si $A$ est nilpotente, $0$ est la seule valeur propre possible, et $A$ en admet au moins une dans $\C$. (2) Réciproquement, le théorème de Cayley-Hamilton donne $A^n=0$.}
 \renvoipreuve{R171}
+
+% [R328]
+\begin{prop}{Nilpotence et matrices triangulaires strictes}{R328}
+Une matrice de $\mathcal{M}_n(\K)$ est nilpotente si et seulement si elle est semblable à une matrice triangulaire supérieure stricte. En particulier, toute matrice triangulaire supérieure stricte est nilpotente.
+\end{prop}
+\principe{(1) On montre qu'un endomorphisme est nilpotent si et seulement s'il est trigonalisable avec des valeurs propres toutes nulles. (2) Le théorème de Cayley-Hamilton donne la réciproque. (3) On traduit matriciellement.}
+\renvoipreuve{R328}
+
+% [R329]
+\begin{corol}{Caractérisation par le polynôme caractéristique}{R329}
+\begin{itemize}
+\item Si $\dim E=n$, un endomorphisme $u$ de $E$ est nilpotent si et seulement si $\chi_u=X^n$.
+\item Une matrice $A\in\mathcal{M}_n(\K)$ est nilpotente si et seulement si $\chi_A=X^n$.
+\end{itemize}
+\end{corol}
+\principe{(1) On reformule la caractérisation des endomorphismes nilpotents. (2) On utilise le critère de trigonalisabilité.}
+\renvoipreuve{R329}
+
+% [R330]
+\begin{propriete}{Nilpotence et diagonalisabilité}{R330}
+Un endomorphisme nilpotent (respectivement une matrice nilpotente) n'est diagonalisable que s'il (elle) est nul(le).
+\end{propriete}
+\principe{(1) La seule valeur propre est $0$. (2) Un endomorphisme diagonalisable ayant une unique valeur propre $\lambda$ est égal à $\lambda\,\mathrm{id}_E$.}
+\renvoipreuve{R330}

@@ -56,3 +56,18 @@
 \[AY_3=P\begin{pmatrix}a\\b\\\lambda\end{pmatrix}=aY_1+bY_2+\lambda Y_3.\]
 \end{enumerate}
 \end{methode}
+
+% [R326]
+\begin{methode}{Trigonaliser à partir d'un vecteur propre (hors programme PTSI et PT)}{R326}
+\seraccrocheA{V.B.3}
+\Pour trigonaliser un endomorphisme $u$ en dimension $n$ :
+\begin{enumerate}
+\item on commence souvent par compléter un vecteur propre de $u$ en une base de $E$, dans laquelle la matrice de $u$ est de la forme
+\[\begin{pmatrix}\lambda&L\\0&A'\end{pmatrix}\in\mathcal{M}_n(\K)\qquad\text{où }A'\in\mathcal{M}_{n-1}(\K)\text{ et }L\in\mathcal{M}_{1,n-1}(\K);\]
+\item il suffit alors de montrer que l'on peut prendre $A'$ triangulaire supérieure pour conclure. Comme la matrice $A'$ n'est pas a priori la matrice d'un endomorphisme induit par $u$, on raisonne le plus souvent matriciellement, en trigonalisant la matrice $A'$.
+\end{enumerate}
+La démonstration du théorème~\ref{e:R152} est une illustration de cette méthode.
+
+\textbf{Variante.} Il peut être parfois plus intéressant d'utiliser la forme suivante, obtenue en complétant une base du sous-espace propre $E_\lambda(u)$ en une base de $E$ : en notant $q=\dim E_\lambda(u)$,
+\[\begin{pmatrix}\lambda I_q&B\\0&A'\end{pmatrix}\qquad\text{où }A'\in\mathcal{M}_{n-q}(\K)\text{ et }B\in\mathcal{M}_{q,n-q}(\K).\]
+\end{methode}

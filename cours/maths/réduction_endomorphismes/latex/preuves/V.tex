@@ -6,6 +6,11 @@ Si $T$ est triangulaire, ses coefficients diagonaux sont nécessairement les val
 \[\det(XI_n-T)=\prod_{i=1}^{n}(X-t_{i,i}).\]
 \finpreuve
 
+% [R320]
+\preuve{Proposition~\ref{e:R151}}{R320}
+La démonstration est celle du résultat~\ref{e:R114} (lien entre matrice et endomorphisme pour la diagonalisabilité), en remplaçant « diagonalisable » et « diagonale » respectivement par « trigonalisable » et « triangulaire supérieure ».
+\finpreuve
+
 % [R153]
 \preuve{Théorème~\ref{e:R152} (hors programme PTSI et PT)}{R153}
 $\Longrightarrow$ Supposons l'endomorphisme $u$ trigonalisable. Il existe donc une base de $E$ dans laquelle la matrice de $u$ est de la forme
@@ -28,6 +33,16 @@ Cette dernière matrice est bien triangulaire, ce qui achève la démonstration 
 % [R154]
 \preuve{Corollaire~\ref{e:R154}}{R154}
 Cela vient du théorème de d'Alembert-Gauss : tout polynôme à coefficients complexes est scindé sur $\C$.
+\finpreuve
+
+% [R322]
+\preuve{Propriété~\ref{e:R322}}{R322}
+Une matrice et sa transposée ont le même polynôme caractéristique (résultat~\ref{e:R73}). On en déduit, d'après le théorème~\ref{e:R152}, qu'une matrice $A$ est trigonalisable si et seulement si $A^\top$ est trigonalisable.
+\finpreuve
+
+% [R323]
+\preuve{Propriété~\ref{e:R323}}{R323}
+Le polynôme caractéristique de $u_F$ divise celui de $u$ (résultat~\ref{e:R107}), qui est scindé. Ainsi, le polynôme caractéristique de $u_F$ est scindé, donc $u_F$ est trigonalisable.
 \finpreuve
 
 % [R157]
@@ -75,6 +90,15 @@ Comme $u^{p-1}(x)\neq 0_E$, on trouve $a_0=0$ puis, en remontant, on a successiv
 \textbf{Deuxième preuve (hors programme PTSI et PT).} Matriciellement, si $A\in\mathcal{M}_n(\C)$ est nilpotente, alors $\chi_A=X^n$ (proposition~\ref{e:R170}) ; d'après le théorème de Cayley-Hamilton, $A^n=0$. On retrouve ainsi la majoration de l'indice de nilpotence par la dimension de l'espace.
 \finpreuve
 
+% [R327]
+\preuve{Propriété~\ref{e:R327}}{R327}
+Si $\lambda$ est une valeur propre de $u$ et $x$ un vecteur propre associé, on a $u(x)=\lambda x$ et, par une récurrence immédiate,
+\[\forall k\in\N,\quad u^k(x)=\lambda^kx.\]
+En prenant $k$ tel que $u^k=0_{\mathcal{L}(E)}$, cela donne $\lambda^k=0$ puisque $x\neq0_E$, donc $\lambda=0$.
+
+Réciproquement, si $E\neq\{0_E\}$, $0$ est valeur propre de $u$, puisqu'un endomorphisme nilpotent est alors non injectif.
+\finpreuve
+
 % [R169]
 \preuve{Proposition~\ref{e:R169}}{R169}
 Démontrons ce résultat par une approche matricielle.
@@ -84,4 +108,23 @@ Démontrons ce résultat par une approche matricielle.
 \[T=\begin{pmatrix}0&\times&\times\\\vdots&\ddots&\times\\0&\cdots&0\end{pmatrix}.\]
 Or $T^n=0$ (via l'endomorphisme de $\K^n$ canoniquement associé). Il s'ensuit que $A^n=0$.
 \end{itemize}
+\finpreuve
+
+% [R328]
+\preuve{Proposition~\ref{e:R328}}{R328}
+\begin{itemize}
+\item Un endomorphisme nilpotent est annulé par un polynôme scindé de la forme $X^k$, donc est trigonalisable (un endomorphisme qui possède un polynôme annulateur scindé est trigonalisable). D'autre part, ses valeurs propres sont racines de $X^k$, donc sont toutes nulles.
+\item Soit $u$ un endomorphisme trigonalisable ayant toutes ses valeurs propres nulles. Son polynôme caractéristique est donc $X^n$ et, d'après le théorème de Cayley-Hamilton, $u^n=0_{\mathcal{L}(E)}$, ce qui prouve que $u$ est nilpotent.
+\end{itemize}
+Le résultat sur les matrices est la traduction matricielle de ce que l'on vient de montrer.
+\finpreuve
+
+% [R329]
+\preuve{Corollaire~\ref{e:R329}}{R329}
+C'est une reformulation de la proposition~\ref{e:R169} (et de sa traduction matricielle, proposition~\ref{e:R328}), en utilisant le théorème~\ref{e:R152}.
+\finpreuve
+
+% [R330]
+\preuve{Propriété~\ref{e:R330}}{R330}
+D'après la propriété~\ref{e:R327}, un endomorphisme nilpotent n'a pas d'autre valeur propre que $0$. Or un endomorphisme admettant $\lambda$ pour unique valeur propre est diagonalisable si et seulement si le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si et seulement si $u=\lambda\,\mathrm{id}_E$ (résultat~\ref{e:R135}). Avec $\lambda=0$, on obtient $u=0_{\mathcal{L}(E)}$. Le raisonnement est le même pour une matrice.
 \finpreuve

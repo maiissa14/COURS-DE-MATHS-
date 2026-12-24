@@ -22,6 +22,20 @@ Le polynôme $\chi_A$ est scindé sur $\R$, donc $A$ est trigonalisable. De plus
 
 On a $\dim E_1(A)\neq 2$ car il n'y a qu'une seule relation de dépendance sur les colonnes de $I_2-A=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$. En effet, si $\dim E_1(A)=2$, alors $A$ est diagonalisable et semblable à $\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2$, ce qui est faux.
 
+% [R324]
+\exemple{Une matrice d'ordre 3 trigonalisable et non diagonalisable}{R324}
+Soit $A=\begin{pmatrix}0&3&3\\-1&8&6\\2&-14&-10\end{pmatrix}$, de colonnes $C_1,C_2,C_3$. On peut remarquer que $C_3-C_2=2C_1$, donc que $A$ n'est pas inversible.
+
+\textbf{Calcul de} $\chi_A$. Soit $\lambda\in\K$. L'opération $C_2\leftarrow C_2+2C_1-C_3$ donne
+\[\chi_A(\lambda)=\begin{vmatrix}\lambda&2\lambda&-3\\1&\lambda&-6\\-2&-\lambda&\lambda+10\end{vmatrix}=\lambda\begin{vmatrix}\lambda&2&-3\\1&1&-6\\-2&-1&\lambda+10\end{vmatrix}.\]
+Les opérations $L_1\leftarrow L_1-2L_2$ et $L_3\leftarrow L_3+L_2$, puis un développement par rapport à la deuxième colonne, donnent
+\[\chi_A(\lambda)=\lambda\begin{vmatrix}\lambda-2&0&9\\1&1&-6\\-1&0&\lambda+4\end{vmatrix}=\lambda\begin{vmatrix}\lambda-2&9\\-1&\lambda+4\end{vmatrix}=\lambda(\lambda+1)^2.\]
+Une liste des valeurs propres de $A$ est donc $(0,-1,-1)$. Comme la matrice
+\[A+I_3=\begin{pmatrix}1&3&3\\-1&9&6\\2&-14&-9\end{pmatrix}\]
+n'est pas de rang $1$, la dimension de $E_{-1}(A)$ n'est pas égale à $2$, ordre de multiplicité de la valeur propre $-1$. La matrice $A$ n'est donc pas diagonalisable.
+
+Comme $\chi_A$ est scindé, la matrice $A$ est trigonalisable.
+
 % [R65]
 \exemple{Une troisième valeur propre obtenue par la trace}{R65}
 Sans aucun calcul, déterminer une valeur propre et deux vecteurs propres associés, puis la troisième valeur propre de la matrice $A=\begin{pmatrix}1&0&3\\-1&4&1\\2&0&2\end{pmatrix}$.
@@ -79,6 +93,19 @@ En particulier,
 \[AY_3=P\begin{pmatrix}a\\b\\1\end{pmatrix}\iff\begin{pmatrix}0\\1\\-1\end{pmatrix}=\begin{pmatrix}a+b+1\\b\\a+b\end{pmatrix}.\]
 On en déduit que $b=1$ et $a=-2$, et par conséquent
 \[P^{-1}AP=\begin{pmatrix}1&0&-2\\0&2&1\\0&0&1\end{pmatrix}.\]
+
+% [R325]
+\exemple{Trigonalisation d'une matrice d'ordre 3 à partir de ses vecteurs propres (hors programme PTSI et PT)}{R325}
+Trigonalisons la matrice $A=\begin{pmatrix}0&3&3\\-1&8&6\\2&-14&-10\end{pmatrix}$, pour laquelle $\chi_A=X(X+1)^2$ (voir l'exemple page~\pageref{ex:R324}).
+
+En étudiant les systèmes $AY=0$ et $AY=-Y$, on obtient facilement que
+\[E_0(A)=\operatorname{Vect}(Y_1)\text{ avec }Y_1=\begin{pmatrix}2\\1\\-1\end{pmatrix}\qquad\text{et}\qquad E_{-1}(A)=\operatorname{Vect}(Y_2)\text{ avec }Y_2=\begin{pmatrix}3\\3\\-4\end{pmatrix}.\]
+On peut compléter $(Y_1,Y_2)$ en une base de $\K^3$ à l'aide de $Y_3=\begin{pmatrix}1\\0\\0\end{pmatrix}$. En notant $P=\begin{pmatrix}2&3&1\\1&3&0\\-1&-4&0\end{pmatrix}$ la matrice de passage de la base canonique de $\K^3$ à la base $(Y_1,Y_2,Y_3)$, il existe $(a,b,c)\in\K^3$ tel que
+\[P^{-1}AP=\begin{pmatrix}0&0&a\\0&-1&b\\0&0&c\end{pmatrix}\qquad\text{avec }c=-1\text{ puisque }\operatorname{tr}(A)=-2.\]
+On pourrait alors calculer $P^{-1}=\begin{pmatrix}0&4&3\\0&-1&-1\\1&-5&-3\end{pmatrix}$ pour obtenir $P^{-1}AP$, mais il est plus simple d'écrire (par résolution d'un système)
+\[AY_3=\begin{pmatrix}0\\-1\\2\end{pmatrix}=2Y_1-Y_2-Y_3\]
+pour en déduire la matrice, dans la base $(Y_1,Y_2,Y_3)$, de l'endomorphisme canoniquement associé à $A$, soit
+\[P^{-1}AP=\begin{pmatrix}0&0&2\\0&-1&-1\\0&0&-1\end{pmatrix}.\]
 
 % [R166]
 \exemple{Une matrice nilpotente d'ordre 3}{R166}

@@ -39,3 +39,13 @@ ERREUR | R65 | exemples/V.tex | L3:p24 | « ou (I_3 − A)Y = 0 » | (−I_3 −
 ERREUR | R65 | exemples/V.tex | L3:p24 | « donc −1 n'est pas valeur propre » | −1 est valeur propre | la suite trouve dim E_{−1}(A) = 1
 ERREUR | R65 | exemples/V.tex | L3:p24 | 4 triple ⇒ A semblable à 4I_3 | 4 triple donnerait tr(A) = 12, or tr(A) = 7 | un polynôme caractéristique (X−4)^3 n'impose pas A semblable à 4I_3
 ERREUR | R164 | exemples/V.tex | L3:p25 | « soit une base de ℝ^3 » (signalé sous R163 dans le tableau) | base de ℝ^2 | les vecteurs ont deux composantes
+
+## Complément R318 à R330 (relance)
+- C2 (R318, R319) : L9 définit « trigonalisable » avec « triangulaire supérieure » ; R319 (base renversée) montre l'équivalence avec la version du programme.
+- Énoncé complété : R323 (L9:p27), F ≠ {0_E} ajouté (R9 : l'induit n'est considéré que sur F non nul).
+- Énoncé complété : R318 (L9:p24), « B base de E » précisé ; R327 (L9:p3), « E de dimension quelconque » (cadre différent de celui de la partie) précisé ; R322, A dans M_n(K) (L9:p24).
+- Changements de notation : R325, vecteurs u, v, w → Y_1, Y_2, Y_3 ; colonne X → Y ; coefficients α, β, γ → a, b, c. R326, bloc A → A' ; taille p du bloc λI → q = dim E_λ(u), annoncé (p est l'indice de nilpotence).
+- R320 : la preuve modèle (R114, partie IV) n'est pas dans mes passages ; rédigée comme un renvoi à R114, conformément à la source.
+- R328 : la preuve de L9 utilise « un polynôme annulateur scindé entraîne trigonalisable » (partie VII ou VIII), cité sans numéro.
+- À vérifier : les étiquettes e:R73, e:R107, e:R114, e:R135 (autres parties) citées dans preuves/V.tex existent bien.
+- Aucune nouvelle erreur, figure ni exercice écarté.
