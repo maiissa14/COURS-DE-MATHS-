@@ -1,5 +1,451 @@
 # Signalements : espaces_vectoriels,dimension_finie,applications_lineaires_et_matrices_d'applications_linéaires
 
+## Partie I
+
+# Signalements, partie I
+
+## Contradictions
+- C2 (corps de base, I.A.2) : définition donnée avec K = R ou C, remarque sur le corps quelconque, version officielle indiquée.
+
+## Énoncés complétés
+- R9 (L7:p3-4) : ajout de « à coefficients réels » (contexte : chapitre sur R^n).
+- R22 (L1:p3, L3:p1, L7:p21) : énoncé mixte, ajout du cas (-1)·x = -x.
+- R29 (L7:p21) : quantificateurs « pour tous (x, y) dans E², (lambda, mu) dans K² » ajoutés.
+- R44 (L1:p4, L7:p20) : « n, p dans N* » ajouté ; vecteur nul et opposé repris de L7.
+
+## Changements de notation
+- Vecteurs u, v, w de L7 renommés x, y, z ; familles (x_1, …, x_n) de L1/L2 renommées (v_1, …, v_p) ; famille A de L2/L3 renommée F calligraphique ; Omega renommé X ; lignes et colonnes l_i, c_j renommées L_i, C_j ; variables de fonctions notées t ; composantes (x, y, z) de L7 notées x_1, x_2, x_3.
+- La lettre F calligraphique désigne à la fois une famille et l'ensemble F(X, K) (les deux sont fixés par notations.md) : à vérifier.
+- Les figures de L7 gardent les lettres u, v de la source.
+
+## Points à vérifier
+- R48 : seule la méthode 17.1 de L3:p6 est rédigée. La méthode 17.2 (K_n[X], fonctions de classe C^n) porte sur des sous-espaces : vérifier qu'elle a une ligne en partie II.
+- Attendus : symboles typographiques autour de la phrase sur le déterminant (notés « F » dans programme_chapitre.md) non reproduits.
+
+## Exercices sans correction
+Aucun dans les lignes de la partie I.
+
+## Figures à extraire
+FIGURE | corps/I.tex | R4 | I.A.1 | après la remarque sur R, R^2, R^3 et R^n | L7 p.1 | le triplet comme point et comme vecteur de l'espace
+FIGURE | corps/I.tex | R5 | I.A.1 | après la définition des opérations dans R^n | L7 p.2 et p.16 | vecteurs u, v, u+v, lambda u, -u dans le plan
+FIGURE | corps/I.tex | R7 | I.A.1 | après le théorème des huit propriétés et la phrase qui le suit | L7 p.3 | parallélogramme illustrant u+v = v+u
+FIGURE | exemples/I.tex | R39 | I.B.1 | après l'exemple « Un plan passant par l'origine » | L7 p.17 | plan passant par l'origine
+
+## Erreurs repérées
+ERREUR | R60 | corps/I.tex | L2 p.5 | somme sur i dans J de lambda_j a_j (indices i et j mélangés) | somme sur j dans J de lambda_j a_j | J est le support, l'indice de sommation doit être celui des termes
+
+## Partie II
+
+# Signalements de la partie II
+
+## Contradictions traitées
+- C1 (somme directe) : définition du programme (R154), autre usage de L7:p30 en remarque (R162), version officielle indiquée.
+
+## Énoncés complétés ou reformulés
+- R67 (L1:p5, L2:p6, L7:p26) : énoncé mixte en trois assertions ; « F non vide (ou 0_E dans F) » repris de L7 et L3 dans les formes à une seule stabilité.
+- R93 (L8:p4) : L8 cite seulement le théorème ; renvoi à la définition générale d'un hyperplan (point V.E.3, décision D2). Aucune définition propre à K^n dans la source.
+- R98 (L7:p24, L3:p1) : énoncé écrit sur K (L3) au lieu de R (L7) ; la preuve R99 suit (lambda dans K).
+- R104 (L1:p7, L8:p8) : famille quelconque et cas de m sous-espaces réunis.
+- R113 (L2:p8) : cadre « F_1, F_2 sous-espaces de E » ajouté (contexte de la source).
+- R146 (L8:p9) : K-espace E et familles finies explicités.
+- R139 (L8:p8, L7:p33) : « n'appartenant pas à une même droite vectorielle » et « non colinéaires » réunis.
+- R163 : la formulation de L3 (F+G=E et intersection nulle) est ajoutée comme équivalente.
+- R164 : (i) E = F_1 ⊕ F_2 numéroté comme assertion, les trois énoncés de la source deviennent (ii) à (iv). La preuve R166 (L7) démontre l'équivalence avec l'unicité de la décomposition.
+
+## Changements de notation et d'ordre
+- Coordonnées dans R^2, R^3 : (x_1, x_2, x_3) au lieu de (x, y, z) ; décomposition x = y + z.
+- Intervalle I des sources noté X (R94, R100), ensemble de départ de fonctions.
+- Coefficients a, b (R78) notés lambda_1, lambda_2 ; fonction a(x) de l'équation différentielle notée g ; points a_k (R137) notés t_k.
+- II.C.2 : la lettre A est conservée pour une partie de E (annoncé dans le cours) alors que A désigne ailleurs une matrice ; à vérifier.
+- R129 placé après R135, car sa définition utilise Vect d'une partie (R130).
+- R95 : l'ensemble des fonctions continues par morceaux n'est donné que sur R (L2) ; les fonctions en escalier sur K (L1).
+
+## Erreurs et incohérences
+ERREUR | R66 | corps/II.tex | L8:p7 | « pour tout (lambda ; mu) dans F^2 » | « pour tout (lambda, mu) dans K^2 » | la méthode qui suit prend « deux scalaires lambda et mu de K » ; recopié tel quel dans le cours
+ERREUR | R138 | corps/II.tex | L8:p8 | Vect(u), u quelconque, « est une droite vectorielle » | ajouter « u non nul » | la définition de L8:p8 exige un vecteur non nul ; non reproduit dans le cours
+ERREUR | R139 | corps/II.tex | L8:p8 | Vect(u ; v), (u ; v) quelconques, « est un plan vectoriel » | ajouter « u, v non colinéaires » | définition du plan vectoriel sur la même page ; non reproduit dans le cours
+ERREUR | R140 | corps/II.tex | L7:p33 | figure étiquetée « K = Vect(u) » | « Ku = Vect(u) » | le texte note la droite Ku ; à vérifier sur la figure extraite
+ERREUR | R110 | corps/II.tex | L8:p8 | « il n'y a aucun théorème sur la réunion de deux sous-espaces vectoriels » | caractérisation R113 | L2:p8 démontre un théorème sur la réunion ; non reproduit dans le cours
+
+## Figures à extraire
+FIGURE | exemples/II.tex | R84 | II.A.1 | après l'exemple R83 (droite x+y=0) | L7:p23 | la droite x + y = 0
+FIGURE | exemples/II.tex | R87 | II.A.1 | après l'exemple R86 | L7:p23 | les trois ensembles F1, F2, F3 qui ne sont pas des sous-espaces
+FIGURE | exemples/II.tex | R109 | II.B.1 | après l'exemple R108 | L7:p27 | deux plans F et G se coupant suivant une droite
+FIGURE | corps/II.tex | R114 | II.B.2 | après la mise en garde « la réunion n'est pas un sous-espace » (R110) | L2:p8 | deux droites sécantes F et G et la somme x + y hors de la réunion
+FIGURE | exemples/II.tex | R117 | II.B.2 | après l'exemple R116 | L7:p28 | les deux axes et la somme (1, 1)
+FIGURE | corps/II.tex | R140 | II.C.3 | après la définition du plan vectoriel (R139) | L7:p33 | la droite Vect(u) et le plan Vect(u, v)
+FIGURE | corps/II.tex | R149 | II.D.1 | après la définition de la somme (R142) | L7:p28 | deux droites F et G et le plan F + G
+FIGURE | exemples/II.tex | R151 | II.D.1 | après l'exemple R150 | L7:p29 | les axes F et G et le plan F + G
+FIGURE | exemples/II.tex | R153 | II.D.1 | après l'exemple R152 | L7:p30 | les plans x = 0 et y = 0
+FIGURE | corps/II.tex | R167 | II.D.3 | après la définition des supplémentaires (R163) | L3:p2 | plan F et droite G supplémentaires, décomposition d'un vecteur
+FIGURE | exemples/II.tex | R178 | II.D.3 | après l'exemple R170 | L7:p31 | la droite F et deux supplémentaires G et G' dans le plan
+FIGURE | exemples/II.tex | R181 | II.D.3 | après l'exemple R180 | L7:p31 | plan F traversé par la droite G
+
+Les légendes et dessins des figures gardent les lettres des sources (x, y, z, u, v, F, G), différentes de celles du texte.
+
+## Passages illisibles et exercices sans correction
+Aucun dans les lignes de la partie II.
+
+## Partie III
+
+# Signalements de la partie III
+
+## Contradictions et définitions
+- D4 (III.C.1, R258) : L8:p11 définit la base par l'existence et l'unicité de la décomposition ; définition retenue « libre et génératrice », l'équivalence est mentionnée après R258.
+
+## Énoncés complétés (cadre ajouté, sens inchangé)
+- R182, R203, R205 : L1:p13, L8:p9, L7:p50 ; « p ∈ ℕ* » et « Soit E un 𝕂-espace vectoriel » précisés (les familles des sources sont non vides).
+- R239 : L3:p3 donne une implication pour une famille libre quelconque ; ajoutée après l'équivalence finie, sans la modifier.
+- R261, R265, R268 : quantificateurs et cadre explicités (L1:p19, L7:p12).
+- R225 : forme contraposée « libre ssi non colinéaires » reprise (L3:p3, L7:p47).
+
+## Changements de notation
+- Vecteurs des familles x_i, u_i, g_i renommés v_i (g_i gardé dans R183, L2) ; coordonnées λ_i renommées x_i ; α renommé λ ou μ ; base (v_i) de L3/L7 renommée (e_i) ; R^p de L7:p12 noté R^n (dimension) ; points d'interpolation de Lagrange x_i (L2:p22) notés a_i ; sous-espace E de l'exemple R186 (L2:p15) noté F.
+- Les parties génératrices ou libres sont notées A, B comme dans L2, faute d'entrée dans notations.md (A désigne aussi une matrice) : à harmoniser avec la partie II si besoin.
+
+## Erreurs et incohérences
+ERREUR | R231 | corps/III.tex | L1:p17, L2:p19 | « Pour une famille de plus de trois vecteurs » | « Pour une famille d'au moins trois vecteurs » | le contre-exemple qui suit (R232) comporte exactement trois vecteurs
+ERREUR | R192 | methodes/III.tex | L6:p5 | « p = Card F < dim E » | « p = Card 𝓕 < dim E » | la famille est notée 𝓕 dans toute la méthode
+ERREUR | R211 | methodes/III.tex | L6:p5 | « p = Card F > dim E » | « p = Card 𝓕 > dim E » | la famille est notée 𝓕 dans toute la méthode
+- R215 : L2:p17 écrit (1,0-1) au lieu de (1,0,-1) ; la version correcte de L1:p16 est retenue.
+- R241 : L8:p10 omet « non nuls » ; l'hypothèse de L1 et L2 est conservée.
+- R270 : L8:p11 écrit « base canonique de K[X] : (1, X, …, X^n) » (il s'agit de K_n[X]) ; la version des autres sources est retenue.
+
+## Exercices sans correction écartés (hors tableau)
+- L7:p49 et p51 (mini-exercices), L7:p53 (application « montrer que v_1, …, v_n forment une base de R^n »), L7:p54 (les quatre matrices M'_i de M_2(R)).
+
+## Passages vus dans la partie III mais sans ligne
+- L7:p48 proposition 2 (plus de n vecteurs de R^n) et L7:p52 (isomorphisme de 𝕂^n sur E associé à une base) : à vérifier dans les parties IV et VI.
+
+## Figures à extraire
+FIGURE | corps/III.tex | R228 | III.B.2 | après le renvoi à l'exemple « trois vecteurs de R^3 » (après la proposition « Famille de deux vecteurs ») | L7:p48, L8:p11 | deux vecteurs non colinéaires dans un plan ; deux vecteurs colinéaires sur une droite
+FIGURE | corps/III.tex | R230 | III.B.2 | après la proposition « Famille de trois vecteurs » | L7:p48, L8:p11 | trois vecteurs non coplanaires ; trois vecteurs coplanaires
+FIGURE | corps/III.tex | R263 | III.C.1 | après le corollaire « Base du sous-espace engendré » | L7:p51 | décomposition d'un vecteur du plan suivant deux vecteurs (parallélogramme)
+FIGURE | corps/III.tex | R274 | III.C.3 | après les renvois aux exemples de bases canoniques et de Lagrange | L7:p52 | base canonique du plan et autre base ; base canonique de l'espace
+
+## Partie IV
+
+# Signalements de la partie IV
+
+## Erreurs repérées (recopiées telles quelles dans le cours)
+ERREUR | R321 | methodes/IV.tex | L6 p.8 | dim(F1∩F2) = dim F1 + dim F2 − dim(F1∩F2), « E est une intersection » | dim(F1+F2) = dim F1 + dim F2 − dim(F1∩F2), « E est une somme » | formule de Grassmann énoncée L6 p.2
+ERREUR | R372 | exemples/IV.tex | L6 p.9 | « génératrice de F », « base de F » | « de H » | le plan considéré est noté H dans tout l'exemple
+
+## Contradictions
+Aucune dans cette partie. Dimension finie : forme « famille génératrice finie » gardée (décision D1).
+
+## Énoncés complétés
+- R290 (L4 p.3, L5 p.3) et R292 : « finie » précisé pour les familles (version L5) ; justification : dimension finie.
+- R309 (L4 p.5, L5 p.4) : la dimension notée p dans la source est notée n ; convention dim {0} = 0 de L7 et L8 jointe.
+- R317 (L4 p.6, L5 p.6) : ajout « suites réelles » ; justification : (a, b) ∈ R² et exemple des suites réelles de L6 p.8.
+- R320 (L6 p.7) : ajout « E de dimension finie » (rubrique de la source).
+- R344 (L8 p.13) : ajout « E de dimension finie » (dim E utilisée).
+- R348 (L8 p.13) : ajout « famille finie de vecteurs de E » (définition du rang).
+- R362 (L4 p.9, L5 p.9) : terminologie mise en forme de définition, avec le cadre (E de dimension finie, dim F = p).
+- R366 (L8 p.15, L6 p.9) : ajout « E de dimension finie » (contexte du chapitre des sources).
+- R376 (L8 p.15) : ajout « E de dimension finie » (contexte).
+
+## Remarques sur les sources
+- R330 (L6 p.2) : « libre maximale » et « génératrice minimale » sont définies par le cardinal n (usage particulier à L6), recopié.
+- R303 (L7 p.59) : les coefficients à indice supérieur sont réécrits μ_{i,j}.
+- R307 (L7 p.57-58) : la preuve utilise le lemme R310, démontré par la preuve R303.
+
+## Notations
+- Vecteurs des familles renommés v_i (et y_i, z_i pour des deuxièmes familles) ; sous-espaces F, F_1, F_2 ; supplémentaire S.
+- Produits (IV.D.5) : espaces notés E_1, …, E_m (annoncé dans le cours) ; nombre d'espaces m.
+- R315 : intervalle J, primitive g, solution h (source : I, A, y_0). Suites notées (s_n) ; isomorphisme de R392 noté u.
+
+## Figures, exercices écartés, passages illisibles
+Aucun dans les lignes de la partie IV.
+
+## Passages sans ligne dans la partie IV (à vérifier au contrôle)
+- L6 p.8 : exemple des suites u_{n+2} = u_{n+1} + u_n (contient « α − β = 0 » pour n = 1, faux).
+- L5 p.10 : exemple 29 (hyperplan et dimension n − 1) ; L5 p.12 : exemple 32 (dimension des suites récurrentes par isomorphisme).
+
+## Partie IX
+
+# Signalements de la partie IX
+
+## Figures à extraire
+FIGURE | latex/corps/IX.tex | R938 | IX.A.2 (Formules de changement de bases) | après le théorème « Changement de bases pour une application linéaire », son principe et le renvoi à la preuve | L16 p. 6 | diagramme commutatif du changement de bases
+FIGURE | latex/exemples/IX.tex | R937 | IX.A.2 (Formules de changement de bases) | dans l'exemple « Base tournée d'un angle dans le plan », après les deux systèmes de formules et avant la justification | L16 p. 5 | base canonique du plan et base tournée d'un angle theta
+FIGURE | latex/corps/IX.tex | R944 | IX.A.3 (Matrices équivalentes et rang) | après la définition de la matrice J_r | L13 p. 15 | schéma par blocs de J_r
+FIGURE | latex/corps/IX.tex | R975 | IX.C.1 (Rang, système homogène et compatibilité) | après la phrase qui introduit les systèmes (Sigma) et (Sigma_0) | L12 p. 4 | triangle équation vectorielle, équation matricielle, système linéaire
+
+## Énoncés complétés
+- R942 (L13 p. 16, L16 p. 6) : les deux formes B = PAQ et B = Q^{-1}AP sont réunies (équivalentes, les matrices étant inversibles) ; les lettres de la seconde forme de L13 sont notées M et N.
+- R954 (L13 p. 20, L14 p. 17-18, L16 p. 7) : la remarque directe et la réciproque sont réunies en un énoncé avec la conclusion « si et seulement si » (L12 p. 2).
+- R963 (L13 p. 22, L16 p. 8) : hypothèse « E de dimension finie non nulle » ajoutée d'après L16.
+- R978 (L13 p. 12, L14 p. 19) : ensemble des solutions noté S_b = X_0 + Ker A.
+- R981 (L7 p. 12) : cadre « A dans M_n(R) » ajouté, déduit du contexte de la source (applications de R^p dans R^n). La preuve imprimée sous ce théorème est celle du « théorème 2 » (bijectivité de l'application associée) et n'a pas de ligne dans la partie IX : non reprise ici, à vérifier dans la partie VIII.
+- R984 (L16 p. 8) : la forme de la matrice (première colonne (lambda_1, 0, ..., 0)) est écrite avec les zéros, déduits de u(e_1) = lambda_1 e_1.
+- R987 (L16 p. 9) : ajout de la mention « après division de L_2 par 2 - lambda » entre les deux matrices, lue sur la ligne (1, 1, 0).
+
+## Preuves
+- R1006 (L16 p. 12) : sens direct (i) => (ii) complété comme le demande la décision (base de vecteurs propres) ; l'équivalence avec l'égalité des dimensions est justifiée par la somme directe.
+- R923 (L16 p. 5) : l'unicité de la base est laissée au lecteur par la source.
+- R1005 et R1007 (L16 p. 12) : le théorème de la source est séparé en deux (sous-espaces propres ; polynôme annulateur, hors programme), avec renumérotation des assertions.
+- R952 : deuxième preuve de l'invariance du rang par transposition ; l'énoncé est dans une autre partie, une courte remarque en IX.A.3 porte le renvoi.
+- R931 et R932 : trois preuves de A' = Q^{-1}AP (deux sous R931, la troisième sous R932).
+
+## Changements de notation
+- Vecteurs u_1, u_2 et epsilon_1, epsilon_2 des exemples notés e'_1, e'_2 ; bases B_1, B_2 notées B', B'' ; base B_theta notée B' ; vecteur (x, y) noté x de coordonnées x_1, x_2.
+- Bases B_E, B_F notées B, C ; matrice B = Mat(f) des exemples notée A'.
+- Second membre B des systèmes noté b, solution particulière X_1 notée X_0, système (S) noté (Sigma).
+- IX.B.2 : format M_{n,p} de tr(AB) noté M_{n,m} (p désigne un projecteur).
+- IX.D : nombre de vecteurs ou de valeurs propres noté m, nombre de racines d ; coefficients alpha_i notés mu_i ; endomorphisme phi noté u ; vecteurs propres x_i d'une base notés e_i ; automorphisme g de la trace noté w ; supplémentaire I noté F_1.
+- R958 : dimension p = dim Ker(s - id) notée n_1.
+
+## Erreurs et incohérences des sources (recopiées sans correction)
+ERREUR | R958 | latex/exemples/IX.tex | L13 p. 21, L14 p. 18 | « Ker(p - id) et Ker(p) sont supplémentaires dans E » | « supplémentaires dans K^n » | p est un endomorphisme de K^n et la décomposition écrite ensuite est celle de K^n
+
+## Erreurs des sources qui ne figurent pas dans le texte rédigé
+ERREUR | R969 | latex/corps/IX.tex | L13 p. 22 | « forme linéaire sur E » | « forme linéaire sur L(E) » (forme retenue, qui est celle de la ligne du tableau) | l'application est définie sur L(E)
+ERREUR | R947 | latex/preuves/IX.tex | L16 p. 5 | « B = (e_i) pour 1 <= j <= p » | « B = (e_j) pour 1 <= j <= p » (la preuve rédigée écrit les familles en extension) | indices incohérents
+ERREUR | R999 | latex/preuves/IX.tex | L16 p. 11 | « sp(u) = {lambda_1, ..., lambda_,} » | « sp(u) = {lambda_1, ..., lambda_n} » (écrit ainsi) | coquille d'indice, confirmée par la fin de la preuve
+
+## Partie V
+
+# Signalements de la partie V
+
+## Contradictions et choix de version
+- R394 (D5) : deux conditions (L7, L9, L10) pour la définition, puis caractérisation en une égalité (L3 et L11 en font la définition), R401.
+- R537 (C2) : énoncé des symétries écrit pour K = R ou C (L11 prend un corps quelconque, sauf pour les symétries).
+- R601 (D2) : hyperplan = noyau d'une forme linéaire non nulle ; droite supplémentaire et dimension n - 1 en caractérisations (R603).
+
+## Énoncés complétés (ajout déduit du contexte des sources)
+- R398, R401 (L7:p35, L10:p3) : cadre « u de E dans F » et quantificateurs sur x, y, lambda, mu.
+- R424 (L3:p4) : « de E dans F » ajouté (contexte : L(E, F)).
+- R429 (L7:p43, L11:p4) : cadre u, u1, u2 dans L(E, F), v, v1, v2 dans L(F, G), lambda dans K.
+- R458, R459 (L9:p7) : cadre u dans L(E, F), v dans L(F, G) explicité.
+- R464 (L11:p7) : « en général » devant la non-égalité Im u|F1 ≠ F1 ∩ Im u (la source écrit « ≠ » sans précision).
+- R487, R489 (L9:p9) : quantificateurs sur n conservés, cadre u, v dans L(E).
+- R552 (L11:p4) : formule P(u) = somme des a_k u^k écrite, la source renvoyant à la définition pour les matrices.
+- R554 (L11:p15, L16:p4) : « stables par u » traduit en u(Im v) ⊂ Im v et u(Ker v) ⊂ Ker v (sens donné par la preuve).
+- R593 (L10:p16) : « nulle ou surjective sur K » pour phi dans E*.
+- R603 (L11:p21) : hypothèse n ≥ 1 conservée de L11 pour la forme en dimension finie.
+- R606 (L10:p17) : « droite vectorielle de E » précisé.
+
+## Passages illisibles
+- Aucun.
+
+## Exercices sans correction écartés
+- Aucun dans les lignes de la partie V (les mini-exercices présents dans les passages n'ont pas de ligne).
+
+## Figures à extraire
+FIGURE | corps/V.tex | R507 | V.C.3 | après la remarque « cas particuliers d'homothéties » | L7:p37 | symétrie centrale et homothétie
+FIGURE | corps/V.tex | R517 | V.C.4 | après la définition « Projection, ou projecteur » (renvoi à sa preuve) | L7:p37,41 ; L9:p11 ; L10:p9 ; L11:p17 | projection sur F1 parallèlement à F2
+FIGURE | corps/V.tex | R536 | V.C.5 | après la définition « Symétrie » | L3:p5 ; L9:p13 ; L10:p11 ; L11:p17 | projection p(x) et symétrique s(x) d'un vecteur
+FIGURE | corps/V.tex | R551 | V.C.5 | après la remarque sur le lien entre symétrie et projection | L11:p19 | lien entre les projections p, p' et la symétrie s
+FIGURE | corps/V.tex | R613 | V.E.3 | après la propriété « Caractérisation des hyperplans » | L11:p21 | hyperplan H = Ker phi et droite supplémentaire
+FIGURE | exemples/V.tex | R442 | V.A.4 | après l'exemple « Un isomorphisme de R^3 sur R_2[X] » | L11:p3 | correspondance entre les vecteurs de R^3 et les polynômes de R_2[X]
+FIGURE | exemples/V.tex | R519 | V.C.4 | après l'exemple « Projection de R^3 sur un plan » | L7:p38 | projection du point (x, y, z) sur F1 parallèlement à F2
+FIGURE | exemples/V.tex | R534 | V.C.4 | après l'exemple « Troncature des polynômes » | L11:p18 | troncature d'un polynôme vue comme projection
+FIGURE | exemples/V.tex | R549 | V.C.5 | après l'exemple « La transposition, matrices symétriques et antisymétriques » | L11:p19 | matrices symétriques et antisymétriques, transposée
+
+## Changements de notation
+- Début de la partie V (annoncé) : F = espace d'arrivée, sous-espace seul = F1, applications linéaires u, v, w.
+- V.C.4, V.C.5, V.D.3 (annoncé) : x = y + z, p = projecteur ; projecteur associé p' (au lieu de q) ; plusieurs sous-espaces F1, …, Fm ; polynômes du lemme des noyaux P1, …, Pm.
+- V.C.6 (annoncé) : P désigne un polynôme.
+- R395, R417 : algèbres notées en lettres gothiques A et B (au lieu de A, B, réservées aux matrices).
+- R421, R475, R607 : polynômes renommés Q, R ; points d'évaluation a1, …, an (au lieu de x_i, alpha).
+- R482, R498 : indice de nilpotence q.
+- R516, R533 : projecteur noté p (au lieu de f, tau). R547 : transposition notée s.
+- R582 : famille notée (v1, …, vp) au lieu de (e1, …, en), qui n'est pas une base.
+- R418 : suite notée x = (x_n) au lieu de u.
+- R577, R578 : coefficients presque nuls (lambda_i), sans la notation K^(I).
+
+## Coquilles de source non reproduites dans le cours
+- L15:p7 (R563) : « (λx+μy) = f(…) » pour « f(λx+μy) = f(…) » ; la preuve rédigée suit L9 et L10.
+
+## Erreurs et incohérences (recopiées telles quelles dans le cours)
+ERREUR | R397 | exemples/V.tex | L3:p9 | « = (3λx1+λx2−λx3)+(3μy1+μy2−μy3) » (seconde composante absente) | écrire les deux composantes : (3λx1+λx2−λx3 + 3μy1+μy2−μy3, λx1+λx2+λx3 + μy1+μy2+μy3) | la ligne suivante a bien deux composantes
+ERREUR | R403 | preuves/V.tex | L11:p1 | u(0_E) = 0_F utilisé alors que la linéarité de u n'est pas encore établie | justifier d'abord u(0_E) = 0_F (λ = 1, x = y = 0_E) | l'hypothèse est seulement u(λx+y) = λu(x)+u(y)
+ERREUR | R411 | exemples/V.tex | L7:p38 | « f(x) ⟼ intégrale de 0 à x de f(t) dt » | « f ⟼ (x ⟼ intégrale de 0 à x de f(t) dt) » | u va de C^0 dans C^1
+ERREUR | R410 | exemples/V.tex | L11:p2 | f ⟼ f' linéaire de D(I,R) dans R^R | dans R^I, soit F(J, R) avec les notations du cours | la dérivée n'est définie que sur l'intervalle
+ERREUR | R414 | exemples/V.tex | L9:p4, L10:p3 | « ∀x ∈ E u(x) = λx » | ∀x ∈ K | u est une application de K dans K
+ERREUR | R420 | exemples/V.tex | L11:p1 | « (λx+x' − (2λy+2y') » (parenthèse non fermée) | « (λx+x') − (2λy+2y') » | image de x − 2y
+ERREUR | R450 | exemples/V.tex | L3:p11 | le système avec second membre est repéré (E0) | (E) | (E0) désigne l'équation homogène
+ERREUR | R509 | exemples/V.tex | L11:p1 | « f(e) = λe » est affirmé avant l'introduction de f | placer « soit u dans L(E) » avant « u(e) = λe » | λ dépend de u
+ERREUR | R558 | preuves/V.tex | L11:p20 | « (U1P1)(f) ∈ Ker P2(f) » | (U1P1)(f)(x) ∈ Ker P2(f) | un vecteur est attendu
+ERREUR | R611 | corps/V.tex | L11:p21 | « forme linéaire nulle x ⟼ 0_E » | x ⟼ 0 (élément de K) | une forme linéaire est à valeurs dans K
+
+## Partie VI
+
+# Signalements de la partie VI
+
+## Contradictions
+Aucune dans cette partie.
+
+## Énoncés complétés
+- R616, R617 (L4:p11, L15:p8) : ajout du cadre « u ∈ L(E, F) » et de la conclusion « u de rang fini » (L11:p10).
+- R623 (L4:p12) : hypothèse « u et v de rang fini » reprise de la source.
+- R626 (L11:p12, L4:p12) : « supplémentaire de Ker u » posé en hypothèse (L11).
+- R630 : ajout de « u de rang fini » (L4:p12).
+- R642 (L11:p15) : ajout de « n = dim E, n ≥ 1 » (décision du lecteur ; n figure dans l'énoncé source sans être défini).
+- R646 (L11:p16) : ajout de « n ≥ 1 » (le point (ii) utilise l'indice de Fitting, défini pour n ≥ 1).
+- R637 (L11:p12) : précision « F_1 sous-espace de E de dimension finie ».
+- R641 (L15:p10) : ajout de « n ≥ 1 » (décision du lecteur).
+- R663 (L5:p14) : hypothèse « x_i distincts, n ∈ ℕ* » reprise de L5 (absente de L4).
+- R675 (L11:p10) : e_i^* f_j explicité comme l'application x ↦ e_i^*(x) f_j (preuve de la même page).
+- R698, R699 (L5:p18) : rien ajouté ; lettres renommées.
+
+## Preuves hors des lignes du tableau
+- R617 : justification de L4:p11 et L5:p13 placée en deuxième preuve.
+- R618 : démonstration de L15:p7-8 (Im u engendrée par l'image d'une base) placée en Annexe A.
+- R651 : preuve de L15:p11 placée en deuxième preuve (pr:R651b) ; R652 devient la troisième.
+- R673 : démonstration par les matrices de L13:p5 et L14:p5 placée en deuxième preuve (pr:R674b) ; elle s'appuie sur la partie VIII.
+- R625 : la preuve de L11 suppose les espaces de dimension finie (phrase ajoutée).
+
+## Changements de notation
+- f, g, φ, ψ, Φ, Δ, D (applications) renommées u, v, w ; supplémentaire I ou S renommé F_1 ; sous-espace A ou F renommé F_1.
+- VI.B.3 : indice p renommé q.
+- VI.C.3 : on annonce n = dim E et p = dim F (les sources font l'inverse) ; L(E, F) isomorphe à M_{p,n}(K).
+- VI.D : nombre d'hyperplans ou de formes p renommé m ; coefficients a_i, b_i renommés λ_i, μ_i ; facteur de proportionnalité ν ; vecteurs u, v de R682 renommés e'_1, e'_2 ; sous-espace A du dual renommé F_1 ; forme f_x renommée ψ_x.
+- R632 : vecteurs ε_i renommés e'_i, dimension du noyau notée k.
+- R653, R654 : suites notées y = (y_k), coefficients λ, μ (la source réutilise (a, b) pour deux rôles).
+
+## Figures
+FIGURE | corps/VI.tex | R619 | VI.A.1 | après la phrase « L'application u est injective si et seulement si rg u = dim E, et surjective si et seulement si rg u = dim F. » | L11 p.10 | schémas cas général, cas injectif, cas surjectif
+Note : la figure de L11 p.21 (hyperplan et droite supplémentaire) n'a pas de ligne dans la partie VI (à vérifier en V.E.3).
+
+## Passages illisibles, exercices sans correction
+Aucun.
+
+## Erreurs repérées
+ERREUR | R625 | preuves/VI.tex | L11 p.13 | rg(ψ_{Im f}) (écrit rg(v_{Im u})) | rg(v_{|Im u}) : barre de restriction manquante | même ligne : « Im ψ_{|Im f} »
+ERREUR | R636 | exemples/VI.tex | L11 p.12 | L_3 ← L_3 − L_1 | L_3 ← L_1 − L_3 | la ligne obtenue est (0, 1, −2)
+ERREUR | R638 | exemples/VI.tex | L11 p.12 | Im (f^i)|Ker f^{i+j} ⊂ Im f^j | ⊂ Ker f^j | la phrase précédente montre y ∈ Ker f^j (recopié tel quel)
+ERREUR | R662 | exemples/VI.tex | L6 p.11 | « Spot (P, Q) ∈ E² » | « Soit (P, Q) ∈ E² » | coquille
+ERREUR | R675 | preuves/VI.tex | L11 p.10 | base de F^n écrite avec (f_1, 0, …), …, (f_n, 0, …) dans chaque bloc (notations du cours) | f_1, …, f_p avec p = dim F | la base de F est (f_1, …, f_p)
+ERREUR | R675 | preuves/VI.tex | L11 p.10 | envoie les e_k (k ≠ i) sur 0_E | sur 0_F | l'application est à valeurs dans F
+ERREUR | R683 | exemples/VI.tex | L11 p.21 | base canonique de R^n, (x_1, …, x_n) ∈ R^n | K^n | φ est une forme linéaire de K^n
+ERREUR | R709 | exemples/VI.tex | L11 p.23 | pour tous λ_1, …, λ_n | λ_0, …, λ_n | la combinaison commence à λ_0
+ERREUR | R709 | exemples/VI.tex | L11 p.23 | pour tous i, j ∈ [[1, n]] | [[0, n]] | les familles sont indexées de 0 à n
+
+## Partie VII
+
+# Signalements de la partie VII
+
+## Erreurs repérées dans les sources
+
+ERREUR | R732 | corps/VII.tex | L6 p.4 | deuxième ligne du système : a_{2,1}x_1 + a_{1,2}x_2 + … + a_{1,p}x_p = y_2 (recopiée avec n inconnues et second membre b_2) | a_{2,1}x_1 + a_{2,2}x_2 + … + a_{2,n}x_n = b_2 | les lignes d'indice i doivent porter les coefficients a_{i,j}, comme la dernière ligne a_{n,j}
+
+## Contradictions
+
+Aucune.
+
+## Énoncés complétés
+
+- R710, R711 (L2 p.23) : ajout du cadre « E un K-espace vectoriel » (la source écrit « un espace vectoriel E »).
+- R713 (L2 p.24) : définition mise sous la forme « On dit que … lorsque » ; la terminologie (point de passage, direction) y est incluse.
+- R714 (L2 p.24) : ajout du cadre « V sous-espace affine de E de direction F » et « v non nul de E » (contexte de la source).
+- R730 (L10 p.18) : ajout du cadre « V sous-espace affine de E de direction H » (contexte de la source).
+- R732 (L6 p.4, L9 p.18) : énoncé mixte ; l'équation homogène associée, nommée dans L9, est ajoutée à la définition.
+- R737 (L9 p.18, L10 p.18, L11 p.7) : énoncé mixte (cas vide de L11, forme x_0 + Ker u de L9, sous-espace affine de L10 et L11).
+
+## Changements de notation
+
+- Sous-espaces affines F, G (L2, L10) : V, W ; directions F, G ou F, F' : F_1, F_2 ; hyperplan affine noté H calligraphié (L10) : V.
+- Second vecteur de translation b (L2 p.23) : a' (b est le second membre d'une équation).
+- Éléments f de F (L2) : y ; vecteur directeur u (L2 p.24) : v.
+- Équations linéaires : f(x) = y_0, f(x) = a (L6, L11) : u(x) = b ; ensemble F_b : S_b.
+- Systèmes : n équations à p inconnues : m équations à n inconnues ; y_j : b_j ; application φ_A : A avec chapeau.
+- R733 (L6 p.4) : coefficients a, b, c, d et a', b', c', d' : λ_i, μ_i, b, b_1, b_2.
+- R734 (L6, L9, L10) : inconnue y : f ; coefficients a(x), b(x) : g_1, g_2 ou g ; second membre f(x) : b(x) ; constantes a, b, c : λ, μ, ν. La solution particulière, une fonction, reste notée f_0.
+- R736 (L6 p.12) : f : u ; entier d : n ; restriction f_d : v.
+- R741 (L9 p.19) : scalaires a, b : λ, μ ; paramètre λ : ν ; suite (u_n) : (x_n) ; application Δ : u.
+- R742 (L11 p.7) : suite (u_n) : (x_n) ; inconnue (x_n) : (y_n) ; application T : u.
+
+## Passages illisibles, exercices sans correction
+
+Aucun.
+
+## Figures à extraire
+
+FIGURE | corps/VII.tex | R720 | VII.A.2 | après l'encadré « Notation » (a + F) | L2 p.24 | droite affine passant par a et x, parallèle à sa direction (droite vectorielle par O portant x − a)
+FIGURE | corps/VII.tex | R729 | VII.A.3 | dans l'encadré « Interprétation graphique dans l'espace », après la première phrase | L2 p.25 | premier cas : droite parallèle au plan, au-dessus de lui
+FIGURE | corps/VII.tex | R729 | VII.A.3 | même encadré, après la figure du premier cas | L2 p.25 | deuxième cas : droite contenue dans le plan, avec un point a
+FIGURE | corps/VII.tex | R729 | VII.A.3 | même encadré, après la figure du deuxième cas | L2 p.25 | troisième cas : droite traversant le plan en un point a
+
+## Partie VIII
+
+# Signalements, partie VIII
+
+## Erreurs et incohérences (format ERREUR)
+
+ERREUR | R755 | exemples/VIII.tex | L13:p7, L14:p7 | la famille des sommes des e_j (j différent de i) est une base de K^n, pour tout n non nul | ajouter n ≥ 2 | pour n = 1 la matrice M - I_1 est nulle, donc non inversible
+ERREUR | R804 | exemples/VIII.tex | L12:p6 | r_θ(e_1) = -sin θ e_1 + cos θ e_2 (deuxième égalité) | r_θ(e_2) = -sin θ e_1 + cos θ e_2 | la première égalité donne déjà r_θ(e_1) et la matrice a deux colonnes différentes
+ERREUR | R810 | exemples/VIII.tex | L16:p3 | Ker(ω - id) ... par rapport auquel ω est une symétrie | remplacer ω par u | l'endomorphisme étudié est nommé u (f dans la source)
+ERREUR | R821 | exemples/VIII.tex | L12:p7 | P(X) = aX^2+bX+X | P(X) = aX^2+bX+c | la formule qui suit utilise aX^2+bX+c
+ERREUR | R821 | exemples/VIII.tex | L12:p7 | produit de M^{-1} par la colonne (a, b, c) | colonne (c, b, a) | base canonique (1, X, X^2), voir la mise en garde R876
+ERREUR | R821 | exemples/VIII.tex | L12:p7 | u^{-1}(aX^2+bX+c) = (a+b-2c)X^2+(2a-b+2c)X-(2a-b-c) | multiplier le second membre par 1/3 | M^{-1} comporte le facteur 1/3
+ERREUR | R834 | exemples/VIII.tex | L7:p13 | la matrice de u∘v est Mat(u) = ... | Mat(u∘v) = ... | la phrase précédente annonce la matrice de la composée
+ERREUR | R865 | preuves/VIII.tex | L14:p22 | dim Vect(u(e_1), ..., u(e_j)) | dim Vect(u(e_1), ..., u(e_p)) | le second membre porte sur C_1, ..., C_p
+ERREUR | R881 | corps/VIII.tex | L8:p14 | a_{i,i} non nul pour tout i de 1 à n | pour tout i de 1 à p | n ≥ p : les coefficients a_{i,i} n'existent que pour i ≤ p
+ERREUR | R886 | methodes/VIII.tex | L12:p9 | opérations sur les lignes (ou sur les colonnes) menant à des coefficients diagonaux non nuls | opérations sur les lignes et, au besoin, échanges de colonnes | L11:p13 utilise des permutations de lignes et de colonnes pour placer le pivot
+ERREUR | R887 | exemples/VIII.tex | L11:p14 | ligne 4 de la matrice : (-2, 4, -4, 1) pour les polynômes donnés, dont le deuxième est X^3 | (-2, 1, -4, 1), ou bien deuxième polynôme 4X^3 (le rang reste 4) | coefficient de X^3 des quatre polynômes
+ERREUR | R888 | corps/VIII.tex | L12:p8 | rg(v_1, ..., v_p) = dim Vect(v_1, ..., v_n) | dim Vect(v_1, ..., v_p) | la famille compte p vecteurs
+ERREUR | R889 | methodes/VIII.tex | L12:p9 | matrice de la famille dans une base de l'espace de dimension p | base de E, de dimension n | la famille est formée de p vecteurs d'un espace de dimension n
+ERREUR | R910 | preuves/VIII.tex | L11:p15 | B dans M_{n,r}(R) | M_{n,r}(K) | A est à coefficients dans K
+
+## Contradictions
+
+Aucune contradiction entre sources dans cette partie.
+
+## Énoncés complétés ou reformulés
+
+- R750 (L12:p1, L13:p7) : cadre « E de dimension n, B base de E, famille de n vecteurs » explicité.
+- R785 (L16:p4) : « E de dimension finie » ajouté (la base adaptée et les dimensions des deux sous-espaces l'imposent).
+- R791, R800 (L13:p5-6) : dimensions finies non nulles rappelées en tête de partie (L16:p2).
+- R811 (L7:p11, L11:p4) : énoncé mixte sur K^n avec A et l'application X -> AX.
+- R813 (L7:p11) : énoncé écrit sur K^n avec la forme de L11:p4.
+- R823 (L16:p3) : « distincts » précisé en « deux à deux distincts » (la preuve distingue le cas où deux scalaires sont égaux).
+- R826 (L7:p4) : quantification « il existe des réels a_{i,j} » ajoutée.
+- R830 (L7:p12) : « linéaire » renvoie à la définition par formules R826.
+- R870 (L13:p12) : A et B carrées de taille n (déjà dans la source), titre ajouté.
+- R881 (L8:p14, L12:p9) : le cas (ii) (r pivots non nuls, lignes suivantes nulles) reprend la réduite de Gauss de L12:p9.
+- R897 (L13:p18) : n ≥ 2 et p ≥ 2 ajoutés pour que la sous-matrice existe.
+- R905 (L11:p14, L13:p17) : « matrice extraite » retenu à la place de « sous-matrice ».
+
+## Renvois hors de la partie ou hors des sources
+
+- R755 (L13:p7, L14:p7) : l'inversibilité de M - I_n est renvoyée par les sources à un exercice non fourni ; la mention de l'exercice est retirée, rien n'est ajouté.
+- R812 (L7:p11-12) : le théorème sur les systèmes, cité comme venant du chapitre sur les matrices, est rappelé dans la preuve. La deuxième preuve porte l'étiquette R812b.
+- R861 (L13:p9) : le rang d'une composée (partie VI) est cité sans référence numérotée.
+- R862 (L13:p9) : stabilité des sous-espaces engendrés renvoyée à un exercice dans la source ; mention retirée.
+- R872 (L15:p12) : « théorème 4 » de la source remplacé par sa formulation (endomorphisme injectif en dimension finie).
+- L13:p26 (preuve de l'invariance du rang par transposition avec J_r) : aucune ligne dans la partie VIII, non reprise ici (à vérifier en partie IX).
+- L12:p3 (Im A engendrée par « a_1, ..., a_n ») : indice erroné non recopié, la forme correcte C_1, ..., C_p des autres sources est retenue (R842).
+- Aucun passage illisible. Aucun exercice sans correction dans les lignes de la partie.
+
+## Changements de notation
+
+- Début de partie : p = dim E, n = dim F ; pour les vecteurs, les familles et les endomorphismes n = dim E ; B_0 et C_0 bases canoniques.
+- Sources -> cours : E_p, F_n -> E, F ; (ε_i), a_i, u_i, f_j (familles) -> v_j ; f, a, g, b (applications) -> u, v ; bases B_E, B_F, B_G -> B, C, D ; ε_i, φ_i (nouvelles bases de l'exemple R771) -> e'_i, f'_i.
+- Coordonnées (x, y, z, t) -> (x_1, x_2, x_3, x_4) ; (x', y') -> (y_1, y_2) ; distance r -> ρ (R780).
+- Isomorphisme des coordonnées : Φ_B (φ, Ψ dans les sources) ; u -> Mat(u) : Ψ (R791) ou φ_B (R805).
+- h_λ -> λ id_E ; Rot_θ -> r_θ ; φ (second angle) -> θ' ; R_θ -> A_θ.
+- J (matrice de uns, R755) et J (nilpotente, R838) -> M ; e (vecteur, R873) -> v.
+- Vandermonde : x_i -> λ_i, φ -> u (R823, R824) ; matrices P, U, U' -> M, M' (R885, R906) ; sous-espaces F, G, E_k -> F_1, F_2, F_k.
+- VIII.A.6 : p = projecteur, n_1 et n_2 = dimensions des blocs ; blocs A, B, C, D -> A_{1,1}, A_{2,1}, A_{1,2}, A_{2,2}.
+- VIII.B.2 : dim G = q.
+
+## Figures à extraire
+
+FIGURE | corps/VIII.tex | R752 | VIII.A.2 Matrice d'une famille de vecteurs | après la définition « Matrice d'une famille de vecteurs » | L12:p4 | lecture des colonnes et des lignes de la matrice d'une famille
+FIGURE | corps/VIII.tex | R759 | VIII.A.3 Matrice d'une application linéaire | après la définition « Matrice d'une application linéaire dans un couple de bases » | L12:p6 (ou L16:p1) | lecture des colonnes et des lignes de la matrice d'une application linéaire
+FIGURE | exemples/VIII.tex | R776 | VIII.A.5 Matrices de transformations géométriques | après la matrice de la réflexion par rapport à (Oy) | L7:p6 | réflexion par rapport à (Oy)
+FIGURE | exemples/VIII.tex | R776 | VIII.A.5 Matrices de transformations géométriques | après la matrice de la réflexion par rapport à (Ox) | L7:p6 | réflexion par rapport à (Ox)
+FIGURE | exemples/VIII.tex | R776 | VIII.A.5 Matrices de transformations géométriques | après la matrice de la réflexion par rapport à la droite (y=x) | L7:p6 | réflexion par rapport à la droite (y=x)
+FIGURE | exemples/VIII.tex | R778 | VIII.A.5 Matrices de transformations géométriques | après la matrice de l'homothétie | L7:p7 | homothétie de centre O
+FIGURE | exemples/VIII.tex | R781 | VIII.A.5 Matrices de transformations géométriques | après « Soit r_θ la rotation d'angle θ centrée à l'origine. » | L7:p7 | rotation d'angle θ
+FIGURE | exemples/VIII.tex | R783 | VIII.A.5 Matrices de transformations géométriques | après la matrice de la projection sur (Ox) | L7:p8 | projection orthogonale sur (Ox)
+FIGURE | exemples/VIII.tex | R783 | VIII.A.5 Matrices de transformations géométriques | après la matrice de la projection sur (Oxy) | L7:p9 | projection orthogonale sur le plan (Oxy)
+FIGURE | exemples/VIII.tex | R799 | VIII.B.2 Matrice d'une composée | après « Voici, pour X = (1, 0), les images... » | L7:p10 | images d'un point par u, v, u∘v et v∘u
+FIGURE | preuves/VIII.tex | R809 | VIII.B.2 Matrice d'une composée | deuxième preuve, après « Mat_B(e_j) est le j-ème vecteur de la base canonique » | L16:p3 | colonne des coordonnées de e_j, 1 en position j
+FIGURE | exemples/VIII.tex | R816 | VIII.B.3 Isomorphismes et matrices inversibles | après « aucun point en dehors de l'axe (Ox) n'est dans l'image » | L7:p11 | points de même abscisse projetés sur le même point
+
 ## Partie conversion_L1
 
 # Conversion L1 (ev 1.pdf)
