@@ -65,6 +65,15 @@ Les lignes en double (partie, conversion, lecteur) sont traitées une seule fois
 | 56 | R176 | exemples/VI.tex | — | « piste pas menée à son terme dans la source » | « On ne poursuit pas cette piste… » | mention de fabrication |
 | 57 | R27, R45, R47 | corps/II.tex | — | « Certaines sources… » (contradictions non tranchées par le programme) | mêmes contenus sans mention des sources | mention de fabrication |
 | 58 | R44 | corps/II.tex | — | χ, multiplicité, diagonalisable utilisés avant leur définition | annonce avec renvoi aux définitions R72, R104, R111 | lisibilité |
+| 59 | R291 | preuves/III.tex | L9 p.12 | α = … − c_2 λ^(n−2) − c_(n−1) λ^(n−1) − λ^n | … − c_(n−2) λ^(n−2) − … | suite des indices et dernière colonne de la matrice |
+| 60 | R293 | preuves/III.tex | L9 p.6 | A^⊤ = (matrice par blocs) | A^⊤ − λI_n = (…) | la phrase précédente annonce la forme de A^⊤ − λI_n |
+| 61 | R333 | preuves/VII.tex | L9 p.34 | ((u−λ_1 id_E)∘⋯∘(u−λ_n id_E))(u) = 0 | (u−λ_1 id_E)∘⋯∘(u−λ_n id_E) = 0 | la composée est déjà un endomorphisme ; la ligne conclut χ_u(u) = 0 |
+| 62 | R353 | corps/IX.tex | L10 p.2 | l'endomorphisme canoniquement | l'endomorphisme canoniquement associé (+ mention) | fin de la même remarque |
+| 63 | R373 | corps/IX.tex | L10 p.19 | morphisme de (O_n(ℝ),×) sur (ℝ*,×) | de (O_n(ℝ),×) dans (ℝ*,×) (+ mention) | det vaut ±1 sur O_n(ℝ) (L10 p.4) |
+| 64 | R411 | preuves/IX.tex | L10 p.22 | ce qui prouve (x ∣ (u*∘u)(y) − y) = 0, puis (u*∘u)(y) = y | ce qui, ceci valant pour tout x ∈ E, prouve (u*∘u)(y) = y | égalité écrite deux fois |
+| 65 | R422 | preuves/IX.tex | L10 p.23 | Soit M = (a c ; b d) | Soit A = (a c ; b d) | la suite et l'énoncé nomment la matrice A |
+| 66 | R436 | preuves/IX.tex | L10 p.25 | Mat_𝓑(u) (deux fois) | Mat_𝓑(u_Π) | 𝓑 est une base du plan Π, u_Π l'endomorphisme induit |
+| 67 | R438 | preuves/IX.tex | L10 p.25 | (p,q,ℓ) = 1,2,0) | (p,q,ℓ) = (1,2,0) | parenthèse manquante |
 
 ## Signalées non corrigées
 
@@ -76,3 +85,4 @@ Les lignes en double (partie, conversion, lecteur) sont traitées une seule fois
 
 - Passage non repris ou objet renommé dans le cours : R20 (Vect(x)), R26 (ψ, L4 p.3), R50 (n−1 vecteurs), R78, R79 (χ_u), R104 (virgule), R172 (GL_p), L7 p.12 (réflexion), L8 p.14 (théorème 3.15).
 - Déjà juste dans le cours : R38 (« On établit »), R107 (χ_u, L4 p.6), R108 (proposition citée, L4 p.6), R182 (énoncé : C_i ∈ ℂ), R211 (énoncé : polynôme annulateur), R220 (hypothèse « χ_u scindé » dans le titre de la preuve).
+- Relance L9/L10, déjà juste dans le cours : L9 p.11 (« ils n'ont pas », corps/III.tex), L9 p.35 (« tel que » absent), L10 p.6 (« canoniquement associé », corps/IX.tex).

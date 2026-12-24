@@ -216,7 +216,7 @@ Soit $\lambda\in\K$. Calculons le déterminant de
 \[A-\lambda I_n=\begin{pmatrix}-\lambda&0&\cdots&0&-c_0\\1&\ddots&\ddots&\vdots&\vdots\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-\lambda&-c_{n-2}\\0&\cdots&0&1&-c_{n-1}-\lambda\end{pmatrix}.\]
 Par l'opération $L_1\leftarrow L_1+\lambda L_2+\dots+\lambda^{n-1}L_n$ (qui conserve le déterminant, comme suite de transvections), la matrice $A-\lambda I_n$ se transforme en
 \[\begin{pmatrix}0&0&\cdots&0&\alpha\\1&-\lambda&\ddots&\vdots&-c_1\\0&\ddots&\ddots&0&\vdots\\\vdots&\ddots&\ddots&-\lambda&-c_{n-2}\\0&\cdots&0&1&-c_{n-1}-\lambda\end{pmatrix},\]
-où $\alpha=-c_0-c_1\lambda-\dots-c_2\lambda^{n-2}-c_{n-1}\lambda^{n-1}-\lambda^n$. Un développement suivant la première ligne donne alors
+où $\alpha=-c_0-c_1\lambda-\dots-c_{n-2}\lambda^{n-2}-c_{n-1}\lambda^{n-1}-\lambda^n$. Un développement suivant la première ligne donne alors
 \[(-1)^n\chi_A(\lambda)=\det(A-\lambda I_n)=(-1)^{n+1}\alpha.\]
 Le polynôme caractéristique de $A$ est donc $\chi_A=X^n+c_{n-1}X^{n-1}+\dots+c_0=P$.
 \finpreuve
@@ -224,7 +224,7 @@ Le polynôme caractéristique de $A$ est donc $\chi_A=X^n+c_{n-1}X^{n-1}+\dots+c
 % [R293]
 \preuve{Remarque sur les sous-espaces propres de la transposée d'une matrice compagnon}{R293}
 Pour tout $\lambda\in\K$, la matrice $A^\top-\lambda I_n$ est de la forme suivante (le bloc encadré est formé des $n-1$ premières lignes et des $n-1$ dernières colonnes) :
-\[A^\top=\left(\begin{array}{c|cccc}*&1&0&\cdots&0\\\vdots&*&\ddots&\ddots&\vdots\\\vdots&\vdots&\ddots&\ddots&0\\\vdots&*&\cdots&*&1\\\hline*&\cdots&\cdots&\cdots&*\end{array}\right),\]
+\[A^\top-\lambda I_n=\left(\begin{array}{c|cccc}*&1&0&\cdots&0\\\vdots&*&\ddots&\ddots&\vdots\\\vdots&\vdots&\ddots&\ddots&0\\\vdots&*&\cdots&*&1\\\hline*&\cdots&\cdots&\cdots&*\end{array}\right),\]
 et donc de rang au moins $n-1$, puisque la matrice extraite indiquée ci-dessus est de rang $n-1$, car triangulaire inférieure à coefficients diagonaux tous non nuls.
 \finpreuve
 

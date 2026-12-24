@@ -282,7 +282,7 @@ Alors on a $u(x)=\displaystyle\sum_{i=1}^{n}\lambda_ix_ie_i$, puis, d'après l'e
   \end{aligned}\]
   \item Supposons (ii) et montrons (iii). Soit $y\in E$. On a, pour tout $x\in E$ :
   \[(x\mid (u^*\circ u)(y))=(u(x)\mid u(y))=(x\mid y),\qquad\text{donc}\qquad (x\mid (u^*\circ u)(y)-y)=0,\]
-  ce qui prouve $(x\mid (u^*\circ u)(y)-y)=0$, puis $(u^*\circ u)(y)=y$. On en déduit $u^*\circ u=\mathrm{id}_E$, puis, par caractérisation de l'inversibilité d'un endomorphisme d'un espace vectoriel de dimension finie, on a :
+  ce qui, ceci valant pour tout $x\in E$, prouve $(u^*\circ u)(y)=y$. On en déduit $u^*\circ u=\mathrm{id}_E$, puis, par caractérisation de l'inversibilité d'un endomorphisme d'un espace vectoriel de dimension finie, on a :
   \[u\in\mathrm{GL}(E)\qquad\text{et}\qquad u^{-1}=u^*.\]
   \item Supposons (iii) et montrons (iv). On a alors $\mathrm{Mat}_{\mathcal{B}}(u^*\circ u)=\mathrm{Mat}_{\mathcal{B}}(\mathrm{id}_E)$, puis $\mathrm{Mat}_{\mathcal{B}}(u^*)\,\mathrm{Mat}_{\mathcal{B}}(u)=I_n$ et enfin
   \[\mathrm{Mat}_{\mathcal{B}}(u)^{\top}\,\mathrm{Mat}_{\mathcal{B}}(u)=I_n,\]
@@ -334,7 +334,7 @@ Par positivité de la norme, on a $\|s(x)\|=\|x\|$, donc $s\in O(E)$.
 % [R422]
 \preuve{Proposition~\ref{e:R422}}{R422}
 \begin{itemize}
-  \item Soit $M=\begin{pmatrix}a&c\\ b&d\end{pmatrix}\in O_2(\R)$. Par orthogonalité des colonnes, il vient $ac+bd=0$, qui se réécrit $\begin{vmatrix}-b&c\\ a&d\end{vmatrix}=0$. Comme la première colonne de ce déterminant est non nulle (car unitaire), il existe $\lambda\in\R$ tel que $(c,d)=\lambda(-b,a)$. Par passage à la norme, il vient $|\lambda|=1$, donc $(c,d)=\pm(-b,a)$ et :
+  \item Soit $A=\begin{pmatrix}a&c\\ b&d\end{pmatrix}\in O_2(\R)$. Par orthogonalité des colonnes, il vient $ac+bd=0$, qui se réécrit $\begin{vmatrix}-b&c\\ a&d\end{vmatrix}=0$. Comme la première colonne de ce déterminant est non nulle (car unitaire), il existe $\lambda\in\R$ tel que $(c,d)=\lambda(-b,a)$. Par passage à la norme, il vient $|\lambda|=1$, donc $(c,d)=\pm(-b,a)$ et :
   \[A=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}\qquad\text{ou}\qquad A=\begin{pmatrix}a&b\\ b&-a\end{pmatrix}.\]
   Dans le premier cas, on a $\det A=a^2+b^2=1$ et, dans le second cas, on a $\det A=-1$. Par ailleurs, comme $a^2+b^2=1$, il existe $\theta\in\R$ (unique modulo $2\pi$) tel que $a=\cos\theta$ et $b=\sin\theta$, donc :
   \begin{itemize}
@@ -431,9 +431,9 @@ Supposons $F$ stable par $u$. Comme $u\in O(E)$, on a $u^{-1}=u^*$, donc $F^{\pe
 On va démontrer le résultat par récurrence sur la dimension de $E$. Si $E$ est de dimension $1$, alors le résultat est trivial. Soit $n\in\N^*$. Supposons le résultat vrai pour toute isométrie d'un espace euclidien de dimension inférieure ou égale à $n-1$, et considérons $u$ une isométrie d'un espace euclidien de dimension $n$.
 \begin{itemize}
   \item Supposons que $u$ possède une valeur propre réelle $\lambda$. Soit $e_1$ un vecteur propre associé à $\lambda$. On a alors $E=\R e_1\overset{\perp}{\oplus}(\R e_1)^{\perp}$. Comme $\R e_1$ est stable par l'isométrie $u$, son orthogonal aussi. Par hypothèse de récurrence, comme l'endomorphisme induit par $u$ sur $(\R e_1)^{\perp}$ est une isométrie, il existe une base orthonormée de $(\R e_1)^{\perp}$ dans laquelle sa matrice est de la forme annoncée. Il suffit de la compléter avec $\dfrac{e_1}{\|e_1\|}$ pour obtenir une base orthonormée de $E$ dans laquelle la matrice de $u$ est de la forme annoncée. En effet, $u$ étant une isométrie, $\lambda=\pm1$.
-  \item Supposons que $u$ ne possède pas de valeur propre réelle. Alors $u$ possède un plan stable $\Pi$ (lemme~\ref{e:R393}). Soit $\mathcal{B}$ une base orthonormée de $\Pi$ et $u_\Pi$ l'endomorphisme induit par $u$ sur $\Pi$. La matrice $\mathrm{Mat}_{\mathcal{B}}(u)$ est alors une matrice de $O_2(\R)$ sans valeur propre réelle. Or, d'après la proposition~\ref{e:R422}, les matrices de $O_2(\R)$ sont de la forme
+  \item Supposons que $u$ ne possède pas de valeur propre réelle. Alors $u$ possède un plan stable $\Pi$ (lemme~\ref{e:R393}). Soit $\mathcal{B}$ une base orthonormée de $\Pi$ et $u_\Pi$ l'endomorphisme induit par $u$ sur $\Pi$. La matrice $\mathrm{Mat}_{\mathcal{B}}(u_\Pi)$ est alors une matrice de $O_2(\R)$ sans valeur propre réelle. Or, d'après la proposition~\ref{e:R422}, les matrices de $O_2(\R)$ sont de la forme
   \[R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}\qquad\text{ou}\qquad\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}.\]
-  Comme $u$ ne possède pas de valeur propre réelle, $u_\Pi$ non plus, et ce n'est donc pas une symétrie. On en déduit que $\mathrm{Mat}_{\mathcal{B}}(u)$ est de la forme $R(\theta)$ avec $\sin\theta\neq0$. Par hypothèse de récurrence, comme l'endomorphisme induit par $u$ sur $\Pi^{\perp}$ est une isométrie, il existe une base orthonormée de $\Pi^{\perp}$ dans laquelle sa matrice est de la forme annoncée. Il suffit de la compléter avec une base orthonormée de $\Pi$ pour obtenir une base orthonormée de $E$ dans laquelle la matrice de $u$ est de la forme annoncée.
+  Comme $u$ ne possède pas de valeur propre réelle, $u_\Pi$ non plus, et ce n'est donc pas une symétrie. On en déduit que $\mathrm{Mat}_{\mathcal{B}}(u_\Pi)$ est de la forme $R(\theta)$ avec $\sin\theta\neq0$. Par hypothèse de récurrence, comme l'endomorphisme induit par $u$ sur $\Pi^{\perp}$ est une isométrie, il existe une base orthonormée de $\Pi^{\perp}$ dans laquelle sa matrice est de la forme annoncée. Il suffit de la compléter avec une base orthonormée de $\Pi$ pour obtenir une base orthonormée de $E$ dans laquelle la matrice de $u$ est de la forme annoncée.
 \end{itemize}
 \finpreuve
 
@@ -445,7 +445,7 @@ Pour la disjonction de cas qui suit, on observe que $p+q+2\ell=3$ et que $(-1)^q
 \begin{itemize}
   \item Si $(p,q,\ell)=(3,0,0)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=I_3=\begin{pmatrix}1&0\\0&R(0)\end{pmatrix}$.
   \item Si $(p,q,\ell)=(1,0,1)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&0\\0&R(\theta_1)\end{pmatrix}$.
-  \item Si $(p,q,\ell)=1,2,0)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=\mathrm{Diag}(1,-1,-1)=\begin{pmatrix}1&0\\0&R(\pi)\end{pmatrix}$.
+  \item Si $(p,q,\ell)=(1,2,0)$, alors $\mathrm{Mat}_{\mathcal{B}}(u)=\mathrm{Diag}(1,-1,-1)=\begin{pmatrix}1&0\\0&R(\pi)\end{pmatrix}$.
 \end{itemize}
 \finpreuve
 
