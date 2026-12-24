@@ -44,6 +44,14 @@
 | 40 | R312 | preuves/VII.tex | L1 p8, L3 p28 | Ker φ = 1 ; λφ(x) ; second ⟹ | Ker φ = H ; αφ(x) ; ⟸ | énoncé démontré et calcul voisin |
 | 41 | R322 | preuves/VII.tex | L1 p10 | p ∈ ⟦1,n⟧ ; ≥ n−1 ; Grassmann mal parenthésée | p ∈ ⟦1,n−1⟧ ; = n−1 ; dim((∩H_i)+H_{p+1}) | L3 p29 |
 | 42 | R327 | preuves/VII.tex | L1 p11 | x = λ_1 ; ∃λ(…) ; F_i | x_1 = λ_1 ; ∃(…) ; H_i | identification des coordonnées |
+| 43 | R353 | preuves/III.tex | L6 p28 | f = ∑_{i=1}^{p} f_i ∘ p_i | ∑_{i=1}^{m} | l'analyse, p27, somme sur tous les indices |
+| 44 | R375 | corps/IV.tex | L6 p12 | T = (t_{i,j}), 1≤i≤n, 1≤j≤p | 1≤i≤p, 1≤j≤n (mention « corrigé ») | la même phrase utilise t_{j,i} avec i ∈ ⟦1,n⟧, j ∈ ⟦1,p⟧ |
+| 45 | R416 | corps/VIII.tex | L6 p21 | linéarité de f ↦ P(f) | P ↦ P(f) | preuve p30 |
+| 46 | R424 | exemples/VIII.tex | L6 p23 | pas de polynôme annulateur de degré au plus n | pas de polynôme annulateur non nul de degré au plus n | la phrase suivante conclut sur les annulateurs non nuls |
+| 47 | R434 | exemples/VIII.tex | L6 p25 | P(f_A)(e_k) = P(f_A^{k−1}(e_1)) | P(f_A)(f_A^{k−1}(e_1)) | membre suivant du calcul |
+| 48 | R440 | exemples/VIII.tex | L6 p26 | S = Ker P(T) | 𝒮 = Ker P(T) | ensemble noté 𝒮 dans la même phrase |
+| 49 | R435 | preuves/VIII.tex | L6 p25 | f induit un isomorphisme | φ induit | φ est définie au début de la preuve |
+| 50 | R438 | preuves/VIII.tex | L6 p31 | P annule f, donc PU_2 aussi | P(f)(x) = 0_E, donc (PU_2)(f)(x) = 0_E | on a seulement x ∈ Ker P(f) |
 
 ## Signalées non corrigées
 

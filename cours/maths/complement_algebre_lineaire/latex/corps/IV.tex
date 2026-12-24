@@ -443,7 +443,7 @@ De même, on modifie les blocs de droite à l'aide des blocs de gauche par la tr
 
 % [R375]
 \begin{encadre}{Remarque}
-On peut coder la transvection par blocs $C_1 \leftarrow C_1 + C_2 T$ avec des transvections usuelles : si $T = (t_{i,j})_{1 \le i \le n,\ 1 \le j \le p}$, alors la matrice $\begin{pmatrix} A_1 + B_1 T & B_1\\ A_2 + B_2 T & B_2 \end{pmatrix}$ est obtenue à partir de $M$ en appliquant les transvections suivantes (dont on voit aisément qu'elles commutent) :
+On peut coder la transvection par blocs $C_1 \leftarrow C_1 + C_2 T$ avec des transvections usuelles : si $T = (t_{i,j})_{1 \le i \le p,\ 1 \le j \le n}$ \corrsource, alors la matrice $\begin{pmatrix} A_1 + B_1 T & B_1\\ A_2 + B_2 T & B_2 \end{pmatrix}$ est obtenue à partir de $M$ en appliquant les transvections suivantes (dont on voit aisément qu'elles commutent) :
 \[ C_i \leftarrow C_i + t_{j,i}\, C_{j+n} \quad \text{avec} \quad (i,j) \in \intn{1}{n} \times \intn{1}{p}. \]
 La lourdeur de cette chaîne de transvections met en évidence l'efficacité et la concision apportées par l'utilisation des blocs.
 \end{encadre}

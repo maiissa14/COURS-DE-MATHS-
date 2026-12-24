@@ -61,7 +61,7 @@ L'ensemble des polynômes annulateurs de $f$ est le noyau du morphisme d'anneaux
 \preuve{Théorème~\ref{e:R435}}{R435}
 Considérons l'application $\varphi:\K[X]\to\mathcal{L}(E)$, $P\mapsto P(f)$. Le noyau de $\varphi$ est, par définition, l'idéal annulateur de $f$ : c'est donc l'ensemble des multiples du polynôme minimal $\pi_f$. Pour tout $P\in\K[X]$, le théorème de la division euclidienne montre l'existence et l'unicité de l'écriture suivante :
 \[P=\underbrace{Q\pi_f}_{\in\,\mathrm{Ker}(\varphi)}+\underbrace{R}_{\in\,\K_{d-1}[X]},\]
-ce qui prouve que $\mathrm{Ker}(\varphi)$ et $\K_{d-1}[X]$ sont supplémentaires dans $\K[X]$. Par conséquent, $f$ induit un isomorphisme de $\K_{d-1}[X]$ vers $\mathrm{Im}(\varphi)=\K[f]$. L'image de la base canonique de $\K_{d-1}[X]$ par $\varphi$, qui n'est rien d'autre que la famille $(\mathrm{id}_E,f,\dots,f^{d-1})$, est donc une base de $\K[f]$.
+ce qui prouve que $\mathrm{Ker}(\varphi)$ et $\K_{d-1}[X]$ sont supplémentaires dans $\K[X]$. Par conséquent, $\varphi$ induit un isomorphisme de $\K_{d-1}[X]$ vers $\mathrm{Im}(\varphi)=\K[f]$. L'image de la base canonique de $\K_{d-1}[X]$ par $\varphi$, qui n'est rien d'autre que la famille $(\mathrm{id}_E,f,\dots,f^{d-1})$, est donc une base de $\K[f]$.
 \finpreuve
 
 % [R438]
@@ -73,7 +73,7 @@ ce qui prouve que $\mathrm{Ker}(\varphi)$ et $\K_{d-1}[X]$ sont supplémentaires
 \[\begin{aligned}
 P_1(f)(u_1)&=\big(P_1(f)\circ(P_2U_2)(f)\big)(x)\\
 &=(P_1P_2U_2)(f)(x)\\
-&=(PU_2)(f)(x)=0_E\qquad(P\text{ annule }f\text{, donc }PU_2\text{ aussi}),
+&=(PU_2)(f)(x)=0_E\qquad(P(f)(x)=0_E\text{, donc }(PU_2)(f)(x)=0_E),
 \end{aligned}\]
 donc $u_1\in\mathrm{Ker}(P_1(f))$. De même, on a $u_2\in\mathrm{Ker}(P_2(f))$. On a ainsi établi l'inclusion $\mathrm{Ker}(P(f))\subset\mathrm{Ker}(P_1(f))+\mathrm{Ker}(P_2(f))$ et, avec le point précédent, l'égalité $\mathrm{Ker}(P(f))=\mathrm{Ker}(P_1(f))+\mathrm{Ker}(P_2(f))$.
 \item Enfin, si $x\in\mathrm{Ker}(P_1(f))\cap\mathrm{Ker}(P_2(f))$, l'égalité

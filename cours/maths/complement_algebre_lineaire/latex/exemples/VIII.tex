@@ -28,7 +28,7 @@ Dans $\K_n[X]$, considérons la dérivation $D:P\mapsto P'$. On a $\forall P\in\
 
 % [R424]
 \exemple{Un endomorphisme sans polynôme annulateur non nul (hors programme PT)}{R424}
-Dans $E=\K[X]$, considérons l'endomorphisme $f:P\mapsto XP$. Pour tout $n\in\N$, la famille $(\mathrm{id}_E(1),f(1),\dots,f^n(1))$, qui n'est rien d'autre que $(1,X,\dots,X^n)$, est libre. Par conséquent, la famille $(\mathrm{id}_E,f,\dots,f^n)$ est libre également, ce qui entraîne que $f$ ne possède pas de polynôme annulateur de degré au plus $n$. Puisque $n$ a été pris quelconque dans $\N$, cela prouve que $f$ ne possède aucun polynôme annulateur non nul.
+Dans $E=\K[X]$, considérons l'endomorphisme $f:P\mapsto XP$. Pour tout $n\in\N$, la famille $(\mathrm{id}_E(1),f(1),\dots,f^n(1))$, qui n'est rien d'autre que $(1,X,\dots,X^n)$, est libre. Par conséquent, la famille $(\mathrm{id}_E,f,\dots,f^n)$ est libre également, ce qui entraîne que $f$ ne possède pas de polynôme annulateur non nul de degré au plus $n$. Puisque $n$ a été pris quelconque dans $\N$, cela prouve que $f$ ne possède aucun polynôme annulateur non nul.
 
 % [R426]
 \exemple{Calcul d'un inverse avec un polynôme annulateur (hors programme PT)}{R426}
@@ -60,7 +60,7 @@ Montrons que le polynôme minimal de $A$ est $\pi_A=P$. On sait que $\pi_A=\pi_{
 \begin{itemize}
 \item En notant $\mathcal{B}=(e_1,\dots,e_d)$ la base canonique de $\K^d$, on a $\mathcal{B}=(e_1,f_A(e_1),\dots,f_A^{d-1}(e_1))$. Par liberté de cette famille, on déduit que la famille $(\mathrm{id}_{\K^d},f_A,\dots,f_A^{d-1})$ est libre. Par conséquent, $\pi_{f_A}$ est de degré au moins $d$.
 \item Le polynôme $P$ étant unitaire et de degré $d$, pour conclure que $\pi_{f_A}=P$, il suffit de prouver que $P$ est annulateur de $f_A$, ce qui peut se faire en prouvant que l'endomorphisme $P(f_A)$ est nul sur la base $\mathcal{B}$. C'est le cas car, par définition de $P$, $P(f_A)(e_1)=0$, puis
-\[\forall k\in\intn{1}{d},\quad P(f_A)(e_k)=P(f_A^{k-1}(e_1))=f_A^{k-1}\big(\underbrace{P(f_A)(e_1)}_{=0}\big)=0.\]
+\[\forall k\in\intn{1}{d},\quad P(f_A)(e_k)=P(f_A)\big(f_A^{k-1}(e_1)\big)=f_A^{k-1}\big(\underbrace{P(f_A)(e_1)}_{=0}\big)=0.\]
 \end{itemize}
 
 % [R437]
@@ -72,7 +72,7 @@ En évaluant cette relation en $f$, cela donne $f^n=R(f)$. Pour déterminer $R$,
 
 % [R440]
 \exemple{Suites récurrentes linéaires d'ordre 2 (hors programme PT)}{R440}
-Soit $(a,b)\in\K^2$. Si l'on note $\mathcal{S}$ l'ensemble des suites $u$ telles que $\forall n\in\N,\ u_{n+2}=au_{n+1}+bu_n$, alors on a $S=\mathrm{Ker}(P(T))$ avec $P=X^2-aX-b$ et $T:\K^{\N}\to\K^{\N}$, $u\mapsto(u_{n+1})_{n\in\N}$.
+Soit $(a,b)\in\K^2$. Si l'on note $\mathcal{S}$ l'ensemble des suites $u$ telles que $\forall n\in\N,\ u_{n+2}=au_{n+1}+bu_n$, alors on a $\mathcal{S}=\mathrm{Ker}(P(T))$ avec $P=X^2-aX-b$ et $T:\K^{\N}\to\K^{\N}$, $u\mapsto(u_{n+1})_{n\in\N}$.
 
 Si le polynôme $P$ a deux racines distinctes $r_1$ et $r_2$, alors $P=(X-r_1)(X-r_2)$ ; les polynômes $X-r_1$ et $X-r_2$ étant premiers entre eux, le lemme des noyaux donne
 \[\mathcal{S}=\mathrm{Ker}(T-r_1\,\mathrm{id})\oplus\mathrm{Ker}(T-r_2\,\mathrm{id})=\{(\lambda r_1^n+\mu r_2^n)_{n\in\N}\mid(\lambda,\mu)\in\K^2\}.\]
