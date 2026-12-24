@@ -114,6 +114,12 @@ FIGURE FAITE (TikZ) | corps/II.tex | R126 | Somme directe (II.C.2) | juste aprè
 ## Hors programme
 - Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R137, R138.
 
+## Ajouts de la source L6 (R335 à R350)
+- Hors programme PTSI et PT : R341, R345, R346, R348 et le cas d'égalité de R350.
+- Changements de notation : E_i devient F_i, x_i devient u_i ; familles indexées par un ensemble fini I (R335, R340, R341, R345, R346) ou I (R348), annoncé dans le cours ; p (nombre de paquets) devient r.
+- Non repris : renvois de L6 à ses exercices et à ses pages (D11). La remarque dim E = somme des dim F_i (L6 p7) est déjà dans R141.
+- Aucune erreur de source relevée dans la partie II, aucun énoncé complété, aucune nouvelle figure.
+
 ## Partie III
 
 # Signalements : partie III
@@ -183,6 +189,12 @@ FIGURE FAITE (TikZ) | corps/III.tex | R200 | III.C.3 | après la définition « 
 ## Hors programme
 - Notions marquées (exclues noir sur blanc par un programme, ou qui en découlent) : R155.
 
+## Ajouts de L6 (R351 à R354)
+
+- Changements de notation (III.C.4) : E_i → F_i, u_i → f_i, u → f, espace d'arrivée F → G, famille indexée par ⟦1, m⟧ au lieu de I.
+
+ERREUR | R353 | preuves/III.tex | L6 p28 | « f = ∑_{i=1}^{p} f_i ∘ p_i » (source : u = ∑_{i=1}^p u_i ∘ p_i) | « f = ∑_{i=1}^{m} f_i ∘ p_i » | l'analyse, p27, somme sur tout I
+
 ## Partie IV
 
 # Signalements : partie IV
@@ -233,6 +245,31 @@ ERREUR | R258 | corps/IV.tex | L4 p20 | « Mat_ℬ(h_λ) = λI_p » | « λI_n �
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R209 (L3 p.19) : matrices dans plusieurs bases.
 
+## Ajouts de la source L6 (R355 à R385, section IV.D)
+
+### Énoncés complétés
+| Rn | source+page | ajout | justification |
+|---|---|---|---|
+| R355 | L6 p8 | M ∈ ℳ_{n,p}(𝕂), blocs = sous-matrices de M | phrase d'introduction de la source |
+| R361 | L6 p9 | λ, μ ∈ 𝕂 | combinaison linéaire |
+| R370 | L6 p11 | énoncé général sorti de l'exemple 14 (D8) | réutilisé ensuite |
+| R371 | L6 p12 | A_1, …, A_m carrées ; justification de l'inverse par le produit par blocs R369 (D8) | la source annonce « par récurrence » et affirme l'inverse |
+| R377 | L6 p13 | « si M est carrée » pour le déterminant | le déterminant n'est défini que pour une matrice carrée |
+| R378 | L6 p13 | B ∈ ℳ_{n,p}(𝕂) | A ∈ GL_n(𝕂), C ∈ ℳ_p(𝕂) |
+
+### Changements de notation
+- IV.D : m × ℓ blocs (n × p dans L6) ; indice de sommation c (m dans L6) dans la preuve de R362 ; blocs diagonaux A_1, …, A_m.
+- R356 : les blocs E et F de la source deviennent M_1 et M_2 (E et F désignent des espaces).
+- R358 : dimension de F notée d (r dans L6), projecteur p et symétrie s.
+- R370 : l'isomorphisme φ de la source est noté g.
+- Renvois de L6 à ses exercices et pages non repris (D11).
+
+### Figures
+Aucune.
+
+### Erreurs
+ERREUR | R375 | corps/IV.tex | L6 p12 | « T = (t_{i,j}), 1 ≤ i ≤ n, 1 ≤ j ≤ p » | « 1 ≤ i ≤ p, 1 ≤ j ≤ n » | la même phrase utilise t_{j,i} avec i ∈ ⟦1,n⟧ et j ∈ ⟦1,p⟧ (E42)
+
 ## Partie V
 
 # Signalements de la partie V
@@ -266,6 +303,21 @@ ERREUR | R281 | exemples/V.tex | L3 p27 | « l'endomorphisme f ∈ ℝ_4[X] » ;
 - R273 (L4 p.20) : sev stable et automorphisme induit.
 - R281 (L3 p.27) : sev stables lus sur une matrice.
 - R282 (L4 p.20) : sev stables par deux matrices.
+
+## Ajouts de la source L6 (R386 à R399)
+
+Énoncés complétés :
+- R387 (L6:p15) : cadre écrit (f ∈ ℒ(E), F et G sous-espaces vectoriels de E stables par f) ; énoncé sur deux sous-espaces. Déduit de la définition 4 voisine. Sans preuve dans la source.
+- R388 (L6:p15) : cadre écrit (f ∈ ℒ(E), F sous-espace vectoriel de E). Sans preuve dans la source.
+- R395 (L6:p16) : p ∈ ⟦1, n−1⟧ ajouté, pour que les quatre blocs existent. La preuve du second point est seulement annoncée « analogue » dans la source.
+- R398 (L6:p17) : f ∈ ℒ(E) écrit dans l'énoncé.
+
+Exemples sans correction :
+- R389 (L6:p15) : la réciproque (seules les homothéties stabilisent tous les sous-espaces) est affirmée sans preuve (exercice absent du PDF).
+- R399 (L6:p18) : équivalence affirmée sans preuve.
+- R394 (L6:p16) : stabilité et minimalité de E_x affirmées sans preuve.
+
+Changements de notation : u → f, v → g, E_i → F_i ; blocs (A B ; D C) au lieu de (A C ; B D) ; r → p ; projection p → q ; famille génératrice indexée par ⟦1, k⟧ (R392).
 
 ## Partie VI
 
@@ -341,6 +393,39 @@ FIGURE FAITE (TikZ) | exemples/VII.tex | R326 | VII.C.1 | même exemple, après 
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R321 (L4 p.10) : hyperplan de R^4.
+
+## Partie VIII
+
+# Signalements partie VIII (source L6)
+
+## Erreurs de la source (recopiées telles quelles)
+ERREUR | R416 | corps/VIII.tex | L6 p21 | « la linéarité de f ↦ P(f) » | « la linéarité de P ↦ P(f) » | preuve p30
+ERREUR | R434 | exemples/VIII.tex | L6 p25 | « P(f_A)(e_k) = P(f_A^{k−1}(e_1)) » | « P(f_A)(f_A^{k−1}(e_1)) » | P(f_A) s'applique à un vecteur ; membre suivant du calcul
+ERREUR | R435 | preuves/VIII.tex | L6 p25 | « f induit un isomorphisme de 𝕂_{d−1}[X] vers Im φ » | « φ induit » | φ est définie au début de la preuve
+ERREUR | R438 | preuves/VIII.tex | L6 p31 | « P annule f, donc PU_2 aussi » | « P(f)(x) = 0_E, donc (PU_2)(f)(x) = 0_E » | on a seulement x ∈ Ker P(f)
+ERREUR | R440 | exemples/VIII.tex | L6 p26 | « S = Ker P(T) » | « 𝒮 = Ker P(T) » | l'ensemble est noté 𝒮 dans la même phrase
+ERREUR | R424 | exemples/VIII.tex | L6 p23 | « pas de polynôme annulateur de degré au plus n » | « pas de polynôme annulateur non nul de degré au plus n » | la phrase suivante conclut sur les polynômes annulateurs non nuls
+
+## Énoncés complétés (cadre ajouté, sens inchangé)
+- R411, R412 (L6 p20) : n ∈ ℕ* écrit dans l'énoncé (contexte de l'exemple 32).
+- R413 (L6 p20) : A ∈ M_n(𝕂), définition mise sous la forme « on dit que … lorsque … ».
+- R417 (L6 p21) : (P, Q) ∈ 𝕂[X]² quantifiés.
+- R419 (L6 p22) : coefficients a_k rappelés dans la définition (preuve de l'exemple 33).
+- R438 (L6 p26) : r ∈ ℕ* (récurrence p31).
+
+## Exemples sans correction détaillée
+- R403 (L6 p18) : indice de l'endomorphisme nul, affirmé sans justification.
+- R430 (L6 p24) : polynôme minimal d'une homothétie, affirmé sans justification.
+
+## Changements de notation
+- u → f, Id_E → id_E, π_u → π_f ; polynôme A de L6 p22 → R ; générateur B d'un idéal (p24) → R.
+- Vecteur a (exemple 32, p20) → x ; composantes x_1, x_2 (preuve p31) → u_1, u_2 ; fonction f de l'équation différentielle (p26) → y ; endomorphisme associé à A (p24) → f_A.
+- Preuve p30 : indices p, q et degrés n, m → i, j et m, ℓ. Définition 7 : degré p → m.
+- R431 : p désigne un projecteur (annoncé), et non l'indice de nilpotence.
+
+## Écarts
+- Renvois de L6 à ses exercices et à ses pages non repris (D11).
+- R400, définition des itérés (III.A.1) et sous-espace cyclique (V.A.1) : renvois écrits en texte, sans \ref.
 
 ## Partie conversion
 
