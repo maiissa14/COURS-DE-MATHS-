@@ -86,3 +86,7 @@ Les lignes en double (partie, conversion, lecteur) sont traitées une seule fois
 - Passage non repris ou objet renommé dans le cours : R20 (Vect(x)), R26 (ψ, L4 p.3), R50 (n−1 vecteurs), R78, R79 (χ_u), R104 (virgule), R172 (GL_p), L7 p.12 (réflexion), L8 p.14 (théorème 3.15).
 - Déjà juste dans le cours : R38 (« On établit »), R107 (χ_u, L4 p.6), R108 (proposition citée, L4 p.6), R182 (énoncé : C_i ∈ ℂ), R211 (énoncé : polynôme annulateur), R220 (hypothèse « χ_u scindé » dans le titre de la preuve).
 - Relance L9/L10, déjà juste dans le cours : L9 p.11 (« ils n'ont pas », corps/III.tex), L9 p.35 (« tel que » absent), L10 p.6 (« canoniquement associé », corps/IX.tex).
+
+## Retrait de la partie IX
+
+La partie IX (« endo euclidien ») a été retirée pour un futur chapitre `isométries_espace_euclidien` : les lignes ci-dessus sur `IX.tex` ne concernent plus ce cours. R346 est passée en partie V.

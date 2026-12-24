@@ -128,3 +128,10 @@ C'est une reformulation de la proposition~\ref{e:R169} (et de sa traduction matr
 \preuve{Propriété~\ref{e:R330}}{R330}
 D'après la propriété~\ref{e:R327}, un endomorphisme nilpotent n'a pas d'autre valeur propre que $0$. Or un endomorphisme admettant $\lambda$ pour unique valeur propre est diagonalisable si et seulement si le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si et seulement si $u=\lambda\,\mathrm{id}_E$ (résultat~\ref{e:R135}). Avec $\lambda=0$, on obtient $u=0_{\mathcal{L}(E)}$. Le raisonnement est le même pour une matrice.
 \finpreuve
+
+% [R346]
+\preuve{Propriété~\ref{e:R346}}{R346}
+Considérons une base $\mathcal{B}=(e_1,\dots,e_n)$ de trigonalisation de $u$. Par le procédé d'orthonormalisation de Gram-Schmidt, on peut alors trouver une base orthonormée $\mathcal{B}'=(e_1',\dots,e_n')$ de $E$ telle que
+\[\forall i\in\intn{1}{n}\qquad \mathrm{Vect}(e_1,\dots,e_i)=\mathrm{Vect}(e_1',\dots,e_i').\]
+D'après l'interprétation d'une matrice triangulaire supérieure en termes de sous-espaces stables (voir~\ref{e:R318}), la matrice de $u$ est alors également triangulaire supérieure dans la base $\mathcal{B}'$. Autrement dit, un endomorphisme trigonalisable de $E$ peut être trigonalisé dans une base orthonormée.
+\finpreuve
