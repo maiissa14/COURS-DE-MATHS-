@@ -6,6 +6,38 @@ L'objectif n'est pas simplement de réunir des résultats. Il s'agit de produire
 
 Les chapitres sont organisés autour d'un fil pédagogique commun : définitions, propriétés, propositions, démonstrations, remarques, exemples corrigés et méthodes. Le contenu peut dépasser les exigences du programme dont il est issu lorsque cela permet d'éclairer une notion ou de présenter des outils complémentaires.
 
+## 📚 La bibliothèque en ligne
+
+**[Ouvrir la bibliothèque](https://maiissa14.github.io/CoursMaths/)** : les cours rangés sur des étagères en 3D, que l'on feuillette comme des livres.
+
+Le site est en lecture seule. Seules les personnes ayant le droit d'écrire sur ce dépôt peuvent changer les cours et les étagères.
+
+### Gérer les cours et les étagères
+
+Tout se passe dans le dossier [`bibliotheque/`](bibliotheque/) : **un dossier est une étagère, un PDF est un livre** dont le titre est le nom du fichier.
+
+| Pour | Sur GitHub |
+|---|---|
+| Ajouter un cours | Ouvrir le dossier de l'étagère, puis **Add file → Upload files** |
+| Mettre à jour un cours | Déposer le nouveau PDF au même endroit avec **exactement le même nom** |
+| Retirer un cours | Ouvrir le PDF, puis **··· → Delete file** |
+| Créer une étagère | Dans `bibliotheque/`, **Add file → Create new file**, et taper `Topologie/.gitkeep` |
+| Supprimer une étagère | Ouvrir son dossier, puis **··· → Delete directory** |
+| Renommer une étagère | Créer la nouvelle, y redéposer les PDF, supprimer l'ancienne |
+| Changer le titre ou le nom affiché | Modifier `bibliotheque/titre.txt` (ligne 1 : titre, ligne 2 : nom) |
+
+Les étagères sont classées par ordre alphabétique. Pour choisir l'ordre, numéroter les dossiers (`1 - Analyse`, `2 - Algèbre`) : le numéro ne s'affiche pas. Le navigateur limite chaque fichier déposé à 25 Mo.
+
+Après validation (**Commit changes**) sur la branche `main`, le site se met à jour en quelques minutes (onglet **Actions**).
+
+### Mise en service (une seule fois)
+
+**Settings → Pages → Build and deployment → Source : GitHub Actions**, puis **Actions → Publier la bibliothèque → Run workflow**.
+
+### Crédit
+
+Le site est adapté de [Folio](https://proclus381.github.io/folio/), de [proclus381](https://github.com/proclus381/folio), avec son accord. Les bibliothèques et polices incluses gardent leurs licences (dans `site/vendor/` et `site/fonts/`).
+
 ## Objectifs du projet
 
 - **Approfondir les notions** en confrontant plusieurs présentations d'un même sujet.

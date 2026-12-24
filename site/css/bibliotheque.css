@@ -1,0 +1,11 @@
+/* Lecture seule : ce qui ajoute, renomme ou supprime des livres et des étagères est retiré. */
+#add-btn, #add-menu, #empty, #drop, #st-back,
+.card:has(> #f-title), .card:has(> #f-shelf), [data-ask="remove"],
+[data-act="delete"], [data-act="select"],
+#ap-shelves .card, #ap-shelves [data-up], #ap-shelves [data-down] { display: none !important; }
+
+#signature { position: fixed; left: 14px; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2px; font-family: "Folio Serif", serif; font-size: 13px; color: var(--text2); }
+#signature strong { font-weight: 400; font-size: 16px; }
+#signature a { color: inherit; opacity: .8; }
+#signature span:empty { display: none; }
+body[data-mode="reading"] #signature { display: none; }
