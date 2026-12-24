@@ -1,0 +1,171 @@
+\partieannexe{IX}{Changements de bases, matrices semblables et systèmes linéaires}
+
+% [R921]
+\exemple{Matrices de passage entre deux bases du plan}{R921}
+Dans $\R^2$, notons $\mathcal B=(e_1,e_2)$ la base canonique et $\mathcal B'=(e'_1,e'_2)$ avec $e'_1=(3,2)$ et $e'_2=(1,-1)$. Les vecteurs $e'_1$ et $e'_2$ n'étant pas colinéaires, $\mathcal B'$ est bien une base de $\R^2$.
+\begin{itemize}
+\item La matrice de passage $P_{\mathcal B\to\mathcal B'}$ s'écrit immédiatement : $P_{\mathcal B\to\mathcal B'}=\begin{pmatrix}3&1\\2&-1\end{pmatrix}$.
+\item Pour déterminer $P_{\mathcal B'\to\mathcal B}$, décomposons $e_1$ et $e_2$ dans la base $\mathcal B'$ :
+\[e_1=\frac15(e'_1+2e'_2)\qquad\text{et}\qquad e_2=\frac15(e'_1-3e'_2).\]
+Par suite, $P_{\mathcal B'\to\mathcal B}=\dfrac15\begin{pmatrix}1&1\\2&-3\end{pmatrix}$.
+\end{itemize}
+Dans $\K^n$, les vecteurs sont le plus souvent donnés par leur écriture dans la base canonique : une matrice de passage de la base canonique à une autre base s'écrit alors sans aucun calcul. Cette remarque vaut aussi pour $\K_n[X]$ et $\mathcal M_{n,p}(\K)$.
+
+% [R924]
+\exemple{Matrice de passage entre deux bases non canoniques du plan}{R924}
+Dans $\R^2$, on considère les bases $\mathcal B=(e_1,e_2)$ et $\mathcal B'=(e'_1,e'_2)$ avec
+\[e_1=(1,0),\quad e_2=(1,1),\qquad e'_1=(1,2),\quad e'_2=(5,4).\]
+Pour obtenir $P_{\mathcal B\to\mathcal B'}$, il faut exprimer $e'_1$ et $e'_2$ en fonction de $(e_1,e_2)$ :
+\[e'_1=-e_1+2e_2\qquad\text{et}\qquad e'_2=e_1+4e_2.\]
+La matrice de passage est donc $P_{\mathcal B\to\mathcal B'}=\begin{pmatrix}-1&1\\2&4\end{pmatrix}$.
+
+% [R927]
+\exemple{Matrice de passage en passant par la base canonique}{R927}
+Soient $E=\R^3$, $\mathcal B$ sa base canonique, et
+\[\begin{aligned}
+\mathcal B'&=\big((1,1,0),\ (0,-1,0),\ (3,2,-1)\big),\\
+\mathcal B''&=\big((1,-1,0),\ (0,1,0),\ (0,0,-1)\big).
+\end{aligned}\]
+Quelle est la matrice de passage de $\mathcal B'$ à $\mathcal B''$ ? On a d'abord
+\[P_{\mathcal B\to\mathcal B'}=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}\quad\text{et}\quad P_{\mathcal B\to\mathcal B''}=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}.\]
+D'après la proposition~\ref{e:R925}, $P_{\mathcal B\to\mathcal B''}=P_{\mathcal B\to\mathcal B'}\,P_{\mathcal B'\to\mathcal B''}$, donc $P_{\mathcal B'\to\mathcal B''}=\big(P_{\mathcal B\to\mathcal B'}\big)^{-1}P_{\mathcal B\to\mathcal B''}$. En calculant l'inverse par la méthode de Gauss, on trouve :
+\[\begin{aligned}
+P_{\mathcal B'\to\mathcal B''}&=\begin{pmatrix}1&0&3\\1&-1&1\\0&0&-1\end{pmatrix}\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}\\
+&=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}.
+\end{aligned}\]
+
+% [R935]
+\exemple{Une matrice rendue diagonale par changement de base}{R935}
+Reprenons les bases $\mathcal B'$ et $\mathcal B''$ de $\R^3$ de l'exemple précédent sur le passage par la base canonique. Soit $u$ l'endomorphisme de $\R^3$ dont la matrice dans la base $\mathcal B'$ est
+\[A=\mathrm{Mat}_{\mathcal B'}(u)=\begin{pmatrix}1&0&-6\\-2&2&-7\\0&0&3\end{pmatrix}.\]
+Que vaut $A'=\mathrm{Mat}_{\mathcal B''}(u)$ ? La matrice de passage de $\mathcal B'$ à $\mathcal B''$ est
+\[P=P_{\mathcal B'\to\mathcal B''}=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix},\qquad\text{et}\qquad P^{-1}=\begin{pmatrix}1&0&3\\2&-1&5\\0&0&1\end{pmatrix}.\]
+La formule de changement de base donne
+\[A'=P^{-1}AP=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}.\]
+C'est souvent l'intérêt des changements de base : se ramener à une matrice plus simple. Ici, il est facile de calculer les puissances $A'^k$, pour en déduire les $A^k$.
+
+% [R936]
+\exemple{Base tournée d'un angle dans le plan}{R936}
+Soit $\theta\in\R$ fixé. Notons $\mathcal B=(e_1,e_2)$ la base canonique de $\R^2$ et posons
+\[\begin{cases}e'_1=\cos\theta\,e_1+\sin\theta\,e_2\\ e'_2=-\sin\theta\,e_1+\cos\theta\,e_2.\end{cases}\]
+On définit ainsi une base $\mathcal B'=(e'_1,e'_2)$ de $\R^2$. Soit $x\in\R^2$, de coordonnées $X=\begin{pmatrix}x_1\\x_2\end{pmatrix}$ dans $\mathcal B$ et $X'=\begin{pmatrix}x'_1\\x'_2\end{pmatrix}$ dans $\mathcal B'$. Alors
+\[\begin{cases}x_1=x'_1\cos\theta-x'_2\sin\theta\\ x_2=x'_1\sin\theta+x'_2\cos\theta\end{cases}\quad\text{et}\quad\begin{cases}x'_1=x_1\cos\theta+x_2\sin\theta\\ x'_2=-x_1\sin\theta+x_2\cos\theta.\end{cases}\]
+
+% [R937]
+\textit{Figure à extraire : L16, page 5, repère avec la base canonique du plan et la base tournée d'un angle $\theta$.}
+
+\textit{Justification.} On a $\mathrm{Mat}_{\mathcal B}(\mathcal B')=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, et cette matrice est inversible car son déterminant vaut $\cos^2\theta+\sin^2\theta=1\ne0$ : $\mathcal B'$ est donc une base de $\R^2$. Ensuite,
+\[X=P_{\mathcal B\to\mathcal B'}X'=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}X'.\]
+Pour l'autre formule, on calcule l'inverse :
+\[P_{\mathcal B'\to\mathcal B}=\big(P_{\mathcal B\to\mathcal B'}\big)^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.\]
+
+% [R945]
+\exemple{\texorpdfstring{Quelques matrices $J_r$}{Quelques matrices J r}}{R945}
+\begin{itemize}
+\item On a
+\[\begin{aligned}
+&J_2^{(2,3)}=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},\qquad J_2^{(3,3)}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},\\
+&J_2^{(3,4)}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&0\end{pmatrix}.
+\end{aligned}\]
+\item Pour tout $(n,p)\in(\N^*)^2$, la matrice $J_0^{(n,p)}$ est la matrice nulle.
+\item Pour tout $n\in\N^*$, on a $J_n^{(n,n)}=I_n$.
+\end{itemize}
+
+% [R958]
+\exemple{Matrices vérifiant une relation polynomiale simple}{R958}
+\textit{Cas $A^2=A$.} Soit $A\in\mathcal M_n(\K)$ telle que $A^2=A$. En notant $p\in\mathcal L(\K^n)$ l'endomorphisme canoniquement associé à $A$, on a $p^2=p$ : $p$ est un projecteur. Par suite, $\mathrm{Ker}(p-\mathrm{id}_{\K^n})$ et $\mathrm{Ker}(p)$ sont supplémentaires dans $E$. En notant $r=\mathrm{rg}(A)=\mathrm{rg}(p)$, si $\mathcal B$ est une base de $\K^n$ adaptée à la décomposition $\K^n=\mathrm{Ker}(p-\mathrm{id}_{\K^n})\oplus\mathrm{Ker}(p)$, on a
+\[\mathrm{Mat}_{\mathcal B}(p)=\mathrm{diag}(\underbrace{1,\dots,1}_{r\text{ termes}},0,\dots,0)=J_r.\]
+La matrice $A$ est donc semblable à $J_r$.
+
+\textit{Cas $A^2=I_n$.} Si $A\in\mathcal M_n(\K)$ vérifie $A^2=I_n$, l'endomorphisme $s$ canoniquement associé à $A$ vérifie $s^2=\mathrm{id}_{\K^n}$ : c'est une symétrie. Par suite,
+\[\K^n=\mathrm{Ker}(s-\mathrm{id}_{\K^n})\oplus\mathrm{Ker}(s+\mathrm{id}_{\K^n}).\]
+Si $\mathcal B$ est une base adaptée à cette décomposition et $n_1=\dim\mathrm{Ker}(s-\mathrm{id}_{\K^n})$, on a
+\[\mathrm{Mat}_{\mathcal B}(s)=D\qquad\text{où}\qquad D=\mathrm{diag}(\underbrace{1,\dots,1}_{n_1\text{ termes}},-1,\dots,-1).\]
+Ainsi, les matrices $A$ et $D$ sont semblables.
+
+% [R961]
+\exemple{Trois matrices semblables}{R961}
+Les matrices $\begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix}$, $\begin{pmatrix}1&0&0\\1&0&1\\0&0&0\end{pmatrix}$ et $\begin{pmatrix}0&4&2\\0&0&0\\0&0&1\end{pmatrix}$ sont semblables.
+
+Notons $(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $u$ l'endomorphisme de $\R^3$ canoniquement associé à la première matrice. On a $u(e_1)=(0,0,0)$, $u(e_2)=e_1$ et $u(e_3)=e_1+e_3$. La matrice de $u$ dans la base $(e_3,e_1,e_2)$ est la deuxième matrice, qui est donc semblable à la première.
+
+De même, $u(e_1)=(0,0,0)$, $u(4e_2)=4e_1$ et $u(2e_3)=2e_1+2e_3$, donc la matrice de $u$ dans la base $(e_1,4e_2,2e_3)$ est la troisième matrice, qui est donc semblable à la première.
+
+% [R973]
+\exemple{Matrices équivalentes mais non semblables}{R973}
+Les matrices $\begin{pmatrix}1&2&3\\1&1&3\\2&2&0\end{pmatrix}$ et $\begin{pmatrix}1&2&3\\2&2&0\\1&1&3\end{pmatrix}$ ne sont pas semblables, car elles n'ont pas la même trace, mais elles sont équivalentes, car on passe de l'une à l'autre par une opération élémentaire très simple.
+
+% [R979]
+\exemple{Équation de l'image d'une matrice}{R979}
+Soit $A=\begin{pmatrix}1&2&3\\3&2&5\\-1&2&1\end{pmatrix}\in\mathcal M_3(\R)$. Les deux premières colonnes étant non proportionnelles et la troisième étant la somme des deux premières, on a $\mathrm{rg}(A)=2$. Déterminons une équation de l'hyperplan $\mathrm{Im}\,A$. Pour $Y=(y_1,y_2,y_3)^\top\in\R^3$, on a $Y\in\mathrm{Im}\,A$ si et seulement si le système $AX=Y$, d'inconnue $X=(x_1,x_2,x_3)^\top$, est compatible. Or
+\[AX=Y\iff\begin{cases}x_1+2x_2+3x_3=y_1\\3x_1+2x_2+5x_3=y_2\\-x_1+2x_2+x_3=y_3.\end{cases}\]
+Les opérations $L_2\leftarrow L_2-3L_1$ et $L_3\leftarrow L_3+L_1$, puis $L_3\leftarrow L_3+L_2$, donnent
+\[\begin{aligned}
+AX=Y&\iff\begin{cases}x_1+2x_2+3x_3=y_1\\-4x_2-4x_3=-3y_1+y_2\\4x_2+4x_3=y_1+y_3\end{cases}\\
+&\iff\begin{cases}x_1+2x_2+3x_3=y_1\\-4x_2-4x_3=-3y_1+y_2\\0=-2y_1+y_2+y_3.\end{cases}
+\end{aligned}\]
+Le système est compatible si et seulement si $-2y_1+y_2+y_3=0$ : c'est une équation de $\mathrm{Im}\,A$.
+
+% [R987]
+\exemple{Éléments propres d'une matrice d'ordre 3}{R987}
+La matrice $A=\begin{pmatrix}-1&3&3\\3&-1&-3\\-3&3&5\end{pmatrix}$ possède exactement deux valeurs propres, $2$ et $-1$. De plus, $E_2(A)=\mathrm{Vect}\big((1,1,0),(1,0,1)\big)$ et $E_{-1}(A)=\mathrm{Vect}\big((1,-1,1)\big)$.
+
+Il s'agit de résoudre, pour tout $\lambda\in\R$, le système $AX=\lambda X$ d'inconnue $X\in\R^3$, par des opérations élémentaires sur les lignes. Fixons $\lambda\in\R$. Avec $L_2\leftarrow L_1+L_2$ :
+\[\mathrm{Ker}(A-\lambda I_3)=\mathrm{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\3&-(\lambda+1)&-3\\-3&3&5-\lambda\end{pmatrix}=\mathrm{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\2-\lambda&2-\lambda&0\\-3&3&5-\lambda\end{pmatrix}.\]
+Pour $\lambda=2$, la deuxième équation disparaît :
+\[\begin{aligned}
+\mathrm{Ker}(A-2I_3)&=\mathrm{Ker}\begin{pmatrix}-3&3&3\\-3&3&3\end{pmatrix}=\{(x,y,z)\in\R^3\mid x=y+z\}\\
+&=\{(y+z,y,z)\mid y,z\in\R\}=\mathrm{Vect}\big((1,1,0),(1,0,1)\big).
+\end{aligned}\]
+Pour $\lambda\ne2$, avec $L_1\leftarrow L_1-3L_2$ et $L_3\leftarrow L_3-3L_2$ (après division de $L_2$ par $2-\lambda$) :
+\[\mathrm{Ker}(A-\lambda I_3)=\mathrm{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\1&1&0\\-3&3&5-\lambda\end{pmatrix}=\mathrm{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\-6&0&5-\lambda\end{pmatrix},\]
+puis, avec $L_3\leftarrow3L_3-(5-\lambda)L_1$ :
+\[\mathrm{Ker}(A-\lambda I_3)=\mathrm{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\(2-\lambda)(\lambda+1)&0&0\end{pmatrix}.\]
+Pour $\lambda=-1$, la troisième équation disparaît :
+\[\begin{aligned}
+\mathrm{Ker}(A+I_3)&=\mathrm{Ker}\begin{pmatrix}-3&0&3\\1&1&0\end{pmatrix}=\{(x,y,z)\in\R^3\mid y=-x\text{ et }z=x\}\\
+&=\mathrm{Vect}\big((1,-1,1)\big).
+\end{aligned}\]
+Enfin, si $\lambda$ ne vaut ni $2$ ni $-1$,
+\[\mathrm{Ker}(A-\lambda I_3)=\mathrm{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\1&0&0\end{pmatrix}=\{(0,0,0)\},\]
+car la matrice obtenue est inversible.
+
+% [R992]
+\exemple{Spectre d'un projecteur}{R992}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle et $p$ un projecteur de $E$.
+
+\textit{Démonstration (hors programme PTSI et PT).} La relation $p^2=p$ montre que le polynôme $X^2-X=X(X-1)$ annule $p$, donc $\mathrm{Sp}(p)\subset\{0,1\}$. Les scalaires $0$ et $1$ sont-ils bien valeurs propres de $p$ ? Cela dépend : $p$ est la projection sur $\mathrm{Im}\,p=E_1(p)$ parallèlement à $\mathrm{Ker}\,p=E_0(p)$.
+\begin{itemize}
+\item Si $p=0_{\mathcal L(E)}$, c'est-à-dire si $E_0(p)=E$ et $E_1(p)=\{0_E\}$, alors $\mathrm{Sp}(p)=\{0\}$.
+\item Si $p=\mathrm{id}_E$, c'est-à-dire si $E_0(p)=\{0_E\}$ et $E_1(p)=E$, alors $\mathrm{Sp}(p)=\{1\}$.
+\item Dans toute autre situation, $\mathrm{Sp}(p)=\{0,1\}$.
+\end{itemize}
+
+% [R993]
+\exemple{Spectre réel et spectre complexe d'une matrice d'ordre 2}{R993}
+En posant $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, on a $\mathrm{Sp}_{\C}(A)=\{i,-i\}$ et $\mathrm{Sp}_{\R}(A)=\varnothing$.
+
+\textit{Démonstration (hors programme PTSI et PT).} On vérifie que $A^2=-I_2$, c'est-à-dire que le polynôme $X^2+1=(X-i)(X+i)$ annule $A$. Il en découle que $\mathrm{Sp}_{\C}(A)\subset\{i,-i\}$ et $\mathrm{Sp}_{\R}(A)=\varnothing$. Pour l'inclusion réciproque sur $\C$, on observe que $i\in\mathrm{Sp}_{\C}(A)$ car
+\[A\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}i\\1\end{pmatrix}=i\begin{pmatrix}1\\-i\end{pmatrix},\]
+et de même $-i\in\mathrm{Sp}_{\C}(A)$ car
+\[A\begin{pmatrix}1\\i\end{pmatrix}=\begin{pmatrix}-i\\1\end{pmatrix}=-i\begin{pmatrix}1\\i\end{pmatrix}.\]
+
+% [R1004]
+\exemple{Un endomorphisme diagonalisable sur les polynômes}{R1004}
+L'endomorphisme $u:P\mapsto XP'$ de $\K_n[X]$ (ici $P$ désigne un polynôme) est diagonalisable.
+
+Il suffit de montrer que $u$ possède $n+1$ valeurs propres distinctes. Or $u(X^k)=kX^k$ pour tout $k\in\intn{0}{n}$, donc $X^k\in E_k(u)$ : les scalaires $0,1,\dots,n$ sont valeurs propres de $u$, et ce sont les seules, car $u$ en possède au plus $\dim\K_n[X]=n+1$.
+
+% [R1010]
+\exemple{Puissances d'une matrice d'ordre 3 par diagonalisation}{R1010}
+Soit $A=\begin{pmatrix}-1&3&3\\3&-1&-3\\-3&3&5\end{pmatrix}$. Alors, pour tout $k\in\N$,
+\[A^k=\begin{pmatrix}(-1)^k&a_k&a_k\\a_k&(-1)^k&-a_k\\-a_k&a_k&2^k+a_k\end{pmatrix}\qquad\text{où}\quad a_k=2^k-(-1)^k.\]
+On a calculé les sous-espaces propres de $A$ dans un exemple précédent : $E_2(A)=\mathrm{Vect}\big((1,1,0),(1,0,1)\big)$ et $E_{-1}(A)=\mathrm{Vect}\big((1,-1,1)\big)$. Ainsi $\dim E_2(A)+\dim E_{-1}(A)=2+1=3$, donc $A$ est diagonalisable.
+
+Posons $e'_1=(1,1,0)$, $e'_2=(1,0,1)$ et $e'_3=(1,-1,1)$. La famille $(e'_1,e'_2,e'_3)$ est libre en tant que famille de vecteurs propres de $A$ associés à des valeurs propres distinctes ; c'est donc une base de $\R^3$ pour une raison de cardinal, et l'on note $P$ la matrice de passage de la base canonique de $\R^3$ à cette base. Après calcul,
+\[P^{-1}=\begin{pmatrix}1&0&-1\\-1&1&2\\1&-1&-1\end{pmatrix},\qquad\text{puis}\qquad A=PDP^{-1}\quad\text{avec}\quad D=\mathrm{diag}(2,2,-1),\]
+par changement de base. Finalement, pour tout $k\in\N$ :
+\[\begin{aligned}
+A^k&=(PDP^{-1})^k=PDP^{-1}\times\cdots\times PDP^{-1}=PD^kP^{-1}\\
+&=P\,\mathrm{diag}\big(2^k,2^k,(-1)^k\big)P^{-1}=\begin{pmatrix}(-1)^k&a_k&a_k\\a_k&(-1)^k&-a_k\\-a_k&a_k&2^k+a_k\end{pmatrix}.
+\end{aligned}\]
