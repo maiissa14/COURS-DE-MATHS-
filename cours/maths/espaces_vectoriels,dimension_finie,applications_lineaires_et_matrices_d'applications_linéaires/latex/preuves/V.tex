@@ -1,0 +1,527 @@
+\partieannexe{V}{Applications linéaires}
+
+% [R399]
+\preuve{Propriété~\ref{e:R398} (première preuve)}{R399}
+Par définition, $u$ étant linéaire :
+\[u(0_E)=u(0_E+0_E)=u(0_E)+u(0_E)=2u(0_E),\qquad\text{donc}\quad u(0_E)=0_F.\]
+On peut aussi appliquer la définition de la linéarité avec $\lambda=0$. Pour l'opposé, on l'applique avec $\lambda=-1$ : pour tout $x\in E$, $u(-x)=-u(x)$.
+\finpreuve
+
+% [R400]
+\preuve{Propriété~\ref{e:R398} (deuxième preuve)}{R400}
+Une application linéaire $u$ de $E$ dans $F$ est en particulier un morphisme de groupes de $(E,+)$ dans $(F,+)$. Par suite, $u(0_E)=0_F$.
+\finpreuve
+
+% [R402]
+\preuve{Propriété~\ref{e:R401} (première preuve)}{R402}
+Soient $x,y\in E$ et $\lambda,\mu\in\K$. Si $u$ est linéaire, les deux conditions de la définition donnent :
+\[u(\lambda x+\mu y)=u(\lambda x)+u(\mu y)=\lambda u(x)+\mu u(y),\]
+ce qui prouve (iii), et aussi (ii) en prenant $\mu=1$.
+
+Réciproquement, si (iii) est vraie, le cas particulier $\lambda=\mu=1$ donne $u(x+y)=u(x)+u(y)$ et le cas particulier $\mu=0$ donne $u(\lambda x)=\lambda u(x)$ : $u$ est linéaire.
+
+Supposons enfin (ii) : $\forall(x,y)\in E^2,\ \forall\lambda\in\K,\ u(\lambda x+y)=\lambda u(x)+u(y)$.
+\begin{itemize}
+\item En prenant $\lambda=1$, on obtient $u(x+y)=u(x)+u(y)$ pour tous $x,y\in E$.
+\item Pour $x\in E$ et $\lambda\in\K$ :
+\[u(\lambda x)=u\big((\lambda-1)x+x\big)=(\lambda-1)u(x)+u(x)=\lambda u(x).\]
+\end{itemize}
+Ainsi, $u$ est linéaire.
+\finpreuve
+
+% [R403]
+\preuve{Propriété~\ref{e:R401} (deuxième preuve, en remplaçant $y$ par $0_E$)}{R403}
+Supposons que $u(\lambda x+y)=\lambda u(x)+u(y)$ pour tous $x,y\in E$ et $\lambda\in\K$. Alors, pour $x\in E$ et $\lambda\in\K$ :
+\[u(\lambda x)=u(\lambda x+0_E)=\lambda u(x)+u(0_E)=\lambda u(x)+0_F=\lambda u(x).\]
+Donc, pour tous $x,y\in E$ et $\lambda,\mu\in\K$ :
+\[u(\lambda x+\mu y)=u(\lambda x)+u(\mu y)=\lambda u(x)+\mu u(y).\]
+\finpreuve
+
+% [R426]
+\preuve{Propriété~\ref{e:R425} et théorème~\ref{e:R424} (combinaisons linéaires)}{R426}
+Montrons que $\mathcal{L}(E,F)$ est un sous-espace vectoriel de $\mathcal{F}(E,F)$.
+\begin{itemize}
+\item On a $\mathcal{L}(E,F)\subset\mathcal{F}(E,F)$.
+\item L'application nulle $x\longmapsto0_F$ est linéaire.
+\item Soient $u,v\in\mathcal{L}(E,F)$ et $\lambda\in\K$. Pour $x,y\in E$ et $\mu\in\K$ :
+\[\begin{aligned}
+(\lambda u+v)(\mu x+y)&=\lambda u(\mu x+y)+v(\mu x+y)\\
+&=\lambda\big(\mu u(x)+u(y)\big)+\big(\mu v(x)+v(y)\big)\\
+&=\mu(\lambda u+v)(x)+(\lambda u+v)(y).
+\end{aligned}\]
+La première et la dernière égalité viennent de la définition de $\lambda u+v$, la deuxième de la linéarité de $u$ et de $v$. Donc $\lambda u+v$ est linéaire.
+\end{itemize}
+Ainsi, $\mathcal{L}(E,F)$ est un sous-espace vectoriel du $\K$-espace vectoriel $\mathcal{F}(E,F)$.
+\finpreuve
+
+% [R428]
+\preuve{Propriété~\ref{e:R427}}{R428}
+Soient $u\in\mathcal{L}(E,F)$, $v\in\mathcal{L}(F,G)$, $x,y\in E$ et $\lambda\in\K$. Alors :
+\[\begin{aligned}
+(v\circ u)(\lambda x+y)&=v\big(u(\lambda x+y)\big)\\
+&=v\big(\lambda u(x)+u(y)\big)&&\text{(linéarité de }u)\\
+&=\lambda v\big(u(x)\big)+v\big(u(y)\big)&&\text{(linéarité de }v)\\
+&=\lambda(v\circ u)(x)+(v\circ u)(y).
+\end{aligned}\]
+Donc $v\circ u$ est linéaire.
+\finpreuve
+
+% [R430]
+\preuve{Propriété~\ref{e:R429}}{R430}
+La linéarité de $w\longmapsto w\circ u$ est immédiate : pour $w_1,w_2\in\mathcal{L}(F,G)$ et $\lambda\in\K$, on a, par définition de $\lambda w_1+w_2$ :
+\[(\lambda w_1+w_2)\circ u=\lambda w_1\circ u+w_2\circ u.\]
+La linéarité de $w\longmapsto v\circ w$ découle de celle de $v$ : pour $w_1,w_2\in\mathcal{L}(E,F)$, $\lambda\in\K$ et $x\in E$ :
+\[\begin{aligned}
+\big(v\circ(\lambda w_1+w_2)\big)(x)&=v\big(\lambda w_1(x)+w_2(x)\big)\\
+&=\lambda v\big(w_1(x)\big)+v\big(w_2(x)\big)&&\text{(linéarité de }v)\\
+&=(\lambda v\circ w_1+v\circ w_2)(x).
+\end{aligned}\]
+Donc $v\circ(\lambda w_1+w_2)=\lambda v\circ w_1+v\circ w_2$.
+\finpreuve
+
+% [R437]
+\preuve{Propriété~\ref{e:R436}}{R437}
+Comme $u$ est une bijection de $E$ sur $F$, $u^{-1}$ est une bijection de $F$ sur $E$. Il reste à prouver que $u^{-1}$ est linéaire. Soient $y_1,y_2\in F$ et $\lambda\in\K$. Posons $x_1=u^{-1}(y_1)$ et $x_2=u^{-1}(y_2)$. Alors :
+\[\begin{aligned}
+u^{-1}(\lambda y_1+y_2)&=u^{-1}\big(\lambda u(x_1)+u(x_2)\big)\\
+&=u^{-1}\big(u(\lambda x_1+x_2)\big)&&\text{(linéarité de }u)\\
+&=\lambda x_1+x_2&&(\text{car }u^{-1}\circ u=\mathrm{id}_E)\\
+&=\lambda u^{-1}(y_1)+u^{-1}(y_2).
+\end{aligned}\]
+Donc $u^{-1}$ est linéaire.
+\finpreuve
+
+% [R458]
+\preuve{Propriété~\ref{e:R458}}{R458}
+\begin{itemize}
+\item Si $x\in\mathrm{Ker}\,u$, alors $u(x)=0_F$, donc $v\big(u(x)\big)=0_G$ par linéarité de $v$, c'est-à-dire $x\in\mathrm{Ker}(v\circ u)$.
+\item Si $y\in\mathrm{Im}(v\circ u)$, il existe $x\in E$ tel que $y=(v\circ u)(x)=v\big(u(x)\big)$, donc $y\in\mathrm{Im}\,v$.
+\end{itemize}
+\finpreuve
+
+% [R459]
+\preuve{Propriété~\ref{e:R459}}{R459}
+\[\begin{aligned}
+v\circ u=0_{\mathcal{L}(E,G)}&\iff\forall x\in E,\ v\big(u(x)\big)=0_G\\
+&\iff\forall y\in\mathrm{Im}\,u,\ v(y)=0_G\\
+&\iff\mathrm{Im}\,u\subset\mathrm{Ker}\,v.
+\end{aligned}\]
+\finpreuve
+
+% [R465]
+\preuve{Propriété~\ref{e:R446} (le noyau)}{R465}
+$\mathrm{Ker}\,u$ est non vide, car $u(0_E)=0_F$, donc $0_E\in\mathrm{Ker}\,u$. Soient $x_1,x_2\in\mathrm{Ker}\,u$ et $\lambda,\mu\in\K$. Par linéarité de $u$ :
+\[u(\lambda x_1+\mu x_2)=\lambda u(x_1)+\mu u(x_2)=\lambda0_F+\mu0_F=0_F.\]
+Donc $\lambda x_1+\mu x_2\in\mathrm{Ker}\,u$.
+\finpreuve
+
+% [R467]
+\preuve{Propriété~\ref{e:R466} (image directe)}{R467}
+Soit $F_1$ un sous-espace vectoriel de $E$ ; on a $u(F_1)=\{u(x)\mid x\in F_1\}$.
+\begin{itemize}
+\item On a $u(F_1)\subset F$.
+\item Puisque $0_E\in F_1$, on a $0_F=u(0_E)\in u(F_1)$.
+\item Soient $y_1,y_2\in u(F_1)$ et $\lambda\in\K$. Il existe $x_1,x_2\in F_1$ tels que $y_1=u(x_1)$ et $y_2=u(x_2)$, et alors :
+\[\lambda y_1+y_2=\lambda u(x_1)+u(x_2)=u(\lambda x_1+x_2).\]
+Comme $F_1$ est un sous-espace vectoriel de $E$, $\lambda x_1+x_2\in F_1$, donc $\lambda y_1+y_2\in u(F_1)$.
+\end{itemize}
+Ainsi, $u(F_1)$ est un sous-espace vectoriel de $F$. En particulier, avec $F_1=E$, $\mathrm{Im}\,u$ est un sous-espace vectoriel de $F$.
+\finpreuve
+
+% [R468]
+\preuve{Propriété~\ref{e:R466} (image réciproque)}{R468}
+Soit $F_2$ un sous-espace vectoriel de $F$ ; on a $u^{-1}(F_2)=\{x\in E\mid u(x)\in F_2\}$.
+\begin{itemize}
+\item On a $u^{-1}(F_2)\subset E$.
+\item Comme $u$ est linéaire, $u(0_E)=0_F\in F_2$, donc $0_E\in u^{-1}(F_2)$.
+\item Soient $x_1,x_2\in u^{-1}(F_2)$ et $\lambda\in\K$. On a $u(\lambda x_1+x_2)=\lambda u(x_1)+u(x_2)$. Comme $u(x_1)$ et $u(x_2)$ appartiennent au sous-espace vectoriel $F_2$, on en déduit $u(\lambda x_1+x_2)\in F_2$, c'est-à-dire $\lambda x_1+x_2\in u^{-1}(F_2)$.
+\end{itemize}
+Ainsi, $u^{-1}(F_2)$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R478]
+\preuve{Théorème~\ref{e:R469} (première preuve)}{R478}
+La caractérisation de la surjectivité résulte de la définition de l'image directe : $u$ est surjective si et seulement si $u(E)=F$.
+\begin{itemize}
+\item Supposons $u$ injective et soit $x\in\mathrm{Ker}\,u$. On a $u(x)=0_F=u(0_E)$, donc $x=0_E$ par injectivité. Ainsi $\mathrm{Ker}\,u\subset\{0_E\}$. Comme $\mathrm{Ker}\,u$, qui est un sous-espace vectoriel, contient $0_E$, on a $\mathrm{Ker}\,u=\{0_E\}$.
+\item Supposons $\mathrm{Ker}\,u=\{0_E\}$ et soient $x,y\in E$ tels que $u(x)=u(y)$. Par linéarité :
+\[u(x-y)=u(x)-u(y)=0_F,\]
+donc $x-y\in\mathrm{Ker}\,u$. On en déduit $x-y=0_E$, soit $x=y$ : $u$ est injective.
+\end{itemize}
+\finpreuve
+
+% [R479]
+\preuve{Théorème~\ref{e:R469} (deuxième preuve, pour l'injectivité)}{R479}
+C'est une conséquence du fait que $u$ est en particulier un morphisme de groupes : un morphisme de groupes est injectif si et seulement si son noyau est réduit à l'élément neutre.
+\finpreuve
+
+% [R483]
+\preuve{Propriété~\ref{e:R483}}{R483}
+C'est une conséquence immédiate du fait que toute combinaison linéaire d'applications linéaires est linéaire (théorème~\ref{e:R424}) et que la composée de deux applications linéaires est linéaire (propriété~\ref{e:R427}).
+\finpreuve
+
+% [R488]
+\preuve{Propriété~\ref{e:R487}}{R488}
+La démonstration est analogue à celle faite dans le cas des nombres réels (formule du binôme), la commutation $u\circ v=v\circ u$ permettant les mêmes calculs.
+\finpreuve
+
+% [R490]
+\preuve{Propriété~\ref{e:R489}}{R490}
+La démonstration est analogue à celle faite dans le cas des nombres réels (factorisation de $a^n-b^n$), la commutation $u\circ v=v\circ u$ permettant les mêmes calculs.
+\finpreuve
+
+% [R493]
+\preuve{Propriété~\ref{e:R492}}{R493}
+\begin{itemize}
+\item L'ensemble $\mathcal{L}(E)$ est un espace vectoriel (propriété~\ref{e:R425}), donc un groupe commutatif pour l'addition.
+\item Il est stable pour la composition (propriété~\ref{e:R427}).
+\item Il contient $\mathrm{id}_E$, élément neutre pour la loi $\circ$.
+\item La composition des applications est associative, donc celle des applications linéaires l'est a fortiori.
+\item La distributivité de $\circ$ par rapport à $+$ provient de la bilinéarité de la composition (propriété~\ref{e:R429}).
+\end{itemize}
+\finpreuve
+
+% [R495]
+\preuve{Propriété~\ref{e:R494}}{R495}
+$\mathcal{L}(E)$ est un $\K$-espace vectoriel. La composition est une loi interne sur $\mathcal{L}(E)$, car $\mathcal{L}(E)$ est stable par composition. Cette loi est associative et admet pour élément neutre $\mathrm{id}_E$, qui est linéaire. Enfin, la composition est distributive sur l'addition et, pour tous $u,v\in\mathcal{L}(E)$ et $\lambda\in\K$ :
+\[(\lambda v)\circ u=v\circ(\lambda u)=\lambda(v\circ u).\]
+\finpreuve
+
+% [R500]
+\preuve{Propriété~\ref{e:R500}}{R500}
+(i) L'identité est un endomorphisme bijectif de $E$.
+
+(ii) C'est une conséquence immédiate de la linéarité de la réciproque d'un isomorphisme (propriété~\ref{e:R436}).
+
+(iii) La composée de deux endomorphismes est un endomorphisme et la composée de deux bijections est une bijection.
+
+(iv) Une récurrence immédiate à partir de (iii) donne le résultat.
+\finpreuve
+
+% [R501]
+\preuve{Propriété~\ref{e:R501}}{R501}
+$\mathrm{GL}(E)$ est le groupe des éléments inversibles (groupe des unités) de l'anneau $\mathcal{L}(E)$.
+\finpreuve
+
+% [R503]
+\preuve{Définition~\ref{e:R502} (linéarité d'une homothétie)}{R503}
+Pour tous $x,y\in E$ et $\alpha,\beta\in\K$ :
+\[(\lambda\,\mathrm{id}_E)(\alpha x+\beta y)=\lambda(\alpha x+\beta y)=\alpha(\lambda x)+\beta(\lambda y)=\alpha\,(\lambda\,\mathrm{id}_E)(x)+\beta\,(\lambda\,\mathrm{id}_E)(y).\]
+\finpreuve
+
+% [R511]
+\preuve{Définition~\ref{e:R510} (linéarité d'une projection et relation $p\circ p=p$)}{R511}
+\begin{itemize}
+\item Soient $x,x'\in E$ et $\lambda,\mu\in\K$. Écrivons $x=y+z$ et $x'=y'+z'$ avec $y,y'\in F_1$ et $z,z'\in F_2$. Alors :
+\[\lambda x+\mu x'=\underbrace{(\lambda y+\mu y')}_{\in F_1}+\underbrace{(\lambda z+\mu z')}_{\in F_2},\]
+car $F_1$ et $F_2$ sont des sous-espaces vectoriels de $E$. Donc $p(\lambda x+\mu x')=\lambda y+\mu y'=\lambda p(x)+\mu p(x')$.
+\item Si $y\in F_1$, alors $p(y)=y$, car $y=y+0_E$ avec $y\in F_1$ et $0_E\in F_2$. Pour $x=y+z\in E$, on a $p(x)=y$, puis $p\big(p(x)\big)=p(y)=y=p(x)$. Donc $p\circ p=p$.
+\end{itemize}
+\finpreuve
+
+% [R513]
+\preuve{Théorème~\ref{e:R512} (première preuve)}{R513}
+\begin{itemize}
+\item Supposons que $p$ soit un projecteur. Alors $p$ est linéaire. De plus, pour $x\in E$, on a $p(x)\in\mathrm{Im}\,p=\{y\in E\mid p(y)=y\}$, donc $p\big(p(x)\big)=p(x)$ et ainsi $p\circ p=p$.
+\item Supposons que $p$ soit linéaire et vérifie $p\circ p=p$. Les ensembles $\mathrm{Im}\,p$ et $\mathrm{Ker}\,p$ sont des sous-espaces vectoriels de $E$.
+
+Soit $y\in\mathrm{Ker}\,p\cap\mathrm{Im}\,p$. Comme $y\in\mathrm{Im}\,p$, il existe $x\in E$ tel que $y=p(x)$. Comme $p\circ p=p$ et $y\in\mathrm{Ker}\,p$ :
+\[y=p(x)=(p\circ p)(x)=p(y)=0_E,\]
+donc $\mathrm{Ker}\,p\cap\mathrm{Im}\,p=\{0_E\}$.
+
+Soit $x\in E$. On écrit
+\[x=p(x)+\big(x-p(x)\big).\qquad(*)\]
+Or $p(x)\in\mathrm{Im}\,p$ et $p\big(x-p(x)\big)=p(x)-(p\circ p)(x)=0_E$, donc $x-p(x)\in\mathrm{Ker}\,p$. Ainsi $E=\mathrm{Im}\,p+\mathrm{Ker}\,p$.
+
+On en déduit $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$, et la relation $(*)$ montre que l'application $p$ est la projection sur $\mathrm{Im}\,p$ parallèlement à $\mathrm{Ker}\,p$. Donc $p$ est un projecteur.
+\end{itemize}
+\finpreuve
+
+% [R514]
+\preuve{Théorème~\ref{e:R512} (deuxième preuve, par analyse-synthèse)}{R514}
+Il reste à prouver une implication. Supposons $p$ linéaire et $p\circ p=p$, et montrons par analyse-synthèse que $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$. Soit $x\in E$.
+\begin{itemize}
+\item \textbf{Analyse.} Soient $y\in\mathrm{Im}\,p$ et $z\in\mathrm{Ker}\,p$ tels que $x=y+z$. On a $p(z)=0_E$ et $y=p(t)$ pour un certain $t\in E$. Par linéarité, $p(x)=p(y)$, puis $y=p(t)=p^2(t)=p(y)=p(x)$, et enfin $z=x-y=x-p(x)$.
+\item \textbf{Synthèse.} Posons $y=p(x)$ et $z=x-p(x)$. Alors $x=y+z$ et $y\in\mathrm{Im}\,p$. De plus, $z\in\mathrm{Ker}\,p$, car $p\big(x-p(x)\big)=p(x)-p^2(x)=0_E$.
+\end{itemize}
+Conclusion : $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$, et la décomposition de $x$ est $x=p(x)+\big(x-p(x)\big)$. Ainsi $p(x)$ est le projeté de $x$ sur $\mathrm{Im}\,p$ parallèlement à $\mathrm{Ker}\,p$.
+\finpreuve
+
+% [R522]
+\preuve{Propriété~\ref{e:R521}}{R522}
+\begin{itemize}
+\item Soient $x,x'\in E$ et $\lambda\in\K$. Écrivons $x=y+z$ et $x'=y'+z'$ avec $y,y'\in F_1$ et $z,z'\in F_2$. Alors $\lambda x+x'=(\lambda y+y')+(\lambda z+z')$ avec $\lambda y+y'\in F_1$ et $\lambda z+z'\in F_2$, donc $p(\lambda x+x')=\lambda y+y'=\lambda p(x)+p(x')$ : $p$ est linéaire.
+\item Soit $x\in F_1$. La décomposition $x=x+0_E$, avec $(x,0_E)\in F_1\times F_2$, montre que $p(x)=x$ ; donc $F_1\subset\{x\in E\mid p(x)=x\}$. L'inclusion $\{x\in E\mid p(x)=x\}\subset\mathrm{Im}\,p$ est évidente. Or, par définition, $\mathrm{Im}\,p\subset F_1$. Donc :
+\[F_1=\mathrm{Im}\,p=\{x\in E\mid p(x)=x\}.\]
+De plus, $x\in\mathrm{Ker}(p-\mathrm{id}_E)\iff p(x)-x=0_E\iff p(x)=x$.
+\item Soit $x\in F_2$ ; on a $x=0_E+x$ avec $(0_E,x)\in F_1\times F_2$, donc $p(x)=0_E$ et $x\in\mathrm{Ker}\,p$. Réciproquement, soit $x\in\mathrm{Ker}\,p$. Écrivons $x=y+z$ avec $(y,z)\in F_1\times F_2$. On a $p(x)=0_E$ et $p(x)=y$, donc $y=0_E$ et $x=z\in F_2$. Ainsi $F_2=\mathrm{Ker}\,p$.
+\end{itemize}
+\finpreuve
+
+% [R523]
+\preuve{Propriété~\ref{e:R521} (deuxième preuve, par restrictions)}{R523}
+Par construction, $p$ est l'unique endomorphisme de $E$ tel que $p_{|F_1}=\mathrm{id}_{F_1}$ et $p_{|F_2}=0_{\mathcal{L}(F_2,E)}$.
+
+Soit $x=y+z\in E$ avec $y\in F_1$ et $z\in F_2$. On a $p(x)=y=y+0_E$ avec $y\in F_1$ et $0_E\in F_2$, donc $p^2(x)=p\big(p(x)\big)=y=p(x)$ : ainsi $p^2=p$.
+
+Par définition de $p$ :
+\[\mathrm{Im}\,p\subset F_1\subset\{x\in E\mid p(x)=x\}\subset\mathrm{Im}\,p,\]
+donc ces trois ensembles sont égaux. L'égalité $F_2=\mathrm{Ker}\,p$ se lit sur la définition.
+\finpreuve
+
+% [R538]
+\preuve{Théorème~\ref{e:R537} (première preuve)}{R538}
+\begin{itemize}
+\item Supposons que $s$ soit une symétrie. Alors $s$ est linéaire. Posons $p=\frac12(s+\mathrm{id}_E)$ : c'est un projecteur, donc $p\circ p=p$, et ainsi :
+\[s\circ s=(2p-\mathrm{id}_E)\circ(2p-\mathrm{id}_E)=4(p\circ p)-4p+\mathrm{id}_E=\mathrm{id}_E.\]
+\item Réciproquement, supposons $s$ linéaire et $s\circ s=\mathrm{id}_E$. Posons $p=\frac12(s+\mathrm{id}_E)$. Alors $p$ est linéaire, comme combinaison linéaire d'applications linéaires, et :
+\[p\circ p=\tfrac14(s\circ s+2s+\mathrm{id}_E)=\tfrac12(s+\mathrm{id}_E)=p,\]
+donc $p$ est un projecteur. Or $s=2p-\mathrm{id}_E$, donc $s$ est une symétrie.
+\end{itemize}
+\finpreuve
+
+% [R539]
+\preuve{Théorème~\ref{e:R537} (deuxième preuve, par analyse-synthèse)}{R539}
+Il reste à prouver une implication. Supposons $s$ linéaire et $s^2=\mathrm{id}_E$, et montrons que $E=\mathrm{Ker}(s-\mathrm{id}_E)\oplus\mathrm{Ker}(s+\mathrm{id}_E)$. Soit $x\in E$.
+\begin{itemize}
+\item \textbf{Analyse.} Soient $y\in\mathrm{Ker}(s-\mathrm{id}_E)$ et $z\in\mathrm{Ker}(s+\mathrm{id}_E)$ tels que $x=y+z$. On a $s(y)=y$ et $s(z)=-z$, donc $s(x)=y-z$, d'où $y=\dfrac{x+s(x)}{2}$ et $z=\dfrac{x-s(x)}{2}$.
+\item \textbf{Synthèse.} Posons $y=\dfrac{x+s(x)}{2}$ et $z=\dfrac{x-s(x)}{2}$. Alors $x=y+z$, et $y\in\mathrm{Ker}(s-\mathrm{id}_E)$ car :
+\[s(y)=\frac{s(x)+s^2(x)}{2}=\frac{s(x)+x}{2}=y.\]
+On montre de même que $z\in\mathrm{Ker}(s+\mathrm{id}_E)$.
+\end{itemize}
+Conclusion : $E=\mathrm{Ker}(s-\mathrm{id}_E)\oplus\mathrm{Ker}(s+\mathrm{id}_E)$, et la décomposition de $x$ est $x=\dfrac{x+s(x)}{2}+\dfrac{x-s(x)}{2}$. Ainsi $\dfrac{x+s(x)}{2}-\dfrac{x-s(x)}{2}=s(x)$ est le symétrique de $x$ par rapport à $\mathrm{Ker}(s-\mathrm{id}_E)$ parallèlement à $\mathrm{Ker}(s+\mathrm{id}_E)$.
+\finpreuve
+
+% [R541]
+\preuve{Lien entre symétrie et projection}{R541}
+Soient $p$ la projection sur $F_1$ parallèlement à $F_2$ et $x=y+z$ avec $y\in F_1$, $z\in F_2$. Alors :
+\[y-z=2y-(y+z)=2p(x)-x.\]
+\finpreuve
+
+% [R544]
+\preuve{Propriété~\ref{e:R543}}{R544}
+Notons $p$ le projecteur sur $F_1$ parallèlement à $F_2$. On a $s=2p-\mathrm{id}_E$. Par conséquent :
+\begin{itemize}
+\item $s$ est linéaire, comme combinaison linéaire d'applications linéaires ;
+\item on a $p=\frac12(s+\mathrm{id}_E)$, et ainsi (propriété~\ref{e:R521}) :
+\[F_1=\mathrm{Ker}(p-\mathrm{id}_E)=\mathrm{Ker}\Big(\tfrac12(s-\mathrm{id}_E)\Big)=\mathrm{Ker}(s-\mathrm{id}_E);\]
+\item de même :
+\[F_2=\mathrm{Ker}\,p=\mathrm{Ker}\Big(\tfrac12(s+\mathrm{id}_E)\Big)=\mathrm{Ker}(s+\mathrm{id}_E).\]
+\end{itemize}
+\finpreuve
+
+% [R548]
+\preuve{Corollaire~\ref{e:R548}}{R548}
+C'est immédiat, puisqu'une symétrie $s$ est linéaire et vérifie $s\circ s=\mathrm{id}_E$.
+\finpreuve
+
+% [R555]
+\preuve{Propriété~\ref{e:R554}}{R555}
+$\mathrm{Ker}\,v$ est stable par $u$, car pour tout $x\in\mathrm{Ker}\,v$ :
+\[v\big(u(x)\big)=u\big(v(x)\big)=u(0_E)=0_E,\]
+donc $u(x)\in\mathrm{Ker}\,v$. Ensuite, $\mathrm{Im}\,v$ est stable par $u$, car pour tout $y\in\mathrm{Im}\,v$, $y=v(x)$ pour un certain $x\in E$, donc :
+\[u(y)=u\big(v(x)\big)=v\big(u(x)\big)\in\mathrm{Im}\,v.\]
+\finpreuve
+
+% [R558]
+\preuve{Théorème~\ref{e:R557} (hors programme PTSI et PT)}{R558}
+\textbf{Cas de deux polynômes.} Par hypothèse, $P_1\wedge P_2=1$, donc $U_1P_1+U_2P_2=1$ pour certains $U_1,U_2\in\K[X]$.
+
+Montrons que $\mathrm{Ker}\,P_1(u)+\mathrm{Ker}\,P_2(u)\subset\mathrm{Ker}\,(P_1P_2)(u)$. Par symétrie des rôles de $P_1$ et $P_2$, il suffit de montrer que $\mathrm{Ker}\,P_1(u)\subset\mathrm{Ker}\,(P_1P_2)(u)$. Or, pour tout $x\in\mathrm{Ker}\,P_1(u)$ :
+\[(P_1P_2)(u)(x)=(P_2P_1)(u)(x)=P_2(u)\circ P_1(u)(x)=P_2(u)(0_E)=0_E.\]
+Pour l'inclusion réciproque, soit $x\in\mathrm{Ker}\,(P_1P_2)(u)$. Après évaluation en $u$, la relation de Bézout devient $(U_1P_1)(u)+(U_2P_2)(u)=\mathrm{id}_E$, puis, après évaluation en $x$ :
+\[x=(U_1P_1)(u)(x)+(U_2P_2)(u)(x).\]
+Or $P_1(u)\big((U_2P_2)(u)(x)\big)=U_2(u)\circ(P_1P_2)(u)(x)=U_2(u)(0_E)=0_E$, donc $(U_2P_2)(u)(x)\in\mathrm{Ker}\,P_1(u)$, et on montre de même que $(U_1P_1)(u)\in\mathrm{Ker}\,P_2(u)$.
+
+Montrons enfin que $\mathrm{Ker}\,P_1(u)$ et $\mathrm{Ker}\,P_2(u)$ sont en somme directe. Pour tout $x\in\mathrm{Ker}\,P_1(u)\cap\mathrm{Ker}\,P_2(u)$, comme précédemment :
+\[x=(U_1P_1)(u)(x)+(U_2P_2)(u)(x)=U_1(u)(0_E)+U_2(u)(0_E)=0_E.\]
+
+\textbf{Cas général.} Posons $Q_i=P_1\cdots P_{i-1}P_{i+1}\cdots P_m$ pour tout $i\in\intn{1}{m}$. Les polynômes $Q_1,\dots,Q_m$ sont premiers entre eux dans leur ensemble (voir ci-dessous), donc $V_1Q_1+\cdots+V_mQ_m=1$ pour certains $V_1,\dots,V_m\in\K[X]$. Le lemme se démontre alors avec $m$ polynômes comme avec deux.
+
+Pour montrer que $Q_1\wedge\cdots\wedge Q_m=1$, observons que $P_i$ est premier avec $P_1,\dots,P_{i-1},P_{i+1},\dots,P_m$ pour tout $i\in\intn{1}{m}$, donc avec leur produit $Q_i$. Supposons par l'absurde que $Q_1\wedge\cdots\wedge Q_m\neq1$. On peut alors choisir un diviseur irréductible $D$ de ce PGCD. En particulier, $D$ divise $Q_1$, donc $D$ divise $P_i$ pour un certain $i\in\intn{2}{m}$. Or $D$ divise $Q_i$ et $P_i\wedge Q_i=1$, donc $D$ divise $1$, ce qui contredit l'irréductibilité de $D$.
+\finpreuve
+
+% [R563]
+\preuve{Théorème~\ref{e:R562} (première preuve)}{R563}
+On procède par analyse-synthèse.
+
+\textbf{Analyse (unicité).} Soit $u$ une telle application linéaire. Soit $x\in E$ de décomposition $x=\sum_{i\in I}x_ie_i$ dans la base $\mathcal{B}$. La linéarité de $u$ donne :
+\[u(x)=\sum_{i\in I}x_iu(e_i)=\sum_{i\in I}x_iy_i.\]
+D'où l'unicité de $u$.
+
+\textbf{Synthèse (existence).} Pour $x\in E$ de décomposition (unique) $x=\sum_{i\in I}x_ie_i$, posons $u(x)=\sum_{i\in I}x_iy_i$. On définit ainsi une application $u$ de $E$ dans $F$.
+\begin{itemize}
+\item Elle est linéaire : soient $x,x'\in E$, de coordonnées $(x_i)_{i\in I}$ et $(x'_i)_{i\in I}$, et $\lambda\in\K$. Les coordonnées de $\lambda x+x'$ sont $(\lambda x_i+x'_i)_{i\in I}$, donc :
+\[u(\lambda x+x')=\sum_{i\in I}(\lambda x_i+x'_i)y_i=\lambda\sum_{i\in I}x_iy_i+\sum_{i\in I}x'_iy_i=\lambda u(x)+u(x').\]
+\item Pour tout $i\in I$, $u(e_i)=y_i$, puisque les coordonnées de $e_i$ dans $\mathcal{B}$ sont toutes nulles, sauf celle d'indice $i$, qui vaut $1$.
+\end{itemize}
+D'où l'existence.
+\finpreuve
+
+% [R564]
+\preuve{Théorème~\ref{e:R562} (deuxième preuve, avec les formes coordonnées)}{R564}
+Pour tout $j\in I$, notons $e_j^*$ la forme linéaire coordonnée d'indice $j$ dans la base $(e_i)_{i\in I}$. Soit $(y_i)_{i\in I}$ une famille de vecteurs de $F$.
+\begin{itemize}
+\item \textbf{Analyse.} Soit $u\in\mathcal{L}(E,F)$. Si $u(e_i)=y_i$ pour tout $i\in I$, alors, pour tout $x\in E$ :
+\[u(x)=u\Big(\sum_{i\in I}e_i^*(x)e_i\Big)=\sum_{i\in I}e_i^*(x)u(e_i)=\sum_{i\in I}e_i^*(x)y_i.\]
+\item \textbf{Synthèse.} Notons $u$ l'application $x\longmapsto\sum_{i\in I}e_i^*(x)y_i$ de $E$ dans $F$. Pour tous $x,x'\in E$ et $\lambda\in\K$, les formes coordonnées étant linéaires :
+\[u(\lambda x+x')=\sum_{i\in I}\big(\lambda e_i^*(x)+e_i^*(x')\big)y_i=\lambda u(x)+u(x').\]
+Enfin, pour tout $j\in I$, $u(e_j)=\sum_{i\in I}e_i^*(e_j)y_i=\sum_{i\in I}\delta_{ij}y_i=y_j$.
+\end{itemize}
+\finpreuve
+
+% [R570]
+\preuve{Propriété~\ref{e:R569}}{R570}
+(i) Le sens direct résulte de ce que l'image d'une famille libre par une application linéaire injective est libre (propriété~\ref{e:R577}). Ou directement : si $\sum_{i\in I}\lambda_iu(e_i)=0_F$, la famille $(\lambda_i)_{i\in I}$ étant presque nulle, alors $u\big(\sum_{i\in I}\lambda_ie_i\big)=0_F$, donc $\sum_{i\in I}\lambda_ie_i=0_E$ par injectivité, puis $\lambda_i=0$ pour tout $i\in I$ par liberté de $(e_i)_{i\in I}$.
+
+Réciproquement, supposons la famille $\big(u(e_i)\big)_{i\in I}$ libre et soit $x\in\mathrm{Ker}\,u$, de coordonnées $(x_i)_{i\in I}$ dans la base $(e_i)_{i\in I}$. Alors :
+\[0_F=u(x)=\sum_{i\in I}x_iu(e_i),\]
+donc $x_i=0$ pour tout $i\in I$, puis $x=0_E$. Ainsi $u$ est injective.
+
+(ii) On a $\mathrm{Im}\,u=\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}$, car une base est une famille génératrice. Donc $\mathrm{Im}\,u=F$ si et seulement si $\big(u(e_i)\big)_{i\in I}$ engendre $F$.
+
+(iii) C'est une conséquence immédiate des deux premiers points.
+\finpreuve
+
+% [R572]
+\preuve{Propriété~\ref{e:R571}}{R572}
+Si $E=\mathrm{Vect}\,(e_i)_{i\in I}$, alors :
+\[\mathrm{Im}\,u=u(E)=u\big(\mathrm{Vect}\,(e_i)_{i\in I}\big)=\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}.\]
+Lorsque la base est finie $(e_1,\dots,e_n)$, on le voit directement : si $y\in\mathrm{Im}\,u$, alors $y=u(x)$ avec $x=\sum_{i=1}^nx_ie_i$, donc $y=\sum_{i=1}^nx_iu(e_i)$.
+\finpreuve
+
+% [R574]
+\preuve{Propriété~\ref{e:R573} (première preuve)}{R574}
+Le sous-espace vectoriel $\mathrm{Vect}\,(e_i)_{i\in I}$ est l'ensemble des combinaisons linéaires de la famille $(e_i)_{i\in I}$. Par linéarité de $u$, son image par $u$ est l'ensemble des combinaisons linéaires de la famille $\big(u(e_i)\big)_{i\in I}$, c'est-à-dire $\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}$.
+\finpreuve
+
+% [R575]
+\preuve{Propriété~\ref{e:R573} (deuxième preuve, par double inclusion, pour une partie)}{R575}
+$u\big(\mathrm{Vect}(S)\big)$ est un sous-espace vectoriel de $F$ contenant $u(S)$, donc $\mathrm{Vect}\big(u(S)\big)\subset u\big(\mathrm{Vect}(S)\big)$.
+
+Inversement, soit $y\in u\big(\mathrm{Vect}(S)\big)$ : $y=u(\lambda_1x_1+\cdots+\lambda_nx_n)$ pour certains $x_1,\dots,x_n\in S$ et $\lambda_1,\dots,\lambda_n\in\K$. Par linéarité de $u$ :
+\[y=\lambda_1u(x_1)+\cdots+\lambda_nu(x_n)\in\mathrm{Vect}\big(u(S)\big).\]
+Enfin, si $(e_i)_{i\in I}$ est une base de $E$ :
+\[\mathrm{Im}\,u=u(E)=u\big(\mathrm{Vect}\,(e_i)_{i\in I}\big)=\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}.\]
+\finpreuve
+
+% [R576]
+\preuve{Corollaire~\ref{e:R576}}{R576}
+C'est immédiat, puisque la surjectivité de $u$ se traduit par $\mathrm{Im}\,u=F$ et que l'image d'une famille génératrice de $E$ engendre $\mathrm{Im}\,u$.
+\finpreuve
+
+% [R578]
+\preuve{Propriété~\ref{e:R577}}{R578}
+Supposons $u$ injective. Soit $(e_i)_{i\in I}$ une famille libre de $E$, et soit $(\lambda_i)_{i\in I}$ une famille presque nulle de scalaires telle que $\sum_{i\in I}\lambda_iu(e_i)=0_F$. Puisque $u$ est linéaire :
+\[u\Big(\sum_{i\in I}\lambda_ie_i\Big)=0_F,\qquad\text{donc}\quad\sum_{i\in I}\lambda_ie_i\in\mathrm{Ker}\,u.\]
+Comme $u$ est injective, $\mathrm{Ker}\,u=\{0_E\}$, donc $\sum_{i\in I}\lambda_ie_i=0_E$. La famille $(e_i)_{i\in I}$ étant libre, les $\lambda_i$ sont tous nuls : la famille $\big(u(e_i)\big)_{i\in I}$ est libre.
+\finpreuve
+
+% [R582]
+\preuve{Propriété~\ref{e:R582}}{R582}
+L'application $u$ est l'unique application linéaire de $\K^p$ dans $E$ qui envoie la base canonique de $\K^p$ sur $(v_1,\dots,v_p)$.
+\begin{itemize}
+\item $u$ est surjective si et seulement si
+\[\forall x\in E,\ \exists(x_1,\dots,x_p)\in\K^p,\quad x=x_1v_1+\cdots+x_pv_p,\]
+c'est-à-dire si et seulement si $(v_1,\dots,v_p)$ engendre $E$.
+\item $u$ est injective si et seulement si $\mathrm{Ker}\,u=\{(0,\dots,0)\}$, c'est-à-dire si et seulement si
+\[\forall(x_1,\dots,x_p)\in\K^p,\quad x_1v_1+\cdots+x_pv_p=0_E\implies x_1=\cdots=x_p=0,\]
+donc si et seulement si $(v_1,\dots,v_p)$ est libre.
+\item La bijectivité réunit les deux conditions : $(v_1,\dots,v_p)$ est une base de $E$.
+\end{itemize}
+\finpreuve
+
+% [R584]
+\preuve{Théorème~\ref{e:R583}}{R584}
+\textbf{Analyse (unicité).} Soit $u\in\mathcal{L}(E,F)$ telle que $u_{|F_1}=v$ et $u_{|F_2}=w$. Pour tout $x\in E$, on écrit $x=y+z$ avec $y\in F_1$ et $z\in F_2$, et alors :
+\[u(x)=u(y)+u(z)=v(y)+w(z).\]
+D'où l'unicité de $u$.
+
+\textbf{Synthèse (existence).} Pour $x\in E$, notons $(y,z)$ l'unique couple de $F_1\times F_2$ tel que $x=y+z$, et posons $u(x)=v(y)+w(z)$.
+\begin{itemize}
+\item $u$ est linéaire : soient $x=y+z$ et $x'=y'+z'$ dans $E$ et $\lambda\in\K$. On a $\lambda x+x'=(\lambda y+y')+(\lambda z+z')$ avec $\lambda y+y'\in F_1$ et $\lambda z+z'\in F_2$, donc :
+\[\begin{aligned}
+u(\lambda x+x')&=v(\lambda y+y')+w(\lambda z+z')\\
+&=\big(\lambda v(y)+v(y')\big)+\big(\lambda w(z)+w(z')\big)\\
+&=\lambda u(x)+u(x').
+\end{aligned}\]
+\item Pour $x\in F_1$, la décomposition $x=x+0_E$, avec $0_E\in F_2$, montre que $u(x)=v(x)$ : donc $u_{|F_1}=v$. On montre de même que $u_{|F_2}=w$.
+\end{itemize}
+Ainsi $u$ répond au problème.
+\finpreuve
+
+% [R588]
+\preuve{Propriété~\ref{e:R587}}{R588}
+Par hypothèse, tout vecteur de $E$ s'écrit d'une et une seule manière comme somme d'un vecteur de $F_1$, \dots{} et d'un vecteur de $F_m$.
+\begin{itemize}
+\item \textbf{Analyse.} Soit $u\in\mathcal{L}(E,F)$ telle que $u_{|F_i}=u_i$ pour tout $i\in\intn{1}{m}$. Pour $x=x_1+\cdots+x_m$ avec $x_i\in F_i$ :
+\[u(x)=u(x_1)+\cdots+u(x_m)=u_1(x_1)+\cdots+u_m(x_m).\]
+Cette expression ne dépend que de $u_1,\dots,u_m$ et de $x$ : d'où l'unicité.
+\item \textbf{Synthèse.} Pour $x=x_1+\cdots+x_m$ avec $x_i\in F_i$, posons $u(x)=u_1(x_1)+\cdots+u_m(x_m)$. On définit ainsi une application de $E$ dans $F$.
+
+Soit $i\in\intn{1}{m}$ et $x_i\in F_i$. Dans la décomposition de $x_i$, tous les autres termes sont nuls et $u_j(0_E)=0_F$ pour $j\neq i$, donc $u(x_i)=u_i(x_i)$ : ainsi $u_{|F_i}=u_i$.
+
+Pour la linéarité, soient $\lambda\in\K$, $x=x_1+\cdots+x_m$ et $y=y_1+\cdots+y_m$ avec $x_i,y_i\in F_i$. Alors $\lambda x+y=(\lambda x_1+y_1)+\cdots+(\lambda x_m+y_m)$ avec $\lambda x_i+y_i\in F_i$, donc :
+\[\begin{aligned}
+u(\lambda x+y)&=\big(\lambda u_1(x_1)+u_1(y_1)\big)+\cdots+\big(\lambda u_m(x_m)+u_m(y_m)\big)\\
+&=\lambda u(x)+u(y).
+\end{aligned}\]
+\end{itemize}
+\finpreuve
+
+% [R593]
+\preuve{Propriété~\ref{e:R593}}{R593}
+Si $\varphi\neq0$, on peut trouver $x\in E$ tel que $\varphi(x)\neq0$. Posons $\mu=\varphi(x)$. Alors, pour tout $\lambda\in\K$, on a $\lambda=\varphi\Big(\dfrac{\lambda}{\mu}x\Big)$. Donc $\varphi$ est surjective.
+\finpreuve
+
+% [R597]
+\preuve{Propriété~\ref{e:R596} (première preuve)}{R597}
+Soient $x\in E$ et $(x_i)_{i\in I}$ la famille (presque nulle) de ses coordonnées dans la base $\mathcal{B}$. Pour tout $i\in I$ :
+\[e_i^*(x)=e_i^*\Big(\sum_{j\in I}x_je_j\Big)=\sum_{j\in I}x_je_i^*(e_j)=x_i,\]
+puisque $e_i^*(e_j)=0$ si $j\neq i$ et $e_i^*(e_i)=1$. Ainsi l'application linéaire $e_i^*$ associe au vecteur $x$ sa coordonnée d'indice $i$ dans la base $\mathcal{B}$.
+\finpreuve
+
+% [R598]
+\preuve{Propriété~\ref{e:R596} (deuxième approche : linéarité de l'application coordonnée)}{R598}
+Considérons l'application qui associe à un vecteur sa coordonnée selon $e_i$. Soient $x,y\in E$, de coordonnées $(x_i)_{i\in I}$ et $(y_i)_{i\in I}$ dans $\mathcal{B}$, et $\lambda\in\K$. On a :
+\[\lambda x+y=\lambda\sum_{i\in I}x_ie_i+\sum_{i\in I}y_ie_i=\sum_{i\in I}(\lambda x_i+y_i)e_i.\]
+Donc, pour tout $i\in I$, la coordonnée de $\lambda x+y$ selon $e_i$ est $\lambda x_i+y_i$ : c'est la linéarité voulue. Cette application est donc une forme linéaire sur $E$.
+\finpreuve
+
+% [R604]
+\preuve{Propriété~\ref{e:R603}}{R604}
+(i) $\Rightarrow$ (ii). Soit $\varphi$ une forme linéaire non nulle telle que $H=\mathrm{Ker}\,\varphi$, et soit $a\in E$ tel que $\varphi(a)\neq0$ (c'est-à-dire $a\notin H$). Posons $D=\mathrm{Vect}(a)$ : c'est une droite vectorielle, car $a\neq0_E$.
+\begin{itemize}
+\item Soit $x\in H\cap D$. On a $\varphi(x)=0$ et $x=\lambda a$ pour un $\lambda\in\K$, donc $\lambda\varphi(a)=0$, d'où $\lambda=0$ et $x=0_E$.
+\item Soit $x\in E$. Posons $\lambda=\dfrac{\varphi(x)}{\varphi(a)}$ et $h=x-\lambda a$. On a $x=h+\lambda a$ et, par linéarité, $\varphi(h)=0$, donc $h\in H$ et $x\in H+D$.
+\end{itemize}
+Donc $E=H\oplus D$.
+
+(ii) $\Rightarrow$ (i). Supposons $E=H\oplus D$ avec $D=\mathrm{Vect}(a)$ et $a\neq0_E$. Soit $v$ l'application nulle de $H$ dans $\K$ et $w$ l'application linéaire de $D$ dans $\K$ telle que $w(a)=1$ (bien définie, car $(a)$ est une base de $D$). Comme $H$ et $D$ sont supplémentaires, il existe une unique $\varphi\in\mathcal{L}(E,\K)$ telle que $\varphi_{|H}=v$ et $\varphi_{|D}=w$ (théorème~\ref{e:R583}). Elle est non nulle, car $\varphi(a)=1$.
+\begin{itemize}
+\item Par construction, $H\subset\mathrm{Ker}\,\varphi$.
+\item Réciproquement, soit $x\in\mathrm{Ker}\,\varphi$. Il existe $h\in H$ et $\lambda\in\K$ tels que $x=h+\lambda a$, et alors $0=\varphi(x)=\varphi(h)+\lambda\varphi(a)=\lambda$. Ainsi $x=h\in H$.
+\end{itemize}
+Donc $H=\mathrm{Ker}\,\varphi$ est un hyperplan de $E$.
+\finpreuve
+
+% [R606]
+\preuve{Propriété~\ref{e:R606}}{R606}
+C'est une conséquence immédiate de la démonstration de la propriété~\ref{e:R603} : avec $D=\mathrm{Vect}(a)$, l'inclusion $D\subset H$ équivaut à $a\in H$.
+\finpreuve
+
+% [R609]
+\preuve{Propriété~\ref{e:R608} (première preuve)}{R609}
+Comme $\varphi\neq0$, $H=\mathrm{Ker}\,\varphi$ est un hyperplan et, si $a\in E\setminus H$, alors $D=\mathrm{Vect}(a)$ est un supplémentaire de $H$. Puisque $a\notin\mathrm{Ker}\,\varphi$ et $\mathrm{Ker}\,\varphi=\mathrm{Ker}\,\psi$, on a aussi $\psi(a)\neq0$. Posons $\lambda=\dfrac{\psi(a)}{\varphi(a)}\neq0$. Les applications linéaires $\psi$ et $\lambda\varphi$ :
+\begin{itemize}
+\item coïncident sur $H$, puisque leurs restrictions à $H$ sont nulles ;
+\item coïncident sur $D$ : pour $x\in D$, il existe $\mu\in\K$ tel que $x=\mu a$, et
+\[\lambda\varphi(x)=\mu\lambda\varphi(a)=\mu\psi(a)=\psi(x).\]
+\end{itemize}
+Coïncidant sur deux sous-espaces vectoriels supplémentaires de $E$, elles sont égales.
+\finpreuve
+
+% [R610]
+\preuve{Propriété~\ref{e:R608} (deuxième preuve)}{R610}
+Notons $H$ le noyau commun. On a $E=H\oplus\mathrm{Vect}(a)$ pour un certain $a\in E$ (propriété~\ref{e:R603}). La forme linéaire $\varphi(a)\,\psi-\psi(a)\,\varphi$ est nulle sur $H$, par définition de $\varphi$ et $\psi$, et aussi nulle en $a$ : elle est donc nulle sur $E$ tout entier par linéarité. Or $\varphi(a)\neq0$ (sinon $\varphi$ serait nulle sur $E$), donc $\psi=\lambda\varphi$ avec $\lambda=\dfrac{\psi(a)}{\varphi(a)}$.
+\finpreuve

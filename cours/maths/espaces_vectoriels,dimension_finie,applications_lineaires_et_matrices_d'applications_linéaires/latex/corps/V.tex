@@ -1,0 +1,849 @@
+\section{Applications linéaires}
+
+Cette partie étudie les applications entre espaces vectoriels qui sont compatibles avec les lois interne et externe.
+
+Dans la suite, $\K$ désigne $\R$ ou $\C$, et $E$, $F$ et $G$ sont des $\K$-espaces vectoriels. À partir d'ici, $F$ désigne l'espace d'arrivée d'une application linéaire, et un sous-espace vectoriel seul est noté $F_1$. Les applications linéaires sont notées $u$, $v$, $w$.
+
+\subsection{Généralités}
+
+\subsubsection{Définition et premières propriétés}
+
+% [R394]
+\begin{defn}{Application linéaire, endomorphisme}{R394}
+Une application $u:E\longrightarrow F$ est dite \textbf{linéaire} lorsque :
+\[\forall (x,y)\in E^2,\ u(x+y)=u(x)+u(y)\qquad\text{et}\qquad\forall\lambda\in\K,\ \forall x\in E,\ u(\lambda x)=\lambda u(x).\]
+On dit que $u$ est un \textbf{endomorphisme} de $E$ lorsque $F=E$.
+
+On note $\mathcal{L}(E,F)$ l'ensemble des applications linéaires de $E$ dans $F$, et $\mathcal{L}(E)=\mathcal{L}(E,E)$ l'ensemble des endomorphismes de $E$.
+
+La linéarité se caractérise aussi par une seule égalité (propriété~\ref{e:R401}).
+\end{defn}
+
+% [R395]
+\begin{defn}{Morphisme d'algèbres}{R395}
+Soient $\mathfrak{A}$ et $\mathfrak{B}$ deux $\K$-algèbres. On appelle \textbf{morphisme d'algèbres} de $\mathfrak{A}$ dans $\mathfrak{B}$ toute application $u:\mathfrak{A}\longrightarrow\mathfrak{B}$ qui est à la fois un morphisme d'anneaux et une application linéaire.
+\end{defn}
+
+\renvoimethode{R396}{montrer qu'une application est linéaire}
+\renvoiexemple{R397}{une application linéaire de $\R^3$ dans $\R^2$}
+
+% [R398]
+\begin{propriete}{Image du vecteur nul et de l'opposé}{R398}
+Soit $u\in\mathcal{L}(E,F)$. Alors :
+\[u(0_E)=0_F\qquad\text{et}\qquad\forall x\in E,\ u(-x)=-u(x).\]
+\end{propriete}
+\principe{écrire $0_E=0_E+0_E$ (ou prendre $\lambda=0$), puis prendre $\lambda=-1$ pour l'opposé.}
+\renvoipreuve{R399}
+
+% [R401]
+\begin{propriete}{Caractérisation en une seule égalité}{R401}
+Soit $u:E\longrightarrow F$ une application. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est linéaire ;
+\item $\forall (x,y)\in E^2,\ \forall\lambda\in\K,\quad u(\lambda x+y)=\lambda u(x)+u(y)$ ;
+\item $\forall (x,y)\in E^2,\ \forall(\lambda,\mu)\in\K^2,\quad u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)$.
+\end{enumerate}
+\end{propriete}
+\principe{le sens direct vient des deux conditions de la définition ; pour la réciproque, choisir des valeurs particulières des scalaires ou des vecteurs.}
+\renvoipreuve{R402}
+
+% [R404]
+\begin{propriete}{Image d'une combinaison linéaire}{R404}
+Soit $u\in\mathcal{L}(E,F)$. Pour tout $n\in\N^*$, tous $v_1,\dots,v_n\in E$ et tous $\lambda_1,\dots,\lambda_n\in\K$ :
+\[u\Big(\sum_{i=1}^n\lambda_iv_i\Big)=\sum_{i=1}^n\lambda_iu(v_i).\]
+Autrement dit, l'image d'une combinaison linéaire par une application linéaire est la combinaison linéaire des images (récurrence immédiate).
+\end{propriete}
+
+% [R405]
+\begin{encadre}{Vocabulaire}
+Une application linéaire de $E$ dans $F$ est aussi appelée \textbf{morphisme}, ou \textbf{homomorphisme}, d'espaces vectoriels.
+\end{encadre}
+
+% [R406]
+\begin{encadre}{Remarque}
+Si $u\in\mathcal{L}(E,F)$ et si $F_1$ est un sous-espace vectoriel de $E$, alors la restriction $u_{|F_1}$ est une application linéaire de $F_1$ dans $F$.
+\end{encadre}
+
+\subsubsection{Exemples d'applications linéaires}
+
+\renvoiexemple{R407}{une application linéaire de $\R^3$ dans $\R^2$}
+\renvoiexemple{R408}{un contre-exemple, le carré}
+\renvoiexemple{R409}{$X\mapsto AX$, application nulle, identité}
+\renvoiexemple{R410}{la dérivation}
+\renvoiexemple{R411}{l'intégration}
+\renvoiexemple{R412}{la multiplication par $X$}
+\renvoiexemple{R413}{la transposition et la trace}
+\renvoiexemple{R414}{les applications linéaires de $\K$ dans $\K$}
+\renvoiexemple{R415}{l'échange des coordonnées}
+\renvoiexemple{R416}{la dérivation des polynômes}
+\renvoiexemple{R417}{l'évaluation en un point}
+\renvoiexemple{R418}{la limite d'une suite convergente}
+\renvoiexemple{R419}{l'espérance}
+\renvoiexemple{R420}{une application linéaire de $\R^2$ dans $\R^3$}
+\renvoiexemple{R421}{composition et multiplication par un polynôme}
+\renvoiexemple{R422}{l'intégrale sur $[0,1]$}
+\renvoiexemple{R423}{deux applications non linéaires}
+
+\subsubsection{Opérations sur les applications linéaires}
+
+% [R424]
+\begin{thm}{Combinaison linéaire et composée}{R424}
+\begin{itemize}
+\item Toute combinaison linéaire d'applications linéaires de $E$ dans $F$ est une application linéaire de $E$ dans $F$.
+\item Toute composée d'applications linéaires est linéaire.
+\end{itemize}
+\end{thm}
+\principe{vérifier la caractérisation en une seule égalité pour $\lambda u+v$, puis pour $v\circ u$.}
+\renvoipreuve{R426}
+
+% [R425]
+\begin{propriete}{\texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)} est un espace vectoriel}{R425}
+L'ensemble $\mathcal{L}(E,F)$, muni des lois usuelles
+\[\forall x\in E,\quad(u+v)(x)=u(x)+v(x)\qquad\text{et}\qquad(\lambda u)(x)=\lambda u(x),\]
+est un $\K$-espace vectoriel : c'est un sous-espace vectoriel de l'espace $\mathcal{F}(E,F)$ des applications de $E$ dans $F$. En particulier, $\mathcal{L}(E)$ est un sous-espace vectoriel de $\mathcal{F}(E,E)$.
+\end{propriete}
+\principe{$\mathcal{L}(E,F)\subset\mathcal{F}(E,F)$, il contient l'application nulle et il est stable par combinaison linéaire.}
+\renvoipreuve{R426}
+
+% [R427]
+\begin{propriete}{Composée de deux applications linéaires}{R427}
+Si $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$, alors $v\circ u\in\mathcal{L}(E,G)$.
+
+En particulier, la composée de deux endomorphismes de $E$ est un endomorphisme de $E$ : $\circ$ est une loi de composition interne sur $\mathcal{L}(E)$.
+\end{propriete}
+\principe{appliquer successivement la linéarité de $u$, puis celle de $v$.}
+\renvoipreuve{R428}
+
+% [R429]
+\begin{propriete}{Bilinéarité de la composition}{R429}
+Soient $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Les applications
+\[\mathcal{L}(F,G)\longrightarrow\mathcal{L}(E,G),\ w\longmapsto w\circ u\qquad\text{et}\qquad\mathcal{L}(E,F)\longrightarrow\mathcal{L}(E,G),\ w\longmapsto v\circ w\]
+sont linéaires. En particulier, pour $u,u_1,u_2\in\mathcal{L}(E,F)$, $v,v_1,v_2\in\mathcal{L}(F,G)$ et $\lambda\in\K$ :
+\[\begin{aligned}
+v\circ(u_1+u_2)&=v\circ u_1+v\circ u_2,\qquad(v_1+v_2)\circ u=v_1\circ u+v_2\circ u,\\
+(\lambda v)\circ u&=v\circ(\lambda u)=\lambda(v\circ u).
+\end{aligned}\]
+On dit que l'application $(v,u)\longmapsto v\circ u$, de $\mathcal{L}(F,G)\times\mathcal{L}(E,F)$ dans $\mathcal{L}(E,G)$, est \textbf{bilinéaire}.
+\end{propriete}
+\principe{la première linéarité est immédiate par définition des lois ; la seconde découle de la linéarité de $v$.}
+\renvoipreuve{R430}
+
+\renvoiexemple{R431}{une application linéaire par composition}
+\renvoiexemple{R432}{un endomorphisme de $\K[X]$}
+
+% [R433]
+\begin{encadre}{Attention}
+La relation $(v_1+v_2)\circ u=v_1\circ u+v_2\circ u$ est vraie en toute généralité, sans linéarité, alors que la relation $v\circ(u_1+u_2)=v\circ u_1+v\circ u_2$ exige la linéarité de $v$.
+\end{encadre}
+
+\subsubsection{Isomorphismes}
+
+% [R434]
+\begin{defn}{Isomorphisme, automorphisme}{R434}
+On appelle \textbf{isomorphisme} de $E$ sur $F$ toute application linéaire bijective de $E$ sur $F$. On appelle \textbf{automorphisme} de $E$ tout isomorphisme de $E$ sur $E$, c'est-à-dire tout endomorphisme bijectif de $E$.
+\end{defn}
+
+% [R435]
+\begin{defn}{Espaces vectoriels isomorphes}{R435}
+On dit que les $\K$-espaces vectoriels $E$ et $F$ sont \textbf{isomorphes} lorsqu'il existe un isomorphisme de $E$ sur $F$.
+\end{defn}
+
+% [R436]
+\begin{propriete}{Isomorphisme réciproque}{R436}
+Si $u$ est un isomorphisme de $E$ sur $F$, alors $u^{-1}$ est un isomorphisme de $F$ sur $E$, appelé \textbf{isomorphisme réciproque} de $u$.
+\end{propriete}
+\principe{$u^{-1}$ est déjà bijective ; pour la linéarité, écrire les vecteurs de $F$ comme des images par $u$ et utiliser la linéarité de $u$.}
+\renvoipreuve{R437}
+
+\renvoimethode{R438}{montrer qu'une application est un isomorphisme}
+\renvoiexemple{R439}{un isomorphisme de $\R^2$ et sa réciproque}
+
+% [R440]
+\begin{encadre}{Remarque}
+Deux espaces vectoriels isomorphes, à défaut d'être identiques au sens propre, le sont du point de vue vectoriel. Un isomorphisme entre eux est comme un dictionnaire parfait pour passer de l'un à l'autre : toute propriété qui s'exprime en termes de combinaisons linéaires dans l'un des espaces a son analogue dans l'autre. Les isomorphismes préservent la dimension.
+\end{encadre}
+
+\renvoiexemple{R441}{un isomorphisme de $\R^3$ sur $\R_2[X]$}
+\renvoiexemple{R443}{un isomorphisme entre espaces de fonctions}
+
+% [R444]
+\begin{propriete}{Composée d'isomorphismes, relation d'isomorphie}{R444}
+\begin{itemize}
+\item Si $u$ est un isomorphisme de $E$ sur $F$ et $v$ un isomorphisme de $F$ sur $G$, alors $v\circ u$ est un isomorphisme de $E$ sur $G$.
+\item La relation d'isomorphisme entre $\K$-espaces vectoriels est une relation d'équivalence (réflexivité : $\mathrm{id}_E$ est un automorphisme de $E$).
+\end{itemize}
+\end{propriete}
+
+\subsection{Noyau et image}
+
+\subsubsection{Noyau et image d'une application linéaire}
+
+% [R445]
+\begin{defn}{Image et noyau}{R445}
+Soit $u\in\mathcal{L}(E,F)$. On appelle :
+\begin{itemize}
+\item \textbf{image} de $u$ la partie de $F$ : $\mathrm{Im}\,u=u(E)=\{u(x)\mid x\in E\}=\{y\in F\mid\exists x\in E,\ u(x)=y\}$ ;
+\item \textbf{noyau} de $u$ la partie de $E$ : $\mathrm{Ker}\,u=u^{-1}(\{0_F\})=\{x\in E\mid u(x)=0_F\}$.
+\end{itemize}
+\end{defn}
+
+% [R446]
+\begin{propriete}{L'image et le noyau sont des sous-espaces vectoriels}{R446}
+Soit $u\in\mathcal{L}(E,F)$. Alors $\mathrm{Im}\,u$ est un sous-espace vectoriel de $F$ et $\mathrm{Ker}\,u$ est un sous-espace vectoriel de $E$.
+\end{propriete}
+\principe{le noyau contient $0_E$ et il est stable par combinaison linéaire ; l'image est l'image directe du sous-espace vectoriel $E$.}
+\renvoipreuve{R465}
+
+\renvoimethode{R447}{déterminer le noyau d'une application linéaire}
+\renvoiexemple{R448}{un noyau par un système homogène}
+\renvoimethode{R449}{déterminer l'image d'une application linéaire}
+\renvoiexemple{R450}{une image par un système compatible}
+\renvoiexemple{R451}{noyau et image de $(x,y,z)\mapsto(-2x,y+3z)$}
+\renvoiexemple{R452}{noyau de $X\mapsto AX$}
+\renvoiexemple{R453}{un plan passant par l'origine}
+\renvoiexemple{R454}{noyau et image de $(x-y+z,z)$}
+\renvoiexemple{R455}{noyau et image de $P\mapsto XP$}
+\renvoimethode{R456}{montrer qu'une partie est un sous-espace vectoriel}
+\renvoiexemple{R457}{un sous-espace défini par deux équations}
+
+% [R458]
+\begin{propriete}{Noyau et image d'une composée}{R458}
+Soient $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Alors :
+\[\mathrm{Ker}\,u\subset\mathrm{Ker}(v\circ u)\qquad\text{et}\qquad\mathrm{Im}(v\circ u)\subset\mathrm{Im}\,v.\]
+\end{propriete}
+\principe{appliquer $v$ à l'égalité $u(x)=0_F$ ; écrire $(v\circ u)(x)=v(u(x))$.}
+\renvoipreuve{R458}
+
+% [R459]
+\begin{propriete}{Composée nulle}{R459}
+Soient $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Alors :
+\[v\circ u=0_{\mathcal{L}(E,G)}\iff\mathrm{Im}\,u\subset\mathrm{Ker}\,v.\]
+\end{propriete}
+\principe{traduire $v\circ u=0$ par « tout vecteur $u(x)$ appartient à $\mathrm{Ker}\,v$ ».}
+\renvoipreuve{R459}
+
+\renvoiexemple{R460}{l'image d'un endomorphisme de $\R^3$}
+
+% [R461]
+\begin{encadre}{Remarque}
+Le noyau de $u$ est l'ensemble des solutions de l'équation linéaire homogène $u(x)=0_F$, d'inconnue $x\in E$. C'est aussi l'ensemble des vecteurs que $u$ « ne voit pas », car :
+\[\forall x\in E,\ \forall k\in\mathrm{Ker}\,u,\quad u(x+k)=u(x).\]
+\end{encadre}
+
+\renvoiexemple{R462}{noyau de la dérivation des polynômes}
+\renvoiexemple{R463}{noyau de $(2x+y-z,x-y)$}
+
+% [R464]
+\begin{propriete}{Noyau et image d'une restriction}{R464}
+Soient $u\in\mathcal{L}(E,F)$ et $F_1$ un sous-espace vectoriel de $E$. Alors :
+\[\mathrm{Ker}\,u_{|F_1}=F_1\cap\mathrm{Ker}\,u\qquad\text{et}\qquad\mathrm{Im}\,u_{|F_1}=u(F_1).\]
+Attention : en général, $\mathrm{Im}\,u_{|F_1}\neq F_1\cap\mathrm{Im}\,u$, ne serait-ce que parce que $\mathrm{Im}\,u\subset F$ alors que $F_1\subset E$.
+\end{propriete}
+
+\subsubsection{Image directe et image réciproque d'un sous-espace vectoriel}
+
+% [R466]
+\begin{propriete}{Image directe et image réciproque d'un sous-espace vectoriel}{R466}
+Soit $u\in\mathcal{L}(E,F)$.
+\begin{itemize}
+\item Si $F_1$ est un sous-espace vectoriel de $E$, alors l'image directe $u(F_1)$ est un sous-espace vectoriel de $F$.
+\item Si $F_2$ est un sous-espace vectoriel de $F$, alors l'image réciproque $u^{-1}(F_2)=\{x\in E\mid u(x)\in F_2\}$ est un sous-espace vectoriel de $E$.
+\end{itemize}
+\end{propriete}
+\principe{utiliser la caractérisation des sous-espaces vectoriels : présence du vecteur nul et stabilité par combinaison linéaire, à l'aide de la linéarité de $u$.}
+\renvoipreuve{R467}
+
+\subsubsection{Injectivité et surjectivité}
+
+% [R469]
+\begin{thm}{Caractérisation de l'injectivité et de la surjectivité}{R469}
+Soit $u\in\mathcal{L}(E,F)$. Alors :
+\begin{itemize}
+\item $u$ est surjective $\iff\mathrm{Im}\,u=F$ ;
+\item $u$ est injective $\iff\mathrm{Ker}\,u=\{0_E\}$.
+\end{itemize}
+\end{thm}
+\principe{si $u$ est injective, comparer $u(x)$ à $u(0_E)$ ; réciproquement, de $u(x)=u(y)$ tirer $x-y\in\mathrm{Ker}\,u$.}
+\renvoipreuve{R478}
+
+\renvoimethode{R470}{montrer qu'une application linéaire est injective ou surjective}
+\renvoiexemple{R471}{une application surjective et non injective}
+\renvoiexemple{R472}{la multiplication par $X$}
+\renvoiexemple{R473}{la dérivation n'est pas injective}
+\renvoiexemple{R474}{une application différentielle non injective}
+\renvoiexemple{R475}{évaluation d'un polynôme en $n$ points}
+\renvoiexemple{R476}{un endomorphisme injectif de $\mathcal{M}_2(\R)$}
+\renvoiexemple{R477}{la multiplication par la fonction sinus}
+
+\subsection{Endomorphismes}
+
+\subsubsection{Composition et puissances}
+
+% [R480]
+\begin{defn}{Endomorphismes qui commutent}{R480}
+Soient $u,v\in\mathcal{L}(E)$. On dit que $u$ et $v$ \textbf{commutent} lorsque $u\circ v=v\circ u$.
+\end{defn}
+
+% [R481]
+\begin{defn}{Puissances d'un endomorphisme}{R481}
+Soient $u\in\mathcal{L}(E)$ et $k\in\N$. On appelle \textbf{itéré $k$-ième} (ou puissance $k$-ième) de $u$ l'endomorphisme
+\[u^k=\underbrace{u\circ\cdots\circ u}_{k\text{ fois}}\qquad\text{avec la convention }u^0=\mathrm{id}_E.\]
+Pour tous $k,m\in\N$ : $u^{k+m}=u^k\circ u^m$ et $(u^k)^m=u^{km}$.
+\end{defn}
+
+% [R482]
+\begin{defn}{Endomorphisme nilpotent}{R482}
+Soit $u\in\mathcal{L}(E)$. On dit que $u$ est \textbf{nilpotent} lorsqu'il existe $q\in\N^*$ tel que $u^q=0_{\mathcal{L}(E)}$. Le plus petit entier $q\in\N^*$ vérifiant cette relation est appelé l'\textbf{indice de nilpotence} de $u$.
+\end{defn}
+
+% [R483]
+\begin{propriete}{Stabilité de \texorpdfstring{$\mathcal{L}(E)$}{L(E)}}{R483}
+\begin{itemize}
+\item Toute combinaison linéaire d'endomorphismes de $E$ est un endomorphisme de $E$.
+\item La composée de deux endomorphismes de $E$ est un endomorphisme de $E$.
+\end{itemize}
+\end{propriete}
+\principe{c'est le cas particulier $E=F=G$ des opérations sur les applications linéaires.}
+\renvoipreuve{R483}
+
+% [R484]
+\begin{encadre}{Remarque}
+L'identité $\mathrm{id}_E$ est un endomorphisme de $E$ et
+\[\forall u\in\mathcal{L}(E),\quad u\circ\mathrm{id}_E=\mathrm{id}_E\circ u=u.\]
+On dit que $\mathrm{id}_E$ est l'élément neutre de $\mathcal{L}(E)$ pour la composition.
+\end{encadre}
+
+% [R485]
+\begin{encadre}{Attention}
+La composée de deux endomorphismes de $E$ est un endomorphisme de $E$, mais, en général, $u\circ v\neq v\circ u$.
+\end{encadre}
+
+\renvoiexemple{R486}{deux endomorphismes de $\R^2$ qui ne commutent pas}
+
+% [R487]
+\begin{propriete}{Formule du binôme}{R487}
+Soient $u,v\in\mathcal{L}(E)$. Si $u\circ v=v\circ u$, alors :
+\[\forall n\in\N,\qquad(u+v)^n=\sum_{k=0}^n\binom{n}{k}u^k\circ v^{n-k}.\]
+\end{propriete}
+\principe{la démonstration est analogue à celle du cas des nombres réels.}
+\renvoipreuve{R488}
+
+% [R489]
+\begin{propriete}{Factorisation de \texorpdfstring{$u^n-v^n$}{u\textasciicircum n - v\textasciicircum n}}{R489}
+Soient $u,v\in\mathcal{L}(E)$. Si $u\circ v=v\circ u$, alors :
+\[\forall n\in\N^*,\qquad u^n-v^n=(u-v)\circ\sum_{k=0}^{n-1}u^k\circ v^{n-1-k}.\]
+\end{propriete}
+\principe{la démonstration est analogue à celle du cas des nombres réels.}
+\renvoipreuve{R490}
+
+% [R491]
+\begin{encadre}{Attention}
+La composition n'étant pas commutative, il est indispensable, avant d'appliquer la formule du binôme ou la factorisation de $u^n-v^n$, de vérifier que $u$ et $v$ commutent. Pour écrire par exemple $(u+v)\circ(u-v)=u^2-v^2$, il faut pouvoir simplifier $u\circ v$ avec $v\circ u$.
+\end{encadre}
+
+% [R492]
+\begin{propriete}{\texorpdfstring{$\mathcal{L}(E)$}{L(E)} est un anneau}{R492}
+$(\mathcal{L}(E),+,\circ)$ est un anneau, en général non commutatif.
+\end{propriete}
+\principe{$\mathcal{L}(E)$ est un groupe commutatif pour l'addition, stable par composition ; la composition est associative, distributive sur l'addition et admet $\mathrm{id}_E$ pour élément neutre.}
+\renvoipreuve{R493}
+
+% [R494]
+\begin{propriete}{Algèbre \texorpdfstring{$\mathcal{L}(E)$}{L(E)}}{R494}
+\begin{itemize}
+\item $(\mathcal{L}(E),+,\cdot,\circ)$ est une $\K$-algèbre d'élément neutre multiplicatif $\mathrm{id}_E$, non commutative en général.
+\item Le groupe des éléments inversibles de l'anneau $\mathcal{L}(E)$ est $\mathrm{GL}(E)$, l'ensemble des automorphismes de $E$.
+\end{itemize}
+\end{propriete}
+\principe{$\mathcal{L}(E)$ est un espace vectoriel et un anneau, et les scalaires se déplacent dans les composées.}
+\renvoipreuve{R495}
+
+% [R496]
+\begin{encadre}{Notation}
+Pour $u,v\in\mathcal{L}(E)$, on omet souvent le symbole $\circ$ et on écrit $vu$ à la place de $v\circ u$.
+\end{encadre}
+
+\renvoiexemple{R497}{dérivation et multiplication par $X$}
+\renvoiexemple{R498}{la dérivation de $\K_n[X]$ est nilpotente}
+
+\subsubsection{Automorphismes et groupe linéaire}
+
+% [R499]
+\begin{defn}{Groupe linéaire}{R499}
+On appelle \textbf{groupe linéaire} de $E$, et on note $\mathrm{GL}(E)$, l'ensemble des automorphismes de $E$, c'est-à-dire l'ensemble des endomorphismes bijectifs de $E$.
+\end{defn}
+
+% [R500]
+\begin{propriete}{Opérations sur les automorphismes}{R500}
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{id}_E\in\mathrm{GL}(E)$.
+\item Si $u\in\mathrm{GL}(E)$, alors $u^{-1}\in\mathrm{GL}(E)$.
+\item Si $u,v\in\mathrm{GL}(E)$, alors $u\circ v\in\mathrm{GL}(E)$ et $(u\circ v)^{-1}=v^{-1}\circ u^{-1}$.
+\item Si $u\in\mathrm{GL}(E)$, alors, pour tout $k\in\N$, $u^k\in\mathrm{GL}(E)$ et $(u^k)^{-1}=(u^{-1})^k$.
+\end{enumerate}
+Pour $u\in\mathrm{GL}(E)$ et $k\in\N$, l'automorphisme $(u^k)^{-1}$ est noté $u^{-k}$. On a alors, pour tous $k,m\in\Z$ : $u^{k+m}=u^k\circ u^m$ et $(u^k)^m=u^{km}$.
+\end{propriete}
+\principe{la réciproque d'un isomorphisme est un isomorphisme, la composée de bijections est une bijection, et une récurrence donne les puissances.}
+\renvoipreuve{R500}
+
+% [R501]
+\begin{propriete}{Structure de groupe de \texorpdfstring{$\mathrm{GL}(E)$}{GL(E)}}{R501}
+$\mathrm{GL}(E)$, muni de la composition, est un groupe. On l'appelle le \textbf{groupe linéaire} de $E$.
+\end{propriete}
+\principe{c'est le groupe des éléments inversibles de l'anneau $\mathcal{L}(E)$.}
+\renvoipreuve{R501}
+
+\subsubsection{Homothéties}
+
+% [R502]
+\begin{defn}{Homothétie}{R502}
+Soit $\lambda\in\K$. On appelle \textbf{homothétie} de $E$ de rapport $\lambda$ l'endomorphisme $\lambda\,\mathrm{id}_E$, c'est-à-dire l'application $x\longmapsto\lambda x$.
+
+Si $\lambda\neq0$, cette homothétie est un automorphisme de $E$, dont la réciproque est l'homothétie de rapport $\dfrac1\lambda$.
+\end{defn}
+\principe{vérifier que $x\longmapsto\lambda x$ conserve les combinaisons linéaires.}
+\renvoipreuve{R503}
+
+% [R504]
+\begin{defn}{Symétrie centrale}{R504}
+On appelle \textbf{symétrie centrale} (par rapport à l'origine $0_E$) l'application linéaire $E\longrightarrow E$, $x\longmapsto-x$.
+\end{defn}
+
+\renvoimethode{R505}{reconnaître une homothétie}
+
+% [R506]
+\begin{encadre}{Remarque}
+Cas particuliers d'homothéties : pour $\lambda=1$, l'application identité ; pour $\lambda=0$, l'application nulle ; pour $\lambda=-1$, la symétrie centrale.
+\end{encadre}
+
+% [R507]
+\begin{center}\itshape Figure à extraire : L7, page 37, « symétrie centrale $x\mapsto-x$ et homothétie $x\mapsto\lambda x$ »\end{center}
+
+% [R508]
+\begin{encadre}{Remarque}
+Une homothétie commute avec tout endomorphisme. Si $\lambda\neq0$, l'homothétie de rapport $\lambda$ est un automorphisme dont la réciproque est l'homothétie de rapport $\dfrac1\lambda$.
+\end{encadre}
+
+\renvoiexemple{R509}{les endomorphismes en dimension 1}
+
+\subsubsection{Projecteurs}
+
+Dans la suite, on note $p$ un projecteur, et la décomposition d'un vecteur $x\in E$ selon une somme directe $E=F_1\oplus F_2$ s'écrit $x=y+z$, avec $y\in F_1$ et $z\in F_2$.
+
+% [R510]
+\begin{defn}{Projection, ou projecteur}{R510}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$ : $E=F_1\oplus F_2$. On appelle \textbf{projection} (ou \textbf{projecteur}) sur $F_1$ parallèlement à $F_2$ l'application
+\[p:E\longrightarrow E,\qquad x=y+z\longmapsto y\qquad(y\in F_1,\ z\in F_2).\]
+On dit qu'une application $p:E\longrightarrow E$ est une \textbf{projection} (ou un \textbf{projecteur}) lorsqu'il existe deux sous-espaces vectoriels supplémentaires $F_1$ et $F_2$ de $E$ tels que $p$ soit la projection sur $F_1$ parallèlement à $F_2$.
+
+La projection $p$ est un endomorphisme de $E$ qui vérifie $p\circ p=p$.
+\end{defn}
+\principe{décomposer $\lambda x+x'$ selon $F_1\oplus F_2$ pour la linéarité ; remarquer que $p(y)=y$ pour tout $y\in F_1$.}
+\renvoipreuve{R511}
+
+% [R517]
+\begin{center}\itshape Figure à extraire : L7, pages 37 et 41 ; L9, page 11 ; L10, page 9 ; L11, page 17, « projection sur $F_1$ parallèlement à $F_2$ »\end{center}
+
+% [R512]
+\begin{thm}{Caractérisation des projecteurs}{R512}
+Soit $p:E\longrightarrow E$ une application. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $p$ est un projecteur ;
+\item $p$ est linéaire et $p\circ p=p$.
+\end{enumerate}
+Dans ce cas, $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$ et $p$ est la projection sur $\mathrm{Im}\,p=\mathrm{Ker}(p-\mathrm{id}_E)$ parallèlement à $\mathrm{Ker}\,p$.
+\end{thm}
+\principe{pour (ii) $\Rightarrow$ (i), prouver que $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$ à l'aide de la décomposition $x=p(x)+(x-p(x))$.}
+\renvoipreuve{R513}
+
+\renvoimethode{R515}{montrer qu'un endomorphisme est un projecteur et le caractériser}
+\renvoiexemple{R516}{le reste d'une division euclidienne}
+\renvoiexemple{R518}{projection de $\R^3$ sur un plan}
+\renvoiexemple{R520}{projection sur les fonctions paires}
+
+% [R521]
+\begin{propriete}{Noyau et image d'une projection}{R521}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$, et $p$ la projection sur $F_1$ parallèlement à $F_2$. Alors :
+\begin{itemize}
+\item $p$ est un endomorphisme de $E$ ;
+\item $F_1=\mathrm{Im}\,p=\mathrm{Ker}(p-\mathrm{id}_E)=\{x\in E\mid p(x)=x\}$ ;
+\item $F_2=\mathrm{Ker}\,p$.
+\end{itemize}
+\end{propriete}
+\principe{montrer les inclusions $\mathrm{Im}\,p\subset F_1\subset\{x\in E\mid p(x)=x\}\subset\mathrm{Im}\,p$, puis $F_2=\mathrm{Ker}\,p$ par double inclusion.}
+\renvoipreuve{R522}
+
+% [R524]
+\begin{encadre}{Remarque}
+La projection sur $F_1$ parallèlement à $F_2$ est bien définie, car tout vecteur $x\in E$ s'écrit de manière \emph{unique} $x=y+z$ avec $(y,z)\in F_1\times F_2$.
+\end{encadre}
+
+\renvoiexemple{R525}{projection sur une droite de $\R^3$}
+\renvoiexemple{R526}{parties réelle et imaginaire}
+
+% [R527]
+\begin{encadre}{Remarque}
+Cas extrêmes : la projection sur $E$ parallèlement à $\{0_E\}$ est $\mathrm{id}_E$ ; la projection sur $\{0_E\}$ parallèlement à $E$ est l'endomorphisme nul.
+\end{encadre}
+
+% [R528]
+\begin{encadre}{Remarque}
+Si $p$ est le projecteur sur $F_1$ parallèlement à $F_2$, alors $p'=\mathrm{id}_E-p$ est le projecteur sur $F_2$ parallèlement à $F_1$. Les projecteurs $p$ et $p'$ sont dits \textbf{associés}, et :
+\[p+p'=\mathrm{id}_E,\qquad p\circ p'=p'\circ p=0_{\mathcal{L}(E)},\qquad F_1=\mathrm{Im}\,p=\mathrm{Ker}\,p',\qquad F_2=\mathrm{Ker}\,p=\mathrm{Im}\,p'.\]
+\end{encadre}
+
+% [R529]
+\begin{encadre}{Remarque}
+Si $p\in\mathcal{L}(E)$ vérifie $p\circ p=p$, la décomposition d'un vecteur $x\in E$ selon la somme directe $E=\mathrm{Im}\,p\oplus\mathrm{Ker}\,p$ est :
+\[x=\underbrace{p(x)}_{\in\,\mathrm{Im}\,p}+\underbrace{\big(x-p(x)\big)}_{\in\,\mathrm{Ker}\,p}.\]
+\end{encadre}
+
+% [R530]
+\begin{encadre}{Vocabulaire}
+Pour la projection ou la symétrie associée à $E=F_1\oplus F_2$, le sous-espace $F_1$ est appelé la \textbf{base} et le sous-espace $F_2$ la \textbf{direction}. On parle par exemple du projecteur sur $F_1$ de direction $F_2$.
+\end{encadre}
+
+\renvoiexemple{R531}{projection sur un plan, calcul et matrice}
+
+% [R532]
+\begin{encadre}{Remarque}
+Pour tous $u\in\mathcal{L}(E)$ et $\lambda\in\K$ :
+\[\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)=\{x\in E\mid(u-\lambda\,\mathrm{id}_E)(x)=0_E\}=\{x\in E\mid u(x)=\lambda x\}.\]
+\end{encadre}
+
+\renvoiexemple{R533}{troncature des polynômes}
+
+\subsubsection{Symétries}
+
+On conserve les notations $x=y+z$, avec $y\in F_1$ et $z\in F_2$, et $p$ pour le projecteur sur $F_1$ parallèlement à $F_2$.
+
+% [R535]
+\begin{defn}{Symétrie}{R535}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$. On appelle \textbf{symétrie} par rapport à $F_1$ parallèlement à $F_2$ l'application
+\[s:E\longrightarrow E,\qquad x=y+z\longmapsto y-z\qquad(y\in F_1,\ z\in F_2).\]
+On dit qu'une application $s:E\longrightarrow E$ est une \textbf{symétrie} lorsqu'il existe deux sous-espaces vectoriels supplémentaires $F_1$ et $F_2$ de $E$ tels que $s$ soit la symétrie par rapport à $F_1$ parallèlement à $F_2$.
+
+La symétrie $s$ est un automorphisme de $E$ qui vérifie $s\circ s=\mathrm{id}_E$.
+\end{defn}
+
+% [R536]
+\begin{center}\itshape Figure à extraire : L3, page 5 ; L9, page 13 ; L10, page 11 ; L11, page 17, « projection $p(x)$ et symétrique $s(x)$ d'un vecteur $x$ (plan $F_1$, droite $F_2$) »\end{center}
+
+% [R537]
+\begin{thm}{Caractérisation des symétries}{R537}
+On suppose que $\K=\R$ ou $\C$. Soit $s:E\longrightarrow E$ une application. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $s$ est une symétrie ;
+\item $s$ est linéaire et $s\circ s=\mathrm{id}_E$.
+\end{enumerate}
+Dans ce cas, $E=\mathrm{Ker}(s-\mathrm{id}_E)\oplus\mathrm{Ker}(s+\mathrm{id}_E)$ et $s$ est la symétrie par rapport à $\mathrm{Ker}(s-\mathrm{id}_E)$ parallèlement à $\mathrm{Ker}(s+\mathrm{id}_E)$.
+\end{thm}
+\principe{se ramener à la caractérisation des projecteurs grâce à l'application $p=\frac12(s+\mathrm{id}_E)$.}
+\renvoipreuve{R538}
+
+\renvoimethode{R540}{montrer qu'un endomorphisme est une symétrie et la caractériser}
+
+% [R541]
+\begin{encadre}{Remarque}
+Si $p$ est la projection sur $F_1$ parallèlement à $F_2$, $p'$ la projection sur $F_2$ parallèlement à $F_1$ et $s$ la symétrie par rapport à $F_1$ parallèlement à $F_2$, alors :
+\[p+p'=\mathrm{id}_E,\qquad p\circ p'=p'\circ p=0_{\mathcal{L}(E)},\qquad s=2p-\mathrm{id}_E,\qquad p=\tfrac12(s+\mathrm{id}_E).\]
+Ainsi, une application $s:E\longrightarrow E$ est la symétrie par rapport à $F_1$ parallèlement à $F_2$ si et seulement si $s=2p-\mathrm{id}_E$.
+\end{encadre}
+\renvoipreuve{R541}
+
+% [R551]
+\begin{center}\itshape Figure à extraire : L11, page 19, « lien entre les projections $p$ et $p'$ et la symétrie $s$ (plan $F_1$, droite $F_2$) »\end{center}
+
+\renvoiexemple{R542}{trois symétries usuelles}
+
+% [R543]
+\begin{propriete}{Propriétés d'une symétrie}{R543}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$, et $s$ la symétrie par rapport à $F_1$ parallèlement à $F_2$. Alors :
+\begin{itemize}
+\item $s$ est linéaire ;
+\item $F_1=\mathrm{Ker}(s-\mathrm{id}_E)=\{x\in E\mid s(x)=x\}$ ;
+\item $F_2=\mathrm{Ker}(s+\mathrm{id}_E)=\{x\in E\mid s(x)=-x\}$.
+\end{itemize}
+\end{propriete}
+\principe{utiliser la relation $s=2p-\mathrm{id}_E$ entre $s$ et le projecteur $p$ sur $F_1$ parallèlement à $F_2$.}
+\renvoipreuve{R544}
+
+\renvoiexemple{R545}{l'échange des coordonnées dans $\K^2$}
+\renvoimethode{R546}{montrer que deux sous-espaces vectoriels sont supplémentaires}
+\renvoiexemple{R547}{la transposition, matrices symétriques et antisymétriques}
+
+% [R548]
+\begin{corol}{Une symétrie est un automorphisme}{R548}
+Toute symétrie $s$ de $E$ est un automorphisme de $E$, et $s^{-1}=s$.
+\end{corol}
+\principe{$s$ est linéaire et $s\circ s=\mathrm{id}_E$.}
+\renvoipreuve{R548}
+
+\renvoiexemple{R550}{fonctions paires et impaires}
+
+\subsubsection{Sous-espaces stables et polynômes d'un endomorphisme}
+
+Dans ce point, $P$ désigne un polynôme (dans d'autres points du cours, la lettre $P$ désigne une matrice de passage).
+
+% [R552]
+\begin{defn}{Polynômes en un endomorphisme (hors programme PTSI et PT)}{R552}
+Soit $u\in\mathcal{L}(E)$. Pour $P=\displaystyle\sum_{k=0}^da_kX^k\in\K[X]$, on définit, comme pour une matrice carrée, le \textbf{polynôme en $u$} :
+\[P(u)=\sum_{k=0}^da_ku^k\qquad\text{avec }u^0=\mathrm{id}_E.\]
+L'ensemble des polynômes en $u$ est noté $\K[u]$.
+\end{defn}
+
+% [R553]
+\begin{defn}{Polynôme annulateur (hors programme PTSI et PT)}{R553}
+Soit $u\in\mathcal{L}(E)$. On appelle \textbf{polynôme annulateur} de $u$ tout polynôme $P\in\K[X]$ tel que $P(u)=0_{\mathcal{L}(E)}$.
+
+Par exemple, les projecteurs sont annulés par $X^2-X=X(X-1)$ et les symétries par $X^2-1=(X-1)(X+1)$.
+\end{defn}
+
+% [R556]
+\begin{encadre}{Notations (hors programme PTSI et PT)}
+Soient $u\in\mathcal{L}(E)$, $x\in E$ et $P,Q\in\K[X]$.
+\begin{itemize}
+\item $P(u)$ est un endomorphisme de $E$, et $P(u)(x)$ est l'image du vecteur $x$ par $P(u)$ : c'est un vecteur de $E$.
+\item La notation $P(u(x))$ n'a en revanche aucun sens, car on ne sait pas calculer les puissances d'un vecteur dans un espace vectoriel abstrait.
+\item L'application $P\longmapsto P(u)$ est un morphisme d'algèbres de $\K[X]$ dans $\K[u]\subset\mathcal{L}(E)$. Ainsi $(PQ)(u)=P(u)\circ Q(u)$, et $P(u)$ et $Q(u)$ commutent.
+\end{itemize}
+\end{encadre}
+
+% [R554]
+\begin{propriete}{Commutation et sous-espaces stables}{R554}
+Soient $u,v\in\mathcal{L}(E)$. Si $u$ et $v$ commutent, alors $\mathrm{Im}\,v$ et $\mathrm{Ker}\,v$ sont stables par $u$ :
+\[u(\mathrm{Im}\,v)\subset\mathrm{Im}\,v\qquad\text{et}\qquad u(\mathrm{Ker}\,v)\subset\mathrm{Ker}\,v.\]
+\end{propriete}
+\principe{pour $x\in\mathrm{Ker}\,v$, calculer $v(u(x))$ ; pour $y=v(x)$, écrire $u(y)=v(u(x))$.}
+\renvoipreuve{R555}
+
+% [R557]
+\begin{thm}{Lemme de décomposition des noyaux (hors programme PTSI et PT)}{R557}
+Soient $u\in\mathcal{L}(E)$ et $P_1,\dots,P_m\in\K[X]$ des polynômes deux à deux premiers entre eux. Alors :
+\[\mathrm{Ker}\,(P_1\cdots P_m)(u)=\bigoplus_{i=1}^m\mathrm{Ker}\,P_i(u).\]
+En particulier, si $P_1\cdots P_m$ annule $u$, alors $E=\mathrm{Ker}\,P_1(u)\oplus\cdots\oplus\mathrm{Ker}\,P_m(u)$.
+\end{thm}
+\principe{traiter d'abord deux polynômes grâce à une relation de Bézout $U_1P_1+U_2P_2=1$, puis le cas général avec les produits $Q_i$ de tous les polynômes sauf $P_i$.}
+\renvoipreuve{R558}
+
+\renvoiexemple{R559}{une équation différentielle (hors programme PTSI et PT)}
+
+% [R560]
+\begin{encadre}{Remarque}
+Soient $u\in\mathcal{L}(E)$ et $x\in E$. Le sous-espace $\mathrm{Vect}\big(u^i(x)\big)_{i\in\N}$ est stable par $u$.
+
+Si un sous-espace vectoriel $F_1$ de $E$ est stable par $u$, alors la restriction de $u$ à $F_1$ est encore un endomorphisme, mais de $F_1$. De nombreux résultats d'algèbre linéaire se démontrent ainsi par récurrence sur la dimension.
+\end{encadre}
+
+% [R561]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Pour tout $u\in\mathcal{L}(E)$ et tout $P\in\K[X]$, $\mathrm{Ker}\,P(u)$ et $\mathrm{Im}\,P(u)$ sont stables par $u$, car $u$ et $P(u)$ commutent.
+\end{encadre}
+
+\subsection{Détermination d'une application linéaire}
+
+\subsubsection{Détermination par l'image d'une base}
+
+% [R562]
+\begin{thm}{Détermination par l'image d'une base}{R562}
+Soient $\mathcal{B}=(e_i)_{i\in I}$ une base de $E$ et $(y_i)_{i\in I}$ une famille quelconque de vecteurs de $F$ (indexée par le même ensemble). Alors il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[\forall i\in I,\quad u(e_i)=y_i.\]
+On dit qu'une application linéaire est caractérisée par l'image d'une base. Aucune hypothèse n'est faite sur la dimension de $F$.
+\end{thm}
+\principe{analyse-synthèse : la linéarité impose la valeur de $u(x)$ à partir des coordonnées de $x$ ; on vérifie ensuite que la formule obtenue convient.}
+\renvoipreuve{R563}
+
+\renvoimethode{R565}{définir ou comparer des applications linéaires avec une base}
+\renvoiexemple{R566}{la formule de Taylor pour les polynômes}
+\renvoiexemple{R567}{une application retrouvée par les images d'une base}
+\renvoiexemple{R568}{une application de $\R^n$ dans $\R[X]$}
+
+\subsubsection{Image d'une famille de vecteurs}
+
+% [R573]
+\begin{propriete}{Image d'un sous-espace engendré}{R573}
+Soient $u\in\mathcal{L}(E,F)$ et $(e_i)_{i\in I}$ une famille de vecteurs de $E$. La famille $\big(u(e_i)\big)_{i\in I}$ est appelée \textbf{image par $u$} de la famille $(e_i)_{i\in I}$, et :
+\[u\big(\mathrm{Vect}\,(e_i)_{i\in I}\big)=\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}.\]
+Plus généralement, pour toute partie $S$ de $E$ : $u\big(\mathrm{Vect}(S)\big)=\mathrm{Vect}\big(u(S)\big)$.
+\end{propriete}
+\principe{par linéarité, l'image de l'ensemble des combinaisons linéaires d'une famille est l'ensemble des combinaisons linéaires de la famille image.}
+\renvoipreuve{R574}
+
+% [R571]
+\begin{propriete}{Image d'une famille génératrice}{R571}
+Soit $u\in\mathcal{L}(E,F)$. Si $(e_i)_{i\in I}$ est une famille génératrice de $E$, alors $\big(u(e_i)\big)_{i\in I}$ est une famille génératrice de $\mathrm{Im}\,u$ :
+\[\mathrm{Im}\,u=\mathrm{Vect}\,\big(u(e_i)\big)_{i\in I}.\]
+\end{propriete}
+\principe{écrire $\mathrm{Im}\,u=u(E)=u\big(\mathrm{Vect}\,(e_i)_{i\in I}\big)$.}
+\renvoipreuve{R572}
+
+% [R576]
+\begin{corol}{Surjectivité et famille génératrice}{R576}
+Soit $u\in\mathcal{L}(E,F)$.
+\begin{itemize}
+\item Si l'image d'une famille génératrice de $E$ est génératrice de $F$, alors $u$ est surjective.
+\item Si $u$ est surjective, alors l'image de toute famille génératrice de $E$ est génératrice de $F$.
+\end{itemize}
+\end{corol}
+\principe{la surjectivité de $u$ se traduit par $\mathrm{Im}\,u=F$.}
+\renvoipreuve{R576}
+
+% [R577]
+\begin{propriete}{Image d'une famille libre}{R577}
+Soit $u\in\mathcal{L}(E,F)$. Si $u$ est injective, alors l'image par $u$ de toute famille libre de $E$ est une famille libre de $F$.
+\end{propriete}
+\principe{partir d'une combinaison linéaire nulle des images, utiliser $\mathrm{Ker}\,u=\{0_E\}$, puis la liberté de la famille.}
+\renvoipreuve{R578}
+
+% [R569]
+\begin{propriete}{Injectivité, surjectivité, bijectivité et image d'une base}{R569}
+Soient $u\in\mathcal{L}(E,F)$ et $\mathcal{B}=(e_i)_{i\in I}$ une base de $E$. Alors :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est injective si et seulement si la famille $\big(u(e_i)\big)_{i\in I}$ est libre ;
+\item $u$ est surjective si et seulement si la famille $\big(u(e_i)\big)_{i\in I}$ est génératrice de $F$ ;
+\item $u$ est un isomorphisme de $E$ sur $F$ si et seulement si la famille $\big(u(e_i)\big)_{i\in I}$ est une base de $F$.
+\end{enumerate}
+\end{propriete}
+\principe{(i) image d'une famille libre et étude du noyau avec les coordonnées ; (ii) $\mathrm{Im}\,u$ est engendrée par les $u(e_i)$ ; (iii) réunir les deux.}
+\renvoipreuve{R570}
+
+\renvoiexemple{R579}{évaluation en $n$ points et polynômes de Lagrange}
+\renvoiexemple{R580}{une base de l'image}
+\renvoiexemple{R581}{image de la dérivation sur $\K_n[X]$}
+
+% [R582]
+\begin{propriete}{Application associée à une famille finie}{R582}
+Soient $v_1,\dots,v_p\in E$ et
+\[u:\K^p\longrightarrow E,\qquad(x_1,\dots,x_p)\longmapsto x_1v_1+\cdots+x_pv_p.\]
+L'application $u$ est l'unique application linéaire de $\K^p$ dans $E$ qui envoie la base canonique de $\K^p$ sur la famille $(v_1,\dots,v_p)$. De plus :
+\begin{itemize}
+\item $u$ est surjective si et seulement si $(v_1,\dots,v_p)$ engendre $E$ ;
+\item $u$ est injective si et seulement si $(v_1,\dots,v_p)$ est libre ;
+\item $u$ est bijective si et seulement si $(v_1,\dots,v_p)$ est une base de $E$.
+\end{itemize}
+\end{propriete}
+\principe{traduire la surjectivité par l'existence d'une décomposition et l'injectivité par $\mathrm{Ker}\,u=\{0\}$.}
+\renvoipreuve{R582}
+
+\subsubsection{Détermination par une somme directe}
+
+Dans ce point, la décomposition selon $E=F_1\oplus F_2$ s'écrit $x=y+z$, avec $y\in F_1$ et $z\in F_2$.
+
+% [R583]
+\begin{thm}{Détermination par deux sous-espaces supplémentaires}{R583}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$. Pour tout $v\in\mathcal{L}(F_1,F)$ et tout $w\in\mathcal{L}(F_2,F)$, il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[u_{|F_1}=v\qquad\text{et}\qquad u_{|F_2}=w.\]
+\end{thm}
+\principe{analyse-synthèse à partir de la décomposition $x=y+z$, avec $(y,z)\in F_1\times F_2$.}
+\renvoipreuve{R584}
+
+\renvoimethode{R585}{définir ou comparer des applications linéaires sur deux sous-espaces supplémentaires}
+\renvoiexemple{R586}{projecteurs et symétries vus par leurs restrictions}
+
+% [R587]
+\begin{propriete}{Détermination par une somme directe de plusieurs sous-espaces}{R587}
+Soient $F_1,\dots,F_m$ des sous-espaces vectoriels de $E$ tels que $E=F_1\oplus\cdots\oplus F_m$, et $u_i\in\mathcal{L}(F_i,F)$ pour tout $i\in\intn{1}{m}$. Alors il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[\forall i\in\intn{1}{m},\quad u_{|F_i}=u_i.\]
+\end{propriete}
+\principe{analyse-synthèse : tout vecteur s'écrit d'une seule façon $x=x_1+\cdots+x_m$ avec $x_i\in F_i$, d'où $u(x)=u_1(x_1)+\cdots+u_m(x_m)$.}
+\renvoipreuve{R588}
+
+\renvoiexemple{R589}{une application de $\R_4[X]$ dans $\R_2[X]$}
+
+\subsection{Formes linéaires et hyperplans}
+
+\subsubsection{Formes linéaires}
+
+% [R590]
+\begin{defn}{Forme linéaire}{R590}
+On appelle \textbf{forme linéaire sur $E$} toute application linéaire de $E$ dans $\K$. L'ensemble des formes linéaires sur $E$ est $\mathcal{L}(E,\K)$.
+\end{defn}
+
+% [R591]
+\begin{defn}{Dual}{R591}
+Le $\K$-espace vectoriel $\mathcal{L}(E,\K)$ des formes linéaires sur $E$ est appelé le \textbf{dual} de $E$ et noté $E^*$.
+\end{defn}
+
+\renvoiexemple{R592}{des formes linéaires usuelles}
+
+% [R593]
+\begin{propriete}{Une forme linéaire non nulle est surjective}{R593}
+Toute forme linéaire $\varphi\in E^*$ est nulle ou surjective sur $\K$.
+\end{propriete}
+\principe{si $\varphi(x)\neq0$, atteindre tout scalaire avec un multiple de $x$.}
+\renvoipreuve{R593}
+
+\subsubsection{Formes linéaires coordonnées}
+
+% [R594]
+\begin{defn}{Formes linéaires coordonnées}{R594}
+Soit $\mathcal{B}=(e_j)_{j\in I}$ une base de $E$. Pour tout $i\in I$, on appelle \textbf{forme linéaire coordonnée} d'indice $i$ relative à la base $\mathcal{B}$, et on note $e_i^*$, l'unique forme linéaire sur $E$ telle que :
+\[e_i^*(e_i)=1\qquad\text{et}\qquad\forall j\in I\setminus\{i\},\ e_i^*(e_j)=0.\]
+\end{defn}
+
+% [R595]
+\begin{encadre}{Remarque}
+Pour chaque $i\in I$, il y a bien existence et unicité de l'application linéaire $e_i^*$, qui est définie par les images des vecteurs de la base $\mathcal{B}$.
+\end{encadre}
+
+% [R596]
+\begin{propriete}{La forme coordonnée donne la coordonnée}{R596}
+Soit $\mathcal{B}=(e_i)_{i\in I}$ une base de $E$. Pour tout $i\in I$, la forme linéaire $e_i^*$ associe à tout vecteur de $E$ sa coordonnée d'indice $i$ dans la base $\mathcal{B}$. Ainsi :
+\[\forall x\in E,\quad x=\sum_{i\in I}e_i^*(x)\,e_i.\]
+\end{propriete}
+\principe{appliquer $e_i^*$ à la décomposition de $x$ dans la base et utiliser les valeurs $e_i^*(e_j)$.}
+\renvoipreuve{R597}
+
+\renvoiexemple{R599}{la base canonique de $\K[X]$}
+\renvoiexemple{R600}{les bases canoniques de $\R^n$ et de $\R_n[X]$}
+
+\subsubsection{Hyperplans}
+
+% [R601]
+\begin{defn}{Hyperplan}{R601}
+On appelle \textbf{hyperplan} (vectoriel) de $E$ tout sous-espace vectoriel de $E$ qui est le noyau d'une forme linéaire \emph{non nulle} sur $E$. Aucune hypothèse de dimension finie n'est nécessaire.
+\end{defn}
+
+\renvoiexemple{R602}{un plan de $\R^3$, des polynômes ayant une racine donnée}
+
+% [R603]
+\begin{propriete}{Caractérisation des hyperplans}{R603}
+Soit $H$ un sous-espace vectoriel de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $H$ est un hyperplan de $E$ ;
+\item il existe une droite vectorielle $D$ de $E$ telle que $E=H\oplus D$.
+\end{enumerate}
+En particulier, si $E$ est de dimension finie $n\geqslant1$, les hyperplans de $E$ sont les sous-espaces vectoriels de $E$ de dimension $n-1$.
+\end{propriete}
+\principe{(i) $\Rightarrow$ (ii) : si $a\notin H$, la droite $\mathrm{Vect}(a)$ convient ; (ii) $\Rightarrow$ (i) : construire une forme linéaire par ses restrictions à $H$ et à $D$.}
+\renvoipreuve{R604}
+
+% [R613]
+\begin{center}\itshape Figure à extraire : L11, page 21, « hyperplan $H=\mathrm{Ker}\,\varphi$ et droite supplémentaire : $E=H\oplus\mathrm{Vect}(a)$ »\end{center}
+
+\renvoiexemple{R605}{$\R$, hyperplan de $\C$}
+
+% [R606]
+\begin{propriete}{Droites supplémentaires d'un hyperplan}{R606}
+Soient $H$ un hyperplan de $E$ et $D$ une droite vectorielle de $E$. Si $D$ n'est pas incluse dans $H$, alors $E=H\oplus D$.
+\end{propriete}
+\principe{un vecteur directeur $a$ de $D$ n'appartient pas à $H$ : reprendre la démonstration de la caractérisation des hyperplans.}
+\renvoipreuve{R606}
+
+\renvoiexemple{R607}{des supplémentaires d'un hyperplan}
+
+% [R608]
+\begin{propriete}{Formes linéaires de même noyau}{R608}
+Soient $\varphi,\psi\in E^*$ deux formes linéaires non nulles. Si $\mathrm{Ker}\,\varphi=\mathrm{Ker}\,\psi$, alors il existe $\lambda\in\K^*$ tel que $\psi=\lambda\varphi$.
+
+Ainsi, si $H$ est un hyperplan de $E$, les formes linéaires (non nulles) de noyau $H$ sont toutes colinéaires.
+\end{propriete}
+\principe{choisir $a$ tel que $\varphi(a)\neq0$, poser $\lambda=\psi(a)/\varphi(a)$, et montrer que $\psi$ et $\lambda\varphi$ coïncident sur $\mathrm{Ker}\,\varphi$ et sur $\mathrm{Vect}(a)$.}
+\renvoipreuve{R609}
+
+% [R611]
+\begin{encadre}{Remarque}
+Le noyau de la forme linéaire nulle $x\longmapsto0_E$ est $E$ tout entier. On précise donc « non nulle » dans la définition d'un hyperplan, pour éviter que $E$ lui-même soit un hyperplan de $E$.
+\end{encadre}
+
+\renvoiexemple{R612}{des hyperplans dans divers espaces}

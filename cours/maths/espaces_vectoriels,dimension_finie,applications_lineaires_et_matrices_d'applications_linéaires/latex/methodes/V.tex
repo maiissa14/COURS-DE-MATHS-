@@ -1,0 +1,121 @@
+\partieannexe{V}{Applications linéaires}
+
+% [R396]
+\begin{methode}{Montrer qu'une application est linéaire ou est un endomorphisme}{R396}
+\seraccrocheA{V.A.1}
+\Pour montrer qu'une application $u:E\longrightarrow F$ est linéaire :
+\begin{enumerate}
+\item On peut parfois utiliser les théorèmes d'opérations : $u$ est-elle une combinaison linéaire d'applications linéaires ? une composée d'applications linéaires ? la réciproque d'un isomorphisme ?
+\item Sinon, on revient à la définition : on prend $x,y\in E$ et $\lambda,\mu\in\K$, et on montre que $u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)$. Il suffit aussi de montrer que $u(\lambda x+y)=\lambda u(x)+u(y)$.
+\end{enumerate}
+Dans la très grande majorité des cas, on utilise l'une de ces deux égalités.
+
+\Pour montrer que $u$ est un endomorphisme de $E$ :
+\begin{enumerate}
+\item vérifier que $u$ est bien définie de $E$ dans lui-même, c'est-à-dire que $u(x)\in E$ pour tout $x\in E$ ;
+\item vérifier que $u$ est linéaire, comme ci-dessus.
+\end{enumerate}
+\end{methode}
+
+% [R438]
+\begin{methode}{Montrer qu'une application est un isomorphisme}{R438}
+\seraccrocheA{V.A.4}
+\Pour montrer que $u:E\longrightarrow F$ est un isomorphisme :
+\begin{enumerate}
+\item montrer que $u$ est linéaire ;
+\item montrer que $u$ est bijective, au choix :
+\begin{itemize}
+\item en montrant que $u$ est injective et surjective (méthode M\ref{me:R470}) ;
+\item avec le point de vue des équations : pour tout $y\in F$, l'équation $u(x)=y$ admet une unique solution dans $E$ ;
+\item avec la réciproque : trouver $v:F\longrightarrow E$ telle que $v\circ u=\mathrm{id}_E$ et $u\circ v=\mathrm{id}_F$.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R447]
+\begin{methode}{Déterminer le noyau d'une application linéaire}{R447}
+\seraccrocheA{V.B.1}
+\Pour déterminer $\mathrm{Ker}\,u$, où $u\in\mathcal{L}(E,F)$ : un vecteur $x\in E$ appartient à $\mathrm{Ker}\,u$ si et seulement si $x$ est solution de l'équation $u(x)=0_F$.
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système linéaire homogène.
+\item On le résout par la méthode du pivot de Gauss : on obtient une famille génératrice de $\mathrm{Ker}\,u$.
+\end{enumerate}
+\end{methode}
+
+% [R449]
+\begin{methode}{Déterminer l'image d'une application linéaire}{R449}
+\seraccrocheA{V.B.1}
+\Pour déterminer $\mathrm{Im}\,u$, où $u\in\mathcal{L}(E,F)$ : un vecteur $y\in F$ appartient à $\mathrm{Im}\,u$ si et seulement s'il existe $x\in E$ solution de l'équation $u(x)=y$.
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système linéaire, qu'on échelonne par la méthode du pivot de Gauss.
+\item Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si et seulement si le système obtenu est compatible, c'est-à-dire si toutes les équations auxiliaires sont vérifiées.
+\end{enumerate}
+\end{methode}
+
+% [R456]
+\begin{methode}{Montrer qu'une partie est un sous-espace vectoriel par un noyau ou une image}{R456}
+\seraccrocheA{V.B.1}
+\Pour montrer qu'une partie est un sous-espace vectoriel, il peut être efficace de montrer que c'est le noyau ou l'image d'une application linéaire.
+\end{methode}
+
+% [R470]
+\begin{methode}{Montrer qu'une application linéaire est injective ou surjective}{R470}
+\seraccrocheA{V.B.3}
+\Pour montrer que $u\in\mathcal{L}(E,F)$ est injective, on utilise systématiquement le noyau : $u$ est injective si et seulement si $\mathrm{Ker}\,u=\{0_E\}$. Comme $\{0_E\}\subset\mathrm{Ker}\,u$, il suffit de montrer :
+\[\forall x\in E,\quad u(x)=0_F\implies x=0_E.\]
+On prend donc $x\in\mathrm{Ker}\,u$ et on montre que $x=0_E$.
+
+\Pour montrer que $u$ est surjective, on peut montrer que $\mathrm{Im}\,u=F$.
+\end{methode}
+
+% [R505]
+\begin{methode}{Reconnaître une homothétie}{R505}
+\seraccrocheA{V.C.3}
+\Pour montrer qu'un endomorphisme $u$ de $E$ est une homothétie, on montre qu'il existe un scalaire $\lambda\in\K$ tel que $\forall x\in E,\ u(x)=\lambda x$. On peut même se contenter de prouver que, pour chaque $x\in E$, $u(x)$ est colinéaire à $x$.
+\end{methode}
+
+% [R515]
+\begin{methode}{Montrer qu'un endomorphisme est un projecteur et le caractériser}{R515}
+\seraccrocheA{V.C.4}
+\Pour caractériser un projecteur $p\in\mathcal{L}(E)$ :
+\begin{enumerate}
+\item vérifier que $p\circ p=p$ : prendre $x\in E$ quelconque et montrer que $p(p(x))=p(x)$ ;
+\item déterminer les éléments caractéristiques : $\mathrm{Ker}\,p$ et $\mathrm{Im}\,p=\mathrm{Ker}(p-\mathrm{id}_E)$ ;
+\item conclure : $p$ est la projection sur $\mathrm{Im}\,p$ parallèlement à $\mathrm{Ker}\,p$ (avec $\mathrm{Ker}\,p\oplus\mathrm{Im}\,p=E$).
+\end{enumerate}
+\end{methode}
+
+% [R540]
+\begin{methode}{Montrer qu'un endomorphisme est une symétrie et la caractériser}{R540}
+\seraccrocheA{V.C.5}
+\Pour caractériser une symétrie $s\in\mathcal{L}(E)$ :
+\begin{enumerate}
+\item vérifier que $s\circ s=\mathrm{id}_E$ : prendre $x\in E$ quelconque et montrer que $s(s(x))=x$ ;
+\item déterminer les éléments caractéristiques : l'ensemble $F_1$ des $x\in E$ tels que $s(x)=x$, et l'ensemble $F_2$ des $x\in E$ tels que $s(x)=-x$ ;
+\item conclure : $s$ est la symétrie par rapport à $F_1$ parallèlement à $F_2$ (avec $F_1\oplus F_2=E$).
+\end{enumerate}
+\end{methode}
+
+% [R546]
+\begin{methode}{Montrer que deux sous-espaces vectoriels sont supplémentaires avec un projecteur ou une symétrie}{R546}
+\seraccrocheA{V.C.5}
+\Pour montrer que deux sous-espaces vectoriels sont supplémentaires, il peut être efficace de montrer que ce sont le noyau et l'image d'un projecteur, ou bien les noyaux de $s-\mathrm{id}_E$ et de $s+\mathrm{id}_E$, où $s$ est une symétrie.
+\end{methode}
+
+% [R565]
+\begin{methode}{Définir ou comparer des applications linéaires avec une base}{R565}
+\seraccrocheA{V.D.1}
+\Pour définir une application linéaire partant d'un espace vectoriel $E$ possédant une base $\mathcal{B}=(e_i)_{i\in I}$, il suffit de donner les images des vecteurs de cette base.
+
+\Pour prouver que $u,v\in\mathcal{L}(E,F)$ sont égales, il suffit de montrer qu'elles coïncident sur une base $\mathcal{B}$ de $E$. En particulier, $u=0$ si et seulement si $\forall i\in I,\ u(e_i)=0_F$.
+
+Un énoncé peut ainsi commencer par : « Soit $E$ un $\R$-espace vectoriel de dimension 2, de base $(e_1,e_2)$. On note $u$ l'unique endomorphisme de $E$ défini par $u(e_1)=e_2$ et $u(e_2)=e_1+e_2$. »
+\end{methode}
+
+% [R585]
+\begin{methode}{Définir ou comparer des applications linéaires sur deux sous-espaces supplémentaires}{R585}
+\seraccrocheA{V.D.3}
+\Pour définir une application linéaire sur $E$, il suffit de la définir sur deux sous-espaces vectoriels supplémentaires de $E$.
+
+\Pour montrer que deux applications linéaires définies sur $E$ sont égales, il suffit qu'elles coïncident sur deux sous-espaces vectoriels supplémentaires de $E$.
+\end{methode}

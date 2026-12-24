@@ -1,0 +1,507 @@
+\partieannexe{V}{Applications linéaires}
+
+% [R397]
+\exemple{Une application linéaire de $\R^3$ dans $\R^2$}{R397}
+Soit $u:\R^3\longrightarrow\R^2$ définie par $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,\;x_1+x_2+x_3)$. Montrons que $u$ est linéaire. Soient $x=(x_1,x_2,x_3)$, $y=(y_1,y_2,y_3)\in\R^3$ et $\lambda,\mu\in\R$. On a $\lambda x+\mu y=(\lambda x_1+\mu y_1,\lambda x_2+\mu y_2,\lambda x_3+\mu y_3)$, donc :
+\[\begin{aligned}
+u(\lambda x+\mu y)&=\big(3(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)-(\lambda x_3+\mu y_3),\\
+&\qquad(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)+(\lambda x_3+\mu y_3)\big)\\
+&=(3\lambda x_1+\lambda x_2-\lambda x_3)+(3\mu y_1+\mu y_2-\mu y_3)\\
+&=\lambda\,(3x_1+x_2-x_3,\;x_1+x_2+x_3)+\mu\,(3y_1+y_2-y_3,\;y_1+y_2+y_3)\\
+&=\lambda u(x)+\mu u(y).
+\end{aligned}\]
+Ceci étant vrai pour tous $x,y\in\R^3$ et $\lambda,\mu\in\R$, $u$ est linéaire.
+
+% [R407]
+\exemple{Une application linéaire de $\R^3$ dans $\R^2$}{R407}
+L'application $u:\R^3\longrightarrow\R^2$, $(x,y,z)\longmapsto(-2x,y+3z)$ est linéaire. En effet, soient $a=(x,y,z)$, $b=(x',y',z')\in\R^3$ et $\lambda\in\R$ :
+\[\begin{aligned}
+u(a+b)&=\big(-2(x+x'),\,y+y'+3(z+z')\big)=(-2x,y+3z)+(-2x',y'+3z')=u(a)+u(b),\\
+u(\lambda a)&=(-2\lambda x,\lambda y+3\lambda z)=\lambda(-2x,y+3z)=\lambda u(a).
+\end{aligned}\]
+
+% [R408]
+\exemple{Contre-exemple : le carré}{R408}
+Soit $f:\R\longrightarrow\R$ définie par $f(x)=x^2$. On a $f(1)=1$ et $f(2)=4$, donc $f(2)\neq2f(1)$ : l'égalité $f(\lambda x)=\lambda f(x)$ n'est pas vérifiée pour tous $\lambda,x$. Donc $f$ n'est pas linéaire. On n'a pas non plus $f(x+x')=f(x)+f(x')$ dès que $xx'\neq0$.
+
+% [R409]
+\exemple{$X\mapsto AX$, application nulle, identité}{R409}
+\begin{itemize}
+\item Pour $A\in\mathcal{M}_{n,p}(\K)$, les propriétés du produit matriciel assurent que l'application $\widehat{A}:\mathcal{M}_{p,1}(\K)\longrightarrow\mathcal{M}_{n,1}(\K)$, $X\longmapsto AX$, est linéaire.
+\item L'application nulle $0_{\mathcal{L}(E,F)}$, définie par $x\longmapsto0_F$, est linéaire.
+\item L'identité $\mathrm{id}_E:x\longmapsto x$ est un endomorphisme de $E$ qui, de plus, est bijectif : c'est un automorphisme de $E$.
+\end{itemize}
+
+% [R410]
+\exemple{La dérivation}{R410}
+La dérivation $f\longmapsto f'$ est linéaire, car $(\lambda f+\mu g)'=\lambda f'+\mu g'$. Elle définit :
+\begin{itemize}
+\item une application linéaire de $\mathcal{C}^1(\R,\K)$ dans $\mathcal{C}^0(\R,\K)$ ;
+\item un endomorphisme de $\mathcal{C}^\infty(\R,\K)$.
+\end{itemize}
+Plus généralement, pour tout intervalle $J$, l'application $f\longmapsto f'$ est linéaire de l'espace $\mathcal{D}(J,\R)$ des fonctions dérivables sur $J$ dans $\mathcal{F}(\R,\R)$, ou de $\mathcal{C}^1(J,\R)$ dans $\mathcal{C}(J,\R)$, et c'est un endomorphisme de $\mathcal{C}^\infty(J,\R)$.
+
+% [R411]
+\exemple{L'intégration}{R411}
+\begin{itemize}
+\item Soit
+\[\begin{aligned}
+u:\mathcal{C}^0(\R,\R)&\longrightarrow\mathcal{C}^1(\R,\R)\\
+f(x)&\longmapsto\int_0^xf(t)\,\mathrm{d}t
+\end{aligned}\]
+(la primitive de $f$ nulle en $0$). L'application $u$ est linéaire, car pour toutes fonctions $f,g$ et tous $\lambda,\mu\in\R$ :
+\[\int_0^x\big(\lambda f(t)+\mu g(t)\big)\,\mathrm{d}t=\lambda\int_0^xf(t)\,\mathrm{d}t+\mu\int_0^xg(t)\,\mathrm{d}t.\]
+\item L'intégration sur un segment $[a,b]$, $f\longmapsto\displaystyle\int_a^bf(t)\,\mathrm{d}t$, est une application linéaire de l'espace des fonctions continues par morceaux sur $[a,b]$ (en particulier des fonctions continues) à valeurs dans $\K$, dans $\K$.
+\end{itemize}
+
+% [R412]
+\exemple{La multiplication par $X$}{R412}
+Soit $u:\R_n[X]\longrightarrow\R_{n+1}[X]$, $P\longmapsto XP$. Si $P=a_nX^n+\cdots+a_1X+a_0$, alors $u(P)=a_nX^{n+1}+\cdots+a_1X^2+a_0X$. L'application $u$ est linéaire :
+\[u(\lambda P+\mu Q)=\lambda XP+\mu XQ=\lambda u(P)+\mu u(Q).\]
+
+% [R413]
+\exemple{La transposition et la trace}{R413}
+\begin{itemize}
+\item La transposition $\mathcal{M}_{n,p}(\K)\longrightarrow\mathcal{M}_{p,n}(\K)$, $M\longmapsto M^\top$, est linéaire, car pour toutes matrices $A,B$ et tous $\lambda,\mu\in\K$ :
+\[(\lambda A+\mu B)^\top=(\lambda A)^\top+(\mu B)^\top=\lambda A^\top+\mu B^\top.\]
+\item La trace $\mathrm{tr}:\mathcal{M}_n(\K)\longrightarrow\K$, $A\longmapsto\mathrm{tr}\,A$, est linéaire, car $\mathrm{tr}(\lambda A+\mu B)=\lambda\,\mathrm{tr}\,A+\mu\,\mathrm{tr}\,B$.
+\end{itemize}
+
+% [R414]
+\exemple{Les applications linéaires de $\K$ dans $\K$}{R414}
+Si $u\in\mathcal{L}(\K)$, alors :
+\[\forall x\in\K,\quad u(x)=u(x\cdot1)=x\,u(1).\]
+En posant $\lambda=u(1)$, on a $\forall x\in E\quad u(x)=\lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda\in\K$, l'application $\K\longrightarrow\K$, $x\longmapsto\lambda x$ est linéaire.
+
+% [R415]
+\exemple{L'échange des coordonnées}{R415}
+L'application $u:\K^2\longrightarrow\K^2$, $(x,y)\longmapsto(y,x)$ est linéaire. En effet, pour $\lambda\in\K$ et $(x_1,y_1),(x_2,y_2)\in\K^2$ :
+\[\begin{aligned}
+u\big(\lambda(x_1,y_1)+(x_2,y_2)\big)&=u(\lambda x_1+x_2,\lambda y_1+y_2)=(\lambda y_1+y_2,\lambda x_1+x_2)\\
+&=\lambda(y_1,x_1)+(y_2,x_2)=\lambda u(x_1,y_1)+u(x_2,y_2).
+\end{aligned}\]
+
+% [R416]
+\exemple{La dérivation des polynômes}{R416}
+La dérivation polynomiale $\K[X]\longrightarrow\K[X]$, $P\longmapsto P'$, est un endomorphisme de $\K[X]$.
+
+% [R417]
+\exemple{L'évaluation en un point}{R417}
+\begin{itemize}
+\item Pour $a\in\K$, l'application $\K[X]\longrightarrow\K$, $P\longmapsto P(a)$, est linéaire : c'est une forme linéaire sur $\K[X]$, et même un morphisme d'algèbres. Plus généralement, pour toute $\K$-algèbre $\mathfrak{A}$ et tout $a\in\mathfrak{A}$, l'application $P\longmapsto P(a)$ est un morphisme d'algèbres de $\K[X]$ dans $\mathfrak{A}$.
+\item Soient $\Omega$ un ensemble non vide, $F$ un $\K$-espace vectoriel et $a\in\Omega$. L'application $\mathcal{F}(\Omega,F)\longrightarrow F$, $f\longmapsto f(a)$, est linéaire.
+\end{itemize}
+
+% [R418]
+\exemple{La limite d'une suite convergente}{R418}
+Par les théorèmes d'opérations sur les suites, l'ensemble $F_1$ des suites convergentes est un sous-espace vectoriel de $\K^{\N}$, et l'application $F_1\longrightarrow\K$, $x=(x_n)_{n\in\N}\longmapsto\displaystyle\lim_{n\to+\infty}x_n$, est linéaire. En particulier, dans le cas réel, c'est une forme linéaire sur le $\R$-espace vectoriel des suites réelles convergentes.
+
+% [R419]
+\exemple{L'espérance}{R419}
+L'ensemble des variables aléatoires réelles définies sur un univers fini non vide est un $\R$-espace vectoriel, et l'espérance est une application linéaire de cet espace dans $\R$.
+
+% [R420]
+\exemple{Une application linéaire de $\R^2$ dans $\R^3$}{R420}
+L'application $u:(x,y)\longmapsto(x,x+y,x-2y)$ est linéaire de $\R^2$ dans $\R^3$. Pour tous $(x,y),(x',y')\in\R^2$ et $\lambda\in\R$ :
+\[\begin{aligned}
+u\big(\lambda(x,y)+(x',y')\big)&=u(\lambda x+x',\lambda y+y')\\
+&=\big(\lambda x+x',\,(\lambda x+x')+(\lambda y+y'),\,(\lambda x+x'-(2\lambda y+2y')\big)\\
+&=\lambda(x,x+y,x-2y)+(x',x'+y',x'-2y')=\lambda u(x,y)+u(x',y').
+\end{aligned}\]
+
+% [R421]
+\exemple{Composition et multiplication par un polynôme}{R421}
+\begin{itemize}
+\item Pour tout $Q\in\K[X]$, l'application $P\longmapsto P\circ Q$ (composition à droite par $Q$) est un endomorphisme de $\K[X]$ : $P\circ Q$ est l'évaluation de $P$ en $Q$ dans la $\K$-algèbre $\K[X]$.
+\item Pour tout $R\in\K[X]$, l'application $P\longmapsto RP$ de multiplication par $R$ est un endomorphisme de $\K[X]$.
+\end{itemize}
+
+% [R422]
+\exemple{L'intégrale sur $[0,1]$}{R422}
+L'application $f\longmapsto\displaystyle\int_0^1f$ est une forme linéaire sur $\mathcal{C}([0,1],\R)$.
+
+% [R423]
+\exemple{Deux applications non linéaires}{R423}
+\begin{itemize}
+\item L'application $f:(x,y)\longmapsto x+y+1$ n'est pas linéaire de $\R^2$ dans $\R$, car $f(0,0)=1\neq0$.
+\item L'application $g:(x,y)\longmapsto x^2+y^2$ n'est pas linéaire de $\R^2$ dans $\R$, car $g\big(2(1,1)\big)=g(2,2)=8\neq4=2g(1,1)$.
+\end{itemize}
+
+% [R431]
+\exemple{Une application linéaire par composition}{R431}
+L'application $f\longmapsto\displaystyle\int_0^1f(t^2)\,\mathrm{d}t$ est linéaire de $\mathcal{C}([0,1],\R)$ dans $\R$. En effet, les applications $u:f\longmapsto f\circ(t\longmapsto t^2)$ et $v:f\longmapsto\displaystyle\int_0^1f(x)\,\mathrm{d}x$ sont linéaires, donc $v\circ u$ aussi.
+
+% [R432]
+\exemple{Un endomorphisme de $\K[X]$}{R432}
+L'application $P\longmapsto P(X^2)+2P'(1)$ est un endomorphisme de $\K[X]$. En effet, $u:P\longmapsto P(X^2)$ est linéaire. De plus, $d:P\longmapsto P'$ et $v:P\longmapsto P(1)$ sont linéaires, donc $v\circ d:P\longmapsto P'(1)$ aussi. Ainsi $u+2(v\circ d)$ est linéaire par combinaison linéaire.
+
+% [R439]
+\exemple{Un isomorphisme de $\R^2$ et sa réciproque}{R439}
+Soit $u:\R^2\longrightarrow\R^2$ définie par $u(x,y)=(2x+3y,x+y)$. On vérifie facilement que $u$ est linéaire. Pour montrer que $u$ est bijective, on résout $u(x,y)=(x',y')$, système linéaire de deux équations à deux inconnues : on trouve $(x,y)=(-x'+3y',\,x'-2y')$. On pose donc $u^{-1}(x',y')=(-x'+3y',\,x'-2y')$ ; on vérifie aisément que c'est la réciproque de $u$, et elle est linéaire.
+
+Plus généralement, soit $u:\R^n\longrightarrow\R^n$ définie par $u(X)=AX$, où $A\in\mathcal{M}_n(\R)$. Si $A$ est inversible, alors $u$ est un isomorphisme et $u^{-1}(X)=A^{-1}X$. Dans l'exemple précédent :
+\[X=\begin{pmatrix}x\\y\end{pmatrix},\qquad A=\begin{pmatrix}2&3\\1&1\end{pmatrix},\qquad A^{-1}=\begin{pmatrix}-1&3\\1&-2\end{pmatrix}.\]
+
+% [R441]
+\exemple{Un isomorphisme de $\R^3$ sur $\R_2[X]$}{R441}
+L'application linéaire $u:(a,b,c)\longmapsto a+bX+cX^2$ est un isomorphisme de $\R^3$ sur $\R_2[X]$. Cet isomorphisme « géométrise » $\R_2[X]$, en en faisant une copie parfaite de $\R^3$ : la coplanarité des vecteurs $(0,1,0)$, $(0,0,1)$ et $\big(0,1,\tfrac12\big)$ se traduit dans $\R_2[X]$ par celle des vecteurs $X$, $X^2$ et $X+\dfrac{X^2}{2}$.
+
+% [R442]
+\begin{center}\itshape Figure à extraire : L11, page 3, « isomorphisme entre $\R^3$ (vecteurs $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(0,1,1/2)$) et $\R_2[X]$ (vecteurs $1$, $X$, $X^2$, $X+X^2/2$) »\end{center}
+
+% [R443]
+\exemple{Un isomorphisme entre espaces de fonctions}{R443}
+L'application $u:f\longmapsto\big(f',f(0)\big)$ est un isomorphisme de $\mathcal{C}^1(\R,\R)$ sur $\mathcal{C}(\R,\R)\times\R$. C'est un peu surprenant, car $\mathcal{C}^1(\R,\R)$ est à la fois beaucoup plus petit que $\mathcal{C}(\R,\R)$ et isomorphe à $\mathcal{C}(\R,\R)\times\R$, donc plus gros que $\mathcal{C}(\R,\R)$.
+
+L'application $u$ est linéaire, car pour tous $f,g\in\mathcal{C}^1(\R,\R)$ et $\lambda\in\R$ :
+\[u(\lambda f+g)=\big(\lambda f'+g',\,\lambda f(0)+g(0)\big)=\lambda u(f)+u(g).\]
+Ensuite, l'application $v$ qui associe à tout couple $(g,a)\in\mathcal{C}(\R,\R)\times\R$ la fonction $x\longmapsto a+\displaystyle\int_0^xg(t)\,\mathrm{d}t$, de classe $\mathcal{C}^1$, est la réciproque de $u$.
+
+% [R448]
+\exemple{Un noyau par un système homogène}{R448}
+Soit $u:\R^3\longrightarrow\R^2$, $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,\;x_1+x_2+x_3)$. On résout $u(x)=0$ :
+\[(E_0)\iff\begin{cases}3x_1+x_2-x_3=0\\x_1+x_2+x_3=0\end{cases}\iff\begin{cases}3x_1+x_2-x_3=0\\\hphantom{3x_1+{}}2x_2+4x_3=0\end{cases}\]
+Ce système est échelonné, de rang 2, avec une variable libre. Par remontée : $x_1=x_3$ et $x_2=-2x_3$. Ainsi :
+\[\mathrm{Ker}\,u=\{(x_3,-2x_3,x_3)\mid x_3\in\R\}=\mathrm{Vect}\big((1,-2,1)\big).\]
+
+% [R450]
+\exemple{Une image par un système compatible}{R450}
+Pour la même application $u$, soit $y=(y_1,y_2)\in\R^2$. Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si et seulement si l'équation $(E):u(x)=y$ est compatible :
+\[(E_0)\iff\begin{cases}3x_1+x_2-x_3=y_1\\x_1+x_2+x_3=y_2\end{cases}\iff\begin{cases}3x_1+x_2-x_3=y_1\\\hphantom{3x_1+{}}2x_2+4x_3=3y_2-y_1\end{cases}\]
+Ce système est échelonné, de rang 2, sans équation de compatibilité : il est compatible quel que soit $y\in\R^2$. Ainsi $\mathrm{Im}\,u=\R^2$.
+
+% [R451]
+\exemple{Noyau et image de $(x,y,z)\mapsto(-2x,y+3z)$}{R451}
+Reprenons $u:\R^3\longrightarrow\R^2$, $(x,y,z)\longmapsto(-2x,y+3z)$.
+\begin{itemize}
+\item Noyau :
+\[(x,y,z)\in\mathrm{Ker}\,u\iff\begin{cases}-2x=0\\y+3z=0\end{cases}\iff(x,y,z)=(0,-3z,z),\ z\in\R.\]
+Donc $\mathrm{Ker}\,u=\mathrm{Vect}\big((0,-3,1)\big)$ : c'est une droite vectorielle.
+\item Image : pour $(x',y')\in\R^2$, $u(x,y,z)=(x',y')\iff\begin{cases}-2x=x'\\y+3z=y'.\end{cases}$ On peut prendre $x=-\dfrac{x'}{2}$, $y=y'$, $z=0$ : ainsi $u\big(-\tfrac{x'}{2},y',0\big)=(x',y')$. Donc $\mathrm{Im}\,u=\R^2$ et $u$ est surjective.
+\end{itemize}
+
+% [R452]
+\exemple{Noyau de $X\mapsto AX$}{R452}
+Soient $A\in\mathcal{M}_{n,p}(\R)$ et $u:\R^p\longrightarrow\R^n$ définie par $u(X)=AX$. Alors $\mathrm{Ker}\,u=\{X\in\R^p\mid AX=0\}$ : c'est l'ensemble des solutions du système linéaire homogène $AX=0$. L'image de $u$ est l'espace engendré par les colonnes de $A$.
+
+% [R453]
+\exemple{Un plan passant par l'origine}{R453}
+Un plan de $\R^3$ passant par l'origine, d'équation $ax+by+cz=0$, est un sous-espace vectoriel de $\R^3$. En effet, soit $\varphi:\R^3\longrightarrow\R$ définie par $\varphi(x,y,z)=ax+by+cz$. L'application $\varphi$ est linéaire, de sorte que $\mathrm{Ker}\,\varphi=\{(x,y,z)\in\R^3\mid ax+by+cz=0\}$ est un sous-espace vectoriel.
+
+% [R454]
+\exemple{Noyau et image de $(x-y+z,z)$}{R454}
+Soit $u:\R^3\longrightarrow\R^2$, $(x,y,z)\longmapsto(x-y+z,z)$.
+\begin{itemize}
+\item $u(x,y,z)=0\iff(x-y+z=0\text{ et }z=0)\iff(x=y\text{ et }z=0)$. Donc
+\[\mathrm{Ker}\,u=\{(x,x,0)\mid x\in\R\}=\mathrm{Vect}\big((1,1,0)\big).\]
+\item Pour $(a,b)\in\R^2$, on a $u(a,b,b)=(a,b)$ : tout vecteur de $\R^2$ appartient à l'image, donc $\mathrm{Im}\,u=\R^2$.
+\end{itemize}
+
+% [R455]
+\exemple{Noyau et image de $P\mapsto XP$}{R455}
+Soit $u:\K[X]\longrightarrow\K[X]$, $P\longmapsto XP$.
+\begin{itemize}
+\item Si $u(P)=0$, alors $P=0$ par intégrité de $\K[X]$, puisque $X$ n'est pas le polynôme nul. Donc $\mathrm{Ker}\,u=\{0\}$.
+\item Soit $Q\in\K[X]$. Alors $Q\in\mathrm{Im}\,u$ si et seulement s'il existe $P\in\K[X]$ tel que $Q=XP$, c'est-à-dire si $X$ divise $Q$, ou encore si $0$ est racine de $Q$. Donc $\mathrm{Im}\,u=\{Q\in\K[X]\mid Q(0)=0\}$.
+\end{itemize}
+
+% [R457]
+\exemple{Un sous-espace défini par deux équations}{R457}
+L'ensemble $\{(x,y,z)\in\K^3\mid x+2y+3z=0\text{ et }x+y=0\}$ est un sous-espace vectoriel de $\K^3$, puisque c'est le noyau de l'application linéaire $\K^3\longrightarrow\K^2$, $(x,y,z)\longmapsto(x+2y+3z,\,x+y)$.
+
+% [R460]
+\exemple{L'image d'un endomorphisme de $\R^3$}{R460}
+L'image de l'endomorphisme $u:(x,y,z)\longmapsto(x+2y+z,\,2x+y-z,\,x+2y+z)$ de $\R^3$ est le plan d'équation $z=x$. En effet, pour $(x,y,z)\in\R^3$ (c'est l'existence d'un antécédent qui compte) :
+\[\begin{aligned}
+(x,y,z)\in\mathrm{Im}\,u&\iff\exists(a,b,c)\in\R^3,\ (x,y,z)=u(a,b,c)\\
+&\iff\exists(a,b,c)\in\R^3,\ \begin{cases}a+2b+c=x\\2a+b-c=y\\a+2b+c=z\end{cases}\\
+&\iff\exists(a,b,c)\in\R^3,\ \begin{cases}a+2b+c=x\\\hphantom{a+{}}3b+3c=2x-y&L_2\leftarrow2L_1-L_2\\\hphantom{a+3b+{}}0=z-x&L_3\leftarrow L_3-L_1\end{cases}\\
+&\iff z=x.
+\end{aligned}\]
+Le système final a une solution si et seulement si $z=x$ : il n'en a clairement pas si $z\neq x$, et on en obtient si $z=x$ en utilisant $c$ comme paramètre.
+
+% [R462]
+\exemple{Noyau de la dérivation des polynômes}{R462}
+La dérivation $P\longmapsto P'$ sur $\K[X]$ a pour noyau $\K_0[X]$.
+
+% [R463]
+\exemple{Noyau de $(2x+y-z,x-y)$}{R463}
+Soit $u:\R^3\longrightarrow\R^2$, $(x,y,z)\longmapsto(2x+y-z,\,x-y)$. Pour $(x,y,z)\in\R^3$ :
+\[(x,y,z)\in\mathrm{Ker}\,u\iff\begin{cases}2x+y-z=0\\x-y=0\end{cases}\iff\begin{cases}y=x\\z=3x,\end{cases}\]
+donc $\mathrm{Ker}\,u=\{(x,x,3x)\mid x\in\R\}=\mathrm{Vect}\big((1,1,3)\big)$.
+
+% [R471]
+\exemple{Une application surjective et non injective}{R471}
+Pour $u:\R^3\longrightarrow\R^2$, $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,\;x_1+x_2+x_3)$ :
+\begin{itemize}
+\item $\mathrm{Ker}\,u=\mathrm{Vect}\big((1,-2,1)\big)\neq\{0_{\R^3}\}$, donc $u$ n'est pas injective ;
+\item $\mathrm{Im}\,u=\R^2$, donc $u$ est surjective.
+\end{itemize}
+
+% [R472]
+\exemple{La multiplication par $X$}{R472}
+Pour $n\geqslant1$, soit $u:\R_n[X]\longrightarrow\R_{n+1}[X]$, $P\longmapsto XP$.
+
+Noyau : soit $P=a_nX^n+\cdots+a_1X+a_0\in\R_n[X]$ tel que $XP=0$. Alors $a_nX^{n+1}+\cdots+a_1X^2+a_0X=0$, donc tous les $a_i$ sont nuls et $P=0$ : $\mathrm{Ker}\,u=\{0\}$.
+
+Image : $\mathrm{Im}\,u$ est l'ensemble des polynômes de $\R_{n+1}[X]$ sans terme constant, $\mathrm{Im}\,u=\mathrm{Vect}(X,X^2,\dots,X^{n+1})$.
+
+Donc $u$ est injective, mais n'est pas surjective.
+
+% [R473]
+\exemple{La dérivation n'est pas injective}{R473}
+L'application $u:\mathcal{C}^1(\R,\R)\longrightarrow\mathcal{C}^0(\R,\R)$, $f\longmapsto f'$, est linéaire et non injective, puisque son noyau, l'ensemble des applications constantes, n'est pas réduit à $\{0\}$.
+
+% [R474]
+\exemple{Une application différentielle non injective}{R474}
+Soit $(a,b,c)\in\C^3$ avec $a\neq0$, et $u:\mathcal{C}^2(\R,\C)\longrightarrow\mathcal{C}^0(\R,\C)$, $f\longmapsto af''+bf'+cf$. L'application $u$ est linéaire, comme combinaison linéaire des applications linéaires $f\longmapsto f$, $f\longmapsto f'$ et $f\longmapsto f''$. L'équation différentielle linéaire à coefficients constants $ay''+by'+cy=0$ admet (au moins) une solution non nulle. Donc $\mathrm{Ker}\,u$ n'est pas réduit au vecteur nul : $u$ n'est pas injective.
+
+% [R475]
+\exemple{Évaluation d'un polynôme en $n$ points}{R475}
+Soient $n\in\N^*$ et $a_1,\dots,a_n$ des éléments deux à deux distincts de $\K$. On pose
+\[u:\K[X]\longrightarrow\K^n,\qquad P\longmapsto\big(P(a_1),\dots,P(a_n)\big),\]
+et on note $u_n$ sa restriction à $\K_{n-1}[X]$. L'application $P\longmapsto P(a)$ étant linéaire, $u$ et $u_n$ sont linéaires.
+\begin{itemize}
+\item Soit $P\in\mathrm{Ker}\,u_n$. Chaque $a_i$ est racine de $P$ ; ces nombres étant deux à deux distincts, $P$ a au moins $n$ racines. Or $\deg P\leqslant n-1$, donc $P=0$ : ainsi $\mathrm{Ker}\,u_n=\{0\}$ et $u_n$ est injective.
+\item Un polynôme $P$ appartient à $\mathrm{Ker}\,u$ si et seulement s'il admet chaque $a_i$ pour racine, c'est-à-dire, les $a_i$ étant deux à deux distincts, s'il est divisible par $Q=\displaystyle\prod_{i=1}^n(X-a_i)$. Ainsi $\mathrm{Ker}\,u=\{QR\mid R\in\K[X]\}$.
+\end{itemize}
+
+% [R476]
+\exemple{Un endomorphisme injectif de $\mathcal{M}_2(\R)$}{R476}
+On pose $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$. L'endomorphisme $u:M\longmapsto AM-\mathrm{tr}(M)A$ de $\mathcal{M}_2(\R)$ est injectif. Il suffit de montrer que $\mathrm{Ker}\,u\subset\{0\}$. Pour $M=\begin{pmatrix}a&c\\b&d\end{pmatrix}\in\mathrm{Ker}\,u$ :
+\[u(M)=\begin{pmatrix}2b-d&c-2a\\b-2d&2c-a\end{pmatrix}=0,\]
+donc $2b-d=b-2d=c-2a=2c-a=0$, d'où, après calcul, $a=b=c=d=0$, c'est-à-dire $M=0$.
+
+% [R477]
+\exemple{La multiplication par la fonction sinus}{R477}
+L'endomorphisme $u:f\longmapsto f\times\sin$ de $\mathcal{F}(\R,\R)$ n'est pas injectif, mais sa restriction à $\mathcal{C}(\R,\R)$ l'est.
+\begin{itemize}
+\item $\mathrm{Ker}\,u$ est l'ensemble des fonctions $f$ telles que $f(x)\sin x=0$ pour tout $x\in\R$, c'est-à-dire l'ensemble des fonctions nulles sur $\R\setminus\pi\Z$, qui prennent des valeurs quelconques sur $\pi\Z$. En particulier, $\mathrm{Ker}\,u\neq\{0\}$ : $u$ n'est pas injective.
+\item $\mathrm{Ker}\,u_{|\mathcal{C}(\R,\R)}=\mathcal{C}(\R,\R)\cap\mathrm{Ker}\,u$. Or, dans $\mathrm{Ker}\,u$, seule la fonction nulle est continue : la restriction est injective.
+\end{itemize}
+
+% [R486]
+\exemple{Deux endomorphismes de $\R^2$ qui ne commutent pas}{R486}
+Soient $s$ et $r$ les applications de $\R^2$ dans $\R^2$ définies par $s(x,y)=(y,x)$ et $r(x,y)=(-y,x)$. Ce sont deux endomorphismes de $\R^2$. Pour tout $(x,y)\in\R^2$ :
+\[(r\circ s)(x,y)=r(y,x)=(-x,y),\qquad(s\circ r)(x,y)=s(-y,x)=(x,-y).\]
+Donc $(r\circ s)(1,1)\neq(s\circ r)(1,1)$, et ainsi $r\circ s\neq s\circ r$.
+
+% [R497]
+\exemple{Dérivation et multiplication par $X$}{R497}
+Les endomorphismes $u:P\longmapsto P'$ et $v:P\longmapsto XP$ de $\K[X]$ ne commutent pas : par exemple, $(u\circ v)(X)=2X$ alors que $(v\circ u)(X)=X$. L'anneau $\mathcal{L}(\K[X])$ n'est donc pas commutatif.
+
+% [R498]
+\exemple{La dérivation de $\K_n[X]$ est nilpotente}{R498}
+Pour tout $n\in\N$, l'endomorphisme $u:P\longmapsto P'$ de $\K_n[X]$ est nilpotent d'indice $n+1$. En effet, pour tout $P\in\K_n[X]$, $P^{(n+1)}=0$, donc $u^{n+1}=0_{\mathcal{L}(\K_n[X])}$ : $u$ est nilpotent d'indice au plus $n+1$. L'égalité $(X^n)^{(n)}=n!$ montre que $u^n\neq0_{\mathcal{L}(\K_n[X])}$, donc l'indice est exactement $n+1$.
+
+% [R509]
+\exemple{Les endomorphismes en dimension 1}{R509}
+Pour tout $\K$-espace vectoriel $E$ de dimension 1, $\mathcal{L}(E)$ est l'ensemble des homothéties $\lambda\,\mathrm{id}_E$, $\lambda$ décrivant $\K$. En particulier, les endomorphismes du $\R$-espace vectoriel $\R$ sont exactement les fonctions appelées linéaires au lycée.
+
+Fixons $e\in E$ non nul. Par hypothèse, $E=\mathrm{Vect}(e)$. En particulier, $u(e)=\lambda e$ pour un certain $\lambda\in\K$. Soit $u\in\mathcal{L}(E)$. Pour tout $x\in E$, $x=\mu e$ pour un certain $\mu\in\K$, donc $u(x)=\mu u(e)=\lambda\mu e=\lambda x$ : ainsi $u=\lambda\,\mathrm{id}_E$.
+
+% [R516]
+\exemple{Le reste d'une division euclidienne}{R516}
+Soit $Q\in\K[X]$ un polynôme non nul. On note $p$ l'application qui, à tout $P\in\K[X]$, associe le reste de la division euclidienne de $P$ par $Q$. Montrons que $p$ est un endomorphisme de $\K[X]$ et caractérisons-le.
+
+\textbf{Linéarité.} L'application $p$ est bien définie de $\K[X]$ dans lui-même. Soient $P_1,P_2\in\K[X]$ et $\lambda\in\K$. On a $P_1=R_1Q+p(P_1)$ et $P_2=R_2Q+p(P_2)$, avec $R_1,R_2\in\K[X]$. Donc :
+\[P_1+\lambda P_2=(R_1+\lambda R_2)Q+\big(p(P_1)+\lambda p(P_2)\big).\]
+Comme $\deg\big(p(P_1)+\lambda p(P_2)\big)<\deg Q$, cette écriture est la division euclidienne de $P_1+\lambda P_2$ par $Q$, donc $p(P_1+\lambda P_2)=p(P_1)+\lambda p(P_2)$.
+
+\textbf{Projecteur.} Pour tout $P$, $\deg p(P)<\deg Q$, donc $p\big(p(P)\big)=p(P)$, car le quotient de $p(P)$ par $Q$ est nul.
+
+\textbf{Éléments caractéristiques.} $p(P)=0$ signifie que le reste de la division de $P$ par $Q$ est nul, c'est-à-dire que $P$ est multiple de $Q$ (et réciproquement) : $\mathrm{Ker}\,p=Q\cdot\K[X]$. L'image de $p$ est formée des polynômes de degré strictement inférieur à $\deg Q$ : $\mathrm{Im}\,p=\K_{\deg Q-1}[X]$.
+
+Conclusion : $p$ est le projecteur de $\K[X]$ sur $\K_{\deg Q-1}[X]$ parallèlement à $Q\cdot\K[X]$.
+
+% [R518]
+\exemple{Projection de $\R^3$ sur un plan}{R518}
+Les sous-espaces vectoriels
+\[F_1=\{(x,y,z)\in\R^3\mid x-y-z=0\}\qquad\text{et}\qquad F_2=\{(x,y,z)\in\R^3\mid y=z=0\}\]
+sont supplémentaires dans $\R^3$, avec la décomposition $(x,y,z)=(y+z,y,z)+(x-y-z,0,0)$. Si $p$ est la projection sur $F_1$ parallèlement à $F_2$ (l'axe des $x$), alors $p(x,y,z)=(y+z,y,z)$.
+
+% [R519]
+\begin{center}\itshape Figure à extraire : L7, page 38, « projection du point $(x,y,z)$ sur le plan $F_1$ parallèlement à la droite $F_2$ »\end{center}
+
+% [R520]
+\exemple{Projection sur les fonctions paires}{R520}
+Dans $E=\mathcal{F}(\R,\R)$, l'ensemble $\mathcal{P}$ des fonctions paires et l'ensemble $\mathcal{I}$ des fonctions impaires sont des sous-espaces vectoriels supplémentaires. La projection $p$ sur $\mathcal{P}$ parallèlement à $\mathcal{I}$ et la projection $p'$ sur $\mathcal{I}$ parallèlement à $\mathcal{P}$ sont données par :
+\[p(f):x\longmapsto\frac{f(x)+f(-x)}{2},\qquad p'(f):x\longmapsto\frac{f(x)-f(-x)}{2}.\]
+
+% [R525]
+\exemple{Projection sur une droite de $\R^3$}{R525}
+Dans $\R^3$, les sous-espaces $F_1=\mathrm{Vect}\big((1,0,0)\big)$ et $F_2=\mathrm{Vect}\big((0,1,0),(0,0,1)\big)$ (le plan $x=0$) sont supplémentaires, et tout $(x,y,z)\in\R^3$ s'écrit de manière unique :
+\[(x,y,z)=\underbrace{(x,0,0)}_{\in F_1}+\underbrace{(0,y,z)}_{\in F_2}.\]
+La projection sur $F_1$ parallèlement à $F_2$ est donc l'application $(x,y,z)\longmapsto(x,0,0)$.
+
+% [R526]
+\exemple{Parties réelle et imaginaire}{R526}
+Dans le $\R$-espace vectoriel $\C$, l'application $z\longmapsto\mathrm{Re}\,z$ est la projection sur $\R$ parallèlement à $i\R$, et l'application $z\longmapsto i\,\mathrm{Im}\,z$ est la projection sur $i\R$ parallèlement à $\R$. Ces deux projecteurs sont associés.
+
+% [R531]
+\exemple{Projection sur un plan, calcul et matrice}{R531}
+La projection de $\R^3$ sur $F_1=\{(x,y,z)\in\R^3\mid x+y+z=0\}$ parallèlement à $F_2=\mathrm{Vect}\big((1,1,1)\big)$ est l'application linéaire canoniquement associée à la matrice
+\[\frac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}.\]
+Montrons d'abord que $F_1$ et $F_2$ sont supplémentaires dans $\R^3$. Soit $(x,y,z)\in\R^3$. Pour $(a,b,c)\in\R^3$ et $\lambda\in\R$ :
+\[\begin{aligned}
+\begin{cases}(x,y,z)=(a,b,c)+\lambda(1,1,1)\\(a,b,c)\in F_1\end{cases}
+&\iff\begin{cases}a+\lambda=x\\b+\lambda=y\\c+\lambda=z\\a+b+c=0\end{cases}\\
+&\iff\begin{cases}a+\lambda=x\\b+\lambda=y\\c+\lambda=z\\\lambda=\dfrac{x+y+z}{3}&L_4\leftarrow\frac13(L_1+L_2+L_3-L_4)\end{cases}\\
+&\iff(a,b,c)=\Big(\tfrac{2x-y-z}{3},\tfrac{-x+2y-z}{3},\tfrac{-x-y+2z}{3}\Big),\ \lambda=\tfrac{x+y+z}{3}.
+\end{aligned}\]
+La supplémentarité est ainsi démontrée, et comme le projeté de $(x,y,z)$ est le vecteur $(a,b,c)$, la projection cherchée est :
+\[(x,y,z)\longmapsto\Big(\tfrac{2x-y-z}{3},\tfrac{-x+2y-z}{3},\tfrac{-x-y+2z}{3}\Big).\]
+
+% [R533]
+\exemple{Troncature des polynômes}{R533}
+Pour tout $P=\displaystyle\sum_{k=0}^{+\infty}a_kX^k\in\R[X]$, on pose $p(P)=a_2X^2+a_1X+a_0$. L'application $p$ est le projecteur de $\R[X]$ sur $\R_2[X]$ de direction $X^3\R[X]$. Par exemple, $p(X^4-4X^3+X^2+1)=X^2+1$.
+
+D'après le théorème de la division euclidienne par $X^3$ : $\R[X]=X^3\R[X]\oplus\R_2[X]$, et $p$ est l'unique endomorphisme de $\R[X]$ tel que $p_{|\R_2[X]}=\mathrm{id}_{\R_2[X]}$ et $p_{|X^3\R[X]}=0$. C'est donc un projecteur. Ses points fixes sont exactement les polynômes de degré au plus $2$, donc $\mathrm{Im}\,p=\R_2[X]$. Enfin, $\mathrm{Ker}\,p$ est formé des polynômes dont les trois premiers coefficients sont nuls, c'est-à-dire qu'on peut factoriser par $X^3$ : $\mathrm{Ker}\,p=X^3\R[X]$.
+
+% [R534]
+\begin{center}\itshape Figure à extraire : L11, page 18, « troncature d'un polynôme vue comme projection (plan $\R_2[X]$, droite $X^3\R[X]$) »\end{center}
+
+% [R542]
+\exemple{Trois symétries usuelles}{R542}
+\begin{itemize}
+\item Dans $\R^3$, la symétrie par rapport à $F_1=\mathrm{Vect}\big((1,0,0)\big)$ parallèlement à $F_2=\mathrm{Vect}\big((0,1,0),(0,0,1)\big)$ est $(x,y,z)\longmapsto(x,-y,-z)$.
+\item Dans le $\R$-espace vectoriel $\C$, la conjugaison est la symétrie par rapport à $\R$ parallèlement à $i\R$.
+\item Dans $E=\mathcal{F}(\R,\R)$, la symétrie par rapport au sous-espace $\mathcal{P}$ des fonctions paires, parallèlement au sous-espace $\mathcal{I}$ des fonctions impaires, est donnée par $f\longmapsto\big(x\mapsto f(-x)\big)$.
+\end{itemize}
+
+% [R545]
+\exemple{L'échange des coordonnées dans $\K^2$}{R545}
+L'endomorphisme $s:\K^2\longrightarrow\K^2$, $(x,y)\longmapsto(y,x)$, vérifie $s\circ s=\mathrm{id}_{\K^2}$ : c'est une symétrie de $\K^2$.
+
+% [R547]
+\exemple{La transposition, matrices symétriques et antisymétriques}{R547}
+La transposition $s:\mathcal{M}_n(\K)\longrightarrow\mathcal{M}_n(\K)$, $M\longmapsto M^\top$, est linéaire et vérifie $s\circ s=\mathrm{id}_{\mathcal{M}_n(\K)}$ : c'est une symétrie de $\mathcal{M}_n(\K)$. De plus :
+\[\mathrm{Ker}(s-\mathrm{id})=\{M\in\mathcal{M}_n(\K)\mid M^\top=M\}=\mathcal{S}_n(\K),\]
+\[\mathrm{Ker}(s+\mathrm{id})=\{M\in\mathcal{M}_n(\K)\mid M^\top=-M\}=\mathcal{A}_n(\K).\]
+C'est la symétrie par rapport à $\mathcal{S}_n(\K)$ parallèlement à $\mathcal{A}_n(\K)$, et on retrouve que $\mathcal{M}_n(\K)=\mathcal{S}_n(\K)\oplus\mathcal{A}_n(\K)$.
+
+% [R549]
+\begin{center}\itshape Figure à extraire : L11, page 19, « matrices symétriques et antisymétriques : $M=S+A$ et $M^\top=S-A$ (plan $\mathcal{S}_n(\K)$, droite $\mathcal{A}_n(\K)$) »\end{center}
+
+% [R550]
+\exemple{Fonctions paires et impaires}{R550}
+L'application $s$ qui associe à toute fonction $f:\R\longrightarrow\R$ la fonction $x\longmapsto f(-x)$ est une symétrie de $\mathcal{F}(\R,\R)$, par rapport à l'ensemble $\mathcal{P}$ des fonctions paires parallèlement à l'ensemble $\mathcal{I}$ des fonctions impaires. En particulier, $\mathcal{F}(\R,\R)=\mathcal{P}\oplus\mathcal{I}$.
+
+En effet, la linéarité de $s$ est claire, de même que la relation $s^2=\mathrm{id}$ : $s$ est une symétrie, et les égalités $\mathrm{Ker}(s-\mathrm{id})=\mathcal{P}$ et $\mathrm{Ker}(s+\mathrm{id})=\mathcal{I}$ découlent de la définition de $s$.
+
+% [R559]
+\exemple{Une équation différentielle par le lemme des noyaux (hors programme PTSI et PT)}{R559}
+Considérons l'équation différentielle $y''-3y'+2y=0$, d'inconnue $y:\R\longrightarrow\R$ deux fois dérivable. La relation $y''=3y'-2y$ montre que, si $y$ est solution, $3y'-2y$ est dérivable, donc $y''$ aussi, donc $y$ est trois fois dérivable, etc. Par récurrence, $y$ est de classe $\mathcal{C}^\infty$ sur $\R$.
+
+Notons $E=\mathcal{C}^\infty(\R,\R)$ et $u$ l'endomorphisme $y\longmapsto y'$ de $E$. L'application $y\longmapsto y''-3y'+2y$ est le polynôme en $u$
+\[u^2-3u+2\,\mathrm{id}_E=(u-\mathrm{id}_E)\circ(u-2\,\mathrm{id}_E),\]
+et son noyau est l'ensemble des solutions. Les polynômes $X-1$ et $X-2$ étant premiers entre eux, le lemme de décomposition des noyaux donne :
+\[\mathrm{Ker}(u^2-3u+2\,\mathrm{id}_E)=\mathrm{Ker}(u-\mathrm{id}_E)\oplus\mathrm{Ker}(u-2\,\mathrm{id}_E),\]
+c'est-à-dire
+\[\{y\in E\mid y''-3y'+2y=0\}=\{y\in E\mid y'-y=0\}\oplus\{y\in E\mid y'-2y=0\}.\]
+Pour résoudre cette équation d'ordre 2, il suffit donc de résoudre deux équations d'ordre 1 :
+\[\mathrm{Ker}(u-\mathrm{id}_E)=\mathrm{Vect}(x\mapsto e^x),\quad\mathrm{Ker}(u-2\,\mathrm{id}_E)=\mathrm{Vect}(x\mapsto e^{2x}),\]
+\[\mathrm{Ker}(u^2-3u+2\,\mathrm{id}_E)=\mathrm{Vect}(x\mapsto e^x,\ x\mapsto e^{2x}).\]
+
+% [R566]
+\exemple{La formule de Taylor pour les polynômes}{R566}
+Soit $a\in\K$. Démontrons la formule de Taylor polynomiale :
+\[\forall P\in\K[X],\quad P(a+X)=\sum_{k=0}^{+\infty}\frac{P^{(k)}(a)}{k!}X^k.\qquad(*)\]
+(Pour $P\in\K_n[X]$, la somme s'arrête à $k=n$.) Considérons les applications de $\K[X]$ dans $\K[X]$ :
+\[u:P\longmapsto P(a+X),\qquad v:P\longmapsto\sum_{k=0}^{+\infty}\frac{P^{(k)}(a)}{k!}X^k.\]
+L'application $u$ est linéaire (composition à droite). L'application $v$ est bien définie, car il n'y a qu'un nombre fini de $P^{(k)}$ non nuls, et elle est linéaire par linéarité de la dérivation. La formule du binôme donne, pour tout $n\in\N$ :
+\[\begin{aligned}
+u(X^n)=(a+X)^n&=\sum_{k=0}^n\binom{n}{k}a^{n-k}X^k\\
+&=\sum_{k=0}^n\frac{n(n-1)\cdots(n-k+1)}{k!}a^{n-k}X^k\\
+&=\sum_{k=0}^{+\infty}\frac{(X^n)^{(k)}(a)}{k!}X^k=v(X^n).
+\end{aligned}\]
+Ainsi $u$ et $v$ coïncident sur la base canonique $(X^n)_{n\in\N}$ de $\K[X]$, donc sont égales, ce qui prouve $(*)$.
+
+% [R567]
+\exemple{Une application retrouvée par les images d'une base}{R567}
+On connaît parfaitement l'application $u:(x,y,z)\longmapsto(2x+y+z,3x-z)$ de $\R^3$ dans $\R^2$ si on sait qu'elle est linéaire et que $u(1,0,0)=(2,3)$, $u(0,1,0)=(1,0)$ et $u(0,0,1)=(1,-1)$. En effet, pour tout $(x,y,z)\in\R^3$ :
+\[\begin{aligned}
+u(x,y,z)&=x\,u(1,0,0)+y\,u(0,1,0)+z\,u(0,0,1)\\
+&=x(2,3)+y(1,0)+z(1,-1)=(2x+y+z,\,3x-z).
+\end{aligned}\]
+
+% [R568]
+\exemple{Une application de $\R^n$ dans $\R[X]$}{R568}
+Il existe une unique application linéaire $u:\R^n\longrightarrow\R[X]$ telle que $u(e_i)=(X+1)^i$ pour $i\in\intn{1}{n}$, où $(e_1,\dots,e_n)$ est la base canonique de $\R^n$. Pour $x=(x_1,\dots,x_n)$ :
+\[u(x_1,\dots,x_n)=u(x_1e_1+\cdots+x_ne_n)=x_1u(e_1)+\cdots+x_nu(e_n)=\sum_{i=1}^nx_i(X+1)^i.\]
+
+% [R579]
+\exemple{Évaluation en $n$ points et polynômes de Lagrange}{R579}
+Soient $n\in\N^*$ et $a_1,\dots,a_n$ des éléments deux à deux distincts de $\K$. L'application linéaire
+\[u_n:\K_{n-1}[X]\longrightarrow\K^n,\qquad P\longmapsto\big(P(a_1),\dots,P(a_n)\big)\]
+est un isomorphisme. En effet, notons $(L_1,\dots,L_n)$ la famille des polynômes de Lagrange associés à $(a_1,\dots,a_n)$ : c'est une base de $\K_{n-1}[X]$. Comme $L_i(a_j)=\delta_{ij}$ pour tous $i,j\in\intn{1}{n}$, l'image de cette base par $u_n$ est la base canonique de $\K^n$.
+
+% [R580]
+\exemple{Une base de l'image}{R580}
+Soit $u:\R^2\longrightarrow\R^3$, $(x,y)\longmapsto(2x+y,\,3x+5y,\,y)$. Alors $\big((2,3,0),(1,5,1)\big)$ est une base de $\mathrm{Im}\,u$. En effet, $\big((1,0),(0,1)\big)$ est une base de $\R^2$, donc $\big(u(1,0),u(0,1)\big)=\big((2,3,0),(1,5,1)\big)$ engendre $\mathrm{Im}\,u$, et cette famille est évidemment libre.
+
+% [R581]
+\exemple{Image de la dérivation sur $\K_n[X]$}{R581}
+Pour tout $n\in\N^*$, l'image de la dérivation $u$ sur $\K_n[X]$ est $\K_{n-1}[X]$. En effet, comme $(1,X,\dots,X^n)$ est une base de $\K_n[X]$ :
+\[\begin{aligned}
+\mathrm{Im}\,u&=\mathrm{Vect}\big(u(1),u(X),\dots,u(X^n)\big)=\mathrm{Vect}\big(0,1,2X,\dots,nX^{n-1}\big)\\
+&=\mathrm{Vect}\big(1,X,\dots,X^{n-1}\big)=\K_{n-1}[X].
+\end{aligned}\]
+
+% [R586]
+\exemple{Projecteurs et symétries vus par leurs restrictions}{R586}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$. Le projecteur sur $F_1$ parallèlement à $F_2$ est l'unique endomorphisme $p$ de $E$ tel que :
+\[\forall x\in F_1,\ p(x)=x\qquad\text{et}\qquad\forall x\in F_2,\ p(x)=0_E.\]
+La symétrie par rapport à $F_1$ parallèlement à $F_2$ est l'unique endomorphisme $s$ de $E$ tel que :
+\[\forall x\in F_1,\ s(x)=x\qquad\text{et}\qquad\forall x\in F_2,\ s(x)=-x.\]
+Ces caractérisations auraient pu servir de définitions.
+
+% [R589]
+\exemple{Une application de $\R_4[X]$ dans $\R_2[X]$}{R589}
+On a $\R_4[X]=\R_3[X]\oplus\mathrm{Vect}(X^4)$. Il existe donc une unique application linéaire $u$ de $\R_4[X]$ dans $\R_2[X]$ telle que $u(P)=P'$ pour tout $P\in\R_3[X]$ et $u(X^4)=X$. Elle est obtenue à partir de l'application linéaire $P\longmapsto P'$ de $\R_3[X]$ dans $\R_2[X]$ et de l'unique application linéaire de $\mathrm{Vect}(X^4)$ dans $\mathrm{Vect}(X)$ qui envoie $X^4$ sur $X$. Concrètement, pour $P=aX^4+bX^3+cX^2+dX+e\in\R_4[X]$ :
+\[u(P)=aX+(3bX^2+2cX+d)=3bX^2+(a+2c)X+d.\]
+
+% [R592]
+\exemple{Des formes linéaires usuelles}{R592}
+\begin{itemize}
+\item Si $(a,b)\in\K^2$, l'application $\K^2\longrightarrow\K$, $(x,y)\longmapsto ax+by$, est une forme linéaire sur $\K^2$.
+\item L'intégrale sur le segment $[a,b]$, $f\longmapsto\displaystyle\int_a^bf(t)\,\mathrm{d}t$, est une forme linéaire sur l'espace des fonctions continues par morceaux de $[a,b]$ dans $\R$.
+\item Pour $a\in\K$, l'application $P\longmapsto P(a)$ est une forme linéaire sur $\K[X]$.
+\end{itemize}
+
+% [R599]
+\exemple{Formes coordonnées de la base canonique de $\K[X]$}{R599}
+Munissons $\K[X]$ de sa base canonique $(X^k)_{k\in\N}$. Pour tout $i\in\N$ et tout polynôme $P=\displaystyle\sum_{k=0}^na_kX^k$, on a $(X^i)^*(P)=a_i$ (avec $a_i=0$ si $i>n$).
+
+% [R600]
+\exemple{Formes coordonnées des bases canoniques de $\R^n$ et de $\R_n[X]$}{R600}
+\begin{itemize}
+\item Les formes coordonnées de la base canonique de $\R^n$ sont, dans cet ordre, les applications $(x_1,\dots,x_n)\longmapsto x_1$, \dots, $(x_1,\dots,x_n)\longmapsto x_n$.
+\item Les formes coordonnées de la base canonique de $\R_n[X]$ sont, dans cet ordre, les applications $P\longmapsto a_0$, $P\longmapsto a_1$, \dots, $P\longmapsto a_n$, où $P=a_nX^n+\cdots+a_1X+a_0$.
+\end{itemize}
+
+% [R602]
+\exemple{Un plan de $\R^3$, des polynômes ayant une racine donnée}{R602}
+\begin{itemize}
+\item Dans $\R^3$, le noyau de la forme linéaire non nulle $(x,y,z)\longmapsto x+y+z$ est l'hyperplan $H=\{(x,y,z)\in\R^3\mid x+y+z=0\}$.
+\item Soit $a\in\K$. L'ensemble des polynômes dont $a$ est racine est un hyperplan de $\K[X]$, puisque c'est le noyau de la forme linéaire non nulle $\varphi:P\longmapsto P(a)$.
+\end{itemize}
+
+% [R605]
+\exemple{$\R$, hyperplan de $\C$}{R605}
+$\R$ est un hyperplan du $\R$-espace vectoriel $\C$, puisque $\R\oplus i\R=\C$. On peut aussi remarquer que c'est le noyau de la forme linéaire $\mathrm{Im}$. Pour tout complexe non réel $\omega$, on a donc $\R\oplus\omega\R=\C$.
+
+% [R607]
+\exemple{Des supplémentaires d'un hyperplan}{R607}
+\begin{itemize}
+\item Dans $\R^3$, l'hyperplan $H=\{(x,y,z)\in\R^3\mid x+y+z=0\}$ vérifie $H\oplus\mathrm{Vect}\big((1,0,0)\big)=\R^3$, puisque $(1,0,0)\notin H$.
+\item Soit $a\in\K$. Dans $\K[X]$, l'hyperplan $H=\{P\in\K[X]\mid P(a)=0\}$ a pour supplémentaire $\mathrm{Vect}(1)$ et, plus généralement, tout $\mathrm{Vect}(Q)$, où $Q$ est un polynôme dont $a$ n'est pas racine.
+\end{itemize}
+
+% [R612]
+\exemple{Des hyperplans dans divers espaces}{R612}
+\begin{itemize}
+\item Le plan d'équation $2x+y-z=0$ est un hyperplan de $\R^3$, noyau de la forme linéaire non nulle $(x,y,z)\longmapsto2x+y-z$.
+\item $H=\{P\in\R_3[X]\mid P'(1)+P(0)=0\}$ est un hyperplan de $\R_3[X]$, noyau de la forme linéaire non nulle $P\longmapsto P'(1)+P(0)$. Avec $P=aX^3+bX^2+cX+d$, $H$ est décrit par l'équation $3a+2b+c+d=0$.
+\item $\{f\in\mathcal{C}^\infty(\R,\R)\mid f'(0)=f(0)\}$ est un hyperplan de $\mathcal{C}^\infty(\R,\R)$, noyau de la forme linéaire non nulle $f\longmapsto f(0)-f'(0)$. Ici, l'espace ambiant est de dimension infinie.
+\end{itemize}
