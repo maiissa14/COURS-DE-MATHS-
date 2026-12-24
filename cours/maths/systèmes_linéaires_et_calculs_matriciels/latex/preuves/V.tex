@@ -102,7 +102,33 @@ Lors de ce processus, chacune des transvections $L_i\leftarrow L_i-a_{i,j}L_j$ a
 \end{itemize}
 
 % [R271]
-\textit{Figure à extraire : L4, page 31, matrice en cours de réduction à l'étape 3 (diagonale de $1$, colonne $j$ en cours d'annulation).}
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.5cm, every node/.style={inner sep=1.5pt}]
+\draw (0,0.5) to[out=180,in=180,looseness=0.4] (0,-9.5);
+\draw (9.6,0.5) to[out=0,in=0,looseness=0.4] (9.6,-9.5);
+\node (a) at (0.4,0) {$1$};
+\node (b) at (6.6,-7) {$1$};
+\node (s1) at (7.4,0) {$\star$};
+\node (s2) at (7.4,-2) {$\star$};
+\node at (7.4,-3) {$a_{i,j}$};
+\node (z1) at (7.4,-4) {$0$};
+\node (z2) at (7.4,-6) {$0$};
+\node at (7.4,-7) {$1$};
+\node (t1) at (8.3,0) {$0$};
+\node (t2) at (8.3,-7) {$0$};
+\node at (8.3,-8) {$1$};
+\node (u1) at (9.2,0) {$0$};
+\node (u2) at (9.2,-8) {$0$};
+\node at (9.2,-9) {$1$};
+\draw[dotted, thick] (a) -- (b);
+\draw[dotted, thick] (s1) -- (s2);
+\draw[dotted, thick] (z1) -- (z2);
+\draw[dotted, thick] (t1) -- (t2);
+\draw[dotted, thick] (u1) -- (u2);
+\node at (5,-1.8) {\large$(\star)$};
+\node at (2,-7.3) {\large$(0)$};
+\end{tikzpicture}
+\end{center}
 \finpreuve
 
 % [R272]

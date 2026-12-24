@@ -201,7 +201,19 @@ On se place dans $\mathcal M_{n,p}(\K)$. Pour tout $(i,j)\in\intn{1}{n}\times\in
 
 % [R32]
 \begin{center}
-\textit{Figure à extraire : L4, page 4, « matrice élémentaire $E_{i,j}$ : un 1 à la croisée de la ligne $i$ et de la colonne $j$, des zéros partout ailleurs ».}
+\begin{tikzpicture}
+\matrix (m) [matrix of math nodes, left delimiter=(, right delimiter=), nodes={minimum width=7mm, minimum height=5mm, anchor=center}]
+{ {} & {} & {} & 0 & {} & {} & {} \\
+  {} & (0) & {} & \vdots & {} & (0) & {} \\
+  {} & {} & {} & 0 & {} & {} & {} \\
+  0 & \cdots & \cdots & 1 & 0 & \cdots & 0 \\
+  {} & {} & {} & 0 & {} & {} & {} \\
+  {} & (0) & {} & \vdots & {} & (0) & {} \\
+  {} & {} & {} & 0 & {} & {} & {} \\ };
+\node[left=5mm of m] {$E_{i,j}=$};
+\draw[-{Stealth}] ([xshift=13mm]m-4-7.east) node[right] {ligne $i$} -- ([xshift=5mm]m-4-7.east);
+\draw[-{Stealth}] ([yshift=-9mm]m-7-4.south) node[below] {colonne $j$} -- ([yshift=-2mm]m-7-4.south);
+\end{tikzpicture}
 \end{center}
 
 % [R33]
@@ -252,7 +264,27 @@ Calculer le coefficient $[AB]_{i,j}$ d'un produit quelconque revient donc à cal
 
 % [R42]
 \begin{center}
-\textit{Figure à extraire : L4, page 5, « disposition pratique du produit : $B$ en haut à droite, $A$ à gauche, coefficient $(i,j)$ à la croisée de la ligne $i$ de $A$ et de la colonne $j$ de $B$ ».}
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+\matrix (b) [matrix of math nodes, left delimiter=(, right delimiter=), column sep=1mm, row sep=1mm] at (6.6,4.2)
+{ b_{1,1} & \cdots & b_{1,j} & \cdots & b_{1,q} \\
+  \vdots & {} & \vdots & {} & \vdots \\
+  b_{k,1} & {} & b_{k,j} & {} & b_{k,q} \\
+  \vdots & {} & \vdots & {} & \vdots \\
+  b_{p,1} & \cdots & b_{p,j} & \cdots & b_{p,q} \\ };
+\matrix (a) [matrix of math nodes, left delimiter=(, right delimiter=), column sep=1mm, row sep=1mm] at (0,0)
+{ a_{1,1} & \cdots & a_{1,k} & \cdots & a_{1,p} \\
+  \vdots & {} & {} & {} & \vdots \\
+  a_{i,1} & \cdots & a_{i,k} & \cdots & a_{i,p} \\
+  \vdots & {} & {} & {} & \vdots \\
+  a_{n,1} & \cdots & a_{n,k} & \cdots & a_{n,p} \\ };
+\node[draw, rounded corners, fit=(a-3-1)(a-3-5)] (ligne) {};
+\node[draw, rounded corners, fit=(b-1-3)(b-5-3)] (colonne) {};
+\node[draw, rounded corners, inner sep=4pt] (c) at (6.6,0) {$\displaystyle\sum_{k=1}^{p}a_{i,k}b_{k,j}$};
+\draw (4.5,1.6) to[out=250,in=110] (4.5,-1.6);
+\draw (8.7,1.6) to[out=290,in=70] (8.7,-1.6);
+\draw[-{Stealth}] (ligne.east) -- (c.west);
+\draw[-{Stealth}] (colonne.south) -- (c.north);
+\end{tikzpicture}
 \end{center}
 
 % [R43]
@@ -427,7 +459,19 @@ En résumé, tout se passe avec les blocs comme si chacun d'entre eux était un 
 
 % [R74]
 \begin{center}
-\textit{Figure à extraire : L3, page 3, « doubles flèches indiquant les tailles des blocs des deux matrices du produit par blocs ».}
+\begin{tikzpicture}
+\matrix (m) [matrix of math nodes, left delimiter=(, right delimiter=), nodes={minimum width=8mm, minimum height=6mm}] at (0,0)
+{ A & C \\ B & D \\ };
+\matrix (n) [matrix of math nodes, left delimiter=(, right delimiter=), nodes={minimum width=8mm, minimum height=6mm}] at (4.2,0)
+{ A' & C' \\ B' & D' \\ };
+\node at (2,0) {$\times$};
+\foreach \M/\cg/\cd/\lh/\lb in {m/q/{q'}/p/{p'}, n/r/{r'}/q/{q'}}{
+  \draw[{Stealth}-{Stealth}] ([xshift=.5mm,yshift=2mm]\M-1-1.north west) -- node[above] {$\cg$} ([xshift=-.5mm,yshift=2mm]\M-1-1.north east);
+  \draw[{Stealth}-{Stealth}] ([xshift=.5mm,yshift=2mm]\M-1-2.north west) -- node[above] {$\cd$} ([xshift=-.5mm,yshift=2mm]\M-1-2.north east);
+  \draw[{Stealth}-{Stealth}] ([xshift=-5mm,yshift=-.5mm]\M-1-1.north west) -- node[left] {$\lh$} ([xshift=-5mm,yshift=.5mm]\M-1-1.south west);
+  \draw[{Stealth}-{Stealth}] ([xshift=-5mm,yshift=-.5mm]\M-2-1.north west) -- node[left] {$\lb$} ([xshift=-5mm,yshift=.5mm]\M-2-1.south west);
+}
+\end{tikzpicture}
 \end{center}
 
 \renvoiexemple{R75}{deux produits par blocs}

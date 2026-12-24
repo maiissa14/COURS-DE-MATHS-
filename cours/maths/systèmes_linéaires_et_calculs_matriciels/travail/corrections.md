@@ -47,3 +47,16 @@
 | 36 | - | - | L7:p6, p8 | infinité de solution ; sur le deuxième ligne | inchangé | non trouvé dans les fichiers examinés |
 
 « Fichiers examinés » = les `.tex` désignés par les lignes ERREUR. Les signalements de conversion sans fichier `.tex` qui reprennent une erreur ci-dessus sont traités avec elle.
+
+## Vérification complémentaire des lignes non corrigées (recherche dans tous les .tex de latex/)
+
+Aucune correction ajoutée au cours.
+
+| n° | résultat de la vérification |
+|---|---|
+| 25, 26 | le cours écrit déjà la forme correcte |
+| 27 | pas de modification : le cours garde les deux versions et précise que, avec sa définition, la matrice nulle est d'indice 1 |
+| 28 | mini-exercice absent du cours |
+| 29, 30, 32 à 36 | formes fautives absentes de tous les .tex |
+| 31 | aucun K en italique trouvé dans les .tex |
+| L1:p6 (ligne ERREUR absente des tableaux ci-dessus : matrice nilpotente notée D au lieu de N) | pas d'erreur dans le cours : les exemples de ce type notent la matrice nilpotente N |

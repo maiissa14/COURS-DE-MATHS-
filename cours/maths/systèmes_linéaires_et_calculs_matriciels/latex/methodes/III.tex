@@ -34,7 +34,14 @@
 Si tous les coefficients sont nuls, le système est résolu. Le système est ci-dessous figuré par des points.
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, système de départ, chaque coefficient et second membre étant figuré par un point.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\end{center}
 
 \textbf{Cas où tous les coefficients devant $x_1$ sont nuls.} L'inconnue $x_1$ n'intervient pas dans le système. On résout alors le système $(\widetilde S)$, qui a la même écriture que $(S)$, mais vu comme un système à $p-1$ inconnues $x_2,\dots,x_p$. Les solutions de $(S)$ sont les $p$-uplets $(x_1,x_2,\dots,x_p)$ avec $x_1\in\K$ et $(x_2,\dots,x_p)$ solution de $(\widetilde S)$.
 
@@ -45,7 +52,22 @@ Si tous les coefficients sont nuls, le système est résolu. Le système est ci-
 Plus généralement, on peut toujours placer un coefficient non nul en position $(1,1)$ en permutant deux équations et/ou deux inconnues.
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, choix du pivot puis placement du pivot en position $(1,1)$.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\quad devient :\quad
+\begin{tikzpicture}[baseline=(t.center)]
+\matrix (t) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  \bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\ };
+\draw[{Stealth}-] ([xshift=1mm,yshift=1mm]t-1-1.center) to[bend left] ++(0.7,0.5) node[right] {\small Le pivot};
+\end{tikzpicture}
+\end{center}
 
 \item \textbf{Élimination.} On élimine $x_1$ des autres équations par les transvections (dans un ordre quelconque)
 \[\forall i\in\intn{2}{n},\qquad L_i\leftarrow L_i-\frac{\tilde a_{i,1}}{\tilde a_{1,1}}L_1.\]
@@ -53,7 +75,14 @@ Si une ligne nulle apparaît, on la supprime. On obtient un système équivalent
 \[\left\{\begin{aligned}\hat a_{1,1}x_1+\hat a_{1,2}x_2+\dots+\hat a_{1,p}x_p&=\hat b_1\\\hat a_{2,2}x_2+\dots+\hat a_{2,p}x_p&=\hat b_2\\&\;\;\vdots\\\hat a_{n,2}x_2+\dots+\hat a_{n,p}x_p&=\hat b_n.\end{aligned}\right.\]
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, système après élimination sous le pivot.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \bullet & \bullet & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\end{center}
 
 \item \textbf{Sous-système.} On voit apparaître l'équation $(E_1):\ \hat a_{1,1}x_1+\dots+\hat a_{1,p}x_p=\hat b_1$ et le système $(\hat S)$, à $p-1$ inconnues, formé par les $n-1$ dernières lignes. Un $p$-uplet $(x_1,\dots,x_p)$ est solution de $(S)$ si et seulement si $(x_2,\dots,x_p)$ est solution de $(\hat S)$ et $(x_1,\dots,x_p)$ est solution de $(E_1)$. Comme $\hat a_{1,1}\neq0$, à chaque solution $(x_2,\dots,x_p)$ de $(\hat S)$ correspond une unique solution de $(S)$ :
 \[\left(\frac1{\hat a_{1,1}}\big(\hat b_1-\hat a_{1,2}x_2-\dots-\hat a_{1,p}x_p\big),\;x_2,\dots,x_p\right).\qquad(*)\]
@@ -62,7 +91,30 @@ L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme
 \item \textbf{Itération.} Il reste à résoudre $(\hat S)$, en itérant le procédé.
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, reprise sur le sous-système : nouveau pivot puis élimination sous ce pivot.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \bullet & \bullet & \bullet & \checkmark & = & \bullet \\ };
+\node[draw, rounded corners, fill=black, fill opacity=0.1, inner sep=0pt, fit=(s-2-2)(s-3-5)] {};
+\end{tikzpicture}
+\ devient :\ 
+\begin{tikzpicture}[baseline=(t.center)]
+\matrix (t) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \bullet & \bullet & \bullet & \bullet & = & \bullet \\ };
+\draw[{Stealth}-] ([xshift=1mm,yshift=1mm]t-2-2.center) to[bend left] ++(0.7,0.5) node[right] {\small Le nouveau pivot};
+\end{tikzpicture}
+\ puis :\ 
+\begin{tikzpicture}[baseline=(u.center)]
+\matrix (u) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & {} & \bullet & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\end{center}
 \end{enumerate}
 
 \textbf{Écriture avec exposants.} On peut aussi noter, après avoir placé le pivot, $a_{i,j}^{(1)}$ et $b_i^{(1)}$ les coefficients obtenus (avec $a_{1,1}^{(1)}\neq0$), effectuer pour $i\in\intn{2}{n}$ l'opération $L_i\leftarrow L_i-\dfrac{a_{i,1}^{(1)}}{a_{1,1}^{(1)}}L_1$, puis noter $a_{i,j}^{(2)}$ et $b_i^{(2)}$ les coefficients du sous-système des lignes $2$ à $n$. Si ce sous-système a tous ses coefficients nuls, le système est échelonné ; sinon on lui applique la même procédure.
@@ -70,7 +122,14 @@ L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-uplets de la forme
 Le résultat final est une \textbf{forme échelonnée} du système.
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, forme échelonnée finale avec ses pivots.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & {} & \checkmark & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\end{center}
 \end{methode}
 \endgroup
 
@@ -80,7 +139,28 @@ Le résultat final est une \textbf{forme échelonnée} du système.
 \Pour passer d'une forme échelonnée à la forme échelonnée réduite, on annule les coefficients situés au-dessus des pivots, avec les pivots et des opérations $L_i\leftarrow L_i+\lambda_iL_j$ : on ajoute à une ligne des multiples adéquats des lignes situées au-dessous d'elle, en allant du bas à droite vers le haut à gauche. On normalise les pivots à $1$ par des opérations $L_i\leftarrow\lambda L_i$ ($\lambda\neq0$). On exprime alors les inconnues principales en fonction des variables libres.
 
 % [R148]
-\textit{Figure à extraire : L3, p.~8, remontée : annulation des coefficients au-dessus des pivots, en trois systèmes successifs.}
+\begin{center}
+\begin{tikzpicture}[baseline=(s.center)]
+\matrix (s) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\
+  {} & {} & \checkmark & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\ devient :\ 
+\begin{tikzpicture}[baseline=(t.center)]
+\matrix (t) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & \bullet & {} & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & {} & \bullet & \bullet & = & \bullet \\
+  {} & {} & \checkmark & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\ puis :\ 
+\begin{tikzpicture}[baseline=(u.center)]
+\matrix (u) [matrix of math nodes, left delimiter=\{, nodes={minimum width=4.5mm, minimum height=4.5mm, inner sep=0pt, anchor=center}]
+{ \checkmark & {} & {} & \bullet & \bullet & = & \bullet \\
+  {} & \checkmark & {} & \bullet & \bullet & = & \bullet \\
+  {} & {} & \checkmark & \bullet & \bullet & = & \bullet \\ };
+\end{tikzpicture}
+\end{center}
 \end{methode}
 
 % [R149]

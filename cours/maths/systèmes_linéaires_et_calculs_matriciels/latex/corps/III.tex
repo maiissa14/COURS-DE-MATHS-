@@ -165,10 +165,32 @@ L'ensemble des solutions d'un système linéaire doit toujours être écrit à l
 Les $\mathrm{Vect}$ ont une interprétation géométrique naturelle.
 
 % [R126]
-\textit{Figure à extraire : L3, p.~6, droite $\mathrm{Vect}(u)$ du plan, portée par le vecteur $u$ issu de l'origine.}
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}] (-0.5,0) -- (2.2,0);
+\draw[-{Stealth}] (0,-0.5) -- (0,2.3);
+\draw[dashed, gray] (-0.25,-0.5) -- (1.1,2.2);
+\draw[-{Stealth}, thick] (0,0) -- (0.55,1.1) node[right] {$\vec u$};
+\fill (0,0) circle (1.2pt);
+\node[right] at (1.15,2.05) {$\mathrm{Vect}(\vec u)$};
+\end{tikzpicture}
+\end{center}
 
 % [R126]
-\textit{Figure à extraire : L3, p.~6, plans $\mathrm{Vect}(u,v)$ et $\mathrm{Vect}(v,w)$ de l'espace, les vecteurs $u$, $v$, $w$ ayant la même origine.}
+\begin{center}
+\begin{tikzpicture}
+\fill[black!22] (-1,1.5) -- (0.5,0.4) -- (0.25,-1.75) -- (-1.25,-0.65) -- cycle;
+\fill[black!8] (-0.25,0.65) -- (2.1,0.8) -- (1.6,-1.2) -- (-0.75,-1.35) -- cycle;
+\draw[dashed, gray] (-1,1.5) -- (0.5,0.4) -- (0.25,-1.75) -- (-1.25,-0.65) -- cycle;
+\draw[dashed, gray] (-0.25,0.65) -- (2.1,0.8) -- (1.6,-1.2) -- (-0.75,-1.35) -- cycle;
+\fill (0,0) circle (1.5pt);
+\draw[-{Stealth}, thick] (0,0) -- (-0.6,0.45) node[above left] {$\vec u$};
+\draw[-{Stealth}, thick] (0,0) -- (-0.18,-0.75) node[right] {$\vec v$};
+\draw[-{Stealth}, thick] (0,0) -- (1.1,0.08) node[above] {$\vec w$};
+\node[left] at (-1.3,0.55) {$\mathrm{Vect}(\vec u,\vec v)$};
+\node[above] at (1.9,0.95) {$\mathrm{Vect}(\vec v,\vec w)$};
+\end{tikzpicture}
+\end{center}
 
 \subsubsection{Nombre de solutions}
 
@@ -379,7 +401,24 @@ La droite d'équation $ax+by+c=0$, avec $(a,b)\neq(0,0)$, de vecteur normal de c
 \end{propriete}
 
 % [R163]
-\textit{Figure à extraire : L3, p.~7, repère $(O,\vec\imath,\vec\jmath)$ avec les vecteurs orthogonaux de coordonnées $(a,b)$ et $(-b,a)$.}
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\draw[-{Stealth}] (-1.4,0) -- (2.4,0);
+\draw[-{Stealth}] (0,-0.4) -- (0,2.2);
+\draw[dashed] (1.7,0) -- (1.7,1) -- (0,1);
+\draw[dashed] (-1,0) -- (-1,1.7) -- (0,1.7);
+\draw[-{Stealth}, thick] (0,0) -- (1.7,1);
+\draw[-{Stealth}, thick] (0,0) -- (-1,1.7);
+\draw (30.5:0.18) -- ++(120.5:0.18) -- (120.5:0.18);
+\draw[-{Stealth}, very thick] (0,0) -- (1,0) node[below] {$\vec\imath$};
+\draw[-{Stealth}, very thick] (0,0) -- (0,1) node[above right] {$\vec\jmath$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (1.7,0) {$a$};
+\node[below] at (-1,0) {$-b$};
+\node[right] at (0,1.7) {$a$};
+\node[left] at (0,1.12) {$b$};
+\end{tikzpicture}
+\end{center}
 
 % [R164]
 \begin{propriete}{Intersection de deux droites}{R164}
@@ -394,13 +433,35 @@ est l'intersection $\mathcal D\cap\mathcal D'$, c'est-à-dire :
 \end{propriete}
 
 % [R165]
-\textit{Figure à extraire : L7, p.~2, deux droites sécantes.}
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}, gray] (-0.6,0) -- (2.4,0) node[below, black] {$x$};
+\draw[-{Stealth}, gray] (0,-0.6) -- (0,2.1) node[left, black] {$y$};
+\draw[thick] (0.6,-0.6) -- (1.2,1.8) node[right] {$D_1$};
+\draw[thick] (-0.3,1.2) -- (1.8,-0.6);
+\node at (0.3,1.0) {$D_2$};
+\end{tikzpicture}
+\end{center}
 
 % [R165]
-\textit{Figure à extraire : L7, p.~2, deux droites parallèles distinctes.}
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}, gray] (-0.6,0) -- (2.4,0) node[below, black] {$x$};
+\draw[-{Stealth}, gray] (0,-0.6) -- (0,2.1) node[left, black] {$y$};
+\draw[thick] (-0.3,0.15) -- (1.8,1.95) node[right] {$D_1$};
+\draw[thick] (-0.3,-0.6) -- (1.8,1.2) node[right] {$D_2$};
+\end{tikzpicture}
+\end{center}
 
 % [R165]
-\textit{Figure à extraire : L7, p.~2, deux droites confondues.}
+\begin{center}
+\begin{tikzpicture}
+\draw[-{Stealth}, gray] (-0.6,0) -- (2.4,0) node[below, black] {$x$};
+\draw[-{Stealth}, gray] (0,-0.6) -- (0,2.1) node[left, black] {$y$};
+\draw[thick] (-0.3,1.2) -- (2.1,0.6);
+\node at (1.5,0.4) {$D_1=D_2$};
+\end{tikzpicture}
+\end{center}
 
 \subsubsection{Plans de l'espace}
 
