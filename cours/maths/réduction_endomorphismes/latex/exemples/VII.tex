@@ -38,6 +38,22 @@ Comme $x$ est non nul, $\lambda^2-5\lambda+6=(\lambda-3)(\lambda-2)=0$. Ainsi $\
 \item Le polynôme $X^2-1$ annule toute symétrie vectorielle $s$, mais on peut avoir $\operatorname{Sp}(s)=\{1\}$ ou $\operatorname{Sp}(s)=\{-1\}$.
 \end{itemize}
 
+% [R331]
+\exemple{Spectre d'un projecteur et d'une symétrie (hors programme PTSI et PT)}{R331}
+On retrouve ainsi que le spectre d'un projecteur $p$ est inclus dans $\{0,1\}$, puisque $p$ est annulé par le polynôme $X^2-X$. De même, une symétrie admet $X^2-1$ comme polynôme annulateur, donc son spectre est inclus dans $\{-1,1\}$.
+
+\textbf{Attention.} Lorsque l'on dispose d'un polynôme annulateur $P$ de $u\in\mathcal{L}(E)$, toutes les valeurs propres de $u$ sont racines de $P$, mais certaines racines de $P$ peuvent ne pas être valeurs propres de $u$. Ainsi, le polynôme $X^2-X=X(X-1)$ est un polynôme annulateur de tout projecteur, dont $\mathrm{id}_E$, alors que $0$ n'est pas valeur propre de l'identité.
+
+% [R332]
+\exemple{Matrice de permutation circulaire de taille 3 (hors programme PTSI et PT)}{R332}
+La matrice
+\[A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\]
+vérifie $A^3=I_3$. En effet, son endomorphisme canoniquement associé permute circulairement les trois vecteurs de la base canonique de $\K^3$. Ainsi, ses valeurs propres sont racines du polynôme $X^3-1$. Donc
+\[\operatorname{Sp}_{\R}(A)\subset\{1\}\qquad\text{et}\qquad\operatorname{Sp}_{\C}(A)\subset\{1,j,j^2\}.\]
+On peut facilement montrer que ce sont en fait des égalités en exhibant des vecteurs propres associés. On trouve, dans le cas complexe :
+\[Y_0=\begin{pmatrix}1\\1\\1\end{pmatrix}\in E_1(A),\qquad Y_1=\begin{pmatrix}1\\j^2\\j\end{pmatrix}\in E_j(A),\qquad Y_2=\begin{pmatrix}1\\j\\j^2\end{pmatrix}\in E_{j^2}(A),\]
+et, $Y_0$ étant réel, il convient pour le cas réel.
+
 % [R209]
 \exemple{Cayley-Hamilton en dimension 2 (hors programme PTSI et PT)}{R209}
 Soit $A=\begin{pmatrix}1&-2\\1&-1\end{pmatrix}\in\mathcal{M}_2(\R)$. On a

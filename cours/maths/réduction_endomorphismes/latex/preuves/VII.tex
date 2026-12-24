@@ -112,6 +112,28 @@ par exemple au moyen de l'opération $L_1\leftarrow\sum\limits_{k=1}^{q}X^{k-1}L
 C'est bien ce que l'on voulait démontrer.
 \finpreuve
 
+% [R333]
+\preuve{Théorème~\ref{e:R208} (troisième preuve, par trigonalisation)}{R333}
+On commence par montrer le résultat dans le cas d'un endomorphisme trigonalisable, puis pour toute matrice de $\mathcal{M}_n(\K)$, ce qui le prouvera également pour tout endomorphisme.
+\begin{itemize}
+\item Montrons le résultat pour un endomorphisme trigonalisable. Supposons donc que la matrice de $u$ dans une base $\mathcal{B}=(e_1,\ldots,e_n)$ soit triangulaire supérieure de diagonale $(\lambda_1,\ldots,\lambda_n)$. Posons $F_k=\operatorname{Vect}(e_1,\ldots,e_k)$ pour tout $k\in\intn{0}{n}$, avec donc $F_0=\{0_E\}$ et $F_n=E$.
+
+Soit $k\in\intn{1}{n}$. Par la forme triangulaire supérieure de la matrice de $u$ dans $\mathcal{B}$, on a :
+\begin{itemize}
+\item pour tout $i\in\intn{1}{k-1}$, $(u-\lambda_k\,\mathrm{id}_E)(e_i)\in F_i\subset F_{k-1}$ ;
+\item $u(e_k)=\lambda_ke_k+x$, avec $x\in F_{k-1}$. Donc $(u-\lambda_k\,\mathrm{id}_E)(e_k)\in F_{k-1}$.
+\end{itemize}
+On a alors :
+\[E=F_n\xrightarrow{u-\lambda_n\,\mathrm{id}_E}F_{n-1}\longrightarrow\cdots\longrightarrow F_1\xrightarrow{u-\lambda_1\,\mathrm{id}_E}F_0=\{0_E\},\]
+ce qui donne
+\[\bigl((u-\lambda_1\,\mathrm{id}_E)\circ\cdots\circ(u-\lambda_n\,\mathrm{id}_E)\bigr)(u)=0,\]
+c'est-à-dire $\chi_u(u)=0$.
+
+Lorsque $\K=\C$, on a donc le résultat puisque tout endomorphisme est trigonalisable.
+\item Dans le cas général, puisque $\K$ est un sous-corps de $\C$, il suffit de considérer toute matrice de $\mathcal{M}_n(\K)$ comme matrice de $\mathcal{M}_n(\C)$ et d'appliquer le résultat précédent.
+\end{itemize}
+\finpreuve
+
 % [R171]
 \preuve{Résultat~\ref{e:R170}, par les polynômes annulateurs (hors programme PTSI et PT)}{R171}
 Montrons qu'une matrice $A\in\mathcal{M}_n(\C)$ est nilpotente si, et seulement si, son polynôme caractéristique est $X^n$.
@@ -190,6 +212,16 @@ Notons $\lambda_1,\ldots,\lambda_r$ les $r$ valeurs propres distinctes de $u\in\
 Mais comme le polynôme minimal divise le polynôme caractéristique, on peut écrire, en notant $m_i$ la multiplicité de la valeur propre $\lambda_i$,
 \[\pi_u\mid(X-\lambda_1)^{m_1}\times\cdots\times(X-\lambda_r)^{m_r}.\]
 $\pi_u$ est donc de la forme $(X-\lambda_1)^{d_1}\times\cdots\times(X-\lambda_r)^{d_r}$ avec, pour tout $i\in\intn{1}{r}$, $1\le d_i\le m_i$.
+\finpreuve
+
+% [R334]
+\preuve{Théorème~\ref{e:R220} (troisième preuve, en dimension quelconque lorsque \texorpdfstring{$u$}{u} admet un polynôme minimal)}{R334}
+\begin{itemize}
+\item On sait, d'après le théorème~\ref{e:R205}, que toute valeur propre de $u$ est racine de $\pi_u$.
+\item Réciproquement, soit $\mu$ une racine de $\pi_u$. On peut alors écrire $\pi_u=(X-\mu)P$, avec $0\le\deg P<\deg\pi_u$. Par minimalité de $\pi_u$, le polynôme $P$ n'est pas annulateur de $u$, donc $P(u)\neq0$ et il existe $x\in E$ tel que $y=P(u)(x)\neq0_E$. Alors
+\[u(y)-\mu y=(u-\mu\,\mathrm{id}_E)\bigl(P(u)(x)\bigr)=\pi_u(u)(x)=0_E,\]
+ce qui prouve que $\mu$ est valeur propre de $u$.
+\end{itemize}
 \finpreuve
 
 % [R221]
