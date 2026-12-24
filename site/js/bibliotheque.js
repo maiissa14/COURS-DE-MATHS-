@@ -8,6 +8,36 @@ import * as store from './store.js';
 
 const shelfId = (folder) => 's-' + folder;
 
+// ------------------------------------------------------------------ l'écran de chargement
+const TEINTES = ['#3b332c', '#b9804a', '#6e2630', '#98a07e', '#5b7f91', '#2f5a43', '#7a5a46'];
+const debut = performance.now();
+
+/** Autant de livres que de cours (quatorze au plus) ; `part` (0 … 1) d'entre eux sont arrivés. */
+function etagere(total, part) {
+  const rayon = document.querySelector('#chargement .rayon');
+  if (!rayon) return;
+  const n = Math.min(14, Math.max(7, total));
+  while (rayon.children.length < n) {
+    const i = rayon.children.length;
+    const livre = document.createElement('span');
+    livre.style.background = TEINTES[i % TEINTES.length];
+    livre.style.height = `${[94, 86, 100, 82, 92, 88, 84][i % 7]}%`;
+    rayon.append(livre);
+  }
+  [...rayon.children].forEach((livre, i) => livre.classList.toggle('la', i < Math.round(part * n)));
+}
+
+export function finChargement() {
+  const ecran = document.getElementById('chargement');
+  if (!ecran) return;
+  etagere(ecran.querySelectorAll('.rayon span').length, 1);
+  // (assez longtemps pour se lire, même quand tout est déjà là)
+  setTimeout(() => {
+    ecran.classList.add('fini');
+    setTimeout(() => ecran.remove(), 900);
+  }, Math.max(500, 1600 - (performance.now() - debut)));
+}
+
 /** Ce que le lecteur a fait d'un livre, gardé quand le cours est recompilé. */
 async function carryOver(old, meta) {
   meta.openedAt = old.openedAt || 0;
@@ -32,6 +62,8 @@ export async function syncCatalogue(app) {
 
   if (catalogue.title) document.title = document.getElementById('sig-titre').textContent = catalogue.title;
   document.getElementById('sig-auteur').textContent = catalogue.author || '';
+  const auteur = document.getElementById('ch-auteur');
+  if (auteur && catalogue.author) auteur.textContent = catalogue.author;
 
   app.shelves = catalogue.shelves.map((s) => ({ id: shelfId(s.folder), name: s.name }));
   saveShelves(app.shelves);
@@ -45,10 +77,12 @@ export async function syncCatalogue(app) {
 
   const wanted = catalogue.shelves.flatMap((s) => s.books.map((b) => ({ ...b, shelf: s })));
   const failed = [];
+  etagere(wanted.length, 0);
   for (let i = 0; i < wanted.length; i++) {
     const b = wanted[i];
     const old = stored.get(b.source);
     stored.delete(b.source);
+    etagere(wanted.length, i / wanted.length);
     const place = { shelf: shelfId(b.shelf.folder), shelfName: b.shelf.name, order: (i + 1) * 1024, title: b.title };
     if (old && old.hash === b.hash) {
       if (Object.entries(place).some(([k, v]) => old[k] !== v)) await store.putBook(Object.assign(old, place));

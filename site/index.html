@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/folio-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/folio-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/bibliotheque.css">
@@ -21,6 +22,13 @@
 <!-- .s: only on the shelf; .r: only while a book is open. Icons and names: ui.js -->
 <body data-theme="light" data-mode="shelf">
 <canvas id="stage" aria-label="Bookshelf"></canvas>
+
+<div id="chargement" role="status" aria-label="Chargement de la bibliothèque">
+  <div class="bougie" aria-hidden="true"><span class="flamme"></span><span class="cire"></span><span class="coupelle"></span></div>
+  <h1>Bibliothèque<br>Mathématiques<small>de <span id="ch-auteur">Maïssa Oufkir</span></small></h1>
+  <div class="rayon" aria-hidden="true"></div>
+  <div class="planche" aria-hidden="true"></div>
+</div>
 
 <header id="bar">
   <div class="cap">

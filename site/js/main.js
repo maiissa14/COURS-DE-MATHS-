@@ -12,7 +12,7 @@ import { edgesPicture } from './bookmats.js';
 import { loadBindings, setDefaultBinding } from './binding.js';
 import { restyleBookMaterials } from './book3d.js';
 import { UI } from './ui.js';
-import { syncCatalogue } from './bibliotheque.js';
+import { syncCatalogue, finChargement } from './bibliotheque.js';
 import { Loupe } from './loupe.js';
 import * as store from './store.js';
 import { makeBackup, openBackup, restoreBackup } from './backup.js';
@@ -149,6 +149,7 @@ class App {
         const e = this.shelf.entries[this.shelf.selected];
         if (e && !this.reader.isOpen) this.setTheme(e.look);
         this.invalidate();
+        finChargement();
       });
     requestAnimationFrame((t) => this.frame(t));
     setTimeout(() => this.reader.warm(), 1500); // the open book's parts and shaders, before the first one opens
@@ -1622,5 +1623,6 @@ const app = new App();
 window.folio = app;
 app.init().catch((err) => {
   console.error(err);
+  document.getElementById('chargement')?.remove();
   document.body.insertAdjacentHTML('beforeend', `<p style="position:fixed;left:16px;bottom:60px;font:12px monospace">Could not start: ${String(err.message || err)}</p>`);
 });
