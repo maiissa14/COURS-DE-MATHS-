@@ -22,3 +22,77 @@ Ainsi,
 \begin{pmatrix} x'_1\\ \vdots\\ x'_j\\ \vdots\\ x'_n \end{pmatrix}
 = PX' = P_{\mathcal{B},\mathcal{B}'}\, \mathrm{Mat}_{\mathcal{B}'}(x). \]
 \finpreuve
+
+% [R362]
+\preuve{Théorème~\ref{e:R362} (non exigible)}{R362}
+Si $M$ est une matrice, on note $[M]_{i,j}$ son coefficient d'indice $(i,j)$. Pour $(i,k,j) \in \intn{1}{m} \times \intn{1}{\ell} \times \intn{1}{q}$, notons :
+\begin{itemize}
+  \item $r_i$ le nombre de lignes des blocs de type $A_{i,*}$ ;
+  \item $s_k$ le nombre de colonnes des blocs de type $A_{*,k}$ (qui est aussi le nombre de lignes des blocs de type $B_{k,*}$, car les blocs sont de tailles compatibles pour le produit) ;
+  \item $t_j$ le nombre de colonnes des blocs de type $B_{*,j}$.
+\end{itemize}
+Écrivons la matrice $AB$ par blocs :
+\[ AB = \begin{pmatrix} C_{1,1} & \cdots & C_{1,q}\\ \vdots & & \vdots\\ C_{m,1} & \cdots & C_{m,q} \end{pmatrix} \quad \text{avec} \quad \forall (i,j) \in \intn{1}{m} \times \intn{1}{q},\ C_{i,j} \in \mathcal{M}_{r_i,t_j}(\K). \]
+Fixons $(i,j) \in \intn{1}{m} \times \intn{1}{q}$ et vérifions que $\displaystyle C_{i,j} = \sum_{k=1}^{\ell} A_{i,k} B_{k,j}$. Pour cela, fixons $(a,b) \in \intn{1}{r_i} \times \intn{1}{t_j}$ et montrons que
+\[ [C_{i,j}]_{a,b} = \Big[ \sum_{k=1}^{\ell} A_{i,k} B_{k,j} \Big]_{a,b}. \]
+Notons $\displaystyle \alpha = \sum_{h=1}^{i-1} r_h$, $\displaystyle \gamma = \sum_{h=1}^{j-1} t_h$ et, pour $k \in \intn{1}{\ell+1}$, $\displaystyle \beta_k = \sum_{h=1}^{k-1} s_h$. Remarquons que $\beta_{\ell+1}$ désigne le nombre commun de colonnes de $A$ et de lignes de $B$. On a d'une part :
+\[ [C_{i,j}]_{a,b} = [AB]_{\alpha+a,\gamma+b} = \sum_{c=1}^{\beta_{\ell+1}} [A]_{\alpha+a,c}\, [B]_{c,\gamma+b} \]
+et d'autre part :
+\[ \begin{aligned}
+\Big[ \sum_{k=1}^{\ell} A_{i,k} B_{k,j} \Big]_{a,b} &= \sum_{k=1}^{\ell} [A_{i,k} B_{k,j}]_{a,b} = \sum_{k=1}^{\ell} \sum_{c=1}^{s_k} [A_{i,k}]_{a,c}\, [B_{k,j}]_{c,b}\\
+&= \sum_{k=1}^{\ell} \sum_{c=1}^{s_k} [A]_{\alpha+a,\beta_k+c}\, [B]_{\beta_k+c,\gamma+b}.
+\end{aligned} \]
+Puisque les ensembles $\big(\intn{\beta_k+1}{\beta_k+s_k}\big)_{k \in \intn{1}{\ell}}$ forment un recouvrement disjoint de $\intn{1}{\beta_{\ell+1}}$, on obtient finalement :
+\[ \Big[ \sum_{k=1}^{\ell} A_{i,k} B_{k,j} \Big]_{a,b} = \sum_{c=1}^{\beta_{\ell+1}} [A]_{\alpha+a,c}\, [B]_{c,\gamma+b} = [C_{i,j}]_{a,b}, \]
+ce qui donne le résultat souhaité.
+\finpreuve
+
+% [R370]
+\preuve{Propriété~\ref{e:R370}}{R370}
+Soit $(X,Y) \in \K^n \times \K^p$. On a
+\[ \begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} \begin{pmatrix} X\\ Y \end{pmatrix} = \begin{pmatrix} AX\\ BY \end{pmatrix}, \]
+donc
+\[ \begin{pmatrix} X\\ Y \end{pmatrix} \in \mathrm{Ker}\begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} \iff (X,Y) \in \mathrm{Ker}(A) \times \mathrm{Ker}(B). \]
+Ainsi, $\mathrm{Ker}\begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} = g\big(\mathrm{Ker}(A) \times \mathrm{Ker}(B)\big)$, où $g : \K^n \times \K^p \to \K^{n+p}$ est l'isomorphisme défini par $g(X,Y) = \begin{pmatrix} X\\ Y \end{pmatrix}$. Par conséquent :
+\[ \dim \mathrm{Ker}\begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} = \dim\big(\mathrm{Ker}(A) \times \mathrm{Ker}(B)\big) = \dim \mathrm{Ker}(A) + \dim \mathrm{Ker}(B). \]
+Le théorème du rang donne alors :
+\[ \begin{aligned}
+\mathrm{rg}\begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} &= n + p - \big(\dim \mathrm{Ker}(A) + \dim \mathrm{Ker}(B)\big)\\
+&= \big(n - \dim \mathrm{Ker}(A)\big) + \big(p - \dim \mathrm{Ker}(B)\big) = \mathrm{rg}(A) + \mathrm{rg}(B).
+\end{aligned} \]
+\finpreuve
+
+% [R371]
+\preuve{Propriété~\ref{e:R371}}{R371}
+À l'aide de la propriété~\ref{e:R370}, on prouve par récurrence sur le nombre de blocs que le rang d'une matrice diagonale par blocs est égal à la somme des rangs des blocs diagonaux.
+
+La matrice $A$ est donc inversible si et seulement si ses blocs diagonaux le sont. Dans ce cas, le produit par blocs donne
+\[ \mathrm{Diag}(A_1, \dots, A_m)\, \mathrm{Diag}(A_1^{-1}, \dots, A_m^{-1}) = \mathrm{Diag}(A_1 A_1^{-1}, \dots, A_m A_m^{-1}), \]
+qui est la matrice identité ; ainsi $A^{-1}$ a pour blocs diagonaux $A_1^{-1}, \dots, A_m^{-1}$.
+\finpreuve
+
+% [R377]
+\preuve{Propriété~\ref{e:R377}}{R377}
+Les matrices $\begin{pmatrix} I & T\\ 0 & I \end{pmatrix}$ et $\begin{pmatrix} I & 0\\ T & I \end{pmatrix}$ sont triangulaires à diagonale composée uniquement de $1$, donc sont inversibles et de déterminant $1$. Par conséquent, effectuer une transvection par blocs ne modifie ni le rang, ni le déterminant.
+\finpreuve
+
+% [R378]
+\preuve{Propriété~\ref{e:R378}}{R378}
+La matrice $A$ étant inversible, on peut effectuer la transvection par blocs $C_2 \leftarrow C_2 - C_1 A^{-1} B$, ce qui permet d'obtenir une matrice diagonale par blocs :
+\[ \begin{pmatrix} A & B\\ 0 & C \end{pmatrix} \begin{pmatrix} I_n & -A^{-1}B\\ 0 & I_p \end{pmatrix} = \begin{pmatrix} A & 0\\ 0 & C \end{pmatrix}. \]
+Par invariance du rang par transvection par blocs, on obtient :
+\[ \mathrm{rg}\begin{pmatrix} A & B\\ 0 & C \end{pmatrix} = \mathrm{rg}\begin{pmatrix} A & 0\\ 0 & C \end{pmatrix} = \mathrm{rg}(A) + \mathrm{rg}(C), \]
+la dernière égalité étant assurée par la propriété~\ref{e:R370}.
+\finpreuve
+
+% [R382]
+\preuve{Théorème~\ref{e:R382}}{R382}
+Quitte à faire une récurrence sur le nombre de blocs, prouvons le résultat pour une matrice $M \in \mathcal{M}_n(\K)$ de la forme $M = \begin{pmatrix} A & C\\ 0 & B \end{pmatrix}$ avec $A \in \mathcal{M}_r(\K)$. Par produit par blocs, on a :
+\[ M = \begin{pmatrix} I_r & C\\ 0 & B \end{pmatrix} \begin{pmatrix} A & 0\\ 0 & I_{n-r} \end{pmatrix}. \]
+Le déterminant de $M$ est alors le produit des déterminants de ces deux matrices.
+\begin{itemize}
+  \item En développant $r$ fois de suite par rapport à la première colonne, on obtient : $\det\begin{pmatrix} I_r & C\\ 0 & B \end{pmatrix} = \det(B)$.
+  \item De même, en développant $n-r$ fois de suite par rapport à la dernière colonne, on obtient : $\det\begin{pmatrix} A & 0\\ 0 & I_{n-r} \end{pmatrix} = \det(A)$.
+\end{itemize}
+On a ainsi prouvé que $\det(M) = \det(A) \det(B)$, ce qui est le résultat attendu.
+\finpreuve

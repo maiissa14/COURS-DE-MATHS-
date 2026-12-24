@@ -78,3 +78,77 @@ On vérifie par le calcul :
 
 % [R257] écarté : sans correction
 
+% [R356]
+\exemple{Deux écritures par blocs d'une même matrice}{R356}
+La matrice $M = \begin{pmatrix} 1 & 2 & 3 & 4\\ 0 & 6 & 8 & 9\\ 12 & 7 & 0 & 0 \end{pmatrix}$ peut s'écrire par blocs $M = \begin{pmatrix} A & B\\ C & D \end{pmatrix}$ avec
+\[ A = \begin{pmatrix} 1 & 2\\ 0 & 6 \end{pmatrix}, \quad B = \begin{pmatrix} 3 & 4\\ 8 & 9 \end{pmatrix}, \quad C = \begin{pmatrix} 12 & 7 \end{pmatrix} \quad \text{et} \quad D = \begin{pmatrix} 0 & 0 \end{pmatrix}, \]
+mais aussi $M = \begin{pmatrix} M_1\\ M_2 \end{pmatrix}$ avec
+\[ M_1 = \begin{pmatrix} 1 & 2 & 3 & 4\\ 0 & 6 & 8 & 9 \end{pmatrix} \quad \text{et} \quad M_2 = \begin{pmatrix} 12 & 7 & 0 & 0 \end{pmatrix}. \]
+
+% [R357]
+\exemple{Écriture par blocs de la matrice $J_r$}{R357}
+La matrice $J_r \in \mathcal{M}_{n,p}(\K)$ s'écrit naturellement
+\[ J_r = \begin{pmatrix} I_r & 0_{r,p-r}\\ 0_{n-r,r} & 0_{n-r,p-r} \end{pmatrix}. \]
+Dans la pratique, on note souvent plus simplement $J_r = \begin{pmatrix} I_r & 0\\ 0 & 0 \end{pmatrix}$, en laissant implicites les tailles des trois blocs nuls.
+
+% [R358]
+\exemple{Matrices d'un projecteur et d'une symétrie}{R358}
+Soient $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, avec $\dim(E) = n$ et $\dim(F) = d$, $p$ le projecteur sur $F$ parallèlement à $G$ et $s$ la symétrie par rapport à $F$ parallèlement à $G$. Dans une base $\mathcal{B}$ adaptée à la décomposition $E = F \oplus G$ (propriétés~\ref{e:R259} et~\ref{e:R260}), les matrices s'écrivent par blocs :
+\[ \mathrm{Mat}_{\mathcal{B}}(p) = \begin{pmatrix} I_d & 0\\ 0 & 0 \end{pmatrix} \quad \text{et} \quad \mathrm{Mat}_{\mathcal{B}}(s) = \begin{pmatrix} I_d & 0\\ 0 & -I_{n-d} \end{pmatrix}. \]
+
+% [R359]
+\exemple{Écriture d'une matrice par ses lignes ou ses colonnes}{R359}
+On peut toujours écrire $M \in \mathcal{M}_{n,p}(\K)$ par blocs en utilisant la famille de ses lignes $L_1, \dots, L_n$ ou de ses colonnes $C_1, \dots, C_p$ :
+\[ M = \begin{pmatrix} L_1\\ \vdots\\ L_n \end{pmatrix} \quad \text{et} \quad M = \begin{pmatrix} C_1 & \cdots & C_p \end{pmatrix}. \]
+
+% [R364]
+\exemple{Échange de blocs, rang et déterminant}{R364}
+Soient $A, B, C, D \in \mathcal{M}_n(\K)$. On a le produit par blocs :
+\[ \begin{pmatrix} A & B\\ C & D \end{pmatrix} \begin{pmatrix} 0 & I_n\\ I_n & 0 \end{pmatrix} = \begin{pmatrix} B & A\\ D & C \end{pmatrix}. \]
+\begin{itemize}
+  \item La matrice $\begin{pmatrix} 0 & I_n\\ I_n & 0 \end{pmatrix}$ étant inversible (d'inverse elle-même), les matrices $\begin{pmatrix} A & B\\ C & D \end{pmatrix}$ et $\begin{pmatrix} B & A\\ D & C \end{pmatrix}$ ont même rang.
+  \item On a de plus $\det\begin{pmatrix} 0 & I_n\\ I_n & 0 \end{pmatrix} = (-1)^n$ (on la change en la matrice $I_{2n}$ en effectuant les $n$ échanges de colonnes $C_j \leftrightarrow C_{j+n}$ pour $j \in \intn{1}{n}$). On en déduit que
+  \[ \det\begin{pmatrix} B & A\\ D & C \end{pmatrix} = (-1)^n \det\begin{pmatrix} A & B\\ C & D \end{pmatrix}. \]
+\end{itemize}
+
+% [R365]
+\exemple{Inverse d'une matrice écrite par blocs}{R365}
+Soient $A \in \mathcal{M}_n(\K)$, $B \in \mathcal{M}_{1,n}(\K)$ et $\lambda \in \K$. La matrice $M = \begin{pmatrix} \lambda & B\\ 0 & A \end{pmatrix}$ est inversible si et seulement si $\lambda \ne 0$ et $A$ est inversible ; en effet, en développant par rapport à la première colonne, on obtient $\det(M) = \lambda \det(A)$. Si tel est le cas, alors en écrivant $M^{-1}$ par blocs $\begin{pmatrix} \mu & L\\ C & D \end{pmatrix}$, on a, par produit par blocs :
+\[ MM^{-1} = \begin{pmatrix} \lambda & B\\ 0 & A \end{pmatrix} \begin{pmatrix} \mu & L\\ C & D \end{pmatrix} = \begin{pmatrix} \lambda\mu + BC & \lambda L + BD\\ AC & AD \end{pmatrix}. \]
+Comme $MM^{-1} = I_{n+1} = \begin{pmatrix} 1 & 0\\ 0 & I_n \end{pmatrix}$, on obtient
+\[ \begin{cases} \lambda\mu + BC = 1\\ \lambda L + BD = 0\\ AC = 0\\ AD = I_n. \end{cases} \]
+La matrice $A$ étant inversible, on obtient $C = 0$, $\mu = \dfrac{1}{\lambda}$, $D = A^{-1}$ et enfin $L = -\dfrac{1}{\lambda} BA^{-1}$. On a donc
+\[ M^{-1} = \begin{pmatrix} 1/\lambda & L\\ 0 & A^{-1} \end{pmatrix} \quad \text{avec} \quad L = -\dfrac{1}{\lambda} BA^{-1}. \]
+
+% [R366]
+\exemple{Un cas particulier d'inverse par blocs}{R366}
+En particulier, si $P \in GL_n(\K)$, alors la matrice $\begin{pmatrix} 1 & 0\\ 0 & P \end{pmatrix}$ est inversible et
+\[ \begin{pmatrix} 1 & 0\\ 0 & P \end{pmatrix}^{-1} = \begin{pmatrix} 1 & 0\\ 0 & P^{-1} \end{pmatrix}. \]
+
+% [R373]
+\exemple{Blocs diagonaux nuls et rang non nul}{R373}
+La matrice triangulaire par blocs $\begin{pmatrix} 0 & I_n\\ 0 & 0 \end{pmatrix}$ n'est pas de rang nul, même si ses blocs diagonaux le sont.
+
+% [R380]
+\exemple{Calcul d'un rang par transvection par blocs}{R380}
+Soit $M = \begin{pmatrix} I_n & A\\ A & 0 \end{pmatrix}$ avec $A \in \mathcal{M}_n(\K)$. Montrons que $\mathrm{rg}(M) = n + \mathrm{rg}(A^2)$.
+
+Effectuons la transvection par blocs $L_2 \leftarrow L_2 - A L_1$ :
+\[ \begin{pmatrix} I_n & 0\\ -A & I_n \end{pmatrix} \begin{pmatrix} I_n & A\\ A & 0 \end{pmatrix} = \begin{pmatrix} I_n & A\\ 0 & -A^2 \end{pmatrix}. \]
+Par invariance du rang par transvection par blocs, on obtient $\mathrm{rg}(M) = \mathrm{rg}\begin{pmatrix} I_n & A\\ 0 & -A^2 \end{pmatrix}$. La propriété~\ref{e:R378} donne alors
+\[ \mathrm{rg}(M) = n + \mathrm{rg}(-A^2) = n + \mathrm{rg}(A^2). \]
+
+% [R384]
+\exemple{Un déterminant triangulaire par blocs}{R384}
+En reconnaissant un déterminant triangulaire par blocs, on a :
+\[ \begin{vmatrix} 1 & 2 & 31 & 45\\ 3 & 4 & 10 & 23\\ 0 & 0 & 1 & 3\\ 0 & 0 & 1 & 1 \end{vmatrix} = \begin{vmatrix} 1 & 2\\ 3 & 4 \end{vmatrix} \times \begin{vmatrix} 1 & 3\\ 1 & 1 \end{vmatrix} = (-2) \times (-2) = 4. \]
+
+% [R385]
+\exemple{Déterminant à blocs symétriques}{R385}
+Soient $A, B \in \mathcal{M}_n(\K)$. Montrons que $\det\begin{pmatrix} A & B\\ B & A \end{pmatrix} = \det(A+B) \det(A-B)$.
+
+En effectuant les deux transvections par blocs $L_1 \leftarrow L_1 + I_n L_2$ puis $C_2 \leftarrow C_2 - C_1 I_n$, on transforme successivement la matrice $\begin{pmatrix} A & B\\ B & A \end{pmatrix}$ en
+\[ \begin{pmatrix} A+B & B+A\\ B & A \end{pmatrix} \quad \text{puis en} \quad \begin{pmatrix} A+B & 0\\ B & A-B \end{pmatrix}. \]
+Puisqu'une transvection par blocs laisse inchangé le déterminant, on en déduit :
+\[ \det\begin{pmatrix} A & B\\ B & A \end{pmatrix} = \det\begin{pmatrix} A+B & 0\\ B & A-B \end{pmatrix} = \det(A+B) \det(A-B), \]
+la dernière égalité étant vraie car la matrice est triangulaire par blocs.

@@ -45,3 +45,28 @@ ERREUR | R258 | corps/IV.tex | L4 p20 | « Mat_ℬ(h_λ) = λI_p » | « λI_n �
 
 ## Exercices réduits aux questions dont la réponse est dans les sources ou le cours
 - R209 (L3 p.19) : matrices dans plusieurs bases.
+
+## Ajouts de la source L6 (R355 à R385, section IV.D)
+
+### Énoncés complétés
+| Rn | source+page | ajout | justification |
+|---|---|---|---|
+| R355 | L6 p8 | M ∈ ℳ_{n,p}(𝕂), blocs = sous-matrices de M | phrase d'introduction de la source |
+| R361 | L6 p9 | λ, μ ∈ 𝕂 | combinaison linéaire |
+| R370 | L6 p11 | énoncé général sorti de l'exemple 14 (D8) | réutilisé ensuite |
+| R371 | L6 p12 | A_1, …, A_m carrées ; justification de l'inverse par le produit par blocs R369 (D8) | la source annonce « par récurrence » et affirme l'inverse |
+| R377 | L6 p13 | « si M est carrée » pour le déterminant | le déterminant n'est défini que pour une matrice carrée |
+| R378 | L6 p13 | B ∈ ℳ_{n,p}(𝕂) | A ∈ GL_n(𝕂), C ∈ ℳ_p(𝕂) |
+
+### Changements de notation
+- IV.D : m × ℓ blocs (n × p dans L6) ; indice de sommation c (m dans L6) dans la preuve de R362 ; blocs diagonaux A_1, …, A_m.
+- R356 : les blocs E et F de la source deviennent M_1 et M_2 (E et F désignent des espaces).
+- R358 : dimension de F notée d (r dans L6), projecteur p et symétrie s.
+- R370 : l'isomorphisme φ de la source est noté g.
+- Renvois de L6 à ses exercices et pages non repris (D11).
+
+### Figures
+Aucune.
+
+### Erreurs
+ERREUR | R375 | corps/IV.tex | L6 p12 | « T = (t_{i,j}), 1 ≤ i ≤ n, 1 ≤ j ≤ p » | « 1 ≤ i ≤ p, 1 ≤ j ≤ n » | la même phrase utilise t_{j,i} avec i ∈ ⟦1,n⟧ et j ∈ ⟦1,p⟧ (E42)

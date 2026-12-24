@@ -1,6 +1,6 @@
 \section{Matrices et applications linéaires}
 
-Cette partie traduit les applications linéaires en matrices et étudie l'effet d'un changement de base.
+Cette partie traduit les applications linéaires en matrices, étudie l'effet d'un changement de base et présente le calcul par blocs.
 
 \subsection{Représentation matricielle}
 
@@ -311,3 +311,196 @@ Soit $p$ le projecteur sur $F$ parallèlement à $G$, avec $F = \mathrm{Im}(p)$ 
 Soit $s$ la symétrie par rapport à $F$ parallèlement à $G$, avec $F = \mathrm{Ker}(s - \mathrm{id}_E)$ et $G = \mathrm{Ker}(s + \mathrm{id}_E)$. Si $\mathcal{B} = (e_1,\dots,e_d,e_{d+1},\dots,e_n)$ est une base adaptée à $E = F \oplus G$, alors
 \[ \mathrm{Mat}_{\mathcal{B}}(s) = \mathrm{diag}(\underbrace{1,\dots,1}_{d}, \underbrace{-1,\dots,-1}_{n-d}), \qquad \mathrm{rg}(s) = n \quad \text{et} \quad \mathrm{tr}(s) = 2d - n. \]
 \end{propriete}
+
+
+\subsection{Matrices par blocs}
+
+\subsubsection{Écriture par blocs}
+
+Dans la suite de la partie D, une écriture par blocs comporte $m$ lignes et $\ell$ colonnes de blocs, les blocs étant notés $A_{i,j}$.
+
+% [R355]
+\begin{defn}{Écriture par blocs}{R355}
+Il est parfois utile d'écrire une matrice en mettant en évidence certaines de ses sous-matrices. Soit $M \in \mathcal{M}_{n,p}(\K)$. On appelle \textbf{écriture par blocs} de $M$ toute écriture de la forme
+\[ M = \begin{pmatrix} A_{1,1} & \cdots & A_{1,\ell}\\ \vdots & & \vdots\\ A_{m,1} & \cdots & A_{m,\ell} \end{pmatrix} \]
+où les blocs $A_{i,j}$ sont des sous-matrices de $M$.
+
+Pour qu'une telle écriture ait un sens, deux blocs $A_{i,j_1}$ et $A_{i,j_2}$ d'une même ligne ont le même nombre de lignes, et deux blocs $A_{i_1,j}$ et $A_{i_2,j}$ d'une même colonne ont le même nombre de colonnes.
+\end{defn}
+
+\renvoiexemple{R356}{deux écritures par blocs d'une même matrice}
+
+\renvoiexemple{R357}{écriture par blocs de la matrice $J_r$}
+
+\renvoiexemple{R358}{matrices d'un projecteur et d'une symétrie}
+
+\renvoiexemple{R359}{écriture d'une matrice par ses lignes ou ses colonnes}
+
+\subsubsection{Opérations par blocs}
+
+% [R360]
+\begin{propriete}{Transposition par blocs}{R360}
+Soit $A$ une matrice écrite par blocs :
+\[ A = \begin{pmatrix} A_{1,1} & \cdots & A_{1,\ell}\\ \vdots & & \vdots\\ A_{m,1} & \cdots & A_{m,\ell} \end{pmatrix}. \qquad \text{Alors} \qquad A^{\top} = \begin{pmatrix} A_{1,1}^{\top} & \cdots & A_{m,1}^{\top}\\ \vdots & & \vdots\\ A_{1,\ell}^{\top} & \cdots & A_{m,\ell}^{\top} \end{pmatrix}. \]
+\end{propriete}
+
+% [R361]
+\begin{propriete}{Combinaison linéaire par blocs}{R361}
+Soient $A$ et $B$ deux matrices de \emph{même taille}, écrites avec des blocs $A_{i,j}$ et $B_{i,j}$ de tailles \emph{compatibles pour l'addition}, et $\lambda, \mu \in \K$. Alors la combinaison linéaire $\lambda A + \mu B$ s'écrit par blocs :
+\[ \lambda A + \mu B = \begin{pmatrix} \lambda A_{1,1} + \mu B_{1,1} & \cdots & \lambda A_{1,\ell} + \mu B_{1,\ell}\\ \vdots & & \vdots\\ \lambda A_{m,1} + \mu B_{m,1} & \cdots & \lambda A_{m,\ell} + \mu B_{m,\ell} \end{pmatrix}. \]
+\end{propriete}
+
+% [R362]
+\begin{thm}{Produit par blocs}{R362}
+Soient $A$ et $B$ deux matrices écrites par blocs :
+\[ A = \begin{pmatrix} A_{1,1} & \cdots & A_{1,\ell}\\ \vdots & & \vdots\\ A_{m,1} & \cdots & A_{m,\ell} \end{pmatrix} \quad \text{et} \quad B = \begin{pmatrix} B_{1,1} & \cdots & B_{1,q}\\ \vdots & & \vdots\\ B_{\ell,1} & \cdots & B_{\ell,q} \end{pmatrix}, \]
+avec des blocs de tailles \emph{compatibles pour le produit matriciel}. Alors
+\[ AB = \begin{pmatrix} C_{1,1} & \cdots & C_{1,q}\\ \vdots & & \vdots\\ C_{m,1} & \cdots & C_{m,q} \end{pmatrix} \quad \text{avec} \quad \forall (i,j) \in \intn{1}{m} \times \intn{1}{q},\ C_{i,j} = \sum_{k=1}^{\ell} A_{i,k} B_{k,j}. \]
+\end{thm}
+
+\principe{fixer un bloc $C_{i,j}$ de $AB$ et un de ses coefficients ; l'écrire comme coefficient du produit $AB$ ; développer les coefficients de $\sum_{k} A_{i,k}B_{k,j}$ ; vérifier que les indices parcourus recouvrent exactement toutes les colonnes de $A$.}
+\renvoipreuve{R362}
+
+% [R363]
+\begin{encadre}{Mise en garde}
+Le produit par blocs s'effectue comme un produit usuel mais, le produit matriciel n'étant pas commutatif, il est impératif de faire attention à l'ordre dans lequel on écrit chaque produit $A_{i,k} B_{k,j}$.
+\end{encadre}
+
+\renvoiexemple{R364}{échange de blocs, rang et déterminant}
+
+\renvoiexemple{R365}{inverse d'une matrice écrite par blocs}
+
+\renvoiexemple{R366}{un cas particulier d'inverse par blocs}
+
+\subsubsection{Matrices triangulaires et diagonales par blocs}
+
+% [R367]
+\begin{defn}{Matrices triangulaires et diagonales par blocs}{R367}
+On appelle matrice \textbf{triangulaire supérieure par blocs}, de blocs diagonaux $A_{1,1}, \dots, A_{m,m}$, une matrice carrée s'écrivant sous la forme
+\[ \begin{pmatrix} A_{1,1} & \cdots & \cdots & A_{1,m}\\ 0 & \ddots & & \vdots\\ \vdots & \ddots & \ddots & \vdots\\ 0 & \cdots & 0 & A_{m,m} \end{pmatrix} \]
+où les \textbf{blocs diagonaux} $A_{i,i}$ sont carrés. Sur le même principe, on parle de matrice \textbf{triangulaire inférieure par blocs} et de matrice \textbf{diagonale par blocs}.
+
+Couramment, dans l'écriture d'une matrice triangulaire par blocs, seuls les blocs diagonaux nous importent. On note
+\[ \begin{pmatrix} A_1 & & (\star)\\ & \ddots & \\ (0) & & A_m \end{pmatrix} \]
+une telle matrice triangulaire supérieure par blocs de blocs diagonaux $A_1, \dots, A_m$.
+\end{defn}
+
+% [R368]
+\begin{propriete}{Produit de matrices triangulaires par blocs}{R368}
+Un produit de deux matrices triangulaires supérieures par blocs, avec des blocs diagonaux de tailles compatibles, l'est encore. Plus précisément :
+\[ \begin{pmatrix} A_1 & & (\star)\\ & \ddots & \\ (0) & & A_m \end{pmatrix} \begin{pmatrix} B_1 & & (\star)\\ & \ddots & \\ (0) & & B_m \end{pmatrix} = \begin{pmatrix} A_1 B_1 & & (\star)\\ & \ddots & \\ (0) & & A_m B_m \end{pmatrix}. \]
+On a le même résultat pour des matrices triangulaires inférieures par blocs et pour des matrices diagonales par blocs.
+\end{propriete}
+
+% [R369]
+\begin{defn}{Notation des matrices diagonales par blocs}{R369}
+Une matrice diagonale par blocs de blocs diagonaux $A_1, \dots, A_m$ est notée $\mathrm{Diag}(A_1, \dots, A_m)$. Ainsi, sous condition que les tailles des blocs soient compatibles :
+\[ \mathrm{Diag}(A_1, \dots, A_m)\, \mathrm{Diag}(B_1, \dots, B_m) = \mathrm{Diag}(A_1 B_1, \dots, A_m B_m). \]
+\end{defn}
+
+% [R370]
+\begin{propriete}{Rang d'une matrice diagonale à deux blocs}{R370}
+Soient $A \in \mathcal{M}_n(\K)$ et $B \in \mathcal{M}_p(\K)$. Alors
+\[ \mathrm{rg}\begin{pmatrix} A & 0\\ 0 & B \end{pmatrix} = \mathrm{rg}(A) + \mathrm{rg}(B). \]
+\end{propriete}
+
+\principe{résoudre par blocs l'équation du noyau ; identifier le noyau à $\mathrm{Ker}(A) \times \mathrm{Ker}(B)$ ; appliquer le théorème du rang.}
+\renvoipreuve{R370}
+
+% [R371]
+\begin{propriete}{Rang et inverse d'une matrice diagonale par blocs}{R371}
+Soient $A_1, \dots, A_m$ des matrices carrées et $A = \mathrm{Diag}(A_1, \dots, A_m)$. Alors :
+\begin{itemize}
+  \item $\displaystyle \mathrm{rg}(A) = \sum_{i=1}^{m} \mathrm{rg}(A_i)$ ;
+  \item $A$ est inversible si et seulement si tous les blocs $A_i$ sont inversibles ;
+  \item dans ce cas, $A^{-1} = \mathrm{Diag}(A_1^{-1}, \dots, A_m^{-1})$.
+\end{itemize}
+\end{propriete}
+
+\principe{obtenir le rang par récurrence sur le nombre de blocs à partir du cas de deux blocs ; comparer le rang et la taille ; vérifier l'inverse par un produit par blocs.}
+\renvoipreuve{R371}
+
+% [R372]
+\begin{encadre}{Mise en garde}
+Le résultat précédent sur le rang d'une matrice diagonale par blocs ne s'étend pas aux matrices triangulaires par blocs.
+\end{encadre}
+
+\renvoiexemple{R373}{blocs diagonaux nuls et rang non nul}
+
+\subsubsection{Transvections par blocs}
+
+Ici, les tailles des matrices ne sont pas précisées (en particulier, on note $I$ la matrice identité, sans préciser sa taille). Il est implicite qu'elles sont telles que les produits par blocs envisagés aient un sens.
+
+% [R374]
+\begin{defn}{Transvections par blocs sur les colonnes}{R374}
+Soit $M = \begin{pmatrix} A_1 & B_1\\ A_2 & B_2 \end{pmatrix}$ une matrice écrite par blocs. Lorsqu'il peut s'effectuer, on a le produit par blocs :
+\[ \begin{pmatrix} A_1 & B_1\\ A_2 & B_2 \end{pmatrix} \begin{pmatrix} I & 0\\ T & I \end{pmatrix} = \begin{pmatrix} A_1 + B_1 T & B_1\\ A_2 + B_2 T & B_2 \end{pmatrix}. \]
+On dit alors qu'on a effectué une \textbf{transvection par blocs}, notée $C_1 \leftarrow C_1 + C_2 T$.
+
+De même, on modifie les blocs de droite à l'aide des blocs de gauche par la transvection par blocs $C_2 \leftarrow C_2 + C_1 T$ :
+\[ \begin{pmatrix} A_1 & B_1\\ A_2 & B_2 \end{pmatrix} \begin{pmatrix} I & T\\ 0 & I \end{pmatrix} = \begin{pmatrix} A_1 & B_1 + A_1 T\\ A_2 & B_2 + A_2 T \end{pmatrix}. \]
+\end{defn}
+
+% [R375]
+\begin{encadre}{Remarque}
+On peut coder la transvection par blocs $C_1 \leftarrow C_1 + C_2 T$ avec des transvections usuelles : si $T = (t_{i,j})_{1 \le i \le n,\ 1 \le j \le p}$, alors la matrice $\begin{pmatrix} A_1 + B_1 T & B_1\\ A_2 + B_2 T & B_2 \end{pmatrix}$ est obtenue à partir de $M$ en appliquant les transvections suivantes (dont on voit aisément qu'elles commutent) :
+\[ C_i \leftarrow C_i + t_{j,i}\, C_{j+n} \quad \text{avec} \quad (i,j) \in \intn{1}{n} \times \intn{1}{p}. \]
+La lourdeur de cette chaîne de transvections met en évidence l'efficacité et la concision apportées par l'utilisation des blocs.
+\end{encadre}
+
+% [R376]
+\begin{defn}{Transvections par blocs sur les lignes}{R376}
+On réalise aussi des transvections par blocs en raisonnant sur les lignes, codées respectivement $L_1 \leftarrow L_1 + T L_2$ et $L_2 \leftarrow L_2 + T L_1$ :
+\[ \begin{pmatrix} I & T\\ 0 & I \end{pmatrix} \begin{pmatrix} A_1 & A_2\\ B_1 & B_2 \end{pmatrix} = \begin{pmatrix} A_1 + T B_1 & A_2 + T B_2\\ B_1 & B_2 \end{pmatrix} \]
+et
+\[ \begin{pmatrix} I & 0\\ T & I \end{pmatrix} \begin{pmatrix} A_1 & A_2\\ B_1 & B_2 \end{pmatrix} = \begin{pmatrix} A_1 & A_2\\ B_1 + T A_1 & B_2 + T A_2 \end{pmatrix}. \]
+\end{defn}
+
+% [R377]
+\begin{propriete}{Invariance par transvection par blocs}{R377}
+Effectuer une transvection par blocs sur une matrice $M$ ne modifie pas son rang. Si de plus $M$ est carrée, cela ne modifie pas son déterminant.
+\end{propriete}
+
+\principe{écrire la transvection comme un produit par une matrice triangulaire à diagonale formée de $1$ ; une telle matrice est inversible et de déterminant $1$.}
+\renvoipreuve{R377}
+
+% [R378]
+\begin{propriete}{Rang d'une matrice triangulaire par blocs à un bloc inversible}{R378}
+Soient $A \in GL_n(\K)$, $B \in \mathcal{M}_{n,p}(\K)$ et $C \in \mathcal{M}_p(\K)$. Alors
+\[ \mathrm{rg}\begin{pmatrix} A & B\\ 0 & C \end{pmatrix} = \mathrm{rg}(A) + \mathrm{rg}(C). \]
+\end{propriete}
+
+\principe{annuler le bloc $B$ par une transvection par blocs sur les colonnes ; utiliser l'invariance du rang ; appliquer la formule du rang d'une matrice diagonale par blocs.}
+\renvoipreuve{R378}
+
+% [R379]
+\begin{encadre}{Remarque}
+Le résultat précédent subsiste, avec une preuve similaire, si c'est le bloc $C$ qui est supposé inversible, ou si la matrice est triangulaire inférieure par blocs.
+\end{encadre}
+
+\renvoiexemple{R380}{calcul d'un rang par transvection par blocs}
+
+\subsubsection{Déterminant et écriture par blocs}
+
+% [R381]
+\begin{encadre}{Remarque}
+Par convention, si une matrice est de taille nulle, son déterminant vaut $1$.
+\end{encadre}
+
+% [R382]
+\begin{thm}{Déterminant d'une matrice triangulaire par blocs}{R382}
+Le déterminant d'une matrice triangulaire par blocs est le produit des déterminants de ses blocs diagonaux :
+\[ \det\begin{pmatrix} A_1 & & (\star)\\ & \ddots & \\ (0) & & A_m \end{pmatrix} = \det\begin{pmatrix} A_1 & & (0)\\ & \ddots & \\ (\star) & & A_m \end{pmatrix} = \prod_{k=1}^{m} \det(A_k). \]
+\end{thm}
+
+\principe{par récurrence, se ramener à deux blocs diagonaux ; factoriser la matrice en un produit de deux matrices contenant chacune un bloc identité ; calculer les deux déterminants en développant plusieurs fois par rapport à une colonne.}
+\renvoipreuve{R382}
+
+% [R383]
+\begin{corol}{Inversibilité d'une matrice triangulaire par blocs}{R383}
+Une matrice triangulaire par blocs est inversible si et seulement si tous ses blocs diagonaux le sont.
+\end{corol}
+
+\renvoiexemple{R384}{un déterminant triangulaire par blocs}
+
+\renvoiexemple{R385}{déterminant à blocs symétriques}
