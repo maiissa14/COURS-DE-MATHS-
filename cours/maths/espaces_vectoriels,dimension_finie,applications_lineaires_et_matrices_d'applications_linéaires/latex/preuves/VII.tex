@@ -1,0 +1,60 @@
+\partieannexe{VII}{Sous-espaces affines et équations linéaires}
+
+% [R712]
+\preuve{Proposition~\ref{e:R711}}{R711}
+\begin{itemize}
+\item On constate que, pour $x\in E$, on a $(t_a\circ t_{a'})(x)=a+(a'+x)$, $t_{a+a'}(x)=(a+a')+x$ et $(t_{a'}\circ t_a)(x)=a'+(a+x)$. On conclut par associativité et commutativité de la loi $+$.
+\item La translation $t_a$ est bijective et admet pour réciproque la translation $t_{-a}$, puisque
+\[ t_a\circ t_{-a}=t_{-a}\circ t_a=t_{0_E}=\mathrm{id}_E. \]
+\end{itemize}
+\finpreuve
+
+% [R717]
+\preuve{Lemme~\ref{e:R716}}{R716}
+Supposons que $a+F$ soit un sous-espace vectoriel. Alors il contient $0_E$ et il existe alors $y\in F$ tel que $a+y=0_E$, donc $a=-y$ ; on en déduit $a\in F$.
+
+Réciproquement, supposons $a\in F$. Alors :
+\begin{itemize}
+\item tout $a+y$ avec $y\in F$ est élément de $F$ puisque $F$ est un sous-espace vectoriel ;
+\item si $y\in F$, alors l'écriture $y=a+(y-a)$ montre que $y\in a+F$.
+\end{itemize}
+On en déduit que $a+F=F$, ce qui prouve la réciproque ainsi que la dernière affirmation.
+\finpreuve
+
+% [R719]
+\preuve{Lemme~\ref{e:R718}}{R718}
+\begin{itemize}
+\item Supposons $a+F_1=a'+F_2$.
+  \begin{itemize}
+  \item Comme $a'\in a'+F_2=a+F_1$, on a $a'\in a+F_1$ et donc $a'-a\in F_1$. Par symétrie, on a aussi $a-a'\in F_2$.
+  \item Montrons que $F_2\subset F_1$. Soit $y\in F_2$. On a alors $a'+y\in a'+F_2$ et donc $a'+y\in a+F_1$. Par suite, il existe $x\in F_1$ tel que $a'+y=a+x$, et donc $y=a-a'+x$. Comme $a-a'$ et $x$ sont éléments du sous-espace vectoriel $F_1$, on en déduit $y\in F_1$. Par symétrie, on obtient $F_1\subset F_2$, ce qui entraîne $F_1=F_2$.
+  \end{itemize}
+\item Réciproquement, supposons $F_1=F_2$ et $a'-a\in F_1$. On a alors $a'-a\in F_2$.
+  \begin{itemize}
+  \item Montrons $a+F_1\subset a'+F_2$. Soit $x\in a+F_1$. Il existe alors $y\in F_1$ tel que $x=a+y$, et donc $x=a'+(a-a'+y)$. Comme $a'-a$ et $y$ sont deux éléments du sous-espace vectoriel $F_1=F_2$, on en déduit $a-a'+y\in F_2$ et donc $x\in a'+F_2$.
+  \item Par symétrie, on obtient $a'+F_2\subset a+F_1$, ce qui entraîne $a'+F_2=a+F_1$.
+  \end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R723]
+\preuve{Proposition~\ref{e:R722}}{R722}
+C'est une conséquence du lemme~\ref{e:R718}, puisque si $a'\in\mathcal{V}$ alors $a'-a\in F$.
+\finpreuve
+
+% [R727]
+\preuve{Proposition~\ref{e:R726}}{R726}
+Supposons $\mathcal{V}\cap\mathcal{W}\neq\varnothing$ ; soit donc $a\in\mathcal{V}\cap\mathcal{W}$. Pour tout $x$ de $E$, on a
+\[ x\in\mathcal{V}\iff x-a\in F_1 \qquad\text{et}\qquad x\in\mathcal{W}\iff x-a\in F_2. \]
+Ainsi, $x\in\mathcal{V}\cap\mathcal{W}\iff x-a\in F_1\cap F_2$. On en déduit que $\mathcal{V}\cap\mathcal{W}=a+(F_1\cap F_2)$.
+\finpreuve
+
+% [R738]
+\preuve{Théorème~\ref{e:R737}}{R737}
+Si $b\notin\mathrm{Im}\,u$, l'équation $u(x)=b$ n'a pas de solution. Supposons $b\in\mathrm{Im}\,u$, c'est-à-dire $\mathcal{S}_b$ non vide ; soit alors $x_0$ une solution de l'équation $u(x)=b$. Pour $x\in E$, on a, par linéarité de $u$ :
+\[ \begin{aligned}
+x\in\mathcal{S}_b &\iff u(x)=b \iff u(x)=u(x_0) \iff u(x-x_0)=0_F\\
+&\iff x-x_0\in\mathrm{Ker}\,u \iff x\in x_0+\mathrm{Ker}\,u.
+\end{aligned} \]
+On a donc $\mathcal{S}_b=x_0+\mathrm{Ker}\,u$.
+\finpreuve

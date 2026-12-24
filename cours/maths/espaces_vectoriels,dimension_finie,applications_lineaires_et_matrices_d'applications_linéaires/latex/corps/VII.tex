@@ -1,0 +1,169 @@
+\section{Sous-espaces affines et équations linéaires}
+
+Cette partie introduit les sous-espaces affines, puis décrit l'ensemble des solutions d'une équation linéaire.
+
+Dans la suite, on note $\mathcal{V}$ et $\mathcal{W}$ les sous-espaces affines.
+
+\subsection{Sous-espaces affines}
+
+\subsubsection{Translations}
+
+% [R710]
+\begin{defn}{Translation de vecteur \texorpdfstring{$a$}{a}}{R710}
+Soit $E$ un $\K$-espace vectoriel et $a\in E$. On appelle \textbf{translation} de vecteur $a$, et on note $t_a$, l'application
+\[ t_a : E \longrightarrow E,\qquad x \longmapsto a+x. \]
+\end{defn}
+
+% [R711]
+\begin{prop}{Composée et réciproque de translations}{R711}
+Soit $E$ un $\K$-espace vectoriel.
+\begin{itemize}
+\item Pour tous $a\in E$ et $a'\in E$, on a $t_a\circ t_{a'}=t_{a+a'}=t_{a'}\circ t_a$.
+\item Pour tout $a\in E$, la translation $t_a$ est bijective et $t_a^{-1}=t_{-a}$.
+\end{itemize}
+\end{prop}
+\principe{évaluer les trois applications en un vecteur $x$ et utiliser l'associativité et la commutativité de l'addition ; en déduire que $t_{-a}$ est la réciproque de $t_a$, puisque $t_{0_E}=\mathrm{id}_E$.}
+\renvoipreuve{R711}
+
+\subsubsection{Sous-espace affine et direction}
+
+% [R715]
+\begin{encadre}{Notation}
+Pour $a\in E$ et $F$ un sous-espace vectoriel de $E$, on note
+\[ a+F=\{a+y \mid y\in F\}=t_a(F). \]
+Pour $x\in E$, on a $x\in a+F$ si, et seulement si, $x-a\in F$.
+\end{encadre}
+
+% [R720]
+\textit{Figure à extraire : L2, page 24, droite affine passant par les points $a$ et $x$, parallèle à sa direction, droite vectorielle qui porte le vecteur $x-a$.}
+
+% [R716]
+\begin{lemme}{Quand \texorpdfstring{$a+F$}{a+F} est-il un sous-espace vectoriel ?}{R716}
+Soit $a\in E$ et $F$ un sous-espace vectoriel de $E$. L'ensemble $a+F$ est un sous-espace vectoriel de $E$ si, et seulement si, $a\in F$ ; dans ce cas, on a $a+F=F$.
+\end{lemme}
+\principe{si $a+F$ est un sous-espace vectoriel, il contient $0_E$, d'où $a\in F$ ; réciproquement, si $a\in F$, montrer l'égalité $a+F=F$ par double inclusion.}
+\renvoipreuve{R716}
+
+% [R718]
+\begin{lemme}{Égalité de deux ensembles \texorpdfstring{$a+F$}{a+F}}{R718}
+Soit $a\in E$ et $a'\in E$, ainsi que $F_1$ et $F_2$ deux sous-espaces vectoriels de $E$. Alors on a $a+F_1=a'+F_2$ si, et seulement si, $F_1=F_2$ et $a'-a\in F_1$.
+\end{lemme}
+\principe{dans le sens direct, obtenir $a'-a\in F_1$ à partir de $a'\in a+F_1$, puis montrer $F_2\subset F_1$ et conclure par symétrie ; réciproquement, montrer $a+F_1\subset a'+F_2$ et conclure par symétrie.}
+\renvoipreuve{R718}
+
+% [R713]
+\begin{defn}{Sous-espace affine, direction, point de passage}{R713}
+Soit $\mathcal{V}$ une partie d'un $\K$-espace vectoriel $E$. On dit que $\mathcal{V}$ est un \textbf{sous-espace affine de $E$} lorsqu'il existe un vecteur $a\in E$ et un sous-espace vectoriel $F$ de $E$ tels que $\mathcal{V}=a+F$.
+
+On dit alors que $\mathcal{V}$ est le sous-espace affine de $E$ \textbf{passant par} $a$ et \textbf{dirigé par} $F$. D'après le lemme~\ref{e:R718}, le sous-espace vectoriel $F$ est unique ; on l'appelle la \textbf{direction} du sous-espace affine $\mathcal{V}$.
+\end{defn}
+
+% [R721]
+\begin{encadre}{Remarques}
+\begin{itemize}
+\item Un sous-espace affine $\mathcal{V}=a+F$ est non vide puisqu'il contient le vecteur $a$.
+\item Un singleton est un sous-espace affine dont la direction est le sous-espace trivial $\{0_E\}$.
+\end{itemize}
+\end{encadre}
+
+% [R722]
+\begin{prop}{Changement de point de passage}{R722}
+Soit $\mathcal{V}$ le sous-espace affine de $E$ passant par $a\in E$ et dirigé par un sous-espace vectoriel $F$ de $E$. Alors, pour tout $a'\in\mathcal{V}$, on a $\mathcal{V}=a'+F$.
+\end{prop}
+\principe{remarquer que $a'-a\in F$ et appliquer le lemme~\ref{e:R718}.}
+\renvoipreuve{R722}
+
+% [R714]
+\begin{defn}{Droite affine}{R714}
+Soit $\mathcal{V}$ un sous-espace affine de $E$ de direction $F$. On dit que $\mathcal{V}$ est une \textbf{droite affine} lorsque $F$ est une droite vectorielle, c'est-à-dire lorsqu'il existe un vecteur $v$ non nul de $E$ tel que $F=\mathrm{Vect}(v)$.
+\end{defn}
+\renvoiexemple{R724}{sous-espaces vectoriels et sous-espaces affines}
+\renvoiexemple{R725}{droite affine de R3 paramétrée}
+
+\subsubsection{Intersection de sous-espaces affines}
+
+% [R726]
+\begin{prop}{Intersection de deux sous-espaces affines}{R726}
+Soit $\mathcal{V}$ et $\mathcal{W}$ deux sous-espaces affines de $E$, de directions respectives $F_1$ et $F_2$. Alors :
+\begin{itemize}
+\item soit $\mathcal{V}\cap\mathcal{W}$ est vide ;
+\item soit $\mathcal{V}\cap\mathcal{W}$ est un sous-espace affine de $E$ de direction $F_1\cap F_2$.
+\end{itemize}
+\end{prop}
+\principe{si l'intersection contient un point $a$, traduire l'appartenance d'un vecteur $x$ à $\mathcal{V}$ et à $\mathcal{W}$ par des conditions sur $x-a$.}
+\renvoipreuve{R726}
+
+% [R728]
+\begin{encadre}{Interprétation graphique dans l'espace}
+Dans $\R^3$, soit $\mathcal{V}$ une droite affine et $\mathcal{W}$ un plan affine.
+
+% [R729]
+\textit{Figure à extraire : L2, page 25, premier cas, droite parallèle au plan, située au-dessus de lui.}
+
+\textit{Figure à extraire : L2, page 25, deuxième cas, droite contenue dans le plan, avec un point $a$.}
+
+\textit{Figure à extraire : L2, page 25, troisième cas, droite traversant le plan en un point $a$.}
+
+\begin{itemize}
+\item Dans le premier cas, $\mathcal{V}\cap\mathcal{W}$ est vide.
+\item Dans le deuxième, on a $\mathcal{V}\subset\mathcal{W}$. L'intersection est le sous-espace affine $\mathcal{V}$, qui est dirigé par une droite vectorielle. C'est donc une droite affine.
+\item Dans le troisième cas, $\mathcal{V}\cap\mathcal{W}$ est réduit à un point. Le sous-espace affine $\mathcal{V}\cap\mathcal{W}$ est donc dirigé par le sous-espace vectoriel $\{0_E\}$.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Hyperplans affines}
+
+% [R730]
+\begin{defn}{Hyperplan affine}{R730}
+Soit $\mathcal{V}$ un sous-espace affine de $E$ de direction $H$. On dit que $\mathcal{V}$ est un \textbf{hyperplan affine} de $E$ lorsque sa direction $H$ est un hyperplan vectoriel de $E$.
+\end{defn}
+\renvoiexemple{R731}{un hyperplan affine de R3}
+
+\subsection{Équations linéaires}
+
+Dans la suite, $F$ désigne de nouveau l'espace d'arrivée d'une application linéaire.
+
+\subsubsection{Définition}
+
+% [R732]
+\begin{defn}{Équation linéaire, système d'équations linéaires}{R732}
+Soit $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $b\in F$.
+
+On appelle \textbf{équation linéaire} une équation de la forme $u(x)=b$, d'inconnue $x\in E$ ; le vecteur $b$ en est le second membre. L'équation $u(x)=0_F$ est appelée \textbf{équation homogène associée}.
+
+Si $n$ et $m$ sont deux entiers naturels, on appelle \textbf{système d'équations linéaires} de $m$ équations à $n$ inconnues $x_1,\dots,x_n$ toute équation de la forme
+\[ \left\{\begin{aligned}
+a_{1,1}x_1+a_{1,2}x_2+\dots+a_{1,n}x_n&=b_1\\
+a_{2,1}x_1+a_{1,2}x_2+\dots+a_{1,n}x_n&=b_2\\
+&\ \,\vdots\\
+a_{m,1}x_1+a_{m,2}x_2+\dots+a_{m,n}x_n&=b_m
+\end{aligned}\right. \]
+où les coefficients $a_{i,j}\in\K$ et les $b_i$ sont connus.
+\end{defn}
+\renvoiexemple{R733}{droites et plans}
+\renvoiexemple{R734}{équations différentielles linéaires}
+
+\subsubsection{Structure de l'ensemble des solutions}
+
+% [R737]
+\begin{thm}{Solutions d'une équation linéaire}{R737}
+Soit $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $b\in F$. On note $\mathcal{S}_b$ l'ensemble des solutions de l'équation $u(x)=b$, d'inconnue $x\in E$.
+\begin{itemize}
+\item Si $b\notin\mathrm{Im}\,u$, alors $\mathcal{S}_b$ est vide.
+\item Si $b\in\mathrm{Im}\,u$, alors, en notant $x_0$ une solution (quelconque) de l'équation,
+\[ \mathcal{S}_b=x_0+\mathrm{Ker}\,u=\{x_0+y \mid y\in\mathrm{Ker}\,u\}. \]
+En particulier, $\mathcal{S}_b$ est alors un sous-espace affine de $E$ de direction $\mathrm{Ker}\,u$.
+\end{itemize}
+\end{thm}
+\principe{fixer une solution $x_0$, puis traduire par linéarité l'égalité $u(x)=u(x_0)$ en $x-x_0\in\mathrm{Ker}\,u$.}
+\renvoipreuve{R737}
+
+% [R739]
+\begin{encadre}{Remarque}
+Pour obtenir toutes les solutions de l'équation linéaire $u(x)=b$, il suffit d'en connaître une (alors appelée \textbf{solution particulière}) et de lui ajouter toutes les solutions (ou encore la \textbf{solution générale}) de l'équation homogène associée $u(x)=0_F$. En résumé : solution générale de l'équation complète $=$ solution particulière $+$ solution générale de l'équation homogène.
+\end{encadre}
+\renvoimethode{R735}{résoudre une équation linéaire}
+\renvoiexemple{R736}{une équation d'inconnue polynomiale}
+\renvoiexemple{R740}{systèmes linéaires compatibles}
+\renvoiexemple{R741}{suites arithmético-géométriques}
+\renvoiexemple{R742}{une suite récurrente d'ordre 2}

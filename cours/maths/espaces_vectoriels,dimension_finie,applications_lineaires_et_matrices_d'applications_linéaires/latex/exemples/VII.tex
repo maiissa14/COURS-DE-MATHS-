@@ -1,0 +1,100 @@
+\partieannexe{VII}{Sous-espaces affines et équations linéaires}
+
+% [R724]
+\exemple{Sous-espaces vectoriels et sous-espaces affines}{R724}
+Tout sous-espace vectoriel $F$ de $E$ est un sous-espace affine de $E$, et il est sa propre direction, comme le prouve l'égalité $F=0_E+F$. Inversement, un sous-espace affine $\mathcal{V}$ est un sous-espace vectoriel si, et seulement si, $0_E\in\mathcal{V}$.
+
+% [R725]
+\exemple{Droite affine de \texorpdfstring{$\R^3$}{R3} paramétrée}{R725}
+L'ensemble $\mathcal{V}=\{(1+t,-4-2t,3t)\mid t\in\R\}$ est un sous-espace affine de $\R^3$ : c'est le sous-espace affine passant par le point $(1,-4,0)$ et dirigé par la droite vectorielle $\mathrm{Vect}\big((1,-2,3)\big)$. Ici, $\mathcal{V}$ est donc une droite affine.
+
+% [R731]
+\exemple{Un hyperplan affine de \texorpdfstring{$\R^3$}{R3}}{R731}
+Dans $\R^3$, considérons l'ensemble $\mathcal{V}=\{(x,y,z)\in\R^3 : x+y+z=1\}$. C'est un sous-espace affine de $\R^3$ dirigé par l'hyperplan vectoriel
+\[ H=\{(x,y,z)\in\R^3 : x+y+z=0\} \]
+et passant par le point $(1,0,0)$. L'ensemble $\mathcal{V}$ est donc un hyperplan affine de $\R^3$.
+
+% [R733]
+\exemple{Droites et plans}{R733}
+\begin{itemize}
+\item Les droites du plan sont caractérisées par la donnée d'un système d'une équation à deux inconnues de la forme $\lambda_1x+\lambda_2y=b$, où le vecteur $(\lambda_1,\lambda_2)$ est non nul.
+\item Les plans de l'espace sont caractérisés par un système d'une seule équation à trois inconnues de la forme $\lambda_1x+\lambda_2y+\lambda_3z=b$, où le vecteur $(\lambda_1,\lambda_2,\lambda_3)$ est non nul.
+\item Les droites de l'espace $\R^3$ sont caractérisées par un système de deux équations linéaires à trois inconnues, de la forme
+\[ \left\{\begin{aligned}
+\lambda_1x+\lambda_2y+\lambda_3z&=b_1\\
+\mu_1x+\mu_2y+\mu_3z&=b_2
+\end{aligned}\right. \]
+avec les vecteurs $(\lambda_1,\lambda_2,\lambda_3)$ et $(\mu_1,\mu_2,\mu_3)$ non colinéaires.
+\end{itemize}
+
+% [R734]
+\exemple{Équations différentielles linéaires d'ordre 1 et 2}{R734}
+\textbf{Ordre 1.} Soit $I$ un intervalle d'intérieur non vide de $\R$. Toute équation différentielle linéaire d'ordre 1 de la forme $g_1(x)f'+g_2(x)f=b(x)$, définie sur $I$, où la fonction continue $g_1$ ne s'annule pas (les fonctions $g_2$ et $b$ étant également continues), peut être interprétée comme une équation linéaire dont les solutions de l'équation homogène associée forment un espace vectoriel de dimension 1.
+
+En particulier, soit $g$ et $b$ deux fonctions continues sur $I$, et l'équation
+\[ f'+g(x)f=b(x).\qquad (\ast) \]
+On sait que l'équation $(\ast)$ possède (au moins) une solution $f_0$, et que $f_0$ est de classe $\mathcal{C}^1$ puisque $f_0'=b-gf_0$ est continue, par continuité de $g$ et $b$. En utilisant l'application linéaire
+\[ u:\mathcal{C}^1(I,\R)\longrightarrow\mathcal{C}^0(I,\R),\qquad f\longmapsto\big(x\mapsto f'(x)+g(x)f(x)\big), \]
+le théorème~\ref{e:R737} montre que l'ensemble des fonctions solutions de $(\ast)$ est
+\[ f_0+\mathrm{Ker}\,u=\{f_0+f \mid f\in\mathrm{Ker}\,u\}. \]
+C'est un sous-espace affine de $\mathcal{C}^1(I,\R)$, passant par $f_0$ et de direction $\mathrm{Ker}\,u$, ensemble des solutions de l'équation homogène associée. Comme ce sous-espace vectoriel est une droite vectorielle, engendrée par une solution non nulle, l'ensemble des solutions de $(\ast)$ est une droite affine.
+
+\textbf{Ordre 2.} De même, toute équation différentielle d'ordre 2 de la forme $\lambda f''+\mu f'+\nu f=b(x)$, à coefficients constants avec $\lambda\neq0$, correspond à une équation linéaire. On dispose d'un résultat analogue, sauf que le sous-espace vectoriel des solutions de l'équation homogène associée est cette fois de dimension 2, engendré par deux fonctions.
+
+% [R736]
+\exemple{Une équation d'inconnue polynomiale}{R736}
+Résolvons dans $\R[X]$ l'équation $P(X+1)=XP'(X)+1$. Posons l'application
+\[ u:\R[X]\longrightarrow\R[X],\qquad P(X)\longmapsto P(X+1)-XP'(X). \]
+Il est clair que cette application est linéaire. L'équation à résoudre se transforme donc en l'équation $u(P)=1$, d'inconnue $P\in\R[X]$. On est en présence d'une équation affine.
+\begin{enumerate}
+\item \textbf{Recherche d'une solution particulière :} une solution évidente est le polynôme $P=1$.
+\item \textbf{Calcul de $\mathrm{Ker}\,u$ :} soit $P_0\in\mathrm{Ker}\,u$. On désigne par $n$ un entier strictement positif et supérieur ou égal à $\deg(P_0)$, de sorte que l'application
+\[ v:\R_n[X]\longrightarrow\R_n[X],\qquad P(X)\longmapsto P(X+1)-XP'(X) \]
+est bien définie, puisque si $P$ est de degré inférieur ou égal à $n$, il en est de même de $v(P)$. De plus, le polynôme $P_0\in\R_n[X]$ appartient au noyau de $v$. On vient ainsi de transposer le problème en dimension finie égale à $\dim(\R_n[X])=n+1$.
+
+Étudions l'endomorphisme $v$ en examinant par exemple l'image par $v$ de la base canonique $(1,X,\dots,X^n)$. Si l'entier $k$ est fixé entre $0$ et $n$, alors on peut appliquer la formule du binôme de Newton dans $\R[X]$, ce qui donne
+\[ v(X^k)=(X+1)^k-kX^k=\sum_{j=0}^{k-1}\binom{k}{j}X^j+(1-k)X^k. \]
+On en déduit que la famille des polynômes $\big(v(1),v(X^2),\dots,v(X^n)\big)$ est à degrés deux à deux distincts, ce qui implique que cette famille est libre. De plus, il s'agit d'une famille de vecteurs de l'image $\mathrm{Im}\,v$. Le rang de l'endomorphisme $v$ est donc supérieur ou égal à $n$ et, par le théorème du rang,
+\[ \dim(\mathrm{Ker}\,v)\leqslant 1. \]
+Enfin, les polynômes $v(1)=1$ et $v(X)=1$ sont égaux, ou encore $v(X-1)=0$. On en déduit que le noyau $\mathrm{Ker}\,v$ n'est pas réduit à $\{0\}$ et donc $\dim(\mathrm{Ker}\,v)=1$. En outre, l'inclusion $\mathrm{Vect}(X-1)\subset\mathrm{Ker}\,v$ se transforme en égalité d'ensembles par les dimensions.
+
+On conclut que $P_0\in\mathrm{Vect}(X-1)$ et donc $\mathrm{Ker}\,u=\mathrm{Vect}(X-1)$.
+\item \textbf{Conclusion :} la structure affine de l'équation envisagée implique que les solutions forment un sous-espace affine de $\R[X]$. Plus précisément, il s'agit du sous-espace affine passant par le polynôme constant égal à $1$ et dirigé par $\mathrm{Vect}(X-1)$. Les solutions sont exactement les polynômes $1+\lambda(X-1)$, lorsque $\lambda$ décrit $\R$.
+\end{enumerate}
+
+% [R740]
+\exemple{Systèmes linéaires compatibles}{R740}
+Soit le système linéaire
+\[ (S):\left\{\begin{aligned}
+a_{1,1}x_1+\dots+a_{1,j}x_j+\dots+a_{1,n}x_n&=b_1\\
+&\ \,\vdots\\
+a_{i,1}x_1+\dots+a_{i,j}x_j+\dots+a_{i,n}x_n&=b_i\\
+&\ \,\vdots\\
+a_{m,1}x_1+\dots+a_{m,j}x_j+\dots+a_{m,n}x_n&=b_m
+\end{aligned}\right. \]
+avec $m\in\N^*$, $n\in\N^*$, $A=(a_{i,j})_{1\leqslant i\leqslant m,\,1\leqslant j\leqslant n}\in\mathcal{M}_{m,n}(\K)$ et $(b_1,\dots,b_m)\in\K^m$. En utilisant l'application linéaire
+\[ \hat{A}:\K^n\longrightarrow\K^m,\qquad X\longmapsto AX, \]
+le théorème~\ref{e:R737} montre que, si le système est compatible, l'ensemble de ses solutions est
+\[ X_0+\mathrm{Ker}\,\hat{A}=\{X_0+X \mid X\in\mathrm{Ker}\,\hat{A}\}, \]
+où $X_0$ est une solution particulière ; le sous-espace vectoriel $\mathrm{Ker}\,\hat{A}$ est l'ensemble des solutions du système homogène associé. L'ensemble des solutions est donc un sous-espace affine de $\K^n$ passant par une solution particulière et dirigé par l'ensemble des solutions du système homogène associé.
+
+% [R741]
+\exemple{Suites arithmético-géométriques}{R741}
+Soit $(\lambda,\mu)\in\K^2$. Considérons l'application
+\[ u:\K^{\N}\longrightarrow\K^{\N},\qquad (x_n)_{n\in\N}\longmapsto(x_{n+1}-\lambda x_n)_{n\in\N}. \]
+On vérifie aisément que $u$ est linéaire et que son noyau est constitué des suites géométriques de raison $\lambda$, c'est-à-dire $\mathrm{Ker}\,u=\mathrm{Vect}\big((\lambda^n)_{n\in\N}\big)$.
+
+L'ensemble des suites solutions de l'équation linéaire $u\big((x_n)_{n\in\N}\big)=(\mu)_{n\in\N}$ est l'ensemble des suites arithmético-géométriques vérifiant
+\[ \forall n\in\N,\quad x_{n+1}=\lambda x_n+\mu.\qquad(\star) \]
+Si $\lambda\neq1$, la suite constante $\left(\dfrac{\mu}{1-\lambda}\right)_{n\in\N}$ vérifie $(\star)$, donc le théorème~\ref{e:R737} affirme que l'ensemble des suites vérifiant $(\star)$ est
+\[ \begin{aligned}
+\left(\frac{\mu}{1-\lambda}\right)_{n\in\N}+\mathrm{Ker}\,u
+&=\left(\frac{\mu}{1-\lambda}\right)_{n\in\N}+\mathrm{Vect}\big((\lambda^n)_{n\in\N}\big)\\
+&=\left\{\left(\frac{\mu}{1-\lambda}+\nu\lambda^n\right)_{n\in\N} \,\middle|\, \nu\in\K\right\}.
+\end{aligned} \]
+
+% [R742]
+\exemple{Une suite récurrente d'ordre 2}{R742}
+On note $(x_n)_{n\in\N}$ la suite définie par $x_0=1$, $x_1=0$ et $x_{n+2}=x_{n+1}+2x_n-4$ pour tout $n\in\N$. Alors, pour tout $n\in\N$, $x_n=2-2^n$.
+
+En effet, l'application $u:(y_n)_{n\in\N}\longmapsto(y_{n+2}-y_{n+1}-2y_n)_{n\in\N}$ est linéaire de $\R^{\N}$ dans $\R^{\N}$, donc $(x_n)_{n\in\N}$ est solution de l'équation linéaire $u\big((y_n)_{n\in\N}\big)=(-4)_{n\in\N}$, d'inconnue $(y_n)_{n\in\N}\in\R^{\N}$. Or les solutions de l'équation homogène associée sont les suites récurrentes linéaires de polynôme caractéristique $X^2-X-2=(X+1)(X-2)$, c'est-à-dire les suites $\big(2^n\lambda+(-1)^n\mu\big)_{n\in\N}$, $\lambda$ et $\mu$ décrivant $\R$. D'autre part, il est facile de vérifier que la suite constante $(2)_{n\in\N}$ est solution de l'équation complète. La suite $(x_n)_{n\in\N}$ étudiée est ainsi de la forme $\big(2^n\lambda+(-1)^n\mu+2\big)_{n\in\N}$ pour certains $\lambda,\mu\in\R$. Les égalités $x_0=1$ et $x_1=0$ montrent enfin que $\lambda=-1$ et $\mu=0$.
