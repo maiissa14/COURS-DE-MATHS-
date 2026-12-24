@@ -1,0 +1,461 @@
+\section{Matrices inversibles}
+
+Cette partie étudie les matrices carrées qui possèdent un inverse, leur lien avec les opérations élémentaires et les systèmes linéaires, et le calcul pratique de cet inverse.
+
+\subsection{Inverse d'une matrice carrée}
+
+\subsubsection{Définition et groupe linéaire}
+
+% [R243]
+\begin{encadre}{Remarque}
+Pour tous $a,b\in\R$ :
+\[
+\{x\in\R\mid ax=b\}=\begin{cases}\left\{\dfrac{b}{a}\right\} & \text{si } a\neq 0,\\ \R & \text{si } a=b=0,\\ \varnothing & \text{si } a=0 \text{ mais } b\neq 0.\end{cases}
+\]
+La question principale est : peut-on diviser par $a$ ou pas ? La même question se pose pour les matrices, car tout système linéaire s'écrit $AX=B$ : peut-on diviser par $A$ ou pas ? Dans $\R$, tout réel $x$ non nul possède un inverse $\dfrac1x$ défini par $x\times\dfrac1x=\dfrac1x\times x=1$. Le monde des matrices offre plus de diversité.
+\end{encadre}
+
+% [R244]
+\begin{defn}{Matrice inversible}{R244}
+Soit $A\in\mathcal M_n(\K)$. On dit que $A$ est \textbf{inversible} lorsqu'il existe une matrice $B\in\mathcal M_n(\K)$ telle que
+\[ AB=BA=I_n. \]
+\end{defn}
+
+% [R245]
+\begin{prop}{Unicité de l'inverse}{R245}
+Soit $A\in\mathcal M_n(\K)$ inversible. La matrice $B$ vérifiant $AB=BA=I_n$ est unique. On l'appelle l'\textbf{inverse} de $A$ et on la note $A^{-1}$.
+\end{prop}
+\principe{supposer que deux matrices $B$ et $C$ conviennent, puis calculer $B(AC)$ de deux façons grâce à l'associativité du produit.}
+\renvoipreuve{R245}
+
+% [R246]
+\begin{defn}{Groupe linéaire}{R246}
+L'ensemble des matrices inversibles de $\mathcal M_n(\K)$ est noté $\mathrm{GL}_n(\K)$ et appelé le \textbf{groupe linéaire} d'ordre $n$ sur $\K$.
+\end{defn}
+
+% [R247]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+$\mathrm{GL}_n(\K)$ est le groupe des éléments inversibles de l'anneau $(\mathcal M_n(\K),+,\times)$.
+\end{encadre}
+
+% [R248]
+\begin{encadre}{Mise en garde}
+Pour $n\geq 2$, le produit n'est pas commutatif dans $\mathrm{GL}_n(\K)$ : deux matrices inversibles ne commutent pas en général.
+\end{encadre}
+% [R249]
+\renvoiexemple{R249}{deux matrices inversibles qui ne commutent pas}
+
+% [R250]
+\begin{encadre}{Remarque}
+Pourquoi les matrices inversibles sont-elles carrées ? Soient $A\in\mathcal M_{n,p}(\K)$ et $B\in\mathcal M_{p,n}(\K)$ telles que $AB=I_n$ et $BA=I_p$. Alors
+\[ n=\mathrm{tr}(I_n)=\mathrm{tr}(AB)=\mathrm{tr}(BA)=\mathrm{tr}(I_p)=p. \]
+\end{encadre}
+
+% [R251]
+\begin{encadre}{Mise en garde}
+Dans $\R$ et $\C$, $0$ est le seul objet qu'on ne peut pas inverser. Dans $\mathcal M_n(\K)$, une matrice non nulle peut ne pas être inversible.
+\end{encadre}
+
+% [R252]
+\renvoiexemple{R252}{inverse d'une matrice d'ordre 2 obtenu en résolvant AB = I}
+% [R253]
+\renvoiexemple{R253}{matrice d'ordre 2 à colonne nulle}
+% [R254]
+\renvoiexemple{R254}{matrice identité et matrice nulle}
+% [R255]
+\renvoiexemple{R255}{deux matrices d'ordre 2 et leurs inverses}
+% [R256]
+\renvoiexemple{R256}{inverse d'une matrice d'ordre 3 vérifié par le produit}
+
+\subsubsection{Opérations sur les matrices inversibles}
+
+% [R257]
+\begin{prop}{Inverse de l'inverse}{R257}
+Soit $A\in\mathrm{GL}_n(\K)$. Alors $A^{-1}$ est inversible et $(A^{-1})^{-1}=A$.
+\end{prop}
+\principe{lire la double égalité $AA^{-1}=A^{-1}A=I_n$ comme la définition de l'inversibilité de $A^{-1}$.}
+\renvoipreuve{R257}
+
+% [R258]
+\begin{prop}{Inverse d'un produit}{R258}
+Soient $A,B\in\mathrm{GL}_n(\K)$. Alors $AB$ est inversible et
+\[ (AB)^{-1}=B^{-1}A^{-1}. \]
+\end{prop}
+\principe{vérifier que les deux produits de $AB$ avec $B^{-1}A^{-1}$ valent $I_n$, en regroupant les facteurs par associativité.}
+\renvoipreuve{R258}
+
+% [R259]
+\begin{encadre}{Mise en garde}
+Il faut bien faire attention à l'inversion de l'ordre : si $A$ et $B$ ne commutent pas, il est faux que $(AB)^{-1}=A^{-1}B^{-1}$.
+\end{encadre}
+
+Dans la suite, pour un produit de plusieurs matrices, on note $m$ le nombre de facteurs.
+% [R260]
+\begin{propriete}{Inverse d'un produit de plusieurs matrices}{R260}
+Soient $m$ un entier naturel non nul et $A_1,\dots,A_m\in\mathrm{GL}_n(\K)$. Alors $A_1A_2\cdots A_m$ est inversible et
+\[ (A_1A_2\cdots A_m)^{-1}=A_m^{-1}A_{m-1}^{-1}\cdots A_1^{-1}. \]
+\end{propriete}
+
+% [R261]
+\begin{propriete}{Puissances d'exposant entier relatif}{R261}
+Soit $A\in\mathrm{GL}_n(\K)$.
+\begin{enumerate}
+\item Pour tout $k\in\N$, $A^k$ est inversible et $(A^k)^{-1}=(A^{-1})^k$. La matrice $(A^{-1})^k$ est notée $A^{-k}$ :
+\[ A^{-k}=(A^{-1})^k=\underbrace{A^{-1}A^{-1}\cdots A^{-1}}_{k \text{ facteurs}}. \]
+\item Pour tout $k\in\Z$, $A^k$ est inversible et $(A^k)^{-1}=(A^{-1})^k$.
+\item Les règles de calcul sur les puissances s'étendent aux exposants entiers relatifs :
+\[ \forall (k,k')\in\Z^2,\quad A^kA^{k'}=A^{k+k'}\quad\text{et}\quad (A^k)^{k'}=A^{kk'}. \]
+\end{enumerate}
+\end{propriete}
+\principe{traiter les exposants positifs par récurrence à partir de l'inverse d'un produit, puis en déduire les exposants négatifs grâce à l'inverse de l'inverse.}
+\renvoipreuve{R261}
+
+% [R262]
+\begin{prop}{Inverse de la transposée}{R262}
+Soit $A\in\mathrm{GL}_n(\K)$. Alors $A^\top$ est inversible et
+\[ (A^\top)^{-1}=(A^{-1})^\top. \]
+\end{prop}
+\principe{transposer les égalités $AA^{-1}=A^{-1}A=I_n$ en utilisant la transposée d'un produit.}
+\renvoipreuve{R262}
+
+% [R234]
+\begin{prop}{Inverse d'une matrice symétrique d'ordre 2}{R234}
+Soit $A\in\mathcal M_2(\K)$. Si $A$ est symétrique et inversible, alors $A^{-1}$ est symétrique.
+\end{prop}
+Ce résultat est laissé à démontrer.
+
+\subsubsection{Simplification par une matrice inversible}
+
+% [R263]
+\begin{prop}{Simplification par une matrice inversible}{R263}
+Soient $A\in\mathrm{GL}_n(\K)$ et $B,C\in\mathcal M_n(\K)$. Alors :
+\begin{enumerate}
+\item $AB=AC\implies B=C$ ;
+\item $BA=CA\implies B=C$.
+\end{enumerate}
+\end{prop}
+\principe{multiplier l'égalité par $A^{-1}$, du côté où figure $A$, puis utiliser l'associativité.}
+\renvoipreuve{R263}
+
+\subsubsection{Condition suffisante de non-inversibilité}
+
+% [R264]
+\begin{thm}{Condition suffisante de non-inversibilité}{R264}
+Soit $A\in\mathcal M_n(\K)$. Si l'une des colonnes (resp. lignes) de $A$ est combinaison linéaire de ses autres colonnes (resp. lignes), alors $A$ n'est pas inversible.
+\end{thm}
+\principe{construire une matrice ligne non nulle dont le produit avec $A$ est nul ; si $A$ était inversible, multiplier par $A^{-1}$ à droite donnerait une contradiction.}
+\renvoipreuve{R264}
+
+\begin{encadre}{Remarque}
+En réalité, cette condition est nécessaire et suffisante, mais son caractère nécessaire demande plus de travail.
+\end{encadre}
+% [R265]
+\renvoiexemple{R265}{colonne nulle ; ligne égale à la somme des autres}
+
+\subsection{Inversibilité et opérations élémentaires}
+
+\subsubsection{Inversibilité des matrices d'opérations élémentaires}
+
+% [R266]
+\begin{prop}{Inversibilité des matrices d'opérations élémentaires}{R266}
+Toute matrice d'opération élémentaire est inversible. Plus précisément, pour $i\neq j$, $\lambda\in\K$ et $\mu\in\K^*$ :
+\[ T_{i,j,\lambda}^{-1}=T_{i,j,-\lambda},\qquad D_{i,\mu}^{-1}=D_{i,\frac1\mu},\qquad P_{i,j}^{-1}=P_{i,j}. \]
+\end{prop}
+\principe{exhiber pour chacun des trois types la matrice inverse, puis vérifier par le calcul du produit.}
+\renvoipreuve{R266}
+
+% [R267]
+\begin{encadre}{Remarque}
+Une manière intuitive d'obtenir ces résultats est de comprendre comment inverser une opération élémentaire. Sur les colonnes, par exemple :
+\begin{itemize}
+\item une transvection $C_j\leftarrow C_j+\lambda C_i$ a pour opération inverse la transvection $C_j\leftarrow C_j-\lambda C_i$ ;
+\item une dilatation $C_i\leftarrow\mu C_i$ (avec $\mu\neq0$) a pour opération inverse la dilatation $C_i\leftarrow\frac1\mu C_i$ ;
+\item un échange $C_i\leftrightarrow C_j$ est une opération involutive, c'est-à-dire qu'il est son propre inverse.
+\end{itemize}
+\end{encadre}
+
+% [R268]
+\begin{corol}{Conservation de l'inversibilité}{R268}
+Les opérations élémentaires préservent l'inversibilité.
+\end{corol}
+\principe{une opération élémentaire revient à multiplier par une matrice inversible, et un produit de matrices inversibles est inversible.}
+\renvoipreuve{R268}
+
+\subsubsection{Réduction d'une matrice inversible à l'identité}
+
+% [R269]
+\begin{lemme}{Première colonne nulle sous le premier coefficient}{R269}
+Soient $n\geq2$ et $A=(a_{i,j})_{1\leq i,j\leq n}\in\mathcal M_n(\K)$ telle que $\forall i\in\intn{2}{n}$, $a_{i,1}=0$ :
+\[ A=\left(\begin{array}{c|c}a_{1,1}&(\star)\\\hline 0&\\ \vdots&\widetilde A\\ 0&\end{array}\right). \]
+Si $A$ est inversible, alors $a_{1,1}\neq0$ et la sous-matrice $\widetilde A=(a_{i,j})_{2\leq i,j\leq n}$ est inversible.
+\end{lemme}
+\principe{si $a_{1,1}=0$, la première colonne de tout produit $BA$ est nulle ; puis montrer que tout système de matrice $\widetilde A$ a une unique solution en le complétant en un système de matrice $A$.}
+\renvoipreuve{R269}
+
+% [R270]
+\begin{prop}{Réduction à la matrice identité}{R270}
+Soit $A\in\mathrm{GL}_n(\K)$. On peut transformer $A$ en $I_n$ par une suite d'opérations élémentaires sur les lignes.
+\end{prop}
+\principe{transformer d'abord $A$ en une matrice triangulaire supérieure (pivot et récurrence sur la taille), puis rendre les coefficients diagonaux égaux à $1$, enfin annuler les coefficients non diagonaux colonne par colonne.}
+\renvoipreuve{R270}
+
+% [R272]
+\begin{thm}{Inversibilité et forme échelonnée réduite}{R272}
+Soit $A\in\mathcal M_n(\K)$. La matrice $A$ est inversible si et seulement si sa forme échelonnée réduite est $I_n$.
+\end{thm}
+\principe{si la forme réduite $U$ est $I_n$, le produit des matrices d'opérations est l'inverse de $A$ ; sinon la dernière ligne de $U$ est nulle, ce qui empêche $U$, donc $A$, d'être inversible.}
+\renvoipreuve{R272}
+
+% [R273]
+\begin{propriete}{Calcul de l'inverse par les opérations élémentaires}{R273}
+Soient $A\in\mathcal M_n(\K)$ et $E_1,\dots,E_r$ des matrices d'opérations élémentaires sur les lignes telles que $E_r\cdots E_1A=I_n$. Alors $A$ est inversible et
+\[ A^{-1}=E_r\cdots E_1=E_r\cdots E_1I_n. \]
+Ainsi, les mêmes opérations, dans le même ordre, qui transforment $A$ en $I_n$ transforment $I_n$ en $A^{-1}$.
+\end{propriete}
+\principe{multiplier l'égalité à droite par $A^{-1}$, ou bien écrire $A$ comme produit des inverses des matrices $E_i$.}
+\renvoipreuve{R273}
+
+\subsubsection{Inversibilité à gauche ou à droite}
+
+% [R274]
+\begin{thm}{Inversibilité à gauche ou à droite}{R274}
+Soit $A\in\mathcal M_n(\K)$. La matrice $A$ est inversible si et seulement s'il existe $B\in\mathcal M_n(\K)$ telle que $AB=I_n$ ou $BA=I_n$.
+\end{thm}
+
+\subsection{Inversibilité et systèmes linéaires}
+
+\subsubsection{Systèmes de Cramer}
+
+% [R275]
+\begin{defn}{Système de Cramer}{R275}
+Soient $A\in\mathcal M_n(\K)$ et $B\in\mathcal M_{n,1}(\K)$. On dit que le système linéaire $(S) : AX=B$ est \textbf{de Cramer} lorsque sa matrice $A$ est inversible.
+\end{defn}
+
+% [R276]
+\begin{defn}{Formulation équivalente}{R276}
+On dit aussi qu'un système de $n$ équations linéaires à $n$ inconnues est un \textbf{système de Cramer} lorsqu'il possède une unique solution.
+\end{defn}
+
+% [R277]
+\begin{thm}{Caractérisation des systèmes de Cramer}{R277}
+Soient $A\in\mathcal M_n(\K)$, $B\in\mathcal M_{n,1}(\K)$ et $(S)$ le système $AX=B$. Alors $(S)$ est de Cramer (c'est-à-dire possède une unique solution) si et seulement si $A$ est inversible. Dans ce cas, l'unique solution de $(S)$ est $A^{-1}B$.
+\end{thm}
+\principe{si $A$ est inversible, passer de $AX=B$ à $X=A^{-1}B$ en multipliant à gauche par $A^{-1}$, et revenir en multipliant à gauche par $A$.}
+\renvoipreuve{R277}
+
+% [R278]
+\begin{prop}{Système de Cramer et système triangulaire}{R278}
+Soit $(S)$ un système de $n$ équations linéaires à $n$ inconnues. Alors $(S)$ est de Cramer si et seulement s'il est équivalent à un système triangulaire à coefficients diagonaux tous non nuls.
+\end{prop}
+
+% [R279]
+\begin{thm}{Système et système homogène associé}{R279}
+Soit $(S)$ un système de $n$ équations linéaires à $n$ inconnues et $(S_0)$ le système homogène associé. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $(S)$ possède une unique solution, c'est-à-dire $(S)$ est de Cramer ;
+\item $(S_0)$ possède une unique solution.
+\end{enumerate}
+\end{thm}
+
+\subsubsection{Caractérisations par les systèmes}
+
+% [R280]
+\begin{prop}{Inversibilité et systèmes avec second membre quelconque}{R280}
+Soit $A\in\mathcal M_n(\K)$. Les deux assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $A\in\mathrm{GL}_n(\K)$ ;
+\item pour tout $Y\in\mathcal M_{n,1}(\K)$, le système linéaire $AX=Y$ possède une unique solution.
+\end{enumerate}
+L'unique solution du système $AX=Y$ est alors $A^{-1}Y$.
+\end{prop}
+\principe{pour le sens direct, multiplier par $A^{-1}$ ; pour la réciproque, résoudre $AX=C_i(I_n)$ pour construire $B$ telle que $AB=I_n$, puis montrer que les colonnes de $BA-I_n$ sont solutions du système homogène.}
+\renvoipreuve{R280}
+
+% [R281]
+\begin{corol}{Équivalences pour l'inversibilité}{R281}
+Soit $A\in\mathcal M_n(\K)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item la matrice $A$ est inversible ;
+\item le système linéaire $AX=0$ a pour unique solution $X=0$ ;
+\item pour tout second membre $B\in\mathcal M_{n,1}(\K)$, le système linéaire $AX=B$ a une unique solution.
+\end{enumerate}
+\end{corol}
+\principe{les implications issues de (i) sont déjà connues ; pour (ii) implique (i), raisonner par contraposée en construisant, à partir de la forme échelonnée réduite, une solution non nulle de $AX=0$.}
+\renvoipreuve{R281}
+
+\begin{encadre}{Remarque}
+En particulier, si $A$ est inversible, alors le système homogène $AX=0$ possède comme unique solution la solution nulle.
+\end{encadre}
+
+% [R282]
+\begin{encadre}{Remarque}
+Si $A\in\mathcal M_n(\K)$ n'est pas inversible, un système $AX=B$ a soit aucune solution, soit une infinité de solutions.
+\end{encadre}
+
+\subsection{Calcul pratique de l'inverse}
+
+Pour vérifier l'inversibilité d'une matrice carrée et calculer son inverse, on dispose de plusieurs méthodes : la résolution d'un système, les opérations élémentaires (Gauss-Jordan) et l'utilisation d'une relation polynomiale. En pratique, on utilise couramment l'une ou l'autre des deux premières.
+
+\subsubsection{Par résolution d'un système}
+
+% [R283]
+\renvoimethode{R283}{inverse par résolution de AX = Y}
+% [R284]
+\renvoiexemple{R284}{inverse d'une matrice d'ordre 3 par le système, premier exemple}
+% [R285]
+\renvoiexemple{R285}{inverse d'une matrice d'ordre 3 par le système, deuxième exemple}
+% [R286]
+\renvoiexemple{R286}{matrice d'ordre 3 non inversible par le système}
+% [R287]
+\renvoiexemple{R287}{inverse d'une matrice d'ordre 3 par le système, troisième exemple}
+
+\subsubsection{Par opérations élémentaires}
+
+% [R288]
+\renvoimethode{R288}{algorithme de Gauss-Jordan}
+
+% [R289]
+\begin{encadre}{Mise en garde}
+On peut travailler seulement sur les lignes, ou seulement sur les colonnes : choisir ce que l'on préfère, mais garder le cap. Les mélanges ne permettent pas d'inverser $A$.
+\end{encadre}
+
+% [R290]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Le calcul de l'inverse par opérations élémentaires présente l'avantage d'être un peu plus concis que la résolution d'un système linéaire : il évite d'avoir à écrire les inconnues. En revanche, dans certaines situations, en particulier lorsque les matrices ont beaucoup de coefficients nuls, la résolution du système $AX=Y$ peut se révéler plus efficace.
+\item Pour transformer $A$ en $I_n$ par des opérations élémentaires sur les lignes, on peut parfois trouver plus efficace que d'appliquer scrupuleusement la méthode du pivot.
+\end{itemize}
+\end{encadre}
+
+% [R291]
+\renvoiexemple{R291}{Gauss-Jordan sur la matrice du premier exemple}
+% [R292]
+\renvoiexemple{R292}{inverse par opérations, deuxième exemple}
+% [R293]
+\renvoiexemple{R293}{opérations et système menés en parallèle}
+% [R294]
+\renvoiexemple{R294}{inverse par opérations, quatrième exemple}
+% [R295]
+\renvoiexemple{R295}{diagonale nulle et une astuce}
+
+\subsubsection{Par une relation polynomiale}
+
+% [R296]
+\renvoimethode{R296}{inverse à partir d'une relation polynomiale}
+% [R297]
+\renvoiexemple{R297}{inverse grâce à une relation de degré 3}
+
+\subsubsection{Prouver l'inversibilité ou la non-inversibilité}
+
+Lorsqu'on souhaite seulement savoir si une matrice est inversible, d'autres méthodes plus simples existent.
+% [R298]
+\renvoimethode{R298}{prouver qu'une matrice est inversible}
+% [R299]
+\renvoimethode{R299}{prouver qu'une matrice n'est pas inversible}
+% [R300]
+\renvoimethode{R300}{se ramener à une matrice triangulaire}
+% [R301]
+\renvoiexemple{R301}{matrice non inversible par réduction en lignes, premier exemple}
+% [R302]
+\renvoiexemple{R302}{matrice non inversible par réduction en lignes, deuxième exemple}
+% [R303]
+\renvoiexemple{R303}{deux colonnes égales}
+% [R304]
+\renvoiexemple{R304}{inversibilité selon deux paramètres}
+
+\subsection{Cas particuliers}
+
+\subsubsection{Matrices de taille 2 et déterminant}
+
+% [R305]
+\begin{defn}{Déterminant d'une matrice d'ordre 2}{R305}
+Soient $a,b,c,d\in\K$ et $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. On appelle \textbf{déterminant} de $A$, noté $\det(A)$ ou $\begin{vmatrix}a&b\\c&d\end{vmatrix}$, le scalaire
+\[ \det(A)=ad-bc. \]
+\end{defn}
+
+% [R306]
+\begin{prop}{Inversibilité d'une matrice d'ordre 2}{R306}
+Soient $a,b,c,d\in\K$ et $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. La matrice $A$ est inversible si et seulement si $\det(A)\neq0$. Le cas échéant,
+\[ A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}. \]
+\end{prop}
+\principe{calculer le produit de $A$ avec $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ dans les deux sens, qui vaut $(ad-bc)I_2$ ; en déduire les deux implications.}
+\renvoipreuve{R306}
+
+% [R307,R308]
+\begin{prop}{Déterminant d'un produit en taille 2}{R307}
+Pour toutes matrices $M,N\in\mathcal M_2(\K)$ :
+\[ \det(MN)=\det(M)\det(N). \]
+\end{prop}
+\principe{calculer $MN$ puis développer son déterminant et le factoriser.}
+\renvoipreuve{R308}
+
+% [R309]
+\renvoimethode{R309}{système 2 sur 2 par inversion de la matrice}
+% [R310]
+\renvoiexemple{R310}{système à paramètre résolu par inversion}
+
+\subsubsection{Formules de Cramer}
+
+% [R311]
+\begin{thm}{Formules de Cramer (hors programme PTSI et PT)}{R311}
+Soient $a,b,c,d,e,f\in\K$ tels que $\begin{vmatrix}a&b\\c&d\end{vmatrix}\neq0$. Alors la solution $(x,y)$ du système de Cramer
+\[ \begin{cases}ax+by=e\\cx+dy=f\end{cases} \]
+est donnée par
+\[ x=\frac{\begin{vmatrix}e&b\\f&d\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}}\qquad\text{et}\qquad y=\frac{\begin{vmatrix}a&e\\c&f\end{vmatrix}}{\begin{vmatrix}a&b\\c&d\end{vmatrix}}. \]
+\end{thm}
+\principe{la matrice du système est inversible : calculer $A^{-1}$ appliquée au second membre et reconnaître des déterminants au numérateur.}
+\renvoipreuve{R311}
+
+% [R312]
+\renvoimethode{R312}{écrire les formules de Cramer}
+% [R313]
+\renvoiexemple{R313}{système à paramètre résolu par les formules de Cramer}
+
+\subsubsection{Matrices diagonales}
+
+% [R314]
+\begin{corol}{Inversibilité d'une matrice diagonale}{R314}
+Soient $\lambda_1,\dots,\lambda_n\in\K$. La matrice $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$ est inversible si et seulement si $\lambda_i\neq0$ pour tout $i\in\intn{1}{n}$. Dans ce cas,
+\[ \mathrm{Diag}(\lambda_1,\dots,\lambda_n)^{-1}=\mathrm{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1}). \]
+\end{corol}
+\principe{si tous les $\lambda_i$ sont non nuls, vérifier le produit avec la diagonale des inverses ; sinon une ligne ou une colonne nulle empêche l'inversibilité.}
+\renvoipreuve{R314}
+
+\subsubsection{Matrices triangulaires}
+
+% [R315]
+\begin{thm}{Inversibilité d'une matrice triangulaire}{R315}
+Soit $A\in\mathcal M_n(\K)$ une matrice triangulaire (supérieure ou inférieure). La matrice $A$ est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
+\end{thm}
+\principe{se ramener par transposition au cas triangulaire supérieur ; conclure par une récurrence sur la taille, par la forme échelonnée réduite ou par des opérations sur les colonnes.}
+\renvoipreuve{R315}
+
+% [R316]
+\begin{prop}{Inverse d'une matrice triangulaire}{R316}
+Soit $A$ une matrice triangulaire supérieure (respectivement inférieure) et inversible. Alors $A^{-1}$ est aussi triangulaire supérieure (respectivement inférieure).
+\end{prop}
+\principe{lorsqu'on applique la méthode du pivot de Gauss à une matrice triangulaire, la forme triangulaire est conservée.}
+\renvoipreuve{R316}
+
+% [R317]
+\begin{propriete}{Diagonale de l'inverse}{R317}
+Soit $A$ une matrice triangulaire inversible. Les coefficients diagonaux de $A^{-1}$ sont les inverses des coefficients diagonaux de $A$.
+\end{propriete}
+\principe{suivre sur la diagonale les opérations élémentaires qui transforment $I_n$ en $A^{-1}$.}
+\renvoipreuve{R317}
+
+% [R318]
+\begin{encadre}{Remarque}
+Les ensembles $\mathcal T_n^+(\K)\cap\mathrm{GL}_n(\K)$ et $\mathcal T_n^-(\K)\cap\mathrm{GL}_n(\K)$ sont stables par produit et passage à l'inverse, et contiennent $I_n$.
+\end{encadre}
+
+% [R319]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Ce sont donc des sous-groupes de $(\mathrm{GL}_n(\K),\times)$.
+\end{encadre}
+
+Un système linéaire est dit \textbf{triangulaire} lorsque sa matrice l'est. Le théorème suivant découle directement du théorème~\ref{e:R315}.
+% [R320]
+\begin{thm}{Système triangulaire à coefficients diagonaux non nuls}{R320}
+Tout système triangulaire à coefficients diagonaux non nuls possède une et une seule solution.
+\end{thm}

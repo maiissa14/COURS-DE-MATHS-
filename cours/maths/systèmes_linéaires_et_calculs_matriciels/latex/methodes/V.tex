@@ -1,0 +1,88 @@
+\partieannexe{V}{Matrices inversibles}
+
+% [R283]
+\begin{methode}{Inverser une matrice en résolvant un système}{R283}
+\seraccrocheA{V.D.1}
+\Pour prouver qu'une matrice $A\in\mathcal M_n(\K)$ est inversible et calculer $A^{-1}$ :
+\begin{enumerate}
+\item Fixer un second membre quelconque $Y$ (de coefficients $y_1,\dots,y_n$) et résoudre le système $(S) : AX=Y$ en l'échelonnant par l'algorithme du pivot de Gauss.
+\item Si $(S)$ n'est pas de Cramer, $A$ n'est pas inversible. Si, pour tout $Y$, $(S)$ possède une unique solution, alors $A$ est inversible (proposition~\ref{e:R280}).
+\item Exprimer la solution en fonction de $y_1,\dots,y_n$ sous la forme $X=MY$ avec $M\in\mathcal M_n(\K)$. Comme on a aussi $X=A^{-1}Y$, on en déduit que $A^{-1}=M$ (voir le résultat~\ref{e:R71}) : on lit $A^{-1}$ par identification.
+\end{enumerate}
+\end{methode}
+
+% [R288]
+\begin{methode}{Algorithme de Gauss-Jordan}{R288}
+\seraccrocheA{V.D.2}
+\Pour vérifier l'inversibilité et calculer le cas échéant l'inverse de $A\in\mathcal M_n(\K)$ par des opérations élémentaires sur les lignes d'une matrice à $n$ lignes et $2n$ colonnes :
+\begin{enumerate}
+\item Former le tableau $(A\mid I_n)$, la barre n'étant qu'une barrière virtuelle qui distingue les deux parties.
+\item Par des opérations élémentaires sur les lignes du tableau entier ($L_i\leftarrow\lambda L_i$ avec $\lambda\neq0$ ; $L_i\leftarrow L_i+\lambda L_j$ avec $j\neq i$ ; $L_i\leftrightarrow L_j$), transformer la partie gauche en une matrice échelonnée par lignes $U$. Tout ce qui est fait à gauche doit aussi être fait à droite.
+\item S'il y a des zéros sur la diagonale de $U$, cette matrice n'est pas inversible et $A$ non plus : on s'arrête. Si tous les coefficients diagonaux de $U$ sont non nuls, $U$ est inversible et $A$ aussi : on poursuit.
+\item Par des opérations sur les lignes, transformer la partie gauche jusqu'à obtenir $I_n$ (en « remontant »). La partie droite est alors $A^{-1}$ :
+\[ (A\mid I_n)\longrightarrow(I_n\mid A^{-1}). \]
+\item Vérifier rapidement que $AA^{-1}=I_n$.
+\end{enumerate}
+En général, deux opérations élémentaires ne commutent pas : on ne s'autorise à en effectuer plusieurs lors d'une même étape qu'après avoir vérifié qu'elles commutent (comme les transvections $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$).
+\end{methode}
+
+% [R296]
+\begin{methode}{Inverser à partir d'une relation polynomiale}{R296}
+\seraccrocheA{V.D.3}
+\Pour calculer l'inverse de $A\in\mathcal M_n(\K)$ lorsqu'elle vérifie une relation polynomiale. Dans la suite, on note $d$ le degré de cette relation :
+\[ a_dA^d+\dots+a_1A+a_0I_n=0,\qquad\text{avec } a_0\neq0. \]
+\begin{enumerate}
+\item En tirer
+\[ I_n=\frac{-1}{a_0}\sum_{k=1}^{d}a_kA^k=A\left(\frac{-1}{a_0}\sum_{k=0}^{d-1}a_{k+1}A^k\right). \]
+\item Conclure avec le théorème~\ref{e:R274} que $A$ est inversible et que
+\[ A^{-1}=\frac{-1}{a_0}\sum_{k=0}^{d-1}a_{k+1}A^k. \]
+\end{enumerate}
+\end{methode}
+
+% [R298]
+\begin{methode}{Prouver qu'une matrice est inversible}{R298}
+\seraccrocheA{V.D.4}
+\Pour montrer que $A\in\mathcal M_n(\K)$ est inversible, outre le calcul de l'inverse, on peut :
+\begin{itemize}
+\item montrer que le système linéaire homogène $AX=0$ est de Cramer ;
+\item montrer, par opérations élémentaires, que $A$ est équivalente en lignes à une matrice inversible.
+\end{itemize}
+\end{methode}
+
+% [R299]
+\begin{methode}{Prouver qu'une matrice n'est pas inversible}{R299}
+\seraccrocheA{V.D.4}
+\Pour prouver qu'une matrice carrée $A$ n'est pas inversible, on peut chercher à montrer que le système homogène $AX=0$ possède une solution non nulle, ce qui revient à obtenir $0$ comme combinaison linéaire non triviale des colonnes de $A$.
+\end{methode}
+
+% [R300]
+\begin{methode}{Se ramener à une matrice triangulaire}{R300}
+\seraccrocheA{V.D.4}
+\Pour étudier l'inversibilité d'une matrice :
+\begin{enumerate}
+\item La transformer en une matrice triangulaire par des opérations élémentaires sur les lignes et/ou les colonnes (elles préservent l'inversibilité).
+\item Regarder les coefficients diagonaux : la matrice triangulaire est inversible si et seulement s'ils sont tous non nuls.
+\end{enumerate}
+\end{methode}
+
+% [R309]
+\begin{methode}{Résoudre un système 2 sur 2 par inversion de la matrice}{R309}
+\seraccrocheA{V.E.1}
+\Pour résoudre $\begin{cases}ax+by=e\\cx+dy=f\end{cases}$ :
+\begin{enumerate}
+\item L'écrire $AX=Y$ avec $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $X=\begin{pmatrix}x\\y\end{pmatrix}$, $Y=\begin{pmatrix}e\\f\end{pmatrix}$.
+\item Si $ad-bc\neq0$, $A$ est inversible et $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+\item L'unique solution du système est $X=A^{-1}Y$.
+\end{enumerate}
+\end{methode}
+
+% [R312]
+\begin{methode}{Écrire les formules de Cramer (hors programme PTSI et PT)}{R312}
+\seraccrocheA{V.E.2}
+\Pour écrire la solution d'un système $2\times2$ de déterminant non nul :
+\begin{enumerate}
+\item Au dénominateur, pour $x$ comme pour $y$, mettre le déterminant du système ; il est non nul.
+\item Au numérateur de la première inconnue $x$, reprendre ce déterminant en remplaçant la première colonne par le second membre.
+\item Au numérateur de la deuxième inconnue $y$, remplacer de même la deuxième colonne par le second membre.
+\end{enumerate}
+\end{methode}
