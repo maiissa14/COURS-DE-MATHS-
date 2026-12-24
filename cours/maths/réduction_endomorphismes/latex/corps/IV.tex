@@ -101,6 +101,21 @@ Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$.
 \principe{la somme des sous-espaces propres est directe ; elle est donc égale à $E$ si et seulement si sa dimension est $\dim E$.}
 \renvoipreuve{R120}
 
+% [R301]
+\renvoimethode{R301}{montrer la diagonalisabilité par les dimensions}
+
+% [R302]
+\begin{propriete}{Somme de sous-espaces stables et homothéties}{R302}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $u$ un endomorphisme de $E$. On suppose que $E=F_1+\dots+F_r$, où $F_1,\dots,F_r$ sont des sous-espaces vectoriels de $E$ stables par $u$ (la somme n'étant pas nécessairement directe), et que, pour tout $i\in\intn{1}{r}$, $u$ induit une homothétie sur $F_i$. Alors $u$ est diagonalisable.
+
+En particulier, tout projecteur et toute symétrie de $E$ sont diagonalisables, sans cas particulier à traiter.
+\end{propriete}
+\principe{prendre dans chaque $F_i$ une base ; la réunion de ces bases est une famille génératrice de $E$ formée de vecteurs propres, dont on extrait une base.}
+\renvoipreuve{R302}
+
+% [R303]
+\renvoiexemple{R303}{un endomorphisme de l'espace des matrices défini avec la trace}
+
 \subsubsection{Critère par le polynôme caractéristique}
 
 % [R121]
@@ -128,6 +143,20 @@ Soit $A\in\mathcal{M}_n(\K)$. Les propositions suivantes sont équivalentes :
 \end{enumerate}
 \end{thm}
 
+% [R305]
+\begin{encadre}{Remarque}
+Dans la caractérisation du théorème~\ref{e:R121}, il suffit de vérifier l'égalité $\dim E_\lambda(u)=m_\lambda(u)$ pour les valeurs propres multiples. En effet, si $\lambda$ est une valeur propre simple, on a toujours $\dim E_\lambda(u)=m_\lambda(u)$, car $E_\lambda(u)\neq\{0_E\}$ et $\dim E_\lambda(u)\le m_\lambda(u)=1$.
+\end{encadre}
+
+% [R306]
+\renvoimethode{R306}{savoir si un endomorphisme est diagonalisable à partir de son polynôme caractéristique}
+
+% [R307]
+\renvoiexemple{R307}{une matrice complexe d'ordre 4 à paramètre}
+
+% [R308]
+\renvoiexemple{R308}{condition sur les coefficients d'une matrice triangulaire}
+
 % [R123]
 \begin{corol}{Condition nécessaire de diagonalisabilité}{R123}
 Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie. Si $u$ est diagonalisable, alors $\chi_u$ est scindé sur $\K$.
@@ -150,6 +179,15 @@ Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie $n$.
 \principe{choisir un vecteur propre pour chaque valeur propre ; la famille obtenue est libre et compte $n=\dim E$ vecteurs : c'est une base.}
 \renvoipreuve{R124}
 
+% [R309]
+\begin{corol}{Dimension des sous-espaces propres}{R309}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u$ un endomorphisme de $E$. Si $u$ possède $n$ valeurs propres distinctes, alors $u$ est diagonalisable et chaque sous-espace propre de $u$ est de dimension $1$.
+
+De même, soit $A\in\mathcal{M}_n(\K)$. Si $A$ possède $n$ valeurs propres distinctes, alors $A$ est diagonalisable et chaque sous-espace propre de $A$ est de dimension $1$.
+\end{corol}
+\principe{les $n$ sous-espaces propres sont en somme directe et chacun est de dimension au moins $1$ ; la somme de leurs dimensions, majorée par $n$, impose que chacune vaille $1$.}
+\renvoipreuve{R309}
+
 % [R125]
 \begin{prop}{Version matricielle}{R125}
 Soit $A\in\mathcal{M}_n(\K)$. On suppose que $A$ admet $n$ valeurs propres distinctes $\lambda_1,\dots,\lambda_n\in\K$, et l'on note $Y_1,\dots,Y_n$ des vecteurs propres associés. Alors :
@@ -169,6 +207,19 @@ De même, soit $A\in\mathcal{M}_n(\K)$. Si $\chi_A$ est scindé sur $\K$ et à r
 \end{thm}
 \principe{un polynôme de degré $n$ scindé à racines simples a $n$ racines distinctes, donc $u$ a $n$ valeurs propres distinctes ; on peut aussi remarquer que chaque sous-espace propre est de dimension $1=m_\lambda(u)$.}
 \renvoipreuve{R126}
+
+% [R310]
+\begin{encadre}{Mise en garde}
+Posséder $n$ valeurs propres distinctes, ou avoir un polynôme caractéristique scindé à racines simples, est une condition \textbf{suffisante} mais \textbf{non nécessaire} de diagonalisabilité, comme le montre par exemple le cas d'une homothétie.
+\end{encadre}
+
+% [R311]
+\begin{encadre}{Remarque}
+Un polynôme scindé à racines simples est aussi dit \textbf{simplement scindé}.
+\end{encadre}
+
+% [R312]
+\renvoiexemple{R312}{trois valeurs propres distinctes sur la diagonale}
 
 % [R127]
 \begin{encadre}{Remarque}
@@ -231,10 +282,34 @@ Soit $A\in\mathcal{M}_n(\K)$ admettant une \textbf{unique} valeur propre $\lambd
 \[A\text{ est diagonalisable}\iff A=\lambda I_n.\]
 \end{propriete}
 
+\principe{si $\lambda$ est la seule valeur propre, $A$ est diagonalisable si et seulement si le sous-espace propre associé à $\lambda$ est l'espace tout entier.}
+\renvoipreuve{R135}
+
+% [R314]
+\begin{encadre}{Remarque}
+On a le même résultat pour un endomorphisme : soit $E$ un $\K$-espace vectoriel de dimension finie et $u$ un endomorphisme de $E$ admettant une unique valeur propre $\lambda$. Alors :
+\[u\text{ est diagonalisable}\iff E_\lambda(u)=E\iff u=\lambda\,\mathrm{id}_E.\]
+\end{encadre}
+
+% [R315]
+\begin{propriete}{Matrice triangulaire à diagonale constante}{R315}
+Soit $A\in\mathcal{M}_n(\K)$ une matrice triangulaire dont les coefficients diagonaux sont tous égaux à $\lambda$. Si $A$ est diagonalisable, alors $A=\lambda I_n$.
+\end{propriete}
+\principe{le polynôme caractéristique est $(X-\lambda)^n$, donc $\lambda$ est l'unique valeur propre de $A$ ; on applique alors la propriété~\ref{e:R135}.}
+\renvoipreuve{R315}
+
 % [R136]
 \begin{propriete}{Puissances, transposée, inverse}{R136}
 Soit $A\in\mathcal{M}_n(\K)$ diagonalisable. Alors $A^k$ ($k\in\N$) et $A^\top$ sont diagonalisables, ainsi que $A^{-1}$ si $A$ est inversible.
 \end{propriete}
+
+% [R313]
+\begin{propriete}{Diagonalisabilité de la transposée}{R313}
+Soit $A\in\mathcal{M}_n(\K)$. Alors :
+\[A\text{ est diagonalisable}\iff A^\top\text{ est diagonalisable}.\]
+\end{propriete}
+\principe{transposer l'égalité $A=PDP^{-1}$ ; pour la réciproque, appliquer le sens direct à $A^\top$.}
+\renvoipreuve{R313}
 
 \subsubsection{Matrices symétriques réelles}
 
@@ -245,6 +320,9 @@ Toute matrice symétrique à coefficients réels est diagonalisable sur $\R$, au
 \begin{encadre}{Mise en garde}
 Ce théorème ne s'applique pas aux matrices symétriques à coefficients complexes.
 \end{encadre}
+
+% [R316]
+\renvoiexemple{R316}{une matrice symétrique complexe non diagonalisable}
 
 % [R130]
 \renvoiexemple{R130}{matrices symétriques réelles d'ordre 2}
@@ -258,6 +336,9 @@ Ce théorème ne s'applique pas aux matrices symétriques à coefficients comple
 
 % [R140]
 \renvoimethode{R140}{plan de diagonalisation}
+
+% [R317]
+\renvoiexemple{R317}{diagonalisation à partir de la trace et du déterminant}
 
 % [R141]
 \renvoiexemple{R141}{une matrice non diagonalisable}

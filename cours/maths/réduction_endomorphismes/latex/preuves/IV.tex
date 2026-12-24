@@ -56,6 +56,13 @@ On sait que la somme des sous-espaces propres est directe. Donc
 \[u\text{ diagonalisable}\iff\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)=E\iff\dim E=\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u).\]
 \finpreuve
 
+% [R302]
+\preuve{Propriété~\ref{e:R302}}{R302}
+Pour chaque $i\in\intn{1}{r}$, on prend dans $F_i$ des vecteurs en constituant une base. On obtient ainsi une famille génératrice de $E$, constituée de vecteurs propres de $u$, de laquelle on peut extraire une base de $E$. Il existe donc une base de $E$ formée de vecteurs propres de $u$ : $u$ est diagonalisable.
+
+\textit{Application aux projecteurs et aux symétries} (autre justification des théorèmes~\ref{e:R131} et~\ref{e:R132}). Si $p$ est un projecteur de $E$, on sait que $E=E_0(p)\oplus E_1(p)$, l'endomorphisme induit par $p$ sur $E_0(p)$ étant nul et celui induit sur $E_1(p)$ étant l'identité de $E_1(p)$ : $p$ est donc diagonalisable. De même, toute symétrie $s$ de $E$ est diagonalisable puisque $E=E_1(s)\oplus E_{-1}(s)$.
+\finpreuve
+
 % [R121]
 \preuve{Théorème~\ref{e:R121}}{R121}
 \textit{Première preuve.} On raisonne par double implication.
@@ -81,11 +88,23 @@ $\Longleftarrow$ On suppose que $\chi_u$ est scindé sur $\K$ et que, pour toute
 Notons $F=E_{\lambda_1}(u)+\dots+E_{\lambda_r}(u)$. Les sous-espaces propres sont en somme directe, donc $F=E_{\lambda_1}(u)\oplus\dots\oplus E_{\lambda_r}(u)$. Ainsi,
 \[\dim F=\sum_{i=1}^r\dim E_{\lambda_i}(u)=\sum_{i=1}^rm_{\lambda_i}(u)=\deg\chi_u=\dim E.\]
 On en conclut que $F\subset E$ et $\dim F=\dim E$, d'où $F=E$. Pour chaque $i\in\intn{1}{r}$, on note $\mathcal{B}_i$ une base de $E_{\lambda_i}(u)$. Soit $\mathcal{B}=\bigcup_{i=1}^r\mathcal{B}_i$. Alors $\mathcal{B}$ est une base de $E$ (puisque c'est une base de $F$). Les vecteurs de $\mathcal{B}_i$ sont des vecteurs propres. Ainsi, il existe une base de $E$ formée de vecteurs propres de $u$, ce qui prouve que $u$ est diagonalisable.
+
+% [R304]
+\textit{Troisième preuve.} Écrivons $\chi_u=Q\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)^{m_\lambda(u)}$, où $Q$ n'a pas de racine dans $\K$. On a :
+\[\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u)\le\sum_{\lambda\in\mathrm{Sp}(u)}m_\lambda(u)=\dim E-\deg Q.\]
+L'endomorphisme $u$ est diagonalisable si, et seulement si, $\displaystyle\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u)=\dim E$ d'après le théorème~\ref{e:R120}, c'est-à-dire si, et seulement si, $\deg Q=0$ et $\dim E_\lambda(u)=m_\lambda(u)$ pour tout $\lambda\in\mathrm{Sp}(u)$, ce qui est la caractérisation annoncée.
 \finpreuve
 
 % [R124]
 \preuve{Théorème~\ref{e:R124}}{R124}
 Supposons que $u$ admet $n$ valeurs propres distinctes $\lambda_1,\dots,\lambda_n$. Soient $e_1,\dots,e_n$ des vecteurs propres respectivement associés. Comme les valeurs propres sont distinctes, la famille $\mathcal{B}=(e_1,\dots,e_n)$ est libre. Or $\dim E=n$, donc $\mathcal{B}$ est une base de $E$, formée de vecteurs propres de $u$. Donc $u$ est diagonalisable (théorème~\ref{e:R118}).
+\finpreuve
+
+% [R309]
+\preuve{Corollaire~\ref{e:R309}}{R309}
+Le caractère diagonalisable est démontré au théorème~\ref{e:R124}. Notons $\lambda_1,\dots,\lambda_n$ les valeurs propres distinctes de $u$. Les sous-espaces propres $E_{\lambda_1}(u),\dots,E_{\lambda_n}(u)$ sont en somme directe, et chacun est de dimension au moins $1$. On en déduit :
+\[n\le\sum_{i=1}^n\dim E_{\lambda_i}(u)\le\dim E=n.\]
+Donc les $E_{\lambda_i}(u)$ sont tous de dimension $1$, ce qui prouve que les sous-espaces propres sont des droites (il n'y a pas d'autre valeur propre).
 \finpreuve
 
 % [R125]
@@ -143,4 +162,25 @@ donc $s$ est diagonalisable. On rappelle que $F=E_1(s)=\mathrm{Ker}(\mathrm{id}_
 
 \textit{Deuxième preuve.} On suppose que $E=F\oplus G$ et, pour $x=y+z$ avec $y\in F$ et $z\in G$, on pose $s(x)=y-z$. De façon semblable à la deuxième preuve du théorème~\ref{e:R131}, on montre que $s$ est diagonalisable avec
 \[F=\mathrm{Ker}(s-\mathrm{id}_E)=E_1(s)\quad\text{et}\quad G=\mathrm{Ker}(s+\mathrm{id}_E)=E_{-1}(s).\]
+\finpreuve
+
+% [R314]
+\preuve{Propriété~\ref{e:R135}}{R135}
+Soit $u\in\mathcal{L}(E)$ admettant $\lambda$ pour unique valeur propre. Alors $u$ est diagonalisable si, et seulement si, le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si, et seulement si, $u=\lambda\,\mathrm{id}_E$.
+
+De même, lorsque $A\in\mathcal{M}_n(\K)$ admet $\lambda$ pour unique valeur propre, elle est diagonalisable si, et seulement si, son endomorphisme canoniquement associé est égal à $\lambda\,\mathrm{id}_{\K^n}$, c'est-à-dire si, et seulement si, $A=\lambda I_n$.
+\finpreuve
+
+% [R315]
+\preuve{Propriété~\ref{e:R315}}{R315}
+Si $A\in\mathcal{M}_n(\K)$ est triangulaire de termes diagonaux tous égaux à $\lambda$, alors son polynôme caractéristique est égal à $(X-\lambda)^n$. La matrice $A$ admet donc $\lambda$ pour unique valeur propre ; elle n'est par conséquent diagonalisable que si $A=\lambda I_n$ (propriété~\ref{e:R135}).
+\finpreuve
+
+% [R313]
+\preuve{Propriété~\ref{e:R313}}{R313}
+Si $A$ est diagonalisable, il existe $P$ inversible et $D$ diagonale telles que $A=PDP^{-1}$. Alors, les égalités
+\[A^\top=(P^{-1})^\top D^\top P^\top=(P^\top)^{-1}D^\top P^\top\]
+montrent que $A^\top$ est semblable à la matrice diagonale $D^\top=D$, donc est également diagonalisable.
+
+La réciproque s'obtient en appliquant ce qui précède à la matrice $A^\top$.
 \finpreuve

@@ -47,3 +47,15 @@ ERREUR | R131 | preuves/IV.tex | L3 p.23 | B_G = (g_{m+1}, …, g_m) (recopié a
 ERREUR | R131 | preuves/IV.tex | L3 p.23 | x_G ∈ F | x_G ∈ G | p projecteur sur F parallèlement à G
 ERREUR | R143 | exemples/IV.tex | L3 p.25 | passage au troisième déterminant sans opération indiquée | ajouter C_2 ← C_2 + C_3 | la deuxième colonne devient (−2, 0, X)
 ERREUR | R114 | preuves/IV.tex | L7 p.11 | la réciproque ne traite que l'endomorphisme canoniquement associé à A | pour u de matrice A dans une base B, prendre pour Y_i les coordonnées dans B des vecteurs propres | l'énoncé (L7 p.10) porte sur toute base B
+
+## Relance R301 à R317 (compléments L9 et L10)
+- R302 (L9 p.21) : énoncé complété (E de dimension finie, sous-espaces stables F_i, somme non nécessairement directe), d'après la remarque et l'exemple 31 ; sous-espaces notés F_1, …, F_r (source : E_1, …, E_p).
+- R303 (L9 p.21) : f notée u, matrice variable M, hyperplan H noté F, droite D notée G.
+- R304 (L9 p.22 et p.33) : ajoutée comme « Troisième preuve » du théorème R121 (argument différent des deux premières) ; le principe de démonstration de la source n'est pas répété.
+- R307 (L9 p.20-21) : k annoncé comme paramètre complexe ; base canonique notée ε_i ; matrice par blocs laissée sans nom (M dans la source).
+- R309 (L9 p.33) : seule la partie « sous-espaces de dimension 1 » est démontrée ; l'argument de diagonalisabilité est celui de R124, non répété.
+- R314 : preuve placée sous la propriété R135 (étiquette de preuve R135) ; version endomorphisme ajoutée en remarque à côté de R135.
+- R315 : énoncé sous la forme « si A est diagonalisable, alors A = λI_n ».
+- R316 (L10 p.9) : renvoi textuel à la partie V pour les matrices nilpotentes, sans numéro (R330, non ouvert).
+- R317 (L9 p.19) : vecteurs U, V renommés Y_1, Y_2.
+- Aucune erreur de source repérée dans R301 à R317.

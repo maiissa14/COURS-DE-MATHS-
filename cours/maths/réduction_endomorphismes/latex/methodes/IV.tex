@@ -1,5 +1,21 @@
 \partieannexe{IV}{Diagonalisation}
 
+% [R301]
+\begin{methode}{Montrer la diagonalisabilité par les dimensions des sous-espaces propres}{R301}
+\seraccrocheA{IV.B.1}
+\Pour montrer qu'un endomorphisme d'un espace vectoriel de dimension $n$, ou une matrice de taille $n$, est diagonalisable, il suffit de montrer que la somme des dimensions de ses sous-espaces propres est supérieure ou égale à $n$ (les sous-espaces propres étant en somme directe, cette somme est toujours majorée par $n$ ; voir le théorème~\ref{e:R120}).
+\end{methode}
+
+% [R306]
+\begin{methode}{Décider de la diagonalisabilité à partir du polynôme caractéristique}{R306}
+\seraccrocheA{IV.B.2}
+\Pour savoir si un endomorphisme $u$ est diagonalisable, on peut calculer son polynôme caractéristique.
+\begin{itemize}
+\item S'il n'est pas scindé, alors $u$ n'est pas diagonalisable.
+\item Sinon, pour toute valeur propre multiple $\lambda$, on compare $\dim E_\lambda(u)$ et $m_\lambda(u)$ (par exemple en calculant le rang de $u-\lambda\,\mathrm{id}_E$).
+\end{itemize}
+\end{methode}
+
 % [R139]
 \begin{methode}{Prouver qu'une matrice ou un endomorphisme est diagonalisable}{R139}
 \seraccrocheA{IV.D.1}
