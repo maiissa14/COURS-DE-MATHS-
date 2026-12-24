@@ -1,0 +1,240 @@
+\partieannexe{VI}{Applications linéaires en dimension finie}
+
+% [R615]
+\preuve{Propositions~\ref{e:R616} et~\ref{e:R617}}{R615}
+(i) Cas où $F$ est de dimension finie : inclus dans $F$, $\mathrm{Im}\,u$ est de dimension finie et $\mathrm{rg}\,u=\dim\mathrm{Im}\,u\le\dim F$, avec égalité si et seulement si $\mathrm{Im}\,u=F$, i.e. si et seulement si $u$ est surjective.
+
+(ii) Cas où $E$ est de dimension finie : donnons-nous une base $(e_1,\dots,e_n)$ de $E$. Alors $\mathrm{Im}\,u=\mathrm{Vect}(u(e_1),\dots,u(e_n))$, donc $\mathrm{Im}\,u$ est de dimension finie et $\mathrm{rg}\,u=\dim\mathrm{Im}\,u\le n=\dim E$, avec égalité si et seulement si $(u(e_1),\dots,u(e_n))$ est libre, i.e. si et seulement si $u$ est injective.
+\finpreuve
+
+% [R617]
+\preuve{Proposition~\ref{e:R617} (deuxième preuve)}{R617}
+Si $(e_1,\dots,e_n)$ est une base de $E$, alors $\mathrm{Im}\,u=\mathrm{Vect}(u(e_1),\dots,u(e_n))$. On a donc $\mathrm{rg}\,u\le n$, avec égalité si et seulement si la famille $(u(e_1),\dots,u(e_n))$ est libre, ce qui, puisque $(e_1,\dots,e_n)$ est une base de $E$, équivaut à l'injectivité de $u$.
+\finpreuve
+
+% [R618]
+\preuve{Image d'une application linéaire et image d'une base}{R618}
+Il suffit de montrer que tout élément de $\mathrm{Im}\,u$ est combinaison linéaire de $u(e_1),\dots,u(e_n)$. Soit $y\in\mathrm{Im}\,u$. Il existe $x\in E$ tel que $y=u(x)$. Comme $(e_1,\dots,e_n)$ est une base de $E$, il existe des scalaires $x_1,\dots,x_n$ tels que $x=\sum_{i=1}^{n}x_ie_i$. Par linéarité de $u$, $y=u(x)=\sum_{i=1}^{n}x_iu(e_i)$.
+\finpreuve
+
+% [R622]
+\preuve{Proposition~\ref{e:R621}}{R622}
+On a $\mathrm{Im}(v\circ u)=\{v(u(x))\mid x\in E\}=\{v(y)\mid y\in\mathrm{Im}\,u\}=v(\mathrm{Im}\,u)$.
+\begin{itemize}
+\item Si $u$ est bijective, alors $\mathrm{Im}\,u=F$, donc $\mathrm{Im}(v\circ u)=v(F)=\mathrm{Im}\,v$. D'où $\mathrm{rg}(v\circ u)=\mathrm{rg}\,v$.
+\item Si $v$ est bijective, alors $v$ induit un isomorphisme de $\mathrm{Im}\,u$ sur $v(\mathrm{Im}\,u)$. Ces deux sous-espaces ont donc même dimension, d'où $\mathrm{rg}(v\circ u)=\mathrm{rg}\,u$.
+\end{itemize}
+\finpreuve
+
+% [R624]
+\preuve{Proposition~\ref{e:R623} (première preuve)}{R624}
+On a $\mathrm{Im}(v\circ u)=v(u(E))\subset v(F)=\mathrm{Im}\,v$.
+\begin{itemize}
+\item Comme $\mathrm{Im}(v\circ u)\subset\mathrm{Im}\,v$, l'application $v\circ u$ est de rang fini et $\mathrm{rg}(v\circ u)\le\mathrm{rg}\,v$.
+\item Comme $\mathrm{Im}(v\circ u)=v(u(E))=v(\mathrm{Im}\,u)$, on a
+\[\mathrm{rg}(v\circ u)=\dim v(\mathrm{Im}\,u)\le\dim\mathrm{Im}\,u=\mathrm{rg}\,u,\]
+l'inégalité venant de ce que, si $(f_1,\dots,f_r)$ est une base de $\mathrm{Im}\,u$, alors la famille $(v(f_1),\dots,v(f_r))$ est génératrice de $v(\mathrm{Im}\,u)$.
+\end{itemize}
+\finpreuve
+
+% [R625]
+\preuve{Proposition~\ref{e:R623} et cas d'égalité (deuxième preuve)}{R625}
+Ici, les espaces sont supposés de dimension finie. Soient $u\in\mathcal{L}(E,F)$, $E'$ et $G$ des espaces de dimension finie.
+
+(i) Pour tout $w\in\mathcal{L}(E',E)$ : $\mathrm{Im}(u\circ w)=\{u\circ w(x)\mid x\in E'\}\subset\{u(y)\mid y\in E\}=\mathrm{Im}\,u$, donc $\mathrm{rg}(u\circ w)\le\mathrm{rg}\,u$. Si de plus $w$ est un isomorphisme, alors $\mathrm{Im}\,w=E$, donc $\mathrm{Im}(u\circ w)=\mathrm{Im}\,u$, donc $\mathrm{rg}(u\circ w)=\mathrm{rg}\,u$.
+
+(ii) Pour tout $v\in\mathcal{L}(F,G)$ : $\mathrm{Im}(v\circ u)=\{v\circ u(x)\mid x\in E\}=\{v(y)\mid y\in\mathrm{Im}\,u\}=\mathrm{Im}\,v_{|\mathrm{Im}\,u}$, donc
+\[\mathrm{rg}(v\circ u)=\mathrm{rg}(v_{\mathrm{Im}\,u})\le\dim\mathrm{Im}\,u=\mathrm{rg}\,u.\]
+Si de plus $v$ est un isomorphisme, alors $v$ est injective, donc $v_{|\mathrm{Im}\,u}$ est un isomorphisme de $\mathrm{Im}\,u$ sur son image $\mathrm{Im}\,v_{|\mathrm{Im}\,u}=\mathrm{Im}(v\circ u)$, donc $\mathrm{rg}(v\circ u)=\mathrm{rg}\,u$.
+\finpreuve
+
+% [R627]
+\preuve{Théorème~\ref{e:R626}}{R627}
+Comme $u(x)\in\mathrm{Im}\,u$ pour tout $x\in E$, on peut considérer $v:F_1\to\mathrm{Im}\,u$, $x\mapsto u(x)$. L'application $v$ est linéaire puisque $u$ l'est ; montrons qu'elle est bijective.
+\begin{itemize}
+\item \textit{Injectivité.} $\mathrm{Ker}\,v=\{x\in F_1\mid u(x)=0_F\}=F_1\cap\mathrm{Ker}\,u=\{0_E\}$, car $F_1$ et $\mathrm{Ker}\,u$ sont en somme directe.
+\item \textit{Surjectivité.} Soit $b\in\mathrm{Im}\,u$. Il existe $x\in E$ tel que $b=u(x)$. Puisque $E=F_1\oplus\mathrm{Ker}\,u$, il existe $(y,z)\in F_1\times\mathrm{Ker}\,u$ tel que $x=y+z$. Alors $b=u(x)=u(y)+u(z)=u(y)=v(y)$.
+\end{itemize}
+Ainsi, $v$ est un isomorphisme de $F_1$ sur $\mathrm{Im}\,u$.
+\finpreuve
+
+% [R631]
+\preuve{Théorème~\ref{e:R630} (première preuve)}{R631}
+Comme $E$ est de dimension finie, $\mathrm{Ker}\,u$ possède un supplémentaire $F_1$ dans $E$. D'après la forme géométrique du théorème du rang, $F_1$ et $\mathrm{Im}\,u$ sont isomorphes. Comme $F_1$ est de dimension finie, $\mathrm{Im}\,u$ l'est aussi et $\dim\mathrm{Im}\,u=\dim F_1$. Par suite,
+\[\dim E=\dim F_1+\dim\mathrm{Ker}\,u=\mathrm{rg}\,u+\dim\mathrm{Ker}\,u.\]
+\finpreuve
+
+% [R632]
+\preuve{Théorème~\ref{e:R630} (deuxième preuve)}{R632}
+Soit $n=\dim E$.
+
+\textit{Premier cas : $u$ est injective.} Si $(e_1,\dots,e_n)$ est une base de $E$, la famille $(u(e_1),\dots,u(e_n))$ est libre (car $u$ est injective), donc libre dans $\mathrm{Im}\,u$, et $\{u(e_1),\dots,u(e_n)\}$ est une partie génératrice de $\mathrm{Im}\,u$. C'est donc une base de $\mathrm{Im}\,u$. Ainsi $\dim\mathrm{Im}\,u=n$, et comme $u$ est injective, $\dim\mathrm{Ker}\,u=0$ : le théorème est vrai.
+
+\textit{Deuxième cas : $u$ n'est pas injective.} Le noyau de $u$ est un sous-espace de $E$ de dimension $k$ avec $1\le k\le n$. Soit $(e'_1,\dots,e'_k)$ une base de $\mathrm{Ker}\,u$. D'après le théorème de la base incomplète, il existe $n-k$ vecteurs $e'_{k+1},\dots,e'_n$ de $E$ tels que $(e'_1,\dots,e'_n)$ soit une base de $E$. Alors $\mathrm{Im}\,u$ est engendrée par $u(e'_1),\dots,u(e'_n)$. Comme $u(e'_i)=0_F$ pour $1\le i\le k$, $\mathrm{Im}\,u$ est engendrée par $u(e'_{k+1}),\dots,u(e'_n)$. Montrons que ces vecteurs forment une famille libre. Soient $\lambda_{k+1},\dots,\lambda_n$ des scalaires tels que
+\[\lambda_{k+1}u(e'_{k+1})+\dots+\lambda_nu(e'_n)=0_F.\]
+Par linéarité, cela équivaut à $u(\lambda_{k+1}e'_{k+1}+\dots+\lambda_ne'_n)=0_F$, donc ce vecteur appartient à $\mathrm{Ker}\,u$ : il existe des scalaires $\mu_1,\dots,\mu_k$ tels que
+\[\lambda_{k+1}e'_{k+1}+\dots+\lambda_ne'_n=\mu_1e'_1+\dots+\mu_ke'_k.\]
+Comme $(e'_1,\dots,e'_n)$ est libre, $\mu_i=0$ pour tout $i\in\intn{1}{k}$ et $\lambda_i=0$ pour tout $i\in\intn{k+1}{n}$. Les vecteurs $u(e'_{k+1}),\dots,u(e'_n)$ forment donc une base de $\mathrm{Im}\,u$, qui est de dimension $n-k$. Le théorème de la base incomplète joue un rôle essentiel dans cette démonstration.
+\finpreuve
+
+% [R643]
+\preuve{Théorème~\ref{e:R642}}{R643}
+(i) Soit $k\in\N$. Pour tout $x\in\mathrm{Ker}\,u^k$ : $u^{k+1}(x)=u(u^k(x))=u(0_E)=0_E$, donc $\mathrm{Ker}\,u^k\subset\mathrm{Ker}\,u^{k+1}$. Montrons l'existence du rang $q$.
+\begin{itemize}
+\item Si $u$ est injectif, $u^2$ l'est aussi, donc $\mathrm{Ker}\,u=\mathrm{Ker}\,u^2=\{0_E\}$ : le plus petit entier cherché existe et vaut 1.
+\item Supposons $u$ non injectif, i.e. $\dim\mathrm{Ker}\,u>0$. Comme toute partie non vide de $\N$ possède un plus petit élément, il suffit de montrer l'existence d'un entier $k\in\intn{1}{n}$ pour lequel $\mathrm{Ker}\,u^k=\mathrm{Ker}\,u^{k+1}$. Par l'absurde, si $\mathrm{Ker}\,u^k\ne\mathrm{Ker}\,u^{k+1}$ pour tout $k\in\intn{1}{n}$, alors par croissance de la suite des noyaux : $0<\dim\mathrm{Ker}\,u<\dim\mathrm{Ker}\,u^2<\dots<\dim\mathrm{Ker}\,u^{n+1}$, donc $\dim\mathrm{Ker}\,u^{n+1}\ge n+1>\dim E$ : contradiction.
+\end{itemize}
+Montrons par récurrence que $\mathrm{Ker}\,u^k=\mathrm{Ker}\,u^q$ pour tout $k\ge q$, i.e., par croissance, que $\mathrm{Ker}\,u^k\subset\mathrm{Ker}\,u^q$. L'initialisation est claire. Hérédité : soit $k\ge q$ tel que $\mathrm{Ker}\,u^k\subset\mathrm{Ker}\,u^q$. Pour tout $x\in\mathrm{Ker}\,u^{k+1}$, $u(x)\in\mathrm{Ker}\,u^k\subset\mathrm{Ker}\,u^q$, donc $u^{q+1}(x)=0_E$, i.e. $x\in\mathrm{Ker}\,u^{q+1}=\mathrm{Ker}\,u^q$. Donc $\mathrm{Ker}\,u^{k+1}\subset\mathrm{Ker}\,u^q$.
+
+(ii) Soit $k\in\N$. Pour tout $y\in\mathrm{Im}\,u^{k+1}$, $y=u^{k+1}(x)$ pour un certain $x\in E$, donc $y=u^k(u(x))\in\mathrm{Im}\,u^k$. Ainsi $\mathrm{Im}\,u^{k+1}\subset\mathrm{Im}\,u^k$. D'après le théorème du rang, $\dim\mathrm{Im}\,u^k=\dim E-\dim\mathrm{Ker}\,u^k$ pour tout $k\in\N$ : la stationnarité après croissance stricte de $(\mathrm{Ker}\,u^k)_{k\in\N}$ se traduit en stationnarité après décroissance stricte de $(\mathrm{Im}\,u^k)_{k\in\N}$.
+
+(iii) D'après le théorème du rang, il suffit de montrer que $\mathrm{Ker}\,u^q$ et $\mathrm{Im}\,u^q$ sont en somme directe. Pour tout $x\in\mathrm{Ker}\,u^q\cap\mathrm{Im}\,u^q$, $x=u^q(t)$ pour un certain $t\in E$, donc $u^{2q}(t)=u^q(x)=0_E$, donc $t\in\mathrm{Ker}\,u^{2q}=\mathrm{Ker}\,u^q$ car $2q\ge q$, et enfin $x=u^q(t)=0_E$. De plus, $u$ et $u^q$ commutent, donc $\mathrm{Im}\,u^q$ et $\mathrm{Ker}\,u^q$ sont stables par $u$ : $u_{|\mathrm{Ker}\,u^q}$ et $u_{|\mathrm{Im}\,u^q}$ sont des endomorphismes. Pour tout $x\in\mathrm{Ker}\,u^q$, $(u_{|\mathrm{Ker}\,u^q})^q(x)=u^q(x)=0_E$, donc $u_{|\mathrm{Ker}\,u^q}$ est nilpotent. Enfin, $\mathrm{Ker}\,u_{|\mathrm{Im}\,u^q}=\mathrm{Im}\,u^q\cap\mathrm{Ker}\,u\subset\mathrm{Im}\,u^q\cap\mathrm{Ker}\,u^q=\{0_E\}$ ; $\mathrm{Im}\,u^q$ étant de dimension finie, $u_{|\mathrm{Im}\,u^q}$ est un automorphisme de $\mathrm{Im}\,u^q$.
+\finpreuve
+
+% [R647]
+\preuve{Proposition~\ref{e:R646}}{R647}
+Notons $q$ l'indice de nilpotence de $u$.
+
+(i) Par contraposée : si $\mathrm{Ker}\,u=\{0_E\}$, alors $u$ est injectif, donc $u^q=0_{\mathcal{L}(E)}$ aussi, donc $E=\mathrm{Ker}\,u^q=\{0_E\}$. De même, si $\mathrm{Im}\,u=E$, alors $u$ est surjectif, donc $u^q=0_{\mathcal{L}(E)}$ aussi, donc $E=\mathrm{Im}\,u^q=\{0_E\}$.
+
+(ii) On a $\mathrm{Ker}\,u^{q-1}\ne\mathrm{Ker}\,u^q=\mathrm{Ker}\,u^{q+1}=E$ car $u^q=0_{\mathcal{L}(E)}$ et $u^{q-1}\ne0_{\mathcal{L}(E)}$, donc $q$ est l'indice de $u$ au sens de Fitting. En particulier, $q\le n$, donc $\mathrm{Ker}\,u^n=\mathrm{Ker}\,u^q=E$, i.e. $u^n=0_{\mathcal{L}(E)}$.
+\finpreuve
+
+% [R651]
+\preuve{Théorème~\ref{e:R650} (première preuve)}{R651}
+\begin{itemize}
+\item S'il existe un isomorphisme $u$ de $E$ sur $F$ et si $(e_1,\dots,e_n)$ est une base de $E$, alors la famille $(u(e_1),\dots,u(e_n))$ est une base de $F$, donc $F$ est de dimension finie $n$.
+\item Supposons $\dim E=\dim F=n$. Soient $(e_1,\dots,e_n)$ une base de $E$ et $(f_1,\dots,f_n)$ une base de $F$. Il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que $u(e_i)=f_i$ pour tout $i\in\intn{1}{n}$. Comme $(u(e_1),\dots,u(e_n))$ est une base de $F$, $u$ est un isomorphisme de $E$ sur $F$.
+\end{itemize}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R650}, sens direct (deuxième preuve)}{R651b}
+Soit $u:E\to F$ un isomorphisme. Si $E$ est de dimension finie, comme $u$ est surjective, $F=\mathrm{Im}\,u$, donc $F$ est engendré par l'image d'une base de $E$. Donc $F$ est de dimension finie et $\dim F\le\dim E$. De même, $u^{-1}:F\to E$ est un isomorphisme, donc $u^{-1}(F)=E$, ce qui prouve $\dim E\le\dim F$. Si c'est $F$ qui est de dimension finie, on fait le même raisonnement avec $u^{-1}$.
+\finpreuve
+
+% [R652]
+\preuve{Théorème~\ref{e:R650} et corollaire~\ref{e:R655} (troisième preuve)}{R652}
+(i) Si $E$ est de dimension finie et si $F$ est isomorphe à $E$, on peut se donner un isomorphisme $u$ de $E$ sur $F$ et une base finie $\mathcal{B}$ de $E$. Alors $u(\mathcal{B})$ est une base de $F$.
+
+(ii) Soient $E$ et $F$ de même dimension finie $n$. Montrons que $E$ est isomorphe à $\K^n$ ; $F$ le sera aussi par symétrie, donc $E$ et $F$ seront isomorphes. Soit $(e_1,\dots,e_n)$ une base de $E$. L'application $(x_1,\dots,x_n)\mapsto x_1e_1+\dots+x_ne_n$ est un isomorphisme de $\K^n$ sur $E$.
+\finpreuve
+
+% [R659]
+\preuve{Théorème~\ref{e:R658} (première preuve)}{R659}
+Il suffit de montrer que (i) et (ii) sont équivalentes. D'après le théorème du rang et par égalité des dimensions de $E$ et de $F$ :
+\[\mathrm{rg}\,u+\dim\mathrm{Ker}\,u=\dim E=\dim F.\qquad(\star)\]
+\begin{itemize}
+\item Si $u$ est injective, alors $\dim\mathrm{Ker}\,u=0$, et $(\star)$ donne $\mathrm{rg}\,u=\dim F$, i.e. $u$ est surjective.
+\item Si $u$ est surjective, alors $\mathrm{rg}\,u=\dim F$, et $(\star)$ donne $\dim\mathrm{Ker}\,u=0$, i.e. $u$ est injective.
+\end{itemize}
+\finpreuve
+
+% [R660]
+\preuve{Théorème~\ref{e:R658} (deuxième preuve)}{R660}
+$u$ est injective si et seulement si $\mathrm{rg}\,u=\dim E$, i.e. par hypothèse si et seulement si $\mathrm{rg}\,u=\dim F$, i.e. si et seulement si $u$ est surjective.
+\finpreuve
+
+% [R668]
+\preuve{Corollaire~\ref{e:R667}}{R668}
+Les implications (i) $\implies$ (ii) et (i) $\implies$ (iii) sont immédiates.
+\begin{itemize}
+\item (ii) $\implies$ (i) : soit $v\in\mathcal{L}(E)$ tel que $v\circ u=\mathrm{id}_E$. Comme $u$ est un endomorphisme en dimension finie, il suffit de montrer son injectivité. Si $x\in\mathrm{Ker}\,u$, alors par linéarité de $v$, $(v\circ u)(x)=0_E$, donc $x=0_E$.
+\item (iii) $\implies$ (i) : soit $v\in\mathcal{L}(E)$ tel que $u\circ v=\mathrm{id}_E$. Il suffit de montrer la surjectivité de $u$, ce qui est clair puisque, pour tout $x\in E$, $x=(u\circ v)(x)=u(v(x))$.
+\end{itemize}
+\finpreuve
+
+% [R674]
+\preuve{Théorème~\ref{e:R673} (première preuve)}{R674}
+Soit $(e_1,\dots,e_n)$ une base de $E$. L'application $w:u\mapsto(u(e_1),\dots,u(e_n))$ est linéaire de $\mathcal{L}(E,F)$ dans $F^n$ et elle est bijective d'après la caractérisation d'une application linéaire par l'image d'une base :
+\[\forall(y_1,\dots,y_n)\in F^n,\quad\exists!\,u\in\mathcal{L}(E,F),\quad w(u)=(y_1,\dots,y_n).\]
+Ainsi $w$ est un isomorphisme de $\mathcal{L}(E,F)$ sur $F^n$ ; or $F^n$ est de dimension finie car $F$ l'est, donc $\mathcal{L}(E,F)$ l'est aussi et $\dim\mathcal{L}(E,F)=\dim F^n=n\times\dim F=\dim E\times\dim F$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R673} (deuxième preuve)}{R674b}
+En notant $n=\dim E$ et $p=\dim F$, les espaces $\mathcal{L}(E,F)$ et $\mathcal{M}_{p,n}(\K)$ sont isomorphes (représentation matricielle des applications linéaires) ; l'un étant de dimension finie, l'autre l'est aussi et ils ont même dimension. Or $\dim\mathcal{M}_{p,n}(\K)=pn=\dim E\times\dim F$.
+\finpreuve
+
+% [R675]
+\preuve{Proposition~\ref{e:R675}}{R675}
+Reprenons l'isomorphisme $w:u\mapsto(u(e_1),\dots,u(e_n))$ de $\mathcal{L}(E,F)$ sur $F^n$. Considérons la base suivante de $F^n$, que $w^{-1}$ transforme en une base de $\mathcal{L}(E,F)$ :
+\[\begin{aligned}&(f_1,0_F,\dots),\dots,(f_n,0_F,\dots),\quad(0_F,f_1,0_F,\dots),\dots,(0_F,f_n,0_F,\dots),\\&\dots,\quad(\dots,0_F,f_1),\dots,(\dots,0_F,f_n),\end{aligned}\]
+les blocs successifs étant des bases de $F\times\{0_F\}^{n-1}$, de $\{0_F\}\times F\times\{0_F\}^{n-2}$, \dots, de $\{0_F\}^{n-1}\times F$. Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, $w^{-1}(\dots,0_F,f_j,0_F,\dots)$ ($f_j$ en position $i$) est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\dots,e_{i-1},e_{i+1},\dots,e_n$ sur $0_E$ et $e_i$ sur $f_j$ ; or $x\mapsto e_i^*(x)f_j$ fait la même chose, donc $w^{-1}(\dots,0_F,f_j,0_F,\dots)=e_i^*f_j$.
+\finpreuve
+
+% [R678]
+\preuve{Proposition~\ref{e:R677} (première preuve)}{R678}
+Puisque $\dim\mathcal{L}(E,\K)=\dim E=n$ et que la famille $(e_1^*,\dots,e_n^*)$ est de cardinal $n$, il suffit de montrer qu'elle est libre. Soit $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $\sum_{i=1}^{n}\lambda_ie_i^*=0$. Pour $j\in\intn{1}{n}$, en évaluant cette égalité de formes linéaires en $e_j$, il vient $\lambda_j=0$. D'où la liberté.
+\finpreuve
+
+% [R679]
+\preuve{Proposition~\ref{e:R677} (deuxième preuve)}{R679}
+\textit{Caractère générateur.} Soit $\varphi\in E^*$. Pour tout $x\in E$, $x=\sum_{i=1}^{n}e_i^*(x)e_i$, donc $\varphi(x)=\sum_{i=1}^{n}\varphi(e_i)e_i^*(x)$ par linéarité de $\varphi$, donc $\varphi=\sum_{i=1}^{n}\varphi(e_i)e_i^*$.
+
+\textit{Liberté.} Soient $\lambda_1,\dots,\lambda_n\in\K$. Si $\sum_{i=1}^{n}\lambda_ie_i^*=0_{E^*}$, alors $\lambda_j=\sum_{i=1}^{n}\lambda_ie_i^*(e_j)=0$ pour tout $j\in\intn{1}{n}$.
+\finpreuve
+
+% [R686]
+\preuve{Proposition~\ref{e:R685}}{R686}
+Par définition, $H$ est un hyperplan de $E$ si et seulement si $H$ possède un supplémentaire de dimension 1. En dimension finie, tout sous-espace vectoriel possède un supplémentaire et la dimension d'une somme directe est la somme des dimensions ; donc $H$ est un hyperplan si et seulement si $\dim H=\dim E-1$.
+\finpreuve
+
+% [R689]
+\preuve{Corollaire~\ref{e:R688}}{R689}
+C'est une conséquence du fait qu'un hyperplan est le noyau d'une forme linéaire non nulle et de l'expression d'une forme linéaire dans la base $\mathcal{B}$.
+\finpreuve
+
+% [R692]
+\preuve{Proposition~\ref{e:R691}}{R692}
+Soient $\varphi$ et $\psi$ les deux formes linéaires non nulles définies par
+\[\forall x\in E,\quad\varphi(x)=\sum_{i=1}^{n}\lambda_ix_i\quad\text{et}\quad\psi(x)=\sum_{i=1}^{n}\mu_ix_i,\]
+c'est-à-dire $\varphi=\sum_{i=1}^{n}\lambda_ie_i^*$ et $\psi=\sum_{i=1}^{n}\mu_ie_i^*$. Les deux hyperplans d'équations $\varphi(x)=0$ et $\psi(x)=0$ sont égaux si et seulement si $\varphi$ et $\psi$ sont proportionnelles. On en déduit le résultat puisque $(\lambda_1,\dots,\lambda_n)$ et $(\mu_1,\dots,\mu_n)$ sont les coordonnées respectives de $\varphi$ et de $\psi$ dans la base $(e_1^*,\dots,e_n^*)$.
+\finpreuve
+
+% [R696]
+\preuve{Proposition~\ref{e:R695} (première preuve)}{R696}
+Pour tout $i\in\intn{1}{m}$, soit $\varphi_i\in E^*$ tel que $H_i=\mathrm{Ker}\,\varphi_i$. Considérons $u:E\to\K^m$, $x\mapsto(\varphi_1(x),\dots,\varphi_m(x))$. Il est facile de vérifier que $u$ est linéaire et que $\mathrm{Ker}\,u=\bigcap_{i=1}^{m}H_i$. Comme $\mathrm{Im}\,u\subset\K^m$, on a $\mathrm{rg}\,u\le m$, et le théorème du rang donne
+\[\dim\Big(\bigcap_{i=1}^{m}H_i\Big)=\dim\mathrm{Ker}\,u=\dim E-\mathrm{rg}\,u\ge\dim E-m.\]
+\finpreuve
+
+% [R697]
+\preuve{Proposition~\ref{e:R695} (deuxième preuve)}{R697}
+Soient $H_1,\dots,H_m$ des hyperplans de $E$, avec $m\in\intn{1}{n}$. Pour tout $k\in\intn{1}{m}$, notons $\varphi_k$ une forme linéaire non nulle de $E$ de noyau $H_k$. L'application $u:x\mapsto(\varphi_1(x),\dots,\varphi_m(x))$ est linéaire de $E$ dans $\K^m$, de noyau $H_1\cap\dots\cap H_m$, donc d'après le théorème du rang :
+\[\dim(H_1\cap\dots\cap H_m)=\dim E-\mathrm{rg}\,u\ge\dim E-\dim\K^m=n-m.\]
+\finpreuve
+
+% [R701]
+\preuve{Proposition~\ref{e:R700} (première preuve)}{R701}
+Soit $(e_{m+1},\dots,e_n)$ une base de $F_1$. Complétons-la en une base $(e_1,\dots,e_n)$ de $E$, et considérons les formes linéaires coordonnées $(e_1^*,\dots,e_n^*)$. Pour $x=\sum_{i=1}^{n}x_ie_i$, on a $x\in F_1$ si et seulement si $\forall i\in\intn{1}{m},\ x_i=0$, ce qui équivaut à $\forall i\in\intn{1}{m},\ e_i^*(x)=0$. Par suite, $F_1=\bigcap_{i=1}^{m}\mathrm{Ker}\,e_i^*$, où chaque $e_i^*$ est une forme linéaire non nulle : $F_1$ est l'intersection des hyperplans $\mathrm{Ker}\,e_i^*$, $i\in\intn{1}{m}$.
+\finpreuve
+
+% [R702]
+\preuve{Proposition~\ref{e:R700} (deuxième preuve)}{R702}
+Donnons-nous une base $(e_1,\dots,e_n)$ de $E$ dont les $n-m$ derniers vecteurs forment une base de $F_1$, et pour tout $i\in\intn{1}{n}$, notons $e_i^*$ la $i$-ème forme coordonnée associée. Pour tout $x\in E$ :
+\[\begin{aligned}x\in F_1&\iff x\in\mathrm{Vect}(e_{m+1},\dots,e_n)\iff e_1^*(x)=\dots=e_m^*(x)=0\\&\iff x\in\mathrm{Ker}\,e_1^*\cap\dots\cap\mathrm{Ker}\,e_m^*.\end{aligned}\]
+Ainsi $F_1=\mathrm{Ker}\,e_1^*\cap\dots\cap\mathrm{Ker}\,e_m^*$ est l'intersection de $m$ hyperplans de $E$.
+\finpreuve
+
+% [R705]
+\preuve{Théorème~\ref{e:R704}}{R705}
+On a
+\[\begin{aligned}\mathrm{Ker}\,\varphi_1\cap\dots\cap\mathrm{Ker}\,\varphi_m&=\{x\in E\mid\forall i\in\intn{1}{m},\ \varphi_i(x)=0\}\\&=\{x\in E\mid\forall\psi\in\mathrm{Vect}(\varphi_1,\dots,\varphi_m),\ \psi(x)=0\}=\mathrm{Vect}(\varphi_1,\dots,\varphi_m)^{\circ},\end{aligned}\]
+donc d'après l'assertion (iii) du théorème~\ref{e:R707} :
+\[\begin{aligned}\dim(\mathrm{Ker}\,\varphi_1\cap\dots\cap\mathrm{Ker}\,\varphi_m)&=\dim E-\dim\mathrm{Vect}(\varphi_1,\dots,\varphi_m)\\&=n-\mathrm{rg}(\varphi_1,\dots,\varphi_m).\end{aligned}\]
+\finpreuve
+
+% [R708]
+\preuve{Théorème~\ref{e:R707}}{R708}
+(i) On a $\dim E^{**}=\dim E^*=\dim E$. Pour montrer que $\mathrm{ev}:x\mapsto\mathrm{ev}_x$ est un isomorphisme de $E$ sur $E^{**}$, il suffit donc de montrer qu'elle est linéaire et injective.
+\begin{itemize}
+\item Linéarité : soient $x,y\in E$ et $\lambda\in\K$. Pour tout $\varphi\in E^*$,
+\[\mathrm{ev}_{\lambda x+y}(\varphi)=\varphi(\lambda x+y)=\lambda\varphi(x)+\varphi(y)=(\lambda\,\mathrm{ev}_x+\mathrm{ev}_y)(\varphi).\]
+\item Injectivité : soit $x\in\mathrm{Ker}\,\mathrm{ev}$. Alors $\varphi(x)=0$ pour tout $\varphi\in E^*$. Supposons par l'absurde $x\ne0_E$. On peut compléter la famille libre $(x)$ en une base $\mathcal{B}$ de $E$ et noter $\psi_x$ l'unique forme linéaire de $E$ valant 1 en $x$ et 0 en les autres vecteurs de $\mathcal{B}$. Alors $\psi_x(x)=1\ne0$ : contradiction. Donc $x=0_E$.
+\end{itemize}
+(ii) Notons $\mathcal{F}=(\varphi_1,\dots,\varphi_n)$. Pour toute base $\mathcal{B}=(e_1,\dots,e_n)$ de $E$, en notant $\delta_{ij}$ le symbole de Kronecker :
+\[\begin{aligned}\mathcal{F}\text{ est la base duale de }\mathcal{B}&\iff\forall i,j\in\intn{1}{n},\ \varphi_i(e_j)=\delta_{ij}\\&\iff\forall i,j\in\intn{1}{n},\ \mathrm{ev}_{e_j}(\varphi_i)=\delta_{ij}\\&\iff(\mathrm{ev}_{e_j})_{1\le j\le n}\text{ est la base duale de }\mathcal{F}\\&\iff\forall j\in\intn{1}{n},\ \mathrm{ev}_{e_j}=\varphi_j^*\\&\iff\forall j\in\intn{1}{n},\ e_j=\mathrm{ev}^{-1}(\varphi_j^*).\end{aligned}\]
+Ces équivalences prouvent à la fois l'existence et l'unicité de la base antéduale de $\mathcal{F}$.
+
+(iii) Donnons-nous une base $(\varphi_1,\dots,\varphi_k)$ de $F_1$, éventuellement vide, complétons-la en une base $(\varphi_1,\dots,\varphi_n)$ de $E^*$, puis notons $\mathcal{B}=(e_1,\dots,e_n)$ la base antéduale de $(\varphi_1,\dots,\varphi_n)$. Pour tout $x\in E$ :
+\[\begin{aligned}x\in F_1^{\circ}&\iff\forall i\in\intn{1}{k},\ \varphi_i(x)=0\quad\text{car }(\varphi_1,\dots,\varphi_k)\text{ engendre }F_1\\&\iff\forall i\in\intn{1}{k},\ e_i^*(x)=0\quad\text{par définition de }\mathcal{B}\\&\iff\text{les }k\text{ premières coordonnées de }x\text{ dans }\mathcal{B}\text{ sont nulles}\\&\iff x\in\mathrm{Vect}(e_{k+1},\dots,e_n).\end{aligned}\]
+Donc $F_1^{\circ}=\mathrm{Vect}(e_{k+1},\dots,e_n)$. La famille $(e_{k+1},\dots,e_n)$, libre, est une base de $F_1^{\circ}$, d'où $\dim F_1^{\circ}=n-k=\dim E-\dim F_1$.
+\finpreuve

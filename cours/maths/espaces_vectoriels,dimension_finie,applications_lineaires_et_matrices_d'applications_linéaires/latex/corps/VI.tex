@@ -1,0 +1,412 @@
+\section{Applications linéaires en dimension finie}
+
+En dimension finie, le rang et le théorème du rang relient le noyau et l'image d'une application linéaire, puis donnent des critères simples d'isomorphisme.
+
+\subsection{Rang d'une application linéaire}
+
+\subsubsection{Définition et majorations}
+
+% [R614]
+\begin{defn}{Application linéaire de rang fini, rang}{R614}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels (pas nécessairement de dimension finie) et $u\in\mathcal{L}(E,F)$. On dit que $u$ est \textbf{de rang fini} lorsque $\mathrm{Im}\,u$ est de dimension finie. On appelle alors \textbf{rang} de $u$, et l'on note $\mathrm{rg}\,u$, l'entier $\dim \mathrm{Im}\,u$.
+\end{defn}
+
+% [R616]
+\begin{prop}{Rang et dimension de l'espace d'arrivée}{R616}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. On suppose que $F$ est de dimension finie. Alors $u$ est de rang fini, $\mathrm{rg}\,u\le \dim F$, avec égalité si et seulement si $u$ est surjective.
+\end{prop}
+\principe{$\mathrm{Im}\,u$ est un sous-espace vectoriel de $F$ ; comparer sa dimension à $\dim F$ ; l'égalité des dimensions équivaut à $\mathrm{Im}\,u=F$.}
+\renvoipreuve{R615}
+
+% [R617]
+\begin{prop}{Rang et dimension de l'espace de départ}{R617}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. On suppose que $E$ est de dimension finie. Alors $u$ est de rang fini, $\mathrm{rg}\,u\le \dim E$, avec égalité si et seulement si $u$ est injective.
+\end{prop}
+\principe{prendre une base de $E$ ; son image engendre $\mathrm{Im}\,u$ ; l'égalité des dimensions équivaut à la liberté de cette image, donc à l'injectivité de $u$.}
+\renvoipreuve{R615}
+
+En particulier, si $E$ et $F$ sont de dimension finie, alors $\mathrm{rg}\,u\le\min(\dim E,\dim F)$.
+
+% [R618]
+\begin{encadre}{Remarque}
+Les notions de rang d'une famille de vecteurs et de rang d'une application linéaire sont liées : si $E$ est de dimension finie et si $\mathcal{B}=(e_1,\dots,e_n)$ est une base de $E$, alors $\mathrm{Im}\,u=\mathrm{Vect}(u(e_1),\dots,u(e_n))$ et
+\[\mathrm{rg}\,u=\dim\mathrm{Im}\,u=\dim\mathrm{Vect}(u(\mathcal{B}))=\mathrm{rg}(u(\mathcal{B})).\]
+\end{encadre}
+\renvoipreuve{R618}
+
+En général, une application ne peut que « contracter » son ensemble de définition : si $E$ et $F$ sont de dimension finie, $\mathrm{rg}\,u\le\dim E$ et $\mathrm{rg}\,u\le\dim F$. L'application $u$ est injective si et seulement si $\mathrm{rg}\,u=\dim E$, et surjective si et seulement si $\mathrm{rg}\,u=\dim F$.
+
+% [R619]
+Figure à extraire : L11, page 10, schémas ensemblistes « cas général », « cas injectif » et « cas surjectif » de $E$ envoyé sur $\mathrm{Im}\,u$ dans $F$.
+
+% [R620] renvoi
+\renvoiexemple{R620}{rang d'une application de $\R^3$ dans $\R^2$}
+
+\subsubsection{Rang d'une composée}
+
+% [R621]
+\begin{prop}{Invariance du rang par composition avec un isomorphisme}{R621}
+Soient $E$, $F$ et $G$ des $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$.
+\begin{itemize}
+\item Si $u$ est un isomorphisme et si $v$ est de rang fini, alors $v\circ u$ est de rang fini et $\mathrm{rg}(v\circ u)=\mathrm{rg}\,v$.
+\item Si $v$ est un isomorphisme et si $u$ est de rang fini, alors $v\circ u$ est de rang fini et $\mathrm{rg}(v\circ u)=\mathrm{rg}\,u$.
+\end{itemize}
+\end{prop}
+\principe{écrire $\mathrm{Im}(v\circ u)=v(\mathrm{Im}\,u)$ ; si $u$ est bijective, $\mathrm{Im}\,u=F$ ; si $v$ est bijective, elle induit un isomorphisme de $\mathrm{Im}\,u$ sur $v(\mathrm{Im}\,u)$.}
+\renvoipreuve{R622}
+
+% [R623]
+\begin{prop}{Rang d'une composée}{R623}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$ deux applications linéaires de rang fini. Alors $v\circ u$ est de rang fini et
+\[\mathrm{rg}(v\circ u)\le\min(\mathrm{rg}\,v,\mathrm{rg}\,u).\]
+\end{prop}
+\principe{$\mathrm{Im}(v\circ u)\subset\mathrm{Im}\,v$ donne la première majoration ; $\mathrm{Im}(v\circ u)=v(\mathrm{Im}\,u)$ et l'image d'une base de $\mathrm{Im}\,u$ engendre $v(\mathrm{Im}\,u)$, ce qui donne la seconde.}
+\renvoipreuve{R624}
+
+\subsection{Théorème du rang}
+
+\subsubsection{Forme géométrique}
+
+% [R626]
+\begin{thm}{Forme géométrique du théorème du rang}{R626}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels (pas nécessairement de dimension finie) et $u\in\mathcal{L}(E,F)$. On suppose que $\mathrm{Ker}\,u$ possède un supplémentaire $F_1$ dans $E$. Alors $u$ induit un isomorphisme de $F_1$ sur $\mathrm{Im}\,u$.
+\end{thm}
+\principe{considérer l'application $F_1\to\mathrm{Im}\,u$, $x\mapsto u(x)$ ; son noyau est $F_1\cap\mathrm{Ker}\,u=\{0_E\}$ ; décomposer un antécédent selon $E=F_1\oplus\mathrm{Ker}\,u$ pour la surjectivité.}
+\renvoipreuve{R627}
+
+% [R628]
+\begin{encadre}{Remarque}
+Le noyau et l'image d'une application linéaire sont fortement liés. Soit $A=\begin{pmatrix}1&1&2\\2&-1&1\\1&2&3\end{pmatrix}$, de colonnes $C_1$, $C_2$, $C_3$. La relation $C_3=C_1+C_2$ montre que $\mathrm{Im}\,A=\mathrm{Vect}(C_1,C_2,C_3)=\mathrm{Vect}(C_1,C_2)$, donc $\mathrm{Im}\,A$ est de dimension au plus 2. La même relation indique aussi que $\begin{pmatrix}1\\1\\-1\end{pmatrix}\in\mathrm{Ker}\,A$, donc $\mathrm{Ker}\,A$ est au moins de dimension 1. Ce qu'on perd d'un côté, on le gagne de l'autre.
+\end{encadre}
+
+% [R629]
+\begin{encadre}{Remarque}
+Dans l'égalité $E=F_1\oplus\mathrm{Ker}\,u$, $\mathrm{Ker}\,u$ est l'ensemble des éléments de $E$ que $u$ ne voit pas : $u$ ne voit passer que $F_1$, et comme $F_1$ ne touche $\mathrm{Ker}\,u$ que du bout de son zéro, $u$ est injective sur $F_1$ et envoie bijectivement $F_1$ sur $\mathrm{Im}\,u$. De manière moins imagée, la réciproque de l'isomorphisme induit associe à tout élément de $\mathrm{Im}\,u$ son unique antécédent dans $F_1$.
+\end{encadre}
+
+\subsubsection{Théorème du rang}
+
+% [R630]
+\begin{thm}{Théorème du rang}{R630}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. On suppose que $E$ est de dimension finie. Alors $u$ est de rang fini et
+\[\dim E=\dim\mathrm{Ker}\,u+\mathrm{rg}\,u.\]
+\end{thm}
+\principe{prendre un supplémentaire $F_1$ de $\mathrm{Ker}\,u$ ; $u$ induit un isomorphisme de $F_1$ sur $\mathrm{Im}\,u$ ; donc $\mathrm{rg}\,u=\dim F_1=\dim E-\dim\mathrm{Ker}\,u$.}
+\renvoipreuve{R631}
+
+Le théorème du rang est une loi de conservation de la dimension au départ ; l'hypothèse de dimension finie de $E$ garantit que $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$ sont de dimension finie. En pratique, la formule sert à déterminer la dimension du noyau connaissant le rang, ou le rang connaissant la dimension du noyau.
+
+% [R633] renvoi
+\renvoiexemple{R633}{noyau et image de $P\mapsto P(X+1)-P(X)$}
+% [R634] renvoi
+\renvoimethode{R634}{déterminer noyau et image}
+% [R635] renvoi
+\renvoiexemple{R635}{noyau et image d'un endomorphisme de $\R^3$}
+% [R636] renvoi
+\renvoiexemple{R636}{noyau et image d'une matrice carrée d'ordre 3}
+
+% [R637]
+\begin{encadre}{Remarque}
+Étant donné $u\in\mathcal{L}(E,F)$, on applique souvent le théorème du rang non pas sur $E$ tout entier, mais sur un sous-espace vectoriel $F_1$ de $E$ de dimension finie. La formule s'écrit alors
+\[\dim F_1=\dim\mathrm{Ker}\,u_{|F_1}+\dim\mathrm{Im}\,u_{|F_1}=\dim(F_1\cap\mathrm{Ker}\,u)+\dim u(F_1).\]
+\end{encadre}
+
+% [R638] renvoi
+\renvoiexemple{R638}{noyaux de puissances}
+% [R639] renvoi
+\renvoiexemple{R639}{cas où $u^3=0$}
+% [R640] renvoi
+\renvoiexemple{R640}{rang et noyau d'une application de $\R^4$ dans $\R^3$}
+% [R641] renvoi
+\renvoiexemple{R641}{rang et noyau de $P\mapsto P''$}
+
+\subsubsection{Noyaux itérés et endomorphismes nilpotents}
+
+% [R642]
+\begin{thm}{Noyaux itérés, images itérées et décomposition de Fitting}{R642}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge1$ et $u\in\mathcal{L}(E)$.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Noyaux itérés.} La suite $(\mathrm{Ker}\,u^k)_{k\in\N}$ est croissante. Plus précisément, elle croît strictement pendant un certain temps, puis stationne. Le plus petit entier $q\in\intn{1}{n}$ pour lequel $\mathrm{Ker}\,u^q=\mathrm{Ker}\,u^{q+1}$ est appelé l'\textbf{indice} de $u$.
+\item \textbf{Images itérées.} La suite $(\mathrm{Im}\,u^k)_{k\in\N}$ est décroissante. Plus précisément, elle est strictement décroissante jusqu'au rang $q$, puis constante.
+\item \textbf{Décomposition de Fitting.} $E=\mathrm{Im}\,u^q\oplus\mathrm{Ker}\,u^q$. De plus, $u_{|\mathrm{Im}\,u^q}$ est un automorphisme de $\mathrm{Im}\,u^q$ et $u_{|\mathrm{Ker}\,u^q}$ est un endomorphisme nilpotent de $\mathrm{Ker}\,u^q$.
+\end{enumerate}
+\end{thm}
+\principe{montrer la croissance des noyaux ; un argument de dimension donne l'existence de $q$, puis une récurrence la stationnarité ; le théorème du rang donne les images ; montrer enfin que la somme $\mathrm{Im}\,u^q+\mathrm{Ker}\,u^q$ est directe.}
+\renvoipreuve{R643}
+
+% [R644]
+\begin{encadre}{Remarque}
+L'indice $q$ de $u$ est supérieur ou égal à 1 par définition, il ne vaut jamais 0. Pourtant, si $u$ est injectif, alors $\mathrm{Ker}\,u^k=\{0_E\}$ pour tout $k\in\N$, donc $\mathrm{Ker}\,u^0=\mathrm{Ker}\,u^1$ : la suite $(\mathrm{Ker}\,u^k)_{k\in\N}$ a beau stationner dès le rang 0, on considère quand même que $q=1$.
+\end{encadre}
+
+% [R645]
+\begin{encadre}{Attention}
+En dimension infinie, la suite des noyaux reste croissante et celle des images décroissante, mais on ne peut rien dire de plus en général. Par exemple, en notant $v$ l'endomorphisme $P\mapsto P'$ de $\K[X]$, on a $\mathrm{Ker}\,v^k=\K_{k-1}[X]$ et $\mathrm{Im}\,v^k=\K[X]$ pour tout $k\in\N$ : la suite $(\mathrm{Ker}\,v^k)_{k\in\N}$ est strictement croissante alors que $(\mathrm{Im}\,v^k)_{k\in\N}$ est constante.
+\end{encadre}
+
+% [R646]
+\begin{prop}{Propriétés des endomorphismes nilpotents}{R646}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$ nilpotent.
+\begin{enumerate}[label=(\roman*)]
+\item Si $E\ne\{0_E\}$, alors $\mathrm{Ker}\,u\ne\{0_E\}$ et $\mathrm{Im}\,u\ne E$.
+\item Si $E$ est de dimension finie $n\ge1$, l'indice de nilpotence de $u$ coïncide avec son indice au sens de la décomposition de Fitting. En particulier, l'indice de nilpotence de $u$ est inférieur ou égal à $n$ et $u^n=0_{\mathcal{L}(E)}$.
+\end{enumerate}
+\end{prop}
+\principe{pour (i), raisonner par contraposée avec les puissances de $u$ ; pour (ii), comparer $\mathrm{Ker}\,u^{q-1}$, $\mathrm{Ker}\,u^q$ et $\mathrm{Ker}\,u^{q+1}$, où $q$ est l'indice de nilpotence.}
+\renvoipreuve{R647}
+
+% [R648] renvoi
+\renvoiexemple{R648}{matrice nilpotente de taille $n$}
+% [R649] renvoi
+\renvoiexemple{R649}{matrice sans racine carrée}
+
+\subsection{Isomorphismes en dimension finie}
+
+\subsubsection{Espaces vectoriels isomorphes}
+
+% [R650]
+\begin{thm}{Espaces isomorphes et dimension}{R650}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. On suppose que $E$ est de dimension finie. Alors $F$ est isomorphe à $E$ si et seulement si $F$ est de dimension finie et $\dim F=\dim E$.
+\end{thm}
+\principe{un isomorphisme transforme une base en une base ; réciproquement, envoyer une base de $E$ sur une base de $F$ de même cardinal définit un isomorphisme.}
+\renvoipreuve{R651}
+
+À isomorphisme près, on connaît donc tout d'un espace vectoriel de dimension finie quand on connaît sa dimension.
+
+% [R653] renvoi
+\renvoiexemple{R653}{suites récurrentes linéaires d'ordre 2}
+% [R654] renvoi
+\renvoiexemple{R654}{suites vérifiant $y_{k+2}=y_{k+1}+y_k$}
+
+% [R655]
+\begin{corol}{Tout espace de dimension \texorpdfstring{$n$}{n} est isomorphe à \texorpdfstring{$\K^n$}{Kn}}{R655}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}=(e_1,\dots,e_n)$ une base de $E$. Alors l'application
+\[\K^n\longrightarrow E,\qquad (x_1,\dots,x_n)\longmapsto\sum_{k=1}^{n}x_ke_k\]
+est un isomorphisme ; sa réciproque associe à un vecteur de $E$ la liste de ses coordonnées dans la base $\mathcal{B}$. En particulier, $E$ est isomorphe à $\K^n$.
+\end{corol}
+\renvoipreuve{R652}
+
+% [R656]
+\begin{encadre}{Remarque}
+Pour calculer la dimension d'un espace vectoriel, au lieu d'en exhiber une base, on peut montrer qu'il est isomorphe à un espace vectoriel de dimension connue.
+\end{encadre}
+
+% [R657] renvoi
+\renvoiexemple{R657}{matrices par blocs triangulaires}
+
+\subsubsection{Caractérisation des isomorphismes}
+
+% [R658]
+\begin{thm}{Isomorphismes en dimensions finies égales}{R658}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de même dimension finie et $u\in\mathcal{L}(E,F)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est injective ;
+\item $u$ est surjective ;
+\item $u$ est bijective.
+\end{enumerate}
+\end{thm}
+\principe{d'après le théorème du rang et l'égalité des dimensions, $\mathrm{rg}\,u+\dim\mathrm{Ker}\,u=\dim F$ ; en déduire que l'injectivité équivaut à la surjectivité.}
+\renvoipreuve{R659}
+
+% [R661] renvoi
+\renvoimethode{R661}{montrer qu'une application linéaire est un isomorphisme}
+% [R662] renvoi
+\renvoiexemple{R662}{$P\mapsto P(X+1)+P(X)$}
+% [R663] renvoi
+\renvoiexemple{R663}{polynômes interpolateurs de Lagrange}
+
+% [R664]
+\begin{corol}{Endomorphisme en dimension finie}{R664}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Les assertions suivantes sont équivalentes : $u$ est injectif ; $u$ est surjectif ; $u$ est bijectif (autrement dit, $u$ est un automorphisme de $E$).
+\end{corol}
+
+% [R665]
+\begin{encadre}{Attention}
+Le résultat précédent n'est valable qu'en dimension finie. Si $E$ n'est pas de dimension finie, un endomorphisme de $E$ peut être injectif sans être surjectif, ou surjectif sans être injectif.
+\end{encadre}
+
+% [R666] renvoi
+\renvoiexemple{R666}{$P\mapsto XP$ et $P\mapsto P'$}
+
+% [R667]
+\begin{corol}{Inversibilité à gauche ou à droite en dimension finie}{R667}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $u$ est inversible, i.e. $u\in\mathrm{GL}(E)$ ;
+\item $u$ est inversible à gauche : $\exists v\in\mathcal{L}(E),\ v\circ u=\mathrm{id}_E$ ;
+\item $u$ est inversible à droite : $\exists v\in\mathcal{L}(E),\ u\circ v=\mathrm{id}_E$.
+\end{enumerate}
+\end{corol}
+\principe{les relations $v\circ u=\mathrm{id}_E$ et $u\circ v=\mathrm{id}_E$ entraînent respectivement l'injectivité et la surjectivité de $u$ ; conclure par la caractérisation précédente.}
+\renvoipreuve{R668}
+
+% [R669]
+\begin{encadre}{Remarque}
+Le théorème sur les dimensions égales est la version « applications linéaires » de la caractérisation des bases en dimension finie : une famille de $n\ne0$ vecteurs en dimension $n$ est une base si et seulement si elle est libre ou génératrice. On ne dit pas que bijectif, surjectif et injectif sont équivalents en toute généralité, mais que c'est vrai pour les applications linéaires dont les espaces de départ et d'arrivée ont même dimension finie. Le corollaire précédent est la version « endomorphismes » du résultat sur les matrices carrées : pour tous $A,B\in\mathcal{M}_n(\K)$, $A$ et $B$ sont inversibles si $AB=I_n$.
+\end{encadre}
+
+% [R670] renvoi
+\renvoiexemple{R670}{un automorphisme de $\R^3$}
+% [R671] renvoi
+\renvoiexemple{R671}{$P\mapsto XP'+P(0)$}
+% [R672] renvoi
+\renvoiexemple{R672}{un automorphisme de $\R^2$}
+
+\subsubsection{Dimension de \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}
+
+% [R673]
+\begin{thm}{Dimension de \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}{R673}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie. Alors $\mathcal{L}(E,F)$ est de dimension finie et
+\[\dim\mathcal{L}(E,F)=\dim E\times\dim F.\]
+En particulier, $\dim\mathcal{L}(E)=(\dim E)^2$.
+\end{thm}
+\principe{choisir une base de $E$ ; une application linéaire est déterminée par les images des vecteurs de cette base, d'où un isomorphisme entre $\mathcal{L}(E,F)$ et une puissance de $F$.}
+\renvoipreuve{R674}
+
+Dans la suite, on note $n=\dim E$ et $p=\dim F$.
+
+% [R675]
+\begin{prop}{Une base de \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}{R675}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie, $\mathcal{B}=(e_1,\dots,e_n)$ une base de $E$ et $\mathcal{C}=(f_1,\dots,f_p)$ une base de $F$. Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, on note $e_i^*f_j$ l'application $x\mapsto e_i^*(x)f_j$. Alors la famille $(e_i^*f_j)_{1\le i\le n,\,1\le j\le p}$ est une base de $\mathcal{L}(E,F)$.
+\end{prop}
+\renvoipreuve{R675}
+
+\subsection{Formes linéaires et hyperplans en dimension finie}
+
+Dans toute cette sous-partie, $E$ est un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}=(e_1,\dots,e_n)$ est une base de $E$.
+
+\subsubsection{Expression d'une forme linéaire}
+
+% [R676]
+\begin{defn}{Formes linéaires coordonnées}{R676}
+On appelle \textbf{formes linéaires coordonnées} dans la base $\mathcal{B}$ les formes linéaires $e_1^*,\dots,e_n^*$ définies, pour $i\in\intn{1}{n}$, par leur action sur la base $\mathcal{B}$ :
+\[e_i^*(e_i)=1\qquad\text{et}\qquad\forall j\in\intn{1}{n}\setminus\{i\},\ e_i^*(e_j)=0.\]
+\end{defn}
+
+% [R677]
+\begin{prop}{Base duale}{R677}
+La famille $(e_1^*,\dots,e_n^*)$ est une base de $E^*=\mathcal{L}(E,\K)$, appelée \textbf{base duale} de $\mathcal{B}$. En particulier, $\dim E^*=\dim E$.
+\end{prop}
+\principe{la liberté s'obtient en évaluant une combinaison linéaire nulle en les $e_j$ ; conclure avec la dimension de $E^*$, ou montrer directement que toute forme linéaire est combinaison des $e_i^*$.}
+\renvoipreuve{R678}
+
+% [R680]
+\begin{corol}{Expression d'une forme linéaire dans une base}{R680}
+Pour toute forme linéaire $\varphi\in E^*$, il existe un unique $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $\varphi=\sum_{k=1}^{n}\lambda_ke_k^*$. Pour tout vecteur $x=\sum_{k=1}^{n}x_ke_k$ de $E$, on a alors
+\[\varphi(x)=\sum_{k=1}^{n}\lambda_kx_k.\]
+Cette relation est l'\textbf{expression de $\varphi$ dans la base $\mathcal{B}$}.
+\end{corol}
+
+En dimension finie, les formes linéaires ne sont rien de plus que les combinaisons linéaires des formes coordonnées dans une base fixée.
+
+% [R681]
+\begin{encadre}{Attention}
+L'expression d'une forme linéaire dans une base dépend évidemment de la base utilisée.
+\end{encadre}
+
+% [R682] renvoi
+\renvoiexemple{R682}{changement de base}
+% [R683] renvoi
+\renvoiexemple{R683}{formes linéaires de $\K^n$}
+% [R684] renvoi
+\renvoiexemple{R684}{formes linéaires de $\K_n[X]$}
+
+\subsubsection{Dimension et équations d'un hyperplan}
+
+% [R685]
+\begin{prop}{Dimension d'un hyperplan}{R685}
+Soit $H$ un sous-espace vectoriel de $E$. Alors $H$ est un hyperplan de $E$ si et seulement si $\dim H=\dim E-1$.
+\end{prop}
+\principe{un hyperplan est un sous-espace ayant une droite pour supplémentaire ; en dimension finie, utiliser l'existence de supplémentaires et la dimension d'une somme directe.}
+\renvoipreuve{R686}
+
+% [R687] renvoi
+\renvoiexemple{R687}{dimensions 2 et 3}
+
+% [R688]
+\begin{corol}{Équation d'un hyperplan}{R688}
+Une partie $H$ de $E$ est un hyperplan de $E$ si et seulement s'il existe une famille $(\lambda_1,\dots,\lambda_n)\in\K^n$ de scalaires non tous nuls telle que
+\[\forall x\in E,\quad\Big(x\in H\iff\sum_{i=1}^{n}\lambda_ix_i=0\Big),\]
+où $x_1,\dots,x_n$ sont les coordonnées de $x$ dans $\mathcal{B}$. La relation $\sum_{i=1}^{n}\lambda_ix_i=0$ est appelée \textbf{équation de $H$ dans la base $\mathcal{B}$}.
+\end{corol}
+\principe{un hyperplan est le noyau d'une forme linéaire non nulle ; écrire l'expression de cette forme dans la base $\mathcal{B}$.}
+\renvoipreuve{R689}
+
+En dimension finie, un hyperplan est un ensemble décrit par une équation linéaire non nulle sur les coordonnées dans une base fixée.
+
+% [R690] renvoi
+\renvoiexemple{R690}{droite et plan vectoriels}
+
+% [R691]
+\begin{prop}{Comparaison des équations de deux hyperplans}{R691}
+Soient $(\lambda_1,\dots,\lambda_n)$ et $(\mu_1,\dots,\mu_n)$ dans $\K^n\setminus\{0\}$. Les hyperplans d'équations respectives $\sum_{i=1}^{n}\lambda_ix_i=0$ et $\sum_{i=1}^{n}\mu_ix_i=0$ dans $\mathcal{B}$ sont égaux si et seulement si
+\[\exists\nu\in\K^*,\quad(\mu_1,\dots,\mu_n)=\nu(\lambda_1,\dots,\lambda_n).\]
+Autrement dit, deux hyperplans sont égaux si et seulement si leurs équations dans une même base sont proportionnelles.
+\end{prop}
+\principe{deux formes linéaires non nulles ont même noyau si et seulement si elles sont proportionnelles ; leurs coordonnées dans la base duale le sont alors aussi.}
+\renvoipreuve{R692}
+
+% [R693] renvoi
+\renvoiexemple{R693}{hyperplans de $\K_{n+1}[X]$ et de $\K^{n+1}$}
+% [R694] renvoi
+\renvoiexemple{R694}{dimensions de sous-espaces}
+
+\subsubsection{Intersection d'hyperplans}
+
+% [R695]
+\begin{prop}{Dimension d'une intersection d'hyperplans}{R695}
+Soient $m\in\N^*$ et $H_1,\dots,H_m$ des hyperplans de $E$. Alors $\bigcap_{i=1}^{m}H_i$ est un sous-espace vectoriel de $E$ tel que
+\[\dim\Big(\bigcap_{i=1}^{m}H_i\Big)\ge\dim E-m.\]
+\end{prop}
+\principe{écrire $H_i=\mathrm{Ker}\,\varphi_i$, considérer $u:x\mapsto(\varphi_1(x),\dots,\varphi_m(x))$ et appliquer le théorème du rang.}
+\renvoipreuve{R696}
+
+% [R698] renvoi
+\renvoiexemple{R698}{noyaux de formes linéaires}
+
+% [R699]
+\begin{encadre}{Remarque}
+Dans un système linéaire homogène à $m$ équations (non nulles) et $n$ inconnues, chaque équation est celle d'un hyperplan de $\K^n$ : l'ensemble des solutions est l'intersection de $m$ hyperplans de $\K^n$, c'est donc un sous-espace vectoriel de dimension au moins $n-m$. Chaque équation occasionne potentiellement la perte d'une dimension par rapport au nombre total d'inconnues ; seulement potentiellement, car certaines équations peuvent être redondantes.
+\end{encadre}
+
+% [R700]
+\begin{prop}{Sous-espaces comme intersections d'hyperplans}{R700}
+Soient $m\in\N^*$ et $F_1$ un sous-espace vectoriel de $E$ de dimension $n-m$. Alors il existe $m$ hyperplans $H_1,\dots,H_m$ de $E$ tels que $F_1=\bigcap_{i=1}^{m}H_i$.
+\end{prop}
+\principe{partir d'une base de $F_1$, la compléter en une base de $E$ et utiliser les formes linéaires coordonnées des vecteurs ajoutés.}
+\renvoipreuve{R701}
+
+% [R703] renvoi
+\renvoiexemple{R703}{système avec une équation redondante}
+
+\subsubsection{Dualité}
+
+% [R704]
+\begin{thm}{Dimension d'une intersection de noyaux}{R704}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge1$ et $\varphi_1,\dots,\varphi_m\in E^*$. Alors
+\[\dim(\mathrm{Ker}\,\varphi_1\cap\dots\cap\mathrm{Ker}\,\varphi_m)=n-\mathrm{rg}(\varphi_1,\dots,\varphi_m).\]
+\end{thm}
+\principe{identifier l'intersection à l'anté-orthogonal de $\mathrm{Vect}(\varphi_1,\dots,\varphi_m)$ et utiliser la formule sur sa dimension.}
+\renvoipreuve{R705}
+
+% [R706]
+\begin{encadre}{Remarque}
+Dans un système linéaire, une équation peut être supprimée quand la contrainte qu'elle exprime est déjà portée par les autres. La redondance des équations associées aux formes linéaires $\varphi_1,\dots,\varphi_m$ se mesure par le rang de la famille $(\varphi_1,\dots,\varphi_m)$ dans le dual $E^*$ ; en particulier, dire que les équations sont non redondantes, c'est dire que cette famille est libre. Pour étudier l'intersection d'hyperplans de $E$, on associe à chacun une forme linéaire, c'est-à-dire un vecteur d'un autre espace, le dual $E^*$ : les hyperplans sont en quelque sorte des vecteurs du dual, et la notion de redondance, floue dans $E$, devient claire dans $E^*$ en termes de rang.
+\end{encadre}
+
+% [R707]
+\begin{thm}{Bidual, base antéduale et anté-orthogonal}{R707}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Le dual de $E^*$, c'est-à-dire $\mathcal{L}(\mathcal{L}(E,\K),\K)$, est appelé le \textbf{bidual} de $E$ et noté $E^{**}$.
+\begin{enumerate}[label=(\roman*)]
+\item Pour $x\in E$, notons $\mathrm{ev}_x$ l'application $\varphi\mapsto\varphi(x)$. L'application $x\mapsto\mathrm{ev}_x$ est un isomorphisme de $E$ sur $E^{**}$.
+\item Pour toute base $\mathcal{F}$ de $E^*$, il existe une unique base $\mathcal{B}$ de $E$, appelée \textbf{base antéduale} de $\mathcal{F}$, dont $\mathcal{F}$ est la base duale.
+\item Soit $F_1$ un sous-espace vectoriel de $E^*$. L'ensemble
+\[F_1^{\circ}=\{x\in E\mid\forall\varphi\in F_1,\ \varphi(x)=0\}=\bigcap_{\varphi\in F_1}\mathrm{Ker}\,\varphi\]
+est un sous-espace vectoriel de $E$, appelé \textbf{anté-orthogonal} de $F_1$, et $\dim F_1+\dim F_1^{\circ}=\dim E$.
+\end{enumerate}
+\end{thm}
+\principe{montrer que $x\mapsto\mathrm{ev}_x$ est linéaire et injective entre espaces de même dimension ; en déduire l'existence de la base antéduale ; compléter une base de $F_1$ pour calculer $\dim F_1^{\circ}$.}
+\renvoipreuve{R708}
+
+% [R709] renvoi
+\renvoiexemple{R709}{évaluations et polynômes de Lagrange}

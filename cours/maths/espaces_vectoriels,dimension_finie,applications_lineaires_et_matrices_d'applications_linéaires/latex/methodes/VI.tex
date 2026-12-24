@@ -1,0 +1,26 @@
+\partieannexe{VI}{Applications linéaires en dimension finie}
+
+% [R634]
+\begin{methode}{Déterminer noyau et image d'une application linéaire}{R634}
+\seraccrocheA{VI.B.2}
+\Pour déterminer $\mathrm{Ker}\,u$ et $\mathrm{Im}\,u$, où $u\in\mathcal{L}(E,F)$ avec $E$ de dimension finie $n$ rapporté à une base $\mathcal{B}=(e_1,\dots,e_n)$ (penser à la formule du rang) :
+\begin{itemize}
+\item \textbf{Noyau.}
+\begin{enumerate}
+\item Soit $x\in E$, décomposé sous la forme $x=x_1e_1+\dots+x_ne_n$. Traduire l'équation $u(x)=0_F$ sous la forme d'un système linéaire.
+\item Résoudre ce système par la méthode de Gauss pour en déduire une base $(v_1,\dots,v_k)$ de $\mathrm{Ker}\,u$ ; on obtient $\dim\mathrm{Ker}\,u=k$.
+\end{enumerate}
+\item \textbf{Image.} Elle est engendrée par les images des vecteurs de $\mathcal{B}$ : $\mathrm{Im}\,u=\mathrm{Vect}(u(e_1),\dots,u(e_n))$. D'après la formule du rang, $\mathrm{Im}\,u$ est de dimension $n-k$ : on obtient une base de $\mathrm{Im}\,u$ en choisissant $n-k$ vecteurs linéairement indépendants parmi $u(e_1),\dots,u(e_n)$.
+\end{itemize}
+\end{methode}
+
+% [R661]
+\begin{methode}{Montrer qu'une application linéaire est un isomorphisme en dimension finie}{R661}
+\seraccrocheA{VI.C.2}
+\Pour prouver que $u\in\mathcal{L}(E,F)$, entre espaces de dimensions finies, est un isomorphisme de $E$ sur $F$ :
+\begin{enumerate}
+\item Vérifier que $\dim E=\dim F$ (sinon, il ne peut exister d'isomorphisme de $E$ sur $F$).
+\item Montrer que $u$ est injective, en vérifiant que $\mathrm{Ker}\,u=\{0_E\}$ (on montre le plus souvent l'injectivité pour en déduire la bijectivité).
+\item Conclure à l'aide de la caractérisation des isomorphismes en dimension finie.
+\end{enumerate}
+\end{methode}
