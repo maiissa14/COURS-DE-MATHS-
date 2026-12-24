@@ -57,4 +57,4 @@
 | 48 | R215, R270, R312, R451, R482, R483, R502, R556, R563, R608, R642, R669, R734, R738 | corps, exemples, preuves | voir signalements | coquilles de la source | inchangé | absentes du texte rédigé (déjà correct) |
 | 49 | R756, R758, R780, R785, R803, R808, R842, R843, R864, R874, R947, R965, R969, R999 | corps, exemples, preuves, methodes (VIII, IX) | voir signalements | coquilles de la source | inchangé | absentes du texte rédigé (déjà correct) |
 | 50 | — | conversion_L*.md (lignes sans Rn) | L1 à L16 | coquilles de langue et de notation des sources | inchangé | doublons des lignes ci-dessus, ou texte fautif non retrouvé par recherche ciblée dans latex/ |
-| 51 | R586, R1, R3 | — | L10 p.15, L4 p.15-16 | « deux F1 et F2 », « tout vecteur G », virgule manquante | inchangé | fautes absentes du texte rédigé |
+| 51 | R586, R1, R2, R3 | — | L10 p.15, L4 p.13-16 | « deux F1 et F2 », « tout vecteur G », points x_i non introduits, virgule manquante | inchangé | fautes absentes du texte rédigé |
