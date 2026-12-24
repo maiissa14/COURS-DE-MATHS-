@@ -37,7 +37,7 @@ Ce système est de rang 2, avec une variable libre $x_3$. Par remontée, $x\in\m
 \exemple{Noyau et image d'une matrice carrée d'ordre 3}{R636}
 Soit $A=\begin{pmatrix}1&2&-1\\2&-1&8\\1&1&1\end{pmatrix}$. Alors $\mathrm{Ker}\,A=\mathrm{Vect}((3,-2,-1))$ et $\mathrm{Im}\,A=\mathrm{Vect}((1,2,1),(2,-1,1))$.
 \begin{itemize}
-\item \textit{Noyau.} Avec $L_2\leftarrow2L_1-L_2$ et $L_3\leftarrow L_3-L_1$ :
+\item \textit{Noyau.} Avec $L_2\leftarrow2L_1-L_2$ et $L_3\leftarrow L_1-L_3$ :
 \[\mathrm{Ker}\,A=\mathrm{Ker}\begin{pmatrix}1&2&-1\\0&5&-10\\0&1&-2\end{pmatrix}=\mathrm{Ker}\begin{pmatrix}1&2&-1\\0&1&-2\end{pmatrix}.\]
 Puis, avec $L_1\leftarrow L_1-2L_2$ :
 \[\begin{aligned}\mathrm{Ker}\,A&=\mathrm{Ker}\begin{pmatrix}1&0&3\\0&1&-2\end{pmatrix}=\{(x,y,z)\in\R^3\mid x+3z=0\text{ et }y-2z=0\}\\&=\{(-3z,2z,z)\mid z\in\R\}=\mathrm{Vect}((3,-2,-1)).\end{aligned}\]
@@ -48,7 +48,7 @@ Puis, avec $L_1\leftarrow L_1-2L_2$ :
 \exemple{Noyaux de puissances}{R638}
 Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Pour tous $i,j\in\N$ :
 \[\dim\mathrm{Ker}\,u^{i+j}\le\dim\mathrm{Ker}\,u^i+\dim\mathrm{Ker}\,u^j.\]
-On applique le théorème du rang à $w=(u^i)_{|\mathrm{Ker}\,u^{i+j}}$. D'abord, $\mathrm{Ker}\,w=\mathrm{Ker}\,u^{i+j}\cap\mathrm{Ker}\,u^i=\mathrm{Ker}\,u^i$, car pour tout $x\in\mathrm{Ker}\,u^i$, $u^{i+j}(x)=u^j(u^i(x))=0_E$, donc $\mathrm{Ker}\,u^i\subset\mathrm{Ker}\,u^{i+j}$. Ensuite, pour tout $y\in\mathrm{Im}\,w$, $y=u^i(x)$ pour un certain $x\in\mathrm{Ker}\,u^{i+j}$, donc $u^j(y)=u^{i+j}(x)=0_E$, i.e. $y\in\mathrm{Ker}\,u^j$. Bref, $\mathrm{Im}\,w\subset\mathrm{Im}\,u^j$. Finalement,
+On applique le théorème du rang à $w=(u^i)_{|\mathrm{Ker}\,u^{i+j}}$. D'abord, $\mathrm{Ker}\,w=\mathrm{Ker}\,u^{i+j}\cap\mathrm{Ker}\,u^i=\mathrm{Ker}\,u^i$, car pour tout $x\in\mathrm{Ker}\,u^i$, $u^{i+j}(x)=u^j(u^i(x))=0_E$, donc $\mathrm{Ker}\,u^i\subset\mathrm{Ker}\,u^{i+j}$. Ensuite, pour tout $y\in\mathrm{Im}\,w$, $y=u^i(x)$ pour un certain $x\in\mathrm{Ker}\,u^{i+j}$, donc $u^j(y)=u^{i+j}(x)=0_E$, i.e. $y\in\mathrm{Ker}\,u^j$. Bref, $\mathrm{Im}\,w\subset\mathrm{Ker}\,u^j$. Finalement,
 \[\dim\mathrm{Ker}\,u^{i+j}=\dim\mathrm{Ker}\,w+\dim\mathrm{Im}\,w\le\dim\mathrm{Ker}\,u^i+\dim\mathrm{Ker}\,u^j.\]
 
 % [R639]
@@ -118,7 +118,7 @@ L'ensemble $F_1$ des matrices par blocs $\begin{pmatrix}A&B\\0&C\end{pmatrix}$, 
 \exemple{\texorpdfstring{$P\mapsto P(X+1)+P(X)$}{P(X+1)+P(X)} est un automorphisme}{R662}
 Soit $E=\R_n[X]$ et $u$ l'application qui à $P\in E$ associe $u(P)(X)=P(X+1)+P(X)$. Montrons que $u$ est un automorphisme de $E$.
 
-0. $u$ est un endomorphisme de $E$. Linéarité : Spot $(P,Q)\in E^2$, $(\lambda,\mu)\in\R^2$. On a
+0. $u$ est un endomorphisme de $E$. Linéarité : Soit $(P,Q)\in E^2$, $(\lambda,\mu)\in\R^2$. On a
 \[\begin{aligned}u(\lambda P+\mu Q)(X)&=(\lambda P+\mu Q)(X+1)+(\lambda P+\mu Q)(X)\\&=\lambda[P(X+1)+P(X)]+\mu[Q(X+1)+Q(X)],\end{aligned}\]
 donc $u(\lambda P+\mu Q)=\lambda u(P)+\mu u(Q)$. De plus, pour tout $P\in\R_n[X]$, $u(P)\in\R_n[X]$ ; plus précisément, $u(P)$ a le même degré que $P$.
 
@@ -167,7 +167,7 @@ Soit $\varphi:\R^2\to\R$, $(x_1,x_2)\mapsto x_1+x_2$. Donnons son expression dan
 
 % [R683]
 \exemple{Formes linéaires de \texorpdfstring{$\K^n$}{Kn}}{R683}
-Soit $\varphi$ une forme linéaire de $\K^n$. Notons $(e_1,\dots,e_n)$ la base canonique de $\R^n$ et $\lambda_i=\varphi(e_i)$. Pour tout $(x_1,\dots,x_n)\in\R^n$ :
+Soit $\varphi$ une forme linéaire de $\K^n$. Notons $(e_1,\dots,e_n)$ la base canonique de $\K^n$ et $\lambda_i=\varphi(e_i)$. Pour tout $(x_1,\dots,x_n)\in\K^n$ :
 \[\varphi(x_1,\dots,x_n)=\varphi(x_1e_1+\dots+x_ne_n)=x_1\varphi(e_1)+\dots+x_n\varphi(e_n)=\lambda_1x_1+\dots+\lambda_nx_n.\]
 C'est la forme générale de toutes les formes linéaires de $\K^n$. Les applications $(x_1,\dots,x_n)\mapsto x_i$ sont les formes coordonnées de la base canonique de $\K^n$.
 
@@ -210,4 +210,4 @@ d'inconnue $(x,y,z)\in\R^3$ décrit une droite et non un point de $\R^3$, car la
 \exemple{Base antéduale des évaluations}{R709}
 Soient $x_0,\dots,x_n\in\K$ distincts. Les formes linéaires $\varphi_i:P\mapsto P(x_i)$, $i\in\intn{0}{n}$, forment une base de $\K_n[X]^*$, dont la base antéduale est la famille $(L_0,\dots,L_n)$ des polynômes de Lagrange de $x_0,\dots,x_n$.
 
-Ces formes sont linéairement indépendantes : pour tous $\lambda_1,\dots,\lambda_n\in\K$, si $\lambda_0\varphi_0+\dots+\lambda_n\varphi_n=0$, alors, en évaluant en $L_j$, $\lambda_0L_j(x_0)+\dots+\lambda_nL_j(x_n)=0$ pour tout $j\in\intn{0}{n}$, donc $\lambda_j=0$. Composée de $n+1=\dim\K_n[X]=\dim\K_n[X]^*$ vecteurs, la famille $(\varphi_0,\dots,\varphi_n)$ est une base de $\K_n[X]^*$. D'après le théorème d'interpolation de Lagrange, $(L_0,\dots,L_n)$ est une base de $\K_n[X]$. Enfin, pour tous $i,j\in\intn{1}{n}$, $\varphi_i(L_j)=L_j(x_i)=\delta_{ij}=L_i^*(L_j)$ (symbole de Kronecker), donc $\varphi_i=L_i^*$ : $(L_0,\dots,L_n)$ est la base antéduale de $(\varphi_0,\dots,\varphi_n)$.
+Ces formes sont linéairement indépendantes : pour tous $\lambda_0,\dots,\lambda_n\in\K$, si $\lambda_0\varphi_0+\dots+\lambda_n\varphi_n=0$, alors, en évaluant en $L_j$, $\lambda_0L_j(x_0)+\dots+\lambda_nL_j(x_n)=0$ pour tout $j\in\intn{0}{n}$, donc $\lambda_j=0$. Composée de $n+1=\dim\K_n[X]=\dim\K_n[X]^*$ vecteurs, la famille $(\varphi_0,\dots,\varphi_n)$ est une base de $\K_n[X]^*$. D'après le théorème d'interpolation de Lagrange, $(L_0,\dots,L_n)$ est une base de $\K_n[X]$. Enfin, pour tous $i,j\in\intn{0}{n}$, $\varphi_i(L_j)=L_j(x_i)=\delta_{ij}=L_i^*(L_j)$ (symbole de Kronecker), donc $\varphi_i=L_i^*$ : $(L_0,\dots,L_n)$ est la base antéduale de $(\varphi_0,\dots,\varphi_n)$.

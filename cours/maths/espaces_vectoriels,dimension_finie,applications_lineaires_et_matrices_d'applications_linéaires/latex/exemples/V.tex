@@ -6,7 +6,8 @@ Soit $u:\R^3\longrightarrow\R^2$ définie par $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,\;x_
 \[\begin{aligned}
 u(\lambda x+\mu y)&=\big(3(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)-(\lambda x_3+\mu y_3),\\
 &\qquad(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)+(\lambda x_3+\mu y_3)\big)\\
-&=(3\lambda x_1+\lambda x_2-\lambda x_3)+(3\mu y_1+\mu y_2-\mu y_3)\\
+&=\big(3\lambda x_1+\lambda x_2-\lambda x_3+3\mu y_1+\mu y_2-\mu y_3,\\
+&\qquad\lambda x_1+\lambda x_2+\lambda x_3+\mu y_1+\mu y_2+\mu y_3\big)\\
 &=\lambda\,(3x_1+x_2-x_3,\;x_1+x_2+x_3)+\mu\,(3y_1+y_2-y_3,\;y_1+y_2+y_3)\\
 &=\lambda u(x)+\mu u(y).
 \end{aligned}\]
@@ -39,7 +40,7 @@ La dérivation $f\longmapsto f'$ est linéaire, car $(\lambda f+\mu g)'=\lambda 
 \item une application linéaire de $\mathcal{C}^1(\R,\K)$ dans $\mathcal{C}^0(\R,\K)$ ;
 \item un endomorphisme de $\mathcal{C}^\infty(\R,\K)$.
 \end{itemize}
-Plus généralement, pour tout intervalle $J$, l'application $f\longmapsto f'$ est linéaire de l'espace $\mathcal{D}(J,\R)$ des fonctions dérivables sur $J$ dans $\mathcal{F}(\R,\R)$, ou de $\mathcal{C}^1(J,\R)$ dans $\mathcal{C}(J,\R)$, et c'est un endomorphisme de $\mathcal{C}^\infty(J,\R)$.
+Plus généralement, pour tout intervalle $J$, l'application $f\longmapsto f'$ est linéaire de l'espace $\mathcal{D}(J,\R)$ des fonctions dérivables sur $J$ dans $\mathcal{F}(J,\R)$, ou de $\mathcal{C}^1(J,\R)$ dans $\mathcal{C}(J,\R)$, et c'est un endomorphisme de $\mathcal{C}^\infty(J,\R)$.
 
 % [R411]
 \exemple{L'intégration}{R411}
@@ -47,7 +48,7 @@ Plus généralement, pour tout intervalle $J$, l'application $f\longmapsto f'$ e
 \item Soit
 \[\begin{aligned}
 u:\mathcal{C}^0(\R,\R)&\longrightarrow\mathcal{C}^1(\R,\R)\\
-f(x)&\longmapsto\int_0^xf(t)\,\mathrm{d}t
+f&\longmapsto\Big(x\mapsto\int_0^xf(t)\,\mathrm{d}t\Big)
 \end{aligned}\]
 (la primitive de $f$ nulle en $0$). L'application $u$ est linéaire, car pour toutes fonctions $f,g$ et tous $\lambda,\mu\in\R$ :
 \[\int_0^x\big(\lambda f(t)+\mu g(t)\big)\,\mathrm{d}t=\lambda\int_0^xf(t)\,\mathrm{d}t+\mu\int_0^xg(t)\,\mathrm{d}t.\]
@@ -71,7 +72,7 @@ Soit $u:\R_n[X]\longrightarrow\R_{n+1}[X]$, $P\longmapsto XP$. Si $P=a_nX^n+\cdo
 \exemple{Les applications linéaires de $\K$ dans $\K$}{R414}
 Si $u\in\mathcal{L}(\K)$, alors :
 \[\forall x\in\K,\quad u(x)=u(x\cdot1)=x\,u(1).\]
-En posant $\lambda=u(1)$, on a $\forall x\in E\quad u(x)=\lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda\in\K$, l'application $\K\longrightarrow\K$, $x\longmapsto\lambda x$ est linéaire.
+En posant $\lambda=u(1)$, on a $\forall x\in\K\quad u(x)=\lambda x$. Réciproquement, on vérifie aisément que, pour tout $\lambda\in\K$, l'application $\K\longrightarrow\K$, $x\longmapsto\lambda x$ est linéaire.
 
 % [R415]
 \exemple{L'échange des coordonnées}{R415}
@@ -105,7 +106,7 @@ L'ensemble des variables aléatoires réelles définies sur un univers fini non 
 L'application $u:(x,y)\longmapsto(x,x+y,x-2y)$ est linéaire de $\R^2$ dans $\R^3$. Pour tous $(x,y),(x',y')\in\R^2$ et $\lambda\in\R$ :
 \[\begin{aligned}
 u\big(\lambda(x,y)+(x',y')\big)&=u(\lambda x+x',\lambda y+y')\\
-&=\big(\lambda x+x',\,(\lambda x+x')+(\lambda y+y'),\,(\lambda x+x'-(2\lambda y+2y')\big)\\
+&=\big(\lambda x+x',\,(\lambda x+x')+(\lambda y+y'),\,(\lambda x+x')-(2\lambda y+2y')\big)\\
 &=\lambda(x,x+y,x-2y)+(x',x'+y',x'-2y')=\lambda u(x,y)+u(x',y').
 \end{aligned}\]
 
@@ -167,7 +168,7 @@ Ce système est échelonné, de rang 2, avec une variable libre. Par remontée :
 % [R450]
 \exemple{Une image par un système compatible}{R450}
 Pour la même application $u$, soit $y=(y_1,y_2)\in\R^2$. Le vecteur $y$ appartient à $\mathrm{Im}\,u$ si et seulement si l'équation $(E):u(x)=y$ est compatible :
-\[(E_0)\iff\begin{cases}3x_1+x_2-x_3=y_1\\x_1+x_2+x_3=y_2\end{cases}\iff\begin{cases}3x_1+x_2-x_3=y_1\\\hphantom{3x_1+{}}2x_2+4x_3=3y_2-y_1\end{cases}\]
+\[(E)\iff\begin{cases}3x_1+x_2-x_3=y_1\\x_1+x_2+x_3=y_2\end{cases}\iff\begin{cases}3x_1+x_2-x_3=y_1\\\hphantom{3x_1+{}}2x_2+4x_3=3y_2-y_1\end{cases}\]
 Ce système est échelonné, de rang 2, sans équation de compatibilité : il est compatible quel que soit $y\in\R^2$. Ainsi $\mathrm{Im}\,u=\R^2$.
 
 % [R451]
@@ -298,7 +299,7 @@ Pour tout $n\in\N$, l'endomorphisme $u:P\longmapsto P'$ de $\K_n[X]$ est nilpote
 \exemple{Les endomorphismes en dimension 1}{R509}
 Pour tout $\K$-espace vectoriel $E$ de dimension 1, $\mathcal{L}(E)$ est l'ensemble des homothéties $\lambda\,\mathrm{id}_E$, $\lambda$ décrivant $\K$. En particulier, les endomorphismes du $\R$-espace vectoriel $\R$ sont exactement les fonctions appelées linéaires au lycée.
 
-Fixons $e\in E$ non nul. Par hypothèse, $E=\mathrm{Vect}(e)$. En particulier, $u(e)=\lambda e$ pour un certain $\lambda\in\K$. Soit $u\in\mathcal{L}(E)$. Pour tout $x\in E$, $x=\mu e$ pour un certain $\mu\in\K$, donc $u(x)=\mu u(e)=\lambda\mu e=\lambda x$ : ainsi $u=\lambda\,\mathrm{id}_E$.
+Fixons $e\in E$ non nul. Par hypothèse, $E=\mathrm{Vect}(e)$. Soit $u\in\mathcal{L}(E)$. En particulier, $u(e)=\lambda e$ pour un certain $\lambda\in\K$. Pour tout $x\in E$, $x=\mu e$ pour un certain $\mu\in\K$, donc $u(x)=\mu u(e)=\lambda\mu e=\lambda x$ : ainsi $u=\lambda\,\mathrm{id}_E$.
 
 % [R516]
 \exemple{Le reste d'une division euclidienne}{R516}

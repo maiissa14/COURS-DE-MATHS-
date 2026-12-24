@@ -540,7 +540,7 @@ Pour calculer le rang d'une matrice, on ajoute aux colonnes un multiple d'une au
 \begin{thm}{Rang d'une matrice échelonnée à pivots non nuls}{R881}
 Une matrice de $\mathcal M_{n,p}(\K)$ échelonnée présente un « triangle » de zéros au-dessous de la diagonale principale.
 \begin{enumerate}[label=(\roman*)]
-\item Soit $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$ échelonnée, avec $n\ge p$ (le cas $n=p$ correspond à une matrice triangulaire supérieure). On suppose que $a_{i,i}\neq0$ pour tout $i\in\intn{1}{n}$. Alors $\operatorname{rg}(A)=p$ : le rang d'une matrice échelonnée de $p$ colonnes dont aucun pivot n'est nul est $p$.
+\item Soit $A=(a_{i,j})\in\mathcal M_{n,p}(\K)$ échelonnée, avec $n\ge p$ (le cas $n=p$ correspond à une matrice triangulaire supérieure). On suppose que $a_{i,i}\neq0$ pour tout $i\in\intn{1}{p}$. Alors $\operatorname{rg}(A)=p$ : le rang d'une matrice échelonnée de $p$ colonnes dont aucun pivot n'est nul est $p$. \corrsource
 \item Plus généralement, si la matrice échelonnée $A$ a ses coefficients diagonaux $a_{1,1},\dots,a_{r,r}$ non nuls et ses lignes d'indices $r+1$ à $n$ nulles, alors $\operatorname{rg}(A)=r$.
 \end{enumerate}
 \end{thm}
@@ -574,7 +574,7 @@ Soit $A\in\mathcal M_{n,p}(\K)$. Toute opération élémentaire sur les lignes o
 \begin{encadre}{Remarque}
 Récapitulons les différentes notions de rang.
 \begin{itemize}
-\item Le rang d'une famille $\mathcal F=(v_1,\dots,v_p)$ de vecteurs de $E$ est la dimension du sous-espace engendré : $\operatorname{rg}(\mathcal F)=\dim\operatorname{Vect}(v_1,\dots,v_n)$.
+\item Le rang d'une famille $\mathcal F=(v_1,\dots,v_p)$ de vecteurs de $E$ est la dimension du sous-espace engendré : $\operatorname{rg}(\mathcal F)=\dim\operatorname{Vect}(v_1,\dots,v_p)$. \corrsource
 \item Le rang d'une application linéaire $u\in\mathcal L(E,F)$ est la dimension de son image : $\operatorname{rg}(u)=\dim\operatorname{Im}(u)$.
 \item Une matrice $A\in\mathcal M_{n,p}(\K)$ est canoniquement associée à une application linéaire de $\K^p$ dans $\K^n$ et à la famille de ses $p$ colonnes dans $\K^n$ ; le rang de $A$ est le rang de l'une comme de l'autre.
 \item Le rang d'un système de $n$ équations linéaires à $p$ inconnues $AX=b$ est celui de la matrice $A$.

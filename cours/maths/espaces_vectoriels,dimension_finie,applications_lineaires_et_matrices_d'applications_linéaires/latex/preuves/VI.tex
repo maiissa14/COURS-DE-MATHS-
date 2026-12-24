@@ -44,7 +44,7 @@ Ici, les espaces sont supposés de dimension finie. Soient $u\in\mathcal{L}(E,F)
 (i) Pour tout $w\in\mathcal{L}(E',E)$ : $\mathrm{Im}(u\circ w)=\{u\circ w(x)\mid x\in E'\}\subset\{u(y)\mid y\in E\}=\mathrm{Im}\,u$, donc $\mathrm{rg}(u\circ w)\le\mathrm{rg}\,u$. Si de plus $w$ est un isomorphisme, alors $\mathrm{Im}\,w=E$, donc $\mathrm{Im}(u\circ w)=\mathrm{Im}\,u$, donc $\mathrm{rg}(u\circ w)=\mathrm{rg}\,u$.
 
 (ii) Pour tout $v\in\mathcal{L}(F,G)$ : $\mathrm{Im}(v\circ u)=\{v\circ u(x)\mid x\in E\}=\{v(y)\mid y\in\mathrm{Im}\,u\}=\mathrm{Im}\,v_{|\mathrm{Im}\,u}$, donc
-\[\mathrm{rg}(v\circ u)=\mathrm{rg}(v_{\mathrm{Im}\,u})\le\dim\mathrm{Im}\,u=\mathrm{rg}\,u.\]
+\[\mathrm{rg}(v\circ u)=\mathrm{rg}(v_{|\mathrm{Im}\,u})\le\dim\mathrm{Im}\,u=\mathrm{rg}\,u.\]
 Si de plus $v$ est un isomorphisme, alors $v$ est injective, donc $v_{|\mathrm{Im}\,u}$ est un isomorphisme de $\mathrm{Im}\,u$ sur son image $\mathrm{Im}\,v_{|\mathrm{Im}\,u}=\mathrm{Im}(v\circ u)$, donc $\mathrm{rg}(v\circ u)=\mathrm{rg}\,u$.
 \finpreuve
 
@@ -157,8 +157,8 @@ En notant $n=\dim E$ et $p=\dim F$, les espaces $\mathcal{L}(E,F)$ et $\mathcal{
 % [R675]
 \preuve{Proposition~\ref{e:R675}}{R675}
 Reprenons l'isomorphisme $w:u\mapsto(u(e_1),\dots,u(e_n))$ de $\mathcal{L}(E,F)$ sur $F^n$. Considérons la base suivante de $F^n$, que $w^{-1}$ transforme en une base de $\mathcal{L}(E,F)$ :
-\[\begin{aligned}&(f_1,0_F,\dots),\dots,(f_n,0_F,\dots),\quad(0_F,f_1,0_F,\dots),\dots,(0_F,f_n,0_F,\dots),\\&\dots,\quad(\dots,0_F,f_1),\dots,(\dots,0_F,f_n),\end{aligned}\]
-les blocs successifs étant des bases de $F\times\{0_F\}^{n-1}$, de $\{0_F\}\times F\times\{0_F\}^{n-2}$, \dots, de $\{0_F\}^{n-1}\times F$. Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, $w^{-1}(\dots,0_F,f_j,0_F,\dots)$ ($f_j$ en position $i$) est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\dots,e_{i-1},e_{i+1},\dots,e_n$ sur $0_E$ et $e_i$ sur $f_j$ ; or $x\mapsto e_i^*(x)f_j$ fait la même chose, donc $w^{-1}(\dots,0_F,f_j,0_F,\dots)=e_i^*f_j$.
+\[\begin{aligned}&(f_1,0_F,\dots),\dots,(f_p,0_F,\dots),\quad(0_F,f_1,0_F,\dots),\dots,(0_F,f_p,0_F,\dots),\\&\dots,\quad(\dots,0_F,f_1),\dots,(\dots,0_F,f_p),\end{aligned}\]
+les blocs successifs étant des bases de $F\times\{0_F\}^{n-1}$, de $\{0_F\}\times F\times\{0_F\}^{n-2}$, \dots, de $\{0_F\}^{n-1}\times F$. Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, $w^{-1}(\dots,0_F,f_j,0_F,\dots)$ ($f_j$ en position $i$) est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\dots,e_{i-1},e_{i+1},\dots,e_n$ sur $0_F$ et $e_i$ sur $f_j$ ; or $x\mapsto e_i^*(x)f_j$ fait la même chose, donc $w^{-1}(\dots,0_F,f_j,0_F,\dots)=e_i^*f_j$.
 \finpreuve
 
 % [R678]

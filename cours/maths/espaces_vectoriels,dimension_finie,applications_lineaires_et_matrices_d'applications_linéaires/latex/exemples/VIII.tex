@@ -207,7 +207,7 @@ Les matrices $AB$ et $BA$ sont distinctes : la composition des applications lin�
 On se place dans le plan vectoriel usuel, rapporté à une base orthonormée directe $\mathcal B=(e_1,e_2)$.
 \begin{enumerate}
 \item Déterminons la matrice $A_\theta$ de $r_\theta$ dans $\mathcal B$. On a
-\[r_\theta(e_1)=\cos\theta\,e_1+\sin\theta\,e_2,\qquad r_\theta(e_1)=-\sin\theta\,e_1+\cos\theta\,e_2.\]
+\[r_\theta(e_1)=\cos\theta\,e_1+\sin\theta\,e_2,\qquad r_\theta(e_2)=-\sin\theta\,e_1+\cos\theta\,e_2.\]
 On en déduit que $A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.
 \item Déterminons la matrice de la composée de deux rotations d'angles $\theta$ et $\theta'$. En effectuant le produit et en utilisant les formules d'addition, il vient
 \[A_\theta\times A_{\theta'}=\begin{pmatrix}\cos(\theta+\theta')&-\sin(\theta+\theta')\\\sin(\theta+\theta')&\cos(\theta+\theta')\end{pmatrix}=A_{\theta+\theta'}.\]
@@ -243,7 +243,7 @@ L'endomorphisme $u$ de $\R_3[X]$ dont la matrice dans la base canonique est
 est la symétrie par rapport à $\operatorname{Vect}(X^3+X^2+X,X^2+1)$ parallèlement à $\operatorname{Vect}(X^3+X+1,X^3+X^2)$.
 \begin{itemize}
 \item Par définition, $u$ est linéaire. Montrer que c'est une symétrie revient donc à montrer que $u^2=\mathrm{id}_{\R_3[X]}$, ou encore matriciellement que $A^2=I_4$, ce qui est très facile à vérifier.
-\item Étudions le sous-espace $\operatorname{Ker}(\omega-\mathrm{id}_{\R_3[X]})$ de $\R_3[X]$ par rapport auquel $\omega$ est une symétrie. On a
+\item Étudions le sous-espace $\operatorname{Ker}(u-\mathrm{id}_{\R_3[X]})$ de $\R_3[X]$ par rapport auquel $u$ est une symétrie. On a
 \[\begin{aligned}\operatorname{Ker}(A-I_4)&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&2&1&-3\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&0&1&-1\end{pmatrix}\quad(L_4\leftarrow L_4-L_3)\\&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\0&2&0&-2\end{pmatrix}=\{(x_1,x_2,x_3,x_4)\in\R^4\mid x_1=x_3-x_4\text{ et }x_2=x_4\}\\&=\operatorname{Vect}\big((1,0,1,0),(-1,1,0,1)\big),\end{aligned}\]
 donc $\operatorname{Ker}(u-\mathrm{id}_{\R_3[X]})=\operatorname{Vect}(X^2+1,X^3+X-1)$ après réincarnation dans $\R_3[X]$ (attention à l'ordre des vecteurs de la base canonique).
 \item On montre de même que $\operatorname{Ker}(u+\mathrm{id}_{\R_3[X]})=\operatorname{Vect}(X^3+X+1,X^3+X^2)$.
@@ -274,8 +274,8 @@ Reprenons l'endomorphisme $u$ de $\R_2[X]$ défini par $u(P)=(2X+1)P+(1-X^2)P'$.
 \item La matrice $M=\operatorname{Mat}_{\mathcal B}(u)$ est inversible et on montre, à l'aide des systèmes linéaires ou de l'algorithme de Gauss-Jordan, que
 \[M^{-1}=\operatorname{Mat}_{\mathcal B}(u^{-1})=\frac13\begin{pmatrix}1&1&-2\\2&-1&2\\-2&1&1\end{pmatrix}.\]
 \item En conséquence, $u\in\mathrm{GL}(\R_2[X])$ est un automorphisme et la matrice de $u^{-1}$ dans la base canonique est $M^{-1}$.
-\item On en déduit l'image d'un polynôme $P(X)=aX^2+bX+X$ par $u^{-1}$ en effectuant le produit matriciel $M^{-1}\times\begin{pmatrix}a\\b\\c\end{pmatrix}$. Il en résulte que
-\[u^{-1}(aX^2+bX+c)=(a+b-2c)X^2+(2a-b+2c)X-(2a-b-c).\]
+\item On en déduit l'image d'un polynôme $P(X)=aX^2+bX+c$ par $u^{-1}$ en effectuant le produit matriciel $M^{-1}\times\begin{pmatrix}c\\b\\a\end{pmatrix}$. Il en résulte que
+\[u^{-1}(aX^2+bX+c)=\frac13\big((a+b-2c)X^2+(2a-b+2c)X-(2a-b-c)\big).\]
 \end{itemize}
 
 % [R822]
@@ -302,7 +302,7 @@ Donc
 Soient $u$ la réflexion du plan par rapport à la droite $(y=x)$ et $v$ la rotation d'angle $\frac\pi6$ centrée à l'origine. Calculons la matrice de $u\circ v$. La base canonique de $\R^2$ est formée de $\begin{pmatrix}1\\0\end{pmatrix}$ et $\begin{pmatrix}0\\1\end{pmatrix}$.
 \[u\circ v\begin{pmatrix}1\\0\end{pmatrix}=u\begin{pmatrix}\frac{\sqrt3}2\\\frac12\end{pmatrix}=\begin{pmatrix}\frac12\\\frac{\sqrt3}2\end{pmatrix},\qquad u\circ v\begin{pmatrix}0\\1\end{pmatrix}=u\begin{pmatrix}-\frac12\\\frac{\sqrt3}2\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}2\\-\frac12\end{pmatrix}.\]
 Donc la matrice de $u\circ v$ est
-\[\operatorname{Mat}(u)=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix}.\]
+\[\operatorname{Mat}(u\circ v)=\begin{pmatrix}\frac12&\frac{\sqrt3}2\\\frac{\sqrt3}2&-\frac12\end{pmatrix}.\]
 
 % [R836]
 \exemple{Application associée à une matrice \texorpdfstring{$2\times3$}{2x3}}{R836}

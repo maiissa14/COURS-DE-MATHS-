@@ -226,7 +226,7 @@ On a donc $\Phi_{\mathcal B}(\operatorname{Ker}u)=\operatorname{Ker}A$. On en d�
 Notons $p=\dim E$, $n=\dim F$, $\mathcal B=(e_1,\dots,e_p)$, et $C_1,\dots,C_p$ les colonnes de $A$. Introduisons l'isomorphisme $\Phi_{\mathcal C}:F\to\K^n$, $y\mapsto\operatorname{Mat}_{\mathcal C}(y)$. On a alors :
 \[\forall j\in\intn{1}{p},\qquad\Phi_{\mathcal C}\big(u(e_j)\big)=C_j.\]
 Étant un isomorphisme, $\Phi_{\mathcal C}$ est en particulier injectif, ce qui offre
-\[\dim\operatorname{Vect}\big(u(e_1),\dots,u(e_j)\big)=\dim\operatorname{Vect}(C_1,\dots,C_p),\]
+\[\dim\operatorname{Vect}\big(u(e_1),\dots,u(e_p)\big)=\dim\operatorname{Vect}(C_1,\dots,C_p),\]
 c'est-à-dire $\dim\operatorname{Im}u=\dim\operatorname{Im}A$, ou encore $\operatorname{rg}u=\operatorname{rg}A$.
 \finpreuve
 
@@ -323,7 +323,7 @@ Toute matrice $\widetilde A$ extraite de $A$ est obtenue à partir de $A$ en sup
 
 % [R910]
 \preuve{Théorème~\ref{e:R909}}{R910}
-Notons $r=\operatorname{rg}(A)$ et $C_1,\dots,C_p$ les colonnes de $A$. Grâce à l'algorithme de la base incomplète, nous pouvons noter $B$ une matrice de $\mathcal M_{n,r}(\R)$ dont les colonnes $v_1,\dots,v_r$ forment une base de $\operatorname{Im}A$. Pour tout $j\in\intn{1}{p}$, $C_j$ est combinaison linéaire de $v_1,\dots,v_r$ :
+Notons $r=\operatorname{rg}(A)$ et $C_1,\dots,C_p$ les colonnes de $A$. Grâce à l'algorithme de la base incomplète, nous pouvons noter $B$ une matrice de $\mathcal M_{n,r}(\K)$ dont les colonnes $v_1,\dots,v_r$ forment une base de $\operatorname{Im}A$. Pour tout $j\in\intn{1}{p}$, $C_j$ est combinaison linéaire de $v_1,\dots,v_r$ :
 \[C_j=\lambda_{1,j}v_1+\dots+\lambda_{r,j}v_r,\]
 donc $C_j=BX_j$ si l'on note $X_j$ la colonne de coefficients $\lambda_{1,j},\dots,\lambda_{r,j}$. A fortiori, $A=BM$ si l'on note $M$ la matrice de $\mathcal M_{r,p}(\K)$ de colonnes $X_1,\dots,X_p$. Donc
 \[\operatorname{rg}(A^\top)=\operatorname{rg}(M^\top B^\top)\le\operatorname{rg}(M^\top)\le r=\operatorname{rg}(A),\]
