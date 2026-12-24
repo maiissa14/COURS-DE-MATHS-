@@ -40,20 +40,21 @@
 | 36 | R889 | methodes/VIII.tex | L12 p.9 | base de l'espace de dimension p | base de E, de dimension n | p vecteurs d'un espace de dimension n |
 | 37 | R910 | preuves/VIII.tex | L11 p.15 | 𝓜_{n,r}(ℝ) | 𝓜_{n,r}(𝕂) | A est à coefficients dans 𝕂 |
 | 38 | R958 | exemples/IX.tex | L13 p.21, L14 p.18 | supplémentaires dans E | supplémentaires dans 𝕂^n | p est un endomorphisme de 𝕂^n |
+| 39 | R140 | corps/II.tex | L7 p.33 | étiquette « K = Vect(u) » de la figure | Ku = Vect(u) (mention sous la figure) | la droite est notée Ku |
+| 40 | R755 | exemples/VIII.tex | L13 p.7, L14 p.7 | base de 𝕂^n pour tout n non nul | base de 𝕂^n lorsque n ≥ 2 (mention) | pour n = 1, M − I_1 est nulle |
+| 41 | R886 | methodes/VIII.tex | L12 p.9 | opérations sur les lignes (ou sur les colonnes) | opérations sur les lignes et, au besoin, échanges de colonnes (mention) | les lignes seules ne donnent pas toujours des pivots diagonaux |
+| 42 | R887 | exemples/VIII.tex | L11 p.14 | deuxième polynôme X³ | 4X³ (mention) | la deuxième colonne de la matrice correspond à 4X³ ; calcul et dimension inchangés |
 
 ## Signalées non corrigées
 
 | n° | notion (Rn) | fichier | source+page | AVANT | APRÈS | raison |
 |---|---|---|---|---|---|---|
-| 39 | R403 | preuves/V.tex | L11 p.1 | u(0_E) = 0_F utilisé avant que la linéarité soit établie | inchangé | ajout de preuve, pas une coquille ; proposition : justifier u(0_E) = 0_F (λ = 1, x = y = 0_E) |
-| 40 | R736 | exemples/VII.tex | L6 p.12 | v(1) omis de la famille échelonnée sans le dire | inchangé | complément rédactionnel ; proposition : préciser que v(X) = 1 = v(1) est écarté |
-| 41 | R755 | exemples/VIII.tex | L13 p.7, L14 p.7 | base annoncée pour tout n non nul | inchangé | changerait l'hypothèse de l'énoncé ; proposition : n ≥ 2 (pour n = 1, M − I_1 est nulle) |
-| 42 | R886 | methodes/VIII.tex | L12 p.9 | opérations sur les lignes (ou sur les colonnes) | inchangé | changerait la méthode ; proposition : lignes et, au besoin, échanges de colonnes (L11 p.13) |
-| 43 | R887 | exemples/VIII.tex | L11 p.14 | ligne 4 (−2, 4, −4, 1) pour un deuxième polynôme X³ | inchangé | la source ne tranche pas : (−2, 1, −4, 1) ou 4X³ (rang 4 dans les deux cas) |
-| 44 | R110 | corps/II.tex | L8 p.8 | « aucun théorème » sur la réunion | inchangé | phrase non reproduite dans le cours |
-| 45 | R138, R139 | corps/II.tex | L8 p.8 | droite et plan sans hypothèse | inchangé | le cours exige déjà a non nul et des vecteurs non colinéaires |
-| 46 | R140 | corps/II.tex | L7 p.33 | étiquette « K = Vect(u) » de la figure | inchangé | figure à extraire, étiquette absente du .tex ; proposition : Ku = Vect(u) |
+| 43 | R403 | preuves/V.tex | L11 p.1 | u(0_E) = 0_F utilisé avant que la linéarité soit établie | inchangé | ajout de preuve, pas une coquille ; proposition : justifier u(0_E) = 0_F (λ = 1, x = y = 0_E) |
+| 44 | R736 | exemples/VII.tex | L6 p.12 | v(1) omis de la famille échelonnée sans le dire | inchangé | complément rédactionnel ; proposition : préciser que v(X) = 1 = v(1) est écarté |
+| 45 | R110 | corps/II.tex | L8 p.8 | « aucun théorème » sur la réunion | inchangé | phrase non reproduite dans le cours |
+| 46 | R138, R139 | corps/II.tex | L8 p.8 | droite et plan sans hypothèse | inchangé | le cours exige déjà a non nul et des vecteurs non colinéaires |
 | 47 | R288 | corps/IV.tex | L8 p.12 | L ⊂ B ⊂ G | inchangé | le cours suppose L sous-famille de G : énoncé correct |
 | 48 | R215, R270, R312, R451, R482, R483, R502, R556, R563, R608, R642, R669, R734, R738 | corps, exemples, preuves | voir signalements | coquilles de la source | inchangé | absentes du texte rédigé (déjà correct) |
 | 49 | R756, R758, R780, R785, R803, R808, R842, R843, R864, R874, R947, R965, R969, R999 | corps, exemples, preuves, methodes (VIII, IX) | voir signalements | coquilles de la source | inchangé | absentes du texte rédigé (déjà correct) |
 | 50 | — | conversion_L*.md (lignes sans Rn) | L1 à L16 | coquilles de langue et de notation des sources | inchangé | doublons des lignes ci-dessus, ou texte fautif non retrouvé par recherche ciblée dans latex/ |
+| 51 | R586, R1, R3 | — | L10 p.15, L4 p.15-16 | « deux F1 et F2 », « tout vecteur G », virgule manquante | inchangé | fautes absentes du texte rédigé |

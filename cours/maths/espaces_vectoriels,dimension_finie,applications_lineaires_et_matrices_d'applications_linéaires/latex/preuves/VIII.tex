@@ -82,7 +82,13 @@ Notons $\mathcal B=(e_1,\dots,e_p)$. Pour tout $j\in\intn{1}{p}$ :
 Mais $\operatorname{Mat}_{\mathcal B}(e_j)$ est le $j$-ème vecteur de la base canonique de $\K^p$.
 
 % [R809]
-\textit{Figure à extraire : L16, p. 3, la colonne $\operatorname{Mat}_{\mathcal B}(e_j)$, avec le $1$ en position $j$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node (V) at (0,0) {$\mathrm{Mat}_{\mathcal{B}}(e_j)=\begin{pmatrix}0\\ \vdots\\ 1\\ \vdots\\ 0\end{pmatrix}$};
+\node[right] (P) at (2.6,-0.9) {position $j$};
+\draw[->] (P.west) -- (1.75,-0.1);
+\end{tikzpicture}
+\end{center}
 
 Donc $\operatorname{Mat}_{\mathcal B,\mathcal D}(v\circ u)$ et $\operatorname{Mat}_{\mathcal C,\mathcal D}(v)\times\operatorname{Mat}_{\mathcal B,\mathcal C}(u)$ ont la même $j$-ème colonne, et ce pour tout $j\in\intn{1}{p}$. D'où l'égalité.
 \finpreuve

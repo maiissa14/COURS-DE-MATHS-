@@ -174,7 +174,26 @@ Soient $x,y\in E$. La famille $(x,y)$ est liée si, et seulement si, les vecteur
 \renvoiexemple{R227}{trois vecteurs de $\R^3$}
 
 % [R228]
-Figure à extraire : L7, page 48, \og droite passant par $0$ portant les deux vecteurs colinéaires $v_1$ et $v_2$ \fg{} ; L8, page 11, \og plan contenant deux vecteurs non colinéaires d'origine $0_E$ (famille libre) ; droite passant par $0_E$ portant deux vecteurs colinéaires (famille liée) \fg.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\begin{scope}
+\draw (0,0) -- (1.5,1.6) -- (5,1.6) -- (3.5,0) -- cycle;
+\draw[->,thick] (1.2,0.5) -- (2.5,1.15) node[midway,above] {$v_1$};
+\draw[->,thick] (1.2,0.5) -- (3.3,0.8) node[midway,below] {$v_2$};
+\node at (1.2,0.5) {$\boldsymbol{\times}$};
+\node[below] at (1.2,0.4) {$0_E$};
+\node at (2.3,-0.5) {famille libre};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\draw (-0.2,0.05) -- (3.6,1.65);
+\draw[->,thick] (0.4,0.3) -- (1.7,0.847) node[midway,below right] {$v_1$};
+\draw[->,thick] (0.4,0.3) -- (3,1.397) node[pos=0.8,above left] {$v_2$};
+\node at (0.4,0.3) {$\boldsymbol{\times}$};
+\node[below] at (0.45,0.2) {$0_E$};
+\node at (1.7,-0.5) {famille liée};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 
 % [R229]
 \begin{prop}{Famille de trois vecteurs}{R229}
@@ -186,7 +205,29 @@ Dans l'ensemble des vecteurs de l'espace, une famille de trois vecteurs est libr
 \end{prop}
 
 % [R230]
-Figure à extraire : L7, page 48, \og repère $(e_1,e_2,e_3)$ de l'espace et trois vecteurs coplanaires $v_1$, $v_2$, $v_3$ \fg{} ; L8, page 11, \og plan contenant $u$ et $v$ et vecteur $w$ sortant du plan (famille libre) ; plan contenant les trois vecteurs $u$, $v$, $w$ (famille liée) \fg.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\begin{scope}
+\draw (0,0) -- (1.5,1.5) -- (5,1.5) -- (3.5,0) -- cycle;
+\draw[->,thick] (1.3,0.5) -- (2.5,1.05) node[midway,above] {$v_1$};
+\draw[->,thick] (1.3,0.5) -- (3.4,0.75) node[midway,below] {$v_2$};
+\draw[->,thick] (1.3,0.5) -- (2.1,2.5) node[midway,left] {$v_3$};
+\node at (1.3,0.5) {$\boldsymbol{\times}$};
+\node[below] at (1.3,0.4) {$0_E$};
+\node at (2.3,-0.9) {famille libre};
+\end{scope}
+\begin{scope}[xshift=7.2cm,yshift=0.1cm]
+\fill[gray!35] (0,0) -- (0.45,0.85) -- (2.8,1.25) -- (2.35,0.4) -- cycle;
+\draw[->] (0,0) -- (0,1.9) node[right] {$e_3$};
+\draw[->] (0,0) -- (1.7,0) node[below] {$e_2$};
+\draw[->] (0,0) -- (-0.8,-1) node[left] {$e_1$};
+\draw[->,thick] (0,0) -- (0.45,0.85) node[above] {$v_2$};
+\draw[->,thick] (0,0) -- (2.35,0.4) node[right] {$v_1$};
+\draw[->,thick] (0,0) -- (2.8,1.25) node[above] {$v_3$};
+\node at (1,-0.9) {famille liée};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 
 % [R231]
 \begin{encadre}{Attention}
@@ -325,7 +366,17 @@ Soient $p\in\N^*$ et $(v_1,\dots,v_p)$ une famille de vecteurs de $E$. Posons $F
 \end{corol}
 
 % [R263]
-Figure à extraire : L7, page 51, \og décomposition $v=\lambda_1v_1+\lambda_2v_2$ d'un vecteur du plan suivant les vecteurs $v_1$, $v_2$ (parallélogramme) \fg.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[gray] (0,0) -- (3.9,1.3) (0,0) -- (1.1,2.2);
+\draw[dashed] (0.75,1.5) -- (3.75,2.5) -- (3,1);
+\draw[->,very thick] (0,0) -- (3.75,2.5) node[above] {$v=\lambda_1v_1+\lambda_2v_2$};
+\draw[->,thick] (0,0) -- (2.1,0.7) node[midway,below] {$v_1$};
+\draw[->,thick] (0,0) -- (0.55,1.1) node[midway,left] {$v_2$};
+\fill (3,1) circle (1.2pt) node[below right] {$\lambda_1v_1$};
+\fill (0.75,1.5) circle (1.2pt) node[left] {$\lambda_2v_2$};
+\end{tikzpicture}
+\end{center}
 
 % [R264]
 \begin{encadre}{Remarque}
@@ -367,7 +418,29 @@ sont appelés les \textbf{vecteurs de la base canonique} de $\R^n$.
 \renvoiexemple{R273}{polynômes de Lagrange}
 
 % [R274]
-Figure à extraire : L7, page 52, \og dans le plan, un vecteur décomposé sur la base $(v_1,v_2)$ et sur la base canonique $(e_1,e_2)$, avec $xe_1$ et $ye_2$ \fg{} et \og les trois vecteurs $e_1$, $e_2$, $e_3$ de la base canonique de l'espace \fg.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\begin{scope}
+\draw[gray] (0,0) -- (3.7,1.233) (0,0) -- (1.2,2.4);
+\draw[dashed] (0.9,1.8) -- (4.2,2.9) -- (3.3,1.1);
+\draw[dashed] (0,2.9) -- (4.2,2.9) -- (4.2,0);
+\draw[->] (0,0) -- (4.5,0) node[below] {$xe_1$};
+\draw[->] (0,0) -- (0,3.3) node[left] {$ye_2$};
+\draw[->,very thick] (0,0) -- (4.2,2.9) node[above] {$v=\lambda_1v_1+\lambda_2v_2$};
+\draw[->,thick] (0,0) -- (2.1,0.7) node[midway,below] {$v_1$};
+\draw[->,thick] (0,0) -- (0.6,1.2) node[midway,left] {$v_2$};
+\draw[->,very thick] (0,0) -- (0.7,0) node[below] {$e_1$};
+\draw[->,very thick] (0,0) -- (0,0.7) node[left] {$e_2$};
+\node[below right] at (3.3,1.1) {$\lambda_1v_1$};
+\node[left] at (0.9,1.8) {$\lambda_2v_2$};
+\end{scope}
+\begin{scope}[xshift=7cm,yshift=1cm]
+\draw[->,thick] (0,0) -- (0,1.8) node[right] {$e_3$};
+\draw[->,thick] (0,0) -- (1.8,0) node[below] {$e_2$};
+\draw[->,thick] (0,0) -- (-0.9,-1.1) node[left] {$e_1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 \renvoiexemple{R275}{une base de $\R^2$}
 \renvoiexemple{R276}{une base de $\R^3$}
 

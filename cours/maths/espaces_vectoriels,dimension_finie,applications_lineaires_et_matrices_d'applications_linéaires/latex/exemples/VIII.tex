@@ -23,7 +23,7 @@ Montrons que $\mathcal F=(v_1,v_2,v_3)$ est une base de $E$ avec les outils du c
 
 % [R755]
 \exemple{Une base de \texorpdfstring{$\K^n$}{K\textasciicircum n} de matrice \texorpdfstring{$M-I_n$}{M - I\_n}}{R755}
-On se place dans $\K^n$, de base canonique $\mathcal B_0=(e_1,\dots,e_n)$. Justifions que la famille $\mathcal F=\Big(\sum_{j\neq i}e_j\Big)_{1\le i\le n}$ est une base de $\K^n$. En notant $M\in\mathcal M_n(\K)$ la matrice dont tous les coefficients valent $1$, on a
+On se place dans $\K^n$, de base canonique $\mathcal B_0=(e_1,\dots,e_n)$. Justifions que la famille $\mathcal F=\Big(\sum_{j\neq i}e_j\Big)_{1\le i\le n}$ est une base de $\K^n$ lorsque $n\ge2$ \corrsource. En notant $M\in\mathcal M_n(\K)$ la matrice dont tous les coefficients valent $1$, on a
 \[\operatorname{Mat}_{\mathcal B_0}(\mathcal F)=M-I_n.\]
 On montre alors que cette matrice est inversible, ce qui prouve que $\mathcal F$ est une base.
 
@@ -112,31 +112,88 @@ En notant $u$ l'endomorphisme $P\mapsto XP'+P(1)$ de $\R_2[X]$, on a $u(1)=1$, $
 \textbf{Par rapport à l'axe $(Oy)$.} La fonction $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(-x_1,x_2)$, est la réflexion par rapport à l'axe des ordonnées $(Oy)$, et sa matrice est $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$, car $\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}-x_1\\x_2\end{pmatrix}$.
 
 % [R776]
-\textit{Figure à extraire : L7, p. 6, réflexion par rapport à l'axe $(Oy)$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-2.4,0) -- (2.4,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.3) -- (0,1.7) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (1.8,1.1);
+\draw[->,gray] (0,0) -- (-1.8,1.1);
+\fill (1.8,1.1) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (-1.8,1.1) circle (1.8pt) node[left] {$\begin{pmatrix}-x_1\\x_2\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 \textbf{Par rapport à l'axe $(Ox)$.} La réflexion par rapport à l'axe des abscisses $(Ox)$ est donnée par la matrice $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
 
 % [R776]
-\textit{Figure à extraire : L7, p. 6, réflexion par rapport à l'axe $(Ox)$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.6,0) -- (2.6,0) node[below] {$x_1$};
+\draw[->,gray] (0,-1.6) -- (0,1.7) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (1.8,1.1);
+\draw[->,gray] (0,0) -- (1.8,-1.1);
+\fill (1.8,1.1) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (1.8,-1.1) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\-x_2\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 \textbf{Par rapport à la droite $(y=x)$.} La réflexion par rapport à la droite $(y=x)$ est donnée par $u:(x_1,x_2)\mapsto(x_2,x_1)$, et sa matrice est $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
 
 % [R776]
-\textit{Figure à extraire : L7, p. 6, réflexion par rapport à la droite $(y=x)$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.5,0) -- (3.2,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.4) -- (0,3) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (0,0) -- (2.8,2.8) node[right] {$(y=x)$};
+\draw[->,gray] (0,0) -- (2.4,1.2);
+\draw[->,gray] (0,0) -- (1.2,2.4);
+\draw[dashed,gray] (2.4,1.2) -- (1.2,2.4);
+\fill (2.4,1.2) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (1.2,2.4) circle (1.8pt) node[left] {$\begin{pmatrix}x_2\\x_1\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 % [R777]
 \exemple{Matrice d'une homothétie du plan}{R777}
 L'homothétie de rapport $\lambda$ centrée à l'origine est $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(\lambda x_1,\lambda x_2)$. On peut écrire $u\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}$ : sa matrice est $\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}$.
 
 % [R778]
-\textit{Figure à extraire : L7, p. 7, homothétie de centre $O$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.8,0) -- (3,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.5) -- (0,2.3) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (2.1,1.4);
+\fill (0.75,0.5) circle (1.8pt) node[above] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (2.1,1.4) circle (1.8pt) node[above] {$\begin{pmatrix}\lambda x_1\\\lambda x_2\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 % [R780]
 \exemple{Matrice d'une rotation du plan}{R780}
 Soit $r_\theta:\R^2\to\R^2$ la rotation d'angle $\theta$ centrée à l'origine.
 
 % [R781]
-\textit{Figure à extraire : L7, p. 7, rotation d'angle $\theta$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.9,0) -- (3.1,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.5) -- (0,2.9) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (34:2.8);
+\draw[->,gray] (0,0) -- (74:2.8);
+\draw[dashed,gray] (34:2.8) arc (34:74:2.8);
+\draw[->] (0.9,0) arc (0:34:0.9);
+\node at (17:1.15) {$\alpha$};
+\draw[->] (34:0.9) arc (34:74:0.9);
+\node at (54:1.15) {$\theta$};
+\node[below right] at (34:1.6) {$\rho$};
+\fill (34:2.8) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (74:2.8) circle (1.8pt) node[above] {$\begin{pmatrix}y_1\\y_2\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 Si le vecteur $(x_1,x_2)$ fait un angle $\alpha$ avec l'horizontale et si le point correspondant est à une distance $\rho$ de l'origine, alors $x_1=\rho\cos\alpha$ et $x_2=\rho\sin\alpha$. En notant $(y_1,y_2)$ l'image de $(x_1,x_2)$ par $r_\theta$, on obtient $y_1=\rho\cos(\alpha+\theta)$ et $y_2=\rho\sin(\alpha+\theta)$, donc, par les formules de trigonométrie :
 \[\begin{cases}y_1=\rho\cos\alpha\cos\theta-\rho\sin\alpha\sin\theta\\ y_2=\rho\cos\alpha\sin\theta+\rho\sin\alpha\cos\theta\end{cases}\qquad\text{c'est-à-dire}\qquad\begin{cases}y_1=x_1\cos\theta-x_2\sin\theta\\ y_2=x_1\sin\theta+x_2\cos\theta.\end{cases}\]
@@ -149,12 +206,35 @@ ce qui revient à dire que $r_\theta(e_1)=\cos\theta\,e_1+\sin\theta\,e_2$ et $r
 L'application $u:\R^2\to\R^2$, $(x_1,x_2)\mapsto(x_1,0)$, est la projection orthogonale sur l'axe $(Ox)$. C'est une application linéaire de matrice $\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
 
 % [R783]
-\textit{Figure à extraire : L7, p. 8, projection orthogonale sur l'axe $(Ox)$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.7,0) -- (3.2,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.9) -- (0,2.2) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (2.2,1.3);
+\draw[dashed] (2.2,1.3) -- (2.2,0);
+\fill (2.2,1.3) circle (1.8pt) node[above] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (2.2,0) circle (1.8pt) node[below] {$\begin{pmatrix}x_1\\0\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 L'application $u:\R^3\to\R^3$, $(x_1,x_2,x_3)\mapsto(x_1,x_2,0)$, est la projection orthogonale sur le plan $(Oxy)$, de matrice $\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$.
 
 % [R783]
-\textit{Figure à extraire : L7, p. 9, projection orthogonale sur le plan $(Oxy)$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth,x={(-0.6cm,-0.6cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+\draw[->,gray] (0,0,0) -- (3,0,0) node[left] {$x_1$};
+\draw[->,gray] (0,0,0) -- (0,3,0) node[below] {$x_2$};
+\draw[->,gray] (0,0,0) -- (0,0,2.6) node[right] {$x_3$};
+\node[left] at (0,0,0) {$O$};
+\draw[dashed,gray] (1.6,0,0) -- (1.6,1.8,0) -- (0,1.8,0);
+\draw[->] (0,0,0) -- (1.6,1.8,2.2);
+\draw[->] (0,0,0) -- (1.6,1.8,0);
+\draw[dashed] (1.6,1.8,2.2) -- (1.6,1.8,0);
+\fill (1.6,1.8,2.2) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$};
+\fill (1.6,1.8,0) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\\0\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 De même, la projection orthogonale sur le plan $(Oxz)$ est donnée par la matrice de gauche, la projection orthogonale sur le plan $(Oyz)$ par celle de droite :
 \[\begin{pmatrix}1&0&0\\0&0&0\\0&0&1\end{pmatrix}\qquad\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}.\]
@@ -196,7 +276,24 @@ Soient $u$ la réflexion du plan par rapport à la droite $(y=x)$ et $v$ la rota
 Voici, pour $X=\begin{pmatrix}1\\0\end{pmatrix}$, les images $u(X)$, $v(X)$, $u\circ v(X)$ et $v\circ u(X)$.
 
 % [R799]
-\textit{Figure à extraire : L7, p. 10, images du point $X$ par $u$, $v$, $u\circ v$ et $v\circ u$, avec la droite $(y=x)$ et les angles $\pi/3$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-2.6,0) -- (3.4,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.6) -- (0,2.9) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (0,0) -- (45:3) node[right] {$(y=x)$};
+\draw[gray] (0,0) -- (90:2.2) (0,0) -- (60:2.2) (0,0) -- (30:2.2) (0,0) -- (150:2.2);
+\fill (0:2.2) circle (1.8pt) node[above] {$X=\binom10$};
+\fill (90:2.2) circle (1.8pt) node[left] {$u(X)$};
+\fill (60:2.2) circle (1.8pt) node[above] {$v(X)$};
+\fill (30:2.2) circle (1.8pt) node[right] {$u\circ v(X)$};
+\fill (150:2.2) circle (1.8pt) node[above] {$v\circ u(X)$};
+\draw[->] (0:0.9) arc (0:60:0.9);
+\node at (15:1.2) {$\frac{\pi}{3}$};
+\draw[->] (90:0.9) arc (90:150:0.9);
+\node at (120:1.2) {$\frac{\pi}{3}$};
+\end{tikzpicture}
+\end{center}
 
 On a
 \[\operatorname{Mat}(u\circ v)=AB=\begin{pmatrix}\frac{\sqrt3}2&\frac12\\\frac12&-\frac{\sqrt3}2\end{pmatrix},\qquad\operatorname{Mat}(v\circ u)=BA=\begin{pmatrix}-\frac{\sqrt3}2&\frac12\\\frac12&\frac{\sqrt3}2\end{pmatrix}.\]
@@ -259,7 +356,21 @@ Soit $u=r_\theta$. Alors $u^{-1}$ est la rotation d'angle $-\theta$. On a $\oper
 Soit $u:\R^2\to\R^2$ la projection sur l'axe $(Ox)$. Alors $u$ n'est pas injective : pour $x_1$ fixé et tout $x_2\in\R$, $u(x_1,x_2)=(x_1,0)$. L'application $u$ n'est pas non plus surjective : aucun point en dehors de l'axe $(Ox)$ n'est dans l'image de $u$.
 
 % [R816]
-\textit{Figure à extraire : L7, p. 11, points de même abscisse projetés sur le même point.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,gray] (-0.6,0) -- (3.2,0) node[below] {$x_1$};
+\draw[->,gray] (0,-0.9) -- (0,2.4) node[right] {$x_2$};
+\node[below left] at (0,0) {$O$};
+\draw[->,gray] (0,0) -- (2.2,1.9);
+\draw[->,gray] (0,0) -- (2.2,1.15);
+\draw[->,gray] (0,0) -- (2.2,0.5);
+\draw[dashed] (2.2,1.9) -- (2.2,0);
+\fill (2.2,1.9) circle (1.8pt);
+\fill (2.2,0.5) circle (1.8pt);
+\fill (2.2,1.15) circle (1.8pt) node[right] {$\begin{pmatrix}x_1\\x_2\end{pmatrix}$};
+\fill (2.2,0) circle (1.8pt) node[below] {$\begin{pmatrix}x_1\\0\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
 
 La matrice de $u$ est $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ; elle n'est pas inversible.
 
@@ -425,7 +536,8 @@ Quatre colonnes sur six sont non nulles, donc le rang de cette matrice est $4$.
 \exemple{Rang d'une matrice et dimension d'un espace de polynômes}{R887}
 \[\begin{aligned}\operatorname{rg}\begin{pmatrix}0&0&1&3\\1&0&-1&2\\0&0&1&2\\-2&4&-4&1\\-1&0&3&0\end{pmatrix}&=\operatorname{rg}\begin{pmatrix}0&0&1&3\\0&1&-1&2\\0&0&1&2\\4&-2&-4&1\\0&-1&3&0\end{pmatrix}\quad(C_1\leftrightarrow C_2)\\&=\operatorname{rg}\begin{pmatrix}4&-2&-4&1\\0&1&-1&2\\0&0&1&2\\0&0&1&3\\0&-1&3&0\end{pmatrix}\quad(L_1\leftrightarrow L_4)\\&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\0&1&2\\0&1&3\\-1&3&0\end{pmatrix}\\&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\0&1&2\\0&1&3\\0&1&1\end{pmatrix}\quad\big(L_4\leftarrow\tfrac12L_1+\tfrac12L_4\big)\\&=2+\operatorname{rg}\begin{pmatrix}1&2\\1&3\\1&1\end{pmatrix}=2+2=4.\end{aligned}\]
 Il découle de ce calcul, après écriture matricielle dans la base canonique $(1,X,X^2,X^3,X^4)$, que
-\[\dim\operatorname{Vect}(-X^4-2X^3+X,\;X^3,\;3X^4-4X^3+X^2-X+1,\;X^3+2X^2+2X+3)=4.\]
+\[\dim\operatorname{Vect}(-X^4-2X^3+X,\;4X^3,\;3X^4-4X^3+X^2-X+1,\;X^3+2X^2+2X+3)=4.\]
+\corrsource
 
 % [R891]
 \exemple{Rang d'une matrice par la méthode de Gauss}{R891}

@@ -417,7 +417,24 @@ Cas particuliers d'homothéties : pour $\lambda=1$, l'application identité ; po
 \end{encadre}
 
 % [R507]
-\begin{center}\itshape Figure à extraire : L7, page 37, « symétrie centrale $x\mapsto-x$ et homothétie $x\mapsto\lambda x$ »\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\begin{scope}
+\draw[->,gray] (-1.6,0) -- (1.6,0);
+\draw[->,gray] (0,-1.7) -- (0,1.9);
+\draw[->,thick] (0,0) -- (0.8,1.6) node[midway,right] {$x$};
+\draw[->,thick,dashed] (0,0) -- (-0.8,-1.6) node[midway,left] {$-x$};
+\fill (0,0) circle (1.5pt) node[above left] {$0$};
+\end{scope}
+\begin{scope}[xshift=4cm,yshift=-1cm]
+\draw[->,gray] (-0.4,0) -- (4,0);
+\draw[->,gray] (0,-0.4) -- (0,2);
+\draw[->] (0,0) -- (3,0.8) node[above] {$\lambda x$};
+\draw[->,very thick] (0,0) -- (1,0.267) node[midway,above] {$x$};
+\fill (0,0) circle (1.5pt) node[above left] {$0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 
 % [R508]
 \begin{encadre}{Remarque}
@@ -442,7 +459,16 @@ La projection $p$ est un endomorphisme de $E$ qui vérifie $p\circ p=p$.
 \renvoipreuve{R511}
 
 % [R517]
-\begin{center}\itshape Figure à extraire : L7, pages 37 et 41 ; L9, page 11 ; L10, page 9 ; L11, page 17, « projection sur $F_1$ parallèlement à $F_2$ »\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw (-1,0) -- (3.4,0) node[above] {$F_1$};
+\draw (-0.5,-0.9) -- (1.5,2.7) node[left] {$F_2$};
+\draw[->,thick] (0,0) -- (2.9,1.8) node[above right] {$x$};
+\draw[->,very thick] (0,0) -- (1.9,0) node[below] {$y=p(x)$};
+\draw[->,thick] (0,0) -- (1,1.8) node[left] {$z$};
+\draw[dashed] (1,1.8) -- (2.9,1.8) -- (1.9,0);
+\end{tikzpicture}
+\end{center}
 
 % [R512]
 \begin{thm}{Caractérisation des projecteurs}{R512}
@@ -527,7 +553,22 @@ La symétrie $s$ est un automorphisme de $E$ qui vérifie $s\circ s=\mathrm{id}_
 \end{defn}
 
 % [R536]
-\begin{center}\itshape Figure à extraire : L3, page 5 ; L9, page 13 ; L10, page 11 ; L11, page 17, « projection $p(x)$ et symétrique $s(x)$ d'un vecteur $x$ (plan $F_1$, droite $F_2$) »\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\filldraw[fill=gray!20,draw=gray] (-2.6,0.2) -- (0.2,1.0) -- (2.8,-0.1) -- (0,-0.9) -- cycle;
+\draw[gray] (0,0) -- (0.77,2.2) node[right] {$F_2$};
+\draw[gray,dashed] (0,0) -- (-0.315,-0.9);
+\draw[gray] (-0.315,-0.9) -- (-0.6,-1.71);
+\node at (-1.6,0.1) {$F_1$};
+\draw[->,thick] (0,0) -- (0.52,1.5) node[left] {$z$};
+\draw[->,thick] (0,0) -- (-0.52,-1.5) node[left] {$-z$};
+\draw[->,very thick] (0,0) -- (2.02,1.25) node[right] {$x=y+z$};
+\draw[->,thick] (0,0) -- (1.5,-0.25) node[right] {$y=p(x)$};
+\draw[->,very thick] (0,0) -- (0.98,-1.75) node[right] {$s(x)=y-z$};
+\draw[dashed] (0.52,1.5) -- (2.02,1.25) -- (1.5,-0.25) -- (0.98,-1.75) -- (-0.52,-1.5);
+\fill (0,0) circle (1.5pt) node[left] {$0_E$};
+\end{tikzpicture}
+\end{center}
 
 % [R537]
 \begin{thm}{Caractérisation des symétries}{R537}
@@ -552,7 +593,22 @@ Ainsi, une application $s:E\longrightarrow E$ est la symétrie par rapport à $F
 \renvoipreuve{R541}
 
 % [R551]
-\begin{center}\itshape Figure à extraire : L11, page 19, « lien entre les projections $p$ et $p'$ et la symétrie $s$ (plan $F_1$, droite $F_2$) »\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\filldraw[fill=gray!20,draw=gray] (-2.6,0.2) -- (0.2,1.0) -- (2.8,-0.1) -- (0,-0.9) -- cycle;
+\draw[gray] (0,0) -- (0.77,2.2) node[right] {$F_2$};
+\draw[gray,dashed] (0,0) -- (-0.315,-0.9);
+\draw[gray] (-0.315,-0.9) -- (-0.6,-1.71);
+\node at (-1.6,0.1) {$F_1$};
+\draw[->,thick] (0,0) -- (0.52,1.5) node[left] {$p'(x)$};
+\draw[->,thick] (0,0) -- (-0.52,-1.5) node[left] {$-p'(x)$};
+\draw[->,very thick] (0,0) -- (2.02,1.25) node[right] {$x$};
+\draw[->,thick] (0,0) -- (1.5,-0.25) node[right] {$p(x)$};
+\draw[->,very thick] (0,0) -- (0.98,-1.75) node[right] {$s(x)$};
+\draw[dashed] (0.52,1.5) -- (2.02,1.25) -- (1.5,-0.25) -- (0.98,-1.75) -- (-0.52,-1.5);
+\fill (0,0) circle (1.5pt) node[left] {$0_E$};
+\end{tikzpicture}
+\end{center}
 
 \renvoiexemple{R542}{trois symétries usuelles}
 
@@ -819,7 +875,18 @@ En particulier, si $E$ est de dimension finie $n\geqslant1$, les hyperplans de $
 \renvoipreuve{R604}
 
 % [R613]
-\begin{center}\itshape Figure à extraire : L11, page 21, « hyperplan $H=\mathrm{Ker}\,\varphi$ et droite supplémentaire : $E=H\oplus\mathrm{Vect}(a)$ »\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\filldraw[fill=gray!20,draw=gray] (-2.6,0.2) -- (0.2,1.0) -- (2.8,-0.1) -- (0,-0.9) -- cycle;
+\draw[gray] (0,0) -- (-0.9,1.9);
+\draw[gray,dashed] (0,0) -- (0.43,-0.9);
+\draw[gray] (0.43,-0.9) -- (0.66,-1.4);
+\draw[->,very thick] (0,0) -- (-0.7,1.48) node[left] {$a$};
+\node at (1.4,-0.1) {$H=\mathrm{Ker}\,\varphi$};
+\node[right] at (0.2,1.7) {$E=H\oplus\mathrm{Vect}(a)$};
+\fill (0,0) circle (1.5pt) node[left] {$0_E$};
+\end{tikzpicture}
+\end{center}
 
 \renvoiexemple{R605}{$\R$, hyperplan de $\C$}
 

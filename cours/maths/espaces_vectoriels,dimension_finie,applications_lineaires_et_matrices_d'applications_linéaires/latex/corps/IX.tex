@@ -78,7 +78,18 @@ Alors
 \renvoipreuve{R931}
 
 % [R938]
-\textit{Figure à extraire : L16, page 6, diagramme du changement de bases pour une application linéaire.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node (A) at (0,2.2) {$E,\mathcal{B}'$};
+\node (B) at (3.4,2.2) {$E,\mathcal{B}$};
+\node (C) at (0,0) {$F,\mathcal{C}'$};
+\node (D) at (3.4,0) {$F,\mathcal{C}$};
+\draw[->] (A) -- (B) node[midway,above] {$\mathrm{id}_E,P$};
+\draw[->] (A) -- (C) node[midway,left] {$u,A'$};
+\draw[->] (B) -- (D) node[midway,right] {$u,A$};
+\draw[->] (C) -- (D) node[midway,below] {$\mathrm{id}_F,Q$};
+\end{tikzpicture}
+\end{center}
 
 % [R939]
 \begin{encadre}{Vocabulaire}
@@ -114,7 +125,48 @@ Le rang de $J_r$ vaut $r$.
 \end{defn}
 
 % [R944]
-\textit{Figure à extraire : L13, page 15, schéma par blocs de la matrice $J_r$ de taille $n\times p$.}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node[left] at (-0.75,-1.35) {$J_r=$};
+\node at (0,0) {$1$};
+\node at (0.7,0) {$0$};
+\node at (1.5,0) {$\cdots$};
+\node at (2.6,0) {$\cdots$};
+\node at (3.4,0) {$0$};
+\node at (0,-0.55) {$0$};
+\node at (0.8,-0.55) {$\ddots$};
+\node at (3.4,-0.55) {$\vdots$};
+\node at (1.5,-1.1) {$1$};
+\node at (2.2,-1.1) {$0$};
+\node at (2.8,-1.1) {$\cdots$};
+\node at (3.4,-1.1) {$0$};
+\node at (0,-1.0) {$\vdots$};
+\node at (1.5,-1.65) {$0$};
+\node at (2.2,-1.65) {$0$};
+\node at (2.8,-1.65) {$\cdots$};
+\node at (3.4,-1.65) {$0$};
+\node at (0,-2.0) {$\vdots$};
+\node at (1.5,-2.1) {$\vdots$};
+\node at (2.2,-2.1) {$\vdots$};
+\node at (3.4,-2.1) {$\vdots$};
+\node at (0,-2.7) {$0$};
+\node at (0.75,-2.7) {$\cdots$};
+\node at (1.5,-2.7) {$0$};
+\node at (2.2,-2.7) {$0$};
+\node at (2.8,-2.7) {$\cdots$};
+\node at (3.4,-2.7) {$0$};
+\draw (-0.35,0.3) .. controls (-0.75,-0.5) and (-0.75,-2.2) .. (-0.35,-3);
+\draw (3.75,0.3) .. controls (4.15,-0.5) and (4.15,-2.2) .. (3.75,-3);
+\draw (4.3,0.15) -- (4.45,0.15) -- (4.45,-1.25) -- (4.3,-1.25);
+\node[right] at (4.5,-0.55) {$r$};
+\draw (4.3,-1.5) -- (4.45,-1.5) -- (4.45,-2.85) -- (4.3,-2.85);
+\node[right] at (4.5,-2.17) {$n-r$};
+\draw (-0.15,-3.1) -- (-0.15,-3.25) -- (1.65,-3.25) -- (1.65,-3.1);
+\node[below] at (0.75,-3.3) {$r$};
+\draw (2.05,-3.1) -- (2.05,-3.25) -- (3.55,-3.25) -- (3.55,-3.1);
+\node[below] at (2.8,-3.3) {$p-r$};
+\end{tikzpicture}
+\end{center}
 
 \renvoiexemple{R945}{quelques matrices de ce type}
 
@@ -292,7 +344,16 @@ Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle et $p$ un proje
 Dans la suite, on note $(\Sigma)$ le système linéaire d'écriture matricielle $AX=b$, avec $A\in\mathcal M_{n,p}(\K)$ et $b\in\K^n$ ; on note $(\Sigma_0)$ le système homogène associé $AX=0$.
 
 % [R975]
-\textit{Figure à extraire : L12, page 4, triangle « équation vectorielle, équation matricielle, système d'équations linéaires ».}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node[draw,align=center] (V) at (0,2.2) {Équation\\vectorielle};
+\node[draw,align=center] (M) at (-2.4,0) {Équation\\matricielle};
+\node[draw,align=center] (S) at (2.4,0) {Système\\d'équations\\linéaires};
+\draw[<->] (V) -- (M);
+\draw[<->] (V) -- (S);
+\draw[<->] (M) -- (S);
+\end{tikzpicture}
+\end{center}
 
 % [R976]
 \begin{encadre}{Remarque}

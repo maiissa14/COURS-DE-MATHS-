@@ -37,7 +37,44 @@ Les notions de rang d'une famille de vecteurs et de rang d'une application liné
 En général, une application ne peut que « contracter » son ensemble de définition : si $E$ et $F$ sont de dimension finie, $\mathrm{rg}\,u\le\dim E$ et $\mathrm{rg}\,u\le\dim F$. L'application $u$ est injective si et seulement si $\mathrm{rg}\,u=\dim E$, et surjective si et seulement si $\mathrm{rg}\,u=\dim F$.
 
 % [R619]
-Figure à extraire : L11, page 10, schémas ensemblistes « cas général », « cas injectif » et « cas surjectif » de $E$ envoyé sur $\mathrm{Im}\,u$ dans $F$.
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\begin{scope}[xshift=0cm,yshift=0cm]
+\filldraw[fill=gray!25,draw=black,rounded corners] (0,-0.9) rectangle (1.5,0.9);
+\node at (0.75,0) {$E$};
+\draw[rounded corners] (2.8,-0.9) rectangle (4.8,0.9);
+\filldraw[fill=gray!25,draw=black,rounded corners] (3,-0.45) rectangle (4.1,0.45);
+\node at (3.55,0) {$\mathrm{Im}\,u$};
+\node at (4.45,0) {$F$};
+\draw[->,gray] (1.6,0.54) -- (2.9,0.27);
+\draw[->,gray] (1.6,0.0) -- (2.9,0.0);
+\draw[->,gray] (1.6,-0.54) -- (2.9,-0.27);
+\node at (2.4,-1.35) {cas général};
+\end{scope}
+\begin{scope}[xshift=6cm,yshift=0cm]
+\filldraw[fill=gray!25,draw=black,rounded corners] (0,-0.6) rectangle (1.5,0.6);
+\node at (0.75,0) {$E$};
+\draw[rounded corners] (2.8,-0.9) rectangle (4.8,0.9);
+\filldraw[fill=gray!25,draw=black,rounded corners] (3,-0.6) rectangle (4.1,0.6);
+\node at (3.55,0) {$\mathrm{Im}\,u$};
+\node at (4.45,0) {$F$};
+\draw[->,gray] (1.6,0.36) -- (2.9,0.36);
+\draw[->,gray] (1.6,0.0) -- (2.9,0.0);
+\draw[->,gray] (1.6,-0.36) -- (2.9,-0.36);
+\node at (2.4,-1.35) {cas injectif};
+\end{scope}
+\begin{scope}[xshift=3cm,yshift=-3cm]
+\filldraw[fill=gray!25,draw=black,rounded corners] (0,-0.9) rectangle (1.5,0.9);
+\node at (0.75,0) {$E$};
+\filldraw[fill=gray!25,draw=black,rounded corners] (3,-0.6) rectangle (4.8,0.6);
+\node at (3.9,0) {$F=\mathrm{Im}\,u$};
+\draw[->,gray] (1.6,0.54) -- (2.9,0.36);
+\draw[->,gray] (1.6,0.0) -- (2.9,0.0);
+\draw[->,gray] (1.6,-0.54) -- (2.9,-0.36);
+\node at (2.4,-1.35) {cas surjectif};
+\end{scope}
+\end{tikzpicture}
+\end{center}
 
 % [R620] renvoi
 \renvoiexemple{R620}{rang d'une application de $\R^3$ dans $\R^2$}
