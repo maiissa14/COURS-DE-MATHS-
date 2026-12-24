@@ -1,0 +1,142 @@
+\partieannexe{II}{Sous-espaces vectoriels}
+
+% [R68]
+\preuve{Proposition~\ref{e:R67}}{R68}
+Supposons que $F$ soit un sous-espace vectoriel de $E$. Soient $x,y\in F$ et $\lambda,\mu\in\K$. Par définition, $\lambda x\in F$ et $\mu y\in F$, donc $\lambda x+\mu y\in F$.
+
+Réciproquement, supposons $F$ non vide et, pour tous $x,y\in F$ et $\lambda,\mu\in\K$, $\lambda x+\mu y\in F$.
+\begin{itemize}
+\item Comme $F$ n'est pas vide, on choisit $x,y\in F$ et on pose $\lambda=\mu=0$ : alors $\lambda x+\mu y=0_E\in F$.
+\item Si $x,y\in F$, en posant $\lambda=\mu=1$, on obtient $x+y\in F$.
+\item Si $x\in F$ et $\lambda\in\K$ (pour n'importe quel $y\in F$, avec $\mu=0$), alors $\lambda x\in F$.
+\end{itemize}
+\finpreuve
+
+% [R89]
+\preuve{Théorème~\ref{e:R88} (première preuve)}{R89}
+\begin{itemize}
+\item L'addition étant commutative et associative sur $E$, il en est de même de l'addition induite sur $F$.
+\item Par définition, $0_E\in F$, donc $F$ possède un élément neutre pour $+$.
+\item Pour tout $x\in F$, on a $-x=(-1)\cdot x$, donc par stabilité de $F$ par la loi externe, $-x\in F$ : tout élément de $F$ possède un opposé dans $F$. Ainsi $F$ est un sous-groupe de $E$.
+\item Les quatre propriétés concernant la loi externe, vraies pour les éléments de $E$, le sont \emph{a fortiori} pour les éléments de $F$.
+\end{itemize}
+\finpreuve
+
+% [R90]
+\preuve{Théorème~\ref{e:R88} (deuxième preuve)}{R90}
+Soit $F$ un sous-espace vectoriel d'un espace vectoriel $(E,+,\cdot)$. La stabilité de $F$ pour les deux lois permet de munir cet ensemble d'une loi de composition interne et d'une loi de composition externe, en restreignant à $F$ les opérations définies dans $E$. La commutativité et l'associativité de l'addition, ainsi que les quatre axiomes relatifs à la loi externe, sont vérifiés, car ils sont satisfaits dans $E$, donc en particulier dans $F\subset E$.
+
+L'existence d'un élément neutre découle de la définition d'un sous-espace vectoriel. Il reste à justifier que si $x\in F$, alors son symétrique $-x$ appartient à $F$. Fixons $x\in F$. Comme $x\in E$, il existe dans $E$ un élément $-x$ tel que $x+(-x)=0_E$. Comme $x\in F$, pour $\lambda=-1$, on a $(-1)x\in F$, et ainsi $-x\in F$.
+\finpreuve
+
+% [R99]
+\preuve{Théorème~\ref{e:R98}}{R99}
+Soit $F$ l'ensemble des $X\in\K^p$ solutions de $AX=0$. Vérifions que $F$ est un sous-espace vectoriel de $\K^p$.
+\begin{itemize}
+\item Le vecteur nul appartient à $F$.
+\item Stabilité par addition : si $X$ et $X'$ sont solutions, alors $AX=0$ et $AX'=0$, donc $A(X+X')=AX+AX'=0$ et $X+X'\in F$.
+\item Stabilité par multiplication par un scalaire : si $X$ est solution, alors pour tout $\lambda\in\K$, $A(\lambda X)=\lambda(AX)=\lambda 0=0$, donc $\lambda X\in F$.
+\end{itemize}
+\finpreuve
+
+% [R103]
+\preuve{Proposition~\ref{e:R102}}{R103}
+\begin{itemize}
+\item Comme $0_E\in F_1$ et $0_E\in F_2$, on a $0_E\in F_1\cap F_2$.
+\item Soient $x,y\in F_1\cap F_2$ et $\lambda\in\K$. Les vecteurs $x$ et $y$ appartiennent à $F_1$, sous-espace vectoriel de $E$, donc $\lambda x+y\in F_1$. De même $\lambda x+y\in F_2$. Ainsi $\lambda x+y\in F_1\cap F_2$.
+\end{itemize}
+Par suite, $F_1\cap F_2$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R105]
+\preuve{Proposition~\ref{e:R104}}{R105}
+Posons $F=\bigcap_{i\in I}F_i$.
+\begin{itemize}
+\item Chaque sous-espace vectoriel $F_i$ contient $0_E$, donc leur intersection $F$ aussi.
+\item Soient $(x,y)\in F^2$ et $\lambda\in\K$. Pour tout $i\in I$, on a $x\in F_i$ et $y\in F_i$, donc, comme $F_i$ est un sous-espace vectoriel, $\lambda x+y\in F_i$. Par suite, $\lambda x+y\in F$.
+\end{itemize}
+Ainsi $F$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R111]
+\preuve{Propriété~\ref{e:R113}}{R111}
+\begin{itemize}
+\item Si $F_1\subset F_2$, alors $F_1\cup F_2=F_2$ est évidemment un sous-espace vectoriel. De même, si $F_2\subset F_1$, alors $F_1\cup F_2=F_1$ est un sous-espace vectoriel.
+\item Supposons maintenant $F_1\not\subset F_2$ et $F_2\not\subset F_1$. Comme $F_1\not\subset F_2$, il existe $x\in F_1\setminus F_2$. De même, il existe $y\in F_2\setminus F_1$. Si $x+y$ appartenait à $F_2$, alors, en écrivant $x=(x+y)-y$, on aurait $x\in F_2$, ce qui est faux. Donc $x+y\notin F_2$. On montre de manière symétrique que $x+y\notin F_1$. Ainsi $x+y\notin F_1\cup F_2$. Donc $F_1\cup F_2$ n'est pas stable par somme et n'est pas un sous-espace vectoriel.
+\end{itemize}
+\finpreuve
+
+% [R119]
+\preuve{Proposition~\ref{e:R118}}{R119}
+On note $F$ l'ensemble des combinaisons linéaires de $(v_1,\dots,v_p)$. Par définition, $F\subset E$.
+\begin{itemize}
+\item Le vecteur nul est combinaison linéaire de $v_1,\dots,v_p$ (tous les scalaires nuls).
+\item Soient $x,y\in F$ et $\lambda\in\K$. Il existe $(\lambda_1,\dots,\lambda_p)\in\K^p$ et $(\mu_1,\dots,\mu_p)\in\K^p$ tels que $x=\sum_{k=1}^p\lambda_kv_k$ et $y=\sum_{k=1}^p\mu_kv_k$, et ainsi
+\[\lambda x+y=\lambda\sum_{k=1}^p\lambda_kv_k+\sum_{k=1}^p\mu_kv_k=\sum_{k=1}^p(\lambda\lambda_k+\mu_k)v_k\in F.\]
+\end{itemize}
+Donc $F$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R122]
+\preuve{Proposition~\ref{e:R121}}{R122}
+Un sous-espace vectoriel étant stable par combinaison linéaire, tout sous-espace vectoriel $F$ contenant $v_1,\dots,v_p$ contient toute combinaison linéaire de $(v_1,\dots,v_p)$. Ainsi $\mathrm{Vect}(v_1,\dots,v_p)\subset F$ : c'est le plus petit sous-espace (au sens de l'inclusion) contenant $v_1,\dots,v_p$.
+\finpreuve
+
+% [R131]
+\preuve{Proposition~\ref{e:R130}}{R131}
+Soit $(F_i)_{i\in I}$ la famille de tous les sous-espaces vectoriels de $E$ contenant $A$. Posons $F=\bigcap_{i\in I}F_i$.
+\begin{itemize}
+\item L'ensemble $F$ contient $A$, puisque chaque $F_i$ contient $A$.
+\item D'après la proposition~\ref{e:R104}, $F$ est un sous-espace vectoriel de $E$.
+\item Soit $F'$ un sous-espace vectoriel de $E$ contenant $A$. Par définition de $(F_i)_{i\in I}$, il existe $i_0\in I$ tel que $F'=F_{i_0}$. Par suite, $F$ est inclus dans $F'$.
+\end{itemize}
+Ainsi $F$ est bien le plus petit sous-espace vectoriel contenant $A$.
+\finpreuve
+
+% [R134]
+\preuve{Proposition~\ref{e:R133}}{R134}
+Notons $F$ l'ensemble des combinaisons linéaires d'éléments de $A$. On a évidemment $F\subset E$.
+\begin{itemize}
+\item Le vecteur nul appartient à $F$ (combinaison linéaire de la famille vide, ou d'une famille quelconque de vecteurs de $A$ avec des scalaires tous nuls).
+\item La somme de deux éléments de $F$ est encore une combinaison linéaire d'éléments de $A$.
+\item Le produit d'un élément de $F$ par un scalaire $\lambda$ est encore une combinaison linéaire d'éléments de $A$ (on multiplie tous les scalaires par $\lambda$).
+\end{itemize}
+Ainsi $F$ est un sous-espace vectoriel de $E$. De plus, pour tout $v\in A$, $v=1\cdot v$, donc $A\subset F$. Enfin, soit $F'$ un sous-espace vectoriel de $E$ contenant $A$ : $F'$ étant stable par combinaison linéaire, $F\subset F'$. Donc $F$ est le plus petit sous-espace vectoriel de $E$ contenant $A$, c'est-à-dire $\mathrm{Vect}\,A$.
+\finpreuve
+
+% [R145]
+\preuve{Proposition~\ref{e:R144}}{R145}
+\begin{itemize}
+\item Par définition, $F_1+F_2\subset E$. Le vecteur nul appartient à $F_1$ et à $F_2$ et $0_E=0_E+0_E$, donc $0_E\in F_1+F_2$.
+\item Soient $x,x'\in F_1+F_2$ et $\lambda\in\K$. Il existe $(y,z)\in F_1\times F_2$ et $(y',z')\in F_1\times F_2$ tels que $x=y+z$ et $x'=y'+z'$. Alors
+\[\lambda x+x'=\lambda(y+z)+(y'+z')=(\lambda y+y')+(\lambda z+z').\]
+Or $\lambda y+y'\in F_1$ et $\lambda z+z'\in F_2$, donc $\lambda x+x'\in F_1+F_2$. Ainsi $F_1+F_2$ est un sous-espace vectoriel de $E$.
+\item On a $F_1\subset F_1+F_2$ : si $y\in F_1$, alors $y=y+0_E$ avec $y\in F_1$ et $0_E\in F_2$. De même $F_2\subset F_1+F_2$.
+\item Soit $F$ un sous-espace vectoriel contenant $F_1$ et $F_2$. Soit $x\in F_1+F_2$ : il existe $(y,z)\in F_1\times F_2$ tel que $x=y+z$. Par hypothèse, $y\in F$ et $z\in F$, donc $x=y+z\in F$. D'où $F_1+F_2\subset F$.
+\end{itemize}
+\finpreuve
+
+% [R157]
+\preuve{Proposition~\ref{e:R156}}{R157}
+\begin{itemize}
+\item (i) $\Rightarrow$ (ii). Supposons $F_1$ et $F_2$ en somme directe et soit $(y,z)\in F_1\times F_2$ tel que $y+z=0_E$. Alors $y+z=0_E=0_E+0_E$, avec $0_E\in F_1$ et $0_E\in F_2$. L'unicité de la décomposition de $0_E$ implique $(y,z)=(0_E,0_E)$.
+\item (ii) $\Rightarrow$ (iii). Supposons (ii) et soit $x\in F_1\cap F_2$. Alors $-x\in F_1\cap F_2$ et $x+(-x)=0_E$ avec $x\in F_1$ et $-x\in F_2$, donc $x=0_E$. Ainsi $F_1\cap F_2\subset\{0_E\}$ ; l'inclusion réciproque est immédiate, d'où $F_1\cap F_2=\{0_E\}$.
+\item (iii) $\Rightarrow$ (i). Supposons $F_1\cap F_2=\{0_E\}$. Soit $x\in F_1+F_2$ ayant deux décompositions $x=y+z=y'+z'$, avec $y,y'\in F_1$ et $z,z'\in F_2$. Alors $y-y'\in F_1$ et $z'-z\in F_2$, donc $y-y'=z'-z\in F_1\cap F_2$. Ainsi $y-y'=z'-z=0_E$, d'où $y=y'$ et $z=z'$ : la décomposition est unique.
+\end{itemize}
+\finpreuve
+
+% [R165]
+\preuve{Proposition~\ref{e:R164} (première preuve)}{R165}
+L'équivalence de (i), (ii) et (iii) est évidente avec les définitions. L'équivalence de (iv) avec les autres est une conséquence de la proposition~\ref{e:R156}.
+\finpreuve
+
+% [R166]
+\preuve{Proposition~\ref{e:R164} (deuxième preuve)}{R166}
+On démontre que $E=F_1\oplus F_2$ (au sens $E=F_1+F_2$ et $F_1\cap F_2=\{0_E\}$) si et seulement si tout $x\in E$ se décompose de manière unique.
+\begin{itemize}
+\item Supposons $E=F_1\oplus F_2$. Soit $x\in E$, avec $x=y+z=y'+z'$, où $y,y'\in F_1$ et $z,z'\in F_2$. Alors $y-y'=z'-z$. Comme $F_1$ est un sous-espace vectoriel, $y-y'\in F_1$ ; comme $F_2$ en est un, $z'-z\in F_2$. Donc $y-y'=z'-z\in F_1\cap F_2=\{0_E\}$, d'où $y=y'$ et $z=z'$.
+\item Supposons que tout $x\in E$ se décompose de manière unique. Montrons $F_1\cap F_2=\{0_E\}$ : si $x\in F_1\cap F_2$, il s'écrit de deux manières comme somme d'un élément de $F_1$ et d'un élément de $F_2$,
+\[x=0_E+x\qquad\text{et}\qquad x=x+0_E.\]
+Par unicité de la décomposition, $x=0_E$. Quant à $F_1+F_2=E$, il n'y a rien à prouver puisque, par hypothèse, tout $x\in E$ se décompose en $x=y+z$ avec $y\in F_1$ et $z\in F_2$.
+\end{itemize}
+\finpreuve

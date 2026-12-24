@@ -1,0 +1,89 @@
+\partieannexe{II}{Sous-espaces vectoriels}
+
+% [R75]
+\begin{methode}{Démontrer qu'un ensemble est stable par combinaison linéaire}{R75}
+\seraccrocheA{II.A.1}
+\Pour démontrer qu'un ensemble $F$ est stable par combinaison linéaire :
+\begin{enumerate}
+\item prendre deux éléments $x$ et $y$ de $F$ et écrire immédiatement ce que cela signifie ;
+\item prendre deux scalaires $\lambda,\mu$ de $\K$ et former la combinaison linéaire, à laquelle il est utile de donner un nom, par exemple $z=\lambda x+\mu y$ ;
+\item démontrer que $z\in F$ (il peut être utile d'écrire, même au brouillon, ce que signifie $z\in F$).
+\end{enumerate}
+\end{methode}
+
+% [R76]
+\begin{methode}{Montrer qu'une partie est un sous-espace vectoriel}{R76}
+\seraccrocheA{II.A.1}
+\Pour montrer qu'une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$, le plus souvent on applique la définition :
+\begin{enumerate}
+\item vérifier que $F\subset E$ et que $F$ est non vide (il suffit de vérifier que $0_E\in F$) ;
+\item montrer que $F$ est stable par combinaison linéaire : pour $(x,y)\in F^2$ et $(\lambda,\mu)\in\K^2$ arbitraires, vérifier que $\lambda x+\mu y\in F$. On peut se contenter de vérifier que $\lambda x+y\in F$ pour tous $x,y\in F$ et $\lambda\in\K$.
+\end{enumerate}
+Autres voies : montrer que $F$ est le sous-espace engendré par une partie de $E$ (très efficace quand on connaît un paramétrage de $F$) ; que $F$ est une intersection de sous-espaces vectoriels ; une somme de sous-espaces vectoriels ; l'image ou le noyau d'une application linéaire.
+\end{methode}
+
+% [R77]
+\begin{methode}{Montrer qu'une partie n'est pas un sous-espace vectoriel}{R77}
+\seraccrocheA{II.A.1}
+\Pour démontrer qu'une partie $F$ de $E$ \textbf{n'est pas} un sous-espace vectoriel de $E$, on regarde si le vecteur nul appartient à $F$ :
+\begin{itemize}
+\item si $0_E\notin F$, on conclut que $F$ n'est pas un sous-espace vectoriel de $E$ ;
+\item si $0_E\in F$, on cherche une combinaison linéaire de deux vecteurs \textbf{fixés} $x$ et $y$ de $F$, la plus simple possible, qui n'est pas dans $F$.
+\end{itemize}
+\end{methode}
+
+% [R91]
+\begin{methode}{Montrer qu'un ensemble est un espace vectoriel}{R91}
+\seraccrocheA{II.A.2}
+\Pour démontrer qu'un ensemble $F$ est un $\K$-espace vectoriel, on a rarement recours à la définition axiomatique ; dans la très grande majorité des cas :
+\begin{enumerate}
+\item trouver un espace vectoriel de référence $E$ contenant $F$ ;
+\item montrer que $F$ est un sous-espace vectoriel de $E$ (trois propriétés à vérifier au lieu de huit).
+\end{enumerate}
+En dernier recours, on utilise la définition : les quatre propriétés de l'addition (associativité, commutativité, élément neutre, opposés) et les quatre propriétés de la multiplication par un scalaire (associativité mixte, les deux distributivités, $1\cdot x=x$).
+\end{methode}
+
+% [R100]
+\begin{methode}{Reconnaître un sous-espace vectoriel de référence}{R100}
+\seraccrocheA{II.A.3}
+\Pour gagner du temps, reconnaître les sous-espaces vectoriels classiques, qui sont donc des espaces vectoriels sur $\K$ :
+\begin{itemize}
+\item $\K_n[X]$, les polynômes de degré au plus $n$ (sous-espace de $\K[X]$) ;
+\item $\mathcal{C}^n(X,\K)$, les fonctions de classe $\mathcal{C}^n$ sur l'intervalle $X$ à valeurs dans $\K$.
+\end{itemize}
+\end{methode}
+
+% [R107]
+\begin{methode}{Écrire une partie comme une intersection de sous-espaces vectoriels}{R107}
+\seraccrocheA{II.B.1}
+\Pour démontrer qu'un ensemble $F$ est un sous-espace vectoriel de $E$, on peut démontrer que $F$ est l'intersection de sous-espaces vectoriels de $E$.
+\end{methode}
+
+% [R126]
+\begin{methode}{Écrire une partie comme un sous-espace engendré}{R126}
+\seraccrocheA{II.C.1}
+\Pour montrer qu'une partie $F$ de $E$ est un sous-espace vectoriel de $E$, on peut montrer que $F$ est engendré par une famille finie de vecteurs de $E$ :
+\begin{enumerate}
+\item prendre un vecteur quelconque de $F$ (en utilisant un paramétrage de $F$ quand on en connaît un) ;
+\item le décomposer comme combinaison linéaire de vecteurs fixes de $E$ ;
+\item vérifier qu'on obtient ainsi tous les éléments de $F$, et conclure que $F=\mathrm{Vect}(v_1,\dots,v_p)$.
+\end{enumerate}
+\end{methode}
+
+% [R158]
+\begin{methode}{Montrer qu'une somme est directe}{R158}
+\seraccrocheA{II.D.2}
+\Pour démontrer que $F_1$ et $F_2$ sont en somme directe, on prouve souvent $F_1\cap F_2=\{0_E\}$. Comme $F_1\cap F_2$, sous-espace vectoriel, contient $0_E$, il suffit de montrer $F_1\cap F_2\subset\{0_E\}$, c'est-à-dire :
+\[\forall x\in E,\quad x\in F_1\cap F_2\implies x=0_E.\]
+\end{methode}
+
+% [R172]
+\begin{methode}{Montrer que deux sous-espaces sont supplémentaires}{R172}
+\seraccrocheA{II.D.3}
+\Pour démontrer $E=F_1\oplus F_2$, deux pistes :
+\begin{itemize}
+\item \textbf{avec la définition} : montrer que $F_1\cap F_2=\{0_E\}$ (prendre $x\in F_1\cap F_2$ arbitraire et montrer $x=0_E$), puis que $F_1+F_2=E$ (prendre $x\in E$ arbitraire et « deviner » une décomposition $x=y+z$ avec $y\in F_1$, $z\in F_2$) ;
+\item \textbf{par analyse-synthèse} : montrer que tout $x\in E$ s'écrit de manière unique $x=y+z$ avec $y\in F_1$ et $z\in F_2$. L'analyse fournit l'unicité (la somme est donc directe), la synthèse l'existence ($F_1+F_2=E$).
+\end{itemize}
+Une autre méthode, utilisant la dimension, sera vue plus loin.
+\end{methode}
