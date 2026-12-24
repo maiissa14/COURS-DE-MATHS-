@@ -1,17 +1,17 @@
 # Partie V : lignes du tableau
 
 | R65 | Matrice 3×3 de L3 (exemple 2.2.1) : 4 valeur propre par deux vecteurs évidents, puis -1 par la trace et recherche de E_(-1) | exemple | L3:p16,24 | V.A.3 | garder L3 ; ERREURS L3 p.24 ; placé après la formule de la trace (R157) |
-| R147 | Endomorphisme trigonalisable : il existe une base où sa matrice est triangulaire ; base de trigonalisation, u(e_k) dans Vect(e_1,…,e_k) (sup) ou Vect(e_k,…,e_n) (inf) | définition | L3:p16,L4:p9,L5:p7,L8:p6 | V.A.1 | contradiction C2 (triangulaire, ou triangulaire supérieure seulement) |
-| R148 | Matrice trigonalisable (sur K) : semblable à une matrice triangulaire, A = PTP^(-1) | définition | L3:p17,L4:p9,L5:p8,L8:p6 | V.A.1 | mixte ; contradiction C2 ; préciser le corps (L8) |
+| R147 | Endomorphisme trigonalisable : il existe une base où sa matrice est triangulaire ; base de trigonalisation, u(e_k) dans Vect(e_1,…,e_k) (sup) ou Vect(e_k,…,e_n) (inf) | définition | L3:p16,L4:p9,L5:p7,L8:p6,L9:p24 | V.A.1 | contradiction C2 (triangulaire, ou triangulaire supérieure seulement) |
+| R148 | Matrice trigonalisable (sur K) : semblable à une matrice triangulaire, A = PTP^(-1) | définition | L3:p17,L4:p9,L5:p8,L8:p6,L9:p24 | V.A.1 | mixte ; contradiction C2 ; préciser le corps (L8) |
 | R149 | Diagonalisable entraîne trigonalisable, réciproque fausse | propriété | L3:p16,L8:p6 | V.A.1 | mixte ; contre-exemple : R163 |
 | R150 | Les coefficients diagonaux d'une matrice triangulaire semblable à A (ou de T = Mat_B(u)) sont les valeurs propres avec multiplicité | remarque + preuve | L3:p17,L5:p8,L4:p9 | V.A.1 | mixte ; preuve courte de L3 |
-| R151 | A trigonalisable si et seulement si l'endomorphisme canoniquement associé l'est, si et seulement si tout endomorphisme de matrice A l'est | proposition | L3:p17,L5:p8,L8:p7 | V.A.1 | garder L8 |
-| R152 | u (ou A) est trigonalisable si et seulement si son polynôme caractéristique est scindé sur K | théorème | L3:p16-17,L4:p9,L5:p7,L8:p6-7 | V.A.2 | mixte ; endomorphisme et matrice ; énoncé au programme, preuve : R153 |
-| R153 | Preuve de la caractérisation des endomorphismes trigonalisables (récurrence sur la dimension) | preuve | L4:p9 | V.A.2 | démonstration HP PT/PTSI (« La démonstration est hors programme ») ; garder L4 en entier ; ERREUR L4 p.9 (M au lieu de M') |
-| R154 | Tout endomorphisme d'un C-espace vectoriel de dimension finie, toute matrice de M_n(C), est trigonalisable | corollaire + preuve | L3:p17,L4:p9,L5:p7-8,L8:p6-7 | V.A.2 | mixte ; preuve L3 (d'Alembert-Gauss) ; compléter « de dimension finie » (oublié dans L3) |
+| R151 | A trigonalisable si et seulement si l'endomorphisme canoniquement associé l'est, si et seulement si tout endomorphisme de matrice A l'est | proposition | L3:p17,L5:p8,L8:p7,L9:p25 | V.A.1 | garder L8 |
+| R152 | u (ou A) est trigonalisable si et seulement si son polynôme caractéristique est scindé sur K | théorème | L3:p16-17,L4:p9,L5:p7,L8:p6-7,L9:p26 | V.A.2 | mixte ; endomorphisme et matrice ; énoncé au programme, preuve : R153 |
+| R153 | Preuve de la caractérisation des endomorphismes trigonalisables (récurrence sur la dimension) | preuve | L4:p9,L9:p26 | V.A.2 | démonstration HP PT/PTSI (« La démonstration est hors programme ») ; garder L4 en entier ; ERREUR L4 p.9 (M au lieu de M') |
+| R154 | Tout endomorphisme d'un C-espace vectoriel de dimension finie, toute matrice de M_n(C), est trigonalisable | corollaire + preuve | L3:p17,L4:p9,L5:p7-8,L8:p6-7,L9:p27 | V.A.2 | mixte ; preuve L3 (d'Alembert-Gauss) ; compléter « de dimension finie » (oublié dans L3) |
 | R155 | Méthode : prouver qu'une matrice est trigonalisable | méthode | L8:p13 | V.A.2 | garder L8 |
 | R156 | A = (3 a ; 2 1) : trigonalisable et non diagonalisable si et seulement si a = -1/2 | exemple | L8:p13-14 | V.A.2 | garder L8 |
-| R157 | χ_u scindé : tr(u) = somme des m_i λ_i et det(u) = produit des λ_i^(m_i) ; de même pour A | propriété + preuves | L3:p17,L4:p10,L5:p7-8,L8:p6-7 | V.A.3 | mixte ; première preuve L3 (base de trigonalisation), deuxième preuve L4 (développement et identification) ; ERREUR L3 p.17 (χ_u au lieu de χ_A) |
+| R157 | χ_u scindé : tr(u) = somme des m_i λ_i et det(u) = produit des λ_i^(m_i) ; de même pour A | propriété + preuves | L3:p17,L4:p10,L5:p7-8,L8:p6-7,L9:p17 | V.A.3 | mixte ; première preuve L3 (base de trigonalisation), deuxième preuve L4 (développement et identification) ; ERREUR L3 p.17 (χ_u au lieu de χ_A) |
 | R158 | M dans M_n(C) : tr(M^k) = somme des m_λ(M) λ^k pour tout k | propriété | L4:p10 | V.A.3 | garder L4 (conséquence de la trigonalisabilité) |
 | R159 | Trigonalisation en dimension 2 : cas λ_1 ≠ λ_2, cas λ double diagonalisable (u = λ id), cas λ double non diagonalisable (forme (λ 1 ; 0 λ)) | méthode + preuve | L4:p10 | V.B.1 | garder L4 ; HP PT/PTSI (« Aucune technique de trigonalisation effective n'est au programme ») |
 | R160 | Trigonalisation en dimension 3 : discussion selon les valeurs propres et dim E_λ | méthode + preuve | L4:p10-11 | V.B.2 | garder L4 ; HP PT/PTSI (trigonalisation effective) ; ERREUR L4 p.11 (λ_1 et λ_2 au lieu de λ dans le cas de la racine triple) ; le cas dim E_λ = 1 (racine triple) est annoncé mais non traité |
@@ -23,8 +23,21 @@
 | R166 | Matrice 3×3 nilpotente de L4 | exemple | L4:p11 | V.C.1 | garder L4 ; seulement « elle est nilpotente » : la question sur l'indice n'est pas corrigée (écartée) |
 | R167 | L'indice de nilpotence est au plus dim E, donc u^n = 0 | proposition + preuve | L4:p11-12,L2:p6 | V.C.1 | garder L4 ; L2 retrouve le résultat par Cayley-Hamilton |
 | R168 | Indice maximal n : base (u^(n-1)(x), …, u(x), x) et matrice avec des 1 au-dessus de la diagonale, non diagonalisable | remarque | L4:p12 | V.C.1 | garder L4 |
-| R169 | u nilpotent si et seulement si u est trigonalisable et 0 est sa seule valeur propre ; en particulier χ_u = X^n | proposition + preuve | L4:p12,L7:p10,L5:p8 | V.C.2 | garder L4 ; préciser « seule valeur propre » avec χ_u = X^n ; répond au mini-exercice 4 de L7 p.10 |
-| R170 | Une matrice de M_n(C) est nilpotente si et seulement si χ_M = X^n | proposition | L2:p6 | V.C.2 | garder L2 ; preuve L2 : R171 |
+| R169 | u nilpotent si et seulement si u est trigonalisable et 0 est sa seule valeur propre ; en particulier χ_u = X^n | proposition + preuve | L4:p12,L7:p10,L5:p8,L9:p29 | V.C.2 | garder L4 ; préciser « seule valeur propre » avec χ_u = X^n ; répond au mini-exercice 4 de L7 p.10 |
+| R170 | Une matrice de M_n(C) est nilpotente si et seulement si χ_M = X^n | proposition | L2:p6,L9:p29 | V.C.2 | garder L2 ; preuve L2 : R171 |
+| R318 | La matrice de u dans (e_1, …, e_n) est triangulaire supérieure si et seulement si chaque Vect(e_1, …, e_i) est stable par u ; u est trigonalisable si et seulement s'il existe des sous-espaces stables emboîtés F_0, …, F_n avec dim F_i = i | propriété | L9:p24 | V.A.1 | garder L9 (« interprétation géométrique ») ; justification comprise dans le texte |
+| R319 | Trigonaliser sous forme triangulaire inférieure revient au même : prendre la base (e_n, …, e_1) ; ce n'est pas la transposée | remarque | L9:p25 | V.A.1 | garder L9 ; C2 : montre que les deux définitions sont équivalentes |
+| R320 | Preuve de R151 : celle de R114 en remplaçant « diagonale » par « triangulaire supérieure » | preuve | L9:p25 | V.A.1 | preuve de R151, jusqu'ici sans preuve ; preuve modèle L9 p.18 (R114) |
+| R321 | Si χ_u est scindé, on peut choisir l'ordre des valeurs propres sur la diagonale de la matrice triangulaire | remarque | L9:p26 | V.A.2 | garder L9 (« en adaptant la démonstration » de R153) |
+| R322 | A est trigonalisable si et seulement si sa transposée l'est | propriété + preuve | L9:p27 | V.A.2 | garder L9 (exemple 40) ; même polynôme caractéristique (R73) |
+| R323 | u trigonalisable et F stable par u : l'induit u_F est trigonalisable | propriété + preuve | L9:p27 | V.A.2 | garder L9 (exemple 41) ; preuve par R107 ; compléter : F ≠ {0_E} |
+| R324 | Matrice 3×3 (0 3 3 ; -1 8 6 ; 2 -14 -10) : χ = X(X+1)^2, trigonalisable et non diagonalisable | exemple | L9:p27 | V.A.2 | garder L9 (exemple 42, première partie) |
+| R325 | Même matrice : trigonalisation, base (u, v, w), T = (0 0 2 ; 0 -1 -1 ; 0 0 -1) | exemple | L9:p27-28 | V.B.2 | garder L9 (exemple 42, suite de R324) ; HP PT/PTSI (trigonalisation effective) ; vecteurs u, v, w renommés Y_1, Y_2, Y_3 |
+| R326 | Méthode : trigonaliser un endomorphisme en complétant un vecteur propre en une base, puis en trigonalisant le bloc de taille n-1 ; variante avec une base de E_λ(u) | méthode | L9:p25 | V.B.3 | garder L9 ; HP PT/PTSI (trigonalisation effective) ; bloc A renommé A' |
+| R327 | Un endomorphisme nilpotent n'a que 0 pour valeur propre, en dimension quelconque ; 0 est valeur propre si E ≠ {0_E} | propriété + preuve | L9:p3 | V.C.2 | garder L9 ; preuve directe par u^k(x) = λ^k x |
+| R328 | Une matrice est nilpotente si et seulement si elle est semblable à une matrice triangulaire supérieure stricte ; en particulier, toute matrice triangulaire supérieure stricte est nilpotente | proposition + preuve | L9:p29 | V.C.2 | garder L9 ; traduction matricielle de R169 |
+| R329 | En dimension n, un endomorphisme (une matrice de M_n(K)) est nilpotent si et seulement si son polynôme caractéristique est X^n | corollaire + preuve | L9:p29 | V.C.2 | garder L9 ; étend R170 (énoncé sur C) à K et aux endomorphismes ; reformulation de R169 et R152 |
+| R330 | Un endomorphisme nilpotent (une matrice nilpotente) n'est diagonalisable que s'il est nul | propriété + preuve | L9:p20 | V.C.2 | garder L9 (exemple 28) ; conséquence de R135 |
 
 # Passages sources
 
@@ -553,3 +566,265 @@ En particulier, on a :
 $$AX_3=P\begin{pmatrix}a\\b\\1\end{pmatrix}\iff\begin{pmatrix}0\\1\\-1\end{pmatrix}=\begin{pmatrix}a+b+1\\b\\a+b\end{pmatrix}.$$
 On en déduit que $b=1$ et $a=-2$ et par conséquent :
 $$P^{-1}AP=\begin{pmatrix}1&0&-2\\0&2&1\\0&0&1\end{pmatrix}.$$
+
+## L9 p. 3
+**Endomorphismes nilpotents.** Un endomorphisme nilpotent $u$ n'admet que $0$ pour valeur propre. En effet, si $\lambda$ est une valeur propre de $u$ et $x$ un vecteur propre associé, on a $u(x) = \lambda x$, et par une récurrence immédiate : $\forall k \in \mathbb{N}\ \ u^k(x) = \lambda^k x$.
+En prenant $k$ tel que $u^k = 0$, cela donne $\lambda^k = 0$ puisque $x \neq 0$, donc $\lambda = 0$.
+Réciproquement, si $E \neq \{0\}$, $0$ est valeur propre de $u$ puisqu'un endomorphisme nilpotent est alors non injectif.
+
+**Ex. 2.** Soit $E = \mathcal{C}^\infty(\mathbb{R}, \mathbb{K})$, avec $\mathbb{K} = \mathbb{R}$ ou $\mathbb{K} = \mathbb{C}$. Déterminons les valeurs propres et les sous-espaces propres de la dérivation $D \in \mathcal{L}(E)$.
+Un scalaire $\lambda$ est valeur propre de $D$ si, et seulement si, l'équation $f' = \lambda f$ a une solution non nulle dans $E$. Or les solutions de l'équation différentielle $y' = \lambda y$ sont les éléments de la droite vectorielle engendrée par la fonction non nulle $e_\lambda : t \mapsto \exp(\lambda t)$.
+En conclusion, tout $\lambda \in \mathbb{K}$ est valeur propre de $D$ et $E_\lambda(D) = \mathrm{Vect}(e_\lambda)$.
+
+**Ex. 3.** Soit $E = \mathbb{K}^{\mathbb{N}}$. Déterminons les éléments propres de $T \in \mathcal{L}(E)$ défini par :
+$$T\big((u_n)_{n\in\mathbb{N}}\big) = (v_n)_{n\in\mathbb{N}} \quad\text{avec}\quad \forall n \in \mathbb{N}\ \ v_n = u_{n+1}.$$
+Un scalaire $\lambda$ est valeur propre de $T$ si, et seulement si, l'équation $T(u) = \lambda u$ a une solution non nulle dans $E$. Or $T(u) = \lambda u$ équivaut à :
+$$\forall n \in \mathbb{N}\quad u_{n+1} = \lambda u_n,$$
+donc $E_\lambda(T)$ est l'ensemble des suites géométriques de raison $\lambda$.
+En conclusion, tout $\lambda \in \mathbb{K}$ est valeur propre de $T$, le sous-espace propre associé étant la droite vectorielle engendrée par la suite géométrique $(\lambda^n)_{n\in\mathbb{N}}$.
+Rappelons que, pour $\lambda = 0$, on a $(\lambda^n)_{n\in\mathbb{N}} = (\delta_{0,n})_{n\in\mathbb{N}} = (1, 0, 0, \ldots)$.
+
+**Ex. 4.** Soit $E = \mathbb{K}[X]$ et $u \in \mathcal{L}(E)$ défini par $u(P) = XP$.
+Un scalaire $\lambda$ est valeur propre de $u$ si, et seulement si, l'équation $XP = \lambda P$ a une solution non nulle dans $E$.
+Or, pour $P \neq 0$, on a :
+$$\deg(XP) = 1 + \deg(P) \in \mathbb{N} \quad\text{et}\quad \deg(\lambda P) = \begin{cases} \deg(P) & \text{si } \lambda \neq 0 \\ -\infty & \text{si } \lambda = 0, \end{cases}$$
+ce qui rend l'égalité $XP = \lambda P$ impossible puisque $\deg(\lambda P) < \deg(XP)$.
+En conclusion, $u$ n'a pas de valeur propre.
+
+### 2 Propriétés
+
+**Proposition 1**
+Si deux endomorphismes commutent, les sous-espaces propres de l'un sont stables par l'autre. (Démonstration page 123)
+
+Le résultat suivant est immédiat par définition d'un sous-espace propre.
+
+## L9 p. 17
+**Ex. 22.** La diagonale d'une matrice triangulaire constitue une liste de ses valeurs propres, comptées avec leur ordre de multiplicité.
+
+- Bien sûr, la liste $(\mu_1, \ldots, \mu_s)$ est formée des $\lambda_1, \ldots, \lambda_p$ répétés autant de fois que leur multiplicité, c'est-à-dire, à l'ordre près :
+$$(\mu_1, \ldots, \mu_s) = (\underbrace{\lambda_1, \ldots, \lambda_1}_{m(\lambda_1)\text{ fois}}, \ldots\ldots, \underbrace{\lambda_p, \ldots, \lambda_p}_{m(\lambda_p)\text{ fois}}).$$
+  On a donc :
+$$s = m(\lambda_1) + \cdots + m(\lambda_p).$$
+- Si $\chi_u$ est scindé, alors on a $s = n$ et :
+$$\chi_u = \prod_{k=1}^{p}(X - \lambda_k)^{m(\lambda_k)} = \prod_{i=1}^{n}(X - \mu_i).$$
+
+**Proposition 22**
+Si $\chi_u = \prod_{i=1}^{n}(X - \mu_i)$ est scindé, alors :
+$$\mathrm{tr}\,u = \sum_{i=1}^{n}\mu_i \quad\text{et}\quad \det u = \prod_{i=1}^{n}\mu_i.$$
+
+**Démonstration.** C'est une conséquence des relations entre les coefficients et les racines d'un polynôme scindé, puisque :
+$$\chi_u = X^n - (\mathrm{tr}\,u)\,X^{n-1} + \cdots + (-1)^n\det u.\quad □$$
+
+**Autre formulation** Si $\mathrm{Sp}(u) = \{\lambda_1, \ldots, \lambda_p\}$, avec $\lambda_1, \ldots, \lambda_p$ distincts deux à deux :
+$$\mathrm{tr}\,u = \sum_{i=1}^{p} m(\lambda_i)\lambda_i \quad\text{et}\quad \det u = \prod_{i=1}^{p}\lambda_i^{m(\lambda_i)}.$$
+
+**Remarques**
+- Tout endomorphisme d'un espace vectoriel complexe de dimension finie a un polynôme caractéristique scindé puisque tout polynôme non nul de $\mathbb{C}[X]$ est scindé.
+- Il existe des endomorphismes d'espace vectoriel réel de dimension finie dont le polynôme caractéristique n'est pas scindé.
+  Par exemple, la rotation d'angle $\theta \not\equiv 0\ [\pi]$ du plan euclidien $\mathbb{R}^2$, de matrice, dans la base canonique :
+$$R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$$
+  a pour polynôme caractéristique :
+$$X^2 - 2X\cos\theta + 1.$$
+  Il n'est donc pas scindé sur $\mathbb{R}$, puisque ses racines $e^{i\theta}$ et $e^{-i\theta}$ sont non réelles.
+
+## L9 p. 20
+**Corollaire 27**
+Il y a équivalence entre :
+- (i) la matrice $A$ est diagonalisable,
+- (ii) $\displaystyle\bigoplus_{\lambda\in\mathrm{Sp}(A)} E_\lambda(A) = \mathbb{K}^n$,
+- (iii) $\displaystyle\sum_{\lambda\in\mathrm{Sp}(A)} \dim E_\lambda(A) = n$. [Exo 3.15]
+
+**Ex. 26.** Un projecteur $p$ de $E$ est diagonalisable.
+- Si $p = 0$ ou $p = \mathrm{Id}_E$, c'est immédiat.
+- Sinon, on sait que $\mathrm{Sp}(p) = \{0, 1\}$ et l'on a $E_0(p) \oplus E_1(p) = E$.
+
+L'exemple 31 de la page suivante montre comment éviter de traiter les cas particuliers.
+
+**Ex. 27.** Soit $u \in \mathcal{L}(E)$ admettant $\lambda$ pour unique valeur propre. Alors $u$ est diagonalisable si, et seulement si, le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si, et seulement si, $u = \lambda\,\mathrm{Id}_E$.
+De même, lorsque $A \in \mathcal{M}_n(\mathbb{K})$ admet $\lambda$ pour unique valeur propre, elle est diagonalisable si, et seulement si, son endomorphisme canoniquement associé est égal à $\lambda\,\mathrm{Id}_{\mathbb{K}^n}$, c'est-à-dire si, et seulement si, $A = \lambda I_n$.
+
+**Ex. 28.** En particulier un endomorphisme nilpotent (respectivement une matrice nilpotente) n'est diagonalisable que s'il (elle) est nul(le).
+
+**Ex. 29.** De même, si $A \in \mathcal{M}_n(\mathbb{K})$ est triangulaire de termes diagonaux tous égaux à $\lambda$, alors son polynôme caractéristique est égal à $(X - \lambda)^n$. La matrice $A$ admet donc $\lambda$ pour unique valeur propre ; elle n'est par conséquent diagonalisable que si $A = \lambda I_n$.
+
+**Remarque** Les sous-espaces propres étant en somme directe, la somme de leurs dimensions est majorée par la dimension de $E$.
+
+**Point méthode** Pour montrer qu'un endomorphisme d'un espace vectoriel de dimension $n$, ou une matrice de taille $n$, est diagonalisable, il suffit de montrer que la somme des dimensions de ses sous-espaces propres est supérieure ou égale à $n$.
+
+**Ex. 30.** Considérons la matrice complexe $A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & k & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}$.
+Notons $u$ l'endomorphisme de $\mathbb{C}^4$ associé à la matrice $A$ dans la base canonique $(e_1, e_2, e_3, e_4)$.
+Par lecture de la matrice $A$, une base de l'image de $u$ est $(e_2, e_0)$, où $e_0 = e_1 + ke_2 + e_3 + e_4$.
+Dans une base de $\mathbb{C}^4$ obtenue en complétant $(e_2, e_0)$, l'endomorphisme $u$ a pour matrice :
+$$M = \left(\begin{array}{cc|c} 0 & 3 & * \\ 1 & k & \\ \hline \multicolumn{2}{c|}{0} & 0 \end{array}\right),$$
+donc le polynôme caractéristique de $u$ est $X^2(X^2 - kX - 3)$.
+
+## L9 p. 24
+**Proposition 32** [Exo 3.16]
+Soit $u \in \mathcal{L}(E)$ diagonalisable et $F$ un sous-espace vectoriel de $E$ stable par $u$. L'endomorphisme induit par $u$ sur $F$ est alors diagonalisable.
+
+**Démonstration.** D'après le théorème 30, $u$ admet un polynôme annulateur $P$ scindé à racines simples. Il est clair que $P(u_F) = 0$, donc, d'après le même théorème, $u_F$ est diagonalisable. □
+
+**Ex. 38.** Retrouvons que si la matrice $M = \begin{pmatrix} A & C \\ 0 & B \end{pmatrix}$ de l'exemple 37 de la page ci-contre est diagonalisable, alors $A$ et $B$ sont diagonalisables.
+- La matrice $A \in \mathcal{M}_p(\mathbb{K})$ représente l'endomorphisme induit, sur le sous-espace vectoriel engendré par les $p$ premiers vecteurs de la base canonique, par l'endomorphisme canoniquement associé à $M$. Donc, par la proposition 32, elle est diagonalisable.
+- Pour $B$, ce n'est pas aussi facile car elle n'est pas directement la matrice d'un endomorphisme induit. Mais on peut faire le même raisonnement que précédemment avec la transposée $M^T = \begin{pmatrix} A^T & 0 \\ C^T & B^T \end{pmatrix}$ pour montrer que $B^T$ est diagonalisable et utiliser le résultat de l'exemple 35 de la page ci-contre.
+
+## IV Trigonalisation
+Dans cette section, $u \in \mathcal{L}(E)$ où $E$ est supposé de dimension finie $n$, et $A \in \mathcal{M}_n(\mathbb{K})$.
+
+### 1 Définitions
+
+**Définition 8**
+- L'endomorphisme $u$ est dit **trigonalisable** s'il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure.
+  Une telle base s'appelle une **base de trigonalisation** de $u$.
+- La matrice $A$ est dite **trigonalisable** si elle est semblable à une matrice triangulaire supérieure.
+
+**Interprétation géométrique**
+Dire que la matrice de $u$ dans une base $\mathcal{B} = (e_1, \ldots, e_n)$ est triangulaire supérieure revient à dire que, pour tout $i \in [\![0,n]\!]$, le sous-espace vectoriel $\mathrm{Vect}(e_1, \ldots, e_i)$ est stable par $u$.
+Donc l'endomorphisme $u$ est trigonalisable si, et seulement s'il existe des sous-espaces vectoriels $F_0, \ldots, F_n$ de $E$, stables par $u$, tels que :
+$$\forall i \in [\![0,n]\!]\ \ \dim F_i = i \quad\text{et}\quad \forall i \in [\![1,n]\!]\ \ F_{i-1} \subset F_i.$$
+
+**Terminologie**
+- **Trigonaliser** un endomorphisme $u$ signifie trouver une base dans laquelle la matrice de $u$ est triangulaire supérieure.
+- **Trigonaliser** une matrice signifie trigonaliser son endomorphisme canoniquement associé, ce qui revient à trouver une matrice $T$ triangulaire supérieure et une matrice $P$ inversible telles que $A = PTP^{-1}$.
+
+## L9 p. 25
+**Ex. 39.** Supposons $\mathbb{K} = \mathbb{R}$ et $E$ euclidien. Soit $u$ un endomorphisme trigonalisable de $E$. Considérons une base $\mathcal{B} = (e_1, \ldots, e_n)$ de trigonalisation de $u$. Par le procédé d'orthonormalisation de Gram-Schmidt, on peut alors trouver une base orthonormée $\mathcal{C} = (f_1, \ldots, f_n)$ de $E$ telle que :
+$$\forall i \in [\![1,n]\!]\quad \mathrm{Vect}(e_1, \ldots, e_i) = \mathrm{Vect}(f_1, \ldots, f_i).$$
+D'après l'interprétation ci-dessus, la matrice de $u$ est alors également triangulaire supérieure dans la base $\mathcal{C}$. Autrement dit, un endomorphisme trigonalisable de $E$ peut être trigonalisé dans une base orthonormée.
+
+**Proposition 33**
+Soit $A$ une matrice représentant un endomorphisme $u$.
+Alors $A$ est trigonalisable si, et seulement si, $u$ est trigonalisable.
+
+**Démonstration.** Comme pour la proposition 23 de la page 109 en remplaçant « diagonalisable » et « diagonale » respectivement par « trigonalisable » et « triangulaire supérieure ». □
+
+**Corollaire 34**
+La matrice $A$ est trigonalisable si, et seulement si, son endomorphisme canoniquement associé est trigonalisable.
+
+**Remarque** On aurait pu aussi choisir la forme triangulaire inférieure. En effet, si la matrice de $u \in \mathcal{L}(E)$ dans la base $(e_1, e_2, \ldots, e_n)$ est triangulaire supérieure, alors la matrice de $u$ dans la base $(e_n, e_{n-1}, \ldots, e_1)$ est triangulaire inférieure (attention : ce n'est pas la transposée !).
+
+**Point méthode**
+- Une base de trigonalisation commençant par un vecteur propre, pour trigonaliser un endomorphisme $u$, on commence souvent par compléter un vecteur propre de $u$ en une base de $E$, base dans laquelle la matrice de $u$ est donc de la forme :
+$$\begin{pmatrix} \lambda & L \\ 0 & A \end{pmatrix} \in \mathcal{M}_n(\mathbb{K}) \quad\text{où}\quad A \in \mathcal{M}_{n-1}(\mathbb{K}) \text{ et } L \in \mathcal{M}_{1,n-1}(\mathbb{K}).$$
+- Il suffit alors de montrer que l'on peut prendre $A$ triangulaire supérieure pour conclure. Comme la matrice $A$ n'est pas *a priori* la matrice d'un endomorphisme induit par $u$, on raisonne le plus souvent matriciellement en trigonalisant la matrice $A$.
+
+**Remarques**
+- La démonstration du théorème 35 de la page ci-contre est une illustration de cette méthode.
+- Il peut être parfois plus intéressant d'utiliser la forme suivante :
+$$\begin{pmatrix} \lambda I_p & B \\ 0 & A \end{pmatrix} \quad\text{où}\quad A \in \mathcal{M}_{n-p}(\mathbb{K}) \text{ et } B \in \mathcal{M}_{p,n-p}(\mathbb{K})$$
+  en complétant une base du sous-espace propre $E_\lambda(u)$ en une base de $E$.
+
+## L9 p. 26
+### 2 Utilisation du polynôme caractéristique
+
+**Théorème 35** [Exo 3.28]
+Un endomorphisme $u \in \mathcal{L}(E)$ est trigonalisable si, et seulement si, son polynôme caractéristique est scindé sur $\mathbb{K}$.
+
+**Remarque** De plus on voit, en adaptant la démonstration ci-dessous, que quel que soit l'ordre dans lequel on écrit la liste $(\lambda_1, \ldots, \lambda_n)$ des valeurs propres de $u$, comptées avec ordre de multiplicité, on peut trouver une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure avec $(\lambda_1, \ldots, \lambda_n)$ pour diagonale.
+
+**Démonstration.** D'après la proposition 33 de la page précédente, il est équivalent d'établir le résultat pour les matrices ou pour les endomorphismes.
+- Si $A \in \mathcal{M}_n(\mathbb{K})$ est trigonalisable, alors son polynôme caractéristique est égal à celui d'une matrice triangulaire supérieure ; il est donc scindé sur $\mathbb{K}$, d'après la proposition 16 de la page 103.
+- Montrons la réciproque par récurrence. Posons, pour $n \in \mathbb{N}^*$ :
+  - $H_n$ : « Tout endomorphisme d'un $\mathbb{K}$-espace vectoriel de dimension $n$ dont le polynôme caractéristique est scindé est trigonalisable. »
+  - $H'_n$ : « Toute matrice de $\mathcal{M}_n(\mathbb{K})$ dont le polynôme caractéristique est scindé est trigonalisable. »
+
+  Il est clair que les deux énoncés $H_n$ et $H'_n$ sont équivalents. Ainsi, dans l'hérédité, on démontrera l'implication $H'_n \Rightarrow H_{n+1}$.
+  **Initialisation :** $H_1$ est immédiat.
+  **Hérédité :** Soit $n \geqslant 1$ ; supposons $H'_n$. Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension $n+1$ et $u \in \mathcal{L}(E)$ tel que $\chi_u$ soit scindé. Utilisons le point méthode de la page précédente.
+  Comme $\chi_u$ est scindé de degré $n+1 \geqslant 1$, il possède une racine. Par conséquent, il existe $\lambda \in \mathrm{Sp}(u)$. Prenons un vecteur propre associé et complétons-le en une base $\mathcal{B}$ de $E$ de sorte que :
+$$\mathrm{Mat}_{\mathcal{B}}(u) = \begin{pmatrix} \lambda & L \\ 0 & A \end{pmatrix} \quad\text{avec}\quad L \in \mathcal{M}_{1,n}(\mathbb{K}) \text{ et } A \in \mathcal{M}_n(\mathbb{K}).$$
+  Le calcul du polynôme caractéristique de cette matrice triangulaire par blocs donne $\chi_u = (X - \lambda)\chi_A$. Comme $\chi_u$ est scindé sur $\mathbb{K}$, on en déduit que $\chi_A$ l'est également.
+  D'après $H'_n$, il existe donc $P \in \mathcal{GL}_n(\mathbb{K})$ tel que $P^{-1}AP$ soit triangulaire supérieure.
+  Notons $Q = \begin{pmatrix} 1 & 0 \\ 0 & P \end{pmatrix}$. Il s'agit d'une matrice inversible de $\mathcal{M}_{n+1}(\mathbb{K})$ dont l'inverse est $Q^{-1} = \begin{pmatrix} 1 & 0 \\ 0 & P^{-1} \end{pmatrix}$ (il suffit de vérifier que le produit vaut $I_{n+1}$).
+  Un produit par blocs donne alors :
+$$\begin{aligned} Q^{-1}\mathrm{Mat}_{\mathcal{B}}(u)Q &= \begin{pmatrix} 1 & 0 \\ 0 & P^{-1} \end{pmatrix}\begin{pmatrix} \lambda & L \\ 0 & A \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & P \end{pmatrix} \\ &= \begin{pmatrix} \lambda & L \\ 0 & P^{-1}A \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & P \end{pmatrix} = \begin{pmatrix} \lambda & LP \\ 0 & P^{-1}AP \end{pmatrix}. \end{aligned}$$
+  Ainsi $Q^{-1}\mathrm{Mat}_{\mathcal{B}}(u)Q$, qui est la matrice de $u$ dans une certaine base de $E$, est triangulaire supérieure, ce qui permet de conclure que $u$ est trigonalisable. Cela prouve $H_{n+1}$. □
+
+## L9 p. 27
+**Ex. 40.** Comme une matrice et sa transposée ont même polynôme caractéristique, on en déduit qu'une matrice $A$ est trigonalisable si, et seulement si, $A^T$ est trigonalisable.
+
+**Ex. 41.** Si $u$ est trigonalisable et si $F$ est un sous-espace vectoriel de $E$ stable par $u$, alors l'endomorphisme induit $u_F$ est aussi trigonalisable.
+En effet, le polynôme caractéristique de $u_F$ divise celui de $u$ qui est scindé. Ainsi, le polynôme caractéristique de $u_F$ est scindé donc $u_F$ est trigonalisable.
+
+**Corollaire 36**
+Si $E$ est un $\mathbb{C}$-espace vectoriel de dimension finie, alors tout endomorphisme de $E$ est trigonalisable.
+Toute matrice carrée à coefficients dans $\mathbb{C}$ est trigonalisable sur $\mathbb{C}$.
+
+**Démonstration.** Le théorème de d'Alembert-Gauss nous dit que le polynôme caractéristique est scindé, ce qui permet de conclure d'après le théorème 35 de la page précédente. □
+
+**Ex. 42.** Soit $A = \begin{pmatrix} 0 & 3 & 3 \\ -1 & 8 & 6 \\ 2 & -14 & -10 \end{pmatrix}$.
+On peut remarquer que l'on a $C_3 - C_2 = 2C_1$, donc que $A$ n'est pas inversible.
+- Calculons $\chi_A$. Soit $\lambda \in \mathbb{K}$. L'opération $C_2 \leftarrow C_2 + 2C_1 - C_3$ donne :
+$$\chi_A(\lambda) = \begin{vmatrix} \lambda & 2\lambda & -3 \\ 1 & \lambda & -6 \\ -2 & -\lambda & \lambda+10 \end{vmatrix} = \lambda\begin{vmatrix} \lambda & 2 & -3 \\ 1 & 1 & -6 \\ -2 & -1 & \lambda+10 \end{vmatrix}.$$
+  Les opérations élémentaires $L_1 \leftarrow L_1 - 2L_2$ et $L_3 \leftarrow L_3 + L_2$, puis un développement par rapport à la deuxième colonne, donnent :
+$$\chi_A(\lambda) = \lambda\begin{vmatrix} \lambda-2 & 0 & 9 \\ 1 & 1 & -6 \\ -1 & 0 & \lambda+4 \end{vmatrix} = \lambda\begin{vmatrix} \lambda-2 & 9 \\ -1 & \lambda+4 \end{vmatrix} = \lambda(\lambda+1)^2.$$
+  Une liste de valeurs propres de $A$ est donc $(0, -1, -1)$. Comme la matrice :
+$$A + I_3 = \begin{pmatrix} 1 & 3 & 3 \\ -1 & 9 & 6 \\ 2 & -14 & -9 \end{pmatrix}$$
+  n'est pas de rang $1$, la dimension de $E_{-1}(A)$ n'est pas égale à $2$, ordre de multiplicité de la valeur propre $-1$. D'après le théorème 29 de la page 113, la matrice $A$ n'est pas diagonalisable.
+- Comme $\chi_A$ est scindé, la matrice $A$ est trigonalisable, d'après le théorème 35 de la page précédente.
+  En étudiant les systèmes $AX = 0$ et $AX = -X$, on obtient facilement que :
+$$E_0(A) = \mathrm{Vect}(u) \text{ avec } u = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} \quad\text{et}\quad E_{-1}(A) = \mathrm{Vect}(v) \text{ avec } v = \begin{pmatrix} 3 \\ 3 \\ -4 \end{pmatrix}.$$
+
+## L9 p. 28
+On peut compléter $(u, v)$ en une base de $\mathbb{K}^3$ à l'aide de $w = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$.
+  En notant $P = \begin{pmatrix} 2 & 3 & 1 \\ 1 & 3 & 0 \\ -1 & -4 & 0 \end{pmatrix}$, la matrice de passage de la base canonique de $\mathbb{K}^3$ à la base $(u, v, w)$, il existe $(\alpha, \beta, \gamma) \in \mathbb{K}^3$ tel que :
+$$P^{-1}AP = \begin{pmatrix} 0 & 0 & \alpha \\ 0 & -1 & \beta \\ 0 & 0 & \gamma \end{pmatrix} \quad\text{avec}\quad \gamma = -1 \text{ puisque } \mathrm{tr}\,A = -2.$$
+  On pourrait alors calculer $P^{-1} = \begin{pmatrix} 0 & 4 & 3 \\ 0 & -1 & -1 \\ 1 & -5 & -3 \end{pmatrix}$ pour obtenir $P^{-1}AP$ mais il est plus simple d'écrire $Aw = \begin{pmatrix} 0 \\ -1 \\ 2 \end{pmatrix} = 2u - v - w$ (par résolution d'un système) pour en déduire la matrice, dans la base $(u, v, w)$, de l'endomorphisme canoniquement associé à $A$, soit $P^{-1}AP = \begin{pmatrix} 0 & 0 & 2 \\ 0 & -1 & -1 \\ 0 & 0 & -1 \end{pmatrix}$.
+
+### 3 Théorème de Cayley-Hamilton
+
+**Théorème 37 (Théorème de Cayley-Hamilton)**
+Le polynôme caractéristique de $u$ annule $u$, c'est-à-dire $\chi_u(u) = 0$.
+De même, si $A \in \mathcal{M}_n(\mathbb{K})$, alors $\chi_A(A) = 0$. (Démonstration (non exigible) page 125)
+
+**Corollaire 38**
+Le polynôme minimal d'un endomorphisme d'un espace vectoriel de dimension finie $n$ est de degré inférieur ou égal à $n$.
+On a le même résultat pour une matrice carrée de taille $n$.
+
+**Démonstration.** En effet, le polynôme minimal, qui divise tout polynôme annulateur, divise le polynôme caractéristique qui est de degré $n$. □
+
+### 4 Utilisation d'un polynôme annulateur
+
+**Remarque** Rappelons qu'un polynôme scindé est *non nul* par définition.
+
+**Théorème 39**
+L'endomorphisme $u$ est trigonalisable si, et seulement s'il possède un polynôme annulateur scindé.
+On a le même résultat pour $A \in \mathcal{M}_n(\mathbb{K})$. (Démonstration page 126)
+
+**Principe de démonstration.**
+- Si $u$ est trigonalisable, son polynôme caractéristique est scindé, et il est annulateur d'après le théorème de Cayley-Hamilton.
+- Pour la réciproque, on procède par récurrence, à l'aide du point méthode de la page 116.
+
+## L9 p. 29
+**Corollaire 40**
+L'endomorphisme $u$ est trigonalisable si, et seulement si, son polynôme minimal est scindé.
+On a le même résultat pour $A \in \mathcal{M}_n(\mathbb{K})$.
+
+**Cas des endomorphismes nilpotents**
+
+**Proposition 41**
+- Un endomorphisme est nilpotent si, et seulement s'il est trigonalisable et toutes ses valeurs propres sont nulles.
+- Une matrice est nilpotente si, et seulement si, elle est semblable à une matrice triangulaire supérieure stricte.
+
+**Démonstration.**
+- Un endomorphisme nilpotent est annulé par un polynôme scindé de la forme $X^k$, donc est trigonalisable d'après le théorème 39 de la page précédente. D'autre part, d'après la proposition 12 de la page 100, ses valeurs propres sont racines de $X^k$, donc sont toutes nulles.
+- Soit $u$ un endomorphisme trigonalisable ayant toutes ses valeurs propres nulles. Son polynôme caractéristique est donc $X^n$ et d'après le théorème de Cayley-Hamilton, on a donc $u^n = 0$, ce qui prouve que $u$ est nilpotent.
+
+Le deuxième résultat est la traduction matricielle de ce que l'on vient de montrer. □
+
+**Remarque** En particulier, une matrice triangulaire supérieure stricte est nilpotente.
+
+**Corollaire 42**
+- Si $\dim E = n$, un endomorphisme de $E$ est nilpotent si, et seulement si, son polynôme caractéristique est $X^n$.
+- Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ est nilpotente si, et seulement si, son polynôme caractéristique est $X^n$.
+
+**Démonstration.** C'est une reformulation de la proposition précédente en utilisant le théorème 35 de la page 117. □
+
+### 5 Sous-espaces caractéristiques
+
+**Théorème 43**
+Soit $u \in \mathcal{L}(E)$ dont le polynôme caractéristique $\chi_u = \prod_{\lambda\in\mathrm{Sp}(u)}(X - \lambda)^{m(\lambda)}$ est scindé.
+On a la décomposition :
+$$E = \bigoplus_{\lambda\in\mathrm{Sp}(u)} \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)^{m(\lambda)}.$$
+
+**Démonstration.** D'après le théorème de Cayley-Hamilton, on a $\chi_u(u) = 0$ et le lemme de décomposition des noyaux donne alors le résultat puisque les polynômes $(X - \lambda)^{m(\lambda)}$ sont premiers entre eux deux à deux. □

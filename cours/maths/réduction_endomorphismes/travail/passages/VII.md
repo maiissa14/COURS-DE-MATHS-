@@ -16,13 +16,13 @@
 | R199 | F stable par u : F stable par P(u) | lemme + preuve | L1:p4-5 | VII.A.3 | garder L1 ; HP PT/PTSI |
 | R200 | Ker P(u) et Im P(u) sont stables par u ; et par tout v qui commute avec u, en particulier par tout polynôme en u | théorème + preuve | L2:p2,11 | VII.A.3 | mixte (7.6 et 7.28) ; preuve de 7.28 ; HP PT/PTSI ; l'exercice 3 de L2 en est un cas particulier |
 | R201 | Polynôme annulateur de u ou de A ; un multiple d'un polynôme annulateur est annulateur | définition | L1:p8,L2:p3 | VII.B.1 | mixte ; HP PT/PTSI |
-| R202 | Polynômes annulateurs d'une homothétie (X-λ), d'un projecteur (X^2-X), d'une symétrie (X^2-1) | exemple | L1:p8,L2:p3 | VII.B.1 | mixte ; HP PT/PTSI ; L1 dit « réflexion » pour u^2 = id : garder « symétrie » |
+| R202 | Polynômes annulateurs d'une homothétie (X-λ), d'un projecteur (X^2-X), d'une symétrie (X^2-1) | exemple | L1:p8,L2:p3,L9:p9 | VII.B.1 | mixte ; HP PT/PTSI ; L1 dit « réflexion » pour u^2 = id : garder « symétrie » |
 | R203 | En dimension finie n, il existe un polynôme annulateur non nul de degré au plus n^2 | lemme + preuve | L2:p3 | VII.B.1 | garder L2 ; HP PT/PTSI |
 | R204 | Le pgcd de deux polynômes annulateurs est annulateur | propriété + preuve | L2:p3 | VII.B.1 | garder L2 ; HP PT/PTSI ; ERREUR L2 p.3 (couple (A,B) dans K[X]^2) ; polynômes de Bézout à noter U et V |
-| R205 | P annulateur de u : toute valeur propre est racine de P ; si u(x) = λx, P(u)(x) = P(λ)x | théorème + preuve | L1:p8,L2:p5 | VII.B.2 | mixte ; HP PT/PTSI ; ERREUR L1 p.8 (« Soit x est ») |
-| R206 | Les racines d'un polynôme annulateur ne sont pas toutes valeurs propres | mise en garde | L2:p5 | VII.B.2 | garder L2 ; HP PT/PTSI |
+| R205 | P annulateur de u : toute valeur propre est racine de P ; si u(x) = λx, P(u)(x) = P(λ)x | théorème + preuve | L1:p8,L2:p5,L9:p8-9 | VII.B.2 | mixte ; HP PT/PTSI ; ERREUR L1 p.8 (« Soit x est ») |
+| R206 | Les racines d'un polynôme annulateur ne sont pas toutes valeurs propres | mise en garde | L2:p5,L9:p9 | VII.B.2 | garder L2 ; HP PT/PTSI |
 | R207 | X(X-1)(X-2) annule I_n ; X^2-1 annule une symétrie dont le spectre peut être {1} ou {-1} | exemple | L2:p5 | VII.B.2 | garder L2 ; HP PT/PTSI |
-| R208 | Théorème de Cayley-Hamilton : χ_u(u) = 0 et χ_A(A) = 0 | théorème + preuves | L1:p6-8,L2:p5-6 | VII.B.3 | mixte ; même idée (sous-espace engendré par les u^k(x)) : garder les deux rédactions ; HP PT/PTSI ; C1 (sans effet sur l'énoncé) |
+| R208 | Théorème de Cayley-Hamilton : χ_u(u) = 0 et χ_A(A) = 0 | théorème + preuves | L1:p6-8,L2:p5-6,L9:p28,34 | VII.B.3 | mixte ; même idée (sous-espace engendré par les u^k(x)) : garder les deux rédactions ; HP PT/PTSI ; C1 (sans effet sur l'énoncé) |
 | R209 | Cayley-Hamilton vérifié sur (1 -2 ; 1 -1), puis sur toute matrice 2×2 | exemple | L1:p6-7 | VII.B.3 | garder L1 (exemples 6 et 7) ; HP PT/PTSI |
 | R210 | Cayley-Hamilton pour la matrice N (des 1 au-dessus de la diagonale) et la permutation circulaire J : N^n = 0, J^n = I_n | exemple | L1:p7 | VII.B.3 | garder L1 ; HP PT/PTSI ; C1 |
 | R211 | Polynôme minimal π_u : unique polynôme annulateur unitaire de plus petit degré ; il divise tout polynôme annulateur ; de même pour une matrice | théorème et définition + preuves | L1:p9-10,L2:p3-4 | VII.C.1 | mixte ; HP PT/PTSI ; contradiction C6 (u non nul ou non) ; notation π_u ; énoncé L2 à compléter (« annulateur ») ; preuves L1 et L2 |
@@ -33,12 +33,16 @@
 | R216 | Deux matrices semblables ont le même polynôme minimal | proposition + preuve | L2:p4,L1:p13 | VII.C.2 | garder L2 ; HP PT/PTSI ; preuve en une phrase (mêmes polynômes annulateurs) |
 | R217 | Si d = deg π_u, (id, u, …, u^(d-1)) est une base de K[u] et dim K[u] = d | proposition + preuve | L2:p4 | VII.C.2 | garder L2 ; HP PT/PTSI |
 | R218 | F stable par u, non nul : le polynôme minimal de l'induit divise π_u | proposition + preuve | L2:p4-5,L1:p13 | VII.C.2 | garder L2 ; HP PT/PTSI |
-| R219 | π_u divise χ_u, donc deg π_u ≤ dim E | corollaire + preuve | L1:p10,L2:p6 | VII.C.3 | mixte ; HP PT/PTSI |
-| R220 | Les racines de π_u sont exactement les valeurs propres de u | théorème + preuves | L1:p10-11,L2:p6 | VII.C.3 | mixte ; première preuve L1 (cas général), deuxième preuve L2 (χ_u scindé) ; HP PT/PTSI ; ERREUR L2 p.6 (hypothèse χ_u scindé implicite) |
-| R221 | χ_A scindé : π_A = produit des (X-λ_i)^(d_i) avec 1 ≤ d_i ≤ m_i ; cas d'une seule valeur propre | lemme + preuve | L1:p11,L2:p6 | VII.C.3 | mixte ; HP PT/PTSI ; C1 (signe) ; preuve : fin de la preuve L2 de R220 |
+| R219 | π_u divise χ_u, donc deg π_u ≤ dim E | corollaire + preuve | L1:p10,L2:p6,L9:p28 | VII.C.3 | mixte ; HP PT/PTSI |
+| R220 | Les racines de π_u sont exactement les valeurs propres de u | théorème + preuves | L1:p10-11,L2:p6,L9:p9 | VII.C.3 | mixte ; première preuve L1 (cas général), deuxième preuve L2 (χ_u scindé) ; HP PT/PTSI ; ERREUR L2 p.6 (hypothèse χ_u scindé implicite) |
+| R221 | χ_A scindé : π_A = produit des (X-λ_i)^(d_i) avec 1 ≤ d_i ≤ m_i ; cas d'une seule valeur propre | lemme + preuve | L1:p11,L2:p6,L9:p30 | VII.C.3 | mixte ; HP PT/PTSI ; C1 (signe) ; preuve : fin de la preuve L2 de R220 |
 | R222 | Méthode : trouver le polynôme minimal d'une matrice en testant les diviseurs de χ_A ; cas (X-2)^2 (X-5) | méthode | L1:p11,L2:p6 | VII.C.3 | mixte ; HP PT/PTSI ; le cas chiffré de L2 est à garder en illustration |
 | R223 | Trois matrices nilpotentes 4×4 : même χ = X^4, polynômes minimaux X^2, X^3, X^4 | exemple | L1:p11 | VII.C.3 | garder L1 ; HP PT/PTSI ; résultats donnés sans détail |
 | R224 | Polynôme minimal d'une matrice diagonale : produit des (X-λ) sur le spectre ; cas diag(2,2,-5) | exemple | L1:p11 | VII.C.3 | garder L1 ; HP PT/PTSI ; C1 ; utilisé dans la preuve de R228 |
+| R331 | Spectre d'un projecteur inclus dans {0,1}, d'une symétrie dans {-1,1}, par X^2 - X et X^2 - 1 ; X^2 - X annule id_E alors que 0 n'est pas valeur propre de id_E | exemple | L9:p9 | VII.B.2 | garder L9 (exemple 11 et « Attention ») ; HP PT/PTSI (polynôme annulateur) |
+| R332 | Matrice de permutation circulaire 3×3 : A^3 = I_3, Sp sur R = {1}, Sp sur C = {1, j, j^2}, vecteurs propres | exemple | L9:p9 | VII.B.2 | garder L9 ; HP PT/PTSI (polynôme annulateur) ; cas particulier de R99 et R210 |
+| R333 | Preuve de Cayley-Hamilton par trigonalisation : cas trigonalisable (sous-espaces Vect(e_1, …, e_k)), puis matrice de M_n(K) vue dans M_n(C) | preuve | L9:p34 | VII.B.3 | autre preuve de R208 ; HP PT/PTSI ; la « seconde démonstration » de L9 p.34 reprend l'idée de R208 (sous-espace engendré par les u^k(x)) : ne pas la répéter ; ERREUR L9 p.34 |
+| R334 | Si u admet un polynôme minimal (dimension quelconque), ses valeurs propres sont les racines de π_u : preuve par π_u = (X - μ)P et minimalité | preuve | L9:p9,32 | VII.C.3 | autre preuve de R220, sans hypothèse de dimension finie ; à comparer à celle de L1 : même argument = ne pas répéter ; HP PT/PTSI |
 
 # Passages sources
 
@@ -688,3 +692,161 @@ Il est aussi possible de justifier l'existence de bases communes de trigonalisat
 Étant donné $u\in\mathcal{L}(E)$ diagonalisable, on cherche les endomorphismes $v$ tels que $u = v^2$. Si une solution $v$ existe, alors $u$ et $v$ commutent. Travaillons dans une base $\mathcal{B}$ adaptée à $E = \bigoplus_{i=1}^{r}E_{\lambda_i}(u)$ et posons $v_i = v_{|E_{\lambda_i}}$.
 $$\mathrm{Mat}_{\mathcal{B}}(v) = \begin{bmatrix}\mathrm{Mat}(v_1)&&\\&\ddots&\\&&\mathrm{Mat}(v_r)\end{bmatrix} \quad\text{et}\quad \mathrm{Mat}_{\mathcal{B}}(u) = \begin{bmatrix}\lambda_1I_{m_1}&&\\&\ddots&\\&&\lambda_rI_{m_r}\end{bmatrix}$$
 La question revient donc à trouver $v_i\in\mathcal{L}(E_{\lambda_i})$ tel que $v_i^2 = u_i = \lambda_i\mathrm{id}_{E_{\lambda_i}}$.
+
+## L9 p. 8
+**Remarques** Soit $A \in \mathcal{M}_n(\mathbb{R})$.
+- On a l'égalité $\mathrm{Sp}_{\mathbb{R}}(A) = \mathrm{Sp}_{\mathbb{C}}(A) \cap \mathbb{R}$.
+  En effet, $\lambda$ est valeur propre de $A$ si, et seulement si, $A - \lambda I_n$ est non inversible, c'est-à-dire si, et seulement si, $\det(A - \lambda I_n) = 0$. Or, pour $\lambda \in \mathbb{R}$, le déterminant de $A - \lambda I_n$ est le même que l'on considère cette matrice comme réelle ou complexe.
+- En distinguant les deux sous-espaces propres réel et complexe de $A$ :
+$$E_\lambda^{(\mathbb{R})}(A) = \{X \in \mathbb{R}^n : AX = \lambda X\} \quad\text{et}\quad E_\lambda^{(\mathbb{C})}(A) = \{X \in \mathbb{C}^n : AX = \lambda X\},$$
+  on a $\dim_{\mathbb{R}} E_\lambda^{(\mathbb{R})}(A) = \dim_{\mathbb{C}} E_\lambda^{(\mathbb{C})}(A)$ puisque chacune de ces deux dimensions est égale à $n - \mathrm{rg}(A - \lambda I_n)$ d'après le théorème du rang.
+
+**Ex. 10.** Soit $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})$.
+Pour $\lambda \in \mathbb{C}$, on a $\det(A - \lambda I_2) = \lambda^2 + 1$, donc la matrice $A - \lambda I_2$ est non inversible si, et seulement si, $\lambda = \pm i$.
+On a donc $\mathrm{Sp}_{\mathbb{C}}(A) = \{i, -i\}$ et $\mathrm{Sp}_{\mathbb{R}}(A) = \varnothing$.
+
+**Généralisations**
+- En adaptant la démonstration de la proposition 10 de la page précédente, on peut démontrer que si $A$ est une matrice complexe, alors $\mathrm{Sp}(\overline{A}) = \overline{\mathrm{Sp}\,A}$ et que, pour tout $\lambda \in \mathrm{Sp}(A)$, les éléments de $E_\lambda(A)$ et de $E_{\overline{\lambda}}(\overline{A})$ sont conjugués.
+- Si $\mathbb{K}'$ est un sous-corps du corps $\mathbb{K}$ et $A \in \mathcal{M}_n(\mathbb{K}')$, alors :
+$$\mathrm{Sp}_{\mathbb{K}'}(A) \subset \mathrm{Sp}_{\mathbb{K}}(A) \quad\text{et, plus précisément,}\quad \mathrm{Sp}_{\mathbb{K}'}(A) = \mathrm{Sp}_{\mathbb{K}}(A) \cap \mathbb{K}'.$$
+
+### 5 Utilisation d'un polynôme annulateur
+Soit $u \in \mathcal{L}(E)$ et $A \in \mathcal{M}_n(\mathbb{K})$.
+
+**Proposition 11**
+Soit $P$ un polynôme à coefficients dans $\mathbb{K}$ et $\lambda \in \mathbb{K}$.
+- Si $x \in E_\lambda(u)$, on a $P(u)(x) = P(\lambda)x$.
+- Si $X \in E_\lambda(A)$, on a $P(A)X = P(\lambda)X$.
+
+**Démonstration.** Si $u(x) = \lambda x$, on établit, par une récurrence immédiate :
+$$\forall k \in \mathbb{N}\quad u^k(x) = \lambda^k x. \qquad (\star)$$
+Les deux applications $P \mapsto P(u)(x)$ et $P \mapsto P(\lambda)x$ sont évidemment linéaires de $\mathbb{K}[X]$ dans $E$. La relation $(\star)$ montre qu'elles coïncident sur la base canonique de $\mathbb{K}[X]$ et donc sont égales.
+La démonstration est similaire pour les matrices. □
+
+## L9 p. 9
+**Proposition 12**
+Si $P$ est un polynôme annulateur de $u$, alors toute valeur propre de $u$ est racine de $P$.
+On a le même résultat pour une matrice $A \in \mathcal{M}_n(\mathbb{K})$.
+
+**Démonstration.** Si $\lambda$ est valeur propre de $u$, alors il existe $x$ non nul dans $E_\lambda(u)$.
+D'après la proposition 11 de la page précédente, $P(\lambda)x = P(u)(x) = 0$ et donc $P(\lambda) = 0$ puisque $x \neq 0$. □
+
+**Ex. 11.** On retrouve ainsi que le spectre d'un projecteur $p$ est inclus dans $\{0, 1\}$ puisque $p$ est annulé par le polynôme $X^2 - X$. De même, une symétrie admet $X^2 - 1$ comme polynôme annulateur, donc son spectre est inclus dans $\{-1, 1\}$.
+
+**Ex. 12.** La matrice $A = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$ vérifie $A^3 = I_3$. En effet, son endomorphisme canoniquement associé permute circulairement les trois vecteurs de la base canonique de $\mathbb{K}^3$. Ainsi, ses valeurs propres sont racines du polynôme $X^3 - 1$. Donc :
+$$\mathrm{Sp}_{\mathbb{R}}(A) \subset \{1\} \quad\text{et}\quad \mathrm{Sp}_{\mathbb{C}}(A) \subset \{1, j, j^2\}.$$
+
+**Remarque** On peut facilement montrer que ce sont en fait des égalités en exhibant des vecteurs propres associés. On trouve, dans le cas complexe :
+$$X_0 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} \in E_1(A) \quad X_1 = \begin{pmatrix} 1 \\ j^2 \\ j \end{pmatrix} \in E_j(A) \quad\text{et}\quad X_2 = \begin{pmatrix} 1 \\ j \\ j^2 \end{pmatrix} \in E_{j^2}(A),$$
+et, $X_0$ étant réel, il convient pour le cas réel.
+
+**Attention** Lorsque l'on dispose d'un polynôme annulateur $P$ de $u \in \mathcal{L}(E)$, toutes les valeurs propres de $u$ sont racines de $P$, mais certaines racines de $P$ peuvent ne pas être valeurs propres de $u$.
+Ainsi, le polynôme $X^2 - X = X(X-1)$ est un polynôme annulateur de tout projecteur, dont $\mathrm{Id}_E$, alors que $0$ n'est pas valeur propre de l'identité.
+
+**Proposition 13**
+Si un endomorphisme $u$ admet un polynôme minimal $\pi_u$, ses valeurs propres sont les racines de $\pi_u$. (Démonstration page 123)
+
+**Principe de démonstration.** Écrire $\pi_u = (X - \mu)P$, et prendre $x$ tel que $P(u)(x) \neq 0$.
+
+## L9 p. 28
+On peut compléter $(u, v)$ en une base de $\mathbb{K}^3$ à l'aide de $w = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$.
+  En notant $P = \begin{pmatrix} 2 & 3 & 1 \\ 1 & 3 & 0 \\ -1 & -4 & 0 \end{pmatrix}$, la matrice de passage de la base canonique de $\mathbb{K}^3$ à la base $(u, v, w)$, il existe $(\alpha, \beta, \gamma) \in \mathbb{K}^3$ tel que :
+$$P^{-1}AP = \begin{pmatrix} 0 & 0 & \alpha \\ 0 & -1 & \beta \\ 0 & 0 & \gamma \end{pmatrix} \quad\text{avec}\quad \gamma = -1 \text{ puisque } \mathrm{tr}\,A = -2.$$
+  On pourrait alors calculer $P^{-1} = \begin{pmatrix} 0 & 4 & 3 \\ 0 & -1 & -1 \\ 1 & -5 & -3 \end{pmatrix}$ pour obtenir $P^{-1}AP$ mais il est plus simple d'écrire $Aw = \begin{pmatrix} 0 \\ -1 \\ 2 \end{pmatrix} = 2u - v - w$ (par résolution d'un système) pour en déduire la matrice, dans la base $(u, v, w)$, de l'endomorphisme canoniquement associé à $A$, soit $P^{-1}AP = \begin{pmatrix} 0 & 0 & 2 \\ 0 & -1 & -1 \\ 0 & 0 & -1 \end{pmatrix}$.
+
+### 3 Théorème de Cayley-Hamilton
+
+**Théorème 37 (Théorème de Cayley-Hamilton)**
+Le polynôme caractéristique de $u$ annule $u$, c'est-à-dire $\chi_u(u) = 0$.
+De même, si $A \in \mathcal{M}_n(\mathbb{K})$, alors $\chi_A(A) = 0$. (Démonstration (non exigible) page 125)
+
+**Corollaire 38**
+Le polynôme minimal d'un endomorphisme d'un espace vectoriel de dimension finie $n$ est de degré inférieur ou égal à $n$.
+On a le même résultat pour une matrice carrée de taille $n$.
+
+**Démonstration.** En effet, le polynôme minimal, qui divise tout polynôme annulateur, divise le polynôme caractéristique qui est de degré $n$. □
+
+### 4 Utilisation d'un polynôme annulateur
+
+**Remarque** Rappelons qu'un polynôme scindé est *non nul* par définition.
+
+**Théorème 39**
+L'endomorphisme $u$ est trigonalisable si, et seulement s'il possède un polynôme annulateur scindé.
+On a le même résultat pour $A \in \mathcal{M}_n(\mathbb{K})$. (Démonstration page 126)
+
+**Principe de démonstration.**
+- Si $u$ est trigonalisable, son polynôme caractéristique est scindé, et il est annulateur d'après le théorème de Cayley-Hamilton.
+- Pour la réciproque, on procède par récurrence, à l'aide du point méthode de la page 116.
+
+## L9 p. 30
+**Terminologie** Les sous-espaces vectoriels $F_\lambda = \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)^{m(\lambda)}$, pour $\lambda \in \mathrm{Sp}(u)$, sont appelés **sous-espaces caractéristiques** de l'endomorphisme $u$.
+
+Soit $\lambda \in \mathrm{Sp}(u)$. Comme noyau d'un polynôme en $u$, $F_\lambda$ est stable par $u$ et l'endomorphisme $u_\lambda$ induit par $u$ sur $F_\lambda$ vérifie $(u_\lambda - \lambda\,\mathrm{Id}_{F_\lambda})^{m(\lambda)} = 0$. Ainsi, $u_\lambda$ est la somme de l'homothétie de rapport $\lambda$ et d'un endomorphisme nilpotent.
+
+**Remarque** Soit $\pi_u$ le polynôme minimal d'un tel endomorphisme. Il divise $\chi_u$ donc est de la forme $\pi_u = \prod_{\lambda\in\mathrm{Sp}(u)}(X - \lambda)^{n(\lambda)}$, avec $n(\lambda) \leqslant m(\lambda)$ pour tout $\lambda \in \mathrm{Sp}(u)$. On a donc également :
+$$E = \bigoplus_{\lambda\in\mathrm{Sp}(u)} \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)^{n(\lambda)}.$$
+
+**Proposition 44**
+Pour toute valeur propre $\lambda$, la dimension de $F_\lambda$ est l'ordre de multiplicité de $\lambda$. (Démonstration page 126)
+
+**Corollaire 45**
+Soit $u \in \mathcal{L}(E)$ dont le polynôme caractéristique est scindé. Il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, chaque bloc étant triangulaire à coefficients diagonaux égaux.
+
+**Démonstration.** Dans chaque sous-espace caractéristique $F_\lambda$, on choisit une base de trigonalisation de l'endomorphisme nilpotent induit par $u - \lambda\,\mathrm{Id}_E$ sur $F_\lambda$. □
+
+**Ex. 43.** Soit $u$ l'endomorphisme de $E = \mathbb{R}^3$ canoniquement associé à la matrice :
+$$A = \begin{pmatrix} 0 & -3 & -5 \\ -1 & 0 & -3 \\ 1 & 2 & 5 \end{pmatrix} \in \mathcal{M}_3(\mathbb{R}).$$
+Le calcul du polynôme caractéristique de $A$ donne $\chi_A = (X-1)(X-2)^2$.
+- $A - I_3 = \begin{pmatrix} -1 & -3 & -5 \\ -1 & -1 & -3 \\ 1 & 2 & 4 \end{pmatrix}$ dont un vecteur du noyau est $e_1 = \begin{pmatrix} -2 \\ -1 \\ 1 \end{pmatrix}$.
+- $A - 2I_3 = \begin{pmatrix} -2 & -3 & -5 \\ -1 & -2 & -3 \\ 1 & 2 & 3 \end{pmatrix}$ est de rang $2$ (elle est de rang strictement inférieur à $3$ puisque $2$ est une valeur propre et de rang au moins $2$ puisque ses colonnes ne sont pas proportionnelles). Cela prouve que $E_2(A)$ est de dimension $1$, donc en particulier que $A$ n'est pas diagonalisable. Le sous-espace vectoriel $E_2(A)$ est engendré par $e_2 = \begin{pmatrix} -1 \\ -1 \\ 1 \end{pmatrix}$.
+
+D'après la proposition 44, les sous-espaces caractéristiques de $u$ sont donc $F_1 = \mathrm{Ker}(u - \mathrm{Id}_E)$ de dimension $1$ (valeur propre simple) et $F_2 = \mathrm{Ker}(u - 2\,\mathrm{Id}_E)^2$ de dimension $2$ (valeur propre double). Il existe donc une base $(e_1, e_2, e_3)$ de $E$ dans laquelle la matrice de $u$
+
+## L9 p. 32
+## Démonstrations
+
+**Proposition 1** Soit $u$ et $v$ deux endomorphismes qui commutent.
+Soit $\lambda$ une valeur propre de $u$ ; comme $u$ et $v$ commutent, il en est de même de $u - \lambda\,\mathrm{Id}_E$ et $v$. D'après la proposition 11 de la page 57, $E_\lambda(u) = \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)$ est stable par $v$.
+
+**Proposition 3** Les polynômes $(X - \lambda_1), \ldots, (X - \lambda_p)$ sont premiers entre eux deux à deux puisqu'irréductibles, unitaires et distincts. En posant $P = (X - \lambda_1)\cdots(X - \lambda_p)$, le lemme de décomposition des noyaux donne :
+$$\mathrm{Ker}\,P(u) = \bigoplus_{i\in[\![1,p]\!]} \mathrm{Ker}(u - \lambda_i\,\mathrm{Id}_E),$$
+ce qui montre que les sous-espaces propres $E_{\lambda_i}(u) = \mathrm{Ker}(u - \lambda_i\,\mathrm{Id}_E)$ sont en somme directe.
+
+**Proposition 13**
+- On sait, d'après la proposition 12, que toute valeur propre de $u$ est racine de $\pi_u$.
+- Réciproquement, soit $\mu$ une racine de $\pi_u$.
+  On peut alors écrire $\pi_u = (X - \mu)P$, avec $0 \leqslant \deg(P) < \deg(\pi_u)$. Par minimalité de $\pi_u$, le polynôme $P$ n'est pas annulateur de $u$, donc $P(u) \neq 0$ et il existe $x \in E$ tel que $y = P(u)(x) \neq 0$. Alors, $u(y) - \mu y = (u - \mu\,\mathrm{Id}_E)\big(P(u)(x)\big) = \pi_u(u)(x) = 0$, ce qui prouve que $\mu$ est valeur propre de $u$.
+
+**Proposition 14** Soit $A = (a_{i,j})_{1\leqslant i,j\leqslant n}$. Le déterminant de la matrice $(\lambda I_n - A)$ étant donné par :
+$$\sum_{\sigma\in S_n}\varepsilon(\sigma)\big(\lambda\delta_{\sigma(1),1} - a_{\sigma(1),1}\big)\cdots\big(\lambda\delta_{\sigma(n),n} - a_{\sigma(n),n}\big),$$
+la fonction $\lambda \mapsto \det(\lambda I_n - A)$ est polynomiale de degré inférieur ou égal à $n$.
+Soit $\sigma \in S_n$ différente de l'identité. Il existe alors au moins deux éléments distincts $i$ et $j$ de $[\![1,n]\!]$ tels que $\delta_{\sigma(i),i}$ et $\delta_{\sigma(j),j}$ soient nuls et le terme :
+$$\varepsilon(\sigma)\big(X\delta_{\sigma(1),1} - a_{\sigma(1),1}\big)\cdots\big(X\delta_{\sigma(n),n} - a_{\sigma(n),n}\big)$$
+est de degré inférieur ou égal à $n-2$. Les termes de degré $n$ et $n-1$ de $\chi_A$ sont donc ceux du produit qui correspond à $\sigma = \mathrm{Id}_{[\![1,n]\!]}$ :
+$$(X - a_{1,1})\cdots(X - a_{n,n}),$$
+soit respectivement $X^n$ et $-(a_{1,1} + \cdots + a_{n,n})X^{n-1} = -\mathrm{tr}(A)X^{n-1}$.
+On obtient finalement le terme constant de $\chi_A$ en évaluant en $0$.
+
+**Proposition 19** Soit $p$ la dimension de $F$ et $\mathcal{B} = (e_1, \ldots, e_n)$ une base de $E$ adaptée à $F$, c'est-à-dire telle que $\mathcal{B}_F = (e_1, \ldots, e_p)$ soit une base de $F$.
+La matrice de $u$ dans $\mathcal{B}$ est alors de la forme $\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$, où $A$ est la matrice de $u_F$ dans la base $\mathcal{B}_F$. Le polynôme caractéristique de $u$, égal à $\chi_A\chi_D$ (cf. exemple 15 de la page 102), est donc divisible par le polynôme caractéristique $\chi_A$ de $u_F$.
+
+## L9 p. 34
+- Supposons $u$ annulé par un polynôme $P = \prod_{i=1}^{p}(X - \lambda_i)$ scindé à racines simples. Comme $P$ est annulateur de $u$, on sait que $\mathrm{Sp}(u) \subset \{\lambda_1, \ldots, \lambda_p\}$ (cf. proposition 12 de la page 100).
+  Comme les $\lambda_i$ sont deux à deux distincts, les polynômes $X - \lambda_i$ sont deux à deux premiers entre eux et le lemme de décomposition des noyaux donne $E = \bigoplus_{i=1}^{p} E_{\lambda_i}(u)$.
+  En supprimant les $\lambda_i$ non valeurs propres de $u$, pour lesquels $E_{\lambda_i}(u) = \{0\}$, on obtient que la somme des sous-espaces propres de $u$ est égale à $E$, donc que $u$ est diagonalisable.
+
+**Théorème 37** On commence par montrer le résultat dans le cas d'un endomorphisme trigonalisable, puis pour toute matrice de $\mathcal{M}_n(\mathbb{K})$, ce qui le prouvera également pour tout endomorphisme.
+- Montrons le résultat pour un endomorphisme trigonalisable.
+  Supposons donc que la matrice de $u$ dans une base $(e_1, \ldots, e_n)$ soit triangulaire supérieure de diagonale $(\lambda_1, \ldots, \lambda_n)$. Posons $F_k = \mathrm{Vect}(e_1, \ldots, e_k)$, pour tout $k \in [\![0,n]\!]$, avec donc $F_0 = \{0\}$ et $F_n = E$.
+  Soit $k \in [\![1,n]\!]$. Par la forme triangulaire supérieure de la matrice de $u$ dans $\mathcal{B}$, on a :
+  - pour tout $i \in [\![1,k-1]\!]$, $(u - \lambda_k\,\mathrm{Id}_E)(e_i) \in F_i \subset F_{k-1}$,
+  - $u(e_k) = \lambda_k e_k + x$, avec $x \in F_{k-1}$. Donc $(u - \lambda_k\,\mathrm{Id}_E)(e_k) \in F_{k-1}$.
+
+  On a alors :
+$$E = F_n \xrightarrow{u - \lambda_n\,\mathrm{Id}_E} F_{n-1} \to \cdots \to F_1 \xrightarrow{u - \lambda_1\,\mathrm{Id}_E} F_0 = \{0\},$$
+  ce qui donne $\big((u - \lambda_1\,\mathrm{Id}_E)\circ\cdots\circ(u - \lambda_n\,\mathrm{Id}_E)\big)(u) = 0$, c'est-à-dire $\chi_u(u) = 0$.
+  Lorsque $\mathbb{K} = \mathbb{C}$, on a donc le résultat puisque tout endomorphisme est trigonalisable.
+- Dans le cas général, puisque $\mathbb{K}$ est supposé être un sous-corps de $\mathbb{C}$, il suffit de considérer toute matrice de $\mathcal{M}_n(\mathbb{K})$ comme matrice de $\mathcal{M}_n(\mathbb{C})$ et d'appliquer le résultat précédent.
+
+**Autre démonstration** (note : valable sans supposer que $\mathbb{K}$ est un sous-corps de $\mathbb{C}$) Soit $x$ un vecteur non nul de $E$. L'exemple 33 de la page 64 montre que le plus petit sous-espace vectoriel $E_x$ de $E$ contenant $x$ et stable par $u$ possède une base de la forme $\mathcal{B}_x = \big(x, u(x), \ldots, u^{p-1}(x)\big)$. Dans cette base, la matrice de l'endomorphisme $u_x$ induit par $u$ est la matrice compagnon d'un certain polynôme $P$. Or, $P$ est le polynôme minimal de cette matrice (exemple 40 de la page 66) ainsi que son polynôme caractéristique (exemple 16 de la page 103). Donc le polynôme caractéristique de $u_x$ est annulateur de $u_x$ et comme il divise $\chi_u$, on a $\chi_u(u_x) = 0$.
+Cela donne, en particulier, $\chi_u(u)(x) = \chi_u(u_x)(x) = 0$. Comme $x$ est quelconque non nul, on obtient bien $\chi_u(u) = 0$ (on a $\chi_u(u)(0) = 0$ par linéarité).

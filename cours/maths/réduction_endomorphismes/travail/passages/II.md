@@ -1,25 +1,25 @@
 # Partie II : lignes du tableau
 
-| R14 | Idée de la réduction : chercher une base où la matrice est la plus simple ; objectifs ; une base de diagonalisation impose det(u - λ id) = 0 | remarque | L4:p1,L6:p1 | II.A.1 | mixte ; ne pas garder la citation ni le portrait |
+| R14 | Idée de la réduction : chercher une base où la matrice est la plus simple ; objectifs ; une base de diagonalisation impose det(u - λ id) = 0 | remarque | L4:p1,L6:p1,L9:p1 | II.A.1 | mixte ; ne pas garder la citation ni le portrait |
 | R15 | Deux transformations de R^2 : homothétie de rapport 2 et diag(2,3) ; droites globalement invariantes | exemple | L6:p1 | II.A.1 | garder L6 |
-| R16 | Valeur propre et vecteur propre (non nul) d'un endomorphisme ; éléments propres ; équation aux éléments propres u(x) = λx | définition | L3:p5,L4:p2,L5:p1,L7:p1,L8:p1-2 | II.A.2 | mixte ; E de dimension quelconque ; donner le vocabulaire « éléments propres » et « équation aux éléments propres » |
-| R17 | Spectre Sp(u) | définition | L3:p5,L4:p2,L5:p3,L7:p1,L8:p1 | II.A.2 | contradiction C4 (dimension finie ou quelconque) ; Sp_K(u) si le corps doit être précisé |
-| R18 | Un vecteur propre est associé à une unique valeur propre | propriété | L8:p2 | II.A.2 | garder L8 (« nécessairement unique ») ; sans preuve |
+| R16 | Valeur propre et vecteur propre (non nul) d'un endomorphisme ; éléments propres ; équation aux éléments propres u(x) = λx | définition | L3:p5,L4:p2,L5:p1,L7:p1,L8:p1-2,L9:p1-2 | II.A.2 | mixte ; E de dimension quelconque ; donner le vocabulaire « éléments propres » et « équation aux éléments propres » |
+| R17 | Spectre Sp(u) | définition | L3:p5,L4:p2,L5:p3,L7:p1,L8:p1,L9:p4 | II.A.2 | contradiction C4 (dimension finie ou quelconque) ; Sp_K(u) si le corps doit être précisé |
+| R18 | Un vecteur propre est associé à une unique valeur propre | propriété | L8:p2,L9:p1 | II.A.2 | garder L8 (« nécessairement unique ») ; sans preuve |
 | R19 | Un vecteur propre n'est jamais nul (sinon tout scalaire serait valeur propre) | mise en garde | L3:p5,L4:p2 | II.A.2 | mixte |
 | R20 | Si x est vecteur propre, αx aussi pour tout α non nul | remarque | L7:p1,L3:p5 | II.A.2 | garder L7 ; ERREUR L3 p.5 (« tout vecteur de Vect(x) » : le vecteur nul est à exclure) |
-| R21 | Si K est inclus dans K', alors Sp_K(u) est inclus dans Sp_K'(u) | propriété | L4:p5 | II.A.2 | garder L4 ; énoncé à compléter : A matrice à coefficients dans K (l'inclusion s'entend pour une matrice de u) |
-| R22 | Un vecteur non nul x est vecteur propre de u si et seulement si la droite Vect(x) est stable par u | théorème + preuve | L3:p5,L4:p2,L5:p1,L8:p2 | II.A.3 | mixte ; preuve L3 |
+| R21 | Si K est inclus dans K', alors Sp_K(u) est inclus dans Sp_K'(u) | propriété | L4:p5,L9:p8 | II.A.2 | garder L4 ; énoncé à compléter : A matrice à coefficients dans K (l'inclusion s'entend pour une matrice de u) |
+| R22 | Un vecteur non nul x est vecteur propre de u si et seulement si la droite Vect(x) est stable par u | théorème + preuve | L3:p5,L4:p2,L5:p1,L8:p2,L9:p1 | II.A.3 | mixte ; preuve L3 |
 | R23 | Projection de R^n sur les n-1 premières coordonnées : Sp = {0,1}, sous-espaces propres, somme directe | exemple | L7:p2,4 | II.B.4 | garder L7 |
 | R24 | Dérivation sur R[X] : seule valeur propre 0, E_0 = polynômes constants | exemple | L3:p7,20-21,L4:p3 | II.B.1 | mixte ; garder les 3 méthodes de L3 |
 | R25 | Dérivation sur R_n[X] : Sp = {0} | exemple | L7:p2-3 | II.B.1 | garder L7 |
-| R26 | Dérivation sur C^∞(R) : toute valeur réelle λ est valeur propre, E_λ = Vect(x ↦ e^(λx)) | exemple | L3:p7,20,L4:p3,L7:p3 | II.B.1 | mixte ; ERREURS L3 p.20 et L4 p.3 |
-| R27 | Sous-espace propre E_λ(u) = Ker(u - λ id) = Ker(λ id - u) = {x, u(x) = λx} | définition | L3:p6,L4:p2,L5:p2,L7:p3,L8:p3 | II.B.1 | contradiction C3 (λ valeur propre ou scalaire quelconque) |
-| R28 | E_λ(u) est un sous-espace vectoriel ; il est formé de 0_E et des vecteurs propres associés à λ (l'ensemble des vecteurs propres seul n'en est pas un) | théorème + preuves | L3:p6,L4:p2,L7:p3,L8:p3 | II.B.1 | mixte ; deux preuves L3 (noyau, puis combinaison linéaire) et preuve de E_λ(u) = Ker(u - λ id) ; ERREURS L3 p.6 |
-| R29 | Si λ n'est pas valeur propre, Ker(u - λ id) = {0_E} | remarque | L4:p2 | II.B.1 | garder L4 |
+| R26 | Dérivation sur C^∞(R) : toute valeur réelle λ est valeur propre, E_λ = Vect(x ↦ e^(λx)) | exemple | L3:p7,20,L4:p3,L7:p3,L9:p3 | II.B.1 | mixte ; ERREURS L3 p.20 et L4 p.3 |
+| R27 | Sous-espace propre E_λ(u) = Ker(u - λ id) = Ker(λ id - u) = {x, u(x) = λx} | définition | L3:p6,L4:p2,L5:p2,L7:p3,L8:p3,L9:p1 | II.B.1 | contradiction C3 (λ valeur propre ou scalaire quelconque) |
+| R28 | E_λ(u) est un sous-espace vectoriel ; il est formé de 0_E et des vecteurs propres associés à λ (l'ensemble des vecteurs propres seul n'en est pas un) | théorème + preuves | L3:p6,L4:p2,L7:p3,L8:p3,L9:p1 | II.B.1 | mixte ; deux preuves L3 (noyau, puis combinaison linéaire) et preuve de E_λ(u) = Ker(u - λ id) ; ERREURS L3 p.6 |
+| R29 | Si λ n'est pas valeur propre, Ker(u - λ id) = {0_E} | remarque | L4:p2,L9:p1 | II.B.1 | garder L4 |
 | R30 | Si λ est valeur propre, dim E_λ(u) ≥ 1 | propriété + preuve | L3:p7,L7:p3,L8:p3 | II.B.1 | mixte ; compléter : E_λ(u) de dimension finie, sinon E_λ(u) ≠ {0_E} |
-| R31 | Cas particuliers : E_0(u) = Ker u, E_1(u) = Ker(id - u), E_(-1)(u) = Ker(id + u) | remarque | L5:p2,L3:p7 | II.B.1 | mixte |
-| R32 | λ valeur propre de u si et seulement si Ker(λ id - u) ≠ {0_E}, si et seulement si λ id - u n'est pas injectif | propriété + preuve | L3:p7,L4:p2,L5:p2,L7:p3,L8:p1 | II.B.2 | mixte ; preuve L3 ; ERREUR L3 p.7 |
-| R33 | 0 est valeur propre de u si et seulement si u n'est pas injectif ; u injectif si et seulement si 0 n'est pas valeur propre ; en dimension finie, u bijectif si et seulement si 0 n'est pas valeur propre | corollaire + preuve | L3:p8,L4:p2,L7:p6 | II.B.2 | garder L3 (trois conséquences) ; répond au mini-exercice 1 de L7 p.6 |
+| R31 | Cas particuliers : E_0(u) = Ker u, E_1(u) = Ker(id - u), E_(-1)(u) = Ker(id + u) | remarque | L5:p2,L3:p7,L9:p2 | II.B.1 | mixte |
+| R32 | λ valeur propre de u si et seulement si Ker(λ id - u) ≠ {0_E}, si et seulement si λ id - u n'est pas injectif | propriété + preuve | L3:p7,L4:p2,L5:p2,L7:p3,L8:p1,L9:p1-2 | II.B.2 | mixte ; preuve L3 ; ERREUR L3 p.7 |
+| R33 | 0 est valeur propre de u si et seulement si u n'est pas injectif ; u injectif si et seulement si 0 n'est pas valeur propre ; en dimension finie, u bijectif si et seulement si 0 n'est pas valeur propre | corollaire + preuve | L3:p8,L4:p2,L7:p6,L9:p2 | II.B.2 | garder L3 (trois conséquences) ; répond au mini-exercice 1 de L7 p.6 |
 | R34 | Méthode : valeurs propres en dimension infinie, par analyse-synthèse | méthode | L8:p8 | II.B.2 | garder L8 |
 | R35 | u(P) = (X^2-X)P(1) + (X^2+X)P(-1) sur R[X] : Sp = {0, 2, -2} et sous-espaces propres | exemple | L8:p8-9 | II.B.2 | garder L8 ; variable polynomiale X et polynômes P, Q : changement local à annoncer |
 | R36 | Méthode : justifier qu'un scalaire λ est valeur propre | méthode | L8:p10 | II.B.2 | garder L8 ; les trois points sont trois possibilités (au choix) ; la troisième renvoie à R82 |
@@ -27,21 +27,21 @@
 | R39 | x = (-1,-2,1) vecteur propre associé à 2 d'une matrice 3×3 | exemple | L8:p10-11 | II.A.3 | garder L8 |
 | R40 | Si u et v commutent et dim E_λ(u) = 1, tout vecteur propre de u associé à λ est vecteur propre de v | exemple | L8:p11 | II.B.3 | garder L8 ; renommer f, g en u, v |
 | R41 | E_λ(u) est stable par u et u y induit l'homothétie de rapport λ | propriété + preuves | L3:p8,L7:p3,L1:p3 | II.B.3 | garder L3 (deux points) ; preuves L3 puis L7 |
-| R42 | Si u et v commutent, tout sous-espace propre de u est stable par v ; v(x) peut être nul, donc v(x) n'est pas forcément vecteur propre | proposition + preuve + mise en garde | L4:p2 | II.B.3 | garder L4 |
+| R42 | Si u et v commutent, tout sous-espace propre de u est stable par v ; v(x) peut être nul, donc v(x) n'est pas forcément vecteur propre | proposition + preuve + mise en garde | L4:p2,L9:p3 | II.B.3 | garder L4 |
 | R43 | En dimension finie, matrice de u dans une base qui complète une base de E_λ(u) : blocs λI_k, A, 0, B | remarque | L3:p8 | II.B.3 | garder L3 ; ERREUR (tailles des blocs) |
-| R44 | Homothétie de rapport k : seule valeur propre k, E_k = E ; polynôme caractéristique (X-k)^n, diagonalisable dans toute base | propriété + preuve | L3:p7,19,23,L5:p5,L4:p2 | II.B.4 | mixte ; compléter : E ≠ {0_E} ; la partie polynôme caractéristique et diagonalisation (dimension finie) est à rappeler en IV.C.1 |
-| R45 | Projecteur p sur F parallèlement à G : Sp = {0,1}, E_1 = F = Im p, E_0 = G = Ker p | propriété + preuve | L3:p5,7,19,L7:p6,11,L8:p4,L4:p2,L5:p5 | II.B.4 | contradiction C5 (hypothèse F et G non nuls) ; preuves L3 p.19 (exemples 1.1.1 et 1.3.1) ; ERREURS L3 p.19 |
+| R44 | Homothétie de rapport k : seule valeur propre k, E_k = E ; polynôme caractéristique (X-k)^n, diagonalisable dans toute base | propriété + preuve | L3:p7,19,23,L5:p5,L4:p2,L9:p2 | II.B.4 | mixte ; compléter : E ≠ {0_E} ; la partie polynôme caractéristique et diagonalisation (dimension finie) est à rappeler en IV.C.1 |
+| R45 | Projecteur p sur F parallèlement à G : Sp = {0,1}, E_1 = F = Im p, E_0 = G = Ker p | propriété + preuve | L3:p5,7,19,L7:p6,11,L8:p4,L4:p2,L5:p5,L9:p2 | II.B.4 | contradiction C5 (hypothèse F et G non nuls) ; preuves L3 p.19 (exemples 1.1.1 et 1.3.1) ; ERREURS L3 p.19 |
 | R46 | Figure : projection sur F parallèlement à G, composantes x_F et x_G | figure | L3:p19 | II.B.4 | « Figure à extraire », à placer après R45 |
-| R47 | Symétrie s par rapport à F parallèlement à G : Sp = {-1,1}, E_1 = F, E_(-1) = G | propriété + preuve | L3:p7,20,L7:p11,L8:p5,L4:p2,L5:p5 | II.B.4 | contradiction C5 ; preuve L3 p.20 ; L7 dit « réflexion » : garder « symétrie » |
+| R47 | Symétrie s par rapport à F parallèlement à G : Sp = {-1,1}, E_1 = F, E_(-1) = G | propriété + preuve | L3:p7,20,L7:p11,L8:p5,L4:p2,L5:p5,L9:p2 | II.B.4 | contradiction C5 ; preuve L3 p.20 ; L7 dit « réflexion » : garder « symétrie » |
 | R49 | Deux sous-espaces propres associés à des valeurs propres distinctes ont une intersection nulle | proposition + preuve | L4:p2,L7:p6 | II.C.1 | garder L4 ; répond au mini-exercice 4 de L7 p.6 |
-| R50 | Une somme finie de sous-espaces propres associés à des valeurs propres deux à deux distinctes est directe ; conséquence : la somme de tous les sous-espaces propres est directe | théorème + preuves | L3:p8-9,L4:p3,L5:p2,L7:p3-5,L8:p3 | II.C.1 | mixte ; même récurrence dans L3, L4 et L7 : garder la plus complète (L3), signaler les variantes ; ERREUR L7 p.5 (n-1 au lieu de r-1) |
-| R51 | Des vecteurs propres associés à des valeurs propres deux à deux distinctes forment une famille libre | corollaire + preuves | L3:p9,L4:p3,L5:p2,L6:p4,L7:p4,L8:p3 | II.C.2 | mixte ; première preuve L4 (conséquence de R50), deuxième preuve L6 (récurrence directe sur les colonnes) |
-| R52 | La famille des fonctions x ↦ e^(λx) est libre, comme famille de vecteurs propres de la dérivation | exemple | L4:p3,L5:p2 | II.C.2 | garder L4 ; répond à l'exercice 3 de L5 |
-| R53 | En dimension finie n, u a au plus n valeurs propres distinctes ; en dimension infinie il peut y en avoir une infinité | corollaire + preuve | L3:p9,11,L4:p3,L7:p4,9,L8:p1-2,L6:p4-5 | II.C.3 | mixte ; préciser « distinctes » (L4 l'omet) ; autre justification par le degré du polynôme caractéristique (L6 p.5-6, L7 p.9) |
+| R50 | Une somme finie de sous-espaces propres associés à des valeurs propres deux à deux distinctes est directe ; conséquence : la somme de tous les sous-espaces propres est directe | théorème + preuves | L3:p8-9,L4:p3,L5:p2,L7:p3-5,L8:p3,L9:p4 | II.C.1 | mixte ; même récurrence dans L3, L4 et L7 : garder la plus complète (L3), signaler les variantes ; ERREUR L7 p.5 (n-1 au lieu de r-1) |
+| R51 | Des vecteurs propres associés à des valeurs propres deux à deux distinctes forment une famille libre | corollaire + preuves | L3:p9,L4:p3,L5:p2,L6:p4,L7:p4,L8:p3,L9:p4 | II.C.2 | mixte ; première preuve L4 (conséquence de R50), deuxième preuve L6 (récurrence directe sur les colonnes) |
+| R52 | La famille des fonctions x ↦ e^(λx) est libre, comme famille de vecteurs propres de la dérivation | exemple | L4:p3,L5:p2,L9:p4 | II.C.2 | garder L4 ; répond à l'exercice 3 de L5 |
+| R53 | En dimension finie n, u a au plus n valeurs propres distinctes ; en dimension infinie il peut y en avoir une infinité | corollaire + preuve | L3:p9,11,L4:p3,L7:p4,9,L8:p1-2,L6:p4-5,L9:p5,13-14 | II.C.3 | mixte ; préciser « distinctes » (L4 l'omet) ; autre justification par le degré du polynôme caractéristique (L6 p.5-6, L7 p.9) |
 | R54 | u(x,y,z) = (-2x-2y+2z, -3x-y+3z, -x+y+z) : valeurs propres -4, 2, 0, vecteurs propres, base et somme directe de R^3 | exemple | L7:p2,4 | II.C.3 | garder L7 |
-| R55 | Valeur propre, vecteur propre (colonne non nulle), sous-espace propre et spectre d'une matrice carrée | définition | L3:p12,L4:p2,L5:p3,L6:p1,L8:p2-3 | II.D.1 | mixte ; ERREUR L3 p.12 (le vecteur nul manque dans la définition de E_λ(A)) |
-| R56 | dim E_λ(A) = n - rg(λI_n - A) | propriété | L5:p3,L4:p8,L3:p22 | II.D.1 | garder L5 ; justification : théorème du rang |
-| R57 | Lien avec l'endomorphisme canoniquement associé et avec toute matrice de u : x vecteur propre de u si et seulement si Mat_B(x) vecteur propre de A | propriété | L3:p12-13,L4:p2,L5:p3,L7:p1,L8:p3 | II.D.2 | mixte ; les résultats sur les endomorphismes se transposent aux matrices |
+| R55 | Valeur propre, vecteur propre (colonne non nulle), sous-espace propre et spectre d'une matrice carrée | définition | L3:p12,L4:p2,L5:p3,L6:p1,L8:p2-3,L9:p5 | II.D.1 | mixte ; ERREUR L3 p.12 (le vecteur nul manque dans la définition de E_λ(A)) |
+| R56 | dim E_λ(A) = n - rg(λI_n - A) | propriété | L5:p3,L4:p8,L3:p22,L9:p5 | II.D.1 | garder L5 ; justification : théorème du rang |
+| R57 | Lien avec l'endomorphisme canoniquement associé et avec toute matrice de u : x vecteur propre de u si et seulement si Mat_B(x) vecteur propre de A | propriété | L3:p12-13,L4:p2,L5:p3,L7:p1,L8:p3,L9:p7 | II.D.2 | mixte ; les résultats sur les endomorphismes se transposent aux matrices |
 | R58 | Matrice 3×3 de L6 : vérifier deux vecteurs propres (-2 et 13), puis trouver ceux de 7 | exemple | L6:p2 | II.D.1 | garder L6 |
 | R59 | Matrice (0 1 ; 1 1) : le nombre d'or est valeur propre | exemple | L6:p2 | II.D.1 | garder L6 |
 | R60 | Rotation de l'espace d'axe (Oz) : le troisième vecteur de base est propre pour 1 | exemple | L6:p3 | II.D.1 | garder L6 |
@@ -49,6 +49,28 @@
 | R62 | Matrice diagonale : les coefficients diagonaux sont des valeurs propres, vecteurs propres = colonnes de la base canonique | propriété + preuve | L6:p3,L7:p8 | II.D.3 | garder L6 ; L7 ajoute que ce sont toutes les valeurs propres (polynôme caractéristique) |
 | R63 | Si la somme des coefficients de chaque ligne de A vaut λ (somme des colonnes de A = λ fois la colonne de 1), λ est valeur propre et la colonne de 1 est vecteur propre | propriété + preuve | L3:p16,L5:p4 | II.D.3 | mixte ; explication L3 en preuve ; « astuce classique » de L3 en méthode dans R64 |
 | R64 | Méthode : regarder d'abord la somme des colonnes de A pour trouver une valeur propre sans calcul | méthode | L3:p16 | II.D.3 | garder L3 |
+| R252 | Si E = {0_E}, u n'a aucun vecteur propre, donc aucune valeur propre | remarque | L9:p1 | II.A.2 | garder L9 ; justifie l'hypothèse E ≠ {0_E} de R44 et R91 |
+| R253 | En dimension infinie, « spectre » peut désigner l'ensemble des scalaires λ tels que u - λ id ne soit pas bijectif (valeurs spectrales), plus grand que l'ensemble des valeurs propres (u - λ id non injectif) | mise en garde | L9:p5 | II.A.2 | contradiction C7 (sens du mot spectre en dimension infinie) ; à placer après R17 |
+| R254 | Méthode : chercher les éléments propres d'un endomorphisme ou d'une matrice en résolvant l'équation aux éléments propres u(x) = λx ou AY = λY | méthode | L9:p2,5 | II.A.2 | garder L9 ; colonne X renommée Y ; complète R34 et R76 |
+| R255 | Rotation du plan euclidien d'angle non multiple de π : aucune droite stable, donc ni valeur propre ni vecteur propre | exemple | L9:p2 | II.A.3 | garder L9 |
+| R256 | Tout sous-espace propre associé à une valeur propre non nulle est inclus dans Im u | propriété + preuve | L9:p2 | II.B.1 | garder L9 (« lien avec l'image ») |
+| R257 | Pour tous scalaires λ et μ, Ker((u + μ id) - λ id) = Ker(u - (λ - μ) id) ; λ est valeur propre de u + μ id si et seulement si λ - μ est valeur propre de u | propriété + preuve | L9:p2 | II.B.1 | garder L9 ; écrire Ker(…) quand le scalaire est quelconque (C3) |
+| R258 | Décalage T des suites, T((w_n)) = (w_(n+1)) sur K^N : tout λ est valeur propre, sous-espace propre engendré par la suite géométrique (λ^n) ; cas λ = 0 | exemple | L9:p3 | II.B.1 | garder L9 ; suites renommées (w_n) ; T est ici un endomorphisme : le renommer τ (changement local à annoncer) |
+| R259 | u(P) = XP sur K[X] : aucune valeur propre (argument de degré) | exemple | L9:p3 | II.B.2 | garder L9 |
+| R260 | u(P) = XP sur K[X] : 0 n'est pas valeur propre, mais u n'est pas bijectif, donc 0 est valeur spectrale | exemple | L9:p5 | II.B.2 | garder L9 ; illustre R253, suite de R259 |
+| R261 | Preuve de R42 : u - λ id commute avec v, donc son noyau est stable par v | preuve | L9:p32 | II.B.3 | deuxième preuve de R42 ; s'appuie sur R13 |
+| R262 | F stable par u : les valeurs propres de l'induit u_F sont les valeurs propres λ de u telles que E_λ(u) rencontre F en un vecteur non nul, et E_λ(u_F) est l'intersection de E_λ(u) et de F | proposition | L9:p4 | II.B.3 | garder L9 (« immédiat par définition » : pas de preuve détaillée) ; compléter : F ≠ {0_E} |
+| R263 | Si, pour tout x de E, u(x) est colinéaire à x (il existe λ dépendant de x tel que u(x) = λx), alors u est une homothétie | propriété | L9:p2 | II.B.4 | garder L9 (réciproque de R44) ; sans preuve dans les sources |
+| R264 | Preuve de R45 par le lien avec l'image : si λ ≠ 0 est valeur propre de p, E_λ(p) est inclus dans Im p, donc λ = 1 | preuve | L9:p2 | II.B.4 | autre preuve de R45 ; utilise R256 ; C5 (hypothèses p ≠ 0 et p ≠ id écrites) |
+| R265 | Preuve de R47 : s = 2p - id, donc s(x) = λx équivaut à p(x) = ((λ+1)/2) x | preuve | L9:p2 | II.B.4 | autre preuve de R47 ; à comparer à celle de L3 : même argument = ne pas répéter ; C5 |
+| R266 | Les suites géométriques (λ^n) de raisons deux à deux distinctes forment une famille libre, comme vecteurs propres du décalage | exemple | L9:p4 | II.C.2 | garder L9 ; suite de R258 |
+| R267 | En dimension finie, la somme des dimensions des sous-espaces propres associés à des valeurs propres distinctes est au plus dim E | corollaire + preuve | L9:p4,20 | II.C.3 | garder L9 ; conséquence de R50 |
+| R268 | Matrice réelle : Sp_R(A) est l'intersection de Sp_C(A) et de R ; plus généralement, pour un sous-corps K' de K et A à coefficients dans K', Sp_K'(A) est l'intersection de Sp_K(A) et de K' | propriété + preuve | L9:p7-8 | II.D.1 | garder L9 ; plus précis que R21 (inclusion seule) ; preuve donnée pour R et C (déterminant) |
+| R269 | Matrice réelle et valeur propre réelle : les sous-espaces propres réel et complexe ont la même dimension (sur R et sur C) | propriété + preuve | L9:p8 | II.D.1 | garder L9 ; théorème du rang (R56) |
+| R270 | Matrice réelle : λ est valeur propre complexe si et seulement si son conjugué l'est ; Y est dans E_λ(A) si et seulement si le conjugué de Y est dans le sous-espace propre associé au conjugué de λ | proposition + preuve | L9:p7 | II.D.1 | garder L9 ; colonne X renommée Y ; R93 porte sur les multiplicités |
+| R271 | Matrice complexe : le spectre de la matrice conjuguée de A est l'ensemble des conjugués des valeurs propres de A, et les vecteurs propres se conjuguent | remarque | L9:p8 | II.D.1 | garder L9 (« en adaptant la démonstration » de R270) |
+| R272 | Deux matrices semblables ont le même spectre et des sous-espaces propres de même dimension | corollaire + preuve | L9:p7 | II.D.2 | garder L9 ; R70 donne le spectre par le polynôme caractéristique, pas les dimensions |
+| R273 | Si A = PBP^(-1), alors E_λ(A) est l'ensemble des PY pour Y dans E_λ(B) | remarque | L9:p7 | II.D.2 | garder L9 ; suite de R272 |
 
 # Passages sources
 
@@ -1864,3 +1886,322 @@ $$\chi_A(X)=(X-2)\begin{vmatrix}1&-1&-1\\0&X-1&2\\0&0&X-1\end{vmatrix}\qquad L_i
 $$\chi_A(X)=(X-2)(X-1)^2.$$
 $\chi_A$ est scindé sur $\mathbb{R}$. Les valeurs propres de $A$ sont $2$ et $1$ de multiplicité respective $1$ et $2$.
 ▷ Puisque $2$ est de multiplicité 1, on sait que $\dim E_2(A)=1$ (**théorème 3.8**).
+
+## L9 p. 1
+**Chapitre 3 : Réduction des endomorphismes**
+
+Dans ce chapitre, $E$ est un espace vectoriel de dimension quelconque sur un sous-corps $\mathbb{K}$ de $\mathbb{C}$. On se limite dans la pratique au cas où $\mathbb{K}$ est $\mathbb{R}$ ou $\mathbb{C}$.
+On étudie, dans ce chapitre, des endomorphismes de $E$ et, en particulier lorsque $E$ est de dimension finie, on cherche, si c'est possible, une base de $E$ dans laquelle un tel endomorphisme possède une matrice simple : diagonale, voire triangulaire.
+Cela revient, pour une matrice carrée donnée, à chercher une matrice diagonale ou triangulaire qui lui est semblable.
+
+## I Éléments propres
+### 1 Éléments propres d'un endomorphisme
+Soit $u \in \mathcal{L}(E)$.
+
+**Définition 1**
+- On dit que $\lambda \in \mathbb{K}$ est **valeur propre** de $u$ s'il existe un vecteur *non nul* $x \in E$ tel que $u(x) = \lambda x$.
+- On dit que $x \in E$ est un **vecteur propre** de $u$ **associé à la valeur propre** $\lambda \in \mathbb{K}$ s'il est *non nul* et vérifie $u(x) = \lambda x$.
+- Si $\lambda \in \mathbb{K}$ est valeur propre de $u$, le **sous-espace propre** de $u$ **associé à la valeur propre** $\lambda$ est : [Exo 3.1]
+$$E_\lambda(u) = \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E) = \{x \in E : u(x) = \lambda x\}.$$
+
+**Remarques**
+- Un vecteur propre n'est associé qu'à une seule valeur propre.
+- Une droite vectorielle est stable par $u$ si, et seulement si, elle est engendrée par un vecteur propre de $u$.
+- Si $\lambda \in \mathbb{K}$ est valeur propre de $u$, les vecteurs propres associés à la valeur propre $\lambda$ sont les vecteurs *non nuls* de $E_\lambda(u)$. En particulier, si $E = \{0\}$, il n'y a aucun vecteur propre et donc aucune valeur propre.
+- Plus généralement, on notera $E_\lambda(u) = \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)$ pour tout $\lambda \in \mathbb{K}$. Il est non réduit à $\{0\}$ si, et seulement si, $\lambda$ est valeur propre de $u$.
+
+## L9 p. 2
+- **Lien avec le noyau.** On a $E_0(u) = \mathrm{Ker}\,u$, donc l'endomorphisme $u$ admet $0$ pour valeur propre si, et seulement s'il n'est pas injectif. Plus généralement, $\lambda$ est valeur propre de $u$ si, et seulement si, $u - \lambda\,\mathrm{Id}_E$ n'est pas injectif.
+- **Lien avec l'image.** Tout sous-espace propre associé à une valeur propre *non nulle* est inclus dans $\mathrm{Im}\,u$.
+  En effet, si $\lambda \neq 0$ et si $x \in \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)$, alors $x = u\left(\frac{x}{\lambda}\right)$, donc $x \in \mathrm{Im}\,u$.
+- Pour tout $(\lambda, \mu) \in \mathbb{K}^2$, on a :
+$$E_\lambda(u + \mu\,\mathrm{Id}_E) = \mathrm{Ker}\big((u + \mu\,\mathrm{Id}_E) - \lambda\,\mathrm{Id}_E\big) = \mathrm{Ker}\big(u - (\lambda - \mu)\,\mathrm{Id}_E\big) = E_{\lambda-\mu}(u),$$
+  donc $\lambda$ est valeur propre de $u + \mu\,\mathrm{Id}_E$ si, et seulement si, $\lambda - \mu$ est valeur propre de $u$.
+
+**Point méthode** Pour rechercher les éléments propres d'un endomorphisme $u$ (valeurs propres et sous-espaces propres associés) on peut résoudre l'équation $u(x) = \lambda x$ appelée **équation aux éléments propres**.
+
+**Ex. 1. Endomorphismes remarquables**
+
+**Homothétie.** Tout vecteur non nul est vecteur propre de l'homothétie $\lambda\,\mathrm{Id}_E$ pour la valeur propre $\lambda$. Par suite, si $E \neq \{0\}$, cette homothétie admet $\lambda$ pour unique valeur propre et le sous-espace propre associé est $E$. Rappelons la réciproque classique suivante (cf. exercice 2.15 de la page 75) : si $u$ est un endomorphisme de $E$ tel que $\forall x \in E\ \ \exists \lambda \in \mathbb{K}\ \ u(x) = \lambda x$, alors $u$ est une homothétie.
+
+**Rotation.** On a vu dans le chapitre précédent (cf. exemple 22 de la page 57) qu'une rotation du plan euclidien $\mathbb{R}^2$ d'angle non multiple de $\pi$ ne stabilisait aucune droite. Elle n'a donc ni valeur propre, ni vecteur propre.
+
+**Projection.** Soit $p \in \mathcal{L}(E)$ un projecteur.
+Si $\lambda$ est une valeur propre non nulle, alors $E_\lambda(p) \subset \mathrm{Im}\,p$ (voir « lien avec l'image » ci-dessus) donc $\lambda = 1$ puisque $p$ coïncide avec l'identité sur son image. Il ne peut donc y avoir que deux valeurs propres, $0$ et $1$, avec :
+$$E_0(p) = \mathrm{Ker}\,p \quad\text{et}\quad E_1(p) = \mathrm{Ker}(p - \mathrm{Id}_E) = \mathrm{Im}\,p.$$
+Réciproquement, si $p \neq \mathrm{Id}_E$ et $p \neq 0$, on a $\mathrm{Ker}\,p \neq \{0\}$ et $\mathrm{Im}\,p \neq \{0\}$, donc $0$ et $1$ sont les valeurs propres de $p$.
+
+**Symétries.** Soit $F$ et $G$ supplémentaires dans $E$ et $s$ la symétrie par rapport à $F$ parallèlement à $G$.
+Rappelons que, si $p$ est le projecteur d'image $F$ et de noyau $G$, on a $s = 2p - \mathrm{Id}_E$. Ainsi la relation $s(x) = \lambda x$ équivaut à $p(x) = \dfrac{\lambda+1}{2}\,x$.
+On déduit de ce qui a été prouvé sur les projections que, si $s \neq \pm\,\mathrm{Id}_E$, alors $s$ admet pour valeurs propres $1$ et $-1$ et que les sous-espaces propres associés sont respectivement $F$ et $G$.
+
+## L9 p. 3
+**Endomorphismes nilpotents.** Un endomorphisme nilpotent $u$ n'admet que $0$ pour valeur propre. En effet, si $\lambda$ est une valeur propre de $u$ et $x$ un vecteur propre associé, on a $u(x) = \lambda x$, et par une récurrence immédiate : $\forall k \in \mathbb{N}\ \ u^k(x) = \lambda^k x$.
+En prenant $k$ tel que $u^k = 0$, cela donne $\lambda^k = 0$ puisque $x \neq 0$, donc $\lambda = 0$.
+Réciproquement, si $E \neq \{0\}$, $0$ est valeur propre de $u$ puisqu'un endomorphisme nilpotent est alors non injectif.
+
+**Ex. 2.** Soit $E = \mathcal{C}^\infty(\mathbb{R}, \mathbb{K})$, avec $\mathbb{K} = \mathbb{R}$ ou $\mathbb{K} = \mathbb{C}$. Déterminons les valeurs propres et les sous-espaces propres de la dérivation $D \in \mathcal{L}(E)$.
+Un scalaire $\lambda$ est valeur propre de $D$ si, et seulement si, l'équation $f' = \lambda f$ a une solution non nulle dans $E$. Or les solutions de l'équation différentielle $y' = \lambda y$ sont les éléments de la droite vectorielle engendrée par la fonction non nulle $e_\lambda : t \mapsto \exp(\lambda t)$.
+En conclusion, tout $\lambda \in \mathbb{K}$ est valeur propre de $D$ et $E_\lambda(D) = \mathrm{Vect}(e_\lambda)$.
+
+**Ex. 3.** Soit $E = \mathbb{K}^{\mathbb{N}}$. Déterminons les éléments propres de $T \in \mathcal{L}(E)$ défini par :
+$$T\big((u_n)_{n\in\mathbb{N}}\big) = (v_n)_{n\in\mathbb{N}} \quad\text{avec}\quad \forall n \in \mathbb{N}\ \ v_n = u_{n+1}.$$
+Un scalaire $\lambda$ est valeur propre de $T$ si, et seulement si, l'équation $T(u) = \lambda u$ a une solution non nulle dans $E$. Or $T(u) = \lambda u$ équivaut à :
+$$\forall n \in \mathbb{N}\quad u_{n+1} = \lambda u_n,$$
+donc $E_\lambda(T)$ est l'ensemble des suites géométriques de raison $\lambda$.
+En conclusion, tout $\lambda \in \mathbb{K}$ est valeur propre de $T$, le sous-espace propre associé étant la droite vectorielle engendrée par la suite géométrique $(\lambda^n)_{n\in\mathbb{N}}$.
+Rappelons que, pour $\lambda = 0$, on a $(\lambda^n)_{n\in\mathbb{N}} = (\delta_{0,n})_{n\in\mathbb{N}} = (1, 0, 0, \ldots)$.
+
+**Ex. 4.** Soit $E = \mathbb{K}[X]$ et $u \in \mathcal{L}(E)$ défini par $u(P) = XP$.
+Un scalaire $\lambda$ est valeur propre de $u$ si, et seulement si, l'équation $XP = \lambda P$ a une solution non nulle dans $E$.
+Or, pour $P \neq 0$, on a :
+$$\deg(XP) = 1 + \deg(P) \in \mathbb{N} \quad\text{et}\quad \deg(\lambda P) = \begin{cases} \deg(P) & \text{si } \lambda \neq 0 \\ -\infty & \text{si } \lambda = 0, \end{cases}$$
+ce qui rend l'égalité $XP = \lambda P$ impossible puisque $\deg(\lambda P) < \deg(XP)$.
+En conclusion, $u$ n'a pas de valeur propre.
+
+### 2 Propriétés
+
+**Proposition 1**
+Si deux endomorphismes commutent, les sous-espaces propres de l'un sont stables par l'autre. (Démonstration page 123)
+
+Le résultat suivant est immédiat par définition d'un sous-espace propre.
+
+## L9 p. 4
+**Proposition 2**
+Si $F$ est un sous-espace vectoriel de $E$ stable par $u$, les valeurs propres de l'endomorphisme $u_F$ induit par $u$ sur $F$ sont les valeurs propres $\lambda$ de $u$ telles que $E_\lambda(u) \cap F \neq \{0\}$. On a alors :
+$$E_\lambda(u_F) = E_\lambda(u) \cap F.$$
+
+**Proposition 3**
+Si $\lambda_1, \ldots, \lambda_p$ sont des valeurs propres de $u$ deux à deux distinctes, alors les sous-espaces propres associés $E_{\lambda_1}(u), \ldots, E_{\lambda_p}(u)$ sont en somme directe. (Démonstration page 123)
+
+**Principe de démonstration.** Appliquer le lemme de décomposition des noyaux à $P = (X - \lambda_1)\cdots(X - \lambda_p)$.
+
+**Corollaire 4** [Exo 3.2]
+Toute famille de vecteurs propres associés à des valeurs propres deux à deux distinctes est libre.
+
+**Démonstration.** [Exo 3.3] Ce sont des vecteurs non nuls appartenant à des sous-espaces vectoriels en somme directe (cf. exemple 5 de la page 47). □
+
+**Ex. 5.** En reprenant l'exemple 2 de la page précédente, on voit que, si $\lambda_1, \ldots, \lambda_n$ sont des scalaires deux à deux distincts, la famille de fonctions $(e_{\lambda_1}, \ldots, e_{\lambda_n})$ est une famille libre de $\mathcal{C}^\infty(\mathbb{R}, \mathbb{K})$ (on a noté $e_\lambda$ la fonction définie par $e_\lambda : t \mapsto e^{\lambda t}$).
+Ainsi, la famille $(e_\lambda)_{\lambda \in \mathbb{K}}$ est libre.
+
+**Ex. 6.** En reprenant l'exemple 3 de la page ci-contre, on voit que, si $\lambda_1, \ldots, \lambda_p$ sont des scalaires deux à deux distincts, la famille de suites géométriques $\big((\lambda_1^n)_{n\in\mathbb{N}}, \ldots, (\lambda_p^n)_{n\in\mathbb{N}}\big)$ est libre dans $\mathbb{K}^{\mathbb{N}}$. Ainsi, la famille $\big((\lambda^n)_{n\in\mathbb{N}}\big)_{\lambda\in\mathbb{K}}$ est libre.
+
+### 3 Cas de la dimension finie
+
+**Corollaire 5**
+Si $E$ est de dimension finie et si $\lambda_1, \ldots, \lambda_p$ sont des valeurs propres de $u$ deux à deux distinctes, alors :
+$$\sum_{i=1}^{p} \dim E_{\lambda_i}(u) \leqslant \dim E.$$
+
+**Démonstration.** En effet, les $E_{\lambda_i}(u)$ étant en somme directe, on a (voir page 49) :
+$$\sum_{i=1}^{p} \dim E_{\lambda_i}(u) = \dim \bigoplus_{i=1}^{p} E_{\lambda_i}(u) \leqslant \dim E.\quad □$$
+
+**Définition 2**
+Si $u$ est un endomorphisme d'un espace vectoriel de dimension finie, l'ensemble des valeurs propres de $u$ est appelé le **spectre** de $u$. On le note $\mathrm{Sp}(u)$.
+
+## L9 p. 5
+**Attention** Il arrive parfois que l'on parle du spectre d'un endomorphisme $u$ en dimension infinie : il s'agit alors de l'ensemble des scalaires $\lambda$ tels que $u - \lambda\,\mathrm{Id}_E$ soit non *bijectif*, alors que les valeurs propres de $u$ sont les scalaires $\lambda$ tels que $u - \lambda\,\mathrm{Id}_E$ soit non *injectif*. Les éléments du spectre sont appelés les **valeurs spectrales** de $u$.
+
+**Ex. 7.** On a vu à l'exemple 4 de la page 94 que l'endomorphisme $u : P \mapsto XP$ de $\mathbb{K}[X]$ n'admettait pas de valeur propre. En particulier, $0$ n'est pas valeur propre de $u$ et pourtant $u$ est non bijectif puisque son image est contenue dans l'hyperplan d'équation $P(0) = 0$ ($0$ est donc valeur spectrale de $u$).
+
+**Corollaire 6**
+Le spectre d'un endomorphisme d'un espace vectoriel de dimension $n$ a au plus $n$ éléments.
+
+**Démonstration.** D'après le corollaire 4 de la page précédente, à toute famille de $p$ valeurs propres deux à deux distinctes on peut associer une famille libre de $p$ vecteurs propres. □
+
+### 4 Éléments propres d'une matrice carrée
+Soit $A \in \mathcal{M}_n(\mathbb{K})$.
+
+**Définition 3**
+Les **éléments propres** de $A$ sont les éléments propres de son endomorphisme canoniquement associé. Plus précisément :
+- on dit que $\lambda \in \mathbb{K}$ est **valeur propre** de $A$ s'il existe $X \in \mathbb{K}^n$ *non nul* tel que $AX = \lambda X$ ;
+- on dit que $X \in \mathbb{K}^n$ est un **vecteur propre** de $A$ **associé à la valeur propre** $\lambda \in \mathbb{K}$ si $X$ est *non nul* et vérifie $AX = \lambda X$ ;
+- si $\lambda \in \mathbb{K}$ est valeur propre de $A$, le **sous-espace propre** de $A$ **associé à la valeur propre** $\lambda$ est :
+$$E_\lambda(A) = \mathrm{Ker}(A - \lambda I_n) = \{X \in \mathbb{K}^n : AX = \lambda X\}\ ;$$
+- l'ensemble des valeurs propres de $A$ est appelé le **spectre** de $A$ et noté $\mathrm{Sp}(A)$.
+
+**Remarque** Le scalaire $\lambda$ est valeur propre de $A$ si, et seulement si, $A - \lambda I_n$ est non inversible, c'est-à-dire si, et seulement si, $\mathrm{rg}(A - \lambda I_n) < n$. [Exo 3.4]
+De plus, d'après le théorème du rang, $\dim E_\lambda(A) = n - \mathrm{rg}(A - \lambda I_n)$.
+
+**Corollaire 7**
+Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ admet au plus $n$ valeurs propres.
+
+**Démonstration.** Le corollaire 6 nous donne le résultat pour l'endomorphisme canoniquement associé à $A$. □
+
+**Point méthode** Pour rechercher les éléments propres d'une matrice $A$, on peut résoudre l'équation $AX = \lambda X$ appelée **équation aux éléments propres**.
+
+## L9 p. 7
+**Proposition 8**
+Soit $A$ une matrice représentant $u$ dans une base $\mathcal{B} = (e_1, \ldots, e_n)$.
+On a alors $\mathrm{Sp}(A) = \mathrm{Sp}(u)$ et, pour tout $\lambda \in \mathrm{Sp}(u)$ :
+$$x = \sum_{i=1}^{n} x_i e_i \in E_\lambda(u) \iff X = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} \in E_\lambda(A).$$
+
+**Démonstration.** Si $X$ est la matrice représentant un vecteur $x \in E$ dans la base $\mathcal{B}$, on a l'équivalence $u(x) = \lambda x \iff AX = \lambda X$. □
+
+**Corollaire 9**
+Deux matrices semblables ont le même spectre et les sous-espaces propres associés sont de même dimension.
+
+**Démonstration.** Deux matrices semblables représentent le même endomorphisme. □
+
+**Remarque** Plus précisément, si $A = PBP^{-1}$, alors pour tout $\lambda \in \mathrm{Sp}(B)$ :
+$$E_\lambda(A) = \{PX \mid X \in E_\lambda(B)\}.$$
+
+**Cas des matrices réelles considérées comme matrices complexes**
+Une matrice $A \in \mathcal{M}_n(\mathbb{R})$ peut également être vue comme une matrice de $\mathcal{M}_n(\mathbb{C})$.
+- On considère, dans le premier cas, les éléments propres réels et, dans le second, les éléments propres complexes de $A$.
+- On distinguera donc le spectre réel de $A$, noté $\mathrm{Sp}_{\mathbb{R}}(A)$, de son spectre complexe $\mathrm{Sp}_{\mathbb{C}}(A)$.
+
+**Proposition 10**
+Soit $A$ une matrice *réelle* et $\lambda \in \mathbb{C}$. On a :
+$$\lambda \in \mathrm{Sp}_{\mathbb{C}}(A) \iff \overline{\lambda} \in \mathrm{Sp}_{\mathbb{C}}(A) \quad\text{et}\quad \forall X \in \mathbb{C}^n\ \ X \in E_\lambda(A) \iff \overline{X} \in E_{\overline{\lambda}}(A).$$
+
+**Démonstration.** Si $X = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} \in \mathbb{C}^n$, on note bien entendu $\overline{X} = \begin{pmatrix} \overline{x_1} \\ \vdots \\ \overline{x_n} \end{pmatrix}$.
+En notant $a_{i,j}$ les coefficients de la matrice $A$, l'égalité $AX = \lambda X$ se traduit par :
+$$\forall i \in [\![1, n]\!]\quad \sum_{j=1}^{n} a_{i,j}x_j = \lambda x_i.$$
+Par conjugaison de ces relations, en tenant compte du fait que les $a_{i,j}$ sont réels, on obtient :
+$$AX = \lambda X \iff A\overline{X} = \overline{\lambda}\,\overline{X},$$
+ce qui donne les deux résultats. □
+
+## L9 p. 8
+**Remarques** Soit $A \in \mathcal{M}_n(\mathbb{R})$.
+- On a l'égalité $\mathrm{Sp}_{\mathbb{R}}(A) = \mathrm{Sp}_{\mathbb{C}}(A) \cap \mathbb{R}$.
+  En effet, $\lambda$ est valeur propre de $A$ si, et seulement si, $A - \lambda I_n$ est non inversible, c'est-à-dire si, et seulement si, $\det(A - \lambda I_n) = 0$. Or, pour $\lambda \in \mathbb{R}$, le déterminant de $A - \lambda I_n$ est le même que l'on considère cette matrice comme réelle ou complexe.
+- En distinguant les deux sous-espaces propres réel et complexe de $A$ :
+$$E_\lambda^{(\mathbb{R})}(A) = \{X \in \mathbb{R}^n : AX = \lambda X\} \quad\text{et}\quad E_\lambda^{(\mathbb{C})}(A) = \{X \in \mathbb{C}^n : AX = \lambda X\},$$
+  on a $\dim_{\mathbb{R}} E_\lambda^{(\mathbb{R})}(A) = \dim_{\mathbb{C}} E_\lambda^{(\mathbb{C})}(A)$ puisque chacune de ces deux dimensions est égale à $n - \mathrm{rg}(A - \lambda I_n)$ d'après le théorème du rang.
+
+**Ex. 10.** Soit $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})$.
+Pour $\lambda \in \mathbb{C}$, on a $\det(A - \lambda I_2) = \lambda^2 + 1$, donc la matrice $A - \lambda I_2$ est non inversible si, et seulement si, $\lambda = \pm i$.
+On a donc $\mathrm{Sp}_{\mathbb{C}}(A) = \{i, -i\}$ et $\mathrm{Sp}_{\mathbb{R}}(A) = \varnothing$.
+
+**Généralisations**
+- En adaptant la démonstration de la proposition 10 de la page précédente, on peut démontrer que si $A$ est une matrice complexe, alors $\mathrm{Sp}(\overline{A}) = \overline{\mathrm{Sp}\,A}$ et que, pour tout $\lambda \in \mathrm{Sp}(A)$, les éléments de $E_\lambda(A)$ et de $E_{\overline{\lambda}}(\overline{A})$ sont conjugués.
+- Si $\mathbb{K}'$ est un sous-corps du corps $\mathbb{K}$ et $A \in \mathcal{M}_n(\mathbb{K}')$, alors :
+$$\mathrm{Sp}_{\mathbb{K}'}(A) \subset \mathrm{Sp}_{\mathbb{K}}(A) \quad\text{et, plus précisément,}\quad \mathrm{Sp}_{\mathbb{K}'}(A) = \mathrm{Sp}_{\mathbb{K}}(A) \cap \mathbb{K}'.$$
+
+### 5 Utilisation d'un polynôme annulateur
+Soit $u \in \mathcal{L}(E)$ et $A \in \mathcal{M}_n(\mathbb{K})$.
+
+**Proposition 11**
+Soit $P$ un polynôme à coefficients dans $\mathbb{K}$ et $\lambda \in \mathbb{K}$.
+- Si $x \in E_\lambda(u)$, on a $P(u)(x) = P(\lambda)x$.
+- Si $X \in E_\lambda(A)$, on a $P(A)X = P(\lambda)X$.
+
+**Démonstration.** Si $u(x) = \lambda x$, on établit, par une récurrence immédiate :
+$$\forall k \in \mathbb{N}\quad u^k(x) = \lambda^k x. \qquad (\star)$$
+Les deux applications $P \mapsto P(u)(x)$ et $P \mapsto P(\lambda)x$ sont évidemment linéaires de $\mathbb{K}[X]$ dans $E$. La relation $(\star)$ montre qu'elles coïncident sur la base canonique de $\mathbb{K}[X]$ et donc sont égales.
+La démonstration est similaire pour les matrices. □
+
+## L9 p. 13
+**Remarque** Comme on sait que le polynôme caractéristique d'une matrice de taille $n$ est de degré $n$ (proposition 14 de la page 101), cela permet donc de retrouver qu'une matrice carrée de taille $n$ a au plus $n$ valeurs propres.
+
+**Ex. 17.** Les valeurs propres d'une matrice triangulaire sont ses coefficients diagonaux.
+
+**Point méthode** La proposition 17 de la page précédente montre l'importance pratique d'obtenir, dans la mesure du possible, le polynôme caractéristique sous forme factorisée. On réalise dans les cas concrets cet objectif en calculant le déterminant de $A - \lambda I_n$ par opérations élémentaires afin (suivant les cas) :
+- de faire apparaître des facteurs communs dans les lignes ou les colonnes,
+- de se ramener à une matrice triangulaire (au moins en partie).
+
+**Ex. 18.** Déterminons le spectre de $A = \begin{pmatrix} 3 & 5 & -6 \\ 4 & 7 & -9 \\ 3 & 6 & -7 \end{pmatrix}$.
+Commençons par remarquer que $A\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$, ce qui montre que $2$ est valeur propre et que la somme des colonnes de $A - 2I_3$ est nulle. Cela incite, dans le calcul du polynôme caractéristique, à ajouter à une colonne la somme des autres.
+Soit $\lambda \in \mathbb{C}$. Ajoutons donc à la dernière colonne de $A - \lambda I_3$ la somme des deux autres pour pouvoir factoriser par $2 - \lambda$ :
+$$\det(A - \lambda I_3) = \begin{vmatrix} 3-\lambda & 5 & 2-\lambda \\ 4 & 7-\lambda & 2-\lambda \\ 3 & 6 & 2-\lambda \end{vmatrix} = (2-\lambda)\begin{vmatrix} 3-\lambda & 5 & 1 \\ 4 & 7-\lambda & 1 \\ 3 & 6 & 1 \end{vmatrix}.$$
+Cela donne ensuite, par les opérations élémentaires $L_1 \leftarrow L_1 - L_3$ et $L_2 \leftarrow L_2 - L_3$ :
+$$\det(A - \lambda I_3) = (2-\lambda)\begin{vmatrix} -\lambda & -1 & 0 \\ 1 & 1-\lambda & 0 \\ 3 & 6 & 1 \end{vmatrix} = (2-\lambda)\begin{vmatrix} -\lambda & -1 \\ 1 & 1-\lambda \end{vmatrix} = (2-\lambda)(\lambda^2 - \lambda + 1).$$
+On a donc $\mathrm{Sp}_{\mathbb{C}}(A) = \{2, -j, -j^2\}$ et $\mathrm{Sp}_{\mathbb{R}}(A) = \{2\}$.
+
+**Remarque** Soit $A \in \mathcal{M}_n(\mathbb{K})$, avec $n \in \mathbb{N}^*$.
+En utilisant la proposition 17 de la page précédente, on voit que :
+- si $\mathbb{K} = \mathbb{C}$, alors $A$ a au moins une valeur propre, d'après le théorème de d'Alembert-Gauss,
+- si $\mathbb{K} = \mathbb{R}$ et si $n$ est impair, alors $A$ a au moins une valeur propre réelle d'après le théorème des valeurs intermédiaires.
+
+## L9 p. 14
+### 4 Polynôme caractéristique d'un endomorphisme
+Dans toute cette section, on suppose $E$ de dimension finie $n$ et l'on considère un endomorphisme $u$ de $E$.
+
+**Définition 5**
+On appelle **polynôme caractéristique** de $u$, et l'on note $\chi_u$, l'unique polynôme vérifiant :
+$$\forall \lambda \in \mathbb{K}\quad \chi_u(\lambda) = \det(\lambda\,\mathrm{Id}_E - u),$$
+c'est-à-dire le polynôme caractéristique de sa matrice dans n'importe quelle base.
+
+En particulier, si $u$ est l'endomorphisme canoniquement associé à la matrice $A$, alors $\chi_u = \chi_A$.
+
+**Attention** La notion de polynôme caractéristique d'un endomorphisme n'a aucun sens si $E$ n'est pas de dimension finie.
+
+**Ex. 19.** Soit $u \in \mathcal{L}(E)$ de rang $1$.
+Pour calculer son polynôme caractéristique, écrivons sa matrice dans une base bien choisie. Complétons une base de $\mathrm{Im}\,u$ en une base de $E$. Dans une telle base, la matrice de $u$ a la forme triangulaire :
+$$\begin{pmatrix} \alpha_{1,1} & \ldots & \ldots & \alpha_{1,n} \\ 0 & \ldots & \ldots & 0 \\ \vdots & & & \vdots \\ 0 & \ldots & \ldots & 0 \end{pmatrix}.$$
+Son polynôme caractéristique est donc $X^{n-1}(X - \alpha_{1,1})$ et comme $\alpha_{1,1}$ est la trace de $u$, on obtient :
+$$\chi_u(X) = X^{n-1}(X - \mathrm{tr}\,u).$$
+
+**Proposition 18**
+Un scalaire $\lambda \in \mathbb{K}$ est une valeur propre de $u$ si, et seulement si, c'est une racine du polynôme caractéristique de $u$.
+
+**Démonstration.** Un scalaire $\lambda \in \mathbb{K}$ est une valeur propre de $u$ si, et seulement si, $u - \lambda\,\mathrm{Id}_E$ n'est pas inversible, c'est-à-dire :
+$$\chi_u(\lambda) = \det(\lambda\,\mathrm{Id}_E - u) = 0.\quad □$$
+
+**Remarques**
+- On retrouve le fait qu'un endomorphisme d'un espace vectoriel de dimension $n$ a au plus $n$ valeurs propres distinctes.
+- Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n \neq 0$.
+  D'après la remarque de la page ci-contre :
+  - si $\mathbb{K} = \mathbb{C}$, alors $u$ a au moins une valeur propre,
+  - si $\mathbb{K} = \mathbb{R}$ et si $n$ est impair, alors $u$ a au moins une valeur propre.
+
+**Attention** Comme le montre l'exemple 4 de la page 94, en dimension infinie, un endomorphisme d'un $\mathbb{C}$-espace vectoriel n'admet pas nécessairement de valeur propre.
+
+## L9 p. 20
+**Corollaire 27**
+Il y a équivalence entre :
+- (i) la matrice $A$ est diagonalisable,
+- (ii) $\displaystyle\bigoplus_{\lambda\in\mathrm{Sp}(A)} E_\lambda(A) = \mathbb{K}^n$,
+- (iii) $\displaystyle\sum_{\lambda\in\mathrm{Sp}(A)} \dim E_\lambda(A) = n$. [Exo 3.15]
+
+**Ex. 26.** Un projecteur $p$ de $E$ est diagonalisable.
+- Si $p = 0$ ou $p = \mathrm{Id}_E$, c'est immédiat.
+- Sinon, on sait que $\mathrm{Sp}(p) = \{0, 1\}$ et l'on a $E_0(p) \oplus E_1(p) = E$.
+
+L'exemple 31 de la page suivante montre comment éviter de traiter les cas particuliers.
+
+**Ex. 27.** Soit $u \in \mathcal{L}(E)$ admettant $\lambda$ pour unique valeur propre. Alors $u$ est diagonalisable si, et seulement si, le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si, et seulement si, $u = \lambda\,\mathrm{Id}_E$.
+De même, lorsque $A \in \mathcal{M}_n(\mathbb{K})$ admet $\lambda$ pour unique valeur propre, elle est diagonalisable si, et seulement si, son endomorphisme canoniquement associé est égal à $\lambda\,\mathrm{Id}_{\mathbb{K}^n}$, c'est-à-dire si, et seulement si, $A = \lambda I_n$.
+
+**Ex. 28.** En particulier un endomorphisme nilpotent (respectivement une matrice nilpotente) n'est diagonalisable que s'il (elle) est nul(le).
+
+**Ex. 29.** De même, si $A \in \mathcal{M}_n(\mathbb{K})$ est triangulaire de termes diagonaux tous égaux à $\lambda$, alors son polynôme caractéristique est égal à $(X - \lambda)^n$. La matrice $A$ admet donc $\lambda$ pour unique valeur propre ; elle n'est par conséquent diagonalisable que si $A = \lambda I_n$.
+
+**Remarque** Les sous-espaces propres étant en somme directe, la somme de leurs dimensions est majorée par la dimension de $E$.
+
+**Point méthode** Pour montrer qu'un endomorphisme d'un espace vectoriel de dimension $n$, ou une matrice de taille $n$, est diagonalisable, il suffit de montrer que la somme des dimensions de ses sous-espaces propres est supérieure ou égale à $n$.
+
+**Ex. 30.** Considérons la matrice complexe $A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & k & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}$.
+Notons $u$ l'endomorphisme de $\mathbb{C}^4$ associé à la matrice $A$ dans la base canonique $(e_1, e_2, e_3, e_4)$.
+Par lecture de la matrice $A$, une base de l'image de $u$ est $(e_2, e_0)$, où $e_0 = e_1 + ke_2 + e_3 + e_4$.
+Dans une base de $\mathbb{C}^4$ obtenue en complétant $(e_2, e_0)$, l'endomorphisme $u$ a pour matrice :
+$$M = \left(\begin{array}{cc|c} 0 & 3 & * \\ 1 & k & \\ \hline \multicolumn{2}{c|}{0} & 0 \end{array}\right),$$
+donc le polynôme caractéristique de $u$ est $X^2(X^2 - kX - 3)$.
+
+## L9 p. 32
+## Démonstrations
+
+**Proposition 1** Soit $u$ et $v$ deux endomorphismes qui commutent.
+Soit $\lambda$ une valeur propre de $u$ ; comme $u$ et $v$ commutent, il en est de même de $u - \lambda\,\mathrm{Id}_E$ et $v$. D'après la proposition 11 de la page 57, $E_\lambda(u) = \mathrm{Ker}(u - \lambda\,\mathrm{Id}_E)$ est stable par $v$.
+
+**Proposition 3** Les polynômes $(X - \lambda_1), \ldots, (X - \lambda_p)$ sont premiers entre eux deux à deux puisqu'irréductibles, unitaires et distincts. En posant $P = (X - \lambda_1)\cdots(X - \lambda_p)$, le lemme de décomposition des noyaux donne :
+$$\mathrm{Ker}\,P(u) = \bigoplus_{i\in[\![1,p]\!]} \mathrm{Ker}(u - \lambda_i\,\mathrm{Id}_E),$$
+ce qui montre que les sous-espaces propres $E_{\lambda_i}(u) = \mathrm{Ker}(u - \lambda_i\,\mathrm{Id}_E)$ sont en somme directe.
+
+**Proposition 13**
+- On sait, d'après la proposition 12, que toute valeur propre de $u$ est racine de $\pi_u$.
+- Réciproquement, soit $\mu$ une racine de $\pi_u$.
+  On peut alors écrire $\pi_u = (X - \mu)P$, avec $0 \leqslant \deg(P) < \deg(\pi_u)$. Par minimalité de $\pi_u$, le polynôme $P$ n'est pas annulateur de $u$, donc $P(u) \neq 0$ et il existe $x \in E$ tel que $y = P(u)(x) \neq 0$. Alors, $u(y) - \mu y = (u - \mu\,\mathrm{Id}_E)\big(P(u)(x)\big) = \pi_u(u)(x) = 0$, ce qui prouve que $\mu$ est valeur propre de $u$.
+
+**Proposition 14** Soit $A = (a_{i,j})_{1\leqslant i,j\leqslant n}$. Le déterminant de la matrice $(\lambda I_n - A)$ étant donné par :
+$$\sum_{\sigma\in S_n}\varepsilon(\sigma)\big(\lambda\delta_{\sigma(1),1} - a_{\sigma(1),1}\big)\cdots\big(\lambda\delta_{\sigma(n),n} - a_{\sigma(n),n}\big),$$
+la fonction $\lambda \mapsto \det(\lambda I_n - A)$ est polynomiale de degré inférieur ou égal à $n$.
+Soit $\sigma \in S_n$ différente de l'identité. Il existe alors au moins deux éléments distincts $i$ et $j$ de $[\![1,n]\!]$ tels que $\delta_{\sigma(i),i}$ et $\delta_{\sigma(j),j}$ soient nuls et le terme :
+$$\varepsilon(\sigma)\big(X\delta_{\sigma(1),1} - a_{\sigma(1),1}\big)\cdots\big(X\delta_{\sigma(n),n} - a_{\sigma(n),n}\big)$$
+est de degré inférieur ou égal à $n-2$. Les termes de degré $n$ et $n-1$ de $\chi_A$ sont donc ceux du produit qui correspond à $\sigma = \mathrm{Id}_{[\![1,n]\!]}$ :
+$$(X - a_{1,1})\cdots(X - a_{n,n}),$$
+soit respectivement $X^n$ et $-(a_{1,1} + \cdots + a_{n,n})X^{n-1} = -\mathrm{tr}(A)X^{n-1}$.
+On obtient finalement le terme constant de $\chi_A$ en évaluant en $0$.
+
+**Proposition 19** Soit $p$ la dimension de $F$ et $\mathcal{B} = (e_1, \ldots, e_n)$ une base de $E$ adaptée à $F$, c'est-à-dire telle que $\mathcal{B}_F = (e_1, \ldots, e_p)$ soit une base de $F$.
+La matrice de $u$ dans $\mathcal{B}$ est alors de la forme $\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$, où $A$ est la matrice de $u_F$ dans la base $\mathcal{B}_F$. Le polynôme caractéristique de $u$, égal à $\chi_A\chi_D$ (cf. exemple 15 de la page 102), est donc divisible par le polynôme caractéristique $\chi_A$ de $u_F$.

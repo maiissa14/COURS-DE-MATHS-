@@ -398,6 +398,26 @@ FIGURE | corps/VIII.tex | R241 | VIII.C.2 | après le théorème R240 (et son re
 ERREUR | E1 | (à définir) | L1 p.3-4 | « la rotation r_θ … La matrice de f dans cette base » | « La matrice de r_θ dans cette base » | l'endomorphisme de l'exemple 5 est nommé r_θ, f n'y est pas défini
 ERREUR | E2 | (à définir) | L1 p.8 | « Soit x est vecteur propre de f » | « Soit x un vecteur propre de f » | phrase incorrecte (preuve de la proposition 3)
 
+## Partie conversion_L10
+
+# Signalements de conversion — L10 (endo euclidien .pdf, p. 1-25)
+
+## Pages illisibles
+Aucune.
+
+## Figures
+- L10 p.1 : médaillon décoratif (disque gris) portant le numéro de chapitre « 4 » (aucun contenu mathématique).
+
+## Erreurs ou incohérences de la source (recopiées telles quelles)
+ERREUR | — | — | L10 p.2 | « dont on note φ_A l'endomorphisme canoniquement » | « l'endomorphisme canoniquement associé » | la suite de la même remarque dit « canoniquement associé à A^T »
+ERREUR | — | — | L10 p.6 | « L'endomorphisme canoniquement associée » | « associé » | accord avec « endomorphisme »
+ERREUR | — | — | L10 p.25 | démonstration du théorème 42 : « La matrice Mat_B(u) est alors une matrice de O_2(R) » (et « Mat_B(u) est de la forme R(θ) »), B base de P | Mat_B(ũ) | B est une base orthonormée de P et ũ l'induit sur P
+ERREUR | — | — | L10 p.25 | « Si (p,q,r) = 1,2,0) » | « (p,q,r) = (1,2,0) » | parenthèse manquante
+
+## Remarques
+- Les démonstrations sont regroupées à la fin (p. 18-25) ; les renvois « page 1xx » sont les numéros imprimés (page imprimée 158 + n − 1 = page n du PDF ; 175-182 = p. 18-25).
+- Les repères « Exo 4.x » en marge renvoient à des exercices absents des pages utiles.
+
 ## Partie conversion_L2
 
 # Signalements de conversion : L2 (reduction2.pdf, p. 1-13)
@@ -520,6 +540,19 @@ ERREUR | L7 | - | L7 p.12 (après la proposition 6) | « les deux exemples préc
 - ERREUR | R1 | — | L8 p.10 | « On établir ensuite que les vecteurs » (Méthode 3.4) | « On établit ensuite » | faute de conjugaison
 - ERREUR | R2 | — | L8 p.14 | « (théorème 3.15) » (Exemple 3.8, (i)) | « proposition 3.15 » | p.5 : l'énoncé 3.15 est une « Proposition »
 
+## Partie conversion_L9
+
+# Conversion L9 (réduction .pdf, p. 1-35)
+
+- Pages relues en image et retranscrites : 1 à 35 (formules abîmées à l'extraction). Aucune page illisible.
+- Figures : aucune (la pastille du numéro de chapitre p. 1, les crochets d'exemples et les étiquettes « Exo » en marge sont décoratifs ; les étiquettes sont transcrites [Exo x.y]).
+- En-têtes et numéros de page imprimés non transcrits (page PDF 1 = chapitre 3 d'un livre, pages imprimées jusqu'à 126). Renvois internes « page N » conservés : ils désignent les pages imprimées.
+
+ERREUR | - | - | L9 p.12 | α = a0 + a1λ + … + a2λ^(n−2) + a(n−1)λ^(n−1) − λ^n | a(n−2)λ^(n−2) au lieu de a2λ^(n−2) | suite des indices de α et matrice compagnon (a(n−2) en avant-dernière ligne)
+ERREUR | - | - | L9 p.34 | ((u−λ1 Id)∘…∘(u−λn Id))(u) = 0 | (u−λ1 Id)∘…∘(u−λn Id) = 0 | la composée est déjà un endomorphisme en u ; la ligne conclut χu(u) = 0
+ERREUR | - | - | L9 p.11 | « car il n'ont pas d'expression aussi simple » | « car ils n'ont pas » | accord (coquille, transcrite telle quelle)
+ERREUR | - | - | L9 p.35 | « il existe une matrice P tel que » | « telle que » | accord (coquille, transcrite telle quelle)
+
 ## Partie lecteur
 
 # Signalements du lecteur
@@ -621,4 +654,40 @@ FIGURE | corps/VIII.tex | R241 | VIII.C.2 | après la version matricielle (R240)
 - L7 p.10 : mini-exercices 2 et 3 ; le 1 est couvert par R90
 - L7 p.15 : base de vecteurs propres de la permutation circulaire
 - L7 p.18 : mini-exercice 1 (racine double), mini-exercices 2 et 3 (deux matrices)
+
+# Complément : sources L9 et L10
+
+## Erreurs des sources
+ERREUR | R293 | corps/III.tex | L9 p.6 | matrice par blocs annoncée comme A - λI_n mais écrite « A = » | A - λI_n = | phrase juste avant
+ERREUR | R291 | preuves/III.tex | L9 p.12 | α = a_0 + a_1 λ + … + a_2 λ^(n-2) + a_(n-1) λ^(n-1) - λ^n | a_(n-2) λ^(n-2) | coefficients de la dernière colonne ; résultat final
+ERREUR | R333 | preuves/VII.tex | L9 p.34 | ((u - λ_1 id)∘…∘(u - λ_n id))(u) = 0 | (u - λ_1 id)∘…∘(u - λ_n id) = 0 | c'est la composée qui est nulle, d'après la ligne précédente
+ERREUR | R353 | corps/IX.tex | L10 p.2 | l'endomorphisme canoniquement | l'endomorphisme canoniquement associé | fin de la même phrase
+ERREUR | R422 | preuves/IX.tex | L10 p.23 | Soit M = (a c ; b d), puis A = … | même lettre A partout | énoncé sur A
+ERREUR | R436 | preuves/IX.tex | L10 p.25 | matrice Mat_𝓑(u), 𝓑 base du plan stable (deux fois) | matrice de l'endomorphisme induit ũ | 𝓑 est une base du plan, pas de E
+ERREUR | R438 | preuves/IX.tex | L10 p.25 | Si (p,q,r) = 1,2,0) | (p,q,r) = (1,2,0) | parenthèse manquante
+
+## Passages incomplets
+- R263 : L9 p.2, réciproque renvoyée à un exercice d'un autre chapitre (2.15), sans preuve.
+- R345 : L9 p.31, unicité de la décomposition renvoyée à l'exercice 3.35, absent de la source ; elle est prouvée dans R249.
+- R271, R321 : L9 p.8 et p.26, « en adaptant la démonstration », non détaillé.
+- R364 : L10 p.3, résultat donné sans détail.
+- R385 : L10 p.7, contre-exemple annoncé (« facile à trouver ») mais non donné.
+- R333 : la seconde démonstration de L9 p.34 cite des exemples d'un autre chapitre (33 et 40), absents des sources.
+- L9 et L10 renvoient dans la marge à des exercices (Exo 3.x, 4.x) dont ni l'énoncé ni la solution ne figurent dans les sources : non repris.
+
+## Passages illisibles
+Aucun.
+
+## Figures à extraire
+Aucune (L10 p.1 : médaillon décoratif, non repris).
+
+## Exercices sans correction écartés
+Aucun dans L9 et L10.
+
+## Énoncés complétés
+Voir decisions.md, partie 7.
+
+## À faire hors du périmètre du lecteur
+- latex/attendus.tex ne contient pas encore les attendus de la section « Isométries d'un espace euclidien » (partie IX).
+- Preuves à comparer avec l'existant avant de les ajouter (sources L1, L2, L3, L4, L6, L7 non relues) : R265, R291, R304, R334, R343.
 

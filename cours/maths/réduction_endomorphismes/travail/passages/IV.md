@@ -1,44 +1,89 @@
 # Partie IV : lignes du tableau
 
 | R99 | Matrice de permutation circulaire : χ = X^n - 1, valeurs propres = racines n-ièmes de l'unité, diagonalisable sur C | exemple | L6:p9,L7:p14-15 | IV.B.3 | mixte ; C1 |
-| R111 | Endomorphisme diagonalisable : il existe une base où sa matrice est diagonale ; base de diagonalisation, diagonaliser | définition | L3:p13,L4:p6,L5:p4,L7:p10,L8:p4 | IV.A.1 | garder la version du programme ; L7 définit par une base de vecteurs propres : équivalent, c'est R118 |
+| R111 | Endomorphisme diagonalisable : il existe une base où sa matrice est diagonale ; base de diagonalisation, diagonaliser | définition | L3:p13,L4:p6,L5:p4,L7:p10,L8:p4,L9:p18 | IV.A.1 | garder la version du programme ; L7 définit par une base de vecteurs propres : équivalent, c'est R118 |
 | R112 | Dans une base de diagonalisation, les coefficients diagonaux sont les valeurs propres, répétées selon leur multiplicité ; base non unique, obtenue par concaténation de bases des sous-espaces propres | remarque | L3:p13,L4:p6,L5:p4,L8:p4 | IV.A.1 | mixte |
-| R113 | Matrice diagonalisable (sur K) : semblable à une matrice diagonale, A = PDP^(-1) ; diagonaliser A ; sur R ou sur C | définition | L3:p15,L4:p7,L5:p6,L6:p10,L7:p10,15,L8:p5 | IV.A.2 | mixte ; préciser le corps (L8) |
-| R114 | A diagonalisable si et seulement si l'endomorphisme canoniquement associé l'est, si et seulement si tout endomorphisme de matrice A l'est | proposition + preuve | L3:p15-16,L5:p6,L7:p10-11,L8:p5 | IV.A.2 | mixte ; preuve L7 |
-| R115 | Si A = PDP^(-1), les colonnes de P sont des vecteurs propres (AC_j = λ_j C_j) et forment une base ; les coefficients de D sont les valeurs propres avec multiplicité | propriété + preuve | L3:p15,L5:p6,L8:p5 | IV.A.2 | mixte |
+| R113 | Matrice diagonalisable (sur K) : semblable à une matrice diagonale, A = PDP^(-1) ; diagonaliser A ; sur R ou sur C | définition | L3:p15,L4:p7,L5:p6,L6:p10,L7:p10,15,L8:p5,L9:p18 | IV.A.2 | mixte ; préciser le corps (L8) |
+| R114 | A diagonalisable si et seulement si l'endomorphisme canoniquement associé l'est, si et seulement si tout endomorphisme de matrice A l'est | proposition + preuve | L3:p15-16,L5:p6,L7:p10-11,L8:p5,L9:p18 | IV.A.2 | mixte ; preuve L7 |
+| R115 | Si A = PDP^(-1), les colonnes de P sont des vecteurs propres (AC_j = λ_j C_j) et forment une base ; les coefficients de D sont les valeurs propres avec multiplicité | propriété + preuve | L3:p15,L5:p6,L8:p5,L9:p19 | IV.A.2 | mixte |
 | R116 | Une matrice n'est pas toujours diagonalisable ; l'ensemble des matrices diagonalisables n'est stable ni par somme ni par produit | mise en garde | L4:p7 | IV.A.2 | garder L4 |
 | R117 | Matrice (0 1 ; 0 0) : non diagonalisable | exemple | L4:p7,L5:p6 | IV.A.2 | garder L4 ; répond à l'exercice 8 de L5 pour N |
-| R118 | u diagonalisable si et seulement s'il existe une base de E formée de vecteurs propres de u | théorème + preuve | L3:p13,L5:p4,L7:p10,L8:p4 | IV.B.1 | garder L3 |
-| R119 | u diagonalisable si et seulement si E est la somme (directe) des sous-espaces propres | théorème + preuves | L3:p13-14,L4:p7,L5:p5,L7:p12,L8:p4 | IV.B.1 | mixte ; preuves L3, L4, L7 voisines : garder L3 puis L7 |
-| R120 | u diagonalisable si et seulement si dim E = somme des dimensions des sous-espaces propres | théorème + preuve | L3:p14,L4:p7,L5:p5 | IV.B.1 | garder L3 |
-| R121 | u diagonalisable si et seulement si χ_u est scindé et dim E_λ(u) = m_λ(u) pour toute valeur propre | théorème + preuves | L3:p14-15,L4:p7-8,L5:p5,L7:p13-14,17-18,L8:p4 | IV.B.2 | mixte ; première preuve L3/L4 (caractérisation 3), deuxième preuve L7 ; C1 |
-| R122 | Matrice : mêmes caractérisations (sept assertions équivalentes) | théorème | L3:p16,L7:p14,L8:p5 | IV.B.2 | garder L3, la plus complète |
-| R123 | Si χ_u n'est pas scindé, u n'est pas diagonalisable | corollaire | L4:p8,L5:p5 | IV.B.2 | mixte |
-| R124 | Si u a n valeurs propres distinctes (n = dim E), u est diagonalisable | théorème + preuves | L3:p15,L5:p6,L7:p10,L6:p11 | IV.B.3 | mixte ; preuve L3 (= L7, exemple 10) ; version matricielle avec P formée des vecteurs propres : R125 |
+| R118 | u diagonalisable si et seulement s'il existe une base de E formée de vecteurs propres de u | théorème + preuve | L3:p13,L5:p4,L7:p10,L8:p4,L9:p18 | IV.B.1 | garder L3 |
+| R119 | u diagonalisable si et seulement si E est la somme (directe) des sous-espaces propres | théorème + preuves | L3:p13-14,L4:p7,L5:p5,L7:p12,L8:p4,L9:p19,33 | IV.B.1 | mixte ; preuves L3, L4, L7 voisines : garder L3 puis L7 |
+| R120 | u diagonalisable si et seulement si dim E = somme des dimensions des sous-espaces propres | théorème + preuve | L3:p14,L4:p7,L5:p5,L9:p19,33 | IV.B.1 | garder L3 |
+| R121 | u diagonalisable si et seulement si χ_u est scindé et dim E_λ(u) = m_λ(u) pour toute valeur propre | théorème + preuves | L3:p14-15,L4:p7-8,L5:p5,L7:p13-14,17-18,L8:p4,L9:p22 | IV.B.2 | mixte ; première preuve L3/L4 (caractérisation 3), deuxième preuve L7 ; C1 |
+| R122 | Matrice : mêmes caractérisations (sept assertions équivalentes) | théorème | L3:p16,L7:p14,L8:p5,L9:p20,22 | IV.B.2 | garder L3, la plus complète |
+| R123 | Si χ_u n'est pas scindé, u n'est pas diagonalisable | corollaire | L4:p8,L5:p5,L9:p22 | IV.B.2 | mixte |
+| R124 | Si u a n valeurs propres distinctes (n = dim E), u est diagonalisable | théorème + preuves | L3:p15,L5:p6,L7:p10,L6:p11,L9:p19,33 | IV.B.3 | mixte ; preuve L3 (= L7, exemple 10) ; version matricielle avec P formée des vecteurs propres : R125 |
 | R125 | A a n valeurs propres distinctes : A est diagonalisable et P^(-1)AP est diagonale, P ayant pour colonnes les vecteurs propres | proposition + preuve | L6:p11 | IV.B.3 | garder L6 ; vecteurs renommés Y_i, base canonique ε_i |
-| R126 | Si χ_u est scindé à racines simples, u est diagonalisable ; de même pour A | théorème + preuves | L3:p15-16,L4:p8,L5:p6,L7:p14,L8:p4-5 | IV.B.3 | mixte ; première preuve L3, deuxième preuve L4/L7 (dim E_λ = 1) |
+| R126 | Si χ_u est scindé à racines simples, u est diagonalisable ; de même pour A | théorème + preuves | L3:p15-16,L4:p8,L5:p6,L7:p14,L8:p4-5,L9:p21 | IV.B.3 | mixte ; première preuve L3, deuxième preuve L4/L7 (dim E_λ = 1) |
 | R127 | Un endomorphisme d'un R-espace vectoriel de dimension n qui a n-1 valeurs propres réelles en a n | remarque | L3:p15 | IV.B.3 | garder L3 ; énoncé à compléter : « comptées avec multiplicité » |
 | R128 | Matrice de taille n ≥ 2 avec des 1 au-dessus de la diagonale : jamais diagonalisable | exemple | L7:p15 | IV.B.2 | garder L7 ; C1 |
 | R129 | Trois matrices 3×3 de L4 : A diagonalisable, B non (dim E_1 = 1), C sur C mais pas sur R | exemple | L4:p8,L5:p6 | IV.B.2 | garder L4 (résultats donnés) ; C = matrice M de l'exercice 8 de L5 |
 | R130 | Toute matrice réelle symétrique 2×2 est diagonalisable sur R (discriminant) | exemple | L7:p14 | IV.C.3 | garder L7 |
-| R131 | Projecteur : diagonalisable, matrice diag(1,…,1,0,…,0), χ = (X-1)^r X^(n-r) | théorème + preuves | L3:p13,23,L4:p7,L5:p5,L7:p11,L8:p4 | IV.C.1 | mixte ; r = dim F (rang) ; preuves L3 et L7 ; C5 ; ERREURS L3 p.23 ; autre preuve dans R229 |
-| R132 | Symétrie : diagonalisable, matrice diag(1,…,1,-1,…,-1), χ = (X-1)^r (X+1)^(n-r) | théorème + preuves | L3:p13,23,L5:p5,L7:p11,L8:p5 | IV.C.1 | mixte ; C5 ; autre preuve dans R229 |
+| R131 | Projecteur : diagonalisable, matrice diag(1,…,1,0,…,0), χ = (X-1)^r X^(n-r) | théorème + preuves | L3:p13,23,L4:p7,L5:p5,L7:p11,L8:p4,L9:p20-21 | IV.C.1 | mixte ; r = dim F (rang) ; preuves L3 et L7 ; C5 ; ERREURS L3 p.23 ; autre preuve dans R229 |
+| R132 | Symétrie : diagonalisable, matrice diag(1,…,1,-1,…,-1), χ = (X-1)^r (X+1)^(n-r) | théorème + preuves | L3:p13,23,L5:p5,L7:p11,L8:p5,L9:p21 | IV.C.1 | mixte ; C5 ; autre preuve dans R229 |
 | R133 | L'homothétie et l'identité sont diagonalisables dans toute base | propriété + preuve | L3:p13,23,L4:p7,L5:p5 | IV.C.1 | mixte |
 | R134 | rg(A) = 1 et tr(A) = λ ≠ 0 : A diagonalisable, 0 de multiplicité n-1 et λ simple | propriété | L5:p6 | IV.C.2 | garder L5 ; sans preuve ; compléter : A carrée de taille n |
-| R135 | A a une unique valeur propre λ : A diagonalisable si et seulement si A = λI_n | propriété | L5:p6 | IV.C.2 | garder L5 ; sans preuve générale (raisonnement dans R156) |
-| R136 | A diagonalisable : A^k, sa transposée et A^(-1) (si A inversible) aussi | propriété | L5:p6 | IV.C.2 | garder L5 ; sans preuve |
-| R137 | Théorème spectral : toute matrice symétrique réelle est diagonalisable (avec matrice de passage orthogonale) ; faux pour les symétriques complexes | théorème + mise en garde | L8:p5,L4:p8 | IV.C.3 | mixte ; sans preuve |
+| R135 | A a une unique valeur propre λ : A diagonalisable si et seulement si A = λI_n | propriété | L5:p6,L9:p20 | IV.C.2 | garder L5 ; sans preuve générale (raisonnement dans R156) |
+| R136 | A diagonalisable : A^k, sa transposée et A^(-1) (si A inversible) aussi | propriété | L5:p6,L9:p18 | IV.C.2 | garder L5 ; sans preuve |
+| R137 | Théorème spectral : toute matrice symétrique réelle est diagonalisable (avec matrice de passage orthogonale) ; faux pour les symétriques complexes | théorème + mise en garde | L8:p5,L4:p8,L10:p9 | IV.C.3 | mixte ; sans preuve |
 | R138 | Diagonaliser u revient à l'écrire comme combinaison linéaire de projecteurs | remarque | L4:p8 | IV.C.1 | garder L4 |
 | R139 | Méthode : prouver qu'une matrice ou un endomorphisme est diagonalisable | méthode | L8:p11 | IV.D.1 | garder L8 |
-| R140 | Méthode : plan de diagonalisation (étude de la diagonalisabilité, puis calcul de P et D) | méthode | L4:p8,L5:p7,L7:p15,L8:p12,L6:p11 | IV.D.1 | mixte : réunir toutes les étapes ; L6 traite le cas de n valeurs propres distinctes |
+| R140 | Méthode : plan de diagonalisation (étude de la diagonalisabilité, puis calcul de P et D) | méthode | L4:p8,L5:p7,L7:p15,L8:p12,L6:p11,L9:p19,22 | IV.D.1 | mixte : réunir toutes les étapes ; L6 traite le cas de n valeurs propres distinctes |
 | R141 | Matrice 3×3 de L8 (exemple 3.6) : χ = (X-2)(X-1)^2, non diagonalisable | exemple | L8:p11-12 | IV.D.1 | garder L8 |
 | R142 | Matrice 3×3 de L8 (exemple 3.7) : diagonalisation complète, diag(-1,-1,1) | exemple | L8:p12-13 | IV.D.1 | garder L8 |
 | R143 | Matrice 3×3 de L3 (exemple 2.2.2) : χ = (X-4)(X-2)(X+2), diagonalisable | exemple | L3:p16,25 | IV.D.1 | garder L3 ; la diagonalisation (P et D) n'est pas corrigée : question écartée ; ERREUR L3 p.25 (opération non indiquée) |
 | R144 | Matrice (4 -2 ; 1 1) : diagonalisation, valeurs propres 2 et 3 | exemple | L6:p12 | IV.D.1 | garder L6 |
 | R145 | Matrice 3×3 triangulaire de L6 (exemple 16) : diagonalisation, valeurs propres 1, -4, 2 | exemple | L6:p12-13 | IV.D.1 | garder L6 ; C1 |
 | R146 | Matrice 3×3 de L7 (exemple 19) : valeur propre double 1 et simple 2, diagonalisation | exemple | L7:p16 | IV.D.1 | garder L7 ; C1 |
+| R301 | Méthode : pour montrer que u ou A est diagonalisable, il suffit que la somme des dimensions des sous-espaces propres soit supérieure ou égale à n | méthode | L9:p20 | IV.B.1 | garder L9 ; s'appuie sur R267 et R120 |
+| R302 | Si E est somme de sous-espaces stables sur chacun desquels u induit une homothétie, u est diagonalisable ; application aux projecteurs et symétries sans cas particulier | propriété + preuve | L9:p21 | IV.B.1 | garder L9 (remarque et exemple 31) ; somme non nécessairement directe ; projecteurs et symétries : autre justification de R131 et R132 |
+| R303 | f(M) = M + tr(M) I_n sur M_n(K) : diagonalisable (hyperplan de trace nulle et droite Vect(I_n)) | exemple | L9:p21 | IV.B.1 | garder L9 ; matrice variable renommée M ; applique R302 |
+| R304 | Preuve de R121 par χ_u = Q × produit des (X - λ)^(m_λ) : somme des dim E_λ ≤ somme des m_λ = n - deg Q | preuve | L9:p22,33 | IV.B.2 | autre preuve de R121 ; à comparer aux preuves existantes : même argument = ne pas répéter |
+| R305 | Dans le critère R121, il suffit de vérifier l'égalité dim E_λ(u) = m_λ(u) pour les valeurs propres multiples | remarque | L9:p22 | IV.B.2 | garder L9 ; justification : R109 |
+| R306 | Méthode : savoir si u est diagonalisable à partir de χ_u (non scindé : non ; scindé : comparer dim E_λ et m_λ pour les valeurs propres multiples, par le rang de u - λ id) | méthode | L9:p22 | IV.B.2 | garder L9 ; voisine de l'étape 1 de R140 : ne pas répéter le calcul de P et D |
+| R307 | Matrice complexe 4×4 dépendant de k : χ = X^2 (X^2 - kX - 3) ; diagonalisable si et seulement si k^2 + 12 ≠ 0 | exemple | L9:p20-21 | IV.B.2 | garder L9 ; k est ici un paramètre complexe : à annoncer |
+| R308 | Matrice (1 a b ; 0 1 c ; 0 0 -1) : diagonalisable si et seulement si a = 0 | exemple | L9:p22 | IV.B.2 | garder L9 |
+| R309 | Si u (ou A) a n valeurs propres distinctes, chaque sous-espace propre est de dimension 1 | corollaire + preuve | L9:p19,33 | IV.B.3 | garder L9 ; complète R124 |
+| R310 | Avoir n valeurs propres distinctes, ou χ_u scindé à racines simples, est une condition suffisante mais non nécessaire de diagonalisabilité (cas d'une homothétie) | mise en garde | L9:p19,22 | IV.B.3 | garder L9 |
+| R311 | Vocabulaire : un polynôme scindé à racines simples est aussi dit « simplement scindé » | remarque | L9:p21 | IV.B.3 | garder L9 |
+| R312 | Matrice (1 2 3 ; 0 4 5 ; 0 0 6) : trois valeurs propres distinctes, donc diagonalisable | exemple | L9:p19 | IV.B.3 | garder L9 |
+| R313 | A est diagonalisable si et seulement si sa transposée l'est (A^T = (P^T)^(-1) D P^T) | propriété + preuve | L9:p18 | IV.C.2 | garder L9 (exemple 23) ; R136 n'avait que le sens direct, sans preuve |
+| R314 | Preuve de R135 : si λ est l'unique valeur propre, u est diagonalisable si et seulement si E_λ(u) = E, soit u = λ id ; de même A = λI_n | preuve | L9:p20 | IV.C.2 | preuve de R135, jusqu'ici sans preuve générale ; donner aussi la version pour un endomorphisme |
+| R315 | Matrice triangulaire à diagonale constante λ : diagonalisable seulement si A = λI_n | propriété + preuve | L9:p20 | IV.C.2 | garder L9 (exemple 29) ; conséquence de R135 et R90 |
+| R316 | Matrice symétrique complexe (i 1 ; 1 -i) : nilpotente non nulle, donc non diagonalisable | exemple | L10:p9 | IV.C.3 | garder L10 ; contre-exemple annoncé dans R137 ; utilise R330 (renvoi à la partie V) |
+| R317 | Matrice (1 2 ; -1 4) : diagonalisation, valeurs propres 2 et 3 | exemple | L9:p19 | IV.D.1 | garder L9 ; vecteurs propres U, V renommés Y_1, Y_2 |
 
 # Passages sources
+
+## L10 p. 9
+**Ex. 7.** Soit $u \in \mathcal{S}(E)$.
+Utilisons le théorème spectral pour expliciter les extrema de $x \mapsto (x \mid u(x))$ sur la sphère unité de $E$. Notons $(\lambda_1,\dots,\lambda_n)$ la liste *croissante* des valeurs propres de $u$ comptées avec multiplicité ainsi que $(e_1,\dots,e_n)$ une base *orthonormée* de vecteurs propres associés respectivement à $(\lambda_1,\dots,\lambda_n)$. Pour $x = \sum_{k=1}^n x_k e_k \in E$ un vecteur *unitaire*, on a :
+$$\sum_{k=1}^n x_k^2 = 1, \quad (x \mid u(x)) = \sum_{k=1}^n \lambda_k x_k^2 \quad \text{et} \quad \forall k \in [\![1,n]\!] \quad \lambda_1 x_k^2 \leqslant \lambda_k x_k^2 \leqslant \lambda_n x_k^2.$$
+Par somme, on obtient $\lambda_1 \leqslant (x \mid u(x)) \leqslant \lambda_n$.
+De plus, $(e_1 \mid u(e_1)) = \lambda_1$ et $(e_n \mid u(e_n)) = \lambda_n$ donc :
+$$\min_{\|x\|=1} (x \mid u(x)) = \lambda_1 \quad \text{et} \quad \max_{\|x\|=1} (x \mid u(x)) = \lambda_n.$$
+
+[Marge : Exo 4.9]
+
+**Corollaire 24**
+Une matrice $A \in \mathcal{M}_n(\mathbb{R})$ est symétrique si, et seulement si, elle est orthogonalement semblable à une matrice diagonale.
+
+**Démonstration.** On applique le théorème spectral à l'endomorphisme de $\mathbb{R}^n$ canoniquement associé à la matrice $A$. $\square$
+
+**Remarque** Le corollaire 24 fournit une condition suffisante extrêmement simple de diagonalisabilité d'une matrice réelle : il suffit qu'elle soit symétrique.
+
+**Attention** On aura garde de croire que ce résultat reste vrai pour les matrices complexes : la matrice complexe symétrique $\begin{pmatrix} i & 1 \\ 1 & -i \end{pmatrix}$ est nilpotente, non nulle, donc n'est pas diagonalisable.
+
+**Ex. 8.** Soit $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix} \in \mathcal{S}_3(\mathbb{R})$.
+- On a $\mathrm{rg}\, A = 1$ donc $0$ est valeur propre de multiplicité $2$ puisque $A$ est symétrique réelle donc diagonalisable. Le noyau de $A$ est le plan d'équation $x+y+z=0$ dont $(e_1,e_2)$ est une base orthonormée, avec :
+$$e_1 = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix} \quad \text{et} \quad e_2 = \frac{1}{\sqrt 6}\begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}.$$
+- Par ailleurs, $\mathrm{tr}\, A = 3$ donc $3$ est la dernière valeur propre et $e_3 = \dfrac{1}{\sqrt 3}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ est un vecteur propre unitaire associé.
+- On pose $P \in \mathcal{O}_3(\mathbb{R})$ la matrice dont les colonnes sont $(e_1,e_2,e_3)$ et, par les formules de changements de bases, on a :
+$$A = PDP^{-1} \quad \text{avec} \quad D = \mathrm{Diag}(0,0,3) \quad \text{et} \quad P^{-1} = P^T.$$
+
+[Marge : Exo 4.10, Exo 4.11]
 
 ## L3 p. 13
 Conséquence immédiate
@@ -1073,3 +1118,171 @@ Le vecteur $X_3=\begin{pmatrix}1\\2\\-2\end{pmatrix}$ dirige la droite $E_1(A)$.
 
 **Exemple 3.8** – Soit $a\in\mathbb{R}$ et $A=\begin{pmatrix}3&a\\2&1\end{pmatrix}$. Déterminer la valeur de $a$ telle que $A$ soit uniquement trigonalisable sur $\mathbb{R}$, non diagonalisable (sur $\mathbb{R}$ et sur $\mathbb{C}$).
 On a $\chi_A(X)=X^2-4X+3-2a=(X-2)^2-(1+2a)$. Plusieurs cas se présentent suivant les valeurs de $1+2a$.
+
+## L9 p. 18
+## III Diagonalisation
+Dans cette section, $u \in \mathcal{L}(E)$ où $E$ est supposé de dimension finie $n$, et $A \in \mathcal{M}_n(\mathbb{K})$.
+
+### 1 Définitions et premières propriétés
+
+**Définition 7**
+- L'endomorphisme $u$ est dit **diagonalisable** s'il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale.
+  Une telle base s'appelle une **base de diagonalisation** de $u$.
+- La matrice $A$ est dite **diagonalisable** si elle est semblable à une matrice diagonale, c'est-à-dire s'il existe $D$ diagonale et $P$ inversible telles que $A = PDP^{-1}$.
+
+**Reformulation** Autrement dit, $u$ est diagonalisable si, et seulement s'il existe une base de $E$ constituée de vecteurs propres de $u$.
+
+**Proposition 23**
+Soit $A$ une matrice représentant un endomorphisme $u$.
+Alors $A$ est diagonalisable si, et seulement si, $u$ est diagonalisable.
+
+**Démonstration.** Supposons que $A$ soit la matrice de $u$ dans une certaine base $\mathcal{B}$ de $E$.
+- Si $u$ est diagonalisable, il existe une base $\mathcal{B}'$ de $E$ dans laquelle la matrice $D$ de $u$ est diagonale et donc les matrices $A$ et $D$ sont semblables comme matrices d'un même endomorphisme.
+- Supposons $A$ diagonalisable et prenons une matrice $D$ diagonale et une matrice $P$ inversible telles que $A = PDP^{-1}$. Considérons alors la base $\mathcal{B}'$ de $E$ telle que $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B}') = P$. Les formules de changement de base nous disent que la matrice de $u$ dans $\mathcal{B}'$ est $P^{-1}AP$, c'est-à-dire $D$. Donc $u$ est diagonalisable. □
+
+**Corollaire 24**
+La matrice $A$ est diagonalisable si, et seulement si, son endomorphisme canoniquement associé est diagonalisable.
+
+**Terminologie**
+- **Diagonaliser** un endomorphisme $u$ de $E$ signifie trouver une base de $E$ dans laquelle la matrice de $u$ est diagonale, c'est-à-dire une base de $E$ constituée de vecteurs propres pour $u$.
+- **Diagonaliser** une matrice signifie diagonaliser son endomorphisme canoniquement associé, ce qui revient à trouver une matrice $D$ diagonale et une matrice $P$ inversible telles que $A = PDP^{-1}$.
+
+**Ex. 23.** Une matrice est diagonalisable si, et seulement si, sa transposée est diagonalisable.
+En effet, si $A$ est diagonalisable, il existe $P$ inversible et $D$ diagonale telles que $A = PDP^{-1}$.
+Alors, les égalités $A^T = (P^{-1})^T D^T P^T = (P^T)^{-1}D^T P^T$ montrent que $A^T$ est semblable à la matrice diagonale $D^T = D$, donc est également diagonalisable.
+La réciproque s'obtient en appliquant ce qui précède à la matrice $A^T$.
+
+## L9 p. 19
+**Point méthode** Soit $A \in \mathcal{M}_n(\mathbb{K})$ diagonalisable et $(E_1, \ldots, E_n)$ une base de $\mathbb{K}^n$ constituée de vecteurs propres de $A$ associés aux valeurs propres $\lambda_1, \ldots, \lambda_n$.
+Si l'on pose $P$ la matrice dont les colonnes sont $E_1, \ldots, E_n$, alors :
+$$A = PDP^{-1} \quad\text{où}\quad D = \mathrm{Diag}(\lambda_1, \ldots, \lambda_n).$$
+
+**Ex. 24.** Diagonalisons la matrice $A = \begin{pmatrix} 1 & 2 \\ -1 & 4 \end{pmatrix}$. Son polynôme caractéristique est :
+$$\chi_A = X^2 - \mathrm{tr}(A)X + \det(A) = X^2 - 5X + 6 = (X-2)(X-3) \quad\text{donc}\quad \mathrm{Sp}(A) = \{2, 3\}.$$
+- Comme les colonnes de $A - 2I_2 = \begin{pmatrix} -1 & 2 \\ -1 & 2 \end{pmatrix}$ vérifient la relation linéaire $2C_1 + C_2 = 0$, un vecteur propre associé à la valeur propre $2$ est $U = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+- De même $A - 3I_2 = \begin{pmatrix} -2 & 2 \\ -1 & 1 \end{pmatrix}$, et $V = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ est un vecteur propre associé à la valeur propre $3$.
+
+La famille $(U, V)$ est libre puisque ce sont des vecteurs propres associés à des valeurs propres différentes, donc $A = PDP^{-1}$, avec $D = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$ et $P = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$.
+
+**Proposition 25**
+Si $E$ est de dimension $n$ et si $u \in \mathcal{L}(E)$ possède $n$ valeurs propres distinctes, alors $u$ est diagonalisable et chaque sous-espace propre est de dimension $1$.
+De même, si $A \in \mathcal{M}_n(\mathbb{K})$ possède $n$ valeurs propres distinctes, alors $A$ est diagonalisable et chaque sous-espace propre est de dimension $1$. (Démonstration page 124)
+
+**Ex. 25.** La matrice $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}$ est diagonalisable. En effet, son polynôme caractéristique est $(X-1)(X-4)(X-6)$, donc $A$ admet trois valeurs propres distinctes.
+
+**Attention** Il ne s'agit bien que d'une *condition suffisante* pour que $u$ soit diagonalisable. La proposition suivante donne une caractérisation qui peut être utile dans le cas où le nombre de valeurs propres est strictement inférieur à la dimension de $E$.
+
+**Proposition 26**
+Les propriétés suivantes sont équivalentes :
+- (i) l'endomorphisme $u$ est diagonalisable,
+- (ii) $\displaystyle\bigoplus_{\lambda\in\mathrm{Sp}(u)} E_\lambda(u) = E$,
+- (iii) $\displaystyle\sum_{\lambda\in\mathrm{Sp}(u)} \dim E_\lambda(u) = \dim E$.
+
+(Démonstration page 124)
+
+## L9 p. 20
+**Corollaire 27**
+Il y a équivalence entre :
+- (i) la matrice $A$ est diagonalisable,
+- (ii) $\displaystyle\bigoplus_{\lambda\in\mathrm{Sp}(A)} E_\lambda(A) = \mathbb{K}^n$,
+- (iii) $\displaystyle\sum_{\lambda\in\mathrm{Sp}(A)} \dim E_\lambda(A) = n$. [Exo 3.15]
+
+**Ex. 26.** Un projecteur $p$ de $E$ est diagonalisable.
+- Si $p = 0$ ou $p = \mathrm{Id}_E$, c'est immédiat.
+- Sinon, on sait que $\mathrm{Sp}(p) = \{0, 1\}$ et l'on a $E_0(p) \oplus E_1(p) = E$.
+
+L'exemple 31 de la page suivante montre comment éviter de traiter les cas particuliers.
+
+**Ex. 27.** Soit $u \in \mathcal{L}(E)$ admettant $\lambda$ pour unique valeur propre. Alors $u$ est diagonalisable si, et seulement si, le sous-espace propre associé à $\lambda$ est égal à $E$, c'est-à-dire si, et seulement si, $u = \lambda\,\mathrm{Id}_E$.
+De même, lorsque $A \in \mathcal{M}_n(\mathbb{K})$ admet $\lambda$ pour unique valeur propre, elle est diagonalisable si, et seulement si, son endomorphisme canoniquement associé est égal à $\lambda\,\mathrm{Id}_{\mathbb{K}^n}$, c'est-à-dire si, et seulement si, $A = \lambda I_n$.
+
+**Ex. 28.** En particulier un endomorphisme nilpotent (respectivement une matrice nilpotente) n'est diagonalisable que s'il (elle) est nul(le).
+
+**Ex. 29.** De même, si $A \in \mathcal{M}_n(\mathbb{K})$ est triangulaire de termes diagonaux tous égaux à $\lambda$, alors son polynôme caractéristique est égal à $(X - \lambda)^n$. La matrice $A$ admet donc $\lambda$ pour unique valeur propre ; elle n'est par conséquent diagonalisable que si $A = \lambda I_n$.
+
+**Remarque** Les sous-espaces propres étant en somme directe, la somme de leurs dimensions est majorée par la dimension de $E$.
+
+**Point méthode** Pour montrer qu'un endomorphisme d'un espace vectoriel de dimension $n$, ou une matrice de taille $n$, est diagonalisable, il suffit de montrer que la somme des dimensions de ses sous-espaces propres est supérieure ou égale à $n$.
+
+**Ex. 30.** Considérons la matrice complexe $A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & k & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}$.
+Notons $u$ l'endomorphisme de $\mathbb{C}^4$ associé à la matrice $A$ dans la base canonique $(e_1, e_2, e_3, e_4)$.
+Par lecture de la matrice $A$, une base de l'image de $u$ est $(e_2, e_0)$, où $e_0 = e_1 + ke_2 + e_3 + e_4$.
+Dans une base de $\mathbb{C}^4$ obtenue en complétant $(e_2, e_0)$, l'endomorphisme $u$ a pour matrice :
+$$M = \left(\begin{array}{cc|c} 0 & 3 & * \\ 1 & k & \\ \hline \multicolumn{2}{c|}{0} & 0 \end{array}\right),$$
+donc le polynôme caractéristique de $u$ est $X^2(X^2 - kX - 3)$.
+
+## L9 p. 21
+Le sous-espace propre associé à la valeur propre $0$ est de dimension $4 - 2 = 2$ puisque $u$ est de rang $2$.
+- Si $k^2 + 12 \neq 0$, le trinôme $X^2 - kX - 3$ a deux racines $\lambda_1$ et $\lambda_2$ distinctes non nulles. Les sous-espaces propres associés étant de dimension supérieure ou égale à $1$, la matrice $A$ est diagonalisable puisque la somme des dimensions des sous-espaces propres est supérieure ou égale à $4$.
+- Si $k^2 + 12 = 0$, i.e. si $k = \pm 2i\sqrt{3}$, le trinôme $X^2 - kX - 3$ a une seule racine $\lambda = \dfrac{k}{2}$.
+  Le sous-espace propre est obtenu en résolvant :
+$$\begin{cases} -\lambda x + y = 0 \\ x + (k - \lambda)y + z + t = 0 \\ y - \lambda z = 0 \\ y - \lambda t = 0. \end{cases}$$
+  Il est de dimension $1$, engendré par $\begin{pmatrix} 1 \\ \lambda \\ 1 \\ 1 \end{pmatrix}$. La dimension de la somme des sous-espaces propres valant $3$, la matrice $A$ n'est pas diagonalisable.
+
+**Remarque** Si $E$ est somme de sous-espaces vectoriels stables $E_1, \ldots, E_p$ sur chacun desquels $u$ induit une homothétie, alors $u$ est diagonalisable.
+En effet, en prenant dans chaque $E_i$ des vecteurs en constituant une base, on obtient une famille génératrice de $E$, constituée de vecteurs propres, de laquelle on peut extraire une base de $E$.
+
+**Ex. 31.** Si $p$ est un projecteur de $E$, on sait que l'on a $E = E_0(p) \oplus E_1(p)$, avec $p_{E_0(p)} = 0$ et $p_{E_1(p)} = \mathrm{Id}_{E_1(p)}$, donc $p$ est diagonalisable.
+De même, toute symétrie $s$ de $E$ est diagonalisable puisque $E = E_1(s) \oplus E_{-1}(s)$.
+
+**Ex. 32.** Soit $f \in \mathcal{L}\big(\mathcal{M}_n(\mathbb{K})\big)$ défini par $f(A) = A + \mathrm{tr}(A)I_n$.
+- Considérons l'hyperplan $H$ noyau de la forme linéaire trace. On a immédiatement $f_{|H} = \mathrm{Id}_H$.
+- D'autre part, $f(I_n) = (n+1)I_n$, donc la droite $D = \mathrm{Vect}(I_n)$ est stable par l'endomorphisme $f$ et $f_{|D} = (n+1)\,\mathrm{Id}_D$.
+
+Comme $\mathcal{M}_n(\mathbb{K}) = D + H$, l'endomorphisme $f$ est diagonalisable.
+
+### 2 Utilisation du polynôme caractéristique
+Les valeurs propres étant les racines du polynôme caractéristique, la proposition 25 de la page 110 se réécrit :
+
+**Proposition 28**
+Si le polynôme caractéristique de $u$ (respectivement de $A$) est scindé à racines simples, alors $u$ (respectivement $A$) est diagonalisable.
+
+**Terminologie** Un polynôme scindé à racines simples est dit aussi **simplement scindé**.
+
+## L9 p. 22
+**Attention** Il faut bien noter que le résultat précédent ne fournit qu'une condition *suffisante* pour que $u$ soit diagonalisable comme le montre, par exemple, le cas d'une homothétie.
+Le théorème qui suit donne une condition nécessaire et suffisante.
+
+**Théorème 29**
+Pour que $u$ soit diagonalisable, il faut et il suffit qu'il vérifie les deux conditions suivantes :
+- son polynôme caractéristique $\chi_u$ est scindé sur $\mathbb{K}$ ;
+- pour toute valeur propre de $u$, la dimension du sous-espace propre associé est égale à l'ordre de multiplicité de cette valeur propre, c'est-à-dire :
+$$\forall \lambda \in \mathrm{Sp}(u)\quad \dim E_\lambda(u) = m(\lambda).$$
+
+On a le même résultat pour une matrice $A \in \mathcal{M}_n(\mathbb{K})$. (Démonstration page 124)
+
+**Principe de démonstration.** On écrit $\chi_u = Q\prod_{\lambda\in\mathrm{Sp}(u)}(X - \lambda)^{m(\lambda)}$, où $Q$ n'a pas de racine dans $\mathbb{K}$ et l'on utilise le fait que $\dim E_\lambda(u) \leqslant m(\lambda)$, pour tout $\lambda \in \mathrm{Sp}(u)$.
+
+**Remarque** Si $\lambda$ est valeur propre simple, on a toujours $\dim E_\lambda(u) = m(\lambda)$ car :
+$$E_\lambda(u) \neq \{0\} \quad\text{et}\quad \dim E_\lambda(u) \leqslant m(\lambda) = 1.$$
+Dans la caractérisation précédente, on peut donc se limiter aux sous-espaces propres associés à des valeurs propres multiples.
+
+**Point méthode** Pour savoir si un endomorphisme $u$ est diagonalisable, on peut calculer son polynôme caractéristique.
+- S'il n'est pas scindé, alors $u$ n'est pas diagonalisable.
+- Sinon, pour toute valeur propre multiple, on compare $\dim E_\lambda(u)$ et $m(\lambda)$ (par exemple en calculant le rang de $u - \lambda\,\mathrm{Id}_E$).
+
+**Ex. 33.** Soit $A = \begin{pmatrix} 1 & a & b \\ 0 & 1 & c \\ 0 & 0 & -1 \end{pmatrix} \in \mathcal{M}_3(\mathbb{K})$. Donnons une condition nécessaire et suffisante portant sur $(a, b, c) \in \mathbb{K}^3$ pour que la matrice $A$ soit diagonalisable.
+On a $\chi_A = (X-1)^2(X+1)$ ; ainsi $\chi_A$ est scindé, $-1$ est valeur propre simple et $1$ est valeur propre double. La matrice $A$ est diagonalisable si, et seulement si, $\dim E_1(A) = 2$.
+En appliquant le théorème du rang, cela équivaut à $\mathrm{rg}(A - I_3) = \dim(\mathbb{K}^3) - 2 = 1$.
+Comme $A - I_3 = \begin{pmatrix} 0 & a & b \\ 0 & 0 & c \\ 0 & 0 & -2 \end{pmatrix}$, on a $\mathrm{rg}(A - I_3) = 1$ si, et seulement si, la deuxième colonne est proportionnelle à la dernière, ce qui équivaut à $a = 0$.
+
+## L9 p. 33
+**Proposition 25** Supposons que $u$ possède $n$ valeurs propres $\lambda_1, \ldots, \lambda_n$ distinctes.
+Pour chaque $i \in [\![1,n]\!]$, il existe un vecteur propre $e_i$ associé à $\lambda_i$, et les vecteurs $e_1, \ldots, e_n$ sont linéairement indépendants puisque ce sont des vecteurs propres associés à des valeurs propres distinctes (cf. corollaire 4 de la page 95). Donc $(e_1, \ldots, e_n)$ est une base de $E$, puisque $\dim E = n$, constituée de vecteurs propres pour $u$, ce qui prouve que $u$ est diagonalisable.
+D'autre part, les sous-espaces propres $E_{\lambda_1}(u), \ldots, E_{\lambda_n}(u)$ sont en somme directe, d'après la proposition 3 de la page 95, et chacun est de dimension au moins $1$. On en déduit :
+$$n \leqslant \sum_{i=1}^{n}\dim E_{\lambda_i}(u) \leqslant \dim E = n$$
+Donc les $E_{\lambda_i}(u)$ sont tous de dimension $1$, ce qui prouve que les sous-espaces propres sont des droites (il n'y a pas d'autre valeur propre d'après le corollaire 6 de la page 96).
+
+**Proposition 26**
+- Supposons $(i)$. Puisqu'il existe une base de $E$ constituée de vecteurs propres de $u$, la somme directe $\bigoplus_{\lambda\in\mathrm{Sp}(u)} E_\lambda(u)$ contient une base de $E$, ce qui implique $(ii)$.
+- La somme $\bigoplus_{\lambda\in\mathrm{Sp}(u)} E_\lambda(u)$ étant directe d'après la proposition 3 de la page 95, on a :
+$$\dim\left(\bigoplus_{\lambda\in\mathrm{Sp}(u)} E_\lambda(u)\right) = \sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u).$$
+  On en déduit que $(ii) \Rightarrow (iii)$.
+- Supposons $(iii)$. En concaténant des bases de chaque sous-espace propre de $u$, on obtient une famille libre de $E$, puisque les sous-espaces propres sont en somme directe (cf. proposition 3 de la page 95). Cette famille libre est constituée de $\dim E$ vecteurs de $E$. Il s'agit ainsi d'une base de $E$ constituée de vecteurs propres de $u$ ; cela prouve $(i)$.
+
+**Théorème 29** Écrivons $\chi_u = Q\prod_{\lambda\in\mathrm{Sp}(u)}(X - \lambda)^{m(\lambda)}$, où $Q$ n'a pas de racine dans $\mathbb{K}$. On a :
+$$\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u) \leqslant \sum_{\lambda\in\mathrm{Sp}(u)} m(\lambda) = \dim E - \deg Q.$$
+L'endomorphisme $u$ est diagonalisable si, et seulement si, $\sum_{\lambda\in\mathrm{Sp}(u)}\dim E_\lambda(u) = \dim E$ d'après la proposition 26 de la page 110, c'est-à-dire si, et seulement si, $\deg Q = 0$ et $\dim E_\lambda(u) = m(\lambda)$ pour tout $\lambda \in \mathrm{Sp}(u)$, ce qui est la caractérisation annoncée.
+
+**Théorème 30**
+- Supposons $u$ diagonalisable et montrons que le polynôme $P = \prod_{\lambda\in\mathrm{Sp}(u)}(X - \lambda)$, qui est scindé à racines simples, est annulateur de $u$. Comme $E = \bigoplus_{\lambda\in\mathrm{Sp}(u)} E_\lambda(u)$ par hypothèse, il suffit de montrer que la restriction de l'endomorphisme $v = \prod_{\lambda\in\mathrm{Sp}(u)}(u - \lambda\,\mathrm{Id}_E)$ à chaque sous-espace propre est nulle. Soit donc $\mu \in \mathrm{Sp}(u)$ et $x \in E_\mu(u)$. On a alors $(u - \mu\,\mathrm{Id}_E)(x) = 0$ et puisque $v = \Big(\prod_{\lambda\neq\mu}(u - \lambda\,\mathrm{Id}_E)\Big)\circ(u - \mu\,\mathrm{Id}_E)$, on en déduit $v(x) = 0$.

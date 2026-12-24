@@ -66,6 +66,7 @@ V. Trigonalisation et endomorphismes nilpotents
   B. Trigonalisation effective
     1. En dimension 2
     2. En dimension 3
+    3. En dimension n
   C. Endomorphismes nilpotents
     1. Définition et indice
     2. Caractérisation
@@ -110,3 +111,30 @@ VIII. Réduction par les polynômes annulateurs
   E. Dunford et Jordan
     1. Décomposition de Dunford
     2. Réduction de Jordan
+IX. Endomorphismes d'un espace euclidien
+  A. Adjoint d'un endomorphisme
+    1. Théorème de Riesz et définition de l'adjoint
+    2. Propriétés de l'adjoint
+    3. Noyau, image et sous-espaces stables
+  B. Matrices orthogonales
+    1. Définition et caractérisations
+    2. Changement de base orthonormée
+    3. Groupe orthogonal
+    4. Orientation et produit mixte
+  C. Endomorphismes autoadjoints et matrices symétriques
+    1. Définition et propriétés
+    2. Projecteurs orthogonaux
+    3. Théorème spectral
+    4. Endomorphismes et matrices symétriques positifs
+  D. Isométries vectorielles
+    1. Définition et caractérisations
+    2. Isométries directes et indirectes
+    3. Symétries orthogonales
+  E. Isométries en dimension 2
+    1. Matrices orthogonales de taille 2
+    2. Rotations et réflexions du plan
+    3. Angles orientés
+  F. Réduction des isométries vectorielles
+    1. Sous-espaces stables
+    2. Théorème de réduction
+    3. Rotations en dimension 3

@@ -61,3 +61,24 @@
 | Dunford (VIII.E) | partie diagonalisable | δ | d (L2) |
 | Dunford (VIII.E) | partie nilpotente | ν | n (L2) : n est la dimension |
 | Dunford (VIII.E) | projecteur sur F_i | p_i | |
+| décalage des suites (II.B.1, II.C.2) | endomorphisme de décalage | τ | T (L9) : T est la matrice triangulaire |
+| trigonalisation en dimension n (V.B.3) | bloc de taille n − 1 | A' | A (L9) |
+| rang majoré (III.D.4) | majorant du rang | q | r (L9) : r est le nombre de valeurs propres |
+| espaces euclidiens (IX) | produit scalaire de x et y | (x ∣ y) | |
+| espaces euclidiens (IX) | norme et distance associées | ‖x‖, d(x, y) | d (L10) |
+| espaces euclidiens (IX) | orthogonal de F | F^⊥ | |
+| espaces euclidiens (IX) | adjoint de u | u* | |
+| espaces euclidiens (IX) | forme linéaire, vecteur qui la représente | φ, a | |
+| espaces euclidiens (IX) | matrice de passage orthogonale (P redevient une matrice : l'annoncer) | P | |
+| espaces euclidiens (IX) | autre base orthonormée, base directe de référence | 𝓑', 𝓑_0 | 𝓒 (L9) |
+| espaces euclidiens (IX) | groupes de matrices | O_n(ℝ), SO_n(ℝ) | O(n) |
+| espaces euclidiens (IX) | groupes d'endomorphismes | O(E), SO(E) | |
+| espaces euclidiens (IX) | matrice de rotation d'angle θ | R(θ) | |
+| espaces euclidiens (IX) | matrices symétriques, positives, définies positives | S_n(ℝ), S_n^+(ℝ), S_n^{++}(ℝ) | |
+| espaces euclidiens (IX) | endomorphismes autoadjoints, positifs, définis positifs | S(E), S^+(E), S^{++}(E) | |
+| projecteurs et symétries (IX.C.2, IX.D.3) | projecteur orthogonal, symétrie orthogonale | p, s | |
+| produit mixte (IX.B.4) | vecteurs et produit mixte | [x_1, …, x_n] | [u_1, …, u_n] (L10) : u est l'endomorphisme |
+| dimension 2 (IX.E.1) | complexes de module 1 et isomorphisme avec SO_2(ℝ) | 𝕌, Ψ | φ (L10) : φ est une forme linéaire |
+| réduction des isométries (IX.F) | tailles des blocs I et −I | p, q | |
+| réduction des isométries (IX.F) | nombre de blocs de rotation | ℓ | r (L10) : r est le nombre de valeurs propres |
+| réduction des isométries (IX.F) | droite et plan stables | Δ, Π | D, P (L10) : ce sont des matrices |

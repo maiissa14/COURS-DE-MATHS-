@@ -63,3 +63,43 @@ Conséquences (mention « (hors programme PTSI et PT) ») :
 ## 6. Plan et exercices
 - Ordre du programme pour I à V ; applications en VI ; polynômes d'endomorphismes regroupés en VII et VIII. VIII.D est placé là car la diagonalisation simultanée utilise R231 et sert à Dunford.
 - Un exercice d'une source est gardé quand une autre source du chapitre en donne la solution : R45, R47, R44 (L4 ex. 1), R52 (L5 ex. 3), R81 (L5 ex. 4, questions 1 et 2), R117 et R129 (L5 ex. 8, matrices N et M), R33, R49, R169 et R107 (mini-exercices de L7), R198 et R216 (mini-exercices de L1).
+
+## 7. Complément : sources L9 et L10 (R252 à la fin du tableau)
+Les lignes R1 à R251 gardent leur numéro, leur place et leur décision ; seules des pages de L9 et L10 ont été ajoutées à leur colonne « sources ». Tout ce que L9 et L10 apportent de nouveau a sa propre ligne : la rédaction du complément se limite donc aux lignes R252 et suivantes. Pour une ligne qui cite un Rn existant (preuve, précision), compléter à côté de Rn, sans le réécrire.
+
+### Exclusions supplémentaires (partie IX)
+- PT, matrices symétriques réelles : « La notion d'endomorphisme symétrique est hors programme. » : tout IX.C qui parle d'endomorphisme autoadjoint porte la mention ; les énoncés sur les matrices symétriques n'en portent pas.
+- PT, théorème spectral : « La démonstration est hors programme. » : mention sur la démonstration de R398. La remarque de la partie 1 « aucune source ne la donne » ne vaut plus : L10 la donne (R397).
+- PT et PTSI : « la définition axiomatique des groupes est hors programme », mais « on vérifie les propriétés lui conférant une structure de groupe » : R372 et l'énoncé de R416 sans mention ; morphismes et isomorphismes de groupes (R373, R425, partie de R423 et de R428, démonstration de R416) avec mention.
+- L'adjoint (IX.A) n'est nommé dans aucun des deux programmes, donc pas exclu : aucune mention. De même pour les matrices symétriques positives et la réduction des isométries en dimension n.
+- Polynômes annulateurs : mention sur R331, R332, R333, R334, R337, R340, R342, R343, R344, R345 ; mention sur la démonstration seulement pour R335, R336, R338, R341, R393.
+- Trigonalisation effective : mention sur R325 et R326.
+
+### Contradictions
+- **C7. Spectre en dimension infinie.** Ensemble des valeurs propres (L3:p5, L7:p1, L8:p1, voir C4), ou ensemble des λ tels que u - λ id ne soit pas bijectif (L9:p5, « valeurs spectrales »). Programme PT : spectre défini en dimension finie seulement, où les deux sens coïncident. Décision : garder la définition de R17 et donner la version de L9 en mise en garde (R253) ; dans tout le cours, Sp(u) désigne l'ensemble des valeurs propres.
+- C1 : L9 définit χ_A = det(λI_n - A) (version du programme) mais calcule souvent det(A - λI_n) = (-1)^n χ_A(λ) : garder ses calculs ainsi écrits.
+- C2 : L9 (p.24) définit « trigonalisable » avec une matrice triangulaire supérieure ; sa remarque p.25 (R319) montre l'équivalence avec la version du programme.
+- C3 : L9 (p.1) définit E_λ(u) pour une valeur propre, puis emploie la notation pour tout λ : même décision.
+- C4 : L9 (p.4) définit le spectre en dimension finie, comme le programme.
+- C5 : L9 (p.2) écrit les hypothèses p ≠ 0, p ≠ id_E, s ≠ ± id_E, comme L8.
+
+### Différences de forme
+- Corps : L9 prend un sous-corps de C ; garder R ou C, sauf dans R268 où l'énoncé porte sur les sous-corps.
+- « Positive / négative » (L10) et « directe / indirecte » (programme) pour les isométries : donner les deux, employer « directe / indirecte ».
+- « Autoadjoint » (L10) et « symétrique » (programme) : employer « autoadjoint », donner le synonyme.
+
+### Changements locaux de notation à annoncer
+- IX : P redevient une matrice de passage (orthogonale) ; droite Δ et plan Π ; ℓ blocs de rotation ; [x_1, …, x_n] pour le produit mixte.
+- II.B.1 : τ désigne le décalage des suites. R307 : k est un paramètre complexe. R303 : M est la matrice variable. R337 : q est l'ordre de la permutation.
+- L10 note x une colonne de R^n (Ax) : écrire Y et AY.
+
+### Énoncés à compléter
+- R262, R297, R323 : F ≠ {0_E} (R9).
+- R395 : version matricielle déduite de R384 (elle figure au programme).
+- Partie IX : E est un espace euclidien de dimension n ≥ 1 ; F, G sont des sous-espaces de E ; préciser « base orthonormée » partout où la source la fixe dans le texte voisin.
+- R411 : la base orthonormée 𝓑 est fixée avant les cinq assertions.
+
+### Plan
+- Nouveau point V.B.3 (trigonalisation en dimension n) et nouvelle partie IX ; aucun point existant n'est renuméroté.
+- R346 (L9, exemple 39) est placé en IX.B.2, car il utilise les bases orthonormées.
+- R393 redonne R67 avec une autre preuve : placé en IX.C.3, où il sert.

@@ -97,3 +97,39 @@ FIGURE | corps/VIII.tex | R241 | VIII.C.2 | après la version matricielle (R240)
 - L7 p.10 : mini-exercices 2 et 3 ; le 1 est couvert par R90
 - L7 p.15 : base de vecteurs propres de la permutation circulaire
 - L7 p.18 : mini-exercice 1 (racine double), mini-exercices 2 et 3 (deux matrices)
+
+# Complément : sources L9 et L10
+
+## Erreurs des sources
+ERREUR | R293 | corps/III.tex | L9 p.6 | matrice par blocs annoncée comme A - λI_n mais écrite « A = » | A - λI_n = | phrase juste avant
+ERREUR | R291 | preuves/III.tex | L9 p.12 | α = a_0 + a_1 λ + … + a_2 λ^(n-2) + a_(n-1) λ^(n-1) - λ^n | a_(n-2) λ^(n-2) | coefficients de la dernière colonne ; résultat final
+ERREUR | R333 | preuves/VII.tex | L9 p.34 | ((u - λ_1 id)∘…∘(u - λ_n id))(u) = 0 | (u - λ_1 id)∘…∘(u - λ_n id) = 0 | c'est la composée qui est nulle, d'après la ligne précédente
+ERREUR | R353 | corps/IX.tex | L10 p.2 | l'endomorphisme canoniquement | l'endomorphisme canoniquement associé | fin de la même phrase
+ERREUR | R422 | preuves/IX.tex | L10 p.23 | Soit M = (a c ; b d), puis A = … | même lettre A partout | énoncé sur A
+ERREUR | R436 | preuves/IX.tex | L10 p.25 | matrice Mat_𝓑(u), 𝓑 base du plan stable (deux fois) | matrice de l'endomorphisme induit ũ | 𝓑 est une base du plan, pas de E
+ERREUR | R438 | preuves/IX.tex | L10 p.25 | Si (p,q,r) = 1,2,0) | (p,q,r) = (1,2,0) | parenthèse manquante
+
+## Passages incomplets
+- R263 : L9 p.2, réciproque renvoyée à un exercice d'un autre chapitre (2.15), sans preuve.
+- R345 : L9 p.31, unicité de la décomposition renvoyée à l'exercice 3.35, absent de la source ; elle est prouvée dans R249.
+- R271, R321 : L9 p.8 et p.26, « en adaptant la démonstration », non détaillé.
+- R364 : L10 p.3, résultat donné sans détail.
+- R385 : L10 p.7, contre-exemple annoncé (« facile à trouver ») mais non donné.
+- R333 : la seconde démonstration de L9 p.34 cite des exemples d'un autre chapitre (33 et 40), absents des sources.
+- L9 et L10 renvoient dans la marge à des exercices (Exo 3.x, 4.x) dont ni l'énoncé ni la solution ne figurent dans les sources : non repris.
+
+## Passages illisibles
+Aucun.
+
+## Figures à extraire
+Aucune (L10 p.1 : médaillon décoratif, non repris).
+
+## Exercices sans correction écartés
+Aucun dans L9 et L10.
+
+## Énoncés complétés
+Voir decisions.md, partie 7.
+
+## À faire hors du périmètre du lecteur
+- latex/attendus.tex ne contient pas encore les attendus de la section « Isométries d'un espace euclidien » (partie IX).
+- Preuves à comparer avec l'existant avant de les ajouter (sources L1, L2, L3, L4, L6, L7 non relues) : R265, R291, R304, R334, R343.
