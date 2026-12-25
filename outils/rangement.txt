@@ -1,0 +1,9 @@
+# Où ranger le PDF de chaque cours : dossier du cours | étagère | titre du livre
+arithmétique | Algèbre linéaire | Arithmetique
+complement_algebre_lineaire | Algèbre linéaire | Complement_algebre_lineaire
+determinants | Algèbre linéaire | Determinants
+espaces_vectoriels,dimension_finie,applications_lineaires_et_matrices_d'applications_linéaires | Algèbre linéaire | Espaces_vectoriels
+géométrie_plane_et_de_l'espace | Géométrie | Geometrie_plane_et_de_l_espace
+polynômes | Algèbre linéaire | Polynomes
+réduction_endomorphismes | Algèbre linéaire | Reduction_endomorphismes
+systèmes_linéaires_et_calculs_matriciels | Algèbre linéaire | Systemes_lineaires_et_calculs_matriciels

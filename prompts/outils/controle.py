@@ -110,6 +110,8 @@ elif "--compiler" in sys.argv:
             txt = subprocess.run(["pdftotext", f"{w}/main.pdf", "-"], capture_output=True, text=True).stdout
             rap.append(f"« ?? » dans le PDF : {txt.count('??')}")
             rap.append("Compilation 3 passes : OK")
+import datetime  # la date change à chaque contrôle : GitHub refabrique alors le PDF
+rap.append(f"Contrôle du {datetime.datetime.now():%Y-%m-%d %H:%M:%S}")
 rapport = "\n".join(rap)
 open(f"{W}/rapport_controle.md", "w", encoding="utf-8").write(rapport + "\n")
 print(rapport)

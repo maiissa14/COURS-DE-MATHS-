@@ -1,0 +1,53 @@
+name: Fabriquer les PDF des cours
+
+on:
+  push:
+    branches: [main]
+    paths: ['cours/**/travail/rapport_controle.md', 'outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
+  workflow_dispatch:
+    inputs:
+      chapitre:
+        description: "Nom du dossier du cours à publier (ou « tous ») ; vide = essai sans publier"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: pdf
+  cancel-in-progress: false
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - run: docker pull -q texlive/texlive:latest
+      - name: Compiler
+        id: compiler
+        env:
+          CHAPITRE: ${{ inputs.chapitre }}
+          AVANT: ${{ github.event.before }}
+        run: python3 outils/fabriquer_pdf.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf
+          path: _pdf
+          if-no-files-found: ignore
+      - name: Ranger dans la bibliothèque et republier
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add bibliotheque
+          if git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bibliothèque : PDF mis à jour automatiquement"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

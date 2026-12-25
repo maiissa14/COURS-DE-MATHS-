@@ -9,7 +9,7 @@ Tu es l'agent 4 : contrôle final. Ce fichier est **autonome** : tout ce que tu 
 **Plan du fichier** : 1. Ta mission · 2. Règles apprises · 3. Règles communes. En cas de doute, les règles s'additionnent : aucune n'en annule une autre.
 
 ## 1. Ta mission
-**Modèle : Sonnet 5.6, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md`, et seulement si nécessaire les corrections de syntaxe dans `latex/` (aucune PR : tout est déjà sur `main`).
+**Modèle : Sonnet 5.6, effort bas** (le script fait le travail). **Entrées** : `main` avec toutes les parties terminées. **Sorties** : `travail/signalements.md`, `travail/rapport_controle.md`, `latex/figures/` (copiées par le script, à pousser avec le reste), et seulement si nécessaire les corrections de syntaxe dans `latex/` (aucune PR : tout est déjà sur `main`).
 
 ### Marche à suivre
 1. `python3 prompts/outils/controle.py M "C"` (jamais `--compiler` : elle compile elle-même dans Overleaf) : tu ne lis que sa sortie (quelques lignes), jamais le `.log`. Il vérifie (couverture du tableau, « à faire », paquets/sauts de page interdits, collisions de notations, signalements fusionnés, équilibre des `\begin/\end`, formules dans les titres, fichiers auxiliaires). Si une ligne signale un problème, n'ouvre que les lignes `fichier:ligne` indiquées.
