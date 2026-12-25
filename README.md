@@ -19,7 +19,7 @@ Rien à installer, et le site est en lecture seule.
 | **Outils** | LaTeX, TikZ, Python, GitHub, Claude (projets et Claude Code) |
 | **Niveau** | Programme PTSI-PT, avec des compléments utiles en L1, L2 et L3 |
 
-![Extraits des cours : figures, volumes et division des polynômes](aper%C3%A7u/pages.jpg)
+![Extraits des cours : figures, volumes et divisibilité des polynômes](aper%C3%A7u/pages.jpg)
 
 ## Ma démarche
 
