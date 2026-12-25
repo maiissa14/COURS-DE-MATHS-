@@ -22,7 +22,7 @@ C'est le théorème de la division euclidienne (théorème~\ref{e:R17}).
 \[ (a'+b') - (a+b) = (a'-a) + (b'-b) \quad \text{et} \quad a'b' - ab = a'(b'-b) + (a'-a)b. \]
 
 % [R172]
-\textbf{Deuxième preuve} (pour la multiplication). Supposons $a \equiv b \ [n]$ et $c \equiv d \ [n]$. Puisque $a \equiv b \ [n]$, il existe $k \in \Z$ tel que $a = b + kn$, et puisque $c \equiv d \ [n]$, il existe $\ell \in \Z$ tel que $c \equiv d + \ell n$. Alors
+\textbf{Deuxième preuve} (pour la multiplication). Supposons $a \equiv b \ [n]$ et $c \equiv d \ [n]$. Puisque $a \equiv b \ [n]$, il existe $k \in \Z$ tel que $a = b + kn$, et puisque $c \equiv d \ [n]$, il existe $\ell \in \Z$ tel que $c = d + \ell n$. Alors
 \[ a \times c = (b+kn) \times (d+\ell n) = bd + (b\ell + dk + k\ell n)n, \]
 qui est bien de la forme $bd + mn$ avec $m \in \Z$. Ainsi $ac \equiv bd \ [n]$.
 \finpreuve
@@ -56,10 +56,11 @@ Soit $x \in \Z$. Le sens direct découle du fait que, si $ax \equiv c \ [n]$, al
 \begin{aligned}
 & x \in \Z \text{ est une solution de l'équation } ax \equiv c \ [n] \\
 \iff{} & \exists y \in \Z, \quad ax = c + yn \\
-\iff{} & \exists y \in \Z, \quad ax - yn = c \\
-\iff{} & (a \wedge n) \mid c \quad \text{(théorème~\ref{e:R110})}.
+\iff{} & \exists y \in \Z, \quad ax - yn = c.
 \end{aligned}
 \]
+Il existe donc une solution $x$ si et seulement s'il existe $(x,y) \in \Z^2$ tel que $ax - yn = c$, c'est-à-dire si et seulement si $(a \wedge n) \mid c$ (théorème~\ref{e:R110}).
+
 Nous avons juste transformé l'équation $ax \equiv c \ [n]$ en une équation $ax - ny = c$ étudiée auparavant (théorème~\ref{e:R110}) : seules les notations changent, $ax + by = c$ devient $ax - ny = c$.
 
 \textbf{2.} Supposons qu'il existe des solutions. Notons $d = a \wedge n$ et écrivons $a = da'$, $n = dn'$ et $c = dc'$ (car, d'après le premier point, $d \mid c$). L'équation $ax - ny = c$ d'inconnues $x, y \in \Z$ est alors équivalente à l'équation
@@ -72,7 +73,7 @@ Ainsi les solutions $x \in \Z$ sont de la forme $x = x_0 + \ell \dfrac{n}{a \wed
 % [R189]
 \preuve{Lemme~\ref{e:R189}}{R189}
 \textbf{Première preuve.} Si $k \in \intn{1}{p-1}$, les égalités
-\[ \binom{p}{k} = \overbrace{\frac{p(p-1)(p-2)\cdots}{k!}}^{k \text{ facteurs}} = \overbrace{\frac{p(p-1)(p-2)\cdots}{k(k-1)!}}^{k-1 \text{ facteurs}} = \frac{p}{k} \binom{p-1}{k-1} \]
+\[ \binom{p}{k} = \overbrace{\frac{p(p-1)(p-2)\cdots}{k!}}^{k \text{ facteurs}} = \frac{p(p-1)(p-2)\cdots}{k(k-1)!} = \frac{p}{k} \, \frac{\overbrace{(p-1)(p-2)\cdots}^{k-1 \text{ facteurs}}}{(k-1)!} = \frac{p}{k} \binom{p-1}{k-1} \]
 donnent $k \dbinom{p}{k} = p \dbinom{p-1}{k-1}$ et prouvent donc que $p$ divise $k \dbinom{p}{k}$. Comme $p$ et $k$ sont premiers entre eux, le lemme de Gauss (théorème~\ref{e:R90}) entraîne que $p$ divise $\dbinom{p}{k}$.
 
 % [R190]
@@ -104,11 +105,11 @@ D'où $H_{a+1}$.
 \begin{itemize}
 \item Si $a = 0$, alors $0 \equiv 0 \ [p]$.
 \item Fixons $a \geqslant 0$ et supposons que $a^p \equiv a \ [p]$. Calculons $(a+1)^p$ à l'aide de la formule du binôme de Newton :
-\[ (a+1)^p = a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} + 1. \]
+\[ (a+1)^p = a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} a + 1. \]
 Réduisons maintenant modulo $p$ :
 \[
 \begin{aligned}
-(a+1)^p &\equiv a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} + 1 \ [p] \\
+(a+1)^p &\equiv a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} a + 1 \ [p] \\
 &\equiv a^p + 1 \ [p] \quad \text{grâce au lemme~\ref{e:R189}} \\
 &\equiv a + 1 \ [p] \quad \text{à cause de l'hypothèse de récurrence.}
 \end{aligned}

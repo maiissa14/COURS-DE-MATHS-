@@ -137,11 +137,11 @@ ce qui montre le résultat pour $s+1$.
 Comme précédemment, on peut supposer les $a_i$ tous non nuls.
 \begin{itemize}
 \item Le résultat est immédiat si $s = 1$, puisqu'alors $d = |a_1|$ et qu'il suffit donc de prendre $u_1 = \pm 1$.
-\item Soit $s \in \N^*$. Supposons le résultat vrai pour tout $s$-uplet d'entiers non nuls. Considérons $s+1$ entiers non nuls $a_1, a_1, \dots, a_{s+1}$. Notons $d'$ le PGCD de $(a_1, \dots, a_s)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1, \dots, u'_s$ tels que $d' = a_1 u'_1 + \dots + a_s u'_s$.
+\item Soit $s \in \N^*$. Supposons le résultat vrai pour tout $s$-uplet d'entiers non nuls. Considérons $s+1$ entiers non nuls $a_1, a_2, \dots, a_{s+1}$. Notons $d'$ le PGCD de $(a_1, \dots, a_s)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1, \dots, u'_s$ tels que $d' = a_1 u'_1 + \dots + a_s u'_s$.
 
 D'autre part, en notant :
 \[ d = a_1 \wedge \dots \wedge a_{s+1} = (a_1 \wedge \dots \wedge a_s) \wedge a_{s+1} = d' \wedge a_{s+1}, \]
-l'identité de Bézout (théorème~\ref{e:R68}) nous fournit $(u_{s+1}, v_{s+1}) \in \Z^2$ tels que $d' v_{s+1} + a_{s+1} u_{s+1} = d$. On obtient alors :
+l'existence des coefficients de Bézout (théorème~\ref{e:R53}) nous fournit $(u_{s+1}, v_{s+1}) \in \Z^2$ tels que $d' v_{s+1} + a_{s+1} u_{s+1} = d$. On obtient alors :
 \[ d = a_1 u_1 + \dots + a_{s+1} u_{s+1} \qquad \text{avec} \qquad \forall i \in \intn{1}{s} \quad u_i = u'_i v_{s+1}. \]
 \end{itemize}
 \finpreuve
