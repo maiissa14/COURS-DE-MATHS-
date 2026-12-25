@@ -153,3 +153,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/Nouveaux cours/géométrie_plane_et_de_l'espace.pdf
