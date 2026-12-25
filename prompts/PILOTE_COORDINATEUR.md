@@ -22,7 +22,7 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout
 
 ### 0. Sources
 Commence par `git pull` et `ls sources/maths/C sources_pdf/C`.
-- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B. `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms à l'utilisatrice (deux images différentes portent le même nom, le cours en montrerait une mauvaise). Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
+- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B, avec dans le message « Ouvre seulement les images, aucun `.md` ni PDF ». `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms à l'utilisatrice (deux images différentes portent le même nom, le cours en montrerait une mauvaise). Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
 - **Seulement des PDF** (secours) : agent 1, mode A, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
 
 ### 1. Taille
