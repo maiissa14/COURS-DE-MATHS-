@@ -1,0 +1,46 @@
+\partieannexe{IV}{Cercles et transformations vectorielles du plan}
+
+% [R148]
+\begin{methode}{Reconnaître l'équation cartésienne d'un cercle}{R148}
+\seraccrocheA{IV.A.2}
+\Pour déterminer l'ensemble des points $M(x,y)$ vérifiant $x^2+y^2+ax+by+c=0$, avec $a$, $b$ et $c$ réels (le plan étant muni d'un repère orthonormé) :
+\begin{enumerate}
+\item Mettre les termes $x^2+ax$ et $y^2+by$ sous forme canonique, par exemple
+\[x^2+ax=\left(x+\frac a2\right)^2-\frac{a^2}{4}.\]
+\item Aboutir à une équation de la forme $(x-\alpha)^2+(y-\beta)^2=\gamma$.
+\item Conclure :
+\begin{itemize}
+\item si $\gamma<0$, l'ensemble est vide ;
+\item si $\gamma=0$, l'ensemble est réduit au point $\Omega(\alpha,\beta)$ ;
+\item si $\gamma>0$, l'ensemble est le cercle de centre $\Omega(\alpha,\beta)$ et de rayon $\sqrt\gamma$.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R151]
+\begin{methode}{Déterminer l'équation cartésienne d'un cercle}{R151}
+\seraccrocheA{IV.A.2}
+\Pour déterminer une équation cartésienne d'un cercle $\mathcal{C}$ (le plan étant muni d'un repère orthonormé), on procède selon les données.
+\begin{itemize}
+\item Si $\mathcal{C}$ est donné par son centre $\Omega$ et son rayon $R$, expliciter la relation $\lVert\overrightarrow{\Omega M}\rVert^2=R^2$.
+\item Si $\mathcal{C}$ est donné par un de ses diamètres $[AB]$, expliciter la relation $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$.
+\item Si $\mathcal{C}$ est donné par trois de ses points $A$, $B$, $C$, déterminer les coefficients $a$, $b$, $c$ de l'équation $x^2+y^2+ax+by+c=0$ de $\mathcal{C}$, en résolvant le système obtenu en remplaçant $x$ et $y$ par les coordonnées de $A$, de $B$ puis de $C$.
+\end{itemize}
+\end{methode}
+
+% [R153]
+\begin{methode}{Déterminer l'intersection d'une droite et d'un cercle}{R153}
+\seraccrocheA{IV.A.3}
+\Pour déterminer l'intersection $\mathcal{C}\cap\mathcal{D}$ d'un cercle $\mathcal{C}(\Omega,R)$ et d'une droite $\mathcal{D}$ du plan, c'est-à-dire la position de la droite par rapport au cercle :
+\begin{enumerate}
+\item Déterminer la distance de $\Omega$ à $\mathcal{D}$.
+\item Conclure suivant les trois cas :
+\begin{itemize}
+\item si $d(\Omega,\mathcal{D})<R$, alors $\mathcal{D}$ coupe $\mathcal{C}$ en deux points distincts ;
+\item si $d(\Omega,\mathcal{D})=R$, alors $\mathcal{D}$ coupe $\mathcal{C}$ en un seul point $M$, le point de tangence : on dit que $\mathcal{D}$ est tangente à $\mathcal{C}$ en $M$ ;
+\item si $d(\Omega,\mathcal{D})>R$, alors $\mathcal{D}$ ne coupe pas $\mathcal{C}$.
+\end{itemize}
+\end{enumerate}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p16-1.jpg}\end{center}
+\begin{center}\textit{Droites tangente, sécante et extérieure à un cercle.}\end{center}
+\end{methode}

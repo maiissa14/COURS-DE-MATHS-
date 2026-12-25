@@ -1,0 +1,98 @@
+\partieannexe{VIII}{Projections et distances dans l'espace}
+
+% [R325]
+\preuve{Théorème~\ref{e:R325}}{R325}
+Soit $M$ un point de $\mathcal{D}$. Les vecteurs $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux. Donc, par le théorème de Pythagore,
+\[ M_0M^2=M_0H^2+HM^2, \]
+ce qui donne $M_0M^2\geqslant M_0H^2$, avec égalité si, et seulement si, $M=H$. Le point $H$ est donc le point de $\mathcal{D}$ le plus proche de $M_0$.
+\finpreuve
+
+% [R329]
+\preuve{Théorème~\ref{e:R329}}{R329}
+Soit $M$ un point de $\mathcal{P}$. Les vecteurs $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux. Donc, par le théorème de Pythagore,
+\[ M_0M^2=M_0H^2+HM^2, \]
+ce qui donne $M_0M^2\geqslant M_0H^2$, avec égalité si, et seulement si, $M=H$. Le point $H$ est donc le point de $\mathcal{P}$ le plus proche de $M_0$.
+\finpreuve
+
+% [R337]
+\preuve{Théorème~\ref{e:R337}}{R337}
+\textbf{Première preuve.}
+
+% [R337]
+Notons $H$ le projeté orthogonal du point $M_0$ sur la droite $\mathcal{D}$. En calculant de deux façons l'aire du parallélogramme $(A,A+\vec{u},M_0+\vec{u},M_0)$, on obtient l'égalité
+\[ \lVert\vec{u}\wedge\overrightarrow{AM_0}\rVert=\lVert\vec{u}\rVert\,M_0H \]
+(voir~\ref{e:R237}). On en déduit que la distance de $M_0$ à $\mathcal{D}$ est donnée par
+\[ d(M_0,\mathcal{D})=\frac{\lVert\vec{u}\wedge\overrightarrow{AM_0}\rVert}{\lVert\vec{u}\rVert}. \]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p16-2.jpg}\end{center}
+\begin{center}\textit{Le parallélogramme construit sur $A$, $\vec{u}$ et $M$, de hauteur $MH$.}\end{center}
+
+\textbf{Deuxième preuve.}
+
+% [R338]
+Notons $H$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$. On a, puisque $\overrightarrow{AH}$ et $\vec{u}$ sont colinéaires (voir~\ref{e:R228}),
+\[ \begin{aligned} \overrightarrow{AM_0}\wedge\vec{u}&=(\overrightarrow{AH}+\overrightarrow{HM_0})\wedge\vec{u}=\underbrace{\overrightarrow{AH}\wedge\vec{u}}_{\vec{0}}+\overrightarrow{HM_0}\wedge\vec{u}\\ &=\overrightarrow{HM_0}\wedge\vec{u}. \end{aligned} \]
+Comme $\overrightarrow{HM_0}\perp\vec{u}$, on a $\lVert\overrightarrow{HM_0}\wedge\vec{u}\rVert=\lVert\overrightarrow{HM_0}\rVert\times\lVert\vec{u}\rVert$ (voir~\ref{e:R230}). Il vient donc
+\[ d(M_0,\mathcal{D})=\lVert\overrightarrow{HM_0}\rVert=\frac{\lVert\overrightarrow{HM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}=\frac{\lVert\overrightarrow{AM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}. \]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p11-1.jpg}\end{center}
+\begin{center}\textit{Le projeté $H$ de $M_0$ sur la droite $\mathcal{D}$ passant par $A$.}\end{center}
+\finpreuve
+
+% [R342]
+\preuve{Théorème~\ref{e:R342}}{R342}
+\textbf{Première preuve.}
+
+% [R342]
+Notons $H$ le projeté orthogonal de $M_0$ sur $\mathcal{P}$. Le vecteur $\vec{n}(a,b,c)$ est normal au plan $\mathcal{P}$, donc il existe $t\in\R$ tel que $H$ ait pour coordonnées $(x_0+ta,y_0+tb,z_0+tc)$. De plus, le point $H$ appartient au plan $\mathcal{P}$, donc
+\[ a(x_0+ta)+b(y_0+tb)+c(z_0+tc)+d=0\quad\text{puis}\quad t=\frac{-d-ax_0-by_0-cz_0}{a^2+b^2+c^2}. \]
+Ainsi,
+\[ M_0H=\lvert t\rvert\sqrt{a^2+b^2+c^2}=\frac{\lvert ax_0+by_0+cz_0+d\rvert}{\sqrt{a^2+b^2+c^2}}. \]
+
+\textbf{Deuxième preuve.}
+
+% [R343]
+On utilise la propriété~\ref{e:R346}. Soit $A(x_A,y_A,z_A)$ un point de $\mathcal{P}$. Si on prend pour $\vec{n}$ le vecteur normal à $\mathcal{P}$ de coordonnées $(a,b,c)$, on obtient
+\[ \begin{aligned} \lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert&=\lvert(x_0-x_A)a+(y_0-y_A)b+(z_0-z_A)c\rvert\\ &=\lvert ax_0+by_0+cz_0-(ax_A+by_A+cz_A)\rvert. \end{aligned} \]
+Or, $A$ étant un point de $\mathcal{P}$, on a
+\[ ax_A+by_A+cz_A=-d, \]
+d'où
+\[ \lvert\overrightarrow{AM}\cdot\vec{n}\rvert=\lvert ax_0+by_0+cz_0+d\rvert. \]
+Comme $\lVert\vec{n}\rVert=\sqrt{a^2+b^2+c^2}$, on obtient bien le résultat attendu.
+\finpreuve
+
+% [R344]
+\preuve{Propriété~\ref{e:R344}}{R344}
+\textbf{Première preuve.}
+
+% [R344]
+Soit $H$ le projeté orthogonal de $M_0$ sur $\mathcal{P}$. En calculant de deux façons le volume du parallélépipède construit sur les points $A$, $A+\vec{u}$, $A+\vec{v}$ et $M_0$ (voir~\ref{e:R257}), on obtient l'égalité
+\[ \big\lvert[\vec{u},\vec{v},\overrightarrow{AM_0}]\big\rvert=\underbrace{\lVert\vec{u}\wedge\vec{v}\rVert}_{\text{base}}\times\underbrace{M_0H}_{\text{hauteur}}, \]
+donc la distance de $M_0$ à $\mathcal{P}$ est donnée par
+\[ d(M_0,\mathcal{P})=\frac{\lvert[\vec{u},\vec{v},\overrightarrow{AM_0}]\rvert}{\lVert\vec{u}\wedge\vec{v}\rVert}. \]
+
+\textbf{Deuxième preuve.}
+
+% [R345]
+Soit $H$ le projeté orthogonal de $M_0$ sur le plan. On a
+\[ \begin{aligned} [\vec{u},\vec{v},\overrightarrow{AM_0}]&=[\vec{u},\vec{v},\overrightarrow{AH}+\overrightarrow{HM_0}]\\ &=\underbrace{[\vec{u},\vec{v},\overrightarrow{AH}]}_{=0}+[\vec{u},\vec{v},\overrightarrow{HM_0}]\\ &=[\vec{u},\vec{v},\overrightarrow{HM_0}]\\ &=(\vec{u}\wedge\vec{v})\cdot\overrightarrow{HM_0}, \end{aligned} \]
+ce qui implique bien
+\[ d(M_0,\mathcal{P})=HM_0=\frac{\lvert[\overrightarrow{AM_0},\vec{u},\vec{v}]\rvert}{\lVert\vec{u}\wedge\vec{v}\rVert}. \]
+\finpreuve
+
+% [R346]
+\preuve{Propriété~\ref{e:R346}}{R346}
+\textbf{Première preuve.}
+
+% [R346]
+En notant $H$ le projeté orthogonal de $M_0$ sur $\mathcal{P}$, on a
+\[ \vec{n}\cdot\overrightarrow{AM_0}=\vec{n}\cdot\overrightarrow{AH}+\vec{n}\cdot\overrightarrow{HM_0}. \]
+Or, $\vec{n}\cdot\overrightarrow{AH}=0$ puisque $\vec{n}$ est orthogonal à $\mathcal{P}$ qui contient $A$ et $H$. D'autre part, puisque $\vec{n}$ et $\overrightarrow{HM_0}$ sont colinéaires, on a $\lvert\vec{n}\cdot\overrightarrow{HM_0}\rvert=\lVert\vec{n}\rVert\times HM_0$. Donc
+\[ d(M_0,\mathcal{P})=HM_0=\frac{\lvert\vec{n}\cdot\overrightarrow{AM_0}\rvert}{\lVert\vec{n}\rVert}. \]
+
+\textbf{Deuxième preuve.}
+
+% [R346]
+Soit $H$ le projeté orthogonal de $M_0$ sur $\mathcal{P}$. Dans le plan $(AM_0H)$, on a
+\[ \lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert=M_0H\times\lVert\vec{n}\rVert, \]
+ce qui nous donne bien
+\[ d(M_0,\mathcal{P})=M_0H=\frac{\lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert}{\lVert\vec{n}\rVert}. \]
+\finpreuve

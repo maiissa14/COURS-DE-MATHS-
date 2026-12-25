@@ -1,0 +1,68 @@
+\partieannexe{VIII}{Projections et distances dans l'espace}
+
+% [R333]
+\begin{methode}{Déterminer le projeté orthogonal d'un point}{R333}
+\seraccrocheA{VIII.A.3}
+\Pour déterminer le projeté orthogonal $H$ d'un point $M_0$ sur un plan $\mathcal{P}$ de vecteur normal $\vec{n}$, ou sur une droite $\mathcal{D}$ dirigée par $\vec{u}$. L'espace est muni d'un repère orthonormé direct.
+
+On cherche un point $H$ qui vérifie les deux conditions suivantes :
+\begin{itemize}
+\item $H\in\mathcal{P}$ (resp. $H\in\mathcal{D}$) ;
+\item $\overrightarrow{M_0H}\mathbin{/\!/}\vec{n}$ (resp. $\overrightarrow{M_0H}\perp\vec{u}$). Autrement dit, $\overrightarrow{M_0H}\wedge\vec{n}=\vec{0}$ (resp. $\overrightarrow{M_0H}\cdot\vec{u}=0$).
+\end{itemize}
+On peut utiliser les différents modes de définition de la droite ou du plan (par exemple une représentation paramétrique) pour expliciter les coordonnées de $H$, ou les formules vectorielles (propriétés~\ref{e:R326} et~\ref{e:R330}).
+\end{methode}
+
+% [R339]
+\begin{methode}{Calculer la distance d'un point à une droite}{R339}
+\seraccrocheA{VIII.B.1}
+\Pour déterminer la distance d'un point $M_0$ à une droite $\mathcal{D}=A+\mathrm{Vect}(\vec{u})$ de l'espace, en repère orthonormé direct.
+
+On peut suivre l'une des trois méthodes suivantes :
+\begin{itemize}
+\item appliquer la formule du cours :
+\[ d(M_0,\mathcal{D})=\frac{\lVert\overrightarrow{AM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert} ; \]
+\item déterminer $H$, le projeté orthogonal de $M_0$ sur $\mathcal{D}$, puis en déduire
+\[ d(M_0,\mathcal{D})=\lVert\overrightarrow{M_0H}\rVert ; \]
+\item prendre un point $M$ de paramètre $t$ sur $\mathcal{D}$ et chercher le minimum de la fonction $t\mapsto\lVert\overrightarrow{M_0M}\rVert$.
+\end{itemize}
+\end{methode}
+
+% [R347]
+\begin{methode}{Calculer la distance d'un point à un plan}{R347}
+\seraccrocheA{VIII.B.2}
+\Pour déterminer la distance d'un point $M_0(x_0,y_0,z_0)$ de l'espace à un plan $\mathcal{P}=A+\mathrm{Vect}(\vec{u},\vec{v})$, de vecteur normal $\vec{n}$ et d'équation cartésienne $ax+by+cz+d=0$, en repère orthonormé direct.
+
+On peut suivre l'une des deux méthodes suivantes :
+\begin{itemize}
+\item appliquer directement l'une des formules du cours :
+\[ d(M_0,\mathcal{P})=\frac{\lvert[\overrightarrow{AM_0},\vec{u},\vec{v}]\rvert}{\lVert\vec{u}\wedge\vec{v}\rVert}=\frac{\lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert}{\lVert\vec{n}\rVert}=\frac{\lvert ax_0+by_0+cz_0+d\rvert}{\sqrt{a^2+b^2+c^2}} ; \]
+\item déterminer $H$, le projeté orthogonal de $M_0$ sur $\mathcal{P}$, puis en déduire
+\[ d(M_0,\mathcal{P})=\lVert\overrightarrow{M_0H}\rVert. \]
+\end{itemize}
+\end{methode}
+
+% [R351]
+\begin{methode}{Perpendiculaire commune à deux droites non parallèles}{R351}
+\seraccrocheA{VIII.B.3}
+\Pour déterminer la perpendiculaire commune à deux droites $\mathcal{D}_1$ et $\mathcal{D}_2$ non parallèles de l'espace, en repère orthonormé direct.
+
+\begin{enumerate}
+\item Trouver deux points $A_1$ et $A_2$ puis deux vecteurs directeurs $\vec{u}_1$ et $\vec{u}_2$ respectivement pour les droites $\mathcal{D}_1$ et $\mathcal{D}_2$.
+\item Déterminer des équations cartésiennes des plans $\mathcal{P}_1=A_1+\mathrm{Vect}(\vec{u}_1,\vec{u}_1\wedge\vec{u}_2)$ et $\mathcal{P}_2=A_2+\mathrm{Vect}(\vec{u}_2,\vec{u}_1\wedge\vec{u}_2)$.
+\item Regrouper ces deux équations pour former le système d'équations cartésiennes de la perpendiculaire commune à $\mathcal{D}_1$ et $\mathcal{D}_2$.
+\end{enumerate}
+\end{methode}
+
+% [R352]
+\begin{methode}{Perpendiculaire commune à deux droites parallèles}{R352}
+\seraccrocheA{VIII.B.3}
+\Pour déterminer une perpendiculaire commune $\Delta$ à deux droites $\mathcal{D}_1$ et $\mathcal{D}_2$ de l'espace, parallèles et non confondues, en repère orthonormé direct.
+
+\begin{itemize}
+\item Trouver deux points $A_1$ et $A_2$ respectivement sur $\mathcal{D}_1$ et sur $\mathcal{D}_2$.
+\item Trouver un vecteur directeur $\vec{u}$ de la droite $\mathcal{D}_1$ (il dirigera également la droite $\mathcal{D}_2$).
+\item Calculer le produit vectoriel $\vec{n}=\vec{u}\wedge\overrightarrow{A_1A_2}$, vecteur normal au plan contenant les deux droites.
+\item Calculer le produit vectoriel $\vec{v}=\vec{n}\wedge\vec{u}$ : une perpendiculaire commune est la droite $\Delta$ passant par le point $A_1$ et dirigée par $\vec{v}$.
+\end{itemize}
+\end{methode}

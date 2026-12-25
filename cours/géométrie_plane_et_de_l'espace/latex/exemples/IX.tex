@@ -1,0 +1,49 @@
+\partieannexe{IX}{Sphères et transformations vectorielles de l'espace}
+
+% [R362]
+\exemple{Sphère unité}{R362}
+Dans l'espace muni d'un repère orthonormé, $x^2+y^2+z^2=1$ est l'équation de la sphère de centre l'origine du repère et de rayon $1$.
+
+% [R366]
+\exemple{Centre et rayon d'une sphère}{R366}
+On suppose que l'espace est muni d'un repère orthonormé. L'équation cartésienne $x^2+y^2+z^2+2x-4y+6z=0$ se réécrit
+\[(x+1)^2-1+(y-2)^2-4+(z+3)^2-9=0,\]
+soit
+\[(x+1)^2+(y-2)^2+(z+3)^2=14.\]
+Il s'agit donc d'une équation cartésienne de la sphère de centre $\Omega(-1,2,-3)$ et de rayon $\sqrt{14}$.
+
+% [R374]
+\exemple{Plans et droites à paramètre face à une sphère}{R374}
+L'espace est muni d'un repère orthonormé direct $(O,\vec{\imath},\vec{\jmath},\vec{k})$. On considère la sphère $\mathcal{S}$ d'équation cartésienne $x^2+y^2+z^2+4x-2y+2z+2=0$, le point $A(0,0,b)$ et le vecteur $\vec{u}(2,1,1)$.
+\begin{enumerate}
+\item Déterminer la position relative des plans $\mathcal{P}_a : x+y+z-a=0$ par rapport à $\mathcal{S}$ en fonction du réel $a$.
+\item Déterminer la position relative des droites $\mathcal{D}_b=A+\mathrm{Vect}(\vec{u})$ par rapport à $\mathcal{S}$ en fonction du réel $b$.
+\end{enumerate}
+
+\textbf{Solution.} Remarquons tout d'abord que
+\[x^2+y^2+z^2+4x-2y+2z+2=0\iff(x+2)^2+(y-1)^2+(z+1)^2=2^2.\]
+Donc $\mathcal{S}$ est la sphère de centre $\Omega(-2,1,-1)$ et de rayon $R=2$.
+
+\textbf{1.} Calculons la distance $d_a$ de $\Omega$ à $\mathcal{P}_a$ (voir~\ref{e:R342}), avec $\vec{n}(1,1,1)$ :
+\[d_a=\frac{\lvert-2+1-1-a\rvert}{\lVert\vec{n}\rVert}=\frac{\lvert2+a\rvert}{\sqrt{3}}.\]
+On compare alors $d_a$ et $R$ (théorème~\ref{e:R369}) et on obtient
+\[\begin{aligned}
+d_a<R&\iff\frac{\lvert2+a\rvert}{\sqrt{3}}<2\iff\lvert2+a\rvert<2\sqrt{3}\\
+&\iff-2-2\sqrt{3}<a<-2+2\sqrt{3}.
+\end{aligned}\]
+Conclusion : si $a=-2\pm2\sqrt{3}$, alors $\mathcal{P}_a$ est tangent à $\mathcal{S}$ ; si $a\in\left]-2-2\sqrt{3},-2+2\sqrt{3}\right[$, alors $\mathcal{P}_a\cap\mathcal{S}$ est un cercle ; et si $a\notin\left[-2-2\sqrt{3},-2+2\sqrt{3}\right]$, alors $\mathcal{P}_a\cap\mathcal{S}=\varnothing$.
+
+\textbf{2.} La distance $d_b$ de $\Omega$ à $\mathcal{D}_b$ (voir~\ref{e:R337}) vaut, avec $\overrightarrow{A\Omega}(-2,1,-1-b)$, $\vec{u}(2,1,1)$ et en notant $\vec{n}(2+b,-2b,-4)$ leur produit vectoriel :
+\[d_b=\frac{\lVert\overrightarrow{A\Omega}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}=\frac{\lVert\vec{n}\rVert}{\sqrt{6}}=\frac{\sqrt{5b^2+4b+20}}{\sqrt{6}}.\]
+On compare alors $d_b$ et $R$ (proposition~\ref{e:R372}) et on obtient
+\[\begin{aligned}
+d_b<R&\iff\frac{\sqrt{5b^2+4b+20}}{\sqrt{6}}<2\iff5b^2+4b-4<0\\
+&\iff\frac{-2-2\sqrt{6}}{5}<b<\frac{-2+2\sqrt{6}}{5}.
+\end{aligned}\]
+Conclusion : si $b=\dfrac{-2\pm2\sqrt{6}}{5}$, alors $\mathcal{D}_b$ est tangente à $\mathcal{S}$ ; si $b\in\left]\dfrac{-2-2\sqrt{6}}{5},\dfrac{-2+2\sqrt{6}}{5}\right[$, alors $\mathcal{D}_b\cap\mathcal{S}$ est réduit à deux points ; et si $b\notin\left[\dfrac{-2-2\sqrt{6}}{5},\dfrac{-2+2\sqrt{6}}{5}\right]$, alors $\mathcal{D}_b\cap\mathcal{S}=\varnothing$.
+
+% [R375]
+\exemple{Sphère tangente à deux droites non coplanaires}{R375}
+Soient $\mathcal{D}(A,\vec{u})$ et $\mathcal{D}'(A',\vec{u}')$ deux droites non coplanaires de l'espace, rapporté à un repère orthonormé direct. Comment trouver la sphère tangente à $\mathcal{D}$ en $A$ et tangente à $\mathcal{D}'$ en $A'$ ?
+
+On trouve d'abord les équations cartésiennes des plans $\mathcal{P}$ et $\mathcal{P}'$ orthogonaux à $\mathcal{D}$ et $\mathcal{D}'$ en $A$ et $A'$ respectivement, grâce à un produit scalaire. On trouve le plan médiateur de $[AA']$ grâce encore à un produit scalaire, en faisant intervenir le milieu (voir~\ref{e:R303}). L'intersection de ces trois plans donne le centre $\Omega$ de la sphère, en résolvant un système linéaire. Le rayon vaudra $R=\Omega A$.

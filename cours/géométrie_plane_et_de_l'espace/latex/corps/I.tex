@@ -1,0 +1,227 @@
+\section{Vecteurs et repérage dans le plan}
+
+Cette partie rappelle les notions de base sur les points, les vecteurs et les angles du plan, puis présente les deux modes de repérage : les coordonnées cartésiennes et les coordonnées polaires.
+
+\subsection{Vecteurs du plan}
+
+\subsubsection{Points, vecteurs et angles orientés}
+
+On considère le plan géométrique euclidien $E$ associé au plan vectoriel $\vec{E}$, que l'on identifie à $\R^{2}$ ou à $\C$. Les notions de points, de vecteurs, d'angle (donc d'orthogonalité) et de norme (donc de distance) sont supposées acquises.
+
+% [R1]
+\begin{propriete}{Représentants d'un même vecteur}{R1}
+Soient $A$, $B$, $C$, $D$ des points et $\vec{u}=\overrightarrow{AB}$. On a $\vec{u}=\overrightarrow{CD}$ si, et seulement si, le quadrilatère $ABDC$ est un parallélogramme, c'est-à-dire si, et seulement si, ses diagonales ont le même milieu.
+\end{propriete}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-3.jpg}\end{center}
+\begin{center}\itshape Parallélogramme et deux représentants du vecteur $\vec{u}$.\end{center}
+
+% [R2]
+\begin{defn}{Point $A+\vec{u}$}{R2}
+Dans le plan comme dans l'espace (l'espace des vecteurs étant alors identifié à $\R^{3}$), soient $A$ un point et $\vec{u}$ un vecteur. Il existe un unique point $B$ tel que $\overrightarrow{AB}=\vec{u}$. On le note $B=A+\vec{u}$.
+\end{defn}
+
+Si $\vec{u}$ est représenté par le couple de points $(C,D)$, alors le point $B=A+\vec{u}$ est l'unique point tel que le quadrilatère $ABDC$ soit un parallélogramme.
+
+% [R3]
+\begin{defn}{Norme, distance, vecteur unitaire}{R3}
+Pour tout vecteur $\vec{u}$, on note $\lVert\vec{u}\rVert$ sa \textbf{norme}. Pour tous points $A$ et $B$ du plan, la \textbf{distance} entre $A$ et $B$ est $AB=\lVert\overrightarrow{AB}\rVert$.
+
+On dit qu'un vecteur est \textbf{unitaire}, ou \textbf{normé}, lorsqu'il est de norme $1$.
+\end{defn}
+
+% [R4]
+\begin{defn}{Angle orienté}{R4}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls du plan. On note $(\vec{u},\vec{v})$ l'\textbf{angle orienté} entre $\vec{u}$ et $\vec{v}$. Les angles orientés du plan sont mesurés modulo $2\pi$.
+
+L'angle étant orienté, on a $(\vec{v},\vec{u})=-(\vec{u},\vec{v})$, et la \textbf{relation de Chasles} : pour tous vecteurs non nuls $\vec{u}$, $\vec{v}$ et $\vec{w}$,
+\[(\vec{u},\vec{w})=(\vec{u},\vec{v})+(\vec{v},\vec{w}).\]
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-4.jpg}\end{center}
+\begin{center}\itshape Angle orienté $(\vec{u},\vec{v})$ et sens positif.\end{center}
+
+% [R5]
+\begin{defn}{Vecteurs colinéaires}{R5}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs. On dit que $\vec{u}$ et $\vec{v}$ sont \textbf{colinéaires} lorsqu'il existe $\lambda\in\R$ tel que $\vec{u}=\lambda\vec{v}$ ou $\vec{v}=\lambda\vec{u}$.
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-1.jpg}\end{center}
+\begin{center}\itshape Vecteurs colinéaires : $\vec{v}=\frac{3}{2}\vec{u}$.\end{center}
+
+% [R6]
+\begin{encadre}{Remarque}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls et $\lambda\in\R$ tel que $\vec{v}=\lambda\vec{u}$. Alors $\lambda\neq 0$ et $\vec{u}=\dfrac{1}{\lambda}\vec{v}$.
+\end{encadre}
+
+% [R7]
+\begin{encadre}{Remarque}
+Le vecteur nul est colinéaire, et orthogonal, à tout vecteur.
+\end{encadre}
+
+% [R8]
+\begin{encadre}{Mise en garde}
+Pour traduire que deux vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires, on ne peut pas, a priori, écrire simplement $\vec{v}=\lambda\vec{u}$ avec $\lambda\in\R$. En effet, si $\vec{u}$ est nul et $\vec{v}$ ne l'est pas, alors $\vec{u}$ et $\vec{v}$ sont colinéaires puisque $\vec{u}=0\cdot\vec{v}$, mais il n'existe aucun réel $\lambda$ tel que $\vec{v}=\lambda\vec{u}$.
+\end{encadre}
+
+% [R9]
+\begin{propriete}{Norme de $k\vec{v}$ et sens des vecteurs}{R9}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs et $k\in\R$.
+\begin{itemize}
+\item Si $\vec{u}=k\vec{v}$, alors $\lVert\vec{u}\rVert=\lvert k\rvert\,\lVert\vec{v}\rVert$.
+\item S'il existe $k\in\R^{*}$ tel que $\vec{u}=k\vec{v}$ ou $\vec{v}=k\vec{u}$, alors $\vec{u}$ et $\vec{v}$ sont colinéaires. De plus, si $k>0$, alors $\vec{u}$ et $\vec{v}$ sont \textbf{de même sens} ; si $k<0$, alors $\vec{u}$ et $\vec{v}$ sont \textbf{de sens contraires}.
+\end{itemize}
+\end{propriete}
+
+% [R10]
+\begin{propriete}{Vecteur unitaire de même sens}{R10}
+Soit $\vec{u}$ un vecteur non nul. Il existe un unique vecteur unitaire colinéaire à $\vec{u}$ et de même sens que $\vec{u}$ ; c'est le vecteur
+\[\frac{1}{\lVert\vec{u}\rVert}\,\vec{u}.\]
+\end{propriete}
+
+\subsection{Modes de repérage}
+
+\subsubsection{Bases, repères et coordonnées cartésiennes}
+
+% [R11]
+\begin{thm}{Base du plan et coordonnées d'un vecteur}{R11}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non colinéaires du plan. Alors $(\vec{u},\vec{v})$ est une \textbf{base} du plan : pour tout vecteur $\vec{w}$ du plan, il existe un unique couple $(x,y)\in\R^{2}$ tel que
+\[\vec{w}=x\vec{u}+y\vec{v}.\]
+On dit que $(x,y)$ est le \textbf{couple de coordonnées} de $\vec{w}$ dans la base $(\vec{u},\vec{v})$, ou que $x$ et $y$ sont les \textbf{coordonnées} (ou les \textbf{composantes}) de $\vec{w}$ dans cette base. On note souvent $\vec{w}\dbinom{x}{y}$, en précisant au besoin la base $\mathcal{B}$ en indice : $\vec{w}\dbinom{x}{y}_{\mathcal{B}}$.
+\end{thm}
+\principe{pour l'existence des coordonnées : construire le parallélogramme dont les côtés sont portés par les deux vecteurs de la base et dont la diagonale est le vecteur à décomposer ; écrire ce vecteur comme la somme des deux côtés.}
+\renvoipreuve{R11}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-2.jpg}\end{center}
+\begin{center}\itshape Décomposition de $\vec{w}$ sur la base $(\vec{u},\vec{v})$.\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-1.jpg}\end{center}
+\begin{center}\itshape Coordonnées d'un vecteur dans une base quelconque.\end{center}
+
+% [R12]
+\begin{propriete}{Coordonnées d'une combinaison linéaire}{R12}
+Soient $\vec{w}$ et $\vec{w}'$ deux vecteurs de coordonnées respectives $(x,y)$ et $(x',y')$ dans une base $(\vec{u},\vec{v})$. Alors, pour tout $(\alpha,\beta)\in\R^{2}$, le vecteur $\alpha\vec{w}+\beta\vec{w}'$ a pour coordonnées $(\alpha x+\beta x',\alpha y+\beta y')$ dans la base $(\vec{u},\vec{v})$.
+\end{propriete}
+
+% [R13]
+\begin{defn}{Bases orthogonale, orthonormée, orthonormée directe}{R13}
+Soit $(\vec{\imath},\vec{\jmath})$ un couple de vecteurs du plan. On dit que $(\vec{\imath},\vec{\jmath})$ est :
+\begin{itemize}
+\item une \textbf{base orthogonale} du plan lorsque $(\vec{\imath},\vec{\jmath})=\pm\dfrac{\pi}{2}$ ;
+\item une \textbf{base orthonormée} du plan lorsque $(\vec{\imath},\vec{\jmath})=\pm\dfrac{\pi}{2}$ et $\lVert\vec{\imath}\rVert=\lVert\vec{\jmath}\rVert=1$, c'est-à-dire lorsque les deux vecteurs sont orthogonaux ($\vec{\imath}\cdot\vec{\jmath}=0$) et unitaires ;
+\item une \textbf{base orthonormée directe} du plan lorsque $(\vec{\imath},\vec{\jmath})=\dfrac{\pi}{2}$ et $\lVert\vec{\imath}\rVert=\lVert\vec{\jmath}\rVert=1$.
+\end{itemize}
+\end{defn}
+
+% [R14]
+\begin{defn}{Orientation du plan}{R14}
+Le plan étant muni d'un repère $(O,\vec{\imath},\vec{\jmath})$, on choisit de l'orienter dans le sens contraire des aiguilles d'une montre, appelé \textbf{sens positif} ou \textbf{sens trigonométrique}. Dans une base orthonormée directe $(\vec{\imath},\vec{\jmath})$, on passe ainsi du vecteur $\vec{\imath}$ au vecteur $\vec{\jmath}$ en tournant de $\dfrac{\pi}{2}$ dans le sens positif.
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-1.jpg}\end{center}
+\begin{center}\itshape Base orthonormée directe : angle $\frac{\pi}{2}$ de $\vec{\imath}$ vers $\vec{\jmath}$.\end{center}
+
+% [R15]
+\begin{defn}{Repères du plan}{R15}
+On appelle \textbf{repère} (ou \textbf{repère cartésien}) du plan tout triplet $(O,\vec{\imath},\vec{\jmath})$ où $O$ est un point quelconque du plan, appelé \textbf{origine}, et $(\vec{\imath},\vec{\jmath})$ une base du plan vectoriel $\vec{E}$.
+
+Le repère est dit \textbf{orthonormé} lorsque $(\vec{\imath},\vec{\jmath})$ est une base orthonormée, et \textbf{orthonormé direct} lorsque $(\vec{\imath},\vec{\jmath})$ est une base orthonormée directe.
+\end{defn}
+
+% [R16]
+\begin{defn}{Coordonnées cartésiennes d'un point}{R16}
+Soit $\mathcal{R}=(O,\vec{\imath},\vec{\jmath})$ un repère du plan et $M$ un point du plan. On appelle \textbf{coordonnées cartésiennes} de $M$ dans le repère $\mathcal{R}$ les coordonnées du vecteur $\overrightarrow{OM}$ dans la base $(\vec{\imath},\vec{\jmath})$, c'est-à-dire l'unique couple $(x,y)\in\R^{2}$ tel que
+\[\overrightarrow{OM}=x\vec{\imath}+y\vec{\jmath}.\]
+On note alors $M(x,y)$ ou $M\big|^{x}_{y}$.
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-1.jpg}\end{center}
+\begin{center}\itshape Coordonnées cartésiennes $x$ et $y$ du point $M$.\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-3.jpg}\end{center}
+\begin{center}\itshape Coordonnées de $M$ dans un repère orthonormé direct.\end{center}
+
+% [R17]
+\begin{encadre}{Remarque}
+Une base du plan permet de déterminer d'une manière unique les coordonnées des vecteurs du plan, alors qu'un repère permet de déterminer d'une manière unique les coordonnées des points du plan.
+\end{encadre}
+
+% [R18]
+\begin{propriete}{Coordonnées du vecteur $\overrightarrow{AB}$}{R18}
+Soient $A$ et $B$ deux points de coordonnées respectives $(x_{A},y_{A})$ et $(x_{B},y_{B})$ dans un repère $(O,\vec{\imath},\vec{\jmath})$. Alors le vecteur $\overrightarrow{AB}$ a pour coordonnées $(x_{B}-x_{A},y_{B}-y_{A})$ dans la base $(\vec{\imath},\vec{\jmath})$.
+\end{propriete}
+
+% [R19]
+\begin{propriete}{Changement d'origine}{R19}
+Les coordonnées d'un point dépendent de l'origine. Soient $\mathcal{R}=(O,\vec{\imath},\vec{\jmath})$ un repère, $O'$ un point de coordonnées $(x_{O'},y_{O'})$ dans $\mathcal{R}$ et $M$ un point de coordonnées $(x,y)$ dans $\mathcal{R}$. Alors $M$ a pour coordonnées $(x-x_{O'},y-y_{O'})$ dans le repère $\mathcal{R}'=(O',\vec{\imath},\vec{\jmath})$.
+\end{propriete}
+
+% [R20]
+\begin{propriete}{Norme et distance en base orthonormée}{R20}
+\begin{itemize}
+\item Soit $\vec{u}$ un vecteur de coordonnées $(x,y)$ dans une base orthonormée $(\vec{\imath},\vec{\jmath})$. Alors
+\[\lVert\vec{u}\rVert=\sqrt{x^{2}+y^{2}}.\]
+\item Soient $A$ et $B$ deux points de coordonnées respectives $(x_{A},y_{A})$ et $(x_{B},y_{B})$ dans un repère orthonormé. Alors
+\[AB=\lVert\overrightarrow{AB}\rVert=\sqrt{(x_{B}-x_{A})^{2}+(y_{B}-y_{A})^{2}}.\]
+\end{itemize}
+\end{propriete}
+
+% [R21]
+\begin{defn}{Norme euclidienne dans \texorpdfstring{$\R^{2}$}{R2}}{R21}
+Soit $(x,y)\in\R^{2}$. La \textbf{norme euclidienne} de $(x,y)$ est le nombre positif
+\[\lVert(x,y)\rVert=\sqrt{x^{2}+y^{2}}.\]
+\end{defn}
+
+% [R22]
+\begin{encadre}{Remarque}
+La norme euclidienne du couple $(x,y)\in\R^{2}$ est aussi le module du nombre complexe $x+iy$.
+\end{encadre}
+
+\subsubsection{Coordonnées polaires}
+
+Dans la suite de cette partie, le plan est muni d'un repère orthonormé direct $(O,\vec{\imath},\vec{\jmath})$.
+
+% [R23]
+\begin{defn}{Vecteur \texorpdfstring{$\vec{u}_{\theta}$}{u theta} et repère polaire}{R23}
+Pour tout $\theta\in\R$, on pose
+\[\vec{u}_{\theta}=\cos(\theta)\,\vec{\imath}+\sin(\theta)\,\vec{\jmath}
+\quad\text{et}\quad
+\vec{v}_{\theta}=\cos\Bigl(\theta+\frac{\pi}{2}\Bigr)\vec{\imath}+\sin\Bigl(\theta+\frac{\pi}{2}\Bigr)\vec{\jmath}.\]
+Le vecteur $\vec{u}_{\theta}$, de coordonnées $(\cos\theta,\sin\theta)$, est l'image du vecteur $\vec{\imath}$ par la rotation d'angle $\theta$. Le triplet $(O,\vec{u}_{\theta},\vec{v}_{\theta})$ est un repère du plan, appelé \textbf{repère polaire} d'angle $\theta$.
+\end{defn}
+
+% [R24]
+\begin{defn}{Coordonnées polaires}{R24}
+Soit $M$ un point du plan. On appelle \textbf{coordonnées polaires} de $M$ tout couple de réels $(r,\theta)$ tel que
+\[\overrightarrow{OM}=r\,\vec{u}_{\theta}=r\bigl(\cos(\theta)\,\vec{\imath}+\sin(\theta)\,\vec{\jmath}\bigr).\]
+On les note aussi $[r,\theta]$.
+
+On choisit le plus souvent $r$ positif. Alors, pour $M\neq O$, on a $r=OM$ et $\theta$ est une mesure de l'angle $(\vec{\imath},\overrightarrow{OM})$ :
+\[r=OM\quad\text{et}\quad(\vec{\imath},\overrightarrow{OM})\equiv\theta\ [2\pi].\]
+Le point $O$ a pour coordonnées polaires $(0,\theta)$, où $\theta$ est un réel quelconque.
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-3.jpg}\end{center}
+\begin{center}\itshape Coordonnées polaires $r$, $\theta$ et vecteur unitaire $\vec{u}_{\theta}$.\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-2.jpg}\end{center}
+\begin{center}\itshape Coordonnées polaires (rayon, $\theta$) du point $M$.\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p3-2.jpg}\end{center}
+\begin{center}\itshape Axe dirigé par $\vec{u}_{\theta}$ et point $M$ de rayon $r$.\end{center}
+
+% [R25]
+\begin{encadre}{Mise en garde}
+Les coordonnées polaires d'un point ne sont pas uniques.
+\begin{itemize}
+\item Avec $r$ réel, pour tout $k\in\Z$, les couples $(r,\theta+2k\pi)$ et $(-r,\theta+(2k+1)\pi)$ repèrent le même point que $(r,\theta)$. Ainsi, pour $M\neq O$, on a au choix :
+\[(r,\theta)=\bigl(OM,(\vec{\imath},\overrightarrow{OM})\ [2\pi]\bigr)\quad\text{ou}\quad(r,\theta)=\bigl(-OM,(\vec{\imath},\overrightarrow{OM})+\pi\ [2\pi]\bigr).\]
+\item Avec $r$ strictement positif (donc $M\neq O$), $r$ est unique et $\theta$ est unique modulo $2\pi$ : si $(r,\theta)$, avec $r>0$, est un couple de coordonnées polaires de $M$, alors les couples $(r',\theta')$, avec $r'>0$, de coordonnées polaires de $M$ sont ceux tels que $r'=r$ et $\theta'\equiv\theta\ [2\pi]$.
+\end{itemize}
+\end{encadre}
+
+% [R26]
+\begin{propriete}{Coordonnées polaires et affixe}{R26}
+Soit $M$ un point distinct de $O$, d'affixe $z$, et $(r,\theta)$ un couple de réels avec $r>0$. Alors $M$ a pour coordonnées polaires $(r,\theta)$ si, et seulement si, $r=\lvert z\rvert$ et $\theta$ est un argument de $z$.
+\end{propriete}
+
+% [R27]
+On passe des coordonnées cartésiennes aux coordonnées polaires, et inversement, de la façon suivante.
+\renvoimethode{R27}{passer des coordonnées cartésiennes aux coordonnées polaires}
+% [R28]
+\renvoiexemple{R28}{coordonnées polaires du point $A(1,2)$}
+% [R29]
+\renvoiexemple{R29}{coordonnées polaires du point $B(1,-2)$}
+% [R30]
+\renvoiexemple{R30}{toutes les coordonnées polaires d'un point}
+% [R31]
+\renvoiexemple{R31}{des coordonnées polaires aux coordonnées cartésiennes}

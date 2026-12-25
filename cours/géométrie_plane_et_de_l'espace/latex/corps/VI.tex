@@ -1,0 +1,421 @@
+\section{Produit vectoriel et produit mixte dans l'espace orienté}
+
+Cette partie présente deux opérations propres à l'espace orienté : le produit vectoriel de deux vecteurs et le produit mixte de trois vecteurs, avec leurs usages pour les aires, les volumes, la colinéarité et la coplanarité.
+
+\subsection{Produit vectoriel}
+
+\subsubsection{Définition et premières conséquences}
+
+% [R224]
+\begin{defn}{Produit vectoriel}{R224}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace orienté. On appelle \textbf{produit vectoriel} de $\vec{u}$ et $\vec{v}$ le vecteur, noté $\vec{u}\wedge\vec{v}$, défini comme suit.
+\begin{itemize}
+\item Si $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, $\vec{u}\wedge\vec{v}$ est l'unique vecteur $\vec{n}$ orthogonal au plan vectoriel $\mathrm{Vect}(\vec{u},\vec{v})$, de norme $\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\,\lvert\sin(\vec{u},\vec{v})\rvert$, et tel que $(\vec{u},\vec{v},\vec{n})$ soit une base directe.
+\item Si $\vec{u}$ et $\vec{v}$ sont colinéaires (en particulier si l'un d'eux est nul), on pose $\vec{u}\wedge\vec{v}=\vec{0}$.
+\end{itemize}
+Lorsque $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, on a ainsi $\vec{u}\wedge\vec{v}=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\,\sin(\vec{u},\vec{v})\,\vec{n}_0$, où $\vec{n}_0$ est le vecteur unitaire directement orthogonal à $\vec{u}$ et $\vec{v}$.
+\end{defn}
+
+% [R224]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p4-1.jpg}\\
+\textit{La base $(\vec{u},\vec{v},\vec{u}\wedge\vec{v})$ est directe.}\end{center}
+
+% [R224]
+\begin{encadre}{Remarque}
+Un vecteur est entièrement déterminé par la donnée de sa norme, de sa direction et de son sens. Contrairement au produit scalaire, le produit vectoriel de deux vecteurs est un vecteur.
+
+Lorsque $\vec{u}\wedge\vec{v}=\vec{0}$, ce vecteur a une norme (égale à $0$), mais n'a ni direction ni sens.
+
+Lorsque $\vec{u}$ et $\vec{v}$ sont non nuls et non colinéaires :
+\begin{itemize}
+\item la direction de $\vec{u}\wedge\vec{v}$ est la direction orthogonale à $\vec{u}$ et à $\vec{v}$, c'est-à-dire perpendiculaire au plan dirigé par $\vec{u}$ et $\vec{v}$ : $\vec{u}\wedge\vec{v}$ est un vecteur normal à tout plan de vecteurs directeurs $\vec{u}$ et $\vec{v}$ ;
+\item son sens est donné par la « règle du tire-bouchon » ou « règle des trois doigts » de la main droite : $\vec{u}$ est en position du pouce, $\vec{v}$ en position de l'index et $\vec{u}\wedge\vec{v}$ en position du majeur.
+\end{itemize}
+\end{encadre}
+
+% [R224]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p13-4.jpg}\\
+\textit{Le vecteur $\vec{u}\wedge\vec{v}$ est orthogonal au plan de $\vec{u}$ et $\vec{v}$.}\end{center}
+
+% [R224]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p13-5.jpg}\\
+\textit{La règle des trois doigts de la main droite.}\end{center}
+
+% [R225]
+\begin{encadre}{Mise en garde}
+La norme d'un produit vectoriel fait intervenir la \textbf{valeur absolue} du sinus, car une norme est positive :
+\[
+\lVert\vec{u}\wedge\vec{v}\rVert=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\,\lvert\sin(\vec{u},\vec{v})\rvert\quad\text{si }\vec{u}\text{ et }\vec{v}\text{ sont non nuls,}
+\]
+et $\lVert\vec{u}\wedge\vec{v}\rVert=0$ si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$. Il y a donc deux expressions, selon que les vecteurs sont nuls ou non.
+\end{encadre}
+
+% [R226]
+\begin{encadre}{Mise en garde}
+Le produit vectoriel de deux vecteurs du plan $\R^2$ n'a pas de sens. Le produit vectoriel de deux vecteurs de l'espace est un vecteur de l'espace, et non un scalaire.
+\end{encadre}
+
+% [R227]
+\renvoimethode{R227}{Interpréter géométriquement un produit vectoriel}
+
+% [R228]
+\begin{thm}{Colinéarité et produit vectoriel nul}{R228}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors $\vec{u}$ et $\vec{v}$ sont colinéaires si, et seulement si, $\vec{u}\wedge\vec{v}=\vec{0}$.
+
+Autrement dit, $\vec{u}\wedge\vec{v}$ est nul si, et seulement si, l'un des deux vecteurs est nul ou les deux vecteurs sont colinéaires.
+\end{thm}
+
+% [R229]
+\renvoimethode{R229}{Étudier l'alignement de trois points de l'espace}
+
+% [R230]
+\begin{propriete}{Orthogonalité et norme du produit vectoriel}{R230}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors :
+\[
+\vec{u}\perp\vec{v}\iff\lVert\vec{u}\wedge\vec{v}\rVert=\lVert\vec{u}\rVert\times\lVert\vec{v}\rVert.
+\]
+\end{propriete}
+
+% [R231]
+\begin{propriete}{Identité de Lagrange}{R231}
+Pour tous vecteurs $\vec{u}$ et $\vec{v}$ de l'espace :
+\[
+\lVert\vec{u}\wedge\vec{v}\rVert^2+(\vec{u}\cdot\vec{v})^2=\lVert\vec{u}\rVert^2\,\lVert\vec{v}\rVert^2.
+\]
+\end{propriete}
+\renvoipreuve{R231}
+
+\subsubsection{Bases orthonormées et aires}
+
+% [R232]
+\begin{propriete}{Produit vectoriel de deux vecteurs orthonormés}{R232}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace tels que $\lVert\vec{u}\rVert=\lVert\vec{v}\rVert=1$ et $\vec{u}$ et $\vec{v}$ soient orthogonaux. Alors $\vec{u}\wedge\vec{v}$ et $\vec{v}\wedge\vec{u}$ sont unitaires :
+\[
+\lVert\vec{u}\wedge\vec{v}\rVert=\lVert\vec{v}\wedge\vec{u}\rVert=1.
+\]
+\end{propriete}
+
+% [R233]
+\begin{propriete}{Base orthonormée directe construite à partir de deux vecteurs}{R233}
+Soient $\vec{\imath}$ et $\vec{\jmath}$ deux vecteurs unitaires et orthogonaux de l'espace, c'est-à-dire tels que $(\vec{\imath},\vec{\jmath})$ soit une base orthonormée d'un plan. Alors $(\vec{\imath},\vec{\jmath},\vec{\imath}\wedge\vec{\jmath})$ est une base orthonormée directe de l'espace.
+\end{propriete}
+
+% [R233]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-1.jpg}\\
+\textit{Le trièdre orthonormé direct $(\vec{\imath},\vec{\jmath},\vec{\imath}\wedge\vec{\jmath})$.}\end{center}
+
+% [R234]
+\begin{propriete}{Base orthonormée directe ou indirecte}{R234}
+Soit $(\vec{u},\vec{v},\vec{w})$ une base orthonormée de l'espace.
+\begin{itemize}
+\item $(\vec{u},\vec{v},\vec{w})$ est une base orthonormée directe si $\vec{w}=\vec{u}\wedge\vec{v}$.
+\item $(\vec{u},\vec{v},\vec{w})$ est une base orthonormée indirecte si $\vec{w}=-\vec{u}\wedge\vec{v}$.
+\end{itemize}
+\end{propriete}
+
+% [R235]
+\renvoimethode{R235}{Démontrer qu'une base est orthonormée directe}
+
+% [R236]
+\begin{propriete}{Produits vectoriels des vecteurs d'une base orthonormée directe}{R236}
+Soit $(\vec{\imath},\vec{\jmath},\vec{k})$ une base orthonormée directe de l'espace. Alors :
+\[
+\vec{\imath}\wedge\vec{\jmath}=\vec{k},\qquad\vec{\jmath}\wedge\vec{k}=\vec{\imath}\qquad\text{et}\qquad\vec{k}\wedge\vec{\imath}=\vec{\jmath}.
+\]
+\end{propriete}
+
+% [R237]
+\begin{thm}{Aire d'un parallélogramme de l'espace}{R237}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls de l'espace. Le parallélogramme construit sur $\vec{u}$ et $\vec{v}$ a pour aire $\lVert\vec{u}\wedge\vec{v}\rVert$.
+
+En particulier, l'aire d'un parallélogramme $(ABDC)$ est $\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert$.
+\end{thm}
+\renvoipreuve{R237}
+
+% [R237]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-2.jpg}\\
+\textit{Le parallélogramme $(ABDC)$ et sa hauteur $AC\sin\theta$.}\end{center}
+
+% [R238]
+\begin{corol}{Aire d'un triangle de l'espace}{R238}
+Soient $A$, $B$ et $C$ trois points de l'espace. L'aire du triangle $ABC$ est
+\[
+\mathcal{A}_{ABC}=\frac{1}{2}\,\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert.
+\]
+\end{corol}
+
+% [R238]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-1.jpg}\\
+\textit{Le triangle $ABC$, moitié d'un parallélogramme.}\end{center}
+
+% [R238]
+\begin{encadre}{Remarque}
+L'aire du triangle $ABC$ peut se calculer à partir de chacun des sommets :
+\[
+\frac12\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert=\frac12\lVert\overrightarrow{BA}\wedge\overrightarrow{BC}\rVert=\frac12\lVert\overrightarrow{CA}\wedge\overrightarrow{CB}\rVert.
+\]
+\end{encadre}
+
+% [R239]
+\begin{encadre}{Remarque}
+Soit $ABC$ un triangle du plan muni du repère orthonormé direct $(O,\vec{\imath},\vec{\jmath})$. On plonge le plan dans l'espace muni du repère orthonormé direct $(O,\vec{\imath},\vec{\jmath},\vec{k})$ : si $A(x_A,y_A)$, $B(x_B,y_B)$ et $C(x_C,y_C)$ dans le plan, alors $A(x_A,y_A,0)$, $B(x_B,y_B,0)$ et $C(x_C,y_C,0)$ dans l'espace. L'aire de $ABC$ est donc égale à $\frac12\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert$.
+
+On a ainsi deux façons de calculer l'aire d'un parallélogramme (ou d'un triangle) dans le plan :
+\begin{itemize}
+\item avec la valeur absolue du produit mixte du plan (propriétés~\ref{e:R66} et~\ref{e:R67}) ;
+\item avec la norme du produit vectoriel, en ayant pris soin de plonger le plan dans l'espace.
+\end{itemize}
+\end{encadre}
+
+% [R239]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-2.jpg}\\
+\textit{Un triangle du plan $(O,\vec{\imath},\vec{\jmath})$ plongé dans l'espace.}\end{center}
+
+\subsubsection{Propriétés algébriques}
+
+% [R240]
+\begin{prop}{Antisymétrie du produit vectoriel}{R240}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors :
+\[
+\vec{u}\wedge\vec{v}=-\,\vec{v}\wedge\vec{u}.
+\]
+\end{prop}
+\renvoipreuve{R240}
+
+% [R242]
+\begin{lemme}{Produit vectoriel avec un vecteur porté par \texorpdfstring{$\vec{k}$}{k}}{R242}
+Soient $\vec{u}$ un vecteur de l'espace et $(\vec{\imath},\vec{\jmath},\vec{k})$ une base orthonormée directe de l'espace telle que $\vec{u}=\lVert\vec{u}\rVert\,\vec{k}$. Alors, pour tout vecteur $\vec{v}$ de coordonnées $(x,y,z)$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ :
+\[
+\vec{u}\wedge\vec{v}=\lVert\vec{u}\rVert\,(-y\,\vec{\imath}+x\,\vec{\jmath}).
+\]
+\end{lemme}
+\principe{Traiter le cas colinéaire ; sinon, poser $\vec{n}=\lVert\vec{u}\rVert(-y\,\vec{\imath}+x\,\vec{\jmath})$ et vérifier qu'il est orthogonal à $\vec{u}$ et $\vec{v}$, qu'il a la bonne norme et que $(\vec{u},\vec{v},\vec{n})$ est directe.}
+\renvoipreuve{R242}
+
+% [R243]
+\begin{prop}{Bilinéarité du produit vectoriel}{R243}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace et $(\lambda,\mu)\in\R^2$. Alors :
+\begin{itemize}
+\item $\vec{u}\wedge(\lambda\vec{v}+\mu\vec{w})=\lambda\,(\vec{u}\wedge\vec{v})+\mu\,(\vec{u}\wedge\vec{w})$ ;
+\item $(\lambda\vec{v}+\mu\vec{w})\wedge\vec{u}=\lambda\,(\vec{v}\wedge\vec{u})+\mu\,(\vec{w}\wedge\vec{u})$.
+\end{itemize}
+En particulier, le produit vectoriel est distributif sur l'addition :
+\[
+\vec{u}\wedge(\vec{v}+\vec{w})=\vec{u}\wedge\vec{v}+\vec{u}\wedge\vec{w}\qquad\text{et}\qquad(\vec{u}+\vec{v})\wedge\vec{w}=\vec{u}\wedge\vec{w}+\vec{v}\wedge\vec{w},
+\]
+et, pour tout $a\in\R$ :
+\[
+(a\vec{u})\wedge\vec{v}=\vec{u}\wedge(a\vec{v})=a\,(\vec{u}\wedge\vec{v}).
+\]
+\end{prop}
+\renvoipreuve{R243}
+
+% [R245]
+\begin{thm}{Formule du double produit vectoriel}{R245}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. Alors :
+\[
+\vec{u}\wedge(\vec{v}\wedge\vec{w})=(\vec{u}\cdot\vec{w})\,\vec{v}-(\vec{u}\cdot\vec{v})\,\vec{w}.
+\]
+\end{thm}
+
+\subsubsection{Expression en coordonnées}
+
+% [R246]
+\begin{defn}{Déterminant d'ordre deux}{R246}
+Soient $a$, $b$, $c$ et $d$ quatre réels. On appelle \textbf{déterminant d'ordre deux} le réel
+\[
+\begin{vmatrix}a&c\\ b&d\end{vmatrix}=ad-bc.
+\]
+\end{defn}
+
+% [R247]
+\begin{thm}{Produit vectoriel en base orthonormée directe}{R247}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans une base orthonormée directe $(\vec{\imath},\vec{\jmath},\vec{k})$ de l'espace. Alors les coordonnées de $\vec{u}\wedge\vec{v}$ dans cette base sont
+\[
+\left(\begin{vmatrix}y&y'\\ z&z'\end{vmatrix},\;-\begin{vmatrix}x&x'\\ z&z'\end{vmatrix},\;\begin{vmatrix}x&x'\\ y&y'\end{vmatrix}\right),
+\]
+c'est-à-dire $(yz'-y'z,\;zx'-z'x,\;xy'-x'y)$. Autrement dit :
+\[
+\vec{u}\wedge\vec{v}=(yz'-y'z)\,\vec{\imath}-(xz'-x'z)\,\vec{\jmath}+(xy'-x'y)\,\vec{k}.
+\]
+\end{thm}
+\principe{Décomposer $\vec{u}$ et $\vec{v}$ dans la base, développer par bilinéarité, puis utiliser l'antisymétrie et les produits vectoriels des vecteurs de la base.}
+\renvoipreuve{R247}
+
+% [R249]
+\begin{encadre}{Remarque}
+On peut écrire ces coordonnées de façon « plus symétrique » :
+\[
+\left(\begin{vmatrix}y&y'\\ z&z'\end{vmatrix},\;\begin{vmatrix}z&z'\\ x&x'\end{vmatrix},\;\begin{vmatrix}x&x'\\ y&y'\end{vmatrix}\right).
+\]
+\end{encadre}
+
+% [R250]
+\begin{encadre}{Remarque}
+Si la base $(\vec{\imath},\vec{\jmath},\vec{k})$ est orthonormée \textbf{indirecte}, $\vec{u}\wedge\vec{v}$ est l'opposé de la formule donnée en base directe :
+\[
+\vec{u}\wedge\vec{v}=-(yz'-y'z)\,\vec{\imath}+(xz'-x'z)\,\vec{\jmath}-(xy'-x'y)\,\vec{k}.
+\]
+\end{encadre}
+
+% [R251]
+\renvoimethode{R251}{Calculer un produit vectoriel}
+
+\subsection{Produit mixte}
+
+\subsubsection{Définition et interprétation}
+
+% [R252]
+\begin{defn}{Produit mixte}{R252}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace orienté. On appelle \textbf{produit mixte} (ou \textbf{déterminant}) de $\vec{u}$, $\vec{v}$ et $\vec{w}$ le réel
+\[
+[\vec{u},\vec{v},\vec{w}]=(\vec{u}\wedge\vec{v})\cdot\vec{w}.
+\]
+\end{defn}
+
+% [R252]
+\begin{encadre}{Remarque}
+Pour tous vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ de l'espace, on a la propriété suivante : $[\vec{u},\vec{v},\vec{w}]=\vec{u}\cdot(\vec{v}\wedge\vec{w})$.
+\end{encadre}
+
+% [R253]
+\begin{encadre}{Mise en garde}
+Le produit mixte de deux vecteurs de l'espace n'a pas de sens. Le produit mixte de trois vecteurs de l'espace est un scalaire.
+\end{encadre}
+
+% [R254]
+\begin{corol}{Produit mixte avec un vecteur nul}{R254}
+Si l'un des vecteurs $\vec{u}$, $\vec{v}$ ou $\vec{w}$ est nul, alors $[\vec{u},\vec{v},\vec{w}]=0$.
+\end{corol}
+
+% [R255]
+\renvoiexemple{R255}{Produit mixte avec un vecteur répété}
+
+% [R256]
+\renvoiexemple{R256}{Produit mixte d'une base orthonormée directe}
+
+% [R257]
+\begin{thm}{Volume d'un parallélépipède}{R257}
+Soient $A$, $B$, $C$ et $D$ quatre points de l'espace, et $\vec{u}=\overrightarrow{AB}$, $\vec{v}=\overrightarrow{AC}$, $\vec{w}=\overrightarrow{AD}$. Le volume du parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\vec{w}$ est
+\[
+\mathcal{V}=\bigl\lvert[\vec{u},\vec{v},\vec{w}]\bigr\rvert.
+\]
+\end{thm}
+\principe{Écrire le volume comme le produit de l'aire du parallélogramme de base, donnée par $\lVert\overrightarrow{AB}\wedge\overrightarrow{AC}\rVert$, par la hauteur, obtenue en projetant $\overrightarrow{AD}$ sur un vecteur normal unitaire à la base.}
+\renvoipreuve{R257}
+
+% [R257]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p6-2.jpg}\\
+\textit{Le parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\vec{w}$.}\end{center}
+
+% [R257]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p7-2.jpg}\\
+\textit{Le parallélépipède construit sur $[AB]$, $[AC]$ et $[AD]$.}\end{center}
+
+% [R258]
+\begin{thm}{Coplanarité et produit mixte}{R258}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. Alors $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires si, et seulement si, $[\vec{u},\vec{v},\vec{w}]=0$.
+
+Les cas où l'un des vecteurs est nul ou où deux vecteurs sont colinéaires sont des cas particuliers de coplanarité.
+\end{thm}
+\principe{Si les vecteurs sont coplanaires, exprimer l'un en fonction des deux autres et utiliser la trilinéarité. Réciproquement, $[\vec{u},\vec{v},\vec{w}]=0$ signifie que $\vec{w}$ est orthogonal à $\vec{u}\wedge\vec{v}$.}
+\renvoipreuve{R258}
+
+% [R259]
+\begin{encadre}{Remarque}
+Le volume du parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\vec{w}$ est nul si, et seulement si, les vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires.
+\end{encadre}
+
+% [R260]
+\begin{corol}{Quatre points coplanaires}{R260}
+Quatre points $A$, $B$, $C$ et $D$ de l'espace appartiennent à un même plan si, et seulement si, $[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]=0$.
+\end{corol}
+\renvoipreuve{R260}
+
+% [R261]
+\begin{corol}{Base de l'espace et produit mixte}{R261}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. Alors $(\vec{u},\vec{v},\vec{w})$ est une base de l'espace si, et seulement si, $[\vec{u},\vec{v},\vec{w}]\neq0$.
+\end{corol}
+
+% [R262]
+\begin{prop}{Base directe et signe du produit mixte}{R262}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs non coplanaires. Alors la base $(\vec{u},\vec{v},\vec{w})$ est directe si, et seulement si, $[\vec{u},\vec{v},\vec{w}]>0$.
+\end{prop}
+
+\subsubsection{Propriétés algébriques}
+
+% [R263]
+\begin{prop}{Trilinéarité du produit mixte}{R263}
+Soient $\vec{u}$, $\vec{v}$, $\vec{w}$, $\vec{x}$ et $\vec{y}$ des vecteurs de l'espace et $(\lambda,\mu)\in\R^2$. Alors :
+\begin{itemize}
+\item $[\lambda\vec{x}+\mu\vec{y},\vec{v},\vec{w}]=\lambda\,[\vec{x},\vec{v},\vec{w}]+\mu\,[\vec{y},\vec{v},\vec{w}]$ ;
+\item $[\vec{u},\lambda\vec{x}+\mu\vec{y},\vec{w}]=\lambda\,[\vec{u},\vec{x},\vec{w}]+\mu\,[\vec{u},\vec{y},\vec{w}]$ ;
+\item $[\vec{u},\vec{v},\lambda\vec{x}+\mu\vec{y}]=\lambda\,[\vec{u},\vec{v},\vec{x}]+\mu\,[\vec{u},\vec{v},\vec{y}]$.
+\end{itemize}
+En particulier, pour tout $a\in\R$ :
+\[
+[a\vec{u},\vec{v},\vec{w}]=[\vec{u},a\vec{v},\vec{w}]=[\vec{u},\vec{v},a\vec{w}]=a\,[\vec{u},\vec{v},\vec{w}].
+\]
+\end{prop}
+\renvoipreuve{R263}
+
+% [R264]
+\begin{prop}{Antisymétrie du produit mixte}{R264}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. Échanger deux vecteurs dans un produit mixte le change en son opposé :
+\[
+[\vec{v},\vec{u},\vec{w}]=-[\vec{u},\vec{v},\vec{w}],\qquad[\vec{w},\vec{v},\vec{u}]=-[\vec{u},\vec{v},\vec{w}],\qquad[\vec{u},\vec{w},\vec{v}]=-[\vec{u},\vec{v},\vec{w}].
+\]
+\end{prop}
+\renvoipreuve{R264}
+
+% [R265]
+\begin{defn}{Permutation circulaire d'une liste}{R265}
+On appelle \textbf{permutation circulaire} des éléments d'une liste un « roulement » de ces éléments. Par exemple, $(x_2,x_3,x_4,x_1)$ et $(x_4,x_1,x_2,x_3)$ sont des permutations circulaires de $(x_1,x_2,x_3,x_4)$ : cela revient à choisir quatre termes consécutifs dans la suite $x_1,x_2,x_3,x_4,x_1,x_2,x_3,\dots$
+\end{defn}
+
+% [R266]
+\begin{corol}{Permutations et signe du produit mixte}{R266}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. Une permutation circulaire des vecteurs ne change pas le produit mixte, et les six permutations possibles donnent :
+\[
+[\vec{u},\vec{v},\vec{w}]=[\vec{w},\vec{u},\vec{v}]=[\vec{v},\vec{w},\vec{u}]=-[\vec{u},\vec{w},\vec{v}]=-[\vec{v},\vec{u},\vec{w}]=-[\vec{w},\vec{v},\vec{u}].
+\]
+\end{corol}
+\renvoipreuve{R266}
+
+% [R266]
+\begin{encadre}{Remarque}
+Deux échanges successifs de deux vecteurs redonnent l'ordre de départ ou une permutation circulaire ; dans les deux cas, le signe du produit mixte ne change pas.
+\end{encadre}
+
+\subsubsection{Expression et calcul}
+
+% [R267]
+\begin{thm}{Produit mixte en base orthonormée directe}{R267}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ de coordonnées respectives $(x,y,z)$, $(x',y',z')$ et $(x'',y'',z'')$ dans une base orthonormée directe de l'espace. Alors :
+\[
+[\vec{u},\vec{v},\vec{w}]=xy'z''+yz'x''+zx'y''-zy'x''-xz'y''-yx'z''.
+\]
+Cette expression est notée
+\[
+\begin{vmatrix}x&x'&x''\\ y&y'&y''\\ z&z'&z''\end{vmatrix}.
+\]
+On a aussi
+\[
+[\vec{u},\vec{v},\vec{w}]=\begin{vmatrix}y&y'\\ z&z'\end{vmatrix}x''-\begin{vmatrix}x&x'\\ z&z'\end{vmatrix}y''+\begin{vmatrix}x&x'\\ y&y'\end{vmatrix}z''.
+\]
+\end{thm}
+\renvoipreuve{R267}
+
+% [R268]
+\renvoimethode{R268}{Développer un déterminant selon la première colonne}
+
+% [R269]
+\renvoimethode{R269}{Calculer un produit mixte avec la règle de Sarrus}
+
+% [R270]
+\renvoiexemple{R270}{Équation avec un déterminant d'ordre trois}
+
+% [R271]
+\begin{thm}{Indépendance vis-à-vis de la base orthonormée directe}{R271}
+Le déterminant des coordonnées de trois vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ de l'espace dans une base orthonormée directe ne dépend pas de la base orthonormée directe choisie. On le note $\det(\vec{u},\vec{v},\vec{w})$.
+\end{thm}

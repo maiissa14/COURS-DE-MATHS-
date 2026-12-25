@@ -1,0 +1,133 @@
+\partieannexe{III}{Droites du plan}
+
+% [R90]
+\begin{methode}{Lire un point et un vecteur directeur sur un paramétrage}{R90}
+\seraccrocheA{III.A.2}
+\Pour{trouver un repère d'une droite $\mathcal{D}$ donnée par un système d'équations paramétriques.}
+
+Si $\left\{\begin{array}{l} x = x_0 + \alpha t \\ y = y_0 + \beta t \end{array}\right.$, $t\in\R$, est un système d'équations paramétriques de $\mathcal{D}$, alors :
+\begin{itemize}
+\item un point de $\mathcal{D}$ est le point $A(x_0,y_0)$ ;
+\item un vecteur directeur de $\mathcal{D}$ est $\vec{u}(\alpha,\beta)$.
+\end{itemize}
+\end{methode}
+
+% [R95]
+\begin{methode}{Équation cartésienne par un vecteur directeur}{R95}
+\seraccrocheA{III.A.3}
+\Pour{obtenir une équation cartésienne de la droite $\mathcal{D}$ passant par $A(x_A,y_A)$ et dirigée par $\vec{u}(a,b)\neq\vec{0}$, dans un repère orthonormé direct.}
+
+On utilise la caractérisation de la colinéarité par le produit mixte : un point $M(x,y)$ appartient à $\mathcal{D}$ si, et seulement si, les vecteurs $\vec{u}$ et $\overrightarrow{AM}$ sont colinéaires, c'est-à-dire si, et seulement si,
+\[ [\vec{u},\overrightarrow{AM}] = 0, \quad\text{soit}\quad a(y - y_A) - b(x - x_A) = 0. \]
+On obtient ainsi une équation de la forme $bx - ay + c = 0$. Dans un repère quelconque, toute droite de vecteur directeur $\vec{u}(a,b)$ admet une équation de cette forme.
+\end{methode}
+
+% [R96]
+\begin{methode}{Équation cartésienne de la droite \texorpdfstring{$(AB)$}{(AB)}}{R96}
+\seraccrocheA{III.A.3}
+\Pour{obtenir une équation cartésienne de la droite passant par deux points distincts $A(x_A,y_A)$ et $B(x_B,y_B)$, dans un repère orthonormé direct.}
+
+Un point $M(x,y)$ appartient à la droite $(AB)$ si, et seulement si, les vecteurs $\overrightarrow{AM}$ et $\overrightarrow{AB}$ sont colinéaires, c'est-à-dire si, et seulement si,
+\[ [\overrightarrow{AM},\overrightarrow{AB}] = 0, \quad\text{soit}\quad (x - x_A)(y_B - y_A) - (y - y_A)(x_B - x_A) = 0. \]
+\end{methode}
+
+% [R98]
+\begin{methode}{Choisir comment obtenir une équation cartésienne}{R98}
+\seraccrocheA{III.A.3}
+\Pour{déterminer une équation cartésienne d'une droite $\mathcal{D}$ dans un repère orthonormé direct, on adapte la méthode au mode de définition de $\mathcal{D}$.}
+
+On traduit en coordonnées :
+\begin{itemize}
+\item si $\mathcal{D}$ est définie par un repère $(A,\vec{u})$ : $M\in\mathcal{D} \iff [\overrightarrow{AM},\vec{u}] = 0$ ;
+\item si $\mathcal{D}$ est définie par deux points distincts $A$ et $B$ : $M\in\mathcal{D} \iff [\overrightarrow{AM},\overrightarrow{AB}] = 0$ ;
+\item si $\mathcal{D}$ est définie par un point $A$ et un vecteur normal $\vec{n}$ : $M\in\mathcal{D} \iff \overrightarrow{AM}\cdot\vec{n} = 0$.
+\end{itemize}
+\end{methode}
+
+% [R103]
+\begin{methode}{Passer d'une équation cartésienne à un paramétrage}{R103}
+\seraccrocheA{III.A.4}
+\Pour{paramétrer la droite $\mathcal{D}$ d'équation $ax + by + c = 0$ avec $(a,b)\neq(0,0)$.}
+
+\begin{itemize}
+\item On détermine un point $A(x_A,y_A)$ de $\mathcal{D}$ : une solution particulière de l'équation, c'est-à-dire $ax_A + by_A + c = 0$.
+\item On détermine un vecteur directeur : les vecteurs directeurs de $\mathcal{D}$ sont les vecteurs non nuls dont les coordonnées vérifient l'équation homogène associée $ax + by = 0$. En particulier, $\vec{u}(-b,a)$ est un vecteur directeur de $\mathcal{D}$.
+\item On obtient $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$.
+\end{itemize}
+Méthode rapide : on pose $x = t$ ou $y = t$ et on exprime l'autre variable en fonction de $t$, si la droite n'est pas parallèle à l'un des axes de coordonnées.
+\end{methode}
+
+% [R106]
+\begin{methode}{Passer d'un paramétrage à une équation cartésienne}{R106}
+\seraccrocheA{III.A.4}
+\Pour{trouver une équation cartésienne d'une droite $\mathcal{D}$ donnée par une représentation paramétrique $M = A + t\vec{u}$, $t\in\R$.}
+
+\begin{itemize}
+\item On lit un vecteur directeur $\vec{u}$ et un point $A$ de la droite ; une équation cartésienne de $\mathcal{D}$ est alors $[\overrightarrow{AM},\vec{u}] = 0$, où $M$ est le point de coordonnées $(x,y)$.
+\item Méthode rapide : on élimine le paramètre $t$ entre les deux équations.
+\end{itemize}
+\end{methode}
+
+% [R112]
+\begin{methode}{Intersection avec une droite paramétrée}{R112}
+\seraccrocheA{III.B.1}
+\Pour{déterminer le point d'intersection de $\mathcal{D} : ax + by + c = 0$ et d'une droite $\mathcal{D}'$ dont on connaît un paramétrage $\left\{\begin{array}{l} x = x_0 + \alpha t \\ y = y_0 + \beta t \end{array}\right.$.}
+
+On remplace directement $x$ et $y$ dans l'équation de $\mathcal{D}$ pour en déduire la valeur du paramètre $t$, et donc les coordonnées du point d'intersection.
+\end{methode}
+
+% [R115]
+\begin{methode}{Équation d'une ligne de niveau du produit scalaire}{R115}
+\seraccrocheA{III.B.2}
+\Pour{déterminer la ligne de niveau $\mathcal{L}_\lambda = \{M \mid \vec{u}\cdot\overrightarrow{OM} = \lambda\}$, où $\vec{u}(a,b)$ est un vecteur non nul et $\lambda\in\R$.}
+
+$\mathcal{L}_\lambda$ est une droite perpendiculaire à $\vec{u}$. Pour en déterminer une équation cartésienne, il suffit d'expliciter la relation $\vec{u}\cdot\overrightarrow{OM} = \lambda$ en coordonnées cartésiennes :
+\[ M(x,y)\in\mathcal{L}_\lambda \iff \vec{u}\cdot\overrightarrow{OM} = \lambda \iff \begin{pmatrix} a \\ b \end{pmatrix}\cdot\begin{pmatrix} x \\ y \end{pmatrix} = \lambda \iff ax + by - \lambda = 0. \]
+\end{methode}
+
+% [R117]
+\begin{methode}{Équation d'une ligne de niveau du produit mixte}{R117}
+\seraccrocheA{III.B.2}
+\Pour{déterminer la ligne de niveau $\mathcal{L}'_\lambda = \{M \mid [\vec{u},\overrightarrow{OM}] = \lambda\}$, où $\vec{u}(a,b)$ est un vecteur non nul et $\lambda\in\R$.}
+
+$\mathcal{L}'_\lambda$ est une droite dirigée par $\vec{u}$. Pour en déterminer une équation cartésienne, il suffit d'expliciter la relation $[\vec{u},\overrightarrow{OM}] = \lambda$ en coordonnées cartésiennes :
+\[ M(x,y)\in\mathcal{L}'_\lambda \iff [\vec{u},\overrightarrow{OM}] = \lambda \iff \begin{vmatrix} a & x \\ b & y \end{vmatrix} = \lambda \iff ay - bx - \lambda = 0. \]
+\end{methode}
+
+% [R121]
+\begin{methode}{Déterminer le bon demi-plan}{R121}
+\seraccrocheA{III.B.3}
+\Pour{identifier le demi-plan défini par $ax + by + c\geqslant 0$, de frontière $\mathcal{D} : ax + by + c = 0$.}
+
+On choisit un point $A$ qui n'appartient pas à la frontière (si possible l'origine du repère), et on vérifie si ses coordonnées vérifient ou non l'inéquation.
+\begin{itemize}
+\item Si les coordonnées de $A$ vérifient l'inéquation, le demi-plan est celui de frontière $\mathcal{D}$ contenant le point $A$.
+\item Sinon, il s'agit du demi-plan de frontière $\mathcal{D}$ ne contenant pas le point $A$.
+\end{itemize}
+\end{methode}
+
+% [R126]
+\begin{methode}{Déterminer les coordonnées du projeté orthogonal}{R126}
+\seraccrocheA{III.C.1}
+\Pour{trouver les coordonnées $(x_H,y_H)$ du projeté orthogonal $H$ de $M_0(x_0,y_0)$ sur une droite $\mathcal{D}$, dans un repère orthonormé direct.}
+
+On cherche le point $H$ qui vérifie les deux conditions $H\in\mathcal{D}$ et $(HM_0)\perp\mathcal{D}$.
+
+\textbf{Avec une équation cartésienne} $ax + by + c = 0$ :
+\begin{itemize}
+\item on utilise une paramétrisation de la droite $(M_0H)$, perpendiculaire à $\mathcal{D}$ issue de $M_0$ :
+\[ \left\{ \begin{array}{l} x_H = x_0 + at \\ y_H = y_0 + bt \end{array} \right. \]
+\item on réinjecte dans l'équation cartésienne de $\mathcal{D}$ pour obtenir successivement $t$, puis $x_H$ et $y_H$.
+\end{itemize}
+
+\textbf{Avec un vecteur directeur $\vec{u}$ (respectivement un vecteur normal $\vec{n}$)} : on écrit $H\in\mathcal{D}$ et $\overrightarrow{M_0H}\perp\vec{u}$ (respectivement $\overrightarrow{M_0H}$ colinéaire à $\vec{n}$, c'est-à-dire $\overrightarrow{M_0H} = k\vec{n}$ avec $k\in\R$). La deuxième condition se traduit par $\overrightarrow{M_0H}\cdot\vec{u} = 0$ (respectivement $[\overrightarrow{M_0H},\vec{n}] = 0$).
+\end{methode}
+
+% [R133]
+\begin{methode}{Calculer la distance d'un point à une droite}{R133}
+\seraccrocheA{III.C.2}
+\Pour{calculer $d(M_0,\mathcal{D})$ avec $M_0(x_0,y_0)$, dans un repère orthonormé direct.}
+
+On sait que $d(M_0,\mathcal{D}) = M_0H$, où $H$ est le projeté orthogonal de $M_0$ sur $\mathcal{D}$. Cependant, il n'est pas nécessaire de déterminer $H$. Suivant que l'on connaît un repère $(A,\vec{u})$, un point $A$ et un vecteur normal $\vec{n}$, ou bien une équation cartésienne $ax + by + c = 0$ de $\mathcal{D}$, on utilise directement l'une des trois expressions :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert[\overrightarrow{AM_0},\vec{u}]\rvert}{\lVert\vec{u}\rVert} = \frac{\lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert}{\lVert\vec{n}\rVert} = \frac{\lvert ax_0 + by_0 + c\rvert}{\sqrt{a^2 + b^2}}. \]
+\end{methode}

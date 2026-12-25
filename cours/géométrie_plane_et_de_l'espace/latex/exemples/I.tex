@@ -1,0 +1,38 @@
+\partieannexe{I}{Vecteurs et repérage dans le plan}
+
+Dans ces exemples, le plan est muni d'un repère orthonormé direct $(O,\vec{\imath},\vec{\jmath})$.
+
+% [R28]
+\exemple{Coordonnées polaires du point $A(1,2)$}{R28}
+Le point $A(1,2)$ a pour coordonnées polaires $(\sqrt{5},\theta)$, où
+\[\cos\theta=\frac{1}{\sqrt{5}}\quad\text{et}\quad\sin\theta=\frac{2}{\sqrt{5}}.\]
+Comme $\cos\theta$ et $\sin\theta$ sont positifs, on peut choisir $\theta$ dans l'intervalle $\bigl[0,\frac{\pi}{2}\bigr]$ et, d'après les définitions des fonctions circulaires réciproques, on a
+\[\theta=\operatorname{Arccos}\frac{1}{\sqrt{5}}\qquad\text{ou encore}\qquad\theta=\operatorname{Arcsin}\frac{2}{\sqrt{5}}.\]
+
+% [R29]
+\exemple{Coordonnées polaires du point $B(1,-2)$}{R29}
+Le point $B(1,-2)$ a pour coordonnées polaires $(\sqrt{5},\theta)$, où
+\[\cos\theta=\frac{1}{\sqrt{5}}\quad\text{et}\quad\sin\theta=-\frac{2}{\sqrt{5}}.\]
+Comme $\cos\theta$ est positif et $\sin\theta$ est négatif, on peut choisir $\theta$ dans l'intervalle $\bigl[-\frac{\pi}{2},0\bigr]$. D'après la définition de la fonction Arcsin, on a
+\[\theta=\operatorname{Arcsin}\frac{-2}{\sqrt{5}}=-\operatorname{Arcsin}\frac{2}{\sqrt{5}}.\]
+
+% [R30]
+\exemple{Toutes les coordonnées polaires d'un point}{R30}
+Déterminons des coordonnées polaires du point $M$ de coordonnées cartésiennes $(\sqrt{3},-2)$.
+
+On calcule $r=\sqrt{(\sqrt{3})^{2}+(-2)^{2}}=\sqrt{7}$ et on en déduit que $\cos\theta=\dfrac{\sqrt{3}}{\sqrt{7}}$, d'où $\theta=\pm\operatorname{Arccos}\Bigl(\dfrac{\sqrt{3}}{\sqrt{7}}\Bigr)$.
+
+Or, puisque $\sin\theta=\dfrac{-2}{\sqrt{7}}<0$, on en déduit finalement que $\theta=-\operatorname{Arccos}\Bigl(\dfrac{\sqrt{3}}{\sqrt{7}}\Bigr)$.
+
+On aurait bien évidemment pu choisir $\theta=-\operatorname{Arccos}\Bigl(\dfrac{\sqrt{3}}{\sqrt{7}}\Bigr)+2k\pi$ pour n'importe quel entier $k$.
+
+On aurait également pu prendre $(r,\theta)$ avec $r=-\sqrt{7}$ et $\theta=-\operatorname{Arccos}\Bigl(\dfrac{\sqrt{3}}{\sqrt{7}}\Bigr)+(2k+1)\pi$, pour $k\in\Z$.
+
+Comme la fonction Arccos est à valeurs dans $[0,\pi]$, si le sinus (donc $y$) avait été positif, alors on aurait obtenu $\theta=+\operatorname{Arccos}\Bigl(\dfrac{x}{r}\Bigr)$.
+
+% [R31]
+\exemple{Des coordonnées polaires aux coordonnées cartésiennes}{R31}
+Déterminons les coordonnées cartésiennes du point $M$ de coordonnées polaires $\Bigl(r=1,\theta=\dfrac{2\pi}{3}\Bigr)$.
+
+On obtient immédiatement
+\[x=1\times\cos\Bigl(\frac{2\pi}{3}\Bigr)=-\frac{1}{2}\quad\text{et}\quad y=1\times\sin\Bigl(\frac{2\pi}{3}\Bigr)=\frac{\sqrt{3}}{2}.\]

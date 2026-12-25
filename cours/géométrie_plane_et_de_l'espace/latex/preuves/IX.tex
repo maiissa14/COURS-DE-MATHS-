@@ -1,0 +1,55 @@
+\partieannexe{IX}{Sphères et transformations vectorielles de l'espace}
+
+% [R364]
+\preuve{Proposition~\ref{e:R364}}{R364}
+L'équation
+\[x^2+y^2+z^2-2x_\Omega x-2y_\Omega y-2z_\Omega z+d=0\]
+s'écrit aussi
+\[(x-x_\Omega)^2+(y-y_\Omega)^2+(z-z_\Omega)^2+d-x_\Omega^2-y_\Omega^2-z_\Omega^2=0.\]
+Elle admet donc des solutions si, et seulement si, $x_\Omega^2+y_\Omega^2+z_\Omega^2-d\geq 0$.
+
+L'ensemble des points qui vérifient l'équation est alors :
+\begin{itemize}
+\item réduit au point de coordonnées $(x_\Omega,y_\Omega,z_\Omega)$ si $d=x_\Omega^2+y_\Omega^2+z_\Omega^2$ ;
+\item la sphère de centre $\Omega(x_\Omega,y_\Omega,z_\Omega)$ et de rayon $\sqrt{x_\Omega^2+y_\Omega^2+z_\Omega^2-d}$ si $d<x_\Omega^2+y_\Omega^2+z_\Omega^2$.
+\end{itemize}
+\finpreuve
+
+% [R369]
+\preuve{Théorème~\ref{e:R369}}{R369}
+Soit $H$ le projeté orthogonal de $\Omega$ sur $\mathcal{P}$. Si $M$ est un point de $\mathcal{P}$, le théorème de Pythagore (\ref{e:R217}) permet d'écrire
+\[\Omega M^2=\Omega H^2+HM^2=d^2(\Omega,\mathcal{P})+HM^2.\]
+Donc $M$ appartient à la sphère $\mathcal{S}$ si, et seulement si,
+\[HM^2=R^2-d^2(\Omega,\mathcal{P}).\]
+Ainsi :
+\begin{itemize}
+\item si $d(\Omega,\mathcal{P})>R$, alors $\mathcal{P}\cap\mathcal{S}=\varnothing$ ;
+\item si $d(\Omega,\mathcal{P})=R$, alors $\mathcal{P}\cap\mathcal{S}=\{H\}$ ;
+\item si $d(\Omega,\mathcal{P})<R$, alors $\mathcal{P}\cap\mathcal{S}$ est le cercle inclus dans le plan $\mathcal{P}$, de centre $H$ et de rayon $\sqrt{R^2-d^2(\Omega,\mathcal{P})}$.
+\end{itemize}
+\finpreuve
+
+% [R376]
+\preuve{Théorème~\ref{e:R376}}{R376}
+Si les deux sphères sont concentriques, c'est-à-dire si $\Omega_1=\Omega_2$, alors soit $R_1=R_2$, et dans ce cas elles sont confondues, soit elles sont d'intersection vide.
+
+Supposons désormais $\Omega_1\neq\Omega_2$. On se place dans un repère orthonormé adapté, centré en $\Omega_1$, tel que $\Omega_2$ ait pour coordonnées $(d,0,0)$ avec $d=\Omega_1\Omega_2>0$. On est donc ramené à déterminer les solutions du système
+\[\left\{\begin{aligned}x^2+y^2+z^2&=R_1^2\\(x-d)^2+y^2+z^2&=R_2^2,\end{aligned}\right.\]
+qui est équivalent à
+\[\left\{\begin{aligned}x^2+y^2+z^2&=R_1^2\\2dx&=d^2+R_1^2-R_2^2.\end{aligned}\right.\]
+Cela correspond à l'intersection de $\mathcal{S}_1$ et d'un plan $\mathcal{P}$. On est alors ramené au problème précédent (théorème~\ref{e:R369}).
+
+Le plan $\mathcal{P}$ a pour équation $x=x_0$ avec $x_0=\dfrac{d^2+R_1^2-R_2^2}{2d}$, donc $d(\Omega_1,\mathcal{P})=\lvert x_0\rvert$. Il reste à comparer $\lvert x_0\rvert$ à $R_1$, c'est-à-dire à étudier le signe de $R_1^2-x_0^2=(R_1-x_0)(R_1+x_0)$. Or
+\[R_1-x_0=\frac{R_2^2-(d-R_1)^2}{2d}=\frac{(R_1+R_2-d)(d+R_2-R_1)}{2d}\]
+et
+\[R_1+x_0=\frac{(d+R_1)^2-R_2^2}{2d}=\frac{(d+R_1-R_2)(d+R_1+R_2)}{2d}.\]
+Comme $(d+R_2-R_1)(d+R_1-R_2)=d^2-(R_1-R_2)^2$, on obtient
+\[R_1^2-x_0^2=\frac{(d+R_1+R_2)\,\bigl(d+\lvert R_1-R_2\rvert\bigr)}{4d^2}\,(R_1+R_2-d)\,\bigl(d-\lvert R_1-R_2\rvert\bigr).\]
+La fraction est strictement positive : $R_1^2-x_0^2$ est donc du signe de $(R_1+R_2-d)(d-\lvert R_1-R_2\rvert)$. Les deux facteurs de ce produit ne peuvent pas être négatifs ou nuls en même temps, car leur somme $R_1+R_2-\lvert R_1-R_2\rvert$ est strictement positive. Par conséquent :
+\begin{itemize}
+\item si $d=R_1+R_2$ ou $d=\lvert R_1-R_2\rvert$, alors $\lvert x_0\rvert=R_1$ et l'intersection est un point ;
+\item si $\lvert R_1-R_2\rvert<d<R_1+R_2$, alors $\lvert x_0\rvert<R_1$ et l'intersection est un cercle ;
+\item sinon, $\lvert x_0\rvert>R_1$ et l'intersection est vide.
+\end{itemize}
+\etapeajoutee
+\finpreuve

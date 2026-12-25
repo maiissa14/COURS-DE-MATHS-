@@ -1,0 +1,191 @@
+\section{Projections et distances dans l'espace}
+
+On définit le projeté orthogonal d'un point sur une droite ou sur un plan de l'espace, puis on en déduit des formules de distance.
+
+\subsection{Projection orthogonale d'un point}
+
+\subsubsection{Projeté sur une droite}
+
+% [R324]
+\begin{defn}{Projeté orthogonal d'un point sur une droite}{R324}
+Soient $\mathcal{D}$ une droite et $M_0$ un point de l'espace. Dans un plan contenant $M_0$ et $\mathcal{D}$, la droite passant par $M_0$ et perpendiculaire à $\mathcal{D}$ coupe celle-ci en un point $H$ appelé \textbf{projeté orthogonal} du point $M_0$ sur la droite $\mathcal{D}$.
+\end{defn}
+
+% [R325]
+\begin{thm}{Le projeté sur une droite est le point le plus proche}{R325}
+Soient $\mathcal{D}$ une droite, $M_0$ un point de l'espace et $H$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$. Alors, pour tout point $M$ de $\mathcal{D}$,
+\[ M_0M\geqslant M_0H, \]
+avec égalité si, et seulement si, $M=H$. Le point $H$ est donc le point de $\mathcal{D}$ le plus proche de $M_0$. La longueur $M_0H$ s'appelle la \textbf{distance} de $M_0$ à $\mathcal{D}$ et est notée $d(M_0,\mathcal{D})$.
+\end{thm}
+\principe{les vecteurs $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux ; appliquer le théorème de Pythagore ; en déduire l'inégalité et son cas d'égalité.}
+\renvoipreuve{R325}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p15-1.jpg}\end{center}
+\begin{center}\textit{Le projeté orthogonal $H$ sur la droite $\mathcal{D}$, la distance $d$ et un point $M$ de $\mathcal{D}$ (le point projeté est noté $A$ sur la figure).}\end{center}
+
+% [R326]
+\begin{prop}{Formule vectorielle du projeté sur une droite}{R326}
+Soient $\mathcal{D}$ la droite passant par le point $A$ et de vecteur directeur $\vec{u}$ non nul, $M_0$ un point de l'espace et $H$ son projeté orthogonal sur $\mathcal{D}$. Alors
+\[ \overrightarrow{AH}=\frac{\vec{u}\cdot\overrightarrow{AM_0}}{\lVert\vec{u}\rVert^2}\,\vec{u}. \]
+Cela permet de déterminer les coordonnées de $H$ si besoin.
+\end{prop}
+
+% [R327]
+\begin{corol}{Projeté sur une droite, vecteur directeur unitaire}{R327}
+Sous les mêmes hypothèses, si le vecteur directeur $\vec{u}$ de $\mathcal{D}$ est unitaire, alors
+\[ \overrightarrow{AH}=(\vec{u}\cdot\overrightarrow{AM_0})\,\vec{u}. \]
+\end{corol}
+
+\subsubsection{Projeté sur un plan}
+
+% [R328]
+\begin{defn}{Projeté orthogonal d'un point sur un plan}{R328}
+Soient $\mathcal{P}$ un plan, de direction $\vec{\mathcal{P}}$, et $M_0$ un point de l'espace. Il existe un unique point $H$ de l'espace tel que
+\[ H\in\mathcal{P}\quad\text{et}\quad\overrightarrow{HM_0}\perp\vec{\mathcal{P}}. \]
+Le point $H$ est appelé le \textbf{projeté orthogonal} de $M_0$ sur $\mathcal{P}$. C'est le point en lequel la droite passant par $M_0$ et perpendiculaire au plan $\mathcal{P}$ coupe $\mathcal{P}$.
+\end{defn}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p3-1.jpg}\end{center}
+\begin{center}\textit{Le projeté orthogonal $H$ de $M_0$ sur le plan $\mathcal{P}$.}\end{center}
+
+% [R329]
+\begin{thm}{Le projeté sur un plan est le point le plus proche}{R329}
+Soient $\mathcal{P}$ un plan, $M_0$ un point de l'espace et $H$ le projeté orthogonal de $M_0$ sur $\mathcal{P}$. Alors, pour tout point $M$ de $\mathcal{P}$,
+\[ M_0M\geqslant M_0H, \]
+avec égalité si, et seulement si, $M=H$. Le point $H$ est donc le point de $\mathcal{P}$ le plus proche de $M_0$. La \textbf{distance} du point $M_0$ au plan $\mathcal{P}$, notée $d(M_0,\mathcal{P})$, est la plus petite distance entre $M_0$ et un point de $\mathcal{P}$ :
+\[ d(M_0,\mathcal{P})=\min\{M_0M\mid M\in\mathcal{P}\}=M_0H. \]
+\end{thm}
+\principe{les vecteurs $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux ; appliquer le théorème de Pythagore ; en déduire l'inégalité et son cas d'égalité.}
+\renvoipreuve{R329}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p16-4.jpg}\end{center}
+\begin{center}\textit{Le projeté orthogonal $H$ sur le plan $\mathcal{P}$ et un point $M$ de $\mathcal{P}$ (le point projeté est noté $A$ sur la figure).}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p26-2.jpg}\end{center}
+\begin{center}\textit{Les distances du point $M$ aux points de $\mathcal{P}$ : le minimum est atteint en $H$.}\end{center}
+
+% [R330]
+\begin{prop}{Formule vectorielle du projeté sur un plan}{R330}
+Soient $\mathcal{P}$ un plan, $\vec{n}$ un vecteur normal à $\mathcal{P}$, $A$ un point de $\mathcal{P}$, $M_0$ un point de l'espace et $H$ son projeté orthogonal sur $\mathcal{P}$. Alors $H$ est défini par
+\[ \overrightarrow{M_0H}=\frac{\vec{n}\cdot\overrightarrow{M_0A}}{\lVert\vec{n}\rVert^2}\,\vec{n}. \]
+Cela permet de déterminer les coordonnées de $H$ si besoin.
+\end{prop}
+
+% [R331]
+\begin{corol}{Projeté sur un plan, vecteur normal unitaire}{R331}
+Sous les mêmes hypothèses, si le vecteur normal $\vec{n}$ à $\mathcal{P}$ est unitaire, alors
+\[ \overrightarrow{M_0H}=(\vec{n}\cdot\overrightarrow{M_0A})\,\vec{n}. \]
+\end{corol}
+
+% [R332]
+\begin{corol}{Projeté sur un plan, vecteurs directeurs orthonormés}{R332}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{P}$ un plan de vecteurs directeurs $\vec{u}$ et $\vec{v}$ unitaires et orthogonaux, $A$ un point de $\mathcal{P}$, $M_0$ un point de l'espace et $H$ son projeté orthogonal sur $\mathcal{P}$. Alors
+\[ \overrightarrow{M_0H}=[\overrightarrow{M_0A},\vec{u},\vec{v}]\,(\vec{u}\wedge\vec{v}). \]
+\end{corol}
+
+\subsubsection{Calcul des coordonnées du projeté}
+
+% [R333]
+En utilisant les différents modes de définition d'une droite ou d'un plan, on peut expliciter les coordonnées du projeté orthogonal d'un point, et donc calculer sa distance à la droite ou au plan.
+\renvoimethode{R333}{déterminer un projeté orthogonal}
+% [R334]
+\renvoiexemple{R334}{projeté d'un point sur une droite paramétrée}
+% [R335]
+\renvoiexemple{R335}{projeté d'un point sur un plan}
+% [R336]
+\renvoiexemple{R336}{projetés d'un point sur un plan et sur une droite}
+
+\subsection{Distances}
+
+\subsubsection{Distance d'un point à une droite}
+
+% [R337]
+\begin{thm}{Distance d'un point à une droite}{R337}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{D}$ une droite passant par le point $A$ et dirigée par un vecteur non nul $\vec{u}$, et $M_0$ un point de l'espace. La distance de $M_0$ à $\mathcal{D}$ est la distance $M_0H$, où $H$ est le projeté orthogonal de $M_0$ sur $\mathcal{D}$, et elle est donnée par
+\[ d(M_0,\mathcal{D})=\frac{\lVert\overrightarrow{AM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}. \]
+\end{thm}
+\principe{introduire le projeté orthogonal $H$ de $M_0$ ; calculer l'aire d'un parallélogramme de deux façons, ou décomposer $\overrightarrow{AM_0}=\overrightarrow{AH}+\overrightarrow{HM_0}$ et utiliser la bilinéarité ; diviser par $\lVert\vec{u}\rVert$.}
+\renvoipreuve{R337}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p4-2.jpg}\end{center}
+\begin{center}\textit{Le point $M_0$ et la droite $\mathcal{D}$ passant par $A$, dirigée par $\vec{u}$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p27-1.jpg}\end{center}
+\begin{center}\textit{Le projeté $H$ du point $M$ sur la droite $\mathcal{D}$, les points $A$ et $B$ et le vecteur $\vec{u}$.}\end{center}
+% [R339]
+\renvoimethode{R339}{calculer la distance d'un point à une droite}
+% [R340]
+\renvoiexemple{R340}{distance d'un point à une droite par le projeté}
+% [R341]
+\renvoiexemple{R341}{distance à une droite par trois méthodes}
+
+\subsubsection{Distance d'un point à un plan}
+
+% [R342]
+\begin{thm}{Distance à un plan par une équation cartésienne}{R342}
+L'espace est rapporté à un repère orthonormé. Soient $(a,b,c)\in\R^3\setminus\{(0,0,0)\}$, $d\in\R$, $\mathcal{P}$ le plan d'équation cartésienne $ax+by+cz+d=0$ et $M_0(x_0,y_0,z_0)$ un point de l'espace. Alors
+\[ d(M_0,\mathcal{P})=\frac{\lvert ax_0+by_0+cz_0+d\rvert}{\sqrt{a^2+b^2+c^2}}. \]
+\end{thm}
+\principe{le projeté $H$ de $M_0$ vérifie $\overrightarrow{M_0H}=t\vec{n}$ avec $\vec{n}(a,b,c)$ ; écrire que $H\in\mathcal{P}$ pour trouver $t$ ; calculer $M_0H=\lvert t\rvert\,\lVert\vec{n}\rVert$.}
+\renvoipreuve{R342}
+
+% [R344]
+\begin{prop}{Distance à un plan par le produit mixte}{R344}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{P}=A+\mathrm{Vect}(\vec{u},\vec{v})$ un plan et $M_0$ un point de l'espace. Alors
+\[ d(M_0,\mathcal{P})=\frac{\lvert[\vec{u},\vec{v},\overrightarrow{AM_0}]\rvert}{\lVert\vec{u}\wedge\vec{v}\rVert}. \]
+\end{prop}
+\principe{calculer de deux façons le volume du parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\overrightarrow{AM_0}$, ou décomposer $\overrightarrow{AM_0}=\overrightarrow{AH}+\overrightarrow{HM_0}$ dans le produit mixte.}
+\renvoipreuve{R344}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p17-3.jpg}\end{center}
+\begin{center}\textit{Le parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\overrightarrow{AM}$, de hauteur $MH$.}\end{center}
+
+% [R346]
+\begin{prop}{Distance à un plan par un vecteur normal}{R346}
+L'espace est rapporté à un repère orthonormé. Soient $\mathcal{P}$ un plan passant par le point $A$, de vecteur normal $\vec{n}$ non nul, et $M_0$ un point de l'espace. Alors
+\[ d(M_0,\mathcal{P})=\frac{\lvert\vec{n}\cdot\overrightarrow{AM_0}\rvert}{\lVert\vec{n}\rVert}. \]
+\end{prop}
+\principe{introduire le projeté orthogonal $H$ de $M_0$ ; remarquer que $\vec{n}$ est orthogonal à $\overrightarrow{AH}$ et colinéaire à $\overrightarrow{HM_0}$ ; en déduire $\lvert\vec{n}\cdot\overrightarrow{AM_0}\rvert=\lVert\vec{n}\rVert\times HM_0$.}
+\renvoipreuve{R346}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p26-3.jpg}\end{center}
+\begin{center}\textit{Le projeté $H$ du point $M$ sur le plan $\mathcal{P}$ et le vecteur normal $\vec{n}$.}\end{center}
+% [R347]
+\renvoimethode{R347}{calculer la distance d'un point à un plan}
+% [R348]
+\renvoiexemple{R348}{distance d'un point à un plan par le projeté}
+% [R349]
+\renvoiexemple{R349}{distances à deux plans, deux méthodes}
+
+\subsubsection{Perpendiculaire commune et distance entre deux droites}
+
+% [R350]
+\begin{prop}{Perpendiculaire commune à deux droites non parallèles}{R350}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{D}_1$ et $\mathcal{D}_2$ deux droites non parallèles, passant respectivement par $A_1$ et $A_2$ et dirigées respectivement par $\vec{u}_1$ et $\vec{u}_2$. Il existe une unique droite $\Delta$ rencontrant orthogonalement $\mathcal{D}_1$ et $\mathcal{D}_2$. Cette droite est appelée la \textbf{perpendiculaire commune} à $\mathcal{D}_1$ et $\mathcal{D}_2$, et on a
+\[ \Delta=\mathcal{P}_1\cap\mathcal{P}_2, \]
+où $\mathcal{P}_1=A_1+\mathrm{Vect}(\vec{u}_1,\vec{u}_1\wedge\vec{u}_2)$ et $\mathcal{P}_2=A_2+\mathrm{Vect}(\vec{u}_2,\vec{u}_1\wedge\vec{u}_2)$.
+\end{prop}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p12-1.jpg}\end{center}
+\begin{center}\textit{La perpendiculaire commune $\Delta$ à $\mathcal{D}_1$ et $\mathcal{D}_2$, de pieds $H_1$ et $H_2$.}\end{center}
+% [R351]
+\renvoimethode{R351}{perpendiculaire commune, droites non parallèles}
+% [R352]
+\renvoimethode{R352}{perpendiculaire commune, droites parallèles}
+% [R353]
+\renvoiexemple{R353}{perpendiculaire commune à deux droites parallèles}
+
+% [R354]
+\begin{defn}{Distance entre deux droites}{R354}
+Soient $\mathcal{D}_1$ et $\mathcal{D}_2$ deux droites de l'espace. On appelle \textbf{distance} entre $\mathcal{D}_1$ et $\mathcal{D}_2$, notée $d(\mathcal{D}_1,\mathcal{D}_2)$, la distance $H_1H_2$, où $H_1$ et $H_2$ sont les intersections de la (ou d'une) perpendiculaire commune à $\mathcal{D}_1$ et $\mathcal{D}_2$ avec respectivement $\mathcal{D}_1$ et $\mathcal{D}_2$.
+\end{defn}
+
+% [R355]
+\begin{prop}{Distance entre deux droites parallèles}{R355}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{D}_1$ et $\mathcal{D}_2$ deux droites parallèles, passant respectivement par $A_1$ et $A_2$ et dirigées respectivement par $\vec{u}_1$ et $\vec{u}_2$. Alors
+\[ d(\mathcal{D}_1,\mathcal{D}_2)=\frac{\lVert\overrightarrow{A_1A_2}\wedge\vec{u}_1\rVert}{\lVert\vec{u}_1\rVert}=\frac{\lVert\overrightarrow{A_1A_2}\wedge\vec{u}_2\rVert}{\lVert\vec{u}_2\rVert}. \]
+\end{prop}
+
+% [R356]
+\begin{prop}{Distance entre deux droites non parallèles}{R356}
+L'espace est muni d'un repère orthonormé direct. Soient $\mathcal{D}_1$ et $\mathcal{D}_2$ deux droites non parallèles, passant respectivement par $A_1$ et $A_2$ et dirigées respectivement par $\vec{u}_1$ et $\vec{u}_2$. Alors
+\[ d(\mathcal{D}_1,\mathcal{D}_2)=\frac{\lvert[\vec{u}_1,\vec{u}_2,\overrightarrow{A_1A_2}]\rvert}{\lVert\vec{u}_1\wedge\vec{u}_2\rVert}. \]
+\end{prop}
+
+% [R357]
+\begin{encadre}{Remarque}
+La formule du cas non parallèle découle de la formule du volume du parallélépipède construit à l'aide des vecteurs $\overrightarrow{A_1A_2}$, $\vec{u}_1$ et $\vec{u}_2$.
+\end{encadre}
+% [R358]
+\renvoiexemple{R358}{perpendiculaire commune et distance de deux droites}

@@ -1,0 +1,120 @@
+\partieannexe{VII}{Plans et droites de l'espace}
+
+% [R287]
+\begin{methode}{Équation d'un plan par le produit mixte}{R287}
+\seraccrocheA{VII.A.3}
+\Pour déterminer une équation cartésienne du plan $\mathcal{P}$ passant par $A$ et de vecteurs directeurs non colinéaires $\vec{u}$ et $\vec{v}$, dans un repère orthonormé direct.
+
+Un point $M(x,y,z)$ appartient à $\mathcal{P}$ si, et seulement si, les vecteurs $\vec{u}$, $\vec{v}$ et $\overrightarrow{AM}$ sont coplanaires. On écrit donc l'équation
+\[ [\overrightarrow{AM},\vec{u},\vec{v}]=0, \]
+ou, de façon équivalente, $[\vec{u},\vec{v},\overrightarrow{AM}]=0$.
+\end{methode}
+
+% [R289]
+\begin{methode}{Équation du plan (ABC)}{R289}
+\seraccrocheA{VII.A.3}
+\Pour déterminer une équation cartésienne du plan $(ABC)$, où $A$, $B$ et $C$ sont trois points non alignés, dans un repère orthonormé direct.
+
+On calcule le produit mixte $[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AM}]$ pour un point $M(x,y,z)$ : l'égalité $[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AM}]=0$ donne une équation cartésienne du plan $(ABC)$.
+\end{methode}
+
+% [R290]
+\begin{methode}{Choisir la méthode pour l'équation d'un plan}{R290}
+\seraccrocheA{VII.A.3}
+\Pour obtenir l'équation cartésienne d'un plan $\mathcal{P}$, en repère orthonormé direct, à partir de la propriété~\ref{e:R278}. Tout dépend du mode de définition du plan.
+\begin{itemize}
+\item \textbf{Un point $A(x_A,y_A,z_A)$ et un vecteur normal $\vec{n}(a,b,c)\neq\vec{0}$} : $\mathcal{P}:\overrightarrow{AM}\cdot\vec{n}=0$. Le plan est d'équation $ax+by+cz+d=0$, et l'on détermine $d$ grâce au fait que les coordonnées de $A$ vérifient l'équation. En résumé :
+\[ \mathcal{P}:a(x-x_A)+b(y-y_A)+c(z-z_A)=0. \]
+\item \textbf{Un point $A$ et deux vecteurs non colinéaires $\vec{u}(x_u,y_u,z_u)$ et $\vec{v}(x_v,y_v,z_v)$} : $\mathcal{P}:[\overrightarrow{AM},\vec{u},\vec{v}]=0$, c'est-à-dire
+\[ \begin{vmatrix}x-x_A&x_u&x_v\\y-y_A&y_u&y_v\\z-z_A&z_u&z_v\end{vmatrix}=0. \]
+\item \textbf{Trois points non alignés $A$, $B$ et $C$} : $\mathcal{P}:[\overrightarrow{AM},\overrightarrow{AB},\overrightarrow{AC}]=0$ ; on reprend le point précédent avec $\vec{u}=\overrightarrow{AB}$ et $\vec{v}=\overrightarrow{AC}$.
+\end{itemize}
+Il faut savoir déterminer une représentation paramétrique aussi bien qu'une équation cartésienne d'un plan de l'espace, connaissant un point et deux vecteurs directeurs, ou un point et un vecteur normal.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p7-1.jpg}\end{center}
+\begin{center}\textit{Trois façons de définir un plan.}\end{center}
+\end{methode}
+
+% [R293]
+\begin{methode}{D'un paramétrage à une équation d'un plan}{R293}
+\seraccrocheA{VII.A.4}
+\Pour obtenir une équation cartésienne d'un plan $\mathcal{P}$ dont on connaît une représentation paramétrique $A+s\vec{u}+t\vec{v}$, $(s,t)\in\R^2$. Il faut savoir en déduire un point, un vecteur directeur et un vecteur normal du plan.
+\begin{enumerate}
+\item Extraire du paramétrage les coordonnées d'un point de passage $A$ du plan.
+\item Extraire aussi deux vecteurs directeurs $\vec{u}$ et $\vec{v}$, ou encore un vecteur normal $\vec{n}=\vec{u}\wedge\vec{v}$ au plan.
+\item Appliquer la méthode « Choisir la méthode pour l'équation d'un plan ».
+\end{enumerate}
+\textbf{Méthode rapide.} On élimine les paramètres $s$ et $t$ entre les trois équations pour ne laisser qu'une seule équation cartésienne. Cela revient à trouver une condition nécessaire et suffisante sur $(x,y,z)$ pour que le système d'équations ait une solution en $(s,t)$.
+\end{methode}
+
+% [R295]
+\begin{methode}{Trouver un point simple d'un plan}{R295}
+\seraccrocheA{VII.A.4}
+\Pour déterminer les coordonnées d'un point d'un plan dont on connaît une équation cartésienne.
+
+On fixe deux coordonnées et on calcule la troisième. L'idée est de trouver des coordonnées les plus simples possibles (des entiers relatifs). On peut fixer deux coordonnées nulles. Mais si la troisième coordonnée n'appartient pas à $\Z$, alors on change.
+\end{methode}
+
+% [R296]
+\begin{methode}{D'une équation à un paramétrage d'un plan}{R296}
+\seraccrocheA{VII.A.4}
+\Pour obtenir une représentation paramétrique d'un plan $\mathcal{P}$ dont on connaît une équation cartésienne $ax+by+cz+d=0$, en repère orthonormé direct. Il faut savoir en déduire un point, un vecteur directeur et un vecteur normal du plan.
+\begin{enumerate}
+\item Extraire de l'équation cartésienne un vecteur normal $\vec{n}(a,b,c)$ au plan, et les coordonnées d'un point de passage $A$ en fixant arbitrairement deux de ses coordonnées.
+\item Chercher un vecteur non nul \etapeajoutee{} $\vec{u}$ tel que $\vec{u}\perp\vec{n}$, puis prendre $\vec{v}=\vec{u}\wedge\vec{n}$. Ainsi $\vec{u}$ et $\vec{v}$ sont non colinéaires et orthogonaux à $\vec{n}$, donc ils dirigent le plan $\mathcal{P}$.
+\item Écrire le paramétrage de $\mathcal{P}$ : $A+s\vec{u}+t\vec{v}$, $(s,t)\in\R^2$.
+\end{enumerate}
+\textbf{Autre façon.} On peut également poser l'une des trois variables égale à $t$, une autre égale à $s$, puis exprimer, si cela est possible, la troisième variable en fonction de $s$ et $t$. Il arrive que cette méthode très rapide ne fonctionne pas si l'on pose égale à un paramètre une coordonnée qui est constante.
+\end{methode}
+
+% [R304]
+\begin{methode}{Déterminer le demi-espace}{R304}
+\seraccrocheA{VII.A.5}
+\Pour déterminer lequel des deux demi-espaces de frontière $\mathcal{P}:ax+by+cz+d=0$ est décrit par l'inéquation $ax+by+cz+d\geq0$.
+
+On choisit un point $A$ qui n'appartient pas à la frontière (si possible l'origine du repère), et on vérifie si ses coordonnées vérifient ou non l'inéquation.
+\begin{itemize}
+\item Si les coordonnées de $A$ vérifient l'inéquation, le demi-espace est celui de frontière $\mathcal{P}$ contenant le point $A$.
+\item Sinon, il s'agit du demi-espace de frontière $\mathcal{P}$ ne contenant pas le point $A$.
+\end{itemize}
+\end{methode}
+
+% [R313]
+\begin{methode}{Représenter une droite de l'espace selon les données}{R313}
+\seraccrocheA{VII.B.3}
+\Pour déterminer une représentation paramétrique, aussi bien que deux équations cartésiennes, d'une droite de l'espace.
+
+Il faut savoir le faire connaissant un point et un vecteur directeur, ou un point et un vecteur normal.
+\end{methode}
+
+% [R314]
+\begin{methode}{D'un paramétrage à un système d'équations d'une droite}{R314}
+\seraccrocheA{VII.B.3}
+\Pour passer d'une représentation paramétrique $A+t\vec{u}$, $t\in\R$, à un système d'équations cartésiennes d'une droite $\mathcal{D}$, en repère orthonormé direct.
+
+\textbf{Première façon.} On considère le point $A(x_A,y_A,z_A)$ de la droite et son vecteur directeur $\vec{u}(x_u,y_u,z_u)$. Un système d'équations cartésiennes de $\mathcal{D}$ est donné par l'identité $\overrightarrow{AM}\wedge\vec{u}=\vec{0}$, où $M$ est un point de la droite de coordonnées $(x,y,z)$.
+
+\textbf{Deuxième façon.}
+\begin{enumerate}
+\item Trouver un vecteur non nul \etapeajoutee{} $\vec{n}$ orthogonal à $\vec{u}$.
+\item Calculer $\vec{n}'=\vec{n}\wedge\vec{u}$.
+\item Déterminer des équations des plans $\mathcal{P}:\overrightarrow{AM}\cdot\vec{n}=0$ et $\mathcal{P}':\overrightarrow{AM}\cdot\vec{n}'=0$.
+\item Regrouper les deux équations à trois inconnues.
+\end{enumerate}
+\textbf{Méthode rapide.} On élimine le paramètre $t$ entre les trois équations pour ne laisser que deux équations cartésiennes non proportionnelles.
+\end{methode}
+
+% [R317]
+\begin{methode}{D'un système d'équations à un paramétrage d'une droite}{R317}
+\seraccrocheA{VII.B.3}
+\Pour obtenir une représentation paramétrique d'une droite
+\[ \mathcal{D}:\left\{\begin{aligned} ax+by+cz+d&=0\\ a'x+b'y+c'z+d'&=0, \end{aligned}\right. \]
+en repère orthonormé direct. Il faut savoir en déduire un point, un vecteur directeur et un vecteur normal de la droite, dans le plan comme dans l'espace.
+\begin{enumerate}
+\item Déterminer un vecteur directeur $\vec{u}=\vec{n}_1\wedge\vec{n}_2$, où $\vec{n}_1(a,b,c)$ et $\vec{n}_2(a',b',c')$ sont des vecteurs normaux aux plans $\mathcal{P}_1:ax+by+cz+d=0$ et $\mathcal{P}_2:a'x+b'y+c'z+d'=0$.
+\item Choisir un point $A(x_A,y_A,z_A)$ de $\mathcal{D}$, c'est-à-dire une solution particulière du système, en prenant par exemple l'une des inconnues égale à $0$.
+\item Former la représentation paramétrique $A+t\vec{u}$, $t\in\R$.
+\end{enumerate}
+\textbf{Autres façons.} On peut aussi résoudre le système linéaire à l'aide de la méthode du pivot de Gauss, puis fixer l'inconnue secondaire comme étant égale au paramètre $t$. Autrement, on pose l'une des trois variables égale à $t$ et on exprime les deux autres en fonction de $t$, si la droite n'est pas parallèle à l'un des plans de coordonnées.
+
+Le choix de la coordonnée que l'on attribue au paramètre $t$ peut ne pas donner de solution si cette coordonnée est constante. Il suffit alors d'en changer pour que la méthode fonctionne.
+\end{methode}

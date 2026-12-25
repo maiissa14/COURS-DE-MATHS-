@@ -1,0 +1,488 @@
+\section{Vecteurs, repérage et produit scalaire dans l'espace}
+
+Cette partie présente les vecteurs de l'espace, les façons d'y repérer les points (coordonnées cartésiennes et cylindriques) et le produit scalaire.
+
+\subsection{Vecteurs et modes de repérage}
+
+\subsubsection{Colinéarité, coplanarité et angles}
+
+% [R173]
+\begin{defn}{Vecteurs colinéaires de l'espace}{R173}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. On dit que $\vec{u}$ et $\vec{v}$ sont \textbf{colinéaires} lorsqu'il existe $\lambda\in\R$ tel que $\vec{u}=\lambda\vec{v}$ ou $\vec{v}=\lambda\vec{u}$.
+
+Le vecteur nul est colinéaire à tout vecteur.
+
+Si $\vec{u}$ est non nul, on note $\mathrm{Vect}(\vec{u})$ la \textbf{droite} constituée de l'ensemble des vecteurs colinéaires à $\vec{u}$.
+\end{defn}
+
+% [R174]
+\begin{defn}{Combinaison linéaire de deux vecteurs}{R174}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Un vecteur de la forme $\lambda\vec{u}+\mu\vec{v}$, avec $\lambda,\mu\in\R$, est appelé une \textbf{combinaison linéaire} de $\vec{u}$ et $\vec{v}$.
+\end{defn}
+
+% [R175]
+\begin{defn}{Plan vectoriel}{R175}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. On note $\mathrm{Vect}(\vec{u},\vec{v})$ l'ensemble des combinaisons linéaires de $\vec{u}$ et $\vec{v}$ :
+\[
+\mathrm{Vect}(\vec{u},\vec{v})=\{\lambda\vec{u}+\mu\vec{v}\;;\;(\lambda,\mu)\in\R^2\}.
+\]
+Lorsque $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, on dit que $\mathrm{Vect}(\vec{u},\vec{v})$ est le \textbf{plan vectoriel} engendré par $\vec{u}$ et $\vec{v}$ ; c'est l'ensemble des vecteurs coplanaires avec $\vec{u}$ et $\vec{v}$.
+\end{defn}
+
+% [R176]
+\begin{defn}{Vecteurs coplanaires}{R176}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs de l'espace. On dit que $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont \textbf{coplanaires} lorsque l'un des trois peut s'exprimer comme combinaison linéaire des deux autres, c'est-à-dire lorsqu'il existe $(\lambda,\mu)\in\R^2$ tel que
+\[
+\vec{u}=\lambda\vec{v}+\mu\vec{w}\quad\text{ou}\quad\vec{v}=\lambda\vec{u}+\mu\vec{w}\quad\text{ou}\quad\vec{w}=\lambda\vec{u}+\mu\vec{v}.
+\]
+On dit aussi que $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont \textbf{liés}.
+\end{defn}
+
+% [R177]
+\begin{encadre}{Remarque}
+Le vecteur nul est coplanaire avec tout couple de vecteurs.
+\end{encadre}
+
+% [R178]
+\begin{defn}{Angle de deux vecteurs de l'espace}{R178}
+Dans l'espace, les angles ne sont pas orientés : si $\vec{u}$ et $\vec{v}$ sont deux vecteurs non nuls, on a $(\vec{u},\vec{v})=(\vec{v},\vec{u})$. Un tel angle peut être représenté par un élément de $[0,\pi]$.
+
+On ne peut pas ajouter les angles : il n'y a donc pas de relation de Chasles.
+\end{defn}
+
+% [R179]
+\begin{propriete}{Orthogonalité et colinéarité par l'angle}{R179}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls de l'espace. Alors :
+\begin{itemize}
+\item $\vec{u}$ et $\vec{v}$ sont \textbf{orthogonaux} si, et seulement si, $(\vec{u},\vec{v})=\pi/2$ ;
+\item $\vec{u}$ et $\vec{v}$ sont colinéaires si, et seulement si, $(\vec{u},\vec{v})=0$ ou $(\vec{u},\vec{v})=\pi$.
+\end{itemize}
+Le vecteur nul est orthogonal et colinéaire à tout vecteur.
+\end{propriete}
+
+% [R180]
+\begin{encadre}{Remarque}
+Si l'on considère le plan usuel comme une partie de l'espace, deux vecteurs non nuls $\vec{u}$ et $\vec{v}$ de ce plan faisant un angle orienté $\theta\in[-\pi,\pi]$ dans ce plan vérifient alors, dans l'espace, la relation $(\vec{u},\vec{v})=\lvert\theta\rvert$.
+\end{encadre}
+
+% [R181]
+\begin{thm}{Vecteurs orthogonaux à deux vecteurs non colinéaires}{R181}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non colinéaires. Alors il existe un vecteur $\vec{n}$ non nul tel que l'ensemble des vecteurs orthogonaux à $\vec{u}$ et à $\vec{v}$ soit la droite $\mathrm{Vect}(\vec{n})$.
+\end{thm}
+
+% [R182]
+\begin{thm}{Vecteurs orthogonaux au vecteur normal}{R182}
+Avec les notations du théorème~\ref{e:R181}, l'ensemble des vecteurs orthogonaux à $\vec{n}$ est le plan $\mathrm{Vect}(\vec{u},\vec{v})$.
+\end{thm}
+
+% [R181,R182]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p6-5.jpg}\\
+\textit{Le plan $\mathrm{Vect}(\vec{u},\vec{v})$ et la droite orthogonale $\mathrm{Vect}(\vec{n})$.}\end{center}
+
+\subsubsection{Bases, repères et orientation}
+
+% [R183]
+\begin{thm}{Base de l'espace et coordonnées d'un vecteur}{R183}
+Soient $\vec{\imath}$, $\vec{\jmath}$ et $\vec{k}$ trois vecteurs non coplanaires de l'espace. Alors $(\vec{\imath},\vec{\jmath},\vec{k})$ est une \textbf{base} de l'espace : pour tout vecteur $\vec{u}$ de l'espace, il existe un unique triplet $(x,y,z)\in\R^3$ tel que
+\[
+\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}.
+\]
+On dit que $x$, $y$, $z$ sont les \textbf{coordonnées} (ou composantes) de $\vec{u}$ dans la base $\mathcal{B}=(\vec{\imath},\vec{\jmath},\vec{k})$, et l'on note $\vec{u}\begin{pmatrix}x\\y\\z\end{pmatrix}_{\mathcal{B}}$ (on omet $\mathcal{B}$ s'il n'y a pas de confusion possible).
+\end{thm}
+\principe{Les trois vecteurs $\vec{\imath}$, $\vec{\jmath}$, $\vec{k}$ forment un parallélépipède ; on construit celui dont les arêtes sont portées par ces vecteurs et la diagonale est $\vec{u}$ ; $\vec{u}$ est alors la somme d'un vecteur colinéaire à chacun d'eux.}
+\renvoipreuve{R183}
+
+% [R184]
+\begin{defn}{Base orthogonale, base orthonormée}{R184}
+Soit $(\vec{\imath},\vec{\jmath},\vec{k})$ une base de l'espace. On dit que c'est :
+\begin{itemize}
+\item une \textbf{base orthogonale} lorsque les trois vecteurs sont deux à deux orthogonaux ;
+\item une \textbf{base orthonormée} lorsqu'ils sont deux à deux orthogonaux et que $\lVert\vec{\imath}\rVert=\lVert\vec{\jmath}\rVert=\lVert\vec{k}\rVert=1$ (l'orthogonalité s'écrit $\vec{\imath}\cdot\vec{\jmath}=\vec{\imath}\cdot\vec{k}=\vec{\jmath}\cdot\vec{k}=0$).
+\end{itemize}
+\end{defn}
+
+% [R185]
+\begin{defn}{Base orthonormée directe}{R185}
+On dit que $(\vec{\imath},\vec{\jmath},\vec{k})$ est une \textbf{base orthonormée directe} de l'espace lorsque c'est une base orthonormée et qu'elle est directe, c'est-à-dire qu'elle vérifie l'une des règles équivalentes suivantes : la « règle du bonhomme d'Ampère » ou la « \textbf{règle des trois doigts de la main droite} ».
+
+Une base $(\vec{u},\vec{v},\vec{w})$ vérifie la règle des trois doigts lorsque, avec la main droite, le premier vecteur est en position du pouce, le deuxième en position de l'index et le troisième en position du majeur. Ainsi, on obtient $\vec{k}$ à partir de $\vec{\imath}$ et $\vec{\jmath}$ par cette règle.
+\end{defn}
+
+% [R185]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p3-1.jpg}\\
+\textit{Règle de la main droite et repère orthonormé direct $(O,\vec{\imath},\vec{\jmath},\vec{k})$.}\end{center}
+
+% [R185]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p3-1.jpg}\\
+\textit{Base orthonormée directe et sens positif.}\end{center}
+
+% [R185]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p13-2.jpg}\\
+\textit{Règle des trois doigts : pouce $\vec{u}$, index $\vec{v}$, majeur $\vec{w}$.}\end{center}
+
+% [R186]
+\begin{propriete}{Les six bases formées avec trois vecteurs}{R186}
+Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs non nuls, non colinéaires deux à deux et non coplanaires. On peut fabriquer avec eux $3!=6$ bases :
+\[
+(\vec{u},\vec{v},\vec{w}),\ (\vec{u},\vec{w},\vec{v}),\ (\vec{v},\vec{u},\vec{w}),\ (\vec{v},\vec{w},\vec{u}),\ (\vec{w},\vec{u},\vec{v}),\ (\vec{w},\vec{v},\vec{u}).
+\]
+\begin{itemize}
+\item Si $(\vec{u},\vec{v},\vec{w})$ est directe, alors $(\vec{v},\vec{w},\vec{u})$ et $(\vec{w},\vec{u},\vec{v})$ le sont aussi : une permutation circulaire des vecteurs ne change pas l'orientation de la base.
+\item Si $(\vec{u},\vec{v},\vec{w})$ est directe, alors $(\vec{u},\vec{w},\vec{v})$, $(\vec{v},\vec{u},\vec{w})$ et $(\vec{w},\vec{v},\vec{u})$ sont indirectes : l'échange de deux vecteurs change l'orientation de la base.
+\end{itemize}
+\end{propriete}
+
+% [R187]
+\begin{defn}{Repère de l'espace, repère orthonormé direct}{R187}
+On appelle \textbf{repère} (cartésien) de l'espace tout quadruplet $(O,\vec{\imath},\vec{\jmath},\vec{k})$ où $O$ est un point quelconque de l'espace, appelé \textbf{origine}, et $(\vec{\imath},\vec{\jmath},\vec{k})$ une base de l'espace.
+
+Le repère est dit \textbf{orthonormé} lorsque la base est orthonormée, et \textbf{orthonormé direct} lorsque la base est orthonormée directe.
+\end{defn}
+
+% [R188]
+\begin{encadre}{Remarque}
+Une base de l'espace permet de déterminer d'une manière unique les coordonnées des \emph{vecteurs} de l'espace, alors qu'un repère permet de déterminer d'une manière unique les coordonnées des \emph{points} de l'espace.
+\end{encadre}
+
+% [R189]
+\begin{defn}{Orientation d'un plan de l'espace}{R189}
+Étant donné un plan $\mathcal{P}$ et un vecteur $\vec{n}$ non nul \etapeajoutee{} orthogonal à ce plan, on dit que $\vec{n}$ \textbf{oriente} le plan $\mathcal{P}$ en indiquant le sens de parcours positif des angles : il s'agit du sens trigonométrique lorsque l'on regarde le plan $\mathcal{P}$ « par-dessus », le vecteur $\vec{n}$ pointant du plan vers notre œil.
+\end{defn}
+
+% [R189]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p5-1.jpg}\\
+\textit{Plan $\mathcal{P}$ orienté par le vecteur normal $\vec{n}$.}\end{center}
+
+\subsubsection{Coordonnées cartésiennes}
+
+% [R190]
+\begin{thm}{Coordonnées cartésiennes d'un point}{R190}
+Soit $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère de l'espace. Pour tout point $M$ de l'espace, il existe un unique triplet de réels $(x,y,z)$, appelé \textbf{coordonnées cartésiennes} de $M$ dans le repère $\mathcal{R}$, tel que
+\[
+\overrightarrow{OM}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}.
+\]
+On note $M\begin{pmatrix}x\\y\\z\end{pmatrix}$ ou $M(x,y,z)$, et de même $\overrightarrow{OM}\begin{pmatrix}x\\y\\z\end{pmatrix}$ ou $\overrightarrow{OM}(x,y,z)$.
+\end{thm}
+
+% [R190]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p1-1.jpg}\\
+\textit{Coordonnées $(x_1,x_2,x_3)$ d'un point $M$ dans un repère.}\end{center}
+
+% [R190]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p2-1.jpg}\\
+\textit{Coordonnées $x$, $y$, $z$ de $M$ et projeté sur le plan $(Oxy)$.}\end{center}
+
+% [R191]
+\begin{defn}{Abscisse, ordonnée, cote}{R191}
+Soit $M$ un point de coordonnées cartésiennes $(x,y,z)$ dans un repère $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$. On dit que $x$ est l'\textbf{abscisse} de $M$, $y$ son \textbf{ordonnée} et $z$ sa \textbf{cote}.
+\end{defn}
+
+% [R192]
+\begin{propriete}{Coordonnées du vecteur \texorpdfstring{$\overrightarrow{AB}$}{AB}}{R192}
+Soient $A(x_A,y_A,z_A)$ et $B(x_B,y_B,z_B)$ deux points repérés dans un repère $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$. Alors les coordonnées du vecteur $\overrightarrow{AB}$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ sont $(x_B-x_A,\,y_B-y_A,\,z_B-z_A)$.
+\end{propriete}
+
+% [R193]
+\begin{propriete}{Changement d'origine d'un repère}{R193}
+Contrairement aux coordonnées d'un vecteur, les coordonnées d'un point dans un repère dépendent de son origine. Soient $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère, $O'$ un point de coordonnées $(x_{O'},y_{O'},z_{O'})$ dans $\mathcal{R}$, et $M$ un point de coordonnées $(x,y,z)$ dans $\mathcal{R}$. Alors les coordonnées de $M$ dans le repère $\mathcal{R}'=(O',\vec{\imath},\vec{\jmath},\vec{k})$ sont $(x-x_{O'},\,y-y_{O'},\,z-z_{O'})$.
+\end{propriete}
+
+% [R194]
+\begin{propriete}{Norme et distance en base orthonormée}{R194}
+Soit $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé de l'espace.
+\begin{itemize}
+\item Si $\vec{u}$ a pour coordonnées $(x,y,z)$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$, alors
+\[
+\lVert\vec{u}\rVert=\sqrt{x^2+y^2+z^2}.
+\]
+\item Si $A(x_A,y_A,z_A)$ et $B(x_B,y_B,z_B)$, alors
+\[
+AB=\lVert\overrightarrow{AB}\rVert=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}.
+\]
+\end{itemize}
+\end{propriete}
+
+% [R195]
+\begin{defn}{Norme euclidienne dans \texorpdfstring{$\R^3$}{R3}}{R195}
+La \textbf{norme euclidienne} de $(x,y,z)\in\R^3$ est définie par
+\[
+\lVert(x,y,z)\rVert=\sqrt{x^2+y^2+z^2}.
+\]
+\end{defn}
+
+\subsubsection{Coordonnées cylindriques}
+
+Dans ce paragraphe, l'espace est muni d'un repère orthonormé direct $\mathcal{R}=(O,\vec{\imath},\vec{\jmath},\vec{k})$, et le plan $(Oxy)$ est orienté par $\vec{k}$.
+
+% [R196]
+\begin{defn}{Repère cylindrique}{R196}
+Soit $(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé direct de l'espace. Pour tout $\theta\in\R$, on pose
+\[
+\vec{u}_\theta=\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath}
+\quad\text{et}\quad
+\vec{v}_\theta=\cos\left(\theta+\frac{\pi}{2}\right)\vec{\imath}+\sin\left(\theta+\frac{\pi}{2}\right)\vec{\jmath}.
+\]
+Le quadruplet $(O,\vec{u}_\theta,\vec{v}_\theta,\vec{k})$ est un repère de l'espace, appelé \textbf{repère cylindrique}.
+\end{defn}
+
+% [R197]
+\begin{defn}{Coordonnées cylindriques d'un point}{R197}
+Soit $(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé direct de l'espace. On appelle \textbf{coordonnées cylindriques} d'un point $M$ de l'espace tout triplet de réels $(r,\theta,z)$ tel que $r\geqslant 0$ et
+\[
+\overrightarrow{OM}=r\,\vec{u}_\theta+z\vec{k}=r(\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath})+z\vec{k}.
+\]
+Lorsque $M$ n'est pas sur l'axe $(Oz)$, en notant $H$ le projeté orthogonal de $M$ sur le plan $(Oxy)$, cela revient à : $r=OH$, $\theta\equiv(\vec{\imath},\overrightarrow{OH})\ [2\pi]$ et $z$ est la cote de $M$.
+\end{defn}
+
+% [R197]
+\begin{encadre}{Remarque}
+Certaines définitions des coordonnées cylindriques acceptent $r$ réel quelconque.
+\end{encadre}
+
+% [R197]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p4-2.jpg}\\
+\textit{Coordonnées cylindriques $(r,\theta,z)$ de $M$ et projeté $H$ sur $(Oxy)$.}\end{center}
+
+% [R197]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p5-2.jpg}\\
+\textit{Cylindre et coordonnées cylindriques de $M$.}\end{center}
+
+% [R196,R197]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p3-2.jpg}\\
+\textit{Repère cylindrique et coordonnées $(r,\theta,z)$.}\end{center}
+
+% [R198]
+\begin{defn}{Distance à l'axe, longitude, cote}{R198}
+Si $(r,\theta,z)$ est un système de coordonnées cylindriques d'un point $M$, on dit que $r$ est la \textbf{distance à l'axe}, $\theta$ la \textbf{longitude} et $z$ la \textbf{cote}.
+\end{defn}
+
+% [R199]
+\begin{propriete}{Lien avec les coordonnées polaires}{R199}
+Soient $(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé direct, $M$ un point hors de l'axe $(Oz)$ et $H$ son projeté orthogonal sur le plan $(Oxy)$. Alors $M$ a pour coordonnées cylindriques $(r,\theta,z)$, où $z$ est la cote de $M$, si, et seulement si, $H$ a pour coordonnées polaires $(r,\theta)$ dans le plan $(Oxy)$ muni du repère orthonormé direct $(O,\vec{\imath},\vec{\jmath})$.
+\end{propriete}
+
+% [R200]
+\begin{propriete}{Point hors de l'axe \texorpdfstring{$(Oz)$}{(Oz)}}{R200}
+Soient $(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé direct et $M$ un point de coordonnées cartésiennes $(x,y,z)$ n'appartenant pas à l'axe $(Oz)$. Alors $M$ a pour coordonnées cylindriques $(r,\theta,z)$, où
+\[
+r=\sqrt{x^2+y^2},\qquad \cos\theta=\frac{x}{\sqrt{x^2+y^2}}\quad\text{et}\quad\sin\theta=\frac{y}{\sqrt{x^2+y^2}}.
+\]
+Le réel $r$ est unique, et l'angle $\theta$ est unique modulo $2\pi$ : c'est l'angle orienté $(\vec{\imath},\overrightarrow{OH})$ dans le plan $(Oxy)$, où $H$ est le projeté orthogonal de $M$ sur ce plan. Il y a donc unicité de $\theta$ dans $[0,2\pi[$.
+\end{propriete}
+
+% [R201]
+\begin{encadre}{Remarque}
+Si $M$ appartient à l'axe $(Oz)$, alors $M$ admet pour coordonnées cylindriques tout triplet de la forme $(0,\theta,z)$ avec $\theta\in\R$.
+\end{encadre}
+
+% [R202]
+\begin{encadre}{Remarque}
+Les coordonnées cylindriques d'un point $M$ hors de l'axe $(Oz)$ se lisent dans deux plans : le plan $(O,\vec{k},\overrightarrow{OM})$, où l'on voit le rayon $r=OH$ et la cote $z$, et le plan $(O,\vec{\imath},\vec{\jmath})$, où l'on voit le rayon $r$ et l'angle polaire $\theta$ de $H$.
+\end{encadre}
+
+% [R202]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p5-3.jpg}\\
+\textit{Dans le plan $(O,\vec{k},\overrightarrow{OM})$ : rayon $OH$ et cote $z$.}\end{center}
+
+% [R202]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p5-4.jpg}\\
+\textit{Dans le plan $(O,\vec{\imath},\vec{\jmath})$ : rayon et angle polaires de $H$.}\end{center}
+
+% [R203]
+\begin{propriete}{Des coordonnées cylindriques aux cartésiennes}{R203}
+Soient $(O,\vec{\imath},\vec{\jmath},\vec{k})$ un repère orthonormé direct et $M$ un point de coordonnées cartésiennes $(x,y,z)$ et de coordonnées cylindriques $(r,\theta,z)$. Alors
+\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z.
+\]
+\end{propriete}
+\renvoimethode{R203}{Passer des coordonnées cylindriques aux cartésiennes}
+
+% [R204]
+\renvoiexemple{R204}{Coordonnées cylindriques d'un point}
+
+% [R205]
+\begin{encadre}{Remarque}
+D'autres systèmes de coordonnées de l'espace (coordonnées cylindriques ou sphériques) trouvent leur utilité davantage en modélisation des phénomènes physiques, par exemple.
+\end{encadre}
+
+\subsection{Produit scalaire dans l'espace}
+
+\subsubsection{Définition et propriétés}
+
+% [R206]
+\begin{defn}{Produit scalaire de deux vecteurs de l'espace}{R206}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. On appelle \textbf{produit scalaire} de $\vec{u}$ et $\vec{v}$ le réel, noté $\vec{u}\cdot\vec{v}$, défini par
+\[
+\vec{u}\cdot\vec{v}=\begin{cases}\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\cos(\vec{u},\vec{v}) & \text{si $\vec{u}$ et $\vec{v}$ sont non nuls,}\\ 0 & \text{si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$,}\end{cases}
+\]
+où $(\vec{u},\vec{v})$ est l'angle géométrique entre $\vec{u}$ et $\vec{v}$ dans un plan vectoriel les contenant.
+\end{defn}
+
+% [R207]
+\begin{encadre}{Remarque}
+On a la même définition que dans le plan, car deux vecteurs de l'espace sont forcément coplanaires. Dans l'espace, le produit scalaire de deux vecteurs garde les mêmes propriétés que dans le plan.
+\end{encadre}
+
+% [R208]
+\begin{encadre}{Remarque}
+Pour tout vecteur $\vec{u}$ de l'espace, $\vec{u}\cdot\vec{u}=\lVert\vec{u}\rVert^2$.
+\end{encadre}
+
+% [R209]
+\begin{thm}{Orthogonalité et produit scalaire}{R209}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors $\vec{u}$ et $\vec{v}$ sont orthogonaux si, et seulement si, $\vec{u}\cdot\vec{v}=0$.
+\end{thm}
+
+% [R210]
+\begin{propriete}{Inégalité de Cauchy-Schwarz}{R210}
+Pour tous vecteurs $\vec{u}$ et $\vec{v}$ de l'espace,
+\[
+\lvert\vec{u}\cdot\vec{v}\rvert\leqslant\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert,
+\]
+avec égalité si, et seulement si, $\vec{u}$ et $\vec{v}$ sont colinéaires.
+\end{propriete}
+\principe{Partir de la définition du produit scalaire par le cosinus ; étudier quand $\lvert\cos\theta\rvert=1$.}
+\renvoipreuve{R210}
+
+% [R211]
+\begin{propriete}{Vecteurs positivement colinéaires}{R211}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors $\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert$ si, et seulement si, $\vec{u}$ et $\vec{v}$ sont \textbf{positivement colinéaires}, c'est-à-dire si, et seulement si,
+\[
+\exists\lambda\in\R_+,\quad\vec{u}=\lambda\vec{v}\ \text{ ou }\ \vec{v}=\lambda\vec{u}.
+\]
+\end{propriete}
+\principe{L'égalité équivaut, pour des vecteurs non nuls, à $\cos\theta=1$.}
+\renvoipreuve{R211}
+
+% [R212]
+\begin{prop}{Symétrie du produit scalaire}{R212}
+Pour tous vecteurs $\vec{u}$ et $\vec{v}$ de l'espace, $\vec{u}\cdot\vec{v}=\vec{v}\cdot\vec{u}$.
+\end{prop}
+\principe{Utiliser l'égalité des angles $(\vec{u},\vec{v})=(\vec{v},\vec{u})$.}
+\renvoipreuve{R212}
+
+% [R213]
+\begin{lemme}{Produit scalaire avec un vecteur porté par \texorpdfstring{$\vec{k}$}{k}}{R213}
+Soient $\vec{u}$ un vecteur de l'espace et $(\vec{\imath},\vec{\jmath},\vec{k})$ une base orthonormée directe de l'espace telle que $\vec{u}=\lVert\vec{u}\rVert\,\vec{k}$. Alors, pour tout vecteur $\vec{v}$ de coordonnées $(x,y,z)$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$,
+\[
+\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,z.
+\]
+\end{lemme}
+\principe{Traiter les cas nuls ; décomposer $\vec{v}$ selon $\vec{k}$ et un vecteur unitaire $\vec{w}$ du plan $(Oxy)$ ; en déduire $z=\lVert\vec{v}\rVert\cos\theta$.}
+\renvoipreuve{R213}
+
+% [R214]
+\begin{prop}{Bilinéarité du produit scalaire}{R214}
+Soient $\vec{u}$, $\vec{v}$, $\vec{w}$ trois vecteurs de l'espace et $(\lambda,\mu)\in\R^2$. Alors :
+\[
+\vec{u}\cdot(\lambda\vec{v}+\mu\vec{w})=\lambda(\vec{u}\cdot\vec{v})+\mu(\vec{u}\cdot\vec{w}),
+\]
+\[
+(\lambda\vec{u}+\mu\vec{v})\cdot\vec{w}=\lambda(\vec{u}\cdot\vec{w})+\mu(\vec{v}\cdot\vec{w}).
+\]
+En particulier, $\vec{u}\cdot(\vec{v}+\vec{w})=\vec{u}\cdot\vec{v}+\vec{u}\cdot\vec{w}$ et $(\lambda\vec{u})\cdot\vec{v}=\vec{u}\cdot(\lambda\vec{v})=\lambda(\vec{u}\cdot\vec{v})$.
+\end{prop}
+\principe{Choisir la base du lemme~\ref{e:R213} adaptée à $\vec{u}$ ; la première égalité résulte de la linéarité de la cote ; la seconde s'en déduit par symétrie.}
+\renvoipreuve{R214}
+
+% [R215]
+\begin{prop}{Norme d'une somme et formule de polarisation}{R215}
+Pour tous vecteurs $\vec{u}$ et $\vec{v}$ de l'espace :
+\[
+\lVert\vec{u}+\vec{v}\rVert^2=\lVert\vec{u}\rVert^2+\lVert\vec{v}\rVert^2+2\,\vec{u}\cdot\vec{v},
+\]
+\[
+\vec{u}\cdot\vec{v}=\frac{1}{2}\left(\lVert\vec{u}+\vec{v}\rVert^2-\lVert\vec{u}\rVert^2-\lVert\vec{v}\rVert^2\right)\quad\text{(\textbf{formule de polarisation}).}
+\]
+\end{prop}
+\principe{Développer $(\vec{u}+\vec{v})\cdot(\vec{u}+\vec{v})$ par bilinéarité et symétrie.}
+\renvoipreuve{R215}
+
+% [R216]
+\renvoiexemple{R216}{Autres identités sur les normes}
+
+% [R217]
+\begin{propriete}{Relation de Pythagore}{R217}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs de l'espace. Alors $\vec{u}$ et $\vec{v}$ sont orthogonaux si, et seulement si,
+\[
+\lVert\vec{u}+\vec{v}\rVert^2=\lVert\vec{u}\rVert^2+\lVert\vec{v}\rVert^2.
+\]
+\end{propriete}
+
+\subsubsection{Expression en coordonnées}
+
+% [R218]
+\begin{thm}{Produit scalaire en base orthonormée}{R218}
+Soient $(\vec{\imath},\vec{\jmath},\vec{k})$ une base orthonormée de l'espace et $\vec{u}$, $\vec{v}$ deux vecteurs de coordonnées respectives $(x,y,z)$ et $(x',y',z')$ dans cette base. Alors
+\[
+\vec{u}\cdot\vec{v}=xx'+yy'+zz'\qquad\text{et}\qquad\lVert\vec{u}\rVert=\sqrt{x^2+y^2+z^2}.
+\]
+\end{thm}
+\principe{Décomposer $\vec{u}$ et $\vec{v}$ dans la base, puis développer par bilinéarité et symétrie.}
+\renvoipreuve{R218}
+
+% [R219]
+\begin{corol}{Cosinus de l'angle de deux vecteurs}{R219}
+Soient $\vec{u}(x,y,z)$ et $\vec{v}(x',y',z')$ deux vecteurs non nuls de l'espace, dans une base orthonormée. Alors
+\[
+\cos(\vec{u},\vec{v})=\frac{\vec{u}\cdot\vec{v}}{\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert}=\frac{xx'+yy'+zz'}{\sqrt{x^2+y^2+z^2}\,\sqrt{x'^2+y'^2+z'^2}}.
+\]
+\end{corol}
+
+% [R220]
+\begin{thm}{Coordonnées dans une base orthonormée}{R220}
+Soient $(\vec{\imath},\vec{\jmath},\vec{k})$ une base orthonormée de l'espace et $\vec{u}$ un vecteur de l'espace. Alors
+\[
+\vec{u}=(\vec{u}\cdot\vec{\imath})\,\vec{\imath}+(\vec{u}\cdot\vec{\jmath})\,\vec{\jmath}+(\vec{u}\cdot\vec{k})\,\vec{k},
+\]
+c'est-à-dire que les coordonnées de $\vec{u}$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ sont $(\vec{u}\cdot\vec{\imath},\,\vec{u}\cdot\vec{\jmath},\,\vec{u}\cdot\vec{k})$.
+\end{thm}
+
+\subsubsection{Projection orthogonale d'un vecteur}
+
+% [R221]
+\begin{encadre}{Remarque}
+Les résultats qui suivent ne sont pas forcément à connaître par cœur, bien qu'ils soient indispensables en physique ou en SI. Il faut savoir qu'ils existent et savoir les retrouver si nécessaire.
+\end{encadre}
+
+% [R221]
+\begin{defn}{Projetés orthogonaux sur un plan et sur une droite}{R221}
+Dans l'espace, on peut projeter orthogonalement un vecteur sur un plan ou sur une droite. Si un plan $\mathcal{P}$ est donné, on peut construire une droite $\mathcal{D}$ orthogonale à $\mathcal{P}$ ; si c'est la droite $\mathcal{D}$ qui est donnée, on peut construire un plan $\mathcal{P}$ orthogonal à $\mathcal{D}$.
+
+Pour tout vecteur $\vec{u}$, il existe alors un unique couple de vecteurs $(\vec{v},\vec{w})$ tel que
+\[
+\vec{v}\in\mathcal{P},\quad\vec{w}\in\mathcal{D}\quad\text{et}\quad\vec{u}=\vec{v}+\vec{w}.
+\]
+On dit qu'on a décomposé $\vec{u}$ selon $\mathcal{P}$ et $\mathcal{D}$. Le vecteur $\vec{v}$ est le \textbf{projeté orthogonal} de $\vec{u}$ sur le plan $\mathcal{P}$, noté parfois $\vec{v}=p_{\mathcal{P}}(\vec{u})$. Le vecteur $\vec{w}$ est le projeté orthogonal de $\vec{u}$ sur la droite $\mathcal{D}$, noté parfois $\vec{w}=p_{\mathcal{D}}(\vec{u})$.
+\end{defn}
+
+% [R221]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p10-1.jpg}\\
+\textit{Décomposition $\vec{u}=\vec{v}+\vec{w}$ sur un plan $\mathcal{P}$ et une droite $\mathcal{D}$.}\end{center}
+
+% [R222]
+\begin{thm}{Linéarité de la projection orthogonale}{R222}
+L'application $p$ qui à un vecteur de l'espace associe son projeté orthogonal sur un plan (ou sur une droite) est appelée une \textbf{projection orthogonale} ; c'est une application linéaire : pour tous vecteurs $\vec{u}$ et $\vec{v}$ et tous réels $a$ et $b$,
+\[
+p(a\vec{u}+b\vec{v})=a\,p(\vec{u})+b\,p(\vec{v}).
+\]
+De façon équivalente : $p(\vec{u}+\vec{v})=p(\vec{u})+p(\vec{v})$ et $p(a\vec{u})=a\,p(\vec{u})$.
+\end{thm}
+
+% [R223]
+\begin{thm}{Projeté d'un vecteur sur un axe}{R223}
+Soient $\mathcal{D}$ un axe dirigé par un vecteur unitaire $\vec{\imath}$ et $p_{\mathcal{D}}$ la projection orthogonale sur $\mathcal{D}$.
+\begin{itemize}
+\item Pour tout vecteur $\vec{u}$, $p_{\mathcal{D}}(\vec{u})=(\vec{u}\cdot\vec{\imath})\,\vec{\imath}$.
+\item Pour tout vecteur $\vec{u}$ non nul \etapeajoutee{}, en notant $\theta=(\vec{\imath},\vec{u})$, on a $p_{\mathcal{D}}(\vec{u})=\lVert\vec{u}\rVert\cos\theta\,\vec{\imath}$.
+\end{itemize}
+\end{thm}
+
+% [R223]
+\begin{encadre}{Remarque}
+En mécanique, il est fondamental de savoir projeter un vecteur sur un axe. Si l'on construit un vecteur $\vec{\jmath}$ unitaire et orthogonal à $\vec{\imath}$, puis un vecteur $\vec{k}$ unitaire et orthogonal à $\vec{\imath}$ et à $\vec{\jmath}$, alors on obtient une base orthonormée $(\vec{\imath},\vec{\jmath},\vec{k})$.
+\end{encadre}
+
+% [R223]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p11-1.jpg}\\
+\textit{Projeté de $\vec{u}$ sur l'axe $\mathcal{D}$ dirigé par $\vec{\imath}$.}\end{center}

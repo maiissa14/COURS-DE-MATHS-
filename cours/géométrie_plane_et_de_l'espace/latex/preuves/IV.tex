@@ -1,0 +1,80 @@
+\partieannexe{IV}{Cercles et transformations vectorielles du plan}
+
+% [R141]
+\preuve{Proposition~\ref{e:R141}}{R141}
+Il suffit de montrer l'existence et l'unicité d'un point $\Omega$ à égale distance de $A$, $B$ et $C$, le cercle recherché étant alors le cercle de centre $\Omega$ et de rayon $R=\Omega A=\Omega B=\Omega C$.
+
+Un tel point $\Omega$ doit donc être sur la médiatrice du segment $[AB]$, et également sur la médiatrice du segment $[AC]$. Puisque les droites $(AB)$ et $(AC)$ sont non parallèles, ces médiatrices sont non parallèles donc se coupent en un unique point. Cela prouve l'unicité du centre $\Omega$, puis du rayon $R=\Omega A$ d'un tel cercle.
+
+Réciproquement, le point $\Omega$ intersection des médiatrices des segments $[AB]$ et $[AC]$ est alors à égale distance de $A$ et $B$ et à égale distance de $A$ et $C$, donc $\Omega A=\Omega B=\Omega C$, ce qui permet de conclure.
+\finpreuve
+
+% [R143]
+\preuve{Théorème~\ref{e:R143}}{R143}
+L'unique cercle $\mathcal{C}$ de diamètre $[AB]$ est celui de rayon $R=\dfrac{AB}{2}$ et dont le centre est le milieu $\Omega$ du segment $[AB]$. De plus, pour tout point $M$, on a :
+\[\begin{aligned}
+\overrightarrow{MA}\cdot\overrightarrow{MB}&=(\overrightarrow{M\Omega}+\overrightarrow{\Omega A})\cdot(\overrightarrow{M\Omega}+\overrightarrow{\Omega B})\\
+&=M\Omega^2+\overrightarrow{M\Omega}\cdot(\overrightarrow{\Omega A}+\overrightarrow{\Omega B})+\overrightarrow{\Omega A}\cdot\overrightarrow{\Omega B}.
+\end{aligned}\]
+Comme $\Omega$ est le milieu du segment $[AB]$, on a $\overrightarrow{\Omega A}+\overrightarrow{\Omega B}=\vec{0}$ et $\overrightarrow{\Omega A}\cdot\overrightarrow{\Omega B}=-R^2$.
+
+Donc, pour tout point $M$, on a :
+\[\overrightarrow{MA}\cdot\overrightarrow{MB}=M\Omega^2-R^2.\]
+Par suite, $M\in\mathcal{C}\iff\Omega M=R\iff\overrightarrow{MA}\cdot\overrightarrow{MB}=0$.
+\finpreuve
+
+% [R144]
+\preuve{Proposition~\ref{e:R144}}{R144}
+Pour tout point $M(x,y)$, on a :
+\[M\in\mathcal{C}\iff\Omega M=R\iff\Omega M^2=R^2\iff(x-x_\Omega)^2+(y-y_\Omega)^2=R^2.\]
+\finpreuve
+
+% [R147]
+\preuve{Propriété~\ref{e:R147}}{R147}
+Pour tout $(x,a)\in\R^2$, on a $x^2+ax=\left(x+\dfrac a2\right)^2-\dfrac{a^2}{4}$. L'équation $x^2+y^2+ax+by+c=0$ s'écrit donc encore
+\[\left(x+\frac a2\right)^2+\left(y+\frac b2\right)^2=\frac{a^2+b^2}{4}-c.\]
+Elle admet des solutions si, et seulement si, $\dfrac{a^2+b^2}{4}-c\geq 0$. L'ensemble des points vérifiant l'équation est alors :
+\begin{itemize}
+\item réduit au point de coordonnées $\left(-\dfrac a2,-\dfrac b2\right)$ si $\dfrac{a^2+b^2}{4}-c=0$ ;
+\item le cercle de centre $\Omega\left(-\dfrac a2,-\dfrac b2\right)$ et de rayon $\sqrt{\dfrac{a^2+b^2}{4}-c}$ si $\dfrac{a^2+b^2}{4}-c>0$.
+\end{itemize}
+\finpreuve
+
+% [R150]
+\preuve{Proposition~\ref{e:R150}}{R150}
+Un point $M(x,y)$ appartient au cercle de centre $\Omega$ et de rayon $R$ si, et seulement si, $\Omega M^2=R^2$, c'est-à-dire si, et seulement si,
+\[\left(\frac{x-x_\Omega}{R}\right)^2+\left(\frac{y-y_\Omega}{R}\right)^2=1,\]
+ce qui équivaut à l'existence d'un réel $t\in[0,2\pi[$ tel que
+\[x=x_\Omega+R\cos t\quad\text{et}\quad y=y_\Omega+R\sin t.\]
+\finpreuve
+
+% [R153]
+\preuve{Théorème~\ref{e:R153}}{R153}
+Rechercher les points d'intersection de $\mathcal{D}$ et $\mathcal{C}$ revient à déterminer les points de $\mathcal{D}$ dont la distance à $\Omega$ vaut $R$.
+
+\begin{enumerate}
+\item Si $d(\Omega,\mathcal{D})>R$, alors il n'y a évidemment aucun point d'intersection.
+\item Si $d=d(\Omega,\mathcal{D})<R$, alors, en appelant $H$ le projeté orthogonal de $\Omega$ sur $\mathcal{D}$, le théorème de Pythagore implique que, pour tout $M\in\mathcal{D}$, on a :
+\[\Omega M^2=\Omega H^2+HM^2.\]
+Les points d'intersection de $\mathcal{D}$ et $\mathcal{C}$ sont donc les points $M\in\mathcal{D}$ tels que $HM^2=R^2-d^2$, c'est-à-dire les deux points $H\pm\sqrt{R^2-d^2}\,\vec{u}$, où $\vec{u}$ est un vecteur directeur unitaire de $\mathcal{D}$.
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p18-1.jpg}\end{center}
+\begin{center}\textit{Le triangle $\Omega HM$, rectangle en $H$.}\end{center}
+\item Si $d(\Omega,\mathcal{D})=R$, alors il n'y a qu'un seul point $M$ de $\mathcal{D}$ tel que $\Omega M=R$ ; il s'agit du projeté orthogonal de $\Omega$ sur $\mathcal{D}$. La droite $\mathcal{D}$ est alors orthogonale à $(\Omega M)$.
+\end{enumerate}
+\finpreuve
+
+% [R155]
+\preuve{Théorème~\ref{e:R155}}{R155}
+La tangente en $M_0$ (définition~\ref{e:R154}) est dirigée par tout vecteur non nul orthogonal à $\overrightarrow{\Omega M_0}$. Ainsi, un point $M(x,y)$ appartient à la tangente à $\mathcal{C}$ en $M_0$ si, et seulement si,
+\[\overrightarrow{M_0M}\cdot\overrightarrow{\Omega M_0}=0,\quad\text{soit}\quad (x-x_0)(x_0-x_\Omega)+(y-y_0)(y_0-y_\Omega)=0.\]
+\finpreuve
+
+% [R158]
+\preuve{Propriété~\ref{e:R158}}{R158}
+Le problème d'intersection de $\mathcal{C}_1$ et $\mathcal{C}_2$ mène au système :
+\[\begin{cases}x^2+y^2-2a_1x-2b_1y+c_1=0\\ 2(a_2-a_1)x+2(b_2-b_1)y+c_1-c_2=0.\end{cases}\]
+Les deux cercles n'étant pas concentriques, on a $(a_2-a_1,b_2-b_1)\neq(0,0)$. La seconde équation est donc l'équation d'une droite $\mathcal{D}$ et l'on a :
+\[\mathcal{C}_1\cap\mathcal{C}_2=\mathcal{C}_1\cap\mathcal{D}=\mathcal{C}_2\cap\mathcal{D}.\]
+D'après le théorème~\ref{e:R153}, les cercles $\mathcal{C}_1$ et $\mathcal{C}_2$ ont donc $0$, $1$ ou $2$ points d'intersection, suivant que cette droite rencontre ou non chacun des deux cercles.
+\finpreuve

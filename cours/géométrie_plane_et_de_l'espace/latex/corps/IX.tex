@@ -1,0 +1,242 @@
+\section{Sphères et transformations vectorielles de l'espace}
+Cette partie étudie les sphères, leurs intersections, puis les rotations et les réflexions vectorielles de l'espace.
+
+\subsection{Sphères}
+
+\subsubsection{Définition et équations}
+
+% [R359]
+\begin{defn}{Sphère}{R359}
+Soient $\Omega$ un point de l'espace et $R$ un réel strictement positif. On appelle \textbf{sphère} de centre $\Omega$ et de rayon $R$ l'ensemble $\mathcal{S}$ des points $M$ de l'espace tels que $\Omega M=R$.
+\end{defn}
+
+% [R359]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p19-2.jpg}\end{center}
+\begin{center}\textit{La sphère de centre $\Omega$ et de rayon $R$.}\end{center}
+
+% [R359]
+\begin{encadre}{Remarque}
+Une sphère est l'ensemble des points équidistants d'un point, appelé centre de la sphère. Elle est donc définie par un point (son centre) et un réel (son rayon). Pour $R=0$, l'ensemble des points $M$ tels que $\Omega M=R$ est réduit au centre $\Omega$.
+\end{encadre}
+
+% [R360]
+\begin{defn}{Boule}{R360}
+Soient $\Omega$ un point de l'espace et $R\geq 0$. On appelle \textbf{boule} de centre $\Omega$ et de rayon $R$ l'ensemble des points $M$ de l'espace tels que $\Omega M\leq R$.
+
+On suppose que l'espace est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath},\vec{k})$ et que $\Omega(x_\Omega,y_\Omega,z_\Omega)$. Alors le point $M(x,y,z)$ appartient à la boule de centre $\Omega$ et de rayon $R$ si, et seulement si,
+\[(x-x_\Omega)^2+(y-y_\Omega)^2+(z-z_\Omega)^2\leq R^2.\]
+\end{defn}
+
+% [R361]
+\begin{prop}{Équation cartésienne réduite d'une sphère}{R361}
+On suppose que l'espace est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath},\vec{k})$. Soit $\mathcal{S}$ la sphère de centre $\Omega(x_\Omega,y_\Omega,z_\Omega)$ et de rayon $R>0$. Alors, pour tout point $M(x,y,z)$ de l'espace,
+\[\begin{aligned}
+M\in\mathcal{S} &\iff \Omega M^2=R^2\\
+&\iff (x-x_\Omega)^2+(y-y_\Omega)^2+(z-z_\Omega)^2=R^2.
+\end{aligned}\]
+Cette dernière équation s'appelle \textbf{équation (cartésienne) réduite} de la sphère $\mathcal{S}$.
+\end{prop}
+
+% [R362]
+\renvoiexemple{R362}{Sphère unité}
+
+% [R363]
+\begin{prop}{Équation cartésienne développée d'une sphère}{R363}
+On suppose que l'espace est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath},\vec{k})$. Alors toute sphère admet une équation cartésienne de la forme
+\[x^2+y^2+z^2+ax+by+cz+d=0,\]
+où $a$, $b$, $c$, $d$ sont des réels.
+
+Plus précisément, la sphère de centre $\Omega(x_\Omega,y_\Omega,z_\Omega)$ et de rayon $R>0$ admet pour équation
+\[x^2+y^2+z^2-2x_\Omega x-2y_\Omega y-2z_\Omega z+d=0\qquad\text{avec}\qquad d=x_\Omega^2+y_\Omega^2+z_\Omega^2-R^2.\]
+\end{prop}
+
+% [R364]
+\begin{prop}{Ensemble défini par une équation développée}{R364}
+On suppose que l'espace est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath},\vec{k})$. Soient $x_\Omega$, $y_\Omega$, $z_\Omega$ et $d$ des réels, et $\Omega(x_\Omega,y_\Omega,z_\Omega)$. On considère l'équation
+\[x^2+y^2+z^2-2x_\Omega x-2y_\Omega y-2z_\Omega z+d=0.\]
+Elle admet des solutions si, et seulement si, $x_\Omega^2+y_\Omega^2+z_\Omega^2-d\geq 0$. Plus précisément, l'ensemble des points $M(x,y,z)$ qui la vérifient est :
+\begin{itemize}
+\item vide si $d>x_\Omega^2+y_\Omega^2+z_\Omega^2$ ;
+\item réduit au point $\Omega$ si $d=x_\Omega^2+y_\Omega^2+z_\Omega^2$ ;
+\item la sphère de centre $\Omega$ et de rayon $\sqrt{x_\Omega^2+y_\Omega^2+z_\Omega^2-d}$ si $d<x_\Omega^2+y_\Omega^2+z_\Omega^2$.
+\end{itemize}
+Ainsi, pour tous réels $a$, $b$, $c$, $d$, l'ensemble des points $M(x,y,z)$ vérifiant $x^2+y^2+z^2+ax+by+cz+d=0$ est soit vide, soit un point, soit une sphère.
+\end{prop}
+\principe{\begin{enumerate}
+\item Regrouper les termes pour écrire l'équation sous forme canonique.
+\item Discuter selon le signe de $x_\Omega^2+y_\Omega^2+z_\Omega^2-d$.
+\end{enumerate}}
+\renvoipreuve{R364}
+
+% [R365]
+\renvoimethode{R365}{Reconnaître une sphère}
+% [R366]
+\renvoiexemple{R366}{Centre et rayon d'une sphère}
+
+% [R367]
+\begin{thm}{Sphère définie par un diamètre}{R367}
+On suppose que l'espace est muni d'un repère orthonormé. Soient $A$ et $B$ deux points de l'espace et $\mathcal{S}$ la sphère de diamètre $[AB]$. Alors, pour tout point $M$ de l'espace,
+\[M\in\mathcal{S}\iff\overrightarrow{MA}\cdot\overrightarrow{MB}=0.\]
+\end{thm}
+
+% [R367]
+Le produit scalaire permet ainsi de trouver l'équation cartésienne d'une sphère dont on connaît un diamètre.
+
+% [R368]
+\renvoimethode{R368}{Déterminer une équation de sphère}
+
+\subsubsection{Sphère et plan, sphère et droite}
+
+% [R369]
+\begin{thm}{Intersection d'une sphère et d'un plan}{R369}
+Soient $\mathcal{S}$ une sphère de centre $\Omega$ et de rayon $R>0$, $\mathcal{P}$ un plan de l'espace et $H$ le projeté orthogonal de $\Omega$ sur $\mathcal{P}$. Alors :
+\begin{itemize}
+\item si $d(\Omega,\mathcal{P})>R$, alors $\mathcal{P}\cap\mathcal{S}=\varnothing$ ;
+\item si $d(\Omega,\mathcal{P})=R$, alors $\mathcal{P}\cap\mathcal{S}=\{H\}$ ;
+\item si $d(\Omega,\mathcal{P})<R$, alors $\mathcal{P}\cap\mathcal{S}$ est le cercle inclus dans le plan $\mathcal{P}$, de centre $H$ et de rayon $\rho=\sqrt{R^2-d^2(\Omega,\mathcal{P})}$.
+\end{itemize}
+Dans ce dernier cas, le centre du cercle est donc le projeté orthogonal de $\Omega$ sur $\mathcal{P}$, et son rayon $\rho$ vérifie la relation de Pythagore $R^2=\rho^2+d(\Omega,\mathcal{P})^2$.
+\end{thm}
+\principe{\begin{enumerate}
+\item Pour $M\in\mathcal{P}$, écrire le théorème de Pythagore dans le triangle $\Omega HM$.
+\item En déduire que $M\in\mathcal{S}$ si, et seulement si, $HM^2=R^2-d^2(\Omega,\mathcal{P})$.
+\item Discuter selon le signe du second membre.
+\end{enumerate}}
+\renvoipreuve{R369}
+
+% [R369]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p18-1.jpg}\end{center}
+\begin{center}\textit{Coupe de la sphère par un plan : le triangle $\Omega HM$.}\end{center}
+
+% [R370]
+\begin{defn}{Plan tangent à une sphère}{R370}
+Soit $\mathcal{S}$ une sphère de centre $\Omega$ et de rayon $R>0$.
+
+Lorsque l'intersection d'un plan $\mathcal{P}$ et de la sphère $\mathcal{S}$ est réduite à un point $A$, ce qui est le cas lorsque $d(\Omega,\mathcal{P})=R$, on dit que le plan $\mathcal{P}$ est \textbf{tangent} à la sphère $\mathcal{S}$ en $A$.
+
+Soit $A$ un point de $\mathcal{S}$. Le \textbf{plan tangent en $A$} à $\mathcal{S}$ est le plan passant par $A$ et de vecteur normal $\overrightarrow{A\Omega}$.
+\end{defn}
+
+% [R370]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p24-4.jpg}\end{center}
+\begin{center}\textit{Le plan tangent en $A$ à la sphère de centre $\Omega$.}\end{center}
+
+% [R371]
+\begin{prop}{Plan tangent et produit scalaire}{R371}
+Soient $\mathcal{S}$ une sphère de centre $\Omega$, $A$ un point de $\mathcal{S}$ et $\mathcal{P}$ le plan tangent à $\mathcal{S}$ en $A$. Alors, pour tout point $M$ de l'espace,
+\[M\in\mathcal{P}\iff\overrightarrow{AM}\cdot\overrightarrow{A\Omega}=0.\]
+\end{prop}
+
+% [R372]
+\begin{prop}{Intersection d'une sphère et d'une droite}{R372}
+Soient $\mathcal{S}$ une sphère de centre $\Omega$ et de rayon $R>0$, et $\mathcal{D}$ une droite de l'espace.
+\begin{itemize}
+\item Si $d(\Omega,\mathcal{D})=R$, alors $\mathcal{D}$ coupe $\mathcal{S}$ en un seul point $M$ : on dit que $\mathcal{D}$ est \textbf{tangente} à $\mathcal{S}$ en $M$.
+\item Si $d(\Omega,\mathcal{D})<R$, alors $\mathcal{D}$ coupe $\mathcal{S}$ en deux points distincts.
+\item Si $d(\Omega,\mathcal{D})>R$, alors $\mathcal{D}$ ne coupe pas $\mathcal{S}$.
+\end{itemize}
+\end{prop}
+
+% [R373]
+\begin{encadre}{Remarque}
+Lorsque le plan $\mathcal{P}$ (respectivement la droite $\mathcal{D}$) est tangent à $\mathcal{S}$, le point de tangence est le projeté orthogonal de $\Omega$ sur $\mathcal{P}$ (respectivement sur $\mathcal{D}$).
+\end{encadre}
+
+% [R374]
+\renvoiexemple{R374}{Plans et droites à paramètre face à une sphère}
+% [R375]
+\renvoiexemple{R375}{Sphère tangente à deux droites non coplanaires}
+
+\subsubsection{Intersection de deux sphères}
+
+% [R376]
+\begin{thm}{Intersection de deux sphères}{R376}
+Soient $\mathcal{S}_1$ et $\mathcal{S}_2$ deux sphères de centres respectifs $\Omega_1$ et $\Omega_2$ et de rayons respectifs $R_1>0$ et $R_2>0$.
+\begin{itemize}
+\item Si les deux sphères sont concentriques, c'est-à-dire si $\Omega_1=\Omega_2$, alors elles sont confondues lorsque $R_1=R_2$, et d'intersection vide sinon.
+\item Si $\Omega_1\neq\Omega_2$, alors $\mathcal{S}_1\cap\mathcal{S}_2$ est :
+\begin{itemize}
+\item un point si $\Omega_1\Omega_2=R_1+R_2$ ou $\Omega_1\Omega_2=\lvert R_1-R_2\rvert$ (cas de tangence) ;
+\item un cercle si $\lvert R_1-R_2\rvert<\Omega_1\Omega_2<R_1+R_2$ ;
+\item vide sinon.
+\end{itemize}
+\end{itemize}
+\end{thm}
+\principe{\begin{enumerate}
+\item Choisir un repère orthonormé centré en $\Omega_1$ dans lequel $\Omega_2$ a pour coordonnées $(d,0,0)$.
+\item Soustraire les équations des deux sphères pour obtenir l'équation d'un plan.
+\item Se ramener à l'intersection d'une sphère et d'un plan.
+\end{enumerate}}
+\renvoipreuve{R376}
+
+% [R376]
+\begin{encadre}{Remarque}
+L'intersection d'une sphère avec un plan ou avec une autre sphère peut donner l'ensemble vide, un singleton (en cas de tangence) ou un cercle, selon les mêmes configurations que pour les intersections de cercles et de droites, ou de deux cercles, dans le plan.
+\end{encadre}
+
+\subsection{Transformations vectorielles de l'espace}
+
+\subsubsection{Rotations}
+
+% [R377]
+\begin{defn}{Rotation vectorielle de l'espace}{R377}
+Soient $\mathcal{D}$ une droite vectorielle (c'est-à-dire passant par $O$) dirigée par $\vec{K}$ et $\theta\in\R$. On note $p$ la projection orthogonale sur le plan vectoriel $\mathcal{P}$ orthogonal à $\vec{K}$, et $r_\theta$ la rotation vectorielle d'angle $\theta$ dans ce plan.
+
+On appelle \textbf{rotation vectorielle d'axe $\mathcal{D}$ orienté par $\vec{K}$ et d'angle $\theta$} l'application $r$ de l'espace qui à un vecteur $\vec{u}$ associe le vecteur
+\[\vec{v}=r(\vec{u})=r_\theta\bigl(p(\vec{u})\bigr)+\vec{u}-p(\vec{u}).\]
+\end{defn}
+
+% [R377]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p13-1.jpg}\end{center}
+\begin{center}\textit{Rotation d'axe $\mathcal{D}$ orienté par $\vec{K}$ et d'angle $\theta$.}\end{center}
+
+% [R378]
+\begin{prop}{Matrice d'une rotation}{R378}
+Soient $\mathcal{D}$ une droite vectorielle dirigée et orientée par un vecteur unitaire $\vec{K}$, $\theta\in\R$ et $r$ la rotation vectorielle d'axe $\mathcal{D}$ et d'angle $\theta$. Soit $\vec{u}$ un vecteur de coordonnées $(x,y,z)$ dans une base orthonormée directe $\mathcal{B}=(\vec{I},\vec{J},\vec{K})$. Alors l'image de $\vec{u}$ par $r$ est le vecteur $\vec{v}$ de coordonnées $(x',y',z')$ vérifiant
+\[\begin{pmatrix}x'\\y'\\z'\end{pmatrix}=R_\theta\times\begin{pmatrix}x\\y\\z\end{pmatrix}\qquad\text{avec}\qquad R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.\]
+La matrice $R_\theta$ s'appelle \textbf{matrice de la rotation} $r$ dans la base $\mathcal{B}$.
+\end{prop}
+
+% [R379]
+\begin{propriete}{Conservation des longueurs et des angles par les rotations}{R379}
+Les rotations vectorielles de l'espace possèdent les mêmes propriétés que les rotations vectorielles du plan : elles conservent les longueurs et les mesures d'angles.
+\end{propriete}
+
+% [R380]
+\begin{propriete}{Produit et inverse de matrices de rotation}{R380}
+Pour tous $\theta,\theta'\in\R$, on a $R_\theta\times R_{\theta'}=R_{\theta+\theta'}$. De plus, pour tout $\theta\in\R$, la matrice $R_\theta$ est inversible et $R_\theta^{-1}=R_{-\theta}$.
+\end{propriete}
+
+\subsubsection{Réflexions}
+
+% [R381]
+\begin{defn}{Réflexion vectorielle}{R381}
+Soient $\mathcal{P}$ un plan vectoriel de l'espace et $p$ la projection orthogonale sur $\mathcal{P}$. On appelle \textbf{réflexion vectorielle}, ou \textbf{symétrie vectorielle} par rapport au plan $\mathcal{P}$, l'application $s$ de l'espace qui à un vecteur $\vec{u}$ associe le vecteur
+\[\vec{v}=s(\vec{u})=2p(\vec{u})-\vec{u}.\]
+\end{defn}
+
+% [R381]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p14-1.jpg}\end{center}
+\begin{center}\textit{Réflexion par rapport au plan $\mathcal{P}$ : les vecteurs $\vec{u}$, $p(\vec{u})$ et $s(\vec{u})$.}\end{center}
+
+% [R382]
+\begin{prop}{Matrice d'une réflexion}{R382}
+Soit $s$ la réflexion vectorielle par rapport au plan vectoriel $\mathcal{P}$ de vecteur normal unitaire\etapeajoutee{} $\vec{K}$. Soit $\vec{u}$ un vecteur de coordonnées $(x,y,z)$ dans une base orthonormée directe $\mathcal{B}=(\vec{I},\vec{J},\vec{K})$. Alors l'image de $\vec{u}$ par $s$ est le vecteur $\vec{v}=s(\vec{u})$ de coordonnées $(x',y',z')$ vérifiant
+\[\begin{pmatrix}x'\\y'\\z'\end{pmatrix}=S\times\begin{pmatrix}x\\y\\z\end{pmatrix}\qquad\text{avec}\qquad S=\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}.\]
+La matrice $S$ s'appelle \textbf{matrice de la réflexion} $s$ dans la base $\mathcal{B}$.
+\end{prop}
+
+% [R383]
+\begin{propriete}{Conservation des longueurs et des angles par les réflexions}{R383}
+Les réflexions vectorielles de l'espace possèdent les mêmes propriétés que les symétries vectorielles du plan : elles conservent les longueurs et les mesures d'angles géométriques.
+\end{propriete}
+
+% [R384]
+\begin{propriete}{Inverse de la matrice d'une réflexion}{R384}
+La matrice $S$ d'une réflexion est inversible et $S^{-1}=S$.
+\end{propriete}
+
+% [R385]
+\begin{encadre}{Remarque}
+La symétrie orthogonale par rapport à la droite vectorielle $\mathcal{D}$ passant par $O$ et dirigée par $\vec{K}$ correspond à la rotation d'axe $\mathcal{D}$ et d'angle $\pi$.
+\end{encadre}

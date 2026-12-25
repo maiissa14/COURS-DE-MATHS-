@@ -1,0 +1,35 @@
+\partieannexe{VI}{Produit vectoriel et produit mixte dans l'espace orienté}
+
+% [R255]
+\exemple{Produit mixte avec un vecteur répété}{R255}
+Soient $\vec{u}$ et $\vec{v}$ deux vecteurs. Alors :
+\[
+[\vec{u},\vec{u},\vec{v}]=[\vec{u},\vec{v},\vec{u}]=[\vec{v},\vec{u},\vec{u}]=0.
+\]
+En effet, $\vec{u}\wedge\vec{u}=\vec{0}$ et le vecteur $\vec{u}$ est orthogonal aux vecteurs $\vec{u}\wedge\vec{v}$ et $\vec{v}\wedge\vec{u}$.
+
+% [R256]
+\exemple{Produit mixte d'une base orthonormée directe}{R256}
+Si $(\vec{\imath},\vec{\jmath},\vec{k})$ est une base orthonormée directe de l'espace, alors :
+\[
+[\vec{\imath},\vec{\jmath},\vec{k}]=(\vec{\imath}\wedge\vec{\jmath})\cdot\vec{k}=\vec{k}\cdot\vec{k}=\lVert\vec{k}\rVert^2=1.
+\]
+
+% [R270]
+\exemple{Équation avec un déterminant d'ordre trois}{R270}
+Résolvons dans $\R$ l'équation d'inconnue $\lambda$ :
+\[
+\begin{vmatrix}1&2&\lambda\\ 0&\lambda&2\\ -\lambda&-1&1\end{vmatrix}=0.
+\]
+On obtient, en fonction de $\lambda$ :
+\[
+\begin{vmatrix}1&2&\lambda\\ 0&\lambda&2\\ -\lambda&-1&1\end{vmatrix}=\lambda^3-3\lambda+2.
+\]
+Une solution évidente est $\lambda=1$. On factorise par $(\lambda-1)$ :
+\[
+\lambda^3-3\lambda+2=(\lambda-1)(\lambda^2+\lambda-2)=(\lambda-1)^2(\lambda+2).
+\]
+L'équation admet exactement deux solutions réelles (dont une solution double) :
+\[
+\lambda=1\qquad\text{et}\qquad\lambda=-2.
+\]

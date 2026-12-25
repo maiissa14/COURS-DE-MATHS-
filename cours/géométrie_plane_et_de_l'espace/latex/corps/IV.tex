@@ -1,0 +1,340 @@
+\section{Cercles et transformations vectorielles du plan}
+
+On étudie les cercles du plan, leurs équations et leurs intersections, puis les rotations et les symétries vectorielles du plan.
+
+\subsection{Cercles}
+
+\subsubsection{Définition et données déterminant un cercle}
+
+% [R137]
+\begin{defn}{Cercle}{R137}
+Soient $\Omega$ un point du plan et $R$ un réel strictement positif. On appelle \textbf{cercle de centre $\Omega$ et de rayon $R$} l'ensemble des points $M$ du plan tels que $\Omega M=R$. On le note $\mathcal{C}(\Omega,R)$ :
+\[\mathcal{C}(\Omega,R)=\{M \text{ point du plan} \mid \Omega M=R\}.\]
+\end{defn}
+
+% [R137]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-1.jpg}\end{center}
+\begin{center}\textit{Cercle de centre $\Omega$ et de rayon $R$.}\end{center}
+
+% [R137]
+\begin{encadre}{Remarque}
+Pour $R=0$, l'ensemble des points $M$ tels que $\Omega M=R$ est réduit au centre $\Omega$.
+\end{encadre}
+
+% [R138]
+\begin{defn}{Diamètre d'un cercle}{R138}
+On appelle \textbf{diamètre} du cercle $\mathcal{C}(\Omega,R)$ tout segment d'extrémités deux points du cercle symétriques par rapport à $\Omega$, c'est-à-dire tout segment $[AB]$ pour lequel il existe un vecteur $\vec{u}$ unitaire tel que $A=\Omega-R\vec{u}$ et $B=\Omega+R\vec{u}$.
+\end{defn}
+
+% [R137,R138]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-4.jpg}\end{center}
+\begin{center}\textit{Le cercle $\mathcal{C}(\Omega,R)$ et un diamètre $[AB]$.}\end{center}
+
+% [R139]
+\begin{defn}{Disque}{R139}
+Soient $\Omega$ un point du plan et $R\geq 0$. On appelle \textbf{disque de centre $\Omega$ et de rayon $R$} l'ensemble des points $M$ du plan tels que $\Omega M\leq R$.
+
+Si le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$ et si $\Omega(x_\Omega,y_\Omega)$, alors un point $M(x,y)$ appartient à ce disque si, et seulement si,
+\[(x-x_\Omega)^2+(y-y_\Omega)^2\leq R^2.\]
+\end{defn}
+
+% [R140]
+\begin{prop}{Données qui déterminent un cercle}{R140}
+Un cercle $\mathcal{C}$ est entièrement et uniquement déterminé par la donnée de son centre et de son rayon, ou d'un de ses diamètres $[AB]$, ou encore de trois de ses points distincts \etapeajoutee.
+\end{prop}
+
+% [R141]
+\begin{prop}{Cercle circonscrit à un triangle}{R141}
+Par trois points non alignés $A$, $B$, $C$ passe un et un seul cercle, appelé \textbf{cercle circonscrit} au triangle $ABC$.
+\end{prop}
+
+% [R141]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p14-1.jpg}\end{center}
+\begin{center}\textit{Le cercle circonscrit et les médiatrices de deux côtés.}\end{center}
+
+% [R141]
+\principe{Il suffit de montrer l'existence et l'unicité d'un point $\Omega$ à égale distance de $A$, $B$ et $C$. Un tel point est nécessairement l'intersection des médiatrices de $[AB]$ et de $[AC]$, et réciproquement ce point d'intersection convient.}
+\renvoipreuve{R141}
+
+% [R142]
+\begin{propriete}{Cercle circonscrit à un triangle rectangle}{R142}
+\begin{itemize}
+\item Si $AMB$ est un triangle rectangle en $M$, alors il existe un unique cercle passant par $A$, $M$ et $B$ : c'est le cercle de diamètre $[AB]$ (le cercle circonscrit au triangle $AMB$).
+\item Réciproquement, si $\mathcal{C}$ est un cercle de diamètre $[AB]$, alors pour tout point $M\in\mathcal{C}$ distinct de $A$ et de $B$ \etapeajoutee, le triangle $AMB$ est rectangle en $M$.
+\end{itemize}
+\end{propriete}
+
+% [R143]
+\begin{thm}{Cercle défini par un diamètre}{R143}
+Soient $A$ et $B$ deux points distincts du plan. Il existe un unique cercle $\mathcal{C}$ de diamètre $[AB]$ ; il s'agit de l'ensemble des points $M$ du plan tels que $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$. Autrement dit, pour tout point $M$ du plan,
+\[M\in\mathcal{C}\iff\overrightarrow{MA}\cdot\overrightarrow{MB}=0.\]
+\end{thm}
+
+% [R143]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-1.jpg}\end{center}
+\begin{center}\textit{Cercle de diamètre $[AB]$ : angle droit en $M$.}\end{center}
+
+% [R143]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-2.jpg}\end{center}
+\begin{center}\textit{Un point $M$ du cercle de diamètre $[AB]$.}\end{center}
+
+% [R143]
+\begin{encadre}{Remarque}
+On peut écrire indifféremment $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$ ou bien $\overrightarrow{AM}\cdot\overrightarrow{BM}=0$. L'utilisation du produit scalaire permet de trouver l'équation cartésienne d'un cercle dont on connaît un diamètre.
+\end{encadre}
+
+% [R143]
+\principe{Le cercle de diamètre $[AB]$ a pour centre le milieu $\Omega$ de $[AB]$ et pour rayon $R=\frac{AB}{2}$. En introduisant $\Omega$ par la relation de Chasles, on obtient $\overrightarrow{MA}\cdot\overrightarrow{MB}=M\Omega^2-R^2$.}
+\renvoipreuve{R143}
+
+\subsubsection{Équations et paramétrage}
+
+% [R144]
+\begin{prop}{Équation cartésienne réduite d'un cercle}{R144}
+Le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$. Soient $\Omega(x_\Omega,y_\Omega)$ un point et $R>0$. Un point $M(x,y)$ appartient au cercle $\mathcal{C}$ de centre $\Omega$ et de rayon $R$ si, et seulement si,
+\[(x-x_\Omega)^2+(y-y_\Omega)^2=R^2.\]
+Cette équation s'appelle l'\textbf{équation (cartésienne) réduite} du cercle $\mathcal{C}$.
+\end{prop}
+
+% [R144]
+\principe{On traduit l'appartenance au cercle par $\Omega M=R$, puis on élève au carré et on exprime $\Omega M^2$ en coordonnées.}
+\renvoipreuve{R144}
+
+% [R145]
+\renvoiexemple{R145}{Équation du cercle unité}
+
+% [R146]
+\begin{propriete}{Équation cartésienne développée d'un cercle}{R146}
+Le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$. Tout cercle admet une équation cartésienne de la forme
+\[x^2+y^2+ax+by+c=0,\qquad (a,b,c)\in\R^3.\]
+Plus précisément, pour le cercle $\mathcal{C}$ de centre $\Omega(x_\Omega,y_\Omega)$ et de rayon $R>0$ et pour tout point $M(x,y)$ :
+\[\begin{aligned}
+M\in\mathcal{C}&\iff \Omega M^2=R^2\\
+&\iff x^2+y^2-2x_\Omega x-2y_\Omega y+\left(x_\Omega^2+y_\Omega^2-R^2\right)=0.
+\end{aligned}\]
+\end{propriete}
+
+% [R147]
+\begin{propriete}{Réciproque : ensemble vide, point ou cercle}{R147}
+Le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$. Soit $(a,b,c)\in\R^3$. L'ensemble des points $M(x,y)$ vérifiant
+\[x^2+y^2+ax+by+c=0\]
+est soit vide, soit un point, soit un cercle. Plus précisément :
+\begin{itemize}
+\item si $\dfrac{a^2+b^2}{4}-c<0$, il est vide ;
+\item si $\dfrac{a^2+b^2}{4}-c=0$, il est réduit au point de coordonnées $\left(-\dfrac a2,-\dfrac b2\right)$ ;
+\item si $\dfrac{a^2+b^2}{4}-c>0$, c'est le cercle de centre $\Omega\left(-\dfrac a2,-\dfrac b2\right)$ et de rayon $\sqrt{\dfrac{a^2+b^2}{4}-c}$.
+\end{itemize}
+\end{propriete}
+
+% [R147]
+\principe{On met les termes en $x$ et en $y$ sous forme canonique, puis on discute suivant le signe du second membre.}
+\renvoipreuve{R147}
+
+% [R148]
+\renvoimethode{R148}{Reconnaître l'équation cartésienne d'un cercle}
+
+% [R149]
+\renvoiexemple{R149}{Lieu des points vérifiant $x^2+y^2=x+y$}
+
+% [R150]
+\begin{prop}{Paramétrage d'un cercle}{R150}
+Le plan est muni d'un repère orthonormé direct $(O,\vec{\imath},\vec{\jmath})$. Soient $\Omega(x_\Omega,y_\Omega)$ un point et $R>0$. Un point $M(x,y)$ appartient au cercle $\mathcal{C}(\Omega,R)$ si, et seulement si, il existe $t\in\R$ (on peut se limiter à $t\in[0,2\pi[$) tel que
+\[\begin{cases}x=x_\Omega+R\cos t\\ y=y_\Omega+R\sin t.\end{cases}\]
+On dit que ce système est un \textbf{paramétrage} (une représentation paramétrique) du cercle $\mathcal{C}(\Omega,R)$.
+\end{prop}
+
+% [R150]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-2.jpg}\end{center}
+\begin{center}\textit{Paramétrage d'un cercle par l'angle.}\end{center}
+
+% [R150]
+\principe{On écrit $\Omega M^2=R^2$, on divise par $R^2$ pour obtenir une somme de deux carrés égale à $1$, puis on introduit un angle.}
+\renvoipreuve{R150}
+
+% [R151]
+\renvoimethode{R151}{Déterminer l'équation cartésienne d'un cercle}
+
+% [R152]
+\renvoiexemple{R152}{Équation du cercle de diamètre $[AB]$}
+
+\subsubsection{Droite et cercle, tangente}
+
+% [R153]
+\begin{thm}{Positions relatives d'une droite et d'un cercle}{R153}
+Soient $\mathcal{C}$ le cercle de centre $\Omega$ et de rayon $R>0$, et $\mathcal{D}$ une droite du plan.
+\begin{enumerate}
+\item Si $d(\Omega,\mathcal{D})>R$, alors $\mathcal{D}\cap\mathcal{C}=\varnothing$.
+\item Si $d(\Omega,\mathcal{D})<R$, alors $\mathcal{D}$ et $\mathcal{C}$ ont deux points d'intersection distincts.
+\item Si $d(\Omega,\mathcal{D})=R$, alors $\mathcal{D}\cap\mathcal{C}$ est réduit à un point, le projeté orthogonal de $\Omega$ sur $\mathcal{D}$.
+\end{enumerate}
+\end{thm}
+
+% [R153]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-3.jpg}\end{center}
+\begin{center}\textit{Droite extérieure au cercle : $d(\Omega,\mathcal{D})>R$.}\end{center}
+
+% [R153]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-4.jpg}\end{center}
+\begin{center}\textit{Droite sécante au cercle : $d(\Omega,\mathcal{D})<R$.}\end{center}
+
+% [R153,R154]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-5.jpg}\end{center}
+\begin{center}\textit{Droite tangente au cercle : $d(\Omega,\mathcal{D})=R$.}\end{center}
+
+% [R153]
+\principe{On cherche les points de $\mathcal{D}$ dont la distance à $\Omega$ vaut $R$. On introduit le projeté orthogonal $H$ de $\Omega$ sur $\mathcal{D}$ et on applique le théorème de Pythagore.}
+\renvoipreuve{R153}
+\renvoimethode{R153}{Déterminer l'intersection d'une droite et d'un cercle}
+
+% [R154]
+\begin{defn}{Tangente à un cercle}{R154}
+Soit $\mathcal{C}$ un cercle de centre $\Omega$ et de rayon $R>0$. Lorsqu'une droite $\mathcal{D}$ est telle que $\mathcal{D}\cap\mathcal{C}$ est réduit à un point $A$, on dit que $\mathcal{D}$ est \textbf{tangente} à $\mathcal{C}$ en $A$.
+
+Pour un point $A$ de $\mathcal{C}$, la \textbf{tangente} au cercle $\mathcal{C}$ en $A$ est la droite passant par $A$ et perpendiculaire à $(\Omega A)$.
+\end{defn}
+
+% [R155]
+\begin{thm}{Équation de la tangente en un point d'un cercle}{R155}
+Le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$. Soient $\mathcal{C}$ un cercle de centre $\Omega(x_\Omega,y_\Omega)$ et de rayon $R>0$, et $M_0(x_0,y_0)$ un point de $\mathcal{C}$. Un point $M(x,y)$ appartient à la tangente à $\mathcal{C}$ en $M_0$ si, et seulement si, $\overrightarrow{M_0M}\cdot\overrightarrow{\Omega M_0}=0$, soit
+\[(x-x_0)(x_0-x_\Omega)+(y-y_0)(y_0-y_\Omega)=0.\]
+\end{thm}
+
+% [R155]
+\principe{La tangente en $M_0$ est dirigée par les vecteurs non nuls orthogonaux à $\overrightarrow{\Omega M_0}$ : on traduit cette orthogonalité par un produit scalaire nul.}
+\renvoipreuve{R155}
+
+% [R156]
+\renvoiexemple{R156}{Trois droites et un cercle}
+
+\subsubsection{Intersection de deux cercles}
+
+% [R157]
+\begin{propriete}{Cercles concentriques}{R157}
+Si deux cercles sont \textbf{concentriques}, c'est-à-dire s'ils ont le même centre, alors ils sont confondus ou disjoints, suivant que leurs rayons sont égaux ou non.
+\end{propriete}
+
+% [R158]
+\begin{propriete}{Intersection de deux cercles non concentriques}{R158}
+Le plan est muni d'un repère orthonormé $(O,\vec{\imath},\vec{\jmath})$. Soient $\mathcal{C}_1$ et $\mathcal{C}_2$ deux cercles non concentriques, d'équations respectives
+\[x^2+y^2-2a_1x-2b_1y+c_1=0 \quad\text{et}\quad x^2+y^2-2a_2x-2b_2y+c_2=0.\]
+Alors l'équation
+\[2(a_2-a_1)x+2(b_2-b_1)y+c_1-c_2=0\]
+est celle d'une droite $\mathcal{D}$ telle que
+\[\mathcal{C}_1\cap\mathcal{C}_2=\mathcal{C}_1\cap\mathcal{D}=\mathcal{C}_2\cap\mathcal{D}.\]
+Les cercles $\mathcal{C}_1$ et $\mathcal{C}_2$ ont donc $0$, $1$ ou $2$ points d'intersection, suivant que cette droite rencontre ou non chacun des deux cercles.
+\end{propriete}
+
+% [R158]
+\principe{On soustrait les deux équations : on obtient l'équation d'une droite, puisque les centres sont distincts. On est ainsi ramené à l'intersection d'une droite et d'un cercle.}
+\renvoipreuve{R158}
+
+% [R159]
+\begin{encadre}{Remarque}
+Dans le cas où $\mathcal{C}_1$ et $\mathcal{C}_2$ ont deux points d'intersection $A$ et $B$, on a $\mathcal{D}=(AB)$.
+\end{encadre}
+
+% [R158,R159]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p16-1.jpg}\end{center}
+\begin{center}\textit{Deux cercles sécants en $A$ et $B$, et la droite $\mathcal{D}=(AB)$.}\end{center}
+
+% [R160]
+\begin{defn}{Cercles tangents}{R160}
+Lorsque deux cercles non concentriques $\mathcal{C}_1$ et $\mathcal{C}_2$ ont un unique point d'intersection, la droite $\mathcal{D}$ de la propriété~\ref{e:R158} est tangente à $\mathcal{C}_1$ et à $\mathcal{C}_2$. On dit alors que les deux cercles sont \textbf{tangents}.
+\end{defn}
+
+% [R161]
+\begin{propriete}{Position de deux cercles selon la distance des centres}{R161}
+Soient $\mathcal{C}_1(\Omega_1,R_1)$ et $\mathcal{C}_2(\Omega_2,R_2)$ deux cercles du plan de centres distincts \etapeajoutee. Pour déterminer $\mathcal{C}_1\cap\mathcal{C}_2$, on calcule la distance $\Omega_1\Omega_2$.
+\begin{itemize}
+\item Si $\Omega_1\Omega_2<\lvert R_2-R_1\rvert$, l'intersection des deux cercles est vide et l'un des deux cercles est à l'intérieur de l'autre.
+\item Si $\Omega_1\Omega_2=\lvert R_2-R_1\rvert$, les deux cercles sont tangents intérieurement.
+\item Si $\lvert R_2-R_1\rvert<\Omega_1\Omega_2<R_1+R_2$, les deux cercles ont deux points en commun.
+\item Si $\Omega_1\Omega_2=R_1+R_2$, les deux cercles sont tangents extérieurement.
+\item Si $\Omega_1\Omega_2>R_1+R_2$, les deux cercles sont disjoints et extérieurs l'un par rapport à l'autre.
+\end{itemize}
+\end{propriete}
+
+% [R162]
+\renvoiexemple{R162}{Intersection de deux cercles de rayon $1$}
+
+\subsection{Transformations vectorielles du plan}
+
+Dans cette sous-section, le plan est orienté et $(\vec{\imath},\vec{\jmath})$ désigne une base orthonormée directe.
+
+\subsubsection{Rotations}
+
+% [R163]
+\begin{defn}{Rotation vectorielle}{R163}
+Soit $\theta\in\R$. On appelle \textbf{rotation vectorielle d'angle $\theta$} l'application $r$ du plan qui à un vecteur non nul $\vec{u}$ associe le vecteur $\vec{v}=r(\vec{u})$ vérifiant
+\[\lVert\vec{u}\rVert=\lVert\vec{v}\rVert \quad\text{et}\quad (\vec{u},\vec{v})=\theta \pmod{2\pi},\]
+et qui au vecteur nul associe le vecteur nul : $r(\vec{0})=\vec{0}$ \etapeajoutee.
+\end{defn}
+
+% [R163]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p8-1.jpg}\end{center}
+\begin{center}\textit{Rotation vectorielle d'angle $\theta$ : $\vec{u}$ et $r(\vec{u})$.}\end{center}
+
+% [R164]
+\begin{prop}{Matrice d'une rotation}{R164}
+Soit $r$ la rotation vectorielle d'angle $\theta\in\R$. Si un vecteur $\vec{u}$ a pour coordonnées $\begin{pmatrix}x\\y\end{pmatrix}$ dans la base orthonormée directe $(\vec{\imath},\vec{\jmath})$, alors son image par $r$ est le vecteur $\vec{v}$ de coordonnées $\begin{pmatrix}x'\\y'\end{pmatrix}$ vérifiant
+\[\begin{pmatrix}x'\\y'\end{pmatrix}=R_\theta\times\begin{pmatrix}x\\y\end{pmatrix}\quad\text{avec}\quad R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}.\]
+$R_\theta$ s'appelle la \textbf{matrice de la rotation} $r$.
+\end{prop}
+
+% [R165]
+\begin{prop}{Opérations sur les matrices de rotation}{R165}
+Pour tout $(\theta,\theta')\in\R^2$, on a $R_\theta\times R_{\theta'}=R_{\theta+\theta'}$. De plus, $R_\theta$ est inversible et $R_\theta^{-1}=R_{-\theta}$.
+\end{prop}
+
+% [R166]
+\begin{propriete}{Orthogonalité, colinéarité et rotations}{R166}
+Soit $r$ une rotation vectorielle du plan. Les rotations conservent l'orthogonalité et la colinéarité : pour tous vecteurs $\vec{u}$ et $\vec{v}$,
+\begin{itemize}
+\item si $\vec{u}\perp\vec{v}$, alors $r(\vec{u})\perp r(\vec{v})$ ;
+\item si $\vec{u}\mathbin{/\mkern-5mu/}\vec{v}$, alors $r(\vec{u})\mathbin{/\mkern-5mu/} r(\vec{v})$.
+\end{itemize}
+\end{propriete}
+
+% [R167]
+\begin{propriete}{Image d'un cercle ou d'une droite par rotation}{R167}
+L'image par une rotation vectorielle d'un cercle est un cercle de même rayon, et l'image d'une droite est une droite.
+\end{propriete}
+
+\subsubsection{Symétries}
+
+% [R168]
+\begin{defn}{Symétrie vectorielle}{R168}
+Soit $\mathcal{D}$ une droite de vecteur directeur $\vec{k}$. On appelle \textbf{symétrie vectorielle d'axe $\mathcal{D}$} l'application $s$ du plan qui à un vecteur non nul $\vec{u}$ associe le vecteur $\vec{v}=s(\vec{u})$ vérifiant
+\[\lVert\vec{u}\rVert=\lVert\vec{v}\rVert \quad\text{et}\quad (\vec{u},\vec{k})=(\vec{k},\vec{v}) \pmod{2\pi},\]
+et qui au vecteur nul associe le vecteur nul : $s(\vec{0})=\vec{0}$ \etapeajoutee.
+\end{defn}
+
+% [R168]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p9-1.jpg}\end{center}
+\begin{center}\textit{Symétrie d'axe $\mathcal{D}$ dirigé par $\vec{k}$ : $\vec{u}$ et $s(\vec{u})$.}\end{center}
+
+% [R169]
+\begin{prop}{Matrice d'une symétrie}{R169}
+Soit $s$ la symétrie vectorielle d'axe $\mathcal{D}$, de vecteur directeur $\vec{k}$ tel que $(\vec{\imath},\vec{k})=\theta/2$. Si un vecteur $\vec{u}$ a pour coordonnées $\begin{pmatrix}x\\y\end{pmatrix}$ dans la base orthonormée directe $(\vec{\imath},\vec{\jmath})$, alors son image par $s$ est le vecteur $\vec{v}$ de coordonnées $\begin{pmatrix}x'\\y'\end{pmatrix}$ vérifiant
+\[\begin{pmatrix}x'\\y'\end{pmatrix}=S_\theta\times\begin{pmatrix}x\\y\end{pmatrix}\quad\text{avec}\quad S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix}.\]
+$S_\theta$ s'appelle la \textbf{matrice de la symétrie} $s$.
+\end{prop}
+
+% [R170]
+\begin{prop}{Opérations sur les matrices de symétrie}{R170}
+Pour tout $(\theta,\theta')\in\R^2$, on a $S_\theta\times S_{\theta'}=R_{\theta-\theta'}$. De plus, $S_\theta$ est inversible et $S_\theta^{-1}=S_\theta$.
+\end{prop}
+
+% [R171]
+\begin{propriete}{Orthogonalité, colinéarité et symétries}{R171}
+Soit $s$ une symétrie vectorielle du plan. Les symétries vectorielles conservent l'orthogonalité et la colinéarité : pour tous vecteurs $\vec{u}$ et $\vec{v}$,
+\begin{itemize}
+\item si $\vec{u}\perp\vec{v}$, alors $s(\vec{u})\perp s(\vec{v})$ ;
+\item si $\vec{u}\mathbin{/\mkern-5mu/}\vec{v}$, alors $s(\vec{u})\mathbin{/\mkern-5mu/} s(\vec{v})$.
+\end{itemize}
+\end{propriete}
+
+% [R172]
+\begin{propriete}{Image d'un cercle ou d'une droite par symétrie}{R172}
+L'image par une symétrie vectorielle d'un cercle est un cercle de même rayon, et l'image d'une droite est une droite.
+\end{propriete}

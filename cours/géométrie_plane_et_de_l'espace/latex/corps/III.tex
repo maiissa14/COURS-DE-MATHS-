@@ -1,0 +1,395 @@
+\section{Droites du plan}
+
+Cette partie étudie les droites du plan : leurs différentes définitions, leurs positions relatives, les lignes de niveau et le projeté orthogonal d'un point.
+
+\subsection{Définir une droite}
+
+\subsubsection{Droites, vecteurs directeurs et vecteurs normaux}
+
+% [R76]
+\begin{defn}{Droite vectorielle}{R76}
+Soit $\vec{u}$ un vecteur non nul. On appelle \textbf{droite vectorielle engendrée par} $\vec{u}$, et on note $\mathrm{Vect}(\vec{u})$, l'ensemble des vecteurs colinéaires à $\vec{u}$. Autrement dit,
+\[ \mathrm{Vect}(\vec{u}) = \{\lambda\vec{u} \mid \lambda\in\R\}. \]
+\end{defn}
+
+% [R77]
+\begin{defn}{Droite du plan, vecteur directeur}{R77}
+Soit $A$ un point du plan et $\vec{u}$ un vecteur non nul du plan. On appelle \textbf{droite} (ou droite affine) passant par $A$ et dirigée par $\vec{u}$ l'ensemble
+\[ \mathcal{D} = \{A + t\vec{u} \mid t\in\R\}, \]
+c'est-à-dire l'ensemble des points $M$ du plan tels que $\overrightarrow{AM}$ et $\vec{u}$ sont colinéaires. On note $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$, et on dit que $\vec{u}$ est un \textbf{vecteur directeur} de $\mathcal{D}$.
+
+On dit qu'une partie $\mathcal{D}$ du plan est une droite lorsqu'il existe un tel point $A$ et un tel vecteur $\vec{u}$.
+\end{defn}
+
+% [R78]
+\begin{defn}{Direction et repère d'une droite}{R78}
+Soit $\mathcal{D}$ une droite du plan.
+\begin{itemize}
+\item La \textbf{direction} de $\mathcal{D}$ est l'ensemble de ses vecteurs $\vec{\mathcal{D}} = \{\overrightarrow{AB} \mid (A,B)\in\mathcal{D}\times\mathcal{D}\}$.
+\item Un vecteur non nul de $\vec{\mathcal{D}}$ est appelé un vecteur directeur de $\mathcal{D}$.
+\item Si $A$ est un point de $\mathcal{D}$ et $\vec{u}$ un vecteur directeur de $\mathcal{D}$, le couple $(A,\vec{u})$ est appelé un \textbf{repère} de $\mathcal{D}$. On note $\mathcal{D} = \mathcal{D}(A,\vec{u})$ ou $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$ la droite de repère $(A,\vec{u})$.
+\end{itemize}
+\end{defn}
+
+% [R79]
+\begin{defn}{Vecteur normal à une droite}{R79}
+Soit $\mathcal{D}$ une droite du plan. On appelle \textbf{vecteur normal} à $\mathcal{D}$ tout vecteur non nul orthogonal à un vecteur directeur de $\mathcal{D}$.
+\end{defn}
+
+% [R80]
+\begin{prop}{Droite définie par un point et un vecteur normal}{R80}
+Soit $A$ un point du plan et $\vec{n}$ un vecteur non nul. On note $\vec{u}$ un vecteur non nul orthogonal à $\vec{n}$. Alors l'ensemble des points $M$ du plan tels que $\overrightarrow{AM}$ et $\vec{n}$ sont orthogonaux est aussi l'ensemble des points $M$ tels que $\overrightarrow{AM}$ et $\vec{u}$ sont colinéaires, c'est-à-dire la droite $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$.
+
+On dit que $\mathcal{D}$ est la droite passant par $A$ et de vecteur normal $\vec{n}$ : pour tout point $M$ du plan,
+\[ M\in\mathcal{D} \iff \overrightarrow{AM}\cdot\vec{n} = 0. \]
+\end{prop}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p8-4.jpg}\end{center}
+\begin{center}\textit{La droite $\mathcal{D}$, son vecteur directeur $\vec{u}$ et son vecteur normal $\vec{n}$ en $A$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p19-4.jpg}\end{center}
+\begin{center}\textit{Une droite, les points $A$ et $M$ et le vecteur normal $\vec{n}$.}\end{center}
+
+% [R81]
+\begin{prop}{Données qui déterminent une droite}{R81}
+Une droite du plan est entièrement et uniquement caractérisée par la donnée :
+\begin{itemize}
+\item d'un point $A$ et d'un vecteur directeur $\vec{u}\neq\vec{0}$ ; on la note $A + \mathrm{Vect}(\vec{u})$ ;
+\item ou de deux points distincts $A$ et $B$ ; on la note $A + \mathrm{Vect}(\overrightarrow{AB})$ ;
+\item ou d'un point $A$ et d'un vecteur normal $\vec{n}\neq\vec{0}$.
+\end{itemize}
+\end{prop}
+
+\begin{encadre}{Remarque}
+Quand on demande de « déterminer une droite du plan », on attend soit deux points distincts, soit un point et un vecteur directeur, soit un point et un vecteur normal. On peut aussi attendre une équation cartésienne ou une représentation paramétrique.
+\end{encadre}
+
+% [R82]
+\begin{prop}{Appartenance d'un point à une droite}{R82}
+Soit $\mathcal{D}$ la droite passant par $A$, dirigée par $\vec{u}$, de vecteur normal $\vec{n}$. En exploitant les propriétés essentielles des produits scalaire et mixte (résultats~\ref{e:R63} et~\ref{e:R38}), on obtient, pour tout point $M$ du plan :
+\[ \begin{aligned}
+M\in\mathcal{D} &\iff \overrightarrow{AM} \text{ et } \vec{u} \text{ sont colinéaires} \iff [\overrightarrow{AM},\vec{u}] = 0\\
+&\iff \overrightarrow{AM} \text{ et } \vec{n} \text{ sont orthogonaux} \iff \overrightarrow{AM}\cdot\vec{n} = 0.
+\end{aligned} \]
+\end{prop}
+
+% [R83]
+\begin{defn}{Médiatrice d'un segment}{R83}
+Soit $A$ et $B$ deux points distincts du plan. On appelle \textbf{médiatrice} du segment $[AB]$ l'ensemble des points du plan équidistants de $A$ et de $B$.
+\end{defn}
+
+% [R84]
+\begin{thm}{Médiatrice d'un segment}{R84}
+Soit $A$ et $B$ deux points distincts du plan. La médiatrice du segment $[AB]$ est la droite passant par le milieu de $[AB]$ et perpendiculaire à $(AB)$, c'est-à-dire orthogonale à $\overrightarrow{AB}$.
+\end{thm}
+
+% [R83,R84]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-4.jpg}\end{center}
+\begin{center}\textit{La médiatrice de $[AB]$ : un point $M$ équidistant de $A$ et de $B$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p20-1.jpg}\end{center}
+\begin{center}\textit{La médiatrice de $[AB]$ passe par le milieu $I$ du segment.}\end{center}
+
+% [R85]
+\begin{propriete}{Médiatrice et produit scalaire}{R85}
+Le plan est muni d'un repère orthonormé. Soit $A$ et $B$ deux points distincts du plan et $I$ le milieu du segment $[AB]$. La médiatrice du segment $[AB]$ est l'ensemble des points $M$ du plan tels que $\overrightarrow{IM}\cdot\overrightarrow{AB} = 0$.
+\end{propriete}
+
+\subsubsection{Représentations paramétriques}
+
+% [R86]
+\begin{prop}{Représentation paramétrique d'une droite}{R86}
+Le plan est muni d'un repère quelconque. La droite $\mathcal{D}$ passant par le point $A(x_A,y_A)$ et dirigée par le vecteur non nul $\vec{u}(\alpha,\beta)$ est donnée par les équations paramétriques
+\[ \left\{ \begin{array}{l} x = x_A + t\alpha \\ y = y_A + t\beta \end{array} \right. , \quad t\in\R. \]
+Ce système s'appelle une \textbf{représentation paramétrique} (ou un paramétrage) de la droite $\mathcal{D}$.
+\end{prop}
+\principe{Traduire $M\in\mathcal{D}$ par la colinéarité de $\overrightarrow{AM}$ et $\vec{u}$ ; écrire $\overrightarrow{AM} = t\vec{u}$ avec $t$ réel ; passer aux coordonnées.}
+\renvoipreuve{R86}
+
+% [R87]
+\begin{propriete}{Réciproque : un système paramétrique définit une droite}{R87}
+Le plan est muni d'un repère quelconque. Soit $(\alpha,\beta)\neq(0,0)$. L'ensemble des points $M(x,y)$ vérifiant
+\[ \left\{ \begin{array}{l} x = x_A + t\alpha \\ y = y_A + t\beta \end{array} \right. \quad\text{avec } t\in\R \]
+est une droite. Cette droite passe par le point $A(x_A,y_A)$ et a pour vecteur directeur $\vec{u}(\alpha,\beta)$.
+\end{propriete}
+
+% [R88]
+\begin{propriete}{Droite passant par deux points}{R88}
+Soit $A(x_A,y_A)$ et $B(x_B,y_B)$ deux points distincts. La droite $(AB)$ est $A + \mathrm{Vect}(\overrightarrow{AB})$, et elle admet le paramétrage
+\[ \left\{ \begin{array}{l} x = x_A + t(x_B - x_A) \\ y = y_A + t(y_B - y_A) \end{array} \right. \quad\text{avec } t\in\R. \]
+\end{propriete}
+\principe{La droite passe par $A$ et admet $\overrightarrow{AB}$ pour vecteur directeur ; appliquer le paramétrage par un point et un vecteur directeur.}
+\renvoipreuve{R88}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-1.jpg}\end{center}
+\begin{center}\textit{La droite $(AB)$ et son vecteur directeur $\overrightarrow{AB}$.}\end{center}
+
+% [R89]
+\begin{propriete}{Paramétrage par un point et un vecteur normal}{R89}
+Le plan est muni d'un repère orthonormé direct. Soit $A(x_A,y_A)$ un point du plan, $\vec{n}(a,b)$ un vecteur non nul et $\mathcal{D}$ la droite passant par $A$ et de vecteur normal $\vec{n}$. On dispose du paramétrage
+\[ \left\{ \begin{array}{l} x = x_A - tb \\ y = y_A + ta \end{array} \right. \quad\text{avec } t\in\R. \]
+\end{propriete}
+\principe{Le vecteur $\vec{u}(-b,a)$ est non nul et orthogonal à $\vec{n}$ ; c'est donc un vecteur directeur de $\mathcal{D}$.}
+\renvoipreuve{R89}
+
+% [R90]
+\renvoimethode{R90}{Lire un point et un vecteur directeur sur un paramétrage}
+
+\subsubsection{Équations cartésiennes}
+
+% [R91]
+\begin{thm}{Équation cartésienne d'une droite}{R91}
+\begin{enumerate}
+\item Le plan étant muni d'un repère quelconque, toute droite du plan admet une \textbf{équation cartésienne} de la forme $ax + by + c = 0$, où $a,b,c\in\R$ et $(a,b)\neq(0,0)$.
+\item Réciproquement, soit $(a,b)\in\R^2\setminus\{(0,0)\}$ et $c\in\R$. L'ensemble $\mathcal{D}$ d'équation cartésienne $ax + by + c = 0$ est une droite de vecteur directeur $\vec{u}(-b,a)$.
+\item Si le repère est orthonormé, le vecteur $\vec{n}(a,b)$ est un vecteur normal à $\mathcal{D}$. De plus, toute droite de vecteur normal $\vec{n}(a,b)$ admet une équation cartésienne de la forme $ax + by + c = 0$ avec $c\in\R$.
+\end{enumerate}
+\end{thm}
+\principe{Pour la réciproque : trouver un point $A$ de l'ensemble ; montrer par le produit mixte que tout point de l'ensemble est sur $A + \mathrm{Vect}(\vec{u})$ ; vérifier l'inclusion inverse par le paramétrage ; constater que $\vec{u}\cdot\vec{n} = 0$.}
+\renvoipreuve{R91}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-1.jpg}\end{center}
+\begin{center}\textit{Une droite, son vecteur normal $(a,b)$ et son vecteur directeur $(-b,a)$.}\end{center}
+
+% [R92]
+\begin{encadre}{Remarque}
+Dire que $ax + by + c = 0$ est une équation cartésienne de $\mathcal{D}$ signifie qu'un point $M(x,y)$ appartient à $\mathcal{D}$ si, et seulement si, $ax + by + c = 0$.
+\end{encadre}
+
+% [R93]
+\begin{encadre}{Remarque}
+Si $\alpha$ et $\beta$ sont deux réels, l'ensemble d'équation cartésienne $y = \alpha x + \beta$ est une droite (de pente $\alpha$). Seules les droites non verticales (c'est-à-dire non dirigées par $\vec{\jmath}$) admettent une équation de cette forme.
+\end{encadre}
+
+% [R94]
+\begin{encadre}{Remarque}
+Dans un repère quelconque, toute droite passant par l'origine a une équation cartésienne de la forme $ax + by = 0$. Réciproquement, toute équation de la forme $ax + by = 0$ avec $(a,b)\neq(0,0)$ est celle d'une droite passant par l'origine.
+\end{encadre}
+
+% [R95]
+\renvoimethode{R95}{Équation cartésienne à partir d'un vecteur directeur}
+
+% [R96]
+\renvoimethode{R96}{Équation cartésienne de la droite $(AB)$}
+
+% [R97]
+\begin{propriete}{Équation cartésienne par un vecteur normal}{R97}
+Le plan est muni d'un repère orthonormé. Soit $A(x_A,y_A)$ un point et $\vec{n}(a,b)$ un vecteur non nul. Un point $M(x,y)$ appartient à la droite passant par $A$ et de vecteur normal $\vec{n}$ si, et seulement si, les vecteurs $\overrightarrow{AM}$ et $\vec{n}$ sont orthogonaux, c'est-à-dire si, et seulement si,
+\[ \overrightarrow{AM}\cdot\vec{n} = 0, \quad\text{soit}\quad a(x - x_A) + b(y - y_A) = 0. \]
+Cette droite a ainsi une équation cartésienne de la forme $ax + by + c = 0$.
+\end{propriete}
+
+% [R98]
+\renvoimethode{R98}{Choisir comment obtenir une équation cartésienne}
+
+% [R99]
+\renvoiexemple{R99}{Droite passant par $(a,0)$ et $(0,b)$}
+% [R100]
+\renvoiexemple{R100}{Droite passant par deux points}
+% [R101]
+\renvoiexemple{R101}{Droite définie par un vecteur normal}
+% [R102]
+\renvoiexemple{R102}{Équations cartésiennes de trois droites}
+
+\subsubsection{Passer d'une représentation à l'autre}
+
+% [R103]
+\renvoimethode{R103}{Passer d'une équation cartésienne à un paramétrage}
+% [R104]
+\renvoiexemple{R104}{Paramétrage de la droite $x+2y-5=0$}
+% [R105]
+\renvoiexemple{R105}{Paramétrages de deux droites}
+% [R106]
+\renvoimethode{R106}{Passer d'un paramétrage à une équation cartésienne}
+% [R107]
+\renvoiexemple{R107}{Équation d'une droite paramétrée}
+% [R108]
+\renvoiexemple{R108}{Équation d'une droite paramétrée, deux méthodes}
+
+\subsection{Positions relatives, lignes de niveau et régionnement}
+
+\subsubsection{Positions relatives de deux droites}
+
+Dans cette sous-section, le plan est muni d'un repère orthonormé direct. On note $\mathcal{D}$ la droite d'équation $ax + by + c = 0$ avec $(a,b)\neq(0,0)$, et $\mathcal{D}'$ la droite d'équation $a'x + b'y + c' = 0$ avec $(a',b')\neq(0,0)$. On note $\vec{n}(a,b)$ et $\vec{n}'(a',b')$ leurs vecteurs normaux respectifs.
+
+% [R109]
+\begin{propriete}{Parallélisme de deux droites}{R109}
+Les droites $\mathcal{D}$ et $\mathcal{D}'$ sont parallèles si, et seulement si, leurs vecteurs directeurs sont colinéaires, ou, ce qui revient au même, leurs vecteurs normaux le sont. Ainsi :
+\[ \mathcal{D} \mathbin{/\mkern-5mu/} \mathcal{D}' \iff [\vec{n},\vec{n}'] = \begin{vmatrix} a & a' \\ b & b' \end{vmatrix} = ab' - ba' = 0. \]
+\end{propriete}
+
+% [R110]
+\begin{propriete}{Perpendicularité de deux droites}{R110}
+\[ \mathcal{D}\perp\mathcal{D}' \iff \vec{n}\cdot\vec{n}' = aa' + bb' = 0 \]
+(les vecteurs normaux sont orthogonaux).
+\end{propriete}
+
+% [R111]
+\begin{propriete}{Droites sécantes}{R111}
+Les droites $\mathcal{D}$ et $\mathcal{D}'$ sont sécantes si, et seulement si, $ab' - ba'\neq 0$. Dans ce cas, elles se coupent en un point unique, dont les coordonnées sont solutions du système de Cramer
+\[ \left\{ \begin{array}{l} ax + by = -c \\ a'x + b'y = -c'. \end{array} \right. \]
+\end{propriete}
+
+% [R112]
+\renvoimethode{R112}{Intersection avec une droite paramétrée}
+% [R113]
+\renvoiexemple{R113}{Droites perpendiculaires, droites strictement parallèles}
+
+\subsubsection{Lignes de niveau}
+
+Dans cette sous-section, le plan est muni d'un repère orthonormé direct. Soit $A(x_A,y_A)$ un point du plan et $\vec{u}(a,b)$ un vecteur non nul.
+
+% [R114]
+\begin{prop}{Lignes de niveau du produit scalaire}{R114}
+Pour tout $\lambda\in\R$, l'ensemble $\mathcal{L}_\lambda$ des points $M$ du plan vérifiant
+\[ \vec{u}\cdot\overrightarrow{AM} = \lambda \]
+est une droite dont $\vec{u}$ est un vecteur normal. On l'appelle la ligne de niveau $\lambda$ de l'application $M\mapsto\vec{u}\cdot\overrightarrow{AM}$.
+\end{prop}
+\principe{Traduire la relation en coordonnées ; reconnaître une équation de droite de la forme $ax + by + (\cdots) = 0$.}
+\renvoipreuve{R114}
+
+% [R115]
+\renvoimethode{R115}{Équation d'une ligne de niveau du produit scalaire}
+
+% [R116]
+\begin{prop}{Lignes de niveau du produit mixte}{R116}
+Pour tout $\lambda\in\R$, l'ensemble $\mathcal{L}'_\lambda$ des points $M$ du plan vérifiant
+\[ [\vec{u},\overrightarrow{AM}] = \lambda \]
+est une droite dont $\vec{u}$ est un vecteur directeur.
+\end{prop}
+\principe{Traduire la relation en coordonnées ; reconnaître une équation de droite de la forme $-bx + ay + (\cdots) = 0$ ; en déduire le vecteur normal, puis le vecteur directeur.}
+\renvoipreuve{R116}
+
+% [R117]
+\renvoimethode{R117}{Équation d'une ligne de niveau du produit mixte}
+
+% [R118]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Ayant un vecteur normal en commun, les droites $\mathcal{L}_\lambda$ sont parallèles entre elles.
+\item Ayant un vecteur directeur en commun, les droites $\mathcal{L}'_\lambda$ sont parallèles entre elles.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Régionnement du plan}
+
+% [R119]
+\begin{propriete}{Demi-plan et produit scalaire}{R119}
+Le plan est muni d'un repère orthonormé direct. Soit $A$ un point du plan, $\vec{u}$ un vecteur non nul et $\lambda_0\in\R$. L'ensemble des points $M$ vérifiant $\vec{u}\cdot\overrightarrow{AM}\geqslant\lambda_0$ est le demi-plan délimité par la droite $\mathcal{L}_{\lambda_0}$ et :
+\begin{itemize}
+\item contenant le point $A$ si $\lambda_0 < 0$ ;
+\item ne contenant pas le point $A$ si $\lambda_0 > 0$ ;
+\item contenant le point $A + \vec{u}$ si $\lambda_0 = 0$.
+\end{itemize}
+\end{propriete}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p11-1.jpg}\end{center}
+\begin{center}\textit{Les lignes de niveau $0$ et $\lambda_0$, et le demi-plan hachuré.}\end{center}
+
+% [R120]
+\begin{propriete}{Demi-plans et produit mixte}{R120}
+Le plan est muni d'un repère orthonormé direct. La droite $A + \mathrm{Vect}(\vec{u})$ sépare le plan en deux demi-plans (ouverts) :
+\[ \{M \mid [\vec{u},\overrightarrow{AM}] > 0\} \quad\text{et}\quad \{M \mid [\vec{u},\overrightarrow{AM}] < 0\}. \]
+Le premier est l'ensemble des points $M$ tels que $(\vec{u},\overrightarrow{AM})$ soit une base directe ; le second est l'ensemble des points $M$ tels que $(\vec{u},\overrightarrow{AM})$ soit une base indirecte.
+\end{propriete}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p9-1.jpg}\end{center}
+\begin{center}\textit{Les deux demi-plans et le signe du produit mixte $[\vec{u},\overrightarrow{AM}]$.}\end{center}
+
+% [R121]
+\begin{thm}{Régionnement du plan}{R121}
+Le plan est muni d'un repère quelconque. Soit trois réels $a$, $b$ et $c$ tels que $(a,b)\neq(0,0)$. L'ensemble des points $M(x,y)$ qui vérifient $ax + by + c\geqslant 0$ est un demi-plan de frontière la droite $\mathcal{D}$ d'équation $ax + by + c = 0$.
+\end{thm}
+\renvoimethode{R121}{Déterminer le bon demi-plan}
+
+\subsection{Projection orthogonale et distance}
+
+\subsubsection{Projeté orthogonal d'un point sur une droite}
+
+% [R122]
+\begin{defn}{Projeté orthogonal d'un point sur une droite}{R122}
+Soit $\mathcal{D}$ une droite et $M_0$ un point du plan. La droite passant par $M_0$ et perpendiculaire à $\mathcal{D}$ coupe celle-ci en un point $H$. On appelle \textbf{projeté orthogonal} de $M_0$ sur $\mathcal{D}$ ce point $H$, uniquement déterminé par les deux conditions :
+\begin{itemize}
+\item $H$ est élément de $\mathcal{D}$ ;
+\item $\overrightarrow{HM_0}$ est orthogonal à $\mathcal{D}$.
+\end{itemize}
+\end{defn}
+
+% [R123]
+\begin{thm}{Distance d'un point à une droite}{R123}
+Soit $\mathcal{D}$ une droite du plan, $M_0$ un point du plan et $H$ son projeté orthogonal sur $\mathcal{D}$. Alors $M_0H$ est la plus courte distance de $M_0$ à un point de $\mathcal{D}$, et $H$ est le seul point de $\mathcal{D}$ qui la réalise. On appelle \textbf{distance du point $M_0$ à $\mathcal{D}$}, et on note $d(M_0,\mathcal{D})$, cette distance :
+\[ d(M_0,\mathcal{D}) = M_0H = \min\{M_0M \mid M\in\mathcal{D}\}. \]
+\end{thm}
+\principe{Pour $M$ sur $\mathcal{D}$, appliquer le théorème de Pythagore dans le triangle $M_0HM$ ; en déduire $M_0M^2\geqslant M_0H^2$ et le cas d'égalité.}
+\renvoipreuve{R123}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p12-1.jpg}\end{center}
+\begin{center}\textit{Le projeté $H$ du point sur $\mathcal{D}$, la distance $d$ et un point $M$ de la droite.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p26-1.jpg}\end{center}
+\begin{center}\textit{Les distances de $M$ aux points de $\mathcal{D}$ sont minimales en $H$.}\end{center}
+
+% [R124]
+\begin{propriete}{Formules vectorielles du projeté}{R124}
+Le plan est muni d'un repère orthonormé. Soit $\mathcal{D}$ une droite, $\vec{u}$ un vecteur directeur et $\vec{n}$ un vecteur normal de $\mathcal{D}$, $A$ un point quelconque de $\mathcal{D}$ et $M$ un point du plan. Le projeté orthogonal $H$ de $M$ sur $\mathcal{D}$ est défini par
+\[ \overrightarrow{MH} = \frac{\vec{n}\cdot\overrightarrow{MA}}{\lVert\vec{n}\rVert^2}\,\vec{n} \quad\text{ou encore}\quad \overrightarrow{AH} = \frac{\vec{u}\cdot\overrightarrow{AM}}{\lVert\vec{u}\rVert^2}\,\vec{u}. \]
+Cela permet de déterminer les coordonnées de $H$ si besoin.
+\end{propriete}
+
+% [R125]
+\begin{corol}{Cas d'un vecteur unitaire}{R125}
+Avec les notations de la propriété~\ref{e:R124} :
+\begin{itemize}
+\item si le vecteur normal $\vec{n}$ est unitaire, alors $\overrightarrow{MH} = (\vec{n}\cdot\overrightarrow{MA})\,\vec{n}$ ;
+\item si le vecteur directeur $\vec{u}$ est unitaire, alors $\overrightarrow{AH} = (\vec{u}\cdot\overrightarrow{AM})\,\vec{u}$.
+\end{itemize}
+\end{corol}
+
+% [R126]
+\renvoimethode{R126}{Déterminer les coordonnées du projeté orthogonal}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p13-3.jpg}\end{center}
+\begin{center}\textit{Le point $M_0$, son projeté $H$ sur $\mathcal{D}$ et les vecteurs $\vec{n}$ et $\vec{u}$.}\end{center}
+
+% [R127]
+\renvoiexemple{R127}{Projeté sur la droite $2x+y-3=0$}
+% [R128]
+\renvoiexemple{R128}{Projeté sur la droite $x-2y-1=0$}
+% [R129]
+\renvoiexemple{R129}{Projeté sur la droite $x-y=0$}
+
+\subsubsection{Distance d'un point à une droite}
+
+% [R130]
+\begin{thm}{Distance à une droite par une équation cartésienne}{R130}
+Le plan est muni d'un repère orthonormé. Soit $(a,b)\in\R^2\setminus\{(0,0)\}$, $c\in\R$ et $\mathcal{D}$ la droite d'équation cartésienne $ax + by + c = 0$. Si $M_0(x_0,y_0)$ est un point du plan, alors
+\[ d(M_0,\mathcal{D}) = \frac{\lvert ax_0 + by_0 + c\rvert}{\sqrt{a^2 + b^2}}. \]
+\end{thm}
+\principe{Paramétrer la perpendiculaire à $\mathcal{D}$ passant par $M_0$ à l'aide de $\vec{n}(a,b)$ ; déterminer le paramètre de $H$ par l'équation de $\mathcal{D}$ ; calculer $M_0H$.}
+\renvoipreuve{R130}
+
+% [R131]
+\begin{propriete}{Distance à une droite par un vecteur directeur}{R131}
+Le plan est muni d'un repère orthonormé direct. Soit $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$ une droite et $M_0$ un point du plan. Alors
+\[ d(M_0,\mathcal{D}) = \frac{\lvert[\vec{u},\overrightarrow{AM_0}]\rvert}{\lVert\vec{u}\rVert}. \]
+\end{propriete}
+\principe{Calculer de deux façons l'aire du parallélogramme construit sur $\vec{u}$ et $\overrightarrow{AM_0}$.}
+\renvoipreuve{R131}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-1.jpg}\end{center}
+\begin{center}\textit{Le parallélogramme construit sur $A$, $\vec{u}$ et $M$, de hauteur $MH$.}\end{center}
+
+% [R132]
+\begin{propriete}{Distance à une droite par un vecteur normal}{R132}
+Le plan est muni d'un repère orthonormé direct. Soit $\mathcal{D}$ une droite, $A$ un point de $\mathcal{D}$, $\vec{n}$ un vecteur normal à $\mathcal{D}$ et $M_0$ un point du plan. Alors
+\[ d(M_0,\mathcal{D}) = \frac{\lvert\vec{n}\cdot\overrightarrow{AM_0}\rvert}{\lVert\vec{n}\rVert}. \]
+\end{propriete}
+\principe{Choisir un vecteur directeur $\vec{u}$ de même norme que $\vec{n}$ ; vérifier que $[\vec{u},\overrightarrow{AM_0}] = \vec{n}\cdot\overrightarrow{AM_0}$.}
+\renvoipreuve{R132}
+
+% [R133]
+\renvoimethode{R133}{Calculer la distance d'un point à une droite}
+
+% [R134]
+\renvoiexemple{R134}{Distance à la droite $2x+y-3=0$}
+% [R135]
+\renvoiexemple{R135}{Distance à la droite $x-2y-1=0$}
+% [R136]
+\renvoiexemple{R136}{Une distance calculée par trois méthodes}

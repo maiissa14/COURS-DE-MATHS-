@@ -1,0 +1,103 @@
+\partieannexe{V}{Vecteurs, repérage et produit scalaire dans l'espace}
+
+% [R183]
+\preuve{Théorème~\ref{e:R183}}{R183}
+Les trois vecteurs $\vec{\imath}$, $\vec{\jmath}$ et $\vec{k}$ forment un parallélépipède.
+
+Considérons un vecteur $\vec{u}$ de l'espace et construisons le prisme dont les arêtes sont portées par $\vec{\imath}$, $\vec{\jmath}$ et $\vec{k}$ et dont la diagonale est $\vec{u}$.
+
+Alors $\vec{u}$ s'exprime comme la somme d'un vecteur colinéaire à $\vec{\imath}$ (donc de la forme $x\vec{\imath}$, avec $x\in\R$), d'un vecteur colinéaire à $\vec{\jmath}$ (donc de la forme $y\vec{\jmath}$, avec $y\in\R$) et d'un vecteur colinéaire à $\vec{k}$ (donc de la forme $z\vec{k}$, avec $z\in\R$).
+
+Donc tout vecteur $\vec{u}$ de l'espace s'écrit comme combinaison linéaire des vecteurs $\vec{\imath}$, $\vec{\jmath}$ et $\vec{k}$ : $\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}$.
+\finpreuve
+
+% [R183]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p9-5.jpg}\\
+\textit{Parallélépipède de diagonale $\vec{u}$ construit sur la base $(\vec{\imath},\vec{\jmath},\vec{k})$.}\end{center}
+
+% [R210]
+\preuve{Propriété~\ref{e:R210}}{R210}
+Supposons $\vec{u}$ et $\vec{v}$ non nuls et notons $\theta=(\vec{u},\vec{v})$. La définition du produit scalaire donne directement
+\[
+\lvert\vec{u}\cdot\vec{v}\rvert\leqslant\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert.
+\]
+Étant donné que $\lvert\cos\theta\rvert=1$ si, et seulement si, $\theta\equiv0\ [\pi]$, on a égalité dans l'inégalité précédente si, et seulement si, les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires.
+
+Si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$, les deux membres sont nuls, donc il y a égalité, et $\vec{u}$ et $\vec{v}$ sont bien colinéaires. \etapeajoutee
+\finpreuve
+
+% [R211]
+\preuve{Propriété~\ref{e:R211}}{R211}
+Supposons $\vec{u}$ et $\vec{v}$ non nuls et notons $\theta=(\vec{u},\vec{v})$. Étant donné que $\cos\theta=1$ si, et seulement si, $\theta\equiv0\ [2\pi]$, on a $\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert$ si, et seulement si, les vecteurs $\vec{u}$ et $\vec{v}$ sont positivement colinéaires, c'est-à-dire si, et seulement si, il existe $\lambda\in\R_+$ tel que $\vec{u}=\lambda\vec{v}$ ou $\vec{v}=\lambda\vec{u}$.
+
+Si $\vec{u}=\vec{0}$, les deux membres sont nuls et $\vec{u}=0\,\vec{v}$ ; de même, si $\vec{v}=\vec{0}$, les deux membres sont nuls et $\vec{v}=0\,\vec{u}$. L'équivalence reste donc vraie. \etapeajoutee
+\finpreuve
+
+% [R212]
+\preuve{Proposition~\ref{e:R212} (démonstration hors programme PTSI et PT)}{R212}
+C'est une conséquence immédiate de l'égalité d'angles $(\vec{u},\vec{v})=(\vec{v},\vec{u})$.
+\finpreuve
+
+% [R213]
+\preuve{Lemme~\ref{e:R213} (démonstration hors programme PTSI et PT)}{R213}
+C'est immédiat si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$.
+
+Supposons dans la suite $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$. En notant alors $\theta$ l'angle $(\vec{u},\vec{v})$, le vecteur $\vec{v}$ se décompose sous la forme
+\[
+\vec{v}=\lVert\vec{v}\rVert\cos\theta\,\vec{k}+\lVert\vec{v}\rVert\sin\theta\,\vec{w},
+\]
+où $\vec{w}$ est un vecteur unitaire du plan $(Oxy)$. On en déduit que $z=\lVert\vec{v}\rVert\cos\theta$.
+
+On a finalement
+\[
+\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\cos\theta=\lVert\vec{u}\rVert\,z.
+\]
+\finpreuve
+
+% [R213]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p20-2.jpg}\\
+\textit{Décomposition de $\vec{v}$ selon $\vec{k}$ et $\vec{w}$ : $z=\lVert\vec{v}\rVert\cos\theta$.}\end{center}
+
+% [R214]
+\preuve{Proposition~\ref{e:R214} (démonstration hors programme PTSI et PT)}{R214}
+\begin{itemize}
+\item Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs ainsi que $\lambda$ et $\mu$ deux réels. Notons $(x,y,z)$ et $(x',y',z')$ les coordonnées respectives de $\vec{v}$ et $\vec{w}$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ du lemme~\ref{e:R213}. Alors le vecteur $\lambda\vec{v}+\mu\vec{w}$ a pour coordonnées $(\lambda x+\mu x',\lambda y+\mu y',\lambda z+\mu z')$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ et l'on a, d'après le lemme :
+\[
+\begin{aligned}
+\vec{u}\cdot(\lambda\vec{v}+\mu\vec{w})&=\lVert\vec{u}\rVert\,(\lambda z+\mu z')\\
+&=\lambda\lVert\vec{u}\rVert z+\mu\lVert\vec{u}\rVert z'=\lambda\,\vec{u}\cdot\vec{v}+\mu\,\vec{u}\cdot\vec{w}.
+\end{aligned}
+\]
+\item La seconde égalité de la proposition se déduit de la première grâce à la symétrie du produit scalaire (proposition~\ref{e:R212}).
+\end{itemize}
+\finpreuve
+
+% [R215]
+\preuve{Proposition~\ref{e:R215}}{R215}
+Par bilinéarité puis symétrie du produit scalaire (propositions~\ref{e:R214} et~\ref{e:R212}), on a :
+\[
+\begin{aligned}
+\lVert\vec{u}+\vec{v}\rVert^2&=(\vec{u}+\vec{v})\cdot(\vec{u}+\vec{v})\\
+&=\vec{u}\cdot\vec{u}+\vec{u}\cdot\vec{v}+\vec{v}\cdot\vec{u}+\vec{v}\cdot\vec{v}\qquad\text{(bilinéarité)}\\
+&=\lVert\vec{u}\rVert^2+\lVert\vec{v}\rVert^2+2\,\vec{u}\cdot\vec{v}\qquad\text{(symétrie).}
+\end{aligned}
+\]
+La formule de polarisation s'en déduit immédiatement.
+\finpreuve
+
+% [R218]
+\preuve{Théorème~\ref{e:R218} (démonstration hors programme PTSI et PT)}{R218}
+La base $(\vec{\imath},\vec{\jmath},\vec{k})$ est une base orthonormée de l'espace, donc
+\[
+\lVert\vec{\imath}\rVert^2=\lVert\vec{\jmath}\rVert^2=\lVert\vec{k}\rVert^2=1
+\qquad\text{et}\qquad
+\vec{\imath}\cdot\vec{\jmath}=\vec{\imath}\cdot\vec{k}=\vec{\jmath}\cdot\vec{k}=0.
+\]
+Par bilinéarité puis symétrie, on a alors :
+\[
+\begin{aligned}
+\vec{u}\cdot\vec{v}&=(x\vec{\imath}+y\vec{\jmath}+z\vec{k})\cdot(x'\vec{\imath}+y'\vec{\jmath}+z'\vec{k})\\
+&=xx'+yy'+zz'.
+\end{aligned}
+\]
+\finpreuve

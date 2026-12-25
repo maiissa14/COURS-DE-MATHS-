@@ -1,0 +1,144 @@
+\partieannexe{III}{Droites du plan}
+
+% [R99]
+\exemple{Équation \texorpdfstring{$\frac{x}{a}+\frac{y}{b}=1$}{x/a + y/b = 1}}{R99}
+Soit $a$ et $b$ deux réels non nuls. La droite passant par $A(a,0)$ et $B(0,b)$ a pour équation
+\[ \frac{x}{a} + \frac{y}{b} - 1 = 0. \]
+En effet, cette équation est l'équation d'une droite puisque $\left(\dfrac{1}{a},\dfrac{1}{b}\right)\neq(0,0)$, et cette droite contient évidemment $A$ et $B$.
+
+% [R100]
+\exemple{Droite passant par \texorpdfstring{$(1,-2)$ et $(2,1)$}{(1,-2) et (2,1)}}{R100}
+Déterminons une équation cartésienne de la droite $(AB)$ où $A(1,-2)$ et $B(2,1)$.
+\[ M(x,y)\in(AB) \iff [\overrightarrow{AM},\overrightarrow{AB}] = 0 \iff \begin{vmatrix} x - 1 & 1 \\ y + 2 & 3 \end{vmatrix} = 0 \iff 3x - y - 5 = 0. \]
+
+% [R101]
+\exemple{Droite définie par le vecteur normal \texorpdfstring{$(2,3)$}{(2,3)}}{R101}
+Déterminons une équation cartésienne de la droite $\mathcal{D}$ passant par le point $A(-1,2)$ et de vecteur normal $\vec{n}(2,3)$.
+\[ M(x,y)\in\mathcal{D} \iff \overrightarrow{AM}\cdot\vec{n} = 0 \iff \begin{pmatrix} x + 1 \\ y - 2 \end{pmatrix}\cdot\begin{pmatrix} 2 \\ 3 \end{pmatrix} = 0 \iff 2x + 3y - 4 = 0. \]
+
+% [R102]
+\exemple{Équations cartésiennes de trois droites}{R102}
+Déterminer pour chacune des droites suivantes une équation cartésienne :
+\begin{enumerate}
+\item $\mathcal{D}$ passant par $A(2,3)$ et $B(-1,4)$ ;
+\item $\mathcal{D}$ passant par $A(2,1)$ et dirigée par $\vec{u}(-3,-1)$ ;
+\item $\mathcal{D}$ passant par $A(2,1)$ et orthogonale à l'axe des ordonnées.
+\end{enumerate}
+\textbf{Solution.}
+\begin{enumerate}
+\item La droite $\mathcal{D}$ passant par $A(2,3)$ et $B(-1,4)$ admet pour équation cartésienne :
+\[ [\overrightarrow{AM},\overrightarrow{AB}] = 0 \iff \begin{vmatrix} x - 2 & -3 \\ y - 3 & 1 \end{vmatrix} = 0 \iff x + 3y - 11 = 0. \]
+\item La droite $\mathcal{D}$ passant par $A(2,1)$ et dirigée par $\vec{u}(-3,-1)$ admet pour équation cartésienne :
+\[ [\overrightarrow{AM},\vec{u}] = 0 \iff \begin{vmatrix} x - 2 & -3 \\ y - 1 & -1 \end{vmatrix} = 0 \iff -x + 3y - 1 = 0. \]
+\item La droite $\mathcal{D}$ passant par $A(2,1)$ et orthogonale à l'axe des ordonnées admet pour équation cartésienne :
+\[ \overrightarrow{AM}\cdot\vec{\jmath} = 0 \iff (x - 2)\times 0 + (y - 1)\times 1 = 0 \iff y - 1 = 0. \]
+\end{enumerate}
+
+% [R104]
+\exemple{Paramétrage de la droite \texorpdfstring{$x+2y-5=0$}{x+2y-5=0}}{R104}
+Déterminons un système d'équations paramétriques de la droite $\mathcal{D}$ d'équation $x + 2y - 5 = 0$.
+\begin{itemize}
+\item Le couple $(1,2)$ est solution particulière de l'équation. Donc le point $A(1,2)$ appartient à $\mathcal{D}$.
+\item L'équation homogène associée est $x + 2y = 0$. Le couple $(2,-1)$ est une solution non nulle de cette équation ; par conséquent le vecteur $\vec{u}(2,-1)$ est un vecteur directeur de $\mathcal{D}$.
+\item Un système d'équations paramétriques de $\mathcal{D}$ est donc
+\[ \left\{ \begin{array}{l} x = 1 + 2t \\ y = 2 - t \end{array} \right. , \quad t\in\R. \]
+\etapeajoutee
+\end{itemize}
+
+% [R105]
+\exemple{Paramétrages de deux droites, deux méthodes}{R105}
+Déterminer une représentation paramétrique des droites $\mathcal{D}_1 : 3x + y - 2 = 0$ et $\mathcal{D}_2 : y - 1 = 0$.
+
+\textbf{Solution.} Nous allons traiter chacun des deux exemples avec des méthodes différentes.
+
+\textbf{Droite $\mathcal{D}_1$, méthode 1.} La droite $\mathcal{D}_1$ admet pour vecteur directeur $\vec{u}(-1,3)$ et passe par le point $A(0,2)$, donc elle est caractérisée par la représentation paramétrique :
+\[ \left\{ \begin{array}{l} x = -t \\ y = 2 + 3t \end{array} \right. , \quad t\in\R. \]
+
+\textbf{Droite $\mathcal{D}_1$, méthode 2.} En posant $x = t$, on obtient $y = 2 - 3t$, d'où la représentation paramétrique (équivalente à la première) :
+\[ \left\{ \begin{array}{l} x = t \\ y = 2 - 3t \end{array} \right. , \quad t\in\R. \]
+
+\textbf{Droite $\mathcal{D}_2$, méthode 1.} La droite $\mathcal{D}_2$ admet pour vecteur directeur $\vec{u}(1,0)$ et passe par le point $A(0,1)$, donc elle est caractérisée par la représentation paramétrique :
+\[ \left\{ \begin{array}{l} x = t \\ y = 1 \end{array} \right. , \quad t\in\R. \]
+
+\textbf{Droite $\mathcal{D}_2$, méthode 2.} En posant $x = t$, puisque l'on a $y = 1$, on obtient immédiatement la même représentation paramétrique que précédemment. On ne pouvait pas ici poser $y = t$ puisque la droite est parallèle à l'axe des abscisses.
+
+% [R107]
+\exemple{Équation d'une droite paramétrée}{R107}
+Déterminons une équation cartésienne de la droite $\mathcal{D}$ paramétrée par $\left\{\begin{array}{l} x = 1 + 2t \\ y = 1 + t \end{array}\right.$. Un repère de cette droite est $(A,\vec{u})$ avec $A(1,1)$ et $\vec{u}(2,1)$. Par conséquent :
+\[ M(x,y)\in\mathcal{D} \iff [\overrightarrow{AM},\vec{u}] = 0 \iff \begin{vmatrix} x - 1 & 2 \\ y - 1 & 1 \end{vmatrix} = 0 \iff x - 2y + 1 = 0. \]
+
+% [R108]
+\exemple{Équation d'une droite paramétrée, deux méthodes}{R108}
+Déterminer une équation cartésienne de la droite $\mathcal{D} : \left\{\begin{array}{l} x = 3 + 4t \\ y = 2 - t \end{array}\right.$, $t\in\R$.
+
+\textbf{Méthode 1.} Le vecteur $\vec{u}(4,-1)$ étant un vecteur directeur de $\mathcal{D}$ et $A(3,2)$ étant un point de $\mathcal{D}$, une équation cartésienne de $\mathcal{D}$ est :
+\[ [\overrightarrow{AM},\vec{u}] = \begin{vmatrix} x - 3 & 4 \\ y - 2 & -1 \end{vmatrix} = 0 \iff x + 4y - 11 = 0. \]
+
+\textbf{Méthode 2.} On élimine le paramètre $t$ entre les deux équations en remarquant que $t = 2 - y$, ce qui donne :
+\[ x = 3 + 4(2 - y) \iff x + 4y - 11 = 0. \]
+
+% [R113]
+\exemple{Droites perpendiculaires, droites strictement parallèles}{R113}
+Déterminer si les droites suivantes sont confondues, parallèles ou perpendiculaires :
+\begin{enumerate}
+\item $\mathcal{D}_1 : 3x + 5y - 2 = 0$ et $\mathcal{D}_2 : -5x + 3y + 1 = 0$ ;
+\item $\mathcal{D}_1 : x - y - 2 = 0$ et $\mathcal{D}_2 : -2x + 2y + 3 = 0$.
+\end{enumerate}
+\textbf{Solution.}
+\begin{enumerate}
+\item Les droites sont perpendiculaires car leurs vecteurs normaux respectifs $\vec{n}_1$ et $\vec{n}_2$ sont orthogonaux, puisqu'ils vérifient :
+\[ \vec{n}_1\cdot\vec{n}_2 = \begin{pmatrix} 3 \\ 5 \end{pmatrix}\cdot\begin{pmatrix} -5 \\ 3 \end{pmatrix} = 0. \]
+\item Les droites sont strictement parallèles car leurs vecteurs normaux respectifs $\vec{n}_1$ et $\vec{n}_2$ vérifient :
+\[ [\vec{n}_1,\vec{n}_2] = \begin{vmatrix} 1 & -2 \\ -1 & 2 \end{vmatrix} = 0, \]
+mais $A(2,0)\in\mathcal{D}_1$ et $A(2,0)\notin\mathcal{D}_2$.
+\end{enumerate}
+
+% [R127]
+\exemple{Projeté de \texorpdfstring{$(2,3)$}{(2,3)} sur la droite \texorpdfstring{$2x+y-3=0$}{2x+y-3=0}}{R127}
+Soit $\mathcal{D}$ la droite d'équation cartésienne $2x + y - 3 = 0$ et $M_0(2,3)$. Le vecteur $\vec{u}(2,1)$ est normal à la droite $\mathcal{D}$, donc est un vecteur directeur de la perpendiculaire à $\mathcal{D}$ passant par $M_0$. En notant $H(x_H,y_H)$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$, il existe $t\in\R$ tel que :
+\[ x_H = 2 + 2t \quad\text{et}\quad y_H = 3 + t. \]
+Le point $H$ appartient à la droite $\mathcal{D}$ donc :
+\[ 2(2 + 2t) + (3 + t) - 3 = 0 \quad\text{d'où}\quad t = -\frac{4}{5}, \]
+ce qui donne $x_H = \dfrac{2}{5}$ et $y_H = \dfrac{11}{5}$.
+
+% [R128]
+\exemple{Projeté de \texorpdfstring{$(a,b)$}{(a,b)} sur la droite \texorpdfstring{$x-2y-1=0$}{x-2y-1=0}}{R128}
+Déterminons le projeté orthogonal $H$ de $M_0(a,b)$ sur la droite $\mathcal{D}$ d'équation $x - 2y - 1 = 0$.
+
+\textbf{Étape 1.} $H$ appartient à la droite $\Delta$, perpendiculaire à $\mathcal{D}$ passant par $M_0$ ; il en résulte qu'il existe $t\in\R$ tel que
+\[ \left\{ \begin{array}{rcl} x_H & = & a + t \\ y_H & = & b - 2t. \end{array} \right. \]
+
+\textbf{Étape 2.} Comme $(x_H,y_H)$ vérifie en outre l'équation de $\mathcal{D}$, il vient
+\[ (a + t) - 2(b - 2t) - 1 = 0 \iff 5t = 1 + 2b - a. \]
+Ainsi, $t = \dfrac{-a + 2b + 1}{5}$. En réinjectant dans l'expression de $x_H$ et $y_H$, on trouve que $H$ est le point de coordonnées :
+\[ \left\{ \begin{array}{rcl} x_H & = & \dfrac{4a + 2b + 1}{5} \\[2mm] y_H & = & \dfrac{2a + 2b - 2}{5}. \end{array} \right. \]
+
+% [R129]
+\exemple{Projeté de \texorpdfstring{$(1,0)$}{(1,0)} sur la droite \texorpdfstring{$x=y$}{x = y}}{R129}
+Déterminer les coordonnées du projeté orthogonal du point $M_0(1,0)$ sur la droite $\mathcal{D} : x - y = 0$.
+
+\textbf{Solution.} Les coordonnées $(x_H,y_H)$ du projeté orthogonal $H$ de $M_0$ sur $\mathcal{D}$ sont déterminées par :
+\[ \left\{ \begin{array}{l} x_H - y_H = 0 \\ {[\overrightarrow{M_0H},\vec{n}]} = \begin{vmatrix} x_H - 1 & 1 \\ y_H & -1 \end{vmatrix} = -x_H + 1 - y_H = 0 \end{array} \right. \iff x_H = y_H = \frac{1}{2}. \]
+
+% [R134]
+\exemple{Distance de \texorpdfstring{$(2,3)$}{(2,3)} à la droite \texorpdfstring{$2x+y-3=0$}{2x+y-3=0}}{R134}
+Calculons la distance du point $M_0(2,3)$ à la droite $\mathcal{D} : 2x + y - 3 = 0$, c'est-à-dire la longueur $M_0H$. En reprenant le paramétrage de l'exemple~\ref{e:R127}, avec $t = -\dfrac{4}{5}$, le vecteur $\overrightarrow{M_0H}$ a pour coordonnées $(2t,t)$, puis :
+\[ M_0H = \sqrt{(2t)^2 + t^2} = \lvert t\rvert\sqrt{2^2 + 1^2} = \frac{4\sqrt{5}}{5}. \]
+
+% [R135]
+\exemple{Distance de \texorpdfstring{$(a,b)$}{(a,b)} à la droite \texorpdfstring{$x-2y-1=0$}{x-2y-1=0}}{R135}
+Déterminons la distance du point $M_0(a,b)$ à la droite $\mathcal{D} : x - 2y - 1 = 0$ en fonction de $a$ et $b$. Comme $\mathcal{D}$ est donnée par une équation cartésienne, on utilise la formule correspondante (théorème~\ref{e:R130}) :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert a - 2b - 1\rvert}{\sqrt{5}}. \]
+
+% [R136]
+\exemple{Une distance calculée par trois méthodes}{R136}
+Calculer la distance du point $M_0(1,2)$ à la droite $\mathcal{D} : 3x + 4y - 2 = 0$.
+
+\textbf{Méthode 1.} La droite $\mathcal{D}$ passe par $A(2,-1)$ et est dirigée par $\vec{u}(-4,3)$. On obtient :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert[\overrightarrow{AM_0},\vec{u}]\rvert}{\lVert\vec{u}\rVert} = \frac{\begin{vmatrix} -1 & -4 \\ 3 & 3 \end{vmatrix}}{\sqrt{(-4)^2 + 3^2}} = \frac{9}{5}. \]
+
+\textbf{Méthode 2.} La droite $\mathcal{D}$ passe par $A(2,-1)$ et admet pour vecteur normal $\vec{n}(3,4)$. On obtient :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert\overrightarrow{AM_0}\cdot\vec{n}\rvert}{\lVert\vec{n}\rVert} = \frac{\left\lvert\begin{pmatrix} -1 \\ 3 \end{pmatrix}\cdot\begin{pmatrix} 3 \\ 4 \end{pmatrix}\right\rvert}{\sqrt{3^2 + 4^2}} = \frac{9}{5}. \]
+
+\textbf{Méthode 3.} En utilisant l'équation cartésienne de la droite $\mathcal{D}$, on trouve immédiatement :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert 3\times 1 + 4\times 2 - 2\rvert}{\sqrt{3^2 + 4^2}} = \frac{9}{5}. \]

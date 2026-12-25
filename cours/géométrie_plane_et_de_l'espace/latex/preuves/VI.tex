@@ -1,0 +1,233 @@
+\partieannexe{VI}{Produit vectoriel et produit mixte dans l'espace orienté}
+
+% [R231]
+\preuve{Propriété~\ref{e:R231}}{R231}
+La propriété $\forall\theta\in\R$, $\cos^2\theta+\sin^2\theta=1$, appliquée à l'angle de $\vec{u}$ et $\vec{v}$, implique que, pour tous vecteurs $\vec{u}$ et $\vec{v}$ :
+\[
+\lVert\vec{u}\wedge\vec{v}\rVert^2+(\vec{u}\cdot\vec{v})^2=\lVert\vec{u}\rVert^2\,\lVert\vec{v}\rVert^2.
+\]
+\finpreuve
+
+% [R237]
+\preuve{Théorème~\ref{e:R237}}{R237}
+L'aire d'un parallélogramme $(ABDC)$ est $AB\times AC\times\lvert\sin\theta\rvert$, où $\theta$ est l'angle entre $\overrightarrow{AB}$ et $\overrightarrow{AC}$. On en déduit qu'elle est égale à la norme de $\overrightarrow{AB}\wedge\overrightarrow{AC}$.
+\finpreuve
+
+% [R240]
+\preuve{Proposition~\ref{e:R240} (démonstration hors programme PTSI et PT)}{R240}
+\textbf{Première preuve.} Le résultat est immédiat si $\vec{u}$ et $\vec{v}$ sont colinéaires. S'ils ne le sont pas, alors $\vec{u}\wedge\vec{v}$ et $\vec{v}\wedge\vec{u}$ ont même direction, même norme et sont de sens contraires. Donc $\vec{u}\wedge\vec{v}=-\,\vec{v}\wedge\vec{u}$.
+
+% [R241]
+\textbf{Deuxième preuve.} Elle utilise l'expression du produit vectoriel en base orthonormée directe (théorème~\ref{e:R247}), qui peut être établie sans le résultat à démontrer (deuxième preuve de ce théorème). Soient $\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}$ et $\vec{v}=x'\vec{\imath}+y'\vec{\jmath}+z'\vec{k}$. Alors :
+\[
+\begin{aligned}
+\vec{u}\wedge\vec{v}&=(x\vec{\imath}+y\vec{\jmath}+z\vec{k})\wedge(x'\vec{\imath}+y'\vec{\jmath}+z'\vec{k})\\
+&=(yz'-zy')\,\vec{\imath}+(zx'-xz')\,\vec{\jmath}+(xy'-yx')\,\vec{k}\\
+&=-(y'z-z'y)\,\vec{\imath}-(z'x-x'z)\,\vec{\jmath}-(x'y-y'x)\,\vec{k}\\
+&=-(\vec{v}\wedge\vec{u}).
+\end{aligned}
+\]
+\finpreuve
+
+% [R242]
+\preuve{Lemme~\ref{e:R242} (démonstration hors programme PTSI et PT)}{R242}
+Tout d'abord, le résultat est vrai si les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires. En effet, dans ce cas, on a $\vec{u}\wedge\vec{v}=\vec{0}=\lVert\vec{u}\rVert(-y\,\vec{\imath}+x\,\vec{\jmath})$ car :
+\begin{itemize}
+\item si $\vec{u}=\vec{0}$, alors $\lVert\vec{u}\rVert=0$ ;
+\item si $\vec{u}\neq\vec{0}$, alors la colinéarité de $\vec{u}$ et $\vec{v}$ donne $x=y=0$.
+\end{itemize}
+Supposons dans la suite $\vec{u}$ et $\vec{v}$ non colinéaires. En notant $\theta$ l'angle $(\vec{u},\vec{v})$, le vecteur $\vec{v}$ se décompose sous la forme
+\[
+\vec{v}=\lVert\vec{v}\rVert\cos\theta\,\vec{k}+\vec{w},
+\]
+où $\vec{w}=x\,\vec{\imath}+y\,\vec{\jmath}$ est un vecteur du plan $(Oxy)$ de norme $\lVert\vec{v}\rVert\sin\theta$.
+
+Posons $\vec{n}=\lVert\vec{u}\rVert(-y\,\vec{\imath}+x\,\vec{\jmath})$ et montrons que $\vec{u}\wedge\vec{v}=\vec{n}$. Le vecteur $\vec{n}$ est orthogonal aux vecteurs $\vec{u}$ et $\vec{v}$ et vérifie :
+\[
+\lVert\vec{n}\rVert=\lVert\vec{u}\rVert\sqrt{x^2+y^2}=\lVert\vec{u}\rVert\,\lVert\vec{w}\rVert=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\,\lvert\sin\theta\rvert.
+\]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p21-1.jpg}\\
+\textit{$\vec{u}$ porté par $\vec{k}$, les vecteurs $\vec{v}$, $\vec{w}$ et $\vec{n}$.}\end{center}
+De plus, la base $(\vec{u},\vec{v},\vec{n})$ est directe puisque $\vec{u}$ et $\vec{k}$ sont colinéaires de même sens, que $(\vec{\imath},\vec{\jmath},\vec{k})$ est directe et que les vecteurs $\vec{w}$ et $\vec{n}$ se déduisent respectivement de $\lVert\vec{v}\rVert\sin\theta\,\vec{\imath}$ et de $\lVert\vec{v}\rVert\sin\theta\,\vec{\jmath}$ par une même rotation dans le plan $(Oxy)$.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p21-2.jpg}\\
+\textit{Dans le plan $(\vec{\imath},\vec{\jmath})$, $\vec{n}$ et $\vec{w}$ tournés du même angle.}\end{center}
+Par définition, on a donc $\vec{u}\wedge\vec{v}=\vec{n}$, ce qui conclut.
+\finpreuve
+
+% [R243]
+\preuve{Proposition~\ref{e:R243} (démonstration hors programme PTSI et PT)}{R243}
+\textbf{Première preuve.}
+\begin{itemize}
+\item Soient $\vec{u}$, $\vec{v}$ et $\vec{w}$ trois vecteurs ainsi que $\lambda$ et $\mu$ deux réels. Notons $(x,y,z)$ et $(x',y',z')$ les coordonnées de $\vec{v}$ et $\vec{w}$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ du lemme~\ref{e:R242}. Alors le vecteur $\lambda\vec{v}+\mu\vec{w}$ a pour coordonnées $(\lambda x+\mu x',\lambda y+\mu y',\lambda z+\mu z')$ dans la base $(\vec{\imath},\vec{\jmath},\vec{k})$ et, d'après le lemme, on a :
+\[
+\begin{aligned}
+\vec{u}\wedge(\lambda\vec{v}+\mu\vec{w})&=\lVert\vec{u}\rVert\bigl((\lambda x+\mu x')\,\vec{\jmath}-(\lambda y+\mu y')\,\vec{\imath}\bigr)\\
+&=\lambda\,\lVert\vec{u}\rVert(x\,\vec{\jmath}-y\,\vec{\imath})+\mu\,\lVert\vec{u}\rVert(x'\,\vec{\jmath}-y'\,\vec{\imath})\\
+&=\lambda\,\vec{u}\wedge\vec{v}+\mu\,\vec{u}\wedge\vec{w}.
+\end{aligned}
+\]
+\item Le second point de cette proposition est une conséquence directe de la propriété d'antisymétrie (proposition~\ref{e:R240}) et du premier point.
+\end{itemize}
+
+% [R244]
+\textbf{Deuxième preuve.} Elle utilise l'expression du produit vectoriel en base orthonormée directe (théorème~\ref{e:R247}), qui peut être établie sans le résultat à démontrer (deuxième preuve de ce théorème). Soient $\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}$, $\vec{v}=x'\vec{\imath}+y'\vec{\jmath}+z'\vec{k}$, $\vec{w}=x''\vec{\imath}+y''\vec{\jmath}+z''\vec{k}$ et $\lambda,\mu\in\R$. On a :
+\[
+\begin{aligned}
+\vec{u}\wedge(\lambda\vec{v}+\mu\vec{w})&=(x\vec{\imath}+y\vec{\jmath}+z\vec{k})\wedge\bigl((\lambda x'+\mu x'')\,\vec{\imath}+(\lambda y'+\mu y'')\,\vec{\jmath}+(\lambda z'+\mu z'')\,\vec{k}\bigr)\\
+&=\bigl(y(\lambda z'+\mu z'')-z(\lambda y'+\mu y'')\bigr)\vec{\imath}+\bigl(z(\lambda x'+\mu x'')-x(\lambda z'+\mu z'')\bigr)\vec{\jmath}\\
+&\quad+\bigl(x(\lambda y'+\mu y'')-y(\lambda x'+\mu x'')\bigr)\vec{k}\\
+&=\lambda\bigl((yz'-zy')\,\vec{\imath}+(zx'-xz')\,\vec{\jmath}+(xy'-yx')\,\vec{k}\bigr)\\
+&\quad+\mu\bigl((yz''-zy'')\,\vec{\imath}+(zx''-xz'')\,\vec{\jmath}+(xy''-yx'')\,\vec{k}\bigr)\\
+&=\lambda\,(\vec{u}\wedge\vec{v})+\mu\,(\vec{u}\wedge\vec{w}),
+\end{aligned}
+\]
+ce qui nous donne l'antisymétrie et la linéarité par rapport à la première variable. Il suffit ensuite d'écrire :
+\[
+\begin{aligned}
+(\lambda\vec{u}+\mu\vec{v})\wedge\vec{w}&=-\,\vec{w}\wedge(\lambda\vec{u}+\mu\vec{v})\\
+&=-\bigl(\lambda\,(\vec{w}\wedge\vec{u})+\mu\,(\vec{w}\wedge\vec{v})\bigr)\\
+&=\lambda\,(\vec{u}\wedge\vec{w})+\mu\,(\vec{v}\wedge\vec{w})
+\end{aligned}
+\]
+pour finir de montrer la bilinéarité.
+\finpreuve
+
+% [R247]
+\preuve{Théorème~\ref{e:R247} (démonstration hors programme PTSI et PT)}{R247}
+\textbf{Première preuve.} On reprend les produits vectoriels des vecteurs de la base (propriété~\ref{e:R236}). La bilinéarité (proposition~\ref{e:R243}) et l'antisymétrie (proposition~\ref{e:R240}) du produit vectoriel donnent alors :
+\[
+\begin{aligned}
+\vec{u}\wedge\vec{v}&=(x\,\vec{\imath}+y\,\vec{\jmath}+z\,\vec{k})\wedge(x'\,\vec{\imath}+y'\,\vec{\jmath}+z'\,\vec{k})\\
+&=(xy'-yx')\,\vec{\imath}\wedge\vec{\jmath}+(yz'-zy')\,\vec{\jmath}\wedge\vec{k}+(zx'-xz')\,\vec{k}\wedge\vec{\imath}\\
+&=(xy'-yx')\,\vec{k}+(yz'-zy')\,\vec{\imath}+(zx'-xz')\,\vec{\jmath}.
+\end{aligned}
+\]
+
+% [R248]
+\textbf{Deuxième preuve.} Notons $\vec{w}=\vec{u}\wedge\vec{v}$, et $(a,b,c)$ ses coordonnées. Le vecteur $\vec{w}$ est orthogonal à $\vec{u}$ et à $\vec{v}$, on a donc $\vec{u}\cdot\vec{w}=0$ et $\vec{v}\cdot\vec{w}=0$. On en déduit que
+\[
+ax+by+cz=ax'+by'+cz'=0,
+\]
+et par suite, si on élimine $c$, ou $b$, ou $a$ dans les deux équations précédentes :
+\[
+a(xz'-x'z)+b(yz'-y'z)=a(xy'-x'y)+c(zy'-z'y)=b(yx'-y'x)+c(zx'-z'x)=0.
+\]
+Si tous les déterminants sont nuls, $\vec{u}$ et $\vec{v}$ sont colinéaires, $\vec{w}=\vec{0}$ et la formule est vérifiée.
+
+Sinon, on suppose par exemple que $yz'-y'z\neq0$, et on note $\alpha=\dfrac{a}{yz'-y'z}$. En remplaçant dans les égalités, on trouve
+\[
+b=\alpha(x'z-xz')\qquad\text{et}\qquad c=\alpha(xy'-x'y).
+\]
+Si $zx'-z'x\neq0$, on note $\alpha=\dfrac{b}{zx'-z'x}$ ; les première et troisième égalités donnent $a=\alpha(yz'-y'z)$ et $c=\alpha(xy'-x'y)$. Si $xy'-x'y\neq0$, on note $\alpha=\dfrac{c}{xy'-x'y}$ ; les deuxième et troisième égalités donnent $a=\alpha(yz'-y'z)$ et $b=\alpha(zx'-z'x)$. \etapeajoutee
+
+Dans tous les cas, $(a,b,c)=\alpha\,(yz'-y'z,\;zx'-z'x,\;xy'-x'y)$. D'autre part, on a :
+\[
+\lVert\vec{w}\rVert^2=\lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\sin^2(\vec{u},\vec{v})=\lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\bigl(1-\cos^2(\vec{u},\vec{v})\bigr)=\lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2-(\vec{u}\cdot\vec{v})^2,
+\]
+ce qui nous donne
+\[
+a^2+b^2+c^2=(x^2+y^2+z^2)(x'^2+y'^2+z'^2)-(xx'+yy'+zz')^2.
+\]
+En développant, le second membre vaut
+\[
+\begin{aligned}
+&x^2y'^2+x^2z'^2+y^2x'^2+y^2z'^2+z^2x'^2+z^2y'^2-2xx'yy'-2xx'zz'-2yy'zz'\\
+&\qquad=(yz'-y'z)^2+(zx'-z'x)^2+(xy'-x'y)^2,
+\end{aligned}
+\]
+et ce nombre est non nul. Comme $a^2+b^2+c^2$ est égal à $\alpha^2$ fois ce même nombre, \etapeajoutee{} on trouve $\alpha^2=1$, et comme on sait par exemple que $\vec{\imath}\wedge\vec{\jmath}=\vec{k}$, on obtient finalement $\alpha=1$, ce qui nous donne bien le résultat énoncé.
+\finpreuve
+
+% [R257]
+\preuve{Théorème~\ref{e:R257}}{R257}
+Le volume du parallélépipède est le produit de l'aire $\mathcal{A}$ du parallélogramme de base construit sur les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ et de la hauteur, qui est égale à $\lvert\vec{n}\cdot\overrightarrow{AD}\rvert$, où $\vec{n}$ est un vecteur unitaire normal au plan contenant $A$, $B$ et $C$.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p9-1.jpg}\\
+\textit{Le parallélépipède construit sur $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ et la normale $\vec{n}$ à la base.}\end{center}
+Comme $\overrightarrow{AB}\wedge\overrightarrow{AC}=\pm\mathcal{A}\,\vec{n}$, le volume du parallélépipède est donné par :
+\[
+\mathcal{V}=\mathcal{A}\,\lvert\vec{n}\cdot\overrightarrow{AD}\rvert=\bigl\lvert(\overrightarrow{AB}\wedge\overrightarrow{AC})\cdot\overrightarrow{AD}\bigr\rvert=\bigl\lvert[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]\bigr\rvert.
+\]
+\finpreuve
+
+% [R258]
+\preuve{Théorème~\ref{e:R258}}{R258}
+\begin{itemize}
+\item Supposons les vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ coplanaires. Sans perte de généralité, on peut supposer que $\vec{w}\in\mathrm{Vect}(\vec{u},\vec{v})$, c'est-à-dire qu'il existe $(\lambda,\mu)\in\R^2$ tel que $\vec{w}=\lambda\vec{u}+\mu\vec{v}$. Par trilinéarité (proposition~\ref{e:R263}), puis en utilisant l'exemple du produit mixte avec un vecteur répété, on a :
+\[
+[\vec{u},\vec{v},\vec{w}]=[\vec{u},\vec{v},\lambda\vec{u}+\mu\vec{v}]=\lambda\,[\vec{u},\vec{v},\vec{u}]+\mu\,[\vec{u},\vec{v},\vec{v}]=0.
+\]
+\item Réciproquement, supposons le produit mixte $[\vec{u},\vec{v},\vec{w}]$ nul. Cela signifie que $(\vec{u}\wedge\vec{v})\cdot\vec{w}=0$, autrement dit les vecteurs $\vec{u}\wedge\vec{v}$ et $\vec{w}$ sont orthogonaux.
+\begin{itemize}
+\item Si les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires, alors les vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires.
+\item Sinon, l'orthogonalité des vecteurs $\vec{w}$ et $\vec{u}\wedge\vec{v}$ implique que $\vec{w}\in\mathrm{Vect}(\vec{u},\vec{v})$ (théorème~\ref{e:R182}).
+\end{itemize}
+Dans les deux cas, les vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires.
+\end{itemize}
+\finpreuve
+
+% [R260]
+\preuve{Corollaire~\ref{e:R260}}{R260}
+Les quatre points $A$, $B$, $C$ et $D$ appartiennent à un même plan si, et seulement si, les trois vecteurs $\overrightarrow{AB}$, $\overrightarrow{AC}$ et $\overrightarrow{AD}$ sont coplanaires, c'est-à-dire, d'après le théorème~\ref{e:R258}, si, et seulement si, $[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]=0$.
+\finpreuve
+
+% [R263]
+\preuve{Proposition~\ref{e:R263} (démonstration hors programme PTSI et PT)}{R263}
+\begin{itemize}
+\item On a
+\[
+\begin{aligned}
+[\lambda\vec{x}+\mu\vec{y},\vec{v},\vec{w}]&=\bigl((\lambda\vec{x}+\mu\vec{y})\wedge\vec{v}\bigr)\cdot\vec{w}\\
+&=(\lambda\,\vec{x}\wedge\vec{v}+\mu\,\vec{y}\wedge\vec{v})\cdot\vec{w}&&\text{(bilinéarité du produit vectoriel)}\\
+&=\lambda\,(\vec{x}\wedge\vec{v})\cdot\vec{w}+\mu\,(\vec{y}\wedge\vec{v})\cdot\vec{w}&&\text{(bilinéarité du produit scalaire)}\\
+&=\lambda\,[\vec{x},\vec{v},\vec{w}]+\mu\,[\vec{y},\vec{v},\vec{w}].
+\end{aligned}
+\]
+\item De même pour la deuxième variable :
+\[
+\begin{aligned}
+[\vec{u},\lambda\vec{x}+\mu\vec{y},\vec{w}]&=\bigl(\vec{u}\wedge(\lambda\vec{x}+\mu\vec{y})\bigr)\cdot\vec{w}=(\lambda\,\vec{u}\wedge\vec{x}+\mu\,\vec{u}\wedge\vec{y})\cdot\vec{w}\\
+&=\lambda\,[\vec{u},\vec{x},\vec{w}]+\mu\,[\vec{u},\vec{y},\vec{w}].
+\end{aligned}
+\]
+Pour la troisième variable, par bilinéarité du produit scalaire :
+\[
+[\vec{u},\vec{v},\lambda\vec{x}+\mu\vec{y}]=(\vec{u}\wedge\vec{v})\cdot(\lambda\vec{x}+\mu\vec{y})=\lambda\,[\vec{u},\vec{v},\vec{x}]+\mu\,[\vec{u},\vec{v},\vec{y}].
+\]
+\etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R264]
+\preuve{Proposition~\ref{e:R264} (démonstration hors programme PTSI et PT)}{R264}
+En reprenant l'expression du produit mixte en base orthonormée directe (théorème~\ref{e:R267}), on a :
+\[
+[\vec{v},\vec{u},\vec{w}]=x'yz''+y'zx''+z'xy''-z'yx''-x'zy''-y'xz''=-[\vec{u},\vec{v},\vec{w}].
+\]
+De même :
+\[
+[\vec{w},\vec{v},\vec{u}]=x''y'z+y''z'x+z''x'y-z''y'x-x''z'y-y''x'z=-[\vec{u},\vec{v},\vec{w}],
+\]
+\[
+[\vec{u},\vec{w},\vec{v}]=xy''z'+yz''x'+zx''y'-zy''x'-xz''y'-yx''z'=-[\vec{u},\vec{v},\vec{w}].
+\]
+\etapeajoutee
+\finpreuve
+
+% [R266]
+\preuve{Corollaire~\ref{e:R266}}{R266}
+En appliquant deux fois la propriété d'antisymétrie (proposition~\ref{e:R264}), on a :
+\[
+[\vec{v},\vec{w},\vec{u}]=-[\vec{u},\vec{w},\vec{v}]=[\vec{u},\vec{v},\vec{w}].
+\]
+En appliquant cette égalité aux vecteurs $\vec{v}$, $\vec{w}$, $\vec{u}$ pris dans cet ordre, on obtient $[\vec{w},\vec{u},\vec{v}]=[\vec{v},\vec{w},\vec{u}]$. \etapeajoutee
+
+Les trois autres permutations s'obtiennent en intervertissant deux vecteurs, ce qui change le signe : sur les six permutations, trois donnent une même valeur $p$ et les trois autres la valeur $-p$.
+\finpreuve
+
+% [R267]
+\preuve{Théorème~\ref{e:R267} (démonstration hors programme PTSI et PT)}{R267}
+Le résultat découle de l'expression du produit scalaire (théorème~\ref{e:R218}) et du produit vectoriel (théorème~\ref{e:R247}) dans une base orthonormée directe, qui donnent :
+\[
+(\vec{u}\wedge\vec{v})\cdot\vec{w}=(yz'-zy')\,x''+(zx'-xz')\,y''+(xy'-yx')\,z''.
+\]
+\finpreuve

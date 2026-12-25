@@ -1,0 +1,97 @@
+\partieannexe{VI}{Produit vectoriel et produit mixte dans l'espace orienté}
+
+% [R227]
+\begin{methode}{Interpréter géométriquement un produit vectoriel}{R227}
+\seraccrocheA{VI.A.1}
+\Pour interpréter géométriquement le produit vectoriel de deux vecteurs non colinéaires $\vec{u}$ et $\vec{v}$.
+
+Le vecteur $\vec{u}\wedge\vec{v}$ est le vecteur non nul caractérisé par :
+\begin{itemize}
+\item sa norme, $\lVert\vec{u}\wedge\vec{v}\rVert=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\,\lvert\sin(\vec{u},\vec{v})\rvert$ : c'est l'aire du parallélogramme engendré par les deux vecteurs ;
+\item sa direction : $\vec{u}\wedge\vec{v}$ est orthogonal à $\vec{u}$ et à $\vec{v}$ ;
+\item son sens : $(\vec{u},\vec{v},\vec{u}\wedge\vec{v})$ est une base directe de l'espace.
+\end{itemize}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p6-1.jpg}\\
+\textit{$\vec{u}\wedge\vec{v}$ est orthogonal au parallélogramme construit sur $\vec{u}$ et $\vec{v}$.}\end{center}
+\end{methode}
+
+% [R229]
+\begin{methode}{Étudier l'alignement de trois points de l'espace}{R229}
+\seraccrocheA{VI.A.1}
+\Pour démontrer que trois points $A$, $B$ et $C$ de l'espace sont alignés, ou non.
+
+Calculer $\overrightarrow{AB}\wedge\overrightarrow{AC}$ : les points $A$, $B$ et $C$ sont alignés si, et seulement si,
+\[
+\overrightarrow{AB}\wedge\overrightarrow{AC}=\vec{0}.
+\]
+\end{methode}
+
+% [R235]
+\begin{methode}{Démontrer qu'une base est orthonormée directe}{R235}
+\seraccrocheA{VI.A.2}
+\Pour démontrer qu'une base $(\vec{u},\vec{v},\vec{w})$ de trois vecteurs est orthonormée directe, à l'aide du produit vectoriel.
+
+Vérifier que la base est orthonormée, puis que $\vec{w}=\vec{u}\wedge\vec{v}$ (propriété~\ref{e:R234}).
+\end{methode}
+
+% [R251]
+\begin{methode}{Calculer un produit vectoriel}{R251}
+\seraccrocheA{VI.A.4}
+\Pour calculer $\vec{u}\wedge\vec{v}$, où $\vec{u}(x,y,z)$ et $\vec{v}(x',y',z')$ sont donnés dans une base orthonormée directe.
+
+\begin{enumerate}
+\item Écrire les coordonnées de $\vec{u}$ et $\vec{v}$ dans un tableau à trois lignes et deux colonnes :
+\[
+\begin{matrix}x&x'\\ y&y'\\ z&z'\end{matrix}
+\]
+\item Calculer les trois déterminants d'ordre deux obtenus en barrant successivement les lignes $1$, $2$ et $3$ :
+\[
+\begin{vmatrix}y&y'\\ z&z'\end{vmatrix}=yz'-y'z,\qquad\begin{vmatrix}x&x'\\ z&z'\end{vmatrix}=xz'-x'z,\qquad\begin{vmatrix}x&x'\\ y&y'\end{vmatrix}=xy'-x'y.
+\]
+\item Faire attention à l'alternance de signe pour la composante selon $\vec{\jmath}$ :
+\[
+\vec{u}\wedge\vec{v}\;\begin{pmatrix}yz'-y'z\\ -xz'+x'z\\ xy'-x'y\end{pmatrix}.
+\]
+\end{enumerate}
+\end{methode}
+
+% [R268]
+\begin{methode}{Développer un déterminant selon la première colonne}{R268}
+\seraccrocheA{VI.B.3}
+\Pour calculer un produit mixte en base orthonormée directe.
+
+On prend successivement chaque valeur de la première colonne et on barre la ligne et la colonne correspondantes. On multiplie alors la valeur choisie par le déterminant d'ordre deux qui reste (le « produit en croix »), avec les signes $+$, $-$, $+$ :
+\[
+\begin{vmatrix}x&x'&x''\\ y&y'&y''\\ z&z'&z''\end{vmatrix}=x\begin{vmatrix}y'&y''\\ z'&z''\end{vmatrix}-y\begin{vmatrix}x'&x''\\ z'&z''\end{vmatrix}+z\begin{vmatrix}x'&x''\\ y'&y''\end{vmatrix}.
+\]
+\end{methode}
+
+% [R269]
+\begin{methode}{Calculer un produit mixte avec la règle de Sarrus}{R269}
+\seraccrocheA{VI.B.3}
+\Pour calculer le produit mixte de $\vec{u}(x,y,z)$, $\vec{v}(x',y',z')$ et $\vec{w}(x'',y'',z'')$, donnés dans une base orthonormée directe.
+
+On écrit d'abord les coordonnées des trois vecteurs en colonnes, côte à côte, pour former un tableau à trois lignes et trois colonnes.
+
+\textbf{Première présentation : recopier deux lignes dessous.} On recopie, sous la troisième ligne, les deux premières lignes du tableau. On ajoute les produits des trois diagonales principales et on soustrait les produits des trois diagonales secondaires.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p10-1.jpg}\\
+\textit{Règle de Sarrus : deux lignes recopiées, diagonales et signes.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p16-1.jpg}\\
+\textit{Diagonales comptées positivement et négativement.}\end{center}
+On trouve ainsi
+\[
+xy'z''+yz'x''+zx'y''-zy'x''-xz'y''-yx'z''.
+\]
+
+\textbf{Deuxième présentation : recopier deux colonnes à droite.}
+\begin{enumerate}
+\item Recopier les deux premières colonnes à droite de la troisième.
+\item Considérer les trois diagonales descendant vers la droite, issues des trois premiers coefficients de la première ligne, effectuer le produit des trois coefficients de chaque diagonale et faire la somme des trois produits : on note $\alpha$ le résultat.
+\item Considérer les trois diagonales descendant vers la gauche, issues des trois derniers coefficients de la première ligne, effectuer le produit des trois coefficients de chaque diagonale et faire la somme des trois produits : on note $\beta$ le résultat.
+\item Calculer $\alpha-\beta$ : c'est le produit mixte.
+\end{enumerate}
+
+\textbf{Troisième présentation : sans recopier.} On ajoute les produits des diagonales principales et on soustrait les produits des diagonales secondaires, schématisées directement sur le tableau.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p16-2.jpg}\\
+\textit{Règle de Sarrus sans recopie.}\end{center}
+\end{methode}

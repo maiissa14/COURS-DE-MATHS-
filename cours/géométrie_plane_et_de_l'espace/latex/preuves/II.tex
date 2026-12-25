@@ -1,0 +1,192 @@
+\partieannexe{II}{Produit scalaire et produit mixte dans le plan}
+
+% [R33]
+\preuve{Propriété~\ref{e:R33}}{R33}
+Les propriétés de la fonction $\cos$ donnent facilement le résultat (le cas où le vecteur est nul étant immédiat).
+\finpreuve
+
+% [R35]
+\preuve{Propriété~\ref{e:R35}}{R35}
+C'est une conséquence immédiate de la définition du produit scalaire.
+\finpreuve
+
+% [R41]
+\preuve{Proposition~\ref{e:R41}}{R41}
+Conséquence immédiate de la propriété de parité de la fonction $\cos$.
+\finpreuve
+
+% [R42]
+\preuve{Lemme~\ref{e:R42}}{R42}
+C'est immédiat si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$. Supposons donc $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$ et notons $\theta$ l'angle $(\vec{u},\vec{v})$. Alors, en posant $\vec{u}_\theta=\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath}$, on a $\vec{v}=\lVert\vec{v}\rVert\,\vec{u}_\theta$, donc $x=\lVert\vec{v}\rVert\cos\theta$. La définition du produit scalaire permet ainsi de prouver l'égalité $\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,x$.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-1.jpg}
+
+\textit{Abscisse de $\vec{v}$ dans la base $(\vec{\imath},\vec{\jmath})$, avec $\vec{u}$ porté par $\vec{\imath}$.}\end{center}
+\finpreuve
+
+% [R43]
+\preuve{Proposition~\ref{e:R43}}{R43}
+Soient $\vec{u}$, $\vec{v}$, $\vec{w}$ trois vecteurs et $\lambda$, $\mu$ deux réels. Notons $(x,y)$ et $(x',y')$ les coordonnées respectives de $\vec{v}$ et $\vec{w}$ dans la base $(\vec{\imath},\vec{\jmath})$ du lemme~\ref{e:R42}. Alors le vecteur $\lambda\vec{v}+\mu\vec{w}$ a pour coordonnées $(\lambda x+\mu x',\lambda y+\mu y')$ dans la base $(\vec{\imath},\vec{\jmath})$ et, d'après le lemme, on a :
+\[
+\begin{aligned}
+\vec{u}\cdot(\lambda\vec{v}+\mu\vec{w}) &= \lVert\vec{u}\rVert\,(\lambda x+\mu x')\\
+&= \lambda\lVert\vec{u}\rVert\,x+\mu\lVert\vec{u}\rVert\,x' = \lambda(\vec{u}\cdot\vec{v})+\mu(\vec{u}\cdot\vec{w}).
+\end{aligned}
+\]
+La seconde égalité est une conséquence directe de la propriété de symétrie (proposition~\ref{e:R41}) et de la première.
+\finpreuve
+
+% [R44]
+\preuve{Proposition~\ref{e:R44}, norme d'une somme}{R44}
+Par bilinéarité puis symétrie du produit scalaire, on a :
+\[
+\begin{aligned}
+\lVert\vec{u}+\vec{v}\rVert^2 &= (\vec{u}+\vec{v})\cdot(\vec{u}+\vec{v})\\
+&= \vec{u}\cdot\vec{u}+\vec{u}\cdot\vec{v}+\vec{v}\cdot\vec{u}+\vec{v}\cdot\vec{v} &&\text{(bilinéarité)}\\
+&= \lVert\vec{u}\rVert^2+\lVert\vec{v}\rVert^2+2\,\vec{u}\cdot\vec{v} &&\text{(symétrie).}
+\end{aligned}
+\]
+\finpreuve
+
+% [R46]
+\preuve{Proposition~\ref{e:R46}}{R46}
+La formule de polarisation se déduit immédiatement de l'expression de $\lVert\vec{u}+\vec{v}\rVert^2$ (proposition~\ref{e:R44}).
+\finpreuve
+
+% [R49]
+\preuve{Proposition~\ref{e:R49}}{R49}
+Découle de la proposition~\ref{e:R44}.
+\finpreuve
+
+% [R50]
+\preuve{Corollaire~\ref{e:R50}}{R50}
+En appliquant la proposition~\ref{e:R49} aux vecteurs $\overrightarrow{BA}$ et $\overrightarrow{AC}$, on retrouve ce résultat bien connu.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R51}}{R51}
+% [R51]
+\textbf{Première preuve.} Les propriétés de la fonction $\cos$ donnent facilement l'inégalité (le cas où l'un des vecteurs est nul étant immédiat). Étant donné que $\lvert\cos\theta\rvert=1$ si, et seulement si, $\theta\equiv0\,[\pi]$, on a égalité si, et seulement si, les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires.
+
+% [R52]
+\textbf{Deuxième preuve.} Commençons par remarquer que, si $\vec{u}$ ou $\vec{v}$ est nul, l'inégalité est évidente (c'est une égalité). Supposons maintenant que les deux vecteurs sont non nuls et posons, pour tout réel $t$ :
+\[
+P(t)=\lVert\vec{u}+t\vec{v}\rVert^2 = t^2\lVert\vec{v}\rVert^2+2t\,(\vec{u}\cdot\vec{v})+\lVert\vec{u}\rVert^2.
+\]
+Alors $P$ est un trinôme du second degré puisque $\lVert\vec{v}\rVert^2\neq0$ et, pour tout $t\in\R$, $P(t)\geqslant0$. Cela signifie que son discriminant $\Delta$ vérifie :
+\[
+\Delta = 4\left((\vec{u}\cdot\vec{v})^2-\lVert\vec{u}\rVert^2\times\lVert\vec{v}\rVert^2\right)\leqslant0.
+\]
+On en déduit $(\vec{u}\cdot\vec{v})^2\leqslant\lVert\vec{u}\rVert^2\times\lVert\vec{v}\rVert^2$, puis finalement :
+\[
+\lvert\vec{u}\cdot\vec{v}\rvert\leqslant\lVert\vec{u}\rVert\times\lVert\vec{v}\rVert.
+\]
+Le cas d'égalité correspond au cas où l'on a $\Delta=0$, c'est-à-dire quand il existe un réel $k$ tel que $\lVert\vec{u}+k\vec{v}\rVert^2=0$, ce qui correspond bien au cas où $\vec{u}$ et $\vec{v}$ sont liés.
+\finpreuve
+
+% [R53]
+\preuve{Propriété~\ref{e:R53}}{R53}
+Le cas où l'un des vecteurs est nul est immédiat. Étant donné que $\cos\theta=1$ si, et seulement si, $\theta\equiv0\,[2\pi]$, on a $\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert$ si, et seulement si, les vecteurs $\vec{u}$ et $\vec{v}$ sont positivement colinéaires.
+\finpreuve
+
+% [R54]
+\preuve{Proposition~\ref{e:R54}}{R54}
+En utilisant l'inégalité de Cauchy-Schwarz (théorème~\ref{e:R51}), on obtient immédiatement :
+\[
+\begin{aligned}
+\lVert\vec{u}+\vec{v}\rVert^2 &= (\vec{u}+\vec{v})\cdot(\vec{u}+\vec{v}) = \lVert\vec{u}\rVert^2+2\,(\vec{u}\cdot\vec{v})+\lVert\vec{v}\rVert^2\\
+&\leqslant \lVert\vec{u}\rVert^2+2\lVert\vec{u}\rVert\times\lVert\vec{v}\rVert+\lVert\vec{v}\rVert^2 = \left(\lVert\vec{u}\rVert+\lVert\vec{v}\rVert\right)^2.
+\end{aligned}
+\]
+On obtient de plus qu'il y a égalité si, et seulement si, on a :
+\[
+\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\times\lVert\vec{v}\rVert,
+\]
+c'est-à-dire si, et seulement si, $\vec{u}$ et $\vec{v}$ sont colinéaires (d'après le théorème de Cauchy-Schwarz) et de même sens, c'est-à-dire qu'il existe $k\geqslant0$ tel que $\vec{u}=k\vec{v}$ ou $\vec{v}=k\vec{u}$ (puisque le second membre de l'égalité est positif).
+\finpreuve
+
+% [R55]
+\preuve{Proposition~\ref{e:R55}}{R55}
+On a $\vec{u}=x\vec{\imath}+y\vec{\jmath}$ et $\vec{v}=x'\vec{\imath}+y'\vec{\jmath}$ et, par bilinéarité et symétrie du produit scalaire, on obtient :
+\[
+\begin{aligned}
+\vec{u}\cdot\vec{v} &= (x\vec{\imath}+y\vec{\jmath})\cdot(x'\vec{\imath}+y'\vec{\jmath})\\
+&= xx'\,(\vec{\imath}\cdot\vec{\imath})+xy'\,(\vec{\imath}\cdot\vec{\jmath})+yx'\,(\vec{\jmath}\cdot\vec{\imath})+yy'\,(\vec{\jmath}\cdot\vec{\jmath})\\
+&= xx'\lVert\vec{\imath}\rVert^2+(xy'+yx')\,\vec{\imath}\cdot\vec{\jmath}+yy'\lVert\vec{\jmath}\rVert^2.
+\end{aligned}
+\]
+La base $(\vec{\imath},\vec{\jmath})$ étant orthonormée, on a $\vec{\imath}\cdot\vec{\imath}=\lVert\vec{\imath}\rVert^2=1=\vec{\jmath}\cdot\vec{\jmath}=\lVert\vec{\jmath}\rVert^2$ et $\vec{\imath}\cdot\vec{\jmath}=\vec{\jmath}\cdot\vec{\imath}=0$, ce qui donne le résultat annoncé : $\vec{u}\cdot\vec{v}=xx'+yy'$.
+\finpreuve
+
+% [R59]
+\preuve{Proposition~\ref{e:R59}}{R59}
+On écrit les affixes sous forme algébrique : $z=x+iy$ et $z'=x'+iy'$. Le produit $\overline{z}\,z'$ se développe ainsi :
+\[
+\overline{z}\,z' = (x-iy)(x'+iy') = (xx'+yy')+i\,(xy'-yx').
+\]
+L'expression du produit scalaire dans la base orthonormée directe $(\vec{\imath},\vec{\jmath})$ (proposition~\ref{e:R55}) donne $\vec{u}\cdot\vec{v}=\operatorname{Re}(\overline{z}\,z')$.
+\finpreuve
+
+% [R63]
+\preuve{Théorème~\ref{e:R63}}{R63}
+Si l'un des deux vecteurs est nul, alors le résultat découle de la définition. Supposons maintenant que les deux vecteurs sont non nuls.
+
+($\Rightarrow$) Supposons que les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires. Alors $(\vec{u},\vec{v})\equiv0\,[\pi]$ et par suite $[\vec{u},\vec{v}]=\lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\sin(\vec{u},\vec{v})=0$.
+
+($\Leftarrow$) Réciproquement, si $[\vec{u},\vec{v}]=0$, alors $\sin(\vec{u},\vec{v})=0$ puisque $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$. Autrement dit, $(\vec{u},\vec{v})\equiv0\,[\pi]$, ce qui signifie que les vecteurs $\vec{u}$ et $\vec{v}$ sont colinéaires.
+\finpreuve
+
+% [R64]
+\preuve{Corollaire~\ref{e:R64}}{R64}
+C'est une conséquence immédiate du théorème~\ref{e:R63}.
+\finpreuve
+
+% [R68]
+\preuve{Proposition~\ref{e:R68}}{R68}
+C'est évident si l'un des deux vecteurs est nul. Sinon, en notant $\theta$ l'angle orienté $(\vec{u},\vec{v})$, on a $(\vec{v},\vec{u})\equiv-\theta\,[2\pi]$ et l'imparité de la fonction $\sin$ permet de conclure.
+\finpreuve
+
+% [R69]
+\preuve{Lemme~\ref{e:R69}}{R69}
+C'est immédiat si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$. Supposons donc $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$ et notons $\theta$ l'angle orienté $(\vec{u},\vec{v})$. Alors, en posant $\vec{u}_\theta=\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath}$, on a $\vec{v}=\lVert\vec{v}\rVert\,\vec{u}_\theta$, donc $y=\lVert\vec{v}\rVert\sin\theta$. La définition du produit mixte permet ainsi de prouver l'égalité $[\vec{u},\vec{v}]=\lVert\vec{u}\rVert\,y$.
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-2.jpg}
+
+\textit{Ordonnée de $\vec{v}$ dans la base $(\vec{\imath},\vec{\jmath})$, avec $\vec{u}$ porté par $\vec{\imath}$.}\end{center}
+\finpreuve
+
+% [R70]
+\preuve{Proposition~\ref{e:R70}}{R70}
+Soient $\vec{u}$, $\vec{v}$, $\vec{w}$ trois vecteurs et $\lambda$, $\mu$ deux réels. Notons $(x,y)$ et $(x',y')$ les coordonnées respectives de $\vec{v}$ et $\vec{w}$ dans la base $(\vec{\imath},\vec{\jmath})$ du lemme~\ref{e:R69}. Alors le vecteur $\lambda\vec{v}+\mu\vec{w}$ a pour coordonnées $(\lambda x+\mu x',\lambda y+\mu y')$ dans la base $(\vec{\imath},\vec{\jmath})$ et, d'après le lemme, on a :
+\[
+\begin{aligned}
+[\vec{u},\lambda\vec{v}+\mu\vec{w}] &= \lVert\vec{u}\rVert\,(\lambda y+\mu y')\\
+&= \lambda\lVert\vec{u}\rVert\,y+\mu\lVert\vec{u}\rVert\,y' = \lambda[\vec{u},\vec{v}]+\mu[\vec{u},\vec{w}].
+\end{aligned}
+\]
+La seconde égalité est une conséquence directe de la propriété d'antisymétrie (proposition~\ref{e:R68}) et de la première.
+\finpreuve
+
+% [R71]
+\preuve{Proposition~\ref{e:R71}}{R71}
+On a $\vec{u}=x\vec{\imath}+y\vec{\jmath}$ et $\vec{v}=x'\vec{\imath}+y'\vec{\jmath}$. On exploite la bilinéarité puis l'antisymétrie du produit mixte :
+\[
+\begin{aligned}
+[\vec{u},\vec{v}] &= [x\vec{\imath}+y\vec{\jmath},\,x'\vec{\imath}+y'\vec{\jmath}]\\
+&= xx'[\vec{\imath},\vec{\imath}]+xy'[\vec{\imath},\vec{\jmath}]+yx'[\vec{\jmath},\vec{\imath}]+yy'[\vec{\jmath},\vec{\jmath}].
+\end{aligned}
+\]
+Comme $(\vec{\imath},\vec{\jmath})$ est une base orthonormée directe, on a :
+\[
+[\vec{\imath},\vec{\jmath}]=\lVert\vec{\imath}\rVert\,\lVert\vec{\jmath}\rVert\sin(\vec{\imath},\vec{\jmath})=1\times1\times\sin\left(\frac{\pi}{2}\right)=1
+\qquad\text{et}\qquad
+[\vec{\jmath},\vec{\imath}]=-[\vec{\imath},\vec{\jmath}]=-1.
+\]
+D'autre part, $[\vec{\imath},\vec{\imath}]=[\vec{\jmath},\vec{\jmath}]=0$. Cela donne le résultat annoncé : $[\vec{u},\vec{v}]=xy'-x'y$.
+\finpreuve
+
+% [R74]
+\preuve{Proposition~\ref{e:R74}}{R74}
+On écrit les affixes sous forme algébrique : $z=x+iy$ et $z'=x'+iy'$. Le produit $\overline{z}\,z'$ se développe ainsi :
+\[
+\overline{z}\,z' = (x-iy)(x'+iy') = (xx'+yy')+i\,(xy'-yx').
+\]
+L'expression du produit mixte dans la base orthonormée directe $(\vec{\imath},\vec{\jmath})$ (proposition~\ref{e:R71}) donne $[\vec{u},\vec{v}]=\operatorname{Im}(\overline{z}\,z')$.
+\finpreuve

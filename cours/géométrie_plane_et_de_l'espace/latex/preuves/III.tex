@@ -1,0 +1,85 @@
+\partieannexe{III}{Droites du plan}
+
+% [R86]
+\preuve{Proposition~\ref{e:R86}}{R86}
+Soit $M(x,y)$ un point du plan. Caractérisons les points de la droite $\mathcal{D}$ :
+\[ \begin{aligned}
+M\in\mathcal{D} &\iff \overrightarrow{AM} \text{ et } \vec{u} \text{ sont colinéaires}\\
+&\iff \exists t\in\R,\ \overrightarrow{AM} = t\,\vec{u}\\
+&\iff \exists t\in\R,\ \left\{ \begin{array}{l} x = x_A + t\alpha \\ y = y_A + t\beta. \end{array} \right.
+\end{aligned} \]
+\finpreuve
+
+% [R88]
+\preuve{Propriété~\ref{e:R88}}{R88}
+La droite $(AB)$ passe par $A$ et admet $\overrightarrow{AB}$ comme vecteur directeur, donc $(AB) = A + \mathrm{Vect}(\overrightarrow{AB})$ et l'on dispose, d'après la proposition~\ref{e:R86}, du paramétrage suivant :
+\[ \left\{ \begin{array}{l} x = x_A + t(x_B - x_A) \\ y = y_A + t(y_B - y_A) \end{array} \right. \quad\text{avec } t\in\R. \]
+\finpreuve
+
+% [R89]
+\preuve{Propriété~\ref{e:R89}}{R89}
+Le vecteur $\vec{u}(-b,a)$ est un vecteur non nul orthogonal à $\vec{n}$, puisque $\vec{u}\cdot\vec{n} = 0$, et c'est donc un vecteur directeur de la droite $\mathcal{D}$. On a donc $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$ et l'on dispose du paramétrage suivant :
+\[ \left\{ \begin{array}{l} x = x_A - tb \\ y = y_A + ta \end{array} \right. \quad\text{avec } t\in\R. \]
+\finpreuve
+
+% [R91]
+\preuve{Théorème~\ref{e:R91}}{R91}
+On démontre, dans un repère orthonormé direct, que l'ensemble $\mathcal{D}$ d'équation $ax + by + c = 0$ avec $(a,b)\neq(0,0)$ est une droite de vecteur directeur $\vec{u}(-b,a)$ et de vecteur normal $\vec{n}(a,b)$.
+\begin{itemize}
+\item Commençons par montrer que $\mathcal{D}$ n'est pas l'ensemble vide. Puisque les réels $a$ et $b$ ne sont pas tous les deux nuls, il existe $(\alpha,\beta)\in\R^2$ tel que $a\alpha + b\beta + c = 0$. En effet, si $a\neq 0$, on peut poser $\beta = 0$ et $\alpha = -\dfrac{c}{a}$, tandis que si $b\neq 0$, on peut prendre $\alpha = 0$ et $\beta = -\dfrac{c}{b}$. Le point $A$ de coordonnées $(\alpha,\beta)$ appartient à l'ensemble $\mathcal{D}$.
+\item Montrons que $\mathcal{D} = A + \mathrm{Vect}(\vec{u})$.
+
+Soit $M(x,y)$ un point du plan vérifiant $ax + by + c = 0$. Le calcul du produit mixte suivant :
+\[ [\vec{u},\overrightarrow{AM}] = -b(y - \beta) - a(x - \alpha) = (a\alpha + b\beta) - (ax + by) = -c + c = 0 \]
+montre que les vecteurs $\overrightarrow{AM}$ et $\vec{u}$ sont colinéaires, donc que $M$ appartient à la droite $A + \mathrm{Vect}(\vec{u})$.
+
+Réciproquement, si $M(x,y)$ est un point de la droite $A + \mathrm{Vect}(\vec{u})$, alors il existe $t\in\R$ tel que $M = A + t\vec{u}$, ce qui donne $x = \alpha - tb$ et $y = \beta + ta$. On a donc :
+\[ ax + by + c = a(\alpha - tb) + b(\beta + ta) + c = a\alpha + b\beta + c = 0. \]
+\end{itemize}
+En conclusion, $\mathcal{D}$ est une droite de vecteur directeur $\vec{u}(-b,a)$ et de vecteur normal $\vec{n}(a,b)$ (puisque $\vec{u}\cdot\vec{n} = 0$).
+\finpreuve
+
+% [R114]
+\preuve{Proposition~\ref{e:R114}}{R114}
+Un point $M(x,y)$ appartient à l'ensemble $\mathcal{L}_\lambda$ si, et seulement si :
+\[ \vec{u}\cdot\overrightarrow{AM} = \lambda \quad\text{soit}\quad a(x - x_A) + b(y - y_A) = \lambda. \]
+Cette équation est de la forme $ax + by + (\cdots) = 0$ donc, d'après le théorème~\ref{e:R91}, $\mathcal{L}_\lambda$ est une droite de vecteur normal $\vec{u}$.
+\finpreuve
+
+% [R116]
+\preuve{Proposition~\ref{e:R116}}{R116}
+Un point $M(x,y)$ appartient à l'ensemble $\mathcal{L}'_\lambda$ si, et seulement si :
+\[ [\vec{u},\overrightarrow{AM}] = \lambda \quad\text{soit}\quad -b(x - x_A) + a(y - y_A) = \lambda. \]
+Cette équation est de la forme $-bx + ay + (\cdots) = 0$ donc, d'après le théorème~\ref{e:R91}, $\mathcal{L}'_\lambda$ est une droite de vecteur normal $\vec{n}(-b,a)$, donc de vecteur directeur $\vec{u}(a,b)$.
+\finpreuve
+
+% [R123]
+\preuve{Théorème~\ref{e:R123}}{R123}
+Pour tout point $M$ de $\mathcal{D}$, les vecteurs $\overrightarrow{M_0H}$ et $\overrightarrow{HM}$ sont orthogonaux. Donc $M_0M^2 = M_0H^2 + HM^2$ d'après le théorème de Pythagore (résultat~\ref{e:R49}), ce qui donne
+\[ M_0M^2 \geqslant M_0H^2, \]
+avec égalité si, et seulement si, $M = H$. Le point $H$ est donc le point de $\mathcal{D}$ le plus proche de $M_0$.
+\finpreuve
+
+% [R130]
+\preuve{Théorème~\ref{e:R130}}{R130}
+Le vecteur $\vec{n}(a,b)$ est un vecteur normal à la droite $\mathcal{D}$, donc il existe $t\in\R$ tel que $H$ ait pour coordonnées $(x_0 + ta, y_0 + tb)$. Le point $H$ appartient à la droite $\mathcal{D}$, donc :
+\[ a(x_0 + ta) + b(y_0 + tb) + c = 0 \quad\text{puis}\quad t = \frac{-c - ax_0 - by_0}{a^2 + b^2}. \]
+Ainsi,
+\[ M_0H = \lvert t\rvert\sqrt{a^2 + b^2} = \frac{\lvert ax_0 + by_0 + c\rvert}{\sqrt{a^2 + b^2}}. \]
+\finpreuve
+
+% [R131]
+\preuve{Propriété~\ref{e:R131}}{R131}
+Soit $H$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$. En calculant de deux façons l'aire du parallélogramme $(A, A + \vec{u}, M_0 + \vec{u}, M_0)$ (résultat~\ref{e:R66}), on obtient l'égalité :
+\[ \lvert[\vec{u},\overrightarrow{AM_0}]\rvert = \lVert\vec{u}\rVert\, M_0H, \]
+donc la distance de $M_0$ à $\mathcal{D}$ est donnée par :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert[\vec{u},\overrightarrow{AM_0}]\rvert}{\lVert\vec{u}\rVert}. \]
+\finpreuve
+
+% [R132]
+\preuve{Propriété~\ref{e:R132}}{R132}
+Si $\vec{n}(a,b)$ est un vecteur normal à $\mathcal{D}$, le vecteur $\vec{u}(b,-a)$ est un vecteur directeur de $\mathcal{D}$ de même norme. En notant $(x,y)$ les coordonnées de $\overrightarrow{AM_0}$, on a :
+\[ [\vec{u},\overrightarrow{AM_0}] = by + ax = \vec{n}\cdot\overrightarrow{AM_0}. \]
+D'après la propriété~\ref{e:R131}, cela donne donc aussi :
+\[ d(M_0,\mathcal{D}) = \frac{\lvert\vec{n}\cdot\overrightarrow{AM_0}\rvert}{\lVert\vec{n}\rVert}. \]
+\finpreuve
