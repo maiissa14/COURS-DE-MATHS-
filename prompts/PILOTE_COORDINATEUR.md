@@ -12,7 +12,7 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout
 
 | Agent | Modèle, effort | À ajouter au message |
 |---|---|---|
-| `1_conversion.md` | Sonnet 5.6, moyen | Mode (A, B ou C), clé, PDF, titre, pages |
+| `1_conversion.md` | Sonnet 5.6, moyen | Mode (A ou B), clé, PDF, titre, pages |
 | `2b_lecteur.md` | Opus 5.6, moyen | Titre du chapitre |
 | `3_redaction.md` | Sonnet 5.6, moyen (élevé si le dossier dépasse 120 Ko) | Partie P |
 | `3b_correction.md` | Sonnet 5.6, moyen | rien |
@@ -22,9 +22,8 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout
 
 ### 0. Sources
 Commence par `git pull` et `ls sources/maths/C sources_pdf/C`.
-- **Des `.md`** : GitHub les a renommés `L1.md`, `L2.md`… et a écrit `depot.md`. Lis `depot.md`. `PHOTOS À RECOPIER` supérieur à 0 : agent 1, mode B. Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
-- **Seulement des PDF** : agent 1, mode A, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
-- **Figures sans image** : `grep -c "\[FIGURE" sources/maths/C/L*.md`. Si le PDF d'une source concernée est dans `sources_pdf/`, agent 1, mode C, un par source. Sinon, continue : le bilan listera ces figures.
+- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B. Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
+- **Seulement des PDF** (secours) : agent 1, mode A, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
 
 ### 1. Taille
 `python3 prompts/outils/decoupage.py maths "C"`.
