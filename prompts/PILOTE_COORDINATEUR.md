@@ -31,7 +31,7 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
    - Renvoi cassé, étiquette en double, environnement mal fermé : agent 4.
    - Deux tours au plus, puis préviens l'utilisatrice.
 5. **Correction** : un agent 3b si `grep -lE '^ERREUR' cours/C/travail/signalements/{I,V,X}*.md` trouve un fichier, ou si le contrôle dit « sans réponse du rédacteur ». Sinon, passe.
-6. **Publication** : refais le contrôle. `RÉSULTAT : OK` : `date > "cours/C/travail/pret.txt"` (sauf si le lancement dit « essai »), commit, push. GitHub refait le contrôle, fabrique le PDF et le range sur l'étagère donnée par `systeme/outils/rangement.txt` (sinon « Nouveaux cours »).
+6. **Publication** : pas d’étagère « Nouveaux cours ». Ajoute d’abord à `systeme/outils/rangement.txt` la ligne `C | étagère | titre` (étagère : un dossier existant de `bibliotheque/`) et commite-la. Refais le contrôle. `RÉSULTAT : OK` : `date > "cours/C/travail/pret.txt"` (sauf si le lancement dit « essai »), commit, push. GitHub refait le contrôle, fabrique le PDF et le range sur l'étagère donnée par `systeme/outils/rangement.txt`.
 7. **Fin** : un message de 8 lignes au plus. D'abord les questions pour elle (début de `bilan.md`), puis le nombre de notions, de corrections et d'étapes ajoutées, les figures manquantes, et le chemin de `bilan.md`. Aucun fichier joint.
 
 **PDF non publié** : `bilan.md` dit pourquoi. Un agent 4, puis l'étape 6.
