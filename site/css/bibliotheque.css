@@ -12,6 +12,7 @@ body[data-mode="reading"] #signature { display: none; }
 
 /* L'écran de chargement : la bougie, le titre, et un livre de plus sur l'étagère à chaque cours arrivé. */
 #chargement { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; color: #e3c48a; background: radial-gradient(circle at 50% 22%, #5a4332 0, #2a211e 40%, #1d1817 100%); transition: opacity .8s ease, visibility .8s; }
+#chargement .avis { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(20px + env(safe-area-inset-right, 0px)); margin: 0 0 0 20px; text-align: right; font: 400 clamp(17px, 2.4vw, 26px) / 1.2 "Folio Display", "Folio Serif", Georgia, serif; opacity: .85; }
 #chargement.fini { opacity: 0; visibility: hidden; }
 #chargement .bougie { display: flex; flex-direction: column; align-items: center; margin-bottom: 4vh; }
 #chargement .flamme { width: 20px; height: 40px; margin-bottom: 5px; border-radius: 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff6d0, #ffc14d 55%, #e8761a); box-shadow: 0 0 40px 14px rgba(255, 170, 60, .35); transform-origin: 50% 100%; animation: vacille 1.7s ease-in-out infinite; }
