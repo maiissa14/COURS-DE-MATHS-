@@ -151,12 +151,24 @@ rub = [("Erreurs de maths corrigées", [f"- {c[1]}, {c[3]} : {c[4]} → {c[5]} (
 for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("EVITEE", "Erreurs des sources absentes du cours"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Énoncés complétés"),
                  ("ILLISIBLE", "Passages illisibles ou incomplets"), ("ECARTE", "Exercices sans correction écartés"), ("FIGURE", "Figures sans image"), ("NOTATION", "Changements de notation")):
     rub.append((titre, list(dict.fromkeys(puce(c) for h, c in sig if h.replace("É", "E") == g))))
+TYPES = {"ERREUR", "SOURCE", "EVITEE", "COQUILLE", "CONTRADICTION", "COMPLETE", "ILLISIBLE", "ECARTE", "FIGURE", "NOTATION", "QUESTION"}
+libres_sig = []
+for nom, t in parts:
+    for l in t.splitlines():
+        if not l.strip() or l.lstrip().startswith(("#", "```")) or set(l) <= set("|-: "): continue
+        s = signalements(l)
+        if not s or s[0][0].replace("É", "E") not in TYPES: libres_sig.append((nom, l.strip()))
+if libres_sig: avis.append(f"{len(libres_sig)} ligne(s) de signalement hors format, recopiées à la fin du bilan : " + ", ".join(dict.fromkeys(n for n, _ in libres_sig)))
+rub.append(("Autres remarques des agents (hors format)", [f"- {n} : {l.lstrip('-* ')}" for n, l in libres_sig]))
+questions = list(dict.fromkeys(puce(c) for g, c in sig if g == "QUESTION"))
 hp = sum(bool(re.search(r"\bHP\b", r[5])) for r in rows)
 with open(f"{W}/bilan.md", "w", encoding="utf-8") as o:
     o.write(f"# Bilan : {C}\n\n{len(ids)} notions, dont {hp} hors programme ; {len(figures)} figures.\n\n")
+    if questions: o.write("## Questions pour toi\n\n" + "\n".join(questions) + "\n\n")
     o.write("**À régler avant publication :**\n" + "\n".join(f"- {x}" for x in bloquant) + "\n\n" if bloquant else "Contrôle réussi.\n\n")
     for titre, l in rub: o.write(f"## {titre} : {len(l)}\n\n" + ("\n".join(l) + "\n\n" if l else ""))
 
+if questions: avis.append(f"{len(questions)} question(s) pour l'utilisatrice, en tête du bilan")
 rapport = "\n".join([f"Notions : {len(ids)} ; traitées : {len(ids) - len(manq)} ; hors programme : {hp} ; figures : {len(figures)}"]
                     + [f"BLOQUANT : {x}" for x in bloquant] + [f"Avis : {x}" for x in avis] + ["RÉSULTAT : " + ("À CORRIGER" if bloquant else "OK")])
 with open(f"{W}/rapport_controle.md", "w", encoding="utf-8") as o: o.write(rapport + "\n")

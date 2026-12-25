@@ -22,7 +22,7 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout
 
 ### 0. Sources
 Commence par `git pull` et `ls sources/maths/C sources_pdf/C`.
-- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B. Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
+- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B. `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms à l'utilisatrice (deux images différentes portent le même nom, le cours en montrerait une mauvaise). Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
 - **Seulement des PDF** (secours) : agent 1, mode A, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
 
 ### 1. Taille
@@ -56,6 +56,6 @@ git add "cours/maths/C" && git commit -m "C : prêt à publier" && git pull --re
 GitHub refait le contrôle, compile, range le PDF dans la bibliothèque et écrit `travail/bilan.md`. Sans ligne dans `outils/rangement.txt` (`dossier | étagère | titre`), le PDF va sur l'étagère « Nouveaux cours » : ajoute la ligne avant de pousser si l'utilisatrice a donné l'étagère.
 
 ### 7. Fin
-Un seul message, 6 lignes au plus : chapitre prêt, nombre de notions, corrections faites et laissées, figures sans image, et le lien vers `cours/maths/C/travail/bilan.md`, qui détaille tout. Aucun fichier joint.
+Un seul message, 8 lignes au plus : d'abord les questions pour elle (section « Questions pour toi » du bilan, `sed -n '/^## Questions/,/^\*\*\|^Contrôle/p'`), puis chapitre prêt, nombre de notions, corrections faites et laissées, figures sans image, et le lien vers `cours/maths/C/travail/bilan.md`, qui détaille tout. Aucun fichier joint.
 
 **Si l'utilisatrice dit que le PDF n'est pas publié** : un agent `4_depannage.md`, puis l'étape 6. S'il désigne une partie à relancer, reprends à l'étape 3 pour cette partie.

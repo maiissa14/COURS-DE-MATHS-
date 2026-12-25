@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Contrôle du tableau après la lecture. Usage : python3 couverture.py MATIERE CHAPITRE
 1. lignes du tableau mal remplies (elles seraient perdues dans les dossiers) ;
-2. débuts de définition, théorème, preuve, exemple, méthode, figure… des sources qu'aucune ligne du tableau ne cite."""
+2. zones de cadres.md mal écrites ;
+3. débuts de définition, théorème, preuve, exemple, méthode, figure… des sources qu'aucune ligne du tableau ne cite ;
+4. autres passages d'au moins SEUIL caractères jamais cités."""
 import glob, os, re, sys
-from commun import REFS, lignes_citees, lire, pages, references, tableau
+from commun import REFS, cases, lignes_citees, lire, pages, references, tableau
 
 M, C = sys.argv[1:3]
 T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
@@ -26,10 +28,16 @@ for id_, notion, nature, sources, place, decision, brute in rows:
         elif a > b or (genre == "l" and b > tailles[k]): pb.append(f"{k}:{genre}{a}-{b} hors du fichier ({tailles[k]} lignes)")
     if place not in points: pb.append(f"place « {place} » absente du plan")
     for x in pb: print(f"TABLEAU MAL REMPLI : {id_} : {x}")
+for l in lire(f"{T}/cadres.md").splitlines():
+    c = cases(l)
+    if not l.lstrip().startswith("|") or c[0] in ("zone", "") or set(c[0]) <= set("-: "): continue
+    if len(c) != 2 or not REFS.fullmatch(c[0]) or any(k not in tailles or a > b or (g == "l" and b > tailles[k]) for k, g, a, b in references(c[0])):
+        print(f"CADRE MAL ÉCRIT : {l.strip()[:90]} (attendu : | L6:l300-600 | E est de dimension finie |)")
+SEUIL = 300
 refs = references(",".join(r[3] for r in rows))
 MOTS = r"(D[ée]finition|Th[ée]or[èe]me|Proposition|Propri[ée]t[ée]|Corollaire|Lemme|D[ée]monstration|Preuve|Exemple|M[ée]thode|Remarque|Attention|\[FIGURE|!\[[^\]]*\]\(figures/)"
 debut = re.compile(rf"^[\s#>*_\-•✖◆►]*{MOTS}|\*\*\s*{MOTS}\b", re.I)
-n = 0
+n, blocs = 0, []
 for cle in sorted(tailles, key=lambda k: int(re.sub(r"\D", "", k) or 0)):
     lignes = lire(f"{S}/{cle}.md").splitlines()
     pg = pages(lignes)
@@ -38,4 +46,15 @@ for cle in sorted(tailles, key=lambda k: int(re.sub(r"\D", "", k) or 0)):
         if i not in cites and debut.search(l):
             n += 1
             if n <= 60: print(f"JAMAIS CITÉ : {cle}:l{i} (p. {pg[i - 1]}) {l.strip()[:80]}")
+    trou = []
+    for i, l in enumerate(lignes + [None], 1):
+        if l is not None and i not in cites:
+            trou.append((i, l)); continue
+        utile = [(j, x) for j, x in trou if x.strip() and not x.startswith("<!-- p.")]
+        taille = sum(len(x.strip()) for _, x in utile)
+        if taille >= SEUIL and not any(debut.search(x) for _, x in utile):
+            blocs.append((taille, f"PASSAGE JAMAIS CITÉ : {cle}:l{utile[0][0]}-{utile[-1][0]} (p. {pg[utile[0][0] - 1]}, {taille} caractères) {utile[0][1].strip()[:70]}"))
+        trou = []
+for _, x in sorted(blocs, key=lambda b: -b[0])[:40]: print(x)
+print(f"{len(blocs)} autres passages jamais cités" + (" (40 plus longs affichés)" if len(blocs) > 40 else ""))
 print(f"{len(rows)} notions ; {n} débuts de notion jamais cités" + (" (60 premiers affichés)" if n > 60 else ""))

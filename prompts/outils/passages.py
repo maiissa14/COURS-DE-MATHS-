@@ -2,7 +2,7 @@
 """Construit le dossier de travail d'une partie : tout ce que le rédacteur doit lire, et rien d'autre.
 Usage : python3 passages.py MATIERE CHAPITRE [PARTIE [R12,R15]]   (sans PARTIE : toutes les parties du plan)
 Avec des notions : petit dossier de relance, passages/<PARTIE>_relance.md, limité à ces notions.
-Lit   cours/M/C/travail/ (recoupement, plan, notations, decisions, signalements) et sources/M/C/<clé>.md
+Lit   cours/M/C/travail/ (recoupement, plan, cadres, notations, decisions, signalements) et sources/M/C/<clé>.md
 Écrit cours/M/C/travail/passages/<PARTIE>.md"""
 import os, re, sys
 from commun import cases, lignes_citees, lire, pages, references, signalements, tableau
@@ -50,6 +50,27 @@ def filtre(texte, garde):
     return "\n".join(out).strip()
 
 
+def cadres(refs):
+    """Lignes de cadres.md dont la zone recoupe les extraits de la partie."""
+    out = []
+    for l in lire(f"{T}/cadres.md").splitlines():
+        c = cases(l)
+        zone = references(c[0]) if l.lstrip().startswith("|") else []
+        for cle in {z[0] for z in zone}:
+            pg = pages(lire(f"{S}/{cle}.md").splitlines())
+            if lignes_citees(zone, cle, pg) & lignes_citees(refs, cle, pg):
+                out.append("| " + " | ".join(c) + " |")
+                break
+    return "| zone | cadre |\n|---|---|\n" + "\n".join(out) if out else ""
+
+
+def ailleurs(P):
+    """Énoncés des autres parties : numéro et nom court, pour les renvois."""
+    noms = [f"{r[0]} {r[1][:60].strip()}" for r in rows
+            if r[4].split(".")[0] != P and re.match(r"th[ée]or|prop|corol|lemme", r[2], re.I)]
+    return "\n".join(noms)
+
+
 def extraits(P, refs, avec_pages):
     out, total = [], 0
     cles = sorted({r[0] for r in refs}, key=lambda k: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)])
@@ -84,7 +105,8 @@ for P in choix:
     nom_dossier = f"{P}_relance" if seules else P
     ids = {r[0] for r in miennes}
     vues = set()
-    texte, total = extraits(P, references(",".join(r[3] for r in miennes)), vues)
+    refs = references(",".join(r[3] for r in miennes))
+    texte, total = extraits(P, refs, vues)
     connues = []
     for nom, (genre, c) in signales:
         if genre == "ERREUR" and c and set(re.findall(r"R\d+", c[0])) & ids and nom.startswith("lecteur"):
@@ -96,6 +118,10 @@ for P in choix:
            "## Décisions", filtre(lire(f"{T}/decisions.md"), lambda c: len(c) < 3 or bool(set(re.findall(r"R\d+", c[2])) & ids) or concerne(c[1], P))]
     if P == parties[0] and not seules:
         doc += ["## Programme officiel (pour latex/attendus.tex)", lire(f"{T}/programme_chapitre.md").split("# Autres mentions")[0].strip()]
+    if c := cadres(refs):
+        doc += ["## Cadre des sources (hypothèses valables dans toute la zone)", c]
+    if not seules and (a := ailleurs(P)):
+        doc += ["## Énoncés des autres parties (pour les renvois)", a]
     if connues:
         doc += ["## Erreurs des sources déjà repérées", "\n".join(connues)]
     doc += ["## Lignes du tableau", "| id | notion | nature | sources | place | décision |\n|---|---|---|---|---|---|\n" + "\n".join(r[6] for r in miennes),
