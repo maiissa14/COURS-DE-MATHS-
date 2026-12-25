@@ -7,7 +7,7 @@ Dans `cours/maths/C/` :
 2. Affiche tous les endroits en un seul tour : `grep -n -A 25 '\[.*\bR75\b.*\]' latex/preuves/II.tex`. Élargis si la preuve est plus longue.
 3. **Corrige** si la source prouve la bonne version et si le changement est minimal. Vérifie toi-même que le résultat est juste. Corrige la même faute dans l'énoncé, le principe, la preuve et l'exemple.
 4. **Laisse** si la source ne permet pas de trancher ou si le sens changerait.
-5. Énoncé, méthode ou résultat corrigé : ajoute `\corrsource` juste après. Pas dans une étape de preuve.
+5. **Chaque correction**, preuve comprise : ajoute `\corrsource` juste après la phrase ou la formule corrigée (après la fermeture de la formule, jamais dedans). Une seule mention par endroit.
 
 Écris `travail/corrections.md` :
 ```

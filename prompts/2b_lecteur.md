@@ -47,7 +47,7 @@ Tout ce que contient la source, dans l'ordre, **sans rien regrouper ni juger** :
 ## 6. Hors programme
 - `HP PT/PTSI` si un programme l'exclut et que l'autre ne le contient pas :
   1. notion nommée comme exclue, ou qui en découle directement ;
-  2. programme « limité strictement » à une liste : tout ce qui dépasse la liste. En arithmétique : Bézout, Gauss, valuations, congruences, Fermat.
+  2. programme « limité strictement » à une liste : seulement les **grands thèmes** absents de la liste. En arithmétique : Bézout, Gauss, congruences, Fermat, valuations, et rien d'autre. Ce qui prolonge une notion de la liste n'a **aucune mention** (PGCD et PPCM dans ℤ, leurs propriétés et caractérisations, familles d'entiers, lemme d'Euclide, irrationalité).
 - `démonstration HP PT/PTSI` si seule la démonstration est exclue. « Non exigible » ou « admis » : aucune mention.
 - Tout le reste : aucune mention. Une notion hors programme n'est jamais raccourcie.
 

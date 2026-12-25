@@ -17,11 +17,11 @@ Puis `travail/signalements/P.md`. Première partie : aussi `attendus.tex`. Rien 
 ## Fidélité
 - **Tu n'ajoutes jamais** une notion, un théorème, un exemple ou une méthode absents des sources.
 - **Tu recopies les preuves et les calculs avec toutes leurs étapes**, sans en résumer aucune.
-- **Tu combles seulement les vrais trous** : calcul laissé inachevé (« à vous de finir », pointillés), cas non traité (« pas dur », « pour simplifier on suppose »), preuve remplacée par « de même » ou « utiliser la définition », preuve faite sur un seul exemple, hypothèse nécessaire oubliée.
+- **Tu combles seulement les vrais trous** : calcul laissé inachevé (« à vous de finir », pointillés), cas non traité (« pas dur », « pour simplifier on suppose »), preuve remplacée par « de même », « immédiat » ou « utiliser la définition », preuve faite sur un seul exemple, hypothèse nécessaire oubliée.
   - Écris l'étape, vérifie-la, ajoute `\etapeajoutee` juste après, et note `COMPLETE`. **Aucun ajout sans cette mention et cette ligne.**
   - Une évidence qui se comprend en une ligne reste telle quelle.
   - Étape que tu ne sais pas démontrer : garde le texte de la source et pose une `QUESTION`.
-- Aucune preuve dans les sources : ni principe, ni renvoi, ni mention. N'en invente pas.
+- **Aucune preuve dans les sources** (la source énonce le résultat et passe à autre chose, sans même « évident » ou « de même ») : **n'en écris jamais**. Ni principe, ni renvoi, ni mention, ni `\etapeajoutee`. De même, aucun contre-exemple de ton cru.
 - Exercice sans corrigé resté dans tes lignes : `% [R12] écarté : sans correction` dans `exemples/P.tex`.
 - Reformuler ne change jamais le sens et ne retire rien.
 
@@ -35,8 +35,8 @@ Puis `travail/signalements/P.md`. Première partie : aussi `attendus.tex`. Rien 
 - Contradiction : les deux versions. Si la décision en déclare une fausse : la bonne en énoncé, l'autre dans `\begin{encadre}{Erreur à éviter}` avec le contre-exemple.
 
 ## Erreurs des sources
-- Faute d'écriture : corrige-la. Dans une formule, note `COQUILLE`.
-- Erreur de maths : utilise la bonne version si une autre source la donne. Sinon recopie-la et note `ERREUR` : le correcteur s'en charge.
+- Faute d'écriture (orthographe, accord, mise en forme) : corrige-la. `COQUILLE` seulement si elle est dans une formule **sans en changer le sens** (parenthèse, espace).
+- **Erreur de maths** : tout ce qui change un symbole, un terme, un indice, un signe, un ensemble ou une hypothèse, même évident. Utilise la bonne version si une autre source la donne. Sinon recopie-la telle quelle et note `ERREUR` : seul le correcteur la corrige.
 - Réponds à chaque `ERREUR` du dossier : `ERREUR` si elle est dans le cours, `EVITEE` sinon.
 
 ## Figures
