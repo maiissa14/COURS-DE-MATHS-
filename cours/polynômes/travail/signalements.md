@@ -20,7 +20,6 @@ EVITEE | R36 | - | L2 p.6 | principe « coefficients nuls à partir du rang n »
 EVITEE | R43 | - | L5 p.5 | « ensemble des coefficients constants » ; le cours écrit « polynômes constants » (L2 p.7)
 ERREUR | R47 | corps/I.tex | L5 p.8 | L'ensemble des matrices carrées n'est pas intègre | L'ensemble des matrices carrées d'ordre n ≥ 2 n'est pas intègre | pour n = 1 on retrouve K, qui est intègre
 EVITEE | R54 | - | L5 p.8 | degré de la composée pour P et Q non nuls (C1) : placé seulement dans l'encadré « Erreur à éviter »
-QUESTION | - | attendus.tex | programme PTSI f) | l'extrait du programme s'arrête à « possède une racine mul- » : quelle est la fin de la phrase (et de la section) ?
 
 ## II
 

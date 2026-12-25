@@ -4,7 +4,6 @@
 
 ## Questions pour toi
 
-- attendus.tex — programme PTSI f) — l'extrait du programme s'arrête à « possède une racine mul- » : quelle est la fin de la phrase (et de la section) ?
 - R227 — preuves/VII.tex — L3 p.3 — L'unicité de E et des coefficients est énoncée mais aucune source ne la démontre : faut-il ajouter une preuve ?
 
 Contrôle réussi.
@@ -170,6 +169,3 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
-## Publication
-
-PDF publié : bibliotheque/Nouveaux cours/polynômes.pdf

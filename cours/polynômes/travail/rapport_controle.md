@@ -7,5 +7,5 @@ Avis : cours/polynômes/latex/corps/V.tex:163 formule dans un titre sans \texorp
 Avis : cours/polynômes/latex/corps/V.tex:231 formule dans un titre sans \texorpdfstring
 Avis : cours/polynômes/latex/corps/VI.tex:41 formule dans un titre sans \texorpdfstring
 Avis : cours/polynômes/latex/methodes/VI.tex:4 formule dans un titre sans \texorpdfstring
-Avis : 2 question(s) pour l'utilisatrice, en tête du bilan
+Avis : 1 question(s) pour l'utilisatrice, en tête du bilan
 RÉSULTAT : OK
