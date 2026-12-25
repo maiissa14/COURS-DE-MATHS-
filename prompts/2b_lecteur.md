@@ -48,7 +48,7 @@ Format exact : `I. Titre`, puis `  A. Titre`, puis `    1. Titre`. Ordre du prog
 
 ## 7. Décisions `decisions.md`
 Un seul tableau : `| id | parties | notions | décision |`. Chaque rédacteur ne reçoit que les lignes qui citent sa partie ou ses notions ; mets `toutes` dans « parties » si la décision vaut partout.
-- Contradiction réelle entre sources : `C1`, `C2`… avec les deux versions (source, page) et celle du programme (ou « programme silencieux »). **Vérifie d'abord si l'une est fausse** (contre-exemple simple, ou preuve d'une autre source) : écris alors `version de L1 fausse`, avec le contre-exemple. Deux conventions possibles (0 divise 0, rayon nul…) ne sont pas une erreur. Simple différence de forme : la plus complète, notée dans le tableau des notions.
+- Contradiction réelle entre sources : `C1`, `C2`… avec les deux versions (source, page) et celle du programme (ou « programme silencieux »). **Une version n'est déclarée fausse que si tu as les DEUX** : (1) un contre-exemple précis, que tu as vérifié ; (2) une autre source qui donne la bonne version, avec sa preuve (pour une définition, qui n'a pas de preuve : l'autre source suffit). Écris alors `version de L4 fausse ; contre-exemple : … ; bonne version : L1 p.4`. S'il manque l'un des deux, ne tranche pas : garde les deux versions et ajoute une ligne `QUESTION`. Deux conventions possibles (0 divise 0, rayon nul…) ne sont pas une erreur. Simple différence de forme : la plus complète, notée dans le tableau des notions.
 - Aussi : exclusions du programme retenues, changement local de notation, ordre imposé entre parties.
 
 ## 8. Signalements `signalements/lecteur.md`
