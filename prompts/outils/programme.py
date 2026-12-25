@@ -13,8 +13,8 @@ source = lambda n: lire(f"sources/maths/programme_{n}.md").splitlines()
 
 if sys.argv[1:] == ["exclusions"]:
     out = ["# Ce que les programmes excluent (fabriqué par `prompts/outils/programme.py exclusions`)", "",
-           "Une entrée par passage : numéro de ligne dans le programme, puis les lignes telles quelles."]
-    motif = re.compile(r"hors[\s-]+pro|n[’']est pas au programme|ne sont pas au programme|n[’']est au programme|pro-\s*$", re.I)
+           "Une entrée par passage : lignes du programme, puis le texte (« / » = saut de ligne, « ‖ » = colonne de droite)."]
+    motif = re.compile(r"hors[\s-]+pro|\bhors\s*$|n[’']est pas au programme|ne sont pas au programme|n[’']est au programme|pro-\s*$", re.I)
     for n in "12":
         l = source(n)
         pg = pages(l)
@@ -24,11 +24,12 @@ if sys.argv[1:] == ["exclusions"]:
             if i <= fin or not motif.search(x): continue
             if re.search(r"pro-\s*$", x) and not re.search(r"hors\s+pro-\s*$", x, re.I) : continue
             a = i
-            while a > 0 and i - a < 2 and l[a - 1].strip() and not l[a - 1].startswith("<!--"): a -= 1
+            while a > 0 and i - a < 1 and l[a - 1].strip() and not l[a - 1].startswith("<!--"): a -= 1
             fin = i + 1 if i + 1 < len(l) and l[i + 1].strip() else i
-            out += ["", f"l{a + 1}-{fin + 1} (p. {pg[i]})", "```", *(y.rstrip() for y in l[a:fin + 1]), "```"]
+            texte = " / ".join(re.sub(r"\s{3,}", " ‖ ", y.strip()) for y in l[a:fin + 1])
+            out.append(f"- l{a + 1}-{fin + 1} (p. {pg[i]}) {texte}")
     with open("sources/maths/exclusions.md", "w", encoding="utf-8") as f: f.write("\n".join(out) + "\n")
-    sys.exit(print(f"exclusions.md : {sum(x == '```' for x in out) // 2} passages"))
+    sys.exit(print(f"exclusions.md : {sum(x.startswith('- l') for x in out)} passages"))
 
 M, C, *refs = sys.argv[1:]
 autres = refs[refs.index("--autres") + 1:] if "--autres" in refs else []

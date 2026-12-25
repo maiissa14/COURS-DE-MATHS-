@@ -12,14 +12,14 @@ Le lancement donne le chapitre C, le niveau N (1 = PTSI, 2 = PT ou L2, 1/2 = les
 3. Ne recopie rien : `python3 prompts/outils/programme.py maths "C" 1:1280-1350 --autres 1:478-480` écrit `programme_chapitre.md` (`1:` ou `2:` = programme, puis les lignes).
 
 ## 2. Lecture
-Lis chaque source en entier, une fois, et note au passage les **numéros de ligne**, les lettres utilisées et les contradictions.
+Lis chaque source en entier, une fois, **jusqu'à sa dernière ligne** : un long fichier s'affiche par morceaux, demande la suite (`wc -l` donne la longueur). Note au passage les **numéros de ligne**, les lettres utilisées et les contradictions.
 
 ## 3. Tableau `recoupement.md`
 `| id | notion | nature | sources | place | décision |`, une ligne par notion, six cases, jamais de barre `|` dans une case.
 
 - **id** : R1, R2…, sans trou ni doublon.
-- **nature** : définition, propriété, proposition, théorème, corollaire, lemme, remarque, mise en garde, méthode, exemple, figure, preuve. Énoncé et preuve sur la même ligne : `théorème + preuve`. Le contrôle s'appuie sur ces mots.
-- **sources** : `L1:l120-145,L2:l30-41` (lignes du `.md`, énoncé, preuve et figure compris). Cite juste : ni la page entière, ni un énoncé coupé.
+- **nature** : définition, propriété, proposition, théorème, corollaire, lemme, remarque, mise en garde, méthode, exemple, figure, preuve. Un énoncé et sa première preuve : une ligne `théorème + preuve`. **Chaque autre preuve** du même résultat : sa propre ligne `preuve`, avec `autre preuve de R12` en décision. Le contrôle s'appuie sur ces mots : une preuve sans ligne peut se perdre sans que personne le voie.
+- **sources** : `L1:l120-145,L2:l30-41` (lignes du `.md` ; énoncé, preuve et images `![Figure](…)` utiles compris). Cite juste : ni la page entière, ni un énoncé coupé.
 - **place** : un point du plan, `III.B.2`. Jamais « Annexe B », même pour une preuve, un exemple ou une méthode.
 - **décision** : `garder L1`, `mixte`, `contradiction C3`, `à compléter`, `HP PT/PTSI`…
 
@@ -42,7 +42,7 @@ Règles :
 Format exact : `I. Titre`, puis `  A. Titre`, puis `    1. Titre`. Ordre du programme, sinon progression logique. Équilibre les parties : chacune est rédigée d'un seul trait, vise 25 à 70 notions.
 
 ## 6. Notations `notations.md`
-`| contexte | rôle | notation | variantes renommées |`. Contexte : `global` ou des parties (`III`, `III, IV`). Une lettre par rôle, jamais deux objets avec la même lettre dans des contextes qui se recoupent (`global` recoupe tout). Notations françaises usuelles : ⟦1,n⟧, ]a,b[, 𝕂.
+`| contexte | rôle | notation | variantes renommées |`. Contexte : `global` ou des parties (`III`, `III, IV`). Une lettre par rôle, jamais deux objets avec la même lettre dans des contextes qui se recoupent (`global` recoupe tout). Un changement local s'écrit aussi dans `decisions.md`. Notations françaises usuelles : ⟦1,n⟧, ]a,b[, 𝕂.
 
 ## 7. Décisions `decisions.md`
 Un seul tableau : `| id | parties | notions | décision |`. Chaque rédacteur ne reçoit que les lignes qui citent sa partie ou ses notions ; mets `toutes` dans « parties » si la décision vaut partout.
@@ -57,8 +57,8 @@ Une ligne par cas :
 
 ## 9. Vérifier, préparer
 1. `python3 prompts/outils/couverture.py maths "C"`. Corrige chaque `TABLEAU MAL REMPLI`. Pour chaque `JAMAIS CITÉ` : ajoute-le ou étends une référence, sauf exercice écarté ou texte éditorial.
-2. `python3 prompts/outils/squelette.py maths "C" "<Titre>" N`, puis `python3 prompts/outils/passages.py maths "C"` (un dossier par partie).
-3. `python3 prompts/outils/controle.py maths "C"` : corrige seulement les `COLLISION` et `DOUBLE NOTATION`, puis relance `passages.py`. Les notions manquantes sont normales à ce stade.
+2. `python3 prompts/outils/squelette.py maths "C" "<Titre>" N && python3 prompts/outils/controle.py maths "C"` : corrige seulement les `COLLISION` et `DOUBLE NOTATION`. Les notions manquantes sont normales à ce stade.
+3. En dernier : `python3 prompts/outils/passages.py maths "C"` (un dossier par partie). Relance-le si tu modifies ensuite un fichier de `travail/`.
 
 ## Pour finir
 - Lectures groupées dans un même tour, aucun message d'avancement, aucune relecture de ce que tu viens d'écrire.

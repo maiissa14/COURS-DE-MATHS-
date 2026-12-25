@@ -3,7 +3,7 @@
 Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/M/C/travail/ :
 rapport_controle.md (BLOQUANT = GitHub ne publie pas), signalements.md, bilan.md. Copie les figures dans latex/figures/."""
 import collections, glob, os, re, sys
-from commun import BALISE, cases, lire, signalements, tableau
+from commun import BALISE, cases, lignes_citees, lire, pages, references, signalements, tableau
 
 M, C = sys.argv[1:3]
 T = f"cours/{M}/{C}"
@@ -106,7 +106,7 @@ for i, (c1, r1, n1) in enumerate(notes):
             if n1 == n2 and r1 != r2: avis.append(f"COLLISION : « {n1} » = « {r1} » ({c1}) et « {r2} » ({c2})")
             if r1 == r2 and n1 != n2: avis.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
 
-# 4. figures : copiées à côté du cours, pour que latex/ se suffise
+# 4. figures : celles que le tableau cite doivent être insérées ou signalées ; copiées à côté du cours, pour que latex/ se suffise
 figures = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", bloc)))
 for x in figures:
     src = f"sources/{M}/{C}/{x}"
@@ -114,6 +114,17 @@ for x in figures:
         os.makedirs(f"{L}/figures", exist_ok=True)
         with open(src, "rb") as a, open(f"{L}/{x}", "wb") as b: b.write(a.read())
     elif not os.path.exists(f"{L}/{x}"): bloquant.append(f"Figure introuvable : {x}")
+signale = "\n".join(lire(p) for p in glob.glob(f"{E(W)}/signalements/*.md"))
+if len(manq) < len(ids):
+    sources = {os.path.basename(p)[:-3]: lire(p).splitlines() for p in glob.glob(f"sources/{M}/{E(C)}/L*.md")}
+    pg, deja = {k: pages(l) for k, l in sources.items()}, set(figures)
+    for r, row in ids.items():
+        refs = [x for x in references(row[3]) if x[1] == "l" and x[0] in sources]
+        for k in dict.fromkeys(x[0] for x in refs):
+            for n in sorted(lignes_citees(refs, k, pg[k])):
+                for x in re.findall(r"!\[[^\]]*\]\((figures/[^)\s]+)\)", sources[k][n - 1]):
+                    if r not in manq and x not in deja and os.path.basename(x) not in signale:
+                        deja.add(x); bloquant.append(f"{r} ({row[4]}) : image {x} ni insérée ni signalée")
 for e in sorted(glob.glob(f"{E(L)}/main.*")):
     if not e.endswith(".tex"): avis.append(f"Fichier auxiliaire à retirer du dépôt : {e}")
 
@@ -130,10 +141,14 @@ sig = [(g, c) for _, t in parts for g, c in signalements(t)]
 puce = lambda c: "- " + " — ".join(x for x in c if x and x not in "-—")
 traites = {r for c in faites + refus for r in re.findall(r"R\d+", c[1])}
 oubli = [c for n, t in parts if n in {r[4].split(".")[0] for r in rows} for g, c in signalements(t) if g == "ERREUR" and c and not set(re.findall(r"R\d+", c[0])) & traites]
+repondu = traites | {r for n, t in parts if n != "lecteur" for g, c in signalements(t) if g in ("ERREUR", "EVITEE", "ÉVITÉE") and c for r in re.findall(r"R\d+", c[0])}
+muet = [c for n, t in parts if n == "lecteur" for g, c in signalements(t) if g == "ERREUR" and c and (x := set(re.findall(r"R\d+", c[0]))) and not x & repondu and not x <= set(manq)]
+if muet: avis.append("Erreurs du lecteur sans réponse du rédacteur : " + ", ".join(c[0] for c in muet))
+oubli += muet
 rub = [("Erreurs de maths corrigées", [f"- {c[1]}, {c[3]} : {c[4]} → {c[5]} ({c[6]})" for c in faites]),
        ("Erreurs de maths laissées telles quelles", [f"- {c[1]}, {c[3]} : {c[4]} ({c[6]})" for c in refus]),
        ("Erreurs signalées mais non traitées", [puce(c) for c in oubli])]
-for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Énoncés complétés"),
+for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("EVITEE", "Erreurs des sources absentes du cours"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Énoncés complétés"),
                  ("ILLISIBLE", "Passages illisibles ou incomplets"), ("ECARTE", "Exercices sans correction écartés"), ("FIGURE", "Figures sans image"), ("NOTATION", "Changements de notation")):
     rub.append((titre, list(dict.fromkeys(puce(c) for h, c in sig if h.replace("É", "E") == g))))
 hp = sum(bool(re.search(r"\bHP\b", r[5])) for r in rows)

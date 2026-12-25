@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Construit le dossier de travail d'une partie : tout ce que le rédacteur doit lire, et rien d'autre.
-Usage : python3 passages.py MATIERE CHAPITRE [PARTIE]      (sans PARTIE : toutes les parties du plan)
+Usage : python3 passages.py MATIERE CHAPITRE [PARTIE [R12,R15]]   (sans PARTIE : toutes les parties du plan)
+Avec des notions : petit dossier de relance, passages/<PARTIE>_relance.md, limité à ces notions.
 Lit   cours/M/C/travail/ (recoupement, plan, notations, decisions, signalements) et sources/M/C/<clé>.md
 Écrit cours/M/C/travail/passages/<PARTIE>.md"""
 import os, re, sys
@@ -15,6 +16,9 @@ choix = [sys.argv[3]] if len(sys.argv) > 3 else parties
 if not parties or any(p not in parties for p in choix):
     sys.exit(f"Partie inconnue. Parties du plan : {' '.join(parties) or 'aucune'}")
 rows = tableau(T)
+seules = set(re.findall(r"R\d+", sys.argv[4])) if len(sys.argv) > 4 else set()
+if seules - {r[0] for r in rows if r[4].split(".")[0] == choix[0]}:
+    sys.exit(f"Notions absentes de la partie {choix[0]}")
 os.makedirs(f"{T}/passages", exist_ok=True)
 
 
@@ -75,7 +79,8 @@ def extraits(P, refs, avec_pages):
 signales = [(nom, x) for nom in sorted(os.listdir(f"{T}/signalements")) if nom.startswith(("conversion", "lecteur"))
             for x in signalements(lire(f"{T}/signalements/{nom}"))] if os.path.isdir(f"{T}/signalements") else []
 for P in choix:
-    miennes = [r for r in rows if r[4].split(".")[0] == P]
+    miennes = [r for r in rows if r[4].split(".")[0] == P and (not seules or r[0] in seules)]
+    nom_dossier = f"{P}_relance" if seules else P
     ids = {r[0] for r in miennes}
     vues = set()
     texte, total = extraits(P, references(",".join(r[3] for r in miennes)), vues)
@@ -88,13 +93,13 @@ for P in choix:
     doc = [f"# Dossier de la partie {P}", "## Plan", morceau_plan(P),
            "## Notations", filtre(lire(f"{T}/notations.md"), lambda c: concerne(c[0], P)),
            "## Décisions", filtre(lire(f"{T}/decisions.md"), lambda c: len(c) < 3 or bool(set(re.findall(r"R\d+", c[2])) & ids) or concerne(c[1], P))]
-    if P == parties[0]:
+    if P == parties[0] and not seules:
         doc += ["## Programme officiel (pour latex/attendus.tex)", lire(f"{T}/programme_chapitre.md").split("# Autres mentions")[0].strip()]
     if connues:
         doc += ["## Erreurs des sources déjà repérées", "\n".join(connues)]
     doc += ["## Lignes du tableau", "| id | notion | nature | sources | place | décision |\n|---|---|---|---|---|---|\n" + "\n".join(r[6] for r in miennes),
             "# Extraits des sources"]
-    with open(f"{T}/passages/{P}.md", "w", encoding="utf-8") as f:
+    with open(f"{T}/passages/{nom_dossier}.md", "w", encoding="utf-8") as f:
         f.write("\n\n".join(x for x in doc if x) + "\n" + texte)
-    taille = os.path.getsize(f"{T}/passages/{P}.md")
+    taille = os.path.getsize(f"{T}/passages/{nom_dossier}.md")
     print(f"{P} : {len(miennes)} notions, {total} caractères de sources, dossier de {taille // 1000} Ko")

@@ -27,14 +27,15 @@ for id_, notion, nature, sources, place, decision, brute in rows:
     if place not in points: pb.append(f"place « {place} » absente du plan")
     for x in pb: print(f"TABLEAU MAL REMPLI : {id_} : {x}")
 refs = references(",".join(r[3] for r in rows))
-debut = re.compile(r"^[\s#>*_\-•✖◆►]*(D[ée]finition|Th[ée]or[èe]me|Proposition|Propri[ée]t[ée]|Corollaire|Lemme|D[ée]monstration|Preuve|Exemple|M[ée]thode|Remarque|Attention|\[FIGURE|!\[)", re.I)
+MOTS = r"(D[ée]finition|Th[ée]or[èe]me|Proposition|Propri[ée]t[ée]|Corollaire|Lemme|D[ée]monstration|Preuve|Exemple|M[ée]thode|Remarque|Attention|\[FIGURE|!\[[^\]]*\]\(figures/)"
+debut = re.compile(rf"^[\s#>*_\-•✖◆►]*{MOTS}|\*\*\s*{MOTS}\b", re.I)
 n = 0
 for cle in sorted(tailles, key=lambda k: int(re.sub(r"\D", "", k) or 0)):
     lignes = lire(f"{S}/{cle}.md").splitlines()
     pg = pages(lignes)
     cites = lignes_citees(refs, cle, pg)
     for i, l in enumerate(lignes, 1):
-        if i not in cites and debut.match(l):
+        if i not in cites and debut.search(l):
             n += 1
             if n <= 60: print(f"JAMAIS CITÉ : {cle}:l{i} (p. {pg[i - 1]}) {l.strip()[:80]}")
 print(f"{len(rows)} notions ; {n} débuts de notion jamais cités" + (" (60 premiers affichés)" if n > 60 else ""))
