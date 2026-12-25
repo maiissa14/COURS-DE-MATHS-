@@ -41,7 +41,7 @@ Puis `travail/signalements/P.md`. Première partie : aussi `attendus.tex`. Rien 
 
 ## Figures
 Insère toutes celles de la liste du dossier, juste après ce qu'elles illustrent, avec une courte légende en italique :
-`\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/x.png}\end{center}`
+`\begin{center}\includegraphics[width=0.4\linewidth,height=0.22\textheight,keepaspectratio]{figures/x.png}\end{center}`
 Sans image (`L4:l73`) : `% [R12] figure manquante`. Image absente de la liste : ne l'insère pas. Jamais de TikZ.
 
 ## Signalements, une ligne par cas, sans phrase libre
