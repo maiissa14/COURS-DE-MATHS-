@@ -84,3 +84,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/Essais/Arithmetique_D_auteur_unique.pdf
