@@ -77,5 +77,5 @@ QUESTION | R12 | question à l'utilisatrice
 ## 6. Vérifier et rendre
 1. `python3 prompts/outils/controle.py maths "C"`. Répare chaque `BLOQUANT` par un ajout ciblé, sans relire ni réécrire les fichiers. Recommence jusqu'à `RÉSULTAT : OK`.
 2. Sauf si le lancement dit « essai » : `date > "cours/maths/C/travail/pret.txt"` (GitHub fabrique et publie le PDF).
-3. `git add "cours/maths/C" "sources/maths/C"`, commit, push sur la branche courante. Aucune donnée personnelle.
+3. `git add "cours/maths/C" "sources/maths/C"`, commit, `git pull --rebase origin main`, `git push origin HEAD:main` (jamais de force-push). Aucune donnée personnelle.
 4. Un seul message, 8 lignes au plus : les questions pour l'utilisatrice, le nombre de notions, de preuves et de corrections, les figures manquantes, et `cours/maths/C/travail/bilan.md`.

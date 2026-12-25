@@ -7,3 +7,5 @@ géométrie_plane_et_de_l'espace | Géométrie | Geometrie_plane_et_de_l_espace
 polynômes | Algèbre linéaire | Polynomes
 réduction_endomorphismes | Algèbre linéaire | Reduction_endomorphismes
 systèmes_linéaires_et_calculs_matriciels | Algèbre linéaire | Systemes_lineaires_et_calculs_matriciels
+arithmetique_B | Essais | Arithmetique_B_sous_agents
+arithmetique_D | Essais | Arithmetique_D_auteur_unique

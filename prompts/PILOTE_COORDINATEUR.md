@@ -7,7 +7,7 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tu e
 2. Un agent à la fois, avec l'outil Agent (jamais un « fork »), avec le modèle et l'effort du tableau.
 3. Message à un agent : « Suis `prompts/<fichier>`. Chapitre : C. Niveau : N. » plus ce que dit le tableau. Ne recopie pas le prompt. Aucune donnée personnelle.
 4. **Silence** : chaque message relit toute ta conversation. N'ouvre ni source, ni `.tex`, ni signalement, et n'écris à l'utilisatrice que pour un blocage ou à la fin. N'utilise jamais `message_coordinator`.
-5. **Git : toi seul.** Un commit et un push sur la branche courante après le lecteur, après la rédaction et à la fin (`git add "cours/maths/C" "sources/maths/C"`). Après une coupure : `git log --oneline -15`, puis reprends sans refaire une étape terminée.
+5. **Git : toi seul.** Un commit et un push après le lecteur, après la rédaction et à la fin : `git add "cours/maths/C" "sources/maths/C"`, commit, `git pull --rebase origin main`, `git push origin HEAD:main` (jamais de force-push). Après une coupure : `git log --oneline -15`, puis reprends sans refaire une étape terminée.
 6. Nom de dossier avec espace : remplace les espaces par `_` (`git mv`) avant de commencer, jamais pour un cours déjà rédigé.
 
 | Agent | Modèle, effort | À ajouter au message |
