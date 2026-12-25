@@ -50,6 +50,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ $publie = oui ]; then git commit -m "Bibliothèque : PDF mis à jour automatiquement"
           else git commit -m "Bilan du contrôle : PDF non publié"; fi
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Une autre automatisation peut pousser en même temps : on réessaie.
+          for essai in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            if [ $essai = 5 ]; then echo "Envoi impossible après 5 essais"; exit 1; fi
+            sleep $((essai * 10))
+          done
           if [ $publie = oui ]; then gh workflow run pages.yml --ref main; fi
