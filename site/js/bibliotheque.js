@@ -83,7 +83,7 @@ export async function syncCatalogue(app) {
     const old = stored.get(b.source);
     stored.delete(b.source);
     etagere(wanted.length, i / wanted.length);
-    const place = { shelf: shelfId(b.shelf.folder), shelfName: b.shelf.name, order: (i + 1) * 1024, title: b.title };
+    const place = { shelf: shelfId(b.shelf.folder), shelfName: b.shelf.name, order: (i + 1) * 1024, title: b.title, url: b.url };
     if (old && old.hash === b.hash) {
       if (Object.entries(place).some(([k, v]) => old[k] !== v)) await store.putBook(Object.assign(old, place));
       continue;

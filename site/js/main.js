@@ -951,6 +951,23 @@ class App {
     }
   }
 
+  /** Le bouton Télécharger : le PDF s'ouvre dans un nouvel onglet, la bibliothèque reste où elle est. */
+  async openInTab(meta) {
+    // rien d'écrit dessus : le fichier du dépôt, tel quel
+    const ecrit = this.reader.isOpen && this.reader.ink.count() > 0;
+    if (meta.url && !ecrit) return void window.open(meta.url, '_blank');
+    const onglet = window.open('', '_blank'); // (tout de suite : après l'export, Safari le refuserait)
+    if (!onglet) return this.exportBook(meta);
+    try {
+      const { blob } = await exportAnnotated(meta);
+      onglet.location.href = URL.createObjectURL(blob);
+    } catch (err) {
+      console.error(err);
+      onglet.close();
+      this.ui.toast('Export failed: ' + (err.message || err));
+    }
+  }
+
   /** Hand a file over: on a tablet to its share sheet, else as a download. False: it was turned down. */
   async giveFile(file, title, tapped = false) {
     if (navigator.canShare && this.isTouch && navigator.canShare({ files: [file] })) {
