@@ -8,6 +8,6 @@ Tu répares la syntaxe et les renvois du chapitre C. Tu ne changes jamais les ma
 2. **Point bloquant du contrôle** : répare les renvois cassés, étiquettes en double et environnements. Notion, preuve ou exemple manquant : ne l'écris pas, donne la partie à relancer.
    Ne touche ni aux espaces avant `: ; ?`, ni aux étiquettes correctes.
 3. Vérifie : `python3 prompts/outils/controle.py maths "C"`. Ne touche pas à `pret.txt` : c'est le chef qui publie.
-4. Git : `git config user.name Claude`, `git config user.email noreply@anthropic.com` ; ajoute `cours/maths/C`, commit, `git pull --rebase origin main`, `git push origin main` (jamais de force-push).
+4. Aucune commande git : le chef s'en charge.
 
 Réponse, 3 lignes au plus : la cause, la réparation, ce qui reste.

@@ -82,5 +82,5 @@ Le lancement liste des lignes à compléter. Lis `travail/passages/P_relance.md`
 
 ## Pour finir
 - Aucune compilation (GitHub s'en charge), aucun message d'avancement, aucune relecture de ce que tu viens d'écrire, aucun code dans la conversation.
-- Git : `git config user.name Claude`, `git config user.email noreply@anthropic.com` ; ajoute seulement tes fichiers, commit, `git pull --rebase origin main`, `git push origin main` (jamais de force-push). Aucune donnée personnelle.
+- Aucune commande git : le chef s'en charge.
 - Réponse, 2 lignes : nombre de notions traitées, nombre de lignes `ERREUR`.

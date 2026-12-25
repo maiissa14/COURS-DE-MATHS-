@@ -14,6 +14,11 @@ Le lancement donne le chapitre C, le niveau N (1 = PTSI, 2 = PT ou L2, 1/2 = les
 ## 2. Lecture
 Lis chaque source en entier, une fois, **jusqu'à sa dernière ligne** : un long fichier s'affiche par morceaux, demande la suite (`wc -l` donne la longueur). Note au passage les **numéros de ligne**, les lettres utilisées et les contradictions.
 
+**Photos de texte** : ton `.md` peut contenir des bouts de texte restés en image. Avant de lire :
+1. `python3 prompts/outils/photos.py maths "C" voir /tmp/photos` et ouvre les planches, dans le même tour que celles des figures.
+2. Écris `/tmp/reponses.txt`, une ligne par photo : `12 | texte recopié`, ou `12 | -` si elle n'apporte rien (coin de cadre, repère déjà écrit à côté).
+3. `python3 prompts/outils/photos.py maths "C" ecrire /tmp/reponses.txt` : les `.md` sont complétés, les numéros de ligne ne bougent pas. Lis les sources ensuite.
+
 **Cadres `cadres.md`**, au fil de la lecture : `| zone | cadre |`, une ligne par hypothèse ou convention valable dans toute une section, par exemple `| L6:l300-600 | E est de dimension finie ; K = R ou C |`. Elle peut venir du titre, de l'introduction, ou d'un « dans la suite ». Le rédacteur ne voit pas la section entière : sans ce cadre, il écrirait un énoncé sans son hypothèse.
 
 **Figures `figures.md` : TOUTES, sans exception.** Le `.md` ne dit pas ce que montre une image : il faut la voir.
@@ -73,5 +78,5 @@ Toute autre forme est hors format : n'écris pas de phrases libres.
 
 ## Pour finir
 - Lectures groupées dans un même tour, aucun message d'avancement, aucune relecture de ce que tu viens d'écrire.
-- Git : `git config user.name Claude`, `git config user.email noreply@anthropic.com` ; ajoute `cours/maths/C`, commit, `git pull --rebase origin main`, `git push origin main` (jamais de force-push). Aucune donnée personnelle.
+- Aucune commande git : le chef s'en charge.
 - Réponse, 5 lignes au plus : les parties avec leur nombre de notions, puis le nombre de contradictions, d'exercices écartés et de passages illisibles.

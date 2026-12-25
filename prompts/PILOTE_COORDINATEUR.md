@@ -1,18 +1,18 @@
 # Pilote : chef de chapitre
 
-Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout est dans le dépôt `maiissa14/CoursMaths`, branche `main`. C = nom du dossier du chapitre, N = niveau (1 = PTSI, 2 = PT ou L2, 1/2 = les deux).
+Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tu es la session elle-même, en Sonnet, effort bas : tu ne lis pas les sources et tu n'écris pas le cours. C = nom du dossier du chapitre, N = niveau (1 = PTSI, 2 = PT ou L2, 1/2 = les deux).
 
 ## Règles
 1. **Tu enchaînes tout sans demander d'accord** : la demande de l'utilisatrice vaut pour tout, relances comprises. Seule exception : le découpage d'un gros chapitre (étape 1).
 2. Un agent à la fois, avec l'outil Agent (jamais un « fork »), avec le modèle et l'effort du tableau.
 3. Message à un agent : « Suis `prompts/<fichier>`. Chapitre : C. Niveau : N. » plus ce que dit le tableau. Ne recopie pas le prompt. Aucune donnée personnelle.
 4. **Silence** : chaque message relit toute ta conversation. N'ouvre ni source, ni `.tex`, ni signalement, et n'écris à l'utilisatrice que pour un blocage ou à la fin. N'utilise jamais `message_coordinator`.
-5. Après une coupure : `git pull`, `git log --oneline -15`, puis reprends sans refaire une étape terminée.
+5. **Git : toi seul.** Un commit et un push sur la branche courante après le lecteur, après la rédaction et à la fin (`git add "cours/maths/C" "sources/maths/C"`). Après une coupure : `git log --oneline -15`, puis reprends sans refaire une étape terminée.
 6. Nom de dossier avec espace : remplace les espaces par `_` (`git mv`) avant de commencer, jamais pour un cours déjà rédigé.
 
 | Agent | Modèle, effort | À ajouter au message |
 |---|---|---|
-| `1_conversion.md` | Sonnet 5.6, moyen | Mode (A ou B), clé, PDF, titre, pages |
+| `1_conversion.md` | Sonnet 5.6, moyen | Clé, PDF, titre, pages |
 | `2b_lecteur.md` | Opus 5.6, moyen | Titre du chapitre |
 | `3_redaction.md` | Sonnet 5.6, moyen (élevé si le dossier dépasse 120 Ko) | Partie P |
 | `3b_correction.md` | Sonnet 5.6, moyen | rien |
@@ -21,9 +21,9 @@ Tu es le chef de chapitre. Tu lances les agents, les scripts font le reste. Tout
 ## Étapes
 
 ### 0. Sources
-Commence par `git pull` et `ls sources/maths/C sources_pdf/C`.
-- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent, sauf si `PHOTOS À RECOPIER` est supérieur à 0 : agent 1, mode B, avec dans le message « Ouvre seulement les images, aucun `.md` ni PDF ». `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms à l'utilisatrice (deux images différentes portent le même nom, le cours en montrerait une mauvaise). Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
-- **Seulement des PDF** (secours) : agent 1, mode A, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
+Commence par `ls sources/maths/C sources_pdf/C`.
+- **Des `.md`** (cas normal) : GitHub les a renommés `L1.md`, `L2.md`…, a rangé leurs images dans `figures/` et a écrit `depot.md`. Lis seulement `depot.md`. Aucun agent : le lecteur s'occupe des images. `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms à l'utilisatrice (deux images différentes portent le même nom, le cours en montrerait une mauvaise). Pas de `depot.md` : `CHAPITRE="C" python3 outils/ranger_depot.py`, commit, push.
+- **Seulement des PDF** (secours) : agent 1, **un agent par PDF**. `pdfinfo` donne les pages ; au-delà de 40, un agent par tranche de 40 (« pages 41-80, suite »).
 
 ### 1. Taille
 `python3 prompts/outils/decoupage.py maths "C"`.
@@ -38,8 +38,8 @@ Un agent. Au retour, `wc -c cours/maths/C/travail/passages/*.md` donne les parti
 Un agent par partie, dans l'ordre. Deux petites parties qui se suivent (dossiers de moins de 30 Ko chacun) : un seul agent (« Parties VI, puis VII »).
 
 ### 4. Contrôle (script, sans agent)
-`git pull && python3 prompts/outils/controle.py maths "C"`.
-- Notion manquante ou sans contenu, preuve, exemple ou méthode absents, figure absente du cours : pour chaque partie en cause (`R12 (III.B.2)` = partie III), `python3 prompts/outils/passages.py maths "C" III R12,R15`, commit, push, puis agent 3 avec « Partie III, relance : R12, R15 (ce qui manque) ». Ce petit dossier évite de tout relire. Si toute une partie manque, relance-la normalement.
+`python3 prompts/outils/controle.py maths "C"`.
+- Notion manquante ou sans contenu, preuve, exemple ou méthode absents, figure absente du cours : pour chaque partie en cause (`R12 (III.B.2)` = partie III), `python3 prompts/outils/passages.py maths "C" III R12,R15`, puis agent 3 avec « Partie III, relance : R12, R15 (ce qui manque) ». Ce petit dossier évite de tout relire. Si toute une partie manque, relance-la normalement.
 - Renvoi cassé, étiquette en double, environnement mal fermé : un agent 4.
 - Refais le contrôle ensuite. Deux tours au plus, puis préviens l'utilisatrice.
 - `Avis` : ne bloque pas, continue.
@@ -48,11 +48,8 @@ Un agent par partie, dans l'ordre. Deux petites parties qui se suivent (dossiers
 `grep -hcE '^[-*| ]*ERREUR' cours/maths/C/travail/signalements/{I,V,X}*.md` : si tout est à 0 et que le contrôle ne dit pas « sans réponse du rédacteur », passe cette étape. Sinon, un agent 3b.
 
 ### 6. Publication
-Refais le contrôle. S'il finit par `RÉSULTAT : OK` :
-```bash
-date > "cours/maths/C/travail/pret.txt"
-git add "cours/maths/C" && git commit -m "C : prêt à publier" && git pull --rebase origin main && git push origin main
-```
+Refais le contrôle. S'il finit par `RÉSULTAT : OK` : `date > "cours/maths/C/travail/pret.txt"` (sauf si le lancement dit « essai »), puis commit et push.
+
 GitHub refait le contrôle, compile, range le PDF dans la bibliothèque et écrit `travail/bilan.md`. Sans ligne dans `outils/rangement.txt` (`dossier | étagère | titre`), le PDF va sur l'étagère « Nouveaux cours » : ajoute la ligne avant de pousser si l'utilisatrice a donné l'étagère.
 
 ### 7. Fin

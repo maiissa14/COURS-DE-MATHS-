@@ -30,5 +30,5 @@ Sept cases par ligne, pas de barre `|` dans une case (écris `\lvert x\rvert`). 
 
 ## Pour finir
 - Ne touche ni au reste du texte, ni aux balises, ni aux étiquettes, ni à `main.tex`. Aucune compilation, aucun message d'avancement.
-- Git : `git config user.name Claude`, `git config user.email noreply@anthropic.com` ; ajoute seulement tes fichiers, commit, `git pull --rebase origin main`, `git push origin main` (jamais de force-push). Aucune donnée personnelle.
+- Aucune commande git : le chef s'en charge.
 - Réponse, 1 ligne : nombre de corrections, nombre d'erreurs laissées.
