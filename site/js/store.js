@@ -93,21 +93,42 @@ export function putBooks(books) {
 }
 
 /** made: { src, srcName, map }, for a book made here. */
+// En navigation privée, Safari peut refuser d'enregistrer un fichier (Blob) dans IndexedDB : on garde alors ses
+// octets, et le fichier est reconstitué à la lecture.
+const enOctets = async (r) => {
+  const out = { ...r };
+  for (const [k, v] of Object.entries(r)) if (v instanceof Blob) out[k] = { octets: await v.arrayBuffer(), type: v.type };
+  return out;
+};
+const enFichiers = (r) => {
+  if (r) for (const [k, v] of Object.entries(r)) if (v && v.octets) r[k] = new Blob([v.octets], { type: v.type });
+  return r;
+};
+
 export async function addBook(book, fileBlob, coverBlob, made = null) {
-  return tx(['books', 'files', 'covers'], 'readwrite', (t) => {
-    t.objectStore('books').put(book);
-    t.objectStore('files').put({ id: book.id, blob: fileBlob, ...(made || {}) });
-    if (coverBlob) t.objectStore('covers').put({ id: book.id, blob: coverBlob });
-  });
+  const file = { id: book.id, blob: fileBlob, ...(made || {}) };
+  const cover = coverBlob && { id: book.id, blob: coverBlob };
+  const write = (f, c) =>
+    tx(['books', 'files', 'covers'], 'readwrite', (t) => {
+      t.objectStore('books').put(book);
+      t.objectStore('files').put(f);
+      if (c) t.objectStore('covers').put(c);
+    });
+  try {
+    return await write(file, cover);
+  } catch (err) {
+    console.warn('blob', err);
+    return write(await enOctets(file), cover && (await enOctets(cover)));
+  }
 }
 
 export function getFile(id) {
-  return tx(['files'], 'readonly', (t) => reqP(t.objectStore('files').get(id))).then((r) => r && r.blob);
+  return tx(['files'], 'readonly', (t) => reqP(t.objectStore('files').get(id))).then((r) => r && enFichiers(r).blob);
 }
 
 /** … with what it was made from, if it was made here. */
 export function getMade(id) {
-  return tx(['files'], 'readonly', (t) => reqP(t.objectStore('files').get(id)));
+  return tx(['files'], 'readonly', (t) => reqP(t.objectStore('files').get(id))).then(enFichiers);
 }
 
 /** The same book, set anew: its PDF, its places and all its marks (Map(page → strokes), or null: as they are) at once. */
@@ -129,7 +150,7 @@ export async function resetBook(book, fileBlob, made, marks = null, coverBlob = 
 }
 
 export function getCover(id) {
-  return tx(['covers'], 'readonly', (t) => reqP(t.objectStore('covers').get(id))).then((r) => r && r.blob);
+  return tx(['covers'], 'readonly', (t) => reqP(t.objectStore('covers').get(id))).then((r) => r && enFichiers(r).blob);
 }
 
 export async function deleteBook(id) {
