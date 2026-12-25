@@ -1,0 +1,91 @@
+\partieannexe{VII}{Opérations élémentaires et calcul de l'inverse}
+
+% [R299]
+\begin{methode}{Montrer qu'une matrice n'est pas inversible par opérations élémentaires}{R299}
+\seraccrocheA{VII.A.1}
+\Pour montrer qu'une matrice carrée $A$ n'est pas inversible.
+\begin{enumerate}
+\item Effectuer des opérations élémentaires sur $A$, ce qui revient à multiplier $A$ par une suite de matrices inversibles.
+\item Si $A$ est inversible, le résultat de ces multiplications est inversible à chaque étape (résultat~\ref{e:R298}).
+\item Par contraposition, $A$ n'est pas inversible dès que l'une de ces multiplications produit une matrice non inversible.
+\end{enumerate}
+\end{methode}
+
+% [R308]
+\begin{methode}{Choisir une méthode de calcul de l'inverse}{R308}
+\seraccrocheA{VII.B.1}
+\Pour vérifier l'inversibilité d'une matrice $A\in\mathcal{M}_n(\K)$ et calculer son inverse.
+
+Il existe plusieurs méthodes :
+\begin{itemize}
+\item le point de vue des systèmes d'équations linéaires ;
+\item la méthode de Gauss-Jordan ;
+\item l'utilisation d'une relation polynomiale.
+\end{itemize}
+Chacune de ces méthodes permet de savoir si $A$ est inversible ou pas et donne, le cas échéant, une formule pour l'inverse. En pratique, on utilise couramment l'une ou l'autre des deux premières.
+\end{methode}
+
+% [R309]
+\begin{methode}{Prouver seulement qu'une matrice est inversible}{R309}
+\seraccrocheA{VII.B.1}
+\Pour savoir seulement si $A\in\mathcal{M}_n(\K)$ est inversible, sans calculer l'inverse.
+
+Outre les méthodes de calcul de l'inverse, on peut :
+\begin{itemize}
+\item montrer que le système linéaire homogène $AX=0_{n,1}$ est de Cramer (résultat~\ref{e:R303}) ;
+\item montrer, par opérations élémentaires, que $A$ est équivalente en lignes à une matrice inversible (résultat~\ref{e:R298}).
+\end{itemize}
+\end{methode}
+
+% [R310]
+\begin{methode}{Inverser en résolvant $AX=Y$}{R310}
+\seraccrocheA{VII.B.2}
+\Pour décider si $A\in\mathcal{M}_n(\K)$ est inversible et calculer $A^{-1}$.
+
+D'après les résultats~\ref{e:R280} et~\ref{e:R282}, $A$ est inversible si et seulement si le système $AX=B$ est de Cramer, et alors son unique solution est $A^{-1}B$. Pour des paramètres $Y=(y_1,\dots,y_n)$ quelconques, on résout le système $(S)$ : $AX=Y$.
+\begin{enumerate}
+\item On échelonne $(S)$ par l'algorithme de Gauss-Jordan. Deux cas se présentent : si $(S)$ n'est pas de Cramer, $A$ n'est pas inversible ; si $(S)$ est de Cramer, c'est-à-dire s'il possède une unique solution pour tout $Y\in\mathcal{M}_{n,1}(\K)$, alors $A$ est inversible.
+\item Dans ce dernier cas, on exprime l'unique solution de $(S)$ en fonction des paramètres $y_1,\dots,y_n$ : $X=A^{-1}Y$.
+\item On détermine $A^{-1}$ par identification : si l'on a exprimé la solution sous la forme $X=MY$ avec $M\in\mathcal{M}_n(\K)$, alors, ayant également $X=A^{-1}Y$, on a $A^{-1}=M$ (résultat~\ref{e:R71}).
+\end{enumerate}
+\end{methode}
+
+% [R315]
+\begin{methode}{Inverser par opérations élémentaires sur les lignes}{R315}
+\seraccrocheA{VII.B.3}
+\Pour vérifier l'inversibilité de $A\in\mathcal{M}_n(\K)$ et calculer le cas échéant $A^{-1}$ (algorithme de Gauss-Jordan, ou méthode de Gauss).
+
+Les opérations élémentaires sur les lignes utilisées sont :
+\begin{itemize}
+\item $L_i\leftarrow\lambda L_i$ avec $\lambda\neq0$ : on multiplie une ligne par un scalaire non nul ;
+\item $L_i\leftarrow L_i+\lambda L_j$ avec $\lambda\in\K$ et $j\neq i$ : on ajoute à la ligne $L_i$ un multiple d'une autre ligne $L_j$ ;
+\item $L_i\leftrightarrow L_j$ : on échange deux lignes.
+\end{itemize}
+\begin{enumerate}
+\item On forme la matrice à $n$ lignes et $2n$ colonnes $(A\mid I_n)$, la barre $\mid$ étant juste une barrière virtuelle qui permet de distinguer les deux parties.
+\item Par une suite d'opérations élémentaires sur les lignes de la matrice augmentée (sans se soucier de la barrière), on transforme la partie gauche en une matrice échelonnée par lignes $T$. S'il y a des zéros sur la diagonale de $T$, cette matrice n'est pas inversible et $A$ non plus. Si $T$ a tous ses coefficients diagonaux non nuls, elle est inversible et $A$ aussi ; on poursuit alors le calcul.
+\item Par des opérations sur les lignes, on transforme la partie gauche jusqu'à arriver à $I_n$. La matrice obtenue dans la partie droite est $A^{-1}$ (résultat~\ref{e:R307}).
+\end{enumerate}
+Tout ce que l'on fait sur la partie gauche de la matrice augmentée, on doit aussi le faire sur la partie droite : on obtient $A^{-1}$ en effectuant sur $I_n$ les mêmes opérations, dans le même ordre, que celles qui ont transformé $A$ en $I_n$. On aurait pu travailler seulement sur les colonnes : on choisit les lignes ou les colonnes, mais on garde le cap, car les mélanges ne permettent pas d'inverser $A$. Pour se rassurer, on vérifie rapidement que $AA^{-1}=I_n$.
+\end{methode}
+
+% [R324]
+\begin{methode}{Inverser par une relation polynomiale}{R324}
+\seraccrocheA{VII.B.4}
+\Pour calculer $A^{-1}$ lorsque $A$ vérifie une relation de la forme
+\[a_pA^p+\dots+a_1A+a_0I_n=0_{n,n}\qquad\text{avec }a_0\neq0.\]
+\begin{enumerate}
+\item De cette relation, on tire
+\[I_n=\frac{-1}{a_0}\sum_{k=1}^{p}a_kA^k=A\times\Bigl(\frac{-1}{a_0}\sum_{k=0}^{p-1}a_{k+1}A^k\Bigr).\]
+\item On conclut avec le théorème~\ref{e:R304} que $A$ est inversible et que
+\[A^{-1}=\frac{-1}{a_0}\sum_{k=0}^{p-1}a_{k+1}A^k.\]
+\end{enumerate}
+\end{methode}
+
+% [R332]
+\begin{methode}{Étudier l'inversibilité en se ramenant à une triangulaire}{R332}
+\seraccrocheA{VII.C.2}
+\Pour savoir si une matrice carrée est inversible.
+
+Le caractère inversible ou non d'une matrice triangulaire est immédiat à voir (il suffit de regarder les coefficients diagonaux, théorème~\ref{e:R327}), et les opérations élémentaires préservent l'inversibilité (résultat~\ref{e:R298}). On peut donc chercher à transformer la matrice, par opérations élémentaires sur les lignes et/ou les colonnes, en une matrice triangulaire.
+\end{methode}

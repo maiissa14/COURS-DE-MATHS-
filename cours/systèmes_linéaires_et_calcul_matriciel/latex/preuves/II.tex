@@ -1,0 +1,202 @@
+\partieannexe{II}{Produit matriciel et transposition}
+
+% [R58]
+\preuve{Proposition~\ref{e:R58}}{R58}
+Les deux formules se démontrent de manière analogue. Notons $a_{i,j}$, $b_{i,j}$, $c_{i,j}$ et $d_{i,j}$ les coefficients d'indice $(i,j)$ de $A$, $B$, $C$ et $D$ respectivement.
+
+\textbf{Première formule.} Pour $(i,j) \in \intn{1}{n} \times \intn{1}{q}$, on a :
+\[
+\begin{aligned}
+\left[ (\lambda A + \mu B) C \right]_{i,j}
+&= \sum_{k=1}^{p} [\lambda A + \mu B]_{i,k}\, c_{k,j}
+= \sum_{k=1}^{p} \left( \lambda a_{i,k} + \mu b_{i,k} \right) c_{k,j} \\
+&= \lambda \sum_{k=1}^{p} a_{i,k} c_{k,j} + \mu \sum_{k=1}^{p} b_{i,k} c_{k,j}
+= \left[ \lambda AC + \mu BC \right]_{i,j}.
+\end{aligned}
+\]
+
+\textbf{Deuxième formule.} Pour $(i,j) \in \intn{1}{n} \times \intn{1}{q}$, on a :
+\[
+\begin{aligned}
+\left[ A (\lambda C + \mu D) \right]_{i,j}
+&= \sum_{k=1}^{p} a_{i,k}\, [\lambda C + \mu D]_{k,j}
+= \sum_{k=1}^{p} a_{i,k} \left( \lambda c_{k,j} + \mu d_{k,j} \right) \\
+&= \lambda \sum_{k=1}^{p} a_{i,k} c_{k,j} + \mu \sum_{k=1}^{p} a_{i,k} d_{k,j}
+= \left[ \lambda AC + \mu AD \right]_{i,j}.
+\end{aligned}
+\]
+\etapeajoutee
+\finpreuve
+
+% [R60]
+\preuve{Proposition~\ref{e:R60}}{R60}
+\textbf{Première preuve.} Posons $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$, $B = (b_{i,j}) \in \mathcal{M}_{p,q}(\K)$ et $C = (c_{i,j}) \in \mathcal{M}_{q,r}(\K)$. Prouvons que $A(BC) = (AB)C$ en montrant que les matrices $A(BC)$ et $(AB)C$ ont les mêmes coefficients.
+
+Le terme d'indice $(i,k)$ de la matrice $AB$ est $x_{i,k} = \sum_{\ell=1}^{p} a_{i,\ell} b_{\ell,k}$. Le terme d'indice $(i,j)$ de la matrice $(AB)C$ est donc
+\[
+\sum_{k=1}^{q} x_{i,k} c_{k,j} = \sum_{k=1}^{q} \left( \sum_{\ell=1}^{p} a_{i,\ell} b_{\ell,k} \right) c_{k,j}.
+\]
+Le terme d'indice $(\ell,j)$ de la matrice $BC$ est $y_{\ell,j} = \sum_{k=1}^{q} b_{\ell,k} c_{k,j}$. Le terme d'indice $(i,j)$ de la matrice $A(BC)$ est donc
+\[
+\sum_{\ell=1}^{p} a_{i,\ell} \left( \sum_{k=1}^{q} b_{\ell,k} c_{k,j} \right).
+\]
+Comme dans $\K$ la multiplication est distributive et associative, les coefficients de $(AB)C$ et $A(BC)$ coïncident.
+
+% [R60]
+\textbf{Deuxième preuve.} Soit $(i,j) \in \intn{1}{n} \times \intn{1}{r}$. On a :
+\[
+\begin{aligned}
+\big( (AB)C \big)_{i,j}
+&= \sum_{\ell=1}^{q} (AB)_{i,\ell}\, c_{\ell,j}
+= \sum_{\ell=1}^{q} \left( \sum_{k=1}^{p} a_{i,k} b_{k,\ell} \right) c_{\ell,j}
+= \sum_{\ell=1}^{q} \sum_{k=1}^{p} a_{i,k} b_{k,\ell} c_{\ell,j} \\
+&= \sum_{k=1}^{p} \sum_{\ell=1}^{q} a_{i,k} b_{k,\ell} c_{\ell,j}
+= \sum_{k=1}^{p} a_{i,k} \left( \sum_{\ell=1}^{q} b_{k,\ell} c_{\ell,j} \right)
+= \sum_{k=1}^{p} a_{i,k} (BC)_{k,j} \\
+&= \big( A(BC) \big)_{i,j}.
+\end{aligned}
+\]
+
+% [R60]
+\textbf{Troisième preuve.} Puisque $A$ est de taille $(n,p)$ et $B$ de taille $(p,q)$, la matrice $AB$ est de taille $(n,q)$. Le produit matriciel $(AB)C$ est donc licite, et la matrice obtenue est de taille $(n,r)$. Notons $a_{i,j}$, $b_{i,j}$ et $c_{i,j}$ les coefficients d'indice $(i,j)$ de $A$, $B$ et $C$ respectivement.
+
+Pour $(i,j) \in \intn{1}{n} \times \intn{1}{r}$, le coefficient d'indice $(i,j)$ de $(AB)C$ vaut :
+\[
+\left[ (AB)C \right]_{i,j} = \sum_{k=1}^{q} [AB]_{i,k}\, c_{k,j} = \sum_{k=1}^{q} \sum_{\ell=1}^{p} a_{i,\ell} b_{\ell,k} c_{k,j}.
+\]
+De même, on vérifie qu'on peut bien effectuer le produit matriciel $A(BC)$, qu'il s'agit également d'une matrice de taille $(n,r)$, dont le coefficient d'indice $(i,j)$ vaut :
+\[
+\left[ A(BC) \right]_{i,j} = \sum_{\ell=1}^{p} a_{i,\ell}\, [BC]_{\ell,j} = \sum_{\ell=1}^{p} \sum_{k=1}^{q} a_{i,\ell} b_{\ell,k} c_{k,j}.
+\]
+D'où la conclusion, car les symboles $\sum$ d'une somme rectangulaire finie peuvent être intervertis.
+\finpreuve
+
+% [R63]
+\preuve{Théorème~\ref{e:R63}}{R63}
+Soit $A \in \mathcal{M}_{n,p}(\K)$, de terme général $a_{i,j}$. La matrice identité d'ordre $p$ est telle que tous les éléments de la diagonale principale sont égaux à $1$, les autres étant tous nuls : son terme général est $\delta_{i,j}$, avec $i$ et $j$ entiers compris entre $1$ et $p$. La matrice produit $AI_p$ est une matrice de $\mathcal{M}_{n,p}(\K)$ dont le terme général $c_{i,j}$ est donné par la formule
+\[
+c_{i,j} = \sum_{k=1}^{p} a_{i,k} \delta_{k,j}.
+\]
+Dans cette somme, $i$ et $j$ sont fixés et $k$ prend toutes les valeurs comprises entre $1$ et $p$. Si $k \neq j$ alors $\delta_{k,j} = 0$, et si $k = j$ alors $\delta_{k,j} = 1$. Donc dans la somme qui définit $c_{i,j}$, tous les termes correspondant à des valeurs de $k$ différentes de $j$ sont nuls et il reste donc $c_{i,j} = a_{i,j} \delta_{j,j} = a_{i,j} \times 1 = a_{i,j}$. Donc les matrices $AI_p$ et $A$ ont le même terme général et sont donc égales.
+
+Pour l'égalité $I_n A = A$ : la matrice $I_n A$ appartient à $\mathcal{M}_{n,p}(\K)$ et, pour tout $(i,j) \in \intn{1}{n} \times \intn{1}{p}$, son terme général est
+\[
+\sum_{k=1}^{n} \delta_{i,k} a_{k,j} = \delta_{i,i} a_{i,j} = a_{i,j},
+\]
+puisque tous les termes correspondant à $k \neq i$ sont nuls. Donc $I_n A = A$.
+\etapeajoutee
+\finpreuve
+
+% [R65]
+\preuve{Proposition~\ref{e:R65}}{R65}
+Prenons $E_{i,j} \in \mathcal{M}_{n,p}(\K)$ et $E_{k,\ell} \in \mathcal{M}_{p,q}(\K)$. Ainsi on a $E_{i,j} E_{k,\ell} \in \mathcal{M}_{n,q}(\K)$. Pour $(a,b) \in \intn{1}{n} \times \intn{1}{q}$, calculons le coefficient d'indice $(a,b)$ de $E_{i,j} E_{k,\ell}$ :
+\[
+\left[ E_{i,j} E_{k,\ell} \right]_{a,b} = \sum_{c=1}^{p} [E_{i,j}]_{a,c}\, [E_{k,\ell}]_{c,b}.
+\]
+Par définition des matrices élémentaires, les termes de la somme précédente valent $0$ ou $1$, les termes valant $1$ étant ceux pour lesquels $(a,c) = (i,j)$ et $(c,b) = (k,\ell)$. Par conséquent :
+\begin{itemize}
+\item si $j \neq k$, alors tous les termes de la somme sont nuls, et donc $\left[ E_{i,j} E_{k,\ell} \right]_{a,b} = 0$ ; dans ce cas, $E_{i,j} E_{k,\ell}$ est donc la matrice nulle ;
+\item si $j = k$, alors :
+\[
+\left[ E_{i,j} E_{k,\ell} \right]_{a,b} = \begin{cases} 1 & \text{si } (a,b) = (i,\ell), \\ 0 & \text{sinon ;} \end{cases}
+\]
+dans ce cas, on a donc $E_{i,j} E_{k,\ell} = E_{i,\ell}$.
+\end{itemize}
+\finpreuve
+
+% [R66]
+\preuve{Proposition~\ref{e:R66}}{R66}
+\begin{itemize}
+\item Soient $A = (a_{k,\ell}) \in \mathcal{M}_{n,p}(\K)$ et $E_{i,j} \in \mathcal{M}_{q,n}(\K)$. On a :
+\[
+A = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell} E_{k,\ell}
+\quad \text{donc} \quad
+E_{i,j} A = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell} E_{i,j} E_{k,\ell}.
+\]
+En utilisant le résultat de la proposition~\ref{e:R65}, on a :
+\[
+E_{i,j} A = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell}\, \delta_{k,j} E_{i,\ell} = \sum_{1 \leqslant \ell \leqslant p} a_{j,\ell} E_{i,\ell},
+\]
+ce qui justifie la forme annoncée pour la matrice $E_{i,j} A$.
+\item Soient $A = (a_{k,\ell}) \in \mathcal{M}_{n,p}(\K)$ et $E_{i,j} \in \mathcal{M}_{p,q}(\K)$. On a :
+\[
+A = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell} E_{k,\ell}
+\quad \text{donc} \quad
+A E_{i,j} = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell} E_{k,\ell} E_{i,j}.
+\]
+En utilisant la proposition~\ref{e:R65}, on a :
+\[
+A E_{i,j} = \sum_{\substack{1 \leqslant k \leqslant n \\ 1 \leqslant \ell \leqslant p}} a_{k,\ell}\, \delta_{\ell,i} E_{k,j} = \sum_{1 \leqslant k \leqslant n} a_{k,i} E_{k,j},
+\]
+ce qui justifie le résultat annoncé.
+\end{itemize}
+\finpreuve
+
+% [R69]
+\preuve{Proposition~\ref{e:R69}}{R69}
+Notons $a_{i,j}$ et $b_{i,j}$ les coefficients d'indice $(i,j)$ de $A$ et $B$ respectivement.
+\begin{itemize}
+\item Soit $j \in \intn{1}{q}$. Montrons que la $j$-ème colonne de $AB$ vaut $AC_j$, en montrant l'égalité de leurs coefficients. Pour $i \in \intn{1}{n}$ :
+\begin{itemize}
+\item le $i$-ème coefficient de la $j$-ème colonne de $AB$ est le coefficient d'indice $(i,j)$ de $AB$ :
+\[
+[AB]_{i,j} = \sum_{k=1}^{p} a_{i,k} b_{k,j} ;
+\]
+\item le $i$-ème coefficient de la matrice colonne $AC_j$ vaut :
+\[
+[AC_j]_{i,1} = \sum_{k=1}^{p} a_{i,k} [C_j]_{k,1} = \sum_{k=1}^{p} a_{i,k} b_{k,j}.
+\]
+\end{itemize}
+D'où le résultat.
+\item Soit $i \in \intn{1}{n}$. Montrons que la $i$-ème ligne de $AB$ vaut $L_i B$. Pour $j \in \intn{1}{q}$, le $j$-ème coefficient de la matrice ligne $L_i B$ vaut :
+\[
+[L_i B]_{1,j} = \sum_{k=1}^{p} [L_i]_{1,k}\, b_{k,j} = \sum_{k=1}^{p} a_{i,k} b_{k,j} = [AB]_{i,j}.
+\]
+D'où le résultat. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R71]
+\preuve{Propriété~\ref{e:R71}}{R71}
+\textbf{Première preuve.} On suppose que
+\[
+\forall X \in \mathcal{M}_{p,1}(\K), \quad AX = BX. \qquad (\star)
+\]
+Pour $j \in \intn{1}{p}$, notons $E_j$ la matrice élémentaire $E_{j,1}$ de taille $(p,1)$, c'est-à-dire la matrice colonne de taille $p$ dont tous les coefficients sont nuls, sauf le $j$-ème coefficient, qui vaut $1$. Alors les matrices $AE_j$ et $BE_j$ ne sont rien d'autre que les $j$-èmes colonnes de $A$ et $B$. En appliquant l'hypothèse $(\star)$ avec $X = E_j$, on obtient que la $j$-ème colonne de $A$ est égale à la $j$-ème colonne de $B$. Cela étant vrai pour tout $j \in \intn{1}{p}$, on a $A = B$.
+
+% [R71]
+\textbf{Deuxième preuve} (cas des matrices carrées, $n = p$). Supposons : $\forall X \in \mathcal{M}_{n,1}(\K)$, $AX = BX$. Notons $E_1, \ldots, E_n$ les colonnes de la matrice $I_n$. L'hypothèse faite donne en particulier :
+\[
+\forall i \in \intn{1}{n}, \quad A E_i = B E_i. \qquad (\star)
+\]
+Or, pour tout $i \in \intn{1}{n}$, les matrices colonnes $AE_i$ et $BE_i$ sont respectivement la $i$-ème colonne de $A$ et la $i$-ème colonne de $B$ (cf. proposition~\ref{e:R69}). La propriété $(\star)$ montre alors que les matrices $A$ et $B$ ont les mêmes colonnes, donc sont égales.
+\finpreuve
+
+% [R81]
+\preuve{Proposition~\ref{e:R81}}{R81}
+Pour $(i,j) \in \intn{1}{p} \times \intn{1}{n}$, le coefficient $(i,j)$ de $(\lambda A + \mu B)^{\top}$ vaut :
+\[
+\left[ (\lambda A + \mu B)^{\top} \right]_{i,j} = \left[ \lambda A + \mu B \right]_{j,i} = \lambda [A]_{j,i} + \mu [B]_{j,i} = \lambda [A^{\top}]_{i,j} + \mu [B^{\top}]_{i,j}.
+\]
+\finpreuve
+
+% [R83]
+\preuve{Proposition~\ref{e:R83}}{R83}
+\textbf{Première preuve.} Pour tout $(i,j) \in \intn{1}{q} \times \intn{1}{n}$ :
+\[
+\begin{aligned}
+\big( (AB)^{\top} \big)_{i,j} &= (AB)_{j,i} = \sum_{k=1}^{p} a_{j,k} b_{k,i} = \sum_{k=1}^{p} b_{k,i} a_{j,k} \\
+&= \sum_{k=1}^{p} \big( B^{\top} \big)_{i,k} \big( A^{\top} \big)_{k,j} = \big( B^{\top} A^{\top} \big)_{i,j}.
+\end{aligned}
+\]
+
+% [R83]
+\textbf{Deuxième preuve.} On a $AB \in \mathcal{M}_{n,q}(\K)$, donc $(AB)^{\top} \in \mathcal{M}_{q,n}(\K)$. On constate qu'on a aussi $B^{\top} A^{\top} \in \mathcal{M}_{q,n}(\K)$. De plus, pour $(i,j) \in \intn{1}{q} \times \intn{1}{n}$, le coefficient d'indice $(i,j)$ de la matrice $(AB)^{\top}$ vaut :
+\[
+\begin{aligned}
+\left[ (AB)^{\top} \right]_{i,j} = [AB]_{j,i} = \sum_{k=1}^{p} [A]_{j,k} [B]_{k,i}
+&= \sum_{k=1}^{p} [A^{\top}]_{k,j} [B^{\top}]_{i,k} \\
+&= \sum_{k=1}^{p} [B^{\top}]_{i,k} [A^{\top}]_{k,j} = \left[ B^{\top} A^{\top} \right]_{i,j}.
+\end{aligned}
+\]
+\finpreuve

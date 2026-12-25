@@ -1,0 +1,247 @@
+\section{Matrices inversibles}
+Cette partie étudie les matrices carrées qui possèdent un inverse pour le produit, leur lien avec les systèmes linéaires et le cas des matrices de taille 2.
+
+\subsection{Inverse d'une matrice}
+
+\subsubsection{Définition et unicité}
+
+% [R257]
+\begin{encadre}{Remarque}
+Pour tous $a, b \in \R$ :
+\[ \{ x \in \R \mid ax = b \} = \begin{cases} \left\{ \dfrac{b}{a} \right\} & \text{si } a \neq 0, \\ \R & \text{si } a = b = 0, \\ \varnothing & \text{si } a = 0 \text{ et } b \neq 0. \end{cases} \]
+La question principale est donc : peut-on diviser par $a$ ? La même question se pose ici, car tout système linéaire s'écrit sous forme matricielle $AX = B$ : peut-on diviser par $A$ ? Dans $\R$, tout réel $x$ non nul possède un inverse $\dfrac1x$, défini par les relations $x \times \dfrac1x = \dfrac1x \times x = 1$. Le monde des matrices offre plus de diversité.
+\end{encadre}
+
+% [R258]
+\begin{defn}{Matrice inversible}{R258}
+Soit $A \in \mathcal{M}_n(\K)$. On dit que $A$ est \textbf{inversible} lorsqu'il existe une matrice $B \in \mathcal{M}_n(\K)$ telle que
+\[ AB = I_n \quad \text{et} \quad BA = I_n. \]
+Autrement dit, $A$ est inversible dans l'anneau $(\mathcal{M}_n(\K), +, \times)$. Une telle matrice $B$ est appelée \textbf{inverse} de $A$.
+\end{defn}
+
+On verra qu'il suffit en fait de vérifier une seule des conditions $AB = I_n$ ou $BA = I_n$ (voir le résultat~\ref{e:R304}).
+
+% [R259]
+\begin{prop}{Unicité de l'inverse}{R259}
+Soit $A \in \mathcal{M}_n(\K)$ une matrice inversible. Alors il existe une unique matrice $B \in \mathcal{M}_n(\K)$ telle que $AB = BA = I_n$. On l'appelle \textbf{l'inverse} de $A$ et on la note $A^{-1}$.
+\end{prop}
+\principe{se donner deux inverses $B$ et $B'$ de $A$ ; calculer $BAB'$ de deux façons, par associativité du produit.}
+\renvoipreuve{R259}
+
+% [R260]
+\begin{defn}{Groupe linéaire}{R260}
+On appelle \textbf{groupe linéaire} d'ordre $n$, et on note $\mathrm{GL}_n(\K)$, l'ensemble des matrices inversibles de $\mathcal{M}_n(\K)$. C'est le groupe des éléments inversibles de l'anneau $(\mathcal{M}_n(\K), +, \times)$.
+\end{defn}
+
+% [R261]
+\begin{encadre}{Remarque}
+Pourquoi oblige-t-on, par définition, les matrices inversibles à être carrées ? Soient $A \in \mathcal{M}_{n,p}(\K)$ et $B \in \mathcal{M}_{p,n}(\K)$. Si $AB = I_n$ et $BA = I_p$, alors $n = p$. L'argument, par la trace, est convaincant mais mystérieux ; on reviendra sur cette question.
+\end{encadre}
+\renvoipreuve{R261}
+
+% [R262]
+\renvoiexemple{R262}{La matrice identité}
+% [R263]
+\renvoiexemple{R263}{La matrice nulle}
+% [R264]
+\begin{encadre}{Mise en garde}
+Dans $\R$ et $\C$, $0$ est le seul élément qu'on ne peut pas inverser. Dans $\mathcal{M}_n(\K)$, une matrice \textbf{non nulle} peut ne pas être inversible.
+\end{encadre}
+% [R265]
+\renvoiexemple{R265}{Inverse d'une matrice de taille 2 par la définition}
+% [R266]
+\renvoiexemple{R266}{Une matrice de taille 2 non inversible}
+% [R267]
+\renvoiexemple{R267}{Inverses de deux matrices de taille 2}
+% [R268]
+\renvoiexemple{R268}{Inverse d'une matrice de taille 3}
+
+\subsubsection{Simplification par une matrice inversible}
+
+% [R269]
+\begin{encadre}{Remarque}
+Pour $A, B, C \in \mathcal{M}_n(\K)$, la relation $AC = BC$ n'entraîne pas forcément l'égalité $A = B$.
+\end{encadre}
+
+% [R270]
+\begin{prop}{Simplification par une matrice inversible}{R270}
+Soient $A, B \in \mathcal{M}_n(\K)$ et $C \in \mathrm{GL}_n(\K)$. Alors :
+\begin{itemize}
+\item si $AC = BC$, alors $A = B$ ;
+\item si $CA = CB$, alors $A = B$.
+\end{itemize}
+\end{prop}
+\principe{multiplier l'égalité par $C^{-1}$, du côté où figure $C$ ; conclure par associativité.}
+\renvoipreuve{R270}
+
+\subsubsection{Opérations sur les matrices inversibles}
+
+% [R271]
+\begin{thm}{Inverse de l'inverse}{R271}
+Soit $A \in \mathrm{GL}_n(\K)$. Alors $A^{-1}$ est inversible et $(A^{-1})^{-1} = A$.
+\end{thm}
+\principe{lire les égalités $AA^{-1} = A^{-1}A = I_n$ comme la définition de l'inversibilité de $A^{-1}$.}
+\renvoipreuve{R271}
+
+% [R272]
+\begin{prop}{Inverse d'un produit}{R272}
+Soient $A, B \in \mathrm{GL}_n(\K)$. Alors $AB$ est inversible et
+\[ (AB)^{-1} = B^{-1}A^{-1}. \]
+\end{prop}
+\principe{calculer $(AB)(B^{-1}A^{-1})$ et $(B^{-1}A^{-1})(AB)$ par associativité.}
+\renvoipreuve{R272}
+
+% [R273]
+\begin{encadre}{Mise en garde}
+Attention à l'inversion de l'ordre : si $A$ et $B$ ne commutent pas, il est faux que $(AB)^{-1} = A^{-1}B^{-1}$.
+\end{encadre}
+
+% [R274]
+\begin{propriete}{Inverse d'un produit de $m$ matrices}{R274}
+Soient $m \in \N^*$ et $A_1, \ldots, A_m \in \mathrm{GL}_n(\K)$. Alors $A_1 A_2 \cdots A_m$ est inversible et
+\[ (A_1 A_2 \cdots A_m)^{-1} = A_m^{-1} A_{m-1}^{-1} \cdots A_1^{-1}. \]
+\end{propriete}
+\principe{raisonner par récurrence sur $m$ à partir de l'inverse d'un produit de deux matrices.}
+\renvoipreuve{R274}
+
+% [R275]
+\begin{corol}{Inverse d'une puissance}{R275}
+Soient $A \in \mathrm{GL}_n(\K)$ et $k \in \Z$. Alors $A^k$ est inversible et $(A^k)^{-1} = (A^{-1})^k$ (les puissances d'exposant négatif sont définies ci-dessous).
+\end{corol}
+\principe{raisonner par récurrence pour $k \geqslant 0$ ; pour $k < 0$, appliquer ce cas à $A^{-1}$, dont l'inverse est $A$.}
+\renvoipreuve{R275}
+
+% [R276]
+\begin{defn}{Puissances négatives}{R276}
+Soient $A \in \mathrm{GL}_n(\K)$ et $p \in \N$. On note
+\[ A^{-p} = (A^{-1})^p = \underbrace{A^{-1}A^{-1}\cdots A^{-1}}_{p \text{ facteurs}}. \]
+Les règles de calcul des puissances s'étendent alors aux exposants relatifs : pour tous $p, q \in \Z$,
+\[ A^p A^q = A^{p+q} \quad \text{et} \quad (A^p)^q = A^{pq}. \]
+\end{defn}
+
+% [R277]
+\begin{thm}{Inverse d'une transposée}{R277}
+Soit $A \in \mathrm{GL}_n(\K)$. Alors $A^{\top}$ est inversible et $(A^{\top})^{-1} = (A^{-1})^{\top}$.
+\end{thm}
+\principe{calculer les deux produits de $A^{\top}$ et $(A^{-1})^{\top}$ à l'aide de la transposée d'un produit.}
+\renvoipreuve{R277}
+
+% [R278]
+\begin{encadre}{Mise en garde}
+Pour $n \geqslant 2$, le groupe $(\mathrm{GL}_n(\K), \times)$ n'est pas commutatif : deux matrices inversibles ne commutent pas forcément.
+\end{encadre}
+\renvoiexemple{R278}{Deux matrices inversibles qui ne commutent pas}
+
+\subsection{Inversibilité et systèmes linéaires}
+
+\subsubsection{Systèmes de Cramer}
+
+% [R279]
+\begin{prop}{Système à matrice inversible}{R279}
+Soient $A \in \mathrm{GL}_n(\K)$ et $B \in \mathcal{M}_{n,1}(\K)$. Alors le système $AX = B$, d'inconnue $X \in \mathcal{M}_{n,1}(\K)$, possède une unique solution :
+\[ X = A^{-1}B. \]
+\end{prop}
+\principe{multiplier à gauche par $A^{-1}$ (unicité), puis vérifier que $A^{-1}B$ convient en multipliant par $A$ (existence).}
+\renvoipreuve{R279}
+
+On verra que, si la matrice $A$ n'est pas inversible, alors le système $AX = B$ a soit aucune solution, soit une infinité de solutions.
+
+% [R280]
+\begin{thm}{Systèmes de Cramer et inversibilité}{R280}
+Soient $A \in \mathcal{M}_n(\K)$ et $B \in \mathcal{M}_{n,1}(\K)$. On note $(S)$ le système $AX = B$. Alors $(S)$ est un système de Cramer si et seulement si $A$ est inversible. Dans ce cas, l'unique solution de $(S)$ est $A^{-1}B$.
+\end{thm}
+
+% [R281]
+\begin{encadre}{Remarque}
+L'analogie entre les équations $ax = b$ et $AX = B$ s'en trouve confortée, mais deux questions se posent : quelles sont concrètement les matrices inversibles ? Comment calcule-t-on l'inverse d'une matrice inversible ?
+\end{encadre}
+
+\subsubsection{Caractérisation par les systèmes}
+
+% [R282]
+\begin{prop}{Inversibilité et résolution de $AX = Y$}{R282}
+Soit $A \in \mathcal{M}_n(\K)$. Les deux assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $A \in \mathrm{GL}_n(\K)$ ;
+\item[(ii)] pour tout $Y \in \mathcal{M}_{n,1}(\K)$, le système linéaire $AX = Y$, d'inconnue $X \in \mathcal{M}_{n,1}(\K)$, possède une unique solution.
+\end{enumerate}
+L'unique solution du système $AX = Y$ est alors $A^{-1}Y$.
+\end{prop}
+\principe{pour (i) $\Rightarrow$ (ii), multiplier par $A^{-1}$ ; pour la réciproque, résoudre $AX = E_i$ pour chaque colonne $E_i$ de $I_n$, ce qui donne $B$ avec $AB = I_n$, puis montrer que $BA = I_n$ à l'aide du système homogène.}
+\renvoipreuve{R282}
+
+Ce résultat ramène à la résolution d'un système linéaire la question de savoir si une matrice est inversible et permet, le cas échéant, de calculer son inverse.
+
+% [R283]
+\begin{encadre}{Remarque}
+Si une matrice $A \in \mathcal{M}_n(\K)$ est inversible, alors le système homogène $AX = 0$ a pour unique solution la solution nulle.
+\end{encadre}
+
+\subsubsection{Prouver qu'une matrice n'est pas inversible}
+
+% [R284]
+\begin{thm}{Une condition suffisante de non-inversibilité}{R284}
+Soit $A \in \mathcal{M}_n(\K)$. Si l'une des colonnes (resp. lignes) de $A$ est combinaison linéaire de ses autres colonnes (resp. lignes), alors $A$ n'est pas inversible.
+\end{thm}
+\principe{traduire la combinaison linéaire en un produit nul par une ligne non nulle ; si $A$ était inversible, multiplier par $A^{-1}$ mènerait à une contradiction ; passer aux colonnes par transposition.}
+\renvoipreuve{R284}
+
+La condition proposée est en fait aussi nécessaire, mais cette réciproque demande plus de travail et sera établie plus tard.
+
+% [R285]
+\renvoiexemple{R285}{Colonne nulle, ligne somme des deux autres}
+
+% [R286]
+\renvoimethode{R286}{Prouver qu'une matrice n'est pas inversible}
+% [R287]
+\renvoiexemple{R287}{Deux colonnes égales}
+
+\subsection{Matrices de taille 2}
+
+\subsubsection{Déterminant et inverse}
+
+% [R288]
+\begin{defn}{Déterminant d'une matrice de taille 2}{R288}
+Soient $a, b, c, d \in \K$ et $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. On appelle \textbf{déterminant} de $A$, noté $\det(A)$ ou $\begin{vmatrix} a & b \\ c & d \end{vmatrix}$, le scalaire $ad - bc$.
+\end{defn}
+
+% [R289]
+\begin{prop}{Inversibilité et inverse d'une matrice de taille 2}{R289}
+Soient $a, b, c, d \in \K$ et $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. Alors $A$ est inversible si et seulement si $\det(A) = ad - bc \neq 0$. Dans ce cas :
+\[ A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}. \]
+\end{prop}
+\principe{calculer les produits de $A$ et de $\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, égaux à $(ad-bc)I_2$ ; en déduire l'inverse si $ad - bc \neq 0$ ; sinon, raisonner par l'absurde.}
+\renvoipreuve{R289}
+
+% [R291]
+\begin{propriete}{Déterminant d'un produit}{R291}
+Pour toutes matrices $M, N \in \mathcal{M}_2(\K)$ :
+\[ \det(MN) = \det(M) \det(N). \]
+\end{propriete}
+\principe{calculer les coefficients de $MN$, développer son déterminant, simplifier puis factoriser.}
+\renvoipreuve{R291}
+
+% [R292]
+\renvoimethode{R292}{Résoudre un système de taille 2 par inversion de matrice}
+% [R293]
+\renvoiexemple{R293}{Un système à paramètre résolu par inversion}
+
+\subsubsection{Formules de Cramer}
+
+% [R294]
+\begin{thm}{Formules de Cramer (hors programme PTSI et PT)}{R294}
+Soient $a, b, c, d, e, f \in \K$. On suppose que $\begin{vmatrix} a & b \\ c & d \end{vmatrix} \neq 0$. Alors le système
+\[ \begin{cases} ax + by = e \\ cx + dy = f \end{cases} \]
+possède une unique solution $(x, y) \in \K^2$, donnée par
+\[ x = \frac{\begin{vmatrix} e & b \\ f & d \end{vmatrix}}{\begin{vmatrix} a & b \\ c & d \end{vmatrix}}, \qquad y = \frac{\begin{vmatrix} a & e \\ c & f \end{vmatrix}}{\begin{vmatrix} a & b \\ c & d \end{vmatrix}}. \]
+\end{thm}
+\principe{la matrice du système est inversible ; calculer $A^{-1}\begin{pmatrix} e \\ f \end{pmatrix}$ et reconnaître des déterminants.}
+\renvoipreuve{R294}
+
+% [R294]
+\begin{encadre}{Remarque}
+Le dénominateur est le même pour $x$ et pour $y$ : c'est le déterminant du système, qui est non nul. Au numérateur de la première inconnue $x$, on remplace dans ce déterminant la première colonne par le second membre ; pour la seconde inconnue $y$, on remplace la seconde colonne.
+\end{encadre}
+
+% [R295]
+\renvoiexemple{R295}{Un système à paramètre résolu par les formules de Cramer}

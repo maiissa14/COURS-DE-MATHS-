@@ -1,0 +1,181 @@
+\partieannexe{V}{Matrices carrées}
+
+% [R190]
+\exemple{Deux matrices qui ne commutent pas}{R190}
+Pour $n \geqslant 2$, dans $\mathcal{M}_n(\K)$, on a $E_{1,2} E_{2,2} = E_{1,2}$ alors que $E_{2,2} E_{1,2} = 0$.
+
+% [R196]
+\exemple{Puissances de la matrice dont tous les coefficients valent 1}{R196}
+\textbf{En taille 3.} Soit $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$. On a $A^2 = \begin{pmatrix} 3 & 3 & 3 \\ 3 & 3 & 3 \\ 3 & 3 & 3 \end{pmatrix} = 3A$. On en déduit que $A^3 = A \times A^2 = 3 A^2 = 9A$. Une récurrence montre que, pour tout $k \in \N^*$, $A^k = 3^{k-1} A$ (c'est le cas $n = 3$ de la récurrence ci-dessous).
+
+\textbf{En taille $n$.} Soit $J$ la matrice carrée de taille $n$ dont tous les coefficients valent $1$ :
+\[ J = \begin{pmatrix} 1 & \cdots & 1 \\ \vdots & \ddots & \vdots \\ 1 & \cdots & 1 \end{pmatrix}. \]
+Alors, pour tout $k \in \N^*$, $J^k = n^{k-1} J$. En effet, on remarque que $J^2 = nJ$, puis on raisonne par récurrence.
+\etapeajoutee
+
+Pour tous $i, j \in \intn{1}{n}$, $[J^2]_{i,j} = \sum_{l=1}^{n} 1 \times 1 = n$, donc $J^2 = nJ$. La formule est vraie pour $k = 1$ car $J = n^0 J$. Si $J^k = n^{k-1} J$ pour un entier $k \in \N^*$, alors $J^{k+1} = J \times J^k = n^{k-1} J^2 = n^k J$.
+
+% [R197]
+\exemple{Puissances conjecturées puis démontrées par récurrence}{R197}
+On cherche à calculer $A^k$ avec $A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$. On calcule $A^2$, $A^3$ et $A^4$ et on obtient :
+\[ A^2 = \begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & 0 \\ 0 & 0 & 4 \end{pmatrix}, \quad A^3 = A^2 \times A = \begin{pmatrix} 1 & 0 & 7 \\ 0 & -1 & 0 \\ 0 & 0 & 8 \end{pmatrix}, \quad A^4 = A^3 \times A = \begin{pmatrix} 1 & 0 & 15 \\ 0 & 1 & 0 \\ 0 & 0 & 16 \end{pmatrix}. \]
+L'observation de ces premières puissances permet de penser que la formule est
+\[ A^k = \begin{pmatrix} 1 & 0 & 2^k - 1 \\ 0 & (-1)^k & 0 \\ 0 & 0 & 2^k \end{pmatrix}. \]
+Démontrons ce résultat par récurrence. Il est vrai pour $k = 0$ (on trouve l'identité). On le suppose vrai pour un entier $k$ et on va le démontrer pour $k+1$. On a, d'après la définition,
+\[ A^{k+1} = A^k \times A = \begin{pmatrix} 1 & 0 & 2^k - 1 \\ 0 & (-1)^k & 0 \\ 0 & 0 & 2^k \end{pmatrix} \begin{pmatrix} 1 & 0 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 2^{k+1} - 1 \\ 0 & (-1)^{k+1} & 0 \\ 0 & 0 & 2^{k+1} \end{pmatrix}. \]
+Donc la propriété est démontrée.
+
+% [R204]
+\exemple{Une matrice nilpotente élémentaire de taille 2}{R204}
+La matrice $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ est nilpotente car $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^2 = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$. A fortiori, pour tout $k \geqslant 2$ : $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^k = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$.
+
+% [R205]
+\exemple{Une matrice nilpotente de taille 2 sans coefficient nul}{R205}
+La matrice $A = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ est nilpotente, car $A^2 = 0$.
+
+% [R206]
+\exemple{Une matrice nilpotente de taille 3}{R206}
+La matrice $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$ est nilpotente, car $A^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ puis $A^3 = 0$.
+
+% [R207]
+\exemple{Matrices élémentaires nilpotentes}{R207}
+Parmi les matrices élémentaires de $\mathcal{M}_n(\K)$, celles qui ne sont pas nilpotentes sont celles de la forme $E_{i,i}$ avec $i \in \intn{1}{n}$. En effet :
+\begin{itemize}
+\item si $i \neq j$, alors $E_{i,j}^2 = 0$, donc $E_{i,j}$ est nilpotente ;
+\item pour tout $i \in \intn{1}{n}$, on a $E_{i,i}^2 = E_{i,i}$, et une récurrence élémentaire donne :
+\[ \forall k \in \N^*, \quad E_{i,i}^k = E_{i,i} \neq 0. \]
+\end{itemize}
+
+% [R210]
+\exemple{Matrices diagonales de tailles 2 et 3}{R210}
+Les matrices suivantes sont diagonales :
+\[ \begin{pmatrix} -1 & 0 & 0 \\ 0 & 6 & 0 \\ 0 & 0 & 0 \end{pmatrix} \qquad \text{et} \qquad \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}. \]
+
+% [R214]
+\exemple{Carré du produit d'une colonne par une ligne}{R214}
+Soit $(C, L) \in \mathcal{M}_{n,1}(\K) \times \mathcal{M}_{1,n}(\K)$ ; posons $A = CL$. Montrons qu'il existe un scalaire $\lambda$ tel que $A^2 = \lambda A$.
+
+Par propriété du produit matriciel, on peut écrire :
+\[ A^2 = (CL)^2 = (CL)(CL) = C(LC)L. \]
+Or, la matrice $LC$ appartient à $\mathcal{M}_1(\K)$ ; c'est en particulier une matrice scalaire, de la forme $\lambda I_1$. On a alors, en utilisant la remarque sur le produit par une matrice scalaire :
+\[ A^2 = \lambda (CL) = \lambda A. \]
+
+% [R216]
+\exemple{Produit de deux matrices diagonales de taille 3}{R216}
+Si $A = \begin{pmatrix} \alpha_1 & 0 & 0 \\ 0 & \alpha_2 & 0 \\ 0 & 0 & \alpha_3 \end{pmatrix}$ et $B = \begin{pmatrix} \beta_1 & 0 & 0 \\ 0 & \beta_2 & 0 \\ 0 & 0 & \beta_3 \end{pmatrix}$, alors :
+\[ AB = \begin{pmatrix} \alpha_1\beta_1 & 0 & 0 \\ 0 & \alpha_2\beta_2 & 0 \\ 0 & 0 & \alpha_3\beta_3 \end{pmatrix}. \]
+
+% [R219]
+\exemple{Lien avec les matrices de dilatation}{R219}
+La méthode donnant le produit d'une matrice par une matrice diagonale permet de retrouver l'effet de la multiplication d'une matrice par une matrice de dilatation.
+
+% [R223]
+\exemple{Matrices triangulaires de tailles 2 et 3}{R223}
+Les deux matrices suivantes sont triangulaires inférieures :
+\[ \begin{pmatrix} 4 & 0 & 0 \\ 0 & -1 & 0 \\ 3 & -2 & 3 \end{pmatrix}, \qquad \begin{pmatrix} 5 & 0 \\ 1 & -2 \end{pmatrix}. \]
+La matrice suivante est triangulaire supérieure :
+\[ \begin{pmatrix} 1 & 1 & -1 \\ 0 & -1 & -1 \\ 0 & 0 & -1 \end{pmatrix}. \]
+
+% [R231]
+\exemple{Deux matrices symétriques}{R231}
+Les matrices suivantes sont symétriques :
+\[ \begin{pmatrix} 0 & 2 \\ 2 & 4 \end{pmatrix}, \qquad \begin{pmatrix} -1 & 0 & 5 \\ 0 & 2 & -1 \\ 5 & -1 & 0 \end{pmatrix}. \]
+
+% [R232]
+\exemple{Deux matrices antisymétriques}{R232}
+Les matrices suivantes sont antisymétriques :
+\[ \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad \begin{pmatrix} 0 & 4 & 2 \\ -4 & 0 & -5 \\ -2 & 5 & 0 \end{pmatrix}. \]
+
+% [R233]
+\exemple{Une matrice symétrique et une matrice antisymétrique de taille 3}{R233}
+La matrice $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 0 \\ 3 & 0 & 6 \end{pmatrix}$ est symétrique et la matrice $\begin{pmatrix} 0 & 1 & -5 \\ -1 & 0 & 2 \\ 5 & -2 & 0 \end{pmatrix}$ est antisymétrique.
+
+% [R236]
+\exemple{Produit d'une matrice par sa transposée}{R236}
+Pour une matrice $B$ quelconque, les matrices $B B^{\top}$ et $B^{\top} B$ sont symétriques. En effet,
+\[ (BB^{\top})^{\top} = (B^{\top})^{\top} B^{\top} = BB^{\top}. \]
+De même pour $B^{\top}B$ :
+\etapeajoutee
+\[ (B^{\top}B)^{\top} = B^{\top} (B^{\top})^{\top} = B^{\top}B. \]
+
+% [R239]
+\exemple{Décomposition d'une matrice de taille 2}{R239}
+Pour $M = \begin{pmatrix} 2 & 10 \\ 8 & -3 \end{pmatrix}$, on a
+\[ M = \underbrace{\begin{pmatrix} 2 & 9 \\ 9 & -3 \end{pmatrix}}_{\text{symétrique}} + \underbrace{\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}}_{\text{antisymétrique}}. \]
+
+% [R241]
+\exemple{Calcul de deux traces}{R241}
+\begin{itemize}
+\item Si $A = \begin{pmatrix} 2 & 1 \\ 0 & 5 \end{pmatrix}$, alors $\operatorname{tr}(A) = 2 + 5 = 7$.
+\item Pour $B = \begin{pmatrix} 1 & 1 & 2 \\ 5 & 2 & 8 \\ 11 & 0 & -10 \end{pmatrix}$, $\operatorname{tr}(B) = 1 + 2 - 10 = -7$.
+\end{itemize}
+
+% [R245]
+\exemple{La matrice $AB - BA$ ne vaut jamais l'identité}{R245}
+Une matrice de la forme $AB - BA$, avec $A, B \in \mathcal{M}_n(\K)$, ne peut pas valoir $I_n$ car, d'après les théorèmes~\ref{e:R242} et~\ref{e:R244},
+\[ \operatorname{tr}(AB - BA) = \operatorname{tr}(AB) - \operatorname{tr}(BA) = 0 \]
+alors que $\operatorname{tr}(I_n) = n$.
+
+% [R249]
+\exemple{Puissances d'une matrice triangulaire de taille 3 avec la formule du binôme}{R249}
+Posons $A = \begin{pmatrix} 1 & 2 & 6 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$. On écrit :
+\[ A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & 2 & 6 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix} = I_3 + N, \quad \text{où } N = \begin{pmatrix} 0 & 2 & 6 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}. \]
+Un calcul rapide de $N^2$ et $N^3$ montre que la matrice $N$ est nilpotente d'indice $3$.
+\etapeajoutee
+\[ N^2 = \begin{pmatrix} 0 & 0 & 4 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \neq 0 \qquad \text{et} \qquad N^3 = 0. \]
+On peut remarquer (et ceci est valable pour toute matrice nilpotente d'indice $3$) que $N^i = 0$ pour $i \geqslant 3$. Comme $I_3$ et $N$ commutent (car $I_3 N = N I_3 = N$), on peut appliquer la formule du binôme (en supposant $n \geqslant 2$) :
+\[ A^k = \sum_{i=0}^{n} \binom{k}{i} I_3^{k-i} N^i = \sum_{i=0}^{k} \binom{k}{i} N^i = \binom{k}{0} I_3 + \binom{k}{1} N + \binom{k}{2} N^2. \]
+On en déduit
+\[ A^k = I_3 + kN + \frac{k(k-1)}{2} N^2 = \begin{pmatrix} 1 & 2k & 2k(k+2) \\ 0 & 1 & 2k \\ 0 & 0 & 1 \end{pmatrix}. \]
+
+% [R250]
+\exemple{Puissances d'une matrice triangulaire de taille 4 avec la formule du binôme}{R250}
+Soit $A = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 1 \end{pmatrix}$. On pose $N = A - I_4 = \begin{pmatrix} 0 & 1 & 1 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}$. La matrice $N$ est nilpotente (c'est-à-dire qu'il existe $k \in \N^*$ tel que $N^k = 0$), comme le montrent les calculs suivants :
+\[ N^2 = \begin{pmatrix} 0 & 0 & 2 & 4 \\ 0 & 0 & 0 & 6 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N^3 = \begin{pmatrix} 0 & 0 & 0 & 6 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} \qquad \text{et} \qquad N^4 = 0. \]
+Comme on a $A = I_4 + N$ et que les matrices $N$ et $I_4$ commutent (la matrice identité commute avec toutes les matrices), on peut appliquer la formule du binôme. On utilise que $I_4^i = I_4$ pour tout $i$, et surtout que $N^i = 0$ si $i \geqslant 4$. On obtient
+\[ A^k = \sum_{i=0}^{k} \binom{k}{i} N^i I_4^{k-i} = \sum_{i=0}^{3} \binom{k}{i} N^i = I_4 + kN + \frac{k(k-1)}{2!} N^2 + \frac{k(k-1)(k-2)}{3!} N^3. \]
+D'où
+\[ A^k = \begin{pmatrix} 1 & k & k^2 & k(k^2 - k + 1) \\ 0 & 1 & 2k & k(3k-2) \\ 0 & 0 & 1 & 3k \\ 0 & 0 & 0 & 1 \end{pmatrix}. \]
+
+% [R251]
+\exemple{Puissances avec une partie nilpotente de carré nul}{R251}
+On pose $A = \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$. Pour tout $k \in \N$ :
+\[ A^k = \begin{pmatrix} 1 & k & 2k \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}. \]
+La technique de cet exemple n'a rien d'universel : elle marche seulement pour les matrices avec le même $a$ partout sur la diagonale.
+
+Écrivons $A = I_3 + N$ avec $N = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$. Les matrices $I_3$ et $N$ commutent car $I_3$ commute avec toute matrice carrée de taille $3$. En outre, $N$ est nilpotente car $N^2 = 0$, donc $N^i = 0$ pour tout $i \geqslant 2$. Finalement, pour tout $k \in \N$ :
+\[ A^k = \sum_{i=0}^{k} \binom{k}{i} I_3^{i} N^{k-i} = I_3 + kN = \begin{pmatrix} 1 & k & 2k \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}. \]
+
+% [R252]
+\exemple{Puissances avec une relation polynomiale de degré 2}{R252}
+Soit $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$. On calcule $A^2 = \begin{pmatrix} 6 & 5 & 5 \\ 5 & 6 & 5 \\ 5 & 5 & 6 \end{pmatrix}$. On remarque que $A^2 = 5A - 4I_3$. Nous allons déduire de cette relation polynomiale l'expression des puissances successives de $A$.
+
+On part de $A^2 = \alpha_2 A + \beta_2 I_3$, puis on remarque par récurrence que :
+\[ \forall k \in \N, \quad A^k = \alpha_k A + \beta_k I_3. \]
+Cette relation est évidemment vraie pour $k = 0$ en posant $\alpha_0 = 0$ et $\beta_0 = 1$, et pour $k = 1$ en posant $\alpha_1 = 1$ et $\beta_1 = 0$. On en déduit alors $A^k$ en exprimant $\alpha_k$ et $\beta_k$ à l'aide de relations de récurrence d'ordre 2. Ainsi, on peut écrire $A^{k+1} = A^k A = (\alpha_k A + \beta_k I_3) A = \alpha_k A^2 + \beta_k A$. Comme $A^2 = 5A - 4I_3$, il s'ensuit que
+\[ A^{k+1} = \alpha_k (5A - 4I_3) + \beta_k A = (5\alpha_k + \beta_k) A - 4\alpha_k I_3 = \alpha_{k+1} A + \beta_{k+1} I_3. \]
+Par identification,
+\[ \left\{ \begin{aligned} 5\alpha_k + \beta_k &= \alpha_{k+1} \\ -4\alpha_k &= \beta_{k+1}. \end{aligned} \right. \]
+Cela donne $\alpha_{k+2} - 5\alpha_{k+1} + 4\alpha_k = 0$ et, en utilisant le cours sur les suites récurrentes linéaires d'ordre 2, on remarque que $\alpha_k$ est une combinaison linéaire de $1$ et de $4^k$. En utilisant le fait que $\alpha_0 = 0$ et $\alpha_1 = 1$, on a $\alpha_k = \dfrac{4^k - 1}{3}$, et on trouve ensuite $\beta_k$.
+\etapeajoutee
+
+Pour $k \geqslant 1$, $\beta_k = -4\alpha_{k-1} = \dfrac43 (1 - 4^{k-1})$, et cette formule donne aussi $\beta_0 = \dfrac43 \left(1 - \dfrac14\right) = 1$.
+
+On conclut :
+\[ A^k = \frac13 (4^k - 1) A + \frac43 (1 - 4^{k-1}) I_3 = \frac13 \begin{pmatrix} 4^k + 2 & 4^k - 1 & 4^k - 1 \\ 4^k - 1 & 4^k + 2 & 4^k - 1 \\ 4^k - 1 & 4^k - 1 & 4^k + 2 \end{pmatrix}. \]
+
+% [R254]
+\exemple{Une suite de matrices colonnes de taille 2}{R254}
+Soient $U_0 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ et $A = \begin{pmatrix} 7 & -12 \\ 4 & -7 \end{pmatrix}$. On souhaite expliciter le terme de rang $n$ de la suite de matrices colonnes vérifiant la relation de récurrence $\forall n \in \N$, $U_{n+1} = A \times U_n$.
+\begin{enumerate}
+\item On observe que $U_n = A^n \times U_0$.
+\item On démontre, par récurrence par exemple, que
+\[ A^n = \begin{pmatrix} 4 - 3 \cdot (-1)^n & 6 \cdot (-1)^n - 6 \\ 2 - 2 \cdot (-1)^n & 4 \cdot (-1)^n - 3 \end{pmatrix}. \]
+\etapeajoutee
+
+La formule est vraie pour $n = 0$ (on trouve $I_2$). Supposons-la vraie pour un entier $n$ et posons $\varepsilon = (-1)^n$. Alors
+\[ \begin{aligned} A^{n+1} = A^n \times A &= \begin{pmatrix} 4 - 3\varepsilon & 6\varepsilon - 6 \\ 2 - 2\varepsilon & 4\varepsilon - 3 \end{pmatrix} \begin{pmatrix} 7 & -12 \\ 4 & -7 \end{pmatrix} \\ &= \begin{pmatrix} 4 + 3\varepsilon & -6\varepsilon - 6 \\ 2 + 2\varepsilon & -4\varepsilon - 3 \end{pmatrix}, \end{aligned} \]
+ce qui est la formule au rang $n+1$ puisque $(-1)^{n+1} = -\varepsilon$.
+\end{enumerate}
+On peut conclure que
+\[ U_n = \begin{pmatrix} 3 \cdot (-1)^n - 2 \\ 2 \cdot (-1)^n - 1 \end{pmatrix}. \]

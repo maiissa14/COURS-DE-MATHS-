@@ -1,0 +1,290 @@
+\partieannexe{IV}{Résolution des systèmes linéaires}
+
+% [R128]
+\exemple{Système de deux équations résolu par substitution}{R128}
+On résout dans $\R^2$
+\[ (S) \; \left\{ \begin{array}{rcl} 3x + 2y & = & 1 \\ 2x - 7y & = & -2. \end{array} \right. \]
+On réécrit la première ligne sous la forme $y = \frac12 - \frac32 x$, et on substitue cette expression à $y$ dans la seconde équation. On obtient un système équivalent :
+\[ \left\{ \begin{array}{rcl} y & = & \frac12 - \frac32 x \\ 2x - 7\left(\frac12 - \frac32 x\right) & = & -2. \end{array} \right. \]
+La seconde équation ne contient plus que $x$, et on la résout :
+\[ \left\{ \begin{array}{rcl} y & = & \frac12 - \frac32 x \\ \left(2 + 7 \times \frac32\right) x & = & -2 + \frac72 \end{array} \right.
+\iff \left\{ \begin{array}{rcl} y & = & \frac12 - \frac32 x \\ x & = & \frac{3}{25}. \end{array} \right. \]
+Il ne reste plus qu'à remplacer, dans la première ligne, $x$ par la valeur obtenue :
+\[ \left\{ \begin{array}{rcl} y & = & \frac{8}{25} \\ x & = & \frac{3}{25}. \end{array} \right. \]
+Le système $(S)$ admet donc une unique solution :
+\[ \mathcal{S} = \left\{ \left( \frac{3}{25}, \frac{8}{25} \right) \right\}. \]
+
+% [R137]
+\exemple{Système échelonné et système non échelonné}{R137}
+Le système
+\[ \left\{ \begin{array}{rcl} 2x_1 + 3x_2 + 2x_3 - x_4 & = & 5 \\ -x_2 - 2x_3 & = & 4 \\ 3x_4 & = & 1 \end{array} \right. \]
+est échelonné (mais pas réduit). Le système
+\[ \left\{ \begin{array}{rcl} 2x_1 + 3x_2 + 2x_3 - x_4 & = & 5 \\ -2x_3 & = & 4 \\ x_3 + x_4 & = & 1 \end{array} \right. \]
+n'est pas échelonné : la dernière ligne commence avec la même inconnue que la ligne au-dessus.
+
+% [R140]
+\exemple{Trois systèmes échelonnés à quatre inconnues}{R140}
+Résolvons dans $\R^4$, d'inconnue $(x,y,z,w)$, les systèmes échelonnés
+\[ (S_1) \left\{ \begin{array}{l} 2x + y - 2z + 3w = 1 \\ 7y + 4z - 5w = 6 \\ 0 = -8 \end{array} \right. \quad
+(S_2) \left\{ \begin{array}{l} 2x + y - 2z + 3w = 1 \\ 7y + 4z - 5w = 6 \\ 2z + w = 3 \\ w = 1 \end{array} \right. \]
+\[ (S_3) \left\{ \begin{array}{l} 2x + y - 2z + 3w = 1 \\ 7y + 4z - 5w = 6 \\ 2z + w = 3. \end{array} \right. \]
+\begin{enumerate}
+\item $(S_1)$ admet une équation auxiliaire incompatible. Par conséquent, son ensemble de solutions est vide.
+\item $(S_2)$ est triangulaire à coefficients diagonaux tous non nuls : il admet une unique solution, obtenue par remontée. Son ensemble de solutions est $\left\{ \left( -\frac12, 1, 1, 1 \right) \right\}$.
+\item $(S_3)$ est un système échelonné de rang $3$. Il n'y a pas d'équation auxiliaire, donc il est compatible. Il y a une inconnue libre, $w$. On la passe au second membre et on résout par remontée :
+\[ (S_3) \iff \left\{ \begin{array}{l} x = 2 - \frac52 w \\ y = w \\ z = \frac32 - \frac w2. \end{array} \right. \]
+Ainsi son ensemble de solutions est
+\[ \left\{ \left( 2 - \tfrac52 w, \; w, \; \tfrac32 - \tfrac12 w, \; w \right) \; ; \; w \in \R \right\}. \]
+\end{enumerate}
+
+% [R141]
+\exemple{Système échelonné réduit à quatre inconnues}{R141}
+Le système suivant, à trois équations et quatre inconnues réelles, est échelonné réduit :
+\[ \left\{ \begin{array}{rcl} x_1 + 2x_3 & = & 25 \\ x_2 - 2x_3 & = & 16 \\ x_4 & = & 1. \end{array} \right. \]
+Il se résout immédiatement en
+\[ \left\{ \begin{array}{rcl} x_1 & = & 25 - 2x_3 \\ x_2 & = & 16 + 2x_3 \\ x_4 & = & 1. \end{array} \right. \]
+Pour toute valeur réelle de $x_3$, les valeurs de $x_1$, $x_2$ et $x_4$ ainsi calculées fournissent une solution du système, et on les a ainsi toutes obtenues :
+\[ \mathcal{S} = \left\{ (25 - 2x_3, 16 + 2x_3, x_3, 1) \mid x_3 \in \R \right\}. \]
+
+% [R143]
+\exemple{Formes échelonnée et échelonnée réduite d'une matrice $6 \times 7$}{R143}
+Les $*$ désignent des coefficients quelconques et les $+$ des coefficients non nuls. La première matrice est échelonnée, la seconde est échelonnée réduite :
+\[ \begin{pmatrix}
++ & * & * & * & * & * & * \\
+0 & 0 & + & * & * & * & * \\
+0 & 0 & 0 & + & * & * & * \\
+0 & 0 & 0 & 0 & 0 & 0 & + \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0
+\end{pmatrix}
+\qquad
+\begin{pmatrix}
+1 & * & 0 & 0 & * & * & 0 \\
+0 & 0 & 1 & 0 & * & * & 0 \\
+0 & 0 & 0 & 1 & * & * & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0
+\end{pmatrix} \]
+
+% [R150]
+\exemple{Système $3 \times 3$ résolu par opérations élémentaires}{R150}
+On résout dans $\R^3$
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 & (L_1) \\ 2x - y + 5z & = & -5 & (L_2) \\ -x - 3y - 9z & = & -5 & (L_3). \end{array} \right. \]
+On commence par $L_2 \leftarrow L_2 - 2L_1$ : on soustrait à la deuxième équation deux fois la première. On obtient un système équivalent avec une nouvelle deuxième ligne, plus simple :
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ -3y - 9z & = & -3 & L_2 \leftarrow L_2 - 2L_1 \\ -x - 3y - 9z & = & -5. \end{array} \right. \]
+Puis
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ -3y - 9z & = & -3 \\ -2y - 2z & = & -6 & L_3 \leftarrow L_3 + L_1. \end{array} \right. \]
+On fait apparaître un coefficient $1$ en tête de la deuxième ligne :
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ y + 3z & = & 1 & L_2 \leftarrow -\frac13 L_2 \\ -2y - 2z & = & -6. \end{array} \right. \]
+On continue ainsi :
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ y + 3z & = & 1 \\ 4z & = & -4 & L_3 \leftarrow L_3 + 2L_2 \end{array} \right. \qquad
+\left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ y + 3z & = & 1 \\ z & = & -1 & L_3 \leftarrow \frac14 L_3 \end{array} \right. \]
+\[ \left\{ \begin{array}{rcll} x + y + 7z & = & -1 \\ y & = & 4 & L_2 \leftarrow L_2 - 3L_3 \\ z & = & -1 \end{array} \right. \qquad
+\left\{ \begin{array}{rcll} x + y & = & 6 & L_1 \leftarrow L_1 - 7L_3 \\ y & = & 4 \\ z & = & -1. \end{array} \right. \]
+On aboutit à un système échelonné réduit :
+\[ \left\{ \begin{array}{rcll} x & = & 2 & L_1 \leftarrow L_1 - L_2 \\ y & = & 4 \\ z & = & -1. \end{array} \right. \]
+L'unique solution du système est donc $(2, 4, -1)$.
+
+% [R151]
+\exemple{Trois équations, quatre inconnues : échelonner, réduire, conclure}{R151}
+Soit à résoudre dans $\R^4$
+\[ \left\{ \begin{array}{rcl} -x_2 + 2x_3 + 13x_4 & = & 5 \\ x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ -x_1 + 3x_2 - 3x_3 - 20x_4 & = & -1. \end{array} \right. \]
+
+\textbf{Partie A. Passage à une forme échelonnée.} Il faut d'abord que le premier coefficient de la première ligne soit non nul. Ce n'est pas le cas : on échange les deux premières lignes.
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 & L_1 \leftrightarrow L_2 \\ -x_2 + 2x_3 + 13x_4 & = & 5 \\ -x_1 + 3x_2 - 3x_3 - 20x_4 & = & -1. \end{array} \right. \]
+On a un pivot égal à $1$ en position $(1,1)$. Il sert à éliminer tous les autres termes de la même colonne. Il n'y a pas de terme en $x_1$ sur la deuxième ligne ; on élimine celui de la troisième :
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ -x_2 + 2x_3 + 13x_4 & = & 5 \\ x_2 - 3x_4 & = & 3 & L_3 \leftarrow L_3 + L_1. \end{array} \right. \]
+On change le signe de la deuxième ligne pour faire apparaître $1$ comme pivot en position $(2,2)$ :
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ x_2 - 2x_3 - 13x_4 & = & -5 & L_2 \leftarrow -L_2 \\ x_2 - 3x_4 & = & 3. \end{array} \right. \]
+On élimine le terme en $x_2$ de la troisième ligne, puis on fait apparaître un pivot égal à $1$ en position $(3,3)$ :
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ x_2 - 2x_3 - 13x_4 & = & -5 \\ 2x_3 + 10x_4 & = & 8 & L_3 \leftarrow L_3 - L_2 \end{array} \right. \]
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ x_2 - 2x_3 - 13x_4 & = & -5 \\ x_3 + 5x_4 & = & 4 & L_3 \leftarrow \frac12 L_3. \end{array} \right. \]
+Le système est maintenant sous forme échelonnée.
+
+\textbf{Partie B. Passage à une forme réduite.} On ajoute à une ligne des multiples adéquats des lignes situées au-dessous d'elle, en allant du bas à droite vers le haut à gauche. On fait apparaître des zéros sur la troisième colonne avec le pivot de la troisième ligne :
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 3x_3 + 17x_4 & = & 4 \\ x_2 - 3x_4 & = & 3 & L_2 \leftarrow L_2 + 2L_3 \\ x_3 + 5x_4 & = & 4 \end{array} \right. \]
+\[ \left\{ \begin{array}{rcll} x_1 - 2x_2 + 2x_4 & = & -8 & L_1 \leftarrow L_1 - 3L_3 \\ x_2 - 3x_4 & = & 3 \\ x_3 + 5x_4 & = & 4. \end{array} \right. \]
+Puis sur la deuxième colonne avec le pivot de la deuxième ligne :
+\[ \left\{ \begin{array}{rcll} x_1 - 4x_4 & = & -2 & L_1 \leftarrow L_1 + 2L_2 \\ x_2 - 3x_4 & = & 3 \\ x_3 + 5x_4 & = & 4. \end{array} \right. \]
+Le système est sous forme échelonnée réduite.
+
+\textbf{Partie C. Solutions.} En choisissant $x_4$ comme inconnue libre, on exprime $x_1$, $x_2$, $x_3$ en fonction de $x_4$ :
+\[ x_1 = 4x_4 - 2, \quad x_2 = 3x_4 + 3, \quad x_3 = -5x_4 + 4. \]
+Ainsi
+\[ \mathcal{S} = \left\{ (4x_4 - 2, \; 3x_4 + 3, \; -5x_4 + 4, \; x_4) \mid x_4 \in \R \right\}. \]
+
+% [R152]
+\exemple{Système de quatre équations à trois inconnues}{R152}
+On résout dans $\R^3$ par le pivot de Gauss
+\[ (S) \left\{ \begin{array}{ll} x + 2y - 3z = 4 & (L_1) \\ x + 3y + z = 11 & (L_2) \\ 2x + 5y - 4z = 13 & (L_3) \\ 4x + 11y = 37 & (L_4). \end{array} \right. \]
+On a
+\[ (S) \iff \left\{ \begin{array}{ll} x + 2y - 3z = 4 \\ y + 4z = 7 & L_2 \leftarrow L_2 - L_1 \\ y + 2z = 5 & L_3 \leftarrow L_3 - 2L_1 \\ 3y + 12z = 21 & L_4 \leftarrow L_4 - 4L_1 \end{array} \right. \]
+\[ (S) \iff \left\{ \begin{array}{ll} x + 2y - 3z = 4 \\ y + 4z = 7 \\ -2z = -2 & L_3 \leftarrow L_3 - L_2 \\ 0 = 0 & L_4 \leftarrow L_4 - 3L_2 \end{array} \right. \]
+\etapeajoutee
+
+Ainsi $(S)$ est équivalent à un système échelonné compatible de rang $3$. Par remontée :
+\[ (S) \iff \left\{ \begin{array}{l} x + 2y - 3z = 4 \\ y + 4z = 7 \\ z = 1 \end{array} \right. \iff \left\{ \begin{array}{l} x = 1 \\ y = 3 \\ z = 1. \end{array} \right. \]
+Par conséquent, $(S)$ admet pour unique solution le triplet $(1, 3, 1)$.
+
+% [R153]
+\exemple{Trois équations, quatre inconnues, une inconnue libre}{R153}
+Les solutions dans $\R^4$ du système
+\[ \left\{ \begin{array}{rcl} x - y + z + t & = & 2 \\ 2x - y + 3z + t & = & 3 \\ x - 2y + 3z - t & = & 0 \end{array} \right. \]
+sont tous les quadruplets $(3 - 2\lambda, 0, -1 + \lambda, \lambda)$, $\lambda$ décrivant $\R$, dont l'ensemble est $(3, 0, -1, 0) + \operatorname{Vect}\big( (-2, 0, 1, 1) \big)$.
+
+En effet, pour tout $(x,y,z,t) \in \R^4$, le système équivaut à
+\[ \left\{ \begin{array}{rcll} x - y + z + t & = & 2 \\ y + z - t & = & -1 & L_2 \leftarrow L_2 - 2L_1 \\ -y + 2z - 2t & = & -2 & L_3 \leftarrow L_3 - L_1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{rcl} x - y + z + t & = & 2 \\ y + z - t & = & -1 \\ z - t & = & -1 \end{array} \right.
+\iff \left\{ \begin{array}{rcll} x - y + 2t & = & 3 & L_1 \leftarrow L_1 - L_3 \\ y & = & 0 & L_2 \leftarrow L_2 - L_3 \\ z - t & = & -1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{rcl} x & = & 3 - 2t \\ y & = & 0 \\ z & = & -1 + t. \end{array} \right. \]
+
+% [R154]
+\exemple{Quatre équations, quatre inconnues, deux inconnues libres}{R154}
+Les solutions dans $\R^4$ du système
+\[ \left\{ \begin{array}{rcl} x + 2y + z + 3t & = & 1 \\ x + z + t & = & 3 \\ y + t & = & -1 \\ x + y + z + 2t & = & 2 \end{array} \right. \]
+sont tous les quadruplets $(3 - \lambda - \mu, -1 - \mu, \lambda, \mu)$, $\lambda$ et $\mu$ décrivant $\R$, dont l'ensemble est $(3, -1, 0, 0) + \operatorname{Vect}\big( (-1, 0, 1, 0), (-1, -1, 0, 1) \big)$.
+
+En effet, pour tout $(x,y,z,t) \in \R^4$, le système équivaut à
+\[ \left\{ \begin{array}{rcll} x + 2y + z + 3t & = & 1 \\ y + t & = & -1 \\ y + t & = & -1 \\ y + t & = & -1 & L_4 \leftarrow L_1 - L_4 \end{array} \right.
+\iff \left\{ \begin{array}{rcl} x + 2y + z + 3t & = & 1 \\ y + t & = & -1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{rcll} x + z + t & = & 3 & L_1 \leftarrow L_1 - 2L_2 \\ y + t & = & -1 \end{array} \right.
+\iff \left\{ \begin{array}{rcl} x & = & 3 - z - t \\ y & = & -1 - t. \end{array} \right. \]
+
+% [R156]
+\exemple{Mise sous forme échelonnée réduite d'une matrice $3 \times 4$}{R156}
+Soit
+\[ A = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 0 & 2 & 4 & 6 \\ -1 & 0 & 1 & 0 \end{pmatrix}. \]
+
+\textbf{A. Passage à une forme échelonnée.}
+
+Première itération de la boucle, étape A.1 : le choix du pivot est tout fait, on garde $a^1_{1,1} = 1$. Étape A.2 : on ne fait rien sur la ligne $2$, qui contient déjà un zéro en bonne position, et on effectue $L_3 \leftarrow L_3 + L_1$. On obtient
+\[ A \underset{L}{\sim} \begin{pmatrix} 1 & 2 & 3 & 4 \\ 0 & 2 & 4 & 6 \\ 0 & 2 & 4 & 4 \end{pmatrix}. \]
+Deuxième itération de la boucle, étape A.1 : on garde $a^2_{2,2} = 2$. Étape A.2 : on effectue $L_3 \leftarrow L_3 - L_2$. On obtient
+\[ A \underset{L}{\sim} \begin{pmatrix} 1 & 2 & 3 & 4 \\ 0 & 2 & 4 & 6 \\ 0 & 0 & 0 & -2 \end{pmatrix}. \]
+Cette matrice est échelonnée.
+
+\textbf{B. Passage à une forme échelonnée réduite.}
+
+Étape B.1, dilatations : on multiplie la ligne $2$ par $\frac12$ et la ligne $3$ par $-\frac12$ :
+\[ A \underset{L}{\sim} \begin{pmatrix} 1 & 2 & 3 & 4 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 0 & 1 \end{pmatrix}. \]
+Étape B.2, première itération : on ne touche plus à la ligne $3$, et on effectue $L_2 \leftarrow L_2 - 3L_3$ et $L_1 \leftarrow L_1 - 4L_3$ :
+\[ A \underset{L}{\sim} \begin{pmatrix} 1 & 2 & 3 & 0 \\ 0 & 1 & 2 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}. \]
+Étape B.2, deuxième itération : on ne touche plus à la ligne $2$, et on effectue $L_1 \leftarrow L_1 - 2L_2$ :
+\[ A \underset{L}{\sim} \begin{pmatrix} 1 & 0 & -1 & 0 \\ 0 & 1 & 2 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \]
+qui est bien échelonnée réduite.
+
+% [R159]
+\exemple{Système homogène de quatre équations à cinq inconnues}{R159}
+Considérons dans $\R^5$ le système homogène
+\[ \left\{ \begin{array}{rcl} 3x_1 + 3x_2 - 2x_3 - x_5 & = & 0 \\ -x_1 - x_2 + x_3 + 3x_4 + x_5 & = & 0 \\ 2x_1 + 2x_2 - x_3 + 2x_4 + 2x_5 & = & 0 \\ x_3 + 8x_4 + 4x_5 & = & 0. \end{array} \right. \]
+On effectue $L_1 \leftrightarrow L_2$, puis $L_1 \leftarrow -L_1$, puis $L_2 \leftarrow L_2 - 3L_1$ et $L_3 \leftarrow L_3 - 2L_1$ :
+\[ \left\{ \begin{array}{rcl} x_1 + x_2 - x_3 - 3x_4 - x_5 & = & 0 \\ x_3 + 9x_4 + 2x_5 & = & 0 \\ x_3 + 8x_4 + 4x_5 & = & 0 \\ x_3 + 8x_4 + 4x_5 & = & 0. \end{array} \right. \]
+On effectue $L_4 \leftarrow L_4 - L_3$ (la ligne $4$ devient $0 = 0$), puis $L_3 \leftarrow L_3 - L_2$, $L_3 \leftarrow -L_3$, puis $L_2 \leftarrow L_2 - 9L_3$, $L_1 \leftarrow L_1 + 3L_3$ et enfin $L_1 \leftarrow L_1 + L_2$. \etapeajoutee
+
+La forme échelonnée réduite du système est
+\[ \left\{ \begin{array}{rcl} x_1 + x_2 + 13x_5 & = & 0 \\ x_3 + 20x_5 & = & 0 \\ x_4 - 2x_5 & = & 0. \end{array} \right. \]
+On prend comme inconnues libres $x_2$ et $x_5$ :
+\[ x_1 = -x_2 - 13x_5, \qquad x_3 = -20x_5, \qquad x_4 = 2x_5, \]
+et l'ensemble des solutions
+\[ \mathcal{S} = \left\{ (-x_2 - 13x_5, \; x_2, \; -20x_5, \; 2x_5, \; x_5) \mid x_2, x_5 \in \R \right\} \]
+est bien infini.
+
+% [R164]
+\exemple{Système à trois paramètres au second membre}{R164}
+Soit à résoudre dans $\R^3$
+\[ (S) \left\{ \begin{array}{l} x - 3y + 7z = a \\ x + 2y - 3z = b \\ 7x + 4y - z = c \end{array} \right. \]
+où $a$, $b$ et $c$ sont trois paramètres réels. On commence par échelonner $(S)$ :
+\[ (S) \iff \left\{ \begin{array}{ll} x - 3y + 7z = a & L_1 \\ 5y - 10z = -a + b & L_2 \leftarrow L_2 - L_1 \\ 25y - 50z = -7a + c & L_3 \leftarrow L_3 - 7L_1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x - 3y + 7z = a & L_1 \\ y - 2z = -a/5 + b/5 & L_2 \leftarrow \frac15 L_2 \\ 0z = -2a - 5b + c & L_3 \leftarrow L_3 - 5L_2 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x + z = 2a/5 + 3b/5 & L_1 \leftarrow L_1 + 3L_2 \\ y - 2z = -a/5 + b/5 & L_2 \\ 0z = -2a - 5b + c & L_3. \end{array} \right. \]
+D'où la discussion :
+\begin{itemize}
+\item si $-2a - 5b + c \neq 0$, le système (de rang $r = 2 < n = 3$) n'a pas de solution ;
+\item si $-2a - 5b + c = 0$, le système (toujours de rang $2$) a une infinité de solutions. L'inconnue $z$ est auxiliaire et
+\[ \mathcal{S} = \left\{ \left( -z + \tfrac25 a + \tfrac35 b, \; 2z - \tfrac15 a + \tfrac15 b, \; z \right), \; z \in \R \right\}. \]
+\end{itemize}
+
+% [R166]
+\exemple{Système homogène $3 \times 3$ à paramètre $m$}{R166}
+Soit $m \in \R$. Résolvons dans $\R^3$ le système homogène
+\[ (S_m) \left\{ \begin{array}{r} (1-m)x + 2y - z = 0 \\ -2x - (3+m)y + 3z = 0 \\ x + y - (2+m)z = 0. \end{array} \right. \]
+\textbf{Triangularisation.}
+\[ (S_m) \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \leftrightarrow L_3 \\ -2x - (3+m)y + 3z = 0 & L_2 \\ (1-m)x + 2y - z = 0 & L_1 \leftrightarrow L_1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \\ -(1+m)y - (1+2m)z = 0 & L_2 \leftarrow L_2 + 2L_1 \\ (1+m)y + (1 - m - m^2)z = 0 & L_3 \leftarrow L_3 + (m-1)L_1 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \\ -(1+m)y - (1+2m)z = 0 & L_2 \\ -(m^2+3m)z = 0 & L_3 \leftarrow L_3 + L_2. \end{array} \right. \]
+\textbf{Discussion.} Ce dernier système est triangulaire ; notons $\mathcal{S}_m$ l'ensemble des solutions de $(S_m)$.
+
+Si $m \neq -1$, on effectue $L_2 \leftarrow \frac{1}{-1-m} L_2$ puis $L_1 \leftarrow L_1 - L_2$ :
+\[ (S_m) \iff \left\{ \begin{array}{l} x - \dfrac{3 + 5m + m^2}{1+m} z = 0 \\ y + \dfrac{1+2m}{1+m} z = 0 \\ -(3m + m^2) z = 0. \end{array} \right. \]
+\begin{itemize}
+\item Si $m \in \{-3, 0\}$, la dernière équation disparaît et $(S_m)$ est de rang $2$. On a alors
+\[ \mathcal{S}_m = \left\{ \left( \frac{3+5m+m^2}{1+m} z, \; \frac{-1-2m}{1+m} z, \; z \right), \; z \in \R \right\}. \]
+\item Si $m \notin \{-3, -1, 0\}$, $(S_m)$ est de rang $3$, il n'y a plus d'inconnue auxiliaire et la dernière équation donne $z = 0$. En remontant, on a $y = 0$ et $x = 0$ :
+\[ \mathcal{S}_m = \{ (0,0,0) \}. \]
+\end{itemize}
+Enfin, si $m = -1$ :
+\[ (S_{-1}) \iff \left\{ \begin{array}{l} x + y - z = 0 \\ z = 0 \\ 2z = 0 \end{array} \right. \iff \left\{ \begin{array}{l} x + y - z = 0 \\ z = 0 \\ 0 = 0. \end{array} \right. \]
+Ce système est échelonné de rang $2$. On a $z = 0$ et $x = -y$, donc
+\[ \mathcal{S}_{-1} = \{ (-y, y, 0), \; y \in \R \}. \]
+On a encore une infinité de solutions.
+
+% [R174]
+\exemple{Deux plans parallèles distincts}{R174}
+Le système $\left\{ \begin{array}{l} 2x + 3y - 4z = 7 \\ 4x + 6y - 8z = -1 \end{array} \right.$ n'a pas de solution. En effet, en divisant par $2$ la seconde équation, on obtient le système équivalent
+\[ \left\{ \begin{array}{l} 2x + 3y - 4z = 7 \\ 2x + 3y - 4z = -\frac12. \end{array} \right. \]
+Les deux lignes sont incompatibles : aucun $(x,y,z)$ ne peut vérifier à la fois $2x+3y-4z = 7$ et $2x+3y-4z = -\frac12$. Donc $\mathcal{S} = \varnothing$.
+
+% [R175]
+\exemple{Deux plans confondus}{R175}
+Pour le système $\left\{ \begin{array}{l} 2x + 3y - 4z = 7 \\ 4x + 6y - 8z = 14 \end{array} \right.$, les deux équations définissent le même plan. Le système est donc équivalent à la seule équation $2x + 3y - 4z = 7$. En la réécrivant $z = \frac12 x + \frac34 y - \frac74$, on obtient
+\[ \mathcal{S} = \left\{ \left( x, y, \tfrac12 x + \tfrac34 y - \tfrac74 \right) \mid x, y \in \R \right\}. \]
+
+% [R176]
+\exemple{Deux plans sécants : droite paramétrée par $x$}{R176}
+Résolvons par substitution $\left\{ \begin{array}{l} 7x + 2y - 2z = 1 \\ 2x + 3y + 2z = 1. \end{array} \right.$ Ce système équivaut à
+\[ \left\{ \begin{array}{l} z = \frac72 x + y - \frac12 \\ 2x + 3y + 2\left( \frac72 x + y - \frac12 \right) = 1 \end{array} \right.
+\iff \left\{ \begin{array}{l} z = \frac72 x + y - \frac12 \\ 9x + 5y = 2 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{l} z = \frac72 x + y - \frac12 \\ y = -\frac95 x + \frac25 \end{array} \right.
+\iff \left\{ \begin{array}{l} z = \frac{17}{10} x - \frac{1}{10} \\ y = -\frac95 x + \frac25. \end{array} \right. \]
+On peut choisir $x$ comme paramètre :
+\[ \mathcal{S} = \left\{ \left( x, \; -\tfrac95 x + \tfrac25, \; \tfrac{17}{10} x - \tfrac{1}{10} \right) \mid x \in \R \right\}. \]
+Géométriquement, on a trouvé une équation paramétrique de la droite d'intersection des deux plans.
+
+% [R177]
+\exemple{Droite intersection de deux plans, point et vecteur directeur}{R177}
+L'ensemble des solutions du système $\left\{ \begin{array}{l} x + 2y + z = 5 \\ 3x + y - 2z = 0 \end{array} \right.$ d'inconnue $(x,y,z) \in \R^3$ est
+\[ \underbrace{(-1, 3, 0)}_{\text{solution particulière}} + \underbrace{\operatorname{Vect}\big( (1, -1, 1) \big)}_{\text{solutions du système homogène}}. \]
+Géométriquement, c'est la droite de l'espace passant par le point de coordonnées $(-1,3,0)$ et dirigée par le vecteur de coordonnées $(1,-1,1)$.
+
+En effet, pour tout $(x,y,z) \in \R^3$ :
+\[ \left\{ \begin{array}{l} x + 2y + z = 5 \\ 3x + y - 2z = 0 \end{array} \right.
+\iff \left\{ \begin{array}{ll} x + 2y + z = 5 \\ 5y + 5z = 15 & L_2 \leftarrow 3L_1 - L_2 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x + 2y + z = 5 \\ y + z = 3 & L_2 \leftarrow \frac15 L_2 \end{array} \right.
+\iff \left\{ \begin{array}{l} x = -1 + z \\ y = 3 - z. \end{array} \right. \]
+Les solutions sont les points de coordonnées $(\lambda - 1, -\lambda + 3, \lambda)$, $\lambda$ décrivant $\R$, dont l'ensemble est $(-1,3,0) + \operatorname{Vect}\big((1,-1,1)\big)$ : c'est la droite passant par $A$ dirigée par $\vec{u}$, en notant $A$ le point de coordonnées $(-1,3,0)$ et $\vec{u}$ le vecteur de coordonnées $(1,-1,1)$.
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-4-p7-2.jpg}\end{center}
+\begin{center}\textit{La droite passant par $A$ dirigée par $\vec{u}$, et ses points pour quelques valeurs de $\lambda$.}\end{center}
+
+% [R185]
+\exemple{Équation du plan passant par trois points}{R185}
+On considère dans l'espace les points $A(-1,2,1)$, $B(1,-6,-1)$, $C(2,2,2)$. Les vecteurs $\overrightarrow{AB}(2,-8,-2)$ et $\overrightarrow{AC}(3,0,1)$ ne sont pas colinéaires, car leurs coordonnées ne sont pas proportionnelles. Les points $A$, $B$, $C$ ne sont donc pas alignés et définissent bien un plan $\mathcal{P}$. Un repère de $\mathcal{P}$ est $(A, \overrightarrow{AB}, \overrightarrow{AC})$ : un point $M(x,y,z)$ appartient à $\mathcal{P}$ si et seulement s'il existe des réels $t_1$, $t_2$ tels que $\overrightarrow{AM} = t_1 \overrightarrow{AB} + t_2 \overrightarrow{AC}$.
+
+Le plan $\mathcal{P}$ a donc pour système d'équations paramétriques
+\[ \left\{ \begin{array}{rcl} x & = & -1 + 2t_1 + 3t_2 \\ y & = & 2 - 8t_1 \\ z & = & 1 - 2t_1 + t_2. \end{array} \right. \]
+On échelonne ce système d'inconnues $t_1$, $t_2$ par le pivot de Gauss :
+\[ \left\{ \begin{array}{ll} 2t_1 + 3t_2 = x + 1 & (L_1) \\ 8t_1 = 2 - y & (L_2) \\ 2t_1 - t_2 = 1 - z & (L_3) \end{array} \right.
+\iff \left\{ \begin{array}{ll} 8t_1 = 2 - y & L_1 \leftarrow L_2 \\ 12t_2 = 4x + y + 2 & L_2 \leftarrow 4L_1 - L_2 \\ 4t_2 = -2 - y + 4z & L_3 \leftarrow L_2 - 4L_3 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} 8t_1 = 2 - y \\ 12t_2 = 4x + y + 2 \\ 0 = 4x + 4y - 12z + 8 & L_3 \leftarrow L_2 - 3L_3. \end{array} \right. \]
+Ce système n'est compatible que si $x + y - 3z + 2 = 0$ : c'est une équation du plan $\mathcal{P}$.
+
+% [R187]
+\exemple{Intersection de deux plans donnés par leurs équations}{R187}
+On sait qu'une équation du plan $\mathcal{P}$ de l'exemple « Équation du plan passant par trois points » est $x + y - 3z + 2 = 0$. Soit le plan $\Pi$ d'équation $x - 3y + z - 4 = 0$. Les plans $\Pi$ et $\mathcal{P}$ sont-ils sécants ?
+
+On échelonne le système
+\[ (S) \left\{ \begin{array}{l} x + y - 3z + 2 = 0 \\ x - 3y + z - 4 = 0 \end{array} \right. \iff \left\{ \begin{array}{l} x + y - 3z + 2 = 0 \\ 4y - 4z + 6 = 0. \end{array} \right. \]
+Le système est de rang $2$ : $\Pi \cap \mathcal{P}$ est une droite, notée $\mathcal{D}$. Il y a une inconnue libre, $z$. On la passe au second membre et on résout par remontée :
+\[ (S) \iff \left\{ \begin{array}{rcl} x & = & 2z - \frac12 \\ y & = & z - \frac32. \end{array} \right. \]
+On remarque que le point $A\left(\frac12, -1, \frac12\right)$ appartient à $\mathcal{D}$ et que le vecteur $\vec{u}(2,1,1)$ dirige $\mathcal{D}$.

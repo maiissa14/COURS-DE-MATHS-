@@ -1,0 +1,77 @@
+\partieannexe{V}{Matrices carrées}
+
+% [R218]
+\begin{methode}{Multiplier une matrice par une matrice diagonale}{R218}
+\seraccrocheA{V.B.1}
+\Pour exprimer rapidement le produit de $A \in \mathcal{M}_{n,p}(\K)$ par une matrice diagonale.
+
+On note $C_1, \ldots, C_p$ les colonnes de $A$ et $L_1, \ldots, L_n$ ses lignes. Alors :
+\begin{itemize}
+\item les colonnes de la matrice $A \operatorname{Diag}(\lambda_1, \ldots, \lambda_p)$ sont $\lambda_1 C_1, \ldots, \lambda_p C_p$ ;
+\item les lignes de la matrice $\operatorname{Diag}(\lambda_1, \ldots, \lambda_n) A$ sont $\lambda_1 L_1, \ldots, \lambda_n L_n$.
+\end{itemize}
+\end{methode}
+
+% [R246]
+\begin{methode}{Puissances par conjecture et récurrence}{R246}
+\seraccrocheA{V.D.1}
+\Pour calculer les puissances successives d'une matrice $A \in \mathcal{M}_n(\K)$.
+
+\begin{enumerate}
+\item Calculer les premières puissances de $A$.
+\item Conjecturer l'expression de $A^k$ en fonction de $k$.
+\item Démontrer cette formule par récurrence.
+\end{enumerate}
+\end{methode}
+
+% [R247]
+\begin{methode}{Puissances par la formule du binôme}{R247}
+\seraccrocheA{V.D.1}
+\Pour calculer les puissances d'une matrice $A \in \mathcal{M}_n(\K)$ qui se décompose en une somme convenable.
+
+Décomposer $A$ sous la forme $A = D + N$, somme de deux matrices qui commutent, avec $D$ diagonale et $N$ nilpotente. On a alors (théorème~\ref{e:R199})
+\[ A^k = (D+N)^k = \sum_{i=0}^{k} \binom{k}{i} N^i D^{k-i}. \]
+\end{methode}
+
+% [R248]
+\begin{methode}{Puissances par une relation polynomiale}{R248}
+\seraccrocheA{V.D.1}
+\Pour calculer les puissances d'une matrice $A \in \mathcal{M}_n(\K)$ qui vérifie une relation polynomiale simple.
+
+\begin{enumerate}
+\item Partir d'une relation polynomiale simple en $A$, c'est-à-dire d'une égalité écrivant $A^m$ comme combinaison linéaire de $A^{m-1}, \ldots, A, I_n$.
+\item Établir une relation de récurrence en partant de $A^{m+1} = A A^m$.
+\end{enumerate}
+\end{methode}
+
+% [R253]
+\begin{methode}{Terme général d'une suite de matrices colonnes}{R253}
+\seraccrocheA{V.D.2}
+\Pour expliciter la matrice $U_n$, où $(U_n)_{n \in \N}$ est la suite de matrices colonnes de taille $p \times 1$ définie par son premier terme $U_0$ et la relation de récurrence $U_{n+1} = A U_n$, avec $A$ une matrice carrée d'ordre $p$.
+
+\begin{enumerate}
+\item On observe que, pour tout $n \in \N$, $U_n = A^n U_0$.
+\item Il ne reste plus dès lors qu'à calculer la puissance $n$-ième de la matrice $A$.
+\end{enumerate}
+Cette méthode s'applique notamment à l'étude des suites récurrentes (doubles, triples, etc.) ou des suites récurrentes linéaires imbriquées.
+\end{methode}
+
+% [R255]
+\begin{methode}{Écrire une suite récurrente linéaire double avec une matrice}{R255}
+\seraccrocheA{V.D.2}
+\Pour expliciter matriciellement le terme général de la suite $(u_n)$ définie par ses deux premiers termes et la relation de récurrence
+\[ \forall n \in \N, \quad u_{n+2} = a u_{n+1} + b u_n. \]
+
+On introduit la suite de matrices colonnes $U_n = \begin{pmatrix} u_n \\ u_{n+1} \end{pmatrix}$, de premier terme $U_0 = \begin{pmatrix} u_0 \\ u_1 \end{pmatrix}$, qui vérifie
+\[ \forall n \in \N, \quad U_{n+1} = \begin{pmatrix} 0 & 1 \\ b & a \end{pmatrix} U_n. \]
+\end{methode}
+
+% [R256]
+\begin{methode}{Écrire deux suites récurrentes imbriquées avec une matrice}{R256}
+\seraccrocheA{V.D.2}
+\Pour expliciter le terme général des suites $(u_n)$ et $(v_n)$ définies par leurs premiers termes $u_0$, $v_0$ et la relation de récurrence
+\[ \forall n \in \N, \quad \left\{ \begin{aligned} u_{n+1} &= a u_n + b v_n \\ v_{n+1} &= c u_n + d v_n. \end{aligned} \right. \]
+
+On introduit la suite de matrices colonnes $U_n = \begin{pmatrix} u_n \\ v_n \end{pmatrix}$, de premier terme $U_0 = \begin{pmatrix} u_0 \\ v_0 \end{pmatrix}$, qui vérifie
+\[ \forall n \in \N, \quad U_{n+1} = \begin{pmatrix} a & b \\ c & d \end{pmatrix} U_n. \]
+\end{methode}

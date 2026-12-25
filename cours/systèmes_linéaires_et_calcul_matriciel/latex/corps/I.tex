@@ -1,0 +1,274 @@
+\section{Matrices et combinaisons linéaires}
+
+Les matrices sont des tableaux de nombres ; la résolution d'un certain nombre de problèmes d'algèbre linéaire, en particulier celle des systèmes linéaires, se ramène à des manipulations sur les matrices.
+
+\subsection{Définitions}
+
+\subsubsection{Matrices, coefficients, lignes et colonnes}
+
+% [R1]
+\begin{defn}{Matrice à \texorpdfstring{$n$}{n} lignes et \texorpdfstring{$p$}{p} colonnes}{R1}
+Soient $\K = \R$ ou $\C$, et $n$, $p$ deux entiers non nuls. On appelle \textbf{matrice} à $n$ lignes et $p$ colonnes à coefficients dans $\K$ toute famille $A = (a_{i,j})_{(i,j) \in \intn{1}{n} \times \intn{1}{p}}$ de $np$ éléments de $\K$, indexée par $\intn{1}{n} \times \intn{1}{p}$. Une telle matrice est dite de \textbf{taille} $n \times p$ (ou $(n,p)$). Les éléments $a_{i,j}$ sont les \textbf{coefficients} de $A$.
+\end{defn}
+
+% [R2]
+\begin{encadre}{Notation}
+Une matrice $A = (a_{i,j})_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}}$, que l'on note aussi $(a_{i,j})$, est représentée par un tableau à $n$ lignes et $p$ colonnes, le coefficient $a_{i,j}$ étant celui situé à la ligne $i$ et à la colonne $j$, appelé \textbf{coefficient d'indice $(i,j)$} :
+\[
+A = \begin{pmatrix}
+a_{1,1} & a_{1,2} & \cdots & a_{1,j} & \cdots & a_{1,p} \\
+a_{2,1} & a_{2,2} & \cdots & a_{2,j} & \cdots & a_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+a_{i,1} & a_{i,2} & \cdots & a_{i,j} & \cdots & a_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+a_{n,1} & a_{n,2} & \cdots & a_{n,j} & \cdots & a_{n,p}
+\end{pmatrix}.
+\]
+On identifie dans la pratique la famille $A$ et ce tableau. Le coefficient d'indice $(i,j)$ d'une matrice $A$ peut aussi être noté $[A]_{i,j}$.
+\end{encadre}
+
+% [R3]
+\begin{defn}{Coefficient, ligne et colonne}{R3}
+Soient $A = (a_{i,j})$ une matrice à $n$ lignes et $p$ colonnes à coefficients dans $\K$, et $(i,j) \in \intn{1}{n} \times \intn{1}{p}$. Le scalaire $a_{i,j}$ est appelé le \textbf{coefficient de position $(i,j)$} de $A$. On appelle \textbf{$i$-ème ligne} de $A$ la matrice à une ligne et $p$ colonnes
+\[
+L_i = \begin{pmatrix} a_{i,1} & \cdots & a_{i,p} \end{pmatrix},
+\]
+et \textbf{$j$-ème colonne} de $A$ la matrice à $n$ lignes et une colonne
+\[
+C_j = \begin{pmatrix} a_{1,j} \\ \vdots \\ a_{n,j} \end{pmatrix}.
+\]
+\end{defn}
+
+% [R4]
+\begin{defn}{Ensemble \texorpdfstring{$\mathcal{M}_{n,p}(\K)$}{Mnp(K)}}{R4}
+Soient $n$ et $p$ deux entiers non nuls. On note $\mathcal{M}_{n,p}(\K)$ l'ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\K$. Les éléments de $\mathcal{M}_{n,p}(\R)$ sont appelés \textbf{matrices réelles}.
+\end{defn}
+
+% [R5]
+\begin{encadre}{Remarque}
+On utilise le plus possible la lettre $i$ pour désigner les lignes et la lettre $j$ pour les colonnes. Souvent, les matrices sont notées en majuscules ($A$) et les coefficients associés en minuscules ($a_{i,j}$), mais on note aussi parfois $[A]_{i,j}$ les coefficients.
+\end{encadre}
+
+% [R6]
+\begin{encadre}{Remarque}
+Si $n = 0$ ou $p = 0$, une matrice de taille $(n,p)$ ne contient aucun coefficient : elle est vide. Dans la suite du chapitre, on prend $n$ et $p$ non nuls.
+\end{encadre}
+
+% [R7]
+\renvoiexemple{R7}{matrice à 2 lignes et 3 colonnes}
+% [R8]
+\renvoiexemple{R8}{lignes et colonnes d'une matrice}
+
+% [R9]
+\begin{defn}{Égalité de deux matrices}{R9}
+Soient $A = (a_{i,j})$ et $B = (b_{i,j})$ deux matrices à coefficients dans $\K$. On dit que $A$ et $B$ sont \textbf{égales}, et on note $A = B$, lorsqu'elles ont la même taille $n \times p$ et que
+\[
+\forall (i,j) \in \intn{1}{n} \times \intn{1}{p}, \quad a_{i,j} = b_{i,j}.
+\]
+\end{defn}
+
+% [R10]
+\begin{defn}{Matrice extraite, sous-matrice}{R10}
+Soit $A \in \mathcal{M}_{n,p}(\K)$. On appelle \textbf{matrice extraite} de $A$, ou \textbf{sous-matrice} de $A$, toute matrice obtenue en supprimant certaines lignes et certaines colonnes de $A$.
+\end{defn}
+
+% [R11]
+\renvoiexemple{R11}{matrice extraite}
+
+% [R12]
+\begin{encadre}{Remarque}
+Par abus de notation, une sous-matrice de $A \in \mathcal{M}_{n,p}(\K)$ est parfois vue comme une sous-famille de $A$, de la forme $(a_{i,j})_{(i,j) \in I \times J}$, avec $I \subset \intn{1}{n}$ et $J \subset \intn{1}{p}$ non vides.
+\end{encadre}
+
+\subsubsection{Matrices particulières}
+
+% [R13]
+\begin{defn}{Matrice ligne}{R13}
+Soit $p$ un entier non nul. On appelle \textbf{matrice ligne} (ou vecteur ligne) toute matrice à une seule ligne, c'est-à-dire tout élément de $\mathcal{M}_{1,p}(\K)$. On la note
+\[
+A = \begin{pmatrix} a_{1,1} & a_{1,2} & \cdots & a_{1,p} \end{pmatrix}.
+\]
+\end{defn}
+
+% [R14]
+\begin{defn}{Matrice colonne}{R14}
+Soit $n$ un entier non nul. On appelle \textbf{matrice colonne} (ou vecteur colonne) toute matrice à une seule colonne, c'est-à-dire tout élément de $\mathcal{M}_{n,1}(\K)$. On la note
+\[
+A = \begin{pmatrix} a_{1,1} \\ a_{2,1} \\ \vdots \\ a_{n,1} \end{pmatrix}.
+\]
+\end{defn}
+
+% [R15]
+\begin{defn}{Matrice carrée et diagonale principale}{R15}
+Soit $n$ un entier non nul. On appelle \textbf{matrice carrée} de taille (ou d'ordre) $n$ toute matrice ayant $n$ lignes et $n$ colonnes. On note $\mathcal{M}_n(\K)$, au lieu de $\mathcal{M}_{n,n}(\K)$, l'ensemble des matrices carrées de taille $n$ à coefficients dans $\K$ :
+\[
+A = \begin{pmatrix}
+a_{1,1} & a_{1,2} & \cdots & a_{1,n} \\
+a_{2,1} & a_{2,2} & \cdots & a_{2,n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{n,1} & a_{n,2} & \cdots & a_{n,n}
+\end{pmatrix}.
+\]
+Les coefficients $a_{1,1}, a_{2,2}, \ldots, a_{n,n}$ sont les \textbf{coefficients diagonaux} de $A$ ; la famille $(a_{1,1}, a_{2,2}, \ldots, a_{n,n})$ est sa \textbf{diagonale principale}.
+\end{defn}
+
+% [R16]
+\begin{defn}{Matrice nulle}{R16}
+Soient $n$ et $p$ deux entiers non nuls. On appelle \textbf{matrice nulle} de $\mathcal{M}_{n,p}(\K)$ la matrice de taille $n \times p$ dont tous les coefficients sont nuls. On la note $0_{n,p}$, ou plus simplement $0$. Dans le calcul matriciel, la matrice nulle joue le rôle du nombre $0$ pour les réels.
+\end{defn}
+
+% [R17]
+\begin{defn}{Symbole de Kronecker}{R17}
+Soient $i$ et $j$ deux entiers. On appelle \textbf{symbole de Kronecker}, et on note $\delta_{i,j}$, le réel défini par
+\[
+\delta_{i,j} = \begin{cases} 1 & \text{si } i = j, \\ 0 & \text{si } i \neq j. \end{cases}
+\]
+\end{defn}
+
+% [R18]
+\begin{defn}{Matrice identité}{R18}
+Soit $n$ un entier non nul. On appelle \textbf{matrice identité} de taille $n$, et on note $I_n$ (ou simplement $I$), la matrice de $\mathcal{M}_n(\K)$ définie par $I_n = (\delta_{i,j})_{1 \leqslant i,j \leqslant n}$, c'est-à-dire
+\[
+I_n = \begin{pmatrix} 1 & & (0) \\ & \ddots & \\ (0) & & 1 \end{pmatrix}.
+\]
+Ses coefficients diagonaux sont égaux à $1$ et tous les autres à $0$. Dans le calcul matriciel, la matrice identité joue un rôle analogue à celui du nombre $1$ pour les réels.
+\end{defn}
+
+% [R19]
+\begin{encadre}{Notation}
+Par convention, quand une matrice contient beaucoup de zéros, on omet souvent de les noter par souci de lisibilité.
+\end{encadre}
+
+\subsection{Addition et multiplication par un scalaire}
+
+\subsubsection{Opérations et règles de calcul}
+
+% [R20]
+\begin{defn}{Somme de deux matrices}{R20}
+Soient $A = (a_{i,j})$ et $B = (b_{i,j})$ deux matrices de $\mathcal{M}_{n,p}(\K)$, donc de même taille. Leur \textbf{somme} $A + B$ est la matrice de $\mathcal{M}_{n,p}(\K)$ définie par
+\[
+\forall (i,j) \in \intn{1}{n} \times \intn{1}{p}, \quad [A+B]_{i,j} = a_{i,j} + b_{i,j}.
+\]
+Autrement dit, on somme coefficient par coefficient.
+\end{defn}
+
+% [R21]
+\renvoiexemple{R21}{somme possible et somme impossible}
+
+% [R22]
+\begin{defn}{Produit d'une matrice par un scalaire}{R22}
+Soient $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$ et $\lambda \in \K$. Le \textbf{produit de $A$ par le scalaire} $\lambda$, noté $\lambda \cdot A$ (ou simplement $\lambda A$), est la matrice de $\mathcal{M}_{n,p}(\K)$ obtenue en multipliant chaque coefficient de $A$ par $\lambda$ :
+\[
+\forall (i,j) \in \intn{1}{n} \times \intn{1}{p}, \quad [\lambda A]_{i,j} = \lambda a_{i,j}.
+\]
+\end{defn}
+
+% [R23]
+\begin{encadre}{Vocabulaire}
+Le mot \textbf{scalaire} signifie « nombre réel ou complexe ». On qualifie ainsi un nombre quand il intervient en tant que facteur multiplicateur devant une autre quantité, ici une matrice.
+\end{encadre}
+
+% [R24]
+\renvoiexemple{R24}{produit par le scalaire 2}
+
+% [R25]
+\begin{defn}{Matrice opposée et différence}{R25}
+Soient $A = (a_{i,j})$ et $B$ deux matrices de $\mathcal{M}_{n,p}(\K)$. La matrice $(-1)A$ est appelée l'\textbf{opposée} de $A$ et notée $-A$ : son coefficient d'indice $(i,j)$ vaut $-a_{i,j}$. La \textbf{différence} $A - B$ est définie par $A - B = A + (-B)$.
+\end{defn}
+
+% [R26]
+\renvoiexemple{R26}{différence de deux matrices}
+
+% [R27]
+\begin{prop}{Règles de calcul}{R27}
+Soient $A$, $B$ et $C$ trois matrices de $\mathcal{M}_{n,p}(\K)$, et $\lambda, \mu \in \K$. Alors :
+\begin{enumerate}
+\item $A + B = B + A$ : la somme est commutative ;
+\item $A + (B + C) = (A + B) + C$ : la somme est associative, et l'on note simplement $A + B + C$ ;
+\item $A + 0 = 0 + A = A$ : la matrice nulle est l'élément neutre de l'addition ;
+\item $(\lambda + \mu) A = \lambda A + \mu A$ ;
+\item $\lambda (A + B) = \lambda A + \lambda B$.
+\end{enumerate}
+\end{prop}
+\principe{Les deux membres de chaque égalité sont des matrices de même taille : on compare leurs coefficients d'indice $(i,j)$, et on applique les règles de calcul dans $\K$.}
+\renvoipreuve{R27}
+
+% [R28]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'addition des matrices est une loi de composition interne qui munit $\mathcal{M}_{n,p}(\K)$ d'une structure de \textbf{groupe commutatif} :
+\begin{itemize}
+\item l'associativité et la commutativité viennent des mêmes propriétés de l'addition sur $\K$ ;
+\item l'élément neutre pour l'addition est la matrice nulle, simplement notée $0$, voire $0_{n,p}$ si l'on souhaite préciser sa taille ;
+\item l'opposé d'une matrice $A$, noté $-A$, est la matrice dont le coefficient d'indice $(i,j)$ vaut $-a_{i,j}$ ; il s'agit également de la matrice $(-1)A$.
+\end{itemize}
+\end{encadre}
+
+% [R29]
+\begin{defn}{Combinaison linéaire de matrices}{R29}
+Soient $A, B \in \mathcal{M}_{n,p}(\K)$ et $\lambda, \mu \in \K$. La matrice
+\[
+\lambda A + \mu B = \begin{pmatrix}
+\lambda a_{1,1} + \mu b_{1,1} & \cdots & \lambda a_{1,p} + \mu b_{1,p} \\
+\vdots & & \vdots \\
+\lambda a_{n,1} + \mu b_{n,1} & \cdots & \lambda a_{n,p} + \mu b_{n,p}
+\end{pmatrix}
+\]
+est appelée une \textbf{combinaison linéaire} de $A$ et $B$. Plus généralement, soient $A_1, \ldots, A_\ell$ des matrices de $\mathcal{M}_{n,p}(\K)$ et $\lambda_1, \ldots, \lambda_\ell$ des scalaires. On dit que la matrice $A = \displaystyle\sum_{k=1}^{\ell} \lambda_k A_k$ est \textbf{combinaison linéaire} des matrices $A_1, \ldots, A_\ell$.
+\end{defn}
+
+% [R30]
+\renvoiexemple{R30}{combinaison linéaire de deux matrices}
+
+% [R31]
+\begin{thm}{Stabilité par combinaison linéaire}{R31}
+L'ensemble $\mathcal{M}_{n,p}(\K)$ est stable par combinaison linéaire, c'est-à-dire que
+\[
+\forall (A,B) \in \mathcal{M}_{n,p}(\K)^2, \ \forall (\lambda,\mu) \in \K^2, \quad \lambda A + \mu B \in \mathcal{M}_{n,p}(\K).
+\]
+\end{thm}
+
+\subsubsection{Matrices élémentaires}
+
+% [R32]
+\begin{defn}{Matrices élémentaires}{R32}
+Soient $n$ et $p$ deux entiers non nuls. Pour $(i,j) \in \intn{1}{n} \times \intn{1}{p}$, on note $E_{i,j}$ la matrice de $\mathcal{M}_{n,p}(\K)$ dont le coefficient d'indice $(k,\ell)$ vaut $\delta_{i,k} \delta_{j,\ell}$, autrement dit la matrice dont tous les coefficients sont nuls, sauf celui d'indice $(i,j)$ qui vaut $1$. Une telle matrice est appelée \textbf{matrice élémentaire}.
+\[
+E_{i,j} = \begin{pmatrix}
+ & & & 0 & & & \\
+ & (0) & & \vdots & & (0) & \\
+ & & & 0 & & & \\
+0 & \cdots & 0 & 1 & 0 & \cdots & 0 \\
+ & & & 0 & & & \\
+ & (0) & & \vdots & & (0) & \\
+ & & & 0 & & &
+\end{pmatrix}
+\begin{matrix} \\ \\ \\ \leftarrow \text{ligne } i \\ \\ \\ \\ \end{matrix}
+\]
+Le coefficient égal à $1$ est situé à la ligne $i$ et à la colonne $j$.
+\end{defn}
+
+% [R33]
+\begin{encadre}{Notation}
+La notation $E_{i,j}$ nécessite qu'il n'y ait pas d'ambiguïté quant à la taille des matrices considérées. En cas de risque de confusion, on note $E_{i,j}^{(n,p)}$ la matrice élémentaire d'indice $(i,j)$ dans $\mathcal{M}_{n,p}(\K)$.
+\end{encadre}
+
+% [R34]
+\renvoiexemple{R34}{matrices élémentaires de taille $2 \times 3$}
+% [R35]
+\renvoiexemple{R35}{matrices élémentaires de taille 2}
+% [R36]
+\renvoiexemple{R36}{matrices élémentaires colonnes}
+% [R37]
+\renvoiexemple{R37}{matrices élémentaires lignes}
+% [R38]
+\renvoiexemple{R38}{matrice identité et matrices élémentaires}
+
+% [R39]
+\begin{prop}{Décomposition sur les matrices élémentaires}{R39}
+Toute matrice $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$ est combinaison linéaire des matrices élémentaires de $\mathcal{M}_{n,p}(\K)$. Plus explicitement :
+\[
+A = \sum_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}} a_{i,j} E_{i,j}.
+\]
+\end{prop}
+\principe{On calcule le coefficient d'indice $(k,\ell)$ du membre de droite : un seul terme de la somme est non nul.}
+\renvoipreuve{R39}

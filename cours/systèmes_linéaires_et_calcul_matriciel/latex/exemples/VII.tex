@@ -1,0 +1,153 @@
+\partieannexe{VII}{Opérations élémentaires et calcul de l'inverse}
+
+% [R300]
+\exemple{Matrice non inversible par opérations sur les lignes, première matrice}{R300}
+Soit $A=\begin{pmatrix}1&1&1\\4&1&-2\\5&1&-3\end{pmatrix}$. Pour étudier l'inversibilité de $A$, on effectue des opérations élémentaires sur ses lignes. Chacune se traduit par la multiplication à gauche par une matrice inversible et préserve donc l'inversibilité (résultat~\ref{e:R298}).
+\[\begin{pmatrix}1&1&1\\4&1&-2\\5&1&-3\end{pmatrix}\underset{L}{\sim}\begin{pmatrix}1&1&1\\0&-3&-6\\0&-4&-8\end{pmatrix}\underset{L}{\sim}\begin{pmatrix}1&1&1\\0&1&2\\0&-4&-8\end{pmatrix}\underset{L}{\sim}\begin{pmatrix}1&1&1\\0&1&2\\0&0&0\end{pmatrix}.\]
+Cette dernière matrice est triangulaire et possède un coefficient nul sur la diagonale : elle n'est pas inversible. Donc $A$ n'est pas inversible.
+
+% [R301]
+\exemple{Matrice non inversible par opérations sur les lignes, seconde matrice}{R301}
+La matrice $B=\begin{pmatrix}1&0&2\\-1&-3&1\\0&1&-1\end{pmatrix}$ n'est pas inversible. En effet,
+\[B\underset{L}{\sim}\begin{pmatrix}1&0&2\\0&-3&3\\0&1&-1\end{pmatrix}\ (L_2\leftarrow L_1+L_2)\qquad\underset{L}{\sim}\begin{pmatrix}1&0&2\\0&-3&3\\0&0&0\end{pmatrix}\ (L_3\leftarrow L_2+3L_3).\]
+Tout produit de matrices inversibles est une matrice inversible ; donc, si l'on obtient une matrice non inversible après avoir multiplié $B$ par des matrices inversibles, c'est que $B$ n'est pas inversible.
+
+% [R311]
+\exemple{Inverse par système, matrice de première ligne $(3\ 2\ {-1})$}{R311}
+Calculons l'inverse de $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$.
+
+On échelonne le système $(S)$ : $AX=Y$ par la méthode du pivot de Gauss.
+\[\begin{aligned}(S)&\iff\left\{\begin{array}{rcl}3x_1+2x_2-x_3&=&y_1\\x_1-x_2+x_3&=&y_2\\2x_1-2x_2+x_3&=&y_3\end{array}\right.\\
+&\iff\left\{\begin{array}{rcl}x_1-x_2+x_3&=&y_2\\3x_1+2x_2-x_3&=&y_1\\2x_1-2x_2+x_3&=&y_3\end{array}\right.\\
+&\iff\left\{\begin{array}{rcl}x_1-x_2+x_3&=&y_2\\5x_2-4x_3&=&y_1-3y_2\\-x_3&=&y_3-2y_2\end{array}\right.\end{aligned}\]
+Pour tout second membre $Y=(y_1,y_2,y_3)$, le système $(S)$ admet une unique solution : il est de Cramer et par conséquent $A$ est inversible. La solution s'exprime en fonction des paramètres :
+\[(S)\iff\left\{\begin{array}{rcl}x_1&=&\frac15y_1+\frac15y_3\\x_2&=&\frac15y_1+y_2-\frac45y_3\\x_3&=&2y_2-y_3\end{array}\right.\iff X=A^{-1}Y.\]
+Il ne reste plus qu'à lire les coefficients de $A^{-1}$. Par identification, on trouve
+\[A^{-1}=\frac15\begin{pmatrix}1&0&1\\1&5&-4\\0&10&-5\end{pmatrix}.\]
+
+% [R312]
+\exemple{Inverse par système, matrice de première ligne $(2\ 3\ 1)$}{R312}
+La matrice $\begin{pmatrix}2&3&1\\1&1&2\\1&1&1\end{pmatrix}$ est inversible, d'inverse $\begin{pmatrix}-1&-2&5\\1&1&-3\\0&1&-1\end{pmatrix}$. En effet, pour tous $(x,y,z),(a,b,c)\in\R^3$ :
+\[\begin{aligned}&\left\{\begin{array}{rcl}2x+3y+z&=&a\\x+y+2z&=&b\\x+y+z&=&c\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x+y+2z&=&b&L_2\leftrightarrow L_1\\2x+3y+z&=&a&\text{(choix d'un pivot}\\x+y+z&=&c&\text{simple de valeur }1)\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x+y+2z&=&b\\y-3z&=&a-2b&L_2\leftarrow L_2-2L_1\\z&=&b-c&L_3\leftarrow L_1-L_3\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x+y&=&-b+2c&L_1\leftarrow L_1-2L_3\\y&=&a+b-3c&L_2\leftarrow L_2+3L_3\\z&=&b-c\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x&=&-a-2b+5c&L_1\leftarrow L_1-L_2\\y&=&a+b-3c\\z&=&b-c.\end{array}\right.\end{aligned}\]
+On a résolu le système linéaire initial \emph{pour tout second membre} $(a,b,c)$. Il en découle que la matrice est inversible, et son inverse apparaît naturellement en fin de résolution.
+
+% [R313]
+\exemple{Inverse par système, matrice de première ligne $(1\ 1\ 1)$}{R313}
+Montrons que la matrice $A=\begin{pmatrix}1&1&1\\1&2&3\\1&3&6\end{pmatrix}$ est inversible et calculons son inverse. Pour cela, fixons $Y\in\mathcal{M}_{3,1}(\K)$ et résolvons le système $(S)$ : $AX=Y$, avec $X=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$ et $Y=\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}$.
+\[\begin{aligned}(S)&\iff\left\{\begin{array}{rcl}x_1+x_2+x_3&=&y_1\\x_1+2x_2+3x_3&=&y_2\\x_1+3x_2+6x_3&=&y_3\end{array}\right.\\
+&\iff\left\{\begin{array}{rcll}x_1+x_2+x_3&=&y_1\\x_2+2x_3&=&-y_1+y_2&L_2\leftarrow L_2-L_1\\2x_2+5x_3&=&-y_1+y_3&L_3\leftarrow L_3-L_1\end{array}\right.\\
+&\iff\left\{\begin{array}{rcll}x_1+x_2+x_3&=&y_1\\x_2+2x_3&=&-y_1+y_2\\x_3&=&y_1-2y_2+y_3&L_3\leftarrow L_3-2L_2\end{array}\right.\end{aligned}\]
+Le système obtenu est triangulaire et possède une unique solution. Cela prouve déjà que $A$ est inversible. De plus, l'unique solution de $(S)$, obtenue par résolution du bas vers le haut, est
+\[X=\begin{pmatrix}3y_1-3y_2+y_3\\-3y_1+5y_2-2y_3\\y_1-2y_2+y_3\end{pmatrix}.\]
+L'unique solution de $(S)$ s'écrivant $X=MY$ avec $M=\begin{pmatrix}3&-3&1\\-3&5&-2\\1&-2&1\end{pmatrix}$, on en déduit que $A^{-1}=M$.
+
+% [R314]
+\exemple{Matrice non inversible vue par le système}{R314}
+La matrice $\begin{pmatrix}1&0&-1\\1&2&1\\-1&4&5\end{pmatrix}$ n'est pas inversible. En effet, pour tous $(x,y,z),(a,b,c)\in\R^3$ :
+\[\begin{aligned}&\left\{\begin{array}{rcl}x-z&=&a\\x+2y+z&=&b\\-x+4y+5z&=&c\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x-z&=&a\\2y+2z&=&-a+b&L_2\leftarrow L_2-L_1\\4y+4z&=&a+c&L_3\leftarrow L_1+L_3\end{array}\right.\\
+\iff&\left\{\begin{array}{rcll}x-z&=&a\\2y+2z&=&-a+b\\0&=&3a-2b+c&L_3\leftarrow L_3-2L_2.\end{array}\right.\end{aligned}\]
+Pour $a=1$ et $b=c=0$, le système obtenu n'a pas de solution à cause de sa troisième ligne, donc la matrice étudiée n'est pas inversible.
+
+% [R319]
+\exemple{Inverse par Gauss-Jordan, matrice de première ligne $(3\ 2\ {-1})$}{R319}
+Reprenons $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$.
+\[\left(\begin{array}{rrr|rrr}3&2&-1&1&0&0\\1&-1&1&0&1&0\\2&-2&1&0&0&1\end{array}\right)\]
+\[L_1\leftrightarrow L_2\qquad\left(\begin{array}{rrr|rrr}1&-1&1&0&1&0\\3&2&-1&1&0&0\\2&-2&1&0&0&1\end{array}\right)\]
+\[\begin{array}{l}L_2\leftarrow L_2-3L_1\\L_3\leftarrow L_3-2L_1\end{array}\qquad\left(\begin{array}{rrr|rrr}1&-1&1&0&1&0\\0&5&-4&1&-3&0\\0&0&-1&0&-2&1\end{array}\right)\]
+\[L_3\leftarrow-L_3\qquad\left(\begin{array}{rrr|rrr}1&-1&1&0&1&0\\0&5&-4&1&-3&0\\0&0&1&0&2&-1\end{array}\right)\]
+\[\begin{array}{l}L_1\leftarrow L_1-L_3\\L_2\leftarrow L_2+4L_3\end{array}\qquad\left(\begin{array}{rrr|rrr}1&-1&0&0&-1&1\\0&5&0&1&5&-4\\0&0&1&0&2&-1\end{array}\right)\]
+\[L_2\leftarrow\frac15L_2\qquad\left(\begin{array}{rrr|rrr}1&-1&0&0&-1&1\\0&1&0&\frac15&1&-\frac45\\0&0&1&0&2&-1\end{array}\right)\]
+\[L_1\leftarrow L_1+L_2\qquad\left(\begin{array}{rrr|rrr}1&0&0&\frac15&0&\frac15\\0&1&0&\frac15&1&-\frac45\\0&0&1&0&2&-1\end{array}\right)\]
+Ainsi $A$ est inversible et l'on retrouve l'expression de $A^{-1}$ obtenue par la résolution du système.
+
+% [R320]
+\exemple{Inverse par la méthode de Gauss, matrice de première ligne $(1\ 2\ 1)$}{R320}
+Calculons l'inverse de $A=\begin{pmatrix}1&2&1\\4&0&-1\\-1&2&2\end{pmatrix}$. Voici la matrice augmentée, avec les lignes numérotées :
+\[(A\mid I_3)=\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\4&0&-1&0&1&0\\-1&2&2&0&0&1\end{array}\right)\begin{array}{l}L_1\\L_2\\L_3\end{array}\]
+On fait apparaître des $0$ sur la première colonne, d'abord sur la deuxième ligne par l'opération $L_2\leftarrow L_2-4L_1$ :
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&-8&-5&-4&1&0\\-1&2&2&0&0&1\end{array}\right)\ L_2\leftarrow L_2-4L_1\]
+puis à la troisième ligne avec $L_3\leftarrow L_3+L_1$ :
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&-8&-5&-4&1&0\\0&4&3&1&0&1\end{array}\right)\ L_3\leftarrow L_3+L_1\]
+On multiplie la ligne $L_2$ afin qu'elle commence par $1$ :
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&1&\frac58&\frac12&-\frac18&0\\0&4&3&1&0&1\end{array}\right)\ L_2\leftarrow-\frac18L_2\]
+On continue afin de faire apparaître des $0$ partout sous la diagonale, et on multiplie la ligne $L_3$. Ceci termine la première partie de la méthode de Gauss :
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&1&\frac58&\frac12&-\frac18&0\\0&0&\frac12&-1&\frac12&1\end{array}\right)\ L_3\leftarrow L_3-4L_2\]
+puis
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&1&\frac58&\frac12&-\frac18&0\\0&0&1&-2&1&2\end{array}\right)\ L_3\leftarrow2L_3\]
+Il ne reste plus qu'à \og remonter \fg{} pour faire apparaître des zéros au-dessus de la diagonale :
+\[\left(\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&1&0&\frac74&-\frac34&-\frac54\\0&0&1&-2&1&2\end{array}\right)\ L_2\leftarrow L_2-\frac58L_3\]
+puis
+\[\left(\begin{array}{rrr|rrr}1&0&0&-\frac12&\frac12&\frac12\\0&1&0&\frac74&-\frac34&-\frac54\\0&0&1&-2&1&2\end{array}\right)\ L_1\leftarrow L_1-2L_2-L_3\]
+L'inverse de $A$ est la matrice obtenue à droite ; après avoir factorisé tous les coefficients par $\frac14$ :
+\[A^{-1}=\frac14\begin{pmatrix}-2&2&2\\7&-3&-5\\-8&4&8\end{pmatrix}.\]
+Pour se rassurer sur ses calculs, on n'oublie pas de vérifier rapidement que $AA^{-1}=I_3$.
+
+% [R321]
+\exemple{Inverse par opérations comparé au système}{R321}
+La matrice $A=\begin{pmatrix}1&3&1\\1&2&2\\1&2&1\end{pmatrix}$ est inversible, d'inverse $\begin{pmatrix}-2&-1&4\\1&0&-1\\0&1&-1\end{pmatrix}$.
+
+Il s'agit de comprendre en quoi la méthode par opérations élémentaires n'est qu'une reformulation de la méthode par résolution de systèmes linéaires ; sur une copie, on choisit la méthode que l'on préfère. À chaque étape, on écrit la matrice obtenue à partir de $A$, le système correspondant, pour $(x,y,z),(a,b,c)\in\R^3$, et la matrice obtenue à partir de $I_3$.
+
+\textbf{Départ :}
+\[\begin{pmatrix}1&3&1\\1&2&2\\1&2&1\end{pmatrix}\qquad\left\{\begin{array}{rcl}x+3y+z&=&a\\x+2y+2z&=&b\\x+2y+z&=&c\end{array}\right.\qquad\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\]
+\textbf{Opérations} $L_2\leftarrow L_1-L_2$ et $L_3\leftarrow L_1-L_3$ :
+\[\begin{pmatrix}1&3&1\\0&1&-1\\0&1&0\end{pmatrix}\qquad\left\{\begin{array}{rcl}x+3y+z&=&a\\y-z&=&a-b\\y&=&a-c\end{array}\right.\qquad\begin{pmatrix}1&0&0\\1&-1&0\\1&0&-1\end{pmatrix}\]
+\textbf{Opération} $L_3\leftarrow L_3-L_2$ :
+\[\begin{pmatrix}1&3&1\\0&1&-1\\0&0&1\end{pmatrix}\qquad\left\{\begin{array}{rcl}x+3y+z&=&a\\y-z&=&a-b\\z&=&b-c\end{array}\right.\qquad\begin{pmatrix}1&0&0\\1&-1&0\\0&1&-1\end{pmatrix}\]
+\textbf{Opérations} $L_1\leftarrow L_1-L_3$ et $L_2\leftarrow L_2+L_3$ :
+\[\begin{pmatrix}1&3&0\\0&1&0\\0&0&1\end{pmatrix}\qquad\left\{\begin{array}{rcl}x+3y&=&a-b+c\\y&=&a-c\\z&=&b-c\end{array}\right.\qquad\begin{pmatrix}1&-1&1\\1&0&-1\\0&1&-1\end{pmatrix}\]
+\textbf{Opération} $L_1\leftarrow L_1-3L_2$ :
+\[\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3\qquad\left\{\begin{array}{rcl}x&=&-2a-b+4c\\y&=&a-c\\z&=&b-c\end{array}\right.\qquad\begin{pmatrix}-2&-1&4\\1&0&-1\\0&1&-1\end{pmatrix}=A^{-1}\]
+La colonne de gauche est la transformation de $A$ en $I_3$ par des opérations élémentaires sur les lignes ; celle de droite est la transformation de $I_3$ en $A^{-1}$ par report des mêmes opérations.
+
+Sur une copie, on rédige ainsi la première partie du calcul, de $A$ vers $I_3$ :
+\[\begin{aligned}A=\begin{pmatrix}1&3&1\\1&2&2\\1&2&1\end{pmatrix}&\underset{L}{\sim}\begin{pmatrix}1&3&1\\0&1&-1\\0&1&0\end{pmatrix}&&\begin{array}{l}L_2\leftarrow L_1-L_2\\L_3\leftarrow L_1-L_3\end{array}\\
+&\underset{L}{\sim}\begin{pmatrix}1&3&1\\0&1&-1\\0&0&1\end{pmatrix}&&L_3\leftarrow L_3-L_2\\
+&\underset{L}{\sim}\begin{pmatrix}1&3&0\\0&1&0\\0&0&1\end{pmatrix}&&\begin{array}{l}L_1\leftarrow L_1-L_3\\L_2\leftarrow L_2+L_3\end{array}\\
+&\underset{L}{\sim}\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3&&L_1\leftarrow L_1-3L_2,\end{aligned}\]
+puis on reporte les opérations effectuées sur $I_3$, dans le même ordre, pour obtenir $A^{-1}$ :
+\[\begin{aligned}I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}&\underset{L}{\sim}\begin{pmatrix}1&0&0\\1&-1&0\\1&0&-1\end{pmatrix}\underset{L}{\sim}\begin{pmatrix}1&0&0\\1&-1&0\\0&1&-1\end{pmatrix}\\
+&\underset{L}{\sim}\begin{pmatrix}1&-1&1\\1&0&-1\\0&1&-1\end{pmatrix}\underset{L}{\sim}\begin{pmatrix}-2&-1&4\\1&0&-1\\0&1&-1\end{pmatrix}=A^{-1}.\end{aligned}\]
+
+% [R322]
+\exemple{Inverse par opérations, matrice de première ligne $(1\ 1\ 1)$}{R322}
+Considérons $A=\begin{pmatrix}1&1&1\\1&2&3\\1&3&7\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse : on transforme $A$ en $I_3$ par des opérations élémentaires sur les lignes, et on applique en parallèle ces opérations à $I_3$.
+\[(A\mid I_3)=\left(\begin{array}{rrr|rrr}1&1&1&1&0&0\\1&2&3&0&1&0\\1&3&7&0&0&1\end{array}\right)\]
+\[\left(\begin{array}{rrr|rrr}1&1&1&1&0&0\\0&1&2&-1&1&0\\0&2&6&-1&0&1\end{array}\right)\ \begin{array}{l}L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1\end{array}\]
+\[\left(\begin{array}{rrr|rrr}1&1&1&1&0&0\\0&1&2&-1&1&0\\0&0&2&1&-2&1\end{array}\right)\ L_3\leftarrow L_3-2L_2\]
+\[\left(\begin{array}{rrr|rrr}1&1&1&1&0&0\\0&1&2&-1&1&0\\0&0&1&\frac12&-1&\frac12\end{array}\right)\ L_3\leftarrow\frac12L_3\]
+\[\left(\begin{array}{rrr|rrr}1&1&0&\frac12&1&-\frac12\\0&1&0&-2&3&-1\\0&0&1&\frac12&-1&\frac12\end{array}\right)\ \begin{array}{l}L_1\leftarrow L_1-L_3\\L_2\leftarrow L_2-2L_3\text{ \etapeajoutee}\end{array}\]
+\[\left(\begin{array}{rrr|rrr}1&0&0&\frac52&-2&\frac12\\0&1&0&-2&3&-1\\0&0&1&\frac12&-1&\frac12\end{array}\right)\ L_1\leftarrow L_1-L_2\]
+La matrice $A$ est donc inversible et $A^{-1}=\dfrac12\begin{pmatrix}5&-4&1\\-4&6&-2\\1&-2&1\end{pmatrix}$.
+
+% [R323]
+\exemple{Inverse avec une ligne remplie de $1$}{R323}
+Considérons $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$. Montrons que $A$ est inversible et calculons son inverse : on transforme $A$ en $I_3$ par des opérations élémentaires sur les lignes, et on applique en parallèle ces opérations à $I_3$. Au début du processus, on constate qu'en ajoutant à la dernière ligne les deux autres, puis en divisant par $2$, on obtient une ligne remplie de $1$, ce qui facilite la suite.
+\[(A\mid I_3)=\left(\begin{array}{rrr|rrr}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&0&0&0&1\end{array}\right)\]
+\[\left(\begin{array}{rrr|rrr}0&1&1&1&0&0\\1&0&1&0&1&0\\1&1&1&\frac12&\frac12&\frac12\end{array}\right)\ L_3\leftarrow\frac12(L_1+L_2+L_3)\]
+\[\left(\begin{array}{rrr|rrr}-1&0&0&\frac12&-\frac12&-\frac12\\0&-1&0&-\frac12&\frac12&-\frac12\\1&1&1&\frac12&\frac12&\frac12\end{array}\right)\ \begin{array}{l}L_1\leftarrow L_1-L_3\\L_2\leftarrow L_2-L_3\end{array}\]
+\[\left(\begin{array}{rrr|rrr}-1&0&0&\frac12&-\frac12&-\frac12\\0&-1&0&-\frac12&\frac12&-\frac12\\0&0&1&\frac12&\frac12&-\frac12\end{array}\right)\ L_3\leftarrow L_3+L_1+L_2\]
+\[\left(\begin{array}{rrr|rrr}1&0&0&-\frac12&\frac12&\frac12\\0&1&0&\frac12&-\frac12&\frac12\\0&0&1&\frac12&\frac12&-\frac12\end{array}\right)\ \begin{array}{l}L_1\leftarrow-L_1\\L_2\leftarrow-L_2\end{array}\text{ \etapeajoutee}\]
+La matrice $A$ est donc inversible et $A^{-1}=\dfrac12\begin{pmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{pmatrix}$.
+
+Remarque : il existe une méthode plus efficace pour inverser cette matrice.
+
+% [R325]
+\exemple{Inverse par une relation polynomiale de degré $3$}{R325}
+Déterminons l'inverse de la matrice $A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix}$ en exploitant la relation polynomiale $A^3-3A^2+A-5I_3=0_{3,3}$. Calculons d'abord $A$, $A^2$ et $A^3$ :
+\[A=\begin{pmatrix}3&2&-1\\1&-1&1\\2&-2&1\end{pmatrix},\quad A^2=\begin{pmatrix}9&6&-2\\4&1&-1\\6&4&-3\end{pmatrix},\quad A^3=\begin{pmatrix}29&16&-5\\11&9&-4\\16&14&-5\end{pmatrix}.\]
+On vérifie ensuite que $A$ satisfait effectivement la relation $A^3-3A^2+A-5I_3=0_{3,3}$, d'où l'on tire
+\[A^{-1}=\frac15(A^2-3A+I_3)=\frac15\begin{pmatrix}1&0&1\\1&5&-4\\0&10&-5\end{pmatrix}.\]
+
+% [R333]
+\exemple{Inversibilité d'une matrice selon deux paramètres}{R333}
+Cherchons pour quelles valeurs de $(a,b)\in\R^2$ la matrice $A=\begin{pmatrix}1&2&3\\1&3&a\\1&4&b\end{pmatrix}$ est inversible. Les deux transvections (qui commutent) $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$ transforment $A$ en
+\[A_1=\begin{pmatrix}1&2&3\\0&1&a-3\\0&2&b-3\end{pmatrix}.\]
+Puis la transvection $L_3\leftarrow L_3-2L_2$ transforme $A_1$ en
+\[A_2=\begin{pmatrix}1&2&3\\0&1&a-3\\0&0&3-2a+b\end{pmatrix}.\]
+La matrice $A_2$, triangulaire supérieure, est inversible si et seulement si $2a-b\neq3$. Cela répond à la question, puisque $A$ est inversible si et seulement si $A_2$ l'est (car on passe de $A$ à $A_2$ par opérations élémentaires).

@@ -1,0 +1,22 @@
+\partieannexe{VI}{Matrices inversibles}
+
+% [R286]
+\begin{methode}{Prouver qu'une matrice n'est pas inversible}{R286}
+\seraccrocheA{VI.B.3}
+\Pour prouver qu'une matrice carrée $A$ n'est pas inversible.
+
+On peut chercher à montrer que le système homogène $AX = 0$ possède une solution non nulle. Cela revient à obtenir $0$ comme combinaison linéaire des colonnes de $A$ à coefficients non tous nuls.
+\end{methode}
+
+% [R292]
+\begin{methode}{Résoudre un système de taille 2 par inversion de matrice}{R292}
+\seraccrocheA{VI.C.1}
+\Pour résoudre un système $\begin{cases} ax + by = e \\ cx + dy = f \end{cases}$ de deux équations à deux inconnues.
+
+\begin{enumerate}
+\item Écrire le système sous la forme $AX = B$, où $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $X = \begin{pmatrix} x \\ y \end{pmatrix}$ et $B = \begin{pmatrix} e \\ f \end{pmatrix}$.
+\item Calculer $\det(A) = ad - bc$.
+\item Si $ad - bc \neq 0$, la matrice $A$ est inversible et $A^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ (proposition~\ref{e:R289}).
+\item L'unique solution du système est alors $X = A^{-1}B$.
+\end{enumerate}
+\end{methode}

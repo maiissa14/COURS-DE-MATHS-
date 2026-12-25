@@ -1,0 +1,175 @@
+\partieannexe{VII}{Opérations élémentaires et calcul de l'inverse}
+
+% [R297]
+\preuve{Proposition~\ref{e:R297}}{R297}
+% [R297]
+\textbf{Première preuve.} Pour chacun des trois types de matrices d'opérations élémentaires, on sait expliciter la matrice inverse (la vérification est immédiate en calculant le produit matriciel) :
+\begin{itemize}
+\item transvection : la matrice de transvection $T_{i,j}(\lambda)$ a pour matrice inverse $T_{i,j}(-\lambda)$ ;
+\item dilatation : la matrice de dilatation $D_i(\mu)$ a pour matrice inverse $D_i\bigl(\frac1\mu\bigr)$ ;
+\item permutation : la matrice de permutation $P_{i,j}$ est sa propre matrice inverse.
+\end{itemize}
+Vérifions-le : d'après le résultat~\ref{e:R89}, multiplier à gauche une matrice par une matrice d'opération revient à effectuer cette opération sur ses lignes. Ainsi $T_{i,j}(\lambda)T_{i,j}(-\lambda)$ s'obtient à partir de $I_n$ en effectuant $L_i\leftarrow L_i-\lambda L_j$ puis $L_i\leftarrow L_i+\lambda L_j$ : c'est $I_n$. De même $D_i(\mu)D_i\bigl(\frac1\mu\bigr)$ et $P_{i,j}P_{i,j}$ valent $I_n$. En échangeant $\lambda$ et $-\lambda$, puis $\mu$ et $\frac1\mu$, on obtient les produits dans l'autre ordre. \etapeajoutee
+
+% [R297]
+\textbf{Deuxième preuve.} Les opérations élémentaires sur les lignes sont réversibles, ce qui entraîne l'inversibilité des matrices d'opérations élémentaires.
+\finpreuve
+
+% [R298]
+\preuve{Corollaire~\ref{e:R298}}{R298}
+Effectuer une opération élémentaire revient à multiplier, par la gauche ou par la droite, par une matrice d'opération élémentaire (résultats~\ref{e:R89} et~\ref{e:R91}). On en déduit le résultat, car toute matrice d'opération élémentaire est inversible (résultat~\ref{e:R297}) et un produit de matrices inversibles est inversible (résultat~\ref{e:R272}).
+
+Réciproquement, l'opération inverse, qui est aussi élémentaire, permet de revenir de $B$ à $A$ : si $B$ est inversible, alors $A$ l'est. \etapeajoutee
+\finpreuve
+
+% [R302]
+\preuve{Théorème~\ref{e:R302}}{R302}
+Notons $U$ la forme échelonnée réduite de $A$ et $E$ le produit de matrices d'opérations élémentaires tel que $EA=U$.
+
+$(\Longleftarrow)$ Si $U=I_n$, alors $EA=I_n$. Ainsi $A$ est inversible et $A^{-1}=E$. En effet, $E$ est inversible comme produit de matrices inversibles (résultat~\ref{e:R297}), donc $A=E^{-1}EA=E^{-1}$ est inversible, d'inverse $E$. \etapeajoutee
+
+$(\Longrightarrow)$ Montrons que si $U\neq I_n$, alors $A$ n'est pas inversible. Supposons $U\neq I_n$.
+\begin{itemize}
+\item La dernière ligne de $U$ est nulle (sinon il y aurait un pivot sur chaque ligne, donc $U$ serait $I_n$).
+\item Cela entraîne que $U$ n'est pas inversible : en effet, pour toute matrice carrée $V\in\mathcal{M}_n(\K)$, la dernière ligne de $UV$ est nulle ; on n'aura donc jamais $UV=I_n$.
+\item Alors $A$ n'est pas inversible non plus : en effet, si $A$ était inversible, on aurait $U=EA$ et $U$ serait inversible comme produit de matrices inversibles ($E$ est inversible car c'est un produit de matrices d'opérations élémentaires, qui sont inversibles).
+\end{itemize}
+\finpreuve
+
+% [R303]
+\preuve{Corollaire~\ref{e:R303}}{R303}
+On a déjà vu (i) $\Longrightarrow$ (ii) et (i) $\Longrightarrow$ (iii) (résultat~\ref{e:R279}).
+
+(iii) $\Longrightarrow$ (ii) : il suffit d'appliquer (iii) avec $B=0_{n,1}$, la colonne nulle étant solution de $AX=0_{n,1}$. \etapeajoutee
+
+Il reste à montrer (ii) $\Longrightarrow$ (i). On raisonne par contraposée : on montre que non (i) $\Longrightarrow$ non (ii). Si $A$ n'est pas inversible, alors sa forme échelonnée réduite $U$ contient un premier zéro sur sa diagonale, disons à la place $\ell$. Alors $U$ a la forme suivante :
+\[U=\begin{pmatrix}
+1&0&\dots&c_1&*&\dots&*\\
+0&\ddots&0&\vdots&&\dots&*\\
+0&0&1&c_{\ell-1}&&\dots&*\\
+0&\dots&0&0&*&\dots&*\\
+0&\dots&0&0&*&\dots&*\\
+\vdots&\vdots&\vdots&\dots&0&\ddots&\vdots\\
+0&\dots&&&\dots&0&*
+\end{pmatrix}.\]
+On note
+\[X=\begin{pmatrix}-c_1\\\vdots\\-c_{\ell-1}\\1\\0\\\vdots\\0\end{pmatrix}.\]
+Alors $X$ n'est pas la colonne nulle, mais $UX$ est la colonne nulle. Comme $A=E^{-1}U$, où $E$ est le produit de matrices d'opérations tel que $EA=U$, alors $AX$ est la colonne nulle. On a donc trouvé une colonne $X$ non nulle telle que $AX=0$.
+\finpreuve
+
+% [R305]
+\preuve{Lemme~\ref{e:R305}}{R305}
+\begin{itemize}
+\item Supposons $a_{1,1}$ nul. Alors, pour tout $B\in\mathcal{M}_n(\K)$, la première colonne de la matrice $BA$ est nulle. Cela contredit en particulier la relation $A^{-1}A=I_n$. Donc $a_{1,1}$ est non nul.
+\item Montrons maintenant l'inversibilité de $\widetilde A$, en utilisant le résultat~\ref{e:R282}. Soit $\widetilde Y=\begin{pmatrix}y_2\\\vdots\\y_n\end{pmatrix}\in\mathcal{M}_{n-1,1}(\K)$. Montrons que le système linéaire $(\widetilde S):\widetilde AX=\widetilde Y$ possède une unique solution $X\in\mathcal{M}_{n-1,1}(\K)$. Pour cela, considérons le système linéaire
+\[(S):AX=Z\qquad\text{avec}\qquad Z=\begin{pmatrix}0\\y_2\\\vdots\\y_n\end{pmatrix}\in\mathcal{M}_{n,1}(\K).\]
+Ce système linéaire $(S)$ s'écrit
+\[(S):\left\{\begin{array}{rcrcrcl}a_{1,1}x_1&+&a_{1,2}x_2&+\dots+&a_{1,n}x_n&=&0\\&&a_{2,2}x_2&+\dots+&a_{2,n}x_n&=&y_2\\&&\vdots&&\vdots&&\vdots\\&&a_{n,2}x_2&+\dots+&a_{n,n}x_n&=&y_n.\end{array}\right.\]
+Le coefficient $a_{1,1}$ étant non nul, la première équation de $(S)$ est équivalente à $x_1=-\dfrac1{a_{1,1}}\displaystyle\sum_{j=2}^{n}a_{1,j}x_j$. Ensuite, les $n-1$ dernières lignes de $(S)$ constituent un système linéaire carré de taille $n-1$, de matrice $\widetilde A$ et de second membre $\widetilde Y$. Finalement, les solutions de $(S)$ sont de la forme
+\[X=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}\quad\text{avec}\quad\begin{pmatrix}x_2\\\vdots\\x_n\end{pmatrix}\text{ solution de }(\widetilde S)\quad\text{et}\quad x_1=-\frac1{a_{1,1}}\sum_{j=2}^{n}a_{1,j}x_j.\]
+Or, la matrice $A$ étant inversible, le résultat~\ref{e:R282} assure que le système linéaire $(S)$ admet une unique solution. Par conséquent, le système linéaire $(\widetilde S)$ admet également une unique solution. Cela permet de conclure à l'inversibilité de la matrice $\widetilde A$.
+\end{itemize}
+\finpreuve
+
+% [R306]
+\preuve{Proposition~\ref{e:R306}}{R306}
+Détaillons l'algorithme du pivot de Gauss permettant, par des opérations élémentaires sur les lignes, de transformer $A$ en $I_n$. Par abus de notation, à chaque instant de l'algorithme, la matrice considérée sera toujours notée $A$ et ses coefficients $a_{i,j}$.
+\begin{itemize}
+\item \textbf{Étape 1 :} on transforme $A$ en une matrice triangulaire. Ce procédé se fait par récurrence sur la taille de la matrice.
+\begin{itemize}
+\item Si la matrice est de taille $1$, il n'y a rien à faire.
+\item Sinon, pour que la relation $A^{-1}A=I_n$ puisse avoir lieu, il est nécessaire que la première colonne de $A$ soit non nulle. Choisissons un coefficient non nul $a_{i,1}$, avec $i\in\intn{1}{n}$, que l'on appelle pivot, et plaçons-le en position $(1,1)$ par l'échange de lignes $L_1\leftrightarrow L_i$ (aucun échange n'est nécessaire si $i=1$). \etapeajoutee
+\item Annulons ensuite tous les coefficients situés sous le pivot, par les transvections
+\[L_j\leftarrow L_j-\frac{a_{j,1}}{a_{1,1}}L_1\qquad\text{pour }j\in\intn{2}{n}.\]
+\item La matrice ainsi obtenue est encore inversible (résultat~\ref{e:R298}) et vérifie les hypothèses du lemme~\ref{e:R305} ; la sous-matrice $(a_{i,j})_{2\leqslant i,j\leqslant n}$ est donc inversible. On poursuit alors l'algorithme sur cette sous-matrice (chaque opération élémentaire sur les lignes de cette sous-matrice correspond à une opération élémentaire sur les lignes $L_2,\dots,L_n$ de $A$, qui ne modifie pas sa première colonne puisque tous les coefficients $a_{i,1}$ sont nuls pour $i\in\intn{2}{n}$).
+\end{itemize}
+\item \textbf{Étape 2 :} on fait apparaître une diagonale de $1$. Pour cela, on effectue les dilatations
+\[L_i\leftarrow\frac1{a_{i,i}}L_i\qquad\text{pour }i\in\intn{1}{n}.\]
+\item \textbf{Étape 3 :} on obtient finalement $I_n$ en annulant tous les coefficients non diagonaux. Pour $j$ allant de $n$ à $2$, on effectue les transvections
+\[L_i\leftarrow L_i-a_{i,j}L_j\qquad\text{pour }i\in\intn{1}{j-1}.\]
+Lors de ce processus, chacune des transvections $L_i\leftarrow L_i-a_{i,j}L_j$ annule le coefficient d'indice $(i,j)$ de la matrice, sans en modifier aucun autre.
+\end{itemize}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p31-1.jpg}\end{center}
+\begin{center}\textit{Matrice pendant l'annulation des coefficients au-dessus de la diagonale.}\end{center}
+\finpreuve
+
+% [R307]
+\preuve{Propriété~\ref{e:R307}}{R307}
+% [R307]
+\textbf{Première preuve.} Les matrices $E_1,\dots,E_p$ sont inversibles (résultat~\ref{e:R297}). En multipliant à gauche $E_p\cdots E_1A=I_n$ par leurs inverses, on obtient $A=E_1^{-1}\cdots E_p^{-1}$, donc $A$ est inversible comme produit de matrices inversibles. Son inverse est $A^{-1}=E_p\cdots E_1=E_p\cdots E_1I_n$.
+
+% [R307]
+\textbf{Deuxième preuve.} Soit $A\in\mathrm{GL}_n(\K)$. En multipliant à droite par $A^{-1}$ la relation $E_p\cdots E_1A=I_n$, on en déduit
+\[A^{-1}=E_p\cdots E_1\qquad\text{ou encore}\qquad A^{-1}=E_p\cdots E_1I_n.\]
+
+% [R307]
+\textbf{Troisième preuve.} On part de $(A\mid I_n)$ pour arriver, par des opérations élémentaires sur les lignes, à $(I_n\mid B)$. Montrons que $B=A^{-1}$. Faire une opération élémentaire signifie multiplier à gauche par une matrice d'opération élémentaire. Notons $E$ le produit de ces matrices. Dire que l'on arrive à la fin du processus à $I_n$ signifie que $EA=I_n$, donc $A^{-1}=E$. Comme on fait les mêmes opérations sur la partie droite du tableau, on obtient $EI_n=B$, donc $B=E$. Par conséquent, $B=A^{-1}$.
+
+% [R307]
+\textbf{Quatrième preuve.} Comme chaque opération élémentaire sur les lignes de $A$ revient à multiplier $A$ à gauche par une matrice inversible, on obtient $\underbrace{E_p\cdots E_1}_{L}A=I_n$. D'après le théorème~\ref{e:R304}, $A$ est alors inversible et $A^{-1}=E_p\cdots E_1$, ce qui revient à dire que cette même suite d'opérations élémentaires sur les lignes transforme $I_n$ en $A^{-1}$.
+\finpreuve
+
+% [R326]
+\preuve{Propriété~\ref{e:R326}}{R326}
+% [R326]
+\textbf{Première preuve.} Si $\lambda_1,\dots,\lambda_n$ sont tous non nuls :
+\[\operatorname{Diag}(\lambda_1,\dots,\lambda_n)\times\operatorname{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})=\operatorname{Diag}(1,\dots,1)=I_n\]
+et $\operatorname{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})\times\operatorname{Diag}(\lambda_1,\dots,\lambda_n)=I_n$, donc $\operatorname{Diag}(\lambda_1,\dots,\lambda_n)$ est inversible, d'inverse $\operatorname{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})$. Réciproquement, si l'un des nombres $\lambda_1,\dots,\lambda_n$ est nul, la matrice $\operatorname{Diag}(\lambda_1,\dots,\lambda_n)$ n'est pas inversible car l'une de ses colonnes est nulle.
+
+% [R326]
+\textbf{Deuxième preuve.} Si les $\lambda_k$ sont tous non nuls, alors la matrice $\Delta=\operatorname{Diag}\bigl(\frac1{\lambda_1},\dots,\frac1{\lambda_n}\bigr)$ vérifie $D\Delta=\Delta D=I_n$. S'il existe $i\in\intn{1}{n}$ tel que $\lambda_i=0$, alors, pour toute matrice $M\in\mathcal{M}_n(\K)$, la $i$-ème ligne de la matrice $DM$ est nulle, donc $DM\neq I_n$.
+\finpreuve
+
+% [R327]
+\preuve{Théorème~\ref{e:R327}}{R327}
+% [R327]
+\textbf{Première preuve.} La transposition conservant l'inversibilité (résultat~\ref{e:R277}), on peut, quitte à transposer, montrer le résultat pour une matrice triangulaire supérieure.
+\begin{itemize}
+\item Soit $A\in\mathcal{T}_n^+(\K)$. Si les coefficients diagonaux de $A$ sont tous non nuls, alors il est immédiat que, pour tout $Y\in\mathcal{M}_{n,1}(\K)$, le système $AX=Y$ possède une unique solution (résultat~\ref{e:R132}), donc la matrice $A$ est inversible (résultat~\ref{e:R282}).
+\item Montrons l'autre sens par récurrence sur $n$. Le cas $n=1$ est évident. Soit $n\geqslant2$. Supposons le résultat vrai au rang $n-1$ et montrons-le au rang $n$. Soit $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{T}_n^+(\K)\cap\mathrm{GL}_n(\K)$. La matrice $A$ vérifiant les hypothèses du lemme~\ref{e:R305}, on obtient d'une part $a_{1,1}\neq0$, et d'autre part l'inversibilité de la sous-matrice $\widetilde A=(a_{i,j})_{2\leqslant i,j\leqslant n}$. Puisque $\widetilde A$ est aussi triangulaire supérieure, l'hypothèse de récurrence s'applique : les coefficients diagonaux de $\widetilde A$ sont tous non nuls. Cela termine la preuve, car les coefficients diagonaux de $\widetilde A$ sont les $a_{i,i}$ pour $i\in\intn{2}{n}$.
+\end{itemize}
+
+% [R328]
+\textbf{Deuxième preuve.} Supposons que $A$ soit triangulaire supérieure.
+\begin{itemize}
+\item Si les éléments de la diagonale sont tous non nuls, alors la matrice $A$ est déjà sous forme échelonnée. En multipliant chaque ligne $i$ par l'inverse de l'élément diagonal $a_{i,i}$, on obtient des $1$ sur la diagonale ; on annule ensuite, par des transvections, les coefficients situés au-dessus de ces pivots. \etapeajoutee{} De ce fait, la forme échelonnée réduite de $A$ est la matrice identité. Le théorème~\ref{e:R302} permet de conclure que $A$ est inversible.
+\item Inversement, supposons qu'au moins l'un des éléments diagonaux soit nul et notons $a_{\ell,\ell}$ le premier élément nul de la diagonale. En multipliant les lignes $1$ à $\ell-1$ par l'inverse de leur élément diagonal, on obtient une matrice de la forme
+\[\begin{pmatrix}
+1&*&\dots&&&\dots&*\\
+0&\ddots&*&\dots&&\dots&*\\
+0&0&1&*&&\dots&*\\
+0&\dots&0&0&*&\dots&*\\
+0&\dots&0&0&*&\dots&*\\
+\vdots&\vdots&\vdots&\dots&0&\ddots&\vdots\\
+0&\dots&&&\dots&0&*
+\end{pmatrix}.\]
+Il est alors clair que la colonne numéro $\ell$ de la forme échelonnée réduite ne contiendra pas de $1$ comme pivot. En effet, les lignes $\ell$ à $n$ ont des coefficients nuls dans les colonnes $1$ à $\ell$, et les opérations entre ces lignes les conservent nuls ; les pivots des lignes $1$ à $\ell-1$ sont dans les colonnes $1$ à $\ell-1$. \etapeajoutee{} La forme échelonnée réduite de $A$ ne peut donc pas être $I_n$ et, par le théorème~\ref{e:R302}, $A$ n'est pas inversible.
+\end{itemize}
+Dans le cas d'une matrice triangulaire inférieure, on utilise la transposition et on obtient une matrice triangulaire supérieure. On applique alors la démonstration ci-dessus.
+
+% [R329]
+\textbf{Troisième preuve.} Soit $A=\begin{pmatrix}a_{1,1}&\cdots&a_{1,n}\\&\ddots&\vdots\\&&a_{n,n}\end{pmatrix}\in\mathcal{M}_n(\K)$ triangulaire supérieure. Tâchons de transformer $A$ en $I_n$ par des opérations élémentaires sur les colonnes. On reporte ces opérations sur $I_n$ au fur et à mesure pour la voir devenir peu à peu $A^{-1}$ lorsque $A$ est inversible.
+\begin{itemize}
+\item Si $a_{1,1}$ est nul, la première colonne de $A$ est nulle, donc $A$ n'est pas inversible. Dans le cas contraire, l'opération $C_1\leftarrow\frac1{a_{1,1}}C_1$ transforme le coefficient $a_{1,1}$ en $1$ et on peut annuler ensuite tous les coefficients de $A$ situés à droite de ce $1$ par des opérations élémentaires sur les colonnes, en l'utilisant comme pivot. Les matrices $A$ et $I_n$ deviennent
+\[A'=\begin{pmatrix}1&0&\dots&0\\&a_{2,2}&\dots&a_{2,n}\\&&\ddots&\vdots\\&&&a_{n,n}\end{pmatrix}\qquad\text{et}\qquad I_n'=\begin{pmatrix}\frac1{a_{1,1}}&\times&\dots&\times\\&1&&\\&&\ddots&\\&&&1\end{pmatrix}.\]
+\item On continue. Si $a_{2,2}$ est nul, la deuxième colonne de $A'$ est nulle, donc $A'$ n'est pas inversible, donc $A$ ne l'est pas non plus. Dans le cas contraire, l'opération $C_2\leftarrow\frac1{a_{2,2}}C_2$ transforme le coefficient $a_{2,2}$ en $1$ et on peut annuler ensuite tous les coefficients de $A'$ situés à droite de ce $1$ par des opérations élémentaires sur les colonnes, en l'utilisant comme pivot. Les matrices $A'$ et $I_n'$ deviennent
+\[\begin{pmatrix}1&0&0&\dots&0\\&1&0&\dots&0\\&&a_{3,3}&\dots&a_{3,n}\\&&&\ddots&\vdots\\&&&&a_{n,n}\end{pmatrix}\qquad\text{et}\qquad\begin{pmatrix}\frac1{a_{1,1}}&\times&\times&\dots&\times\\&\frac1{a_{2,2}}&\times&\dots&\times\\&&1&&\\&&&\ddots&\\&&&&1\end{pmatrix}.\]
+\item Et ainsi de suite. De façon générale, soit $k\in\intn{2}{n}$ et supposons les $k-1$ premières étapes effectuées : les $k-1$ premières lignes de la matrice obtenue à partir de $A$ sont celles de $I_n$ et les suivantes sont celles de $A$. Si $a_{k,k}=0$, sa $k$-ième colonne est nulle, donc elle n'est pas inversible et $A$ non plus (résultat~\ref{e:R298}). Sinon, on effectue $C_k\leftarrow\frac1{a_{k,k}}C_k$, puis $C_j\leftarrow C_j-a_{k,j}C_k$ pour $j\in\intn{k+1}{n}$. La $k$-ième colonne n'ayant alors qu'un coefficient non nul, sur la ligne $k$, ces transvections ne modifient que la ligne $k$. De plus, ces opérations, qui ajoutent à une colonne un multiple d'une colonne située à sa gauche ou multiplient une colonne, conservent le caractère triangulaire supérieur de la matrice obtenue à partir de $I_n$ ; seule la dilatation modifie sa diagonale, dont le $k$-ième coefficient devient $\frac1{a_{k,k}}$. \etapeajoutee
+\item Si l'un des coefficients diagonaux de $A$ est nul, cette démarche algorithmique montre que $A$ n'est pas inversible, et si au contraire tous sont non nuls, $A$ est inversible et son inverse $A^{-1}$ est une matrice triangulaire supérieure dont les coefficients diagonaux sont les inverses de ceux de $A$.
+\end{itemize}
+À présent, soit $B\in\mathcal{M}_n(\K)$ triangulaire inférieure. Ainsi, $B^\top$ est triangulaire supérieure, donc : $B$ est inversible $\iff$ $B^\top$ est inversible $\iff$ les coefficients diagonaux de $B^\top$ sont tous non nuls $\iff$ les coefficients diagonaux de $B$ sont tous non nuls.
+\finpreuve
+
+% [R330]
+\preuve{Proposition~\ref{e:R330}}{R330}
+% [R330]
+\textbf{Première preuve.} La relation $(A^\top)^{-1}=(A^{-1})^\top$ (résultat~\ref{e:R277}) permet, quitte à transposer, de montrer le résultat uniquement pour les matrices triangulaires supérieures. Soit donc $A\in\mathcal{T}_n^+(\K)\cap\mathrm{GL}_n(\K)$. Appliquons la méthode d'inversion par opérations élémentaires (résultat~\ref{e:R307}) : on obtient $A^{-1}$ en effectuant sur la matrice $I_n$ les mêmes opérations élémentaires que celles qui permettent de transformer $A$ en $I_n$. Puisque $A$ est triangulaire supérieure, seules les deux dernières étapes de l'algorithme de la proposition~\ref{e:R306} sont à réaliser :
+\begin{itemize}
+\item rendre les coefficients diagonaux égaux à $1$ ; pour cela, on réalise des dilatations ;
+\item annuler tous les coefficients situés strictement au-dessus de la diagonale ; pour cela, on réalise des transvections de la forme $L_i\leftarrow L_i+\lambda L_j$ avec $i<j$.
+\end{itemize}
+Or, toute opération élémentaire de la forme ci-dessus préserve le caractère triangulaire supérieur d'une matrice. La matrice $I_n$ étant triangulaire supérieure, la matrice $A^{-1}$ l'est aussi.
+
+% [R330]
+\textbf{Deuxième preuve.} Pour $A$ triangulaire supérieure inversible, la démarche par opérations sur les colonnes (troisième preuve du théorème~\ref{e:R327}) montre que $A^{-1}$ est triangulaire supérieure, de coefficients diagonaux les inverses de ceux de $A$. Si maintenant $B$ est triangulaire inférieure inversible, alors $B^\top$ est triangulaire supérieure inversible, donc $(B^\top)^{-1}$ est triangulaire supérieure d'après ce qui précède ; or $(B^\top)^{-1}=(B^{-1})^\top$, donc $B^{-1}$ est triangulaire inférieure.
+\finpreuve

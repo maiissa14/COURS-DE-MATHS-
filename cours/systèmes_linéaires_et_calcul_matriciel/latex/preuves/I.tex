@@ -1,0 +1,42 @@
+\partieannexe{I}{Matrices et combinaisons linéaires}
+
+% [R27,R28]
+\preuve{Proposition~\ref{e:R27}}{R27}
+Soient $A = (a_{i,j})$, $B = (b_{i,j})$ et $C = (c_{i,j})$ trois matrices de $\mathcal{M}_{n,p}(\K)$, et $\lambda, \mu \in \K$. Les deux membres de chacune des égalités sont des matrices de $\mathcal{M}_{n,p}(\K)$ : il suffit de comparer leurs coefficients d'indice $(i,j)$, pour tout $(i,j) \in \intn{1}{n} \times \intn{1}{p}$.
+
+\textbf{Points 1 et 2.} L'associativité et la commutativité viennent des mêmes propriétés de l'addition sur $\K$. En effet,
+\[
+[A+B]_{i,j} = a_{i,j} + b_{i,j} = b_{i,j} + a_{i,j} = [B+A]_{i,j},
+\]
+\etapeajoutee
+
+et
+\[
+[A+(B+C)]_{i,j} = a_{i,j} + (b_{i,j} + c_{i,j}) = (a_{i,j} + b_{i,j}) + c_{i,j} = [(A+B)+C]_{i,j}.
+\]
+\etapeajoutee
+
+\textbf{Point 3.} On a
+\[
+[A+0]_{i,j} = a_{i,j} + 0 = a_{i,j} \quad \text{et} \quad [0+A]_{i,j} = 0 + a_{i,j} = a_{i,j}.
+\]
+\etapeajoutee
+
+\textbf{Point 4.} Le terme général de $(\lambda+\mu)A$ est égal à $(\lambda+\mu) a_{i,j}$. D'après les règles de calcul dans $\K$, $(\lambda+\mu) a_{i,j}$ est égal à $\lambda a_{i,j} + \mu a_{i,j}$, qui est le terme général de la matrice $\lambda A + \mu A$.
+
+\textbf{Point 5.} De même, d'après les règles de calcul dans $\K$,
+\[
+[\lambda(A+B)]_{i,j} = \lambda (a_{i,j} + b_{i,j}) = \lambda a_{i,j} + \lambda b_{i,j} = [\lambda A + \lambda B]_{i,j}.
+\]
+\etapeajoutee
+\finpreuve
+
+% [R39]
+\preuve{Proposition~\ref{e:R39}}{R39}
+Soit $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\K)$. La somme $\displaystyle\sum_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}} a_{i,j} E_{i,j}$ est une matrice de $\mathcal{M}_{n,p}(\K)$. Soit $(k,\ell) \in \intn{1}{n} \times \intn{1}{p}$. Son coefficient d'indice $(k,\ell)$ vaut
+\[
+\sum_{i=1}^{n} \sum_{j=1}^{p} a_{i,j} [E_{i,j}]_{k,\ell} = \sum_{i=1}^{n} \sum_{j=1}^{p} a_{i,j} \delta_{i,k} \delta_{j,\ell}.
+\]
+Le produit $\delta_{i,k} \delta_{j,\ell}$ est nul sauf lorsque $i = k$ et $j = \ell$, où il vaut $1$ : la somme est donc égale à $a_{k,\ell}$. Les deux matrices ont la même taille et les mêmes coefficients, elles sont égales.
+\etapeajoutee
+\finpreuve

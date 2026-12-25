@@ -1,0 +1,153 @@
+\partieannexe{V}{Matrices carrées}
+
+% [R193]
+\preuve{Proposition~\ref{e:R193}}{R193}
+Les axiomes de la définition d'un anneau sont vérifiés :
+\begin{itemize}
+\item $(\mathcal{M}_n(\K), +)$ est un groupe commutatif ;
+\item le produit matriciel est une loi de composition interne sur $\mathcal{M}_n(\K)$ (théorème~\ref{e:R189}), associative (résultat~\ref{e:R60}), distributive par rapport à l'addition (résultat~\ref{e:R58}), et possédant la matrice $I_n$ comme élément neutre (résultat~\ref{e:R63}).
+\end{itemize}
+\finpreuve
+
+% [R199]
+\preuve{Théorème~\ref{e:R199}}{R199}
+Soient $A, B \in \mathcal{M}_n(\K)$ telles que $AB = BA$.
+\etapeajoutee
+
+Montrons d'abord que, pour tout $i \in \N$, $BA^i = A^iB$, par récurrence sur $i$. C'est vrai pour $i = 0$ car $A^0 = I_n$. Si $BA^i = A^iB$, alors
+\[ BA^{i+1} = (BA)A^i = (AB)A^i = A(BA^i) = A(A^iB) = A^{i+1}B. \]
+
+Montrons maintenant la formule par récurrence sur $k$. Pour $k = 0$, $(A+B)^0 = I_n = \binom{0}{0} A^0 B^0$. Supposons la formule vraie pour un entier $k \in \N$. Alors
+\[ \begin{aligned}
+(A+B)^{k+1} &= (A+B) \sum_{i=0}^{k} \binom{k}{i} A^i B^{k-i} \\
+&= \sum_{i=0}^{k} \binom{k}{i} A^{i+1} B^{k-i} + \sum_{i=0}^{k} \binom{k}{i} B A^i B^{k-i} \\
+&= \sum_{i=0}^{k} \binom{k}{i} A^{i+1} B^{k-i} + \sum_{i=0}^{k} \binom{k}{i} A^i B^{k+1-i} \\
+&= \sum_{i=1}^{k+1} \binom{k}{i-1} A^{i} B^{k+1-i} + \sum_{i=0}^{k} \binom{k}{i} A^i B^{k+1-i} \\
+&= B^{k+1} + \sum_{i=1}^{k} \left( \binom{k}{i-1} + \binom{k}{i} \right) A^i B^{k+1-i} + A^{k+1} \\
+&= \sum_{i=0}^{k+1} \binom{k+1}{i} A^i B^{k+1-i},
+\end{aligned} \]
+d'après la formule de Pascal. La formule est donc vraie au rang $k+1$.
+\finpreuve
+
+% [R200]
+\preuve{Théorème~\ref{e:R200}}{R200}
+Soient $A, B \in \mathcal{M}_n(\K)$ telles que $AB = BA$, et soit $k \in \N^*$.
+\etapeajoutee
+
+Comme $A$ et $B$ commutent, $BA^i = A^iB$ pour tout $i \in \N$ (voir la preuve du théorème~\ref{e:R199}). Donc
+\[ \begin{aligned}
+(A-B) \sum_{i=0}^{k-1} A^i B^{k-1-i} &= \sum_{i=0}^{k-1} A^{i+1} B^{k-1-i} - \sum_{i=0}^{k-1} B A^i B^{k-1-i} \\
+&= \sum_{i=0}^{k-1} A^{i+1} B^{k-1-i} - \sum_{i=0}^{k-1} A^i B^{k-i} \\
+&= \sum_{i=1}^{k} A^{i} B^{k-i} - \sum_{i=0}^{k-1} A^i B^{k-i} \\
+&= A^k - B^k.
+\end{aligned} \]
+\finpreuve
+
+% [R215]
+\preuve{Proposition~\ref{e:R215}}{R215}
+Soient $A = \operatorname{Diag}(\lambda_1, \ldots, \lambda_n)$ et $B = \operatorname{Diag}(\mu_1, \ldots, \mu_n)$. On écrit le produit matriciel.
+\etapeajoutee
+
+Pour tous $i, j \in \intn{1}{n}$,
+\[ [AB]_{i,j} = \sum_{k=1}^{n} a_{i,k} b_{k,j} = a_{i,i} b_{i,j}, \]
+car $a_{i,k} = 0$ si $k \neq i$. Donc $[AB]_{i,j} = 0$ si $i \neq j$, et $[AB]_{i,i} = \lambda_i \mu_i$. Ainsi $AB = \operatorname{Diag}(\lambda_1\mu_1, \ldots, \lambda_n\mu_n)$. En échangeant les rôles de $A$ et $B$, $BA = \operatorname{Diag}(\mu_1\lambda_1, \ldots, \mu_n\lambda_n) = AB$.
+\finpreuve
+
+% [R217]
+\preuve{Corollaire~\ref{e:R217}}{R217}
+On procède par récurrence sur $k$.
+\etapeajoutee
+
+Pour $k = 0$, $D^0 = I_n = \operatorname{Diag}(\lambda_1^0, \ldots, \lambda_n^0)$. Supposons que $D^k = \operatorname{Diag}(\lambda_1^k, \ldots, \lambda_n^k)$ pour un entier $k \in \N$. D'après la proposition~\ref{e:R215},
+\[ D^{k+1} = D \times D^k = \operatorname{Diag}(\lambda_1 \lambda_1^k, \ldots, \lambda_n \lambda_n^k) = \operatorname{Diag}(\lambda_1^{k+1}, \ldots, \lambda_n^{k+1}). \]
+\finpreuve
+
+% [R226]
+\preuve{Théorème~\ref{e:R226}}{R226}
+Supposons $A$ et $B$ triangulaires supérieures --- le cas inférieur s'en déduit par transposition. La matrice $\lambda A + \mu B$ est triangulaire supérieure car, pour tous $i, j \in \intn{1}{n}$ tels que $j < i$ :
+\[ [\lambda A + \mu B]_{i,j} = \lambda \underbrace{a_{i,j}}_{=0} + \mu \underbrace{b_{i,j}}_{=0} = 0. \]
+\finpreuve
+
+% [R227]
+\preuve{Proposition~\ref{e:R227}}{R227}
+\textbf{Première preuve.} Supposons $A$ et $B$ triangulaires supérieures --- le cas inférieur s'en déduit par transposition. La matrice $AB$ est triangulaire supérieure car, pour tous $i, j \in \intn{1}{n}$ tels que $j < i$ :
+\[ [AB]_{i,j} = \sum_{k=1}^{n} a_{i,k} b_{k,j} = \sum_{k=1}^{i-1} \underbrace{a_{i,k}}_{=0} b_{k,j} + \sum_{k=i}^{n} a_{i,k} \underbrace{b_{k,j}}_{=0} = 0. \]
+Enfin, pour tout $i \in \intn{1}{n}$, d'après le même calcul :
+\[ [AB]_{i,i} = \sum_{k=1}^{i-1} \underbrace{a_{i,k}}_{=0} b_{k,i} + a_{i,i} b_{i,i} + \sum_{k=i+1}^{n} a_{i,k} \underbrace{b_{k,i}}_{=0} = a_{i,i} b_{i,i}. \]
+
+% [R227]
+\textbf{Deuxième preuve.}
+\begin{itemize}
+\item Soit $(A, B) \in \mathcal{T}_n^+(\K)^2$. En notant $a_{i,j}$ et $b_{i,j}$ les coefficients des matrices $A$ et $B$, on a, pour $1 \leqslant k < i \leqslant n$ :
+\[ [AB]_{i,k} = \sum_{j=1}^{n} a_{i,j} b_{j,k}. \]
+Soit $j \in \intn{1}{n}$ :
+\begin{itemize}
+\item si $j > k$, alors $b_{j,k} = 0$ car $B$ est triangulaire supérieure ;
+\item si $j \leqslant k$, alors $j < i$ (puisque $k < i$) et donc $a_{i,j} = 0$ car $A$ est triangulaire supérieure.
+\end{itemize}
+Donc tous les termes intervenant dans la somme sont nuls, et l'on en déduit que $[AB]_{i,k}$ est nul. Par suite, $AB$ est une matrice triangulaire supérieure. On peut de plus remarquer que, pour tout $i \in \intn{1}{n}$, $[AB]_{i,i} = a_{i,i} b_{i,i}$.
+\item Si $(A, B) \in \mathcal{T}_n^-(\K)^2$, alors la relation $AB = \left((AB)^{\top}\right)^{\top} = \left(B^{\top} A^{\top}\right)^{\top}$ (résultats~\ref{e:R80} et~\ref{e:R83}) donne, d'après le point précédent, que $AB$ est la transposée d'une matrice triangulaire supérieure, donc est triangulaire inférieure.
+\end{itemize}
+\finpreuve
+
+% [R237]
+\preuve{Propriété~\ref{e:R237}}{R237}
+% [R237]
+\textbf{Première preuve.} Soit $M \in \mathcal{M}_n(\K)$. Procédons par analyse-synthèse.
+\begin{itemize}
+\item Supposons que $M$ s'écrive $M = S + A$ avec $(S, A) \in \mathcal{S}_n(\K) \times \mathcal{A}_n(\K)$. En transposant, on a $M^{\top} = S^{\top} + A^{\top} = S - A$, ce qui donne :
+\[ S = \frac{M + M^{\top}}{2} \qquad \text{et} \qquad A = \frac{M - M^{\top}}{2}. \]
+Cela assure l'unicité.
+\item Réciproquement, il est immédiat de vérifier que le couple de matrices $(S, A)$ défini précédemment convient : $S$ est symétrique, $A$ est antisymétrique, et leur somme vaut $M$ (le détail de cette vérification est donné dans la deuxième preuve).
+\end{itemize}
+
+% [R238]
+\textbf{Deuxième preuve (vérification directe de l'existence).} Définissons $S = \frac12 (M + M^{\top})$ et $A = \frac12 (M - M^{\top})$. Alors d'une part $M = S + A$ ; d'autre part $S$ est symétrique, car
+\[ S^{\top} = \tfrac12 \left( M^{\top} + (M^{\top})^{\top} \right) = \tfrac12 (M^{\top} + M) = S ; \]
+et enfin $A$ est antisymétrique, car $A^{\top} = \frac12 \left( M^{\top} - (M^{\top})^{\top} \right) = -A$.
+\finpreuve
+
+% [R242]
+\preuve{Théorème~\ref{e:R242}}{R242}
+% [R242]
+\textbf{Première preuve.} Pour tout $i \in \intn{1}{n}$, le coefficient d'indice $(i,i)$ de $A + B$ est $a_{i,i} + b_{i,i}$. Ainsi, on a bien $\operatorname{tr}(A+B) = \operatorname{tr}(A) + \operatorname{tr}(B)$. De plus,
+\[ \operatorname{tr}(\lambda A) = \lambda a_{1,1} + \cdots + \lambda a_{n,n} = \lambda (a_{1,1} + \cdots + a_{n,n}) = \lambda \operatorname{tr}(A). \]
+
+% [R242]
+\textbf{Deuxième preuve.}
+\[ \operatorname{tr}(\lambda A + \mu B) = \sum_{k=1}^{n} (\lambda a_{k,k} + \mu b_{k,k}) = \lambda \sum_{k=1}^{n} a_{k,k} + \mu \sum_{k=1}^{n} b_{k,k} = \lambda \operatorname{tr}(A) + \mu \operatorname{tr}(B). \]
+\finpreuve
+
+% [R243]
+\preuve{Théorème~\ref{e:R243}}{R243}
+Étant donné que la transposition ne change pas les éléments diagonaux, la trace de $A$ est égale à la trace de $A^{\top}$.
+\finpreuve
+
+% [R244]
+\preuve{Théorème~\ref{e:R244}}{R244}
+% [R244]
+\textbf{Première preuve.} Soient $A \in \mathcal{M}_{n,p}(\K)$ et $B \in \mathcal{M}_{p,n}(\K)$. Alors
+\[ \operatorname{tr}(AB) = \sum_{k=1}^{n} [AB]_{k,k} = \sum_{k=1}^{n} \sum_{l=1}^{p} a_{k,l} b_{l,k} = \sum_{l=1}^{p} \sum_{k=1}^{n} b_{l,k} a_{k,l} = \sum_{l=1}^{p} [BA]_{l,l} = \operatorname{tr}(BA). \]
+
+% [R244]
+\textbf{Deuxième preuve (matrices carrées).} Soient $A, B \in \mathcal{M}_n(\K)$. Notons $c_{i,j}$ les coefficients de $AB$. Alors, par définition,
+\[ c_{i,i} = a_{i,1} b_{1,i} + a_{i,2} b_{2,i} + \cdots + a_{i,n} b_{n,i}. \]
+Ainsi,
+\[ \begin{aligned}
+\operatorname{tr}(AB) = {} & a_{1,1} b_{1,1} + a_{1,2} b_{2,1} + \cdots + a_{1,n} b_{n,1} \\
+& + a_{2,1} b_{1,2} + a_{2,2} b_{2,2} + \cdots + a_{2,n} b_{n,2} \\
+& \ \ \vdots \\
+& + a_{n,1} b_{1,n} + a_{n,2} b_{2,n} + \cdots + a_{n,n} b_{n,n}.
+\end{aligned} \]
+On peut réarranger les termes pour obtenir
+\[ \begin{aligned}
+\operatorname{tr}(AB) = {} & a_{1,1} b_{1,1} + a_{2,1} b_{1,2} + \cdots + a_{n,1} b_{1,n} \\
+& + a_{1,2} b_{2,1} + a_{2,2} b_{2,2} + \cdots + a_{n,2} b_{2,n} \\
+& \ \ \vdots \\
+& + a_{1,n} b_{n,1} + a_{2,n} b_{n,2} + \cdots + a_{n,n} b_{n,n}.
+\end{aligned} \]
+En utilisant la commutativité de la multiplication dans $\K$, la première ligne devient
+\[ b_{1,1} a_{1,1} + b_{1,2} a_{2,1} + \cdots + b_{1,n} a_{n,1}, \]
+qui vaut le coefficient d'indice $(1,1)$ de $BA$. On note $d_{i,j}$ les coefficients de $BA$. En faisant de même avec les autres lignes, on voit finalement que
+\[ \operatorname{tr}(AB) = d_{1,1} + \cdots + d_{n,n} = \operatorname{tr}(BA). \]
+\finpreuve

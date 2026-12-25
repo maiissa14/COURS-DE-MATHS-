@@ -1,0 +1,326 @@
+\section{Opérations élémentaires et systèmes linéaires}
+
+Cette partie traduit les opérations élémentaires par des produits matriciels, puis définit les systèmes linéaires et décrit la structure de leur ensemble de solutions.
+
+\subsection{Opérations élémentaires}
+
+\subsubsection{Opérations sur les lignes et sur les colonnes}
+
+% [R84]
+\begin{defn}{Opérations élémentaires sur les lignes d'une matrice}{R84}
+Soit $A\in\mathcal{M}_{n,p}(\K)$, dont on note $L_i$ la $i$-ème ligne. On appelle \textbf{opération élémentaire sur les lignes} de $A$ l'une des trois opérations suivantes :
+\begin{itemize}
+\item $L_i\leftarrow L_i+\lambda L_j$, avec $i\neq j$ et $\lambda\in\K$, appelée \textbf{transvection} (on ajoute à la ligne $L_i$ un multiple d'une autre ligne $L_j$) ;
+\item $L_i\leftarrow \mu L_i$, avec $\mu\in\K^*$, appelée \textbf{dilatation} (on multiplie une ligne par un scalaire non nul) ;
+\item $L_i\leftrightarrow L_j$, avec $i\neq j$, appelée \textbf{échange} (ou permutation).
+\end{itemize}
+\end{defn}
+
+% [R85]
+\begin{defn}{Opérations élémentaires sur les colonnes d'une matrice}{R85}
+Soit $A\in\mathcal{M}_{n,p}(\K)$, dont on note $C_j$ la $j$-ème colonne. On appelle \textbf{opération élémentaire sur les colonnes} de $A$ l'une des trois opérations suivantes :
+\begin{itemize}
+\item transvection : $C_i\leftarrow C_i+\lambda C_j$, avec $i\neq j$ et $\lambda\in\K$ ;
+\item dilatation : $C_i\leftarrow \mu C_i$, avec $\mu\in\K^*$ ;
+\item échange (ou permutation) : $C_i\leftrightarrow C_j$, avec $i\neq j$.
+\end{itemize}
+\end{defn}
+
+% [R86]
+\begin{defn}{Matrices équivalentes par lignes, par colonnes}{R86}
+Soit $A,B\in\mathcal{M}_{n,p}(\K)$.
+\begin{itemize}
+\item On dit que $A$ et $B$ sont \textbf{équivalentes par lignes}, et on note $A\underset{L}{\sim}B$, lorsqu'on peut passer de $A$ à $B$ par une suite finie d'opérations élémentaires sur les lignes seulement.
+\item On note $A\underset{C}{\sim}B$ lorsqu'on peut passer de $A$ à $B$ par des opérations élémentaires sur les colonnes seulement.
+\item On note $A\sim B$ lorsqu'on peut passer de $A$ à $B$ par des opérations faites indifféremment sur les lignes et les colonnes.
+\end{itemize}
+\end{defn}
+
+\subsubsection{Matrices d'opérations élémentaires}
+
+% [R87]
+\begin{defn}{Matrices d'opérations élémentaires}{R87}
+Soit $(i,j)\in\intn{1}{n}^2$.
+\begin{itemize}
+\item On appelle \textbf{matrice de transvection} toute matrice de la forme
+\[T_{i,j}(\lambda)=I_n+\lambda E_{i,j}\qquad\text{avec } i\neq j \text{ et } \lambda\in\K.\]
+Elle s'obtient en appliquant l'opération $L_i\leftarrow L_i+\lambda L_j$ à $I_n$.
+\item On appelle \textbf{matrice de dilatation} toute matrice de la forme
+\[D_i(\mu)=I_n+(\mu-1)E_{i,i}\qquad\text{avec } \mu\in\K^*.\]
+Elle s'obtient en multipliant la $i$-ème ligne de $I_n$ par $\mu$.
+\item On appelle \textbf{matrice de permutation} toute matrice de la forme
+\[P_{i,j}=I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i}\qquad\text{avec } i\neq j.\]
+Elle s'obtient en échangeant les $i$-ème et $j$-ème lignes de $I_n$.
+\end{itemize}
+\end{defn}
+
+\renvoiexemple{R87}{Trois matrices d'opérations élémentaires de taille 4}
+
+% [R88]
+\begin{encadre}{Remarque}
+Voici visuellement la forme des trois types de matrices d'opérations élémentaires.
+\end{encadre}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-2.jpg}\end{center}
+\begin{center}\textit{Forme d'une matrice de transvection.}\end{center}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-3.jpg}\end{center}
+\begin{center}\textit{Forme d'une matrice de dilatation.}\end{center}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-2.jpg}\end{center}
+\begin{center}\textit{Forme d'une matrice de dilatation.}\end{center}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-4.jpg}\end{center}
+\begin{center}\textit{Forme d'une matrice de permutation.}\end{center}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-3.jpg}\end{center}
+\begin{center}\textit{Forme d'une matrice de permutation.}\end{center}
+
+\subsubsection{Traduction par un produit matriciel}
+
+% [R89]
+\begin{prop}{Opérations sur les lignes : produit à gauche}{R89}
+Soit $A\in\mathcal{M}_{n,p}(\K)$, $(i,j)\in\intn{1}{n}^2$ avec $i\neq j$, $\lambda\in\K$ et $\mu\in\K^*$. Effectuer une opération élémentaire sur les lignes de $A$ revient à multiplier $A$ à gauche par la matrice d'opération élémentaire correspondante, de taille $n$ :
+\begin{itemize}
+\item $T_{i,j}(\lambda)A$ est obtenue à partir de $A$ par la transvection $L_i\leftarrow L_i+\lambda L_j$ ;
+\item $D_i(\mu)A$ est obtenue à partir de $A$ par la dilatation $L_i\leftarrow \mu L_i$ ;
+\item $P_{i,j}A$ est obtenue à partir de $A$ par l'échange $L_i\leftrightarrow L_j$.
+\end{itemize}
+\end{prop}
+
+\principe{Dans chaque cas : écrire la matrice d'opération élémentaire à l'aide des matrices élémentaires, développer le produit par $A$, puis comparer aux lignes de $A$ les lignes de la matrice obtenue.}
+\renvoipreuve{R89}
+
+% [R90]
+\renvoiexemple{R90}{Trois produits par des matrices d'opérations}
+
+% [R91]
+\begin{prop}{Opérations sur les colonnes : produit à droite}{R91}
+Soit $A\in\mathcal{M}_{n,p}(\K)$, $(i,j)\in\intn{1}{p}^2$ avec $i\neq j$, $\lambda\in\K$ et $\mu\in\K^*$. Effectuer une opération élémentaire sur les colonnes de $A$ revient à multiplier $A$ à droite par la matrice d'opération élémentaire correspondante, de taille $p$ :
+\begin{itemize}
+\item $AT_{i,j}(\lambda)$ est obtenue à partir de $A$ par la transvection $C_j\leftarrow C_j+\lambda C_i$ ;
+\item $AD_i(\mu)$ est obtenue à partir de $A$ par la dilatation $C_i\leftarrow \mu C_i$ ;
+\item $AP_{i,j}$ est obtenue à partir de $A$ par l'échange $C_i\leftrightarrow C_j$.
+\end{itemize}
+\end{prop}
+
+\principe{Transposer le produit, appliquer à $A^{\top}$ le résultat sur les lignes, puis transposer à nouveau : les lignes redeviennent des colonnes.}
+\renvoipreuve{R91}
+
+\begin{encadre}{Mise en garde}
+Pour la transvection, l'ordre des indices s'inverse par rapport aux lignes : $T_{i,j}(\lambda)A$ réalise $L_i\leftarrow L_i+\lambda L_j$, alors que $AT_{i,j}(\lambda)$ réalise $C_j\leftarrow C_j+\lambda C_i$.
+\end{encadre}
+
+% [R92]
+\renvoiexemple{R92}{Matrice d'un échange de lignes ou de colonnes}
+% [R93]
+\renvoiexemple{R93}{Matrice d'une dilatation de ligne ou de colonne}
+% [R94]
+\renvoiexemple{R94}{Matrice d'une transvection de lignes ou de colonnes}
+
+% [R95]
+\begin{encadre}{Remarque}
+Que retenir de ces trois exemples ? Essentiellement ceci :
+\begin{itemize}
+\item opération élémentaire sur les \textbf{lignes} = multiplication à \textbf{gauche} par une matrice inversible ;
+\item opération élémentaire sur les \textbf{colonnes} = multiplication à \textbf{droite} par une matrice inversible.
+\end{itemize}
+\end{encadre}
+
+\subsection{Systèmes linéaires}
+
+\subsubsection{Équations, systèmes, solutions}
+
+% [R96]
+\begin{defn}{Équation linéaire}{R96}
+On appelle \textbf{équation linéaire} dans les variables (ou inconnues) $x_1,\dots,x_p$ toute relation de la forme
+\[a_1x_1+\dots+a_px_p=b,\]
+où $a_1,\dots,a_p$ et $b$ sont des nombres réels donnés.
+\end{defn}
+
+% [R97]
+\renvoiexemple{R97}{Équation linéaire d'une droite et équations non linéaires}
+
+% [R98]
+\begin{encadre}{Remarque}
+Ces équations linéaires sont \textbf{implicites} : elles décrivent des relations entre les variables, mais ne donnent pas directement les valeurs que peuvent prendre les variables. Résoudre une équation signifie donc la rendre \textbf{explicite}, c'est-à-dire rendre plus apparentes les valeurs que les variables peuvent prendre.
+\end{encadre}
+
+% [R99]
+\begin{encadre}{Remarque}
+On peut aussi considérer des équations linéaires de nombres rationnels ou de nombres complexes.
+\end{encadre}
+
+% [R100]
+\begin{defn}{Système linéaire}{R100}
+On appelle \textbf{système linéaire} de $n$ équations à $p$ inconnues $x_1,\dots,x_p$ une liste de $n$ équations linéaires, que l'on écrit usuellement en $n$ lignes placées les unes sous les autres :
+\[(S)\quad\left\{\begin{aligned}
+a_{1,1}x_1+a_{1,2}x_2+\dots+a_{1,p}x_p&=b_1\\
+a_{2,1}x_1+a_{2,2}x_2+\dots+a_{2,p}x_p&=b_2\\
+&\ \,\vdots\\
+a_{n,1}x_1+a_{n,2}x_2+\dots+a_{n,p}x_p&=b_n
+\end{aligned}\right.\]
+Pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$ :
+\begin{itemize}
+\item les nombres $a_{i,j}\in\K$ sont appelés les \textbf{coefficients} du système ;
+\item la liste $(b_1,\dots,b_n)\in\K^n$ est appelée le \textbf{second membre} du système ;
+\item les $x_j$ sont les \textbf{inconnues} du système.
+\end{itemize}
+\end{defn}
+
+% [R101]
+\begin{encadre}{Remarque}
+Les coefficients $a_{i,j}$ sont indexés par les couples $(i,j)\in\intn{1}{n}\times\intn{1}{p}$. Le premier indice $i$ est le numéro de la ligne, c'est-à-dire de l'équation. Le second indice $j$ repère la colonne, c'est-à-dire l'inconnue devant laquelle le coefficient apparaît. Les termes correspondant à une même inconnue $x_j$ sont alignés verticalement les uns sous les autres : il y a donc $p$ colonnes à gauche des signes d'égalité, plus une colonne supplémentaire à droite pour le second membre. Il est extrêmement important de toujours respecter cette convention.
+\end{encadre}
+
+% [R102]
+\begin{encadre}{Remarque}
+Le système $(S)$ s'écrit aussi :
+\[\forall i\in\intn{1}{n},\qquad \sum_{j=1}^{p}a_{i,j}x_j=b_i.\]
+\end{encadre}
+
+% [R103]
+\renvoiexemple{R103}{Un système de 2 équations à 3 inconnues}
+% [R104]
+\renvoiexemple{R104}{Lecture des coefficients d'un système}
+
+% [R105]
+\begin{defn}{Solution d'un système}{R105}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues. On appelle \textbf{solution} de $(S)$ tout $p$-uplet $(x_1,\dots,x_p)\in\K^p$ vérifiant les $n$ équations de $(S)$. \textbf{Résoudre} le système $(S)$ consiste à déterminer l'ensemble $\mathcal{S}$ de ses solutions.
+\end{defn}
+
+% [R106]
+\renvoiexemple{R106}{Une liste solution et une liste non solution}
+
+\subsubsection{Systèmes compatibles, systèmes homogènes}
+
+% [R107]
+\begin{defn}{Système compatible, système incompatible}{R107}
+On dit qu'un système linéaire est \textbf{compatible} lorsqu'il admet au moins une solution. On dit qu'il est \textbf{incompatible} lorsqu'il n'admet aucune solution, c'est-à-dire lorsque l'ensemble de ses solutions est vide.
+\end{defn}
+
+% [R108]
+\renvoiexemple{R108}{Un système incompatible de deux équations}
+
+% [R109]
+\begin{defn}{Système homogène}{R109}
+On dit qu'un système linéaire est \textbf{homogène}, ou \textbf{sans second membre}, lorsque $b_1=\dots=b_n=0$.
+\end{defn}
+
+% [R110]
+\begin{defn}{Système homogène associé}{R110}
+Soit $(S)$ un système linéaire. On appelle \textbf{système homogène associé} à $(S)$, et on note $(S_0)$, le système de mêmes coefficients que $(S)$ et de second membre nul, c'est-à-dire obtenu en remplaçant tous les $b_i$ par $0$.
+\end{defn}
+
+% [R111]
+\begin{propriete}{Compatibilité d'un système homogène}{R111}
+Tout système linéaire homogène à $p$ inconnues est compatible : il admet toujours la solution nulle $(0,\dots,0)$, appelée \textbf{solution triviale}.
+\end{propriete}
+
+\renvoipreuve{R111}
+
+\begin{encadre}{Remarque}
+Géométriquement, dans le cas $2\times 2$, un système homogène correspond à deux droites qui passent par l'origine, $(0,0)$ étant donc toujours solution.
+\end{encadre}
+
+\subsubsection{Écriture matricielle}
+
+% [R112]
+\begin{defn}{Écriture matricielle d'un système}{R112}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues, de coefficients $a_{i,j}\in\K$ et de second membre $(b_1,\dots,b_n)\in\K^n$. On note
+\[A=(a_{i,j})\in\mathcal{M}_{n,p}(\K),\qquad X=\begin{pmatrix}x_1\\\vdots\\x_p\end{pmatrix}\in\mathcal{M}_{p,1}(\K),\qquad B=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in\mathcal{M}_{n,1}(\K).\]
+Alors $(x_1,\dots,x_p)$ est solution de $(S)$ si, et seulement si, $AX=B$. L'équation $AX=B$ s'appelle l'\textbf{écriture matricielle} du système $(S)$, $A$ s'appelle la \textbf{matrice du système} et $B$ son \textbf{second membre}.
+
+Le système homogène associé a pour écriture matricielle $AX=0$.
+\end{defn}
+
+\begin{encadre}{Notation}
+On identifie désormais un $n$-uplet d'éléments de $\K$ et la matrice colonne de mêmes coefficients : $\K^n=\mathcal{M}_{n,1}(\K)$.
+\end{encadre}
+
+% [R113]
+\renvoiexemple{R113}{Écriture matricielle d'un système de 3 équations à 3 inconnues}
+
+% [R114]
+\begin{propriete}{Système et combinaisons linéaires des colonnes}{R114}
+Soit $A\in\mathcal{M}_{n,p}(\K)$, de colonnes $C_1,\dots,C_p$, et $B\in\mathcal{M}_{n,1}(\K)$. Alors :
+\begin{itemize}
+\item $(x_1,\dots,x_p)\in\K^p$ est solution du système $AX=B$ si, et seulement si, $\displaystyle\sum_{j=1}^{p}x_jC_j=B$ ;
+\item le système $AX=B$ est compatible si, et seulement si, $B$ est combinaison linéaire des colonnes de $A$.
+\end{itemize}
+\end{propriete}
+
+\principe{Écrire le produit $AX$ comme la combinaison linéaire des colonnes de $A$ de coefficients $x_1,\dots,x_p$.}
+\renvoipreuve{R114}
+
+\subsection{Ensemble des solutions}
+
+\subsubsection{Structure de l'ensemble des solutions}
+
+% [R115]
+\begin{propriete}{\texorpdfstring{Linéarité de $X\mapsto AX$}{Linéarité de X donne AX}}{R115}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. L'application $X\longmapsto AX$ de $\K^p=\mathcal{M}_{p,1}(\K)$ dans $\K^n=\mathcal{M}_{n,1}(\K)$ est linéaire, ce qui signifie que :
+\[\forall X,Y\in\K^p,\ \forall\lambda,\mu\in\K,\qquad A(\lambda X+\mu Y)=\lambda(AX)+\mu(AY).\]
+\end{propriete}
+
+% [R116]
+\begin{prop}{Structure de l'ensemble des solutions du système homogène}{R116}
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues. On note $\mathcal{S}_0$ l'ensemble des solutions du système homogène associé. Alors :
+\begin{itemize}
+\item $(0,\dots,0)\in\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0,\ \forall y=(y_1,\dots,y_p)\in\mathcal{S}_0,\quad x+y=(x_1+y_1,\dots,x_p+y_p)\in\mathcal{S}_0$ ;
+\item $\forall x=(x_1,\dots,x_p)\in\mathcal{S}_0,\ \forall\lambda\in\K,\quad \lambda x=(\lambda x_1,\dots,\lambda x_p)\in\mathcal{S}_0$.
+\end{itemize}
+\end{prop}
+
+% [R117]
+\begin{thm}{Structure de l'ensemble des solutions d'un système linéaire}{R117}
+Soit $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\K^n$. On considère le système $(S)$ : $AX=B$ d'inconnue $X\in\K^p$, d'ensemble de solutions $\mathcal{S}$, et l'on note $\mathcal{S}_0$ l'ensemble des solutions du système homogène associé. Deux situations peuvent se présenter :
+\begin{itemize}
+\item soit $(S)$ n'a pas de solution : il est incompatible ;
+\item soit il en a : il est compatible. Alors, si $X_0$ est une solution particulière de $(S)$ :
+\[\forall X\in\K^p,\qquad X\in\mathcal{S}\iff X-X_0\in\mathcal{S}_0,\]
+autrement dit
+\[\mathcal{S}=\{X_0+H\mid H\in\mathcal{S}_0\}=X_0+\mathcal{S}_0.\]
+\end{itemize}
+\end{thm}
+
+\begin{encadre}{Remarque}
+Solution quelconque du système complet = solution particulière du système complet + solution quelconque du système homogène.
+\end{encadre}
+
+\principe{Remplacer $B$ par $AX_0$ ; utiliser la linéarité de $X\mapsto AX$ pour écrire $A(X-X_0)=0$ ; reconnaître que $X-X_0$ est solution du système homogène associé.}
+\renvoipreuve{R117}
+
+% [R118]
+\begin{encadre}{Remarque}
+Avec les notations précédentes, lorsque l'ensemble $\mathcal{S}$ des solutions est non vide, c'est le sous-espace affine passant par $X_0$ et dirigé par $H$.
+\end{encadre}
+
+\subsubsection{\texorpdfstring{Écriture des solutions avec $\operatorname{Vect}$}{Écriture des solutions avec Vect}}
+
+% [R119]
+\begin{defn}{\texorpdfstring{Notation $\operatorname{Vect}$}{Notation Vect}}{R119}
+Soit $X_1,\dots,X_r\in\K^n$. L'ensemble des combinaisons linéaires de $X_1,\dots,X_n$ est noté $\operatorname{Vect}(X_1,\dots,X_r)$. Concrètement :
+\[\operatorname{Vect}(X_1,\dots,X_r)=\{\lambda_1X_1+\dots+\lambda_rX_r\mid\lambda_1,\dots,\lambda_r\in\K\}.\]
+\end{defn}
+
+% [R120]
+\renvoiexemple{R120}{Des ensembles de couples et de triplets écrits avec Vect}
+
+% [R121]
+\begin{encadre}{Remarque}
+Les $\operatorname{Vect}$ ont une interprétation géométrique très naturelle, comme le montrent les deux dessins suivants : une droite $\operatorname{Vect}(\vec{u})$, et des plans tels que $\operatorname{Vect}(\vec{v},\vec{w})$.
+\end{encadre}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-5.jpg}\end{center}
+\begin{center}\textit{La droite $\operatorname{Vect}(\vec{u})$, passant par l'origine du plan.}\end{center}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-6.jpg}\end{center}
+\begin{center}\textit{Les plans sécants $\operatorname{Vect}(\vec{u},\vec{v})$ et $\operatorname{Vect}(\vec{v},\vec{w})$.}\end{center}
+
+% [R122]
+\renvoimethode{R122}{Écrire l'ensemble des solutions avec Vect}
+
+% [R123]
+\renvoiexemple{R123}{Un système de 2 équations à 3 inconnues résolu avec Vect}

@@ -1,0 +1,430 @@
+\section{Résolution des systèmes linéaires}
+
+On apprend ici à transformer un système linéaire en un système plus simple ayant les mêmes solutions, à compter ces solutions et à les interpréter géométriquement.
+
+\subsection{Systèmes équivalents}
+
+\subsubsection{Opérations élémentaires sur les lignes d'un système}
+
+% [R124]
+\begin{defn}{Systèmes équivalents}{R124}
+Soient $(S_1)$ et $(S_2)$ deux systèmes linéaires. On dit que $(S_1)$ et $(S_2)$ sont \textbf{équivalents} lorsqu'ils ont le même ensemble de solutions. On note cette relation
+\[ (S_1) \iff (S_2). \]
+\end{defn}
+
+Pour résoudre un système linéaire, on cherche à le transformer en un système équivalent dont la résolution est plus simple.
+
+% [R125]
+\begin{defn}{Opérations élémentaires sur les lignes d'un système}{R125}
+Soient $(S)$ un système linéaire de $n$ équations, $i, j \in \intn{1}{n}$ et $\lambda \in \K$. On appelle \textbf{opération élémentaire} sur les lignes de $(S)$ chacune des opérations suivantes :
+\begin{itemize}
+\item l'échange des lignes $L_i$ et $L_j$, avec $i \neq j$, noté $L_i \leftrightarrow L_j$ ;
+\item la multiplication de la ligne $L_i$ par $\lambda \neq 0$, notée $L_i \leftarrow \lambda L_i$ ;
+\item l'addition à la ligne $L_i$ de la ligne $L_j$ multipliée par $\lambda$, avec $i \neq j$, notée $L_i \leftarrow L_i + \lambda L_j$.
+\end{itemize}
+\end{defn}
+
+% [R126]
+\begin{prop}{Les opérations élémentaires donnent un système équivalent}{R126}
+Soient $(S)$ un système linéaire et $(\widetilde{S})$ un système obtenu à partir de $(S)$ par une opération élémentaire sur les lignes. Alors $(S)$ et $(\widetilde{S})$ sont équivalents.
+\end{prop}
+
+\principe{L'échange de deux lignes ne change rien. Pour les autres opérations, toute solution de $(S)$ vérifie $(\widetilde{S})$. Chaque opération peut être défaite par une opération élémentaire, ce qui donne la réciproque.}
+\renvoipreuve{R126}
+
+% [R127]
+\begin{encadre}{Remarque}
+En combinant les opérations élémentaires, on voit qu'il est possible de remplacer une ligne $L_i$ par une combinaison linéaire de lignes, \emph{pourvu que la ligne $L_i$ figure dans cette combinaison}.
+\end{encadre}
+
+\subsubsection{Substitution}
+
+% [R128]
+Un système peut se résoudre par substitution ; en pratique, cette méthode n'est utilisée que pour des systèmes très simples.
+
+\renvoimethode{R128}{Résolution par substitution}
+
+\renvoiexemple{R128}{Système de deux équations résolu par substitution}
+
+% [R129]
+\begin{encadre}{Mise en garde}
+Préférez le pivot à la substitution. Les systèmes linéaires se résolvent au moyen de l'\textbf{algorithme du pivot}. On peut ne pas trop l'aimer au début, mais on comprend vite à l'usage que les substitutions sont une mauvaise méthode de résolution.
+\end{encadre}
+
+\subsection{Systèmes triangulaires et échelonnés}
+
+\subsubsection{Systèmes triangulaires}
+
+% [R130]
+\begin{defn}{Système triangulaire supérieur}{R130}
+Soit $(S)$ un système linéaire de $n$ équations à $n$ inconnues, de coefficients $a_{i,j}$. On dit que $(S)$ est \textbf{triangulaire supérieur} lorsque
+\[ \forall (i,j) \in \intn{1}{n}^2, \quad \big( i > j \implies a_{i,j} = 0 \big). \]
+Il s'écrit alors sous la forme
+\[ (S) \; \left\{ \begin{array}{ccccccccc}
+a_{1,1}x_1 & + & a_{1,2}x_2 & + & \cdots & + & a_{1,n}x_n & = & b_1 \\
+ & & a_{2,2}x_2 & + & \cdots & + & a_{2,n}x_n & = & b_2 \\
+ & & & & \ddots & & \vdots & & \vdots \\
+ & & & & & & a_{n,n}x_n & = & b_n.
+\end{array} \right. \]
+Plus généralement, un système linéaire est dit \textbf{triangulaire} lorsque sa matrice l'est.
+\end{defn}
+
+% [R131]
+\begin{encadre}{Remarque}
+On définit de façon analogue les systèmes \textbf{triangulaires inférieurs}.
+\end{encadre}
+
+% [R132]
+\begin{thm}{Solution unique d'un système triangulaire}{R132}
+Soit $(S)$ un système triangulaire de $n$ équations à $n$ inconnues. Alors $(S)$ possède une unique solution si et seulement si tous ses coefficients diagonaux sont non nuls.
+\end{thm}
+
+\principe{Si les coefficients diagonaux sont non nuls, la matrice triangulaire du système est inversible, et un système de matrice inversible a une unique solution.}
+\renvoipreuve{R132}
+
+% [R133]
+Un tel système se résout par remontée.
+
+\renvoimethode{R133}{Résoudre un système triangulaire par remontée}
+
+\subsubsection{Systèmes échelonnés}
+
+% [R134]
+\begin{defn}{Système échelonné}{R134}
+Soit $(S)$ un système linéaire de $n$ équations à $p$ inconnues. On dit que $(S)$ est \textbf{échelonné} lorsque le nombre de coefficients nuls commençant une ligne croît strictement d'une ligne à la suivante, jusqu'à ce qu'il ne reste que des lignes à premier membre nul.
+
+En renumérotant au besoin les inconnues, il existe alors $r \in \N$, avec $0 \leqslant r \leqslant \min(n,p)$, tel que $(S)$ s'écrive
+\[ (S) \; \left\{ \begin{array}{rcl}
+a_{1,1}x_1 + a_{1,2}x_2 + \cdots + a_{1,r}x_r + \cdots + a_{1,p}x_p & = & b_1 \\
+a_{2,2}x_2 + \cdots + a_{2,r}x_r + \cdots + a_{2,p}x_p & = & b_2 \\
+\ddots \qquad\qquad \vdots \qquad & & \vdots \\
+a_{r,r}x_r + \cdots + a_{r,p}x_p & = & b_r \\
+0 & = & b_{r+1} \\
+ & \vdots & \\
+0 & = & b_n
+\end{array} \right. \]
+où les coefficients $a_{1,1}, a_{2,2}, \ldots, a_{r,r}$ sont non nuls. Les $r$ premières équations sont les \textbf{équations principales}, les $n-r$ dernières sont les \textbf{équations auxiliaires} (ou de compatibilité).
+\end{defn}
+
+% [R135]
+\begin{defn}{Système échelonné réduit}{R135}
+Soit $(S)$ un système échelonné. On dit que $(S)$ est \textbf{échelonné réduit} lorsque, de plus :
+\begin{itemize}
+\item le premier coefficient non nul d'une ligne vaut $1$ ;
+\item et c'est le seul élément non nul de sa colonne.
+\end{itemize}
+\end{defn}
+
+% [R136]
+\begin{defn}{Pivots, inconnues principales, inconnues auxiliaires, rang}{R136}
+Soit $(S)$ un système échelonné écrit sous la forme de la définition~\ref{e:R134}.
+\begin{itemize}
+\item Les coefficients $a_{1,1}, \ldots, a_{r,r}$ sont appelés les \textbf{pivots}.
+\item Les inconnues $x_1, x_2, \ldots, x_r$ sont appelées les \textbf{inconnues principales}.
+\item Les inconnues $x_{r+1}, \ldots, x_p$ sont appelées les \textbf{inconnues auxiliaires}, ou variables auxiliaires, ou \textbf{paramètres}.
+\item L'entier $r$ s'appelle le \textbf{rang} du système $(S)$.
+\end{itemize}
+\end{defn}
+
+% [R137]
+\renvoiexemple{R137}{Système échelonné et système non échelonné}
+
+% [R138]
+\begin{thm}{Solutions d'un système échelonné}{R138}
+Soit $(S)$ un système échelonné de $n$ équations à $p$ inconnues, de rang $r$. Alors $(S)$ est compatible si et seulement si les $n-r$ équations auxiliaires sont vérifiées. Dans ce cas :
+\begin{itemize}
+\item $(S)$ possède une unique solution si et seulement si $r = p$ ;
+\item $(S)$ possède une infinité de solutions si et seulement si $r < p$.
+\end{itemize}
+\end{thm}
+
+% [R139]
+\renvoimethode{R139}{Résoudre un système échelonné}
+
+% [R140]
+\renvoiexemple{R140}{Trois systèmes échelonnés à quatre inconnues}
+
+% [R141]
+Les systèmes échelonnés réduits sont particulièrement simples à résoudre.
+
+\renvoiexemple{R141}{Système échelonné réduit à quatre inconnues}
+
+\subsubsection{Matrices échelonnées}
+
+% [R142]
+\begin{defn}{Matrice échelonnée, matrice échelonnée réduite}{R142}
+Soit $A \in \mathcal{M}_{n,p}(\K)$. On dit que $A$ est \textbf{échelonnée} lorsque le nombre de zéros commençant une ligne croît strictement ligne par ligne jusqu'à ce qu'il ne reste plus que des zéros.
+
+On dit que $A$ est \textbf{échelonnée réduite} lorsque, de plus :
+\begin{itemize}
+\item le premier coefficient non nul d'une ligne (non nulle) vaut $1$ ;
+\item et c'est le seul élément non nul de sa colonne.
+\end{itemize}
+\end{defn}
+
+% [R143]
+\renvoiexemple{R143}{Formes échelonnée et échelonnée réduite d'une matrice $6 \times 7$}
+
+\subsection{Méthode du pivot de Gauss}
+
+\subsubsection{Algorithme du pivot}
+
+% [R144]
+\begin{encadre}{Remarque}
+Le principe du pivot de Gauss est, par opérations élémentaires sur les lignes, de transformer le système $(S)$ en un système plus simple à résoudre.
+\end{encadre}
+
+% [R145]
+\begin{thm}{Tout système linéaire équivaut à un système échelonné}{R145}
+Tout système de $n$ équations linéaires à $p$ inconnues est équivalent à un système échelonné.
+\end{thm}
+
+% [R146]
+\renvoimethode{R146}{Algorithme du pivot de Gauss}
+
+% [R147]
+\begin{encadre}{Remarque}
+Conseils pratiques pour le pivot :
+\begin{enumerate}
+\item on n'effectue une permutation des inconnues que lorsque c'est indispensable : on travaille d'abord sur les lignes ;
+\item il peut être commode d'encadrer les pivots successifs ;
+\item on arrête l'algorithme de Gauss dès qu'apparaît une équation auxiliaire incompatible.
+\end{enumerate}
+\end{encadre}
+
+% [R148]
+\begin{encadre}{Remarque}
+Dans certains cas, il peut s'avérer plus efficace de ne pas suivre scrupuleusement la méthode du pivot de Gauss lors de la résolution d'un système linéaire, en raisonnant éventuellement par analyse-synthèse.
+\end{encadre}
+
+% [R149]
+\renvoimethode{R149}{Résoudre un système quelconque en deux étapes}
+
+% [R150]
+\renvoiexemple{R150}{Système $3 \times 3$ résolu par opérations élémentaires}
+
+% [R151]
+\renvoiexemple{R151}{Trois équations, quatre inconnues : échelonner, réduire, conclure}
+
+% [R152]
+\renvoiexemple{R152}{Système de quatre équations à trois inconnues}
+
+% [R153]
+\renvoiexemple{R153}{Trois équations, quatre inconnues, une inconnue libre}
+
+% [R154]
+\renvoiexemple{R154}{Quatre équations, quatre inconnues, deux inconnues libres}
+
+\subsubsection{Forme échelonnée réduite d'une matrice}
+
+% [R155]
+\begin{thm}{Existence et unicité de la forme échelonnée réduite}{R155}
+Soit $A \in \mathcal{M}_{n,p}(\K)$. Il existe une unique matrice échelonnée réduite $U$ obtenue à partir de $A$ par des opérations élémentaires sur les lignes.
+\end{thm}
+
+Ce théorème permet de se ramener par des opérations élémentaires à des matrices dont la structure est beaucoup plus simple : les matrices échelonnées réduites.
+
+\principe{L'unicité est admise. Pour l'existence, on applique l'algorithme de Gauss : choix d'un pivot, élimination sous le pivot, puis recommencement sur une sous-matrice ayant une colonne de moins. On multiplie ensuite les lignes pour avoir des pivots égaux à $1$, puis on élimine les termes situés au-dessus des pivots.}
+\renvoipreuve{R155}
+
+% [R156]
+\renvoiexemple{R156}{Mise sous forme échelonnée réduite d'une matrice $3 \times 4$}
+
+\subsubsection{Nombre de solutions et systèmes de Cramer}
+
+% [R157]
+\begin{thm}{Aucune solution, une seule ou une infinité}{R157}
+Un système d'équations linéaires à coefficients dans $\K$ n'a soit aucune solution, soit une unique solution, soit une infinité de solutions.
+\end{thm}
+
+\begin{encadre}{Vocabulaire}
+Un système linéaire qui n'a aucune solution est dit \textbf{incompatible}. En particulier, si l'on trouve deux solutions différentes à un système linéaire, alors on peut en trouver une infinité.
+\end{encadre}
+
+% [R158]
+\begin{thm}{Système homogène avec plus d'inconnues que d'équations}{R158}
+Tout système homogène d'équations linéaires dont le nombre d'inconnues est strictement plus grand que le nombre d'équations a une infinité de solutions.
+\end{thm}
+
+\principe{On se ramène à un système échelonné réduit, toujours homogène. Son rang est au plus le nombre d'équations, donc strictement inférieur au nombre d'inconnues.}
+\renvoipreuve{R158}
+
+% [R159]
+\renvoiexemple{R159}{Système homogène de quatre équations à cinq inconnues}
+
+% [R160]
+\begin{defn}{Système de Cramer}{R160}
+On appelle \textbf{système de Cramer} un système de $n$ équations linéaires à $n$ inconnues possédant une unique solution.
+\end{defn}
+
+On montrera que cela revient à dire que la matrice du système est inversible (théorème~\ref{e:R280}).
+
+% [R161]
+\begin{prop}{Système de Cramer et système triangulaire équivalent}{R161}
+Soit $(S)$ un système de $n$ équations linéaires à $n$ inconnues. Alors $(S)$ est de Cramer si et seulement si $(S)$ est équivalent à un système triangulaire à coefficients diagonaux tous non nuls.
+\end{prop}
+
+% [R162]
+\begin{thm}{Système de Cramer et système homogène associé}{R162}
+Soit $(S)$ un système de $n$ équations linéaires à $n$ inconnues, de système homogène associé $(S_0)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $(S)$ possède une unique solution, c'est-à-dire $(S)$ est de Cramer ;
+\item $(S_0)$ possède une unique solution.
+\end{enumerate}
+\end{thm}
+
+\subsection{Systèmes à paramètres}
+
+\subsubsection{Paramètres au second membre}
+
+% [R163]
+\renvoimethode{R163}{Résoudre un système à second membre paramétré}
+
+% [R164]
+\renvoiexemple{R164}{Système à trois paramètres au second membre}
+
+\subsubsection{Paramètres dans les coefficients}
+
+Lorsque les paramètres apparaissent au premier membre, on ne peut pas toujours être certain que les coefficients sont non nuls : il faut alors discuter plusieurs cas, en retardant au maximum cette discussion.
+
+% [R165]
+\renvoimethode{R165}{Résoudre un système à coefficients paramétrés}
+
+% [R166]
+\renvoiexemple{R166}{Système homogène $3 \times 3$ à paramètre $m$}
+
+\subsection{Interprétation géométrique}
+
+\subsubsection{Droites du plan}
+
+Le plan est muni d'un repère orthonormal $(O, \vec{\imath}, \vec{\jmath})$.
+
+% [R167]
+\begin{encadre}{Remarque}
+Toute droite $\mathcal{D}$ du plan possède une équation de la forme $ax + by + c = 0$ avec $a, b, c \in \R$ et $(a,b) \neq (0,0)$. On peut aussi l'écrire $ax + by = e$, avec $e \in \R$ : c'est une équation linéaire d'inconnues $x$ et $y$. Par exemple, $2x + 3y = 6$ est une équation linéaire, alors que $2x + y^2 = 1$, $y = \sin(x)$ et $x = \sqrt{y}$ n'en sont pas.
+\end{encadre}
+
+% [R168]
+\begin{propriete}{Vecteur normal à une droite du plan}{R168}
+Soit $\mathcal{D}$ la droite d'équation $ax + by + c = 0$, avec $a, b, c \in \R$ et $(a,b) \neq (0,0)$. Alors le vecteur $\vec{n}$ de coordonnées $(a,b)$ est un vecteur \textbf{normal} à $\mathcal{D}$.
+\end{propriete}
+
+\principe{On fixe un point $A$ de $\mathcal{D}$, et on traduit l'équation en la nullité du produit scalaire $\vec{n} \cdot \overrightarrow{AM}$.}
+\renvoipreuve{R168}
+
+% [R169]
+\begin{encadre}{Remarque}
+Un petit principe important de géométrie analytique plane : alors que la droite $\mathcal{D}$ d'équation $ax + by + c = 0$ est orthogonale au vecteur $\vec{n}$ de coordonnées $(a,b)$, elle est \textbf{dirigée} par le vecteur de coordonnées $(-b,a)$.
+\end{encadre}
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/calcul-matriciel-4-p7-1.jpg}\end{center}
+\begin{center}\textit{Les vecteurs de coordonnées $(a,b)$ et $(-b,a)$ sont orthogonaux.}\end{center}
+
+% [R170]
+\begin{propriete}{Intersection de deux droites du plan : trois cas}{R170}
+Soient $a, b, c, a', b', c' \in \R$ avec $(a,b) \neq (0,0)$ et $(a',b') \neq (0,0)$, et $\mathcal{D}$, $\mathcal{D}'$ les droites d'équations respectives $ax + by = c$ et $a'x + b'y = c'$. L'ensemble des solutions du système
+\[ (S) \; \left\{ \begin{array}{rcl} ax + by & = & c \\ a'x + b'y & = & c' \end{array} \right. \]
+est géométriquement l'intersection $\mathcal{D} \cap \mathcal{D}'$ :
+\begin{itemize}
+\item si $\mathcal{D}$ et $\mathcal{D}'$ sont sécantes, c'est un point : $(S)$ a une unique solution ;
+\item si $\mathcal{D}$ et $\mathcal{D}'$ sont parallèles distinctes, c'est l'ensemble vide : $(S)$ n'a pas de solution ;
+\item si $\mathcal{D}$ et $\mathcal{D}'$ sont confondues, c'est une droite : $(S)$ a une infinité de solutions.
+\end{itemize}
+\end{propriete}
+
+% [R171]
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/systeme-3-p2-1.jpg}\end{center}
+\begin{center}\textit{Droites $D_1$ et $D_2$ sécantes, parallèles distinctes, confondues.}\end{center}
+
+\subsubsection{Plans de l'espace}
+
+L'espace est muni d'un repère orthonormal $(O, \vec{\imath}, \vec{\jmath}, \vec{k})$.
+
+% [R172]
+\begin{propriete}{Équation d'un plan de l'espace et vecteur normal}{R172}
+Tout plan $\mathcal{P}$ de l'espace possède une équation de la forme $ax + by + cz + d = 0$ avec $a, b, c, d \in \R$ et $(a,b,c) \neq (0,0,0)$. Le vecteur de coordonnées $(a,b,c)$ est un vecteur \textbf{normal} à $\mathcal{P}$.
+\end{propriete}
+
+\principe{On raisonne comme pour les droites du plan, avec le produit scalaire $\vec{n} \cdot \overrightarrow{AM}$ où $A$ est un point de $\mathcal{P}$.}
+\renvoipreuve{R172}
+
+% [R173]
+\begin{propriete}{Intersection de deux plans : trois cas}{R173}
+Soient $a, b, c, d, a', b', c', d' \in \R$ avec $(a,b,c) \neq (0,0,0)$ et $(a',b',c') \neq (0,0,0)$, et $\mathcal{P}$, $\mathcal{P}'$ les plans d'équations respectives $ax+by+cz = d$ et $a'x+b'y+c'z = d'$. L'ensemble des solutions du système
+\[ (S) \; \left\{ \begin{array}{rcl} ax + by + cz & = & d \\ a'x + b'y + c'z & = & d' \end{array} \right. \]
+est géométriquement l'intersection $\mathcal{P} \cap \mathcal{P}'$ :
+\begin{itemize}
+\item si $\mathcal{P} = \mathcal{P}'$ (plans confondus), c'est un plan : $(S)$ a une infinité de solutions ;
+\item si $\mathcal{P}$ et $\mathcal{P}'$ sont parallèles distincts, c'est l'ensemble vide : $(S)$ n'a pas de solution ;
+\item sinon, c'est-à-dire si $\mathcal{P}$ et $\mathcal{P}'$ sont sécants, c'est une droite : $(S)$ a une infinité de solutions.
+\end{itemize}
+\end{propriete}
+
+% [R174]
+\renvoiexemple{R174}{Deux plans parallèles distincts}
+
+% [R175]
+\renvoiexemple{R175}{Deux plans confondus}
+
+% [R176]
+\renvoiexemple{R176}{Deux plans sécants : droite paramétrée par $x$}
+
+% [R177]
+\renvoiexemple{R177}{Droite intersection de deux plans, point et vecteur directeur}
+
+% [R178]
+\begin{encadre}{Remarque}
+Du point de vue du nombre de solutions d'un système de deux équations de plans, il y a donc ou bien aucune solution, ou bien une infinité. Mais les deux cas d'infinité de solutions (plans confondus, plans sécants) sont très différents géométriquement : il semblerait que l'infinité de solutions soit plus grande pour des plans confondus (un plan) que pour des plans sécants (une droite). La suite du cours d'algèbre linéaire permettra de rendre rigoureuse cette impression.
+\end{encadre}
+
+% [R179]
+\begin{encadre}{Remarque}
+Avec une troisième équation $a''x + b''y + c''z = d''$, c'est-à-dire avec trois plans, une nouvelle possibilité apparaît : les trois plans peuvent se couper en un seul point (intersection de trois plans en position générale).
+\end{encadre}
+
+\subsubsection{Équations paramétriques et intersections}
+
+% [R180]
+\begin{defn}{Droite du plan : point et vecteur directeur}{R180}
+La droite $\mathcal{D}$ du plan passant par $M_0(x_0,y_0)$ et de \textbf{vecteur directeur} (non nul) $\vec{u}(\alpha,\beta)$ est l'ensemble des points $M(x,y)$ tels que
+\[ \exists t \in \R, \quad \overrightarrow{M_0M} = t\vec{u}, \]
+ce que l'on peut écrire aussi $M = M_0 + t\vec{u}$.
+\end{defn}
+
+% [R181]
+\begin{defn}{Droite de l'espace : point et vecteur directeur}{R181}
+La droite $\mathcal{D}$ de l'espace passant par $M_0(x_0,y_0,z_0)$ et de \textbf{vecteur directeur} (non nul) $\vec{u}(\alpha,\beta,\gamma)$ est l'ensemble des points $M(x,y,z)$ tels que
+\[ \exists t \in \R, \quad \overrightarrow{M_0M} = t\vec{u}, \]
+ce que l'on peut écrire aussi $M = M_0 + t\vec{u}$.
+\end{defn}
+
+% [R182]
+\begin{defn}{Plan de l'espace : point et deux vecteurs directeurs}{R182}
+Le plan $\mathcal{P}$ de l'espace passant par $M_0(x_0,y_0,z_0)$ et de couple de \textbf{vecteurs directeurs} (non colinéaires) $\vec{u}_1(\alpha_1,\beta_1,\gamma_1)$, $\vec{u}_2(\alpha_2,\beta_2,\gamma_2)$ est l'ensemble des points $M(x,y,z)$ tels que
+\[ \exists (t_1,t_2) \in \R^2, \quad \overrightarrow{M_0M} = t_1\vec{u}_1 + t_2\vec{u}_2. \]
+\end{defn}
+
+% [R183]
+\begin{propriete}{Équations paramétriques d'une droite, d'un plan}{R183}
+Avec les notations des définitions~\ref{e:R180}, \ref{e:R181} et~\ref{e:R182}, en traduisant les égalités vectorielles en coordonnées, on obtient les \textbf{systèmes d'équations paramétriques} :
+\begin{itemize}
+\item d'une droite du plan : $\left\{ \begin{array}{l} x = x_0 + \alpha t \\ y = y_0 + \beta t \end{array} \right.$ ;
+\item d'une droite de l'espace : $\left\{ \begin{array}{l} x = x_0 + \alpha t \\ y = y_0 + \beta t \\ z = z_0 + \gamma t \end{array} \right.$ ;
+\item d'un plan de l'espace : $\left\{ \begin{array}{l} x = x_0 + t_1\alpha_1 + t_2\alpha_2 \\ y = y_0 + t_1\beta_1 + t_2\beta_2 \\ z = z_0 + t_1\gamma_1 + t_2\gamma_2. \end{array} \right.$
+\end{itemize}
+\end{propriete}
+
+% [R184]
+\renvoimethode{R184}{Passer des équations paramétriques aux équations cartésiennes}
+
+% [R185]
+\renvoiexemple{R185}{Équation du plan passant par trois points}
+
+% [R186]
+\renvoimethode{R186}{Déterminer l'intersection de deux plans}
+
+% [R187]
+\renvoiexemple{R187}{Intersection de deux plans donnés par leurs équations}
+
+% [R188]
+\renvoimethode{R188}{Déterminer l'intersection d'une droite et d'un plan}

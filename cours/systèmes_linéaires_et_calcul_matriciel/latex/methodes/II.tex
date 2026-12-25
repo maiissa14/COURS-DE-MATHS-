@@ -1,0 +1,24 @@
+\partieannexe{II}{Produit matriciel et transposition}
+
+% [R42]
+\begin{methode}{Effectuer un produit de deux matrices}{R42}
+\seraccrocheA{II.A.1}
+\Pour calculer le produit $C = AB$, avec $A \in \mathcal{M}_{n,p}(\K)$ et $B \in \mathcal{M}_{p,q}(\K)$.
+
+Avant tout, on vérifie que les dimensions sont compatibles : $A$ doit avoir autant de colonnes que $B$ a de lignes. Le produit est alors une matrice $C = (c_{i,j}) \in \mathcal{M}_{n,q}(\K)$.
+\begin{enumerate}
+\item On dispose le calcul comme ci-dessous, $B$ au-dessus et à droite de $A$ :
+\[
+\begin{array}{rl}
+ & \begin{pmatrix} \cdot & \cdot & \times \\ \cdot & \cdot & \times \\ \cdot & \cdot & \times \\ \cdot & \cdot & \times \end{pmatrix} \leftarrow B \\[9mm]
+A \rightarrow \begin{pmatrix} \cdot & \cdot & \cdot & \cdot \\ \times & \times & \times & \times \\ \cdot & \cdot & \cdot & \cdot \end{pmatrix} &
+\begin{pmatrix} \cdot & \cdot & \vert \\ - & - & c_{i,j} \\ \cdot & \cdot & \cdot \end{pmatrix} \leftarrow AB
+\end{array}
+\]
+\item On calcule l'un après l'autre les $n \times q$ coefficients de $C$ : le coefficient $c_{i,j}$ est le résultat du produit de la $i$-ème ligne de $A$ (située à gauche du coefficient cherché) par la $j$-ème colonne de $B$ (située au-dessus).
+\item Pour cela, on multiplie le premier coefficient de la ligne par le premier coefficient de la colonne ($a_{i,1} \times b_{1,j}$), on ajoute le produit du deuxième coefficient de la ligne par le deuxième coefficient de la colonne ($a_{i,2} \times b_{2,j}$), et ainsi de suite :
+\[
+c_{i,j} = \sum_{k=1}^{p} a_{i,k} b_{k,j} = a_{i,1} b_{1,j} + \dots + a_{i,k} b_{k,j} + \dots + a_{i,p} b_{p,j}.
+\]
+\end{enumerate}
+\end{methode}

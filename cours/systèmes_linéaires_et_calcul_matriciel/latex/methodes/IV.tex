@@ -1,0 +1,250 @@
+\partieannexe{IV}{Résolution des systèmes linéaires}
+
+% [R128]
+\begin{methode}{Résolution par substitution}{R128}
+\seraccrocheA{IV.A.2}
+\Pour résoudre un système très simple.
+
+Soit $(S)$ un système de $n$ équations linéaires à $p$ inconnues.
+\begin{enumerate}
+\item On résout l'une des équations en l'une des inconnues : par exemple, $(L_n)$ permet d'exprimer $x_p$ en fonction de $x_1, \ldots, x_{p-1}$ (lorsque le coefficient de $x_p$ dans $(L_n)$ est non nul).
+\item On remplace alors $x_p$ par cette expression dans les autres équations.
+\item On résout le système obtenu, puis on reporte les valeurs trouvées dans l'expression de $x_p$.
+\end{enumerate}
+En pratique, cette méthode n'est utilisée que pour des systèmes très simples, lorsque $n$ et $p$ sont inférieurs ou égaux à $2$.
+\end{methode}
+
+% [R133]
+\begin{methode}{Résoudre un système triangulaire par remontée}{R133}
+\seraccrocheA{IV.B.1}
+\Pour résoudre un système triangulaire à coefficients diagonaux non nuls.
+
+Soit
+\[ (S) \; \left\{ \begin{array}{rcl}
+a_{1,1}x_1 + a_{1,2}x_2 + \cdots + a_{1,k}x_k + \cdots + a_{1,n}x_n & = & b_1 \\
+a_{2,2}x_2 + \cdots + a_{2,k}x_k + \cdots + a_{2,n}x_n & = & b_2 \\
+\ddots \qquad \vdots \qquad & & \vdots \\
+a_{i,i}x_i + \cdots + a_{i,n}x_n & = & b_i \\
+\ddots \qquad \vdots \qquad & & \vdots \\
+a_{n,n}x_n & = & b_n
+\end{array} \right. \]
+avec des coefficients diagonaux non nuls. D'après le théorème~\ref{e:R132}, il admet une unique solution. On procède par \textbf{remontée} :
+\begin{enumerate}
+\item on résout la dernière équation : $x_n = \dfrac{b_n}{a_{n,n}}$ ;
+\item on remonte à l'avant-dernière en substituant à $x_n$ sa valeur : c'est alors une équation du premier degré en $x_{n-1}$, que l'on résout ;
+\item on remonte à la $(n-2)$-ième équation en substituant aux inconnues $x_n$ et $x_{n-1}$ les valeurs obtenues, etc.
+\end{enumerate}
+\end{methode}
+
+% [R139]
+\begin{methode}{Résoudre un système échelonné}{R139}
+\seraccrocheA{IV.B.2}
+\Pour résoudre un système échelonné de $n$ équations à $p$ inconnues, de rang $r$.
+
+Les rôles des équations principales $(L_1), \ldots, (L_r)$ et des équations auxiliaires (ou de compatibilité) $(L_{r+1}), \ldots, (L_n)$ sont bien distincts.
+\begin{itemize}
+\item S'il y a au moins une équation auxiliaire non vérifiée, le système n'a pas de solution : $\mathcal{S} = \varnothing$.
+\item Si toutes les équations auxiliaires sont satisfaites, le système est compatible. Il y a deux cas.
+\begin{itemize}
+\item Le système est de rang maximal $p$. Il n'y a pas d'inconnue auxiliaire. Le système est équivalent à un système triangulaire $p \times p$ à coefficients diagonaux non nuls. On résout donc par remontée et on obtient une unique solution.
+\item Le système est de rang strictement inférieur à $p$. Il y a $p - r$ inconnues auxiliaires. L'ensemble des solutions est infini et paramétré par ces $p-r$ inconnues libres. On les passe au second membre et on résout en fonction de ces paramètres, par remontée, le système triangulaire $r \times r$ à coefficients diagonaux non nuls.
+\end{itemize}
+\end{itemize}
+\end{methode}
+
+% [R146]
+\begin{methode}{Algorithme du pivot de Gauss}{R146}
+\seraccrocheA{IV.C.1}
+\Pour échelonner un système linéaire, puis le résoudre.
+
+Le nombre d'équations et le nombre d'inconnues n'ont pas d'importance : c'est le principe de l'algorithme qu'il faut comprendre et retenir.
+
+\textbf{Présentation figurée.} Sur un système de trois équations à cinq inconnues, chaque $\bullet$ représente un coefficient, éventuellement nul :
+\[ \left\{ \begin{array}{ccccccc}
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet
+\end{array} \right. \]
+
+\textbf{Étape 1.} On choisit dans le système un coefficient non nul, noté $\checkmark$, appelé \textbf{pivot} (si tous les coefficients sont nuls, le système est résolu). S'il n'y est pas déjà, on peut toujours placer ce pivot en position $(1,1)$ en permutant deux équations ($L_i \leftrightarrow L_j$) et/ou deux inconnues. Par exemple,
+\[ \left\{ \begin{array}{ccccccc}
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \checkmark & \bullet & \bullet & \bullet & = & \bullet
+\end{array} \right.
+\quad \text{devient} \quad
+\left\{ \begin{array}{ccccccc}
+\checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+\bullet & \bullet & \bullet & \bullet & \bullet & = & \bullet
+\end{array} \right. \]
+Dans la mesure du possible, on privilégie un pivot égal à $1$ : les calculs ultérieurs s'en trouvent simplifiés.
+
+\textbf{Étape 2.} Grâce au pivot, on annule par des opérations $L_i \leftarrow L_i + \lambda_i L_1$ tous les coefficients de la première colonne situés sous le pivot. Si une ligne nulle apparaît à cette étape, on la supprime.
+
+\textbf{Reprise des étapes 1 et 2.} On reprend les étapes 1 et 2 avec le sous-système obtenu par oubli de la ligne $1$, et on recommence. Le résultat final est appelé une \textbf{forme échelonnée} du système :
+\[ \left\{ \begin{array}{ccccccc}
+\checkmark & \bullet & \bullet & \bullet & \bullet & = & \bullet \\
+ & \checkmark & \bullet & \bullet & \bullet & = & \bullet \\
+ & & \checkmark & \bullet & \bullet & = & \bullet
+\end{array} \right. \]
+
+\textbf{Remontée.} On annule à présent tous les coefficients situés au-dessus des symboles $\checkmark$, par des opérations $L_i \leftarrow L_i + \lambda_i L_j$ utilisant les pivots :
+\[ \left\{ \begin{array}{ccccccc}
+\checkmark & \bullet & & \bullet & \bullet & = & \bullet \\
+ & \checkmark & & \bullet & \bullet & = & \bullet \\
+ & & \checkmark & \bullet & \bullet & = & \bullet
+\end{array} \right.
+\quad \text{puis} \quad
+\left\{ \begin{array}{ccccccc}
+\checkmark & & & \bullet & \bullet & = & \bullet \\
+ & \checkmark & & \bullet & \bullet & = & \bullet \\
+ & & \checkmark & \bullet & \bullet & = & \bullet
+\end{array} \right. \]
+Sur cet exemple, on peut exprimer les inconnues $1$, $2$ et $3$ en fonction des inconnues $4$ et $5$, ce qui achève la résolution.
+
+% [R146]
+\textbf{Écriture générale.} Soit
+\[ (S) \; \left\{ \begin{array}{c}
+a_{1,1}x_1 + a_{1,2}x_2 + \cdots + a_{1,j}x_j + \cdots + a_{1,p}x_p = b_1 \\
+\vdots \\
+a_{i,1}x_1 + a_{i,2}x_2 + \cdots + a_{i,j}x_j + \cdots + a_{i,p}x_p = b_i \\
+\vdots \\
+a_{n,1}x_1 + a_{n,2}x_2 + \cdots + a_{n,j}x_j + \cdots + a_{n,p}x_p = b_n.
+\end{array} \right. \]
+\begin{itemize}
+\item Si tous les coefficients devant $x_1$ sont nuls, l'inconnue $x_1$ n'intervient pas dans l'écriture du système. On résout alors le système $(\widetilde{S})$, qui a la même écriture que $(S)$, mais que l'on voit comme un système à seulement $p-1$ inconnues $x_2, \ldots, x_p$. Les solutions de $(S)$ sont alors les $p$-listes
+\[ (x_1, x_2, \ldots, x_p) \quad \text{avec } x_1 \in \K \text{ et } (x_2, \ldots, x_p) \text{ solution de } (\widetilde{S}). \]
+\item Si au moins l'un des coefficients devant $x_1$ est non nul, on en choisit un, que l'on appelle pivot.
+\begin{itemize}
+\item En notant $i_0$ l'indice de la ligne où se trouve le pivot choisi et en réalisant l'échange $L_{i_0} \leftrightarrow L_1$, on obtient un système équivalent à $(S)$ où le pivot est le coefficient devant $x_1$ à la première ligne :
+\[ \left\{ \begin{array}{rcl}
+\boxed{\tilde{a}_{1,1}}\, x_1 + \tilde{a}_{1,2}x_2 + \cdots + \tilde{a}_{1,p}x_p & = & \tilde{b}_1 \\
+\tilde{a}_{2,1}x_1 + \cdots + \tilde{a}_{2,p}x_p & = & \tilde{b}_2 \\
+ & \vdots & \\
+\tilde{a}_{n,1}x_1 + \cdots + \tilde{a}_{n,p}x_p & = & \tilde{b}_n.
+\end{array} \right. \]
+\item On utilise la première ligne pour éliminer l'inconnue $x_1$ dans les autres, en réalisant les transvections suivantes (peu importe l'ordre) :
+\[ \forall i \in \intn{2}{n}, \quad L_i \leftarrow L_i - \frac{\tilde{a}_{i,1}}{\tilde{a}_{1,1}} L_1. \]
+On obtient un système équivalent à $(S)$ de la forme
+\[ \left\{ \begin{array}{rcl}
+\hat{a}_{1,1}x_1 + \hat{a}_{1,2}x_2 + \cdots + \hat{a}_{1,p}x_p & = & \hat{b}_1 \\
+\hat{a}_{2,2}x_2 + \cdots + \hat{a}_{2,p}x_p & = & \hat{b}_2 \\
+ & \vdots & \\
+\hat{a}_{n,2}x_2 + \cdots + \hat{a}_{n,p}x_p & = & \hat{b}_n.
+\end{array} \right. \]
+\item On voit apparaître une équation linéaire
+\[ (E) : \hat{a}_{1,1}x_1 + \cdots + \hat{a}_{1,p}x_p = \hat{b}_1 \]
+et un système à $p-1$ inconnues formé par les $n-1$ dernières lignes :
+\[ (\hat{S}) \; \left\{ \begin{array}{rcl}
+\hat{a}_{2,2}x_2 + \cdots + \hat{a}_{2,p}x_p & = & \hat{b}_2 \\
+ & \vdots & \\
+\hat{a}_{n,2}x_2 + \cdots + \hat{a}_{n,p}x_p & = & \hat{b}_n.
+\end{array} \right. \]
+La résolution de $(\hat{S})$ mène à celle de $(S)$. En effet, une $p$-liste $(x_1, \ldots, x_p)$ est solution de $(S)$ si, et seulement si, $(x_2, \ldots, x_p)$ est solution de $(\hat{S})$ et $(x_1, \ldots, x_p)$ est solution de $(E)$. Plus précisément, comme $\hat{a}_{1,1}$ est non nul, à chaque solution $(x_2, \ldots, x_p)$ de $(\hat{S})$ correspond une unique solution de $(S)$, qui est la $p$-liste
+\[ (*) \qquad \Big( \frac{1}{\hat{a}_{1,1}} \big( \hat{b}_1 - \hat{a}_{1,2}x_2 - \cdots - \hat{a}_{1,p}x_p \big), x_2, \ldots, x_p \Big). \]
+L'ensemble des solutions de $(S)$ est donc l'ensemble des $p$-listes de la forme $(*)$, avec $(x_2, \ldots, x_p)$ solution de $(\hat{S})$. \etapeajoutee
+\item Il s'agit désormais de résoudre le système $(\hat{S})$ : pour cela, on itère le processus précédent.
+\end{itemize}
+\end{itemize}
+
+% [R146]
+\textbf{Version avec pivot total.} Soit $(S)$ un système de $n$ équations à $p$ inconnues, à coefficients non tous nuls. La méthode du pivot de Gauss permet dans tous les cas de ramener sa résolution à celle d'un système échelonné.
+\begin{enumerate}
+\item On repère un coefficient non nul $a_{i,j}$, appelé pivot ; il existe par hypothèse.
+\item Par échange de lignes et éventuellement permutation des inconnues, on ramène le pivot en première position. On obtient, avec $a^{(1)}_{1,1} \neq 0$ :
+\[ (S) \iff (S^{(1)}) \; \left\{ \begin{array}{rcl}
+a^{(1)}_{1,1}x_1 + a^{(1)}_{1,2}x_2 + \cdots + a^{(1)}_{1,p}x_p & = & b^{(1)}_1 \quad (L_1) \\
+a^{(1)}_{2,1}x_1 + a^{(1)}_{2,2}x_2 + \cdots + a^{(1)}_{2,p}x_p & = & b^{(1)}_2 \\
+ & \vdots & \\
+a^{(1)}_{n,1}x_1 + a^{(1)}_{n,2}x_2 + \cdots + a^{(1)}_{n,p}x_p & = & b^{(1)}_n.
+\end{array} \right. \]
+\item On élimine l'inconnue $x_1$ du système $(S^{(1)})$ au moyen d'opérations élémentaires avec la ligne du pivot, par exemple en effectuant pour $i \in \intn{2}{n}$ l'opération $L_i \leftarrow L_i - \dfrac{a^{(1)}_{i,1}}{a^{(1)}_{1,1}} L_1$. On se ramène ainsi à
+\[ (S) \iff \left\{ \begin{array}{rcl}
+a^{(1)}_{1,1}x_1 + a^{(1)}_{1,2}x_2 + \cdots + a^{(1)}_{1,p}x_p & = & b^{(1)}_1 \quad (L_1) \\
+a^{(2)}_{2,2}x_2 + \cdots + a^{(2)}_{2,p}x_p & = & b^{(2)}_2 \\
+ & \vdots & \\
+a^{(2)}_{n,2}x_2 + \cdots + a^{(2)}_{n,p}x_p & = & b^{(2)}_n
+\end{array} \right. \]
+et on note $(S^{(2)})$ le système formé des $n-1$ dernières équations.
+\item Si le système $(S^{(2)})$ a tous ses coefficients nuls, le système est échelonné ; sinon, on applique à $(S^{(2)})$ la procédure ci-dessus à partir de la première étape, et ainsi de suite.
+\end{enumerate}
+\end{methode}
+
+% [R149]
+\begin{methode}{Résoudre un système quelconque en deux étapes}{R149}
+\seraccrocheA{IV.C.1}
+\Pour résoudre un système linéaire quelconque.
+
+On se demande d'abord si des opérations élémentaires évidentes sur les lignes permettent de trouver un système équivalent beaucoup plus simple. Sinon, et dans tous les cas, la résolution de $(S)$ s'effectue en deux étapes :
+\begin{enumerate}
+\item la méthode du pivot de Gauss permet de se ramener, par opérations élémentaires sur les lignes, à un système échelonné ;
+\item on résout alors ce système échelonné.
+\end{enumerate}
+\end{methode}
+
+% [R163]
+\begin{methode}{Résoudre un système à second membre paramétré}{R163}
+\seraccrocheA{IV.D.1}
+\Pour résoudre et discuter un système dont les paramètres sont au second membre.
+
+\begin{enumerate}
+\item On applique à la lettre le pivot de Gauss pour se ramener à un système échelonné de rang $r$.
+\item La résolution des systèmes échelonnés guide ensuite la discussion.
+\begin{itemize}
+\item Si $r = n$, le système a une unique solution si $n = p$, une infinité de solutions si $n < p$. Ces solutions dépendent des valeurs des paramètres.
+\item Si $r < n$, il y a $n - r$ équations de compatibilité $b_{r+1} = 0, \ldots, b_n = 0$. Comme les seconds membres $b_i$ dépendent des paramètres, il faut discuter selon la valeur de ceux-ci : $(S)$ n'a de solutions que si les relations de compatibilité sont vérifiées, donc pour certaines valeurs des paramètres.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R165]
+\begin{methode}{Résoudre un système à coefficients paramétrés}{R165}
+\seraccrocheA{IV.D.2}
+\Pour résoudre un système dont les paramètres sont dans les coefficients, en retardant au maximum la discussion.
+
+\begin{enumerate}
+\item Par opérations élémentaires sur les lignes, on triangularise le système. À la différence du pivot de Gauss, il se peut que les coefficients de la diagonale principale s'annulent pour certaines valeurs des paramètres.
+\item On distingue plusieurs cas pour les valeurs des paramètres, suivant qu'elles annulent ou non les coefficients de la diagonale principale.
+\end{enumerate}
+\end{methode}
+
+% [R184]
+\begin{methode}{Passer des équations paramétriques aux équations cartésiennes}{R184}
+\seraccrocheA{IV.E.3}
+\Pour obtenir des équations cartésiennes d'une droite du plan ou de l'espace, ou d'un plan de l'espace.
+
+\begin{enumerate}
+\item On considère le ou les paramètres $t$ (ou $t_1$, $t_2$) comme les inconnues du système d'équations paramétriques.
+\item On échelonne ce système par le pivot de Gauss.
+\end{enumerate}
+\begin{itemize}
+\item Pour une droite du plan, comme le vecteur directeur est non nul, le système est de rang $1$ : il admet une équation de compatibilité, qui est l'équation cartésienne de la droite.
+\item Pour une droite de l'espace, comme le vecteur directeur est non nul, le système est de rang $1$ : il admet deux équations de compatibilité, qui forment un système d'équations cartésiennes de la droite.
+\item Pour un plan de l'espace, comme les vecteurs directeurs sont non colinéaires, le système est de rang $2$ : il admet une équation de compatibilité, qui est l'équation cartésienne du plan.
+\end{itemize}
+\end{methode}
+
+% [R186]
+\begin{methode}{Déterminer l'intersection de deux plans}{R186}
+\seraccrocheA{IV.E.3}
+\Pour déterminer l'intersection de deux plans dont on connaît des équations cartésiennes.
+
+Un point $M(x,y,z)$ appartient à l'intersection des deux plans si et seulement si ses coordonnées vérifient le système linéaire formé des deux équations cartésiennes. On échelonne ce système.
+\begin{itemize}
+\item S'il est de rang $2$, l'intersection est une droite (on dit que les deux plans sont \textbf{sécants}).
+\item Sinon, les plans sont parallèles : l'intersection est vide ou est le plan commun.
+\end{itemize}
+\end{methode}
+
+% [R188]
+\begin{methode}{Déterminer l'intersection d'une droite et d'un plan}{R188}
+\seraccrocheA{IV.E.3}
+\Pour déterminer l'intersection d'une droite $\mathcal{D}$, donnée par un système d'équations cartésiennes, et d'un plan $\mathcal{P}$, donné par une équation.
+
+Un point $M(x,y,z)$ appartient à $\mathcal{P} \cap \mathcal{D}$ si et seulement si ses coordonnées vérifient le système linéaire formé des trois équations. On échelonne ce système.
+\begin{itemize}
+\item S'il est de rang $3$, l'intersection est un point.
+\item Sinon, l'intersection est l'ensemble vide ou la droite $\mathcal{D}$.
+\end{itemize}
+\end{methode}

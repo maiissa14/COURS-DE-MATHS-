@@ -1,0 +1,143 @@
+\partieannexe{VI}{Matrices inversibles}
+
+% [R259]
+\preuve{Proposition~\ref{e:R259}}{R259}
+Soit $A \in \mathcal{M}_n(\K)$ inversible. Soient $B, B' \in \mathcal{M}_n(\K)$ telles que $AB = BA = I_n$ et $AB' = B'A = I_n$. Alors, par associativité du produit matriciel :
+\[ B = B I_n = B(AB') = (BA)B' = I_n B' = B'. \]
+\finpreuve
+
+% [R261]
+\preuve{Une matrice inversible est carrée}{R261}
+Soient $A \in \mathcal{M}_{n,p}(\K)$ et $B \in \mathcal{M}_{p,n}(\K)$ telles que $AB = I_n$ et $BA = I_p$. D'après le résultat~\ref{e:R244} sur la trace d'un produit :
+\[ n = \operatorname{tr}(I_n) = \operatorname{tr}(AB) = \operatorname{tr}(BA) = \operatorname{tr}(I_p) = p. \]
+\finpreuve
+
+% [R270]
+\preuve{Proposition~\ref{e:R270}}{R270}
+Supposons $AC = BC$. On multiplie à droite par $C^{-1}$ : $(AC)C^{-1} = (BC)C^{-1}$. Par associativité du produit, $A(CC^{-1}) = B(CC^{-1})$, ce qui donne, par définition de l'inverse, $A I_n = B I_n$, d'où $A = B$.
+
+Supposons $CA = CB$. En multipliant à gauche par $C^{-1}$, on obtient de même $(C^{-1}C)A = (C^{-1}C)B$, c'est-à-dire $A = B$.
+\finpreuve
+
+% [R271]
+\preuve{Théorème~\ref{e:R271}}{R271}
+Par définition, $A$ étant inversible :
+\[ A A^{-1} = A^{-1} A = I_n. \]
+Donc, par définition de l'inversibilité, $A^{-1}$ est inversible d'inverse $A$.
+\finpreuve
+
+% [R272]
+\preuve{Proposition~\ref{e:R272}}{R272}
+Par associativité du produit :
+\[ (AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = A A^{-1} = I_n \]
+et
+\[ (B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1} I_n B = B^{-1}B = I_n. \]
+Donc $AB$ est inversible et $(AB)^{-1} = B^{-1}A^{-1}$.
+\finpreuve
+
+% [R274]
+\preuve{Propriété~\ref{e:R274}}{R274}
+\etapeajoutee
+
+On raisonne par récurrence sur $m$. Pour $m = 1$, le résultat est évident. Supposons-le vrai pour un entier $m \in \N^*$ et soient $A_1, \ldots, A_{m+1} \in \mathrm{GL}_n(\K)$. La matrice $A_1 \cdots A_m$ est inversible par hypothèse de récurrence. D'après la proposition~\ref{e:R272}, $(A_1 \cdots A_m) A_{m+1}$ est donc inversible et
+\[ (A_1 \cdots A_m A_{m+1})^{-1} = A_{m+1}^{-1} (A_1 \cdots A_m)^{-1} = A_{m+1}^{-1} A_m^{-1} \cdots A_1^{-1}. \]
+\finpreuve
+
+% [R275]
+\preuve{Corollaire~\ref{e:R275}}{R275}
+Le cas des puissances positives se déduit de la proposition~\ref{e:R272} par récurrence.
+\etapeajoutee
+
+Pour $k = 0$, $A^0 = I_n$ est inversible d'inverse $I_n = (A^{-1})^0$. Supposons que, pour un entier $k \in \N$, $A^k$ soit inversible d'inverse $(A^{-1})^k$. Alors $A^{k+1} = A^k A$ est un produit de matrices inversibles, donc est inversible, et
+\[ (A^{k+1})^{-1} = A^{-1} (A^k)^{-1} = A^{-1} (A^{-1})^k = (A^{-1})^{k+1}. \]
+
+On en tire, grâce au théorème~\ref{e:R271}, le cas des puissances négatives.
+\etapeajoutee
+
+Soit $k < 0$ et posons $p = -k$, de sorte que $A^k = (A^{-1})^p$. La matrice $A^{-1}$ est inversible d'inverse $A$. D'après le cas positif appliqué à $A^{-1}$, $(A^{-1})^p$ est inversible d'inverse $A^p$. Or $(A^{-1})^k = (A^{-1})^{-p} = \big( (A^{-1})^{-1} \big)^p = A^p$. Donc $A^k$ est inversible et $(A^k)^{-1} = (A^{-1})^k$.
+\finpreuve
+
+% [R277]
+\preuve{Théorème~\ref{e:R277}}{R277}
+D'après le résultat~\ref{e:R83} sur la transposée d'un produit :
+\[ (A^{-1})^{\top} A^{\top} = (A A^{-1})^{\top} = I_n^{\top} = I_n \quad \text{et} \quad A^{\top} (A^{-1})^{\top} = (A^{-1} A)^{\top} = I_n^{\top} = I_n. \]
+Donc $A^{\top}$ est inversible d'inverse $(A^{-1})^{\top}$.
+\finpreuve
+
+% [R279]
+\preuve{Proposition~\ref{e:R279}}{R279}
+Soit $X \in \mathcal{M}_{n,1}(\K)$.
+
+Supposons $AX = B$. En multipliant à gauche par $A^{-1}$, on a $A^{-1}(AX) = A^{-1}B$. D'autre part, par associativité, $A^{-1}(AX) = (A^{-1}A)X = I_n X = X$. On en déduit que $X = A^{-1}B$. D'où l'unicité.
+
+Réciproquement, si $X = A^{-1}B$, alors $AX = A(A^{-1}B) = (AA^{-1})B = I_n B = B$. D'où l'existence.
+\finpreuve
+
+% [R282]
+\preuve{Proposition~\ref{e:R282}}{R282}
+\textbf{(i) $\Rightarrow$ (ii).} Supposons $A \in \mathrm{GL}_n(\K)$. D'après la proposition~\ref{e:R279}, pour tout $Y \in \mathcal{M}_{n,1}(\K)$, le système $AX = Y$ possède une unique solution, qui est $A^{-1}Y$.
+
+\textbf{(ii) $\Rightarrow$ (i).} Supposons que, pour tout $Y \in \mathcal{M}_{n,1}(\K)$, le système linéaire $AX = Y$ possède une unique solution.
+
+Pour $i \in \intn{1}{n}$, notons $E_i$ la $i$-ème colonne de la matrice $I_n$. Par hypothèse, pour tout $i \in \intn{1}{n}$, il existe $X_i \in \mathcal{M}_{n,1}(\K)$ telle que $AX_i = E_i$. En notant $B$ la matrice carrée de taille $n$ dont les colonnes sont $X_1, \ldots, X_n$, on a (résultat~\ref{e:R69} sur les colonnes d'un produit)
+\[ AB = \begin{pmatrix} AX_1 & \cdots & AX_n \end{pmatrix} = \begin{pmatrix} E_1 & \cdots & E_n \end{pmatrix} = I_n. \]
+
+Prouvons alors que $BA = I_n$, ce qui donnera l'inversibilité de $A$ (et $A^{-1} = B$). En multipliant à droite par $A$ la relation $AB = I_n$, il vient $(AB)A = I_n A$, ce qui s'écrit aussi (à gauche par associativité, à droite car $I_n A = A = A I_n$)
+\[ A(BA) = A I_n \quad \text{ou encore} \quad A(BA - I_n) = 0_{n,n}. \]
+Chaque colonne de la matrice $BA - I_n$ est alors solution du système linéaire homogène
+\[ AX = 0_{n,1}. \]
+La colonne nulle étant également solution de ce système, on en déduit, par unicité de la solution (vraie par hypothèse), que les colonnes de $BA - I_n$ sont toutes nulles. On a donc $BA = I_n$.
+\finpreuve
+
+% [R284]
+\preuve{Théorème~\ref{e:R284}}{R284}
+Pour plus de clarté, supposons d'abord $L_1$ combinaison linéaire des lignes $L_2, \ldots, L_n$ de $A$. Ainsi, $L_1 = \displaystyle\sum_{k=2}^{n} \lambda_k L_k$ pour certains $\lambda_2, \ldots, \lambda_n \in \K$, donc
+\[ \begin{pmatrix} 1 & -\lambda_2 & \cdots & -\lambda_n \end{pmatrix} \times A = L_1 - \sum_{k=2}^{n} \lambda_k L_k = \begin{pmatrix} 0 & \cdots & 0 \end{pmatrix}. \]
+Or, si $A$ est inversible, on peut multiplier cette égalité par $A^{-1}$ à droite :
+\[ \begin{pmatrix} 1 & -\lambda_2 & \cdots & -\lambda_n \end{pmatrix} = \begin{pmatrix} 0 & \cdots & 0 \end{pmatrix}, \]
+mais il en découle que $1 = 0$. Conclusion : $A$ n'est pas inversible.
+
+\textbf{Cas d'une ligne quelconque et cas des colonnes.}
+\etapeajoutee
+
+Supposons que $L_i = \displaystyle\sum_{\substack{k=1 \\ k \neq i}}^{n} \lambda_k L_k$ avec $i \in \intn{1}{n}$. Soit $\Lambda \in \mathcal{M}_{1,n}(\K)$ la ligne dont le coefficient d'indice $i$ vaut $1$ et le coefficient d'indice $k$ vaut $-\lambda_k$ pour $k \neq i$. Alors $\Lambda A = L_i - \displaystyle\sum_{k \neq i} \lambda_k L_k = 0$. Si $A$ était inversible, en multipliant à droite par $A^{-1}$, on aurait $\Lambda = 0$, ce qui est faux. Donc $A$ n'est pas inversible.
+
+Supposons maintenant qu'une colonne de $A$ soit combinaison linéaire des autres colonnes. Alors une ligne de $A^{\top}$ est combinaison linéaire des autres lignes, donc $A^{\top}$ n'est pas inversible. D'après le théorème~\ref{e:R277}, $A$ n'est donc pas inversible.
+\finpreuve
+
+% [R289]
+\preuve{Proposition~\ref{e:R289}}{R289}
+\textbf{Première preuve.} On a tout d'abord
+\[ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \begin{pmatrix} a & b \\ c & d \end{pmatrix} = (ad - bc) I_2. \]
+\begin{itemize}
+\item Si $ad - bc \neq 0$, alors $A$ est inversible d'inverse $\dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
+\item Réciproquement, supposons par l'absurde que $ad - bc = 0$ et que $A$ est inversible. Alors :
+\[ \begin{aligned} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = I_2 \times \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} &= A^{-1} A \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \\ &= A^{-1} \times \underbrace{(ad - bc)}_{=\,0} I_2 = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}. \end{aligned} \]
+Donc $a = b = c = d = 0$, donc $A = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ n'est pas inversible : contradiction.
+\end{itemize}
+
+% [R290]
+\textbf{Deuxième preuve} (de la formule de l'inverse, par vérification directe). Supposons $ad - bc \neq 0$ et posons $B = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$. On vérifie que
+\[ AB = \frac{1}{ad - bc} \begin{pmatrix} ad - bc & -ab + ba \\ cd - dc & -cb + da \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \]
+De plus,
+\etapeajoutee
+\[ BA = \frac{1}{ad - bc} \begin{pmatrix} da - bc & db - bd \\ -ca + ac & -cb + ad \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \]
+Donc $A$ est inversible et $A^{-1} = B$.
+\finpreuve
+
+% [R291]
+\preuve{Propriété~\ref{e:R291} (démonstration hors programme PTSI et PT)}{R291}
+Pour toutes matrices
+\[ M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \quad N = \begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix} \in \mathcal{M}_2(\K), \]
+on a
+\[ MN = \begin{pmatrix} aa' + bc' & ab' + bd' \\ ca' + dc' & cb' + dd' \end{pmatrix}. \]
+Donc
+\[ \begin{aligned} \det(MN) &= (aa' + bc')(cb' + dd') - (ca' + dc')(ab' + bd') \\ &= (ac a'b' + ad a'd' + bc b'c' + bd c'd') - (ac a'b' + bc a'd' + ad b'c' + bd c'd') \\ &= ad a'd' + bc b'c' - bc a'd' - ad b'c' \\ &= (ad - bc)(a'd' - b'c') = \det(M) \det(N). \end{aligned} \]
+\finpreuve
+
+% [R294]
+\preuve{Théorème~\ref{e:R294}}{R294}
+Puisque $\begin{vmatrix} a & b \\ c & d \end{vmatrix} \neq 0$, la matrice $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ est inversible (proposition~\ref{e:R289}), donc le système étudié est de Cramer et son unique solution vaut :
+\[ \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} \begin{pmatrix} e \\ f \end{pmatrix} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \begin{pmatrix} e \\ f \end{pmatrix} = \frac{1}{ad - bc} \begin{pmatrix} ed - bf \\ af - ec \end{pmatrix}. \]
+On reconnaît $ed - bf = \begin{vmatrix} e & b \\ f & d \end{vmatrix}$ et $af - ec = \begin{vmatrix} a & e \\ c & f \end{vmatrix}$.
+\finpreuve

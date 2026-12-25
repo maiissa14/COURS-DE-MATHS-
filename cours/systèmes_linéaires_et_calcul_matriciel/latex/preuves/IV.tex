@@ -1,0 +1,150 @@
+\partieannexe{IV}{Résolution des systèmes linéaires}
+
+% [R126]
+\preuve{Proposition~\ref{e:R126}}{R126}
+\textbf{Première preuve.}
+
+Soient $(S)$ un système linéaire et $(\widetilde{S})$ un système obtenu à partir de $(S)$ par une opération élémentaire sur les lignes. Montrons que $(S)$ et $(\widetilde{S})$ ont les mêmes solutions.
+
+\begin{itemize}
+\item C'est évident si l'opération réalisée est un échange de deux lignes.
+\item Supposons que l'opération réalisée soit une transvection $L_i \leftarrow L_i + \lambda L_j$ (avec $\lambda \in \K$ et $i \neq j$).
+
+Montrons que toute solution $(x_1, \ldots, x_p)$ de $(S)$ est aussi solution de $(\widetilde{S})$. Toutes les équations de $(\widetilde{S})$, sauf éventuellement la $i$-ème, sont vérifiées, car ce sont les mêmes que celles de $(S)$. Quant à la $i$-ème équation de $(\widetilde{S})$, elle est également vérifiée car
+\[ \underbrace{a_{i,1}x_1 + \cdots + a_{i,p}x_p}_{=\, b_i} + \lambda \underbrace{(a_{j,1}x_1 + \cdots + a_{j,p}x_p)}_{=\, b_j} = b_i + \lambda b_j. \]
+
+Réciproquement, le point précédent donne que toute solution de $(\widetilde{S})$ est également solution de $(S)$, car on passe de $(\widetilde{S})$ à $(S)$ en appliquant la transvection $L_i \leftarrow L_i - \lambda L_j$.
+\item Le cas d'une dilatation $L_i \leftarrow \mu L_i$ (avec $\mu \neq 0$) se traite de la même manière. Soit $(x_1, \ldots, x_p)$ une solution de $(S)$. Les équations de $(\widetilde{S})$ autres que la $i$-ème sont celles de $(S)$, et la $i$-ème est vérifiée car
+\[ \mu (a_{i,1}x_1 + \cdots + a_{i,p}x_p) = \mu b_i. \]
+Réciproquement, on passe de $(\widetilde{S})$ à $(S)$ par la dilatation $L_i \leftarrow \frac{1}{\mu} L_i$, donc toute solution de $(\widetilde{S})$ est solution de $(S)$. \etapeajoutee
+\end{itemize}
+
+% [R126]
+\textbf{Deuxième preuve.}
+
+Les opérations élémentaires préservent les équivalences, donc ne modifient pas l'ensemble des solutions d'un système linéaire, car on peut toujours les défaire. L'opération $L_1 \leftrightarrow L_2$ se défait par elle-même, l'opération $L_1 \leftarrow 2L_1$ est défaite par l'opération $L_1 \leftarrow \frac12 L_1$, et l'opération $L_2 \leftarrow L_2 + L_1$ par l'opération $L_2 \leftarrow L_2 - L_1$.
+
+Plus généralement, pour $i \neq j$ et $\lambda \in \K$, l'opération $L_i \leftrightarrow L_j$ se défait par elle-même, l'opération $L_i \leftarrow \lambda L_i$ (avec $\lambda \neq 0$) est défaite par $L_i \leftarrow \frac{1}{\lambda} L_i$, et l'opération $L_i \leftarrow L_i + \lambda L_j$ par $L_i \leftarrow L_i - \lambda L_j$. \etapeajoutee
+\finpreuve
+
+% [R132]
+\preuve{Théorème~\ref{e:R132}}{R132}
+On suppose tous les coefficients diagonaux de $(S)$ non nuls. Le résultat découle directement du théorème sur l'inversibilité des matrices triangulaires : la matrice $A$ de $(S)$ est triangulaire à coefficients diagonaux non nuls, donc inversible (théorème~\ref{e:R327}). Or un système de matrice inversible possède une et une seule solution (théorème~\ref{e:R279}). Donc $(S)$ possède une unique solution. \etapeajoutee
+\finpreuve
+
+% [R155]
+\preuve{Théorème~\ref{e:R155}}{R155}
+Nous admettons l'unicité.
+
+L'existence se démontre grâce à l'algorithme de Gauss. L'idée générale consiste à utiliser des opérations sur les lignes pour placer des zéros là où il faut, de façon à créer d'abord une forme échelonnée, puis une forme échelonnée réduite.
+
+Soit $A \in \mathcal{M}_{n,p}(\K)$ quelconque.
+
+\textbf{Partie A. Passage à une forme échelonnée.}
+
+\textbf{Étape A.1. Choix du pivot.} On commence par inspecter la première colonne. Soit elle ne contient que des zéros, auquel cas on passe directement à l'étape A.3, soit elle contient au moins un terme non nul. On choisit alors un tel terme, que l'on appelle le \emph{pivot}. Si c'est le terme $a_{1,1}$, on passe directement à l'étape A.2 ; si c'est un terme $a_{i,1}$ avec $i \neq 1$, on échange les lignes $1$ et $i$ ($L_1 \leftrightarrow L_i$) et on passe à l'étape A.2.
+
+Au terme de l'étape A.1, soit la matrice $A$ a sa première colonne nulle (à gauche), soit on obtient une matrice équivalente dont le premier coefficient $a'_{1,1}$ est non nul (à droite) :
+\[ \begin{pmatrix}
+0 & a_{1,2} & \cdots & a_{1,j} & \cdots & a_{1,p} \\
+0 & a_{2,2} & \cdots & a_{2,j} & \cdots & a_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a_{i,2} & \cdots & a_{i,j} & \cdots & a_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a_{n,2} & \cdots & a_{n,j} & \cdots & a_{n,p}
+\end{pmatrix} = A
+\quad \text{ou} \]
+\[ \begin{pmatrix}
+a'_{1,1} & a'_{1,2} & \cdots & a'_{1,j} & \cdots & a'_{1,p} \\
+a'_{2,1} & a'_{2,2} & \cdots & a'_{2,j} & \cdots & a'_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+a'_{i,1} & a'_{i,2} & \cdots & a'_{i,j} & \cdots & a'_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+a'_{n,1} & a'_{n,2} & \cdots & a'_{n,j} & \cdots & a'_{n,p}
+\end{pmatrix} \underset{L}{\sim} A. \]
+
+\textbf{Étape A.2. Élimination.} On ne touche plus à la ligne $1$, et on se sert du pivot $a'_{1,1}$ pour éliminer tous les termes $a'_{i,1}$ (avec $i \geqslant 2$) situés sous le pivot. Pour cela, il suffit de remplacer la ligne $i$ par elle-même moins $\frac{a'_{i,1}}{a'_{1,1}}$ fois la ligne $1$, ceci pour $i = 2, \ldots, n$ : $L_2 \leftarrow L_2 - \frac{a'_{2,1}}{a'_{1,1}} L_1$, $L_3 \leftarrow L_3 - \frac{a'_{3,1}}{a'_{1,1}} L_1$, \ldots
+
+Au terme de l'étape A.2, on a obtenu une matrice de la forme
+\[ \begin{pmatrix}
+a'_{1,1} & a'_{1,2} & \cdots & a'_{1,j} & \cdots & a'_{1,p} \\
+0 & a''_{2,2} & \cdots & a''_{2,j} & \cdots & a''_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a''_{i,2} & \cdots & a''_{i,j} & \cdots & a''_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a''_{n,2} & \cdots & a''_{n,j} & \cdots & a''_{n,p}
+\end{pmatrix} \underset{L}{\sim} A. \]
+
+\textbf{Étape A.3. Boucle.} Au début de l'étape A.3, on a obtenu dans tous les cas de figure une matrice de la forme
+\[ \begin{pmatrix}
+a^1_{1,1} & a^1_{1,2} & \cdots & a^1_{1,j} & \cdots & a^1_{1,p} \\
+0 & a^1_{2,2} & \cdots & a^1_{2,j} & \cdots & a^1_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a^1_{i,2} & \cdots & a^1_{i,j} & \cdots & a^1_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & a^1_{n,2} & \cdots & a^1_{n,j} & \cdots & a^1_{n,p}
+\end{pmatrix} \underset{L}{\sim} A \]
+dont la première colonne est bien celle d'une matrice échelonnée. On va donc conserver cette première colonne. Si $a^1_{1,1} \neq 0$, on conserve aussi la première ligne, et l'on repart avec l'étape A.1 en l'appliquant cette fois à la sous-matrice $(n-1) \times (p-1)$ (ci-dessous en premier : on « oublie » la première ligne et la première colonne de $A$) ; si $a^1_{1,1} = 0$, on repart avec l'étape A.1 en l'appliquant à la sous-matrice $n \times (p-1)$ (ci-dessous en second : on « oublie » la première colonne) :
+\[ \begin{pmatrix}
+a^1_{2,2} & \cdots & a^1_{2,j} & \cdots & a^1_{2,p} \\
+\vdots & & \vdots & & \vdots \\
+a^1_{i,2} & \cdots & a^1_{i,j} & \cdots & a^1_{i,p} \\
+\vdots & & \vdots & & \vdots \\
+a^1_{n,2} & \cdots & a^1_{n,j} & \cdots & a^1_{n,p}
+\end{pmatrix} \]
+\[ \begin{pmatrix}
+a^1_{1,2} & \cdots & a^1_{1,j} & \cdots & a^1_{1,p} \\
+a^1_{2,2} & \cdots & a^1_{2,j} & \cdots & a^1_{2,p} \\
+\vdots & & \vdots & & \vdots \\
+a^1_{i,2} & \cdots & a^1_{i,j} & \cdots & a^1_{i,p} \\
+\vdots & & \vdots & & \vdots \\
+a^1_{n,2} & \cdots & a^1_{n,j} & \cdots & a^1_{n,p}
+\end{pmatrix} \]
+Au terme de cette deuxième itération de la boucle, on aura obtenu une matrice de la forme
+\[ \begin{pmatrix}
+a^1_{1,1} & a^1_{1,2} & \cdots & a^1_{1,j} & \cdots & a^1_{1,p} \\
+0 & a^2_{2,2} & \cdots & a^2_{2,j} & \cdots & a^2_{2,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & 0 & \cdots & a^2_{i,j} & \cdots & a^2_{i,p} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+0 & 0 & \cdots & a^2_{n,j} & \cdots & a^2_{n,p}
+\end{pmatrix} \underset{L}{\sim} A, \]
+et ainsi de suite.
+
+Comme chaque itération de la boucle travaille sur une matrice qui a une colonne de moins que la précédente, au bout d'au plus $p-1$ itérations de la boucle, on aura obtenu une matrice échelonnée.
+
+\textbf{Partie B. Passage à une forme échelonnée réduite.}
+
+\textbf{Étape B.1. Dilatations.} On repère le premier élément non nul de chaque ligne non nulle, et on multiplie cette ligne par l'inverse de cet élément. Par exemple, si le premier élément non nul de la ligne $i$ est $\alpha \neq 0$, alors on effectue $L_i \leftarrow \frac{1}{\alpha} L_i$. Ceci crée une matrice échelonnée avec des $1$ en position de pivots.
+
+\textbf{Étape B.2. Élimination.} On élimine les termes situés au-dessus des positions de pivot comme précédemment, en procédant à partir du bas à droite de la matrice. Ceci ne modifie pas la structure échelonnée de la matrice, en raison de la disposition des zéros dont on part.
+\finpreuve
+
+% [R158]
+\preuve{Théorème~\ref{e:R158}}{R158}
+Le fait que l'on puisse toujours se ramener à un système échelonné réduit implique le résultat. Soit $(S)$ un système homogène de $n$ équations à $p$ inconnues, avec $p > n$. Par des opérations élémentaires sur les lignes (théorèmes~\ref{e:R145} et~\ref{e:R155}), $(S)$ est équivalent à un système échelonné réduit, qui est encore homogène puisque ces opérations conservent la nullité du second membre. Son rang $r$ vérifie $r \leqslant n < p$. Ses équations auxiliaires s'écrivent $0 = 0$ : elles sont vérifiées. Comme $r < p$, le théorème~\ref{e:R138} montre que $(S)$ possède une infinité de solutions. \etapeajoutee
+\finpreuve
+
+% [R168]
+\preuve{Propriété~\ref{e:R168}}{R168}
+Soit $A$ un point de $\mathcal{D}$, de coordonnées $(x_A, y_A)$. On a donc $ax_A + by_A + c = 0$. Alors, pour tout point $M$ de coordonnées $(x,y)$ :
+\[ \begin{aligned}
+M \in \mathcal{D} &\iff ax + by + c = 0 \\
+&\iff a(x - x_A) + b(y - y_A) = 0 \\
+&\iff \begin{pmatrix} a \\ b \end{pmatrix} \cdot \begin{pmatrix} x - x_A \\ y - y_A \end{pmatrix} = 0 \\
+&\iff \vec{n} \cdot \overrightarrow{AM} = 0 \\
+&\iff M \text{ appartient à la droite passant par } A \text{ orthogonale à } \vec{n}.
+\end{aligned} \]
+\finpreuve
+
+% [R172]
+\preuve{Propriété~\ref{e:R172}}{R172}
+La raison est analogue à celle vue pour les droites du plan. Soit $A$ un point de $\mathcal{P}$, de coordonnées $(x_A, y_A, z_A)$ : on a $ax_A + by_A + cz_A + d = 0$. Notons $\vec{n}$ le vecteur de coordonnées $(a,b,c)$. Pour tout point $M$ de coordonnées $(x,y,z)$ :
+\[ \begin{aligned}
+M \in \mathcal{P} &\iff ax + by + cz + d = 0 \\
+&\iff a(x - x_A) + b(y - y_A) + c(z - z_A) = 0 \\
+&\iff \vec{n} \cdot \overrightarrow{AM} = 0 \\
+&\iff M \text{ appartient au plan passant par } A \text{ orthogonal à } \vec{n}.
+\end{aligned} \]
+\etapeajoutee
+\finpreuve

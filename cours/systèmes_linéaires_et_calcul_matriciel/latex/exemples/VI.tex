@@ -1,0 +1,80 @@
+\partieannexe{VI}{Matrices inversibles}
+
+% [R262]
+\exemple{La matrice identité}{R262}
+La matrice identité $I_n$ est inversible et $I_n^{-1} = I_n$, grâce à l'égalité $I_n I_n = I_n$.
+
+% [R263]
+\exemple{La matrice nulle}{R263}
+La matrice nulle $0_{n,n}$ n'est pas inversible. En effet, pour toute matrice $B \in \mathcal{M}_n(\K)$, on a $B \, 0_{n,n} = 0_{n,n}$, qui n'est jamais la matrice identité.
+
+% [R265]
+\exemple{Inverse d'une matrice de taille 2 par la définition}{R265}
+Soit $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$. Étudier si $A$ est inversible, c'est étudier l'existence d'une matrice $B = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ à coefficients dans $\K$ telle que $AB = I_2$ et $BA = I_2$. Or
+\[ AB = I_2 \iff \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \iff \begin{pmatrix} a + 2c & b + 2d \\ 3c & 3d \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \]
+Cette égalité équivaut au système
+\[ \begin{cases} a + 2c = 1 \\ b + 2d = 0 \\ 3c = 0 \\ 3d = 1 \end{cases} \]
+dont la résolution est immédiate : $a = 1$, $b = -\dfrac23$, $c = 0$, $d = \dfrac13$. Il n'y a donc qu'une seule matrice possible, à savoir $B = \begin{pmatrix} 1 & -\frac23 \\ 0 & \frac13 \end{pmatrix}$. Pour prouver qu'elle convient, il faut aussi montrer l'égalité $BA = I_2$ :
+\etapeajoutee
+\[ BA = \begin{pmatrix} 1 & -\frac23 \\ 0 & \frac13 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 2 - 2 \\ 0 & 1 \end{pmatrix} = I_2. \]
+La matrice $A$ est donc inversible et $A^{-1} = \begin{pmatrix} 1 & -\frac23 \\ 0 & \frac13 \end{pmatrix}$.
+
+% [R266]
+\exemple{Une matrice de taille 2 non inversible}{R266}
+La matrice $A = \begin{pmatrix} 3 & 0 \\ 5 & 0 \end{pmatrix}$ n'est pas inversible. En effet, soit $B = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ une matrice quelconque. Le produit
+\[ BA = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} 3 & 0 \\ 5 & 0 \end{pmatrix} = \begin{pmatrix} 3a + 5b & 0 \\ 3c + 5d & 0 \end{pmatrix} \]
+ne peut jamais être égal à la matrice identité.
+
+% [R267]
+\exemple{Inverses de deux matrices de taille 2}{R267}
+Les deux matrices $A = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ et $B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ sont inversibles, et
+\[ A^{-1} = \begin{pmatrix} \frac12 & 0 \\ 0 & 1 \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}. \]
+
+% [R268]
+\exemple{Inverse d'une matrice de taille 3}{R268}
+La matrice $A = \begin{pmatrix} 1 & 1 & 3 \\ 1 & -1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$ est inversible, d'inverse $B = \begin{pmatrix} -1 & -1 & 3 \\ -1 & -2 & 3 \\ 1 & 1 & -2 \end{pmatrix}$, comme on le vérifie aisément.
+\etapeajoutee
+
+En effet, le calcul des deux produits donne
+\[ AB = \begin{pmatrix} -1-1+3 & -1-2+3 & 3+3-6 \\ -1+1+0 & -1+2+0 & 3-3+0 \\ -1+0+1 & -1+0+1 & 3+0-2 \end{pmatrix} = I_3 \]
+et
+\[ BA = \begin{pmatrix} -1-1+3 & -1+1+0 & -3+0+3 \\ -1-2+3 & -1+2+0 & -3+0+3 \\ 1+1-2 & 1-1+0 & 3+0-2 \end{pmatrix} = I_3. \]
+
+S'il existe une formule générale de calcul de l'inverse, on ne peut pas dire qu'elle saute aux yeux.
+
+% [R278]
+\exemple{Deux matrices inversibles qui ne commutent pas}{R278}
+Dans $\mathcal{M}_2(\K)$, les matrices $A = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ et $B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ sont inversibles mais ne commutent pas, car
+\[ AB = \begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix} \quad \text{et} \quad BA = \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}. \]
+
+% [R285]
+\exemple{Colonne nulle, ligne somme des deux autres}{R285}
+La matrice $\begin{pmatrix} 1 & 1 & 0 \\ 2 & 1 & 0 \\ 3 & 2 & 0 \end{pmatrix}$ possède une colonne nulle, donc n'est pas inversible.
+
+La matrice $\begin{pmatrix} 0 & 1 & 1 \\ 1 & 4 & 3 \\ 1 & 3 & 2 \end{pmatrix}$ n'est pas inversible, car sa deuxième ligne est égale à la somme des deux autres.
+
+% [R287]
+\exemple{Deux colonnes égales}{R287}
+Montrons que la matrice $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \end{pmatrix}$ n'est pas inversible. Les première et troisième colonnes de $A$ sont égales. Donc, en notant $C = \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$, on a $AC = 0$. Comme $C \neq 0$, cela prouve que $A$ n'est pas inversible.
+
+% [R293]
+\exemple{Un système à paramètre résolu par inversion}{R293}
+Résolvons, suivant la valeur du paramètre $t \in \R$, le système
+\[ \begin{cases} x + y = 1 \\ x + t^2 y = t \end{cases} \]
+d'inconnue $(x, y) \in \R^2$. Le déterminant du système est $\begin{vmatrix} 1 & 1 \\ 1 & t^2 \end{vmatrix} = t^2 - 1$.
+
+\textbf{Premier cas :} $t \neq 1$ et $t \neq -1$. Alors $t^2 - 1 \neq 0$. La matrice $A = \begin{pmatrix} 1 & 1 \\ 1 & t^2 \end{pmatrix}$ est inversible d'inverse $A^{-1} = \dfrac{1}{t^2 - 1} \begin{pmatrix} t^2 & -1 \\ -1 & 1 \end{pmatrix}$, et la solution $X = \begin{pmatrix} x \\ y \end{pmatrix}$ est
+\[ X = A^{-1} \begin{pmatrix} 1 \\ t \end{pmatrix} = \frac{1}{t^2 - 1} \begin{pmatrix} t^2 & -1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 \\ t \end{pmatrix} = \frac{1}{t^2 - 1} \begin{pmatrix} t^2 - t \\ t - 1 \end{pmatrix} = \begin{pmatrix} \frac{t}{t+1} \\ \frac{1}{t+1} \end{pmatrix}. \]
+Pour chaque $t \neq \pm 1$, l'ensemble des solutions est $\mathcal{S} = \left\{ \left( \dfrac{t}{t+1}, \dfrac{1}{t+1} \right) \right\}$.
+
+\textbf{Deuxième cas :} $t = 1$. Le système s'écrit $\begin{cases} x + y = 1 \\ x + y = 1 \end{cases}$ et les deux équations sont identiques. Il y a une infinité de solutions : $\mathcal{S} = \{ (x, 1 - x) \mid x \in \R \}$.
+
+\textbf{Troisième cas :} $t = -1$. Le système s'écrit $\begin{cases} x + y = 1 \\ x + y = -1 \end{cases}$ : les deux équations sont incompatibles, donc $\mathcal{S} = \varnothing$.
+
+% [R295]
+\exemple{Un système à paramètre résolu par les formules de Cramer (hors programme PTSI et PT)}{R295}
+Résolvons, suivant la valeur du paramètre $t \in \R$, le système
+\[ \begin{cases} tx - 2y = 1 \\ 3x + ty = 1 \end{cases} \]
+d'inconnue $(x, y) \in \R^2$. Le déterminant associé au système est $\begin{vmatrix} t & -2 \\ 3 & t \end{vmatrix} = t^2 + 6$ et ne s'annule jamais. Il existe donc une unique solution $(x, y)$, qui vérifie
+\[ x = \frac{\begin{vmatrix} 1 & -2 \\ 1 & t \end{vmatrix}}{t^2 + 6} = \frac{t + 2}{t^2 + 6}, \qquad y = \frac{\begin{vmatrix} t & 1 \\ 3 & 1 \end{vmatrix}}{t^2 + 6} = \frac{t - 3}{t^2 + 6}. \]
+Pour chaque $t \in \R$, l'ensemble des solutions est $\mathcal{S} = \left\{ \left( \dfrac{t+2}{t^2+6}, \dfrac{t-3}{t^2+6} \right) \right\}$.

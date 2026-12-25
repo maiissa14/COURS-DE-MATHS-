@@ -1,0 +1,67 @@
+\partieannexe{III}{Opérations élémentaires et systèmes linéaires}
+
+% [R89]
+\preuve{Proposition~\ref{e:R89}}{R89}
+Notons $L_1,\dots,L_n$ les lignes de la matrice $A\in\mathcal{M}_{n,p}(\K)$.
+
+\textbf{Transvection.} Soit $(i,j)\in\intn{1}{n}^2$ tel que $i\neq j$, et $\lambda\in\K$. On a :
+\[T_{i,j}(\lambda)A=(I_n+\lambda E_{i,j})A=A+\lambda E_{i,j}A.\]
+Or, $E_{i,j}A$ est la matrice dont les lignes sont nulles, exceptée la $i$-ème qui vaut $L_j$ (voir~\ref{e:R66}). Par conséquent, les lignes de la matrice $T_{i,j}(\lambda)A$ sont celles de $A$, exceptée la $i$-ème qui vaut $L_i+\lambda L_j$. Ainsi, la matrice $T_{i,j}(\lambda)A$ est bien obtenue à partir de $A$ par la transvection $L_i\leftarrow L_i+\lambda L_j$.
+
+\textbf{Dilatation.} Soit $(i,\mu)\in\intn{1}{n}\times\K^*$. On a :
+\[D_i(\mu)A=(I_n+(\mu-1)E_{i,i})A=A+(\mu-1)E_{i,i}A.\]
+Or, les lignes de $E_{i,i}A$ sont nulles, exceptée la $i$-ème qui vaut $L_i$. Par conséquent, les lignes de $D_i(\mu)A$ sont celles de $A$, exceptée la $i$-ème qui vaut $(1+(\mu-1))L_i$, c'est-à-dire $\mu L_i$. Ainsi, la matrice $D_i(\mu)A$ est bien obtenue à partir de $A$ par la dilatation $L_i\leftarrow\mu L_i$.
+
+\textbf{Échange.} Soit $(i,j)\in\intn{1}{n}^2$ tel que $i\neq j$. On a :
+\[\begin{aligned}
+P_{i,j}A&=(I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i})A\\
+&=A-E_{i,i}A-E_{j,j}A+E_{i,j}A+E_{j,i}A.
+\end{aligned}\]
+\begin{itemize}
+\item Pour $k\in\intn{1}{n}\setminus\{i,j\}$, les $k$-ièmes lignes des matrices $E_{i,i}A$, $E_{j,j}A$, $E_{i,j}A$ et $E_{j,i}A$ sont nulles ; par conséquent, la $k$-ième ligne de $P_{i,j}A$ vaut $L_k$.
+\item Les $i$-èmes lignes des matrices $E_{j,j}A$ et $E_{j,i}A$ sont nulles, tandis que les $i$-èmes lignes de $E_{i,i}A$ et $E_{i,j}A$ valent respectivement $L_i$ et $L_j$ ; par conséquent, la $i$-ème ligne de $P_{i,j}A$ vaut $L_i-L_i+L_j$, c'est-à-dire $L_j$.
+\item Par un raisonnement analogue, la $j$-ème ligne de $P_{i,j}A$ vaut $L_j-L_j+L_i$, c'est-à-dire $L_i$.
+\end{itemize}
+Ainsi, la matrice $P_{i,j}A$ est bien obtenue à partir de $A$ par l'échange $L_i\leftrightarrow L_j$.
+\finpreuve
+
+% [R91]
+\preuve{Proposition~\ref{e:R91}}{R91}
+On déduit ce résultat de la proposition~\ref{e:R89} par transposition.
+
+Soit $(i,j)\in\intn{1}{p}^2$ tel que $i\neq j$, $\lambda\in\K$ et $\mu\in\K^*$. Comme $E_{i,j}^{\top}=E_{j,i}$, les matrices d'opérations élémentaires de taille $p$ vérifient, par linéarité de la transposition (voir~\ref{e:R81}) :
+\[T_{i,j}(\lambda)^{\top}=I_p+\lambda E_{j,i}=T_{j,i}(\lambda),\qquad D_i(\mu)^{\top}=D_i(\mu),\qquad P_{i,j}^{\top}=P_{i,j}.\]
+Pour toute matrice $M\in\mathcal{M}_p(\K)$, on a, d'après~\ref{e:R80} et~\ref{e:R83} :
+\[AM=\bigl((AM)^{\top}\bigr)^{\top}=\bigl(M^{\top}A^{\top}\bigr)^{\top}.\]
+Les lignes de $A^{\top}\in\mathcal{M}_{p,n}(\K)$ sont les transposées des colonnes $C_1,\dots,C_p$ de $A$.
+\begin{itemize}
+\item $AT_{i,j}(\lambda)=\bigl(T_{j,i}(\lambda)A^{\top}\bigr)^{\top}$ : on effectue sur $A^{\top}$ l'opération $L_j\leftarrow L_j+\lambda L_i$ puis on transpose, ce qui revient à effectuer sur $A$ l'opération $C_j\leftarrow C_j+\lambda C_i$.
+\item $AD_i(\mu)=\bigl(D_i(\mu)A^{\top}\bigr)^{\top}$ : cela revient à effectuer sur $A$ l'opération $C_i\leftarrow\mu C_i$.
+\item $AP_{i,j}=\bigl(P_{i,j}A^{\top}\bigr)^{\top}$ : cela revient à effectuer sur $A$ l'échange $C_i\leftrightarrow C_j$.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R111]
+\preuve{Propriété~\ref{e:R111}}{R111}
+Un système homogène admet au moins la solution nulle, c'est-à-dire le $p$-uplet $(0,\dots,0)$. Il est donc compatible.
+\finpreuve
+
+% [R114]
+\preuve{Propriété~\ref{e:R114}}{R114}
+Soit $X$ la matrice colonne de coefficients $x_1,\dots,x_p$. En notant $C_1,\dots,C_p$ les colonnes de $A$, on a (voir~\ref{e:R68}) :
+\[AX=\sum_{j=1}^{p}x_jC_j.\]
+Ainsi, $(x_1,\dots,x_p)$ est solution du système $AX=B$ si, et seulement si, $\displaystyle\sum_{j=1}^{p}x_jC_j=B$. Par conséquent, le système est compatible si, et seulement si, $B$ s'écrit comme combinaison linéaire des colonnes de $A$.
+\finpreuve
+
+% [R117]
+\preuve{Théorème~\ref{e:R117}}{R117}
+Supposons que le système possède une solution $X_0$. Alors, pour tout $X\in\K^p$ :
+\[\begin{aligned}
+X\text{ solution de }(S)&\iff AX=B\\
+&\iff AX=AX_0\\
+&\iff A(X-X_0)=0\qquad\text{par linéarité (voir~\ref{e:R115})}\\
+&\iff X-X_0\text{ est solution du système homogène associé }(S_0)\\
+&\iff X\text{ est la somme de }X_0\text{ et d'une solution de }(S_0).
+\end{aligned}\]
+\finpreuve

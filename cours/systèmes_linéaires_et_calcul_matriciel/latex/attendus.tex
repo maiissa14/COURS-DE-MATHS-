@@ -1,0 +1,48 @@
+\begin{programme}{Attendus du programme officiel (PTSI)}
+\textbf{Résolution de petits systèmes linéaires par la méthode du pivot}
+\begin{itemize}
+\item Système linéaire à coefficients réels de deux ou trois équations à deux ou trois inconnues. Interprétation géométrique : intersection de droites dans $\R^2$, de plans dans $\R^3$.
+\item Algorithme du pivot et mise en évidence des opérations élémentaires. Notations $L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ ($\lambda \neq 0$), $L_i \leftarrow L_i + \lambda L_j$.
+\end{itemize}
+
+\textbf{Calcul matriciel et systèmes linéaires}
+
+Le but de cette section est de présenter une initiation au calcul matriciel. Ainsi, on prépare l'étude géométrique de l'algèbre linéaire menée au second semestre, on revient sur l'étude des systèmes linéaires. Dans cette section, $\K$ désigne $\R$ ou $\C$.
+
+\textbf{a) Opérations sur les matrices}
+\begin{itemize}
+\item Ensemble $\mathcal{M}_{n,p}(\K)$ des matrices à $n$ lignes et $p$ colonnes à coefficients dans le corps $\K$. Addition, multiplication par un scalaire, combinaisons linéaires.
+\item Matrices élémentaires. Toute matrice de $\mathcal{M}_{n,p}(\K)$ est combinaison linéaire de matrices élémentaires.
+\item Produit matriciel ; bilinéarité, associativité. Si $X$ est une matrice colonne, $AX$ est une combinaison linéaire des colonnes de $A$.
+\item Produit d'une matrice élémentaire de $\mathcal{M}_{n,p}(\K)$ par une matrice élémentaire de $\mathcal{M}_{p,q}(\K)$. Symbole de Kronecker $\delta_{i,j}$.
+\item Transposée d'une matrice. Notation $A^{\top}$.
+\item Opérations sur les transposées : combinaison linéaire, produit.
+\end{itemize}
+
+\textbf{b) Opérations élémentaires}
+\begin{itemize}
+\item Interprétation des opérations élémentaires sur les lignes et sur les colonnes en termes de produit matriciel.
+\end{itemize}
+
+\textbf{c) Systèmes linéaires}
+\begin{itemize}
+\item Écriture matricielle $AX = B$ d'un système linéaire. Système homogène associé.
+\item Système compatible. Le système $AX = B$ est compatible si $B$ est combinaison linéaire des colonnes de $A$.
+\item Les solutions du système compatible $AX = B$ sont les $X_0 + Y$, où $X_0$ est une solution particulière et où $Y$ parcourt l'ensemble des solutions du système homogène associé. On reprend brièvement l'algorithme du pivot, en termes d'opérations élémentaires sur les lignes, dans ce contexte général. Toute technicité est exclue.
+\end{itemize}
+
+\textbf{d) Ensemble des matrices carrées}
+\begin{itemize}
+\item Ensemble $\mathcal{M}_n(\K)$. Non commutativité si $n \geqslant 2$. Exemples de diviseurs de zéro, d'éléments nilpotents.
+\item Matrice identité, matrice scalaire. Notation $I_n$.
+\item Matrices symétriques, antisymétriques. Notations $\mathcal{S}_n(\K)$, $\mathcal{A}_n(\K)$.
+\item Formule du binôme. Application au calcul de puissances.
+\item Produit de matrices diagonales, de matrices triangulaires supérieures, inférieures.
+\item Matrice inversible, inverse. Groupe linéaire. Notation $\mathrm{GL}_n(\K)$. On vérifie les propriétés lui conférant une structure de groupe, mais la définition axiomatique des groupes est hors programme.
+\item Inverse d'une transposée.
+\item Inverse d'un produit de matrices inversibles.
+\item Les opérations élémentaires préservent l'inversibilité.
+\item Calcul de l'inverse d'une matrice, par opérations élémentaires ou par résolution du système $AX = Y$. Toute technicité est exclue.
+\item Condition nécessaire et suffisante d'inversibilité d'une matrice triangulaire ; l'inverse d'une matrice triangulaire inversible est triangulaire. Cas particulier des matrices diagonales.
+\end{itemize}
+\end{programme}

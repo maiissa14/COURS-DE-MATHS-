@@ -1,0 +1,193 @@
+\section{Opérations élémentaires et calcul de l'inverse}
+
+Les opérations élémentaires permettent à la fois de décider si une matrice est inversible et de calculer son inverse.
+
+\subsection{Opérations élémentaires et inversibilité}
+
+\subsubsection{Conservation de l'inversibilité}
+
+% [R296]
+\begin{encadre}{Remarque : inverser une opération élémentaire}
+On comprend comment inverser une opération élémentaire. En raisonnant par exemple sur les colonnes, avec $i\neq j$ pour les transvections et les échanges et $\mu\neq0$ pour les dilatations :
+\begin{itemize}
+\item une transvection $C_j\leftarrow C_j+\lambda C_i$ a pour opération inverse la transvection $C_j\leftarrow C_j-\lambda C_i$ ;
+\item une dilatation $C_i\leftarrow\mu C_i$ a pour opération inverse la dilatation $C_i\leftarrow\frac1\mu C_i$ ;
+\item un échange $C_i\leftrightarrow C_j$ est une opération involutive, c'est-à-dire qu'il est son propre inverse.
+\end{itemize}
+\end{encadre}
+
+% [R297]
+\begin{prop}{Inversibilité des matrices d'opérations élémentaires}{R297}
+Toute matrice d'opération élémentaire est inversible. Plus précisément, pour tous $i,j\in\intn{1}{n}$ tels que $i\neq j$, tout $\lambda\in\K$ et tout $\mu\in\K\setminus\{0\}$ :
+\[T_{i,j}(\lambda)^{-1}=T_{i,j}(-\lambda),\qquad D_i(\mu)^{-1}=D_i\Bigl(\frac1\mu\Bigr),\qquad P_{i,j}^{-1}=P_{i,j}.\]
+\end{prop}
+\principe{On explicite dans chaque cas la matrice inverse et on vérifie le produit.}
+\renvoipreuve{R297}
+
+% [R298]
+\begin{corol}{Les opérations élémentaires conservent l'inversibilité}{R298}
+Les opérations élémentaires préservent l'inversibilité : si $B\in\mathcal{M}_n(\K)$ est obtenue à partir de $A\in\mathcal{M}_n(\K)$ par une opération élémentaire sur les lignes ou sur les colonnes, alors $A$ est inversible si et seulement si $B$ est inversible.
+\end{corol}
+\renvoipreuve{R298}
+
+% [R299]
+Ce résultat permet de montrer qu'une matrice n'est pas inversible.
+\renvoimethode{R299}{Montrer qu'une matrice n'est pas inversible par opérations élémentaires}
+% [R300]
+\renvoiexemple{R300}{Matrice non inversible par opérations sur les lignes, première matrice}
+% [R301]
+\renvoiexemple{R301}{Matrice non inversible par opérations sur les lignes, seconde matrice}
+
+\subsubsection{Forme échelonnée réduite et inversibilité}
+
+% [R302]
+\begin{thm}{Inversibilité et forme échelonnée réduite}{R302}
+Soit $A\in\mathcal{M}_n(\K)$. La matrice $A$ est inversible si et seulement si sa forme échelonnée réduite est la matrice identité $I_n$.
+\end{thm}
+\principe{On note $U$ la forme échelonnée réduite de $A$ et $E$ le produit de matrices d'opérations tel que $EA=U$. Si $U=I_n$, on conclut avec l'inversibilité de $E$. Si $U\neq I_n$, la dernière ligne de $U$ est nulle, donc $U$ n'est pas inversible, et $A$ non plus.}
+\renvoipreuve{R302}
+
+% [R303]
+\begin{corol}{Inversibilité et systèmes linéaires}{R303}
+Soit $A\in\mathcal{M}_n(\K)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] la matrice $A$ est inversible ;
+\item[(ii)] le système linéaire $AX=0_{n,1}$ a une unique solution, $X=0_{n,1}$ ;
+\item[(iii)] pour tout second membre $B\in\mathcal{M}_{n,1}(\K)$, le système linéaire $AX=B$ a une unique solution $X$.
+\end{enumerate}
+\end{corol}
+\principe{Les implications (i) $\Rightarrow$ (ii) et (i) $\Rightarrow$ (iii) sont déjà connues. On montre (ii) $\Rightarrow$ (i) par contraposée : si $A$ n'est pas inversible, la forme échelonnée réduite de $A$ permet de construire $X\neq0$ tel que $AX=0$.}
+\renvoipreuve{R303}
+
+% [R304]
+\begin{thm}{Inversibilité à gauche ou à droite}{R304}
+Soit $A\in\mathcal{M}_n(\K)$. La matrice $A$ est inversible si et seulement s'il existe $B\in\mathcal{M}_n(\K)$ telle que $AB=I_n$ ou $BA=I_n$.
+\end{thm}
+
+\subsubsection{Transformation en la matrice identité}
+
+% [R305]
+\begin{lemme}{Première colonne nulle sous le premier coefficient}{R305}
+Soient $n\geqslant2$ et $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$ telle que $\forall i\in\intn{2}{n}$, $a_{i,1}=0$ :
+\[A=\left(\begin{array}{c|ccc}a_{1,1}&&(\star)&\\\hline 0&&&\\\vdots&&\widetilde A&\\0&&&\end{array}\right).\]
+Si $A$ est inversible, alors $a_{1,1}\neq0$ et la sous-matrice $\widetilde A=(a_{i,j})_{2\leqslant i,j\leqslant n}$ est inversible.
+\end{lemme}
+\etapeajoutee
+\principe{Si $a_{1,1}=0$, la première colonne de $BA$ est nulle pour tout $B$. Pour $\widetilde A$, on montre que tout système de matrice $\widetilde A$ a une unique solution en le plongeant dans un système de matrice $A$.}
+\renvoipreuve{R305}
+
+% [R306]
+\begin{prop}{Transformation d'une matrice inversible en l'identité}{R306}
+Soit $A\in\mathrm{GL}_n(\K)$. On peut transformer $A$ en $I_n$ par une suite d'opérations élémentaires sur les lignes.
+\end{prop}
+\principe{On transforme d'abord $A$ en une matrice triangulaire supérieure, par récurrence sur la taille grâce au lemme~\ref{e:R305}. On rend ensuite tous les coefficients diagonaux égaux à $1$. Enfin on annule les coefficients situés au-dessus de la diagonale pour obtenir $I_n$.}
+\renvoipreuve{R306}
+
+% [R307]
+\begin{propriete}{Inverse comme produit de matrices d'opérations}{R307}
+Soient $A\in\mathcal{M}_n(\K)$ et $E_1,\dots,E_p$ des matrices d'opérations élémentaires sur les lignes, prises dans l'ordre des opérations, telles que $E_p\cdots E_1A=I_n$. Alors $A$ est inversible et
+\[A^{-1}=E_p\cdots E_1=E_p\cdots E_1I_n.\]
+Les mêmes opérations, dans le même ordre, qui transforment $A$ en $I_n$ transforment donc $I_n$ en $A^{-1}$.
+\end{propriete}
+\renvoipreuve{R307}
+
+\subsection{Calcul de l'inverse}
+
+\subsubsection{Choix de la méthode}
+
+% [R308]
+Pour vérifier l'inversibilité d'une matrice carrée et calculer son inverse, il existe plusieurs méthodes.
+\renvoimethode{R308}{Choisir une méthode de calcul de l'inverse}
+% [R309]
+\renvoimethode{R309}{Prouver seulement qu'une matrice est inversible}
+
+\subsubsection{Par résolution d'un système}
+
+% [R310]
+La résolution du système $AX=Y$, pour un second membre $Y$ quelconque, permet de décider si $A$ est inversible et de calculer $A^{-1}$.
+\renvoimethode{R310}{Inverser en résolvant $AX=Y$}
+% [R311]
+\renvoiexemple{R311}{Inverse par système, matrice de première ligne $(3\ 2\ {-1})$}
+% [R312]
+\renvoiexemple{R312}{Inverse par système, matrice de première ligne $(2\ 3\ 1)$}
+% [R313]
+\renvoiexemple{R313}{Inverse par système, matrice de première ligne $(1\ 1\ 1)$}
+% [R314]
+\renvoiexemple{R314}{Matrice non inversible vue par le système}
+
+\subsubsection{Par opérations élémentaires}
+
+% [R315]
+\renvoimethode{R315}{Inverser par opérations élémentaires sur les lignes}
+
+% [R316]
+\begin{encadre}{Mise en garde}
+En général, deux opérations élémentaires ne commutent pas : l'ordre dans lequel on les applique importe. Par conséquent, on ne s'autorisera à effectuer plusieurs opérations élémentaires lors d'une seule étape qu'après avoir vérifié qu'elles commutent (comme c'est le cas pour les transvections $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$ lors de la deuxième étape de l'exemple d'inversion de la matrice de première ligne $(1\ 1\ 1)$).
+\end{encadre}
+
+% [R317]
+\begin{encadre}{Remarque : système ou opérations élémentaires ?}
+La méthode de calcul de l'inverse par opérations élémentaires est un peu plus concise que celle utilisant la résolution d'un système linéaire : concrètement, elle évite d'avoir à écrire les inconnues. En revanche, dans certaines situations, et en particulier lorsque les matrices considérées ont beaucoup de coefficients nuls, la méthode \og résolution du système linéaire $AX=Y$ \fg{} peut se révéler plus efficace.
+\end{encadre}
+
+% [R318]
+\begin{encadre}{Remarque : s'écarter du pivot}
+Dans certaines situations, pour transformer $A$ en $I_n$ à l'aide d'opérations élémentaires sur les lignes, on peut trouver plus efficace que d'appliquer scrupuleusement la méthode du pivot.
+\end{encadre}
+
+% [R319]
+\renvoiexemple{R319}{Inverse par Gauss-Jordan, matrice de première ligne $(3\ 2\ {-1})$}
+% [R320]
+\renvoiexemple{R320}{Inverse par la méthode de Gauss, matrice de première ligne $(1\ 2\ 1)$}
+% [R321]
+\renvoiexemple{R321}{Inverse par opérations comparé au système}
+% [R322]
+\renvoiexemple{R322}{Inverse par opérations, matrice de première ligne $(1\ 1\ 1)$}
+% [R323]
+\renvoiexemple{R323}{Inverse avec une ligne remplie de $1$}
+
+\subsubsection{Par une relation polynomiale}
+
+% [R324]
+Une relation polynomiale vérifiée par $A$ permet parfois de calculer $A^{-1}$.
+\renvoimethode{R324}{Inverser par une relation polynomiale}
+% [R325]
+\renvoiexemple{R325}{Inverse par une relation polynomiale de degré $3$}
+
+\subsection{Matrices diagonales et triangulaires inversibles}
+
+\subsubsection{Matrices diagonales}
+
+% [R326]
+\begin{propriete}{Matrices diagonales inversibles}{R326}
+Soient $\lambda_1,\dots,\lambda_n\in\K$ et $D=\operatorname{Diag}(\lambda_1,\dots,\lambda_n)$. La matrice $D$ est inversible si et seulement si ses coefficients diagonaux sont tous non nuls. Dans ce cas,
+\[D^{-1}=\operatorname{Diag}(\lambda_1^{-1},\dots,\lambda_n^{-1}).\]
+\end{propriete}
+\renvoipreuve{R326}
+
+\subsubsection{Matrices triangulaires}
+
+% [R327]
+\begin{thm}{Inversibilité d'une matrice triangulaire}{R327}
+Une matrice triangulaire $A\in\mathcal{M}_n(\K)$ (supérieure ou inférieure) est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
+\end{thm}
+% [R327,R328,R329]
+\principe{La transposition conservant l'inversibilité, on traite les matrices triangulaires supérieures. Si les coefficients diagonaux sont non nuls, le système $AX=Y$ a toujours une unique solution. La réciproque s'obtient par récurrence sur $n$ à l'aide du lemme~\ref{e:R305}.}
+\renvoipreuve{R327}
+
+% [R330]
+\begin{prop}{Inverse d'une matrice triangulaire}{R330}
+Soit $A\in\mathcal{M}_n(\K)$ une matrice triangulaire supérieure (respectivement inférieure) et inversible. Alors $A^{-1}$ est aussi triangulaire supérieure (respectivement inférieure), et les coefficients diagonaux de $A^{-1}$ sont les inverses des coefficients diagonaux de $A$.
+\end{prop}
+\principe{Quitte à transposer, $A$ est triangulaire supérieure. La méthode d'inversion par opérations élémentaires n'utilise alors que des opérations qui conservent le caractère triangulaire supérieur.}
+\renvoipreuve{R330}
+
+% [R331]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Les ensembles $\mathcal{T}_n^+(\K)\cap\mathrm{GL}_n(\K)$ et $\mathcal{T}_n^-(\K)\cap\mathrm{GL}_n(\K)$ sont stables par produit et passage à l'inverse, et contiennent $I_n$. Ce sont donc des sous-groupes de $(\mathrm{GL}_n(\K),\times)$.
+\end{encadre}
+
+% [R332]
+\renvoimethode{R332}{Étudier l'inversibilité en se ramenant à une triangulaire}
+% [R333]
+\renvoiexemple{R333}{Inversibilité d'une matrice selon deux paramètres}
