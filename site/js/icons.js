@@ -26,6 +26,7 @@ export const ICON = {
   all: svg('<path d="M4 8.6h11.4V20H4zM8.4 8.4V4H20v11.4h-4.4M6.9 14.4l2.1 2.1 3.7-4.1"/>'),
   share: svg('<path d="M12 14.6V3.4M8.2 7 12 3.2 15.8 7M8.4 10.4H5.8v10h12.4v-10h-2.6"/>'),
   up: svg('<path d="M12 18.8V5.6M6.2 11.2 12 5.4l5.8 5.8"/>'),
+  download: svg('<path d="M12 3.4v11.2M8.2 11 12 14.8 15.8 11M5.8 15.8v4.6h12.4v-4.6"/>'),
   down: svg('<path d="M12 5.2v13.2M6.2 12.8l5.8 5.8 5.8-5.8"/>'),
   reset: svg('<path d="M4.6 4.8v4.9h4.9M5 9.6a7.6 7.6 0 1 1-.5 4.6"/>'),
   clock: svg('<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/>'),

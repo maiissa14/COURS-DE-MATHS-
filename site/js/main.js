@@ -943,7 +943,8 @@ class App {
     try {
       this.ui.toast('Exporting…', 6000);
       const { blob, name, count } = await exportAnnotated(meta);
-      if (await this.giveFile(new File([blob], name, { type: 'application/pdf' }), meta.title)) this.ui.toast(count ? `Exported with ${count} mark${count === 1 ? '' : 's'}` : 'Exported');
+      // (sans rien d'écrit dessus, le fichier garde son nom)
+      if (await this.giveFile(new File([blob], count ? name : meta.fileName || name, { type: 'application/pdf' }), meta.title)) this.ui.toast(count ? `Exported with ${count} mark${count === 1 ? '' : 's'}` : 'Exported');
     } catch (err) {
       console.error(err);
       this.ui.toast('Export failed: ' + (err.message || err));

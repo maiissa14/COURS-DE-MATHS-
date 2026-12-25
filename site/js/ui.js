@@ -40,6 +40,7 @@ export class UI {
     on('rb-prev', () => r().prev());
     on('rb-next', () => r().next());
     on('rb-bookmark', () => r().toggleBookmark());
+    on('rb-download', () => this.app.exportBook(this.app.currentMeta()));
     on('rb-back', () => r().returnToFinger());
     on('rb-undo', () => r().undo());
     on('rb-redo', () => r().undo(true));
