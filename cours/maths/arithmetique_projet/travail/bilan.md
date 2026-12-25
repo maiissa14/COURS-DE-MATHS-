@@ -109,3 +109,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/Essais/Arithmetique_projet.pdf
