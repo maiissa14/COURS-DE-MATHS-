@@ -1,2 +1,3 @@
 # Où ranger le PDF de chaque cours : dossier du cours | étagère | titre du livre
 arithmétique | Algèbre linéaire | Arithmetique
+systèmes_linéaires_et_calcul_matriciel | Algèbre linéaire | Systèmes linéaires et calcul matriciel
