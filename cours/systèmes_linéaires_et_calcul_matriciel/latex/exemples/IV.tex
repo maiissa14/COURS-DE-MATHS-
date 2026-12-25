@@ -196,7 +196,7 @@ Soit à résoudre dans $\R^3$
 \[ (S) \left\{ \begin{array}{l} x - 3y + 7z = a \\ x + 2y - 3z = b \\ 7x + 4y - z = c \end{array} \right. \]
 où $a$, $b$ et $c$ sont trois paramètres réels. On commence par échelonner $(S)$ :
 \[ (S) \iff \left\{ \begin{array}{ll} x - 3y + 7z = a & L_1 \\ 5y - 10z = -a + b & L_2 \leftarrow L_2 - L_1 \\ 25y - 50z = -7a + c & L_3 \leftarrow L_3 - 7L_1 \end{array} \right. \]
-\[ \iff \left\{ \begin{array}{ll} x - 3y + 7z = a & L_1 \\ y - 2z = -a/5 + b/5 & L_2 \leftarrow \frac15 L_2 \\ 0z = -2a - 5b + c & L_3 \leftarrow L_3 - 5L_2 \end{array} \right. \]
+\[ \iff \left\{ \begin{array}{ll} x - 3y + 7z = a & L_1 \\ y - 2z = -a/5 + b/5 & L_2 \leftarrow \frac15 L_2 \\ 0z = -2a - 5b + c & L_3 \leftarrow L_3 - 25L_2 \end{array} \right. \]\corrsource
 \[ \iff \left\{ \begin{array}{ll} x + z = 2a/5 + 3b/5 & L_1 \leftarrow L_1 + 3L_2 \\ y - 2z = -a/5 + b/5 & L_2 \\ 0z = -2a - 5b + c & L_3. \end{array} \right. \]
 D'où la discussion :
 \begin{itemize}
@@ -210,7 +210,7 @@ D'où la discussion :
 Soit $m \in \R$. Résolvons dans $\R^3$ le système homogène
 \[ (S_m) \left\{ \begin{array}{r} (1-m)x + 2y - z = 0 \\ -2x - (3+m)y + 3z = 0 \\ x + y - (2+m)z = 0. \end{array} \right. \]
 \textbf{Triangularisation.}
-\[ (S_m) \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \leftrightarrow L_3 \\ -2x - (3+m)y + 3z = 0 & L_2 \\ (1-m)x + 2y - z = 0 & L_1 \leftrightarrow L_1 \end{array} \right. \]
+\[ (S_m) \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \leftrightarrow L_3 \\ -2x - (3+m)y + 3z = 0 & L_2 \\ (1-m)x + 2y - z = 0 & L_3 \leftrightarrow L_1 \end{array} \right. \]\corrsource
 \[ \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \\ -(1+m)y - (1+2m)z = 0 & L_2 \leftarrow L_2 + 2L_1 \\ (1+m)y + (1 - m - m^2)z = 0 & L_3 \leftarrow L_3 + (m-1)L_1 \end{array} \right. \]
 \[ \iff \left\{ \begin{array}{ll} x + y - (2+m)z = 0 & L_1 \\ -(1+m)y - (1+2m)z = 0 & L_2 \\ -(m^2+3m)z = 0 & L_3 \leftarrow L_3 + L_2. \end{array} \right. \]
 \textbf{Discussion.} Ce dernier système est triangulaire ; notons $\mathcal{S}_m$ l'ensemble des solutions de $(S_m)$.

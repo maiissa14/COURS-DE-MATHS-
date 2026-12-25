@@ -123,8 +123,8 @@ Posons $A = \begin{pmatrix} 1 & 2 & 6 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$. 
 Un calcul rapide de $N^2$ et $N^3$ montre que la matrice $N$ est nilpotente d'indice $3$.
 \etapeajoutee
 \[ N^2 = \begin{pmatrix} 0 & 0 & 4 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \neq 0 \qquad \text{et} \qquad N^3 = 0. \]
-On peut remarquer (et ceci est valable pour toute matrice nilpotente d'indice $3$) que $N^i = 0$ pour $i \geqslant 3$. Comme $I_3$ et $N$ commutent (car $I_3 N = N I_3 = N$), on peut appliquer la formule du binôme (en supposant $n \geqslant 2$) :
-\[ A^k = \sum_{i=0}^{n} \binom{k}{i} I_3^{k-i} N^i = \sum_{i=0}^{k} \binom{k}{i} N^i = \binom{k}{0} I_3 + \binom{k}{1} N + \binom{k}{2} N^2. \]
+On peut remarquer (et ceci est valable pour toute matrice nilpotente d'indice $3$) que $N^i = 0$ pour $i \geqslant 3$. Comme $I_3$ et $N$ commutent (car $I_3 N = N I_3 = N$), on peut appliquer la formule du binôme (formule valable pour tout $k \in \N$) :
+\[ A^k = \sum_{i=0}^{k} \binom{k}{i} I_3^{k-i} N^i = \sum_{i=0}^{k} \binom{k}{i} N^i = \binom{k}{0} I_3 + \binom{k}{1} N + \binom{k}{2} N^2. \]\corrsource
 On en déduit
 \[ A^k = I_3 + kN + \frac{k(k-1)}{2} N^2 = \begin{pmatrix} 1 & 2k & 2k(k+2) \\ 0 & 1 & 2k \\ 0 & 0 & 1 \end{pmatrix}. \]
 
