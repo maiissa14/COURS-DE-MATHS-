@@ -20,13 +20,54 @@ def cases(ligne):
     return [x.strip() for x in ligne.strip().strip("|").split("|")]
 
 
+ELEMENT = re.compile(r"\bL\d+\.\d+\b")
+
+
+def extraits(travail):
+    """travail/extraits/L*.md : {« L1.12 »: (nature, intitulé, « L1:l88-95 » ou "" si mal écrit, ligne brute)}, dans l'ordre."""
+    import glob
+    d = {}
+    for f in sorted(glob.glob(glob.escape(travail) + "/extraits/L*.md"), key=lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0)):
+        for l in lire(f).splitlines():
+            c = cases(l)
+            if l.lstrip().startswith("|") and ELEMENT.fullmatch(c[0]):
+                ok = len(c) == 4 and re.fullmatch(r"l\d+(-\d+)?(,\s*l?\d+(-\d+)?)*", c[3])
+                d.setdefault(c[0], (c[1] if len(c) > 1 else "", c[2] if len(c) > 2 else "", f"{c[0].split('.')[0]}:{c[3].replace(' ', '')}" if ok else "", l.strip()))
+    return d
+
+
+def ecartes(travail):
+    """Éléments écartés dans les signalements (« ECARTE | L4.31,L4.32 | raison »)."""
+    import glob
+    return {e for f in glob.glob(glob.escape(travail) + "/signalements/*.md") for g, c in signalements(lire(f))
+            if g.replace("É", "E") == "ECARTE" and c for e in ELEMENT.findall(c[0])}
+
+
+def sources_ecartees(travail):
+    """Sources entières écartées (« ECARTE | L2 | raison »)."""
+    import glob
+    return {c[0] for f in glob.glob(glob.escape(travail) + "/signalements/*.md") for g, c in signalements(lire(f))
+            if g.replace("É", "E") == "ECARTE" and c and re.fullmatch(r"L\d+", c[0])}
+
+
+def perdus(travail):
+    """Éléments listés qui ne sont ni dans le tableau, ni écartés."""
+    e = extraits(travail)
+    vus = set(ELEMENT.findall(" ".join(r[6] for r in tableau(travail)))) | ecartes(travail)
+    return [(k, v) for k, v in e.items() if k not in vus]
+
+
 def tableau(travail):
-    """[(id, notion, nature, sources, place, décision, ligne brute)] ; cases manquantes = vides."""
-    rows = []
+    """[(id, notion, nature, sources, place, décision, ligne brute)] ; cases manquantes = vides.
+    « L1.12 » y est remplacé par ses lignes « L1:l88-95 » quand travail/extraits/ existe."""
+    rows, ext = [], extraits(travail)
     for l in lire(f"{travail}/recoupement.md").splitlines():
         c = cases(l)
         if l.lstrip().startswith("|") and re.fullmatch(r"R\d+", c[0]):
-            rows.append(tuple((c + [""] * 6)[:6]) + (l.strip(),))
+            c = (c + [""] * 6)[:6]
+            if ext:
+                c[3] = ELEMENT.sub(lambda m: ext.get(m.group(0), ("", "", "", ""))[2] or m.group(0), c[3])
+            rows.append(tuple(c) + (l.strip(),))
     return rows
 
 

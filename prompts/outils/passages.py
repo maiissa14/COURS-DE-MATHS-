@@ -128,7 +128,7 @@ for P in choix:
         doc += ["## Énoncés des autres parties (pour les renvois)", a]
     if connues:
         doc += ["## Erreurs des sources déjà repérées", "\n".join(connues)]
-    doc += ["## Lignes du tableau", "| id | notion | nature | sources | place | décision |\n|---|---|---|---|---|---|\n" + "\n".join(r[6] for r in miennes),
+    doc += ["## Lignes du tableau", "| id | notion | nature | sources | place | décision |\n|---|---|---|---|---|---|\n" + "\n".join("| " + " | ".join(r[:6]) + " |" for r in miennes),
             "# Extraits des sources"]
     with open(f"{T}/passages/{nom_dossier}.md", "w", encoding="utf-8") as f:
         f.write("\n\n".join(x for x in doc if x) + "\n" + texte)

@@ -3,7 +3,7 @@
 Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/M/C/travail/ :
 rapport_controle.md (BLOQUANT = GitHub ne publie pas), signalements.md, bilan.md. Copie les figures dans latex/figures/."""
 import collections, glob, os, re, sys
-from commun import BALISE, cases, figures_lues, figures_sources, lire, signalements, tableau
+from commun import BALISE, cases, figures_lues, figures_sources, lire, perdus, signalements, tableau
 
 M, C = sys.argv[1:3]
 T = f"cours/{M}/{C}"
@@ -18,6 +18,7 @@ numero = lambda s: int(s[1:])
 rows = tableau(W)
 ids = {r[0]: r for r in rows}
 if not rows: bloquant.append("travail/recoupement.md est vide ou absent")
+for k, v in perdus(W): bloquant.append(f"ÉLÉMENT PERDU : {k} ({v[0]}) {v[1][:70]} : ni dans le tableau, ni écarté")
 ou, vides = collections.defaultdict(set), []
 TITRES = re.compile(r"\\(?:sub)*section\*?\{.*|\\partieannexe\{.*")
 for f, t in textes.items():
@@ -147,7 +148,7 @@ oubli += muet
 rub = [("Erreurs de maths corrigées", [f"- {c[1]}, {c[3]} : {c[4]} → {c[5]} ({c[6]})" for c in faites]),
        ("Erreurs de maths laissées telles quelles", [f"- {c[1]}, {c[3]} : {c[4]} ({c[6]})" for c in refus]),
        ("Erreurs signalées mais non traitées", [puce(c) for c in oubli])]
-for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("EVITEE", "Erreurs des sources absentes du cours"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Énoncés complétés"),
+for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("EVITEE", "Erreurs des sources absentes du cours"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier)"),
                  ("ILLISIBLE", "Passages illisibles ou incomplets"), ("ECARTE", "Exercices sans correction écartés"), ("FIGURE", "Figures sans image"), ("NOTATION", "Changements de notation")):
     rub.append((titre, list(dict.fromkeys(puce(c) for h, c in sig if h.replace("É", "E") == g))))
 TYPES = {"ERREUR", "SOURCE", "EVITEE", "COQUILLE", "CONTRADICTION", "COMPLETE", "ILLISIBLE", "ECARTE", "FIGURE", "NOTATION", "QUESTION"}
