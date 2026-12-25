@@ -77,6 +77,19 @@ for f in tex() + [f"{L}/attendus.tex"]:
     for m in re.finditer(r"\\(?:begin\{(?:defn|thm|prop|propriete|corol|lemme|methode|encadre|programme)\}|section\*?|subsection\*?|subsubsection\*?|caption)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", t):
         if "$" in m.group(1) and "texorpdfstring" not in m.group(1) and "\\protect" not in m.group(1):
             rap.append(f"{f} : formule dans un titre sans \\texorpdfstring : {m.group(1)[:50]}")
+# 4c. figures : copiées à côté du cours, pour que latex/ se suffise
+fig = set()
+for f in tex() + [f"{L}/attendus.tex"]:
+    if os.path.exists(f):
+        fig.update(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())))
+perdues = []
+for x in sorted(fig):
+    src = f"sources/{M}/{C}/{x}"
+    if os.path.exists(src):
+        os.makedirs(f"{L}/figures", exist_ok=True)
+        open(f"{L}/{x}", "wb").write(open(src, "rb").read())
+    elif not os.path.exists(f"{L}/{x}"): perdues.append(x)
+if fig: rap.append(f"Figures : {len(fig)} ; INTROUVABLES : {', '.join(perdues) or 'aucune'}")
 # 5. compilation propre : dossier vide, 3 passes, seules les lignes d'erreur sont lues
 if "--compiler" in sys.argv and not __import__("shutil").which("xelatex"):
     rap.append("xelatex introuvable : compilation non faite")
