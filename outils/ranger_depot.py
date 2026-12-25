@@ -33,14 +33,15 @@ def ordre(f):
 
 
 def ranger(d):
-    nouveaux = sorted((f for f in d.iterdir() if f.suffix.lower() == '.md' and not RESERVES.fullmatch(f.name)), key=ordre)
-    images = [f for f in d.iterdir() if f.suffix.lower() in IMAGES]
-    if not nouveaux and not images and not (d / 'depot.md').exists():
+    fichiers = list(d.iterdir())
+    a_ranger = any((f.suffix.lower() == '.md' and not RESERVES.fullmatch(f.name)) or f.suffix.lower() in IMAGES for f in fichiers)
+    if not a_ranger and not (d / 'depot.md').exists():
         return
     if ' ' in d.name and not (ROOT / 'cours' / 'maths' / d.name).exists():
-        neuf = d.with_name(d.name.replace(' ', '_'))  # les prompts veulent un nom sans espace
-        if not neuf.exists():
-            d = d.rename(neuf)
+        vers = d.with_name(d.name.replace(' ', '_'))  # les prompts veulent un nom sans espace
+        if not vers.exists():
+            d = d.rename(vers)
+    nouveaux = sorted((f for f in d.iterdir() if f.suffix.lower() == '.md' and not RESERVES.fullmatch(f.name)), key=ordre)
     liste = d / 'fichiers.md'
     texte = liste.read_text(encoding='utf-8') if liste.exists() else f'# Chapitre : {d.name}\n\n| clé | nom du fichier | titre | pages utiles |\n|---|---|---|---|\n'
     lignes = texte.rstrip('\n').split('\n')
