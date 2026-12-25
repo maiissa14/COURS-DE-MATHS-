@@ -1,117 +1,148 @@
 #!/usr/bin/env python3
-"""Contrôle final d'un chapitre. Usage : python3 controle.py MATIERE CHAPITRE [--compiler]
-Vérifie : couverture du tableau (balises % [R12]), lignes « à faire », collisions de notations,
-paquets/commandes interdits, puis (avec --compiler) XeLaTeX 3 passes (dossier vide) et recherche des « ?? ».
-Fusionne travail/signalements/*.md en travail/signalements.md. Écrit travail/rapport_controle.md.
-Compile depuis cours/M/C/latex/ (le cours seul) ; tout le reste est dans cours/M/C/travail/."""
-import re, sys, glob, subprocess, os
+"""Contrôle d'un chapitre et bilan. Usage : python3 controle.py MATIERE CHAPITRE
+Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/M/C/travail/ :
+rapport_controle.md (BLOQUANT = GitHub ne publie pas), signalements.md, bilan.md. Copie les figures dans latex/figures/."""
+import collections, glob, os, re, sys
+from commun import BALISE, cases, lire, signalements, tableau
+
 M, C = sys.argv[1:3]
 T = f"cours/{M}/{C}"
-L, W = f"{T}/latex", f"{T}/travail"
-rap = []
-def tex(sub=("corps", "preuves", "exemples", "methodes")):
-    return [f for d in sub for f in sorted(glob.glob(f"{L}/{d}/*.tex"))]
-# 1. couverture
-ids, hp = {}, []
-for l in open(f"{W}/recoupement.md", encoding="utf-8"):
-    c = [x.strip() for x in l.strip().strip("|").split("|")]
-    if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
-        ids[c[0]] = c[4]  # place dans le plan, ex. III.B.2
-        if len(c) >= 6 and re.search(r"\bHP\b", c[5]): hp.append(c[0])
-vus = set()
-for f in tex():
-    for m in re.finditer(r"%\s*\[(R\d+(?:\s*,\s*R\d+)*)\]", open(f, encoding="utf-8").read()):
-        vus.update(x.strip() for x in m.group(1).split(","))
-manq = sorted(set(ids) - vus, key=lambda s: int(s[1:]))
-inc = sorted(vus - set(ids))
-if manq and len(manq) == len(ids): txt_manq = "toutes (rien n'est encore rédigé)"
-else: txt_manq = ", ".join(f"{i} ({ids[i]})" for i in manq) or "aucune"
-rap.append(f"Lignes du tableau : {len(ids)} ; traitées : {len(ids)-len(manq)} ; MANQUANTES : {txt_manq}")
-if manq and len(manq) < len(ids): rap.append("Parties à relancer : " + ", ".join(dict.fromkeys(ids[i].split(".")[0] for i in manq)))
-rap.append(f"Notions hors programme : {len(hp)}")
-if inc: rap.append(f"Balises inconnues : {' '.join(inc)}")
-# 2. à faire / interdits
-for f in tex() + [f"{L}/attendus.tex", f"{L}/main.tex"]:
-    if not os.path.exists(f): continue
-    t = open(f, encoding="utf-8").read()
-    for n, l in enumerate(t.splitlines(), 1):
-        if re.search(r"à faire|TODO|XXX", l, re.I): rap.append(f"{f}:{n} « à faire » : {l.strip()[:60]}")
-        if re.search(r"lmodern|babel", l): rap.append(f"{f}:{n} paquet interdit : {l.strip()[:60]}")
-        if "/corps/" in f and re.search(r"\\(newpage|clearpage|pagebreak)", l): rap.append(f"{f}:{n} saut de page interdit")
-# 3. collisions de notations
-rows = []
-for l in open(f"{W}/notations.md", encoding="utf-8"):
-    c = [x.strip() for x in l.strip().strip("|").split("|")]
-    if len(c) >= 3 and c[0] not in ("contexte", "") and not set(c[0]) <= set("-: "):
-        rows.append(c[:3])
-def chevauche(a, b): return a == b or "global" in (a.lower(), b.lower())
-for i, (c1, r1, n1) in enumerate(rows):
-    for c2, r2, n2 in rows[i+1:]:
-        if chevauche(c1, c2):
-            if n1 == n2 and r1 != r2: rap.append(f"COLLISION : « {n1} » = « {r1} » ({c1}) et « {r2} » ({c2})")
-            if r1 == r2 and n1 != n2: rap.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
-# 4. signalements
-parts = sorted(glob.glob(f"{W}/signalements/*.md"))
-textes = [(os.path.basename(p)[:-3], open(p, encoding="utf-8").read()) for p in parts]
-textes = [(nom, t) for nom, t in textes if t.strip()]
-with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:  # toujours recréé : jamais absent ni périmé
-    o.write(f"# Signalements : {C}\n\n")
-    for nom, t in textes: o.write(f"## Partie {nom}\n\n{t}\n")
-    if not textes: o.write("Aucun signalement.\n")
-rap.append(f"signalements.md recréé ({len(textes)} fichiers)" if textes else "signalements.md recréé : aucun signalement")
-# 4b. fichiers auxiliaires interdits, balises équilibrées, formules dans les titres
-for e in sorted(set(glob.glob(f"{L}/main.*") + glob.glob(f"{L}/**/*.aux", recursive=True))):
-    if not e.endswith(".tex"): rap.append(f"FICHIER AUXILIAIRE À RETIRER DU DÉPÔT : {e}")
-for f in tex() + [f"{L}/attendus.tex"]:
-    if not os.path.exists(f): continue
-    t = re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())
-    pile = []  # environnements ouverts : (nom, ligne) ; seule la première erreur du fichier est signalée
+L, W, E = f"{T}/latex", f"{T}/travail", glob.escape
+bloquant, avis = [], []
+sans_com = lambda t: re.sub(r"(?<!\\)%.*", "", t)
+SUB = ("corps", "preuves", "exemples", "methodes")
+textes = {f: lire(f) for d in SUB for f in sorted(glob.glob(f"{E(L)}/{d}/*.tex"))}
+numero = lambda s: int(s[1:])
+
+# 1. chaque notion : une balise, du contenu derrière, dans le bon fichier
+rows = tableau(W)
+ids = {r[0]: r for r in rows}
+if not rows: bloquant.append("travail/recoupement.md est vide ou absent")
+ou, vides = collections.defaultdict(set), []
+TITRES = re.compile(r"\\(?:sub)*section\*?\{.*|\\partieannexe\{.*")
+for f, t in textes.items():
+    d, m = os.path.basename(os.path.dirname(f)), list(BALISE.finditer(t))
+    for k, b in enumerate(m):
+        rs = re.findall(r"R\d+", b.group(1))
+        suite = t[b.end(): m[k + 1].start() if k + 1 < len(m) else len(t)]
+        reste, _, apres = suite.partition("\n")
+        contenu = TITRES.sub("", sans_com(apres)).strip()
+        if contenu or re.search(r"écarté|figure manquante|aucun contenu", reste, re.I):
+            for r in rs: ou[r].add("écarté" if not contenu else d)
+        else: vides.append((f, t.count("\n", 0, b.start()) + 1, rs))
+for f, n, rs in vides:
+    if any(not ou[r] for r in rs): bloquant.append(f"{f}:{n} balise [{','.join(rs)}] sans contenu")
+manq = sorted((r for r in ids if not ou[r]), key=numero)
+if manq:
+    tout = len(manq) == len(ids)
+    bloquant.append("NOTIONS MANQUANTES : " + ("toutes (rien n'est encore rédigé)" if tout else ", ".join(f"{r} ({ids[r][4]})" for r in manq)))
+    if not tout: bloquant.append("Parties à relancer : " + ", ".join(dict.fromkeys(ids[r][4].split(".")[0] for r in manq)))
+inc = sorted((r for r in ou if ou[r] and r not in ids), key=numero)
+if inc: avis.append("Balises absentes du tableau : " + " ".join(inc))
+for r, row in ids.items():
+    nature = row[2].lower()
+    if not ou[r] or "écarté" in ou[r]: continue
+    for mot, ok in (("exemple", {"exemples"}), ("méthode", {"methodes"}), ("preuve", {"preuves", "exemples", "methodes"})):
+        if re.match(mot + r"s?( type)?( \+ (correction|preuve))?$", nature) and not ou[r] & ok: bloquant.append(f"{r} ({row[4]}) : {mot} absent de l'annexe")
+    if re.search(r"\+.*preuve", nature) and not ou[r] & {"preuves", "exemples", "methodes"}:
+        bloquant.append(f"{r} ({row[4]}) : preuve annoncée dans le tableau, absente de l'annexe A")
+
+# 2. renvois, étiquettes, syntaxe
+def arg(t, i):
+    """Fin (exclue) du groupe {…} qui commence en t[i], ou -1."""
+    p = 0
+    for j in range(i, len(t)):
+        if t[j] == "\\" : continue
+        if t[j] == "{" and t[j - 1] != "\\": p += 1
+        elif t[j] == "}" and t[j - 1] != "\\":
+            p -= 1
+            if not p: return j + 1
+    return -1
+def deuxieme(t, commande):
+    out = []
+    for m in re.finditer(commande + r"\s*(?=\{)", t):
+        a = arg(t, m.end())
+        while 0 < a < len(t) and t[a].isspace(): a += 1
+        if 0 < a < len(t) and t[a] == "{": out.append(t[a + 1:arg(t, a) - 1])
+    return out
+tous = {**textes, f"{L}/attendus.tex": lire(f"{L}/attendus.tex")}
+bloc = "\n".join(sans_com(t) for t in tous.values())
+defs = {"pr": deuxieme(bloc, r"\\preuve"), "ex": deuxieme(bloc, r"\\exemple"), "me": deuxieme(bloc, r"\\begin\{methode\}"),
+        "e": deuxieme(bloc, r"\\begin\{(?:defn|thm|prop|propriete|corol|lemme)\}")}
+libres = set(re.findall(r"\\label\{([^}]*)\}", bloc))
+for p, noms in defs.items():
+    for x, n in collections.Counter(noms).items():
+        if n > 1: bloquant.append(f"Étiquette {p}:{x} définie {n} fois")
+vise = {"pr": r"\\renvoipreuve\{([^}]*)\}", "ex": r"\\renvoiexemple\{([^}]*)\}", "me": r"\\renvoimethode\{([^}]*)\}"}
+buts = {(p, x) for p, r in vise.items() for x in re.findall(r, bloc)} | {tuple(x.split(":", 1)) for x in re.findall(r"\\(?:page|eq)?ref\{([^}]*:[^}]*)\}", bloc)}
+for p, x in sorted(buts):
+    if x not in defs.get(p, []) and f"{p}:{x}" not in libres: bloquant.append(f"Renvoi cassé : {p}:{x}")
+for f, t in tous.items():
+    if not t.strip() and f.endswith(("attendus.tex",)): bloquant.append(f"{f} est vide")
+    t = sans_com(t)
+    pile = []
     for m in re.finditer(r"\\(begin|end)\{(\w+\*?)\}", t):
         n = t.count("\n", 0, m.start()) + 1
         if m.group(1) == "begin": pile.append((m.group(2), n))
         elif pile and pile[-1][0] == m.group(2): pile.pop()
         else:
-            attendu = f"« {pile[-1][0]} » ouvert ligne {pile[-1][1]} n'est pas fermé" if pile else "aucun environnement ouvert"
-            rap.append(f"{f}:{n} \\end{{{m.group(2)}}} mal placé : {attendu}"); pile = []; break
-    if pile: rap.append(f"{f}:{pile[-1][1]} \\begin{{{pile[-1][0]}}} jamais fermé dans ce fichier")
-    for m in re.finditer(r"\\(?:begin\{(?:defn|thm|prop|propriete|corol|lemme|methode|encadre|programme)\}|section\*?|subsection\*?|subsubsection\*?|caption)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", t):
-        if "$" in m.group(1) and "texorpdfstring" not in m.group(1) and "\\protect" not in m.group(1):
-            rap.append(f"{f} : formule dans un titre sans \\texorpdfstring : {m.group(1)[:50]}")
-# 4c. figures : copiées à côté du cours, pour que latex/ se suffise
-fig = set()
-for f in tex() + [f"{L}/attendus.tex"]:
-    if os.path.exists(f):
-        fig.update(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", re.sub(r"(?<!\\)%.*", "", open(f, encoding="utf-8").read())))
-perdues = []
-for x in sorted(fig):
+            bloquant.append(f"{f}:{n} \\end{{{m.group(2)}}} mal placé" + (f" : « {pile[-1][0]} » ouvert ligne {pile[-1][1]}" if pile else "")); pile = []; break
+    if pile: bloquant.append(f"{f}:{pile[-1][1]} \\begin{{{pile[-1][0]}}} jamais fermé")
+    for n, l in enumerate(t.splitlines(), 1):
+        if re.search(r"\bTODO\b|\bXXX\b|\[à faire\]|^\s*à faire\b|Figure à extraire", l): avis.append(f"{f}:{n} texte provisoire : {l.strip()[:60]}")
+        if "/corps/" in f and re.search(r"\\(newpage|clearpage|pagebreak)", l): avis.append(f"{f}:{n} saut de page dans le corps")
+    for m in re.finditer(r"\\(?:begin\{(?:defn|thm|prop|propriete|corol|lemme|methode)\}|(?:sub)*section\*?)\s*(?=\{)", t):
+        titre = t[m.end():arg(t, m.end())]
+        if "$" in titre and "texorpdfstring" not in titre: avis.append(f"{f}:{t.count(chr(10), 0, m.start()) + 1} formule dans un titre sans \\texorpdfstring")
+
+# 3. notations : une lettre par rôle
+notes = []
+for l in lire(f"{W}/notations.md").splitlines():
+    c = cases(l)
+    if l.lstrip().startswith("|") and len(c) >= 3 and c[0] != "contexte" and not set(c[0]) <= set("-: "): notes.append(c[:3])
+for i, (c1, r1, n1) in enumerate(notes):
+    for c2, r2, n2 in notes[i + 1:]:
+        if c1 == c2 or "global" in (c1.lower(), c2.lower()):
+            if n1 == n2 and r1 != r2: avis.append(f"COLLISION : « {n1} » = « {r1} » ({c1}) et « {r2} » ({c2})")
+            if r1 == r2 and n1 != n2: avis.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
+
+# 4. figures : copiées à côté du cours, pour que latex/ se suffise
+figures = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", bloc)))
+for x in figures:
     src = f"sources/{M}/{C}/{x}"
     if os.path.exists(src):
         os.makedirs(f"{L}/figures", exist_ok=True)
-        open(f"{L}/{x}", "wb").write(open(src, "rb").read())
-    elif not os.path.exists(f"{L}/{x}"): perdues.append(x)
-if fig: rap.append(f"Figures : {len(fig)} ; INTROUVABLES : {', '.join(perdues) or 'aucune'}")
-# 5. compilation propre : dossier vide, 3 passes, seules les lignes d'erreur sont lues
-if "--compiler" in sys.argv and not __import__("shutil").which("xelatex"):
-    rap.append("xelatex introuvable : compilation non faite")
-elif "--compiler" in sys.argv:
-    import tempfile, shutil
-    with tempfile.TemporaryDirectory() as d:
-        w = os.path.join(d, "c"); shutil.copytree(L, w, ignore=shutil.ignore_patterns("main.aux", "main.toc", "main.out", "main.log", "main.pdf"))
-        bad = re.compile(r"^! |:\d+: |Too deeply nested|Runaway|Emergency stop|Undefined control|LaTeX Error", re.M)
-        for k in (1, 2, 3):
-            r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "main.tex"], cwd=w, capture_output=True, text=True)
-            err = [l[:160] for l in r.stdout.splitlines() if bad.search(l)][:6]
-            if r.returncode or err:
-                rap.append(f"ÉCHEC compilation passe {k} (livrable refusé) : " + " || ".join(err)); break
-        else:
-            log = open(f"{w}/main.log", encoding="utf-8", errors="ignore").read()
-            n = len(re.findall(r"undefined references|Reference .* undefined|Citation .* undefined", log, re.I))
-            rap.append(f"Références indéfinies : {n}")
-            txt = subprocess.run(["pdftotext", f"{w}/main.pdf", "-"], capture_output=True, text=True).stdout
-            rap.append(f"« ?? » dans le PDF : {txt.count('??')}")
-            rap.append("Compilation 3 passes : OK")
-import datetime  # la date change à chaque contrôle : GitHub refabrique alors le PDF
-rap.append(f"Contrôle du {datetime.datetime.now():%Y-%m-%d %H:%M:%S}")
-rapport = "\n".join(rap)
-open(f"{W}/rapport_controle.md", "w", encoding="utf-8").write(rapport + "\n")
+        with open(src, "rb") as a, open(f"{L}/{x}", "wb") as b: b.write(a.read())
+    elif not os.path.exists(f"{L}/{x}"): bloquant.append(f"Figure introuvable : {x}")
+for e in sorted(glob.glob(f"{E(L)}/main.*")):
+    if not e.endswith(".tex"): avis.append(f"Fichier auxiliaire à retirer du dépôt : {e}")
+
+# 5. signalements réunis, puis bilan pour l'utilisatrice (sans agent)
+parts = [(os.path.basename(p)[:-3], lire(p).strip()) for p in sorted(glob.glob(f"{E(W)}/signalements/*.md"))]
+parts = [(n, t) for n, t in parts if t]
+with open(f"{W}/signalements.md", "w", encoding="utf-8") as o:
+    o.write(f"# Signalements : {C}\n\n" + ("\n".join(f"## {n}\n\n{t}\n" for n, t in parts) or "Aucun signalement.\n"))
+corr = lire(f"{W}/corrections.md")
+faites, _, refus = corr.partition("## Signalées non corrigées")
+lignes = lambda t: [c for c in map(cases, t.splitlines()) if len(c) >= 7 and c[0].isdigit()]
+faites, refus = lignes(faites), lignes(refus)
+sig = [(g, c) for _, t in parts for g, c in signalements(t)]
+puce = lambda c: "- " + " — ".join(x for x in c if x and x not in "-—")
+traites = {r for c in faites + refus for r in re.findall(r"R\d+", c[1])}
+oubli = [c for n, t in parts if n in {r[4].split(".")[0] for r in rows} for g, c in signalements(t) if g == "ERREUR" and c and not set(re.findall(r"R\d+", c[0])) & traites]
+rub = [("Erreurs de maths corrigées", [f"- {c[1]}, {c[3]} : {c[4]} → {c[5]} ({c[6]})" for c in faites]),
+       ("Erreurs de maths laissées telles quelles", [f"- {c[1]}, {c[3]} : {c[4]} ({c[6]})" for c in refus]),
+       ("Erreurs signalées mais non traitées", [puce(c) for c in oubli])]
+for g, titre in (("COQUILLE", "Fautes d'écriture corrigées par le rédacteur"), ("CONTRADICTION", "Contradictions entre sources"), ("COMPLETE", "Énoncés complétés"),
+                 ("ILLISIBLE", "Passages illisibles ou incomplets"), ("ECARTE", "Exercices sans correction écartés"), ("FIGURE", "Figures sans image"), ("NOTATION", "Changements de notation")):
+    rub.append((titre, list(dict.fromkeys(puce(c) for h, c in sig if h.replace("É", "E") == g))))
+hp = sum(bool(re.search(r"\bHP\b", r[5])) for r in rows)
+with open(f"{W}/bilan.md", "w", encoding="utf-8") as o:
+    o.write(f"# Bilan : {C}\n\n{len(ids)} notions, dont {hp} hors programme ; {len(figures)} figures.\n\n")
+    o.write("**À régler avant publication :**\n" + "\n".join(f"- {x}" for x in bloquant) + "\n\n" if bloquant else "Contrôle réussi.\n\n")
+    for titre, l in rub: o.write(f"## {titre} : {len(l)}\n\n" + ("\n".join(l) + "\n\n" if l else ""))
+
+rapport = "\n".join([f"Notions : {len(ids)} ; traitées : {len(ids) - len(manq)} ; hors programme : {hp} ; figures : {len(figures)}"]
+                    + [f"BLOQUANT : {x}" for x in bloquant] + [f"Avis : {x}" for x in avis] + ["RÉSULTAT : " + ("À CORRIGER" if bloquant else "OK")])
+with open(f"{W}/rapport_controle.md", "w", encoding="utf-8") as o: o.write(rapport + "\n")
 print(rapport)

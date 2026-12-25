@@ -52,8 +52,7 @@ flowchart LR
     A1 --> A2["Lecture croisée et plan"]
     A2 --> A3["Rédaction par partie"]
     A3 --> A4["Correction des erreurs"]
-    A4 --> A5["Contrôle final"]
-    A5 --> R["Résumé"]
+    A4 --> A5["Contrôle, PDF et bilan (scripts)"]
 ```
 
 | Étape | Ce qu'elle fait | Modèle et effort demandés |
@@ -62,8 +61,7 @@ flowchart LR
 | Lecture croisée | Compare les sources, fixe le plan et les notations | Opus, moyen |
 | Rédaction | Rédige une partie à la fois en LaTeX | Sonnet, moyen ou élevé |
 | Correction | Corrige les erreurs signalées, en gardant une trace | Sonnet, moyen |
-| Contrôle | Vérifie avec un script qu'aucune notion ne manque | Sonnet, bas |
-| Résumé | Rend compte de ce qui a été fait | Haiku, bas |
+| Contrôle et bilan | Vérifie que chaque notion, preuve et exemple est bien là, compile et rend compte | Scripts, sans agent |
 
 L'étape la plus décisive, la lecture croisée, reçoit le modèle le plus puissant. Les tâches plus mécaniques
 reçoivent des réglages plus légers.

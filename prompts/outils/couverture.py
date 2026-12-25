@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
-"""Contrôle de couverture après la lecture. Usage : python3 couverture.py MATIERE CHAPITRE
-Chaque page des sources qui contient un mot-clé (Définition, Théorème, Exemple…) doit être citée
-   dans la colonne « sources » d'au moins une ligne.
-Signale aussi les lignes du tableau mal remplies (place hors du plan, pages mal écrites), que passages.py oublierait."""
-import re, sys, glob, os
+"""Contrôle du tableau après la lecture. Usage : python3 couverture.py MATIERE CHAPITRE
+1. lignes du tableau mal remplies (elles seraient perdues dans les dossiers) ;
+2. débuts de définition, théorème, preuve, exemple, méthode, figure… des sources qu'aucune ligne du tableau ne cite."""
+import glob, os, re, sys
+from commun import REFS, lignes_citees, lire, pages, references, tableau
+
 M, C = sys.argv[1:3]
-T, S = f"cours/{M}/{C}", f"sources/{M}/{C}"
-cites, mal = set(), []
-parties = set(re.findall(r"^([IVX]+)\. ", open(f"{T}/travail/plan.md", encoding="utf-8").read(), re.M))
-REF = r"\w+:p?\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*"
-for l in open(f"{T}/travail/recoupement.md", encoding="utf-8"):
-    c = [x.strip() for x in l.strip().strip("|").split("|")]
-    if re.fullmatch(r"R\d+", c[0]) and len(c) < 6: mal.append(f"{c[0]} : colonnes manquantes")
-    if len(c) >= 5 and re.fullmatch(r"R\d+", c[0]):
-        if not re.fullmatch(rf"{REF}(?:\s*,\s*{REF})*", c[3]): mal.append(f"{c[0]} : sources « {c[3]} » (attendu : L1:p2,5 ou L1:p2-5,L2:p3)")
-        if c[4].split(".")[0] not in parties: mal.append(f"{c[0]} : place « {c[4]} » (attendu : un point du plan, ex. III.B.2)")
-        for key, pg in re.findall(r"(\w+):p?(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)", c[3]):
-            for part in pg.split(","):
-                lo, _, hi = part.partition("-")
-                cites.update((key, k) for k in range(int(lo), int(hi or lo) + 1))
-mots = re.compile(r"D[ée]finition|Th[ée]or[èe]me|Proposition|Corollaire|Lemme|Exemple|M[ée]thode|Propri[ée]t[ée]", re.I)
-pages = []
-for f in sorted(glob.glob(f"{S}/L*.md")):
-    key = os.path.basename(f)[:-3]
-    txt = open(f, encoding="utf-8").read()
-    for n, t in re.findall(r"<!-- p\. (\d+) -->\n(.*?)(?=<!-- p\. \d+ -->|\Z)", txt, re.S):
-        if mots.search(t) and (key, int(n)) not in cites: pages.append(f"{key}:p{n}")
-for x in mal: print("TABLEAU MAL REMPLI :", x)
-print("Pages à notions jamais citées :", " ".join(pages) or "aucune")
+T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
+rows = tableau(T)
+plan, partie, sous, points = lire(f"{T}/plan.md"), "", "", set()
+for l in plan.splitlines():
+    if m := re.match(r"([IVX]+)\. ", l): partie, sous = m.group(1), ""; points.add(partie)
+    elif m := re.match(r"\s+([A-Z])\. ", l): sous = m.group(1); points.add(f"{partie}.{sous}")
+    elif m := re.match(r"\s+(\d+)\. ", l): points.add(f"{partie}.{sous}.{m.group(1)}")
+tailles = {os.path.basename(f)[:-3]: len(lire(f).splitlines()) for f in glob.glob(glob.escape(S) + "/L*.md")}
+vus = set()
+for id_, notion, nature, sources, place, decision, brute in rows:
+    pb = []
+    if id_ in vus: pb.append("numéro en double")
+    vus.add(id_)
+    if brute.strip("|").count("|") != 5: pb.append("il faut 6 cases, sans barre | à l'intérieur")
+    if not REFS.fullmatch(sources): pb.append(f"sources « {sources} » (attendu : L1:l120-145,L2:l30-41)")
+    for k, genre, a, b in references(sources):
+        if k not in tailles: pb.append(f"source {k} inconnue")
+        elif a > b or (genre == "l" and b > tailles[k]): pb.append(f"{k}:{genre}{a}-{b} hors du fichier ({tailles[k]} lignes)")
+    if place not in points: pb.append(f"place « {place} » absente du plan")
+    for x in pb: print(f"TABLEAU MAL REMPLI : {id_} : {x}")
+refs = references(",".join(r[3] for r in rows))
+debut = re.compile(r"^[\s#>*_\-•✖◆►]*(D[ée]finition|Th[ée]or[èe]me|Proposition|Propri[ée]t[ée]|Corollaire|Lemme|D[ée]monstration|Preuve|Exemple|M[ée]thode|Remarque|Attention|\[FIGURE|!\[)", re.I)
+n = 0
+for cle in sorted(tailles, key=lambda k: int(re.sub(r"\D", "", k) or 0)):
+    lignes = lire(f"{S}/{cle}.md").splitlines()
+    pg = pages(lignes)
+    cites = lignes_citees(refs, cle, pg)
+    for i, l in enumerate(lignes, 1):
+        if i not in cites and debut.match(l):
+            n += 1
+            if n <= 60: print(f"JAMAIS CITÉ : {cle}:l{i} (p. {pg[i - 1]}) {l.strip()[:80]}")
+print(f"{len(rows)} notions ; {n} débuts de notion jamais cités" + (" (60 premiers affichés)" if n > 60 else ""))

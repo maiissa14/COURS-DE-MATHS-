@@ -1,6 +1,7 @@
 """Fabrique les PDF des cours et les range dans la bibliothèque (lancé par GitHub Actions).
 
-Publie un cours quand son rapport de contrôle vient de changer, ou quand on le demande à la main.
+Publie un cours quand travail/pret.txt vient de changer (écrit par le dernier agent), ou quand on le demande à la main :
+contrôle (prompts/outils/controle.py), compilation, bilan dans travail/bilan.md. Aucun agent.
 Sinon (essai), compile tous les cours sans rien publier."""
 import os, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
@@ -29,16 +30,23 @@ def choisir():
     avant = os.environ.get('AVANT', '')
     diff = git('diff', '--name-only', '-z', avant, 'HEAD')
     if avant.strip('0') and diff.returncode == 0:
-        touches = {nfc(f.split('/')[2]) for f in diff.stdout.split('\0') if f.startswith('cours/maths/') and f.endswith('/travail/rapport_controle.md')}
+        touches = {nfc(f.split('/')[2]) for f in diff.stdout.split('\0') if f.startswith('cours/maths/') and f.endswith('/travail/pret.txt')}
         if touches:
             return [c for c in tous if nfc(c.name) in touches], True
     return tous, False
 
 
-def complet(d):
-    r = d / 'travail' / 'rapport_controle.md'
-    t = r.read_text(encoding='utf-8') if r.is_file() else ''
-    return 'MANQUANTES : aucune' in t and not any('INTROUVABLES : figures' in l for l in t.splitlines())
+def controler(d):
+    """Lance le contrôle, qui écrit le rapport et le bilan. Rend les lignes bloquantes (vide = réussi)."""
+    r = subprocess.run([sys.executable, 'prompts/outils/controle.py', 'maths', d.name], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        return ['contrôle impossible : ' + (r.stderr.strip().splitlines() or ['?'])[-1]]
+    return [l for l in r.stdout.splitlines() if l.startswith('BLOQUANT')]
+
+
+def noter(d, texte):
+    with open(d / 'travail' / 'bilan.md', 'a', encoding='utf-8') as f:
+        f.write(f'## Publication\n\n{texte}\n')
 
 
 def compiler(d, sortie):
@@ -55,6 +63,10 @@ def compiler(d, sortie):
                   'for k in 1 2 3; do xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex >passe.txt 2>&1 || exit 1; done')
         r = subprocess.run(['docker', 'run', '--rm', '-v', f'{w}:/w', '-w', '/w', IMAGE, 'sh', '-c', script], capture_output=True, text=True)
         if r.returncode == 0 and (w / 'main.pdf').is_file():
+            log = (w / 'main.log').read_text(errors='ignore') if (w / 'main.log').is_file() else ''
+            casses = re.findall(r"(?:Reference|Citation) [`'][^']*' on page \S+ undefined", log)
+            if casses:
+                return [f'renvoi cassé (« ?? » dans le PDF) : {x}' for x in dict.fromkeys(casses)][:6]
             shutil.copy(w / 'main.pdf', sortie)
             return []
         journal = w / 'passe.txt'
@@ -80,8 +92,11 @@ def main():
     sortie.mkdir(exist_ok=True)
     places, echecs = rangement(), []
     for d in cours:
-        if publier and not complet(d):
-            print(f'::warning::{d.name} : contrôle incomplet, pas publié')
+        if publier and (bloquant := controler(d)):
+            echecs.append(d.name)
+            print(f'::error::{d.name} : contrôle à corriger, pas publié')
+            print('\n'.join(bloquant))
+            noter(d, 'PDF non publié : le contrôle a trouvé les points à régler listés en haut.')
             continue
         etagere, titre = places.get(nfc(d.name), ('Nouveaux cours', d.name))
         erreurs = compiler(d, sortie / f'{titre}.pdf')
@@ -89,12 +104,15 @@ def main():
             echecs.append(d.name)
             print(f'::error::{d.name} : {erreurs[0]}')
             print('\n'.join(erreurs))
+            if publier:
+                noter(d, 'PDF non publié, la compilation a échoué :\n\n```\n' + '\n'.join(erreurs) + '\n```')
             continue
         print(f'{d.name} : PDF fabriqué ({(sortie / f"{titre}.pdf").stat().st_size // 1024} Ko)')
         if publier:
             cible = ROOT / 'bibliotheque' / etagere
             cible.mkdir(parents=True, exist_ok=True)
             shutil.copy(sortie / f'{titre}.pdf', cible / f'{titre}.pdf')
+            noter(d, f'PDF publié : bibliotheque/{etagere}/{titre}.pdf')
     if echecs:
         sys.exit('Échec : ' + ', '.join(echecs))
 

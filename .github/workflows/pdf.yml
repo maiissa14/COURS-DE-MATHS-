@@ -3,7 +3,7 @@ name: Fabriquer les PDF des cours
 on:
   push:
     branches: [main]
-    paths: ['cours/**/travail/rapport_controle.md', 'outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
+    paths: ['cours/**/travail/pret.txt', 'outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
   workflow_dispatch:
     inputs:
       chapitre:
@@ -38,16 +38,18 @@ jobs:
           name: pdf
           path: _pdf
           if-no-files-found: ignore
-      - name: Ranger dans la bibliothèque et republier
+      - name: Enregistrer le bilan, ranger dans la bibliothèque et republier
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add bibliotheque
-          if git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
+          git add bibliotheque cours
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          publie=oui; git diff --cached --quiet -- bibliotheque && publie=non
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Bibliothèque : PDF mis à jour automatiquement"
+          if [ $publie = oui ]; then git commit -m "Bibliothèque : PDF mis à jour automatiquement"
+          else git commit -m "Bilan du contrôle : PDF non publié"; fi
           git pull --rebase origin main
           git push origin HEAD:main
-          gh workflow run pages.yml --ref main
+          if [ $publie = oui ]; then gh workflow run pages.yml --ref main; fi

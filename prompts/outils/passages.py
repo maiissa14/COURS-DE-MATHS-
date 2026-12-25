@@ -1,31 +1,100 @@
 #!/usr/bin/env python3
-"""Construit le fichier de travail d'une partie : ses lignes du tableau + les pages sources concernées.
-Usage : python3 passages.py MATIERE CHAPITRE PARTIE      (ex. maths polynomes III)
-Lit  cours/M/C/travail/recoupement.md  et  sources/M/C/<clé>.md
+"""Construit le dossier de travail d'une partie : tout ce que le rédacteur doit lire, et rien d'autre.
+Usage : python3 passages.py MATIERE CHAPITRE [PARTIE]      (sans PARTIE : toutes les parties du plan)
+Lit   cours/M/C/travail/ (recoupement, plan, notations, decisions, signalements) et sources/M/C/<clé>.md
 Écrit cours/M/C/travail/passages/<PARTIE>.md"""
-import re, sys, os
-M, C, P = sys.argv[1:4]
+import os, re, sys
+from commun import cases, lignes_citees, lire, pages, references, signalements, tableau
+
+MARGE, TROU = 2, 6  # lignes ajoutées autour d'un extrait ; écart sous lequel deux extraits sont réunis
+M, C = sys.argv[1:3]
 T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
-rows, pages = [], {}
-for l in open(f"{T}/recoupement.md", encoding="utf-8"):
-    c = [x.strip() for x in l.strip().strip("|").split("|")]
-    if len(c) < 5 or not re.fullmatch(r"R\d+", c[0]):
-        continue
-    place = c[4]
-    if place.split(".")[0] != P:
-        continue
-    rows.append(l.rstrip())
-    for key, pg in re.findall(r"(\w+):p?(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)", c[3]):
-        for part in pg.split(","):
-            lo, _, hi = part.partition("-")
-            for k in range(int(lo), int(hi or lo) + 1):
-                pages.setdefault(key, set()).add(k)
+plan = lire(f"{T}/plan.md")
+parties = re.findall(r"^([IVX]+)\. ", plan, re.M)
+choix = [sys.argv[3]] if len(sys.argv) > 3 else parties
+if not parties or any(p not in parties for p in choix):
+    sys.exit(f"Partie inconnue. Parties du plan : {' '.join(parties) or 'aucune'}")
+rows = tableau(T)
 os.makedirs(f"{T}/passages", exist_ok=True)
-with open(f"{T}/passages/{P}.md", "w", encoding="utf-8") as f:
-    f.write(f"# Partie {P} : lignes du tableau\n\n" + "\n".join(rows) + "\n\n# Passages sources\n")
-    for key in sorted(pages):
-        txt = open(f"{S}/{key}.md", encoding="utf-8").read()
-        blocs = dict((int(n), t) for n, t in re.findall(r"<!-- p\. (\d+) -->\n(.*?)(?=<!-- p\. \d+ -->|\Z)", txt, re.S))
-        for k in sorted(pages[key]):
-            f.write(f"\n## {key} p. {k}\n{blocs.get(k, '(page absente)').strip()}\n")
-print(f"{len(rows)} lignes, {sum(len(v) for v in pages.values())} pages -> {T}/passages/{P}.md")
+
+
+def morceau_plan(P):
+    out, dedans = [], False
+    for l in plan.splitlines():
+        m = re.match(r"([IVX]+)\. ", l)
+        if m:
+            dedans = m.group(1) == P
+        if m or dedans:
+            out.append(l)
+    return "\n".join(l for l in out if l.strip())
+
+
+def concerne(portee, P):
+    """« global », « toutes », « III », « III.B, IV »… concerne-t-il la partie P ?"""
+    return not portee or re.search(r"global|tou[ts]", portee, re.I) or P in re.findall(r"\b[IVX]+\b", portee)
+
+
+def filtre(texte, garde):
+    """Garde le texte libre, les en-têtes et les lignes de tableau acceptées."""
+    out, precedent = [], False
+    for l in texte.splitlines():
+        t = l.lstrip().startswith("|")
+        if not t or not precedent or set(l) <= set("|-: ") or garde(cases(l)):
+            out.append(l)
+        precedent = t
+    return "\n".join(out).strip()
+
+
+def extraits(P, refs, avec_pages):
+    out, total = [], 0
+    cles = sorted({r[0] for r in refs}, key=lambda k: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)])
+    for cle in cles:
+        lignes = lire(f"{S}/{cle}.md").splitlines()
+        if not lignes:
+            out.append(f"\n## {cle} : FICHIER ABSENT\n")
+            continue
+        pg = pages(lignes)
+        cites = lignes_citees(refs, cle, pg)
+        if not cites:
+            out.append(f"\n## {cle} : référence hors du fichier\n")
+        blocs = []
+        for n in sorted(cites):
+            if blocs and n - blocs[-1][1] <= TROU:
+                blocs[-1][1] = n
+            else:
+                blocs.append([n, n])
+        for a, b in blocs:
+            a, b = max(1, a - MARGE), min(len(lignes), b + MARGE)
+            avec_pages.update((cle, p) for p in pg[a - 1:b])
+            corps = re.sub(r"\n\s*\n\s*(\n\s*)+", "\n\n", "\n".join(lignes[a - 1:b])).strip("\n")
+            total += len(corps)
+            out.append(f"\n## {cle} p. {pg[a - 1] or 1}, lignes {a}-{b}\n{corps}\n")
+    return "".join(out), total
+
+
+signales = [(nom, x) for nom in sorted(os.listdir(f"{T}/signalements")) if nom.startswith(("conversion", "lecteur"))
+            for x in signalements(lire(f"{T}/signalements/{nom}"))] if os.path.isdir(f"{T}/signalements") else []
+for P in choix:
+    miennes = [r for r in rows if r[4].split(".")[0] == P]
+    ids = {r[0] for r in miennes}
+    vues = set()
+    texte, total = extraits(P, references(",".join(r[3] for r in miennes)), vues)
+    connues = []
+    for nom, (genre, c) in signales:
+        if genre == "ERREUR" and c and set(re.findall(r"R\d+", c[0])) & ids and nom.startswith("lecteur"):
+            connues.append(f"{genre} | " + " | ".join(c))
+        elif genre == "SOURCE" and c and any((k, p) in vues for k, p in ((k, int(p)) for k, p in re.findall(r"(L\d+)\s*p\.?\s*(\d+)", c[0]))):
+            connues.append(f"{genre} | " + " | ".join(c))
+    doc = [f"# Dossier de la partie {P}", "## Plan", morceau_plan(P),
+           "## Notations", filtre(lire(f"{T}/notations.md"), lambda c: concerne(c[0], P)),
+           "## Décisions", filtre(lire(f"{T}/decisions.md"), lambda c: len(c) < 3 or bool(set(re.findall(r"R\d+", c[2])) & ids) or concerne(c[1], P))]
+    if P == parties[0]:
+        doc += ["## Programme officiel (pour latex/attendus.tex)", lire(f"{T}/programme_chapitre.md").split("# Autres mentions")[0].strip()]
+    if connues:
+        doc += ["## Erreurs des sources déjà repérées", "\n".join(connues)]
+    doc += ["## Lignes du tableau", "| id | notion | nature | sources | place | décision |\n|---|---|---|---|---|---|\n" + "\n".join(r[6] for r in miennes),
+            "# Extraits des sources"]
+    with open(f"{T}/passages/{P}.md", "w", encoding="utf-8") as f:
+        f.write("\n\n".join(x for x in doc if x) + "\n" + texte)
+    taille = os.path.getsize(f"{T}/passages/{P}.md")
+    print(f"{P} : {len(miennes)} notions, {total} caractères de sources, dossier de {taille // 1000} Ko")
