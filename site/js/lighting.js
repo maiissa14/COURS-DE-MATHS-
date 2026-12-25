@@ -29,7 +29,6 @@ export const LIGHTS = {
 };
 
 const LS_KEY = 'folio.light.v1';
-const L_SUN_DIM = LIGHTS.sun.brightness[0];
 function defaults() {
   const s = {};
   for (const [id, L] of Object.entries(LIGHTS)) {
@@ -42,9 +41,9 @@ function defaults() {
     s[id].brightness = L.brightness[2];
     if (L.liveliness) s[id].liveliness = L.liveliness[2];
   }
-  // l'ambiance à la première visite : fenêtre ensoleillée à 20 h, au plus doux, et bougie allumée
-  Object.assign(s.sun, { time: 20, brightness: L_SUN_DIM });
-  return { choice: 'sun', room: 'sun', candle: true, day: 1, dark: false, settings: s };
+  // l'ambiance à la première visite : feu de cheminée à gauche, clarté et chaleur au maximum, et bougie allumée
+  Object.assign(s.fire, { brightness: LIGHTS.fire.brightness[1], warmth: LIGHTS.fire.warmth[1], liveliness: 0.75 });
+  return { choice: 'fire', room: 'fire', candle: true, day: 1, dark: false, settings: s };
 }
 
 export const DIM = [0.2, 1]; // how far the day can be turned down when no light is on
