@@ -27,6 +27,8 @@ L'utilisatrice crée un dossier au nom du chapitre et y met ses `.md` ou ses PDF
 
 **Relances** : si le contrôle liste des notions manquantes, regroupe-les par partie (le contrôle donne la place de chacune, ex. `R12 (III.B.2)` = partie III), relance la rédaction de chaque partie concernée, l'une après l'autre, avec « Lignes manquantes : R… » ; une fois toutes les parties complétées, relance **une seule** correction (3b) puis **un seul** contrôle, avant le résumé. Lance-les directement, sans les annoncer ni attendre d'accord ; les règles 2 et 3 s'appliquent.
 
+**Dépôt déjà fait par GitHub** : si `sources/maths/<chapitre>/depot.md` existe, les fichiers sont déjà renommés, `fichiers.md` écrit et les images rangées. Lis seulement `depot.md`. S'il indique `PHOTOS À RECOPIER : 0`, saute l'étape 1 et lance le lecteur. Sinon, lance l'agent de l'étape 1 pour recopier ces photos seulement. Signale à la fin les images introuvables, les `[ILLISIBLE]` et les pages non marquées.
+
 ## Ordre des fils
 
 | Ordre | Prompt | Quand | Modèle, effort |
