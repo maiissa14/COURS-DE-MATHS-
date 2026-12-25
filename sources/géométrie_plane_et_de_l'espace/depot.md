@@ -1,102 +1,10 @@
 # Dépôt rangé par GitHub
 
 ```
-217 image(s) rangée(s) dans figures/
+0 image(s) rangée(s) dans figures/
 IMAGES EN CONFLIT : 0
 IMAGES INTROUVABLES : 0
-PHOTOS À RECOPIER : 92
-  L1.md:108 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p4-1.png
-  L1.md:136 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p4-3.png
-  L1.md:142 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p4-4.png
-  L1.md:148 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p4-5.png
-  L1.md:222 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p6-1.png
-  L1.md:244 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p6-2.png
-  L1.md:248 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p6-3.png
-  L1.md:260 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p6-4.png
-  L1.md:315 (p. 7) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p7-3.png
-  L1.md:327 (p. 7) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p7-4.png
-  L1.md:343 (p. 7) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p7-5.png
-  L1.md:362 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p8-1.png
-  L1.md:392 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p8-2.png
-  L1.md:402 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p8-3.png
-  L1.md:416 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p8-4.png
-  L1.md:435 (p. 9) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p9-2.png
-  L1.md:453 (p. 9) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p9-3.png
-  L1.md:469 (p. 9) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p9-4.png
-  L1.md:492 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p10-2.png
-  L1.md:510 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p10-3.png
-  L1.md:522 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p10-4.png
-  L1.md:524 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p10-5.png
-  L1.md:534 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p10-6.png
-  L1.md:614 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p12-1.png
-  L1.md:636 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p12-3.png
-  L1.md:734 (p. 14) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p14-2.png
-  L1.md:749 (p. 15) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p15-2.png
-  L1.md:780 (p. 16) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p16-1.png
-  L1.md:804 (p. 16) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p16-3.png
-  L1.md:843 (p. 17) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p17-1.png
-  L1.md:847 (p. 17) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p17-2.png
-  L1.md:975 (p. 19) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p19-1.png
-  L1.md:1016 (p. 20) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p20-1.png
-  L1.md:1050 (p. 20) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p20-3.png
-  L1.md:1089 (p. 21) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-1-p21-3.png
-  L2.md:103 (p. 2) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-2-p2-1.png
-  L2.md:113 (p. 2) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-2-p2-2.png
-  L3.md:176 (p. 5) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p5-1.png
-  L3.md:232 (p. 5) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p5-2.png
-  L3.md:279 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p6-1.png
-  L3.md:475 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p10-1.png
-  L3.md:546 (p. 11) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p11-2.png
-  L3.md:926 (p. 20) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-de-l-espace-4-p20-2.png
-  L4.md:15 (p. 1) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p1-2.png
-  L4.md:107 (p. 3) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p3-2.png
-  L4.md:140 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p4-1.png
-  L4.md:154 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p4-2.png
-  L4.md:188 (p. 4) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p4-3.png
-  L4.md:201 (p. 5) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p5-1.png
-  L4.md:269 (p. 5) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p5-2.png
-  L4.md:278 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p6-1.png
-  L4.md:280 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p6-2.png
-  L4.md:282 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p6-3.png
-  L4.md:284 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p6-4.png
-  L4.md:286 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p6-5.png
-  L4.md:369 (p. 7) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p7-3.png
-  L4.md:381 (p. 7) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p7-4.png
-  L4.md:438 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p8-2.png
-  L4.md:446 (p. 8) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p8-3.png
-  L4.md:546 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p10-2.png
-  L4.md:562 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p10-3.png
-  L4.md:648 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p12-2.png
-  L4.md:672 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p12-3.png
-  L4.md:676 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p12-4.png
-  L4.md:709 (p. 13) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p13-2.png
-  L4.md:719 (p. 13) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p13-3.png
-  L4.md:742 (p. 14) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p14-2.png
-  L4.md:758 (p. 14) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p14-3.png
-  L4.md:770 (p. 14) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p14-4.png
-  L4.md:811 (p. 15) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p15-2.png
-  L4.md:839 (p. 15) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p15-6.png
-  L4.md:847 (p. 15) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p15-7.png
-  L4.md:884 (p. 16) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p16-2.png
-  L4.md:904 (p. 16) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-1-p16-4.png
-  L5.md:61 (p. 2) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-2-p2-1.png
-  L5.md:246 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-2-p6-1.png
-  L6.md:39 (p. 2) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-4-p2-2.png
-  L6.md:279 (p. 6) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-4-p6-2.png
-  L6.md:473 (p. 10) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-4-p10-2.png
-  L6.md:583 (p. 12) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-4-p12-2.png
-  L6.md:614 (p. 13) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-4-p13-2.png
-  L7.md:650 (p. 13) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p13-1.png
-  L7.md:717 (p. 13) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p13-3.png
-  L7.md:739 (p. 14) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p14-1.png
-  L7.md:880 (p. 15) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p15-1.png
-  L7.md:909 (p. 16) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p16-3.png
-  L7.md:1038 (p. 19) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p19-1.png
-  L7.md:1096 (p. 19) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p19-3.png
-  L7.md:1110 (p. 19) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p19-5.png
-  L7.md:1372 (p. 24) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p24-1.png
-  L7.md:1374 (p. 24) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p24-2.png
-  L7.md:1509 (p. 25) : sources/géométrie_plane_et_de_l'espace/figures/geometrie-du-plan-et-de-l-espace-3-p25-3.png
+PHOTOS À RECOPIER : 0
 ILLISIBLE : 0
 PAGES NON MARQUÉES : aucune
 ```
