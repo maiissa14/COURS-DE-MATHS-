@@ -39,7 +39,7 @@ Un agent par partie, dans l'ordre. Deux petites parties qui se suivent (dossiers
 
 ### 4. Contrôle (script, sans agent)
 `git pull && python3 prompts/outils/controle.py maths "C"`.
-- Notion manquante ou sans contenu, preuve, exemple ou méthode absents, image ni insérée ni signalée : pour chaque partie en cause (`R12 (III.B.2)` = partie III), `python3 prompts/outils/passages.py maths "C" III R12,R15`, commit, push, puis agent 3 avec « Partie III, relance : R12, R15 (ce qui manque) ». Ce petit dossier évite de tout relire. Si toute une partie manque, relance-la normalement.
+- Notion manquante ou sans contenu, preuve, exemple ou méthode absents, figure absente du cours : pour chaque partie en cause (`R12 (III.B.2)` = partie III), `python3 prompts/outils/passages.py maths "C" III R12,R15`, commit, push, puis agent 3 avec « Partie III, relance : R12, R15 (ce qui manque) ». Ce petit dossier évite de tout relire. Si toute une partie manque, relance-la normalement.
 - Renvoi cassé, étiquette en double, environnement mal fermé : un agent 4.
 - Refais le contrôle ensuite. Deux tours au plus, puis préviens l'utilisatrice.
 - `Avis` : ne bloque pas, continue.

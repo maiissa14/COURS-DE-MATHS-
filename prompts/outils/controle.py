@@ -3,7 +3,7 @@
 Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/M/C/travail/ :
 rapport_controle.md (BLOQUANT = GitHub ne publie pas), signalements.md, bilan.md. Copie les figures dans latex/figures/."""
 import collections, glob, os, re, sys
-from commun import BALISE, cases, lignes_citees, lire, pages, references, signalements, tableau
+from commun import BALISE, cases, figures_lues, figures_sources, lire, signalements, tableau
 
 M, C = sys.argv[1:3]
 T = f"cours/{M}/{C}"
@@ -114,17 +114,16 @@ for x in figures:
         os.makedirs(f"{L}/figures", exist_ok=True)
         with open(src, "rb") as a, open(f"{L}/{x}", "wb") as b: b.write(a.read())
     elif not os.path.exists(f"{L}/{x}"): bloquant.append(f"Figure introuvable : {x}")
-signale = "\n".join(lire(p) for p in glob.glob(f"{E(W)}/signalements/*.md"))
-if len(manq) < len(ids):
-    sources = {os.path.basename(p)[:-3]: lire(p).splitlines() for p in glob.glob(f"sources/{M}/{E(C)}/L*.md")}
-    pg, deja = {k: pages(l) for k, l in sources.items()}, set(figures)
-    for r, row in ids.items():
-        refs = [x for x in references(row[3]) if x[1] == "l" and x[0] in sources]
-        for k in dict.fromkeys(x[0] for x in refs):
-            for n in sorted(lignes_citees(refs, k, pg[k])):
-                for x in re.findall(r"!\[[^\]]*\]\((figures/[^)\s]+)\)", sources[k][n - 1]):
-                    if r not in manq and x not in deja and os.path.basename(x) not in signale:
-                        deja.add(x); bloquant.append(f"{r} ({row[4]}) : image {x} ni insérée ni signalée")
+lues, inserees = figures_lues(W), {os.path.basename(x) for x in figures}
+toutes = figures_sources(f"sources/{M}/{C}")
+if lues:  # figures.md existe : chaque figure des sources y est, et chaque figure utile est dans le cours
+    for nom, k, n in toutes:
+        if nom not in lues: bloquant.append(f"FIGURE OUBLIÉE par le lecteur : {nom} ({k}:l{n})")
+    if len(manq) < len(ids):
+        for nom, (genre, desc, rs) in lues.items():
+            if genre == "FIGURE" and ":l" not in nom and nom not in inserees:
+                bloquant.append(f"{', '.join(rs)} ({ids[rs[0]][4] if rs and rs[0] in ids else '?'}) : figure {nom} absente du cours")
+elif any(":l" not in x[0] for x in toutes): avis.append("travail/figures.md absent : les figures ne sont pas vérifiées")
 for e in sorted(glob.glob(f"{E(L)}/main.*")):
     if not e.endswith(".tex"): avis.append(f"Fichier auxiliaire à retirer du dépôt : {e}")
 
@@ -159,6 +158,8 @@ for nom, t in parts:
         s = signalements(l)
         if not s or s[0][0].replace("É", "E") not in TYPES: libres_sig.append((nom, l.strip()))
 if libres_sig: avis.append(f"{len(libres_sig)} ligne(s) de signalement hors format, recopiées à la fin du bilan : " + ", ".join(dict.fromkeys(n for n, _ in libres_sig)))
+rub.append(("Figures sans image dans les .md (à fournir)", [f"- {n} : {v[1]} ({', '.join(v[2])})" for n, v in lues.items() if v[0] == "FIGURE" and ":l" in n]))
+rub.append(("Images écartées car décoratives (à vérifier)", [f"- {n} : {v[1]}" for n, v in lues.items() if v[0] == "DECOR"]))
 rub.append(("Autres remarques des agents (hors format)", [f"- {n} : {l.lstrip('-* ')}" for n, l in libres_sig]))
 questions = list(dict.fromkeys(puce(c) for g, c in sig if g == "QUESTION"))
 hp = sum(bool(re.search(r"\bHP\b", r[5])) for r in rows)

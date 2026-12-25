@@ -5,7 +5,7 @@
 3. débuts de définition, théorème, preuve, exemple, méthode, figure… des sources qu'aucune ligne du tableau ne cite ;
 4. autres passages d'au moins SEUIL caractères jamais cités."""
 import glob, os, re, sys
-from commun import REFS, cases, lignes_citees, lire, pages, references, tableau
+from commun import REFS, cases, figures_lues, figures_sources, lignes_citees, lire, pages, references, tableau
 
 M, C = sys.argv[1:3]
 T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
@@ -33,6 +33,10 @@ for l in lire(f"{T}/cadres.md").splitlines():
     if not l.lstrip().startswith("|") or c[0] in ("zone", "") or set(c[0]) <= set("-: "): continue
     if len(c) != 2 or not REFS.fullmatch(c[0]) or any(k not in tailles or a > b or (g == "l" and b > tailles[k]) for k, g, a, b in references(c[0])):
         print(f"CADRE MAL ÉCRIT : {l.strip()[:90]} (attendu : | L6:l300-600 | E est de dimension finie |)")
+lues, ids = figures_lues(T), {r[0]: r for r in rows}
+for nom, cle, n in figures_sources(S):
+    if nom not in lues: print(f"FIGURE OUBLIÉE : {nom} ({cle}:l{n}) absente de figures.md")
+    elif lues[nom][0] == "FIGURE" and not (lues[nom][2] and all(r in ids for r in lues[nom][2])): print(f"FIGURE SANS NOTION : {nom} (donner le Rn du tableau)")
 SEUIL = 300
 refs = references(",".join(r[3] for r in rows))
 MOTS = r"(D[ée]finition|Th[ée]or[èe]me|Proposition|Propri[ée]t[ée]|Corollaire|Lemme|D[ée]monstration|Preuve|Exemple|M[ée]thode|Remarque|Attention|\[FIGURE|!\[[^\]]*\]\(figures/)"

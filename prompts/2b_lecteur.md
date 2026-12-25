@@ -16,6 +16,12 @@ Lis chaque source en entier, une fois, **jusqu'à sa dernière ligne** : un long
 
 **Cadres `cadres.md`**, au fil de la lecture : `| zone | cadre |`, une ligne par hypothèse ou convention valable dans toute une section, par exemple `| L6:l300-600 | E est de dimension finie ; K = R ou C |`. Elle peut venir du titre, de l'introduction, ou d'un « dans la suite ». Le rédacteur ne voit pas la section entière : sans ce cadre, il écrirait un énoncé sans son hypothèse.
 
+**Figures `figures.md` : TOUTES, sans exception.** Le `.md` ne dit pas ce que montre une image : il faut la voir.
+1. `python3 prompts/outils/figures.py maths "C" /tmp/figures`, puis ouvre toutes les planches dans le même tour.
+2. Écris `| image | type | ce qu'elle montre | notion |`, une ligne par figure de la liste, même sans image (`L4:l73`) :
+   - `| ch-p2-1.jpg | FIGURE | division posée de 6789 par 34 | R24 |` : tout schéma, graphique, dessin, tableau ou calcul posé. Elle entre aussi dans le tableau : cite sa ligne dans les sources de la notion qu'elle illustre, ou donne-lui sa propre ligne de nature `figure`.
+   - `| ch-p3-1.jpg | DECOR | zigzag gris | - |` : seulement un ornement sans aucun sens mathématique (logo, trait, pictogramme), ou figure d'une partie de source exclue du chapitre (écris `hors chapitre : …`). Dans le doute : `FIGURE`. Le bilan montre à l'utilisatrice tout ce que tu écartes.
+
 ## 3. Tableau `recoupement.md`
 `| id | notion | nature | sources | place | décision |`, une ligne par notion, six cases, jamais de barre `|` dans une case.
 
@@ -61,7 +67,7 @@ Une ligne par cas :
 Toute autre forme est hors format : n'écris pas de phrases libres.
 
 ## 9. Vérifier, préparer
-1. `python3 prompts/outils/couverture.py maths "C"`. Corrige chaque `TABLEAU MAL REMPLI`. Pour chaque `JAMAIS CITÉ` et `PASSAGE JAMAIS CITÉ` : relis l'endroit, ajoute la notion oubliée ou étends une référence, sauf exercice écarté ou texte éditorial. Personne après toi ne verra ces passages.
+1. `python3 prompts/outils/couverture.py maths "C"`. Corrige chaque `TABLEAU MAL REMPLI`. Pour chaque `JAMAIS CITÉ` et `PASSAGE JAMAIS CITÉ` : relis l'endroit, ajoute la notion oubliée ou étends une référence, sauf exercice écarté ou texte éditorial. `FIGURE OUBLIÉE` et `FIGURE SANS NOTION` : corrige toujours. Personne après toi ne verra ces passages.
 2. `python3 prompts/outils/squelette.py maths "C" "<Titre>" N && python3 prompts/outils/controle.py maths "C"` : corrige seulement les `COLLISION` et `DOUBLE NOTATION`. Les notions manquantes sont normales à ce stade.
 3. En dernier : `python3 prompts/outils/passages.py maths "C"` (un dossier par partie). Relance-le si tu modifies ensuite un fichier de `travail/`.
 

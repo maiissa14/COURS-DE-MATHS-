@@ -5,7 +5,7 @@ Avec des notions : petit dossier de relance, passages/<PARTIE>_relance.md, limit
 Lit   cours/M/C/travail/ (recoupement, plan, cadres, notations, decisions, signalements) et sources/M/C/<clé>.md
 Écrit cours/M/C/travail/passages/<PARTIE>.md"""
 import os, re, sys
-from commun import cases, lignes_citees, lire, pages, references, signalements, tableau
+from commun import cases, figures_lues, lignes_citees, lire, pages, references, signalements, tableau
 
 MARGE = 8  # lignes ajoutées avant et après un extrait, pour le contexte
 TROU = 2 * MARGE + 1  # écart sous lequel deux extraits sont réunis (jamais une ligne en double)
@@ -92,7 +92,9 @@ def extraits(P, refs, avec_pages):
         for a, b in blocs:
             a, b = max(1, a - MARGE), min(len(lignes), b + MARGE)
             avec_pages.update((cle, p) for p in pg[a - 1:b])
-            corps = re.sub(r"\n\s*\n\s*(\n\s*)+", "\n\n", "\n".join(lignes[a - 1:b])).strip("\n")
+            decor = [n for n, v in figures_lues(T).items() if v[0] == "DECOR"]
+            bloc = [l for l in lignes[a - 1:b] if not any(f"figures/{n})" in l for n in decor)]
+            corps = re.sub(r"\n\s*\n\s*(\n\s*)+", "\n\n", "\n".join(bloc)).strip("\n")
             total += len(corps)
             out.append(f"\n## {cle} p. {pg[a - 1] or 1}, lignes {a}-{b}\n{corps}\n")
     return "".join(out), total
@@ -116,6 +118,8 @@ for P in choix:
     doc = [f"# Dossier de la partie {P}", "## Plan", morceau_plan(P),
            "## Notations", filtre(lire(f"{T}/notations.md"), lambda c: concerne(c[0], P)),
            "## Décisions", filtre(lire(f"{T}/decisions.md"), lambda c: len(c) < 3 or bool(set(re.findall(r"R\d+", c[2])) & ids) or concerne(c[1], P))]
+    if figs := [f"| {n} | {v[1]} | {', '.join(v[2])} |" for n, v in figures_lues(T).items() if v[0] == "FIGURE" and set(v[2]) & ids]:
+        doc += ["## Figures à insérer dans cette partie (toutes)", "| image | ce qu'elle montre | notion |\n|---|---|---|\n" + "\n".join(figs)]
     if P == parties[0] and not seules:
         doc += ["## Programme officiel (pour latex/attendus.tex)", lire(f"{T}/programme_chapitre.md").split("# Autres mentions")[0].strip()]
     if c := cadres(refs):

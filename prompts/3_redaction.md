@@ -40,10 +40,10 @@ Avance notion par notion dans l'ordre du plan : énoncé, principe et renvois, p
 3. Les erreurs déjà repérées sont dans ton dossier. Réponds à **chaque** ligne `ERREUR` du lecteur : recopiée dans le cours, remets la ligne `ERREUR` avec le bon fichier `.tex` ; absente du cours, écris `EVITEE`. Une ligne `SOURCE` : même règle qu'une erreur que tu trouves.
 
 ## Figures
-- L'extrait contient `![Figure](figures/x.png)` : `\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/x.png}\end{center}`, à l'endroit où elle sert, avec sa légende en italique si elle aide.
-- Il ne reste que `[FIGURE …]` : écris `% [R12] figure manquante` et signale `FIGURE`. Rien ne doit apparaître dans le cours.
-- Image en double (la même figure dans deux sources) ou sans intérêt : ne l'insère pas, signale `FIGURE` avec son nom de fichier. Le contrôle refuse une image citée, ni insérée ni signalée.
-- Jamais de TikZ.
+Ton dossier contient la liste « Figures à insérer dans cette partie » : **insère-les toutes**, le contrôle refuse un oubli.
+- `\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/x.png}\end{center}`, juste après ce qu'elle illustre, avec une courte légende en italique tirée de la colonne « ce qu'elle montre ».
+- Pas d'image (`L4:l73`) : écris `% [R12] figure manquante` ; rien n'apparaît dans le cours, le bilan la liste.
+- Une image absente de la liste : ne l'insère pas. Jamais de TikZ.
 
 ## Signalements `travail/signalements/P.md`
 Une ligne par cas, sans puce, sans phrase libre ; tiret si une case est vide :
@@ -53,7 +53,6 @@ EVITEE | R12 | - | L4 p.6 | pourquoi elle n'est pas dans le cours
 COQUILLE | R12 | corps/III.tex | L4 p.6 | avant | après
 COMPLETE | R12 | corps/III.tex | L4 p.6 | hypothèse ajoutée | justification
 CONTRADICTION | R12 | corps/III.tex | L1 p.4, L5 p.8 | les deux versions | celle du programme
-FIGURE | R12 | exemples/III.tex | L2 p.7 | légende ou figures/x.png | après quelle phrase, ou raison
 ILLISIBLE | R12 | - | L2 p.7 | ce qui manque
 NOTATION | R12 | corps/III.tex | - | changement local annoncé dans le cours
 QUESTION | R12 | - | L2 p.7 | question à l'utilisatrice

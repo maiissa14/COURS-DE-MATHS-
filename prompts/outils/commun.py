@@ -75,3 +75,25 @@ def signalements(texte):
         if m:
             out.append((m.group(1), cases(m.group(2))))
     return out
+
+
+def figures_sources(S):
+    """Toutes les figures des sources : [(nom d'image, ou repère « L4:l73 » sans image, clé, ligne)]."""
+    import glob
+    out = []
+    for f in sorted(glob.glob(glob.escape(S) + "/L*.md"), key=lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0)):
+        cle = os.path.basename(f)[:-3]
+        for n, l in enumerate(lire(f).splitlines(), 1):
+            out += [(os.path.basename(x), cle, n) for alt, x in re.findall(r"!\[([^\]]*)\]\((figures/[^)\s]+)\)", l) if "à recopier" not in alt]
+            out += [(f"{cle}:l{n}", cle, n)] if re.search(r"\[FIGURE", l) else []
+    return out
+
+
+def figures_lues(travail):
+    """travail/figures.md : {nom: (type, description, [Rn])} ; type = FIGURE ou DECOR."""
+    d = {}
+    for l in lire(f"{travail}/figures.md").splitlines():
+        c = cases(l)
+        if l.lstrip().startswith("|") and len(c) >= 4 and c[1] in ("FIGURE", "DECOR"):
+            d[c[0]] = (c[1], c[2], re.findall(r"R\d+", c[3]))
+    return d
