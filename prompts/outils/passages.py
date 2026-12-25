@@ -7,7 +7,8 @@ Lit   cours/M/C/travail/ (recoupement, plan, notations, decisions, signalements)
 import os, re, sys
 from commun import cases, lignes_citees, lire, pages, references, signalements, tableau
 
-MARGE, TROU = 2, 6  # lignes ajoutées autour d'un extrait ; écart sous lequel deux extraits sont réunis
+MARGE = 8  # lignes ajoutées avant et après un extrait, pour le contexte
+TROU = 2 * MARGE + 1  # écart sous lequel deux extraits sont réunis (jamais une ligne en double)
 M, C = sys.argv[1:3]
 T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
 plan = lire(f"{T}/plan.md")

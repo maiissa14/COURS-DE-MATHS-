@@ -19,7 +19,7 @@ Lis chaque source en entier, une fois, **jusqu'à sa dernière ligne** : un long
 
 - **id** : R1, R2…, sans trou ni doublon.
 - **nature** : définition, propriété, proposition, théorème, corollaire, lemme, remarque, mise en garde, méthode, exemple, figure, preuve. Un énoncé et sa première preuve : une ligne `théorème + preuve`. **Chaque autre preuve** du même résultat : sa propre ligne `preuve`, avec `autre preuve de R12` en décision. Le contrôle s'appuie sur ces mots : une preuve sans ligne peut se perdre sans que personne le voie.
-- **sources** : `L1:l120-145,L2:l30-41` (lignes du `.md` ; énoncé, preuve et images `![Figure](…)` utiles compris). Cite juste : ni la page entière, ni un énoncé coupé.
+- **sources** : `L1:l120-145,L2:l30-41` (lignes du `.md` ; énoncé, preuve et images `![Figure](…)` utiles compris). Cite juste : ni la page entière, ni un énoncé coupé. **Hypothèse posée plus haut pour toute la suite** (« dans ce paragraphe, E est de dimension finie », « on note… ») : cite aussi sa ligne, pour chaque notion qui en dépend (`L1:l88,l120-145`).
 - **place** : un point du plan, `III.B.2`. Jamais « Annexe B », même pour une preuve, un exemple ou une méthode.
 - **décision** : `garder L1`, `mixte`, `contradiction C3`, `à compléter`, `HP PT/PTSI`…
 
