@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Photos de texte « à recopier » : l'agent ne voit que les images et leurs deux lignes voisines, jamais les .md.
-python3 photos.py MATIERE CHAPITRE voir DOSSIER            -> planches numérotées DOSSIER/photos_1.png… et texte voisin
-python3 photos.py MATIERE CHAPITRE ecrire REPONSES.txt     -> remplace chaque photo par son texte
+python3 photos.py CHAPITRE voir DOSSIER            -> planches numérotées DOSSIER/photos_1.png… et texte voisin
+python3 photos.py CHAPITRE ecrire REPONSES.txt     -> remplace chaque photo par son texte
 REPONSES.txt : une ligne par photo, « numéro | texte » ; « numéro | - » si l'image ne contient rien d'utile ;
 « numéro | FIGURE » si c'est un vrai dessin. Les numéros de ligne des .md ne changent pas."""
 import glob, os, re, sys
 
-M, C, action, cible = sys.argv[1:5]
-S = f"sources/{M}/{C}"
+C, action, cible = sys.argv[1:4]
+S = f"sources/{C}"
 LIEN = re.compile(r"!\[([^\]]*à recopier[^\]]*)\]\(([^)]+)\)")
 fichiers = sorted(glob.glob(f"{glob.escape(S)}/L*.md"), key=lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0))
 textes = {f: open(f, encoding="utf-8").read().split("\n") for f in fichiers}

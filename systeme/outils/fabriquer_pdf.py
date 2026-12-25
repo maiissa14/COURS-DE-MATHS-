@@ -1,13 +1,13 @@
 """Fabrique les PDF des cours et les range dans la bibliothèque (lancé par GitHub Actions).
 
 Publie un cours quand travail/pret.txt vient de changer (écrit par le dernier agent), ou quand on le demande à la main :
-contrôle (prompts/outils/controle.py), compilation, bilan dans travail/bilan.md. Aucun agent.
+contrôle (systeme/outils/controle.py), compilation, bilan dans travail/bilan.md. Aucun agent.
 Sinon (essai), compile tous les cours sans rien publier."""
 import os, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-COURS = ROOT / 'cours' / 'maths'
+ROOT = Path(__file__).resolve().parent.parent.parent
+COURS = ROOT / 'cours'
 IMAGE = 'texlive/texlive:latest'
 nfc = lambda s: unicodedata.normalize('NFC', s)
 
@@ -30,7 +30,7 @@ def choisir():
     avant = os.environ.get('AVANT', '')
     diff = git('diff', '--name-only', '-z', avant, 'HEAD')
     if avant.strip('0') and diff.returncode == 0:
-        touches = {nfc(f.split('/')[2]) for f in diff.stdout.split('\0') if f.startswith('cours/maths/') and f.endswith('/travail/pret.txt')}
+        touches = {nfc(f.split('/')[1]) for f in diff.stdout.split('\0') if f.startswith('cours/') and f.endswith('/travail/pret.txt')}
         if touches:
             return [c for c in tous if nfc(c.name) in touches], True
     return tous, False
@@ -38,7 +38,7 @@ def choisir():
 
 def controler(d):
     """Lance le contrôle, qui écrit le rapport et le bilan. Rend les lignes bloquantes (vide = réussi)."""
-    r = subprocess.run([sys.executable, 'prompts/outils/controle.py', 'maths', d.name], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, 'systeme/outils/controle.py', d.name], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         return ['contrôle impossible : ' + (r.stderr.strip().splitlines() or ['?'])[-1]]
     return [l for l in r.stdout.splitlines() if l.startswith('BLOQUANT')]
@@ -54,7 +54,7 @@ def compiler(d, sortie):
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp) / 'c'
         shutil.copytree(d / 'latex', w, ignore=shutil.ignore_patterns('main.aux', 'main.toc', 'main.out', 'main.log', 'main.pdf'))
-        sources = ROOT / 'sources' / 'maths' / d.name / 'figures'
+        sources = ROOT / 'sources' / d.name / 'figures'
         if sources.is_dir():
             shutil.copytree(sources, w / 'figures', dirs_exist_ok=True)
         # « Latin Modern » est appelée par son nom : on montre les polices de TeX Live à fontconfig.
@@ -78,7 +78,7 @@ def compiler(d, sortie):
 
 def rangement():
     r = {}
-    for l in (ROOT / 'outils' / 'rangement.txt').read_text(encoding='utf-8').splitlines():
+    for l in (ROOT / 'systeme' / 'outils' / 'rangement.txt').read_text(encoding='utf-8').splitlines():
         c = [x.strip() for x in l.split('|')]
         if len(c) == 3 and not l.startswith('#'):
             r[nfc(c[0])] = (c[1], c[2])

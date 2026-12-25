@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôle du tableau après la lecture. Usage : python3 couverture.py MATIERE CHAPITRE
+"""Contrôle du tableau après la lecture. Usage : python3 couverture.py CHAPITRE
 1. lignes du tableau mal remplies (elles seraient perdues dans les dossiers) ;
 2. zones de cadres.md mal écrites ;
 3. débuts de définition, théorème, preuve, exemple, méthode, figure… des sources qu'aucune ligne du tableau ne cite ;
@@ -7,8 +7,8 @@
 import glob, os, re, sys
 from commun import ELEMENT, REFS, cases, ecartes, extraits, figures_lues, figures_sources, lignes_citees, lire, pages, perdus, references, sources_ecartees, tableau
 
-M, C = sys.argv[1:3]
-T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
+C = sys.argv[1]
+T, S = f"cours/{C}/travail", f"sources/{C}"
 rows = tableau(T)
 plan, partie, sous, points = lire(f"{T}/plan.md"), "", "", set()
 for l in plan.splitlines():

@@ -1,6 +1,6 @@
 """Lecture du tableau et des références de sources, partagée par les scripts.
 
-Référence de source : « L1:l120-145 » (lignes de sources/M/C/L1.md, forme normale) ;
+Référence de source : « L1:l120-145 » (lignes de sources/C/L1.md, forme normale) ;
 « L1:p3-4 » (pages entières) reste acceptée pour les anciens chapitres."""
 import os, re
 

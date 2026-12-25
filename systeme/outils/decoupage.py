@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Gros chapitres : mesurer, puis répartir les pages des sources entre plusieurs vrais chapitres.
-python3 decoupage.py MATIERE CHAPITRE                          -> taille des sources, et leurs titres si elle dépasse la limite
-python3 decoupage.py MATIERE CHAPITRE NOUVEAU L1:1-20 L2:3-9   -> crée sources/M/NOUVEAU/ avec ces pages (sources d'origine intactes)
-python3 decoupage.py MATIERE CHAPITRE --reste NOUVEAU1 NOUVEAU2 -> pages qui ne sont dans aucun des nouveaux chapitres"""
+python3 decoupage.py CHAPITRE                          -> taille des sources, et leurs titres si elle dépasse la limite
+python3 decoupage.py CHAPITRE NOUVEAU L1:1-20 L2:3-9   -> crée sources/NOUVEAU/ avec ces pages (sources d'origine intactes)
+python3 decoupage.py CHAPITRE --reste NOUVEAU1 NOUVEAU2 -> pages qui ne sont dans aucun des nouveaux chapitres"""
 import glob, os, re, shutil, sys
 from commun import cases, lire, pages
 
 LIMITE = 400_000
-M, C, *suite = sys.argv[1:]
-S = f"sources/{M}/{C}"
+C, *suite = sys.argv[1:]
+S = f"sources/{C}"
 cles = sorted((os.path.basename(f)[:-3] for f in glob.glob(glob.escape(S) + "/L*.md")), key=lambda k: int(re.sub(r"\D", "", k) or 0))
 if not cles: sys.exit(f"Aucune source dans {S}")
 
@@ -27,12 +27,12 @@ if not suite:
 elif suite[0] == "--reste":
     pris = {}
     for n in suite[1:]:
-        for r in re.findall(r"<!-- origine (\w+) : ([\d,]+) -->", lire(f"sources/{M}/{n}/fichiers.md")):
+        for r in re.findall(r"<!-- origine (\w+) : ([\d,]+) -->", lire(f"sources/{n}/fichiers.md")):
             pris.setdefault(r[0], set()).update(int(x) for x in r[1].split(","))
     reste = {k: sorted({p for p in pages(lire(f"{S}/{k}.md").splitlines()) if p} - pris.get(k, set())) for k in cles}
     print("Pages non réparties : " + (" ; ".join(f"{k} p. {', '.join(map(str, v))}" for k, v in reste.items() if v) or "aucune"))
 else:
-    nouveau, D = suite[0], f"sources/{M}/{suite[0]}"
+    nouveau, D = suite[0], f"sources/{suite[0]}"
     if " " in nouveau or os.path.exists(D): sys.exit(f"« {nouveau} » : nom avec espace, ou dossier déjà présent")
     noms = {c[0]: c for c in map(cases, lire(f"{S}/fichiers.md").splitlines()) if re.fullmatch(r"L\d+", c[0])}
     a_ecrire, lignes, origine = {}, [], []
@@ -52,5 +52,5 @@ else:
             if os.path.exists(f"{S}/{img}"):
                 os.makedirs(f"{D}/figures", exist_ok=True); shutil.copy(f"{S}/{img}", f"{D}/{img}")
     with open(f"{D}/fichiers.md", "w", encoding="utf-8") as f:
-        f.write(f"# Chapitre : {nouveau}\n\nPDF d'origine : `sources_pdf/{C}/`\n\n| clé | nom du fichier | titre | pages utiles |\n|---|---|---|---|\n" + "\n".join(lignes) + "\n\n" + "\n".join(origine) + "\n")
+        f.write(f"# Chapitre : {nouveau}\n\nChapitre d'origine : `sources/{C}/`\n\n| clé | nom du fichier | titre | pages utiles |\n|---|---|---|---|\n" + "\n".join(lignes) + "\n\n" + "\n".join(origine) + "\n")
     print(f"{D} : {len(a_ecrire)} sources, {sum(map(len, a_ecrire.values()))} caractères")

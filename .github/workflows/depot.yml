@@ -3,7 +3,7 @@ name: Ranger les sources déposées
 on:
   push:
     branches: [main]
-    paths: ['sources/maths/**']
+    paths: ['sources/**']
   workflow_dispatch:
     inputs:
       chapitre:
@@ -28,7 +28,7 @@ jobs:
       - env:
           CHAPITRE: ${{ inputs.chapitre }}
           AVANT: ${{ github.event.before }}
-        run: python3 outils/ranger_depot.py
+        run: python3 systeme/outils/ranger_depot.py
       - run: |
           git add -A sources
           if git diff --cached --quiet; then echo "Rien à ranger"; exit 0; fi

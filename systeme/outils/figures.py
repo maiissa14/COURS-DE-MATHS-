@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Toutes les figures des sources, sur des planches numérotées. Usage : python3 figures.py MATIERE CHAPITRE DOSSIER
+"""Toutes les figures des sources, sur des planches numérotées. Usage : python3 figures.py CHAPITRE DOSSIER
 Écrit DOSSIER/figures_1.png… et affiche, pour chaque figure, son numéro, son nom, sa ligne et le texte voisin.
 Les repères sans image « [FIGURE …] » sont listés aussi. Le lecteur répond dans travail/figures.md."""
 import os, sys
 from commun import figures_sources, lire
 from PIL import Image, ImageDraw
 
-M, C, D = sys.argv[1:4]
-S = f"sources/{M}/{C}"
+C, D = sys.argv[1:3]
+S = f"sources/{C}"
 os.makedirs(D, exist_ok=True)
 LARG, HAUT = 1300, 1500
 planches, y, bas = [], HAUT, []

@@ -3,7 +3,7 @@ name: Fabriquer les PDF des cours
 on:
   push:
     branches: [main]
-    paths: ['cours/**/travail/pret.txt', 'outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
+    paths: ['cours/**/travail/pret.txt', 'systeme/outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
   workflow_dispatch:
     inputs:
       chapitre:
@@ -31,7 +31,7 @@ jobs:
         env:
           CHAPITRE: ${{ inputs.chapitre }}
           AVANT: ${{ github.event.before }}
-        run: python3 outils/fabriquer_pdf.py
+        run: python3 systeme/outils/fabriquer_pdf.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

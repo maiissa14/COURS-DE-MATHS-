@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """Construit le dossier de travail d'une partie : tout ce que le rédacteur doit lire, et rien d'autre.
-Usage : python3 passages.py MATIERE CHAPITRE [PARTIE [R12,R15]]   (sans PARTIE : toutes les parties du plan)
+Usage : python3 passages.py CHAPITRE [PARTIE [R12,R15]]   (sans PARTIE : toutes les parties du plan)
 Avec des notions : petit dossier de relance, passages/<PARTIE>_relance.md, limité à ces notions.
-Lit   cours/M/C/travail/ (recoupement, plan, cadres, notations, decisions, signalements) et sources/M/C/<clé>.md
-Écrit cours/M/C/travail/passages/<PARTIE>.md"""
+Lit   cours/C/travail/ (recoupement, plan, cadres, notations, decisions, signalements) et sources/C/<clé>.md
+Écrit cours/C/travail/passages/<PARTIE>.md"""
 import os, re, sys
 from commun import cases, figures_lues, lignes_citees, lire, pages, references, signalements, tableau
 
 MARGE = 8  # lignes ajoutées avant et après un extrait, pour le contexte
 TROU = 2 * MARGE + 1  # écart sous lequel deux extraits sont réunis (jamais une ligne en double)
-M, C = sys.argv[1:3]
-T, S = f"cours/{M}/{C}/travail", f"sources/{M}/{C}"
+C = sys.argv[1]
+T, S = f"cours/{C}/travail", f"sources/{C}"
 plan = lire(f"{T}/plan.md")
 parties = re.findall(r"^([IVX]+)\. ", plan, re.M)
-choix = [sys.argv[3]] if len(sys.argv) > 3 else parties
+choix = [sys.argv[2]] if len(sys.argv) > 2 else parties
 if not parties or any(p not in parties for p in choix):
     sys.exit(f"Partie inconnue. Parties du plan : {' '.join(parties) or 'aucune'}")
 rows = tableau(T)
-seules = set(re.findall(r"R\d+", sys.argv[4])) if len(sys.argv) > 4 else set()
+seules = set(re.findall(r"R\d+", sys.argv[3])) if len(sys.argv) > 3 else set()
 if seules - {r[0] for r in rows if r[4].split(".")[0] == choix[0]}:
     sys.exit(f"Notions absentes de la partie {choix[0]}")
 os.makedirs(f"{T}/passages", exist_ok=True)

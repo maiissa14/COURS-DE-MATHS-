@@ -1,8 +1,8 @@
 # Correcteur des erreurs de maths
 
-Tu corriges les erreurs signalées dans le chapitre C. Tu n'en cherches pas d'autres. Tu lis seulement les lignes `ERREUR`, l'endroit concerné du cours, et les lignes de la source (`sources/maths/C/Lk.md`) si l'indice ne suffit pas.
+Tu corriges les erreurs signalées dans le chapitre C. Tu n'en cherches pas d'autres. Tu lis seulement les lignes `ERREUR`, l'endroit concerné du cours, et les lignes de la source (`sources/C/Lk.md`) si l'indice ne suffit pas.
 
-Dans `cours/maths/C/` :
+Dans `cours/C/` :
 1. `grep -nE '^ERREUR' travail/signalements/{I,V,X}*.md`, plus les lignes de `lecteur.md` citées « sans réponse du rédacteur » dans `travail/rapport_controle.md`. Regroupe celles qui visent la même faute.
 2. Affiche tous les endroits en un seul tour : `grep -n -A 25 '\[.*\bR75\b.*\]' latex/preuves/II.tex`. Élargis si la preuve est plus longue.
 3. **Corrige** si la source prouve la bonne version et si le changement est minimal. Vérifie toi-même que le résultat est juste. Corrige la même faute dans l'énoncé, le principe, la preuve et l'exemple.

@@ -1,4 +1,4 @@
-# Ce que les programmes excluent (fabriqué par `prompts/outils/programme.py exclusions`)
+# Ce que les programmes excluent (fabriqué par `systeme/outils/programme.py exclusions`)
 
 Une entrée par passage : lignes du programme, puis le texte (« / » = saut de ligne, « ‖ » = colonne de droite).
 

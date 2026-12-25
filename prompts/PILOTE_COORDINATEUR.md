@@ -8,8 +8,8 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
 2. Un agent à la fois, avec l'outil Agent (jamais un « fork »). Attends sa réponse, puis lance le suivant aussitôt : les agents enchaînés réutilisent le même démarrage, ce qui coûte moins cher.
 3. Message à un agent : « Suis `prompts/<fichier>`. Chapitre : C. Niveau : N. », plus la colonne « à ajouter ». Ne recopie pas le prompt.
 4. Silence : aucun message avant la fin, sauf blocage. N'ouvre ni source, ni `.tex`.
-5. Git : toi seul. Après le lecteur, après la rédaction et à la fin : `git add "cours/maths/C" "sources/maths/C"`, commit, `git pull --rebase origin main`, `git push origin HEAD:main`. Jamais de force-push. Aucune donnée personnelle.
-6. Après une coupure : `git log --oneline -15` et `ls cours/maths/C/travail`, puis reprends sans refaire une étape finie.
+5. Git : toi seul. Après le lecteur, après la rédaction et à la fin : `git add "cours/C" "sources/C"`, commit, `git pull --rebase origin main`, `git push origin HEAD:main`. Jamais de force-push. Aucune donnée personnelle.
+6. Après une coupure : `git log --oneline -15` et `ls cours/C/travail`, puis reprends sans refaire une étape finie.
 7. Nom de dossier avec espace : remplace les espaces par `_` (`git mv`) avant de commencer, jamais pour un cours déjà rédigé.
 
 | Agent | Modèle, effort | À ajouter |
@@ -21,17 +21,17 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
 | `1_conversion.md` (secours) | Sonnet 5.6, moyen | clé, PDF, titre, pages |
 
 ## Étapes
-0. **Sources** : lis `sources/maths/C/depot.md`. Absent : `CHAPITRE="C" python3 outils/ranger_depot.py`. `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms. Seulement des PDF : un agent 1 par PDF, et par tranche de 40 pages.
-1. **Taille** : `python3 prompts/outils/decoupage.py maths "C"`. « À DÉCOUPER » : propose un découpage en vrais chapitres (d'après `suivi chapitres faits et manquants` et les titres affichés) et attends la réponse. Ensuite, pour chacun, `python3 prompts/outils/decoupage.py maths "C" nouveau_nom L1:1-20 L2:3-9`, puis `… maths "C" --reste nom1 nom2` ; fais les étapes 2 à 7 pour chaque nouveau chapitre.
-2. **Lecteur** : un agent. Au retour, `wc -c cours/maths/C/travail/passages/*.md`.
+0. **Sources** : lis `sources/C/depot.md`. Absent : `CHAPITRE="C" python3 systeme/outils/ranger_depot.py`. `IMAGES EN CONFLIT` supérieur à 0 : arrête-toi et donne les noms. Seulement des PDF : un agent 1 par PDF, et par tranche de 40 pages.
+1. **Taille** : `python3 systeme/outils/decoupage.py "C"`. « À DÉCOUPER » : propose un découpage en vrais chapitres (d'après `systeme/suivi chapitres faits et manquants` et les titres affichés) et attends la réponse. Ensuite, pour chacun, `python3 systeme/outils/decoupage.py "C" nouveau_nom L1:1-20 L2:3-9`, puis `… "C" --reste nom1 nom2` ; fais les étapes 2 à 7 pour chaque nouveau chapitre.
+2. **Lecteur** : un agent. Au retour, `wc -c cours/C/travail/passages/*.md`.
 3. **Rédaction** : un agent par partie, dans l'ordre du plan.
-4. **Contrôle** : `python3 prompts/outils/controle.py maths "C"`. `Avis` : ne bloque pas.
-   - Notion, preuve, exemple, méthode ou figure absents : `python3 prompts/outils/passages.py maths "C" III R12,R15`, puis agent 3 « Partie III, relance : R12, R15 (ce qui manque) ».
+4. **Contrôle** : `python3 systeme/outils/controle.py "C"`. `Avis` : ne bloque pas.
+   - Notion, preuve, exemple, méthode ou figure absents : `python3 systeme/outils/passages.py "C" III R12,R15`, puis agent 3 « Partie III, relance : R12, R15 (ce qui manque) ».
    - `ÉLÉMENT PERDU` : relance le lecteur avec ces lignes, puis l'agent 3 pour les notions qu'il ajoute.
    - Renvoi cassé, étiquette en double, environnement mal fermé : agent 4.
    - Deux tours au plus, puis préviens l'utilisatrice.
-5. **Correction** : un agent 3b si `grep -lE '^ERREUR' cours/maths/C/travail/signalements/{I,V,X}*.md` trouve un fichier, ou si le contrôle dit « sans réponse du rédacteur ». Sinon, passe.
-6. **Publication** : refais le contrôle. `RÉSULTAT : OK` : `date > "cours/maths/C/travail/pret.txt"` (sauf si le lancement dit « essai »), commit, push. GitHub refait le contrôle, fabrique le PDF et le range sur l'étagère donnée par `outils/rangement.txt` (sinon « Nouveaux cours »).
+5. **Correction** : un agent 3b si `grep -lE '^ERREUR' cours/C/travail/signalements/{I,V,X}*.md` trouve un fichier, ou si le contrôle dit « sans réponse du rédacteur ». Sinon, passe.
+6. **Publication** : refais le contrôle. `RÉSULTAT : OK` : `date > "cours/C/travail/pret.txt"` (sauf si le lancement dit « essai »), commit, push. GitHub refait le contrôle, fabrique le PDF et le range sur l'étagère donnée par `systeme/outils/rangement.txt` (sinon « Nouveaux cours »).
 7. **Fin** : un message de 8 lignes au plus. D'abord les questions pour elle (début de `bilan.md`), puis le nombre de notions, de corrections et d'étapes ajoutées, les figures manquantes, et le chemin de `bilan.md`. Aucun fichier joint.
 
 **PDF non publié** : `bilan.md` dit pourquoi. Un agent 4, puis l'étape 6.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Contrôle d'un chapitre et bilan. Usage : python3 controle.py MATIERE CHAPITRE
-Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/M/C/travail/ :
+"""Contrôle d'un chapitre et bilan. Usage : python3 controle.py CHAPITRE
+Lancé par le chef de chapitre, puis par GitHub avant la compilation. Écrit dans cours/C/travail/ :
 rapport_controle.md (BLOQUANT = GitHub ne publie pas), signalements.md, bilan.md. Copie les figures dans latex/figures/."""
 import collections, glob, os, re, sys
 from commun import BALISE, cases, figures_lues, figures_sources, lire, perdus, signalements, tableau
 
-M, C = sys.argv[1:3]
-T = f"cours/{M}/{C}"
+C = sys.argv[1]
+T = f"cours/{C}"
 L, W, E = f"{T}/latex", f"{T}/travail", glob.escape
 bloquant, avis = [], []
 sans_com = lambda t: re.sub(r"(?<!\\)%.*", "", t)
@@ -110,13 +110,13 @@ for i, (c1, r1, n1) in enumerate(notes):
 # 4. figures : celles que le tableau cite doivent être insérées ou signalées ; copiées à côté du cours, pour que latex/ se suffise
 figures = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", bloc)))
 for x in figures:
-    src = f"sources/{M}/{C}/{x}"
+    src = f"sources/{C}/{x}"
     if os.path.exists(src):
         os.makedirs(f"{L}/figures", exist_ok=True)
         with open(src, "rb") as a, open(f"{L}/{x}", "wb") as b: b.write(a.read())
     elif not os.path.exists(f"{L}/{x}"): bloquant.append(f"Figure introuvable : {x}")
 lues, inserees = figures_lues(W), {os.path.basename(x) for x in figures}
-toutes = figures_sources(f"sources/{M}/{C}")
+toutes = figures_sources(f"sources/{C}")
 if lues:  # figures.md existe : chaque figure des sources y est, et chaque figure utile est dans le cours
     for nom, k, n in toutes:
         if nom not in lues: bloquant.append(f"FIGURE OUBLIÉE par le lecteur : {nom} ({k}:l{n})")

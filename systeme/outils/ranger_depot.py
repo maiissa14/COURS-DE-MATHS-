@@ -1,12 +1,12 @@
 """Range les sources que l'on vient de déposer (lancé par GitHub Actions) : sans agent.
 
-Dans sources/maths/<chapitre>/ : ouvre les .zip et les sous-dossiers déposés, renomme les nouveaux .md en L1, L2…, tient fichiers.md à jour,
+Dans sources/<chapitre>/ : ouvre les .zip et les sous-dossiers déposés, renomme les nouveaux .md en L1, L2…, tient fichiers.md à jour,
 range les images dans figures/ et écrit depot.md (ce qui reste à faire à la main ou par un agent)."""
 import os, re, shutil, subprocess, sys, unicodedata, zipfile
 from pathlib import Path
 
 ROOT = Path.cwd()
-SOURCES = ROOT / 'sources' / 'maths'
+SOURCES = ROOT / 'sources'
 IMAGES = ('.jpg', '.jpeg', '.png', '.webp')
 RESERVES = re.compile(r'L\d+\.md|fichiers\.md|depot\.md')
 nfc = lambda s: unicodedata.normalize('NFC', s)
@@ -24,7 +24,7 @@ def chapitres():
     diff = git('diff', '--name-only', '-z', os.environ.get('AVANT', ''), 'HEAD')
     if diff.returncode:
         return dossiers  # sans danger : un dossier déjà rangé n'est pas touché
-    touches = {nfc(f.split('/')[2]) for f in diff.stdout.split('\0') if f.startswith('sources/maths/') and f.count('/') >= 3}
+    touches = {nfc(f.split('/')[1]) for f in diff.stdout.split('\0') if f.startswith('sources/') and f.count('/') >= 2}
     return [d for d in dossiers if nfc(d.name) in touches]
 
 
@@ -66,7 +66,7 @@ def ranger(d):
     a_ranger = any((f.suffix.lower() == '.md' and not RESERVES.fullmatch(f.name)) or f.suffix.lower() in IMAGES for f in fichiers)
     if not a_ranger and not (d / 'depot.md').exists():
         return
-    if ' ' in d.name and not (ROOT / 'cours' / 'maths' / d.name).exists():
+    if ' ' in d.name and not (ROOT / 'cours' / d.name).exists():
         vers = d.with_name(d.name.replace(' ', '_'))  # les prompts veulent un nom sans espace
         if not vers.exists():
             d = d.rename(vers)
@@ -84,7 +84,7 @@ def ranger(d):
             lignes.append(f"| {cle} | {f.name} | {re.sub(r'[-_]+', ' ', f.stem).strip()} | toutes |")
         f.replace(d / f'{cle}.md')
     liste.write_text('\n'.join(lignes) + '\n', encoding='utf-8')
-    bilan = subprocess.run([sys.executable, 'prompts/outils/ranger_sources.py', 'maths', d.name], capture_output=True, text=True, check=True).stdout
+    bilan = subprocess.run([sys.executable, 'systeme/outils/ranger_sources.py', d.name], capture_output=True, text=True, check=True).stdout
     sans = [p.name for p in sorted(d.glob('L*.md'), key=ordre) if not re.search(r'<!-- p\. \d+ -->', p.read_text(encoding='utf-8'))]
     if doubles:
         bilan += f"FICHIERS EN DOUBLE, NON PRIS : {', '.join(doubles)}\n"

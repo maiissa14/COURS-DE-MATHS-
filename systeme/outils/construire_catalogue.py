@@ -1,11 +1,11 @@
-"""Assemble le site à publier : site/ + les PDF de bibliotheque/ + catalogue.json.
+"""Assemble le site à publier : systeme/site/ + les PDF de bibliotheque/ + catalogue.json.
 
 Chaque dossier de bibliotheque/ est une étagère, chaque PDF dedans est un livre.
 titre.txt : première ligne le titre, deuxième ligne le nom affiché dessous.
 """
 import hashlib, json, pathlib, re, shutil, sys, unicodedata
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / 'bibliotheque'
 OUT = ROOT / (sys.argv[1] if len(sys.argv) > 1 else '_site')
 PREFIX = re.compile(r'^\d+\s*[-_.)]\s*')  # « 1 - Analyse » : le numéro ne sert qu'à l'ordre
@@ -21,7 +21,7 @@ def order(path):
 
 
 shutil.rmtree(OUT, ignore_errors=True)
-shutil.copytree(ROOT / 'site', OUT)
+shutil.copytree(ROOT / 'systeme' / 'site', OUT)
 (OUT / 'cours').mkdir()
 
 shelves = []

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Crée latex/main.tex et les fichiers \\input vides d'un chapitre (dans cours/M/C/latex/) à partir du style de référence.
-Usage : python3 squelette.py MATIERE CHAPITRE "Titre du chapitre" NIVEAU (1, 2 ou 1/2) [MODELE_main.tex]
-Les parties sont lues dans cours/M/C/travail/plan.md (lignes « I. Titre » en début de ligne).
-Modèle par défaut : prompts/outils/modele_main.tex (style de référence)."""
+"""Crée latex/main.tex et les fichiers \\input vides d'un chapitre (dans cours/C/latex/) à partir du style de référence.
+Usage : python3 squelette.py CHAPITRE "Titre du chapitre" NIVEAU (1, 2 ou 1/2) [MODELE_main.tex]
+Les parties sont lues dans cours/C/travail/plan.md (lignes « I. Titre » en début de ligne).
+Modèle par défaut : systeme/outils/modele_main.tex (style de référence)."""
 import re, sys, os
-M, C, titre, niv = sys.argv[1:5]
-modele = sys.argv[5] if len(sys.argv) > 5 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "modele_main.tex")
-T = f"cours/{M}/{C}"
+C, titre, niv = sys.argv[1:4]
+modele = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "modele_main.tex")
+T = f"cours/{C}"
 L = f"{T}/latex"
 src = open(modele, encoding="utf-8").read()
 pre = src.split(r"\begin{document}")[0]
 parts = [m.group(1) for m in re.finditer(r"^([IVX]+)\. ", open(f"{T}/travail/plan.md", encoding="utf-8").read(), re.M)]
-mat = {"maths": "Mathématiques"}.get(M.lower(), M.capitalize())
+mat = "Mathématiques"
 pre = pre.replace("Polynômes", titre).replace("Mathématiques", mat)
 corps = src.split(r"\begin{document}")[1]
 deb = corps.split("% ---------- Corps du cours")[0].replace("Polynômes", titre).replace("Mathématiques", mat)

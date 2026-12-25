@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Range les sources déposées à plat. Usage : python3 ranger_sources.py MATIERE CHAPITRE
-Déplace les images de sources/M/C/ vers sources/M/C/figures/ (les liens « figures/… » des .md marchent alors),
+"""Range les sources déposées à plat. Usage : python3 ranger_sources.py CHAPITRE
+Déplace les images de sources/C/ vers sources/C/figures/ (les liens « figures/… » des .md marchent alors),
 puis liste : les images introuvables, les photos à recopier et les passages [ILLISIBLE]."""
 import re, sys, glob, os, subprocess
-M, C = sys.argv[1:3]
-S = f"sources/{M}/{C}"
+C = sys.argv[1]
+S = f"sources/{C}"
 os.makedirs(f"{S}/figures", exist_ok=True)
 n, conflits = 0, []
 for f in sorted(os.listdir(S)):

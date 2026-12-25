@@ -5,21 +5,15 @@
 Des cours de mathématiques approfondis, rangés sur des étagères en 3D, que l'on feuillette comme de vrais livres.
 Rien à installer, et le site est en lecture seule.
 
-[![La bibliothèque en ligne](aper%C3%A7u/bibliotheque.jpg)](https://maiissa14.github.io/CoursMaths/)
-
-![Un cours ouvert dans la bibliothèque](aper%C3%A7u/livre-ouvert.jpg)
-
 ## En bref
 
 | | |
 |---|---|
 | **Objectif** | Pouvoir approfondir chaque notion : définitions, démonstrations, figures, exemples et méthodes au même endroit |
-| **En ligne** | 6 cours d'algèbre, environ 650 pages |
+| **En ligne** | 1 cours d'arithmétique ; les autres chapitres sont en cours de refonte |
 | **Sources** | Mes cours, complétés par des recherches en bibliothèque et sur internet |
 | **Outils** | LaTeX, TikZ, Python, GitHub, Claude (projets et Claude Code) |
 | **Niveau** | Programme PTSI-PT, avec des compléments utiles en L1, L2 et L3 |
-
-![Extraits des cours : figures, volumes et divisibilité des polynômes](aper%C3%A7u/pages.jpg)
 
 ## Ma démarche
 
@@ -83,7 +77,7 @@ cette conversion : **[Cours au propre](https://maiissa14.github.io/cours-au-prop
 
 Plutôt qu'une liste de fichiers, j'ai voulu une bibliothèque interactive. Ajouter un PDF dans
 [`bibliotheque/`](bibliotheque/) suffit : un script et GitHub Actions publient le site automatiquement
-([mode d'emploi](GUIDE_BIBLIOTHEQUE.md)).
+([mode d'emploi](#gérer-la-bibliothèque)).
 
 ## Ce que contient un cours
 
@@ -98,14 +92,9 @@ Plutôt qu'une liste de fichiers, j'ai voulu une bibliothèque interactive. Ajou
 
 | Cours sur les étagères | Pages |
 |---|---|
-| Arithmétique | 60 |
-| Polynômes | 97 |
-| Systèmes linéaires et calculs matriciels | 111 |
-| Déterminants | 110 |
-| Réduction des endomorphismes | 156 |
-| Compléments d'algèbre linéaire | 113 |
+| Arithmétique | 65 |
 
-Les prochains chapitres sont suivis dans la [liste d'avancement](suivi%20chapitres%20faits%20et%20manquants).
+Les prochains chapitres sont suivis dans la [liste d'avancement](systeme/suivi%20chapitres%20faits%20et%20manquants).
 
 ## Ce que ce projet m'a appris
 
@@ -119,14 +108,37 @@ Les prochains chapitres sont suivis dans la [liste d'avancement](suivi%20chapitr
 
 | Dossier | Contenu |
 |---|---|
-| `sources_pdf/`, `sources/` | Documents de départ et leur conversion en texte |
-| `prompts/` | Consignes des agents et scripts de contrôle |
-| `cours/` | Cours rédigés en LaTeX |
+| `sources/` | Documents de départ, un dossier par chapitre |
 | `bibliotheque/` | PDF publiés, un dossier par étagère |
-| `site/`, `outils/` | Site de la bibliothèque et sa construction |
+| `cours/` | Cours rédigés en LaTeX |
+| `prompts/` | Consignes des agents |
+| `systeme/` | Programmes, programmes officiels, site de la bibliothèque |
+
+## Gérer la bibliothèque
+
+
+Tout se passe dans le dossier [`bibliotheque/`](bibliotheque/) : **un dossier est une étagère, un PDF est un livre** dont le titre est le nom du fichier.
+
+| Pour | Sur GitHub |
+|---|---|
+| Ajouter un cours | Ouvrir le dossier de l'étagère, puis **Add file → Upload files** |
+| Mettre à jour un cours | Déposer le nouveau PDF au même endroit avec **exactement le même nom** |
+| Retirer un cours | Ouvrir le PDF, puis **··· → Delete file** |
+| Créer une étagère | Dans `bibliotheque/`, **Add file → Create new file**, et taper `Topologie/.gitkeep` |
+| Supprimer une étagère | Ouvrir son dossier, puis **··· → Delete directory** |
+| Renommer une étagère | Créer la nouvelle, y redéposer les PDF, supprimer l'ancienne |
+| Changer le titre ou le nom affiché | Modifier `bibliotheque/titre.txt` (ligne 1 : titre, ligne 2 : nom) |
+
+Les étagères sont classées par ordre alphabétique. Pour choisir l'ordre, numéroter les dossiers (`1 - Analyse`, `2 - Algèbre`) : le numéro ne s'affiche pas. Le navigateur limite chaque fichier déposé à 25 Mo.
+
+Après validation (**Commit changes**) sur la branche `main`, le site se met à jour en quelques minutes (onglet **Actions**).
+
+### Mise en service (une seule fois)
+
+**Settings → Pages → Build and deployment → Source : GitHub Actions**, puis **Actions → Publier la bibliothèque → Run workflow**.
 
 ## Crédit
 
 Le site de la bibliothèque est adapté de [Folio](https://proclus381.github.io/folio/), de
 [proclus381](https://github.com/proclus381/folio), avec son accord. Les bibliothèques et polices incluses gardent
-leurs licences (dans `site/vendor/` et `site/fonts/`).
+leurs licences (dans `systeme/site/vendor/` et `systeme/site/fonts/`).

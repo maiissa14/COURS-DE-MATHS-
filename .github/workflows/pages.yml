@@ -3,7 +3,7 @@ name: Publier la bibliothèque
 on:
   push:
     branches: [main]
-    paths: ['bibliotheque/**', 'site/**', 'outils/**', '.github/workflows/pages.yml']
+    paths: ['bibliotheque/**', 'systeme/site/**', 'systeme/outils/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 outils/construire_catalogue.py
+      - run: python3 systeme/outils/construire_catalogue.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
