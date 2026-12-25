@@ -1,0 +1,237 @@
+\section{Multiplicité et polynômes scindés}
+
+Dans toute cette partie, $\K$ désigne $\R$ ou $\C$ : on mesure avec quelle multiplicité un scalaire est racine d'un polynôme, puis on étudie les polynômes scindés et les liens entre leurs coefficients et leurs racines.
+
+\subsection{Multiplicité d'une racine}
+
+\subsubsection{Ordre de multiplicité}
+
+% [R114]
+\begin{defn}{Ordre de multiplicité d'une racine}{R114}
+Soient $P\in\K[X]$ un polynôme non nul et $\alpha\in\K$. L'ensemble $\{k\in\N \mid (X-\alpha)^k \text{ divise } P\}$ possède un plus grand élément $m$, appelé \textbf{ordre de multiplicité} (ou \textbf{multiplicité}) de $\alpha$ comme racine de $P$. On dit alors que $\alpha$ est \textbf{racine d'ordre $m$} de $P$.
+
+Pour résumer, $m$ est la plus grande puissance de $X-\alpha$ qui divise $P$ : $\alpha$ est racine d'ordre $m$ de $P$ si, et seulement si, $(X-\alpha)^m$ divise $P$ et $(X-\alpha)^{m+1}$ ne divise pas $P$.
+
+Pour $p\in\N$, on dit que $\alpha$ est \textbf{racine d'ordre au moins $p$} de $P$ lorsque $(X-\alpha)^p$ divise $P$.
+\end{defn}
+\principe{L'ensemble considéré est une partie non vide de $\N$ (il contient $0$) et majorée par $\deg(P)$ ; il possède donc un plus grand élément.}
+\renvoipreuve{R114}
+
+% [R115]
+\begin{defn}{Racine simple, double, multiple}{R115}
+Soient $P\in\K[X]$ un polynôme non nul et $\alpha\in\K$. On dit que $\alpha$ est racine \textbf{simple} (respectivement \textbf{double}, \textbf{triple}, etc.) de $P$ lorsque son ordre de multiplicité est $1$ (respectivement $2$, $3$, etc.). On dit que $\alpha$ est racine \textbf{multiple} de $P$ lorsque son ordre de multiplicité est au moins $2$.
+\end{defn}
+
+% [R116]
+\begin{prop}{Caractérisation de l'ordre de multiplicité}{R116}
+Soient $P\in\K[X]$ un polynôme non nul, $\alpha\in\K$ et $m\in\N$.
+\begin{enumerate}
+\item $\alpha$ est racine d'ordre au moins $m$ de $P$ si, et seulement s'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^m Q$.
+\item $\alpha$ est racine d'ordre $m$ de $P$ si, et seulement s'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^m Q$ et $Q(\alpha)\neq 0$.
+\end{enumerate}
+Autrement dit, lorsque l'ordre est exactement $m$, on ne peut plus mettre $X-\alpha$ en facteur dans $Q$.
+\end{prop}
+\principe{Le premier point est une reformulation de la définition. Pour le second, le fait crucial est que $(X-\alpha)^m Q$ est divisible par $(X-\alpha)^{m+1}$ si, et seulement si, $Q(\alpha)=0$.}
+\renvoipreuve{R116}
+
+% [R117]
+\renvoiexemple{R117}{Caractérisation d'une racine simple par factorisation}
+
+% [R118]
+\begin{encadre}{Remarque}
+Soit $P\in\K[X]$ un polynôme non nul. Dire que $\alpha\in\K$ est de multiplicité $0$ dans $P$, c'est dire que $\alpha$ n'est pas racine de $P$ (par extension, on dit alors que $\alpha$ est racine d'ordre $0$ de $P$). L'ordre de multiplicité d'une racine de $P$ est inférieur ou égal à $\deg(P)$.
+\end{encadre}
+
+% [R119]
+\begin{encadre}{Mise en garde}
+Soit $\alpha\in\K$. Pour tout $p\in\N$, le polynôme $(X-\alpha)^p$ divise le polynôme nul. Le scalaire $\alpha$ ne possède donc \textbf{pas d'ordre de multiplicité} en tant que racine du polynôme nul. En revanche, pour tout $p\in\N$, $\alpha$ est racine d'ordre au moins $p$ du polynôme nul.
+\end{encadre}
+
+\subsubsection{Racines comptées avec multiplicité}
+
+% [R120]
+On dit souvent qu'on factorise par les racines, mais en réalité ce ne sont pas les racines $\alpha$ qu'on met en facteur, ce sont les polynômes $X-\alpha$.
+
+% [R120]
+\begin{thm}{Factorisation par les racines avec multiplicités}{R120}
+Soient $P\in\K[X]$, $r\in\N^*$, $\alpha_1,\dots,\alpha_r$ des éléments de $\K$ distincts deux à deux et $m_1,\dots,m_r\in\N^*$ tels que, pour tout $i\in\intn{1}{r}$, $\alpha_i$ soit racine de $P$ d'ordre au moins $m_i$. Alors $\displaystyle\prod_{i=1}^{r}(X-\alpha_i)^{m_i}$ divise $P$.
+
+En particulier, si $P\neq 0$ et si $m_1,\dots,m_r$ sont les ordres de multiplicité respectifs des racines distinctes $\alpha_1,\dots,\alpha_r$, alors $m_1+\dots+m_r\leqslant\deg(P)$.
+\end{thm}
+\principe{Récurrence sur le nombre $r$ de racines : l'hypothèse de récurrence factorise $P$ par les $r$ premiers facteurs, puis on montre que la nouvelle racine a, dans le quotient, un ordre assez grand.}
+\renvoipreuve{R120}
+
+% [R121]
+\begin{defn}{Compter les racines}{R121}
+Lorsque l'on dénombre les racines d'un polynôme non nul, on peut :
+\begin{itemize}
+\item soit compter le nombre de \textbf{racines distinctes} ;
+\item soit compter chaque racine avec son ordre de multiplicité : on parle de \textbf{racines comptées avec multiplicité}, et une racine d'ordre $m$ compte alors comme $m$ racines.
+\end{itemize}
+\end{defn}
+
+% [R122]
+\renvoiexemple{R122}{Racines de \texorpdfstring{$(X-1)^4X^2(X+2)$}{(X-1)4 X2 (X+2)}}
+
+% [R123]
+\renvoiexemple{R123}{Racines de \texorpdfstring{$(X-1)(X-2)^2(X-3)^3$}{(X-1) (X-2)2 (X-3)3}}
+
+% [R124]
+\begin{thm}{Nombre maximal de racines comptées avec multiplicité}{R124}
+Soit $n\in\N$. Un polynôme de $\K[X]$ de degré $n$ (donc non nul) possède au plus $n$ racines comptées avec multiplicité.
+
+En particulier, seul le polynôme nul possède une infinité de racines (voir~\ref{e:R97}).
+\end{thm}
+\principe{Le produit des $(X-\alpha_i)^{m_i}$, associé aux racines distinctes, divise le polynôme ; on compare ensuite les degrés.}
+\renvoipreuve{R124}
+
+% [R124]
+\begin{encadre}{Remarque}
+En dépit des apparences, ce théorème est l'un des plus importants du chapitre.
+\end{encadre}
+
+% [R125]
+\begin{corol}{Trop de racines : le polynôme est nul}{R125}
+Soit $n\in\N$. Un polynôme de $\K_n[X]$ admettant au moins $n+1$ racines comptées avec multiplicité est le polynôme nul.
+\end{corol}
+\principe{Raisonner par l'absurde : un polynôme non nul de $\K_n[X]$ possède au plus $n$ racines comptées avec multiplicité.}
+\renvoipreuve{R125}
+
+% [R126]
+\renvoiexemple{R126}{Un polynôme de \texorpdfstring{$\K_4[X]$}{K4[X]} divisible par \texorpdfstring{$(X-2)^3$}{(X-2)3} et \texorpdfstring{$(X-1)^2$}{(X-1)2}}
+
+% [R127]
+\begin{encadre}{Mise en garde}
+Un polynôme non nul de degré $n$ ne possède pas forcément $n$ racines comptées avec multiplicité. C'est le cas si $\K=\C$ (théorème de d'Alembert-Gauss, \ref{e:R189}), mais pas si $\K=\R$. Par exemple, le polynôme réel $X^2+1$ est de degré $2$ mais n'a pas de racine réelle.
+\end{encadre}
+
+% [R128]
+\renvoimethode{R128}{Montrer que \texorpdfstring{$Q$}{Q} divise \texorpdfstring{$P$}{P} en comparant les racines}
+
+\subsection{Polynômes scindés}
+
+\subsubsection{Définition et caractérisations}
+
+% [R129]
+\begin{defn}{Polynôme scindé}{R129}
+Soit $P\in\K[X]$. On dit que $P$ est \textbf{scindé sur $\K$} lorsqu'il existe un entier naturel $n$, un élément $\lambda\in\K$ non nul et des éléments $\alpha_1,\dots,\alpha_n$ de $\K$ tels que
+\[P=\lambda\prod_{i=1}^{n}(X-\alpha_i).\]
+\end{defn}
+
+% [R129]
+\begin{encadre}{Remarque}
+Un polynôme scindé est donc non nul : c'est soit un polynôme constant non nul, soit un polynôme s'écrivant sous forme de produit de polynômes de degré $1$. Certaines définitions demandent de plus que $P$ soit non constant : c'est une simple convention.
+
+Soit $P$ un polynôme scindé, de coefficient dominant $\lambda$.
+\begin{itemize}
+\item Dans l'écriture $P=\lambda\prod_{i=1}^{n}(X-\alpha_i)$, les scalaires $\alpha_1,\dots,\alpha_n$ (pas forcément distincts) sont les racines de $P$, comptées avec multiplicité.
+\item Si $\alpha_1,\dots,\alpha_r$ sont les racines distinctes de $P$ dans $\K$ (éventuellement aucune) et $m_1,\dots,m_r$ leurs multiplicités respectives, alors
+\[P=\lambda\prod_{k=1}^{r}(X-\alpha_k)^{m_k}.\]
+\end{itemize}
+La forme scindée réunit ainsi trois informations : les racines, les multiplicités et le coefficient dominant.
+\end{encadre}
+
+% [R130]
+\begin{prop}{Caractérisation des polynômes scindés}{R130}
+Soit $P\in\K[X]$ un polynôme non nul. Alors $P$ est scindé sur $\K$ si, et seulement si, la somme des ordres de multiplicité de ses racines dans $\K$ est égale à son degré, c'est-à-dire si, et seulement s'il possède exactement $\deg(P)$ racines dans $\K$ comptées avec multiplicité.
+\end{prop}
+\principe{Sens direct : comparer les degrés dans la forme factorisée. Réciproque : le produit des $(X-\alpha_k)^{m_k}$ divise $P$ ; par les degrés, le quotient est une constante non nulle.}
+\renvoipreuve{R130}
+
+% [R131]
+\begin{corol}{Polynôme de \texorpdfstring{$\K_n[X]$}{Kn[X]} ayant \texorpdfstring{$n$}{n} racines distinctes}{R131}
+Soit $n\in\N$. Si un polynôme non nul de $\K_n[X]$ admet $n$ racines distinctes dans $\K$, alors il est scindé sur $\K$.
+\end{corol}
+\principe{Montrer que le degré vaut $n$, puis que la somme des multiplicités vaut $n$.}
+\renvoipreuve{R131}
+
+% [R132]
+\begin{encadre}{Mise en garde}
+La précision « scindé \emph{sur $\K$} » n'est pas superflue, car un polynôme peut avoir des racines complexes mais aucune racine réelle. Par exemple, $X^2+1=(X-i)(X+i)$ est scindé sur $\C$, mais pas sur $\R$.
+\end{encadre}
+
+% [R133]
+\renvoiexemple{R133}{Factorisation de \texorpdfstring{$X^n-1$}{Xn-1} dans \texorpdfstring{$\C[X]$}{C[X]}}
+
+% [R134]
+\renvoiexemple{R134}{Forme scindée de \texorpdfstring{$X^3+27$}{X3+27} sur \texorpdfstring{$\C$}{C}}
+
+\subsubsection{Somme et produit des racines}
+
+% [R135]
+\begin{prop}{Somme et produit des racines}{R135}
+Soient $n\in\N^*$ et $P$ un polynôme de $\K[X]$ de degré $n$, scindé sur $\K$, que l'on écrit sous forme développée et sous forme factorisée :
+\[P=\sum_{k=0}^{n}a_kX^k=a_n\prod_{i=1}^{n}(X-\alpha_i),\]
+où $\alpha_1,\dots,\alpha_n$ sont les racines de $P$ comptées avec multiplicité. Alors
+\[\sum_{i=1}^{n}\alpha_i=-\frac{a_{n-1}}{a_n}\qquad\text{et}\qquad\prod_{i=1}^{n}\alpha_i=(-1)^n\frac{a_0}{a_n}.\]
+\end{prop}
+\principe{Développer $a_n\prod_{i=1}^{n}(X-\alpha_i)$, puis identifier les coefficients devant $X^{n-1}$ et devant $X^0$.}
+\renvoipreuve{R135}
+
+% [R136]
+\begin{propriete}{Somme et produit des racines en degré 2}{R136}
+Soient $P=a_2X^2+a_1X+a_0\in\K[X]$ avec $a_2\neq 0$, et $\alpha_1,\alpha_2\in\K$ ses racines comptées avec multiplicité. Alors
+\[\alpha_1+\alpha_2=-\frac{a_1}{a_2}\qquad\text{et}\qquad\alpha_1\alpha_2=\frac{a_0}{a_2}.\]
+En particulier, le polynôme unitaire ayant $\alpha_1$ et $\alpha_2$ comme racines (non nécessairement distinctes) est $X^2-sX+p$, avec $s=\alpha_1+\alpha_2$ et $p=\alpha_1\alpha_2$.
+\end{propriete}
+\principe{Développer $a_2(X-\alpha_1)(X-\alpha_2)$, puis identifier les coefficients.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{thm}{Système somme-produit}{R137}
+Soient $(s,p)\in\K^2$ et $(\alpha_1,\alpha_2)\in\K^2$. Alors
+\[\left\{\begin{aligned}\alpha_1+\alpha_2&=s\\ \alpha_1\alpha_2&=p\end{aligned}\right.\]
+si, et seulement si, $\alpha_1$ et $\alpha_2$ sont les deux racines (éventuellement confondues), comptées avec multiplicité, du polynôme $X^2-sX+p$.
+\end{thm}
+\principe{Dans un sens, développer $(X-\alpha_1)(X-\alpha_2)$. Dans l'autre, factoriser $X^2-sX+p$ par ses racines et utiliser les relations en degré $2$.}
+\renvoipreuve{R137}
+
+% [R138]
+\renvoiexemple{R138}{Somme et produit des racines \texorpdfstring{$n$}{n}-ièmes de l'unité}
+
+\subsubsection{Relations générales entre coefficients et racines}
+
+% [R139]
+\begin{propriete}{Relations coefficients-racines en degré 3 (hors programme PTSI et PT)}{R139}
+Soient $P=a_3X^3+a_2X^2+a_1X+a_0\in\K[X]$ avec $a_3\neq 0$, et $\alpha_1,\alpha_2,\alpha_3\in\K$ ses racines comptées avec multiplicité. Alors
+\[\alpha_1+\alpha_2+\alpha_3=-\frac{a_2}{a_3},\qquad \alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_2\alpha_3=\frac{a_1}{a_3}\qquad\text{et}\qquad \alpha_1\alpha_2\alpha_3=-\frac{a_0}{a_3}.\]
+\end{propriete}
+\principe{Développer $a_3(X-\alpha_1)(X-\alpha_2)(X-\alpha_3)$, puis identifier les coefficients.}
+\renvoipreuve{R139}
+
+% [R140]
+\begin{thm}{Relations coefficients-racines (hors programme PTSI et PT)}{R140}
+Soient $n\in\N^*$ et $P=a_nX^n+\dots+a_1X+a_0\in\K[X]$ de degré $n$, scindé sur $\K$ (c'est toujours le cas si $\K=\C$, \ref{e:R193}), de racines $\alpha_1,\dots,\alpha_n$ comptées avec multiplicité. Pour tout $k\in\intn{1}{n}$, on pose
+\[\sigma_k=\sum_{1\leqslant i_1<\dots<i_k\leqslant n}\alpha_{i_1}\cdots\alpha_{i_k}.\]
+Alors
+\[P=a_n\prod_{i=1}^{n}(X-\alpha_i)=a_n\left(X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}-\sigma_3X^{n-3}+\dots+(-1)^n\sigma_n\right),\]
+et, pour tout $k\in\intn{1}{n}$, $\displaystyle\sigma_k=(-1)^k\frac{a_{n-k}}{a_n}$.
+\end{thm}
+\principe{Développer le produit en choisissant $X$ ou $-\alpha_i$ dans chaque facteur, regrouper les termes de même degré, puis identifier les coefficients.}
+\renvoipreuve{R140}
+
+% [R140]
+\begin{encadre}{Vocabulaire (hors programme PTSI et PT)}
+Vues comme fonctions de $\alpha_1,\dots,\alpha_n$, les expressions $\sigma_1,\dots,\sigma_n$ sont appelées les \textbf{fonctions symétriques élémentaires} de $\alpha_1,\dots,\alpha_n$ : symétriques parce qu'elles ne dépendent pas de l'ordre dans lequel on a rangé $\alpha_1,\dots,\alpha_n$. Deux d'entre elles sont particulièrement naturelles :
+\[\sigma_1=\sum_{k=1}^{n}\alpha_k\quad(\text{somme des racines})\qquad\text{et}\qquad\sigma_n=\prod_{k=1}^{n}\alpha_k\quad(\text{produit des racines}).\]
+On remarque l'alternance des signes.
+\end{encadre}
+
+% [R141]
+\renvoiexemple{R141}{Fonctions symétriques élémentaires pour \texorpdfstring{$n=4$}{n=4}}
+
+% [R142]
+\begin{prop}{Polynôme associé à des fonctions symétriques données (hors programme PTSI et PT)}{R142}
+Réciproquement, soient $n\in\N^*$, $\alpha_1,\dots,\alpha_n\in\K$ et $\sigma_1,\dots,\sigma_n$ leurs fonctions symétriques élémentaires. Alors $\alpha_1,\dots,\alpha_n$ sont racines du polynôme
+\[X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}+\dots+(-1)^n\sigma_n.\]
+\end{prop}
+\principe{Ce polynôme n'est autre que le développement de $\prod_{i=1}^{n}(X-\alpha_i)$.}
+\renvoipreuve{R142}
+
+% [R143]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Ces relations n'expriment pas les racines en fonction des coefficients. Les racines d'un polynôme scindé sont liées aux coefficients, mais par des expressions symétriques en les racines, et non pas directement par une racine : rien ne permet de privilégier une racine plutôt qu'une autre.
+\end{encadre}
+
+% [R144]
+\renvoiexemple{R144}{Polynôme de racines \texorpdfstring{$xy$, $xz$, $yz$}{xy, xz, yz}}

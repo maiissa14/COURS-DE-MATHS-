@@ -1,0 +1,121 @@
+\partieannexe{VII}{Décomposition en éléments simples}
+
+% [R224]
+\preuve{Proposition~\ref{e:R224}}{R224}
+Notons $A = \{x \in \K : \widetilde{Q}(x) \neq 0\}$.
+
+Si $(E,R) \in \K[X]^2$ est un couple de polynômes vérifiant la condition souhaitée, alors on a $\deg(R) < \deg(Q)$ et :
+\[
+\forall x \in A, \quad \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \frac{\widetilde{R}(x)}{\widetilde{Q}(x)}.
+\]
+En multipliant par $\widetilde{Q}(x)$, on a :
+\[
+\forall x \in A, \quad \widetilde{P}(x) = \widetilde{E}(x)\widetilde{Q}(x) + \widetilde{R}(x).
+\]
+L'ensemble $A$ étant infini (car, $Q$ étant non nul, il possède un nombre fini de racines), on en déduit (théorème~\ref{e:R97}) l'égalité de polynômes suivante :
+\[
+P = EQ + R.
+\]
+Comme $\deg(R) < \deg(Q)$, il vient que $(E,R)$ n'est rien d'autre que le couple (quotient, reste) de la division euclidienne de $P$ par $Q$ (théorème~\ref{e:R68}). Cela offre l'unicité, mais également l'existence puisqu'il est immédiat que ce couple convient.
+\finpreuve
+
+% [R226]
+\preuve{Propriété~\ref{e:R226}}{R226}
+Écrivons la division euclidienne de $P$ par $Q$ : $P = EQ + R$ avec $\deg(R) < \deg(Q)$ (théorème~\ref{e:R68}). Le polynôme $E$ est la partie entière (proposition~\ref{e:R224}).
+
+\begin{itemize}
+\item Supposons $\deg(P) < \deg(Q)$. On a $P = 0 \times Q + P$ avec $\deg(P) < \deg(Q)$. Par unicité du couple (quotient, reste), $E = 0$.
+\item Supposons $\deg(P) \geqslant \deg(Q)$. Si $E$ était nul, on aurait $P = R$, donc $\deg(P) < \deg(Q)$, ce qui est faux. Ainsi $E \neq 0$, et donc (degré d'un produit~\ref{e:R37}) :
+\[
+\deg(EQ) = \deg(E) + \deg(Q) \geqslant \deg(Q) > \deg(R).
+\]
+Les polynômes $EQ$ et $R$ sont donc de degrés distincts, et (degré d'une somme~\ref{e:R36}) :
+\[
+\deg(P) = \deg(EQ + R) = \deg(EQ) = \deg(E) + \deg(Q).
+\]
+Par conséquent, $\deg(E) = \deg(P) - \deg(Q)$.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R227]
+\preuve{Théorème~\ref{e:R227} (démonstration hors programme PTSI et PT)}{R227}
+Cette démonstration utilise les polynômes d'interpolation de Lagrange (théorème~\ref{e:R111}).
+
+Effectuons la division euclidienne de $P$ par $Q$ : $P = EQ + R$ avec $\deg(R) < \deg(Q)$. En notant $A = \K \setminus \{\alpha_1, \ldots, \alpha_r\}$, on a alors :
+\[
+\forall x \in A, \quad \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \frac{\widetilde{R}(x)}{\widetilde{Q}(x)}.
+\]
+Notons $L_1, \ldots, L_r$ les polynômes de Lagrange associés à la famille $(\alpha_1, \ldots, \alpha_r)$.
+
+Puisque $\deg(R) < \deg(Q)$, on a $R \in \K_{r-1}[X]$ et donc (théorème~\ref{e:R113}) :
+\[
+R = \sum_{k=1}^{r} \widetilde{R}(\alpha_k) L_k.
+\]
+On peut écrire :
+\[
+\forall x \in A, \quad \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \widetilde{R}(\alpha_k) \frac{\widetilde{L_k}(x)}{\widetilde{Q}(x)}. \tag{$\star$}
+\]
+Or, pour tout $k \in \intn{1}{r}$, on a, en notant $\mu$ le coefficient dominant de $Q$ :
+\[
+L_k = \prod_{\substack{1 \leqslant j \leqslant r \\ j \neq k}} \left( \frac{X - \alpha_j}{\alpha_k - \alpha_j} \right)
+\qquad \text{et} \qquad
+Q = \mu \prod_{j=1}^{r} (X - \alpha_j),
+\]
+donc pour tout $x \in A$ :
+\[
+\frac{\widetilde{L_k}(x)}{\widetilde{Q}(x)} = \frac{\gamma_k}{\mu (x - \alpha_k)}
+\quad \text{avec} \quad
+\gamma_k = \prod_{\substack{1 \leqslant j \leqslant r \\ j \neq k}} \left( \frac{1}{\alpha_k - \alpha_j} \right).
+\]
+La relation $(\star)$ donne alors :
+\[
+\forall x \in A, \quad \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \frac{\lambda_k}{x - \alpha_k}
+\quad \text{avec} \quad
+\lambda_k = \frac{\widetilde{R}(\alpha_k)\, \gamma_k}{\mu}.
+\]
+Cela montre l'existence de la décomposition annoncée. Il reste à voir que, pour tout $k \in \intn{1}{r}$, on a $\lambda_k = \dfrac{\widetilde{P}(\alpha_k)}{\widetilde{Q'}(\alpha_k)}$. Pour cela, il suffit de montrer que, pour tout $k \in \intn{1}{r}$ :
+\[
+\widetilde{R}(\alpha_k) = \widetilde{P}(\alpha_k)
+\quad \text{et} \quad
+\gamma_k = \frac{\mu}{\widetilde{Q'}(\alpha_k)}.
+\]
+\begin{itemize}
+\item Tout d'abord, le fait que $\widetilde{R}(\alpha_k) = \widetilde{P}(\alpha_k)$ vient de la division euclidienne $P = EQ + R$, et du fait que $\alpha_k$ est racine de $Q$.
+\item D'autre part, on a :
+\[
+Q = \mu \prod_{j=1}^{r} (X - \alpha_j)
+\qquad \text{donc} \qquad
+Q' = \mu \sum_{i=1}^{r} \prod_{\substack{1 \leqslant j \leqslant r \\ j \neq i}} (X - \alpha_j).
+\]
+En évaluant en $\alpha_k$, il vient alors $\widetilde{Q'}(\alpha_k) = \mu \displaystyle\prod_{\substack{1 \leqslant j \leqslant r \\ j \neq k}} (\alpha_k - \alpha_j)$, c'est-à-dire $\widetilde{Q'}(\alpha_k) = \dfrac{\mu}{\gamma_k}$.
+\end{itemize}
+D'où le résultat.
+\finpreuve
+
+% [R229]
+\preuve{Propriété~\ref{e:R229}}{R229}
+On écrit $Q = (X - \alpha_k) Q_k$. On a alors $Q' = Q_k + (X - \alpha_k) Q_k'$ et donc $\widetilde{Q'}(\alpha_k) = \widetilde{Q_k}(\alpha_k)$.
+
+On obtient ainsi, pour le coefficient $\lambda_k$ du théorème~\ref{e:R227}, une autre expression :
+\[
+\lambda_k = \frac{\widetilde{P}(\alpha_k)}{\widetilde{Q_k}(\alpha_k)}.
+\]
+\finpreuve
+
+% [R236]
+\preuve{Propriété~\ref{e:R236}}{R236}
+Notons $\mu$ le coefficient dominant de $Q$. Le polynôme $Q$ étant scindé, on a :
+\[
+Q = \mu \prod_{j=1}^{r} (X - \alpha_j)^{m_j}.
+\]
+En dérivant ce produit (dérivée d'un produit~\ref{e:R151} et d'une composée~\ref{e:R153}), on obtient :
+\[
+Q' = \mu \sum_{k=1}^{r} m_k (X - \alpha_k)^{m_k - 1} \prod_{\substack{1 \leqslant j \leqslant r \\ j \neq k}} (X - \alpha_j)^{m_j}.
+\]
+Soit $x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}$. Alors $\widetilde{Q}(x) \neq 0$, et en divisant $\widetilde{Q'}(x)$ par $\widetilde{Q}(x)$, chaque terme de la somme se simplifie :
+\[
+\frac{\widetilde{Q'}(x)}{\widetilde{Q}(x)} = \sum_{k=1}^{r} \frac{m_k}{x - \alpha_k}.
+\]
+\etapeajoutee
+\finpreuve

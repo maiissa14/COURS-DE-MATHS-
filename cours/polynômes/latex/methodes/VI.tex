@@ -1,0 +1,52 @@
+\partieannexe{VI}{Factorisation dans \texorpdfstring{$\C[X]$}{C[X]} et \texorpdfstring{$\R[X]$}{R[X]}}
+
+% [R188]
+\begin{methode}{Montrer que $Q$ divise $P$ par les décompositions en irréductibles}{R188}
+\seraccrocheA{VI.A.2}
+\Pour montrer que $Q$ divise $P$, lorsque les décompositions de $P$ et de $Q$ en produits d'irréductibles sont connues.
+
+Il suffit de vérifier que tout facteur irréductible de $Q$ apparaît dans la décomposition de $P$ avec un exposant supérieur ou égal.
+\end{methode}
+
+% [R195]
+\begin{methode}{Factoriser un polynôme dans \texorpdfstring{$\C[X]$}{C[X]}}{R195}
+\seraccrocheA{VI.B.2}
+\Pour factoriser dans $\C[X]$ un polynôme $P$ de degré $n$, y compris un polynôme de $\R[X]$.
+
+D'après le théorème de d'Alembert-Gauss, ceci revient à déterminer les racines de $P$.
+\begin{enumerate}
+\item Déterminer les racines complexes $\alpha_i$ de $P$, ce qui revient à résoudre dans $\C$ l'équation $\widetilde{P}(z)=0$. On peut aussi tester des racines simples : $0$, $1$, $-1$, $i$, $-i$. Si $P\in\R[X]$, pour chaque racine complexe $\alpha$ trouvée, $\overline{\alpha}$ est aussi racine de $P$.
+\item Calculer la multiplicité $m_i$ de chacune de ces racines.
+\item On peut utiliser les relations entre les coefficients de $P$ et la somme et le produit des racines afin de déterminer des racines.
+\item Dès que le nombre des racines comptées avec leur multiplicité vaut $n$, écrire $P$ comme le produit de son coefficient dominant $a$ et des facteurs $(X-\alpha_i)^{m_i}$ (théorème~\ref{e:R194}) :
+\[
+P=a(X-\alpha_1)^{m_1}\times\dots\times(X-\alpha_r)^{m_r}.
+\]
+Par identification des coefficients, $a$ est le coefficient dominant de $P$.
+\end{enumerate}
+Si $a_n$ est le coefficient dominant de $P$ et $\alpha_1,\dots,\alpha_n$ sont ses $n$ racines comptées avec multiplicité, cela s'écrit aussi $P=a_n\prod_{i=1}^{n}(X-\alpha_i)$.
+\end{methode}
+
+% [R207]
+\begin{methode}{Montrer qu'un polynôme irréductible de \texorpdfstring{$\R[X]$}{R[X]} divise \texorpdfstring{$P$}{P}}{R207}
+\seraccrocheA{VI.C.1}
+\Pour établir qu'un polynôme irréductible dans $\R[X]$ divise $P$.
+
+On montre que les racines complexes de ce polynôme irréductible sont aussi racines de $P$.
+\end{methode}
+
+% [R212]
+\begin{methode}{Factoriser un polynôme dans \texorpdfstring{$\R[X]$}{R[X]}}{R212}
+\seraccrocheA{VI.C.3}
+\Pour factoriser dans $\R[X]$ un polynôme $P\in\R[X]$ de degré $n$.
+\begin{enumerate}
+\item Comme $\R[X]\subset\C[X]$, on peut considérer $P$ comme un polynôme à coefficients complexes : factoriser $P$ dans $\C[X]$, en produit de facteurs $(X-\alpha)^{m}$ où les $\alpha$ sont les racines réelles ou complexes de $P$.
+\item Regrouper par couples les facteurs ayant des racines conjuguées non réelles : $\alpha$ et $\overline{\alpha}$ ont la même multiplicité $m$, et
+\[
+(X-\alpha)^{m}(X-\overline{\alpha})^{m}=\bigl(X^2-(\alpha+\overline{\alpha})X+\alpha\overline{\alpha}\bigr)^{m}=\bigl(X^2-2\operatorname{Re}(\alpha)X+\lvert\alpha\rvert^2\bigr)^{m}.
+\]
+On fait ainsi apparaître les facteurs irréductibles de degré $2$.
+\item Déterminer le coefficient dominant $a_n$ par identification.
+\end{enumerate}
+Cette démarche est parfois longue : on peut parfois recourir à une identité remarquable pour optimiser les calculs.
+\end{methode}

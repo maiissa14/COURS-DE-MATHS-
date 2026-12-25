@@ -1,0 +1,247 @@
+\partieannexe{VII}{Décomposition en éléments simples}
+
+% [R220]
+\exemple{Une fonction rationnelle réelle}{R220}
+La fonction
+\[
+f : \R \setminus \{-2, 1\} \longrightarrow \R, \quad x \longmapsto \frac{x^3 + x^2 - 1}{(x - 1)(x + 2)}
+\]
+est une fonction rationnelle.
+
+% [R221]
+\exemple{Une fonction rationnelle complexe}{R221}
+La fonction
+\[
+f : \C \setminus \{i\} \longrightarrow \C, \quad z \longmapsto \frac{1}{z - i}
+\]
+est une fonction rationnelle.
+
+% [R223]
+\exemple{Fonction rationnelle définie par un couple de polynômes}{R223}
+Tout couple $(P,Q) \in \K[X]^2$ avec $Q \neq 0$ permet de définir naturellement une fonction rationnelle sur $\K \setminus \{x \in \K : \widetilde{Q}(x) = 0\}$ par
+\[
+f(x) = \frac{\widetilde{P}(x)}{\widetilde{Q}(x)}.
+\]
+
+% [R225]
+\exemple{Calcul d'une partie entière}{R225}
+Considérons la fonction rationnelle $f : x \mapsto \dfrac{x^5}{x^2 + x + 1}$ définie sur $\R$. La fonction $f$ est de la forme $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$ avec $P = X^5$ et $Q = X^2 + X + 1$.
+
+La division euclidienne de $P$ par $Q$ s'écrit :
+\[
+P = (X^3 - X^2 + 1) Q - (X + 1).
+\]
+Ainsi, la partie entière de $f$ est $X^3 - X^2 + 1$, et l'on a :
+\[
+\forall x \in \R, \quad f(x) = x^3 - x^2 + 1 - \frac{x + 1}{x^2 + x + 1}.
+\]
+
+% [R232]
+\exemple{Décomposition avec deux pôles simples réels}{R232}
+Considérons la fonction rationnelle
+\[
+f : x \mapsto \frac{x^3 - 2x + 7}{x^2 + x - 2} = \frac{\widetilde{P}(x)}{\widetilde{Q}(x)}
+\quad \text{avec} \quad P = X^3 - 2X + 7 \quad \text{et} \quad Q = X^2 + X - 2.
+\]
+\begin{itemize}
+\item La partie entière de $f$, quotient dans la division euclidienne de $P$ par $Q$, vaut $X - 1$.
+\item On a $Q = (X - 1)(X + 2)$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Ainsi, le théorème~\ref{e:R227} assure qu'il existe $(\lambda_1, \lambda_2) \in \R^2$ tel que :
+\[
+\forall x \in \R \setminus \{-2, 1\}, \quad f(x) = x - 1 + \frac{\lambda_1}{x - 1} + \frac{\lambda_2}{x + 2}.
+\]
+Pour trouver $\lambda_1$ et $\lambda_2$, utilisons la formule $\lambda_k = \dfrac{\widetilde{P}(\alpha_k)}{\widetilde{Q_k}(\alpha_k)}$ (propriété~\ref{e:R229}) :
+\[
+\lambda_1 = \frac{1^3 - 2 \times 1 + 7}{1 + 2} = 2
+\quad \text{et} \quad
+\lambda_2 = \frac{(-2)^3 - 2 \times (-2) + 7}{-2 - 1} = -1.
+\]
+La décomposition en éléments simples de $f$ est donc :
+\[
+\forall x \in \R \setminus \{-2, 1\}, \quad f(x) = x - 1 + \frac{2}{x - 1} - \frac{1}{x + 2}.
+\]
+
+% [R233]
+\exemple{Décomposition de \texorpdfstring{$1/(z^3-1)$}{1/(z3-1)} sur \texorpdfstring{$\C$}{C}}{R233}
+Considérons la fonction rationnelle $f : z \mapsto \dfrac{1}{z^3 - 1}$, définie sur $\C \setminus \{1, j, \bar{j}\}$.
+
+On a $f(z) = \dfrac{\widetilde{P}(z)}{\widetilde{Q}(z)}$ avec $P = 1$ et $Q = X^3 - 1$.
+\begin{itemize}
+\item Puisque $\deg(P) = 0$ et $\deg(Q) = 3$, on a $\deg(P) < \deg(Q)$ et la partie entière de $f$ est nulle.
+\item Le polynôme $Q$ admet 3 racines distinctes : $1$, $j$ et $\bar{j}$, donc $Q$ est scindé à racines simples.
+\end{itemize}
+Le théorème~\ref{e:R227} assure l'existence de $(\lambda_1, \lambda_2, \lambda_3) \in \C^3$ tel que :
+\[
+\forall z \in \C \setminus \{1, j, \bar{j}\}, \quad f(z) = \frac{\lambda_1}{z - 1} + \frac{\lambda_2}{z - j} + \frac{\lambda_3}{z - \bar{j}}.
+\]
+Puisque $Q = X^3 - 1$, on a $Q' = 3X^2$, ce qui donne :
+\[
+\lambda_1 = \frac{\widetilde{P}(1)}{\widetilde{Q'}(1)} = \frac{1}{3} ; \quad
+\lambda_2 = \frac{\widetilde{P}(j)}{\widetilde{Q'}(j)} = \frac{1}{3j^2} = \frac{j}{3}
+\quad \text{et} \quad
+\lambda_3 = \frac{\widetilde{P}(\bar{j})}{\widetilde{Q'}(\bar{j})} = \frac{1}{3j} = \overline{\lambda_2}.
+\]
+On obtient la décomposition en éléments simples suivante :
+\[
+\forall z \in \C \setminus \{1, j, \bar{j}\}, \quad \frac{1}{z^3 - 1} = \frac{1}{3} \left( \frac{1}{z - 1} + \frac{j}{z - j} + \frac{\bar{j}}{z - \bar{j}} \right).
+\]
+
+% [R234]
+\exemple{Décomposition avec une partie entière non nulle}{R234}
+Déterminons la décomposition en éléments simples de $f : x \mapsto \dfrac{x^2 + 2x + 5}{x^2 - 3x + 2}$.
+
+\begin{enumerate}
+\item Un calcul rapide montre que $E = 1$, puisque
+\[
+X^2 + 2X + 5 = 1 \times (X^2 - 3X + 2) + 5X + 7.
+\]
+\item $X^2 - 3X + 2 = (X - 1)(X - 2)$.
+\item On a donc
+\[
+f(x) = \frac{x^2 + 2x + 5}{(x - 1)(x - 2)} = 1 + \frac{\lambda_1}{x - 1} + \frac{\lambda_2}{x - 2}.
+\]
+\item On détermine $\lambda_1$ et $\lambda_2$ :
+\[
+(x - 1) f(x) = \frac{x^2 + 2x + 5}{x - 2} \xrightarrow[x = 1]{} \lambda_1 = -8,
+\]
+\[
+(x - 2) f(x) = \frac{x^2 + 2x + 5}{x - 1} \xrightarrow[x = 2]{} \lambda_2 = 13.
+\]
+\end{enumerate}
+Finalement :
+\[
+f(x) = 1 - \frac{8}{x - 1} + \frac{13}{x - 2}.
+\]
+
+% [R235]
+\exemple{Décomposition de \texorpdfstring{$Q'/Q$}{Q'/Q}, racines simples}{R235}
+Soit $Q = \displaystyle\prod_{k=1}^{r} (X - \alpha_k)$ où $\alpha_1, \ldots, \alpha_r$ sont des scalaires distincts ($r \geqslant 1$). Alors on a :
+\[
+\forall x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}, \quad \frac{\widetilde{Q'}(x)}{\widetilde{Q}(x)} = \sum_{k=1}^{r} \frac{1}{x - \alpha_k}.
+\]
+En effet, le théorème~\ref{e:R227} s'applique et donne :
+\[
+\forall x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}, \quad \frac{\widetilde{Q'}(x)}{\widetilde{Q}(x)} = 0 + \sum_{k=1}^{r} \frac{\lambda_k}{x - \alpha_k}
+\]
+avec
+\[
+\forall k \in \intn{1}{r}, \quad \lambda_k = \frac{\widetilde{Q'}(\alpha_k)}{\widetilde{Q'}(\alpha_k)} = 1.
+\]
+
+% [R239]
+\exemple{Décomposition avec un pôle triple}{R239}
+Considérons la fonction rationnelle $f : x \mapsto \dfrac{x^2 + 2}{x (x - 1)^3}$ définie sur $\R \setminus \{0, 1\}$. Dans la suite, on note $a$, $b$, $c$, $d$ les coefficients cherchés. Admettons qu'il existe quatre réels $a$, $b$, $c$ et $d$ tels que :
+\[
+\forall x \in \R \setminus \{0, 1\}, \quad f(x) = \frac{a}{x} + \frac{b}{x - 1} + \frac{c}{(x - 1)^2} + \frac{d}{(x - 1)^3}. \tag{$\star$}
+\]
+\begin{itemize}
+\item Les coefficients $a$ et $d$ se déterminent par multiplication puis passage à la limite :
+\begin{itemize}
+\item en multipliant par $x$ puis en passant à la limite quand $x \to 0$, on obtient $a = -2$ ;
+\item en multipliant par $(x - 1)^3$ puis en passant à la limite quand $x \to 1$, on obtient $d = 3$.
+\end{itemize}
+\item En multipliant par $x$ puis en passant à la limite quand $x \to +\infty$, on obtient $0 = a + b$, donc $b = 2$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\star)$ en $-1$ :
+\[
+\frac{3}{8} = -a - \frac{b}{2} + \frac{c}{4} - \frac{d}{8} \quad \text{ce qui donne} \quad c = -1.
+\]
+\end{itemize}
+On a donc obtenu :
+\[
+\forall x \in \R \setminus \{0, 1\}, \quad f(x) = \frac{-2}{x} + \frac{2}{x - 1} - \frac{1}{(x - 1)^2} + \frac{3}{(x - 1)^3}.
+\]
+
+% [R242]
+\exemple{Décomposition sur \texorpdfstring{$\R$}{R} avec un facteur de degré 2}{R242}
+Considérons la fonction rationnelle $f : x \mapsto \dfrac{x + 1}{x^3 - 1} = \dfrac{x + 1}{(x - 1)(x^2 + x + 1)}$, définie sur $\R \setminus \{1\}$. Dans la suite, on note $a$, $b$, $c$ les coefficients cherchés. Admettons qu'il existe trois réels $a$, $b$ et $c$ tels que :
+\[
+\forall x \in \R \setminus \{1\}, \quad f(x) = \frac{a}{x - 1} + \frac{bx + c}{x^2 + x + 1}. \tag{$\star$}
+\]
+\begin{itemize}
+\item En multipliant la relation $(\star)$ par $x - 1$, on obtient, pour tout $x \in \R \setminus \{1\}$ :
+\[
+(x - 1) f(x) = a + (x - 1) \frac{bx + c}{x^2 + x + 1}
+\quad \text{c'est-à-dire} \quad
+\frac{x + 1}{x^2 + x + 1} = a + (x - 1) \frac{bx + c}{x^2 + x + 1}.
+\]
+En passant à la limite quand $x \to 1$, il vient $a = \dfrac{2}{3}$.
+\item En multipliant $(\star)$ par $x$, on obtient, pour tout $x \in \R \setminus \{1\}$ :
+\[
+\frac{x (x + 1)}{x^3 - 1} = \frac{ax}{x - 1} + \frac{(bx + c) x}{x^2 + x + 1}.
+\]
+En passant à la limite quand $x \to +\infty$, on obtient $0 = a + b$, donc $b = -\dfrac{2}{3}$.
+\item Pour déterminer le dernier coefficient $c$, évaluons $(\star)$ en $x = 0$ :
+\[
+-1 = -a + c \qquad \text{c'est-à-dire} \qquad c = a - 1 = -\frac{1}{3}.
+\]
+\end{itemize}
+On obtient :
+\[
+f(x) = \frac{1}{3} \left( \frac{2}{x - 1} - \frac{2x + 1}{x^2 + x + 1} \right).
+\]
+
+% [R244]
+\exemple{Pôle simple, pôle double et facteur de degré 2}{R244}
+Décomposons $f : x \mapsto \dfrac{x^2 + x - 1}{x (x - 1)^2 (x^2 + 1)}$ en éléments simples sur $\R$.
+
+\begin{enumerate}
+\item Comme le degré du dénominateur est strictement supérieur à celui du numérateur, la partie entière de $f$ est nulle.
+\item $Q = X (X - 1)^2 (X^2 + 1)$ est décomposé en produit de polynômes irréductibles de $\R[X]$. Il y a un facteur irréductible de degré 2.
+\item Dans la suite, on note $a_0$, $b_0$, $b_1$, $c_0$, $d_0$ les coefficients cherchés. On admet que la décomposition en éléments simples sur $\R$ s'écrit
+\[
+f(x) = \frac{a_0}{x} + \frac{b_0}{(x - 1)^2} + \frac{b_1}{x - 1} + \frac{c_0 + d_0 x}{x^2 + 1}.
+\]
+\end{enumerate}
+On a :
+\[
+x f(x) = \frac{x^2 + x - 1}{(x - 1)^2 (x^2 + 1)} \xrightarrow[x = 0]{} a_0 = -1,
+\]
+\[
+(x - 1)^2 f(x) = \frac{x^2 + x - 1}{x (x^2 + 1)} \xrightarrow[x = 1]{} b_0 = \frac{1}{2},
+\]
+\[
+(x^2 + 1) f(x) = \frac{x^2 + x - 1}{x (x - 1)^2} \xrightarrow[x = i]{} c_0 + d_0 i = \frac{i - 2}{2},
+\]
+d'où l'on tire $c_0 = -1$ et $d_0 = \dfrac{1}{2}$. Ensuite :
+\[
+x f(x) = \frac{x^2 + x - 1}{(x - 1)^2 (x^2 + 1)} \xrightarrow[x \to \infty]{} a_0 + b_1 + d_0 = 0,
+\]
+d'où l'on tire finalement $b_1 = \dfrac{1}{2}$.
+
+En définitive, on a :
+\[
+f(x) = -\frac{1}{x} + \frac{1}{2 (x - 1)^2} + \frac{1}{2 (x - 1)} + \frac{x - 2}{2 (x^2 + 1)}.
+\]
+
+% [R247]
+\exemple{Primitive d'une fonction rationnelle}{R247}
+Reprenons la fonction rationnelle $f : x \mapsto \dfrac{x^3 - 2x + 7}{x^2 + x - 2}$, définie sur $\R \setminus \{-2, 1\}$, dont on a obtenu précédemment la décomposition en éléments simples :
+\[
+\forall x \in \R \setminus \{-2, 1\}, \quad f(x) = x - 1 + \frac{2}{x - 1} - \frac{1}{x + 2}.
+\]
+Déterminons une primitive de $f$ sur l'intervalle $[-2, 1[$.
+
+Des primitives sur $]-2, 1[$ des fonctions $x \mapsto \dfrac{1}{x - 1}$ et $x \mapsto \dfrac{1}{x + 2}$ sont respectivement $x \mapsto \ln \lvert x - 1 \rvert$ et $x \mapsto \ln \lvert x + 2 \rvert$. On en déduit une primitive de $f$ sur $]-2, 1[$ :
+\[
+F : x \mapsto \frac{x^2}{2} - x + 2 \ln \lvert x - 1 \rvert - \ln \lvert x + 2 \rvert,
+\]
+ou encore, puisque l'on travaille sur l'intervalle $]-2, 1[$ :
+\[
+F : x \mapsto \frac{x^2}{2} - x + 2 \ln (1 - x) - \ln (x + 2).
+\]
+
+% [R248]
+\exemple{Dérivée \texorpdfstring{$n$}{n}-ième d'une fonction rationnelle}{R248}
+Reprenons la fonction rationnelle $f : x \mapsto \dfrac{x^3 - 2x + 7}{x^2 + x - 2}$, avec la décomposition
+\[
+\forall x \in \R \setminus \{-2, 1\}, \quad f(x) = x - 1 + \frac{2}{x - 1} - \frac{1}{x + 2}.
+\]
+Déterminons, pour $n \geqslant 2$, l'expression de la dérivée $n$-ième de $f$. Les dérivées $n$-ièmes des fonctions $x \mapsto \dfrac{1}{x - 1}$ et $x \mapsto \dfrac{1}{x + 2}$ sont respectivement :
+\[
+x \mapsto \frac{(-1)^n n!}{(x - 1)^{n+1}} \quad \text{et} \quad x \mapsto \frac{(-1)^n n!}{(x + 2)^{n+1}}.
+\]
+La fonction polynomiale $x \mapsto x - 1$ ayant toutes ses dérivées nulles à partir de l'ordre 2, on obtient l'expression suivante pour la dérivée $n$-ième de $f$ pour $n \geqslant 2$ :
+\[
+f^{(n)}(x) = (-1)^n n! \left( \frac{2}{(x - 1)^{n+1}} - \frac{1}{(x + 2)^{n+1}} \right).
+\]

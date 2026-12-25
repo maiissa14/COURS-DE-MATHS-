@@ -1,0 +1,280 @@
+\section{Dérivation}
+
+On définit la dérivée d'un polynôme de façon formelle, puis on s'en sert pour développer un polynôme en un point et pour déterminer l'ordre de multiplicité d'une racine.
+
+\subsection{Polynôme dérivé}
+
+\subsubsection{Définition et degré}
+
+On ne peut pas utiliser la notion de dérivée usuelle pour les polynômes formels, car elle nécessite des propriétés de $\R$, en particulier des calculs de limite. On donne donc une définition formelle, obtenue en dérivant terme à terme.
+
+% [R145]
+\begin{defn}{Polynôme dérivé}{R145}
+Soient $n\in\N$, $(a_0,\dots,a_n)\in\K^{n+1}$ et $P=\displaystyle\sum_{k=0}^{n}a_kX^k\in\K[X]$. On appelle \textbf{polynôme dérivé} de $P$, et on note $P'$, le polynôme
+\[P'=\sum_{k=1}^{n}ka_kX^{k-1}=a_1+2a_2X+\dots+na_nX^{n-1}.\]
+\end{defn}
+
+% [R145]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item $P'$ se lit « $P$ prime » et se note aussi parfois $P^{(1)}$.
+\item En dérivant, on fait attention aux indices : on perd un terme. Si $P$ est constant, $P'=0$.
+\item En changeant d'indice, on a aussi $P'=\displaystyle\sum_{k=0}^{n-1}(k+1)a_{k+1}X^k$, ce qui permet de mieux visualiser le degré de $P'$.
+\end{itemize}
+\end{encadre}
+
+% [R146]
+\begin{propriete}{Lien avec la dérivée de la fonction polynomiale réelle}{R146}
+Soit $P\in\R[X]$. Alors la fonction polynomiale associée à $P'$ est la dérivée de la fonction polynomiale associée à $P$ :
+\[\widetilde{P'}=\bigl(\widetilde{P}\bigr)'.\]
+\end{propriete}
+\renvoipreuve{R146}
+
+% [R146]
+\begin{encadre}{Mise en garde}
+Le symbole $'$ a deux sens très différents dans cette égalité : à gauche, la dérivée formelle d'un polynôme ; à droite, la dérivée d'une fonction.
+\end{encadre}
+
+% [R147]
+\begin{prop}{Degré du polynôme dérivé}{R147}
+Soit $P\in\K[X]$.
+\begin{itemize}
+\item Si $\deg(P)\geqslant 1$, alors $\deg(P')=\deg(P)-1$.
+\item Si $\deg(P)\leqslant 0$, alors $P'=0$.
+\end{itemize}
+En particulier, $P$ est constant si, et seulement si, $P'=0$.
+\end{prop}
+\renvoipreuve{R147}
+
+% [R148]
+\begin{corol}{Majoration du degré du polynôme dérivé}{R148}
+Pour tout $P\in\K[X]$, $\deg(P')\leqslant\deg(P)-1$.
+\end{corol}
+
+\subsubsection{Opérations}
+
+% [R149]
+\begin{prop}{Linéarité de la dérivation}{R149}
+Soient $(P,Q)\in\K[X]^2$ et $(\lambda,\mu)\in\K^2$. Alors
+\[(\lambda P+\mu Q)'=\lambda P'+\mu Q'.\]
+La dérivation des polynômes définit donc une application linéaire.
+\end{prop}
+\renvoipreuve{R149}
+
+% [R150]
+\begin{propriete}{Dérivée d'une combinaison linéaire de $n$ polynômes}{R150}
+Soient $n\in\N^*$, $P_1,\dots,P_n$ des polynômes de $\K[X]$ et $\lambda_1,\dots,\lambda_n$ des scalaires de $\K$. Alors
+\[\Bigl(\sum_{k=1}^{n}\lambda_kP_k\Bigr)'=\sum_{k=1}^{n}\lambda_kP_k'.\]
+\end{propriete}
+\renvoipreuve{R150}
+
+% [R151]
+\begin{prop}{Dérivée d'un produit}{R151}
+Pour tout $(P,Q)\in\K[X]^2$,
+\[(PQ)'=P'Q+PQ'.\]
+\end{prop}
+\renvoipreuve{R151}
+% [R152]
+\principe{On vérifie d'abord la formule dans le cas $P=X^p$ et $Q=X^q$. On utilise ensuite la linéarité de la dérivation pour conclure.}
+
+% [R151]
+\begin{encadre}{Remarque}
+Même si la démonstration n'a rien à voir avec celle de la dérivée du produit de deux fonctions, on retrouve la même façon de dériver.
+\end{encadre}
+
+% [R153]
+\begin{prop}{Dérivée d'une composée}{R153}
+Pour tout $(P,Q)\in\K[X]^2$,
+\[(P\circ Q)'=Q'\times(P'\circ Q).\]
+En particulier, pour tout $\alpha\in\K$, $\bigl(P(X+\alpha)\bigr)'=P'(X+\alpha)$.
+\end{prop}
+\renvoipreuve{R153}
+
+\subsection{Dérivées successives}
+
+\subsubsection{Définition et calcul}
+
+% [R154]
+\begin{defn}{Polynômes dérivés successifs}{R154}
+Soit $P\in\K[X]$. On définit par récurrence les \textbf{dérivées successives} de $P$ par
+\[P^{(0)}=P\qquad\text{et}\qquad\forall k\in\N,\quad P^{(k+1)}=\bigl(P^{(k)}\bigr)'.\]
+Pour $k\in\N$, le polynôme $P^{(k)}$ est appelé \textbf{polynôme dérivé d'ordre $k$} de $P$.
+\end{defn}
+
+% [R154]
+\begin{encadre}{Notation}
+La dérivée de $P'$ se note $P''$ (et se lit « $P$ seconde ») ou $P^{(2)}$.
+\end{encadre}
+
+% [R155]
+\begin{prop}{Dérivées successives de \texorpdfstring{$X^n$}{Xn}}{R155}
+Pour tout $(n,k)\in\N^2$,
+\[(X^n)^{(k)}=\begin{cases}n(n-1)\cdots(n-k+1)\,X^{n-k}=\dfrac{n!}{(n-k)!}\,X^{n-k}&\text{si }k\in\intn{0}{n},\\[2mm] 0&\text{si }k>n.\end{cases}\]
+Pour $n\in\N^*$ et $k\in\intn{1}{n}$, le coefficient s'écrit aussi
+\[n(n-1)\cdots(n-k+1)=\prod_{j=0}^{k-1}(n-j)=\prod_{p=n-k+1}^{n}p.\]
+En particulier, $(X^n)^{(n)}=n!$ et $(X^n)^{(n+1)}=0$.
+\end{prop}
+\renvoipreuve{R155}
+
+% [R155]
+\begin{encadre}{Remarque}
+Le seuil $k=n$ doit être bien compris : les dérivées successives de $X^n$ sont
+\[nX^{n-1},\quad n(n-1)X^{n-2},\quad\dots,\quad (X^n)^{(n)}=n!,\quad\text{puis}\quad (X^n)^{(n+1)}=0.\]
+\end{encadre}
+
+% [R156]
+\begin{encadre}{Remarque}
+Pour tout $n\in\N^*$ et tout $k\in\intn{0}{n}$, $(X^n)^{(k)}=k!\dbinom{n}{k}X^{n-k}$. Avec la convention $\dbinom{n}{k}=0$ pour $k>n$, tous les cas se résument en un seul :
+\[\forall n\in\N,\ \forall k\in\N,\quad (X^n)^{(k)}=k!\binom{n}{k}X^{n-k}.\]
+\end{encadre}
+
+% [R157]
+\begin{prop}{Linéarité de la dérivée d'ordre $k$}{R157}
+Soient $(P,Q)\in\K[X]^2$ et $(\lambda,\mu)\in\K^2$. Alors
+\[\forall k\in\N,\quad(\lambda P+\mu Q)^{(k)}=\lambda P^{(k)}+\mu Q^{(k)}.\]
+\end{prop}
+\renvoipreuve{R157}
+
+% [R158]
+\begin{prop}{Expression de la dérivée d'ordre $k$}{R158}
+Soient $n\in\N$, $P=\displaystyle\sum_{i=0}^{n}a_iX^i\in\K_n[X]$ et $k\in\N$.
+\begin{itemize}
+\item Si $k\in\intn{0}{n}$, alors
+\[P^{(k)}=\sum_{i=k}^{n}a_i\,i(i-1)\cdots(i-k+1)\,X^{i-k}=\sum_{i=k}^{n}a_i\,\frac{i!}{(i-k)!}\,X^{i-k}.\]
+\item Si $k>n$, alors $P^{(k)}=0$.
+\end{itemize}
+\end{prop}
+\renvoipreuve{R158}
+
+% [R159]
+\begin{prop}{Degré du polynôme dérivé d'ordre $k$}{R159}
+Soient $P\in\K[X]$ et $k\in\N$.
+\begin{itemize}
+\item Si $\deg(P)\geqslant k$, alors $\deg\bigl(P^{(k)}\bigr)=\deg(P)-k$.
+\item Si $\deg(P)<k$, alors $P^{(k)}=0$.
+\end{itemize}
+Ainsi, $P^{(k)}=0$ si, et seulement si, $\deg(P)<k$. En particulier, si $P\in\K_n[X]$, alors $P^{(n+1)}=0$.
+\end{prop}
+\renvoipreuve{R159}
+% [R159]
+\principe{C'est un calcul direct à partir des dérivées successives de $X^n$.}
+
+% [R160]
+\begin{corol}{Majoration du degré du polynôme dérivé d'ordre $k$}{R160}
+Soient $P\in\K[X]$ et $k\in\N$. Alors $\deg\bigl(P^{(k)}\bigr)\leqslant\deg(P)-k$.
+\end{corol}
+
+% [R161]
+\renvoimethode{R161}{Calculer les dérivées successives d'un polynôme}
+
+\subsubsection{Formule de Leibniz}
+
+% [R162]
+\begin{prop}{Formule de Leibniz}{R162}
+Soient $(P,Q)\in\K[X]^2$. Alors, pour tout $n\in\N$,
+\[(PQ)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}P^{(k)}Q^{(n-k)}.\]
+\end{prop}
+\renvoipreuve{R162}
+% [R162]
+\principe{On raisonne par récurrence sur $n$, à partir de $(PQ)'=P'Q+PQ'$ et de la relation de Pascal.}
+
+\subsubsection{Formule de Taylor}
+
+% [R163]
+\begin{thm}{Formule de Taylor polynomiale}{R163}
+Soient $n\in\N$, $P\in\K_n[X]$ et $\alpha\in\K$. Alors
+\[P=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}\,(X-\alpha)^k,\]
+c'est-à-dire
+\[P=\widetilde{P}(\alpha)+\frac{\widetilde{P'}(\alpha)}{1!}(X-\alpha)+\frac{\widetilde{P''}(\alpha)}{2!}(X-\alpha)^2+\dots+\frac{\widetilde{P^{(n)}}(\alpha)}{n!}(X-\alpha)^n.\]
+\end{thm}
+\renvoipreuve{R163}
+% [R163]
+\principe{On calcule d'abord les coefficients de $P$ à l'aide des dérivées en $0$. On applique ensuite cette formule à $P(X+\alpha)$, puis on remplace $X$ par $X-\alpha$.}
+% [R164]
+\principe{Autre méthode : on vérifie d'abord la formule pour $P=X^p$ avec la formule du binôme, puis on conclut par linéarité.}
+
+% [R163]
+\begin{encadre}{Erreur à éviter}
+Ne pas croire que la formule de Taylor ne convient pas au polynôme nul. Pour $P=0$, les deux membres sont nuls : la formule est vraie pour tout $P\in\K[X]$.
+\end{encadre}
+
+% [R165]
+\begin{corol}{Formule de Mac-Laurin}{R165}
+Soient $n\in\N$ et $P\in\K_n[X]$. Alors
+\[P=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(0)}{k!}\,X^k.\]
+Autrement dit, pour tout $k\in\N$, le coefficient de degré $k$ de $P$ vaut $\dfrac{\widetilde{P^{(k)}}(0)}{k!}$.
+\end{corol}
+
+% [R166]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item La formule s'écrit aussi $P=\displaystyle\sum_{k=0}^{+\infty}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}\,(X-\alpha)^k$ : malgré les apparences, cette somme est finie, car le polynôme $P^{(k)}$ est nul dès que $k>\deg(P)$.
+\item On peut aussi écrire la formule sous la forme
+\[P(\alpha+X)=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}\,X^k.\]
+\item On connaît tout d'un polynôme quand on le connaît « profondément » en un point, c'est-à-dire quand on connaît la valeur de toutes ses dérivées en ce seul point.
+\end{itemize}
+\end{encadre}
+
+\subsection{Dérivées et multiplicité d'une racine}
+
+\subsubsection{Caractérisation de l'ordre d'une racine}
+
+% [R167]
+\begin{prop}{Ordre d'une racine pour le polynôme dérivé}{R167}
+Soient $m\in\N^*$, $P\in\K[X]$ un polynôme non constant et $\alpha\in\K$. Si $\alpha$ est racine d'ordre $m$ de $P$, alors $\alpha$ est racine d'ordre $m-1$ de $P'$.
+\end{prop}
+\renvoipreuve{R167}
+% [R167]
+\principe{On dérive la relation $P=(X-\alpha)^mQ$, où $\widetilde{Q}(\alpha)\neq 0$.}
+
+% [R168]
+\begin{prop}{Racine d'ordre au moins $m$ et dérivées successives}{R168}
+Soient $P\in\K[X]$, $\alpha\in\K$ et $m\in\N^*$. Il y a équivalence entre :
+\begin{enumerate}
+\item[(i)] $\alpha$ est racine d'ordre au moins $m$ de $P$ ;
+\item[(ii)] $\widetilde{P}(\alpha)=\widetilde{P'}(\alpha)=\dots=\widetilde{P^{(m-1)}}(\alpha)=0$.
+\end{enumerate}
+\end{prop}
+\renvoipreuve{R168}
+% [R168]
+\principe{Pour (i) $\Rightarrow$ (ii), on applique de proche en proche le résultat sur l'ordre d'une racine du polynôme dérivé. Pour (ii) $\Rightarrow$ (i), on utilise la formule de Taylor.}
+
+% [R169]
+\begin{thm}{Caractérisation de l'ordre par les dérivées successives}{R169}
+Soient $P\in\K[X]$ un polynôme non nul, $\alpha\in\K$ et $m\in\N$. Il y a équivalence entre :
+\begin{enumerate}
+\item[(i)] $\alpha$ est racine d'ordre $m$ de $P$ ;
+\item[(ii)] il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$ avec $\widetilde{Q}(\alpha)\neq 0$ ;
+\item[(iii)] $\widetilde{P}(\alpha)=\widetilde{P'}(\alpha)=\dots=\widetilde{P^{(m-1)}}(\alpha)=0$ et $\widetilde{P^{(m)}}(\alpha)\neq 0$.
+\end{enumerate}
+\end{thm}
+\renvoipreuve{R169}
+% [R169]
+\principe{Être racine d'ordre $m$, c'est être racine d'ordre au moins $m$ sans l'être d'ordre au moins $m+1$.}
+% [R170]
+\principe{Autre méthode : la formule de Taylor en $\alpha$ fournit la division euclidienne de $P$ par $(X-\alpha)^m$.}
+
+% [R171]
+\begin{encadre}{Remarque}
+En particulier, $\alpha$ est racine simple de $P$ si, et seulement si, $\widetilde{P}(\alpha)=0$ et $\widetilde{P'}(\alpha)\neq 0$.
+\end{encadre}
+
+% [R172]
+\renvoimethode{R172}{Déterminer l'ordre de multiplicité d'une racine}
+% [R173]
+\renvoiexemple{R173}{Une racine double}
+
+\subsubsection{Applications à la divisibilité}
+
+% [R174]
+\renvoimethode{R174}{Calculer un reste quand le diviseur a des racines multiples}
+% [R175]
+\renvoiexemple{R175}{Reste de la division de \texorpdfstring{$X^n$}{Xn} par \texorpdfstring{$X(X-1)^2$}{X(X-1)2}}
+% [R176]
+\renvoiexemple{R176}{Reste de la division de \texorpdfstring{$X^n+2X-2$}{Xn+2X-2} par \texorpdfstring{$(X-1)^2$}{(X-1)2}}
+% [R177]
+\renvoimethode{R177}{Montrer que \texorpdfstring{$(X-\alpha)^m(X-\beta)$}{(X-a)m(X-b)} divise un polynôme}
+% [R178]
+\renvoiexemple{R178}{Divisibilité par \texorpdfstring{$X(X-1)^3$}{X(X-1)3}}
+% [R179]
+\renvoiexemple{R179}{Polynômes de \texorpdfstring{$\K_n[X]$}{Kn[X]} dont les dérivées s'annulent en un point}

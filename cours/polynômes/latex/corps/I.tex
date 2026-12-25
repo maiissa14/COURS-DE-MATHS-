@@ -1,0 +1,468 @@
+\section{Ensemble des polynômes à une indéterminée}
+On définit les polynômes à coefficients dans $\K$, où $\K$ désigne $\R$ ou $\C$ dans toute la suite, puis leurs opérations, leur degré et leur composition.
+
+\subsection{Polynômes et opérations}
+
+\subsubsection{Polynômes, coefficients, égalité}
+
+% [R1]
+\begin{encadre}{Remarque}
+Il faut distinguer le polynôme de la fonction polynomiale. La fonction polynomiale $x\mapsto 3x^2+4x+1$ est définie de $\R$ dans $\R$, mais on voudra aussi écrire $P(x)$ lorsque $x$ n'est pas un nombre : pour $M\in\mathcal{M}_n(\R)$, on notera $P(M)$ la matrice $3M^2+4M+I_n$ et, plus généralement, dans tout anneau $A$ dans lequel on sait multiplier par un réel, l'objet $3a^2+4a+1_A$ mérite d'être noté $P(a)$ pour tout $a\in A$.
+
+Un polynôme est ainsi une recette de calcul dont les ingrédients sont les coefficients $1$, $4$ et $3$, plutôt qu'une fonction. Si l'on connaît $1$, $4$ et $3$, on peut calculer $3x^2+4x+1$ pour tout $x\in\R$ ; mais si l'on donne seulement la fonction, et non son expression, on sait juste quel réel elle associe à chaque $x$ : cela ne donne pas l'expression de la fonction et ses coefficients.
+
+La notion de polynôme est une abstraction de celle de fonction polynomiale. Les opérations sur les polynômes (somme, produit, évaluation, composition, dérivation) sont des calques des opérations de même nom sur les fonctions. Tout polynôme définit une fonction polynomiale qui, sous certaines conditions, le détermine entièrement. Le polynôme $X^2-X$, vu comme l'instruction « élever l'objet au carré, puis faire la différence de ce résultat et de l'objet initial », peut s'appliquer à des nombres, des fonctions ou des matrices carrées : il s'incarne aussi bien dans la fonction $x\mapsto x^2-x$ (de $\K$ dans $\K$) que dans la fonction matricielle $A\mapsto A^2-A$ (de $\mathcal{M}_n(\K)$ dans $\mathcal{M}_n(\K)$) ou dans l'opérateur $f\mapsto f^2-f$ (de $\mathcal{C}(I,\K)$ dans $\mathcal{C}(I,\K)$).
+
+Pour indiquer qu'il s'agit d'un \textbf{polynôme formel}, c'est-à-dire d'un objet algébrique sur lequel sont définies des opérations, la variable est notée $X$ à la place de $x$ et prend le nom d'indéterminée.
+\end{encadre}
+
+% [R2]
+\begin{defn}{Polynôme à une indéterminée}{R2}
+On appelle \textbf{polynôme} à une indéterminée $X$, à coefficients dans $\K$, toute expression de la forme
+\[P=a_0+a_1X+a_2X^2+\dots+a_nX^n=\sum_{k=0}^{n}a_kX^k,\]
+où $n\in\N$ et $(a_0,a_1,\dots,a_n)\in\K^{n+1}$. Les $a_k$ sont les \textbf{coefficients} de $P$ et $X$ est l'\textbf{indéterminée}.
+
+C'est une combinaison linéaire des puissances $X^0=1$, $X^1=X$, $X^2$, $X^3$, etc., comme $1+3X$, $1-2X+X^2$ ou $1+X+X^2+\dots+X^{1000}$.
+
+On peut aussi l'écrire $P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_2X^2+a_1X+a_0$, et le noter indifféremment $P$ ou $P(X)$. L'ensemble des polynômes à coefficients dans $\K$ est noté $\K[X]$.
+\end{defn}
+
+% [R3]
+\begin{encadre}{Notation}
+Si $P=\sum_{k=0}^{n}a_kX^k$, on écrit aussi $P=\sum_{k=0}^{+\infty}a_kX^k$, où $(a_k)_{k\in\N}$ est une suite d'éléments de $\K$ nulle à partir d'un certain rang. Malgré son apparence, cette somme est finie, car il n'y a qu'un nombre fini de coefficients $a_k$ non nuls. Cette écriture est pratique lorsqu'on ne veut pas particulariser un rang à partir duquel les coefficients sont nuls.
+\end{encadre}
+
+% [R4]
+\begin{propriete}{Égalité de deux polynômes}{R4}
+Deux polynômes sont égaux si, et seulement si, ils ont les mêmes coefficients. Autrement dit, si $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$ sont deux polynômes de $\K[X]$, alors
+\[P=Q\iff\forall k\in\intn{0}{n},\ a_k=b_k.\]
+\end{propriete}
+
+% [R4]
+\begin{encadre}{Remarque}
+En calculant un polynôme de deux façons différentes, puis en \textbf{identifiant les coefficients}, on peut en déduire des formules, souvent des égalités contenant des coefficients binomiaux.
+\end{encadre}
+
+% [R5]
+\begin{encadre}{Mise en garde}
+L'indéterminée $X$ \textbf{n'est pas un nombre}. Ce n'est ni une valeur ni une variable : c'est un objet mathématique à part. On ne dit pas « posons $X=1$ », mais « évaluons en $1$ ».
+\end{encadre}
+
+% [R6]
+\begin{defn}{Polynôme nul et polynômes constants}{R6}
+Le \textbf{polynôme nul}, noté $0$, est le polynôme dont tous les coefficients sont nuls ; on écrit alors $P=0$.
+
+On appelle \textbf{polynôme constant} tout polynôme de la forme $\lambda X^0$ avec $\lambda\in\K$, c'est-à-dire tout polynôme dont les coefficients sont nuls à partir du rang $1$.
+
+Sur les polynômes constants, l'addition et la multiplication des polynômes ont le même effet que l'addition et la multiplication dans $\K$. On identifie alors l'élément $\lambda$ de $\K$ au polynôme constant $\lambda X^0$, ce qui permet d'écrire $\K\subset\K[X]$ et
+\[\sum_{k=0}^{n}a_kX^k=a_0+a_1X+\dots+a_nX^n.\]
+Multiplier un polynôme $P$ par un élément $\lambda\in\K$ revient à le multiplier par le polynôme constant $\lambda$ : $(\lambda X^0)P=\lambda P$ (voir la preuve du théorème~\ref{e:R18}).
+\end{defn}
+
+% [R7]
+\begin{defn}{Monôme, binôme, trinôme}{R7}
+On appelle \textbf{monôme} tout polynôme de la forme $\lambda X^k$ avec $\lambda\in\K^*$ et $k\in\N$, c'est-à-dire tout polynôme comportant un seul terme non nul.
+
+Selon le nombre de termes, on parle de \textbf{monôme}, de \textbf{binôme}, de \textbf{trinôme}, etc.
+\end{defn}
+
+% [R8]
+\begin{encadre}{Remarque}
+Comme $\R\subset\C$, un polynôme à coefficients dans $\R$ peut aussi être vu comme un polynôme à coefficients dans $\C$. Ainsi $\R[X]\subset\C[X]$.
+\end{encadre}
+
+% [R9]
+\begin{encadre}{Vocabulaire}
+Noms des degrés (culture générale) : degré $0$, constant ; degré $1$, affine ; degré $2$, quadratique ; degré $3$, cubique ; degré $4$, quartique ; degré $5$, quintique ; degré $6$, sextique, etc.
+
+Il existe aussi des polynômes à plusieurs indéterminées, par exemple $X^2+3XYZ+5X^2Y$. Les noms pour le nombre d'indéterminées (l'arité) sont : unaire, binaire, ternaire, $4$-aire, $5$-aire, etc.
+\end{encadre}
+
+\subsubsection{Somme, produit et multiplication par un scalaire}
+
+% [R10]
+\begin{defn}{Somme de deux polynômes}{R10}
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{m}b_kX^k$ deux polynômes de $\K[X]$. La \textbf{somme} de $P$ et $Q$ est le polynôme
+\[P+Q=\sum_{k=0}^{\max(n,m)}(a_k+b_k)X^k.\]
+Autrement dit, on ajoute deux polynômes comme on ajoute deux fonctions polynomiales, ou deux expressions algébriques polynomiales. En particulier,
+\[\sum_{k=0}^{n}(a_k+b_k)X^k=\sum_{k=0}^{n}a_kX^k+\sum_{k=0}^{n}b_kX^k.\]
+\end{defn}
+
+% [R11]
+\begin{defn}{Produit d'un polynôme par un scalaire}{R11}
+Soient $P=\sum_{k=0}^{n}a_kX^k\in\K[X]$ et $\lambda\in\K$. Le \textbf{produit de $P$ par le scalaire} $\lambda$ est le polynôme
+\[\lambda P=\sum_{k=0}^{n}\lambda a_kX^k.\]
+En particulier, $\sum_{k=0}^{n}\lambda a_kX^k=\lambda\sum_{k=0}^{n}a_kX^k$.
+\end{defn}
+
+% [R12]
+\begin{defn}{Produit de deux polynômes}{R12}
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{m}b_kX^k$ deux polynômes de $\K[X]$. Le \textbf{produit} de $P$ et $Q$, noté $P\times Q$ ou $PQ$, est le polynôme
+\[PQ=\sum_{k=0}^{n+m}c_kX^k,\quad\text{où}\quad\forall k\in\intn{0}{n+m},\ c_k=\sum_{i=0}^{k}a_ib_{k-i}=\sum_{i+j=k}a_ib_j.\]
+Ainsi $c_k=a_0b_k+\dots+a_kb_0$ : les termes sont regroupés par degré. En pratique, on distribue les coefficients de $P$ sur ceux de $Q$, comme dans un calcul dans $\R$.
+\end{defn}
+
+% [R13]
+\begin{encadre}{Remarque}
+Dans ces définitions, les polynômes sont complétés par des zéros si besoin : par exemple, si $n<m$, on pose $a_{n+1}=0$, \dots, $a_m=0$.
+\end{encadre}
+
+% [R14]
+\renvoiexemple{R14}{Somme et produit avec des sommes jusqu'à $+\infty$}
+
+% [R15]
+\begin{defn}{Combinaison linéaire de deux polynômes}{R15}
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$ deux polynômes et $(\lambda,\mu)\in\K^2$. La \textbf{combinaison linéaire} $\lambda P+\mu Q$ est le polynôme
+\[\lambda P+\mu Q=\sum_{k=0}^{n}(\lambda a_k+\mu b_k)X^k.\]
+En particulier, $\sum_{k=0}^{n}(\lambda a_k+\mu b_k)X^k=\lambda\sum_{k=0}^{n}a_kX^k+\mu\sum_{k=0}^{n}b_kX^k$.
+\end{defn}
+
+% [R16]
+\begin{propriete}{\texorpdfstring{$\K[X]$}{K[X]} est un espace vectoriel}{R16}
+Muni de l'addition et de la multiplication par un scalaire, $(\K[X],+,\cdot)$ est un $\K$-espace vectoriel.
+\end{propriete}
+% [R16]
+\principe{(1) $(\K[X],+)$ est un groupe commutatif, par les règles de calcul de l'addition ; (2) les quatre règles portant sur la multiplication par un scalaire se vérifient coefficient par coefficient ; (3) on conclut par identification des coefficients.}
+\renvoipreuve{R16}
+
+\subsubsection{Règles de calcul}
+
+% [R17]
+\begin{prop}{Règles de calcul de l'addition}{R17}
+Soient $P$, $Q$ et $R$ des polynômes de $\K[X]$. Alors :
+\begin{itemize}
+\item $P+Q=Q+P$ (commutativité) ;
+\item $(P+Q)+R=P+(Q+R)$ (associativité) ;
+\item $P+0=0+P=P$ : le polynôme nul est élément neutre pour l'addition ;
+\item si $P=\sum_{k=0}^{n}a_kX^k$, le polynôme $-P=\sum_{k=0}^{n}(-a_k)X^k$, appelé \textbf{opposé} de $P$, est le polynôme $Q$ tel que $P+Q=Q+P=0$.
+\end{itemize}
+On note simplement $P+Q+R$ la somme de trois polynômes, et de même pour quatre ou plus.
+\end{prop}
+% [R17]
+\principe{(1) Noter les coefficients des polynômes, complétés par des zéros ; (2) vérifier chaque égalité sur le coefficient de degré $k$, à partir des règles de calcul dans $\K$ ; (3) identifier les coefficients.}
+\renvoipreuve{R17}
+
+% [R18]
+\begin{thm}{Anneau commutatif \texorpdfstring{$\K[X]$}{K[X]}}{R18}
+Le triplet $(\K[X],+,\times)$ est un anneau commutatif, d'élément neutre additif le polynôme nul $0$ et d'élément neutre multiplicatif le polynôme constant $1$. En particulier, pour tous $P,Q,R\in\K[X]$ :
+\begin{itemize}
+\item $PQ=QP$ (commutativité) ;
+\item $(PQ)R=P(QR)$ (associativité) ;
+\item $1\times P=P\times1=P$ (élément neutre) ;
+\item $P(Q+R)=PQ+PR$ et $(P+Q)R=PR+QR$ (distributivité).
+\end{itemize}
+On note simplement $PQR$ le produit de trois polynômes, et de même pour quatre ou plus.
+\end{thm}
+% [R18]
+\principe{On compare les coefficients de degré $k$ : (1) commutativité, par le changement d'indice $j=k-i$ ; (2) élément neutre, en calculant le produit par un polynôme constant ; (3) associativité, par permutation d'une somme double ; (4) distributivité, en scindant la somme.}
+\renvoipreuve{R18}
+
+% [R18]
+\begin{encadre}{Remarque}
+Les règles de calcul dans $\K[X]$ sont les mêmes que dans $\Z$ : commutativité et associativité des opérations, distributivité (donc mise en facteur commun, etc.), ainsi que formule du binôme de Newton et autres identités remarquables.
+\end{encadre}
+
+% [R19]
+\begin{defn}{Puissances d'un polynôme}{R19}
+Soient $P\in\K[X]$ et $k\in\N$. On pose
+\[P^k=\underbrace{P\times\dots\times P}_{k\text{ termes}},\]
+avec la convention $P^0=1$.
+\end{defn}
+
+% [R20]
+\begin{prop}{Formule du binôme}{R20}
+Soient $P,Q\in\K[X]$ et $n\in\N$. Alors
+\[(P+Q)^n=\sum_{k=0}^{n}\binom{n}{k}P^kQ^{n-k}=\sum_{k=0}^{n}\binom{n}{k}Q^kP^{n-k}.\]
+\end{prop}
+% [R20]
+\principe{(1) Récurrence sur $n$ ; (2) multiplier la formule au rang $n$ par $P+Q$ et développer ; (3) décaler l'indice d'une des deux sommes ; (4) regrouper à l'aide de la formule de Pascal.}
+\renvoipreuve{R20}
+
+% [R21]
+\begin{propriete}{Identités remarquables}{R21}
+Soient $P,Q\in\K[X]$. Alors :
+\[(P+Q)^2=P^2+2PQ+Q^2,\quad(P-Q)^2=P^2-2PQ+Q^2,\quad(P+Q)(P-Q)=P^2-Q^2.\]
+\end{propriete}
+
+% [R22]
+\begin{propriete}{Formule de Bernoulli}{R22}
+Soient $P,Q\in\K[X]$ et $n\in\N^*$. Alors
+\[P^n-Q^n=(P-Q)\sum_{k=0}^{n-1}P^kQ^{n-1-k}=(P-Q)\sum_{k=0}^{n-1}Q^kP^{n-1-k}.\]
+\end{propriete}
+% [R22]
+\principe{(1) Développer $(P-Q)\sum_{k=0}^{n-1}P^kQ^{n-1-k}$ ; (2) reconnaître une somme télescopique ; (3) changer d'indice pour obtenir la seconde écriture.}
+\renvoipreuve{R22}
+
+% [R23]
+\renvoiexemple{R23}{Formule de Vandermonde par identification des coefficients}
+
+\subsubsection{Construction de l'ensemble des polynômes (hors programme PTSI et PT)}
+
+% [R24]
+\begin{defn}{Polynôme comme suite presque nulle (hors programme PTSI et PT)}{R24}
+Pour construire formellement l'ensemble des polynômes, on encode un polynôme comme $4+2X+X^2$ en ne retenant que la suite de ses coefficients $(4,2,1,0,0,\dots)$.
+
+On appelle \textbf{polynôme} à une indéterminée à coefficients dans $\K$ toute suite \textbf{presque nulle} d'éléments de $\K$, c'est-à-dire toute suite $(a_k)_{k\in\N}$ d'éléments de $\K$ nulle à partir d'un certain rang : un polynôme est la donnée d'une liste de scalaires de $\K$ tous nuls à partir d'un certain rang. Pour tout $k\in\N$, $a_k$ est appelé le \textbf{coefficient de degré $k$} du polynôme.
+
+Par construction, deux polynômes sont donc égaux si, et seulement si, ils ont les mêmes coefficients.
+
+Pour $\lambda\in\K$, on note $\lambda$ le polynôme constant $(\lambda,0,0,\dots)$ ; en particulier, $0$ désigne le polynôme nul, associé à la suite nulle $(0)_{k\in\N}$, et $1$ désigne le polynôme associé à la suite $(1,0,0,\dots)$.
+
+On note généralement $X$ l'indéterminée et $\K[X]$ l'ensemble des polynômes, mais on préfère parfois les noter $T$ et $\K[T]$, etc.
+\end{defn}
+
+% [R25]
+\begin{prop}{Somme, produit, multiplication par un scalaire (hors programme PTSI et PT)}{R25}
+Soient $P=(a_k)_{k\in\N}$ et $Q=(b_k)_{k\in\N}$ deux polynômes et $\lambda\in\K$. Les suites $(s_k)_{k\in\N}$, $(p_k)_{k\in\N}$ et $(q_k)_{k\in\N}$ définies pour tout $k\in\N$ par
+\[s_k=a_k+b_k,\qquad p_k=\sum_{i=0}^{k}a_ib_{k-i}\qquad\text{et}\qquad q_k=\lambda a_k\]
+sont des polynômes, notés respectivement $P+Q$, $P\times Q$ (ou $PQ$) et $\lambda P$.
+\end{prop}
+% [R25]
+\principe{Il suffit de montrer que les trois suites sont nulles à partir d'un certain rang : (1) choisir des rangs au-delà desquels $a_k$ et $b_k$ sont nuls ; (2) en déduire un tel rang pour chacune des trois suites.}
+\renvoipreuve{R25}
+
+% [R26]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) On peut aussi voir $\K[X]$ comme un sous-groupe du groupe $(\K^{\N},+)$ des suites à valeurs dans $\K$, puis vérifier que le produit de deux suites presque nulles est presque nul : c'est la deuxième preuve de la proposition~\ref{e:R25}.
+\end{encadre}
+
+% [R27]
+\begin{prop}{L'indéterminée et l'écriture polynomiale (hors programme PTSI et PT)}{R27}
+On pose $X=(0,1,0,0,\dots)$ ; $X$ s'appelle l'\textbf{indéterminée}. Alors, pour tout $k\in\N$, $X^k=(0,\dots,0,1,0,0,\dots)$, où le $1$ apparaît au rang $k$ (avec, par convention, $X^0=(1,0,0,\dots)=1$).
+
+Tout polynôme $P=(a_k)_{k\in\N}$ de $\K[X]$ s'écrit de manière unique $P=\sum_{k=0}^{+\infty}a_kX^k$, somme faussement infinie car $P$ est une suite presque nulle. Si $n\in\N$ est tel que $\forall k>n,\ a_k=0$, alors $P=\sum_{k=0}^{n}a_kX^k$. En outre, pour tout $\lambda\in\K$, $\lambda P=\sum_{k=0}^{+\infty}\lambda a_kX^k$.
+\end{prop}
+% [R27]
+\principe{(1) Calculer $X^k$ par récurrence sur $k$ ; (2) décomposer la suite $P$ en une somme de suites n'ayant qu'un terme non nul ; (3) écrire chacune comme produit d'une constante par $X^k$.}
+\renvoipreuve{R27}
+
+% [R27]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) En pratique, on oublie que les polynômes ont été définis comme des suites nulles à partir d'un certain rang, et l'on utilise exclusivement la notation $\sum_{k}a_kX^k$. Il faut s'abstenir de penser que les polynômes \emph{sont} des suites presque nulles : on les a construits ainsi, mais d'autres constructions sont possibles. Ce qu'il faut retenir : les fonctions polynomiales sont une chose, les polynômes une autre.
+\end{encadre}
+
+\subsection{Degré d'un polynôme}
+
+\subsubsection{Degré et coefficient dominant}
+
+% [R28]
+\begin{defn}{Degré d'un polynôme}{R28}
+Soit $P=\sum_{k=0}^{+\infty}a_kX^k$ un polynôme non nul de $\K[X]$. L'ensemble $\{k\in\N : a_k\neq0\}$ est une partie non vide de $\N$, majorée puisque la suite $(a_k)_{k\in\N}$ est nulle à partir d'un certain rang : il admet donc un plus grand élément. On appelle \textbf{degré} de $P$, noté $\deg(P)$, l'indice du dernier coefficient non nul :
+\[\deg(P)=\max\{k\in\N : a_k\neq0\}.\]
+Par convention, le degré du polynôme nul est $\deg(0)=-\infty$, avec, pour tout $n\in\N$, $-\infty+n=-\infty$.
+
+Ainsi, si $P\neq0$, alors $\deg(P)\in\N$.
+\end{defn}
+
+% [R29]
+\begin{defn}{Coefficient dominant, polynôme unitaire}{R29}
+Soit $P=\sum_{k=0}^{+\infty}a_kX^k$ un polynôme non nul de $\K[X]$ et $n=\deg(P)$. Le coefficient (non nul) $a_n$, coefficient du terme de plus haut degré, s'appelle le \textbf{coefficient dominant} de $P$.
+
+On dit qu'un polynôme non nul est \textbf{unitaire} (ou \textbf{normalisé}) lorsque son coefficient dominant vaut $1$.
+\end{defn}
+
+% [R30]
+\begin{encadre}{Mise en garde}
+Le polynôme nul n'a pas de coefficient dominant : c'est le seul polynôme dans ce cas. En particulier, il n'est pas unitaire. Quand on veut utiliser le coefficient dominant d'un polynôme $P$ dans un raisonnement, il faut supposer $P$ non nul.
+\end{encadre}
+
+% [R31]
+\renvoiexemple{R31}{Degré et coefficient dominant}
+
+% [R32]
+\begin{encadre}{Remarque}
+Les polynômes de degré $0$ sont exactement les polynômes constants non nuls.
+\end{encadre}
+
+% [R33]
+\begin{encadre}{Mise en garde}
+Soit $n\in\N$. Un polynôme $P$ peut s'écrire $P=\sum_{k=0}^{n}a_kX^k$ avec $(a_0,\dots,a_n)\in\K^{n+1}$ si, et seulement si, $\deg(P)\leqslant n$ ; il est alors de degré $n$ si, et seulement si, $a_n\neq0$.
+
+Écrire un polynôme sous la forme $\sum_{k=0}^{n}a_kX^k$ ne signifie donc \textbf{pas} que son degré est $n$, mais que son degré est inférieur ou égal à $n$. En revanche, si l'on précise que $a_n\neq0$, cela signifie que son degré est $n$.
+\end{encadre}
+
+% [R34]
+\begin{defn}{Normaliser un polynôme}{R34}
+\textbf{Normaliser} un polynôme non nul \etapeajoutee, c'est le diviser par son coefficient dominant de façon à le rendre unitaire.
+\end{defn}
+
+% [R35]
+\begin{encadre}{Remarque}
+Deux polynômes égaux ont le même degré.
+\end{encadre}
+
+\subsubsection{Degré d'une somme et d'un produit}
+
+% [R36]
+\begin{thm}{Degré d'une somme}{R36}
+Soient $P,Q\in\K[X]$. Alors
+\[\deg(P+Q)\leqslant\max\bigl(\deg(P),\deg(Q)\bigr).\]
+De plus, si $\deg(P)\neq\deg(Q)$, alors $\deg(P+Q)=\max\bigl(\deg(P),\deg(Q)\bigr)$.
+\end{thm}
+% [R36]
+\principe{(1) Traiter à part le cas $P=Q=0$ ; (2) poser $n=\max(\deg P,\deg Q)$ et montrer que les coefficients de $P+Q$ sont nuls strictement au-delà du rang $n$ ; (3) étudier le coefficient $a_n+b_n$ de $X^n$.}
+\renvoipreuve{R36}
+
+% [R37]
+\begin{thm}{Degré d'un produit}{R37}
+Soient $P,Q\in\K[X]$. Alors
+\[\deg(PQ)=\deg(P)+\deg(Q),\]
+avec les conventions, pour tout $n\in\N$, $-\infty+n=-\infty$, et $(-\infty)+(-\infty)=-\infty$.
+\end{thm}
+% [R37]
+\principe{(1) Distinguer d'abord le cas où $P$ ou $Q$ est nul ; (2) avec $n=\deg P$ et $m=\deg Q$, montrer que les coefficients de $PQ$ sont nuls à partir du rang $n+m+1$ ; (3) déterminer le coefficient de $X^{n+m}$ et prouver qu'il est non nul.}
+\renvoipreuve{R37}
+
+% [R38]
+\begin{propriete}{Degré de \texorpdfstring{$\lambda P$}{lambda P}}{R38}
+Soient $P\in\K[X]$ et $\lambda\in\K$. Si $\lambda\neq0$, alors $\deg(\lambda P)=\deg(P)$ ; si $\lambda=0$, alors $\deg(\lambda P)=-\infty$. En particulier, $\deg(\lambda P)\leqslant\deg(P)$.
+\end{propriete}
+
+% [R39]
+\begin{encadre}{Mise en garde}
+Quand deux polynômes $P$ et $Q$ sont de même degré, le degré de leur somme peut être strictement inférieur à leur degré commun. Cela se produit exactement quand $P$ et $Q$ ont des coefficients dominants opposés.
+\end{encadre}
+% [R39]
+\renvoiexemple{R39}{Chute du degré d'une somme}
+
+% [R40]
+\begin{encadre}{Remarque}
+La formule $\deg(PQ)=\deg(P)+\deg(Q)$ (théorème~\ref{e:R37}) donne, par récurrence, que pour tous polynômes $P_1,\dots,P_p$ de $\K[X]$,
+\[\deg\Bigl(\prod_{k=1}^{p}P_k\Bigr)=\sum_{k=1}^{p}\deg(P_k).\]
+En particulier, si $\alpha_1,\dots,\alpha_p$ sont des scalaires, le polynôme $\prod_{k=1}^{p}(X-\alpha_k)$ est de degré $p$, comme produit de $p$ polynômes de degré $1$.
+\end{encadre}
+
+% [R41]
+\renvoimethode{R41}{Déterminer le degré d'un polynôme}
+
+\subsubsection{Polynômes de degré au plus \texorpdfstring{$n$}{n}}
+
+% [R42]
+\begin{defn}{Ensemble \texorpdfstring{$\K_n[X]$}{Kn[X]}}{R42}
+Soit $n\in\N$. On note $\K_n[X]$ l'ensemble des polynômes de degré inférieur ou égal à $n$ :
+\[\K_n[X]=\{P\in\K[X] : \deg(P)\leqslant n\}.\]
+En particulier, $0\in\K_n[X]$, puisque $-\infty\leqslant n$.
+\end{defn}
+
+% [R43]
+\begin{encadre}{Remarque}
+$\K_0[X]$ est l'ensemble des polynômes constants. Il peut être identifié à $\K$.
+\end{encadre}
+
+% [R44]
+\begin{propriete}{Inclusions entre les \texorpdfstring{$\K_n[X]$}{Kn[X]}}{R44}
+Soit $n\in\N$. Alors $\K_n[X]\subset\K[X]$, $\K_n[X]\subset\K_{n+1}[X]$ et $\K_0[X]\subset\K_n[X]$.
+\end{propriete}
+
+% [R45]
+\begin{prop}{Stabilité de \texorpdfstring{$\K_n[X]$}{Kn[X]} par combinaison linéaire}{R45}
+Soient $n\in\N$ et $P,Q\in\K_n[X]$. Alors
+\[\forall(\lambda,\mu)\in\K^2,\quad\lambda P+\mu Q\in\K_n[X].\]
+Comme il contient en outre le polynôme nul, l'ensemble $\K_n[X]$ est un sous-espace vectoriel de l'espace vectoriel $\K[X]$.
+\end{prop}
+% [R45]
+\principe{(1) Multiplier par un scalaire n'augmente pas le degré ; (2) le degré d'une somme est majoré par le plus grand des degrés.}
+\renvoipreuve{R45}
+
+\subsubsection{Intégrité}
+
+% [R46]
+\begin{thm}{Intégrité de \texorpdfstring{$\K[X]$}{K[X]}}{R46}
+Soient $P,Q\in\K[X]$. Alors
+\[PQ=0\iff P=0\ \text{ou}\ Q=0.\]
+Autrement dit, le produit de deux polynômes non nuls est non nul. On dit que l'anneau $\K[X]$ est \textbf{intègre}.
+\end{thm}
+% [R46]
+\principe{(1) Appliquer la formule $\deg(PQ)=\deg(P)+\deg(Q)$ ; (2) conclure sur la nullité de $P$ ou de $Q$.}
+\renvoipreuve{R46}
+
+% [R47]
+\begin{encadre}{Vocabulaire}
+Un ensemble intègre est un ensemble dans lequel le théorème du produit de facteurs nul s'applique. $\R$ et $\C$ sont intègres. L'ensemble des matrices carrées n'est pas intègre, ni l'ensemble des fonctions de $\R$ dans $\R$.
+\end{encadre}
+% [R47]
+\renvoiexemple{R47}{Défaut d'intégrité pour les fonctions}
+
+% [R48]
+\begin{corol}{Simplification par un polynôme non nul}{R48}
+\[\forall(P,Q,R)\in\K[X]^3,\quad\bigl(PR=QR\ \text{et}\ R\neq0\bigr)\implies P=Q.\]
+\end{corol}
+% [R48]
+\principe{(1) Écrire l'égalité sous la forme $(P-Q)R=0$ ; (2) utiliser l'intégrité de $\K[X]$.}
+\renvoipreuve{R48}
+
+\subsubsection{Valuation}
+
+% [R49]
+\begin{defn}{Valuation d'un polynôme}{R49}
+Soit $P=\sum_{k=0}^{+\infty}a_kX^k$ un polynôme non nul de $\K[X]$. On appelle \textbf{valuation} de $P$, notée $\operatorname{val}(P)$, le plus petit entier $k$ tel que $a_k\neq0$. Par convention, $\operatorname{val}(0)=+\infty$.
+\end{defn}
+
+% [R50]
+\begin{propriete}{Valuation d'une somme et d'un produit}{R50}
+Soient $P,Q\in\K[X]$. Alors
+\[\operatorname{val}(P+Q)\geqslant\min\bigl(\operatorname{val}(P),\operatorname{val}(Q)\bigr)\qquad\text{et}\qquad\operatorname{val}(PQ)=\operatorname{val}(P)+\operatorname{val}(Q).\]
+\end{propriete}
+% [R50]
+\principe{(1) Traiter à part le cas d'un polynôme nul ; (2) les coefficients de $P+Q$ d'indice strictement inférieur aux deux valuations sont nuls ; (3) ceux de $PQ$ d'indice strictement inférieur à la somme des valuations sont nuls, et celui dont l'indice est cette somme est non nul.}
+\renvoipreuve{R50}
+
+\subsection{Composition et conjugaison}
+
+\subsubsection{Composée de deux polynômes}
+
+% [R51]
+\begin{defn}{Composée de deux polynômes}{R51}
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q$ deux polynômes de $\K[X]$. On appelle \textbf{composée} de $P$ par $Q$ le polynôme
+\[P\circ Q=\sum_{k=0}^{n}a_kQ^k\in\K[X].\]
+Autrement dit, on remplace $X$ par $Q(X)$ dans $P$. On dit qu'on compose $P$ à droite par $Q$, ou bien qu'on compose $Q$ à gauche par $P$. Le polynôme $P\circ Q$ se note également $P(Q)$.
+\end{defn}
+
+% [R52]
+\begin{encadre}{Remarque}
+La somme $\sum_{k=0}^{+\infty}a_kQ^k$ qui définit $P\circ Q$ est en fait finie. En utilisant le fait que $Q^0=1$ :
+\[\forall n\in\N,\quad n\geqslant\deg(P)\implies P\circ Q=\sum_{k=0}^{n}a_kQ^k=a_0+a_1Q+\dots+a_nQ^n.\]
+Dans le cas particulier où $Q=X$, le polynôme $P(Q)=P(X)$ est égal à $P$ : c'est pourquoi on utilise aussi bien $P$ que $P(X)$ pour désigner ce polynôme.
+\end{encadre}
+
+% [R53]
+\begin{propriete}{Composée d'une combinaison linéaire et d'un produit}{R53}
+Soient $P,Q,R\in\K[X]$ et $(\lambda,\mu)\in\K^2$. Alors
+\[(\lambda P+\mu Q)(R)=\lambda P(R)+\mu Q(R)\qquad\text{et}\qquad(PQ)(R)=P(R)\,Q(R).\]
+\end{propriete}
+% [R53]
+\principe{(1) Pour la combinaison linéaire, écrire la définition avec les coefficients et séparer la somme ; (2) pour le produit, développer $PQ$ en somme double de monômes, puis utiliser la linéarité et $R^{k+l}=R^kR^l$.}
+\renvoipreuve{R53}
+
+% [R54]
+\begin{prop}{Degré d'une composée}{R54}
+Soient $P,Q\in\K[X]$, avec $Q$ \textbf{non constant}. Alors
+\[\deg(P\circ Q)=\deg(P)\times\deg(Q).\]
+\end{prop}
+% [R54]
+\principe{(1) $\deg(Q^k)=k\deg(Q)$ ; (2) avec $m=\deg(P)$, le terme $a_mQ^m$ est de degré strictement supérieur à la somme des autres ; (3) conclure avec le degré d'une somme.}
+\renvoipreuve{R54}
+
+% [R54]
+\begin{encadre}{Erreur à éviter}
+L'égalité $\deg(P\circ Q)=\deg(P)\times\deg(Q)$ n'est pas vraie pour tous polynômes $P$ et $Q$ non nuls : elle est fausse si $Q$ est constant. Contre-exemple : avec $P=X-1$ et $Q=1$, on a $P\circ Q=0$, donc $\deg(P\circ Q)=-\infty$, alors que $\deg(P)\times\deg(Q)=1\times0=0$.
+\end{encadre}
+
+% [R55]
+\begin{encadre}{Mise en garde}
+Les notations peuvent prêter à confusion : il ne faut pas confondre $P(X+1)$, la composée de $P$ par $X+1$, avec $P(X+1)$, le produit de $P$ par $X+1$. Pour éviter cette ambiguïté, on écrit plutôt $(X+1)P$ dans le cas d'un produit. On peut aussi écrire $P\circ(X+1)$ pour la composée.
+\end{encadre}
+
+\subsubsection{Polynôme conjugué}
+
+% [R56]
+\begin{thm}{Polynôme conjugué et opérations}{R56}
+On suppose que $\K=\C$. Pour tout $P=\sum_{k=0}^{+\infty}a_kX^k\in\C[X]$, on appelle \textbf{polynôme conjugué} de $P$ le polynôme
+\[\overline{P}=\sum_{k=0}^{+\infty}\overline{a_k}X^k.\]
+Alors, pour tous $P,Q\in\C[X]$ et tout $\lambda\in\C$ :
+\[\overline{\lambda P+Q}=\overline{\lambda}\,\overline{P}+\overline{Q},\qquad\overline{PQ}=\overline{P}\,\overline{Q}\qquad\text{et}\qquad\overline{P\circ Q}=\overline{P}\circ\overline{Q}.\]
+Seuls les coefficients sont conjugués ; en particulier, $\overline{X}=X$.
+\end{thm}
+% [R56]
+\principe{(1) Comparer les coefficients en utilisant la compatibilité de la conjugaison avec la somme et le produit dans $\C$ ; (2) en déduire $\overline{Q^k}=\overline{Q}^{\,k}$ par récurrence ; (3) conclure pour la composée par linéarité.}
+\renvoipreuve{R56}

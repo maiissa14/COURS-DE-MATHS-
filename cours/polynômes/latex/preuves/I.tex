@@ -1,0 +1,225 @@
+\partieannexe{I}{Ensemble des polynômes à une indéterminée}
+
+% [R16]
+\preuve{Propriété~\ref{e:R16}}{R16}
+D'après la proposition~\ref{e:R17}, $(\K[X],+)$ est un groupe commutatif, d'élément neutre le polynôme nul.
+
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$ dans $\K[X]$ (complétés par des zéros si besoin) et $(\lambda,\mu)\in\K^2$. Le polynôme $\lambda P$ appartient à $\K[X]$. De plus, pour tout $k\in\intn{0}{n}$, les règles de calcul dans $\K$ donnent :
+\begin{itemize}
+\item $\lambda(a_k+b_k)=\lambda a_k+\lambda b_k$, donc $\lambda(P+Q)=\lambda P+\lambda Q$ ;
+\item $(\lambda+\mu)a_k=\lambda a_k+\mu a_k$, donc $(\lambda+\mu)P=\lambda P+\mu P$ ;
+\item $\lambda(\mu a_k)=(\lambda\mu)a_k$, donc $\lambda(\mu P)=(\lambda\mu)P$ ;
+\item $1\times a_k=a_k$, donc $1\cdot P=P$.
+\end{itemize}
+Ainsi, $(\K[X],+,\cdot)$ est un $\K$-espace vectoriel.
+\etapeajoutee
+\finpreuve
+
+% [R17]
+\preuve{Proposition~\ref{e:R17}}{R17}
+Soient $P=\sum_{k=0}^{n}a_kX^k$, $Q=\sum_{k=0}^{n}b_kX^k$ et $R=\sum_{k=0}^{n}c_kX^k$ (les trois polynômes étant complétés par des zéros si besoin). Pour tout $k\in\intn{0}{n}$, les règles de calcul dans $\K$ donnent :
+\begin{itemize}
+\item $a_k+b_k=b_k+a_k$, donc $P+Q=Q+P$ ;
+\item $(a_k+b_k)+c_k=a_k+(b_k+c_k)$, donc $(P+Q)+R=P+(Q+R)$ ;
+\item $a_k+0=0+a_k=a_k$, donc $P+0=0+P=P$ ;
+\item $a_k+(-a_k)=(-a_k)+a_k=0$, donc $P+(-P)=(-P)+P=0$.
+\end{itemize}
+Enfin, si $P+Q=0$, alors $a_k+b_k=0$, donc $b_k=-a_k$ pour tout $k\in\intn{0}{n}$, c'est-à-dire $Q=-P$.
+\etapeajoutee
+\finpreuve
+
+% [R18]
+\preuve{Théorème~\ref{e:R18}}{R18}
+Les propriétés de l'addition sont celles de la proposition~\ref{e:R17}. Fixons $P=\sum_{k=0}^{+\infty}a_kX^k$, $Q=\sum_{k=0}^{+\infty}b_kX^k$ et $R=\sum_{k=0}^{+\infty}c_kX^k$ dans $\K[X]$.
+
+\textbf{Commutativité de $\times$.} Pour tout $k\in\N$ :
+\[\sum_{i=0}^{k}a_ib_{k-i}\overset{j=k-i}{=}\sum_{j=0}^{k}b_ja_{k-j},\]
+donc $PQ=QP$.
+
+\textbf{Multiplication par un scalaire et élément neutre pour $\times$.} Soit $\lambda\in\K$. Pour tout $k\in\N$, le coefficient de degré $k$ du produit du polynôme constant $\lambda$ par $P$ vaut $\lambda a_k+0\cdot a_{k-1}+\dots+0\cdot a_0=\lambda a_k$, donc ce produit est le polynôme $\lambda P$. En particulier, $1\times P=P\times1=P$.
+
+\textbf{Associativité de $\times$.} Pour tout $k\in\N$, le coefficient de degré $k$ de $(PQ)R$ vaut :
+\[\begin{aligned}
+\sum_{i=0}^{k}\Bigl(\sum_{j=0}^{i}a_jb_{i-j}\Bigr)c_{k-i}&=\sum_{0\leqslant j\leqslant i\leqslant k}a_jb_{i-j}c_{k-i}=\sum_{j=0}^{k}a_j\Bigl(\sum_{i=j}^{k}b_{i-j}c_{k-i}\Bigr)\\
+&\overset{l=i-j}{=}\sum_{j=0}^{k}a_j\Bigl(\sum_{l=0}^{k-j}b_lc_{(k-j)-l}\Bigr),
+\end{aligned}\]
+donc est égal au coefficient de degré $k$ de $P(QR)$. Par conséquent, $(PQ)R=P(QR)$.
+
+\textbf{Distributivité de $\times$ sur $+$.} Pour tout $k\in\N$, le coefficient de degré $k$ de $P(Q+R)$ vaut :
+\[\sum_{i=0}^{k}a_i(b_{k-i}+c_{k-i})=\sum_{i=0}^{k}a_ib_{k-i}+\sum_{i=0}^{k}a_ic_{k-i},\]
+donc est égal au coefficient de degré $k$ de $(PQ)+(PR)$. Par conséquent, $P(Q+R)=(PQ)+(PR)$. La seconde égalité de distributivité s'en déduit par commutativité.
+\finpreuve
+
+% [R20]
+\preuve{Proposition~\ref{e:R20}}{R20}
+Les propriétés de calcul vérifiées par les polynômes permettent une démonstration similaire à celle faite dans le cas réel. On raisonne par récurrence sur $n\in\N$.
+
+\textbf{Initialisation.} Pour $n=0$ : $(P+Q)^0=1$ et $\sum_{k=0}^{0}\binom{0}{k}P^kQ^{0-k}=\binom{0}{0}P^0Q^0=1$.
+
+\textbf{Hérédité.} Soit $n\in\N$ tel que la première égalité soit vraie au rang $n$. Alors, d'après le théorème~\ref{e:R18} :
+\[\begin{aligned}
+(P+Q)^{n+1}&=(P+Q)\sum_{k=0}^{n}\binom{n}{k}P^kQ^{n-k}\\
+&=\sum_{k=0}^{n}\binom{n}{k}P^{k+1}Q^{n-k}+\sum_{k=0}^{n}\binom{n}{k}P^kQ^{n+1-k}\\
+&=\sum_{k=1}^{n+1}\binom{n}{k-1}P^{k}Q^{n+1-k}+\sum_{k=0}^{n}\binom{n}{k}P^kQ^{n+1-k}\\
+&=Q^{n+1}+\sum_{k=1}^{n}\Bigl(\binom{n}{k-1}+\binom{n}{k}\Bigr)P^kQ^{n+1-k}+P^{n+1}\\
+&=\sum_{k=0}^{n+1}\binom{n+1}{k}P^kQ^{n+1-k},
+\end{aligned}\]
+d'après la formule de Pascal. La formule est donc vraie au rang $n+1$.
+
+\textbf{Conclusion.} La première égalité est vraie pour tout $n\in\N$. La seconde s'obtient en échangeant les rôles de $P$ et $Q$, puisque $P+Q=Q+P$.
+\etapeajoutee
+\finpreuve
+
+% [R22]
+\preuve{Propriété~\ref{e:R22}}{R22}
+Soient $P,Q\in\K[X]$ (éventuellement nuls, avec la convention de la définition~\ref{e:R19} : la puissance d'exposant $0$ vaut $1$) et $n\in\N^*$. D'après le théorème~\ref{e:R18} :
+\[\begin{aligned}
+(P-Q)\sum_{k=0}^{n-1}P^kQ^{n-1-k}&=\sum_{k=0}^{n-1}P^{k+1}Q^{n-1-k}-\sum_{k=0}^{n-1}P^kQ^{n-k}\\
+&=\sum_{k=0}^{n-1}\bigl(P^{k+1}Q^{n-(k+1)}-P^kQ^{n-k}\bigr)\\
+&=P^nQ^0-P^0Q^n=P^n-Q^n,
+\end{aligned}\]
+par télescopage. La seconde écriture s'obtient par le changement d'indice $j=n-1-k$ :
+\[\sum_{k=0}^{n-1}Q^kP^{n-1-k}=\sum_{j=0}^{n-1}P^jQ^{n-1-j}.\]
+\etapeajoutee
+\finpreuve
+
+% [R25]
+\preuve{Proposition~\ref{e:R25}}{R25}
+\textbf{Première preuve.} Les suites $(a_k)_{k\in\N}$ et $(b_k)_{k\in\N}$ étant nulles à partir d'un certain rang, on peut trouver $(n,m)\in\N^2$ tel que :
+\[\forall k>n,\ a_k=0\qquad\text{et}\qquad\forall k>m,\ b_k=0.\]
+\begin{itemize}
+\item $(s_k)$ est un polynôme, car : $\forall k>\max(n,m)$, $s_k=a_k+b_k=0$.
+\item On prouve que $(p_k)$ est un polynôme en montrant que $\forall k>n+m$, $p_k=0$. Soit en effet $k>n+m$. Pour tout $i\in\intn{0}{k}$, puisque $i+(k-i)=k>n+m$, on a $i>n$ ou $k-i>m$ ; l'un au moins des scalaires $a_i$ et $b_{k-i}$ est donc nul, donc le produit $a_ib_{k-i}$ est nul. Tous les termes de la somme $\sum_{i=0}^{k}a_ib_{k-i}$ étant nuls, on en déduit $p_k=0$.
+\item $(q_k)$ est un polynôme, car : $\forall k>n$, $q_k=\lambda a_k=0$.
+\end{itemize}
+
+% [R26]
+\textbf{Deuxième preuve.} L'ensemble $\K^{\N}$ des suites à valeurs dans $\K$ est un groupe pour la loi héritée de $\K$ définie par $(u_k)_{k\in\N}+(v_k)_{k\in\N}=(u_k+v_k)_{k\in\N}$. Montrons que $\K[X]$ en est un sous-groupe.
+
+Déjà, $0=(0)_{k\in\N}\in\K[X]$. Pour la stabilité par différence, soient $P=(a_k)_{k\in\N}$ et $Q=(b_k)_{k\in\N}$ dans $\K[X]$. Il existe un rang $N$ à partir duquel $a_k=b_k=0$, donc $a_k-b_k=0$ pour tout $k\geqslant N$, donc $P-Q\in\K[X]$.
+
+Posons maintenant $P\times Q=\bigl(\sum_{i=0}^{k}a_ib_{k-i}\bigr)_{k\in\N}=(a_0b_k+\dots+a_kb_0)_{k\in\N}$. Cette suite est bien presque nulle : en notant $N$ un rang à partir duquel $a_k=b_k=0$, on a, pour tout $k\geqslant2N$ :
+\[\sum_{i=0}^{k}a_ib_{k-i}=\sum_{i=0}^{N-1}a_i\underbrace{b_{k-i}}_{=0}+\sum_{i=N}^{k}\underbrace{a_i}_{=0}b_{k-i}=0,\]
+où, dans la première somme, $b_{k-i}=0$ car $k-i\geqslant 2N-(N-1)\geqslant N$ \etapeajoutee.
+\finpreuve
+
+% [R27]
+\preuve{Proposition~\ref{e:R27}}{R27}
+\textbf{Puissances de $X$.} Montrons par récurrence sur $k\in\N$ que $X^k$ est la suite dont tous les termes sont nuls, sauf celui de rang $k$ qui vaut $1$. C'est vrai pour $k=0$, puisque $X^0=1=(1,0,0,\dots)$. Supposons-le vrai au rang $k$, et notons $(d_i)_{i\in\N}$ la suite $X^k$ et $(x_i)_{i\in\N}$ la suite $X$. Le coefficient de degré $j$ de $X^{k+1}=X^k\times X$ est $\sum_{i=0}^{j}d_ix_{j-i}$. Un terme de cette somme n'est non nul que si $i=k$ et $j-i=1$ : ce coefficient vaut donc $1$ si $j=k+1$, et $0$ sinon. La propriété est vraie au rang $k+1$.
+\etapeajoutee
+
+\textbf{Écriture polynomiale.} Ainsi, pour tout $P=(a_k)_{k\in\N}\in\K[X]$ :
+\[P=\sum_{k=0}^{+\infty}(0,\dots,0,a_k,0,0,\dots)=\sum_{k=0}^{+\infty}(a_k,0,0,\dots)\times(0,\dots,0,1,0,0,\dots)=\sum_{k=0}^{+\infty}a_kX^k.\]
+L'unicité de cette écriture est le principe d'identification des coefficients : deux polynômes, qui sont des suites, sont égaux si, et seulement si, leurs coefficients sont égaux. Si $\forall k>n,\ a_k=0$, la somme s'arrête au rang $n$. Enfin, $\lambda P$ est la suite $(\lambda a_k)_{k\in\N}$, donc $\lambda P=\sum_{k=0}^{+\infty}\lambda a_kX^k$.
+\finpreuve
+
+% [R36]
+\preuve{Théorème~\ref{e:R36}}{R36}
+Si $P=Q=0$, alors $P+Q=0$ et le résultat est évident, car $\deg(P+Q)=-\infty=\max(\deg P,\deg Q)$.
+
+Sinon, posons $n=\max(\deg P,\deg Q)\in\N$ ; on peut alors écrire :
+\[P=\sum_{k=0}^{n}a_kX^k\qquad\text{et}\qquad Q=\sum_{k=0}^{n}b_kX^k.\]
+Cela donne $P+Q=\sum_{k=0}^{n}(a_k+b_k)X^k$ et prouve que $\deg(P+Q)\leqslant n$.
+
+De plus, le coefficient de $X^n$ dans $P+Q$ est $a_n+b_n$. Si $\deg P\neq\deg Q$, alors l'un des scalaires $a_n$ et $b_n$ est nul mais pas l'autre, donc leur somme $a_n+b_n$ est non nulle ; dans ce cas, $P+Q$ est de degré $n=\max(\deg P,\deg Q)$.
+\finpreuve
+
+% [R37]
+\preuve{Théorème~\ref{e:R37}}{R37}
+\textbf{Première preuve.} Le résultat est évident si $P$ ou $Q$ est nul. Supposons-les non nuls, notons $m=\deg P$ et $n=\deg Q$, et écrivons $P=\sum_{k=0}^{+\infty}a_kX^k$, $Q=\sum_{k=0}^{+\infty}b_kX^k$ et $PQ=\sum_{k=0}^{+\infty}c_kX^k$. Pour tout $k>m+n$ :
+\[c_k=\sum_{i=0}^{k}a_ib_{k-i}=\sum_{i=0}^{m}a_i\underbrace{b_{k-i}}_{=0}+\sum_{i=m+1}^{k}\underbrace{a_i}_{=0}b_{k-i}=0,\]
+donc $\deg(PQ)\leqslant m+n$. Inversement :
+\[c_{m+n}=\sum_{i=0}^{m-1}a_i\overbrace{b_{m+n-i}}^{=0}+a_mb_n+\sum_{i=m+1}^{m+n}\overbrace{a_i}^{=0}b_{m+n-i}=a_mb_n,\]
+avec $a_m\neq0$ et $b_n\neq0$, donc $c_{m+n}\neq0$, donc $\deg(PQ)\geqslant m+n$.
+
+% [R37]
+\textbf{Deuxième preuve.} Si $P=0$ ou $Q=0$, alors $PQ=0$ et
+\[\deg(PQ)=\deg(0)=-\infty=\deg P+\deg Q,\]
+car $\forall n\in\N\cup\{-\infty\}$, $n+(-\infty)=-\infty+n=-\infty$.
+
+Sinon, posons $n=\deg P$ et $m=\deg Q$, et écrivons $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{m}b_kX^k$.
+\begin{itemize}
+\item Les calculs faits dans la première preuve de la proposition~\ref{e:R25} prouvent que les coefficients de $PQ$ de rang strictement supérieur à $n+m$ sont nuls, ce qui donne déjà $\deg(PQ)\leqslant n+m$.
+\item Le coefficient de $X^{n+m}$ dans $PQ$ vaut
+\[\sum_{\substack{(i,j)\in\intn{0}{n}\times\intn{0}{m}\\ i+j=n+m}}a_ib_j,\]
+donc est égal à $a_nb_m$, car le seul couple $(i,j)\in\intn{0}{n}\times\intn{0}{m}$ tel que $i+j=n+m$ est $(n,m)$. Il est donc non nul en tant que produit de deux éléments non nuls de $\K$. Ainsi, $\deg(PQ)=n+m$.
+\end{itemize}
+\finpreuve
+
+% [R45]
+\preuve{Proposition~\ref{e:R45}}{R45}
+Cela résulte immédiatement des propriétés sur les degrés. En effet, d'après la propriété~\ref{e:R38}, $\deg(\lambda P)\leqslant\deg P\leqslant n$ et $\deg(\mu Q)\leqslant\deg Q\leqslant n$. D'après le théorème~\ref{e:R36},
+\[\deg(\lambda P+\mu Q)\leqslant\max\bigl(\deg(\lambda P),\deg(\mu Q)\bigr)\leqslant n,\]
+donc $\lambda P+\mu Q\in\K_n[X]$.
+\etapeajoutee
+
+Comme $\K_n[X]$ contient en outre le polynôme nul, c'est un sous-espace vectoriel de $\K[X]$.
+\finpreuve
+
+% [R46]
+\preuve{Théorème~\ref{e:R46}}{R46}
+\textbf{Première preuve.} Pour commencer, $\K[X]$ est un anneau non nul. Ensuite, pour tous $P,Q\in\K[X]$, si $PQ=0$, alors, d'après le théorème~\ref{e:R37}, $\deg P+\deg Q=\deg(PQ)=-\infty$, donc $\deg P$ ou $\deg Q$ vaut $-\infty$, donc $P$ ou $Q$ est nul.
+
+% [R46]
+\textbf{Deuxième preuve.} La formule $\deg(PQ)=\deg P+\deg Q$ (théorème~\ref{e:R37}) entraîne immédiatement :
+\[(P\neq0\ \text{et}\ Q\neq0)\implies PQ\neq0.\]
+La deuxième formulation se déduit par contraposition de la première.
+\finpreuve
+
+% [R48]
+\preuve{Corollaire~\ref{e:R48}}{R48}
+Il suffit d'écrire $PR=QR$ sous la forme $(P-Q)R=0$ et d'appliquer le théorème~\ref{e:R46} : comme $R\neq0$, on a $P-Q=0$, donc $P=Q$.
+\finpreuve
+
+% [R50]
+\preuve{Propriété~\ref{e:R50}}{R50}
+\textbf{Cas d'un polynôme nul.} Si $P=0$, alors $P+Q=Q$, donc $\operatorname{val}(P+Q)=\operatorname{val}(Q)=\min(+\infty,\operatorname{val}Q)$ ; et $PQ=0$, donc $\operatorname{val}(PQ)=+\infty=\operatorname{val}(P)+\operatorname{val}(Q)$, avec la convention $+\infty+v=+\infty$ pour $v\in\N\cup\{+\infty\}$. Le cas $Q=0$ se traite en échangeant les rôles de $P$ et $Q$.
+
+\textbf{Cas où $P$ et $Q$ sont non nuls.} Notons $v=\operatorname{val}(P)$, $w=\operatorname{val}(Q)$, puis $a_k$ et $b_k$ les coefficients de $P$ et de $Q$.
+
+Pour tout entier $k<\min(v,w)$, on a $a_k=b_k=0$, donc $a_k+b_k=0$. Par conséquent, $\operatorname{val}(P+Q)\geqslant\min(v,w)$ (ce qui reste vrai si $P+Q=0$).
+
+Le coefficient de degré $k$ de $PQ$ est $c_k=\sum_{i+j=k}a_ib_j$. Si $k<v+w$ et $i+j=k$, alors $i<v$ ou $j<w$, donc $a_ib_j=0$ ; ainsi $c_k=0$. Si $k=v+w$ et $i+j=k$ : lorsque $i<v$, on a $a_i=0$ ; lorsque $i>v$, on a $j<w$, donc $b_j=0$. Le seul terme éventuellement non nul est donc obtenu pour $(i,j)=(v,w)$, d'où $c_{v+w}=a_vb_w\neq0$. Par conséquent, $\operatorname{val}(PQ)=v+w$.
+\etapeajoutee
+\finpreuve
+
+% [R53]
+\preuve{Propriété~\ref{e:R53}}{R53}
+\textbf{Combinaison linéaire.} Écrivons $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$ (complétés par des zéros si besoin). Alors $\lambda P+\mu Q=\sum_{k=0}^{n}(\lambda a_k+\mu b_k)X^k$, donc
+\[(\lambda P+\mu Q)(R)=\sum_{k=0}^{n}(\lambda a_k+\mu b_k)R^k=\lambda\sum_{k=0}^{n}a_kR^k+\mu\sum_{k=0}^{n}b_kR^k=\lambda P(R)+\mu Q(R).\]
+
+\textbf{Produit.} Écrivons $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{l=0}^{m}b_lX^l$. Alors
+\[PQ=\sum_{k=0}^{n}\sum_{l=0}^{m}a_kb_lX^{k+l}.\]
+La composition à droite par $R$ est linéaire (premier point, étendu par récurrence aux sommes finies) et envoie $X^{k+l}$ sur $R^{k+l}=R^kR^l$. Donc
+\[(PQ)(R)=\sum_{k=0}^{n}\sum_{l=0}^{m}a_kb_lR^{k}R^{l}=\Bigl(\sum_{k=0}^{n}a_kR^k\Bigr)\Bigl(\sum_{l=0}^{m}b_lR^l\Bigr)=P(R)\,Q(R).\]
+\etapeajoutee
+\finpreuve
+
+% [R54]
+\preuve{Proposition~\ref{e:R54}}{R54}
+Supposons $Q$ non constant.
+
+Si $P=0$, alors $P\circ Q=0$ et l'égalité est vraie avec la convention $(-\infty)\times d=-\infty$ pour $d\in\N^*$. \etapeajoutee
+
+Si $P\neq0$, posons $m=\deg P$ et notons $a_0,\dots,a_m$ les coefficients de $P$. Par produit (théorème~\ref{e:R37}), $\deg(Q^k)=k\deg Q$ pour tout $k\in\N$ ; donc, comme $\deg Q\geqslant1$ et $a_m\neq0$, on a l'inégalité \textbf{stricte} :
+\[\deg\bigl(a_{m-1}Q^{m-1}+\dots+a_1Q+a_0\bigr)\leqslant(m-1)\deg Q<m\deg Q=\deg\bigl(a_mQ^m\bigr).\]
+D'après le théorème~\ref{e:R36}, on en déduit :
+\[\begin{aligned}
+\deg(P\circ Q)&=\deg\bigl(a_mQ^m+\dots+a_1Q+a_0\bigr)\\
+&=\max\bigl\{\deg(a_mQ^m),\deg(a_{m-1}Q^{m-1}+\dots+a_1Q+a_0)\bigr\},
+\end{aligned}\]
+et enfin $\deg(P\circ Q)=\deg P\times\deg Q$.
+\finpreuve
+
+% [R56]
+\preuve{Théorème~\ref{e:R56}}{R56}
+Soient $P=\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\sum_{k=0}^{+\infty}b_kX^k$ dans $\C[X]$, et $\lambda\in\C$.
+
+\textbf{Combinaison linéaire.} Le coefficient de degré $k$ de $\lambda P+Q$ est $\lambda a_k+b_k$, et $\overline{\lambda a_k+b_k}=\overline{\lambda}\,\overline{a_k}+\overline{b_k}$. Donc $\overline{\lambda P+Q}=\overline{\lambda}\,\overline{P}+\overline{Q}$.
+
+\textbf{Produit.} Le coefficient de degré $k$ de $PQ$ est $c_k=\sum_{i=0}^{k}a_ib_{k-i}$, et $\overline{c_k}=\sum_{i=0}^{k}\overline{a_i}\,\overline{b_{k-i}}$, qui est le coefficient de degré $k$ de $\overline{P}\,\overline{Q}$. Donc $\overline{PQ}=\overline{P}\,\overline{Q}$.
+
+\textbf{Composée.} Montrons d'abord par récurrence sur $k\in\N$ que $\overline{Q^k}=\overline{Q}^{\,k}$. C'est vrai pour $k=0$, car $\overline{1}=1$. Si c'est vrai au rang $k$, alors $\overline{Q^{k+1}}=\overline{Q^k\,Q}=\overline{Q^k}\;\overline{Q}=\overline{Q}^{\,k+1}$. La somme $P\circ Q=\sum_{k}a_kQ^k$ étant finie, la propriété sur les combinaisons linéaires, appliquée de proche en proche, donne
+\[\overline{P\circ Q}=\sum_{k}\overline{a_k}\,\overline{Q^k}=\sum_{k}\overline{a_k}\,\overline{Q}^{\,k}=\overline{P}\circ\overline{Q}.\]
+\etapeajoutee
+\finpreuve

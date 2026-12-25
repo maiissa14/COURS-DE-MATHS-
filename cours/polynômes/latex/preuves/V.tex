@@ -1,0 +1,261 @@
+\partieannexe{V}{Dérivation}
+
+% [R146]
+\preuve{Propriété~\ref{e:R146}}{R146}
+Soient $n\in\N$ et $P=\displaystyle\sum_{k=0}^{n}a_kX^k\in\R[X]$. Pour tout $x\in\R$, $\widetilde{P}(x)=\displaystyle\sum_{k=0}^{n}a_kx^k$. La fonction $\widetilde{P}$ est donc dérivable sur $\R$ et, pour tout $x\in\R$,
+\[\bigl(\widetilde{P}\bigr)'(x)=\sum_{k=1}^{n}ka_kx^{k-1}=\widetilde{P'}(x).\]
+\etapeajoutee
+\finpreuve
+
+% [R147]
+\preuve{Proposition~\ref{e:R147}}{R147}
+\begin{itemize}
+\item Supposons $\deg(P)=n$ avec $n\geqslant 1$. On écrit alors $P=\displaystyle\sum_{k=0}^{n}a_kX^k$ avec $a_n\neq 0$. Comme $P'=\displaystyle\sum_{k=1}^{n}ka_kX^{k-1}$ avec $na_n\neq 0$, on en déduit que $P'\neq 0$ et $\deg(P')=n-1$.
+\item Si $P$ est un polynôme constant, alors il est immédiat par définition que $P'=0$.
+\end{itemize}
+\finpreuve
+
+% [R149]
+\preuve{Proposition~\ref{e:R149}}{R149}
+On note $P=\displaystyle\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\displaystyle\sum_{k=0}^{+\infty}b_kX^k$, les coefficients étant nuls à partir d'un certain rang. On a alors :
+\begin{itemize}
+\item $\lambda P+\mu Q=\displaystyle\sum_{k=0}^{+\infty}(\lambda a_k+\mu b_k)X^k$, donc $(\lambda P+\mu Q)'=\displaystyle\sum_{k=1}^{+\infty}k(\lambda a_k+\mu b_k)X^{k-1}$ ;
+\item $P'=\displaystyle\sum_{k=1}^{+\infty}ka_kX^{k-1}$ et $Q'=\displaystyle\sum_{k=1}^{+\infty}kb_kX^{k-1}$, d'où $\lambda P'+\mu Q'=\displaystyle\sum_{k=1}^{+\infty}k(\lambda a_k+\mu b_k)X^{k-1}$.
+\end{itemize}
+\finpreuve
+
+% [R150]
+\preuve{Propriété~\ref{e:R150}}{R150}
+On raisonne par récurrence sur $n\in\N^*$.
+
+Pour $n=1$, la proposition~\ref{e:R149} donne $(\lambda_1P_1)'=\lambda_1P_1'$.
+
+Soit $n\in\N^*$ tel que la formule soit vraie au rang $n$. D'après la proposition~\ref{e:R149} puis l'hypothèse de récurrence,
+\[\Bigl(\sum_{k=1}^{n+1}\lambda_kP_k\Bigr)'=\Bigl(\sum_{k=1}^{n}\lambda_kP_k\Bigr)'+\lambda_{n+1}P_{n+1}'=\sum_{k=1}^{n+1}\lambda_kP_k'.\]
+\etapeajoutee
+\finpreuve
+
+\preuve{Proposition~\ref{e:R151}}{R151}
+% [R151]
+\textbf{Première preuve.} On note $P=\displaystyle\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\displaystyle\sum_{k=0}^{+\infty}b_kX^k$, les coefficients étant nuls à partir d'un certain rang. Soit $k\in\N$. Le coefficient de degré $k$ de $(PQ)'$ vaut $(k+1)\displaystyle\sum_{i=0}^{k+1}a_ib_{k+1-i}$ et celui de $P'Q+PQ'$ vaut
+\[\sum_{j=0}^{k}(j+1)a_{j+1}b_{k-j}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}.\]
+Ces coefficients sont égaux car, en posant $i=j+1$ dans la première somme,
+\[\begin{aligned}
+\sum_{j=0}^{k}(j+1)a_{j+1}b_{k-j}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}
+&=\sum_{i=1}^{k+1}ia_ib_{k+1-i}+\sum_{i=0}^{k}a_i(k-i+1)b_{k-i+1}\\
+&=\sum_{i=0}^{k+1}ia_ib_{k+1-i}+\sum_{i=0}^{k+1}a_i(k-i+1)b_{k-i+1}\\
+&=\sum_{i=0}^{k+1}\bigl(ia_ib_{k+1-i}+a_i(k-i+1)b_{k+1-i}\bigr)\\
+&=(k+1)\sum_{i=0}^{k+1}a_ib_{k+1-i}.
+\end{aligned}\]
+
+% [R152]
+\textbf{Deuxième preuve.}
+\begin{itemize}
+\item Soit $(p,q)\in\N^2$. Vérifions la formule dans le cas $P=X^p$ et $Q=X^q$.
+  \begin{itemize}
+  \item Si $p=0$, on a $(PQ)'=Q'$ et $P'Q+PQ'=0\,Q+1\,Q'=Q'$, donc la formule est correcte. Il en va de même si $q=0$.
+  \item Supposons $(p,q)\in(\N^*)^2$. On a alors $PQ=(X^{p+q})'=(p+q)X^{p+q-1}$ et :
+  \[P'Q+PQ'=pX^{p-1}X^q+X^pqX^{q-1}=(p+q)X^{p+q-1}.\]
+  \end{itemize}
+\item Notons $P=\displaystyle\sum_{k=0}^{n}a_kX^k$ et $Q=\displaystyle\sum_{\ell=0}^{d}b_\ell X^\ell$, avec $(n,d)\in\N^2$. On a, par linéarité de la dérivation (propriété~\ref{e:R150}) :
+\[(PQ)'=\Bigl(\sum_{k=0}^{n}\sum_{\ell=0}^{d}a_kb_\ell X^kX^\ell\Bigr)'=\sum_{k=0}^{n}\sum_{\ell=0}^{d}a_kb_\ell\bigl(X^kX^\ell\bigr)'.\]
+En appliquant le premier point de la démonstration, il vient :
+\[\begin{aligned}
+(PQ)'&=\sum_{k=0}^{n}\sum_{\ell=0}^{d}a_kb_\ell\bigl((X^k)'X^\ell+X^k(X^\ell)'\bigr)\\
+&=\Bigl(\sum_{k=0}^{n}a_k(X^k)'\Bigr)\Bigl(\sum_{\ell=0}^{d}b_\ell X^\ell\Bigr)+\Bigl(\sum_{k=0}^{n}a_kX^k\Bigr)\Bigl(\sum_{\ell=0}^{d}b_\ell(X^\ell)'\Bigr)\\
+&=\Bigl(\sum_{k=0}^{n}a_kX^k\Bigr)'\Bigl(\sum_{\ell=0}^{d}b_\ell X^\ell\Bigr)+\Bigl(\sum_{k=0}^{n}a_kX^k\Bigr)\Bigl(\sum_{\ell=0}^{d}b_\ell X^\ell\Bigr)'\\
+&=P'Q+PQ'.
+\end{aligned}\]
+\end{itemize}
+\finpreuve
+
+% [R153]
+\preuve{Proposition~\ref{e:R153}}{R153}
+Montrons d'abord, par récurrence à partir de la formule de dérivation d'un produit (proposition~\ref{e:R151}), que pour tout $k\in\N^*$, $(Q^k)'=kQ'Q^{k-1}$.
+
+C'est vrai pour $k=1$. Si c'est vrai au rang $k\in\N^*$, alors
+\[(Q^{k+1})'=(Q^k)'Q+Q^kQ'=kQ'Q^{k-1}Q+Q^kQ'=(k+1)Q'Q^k.\]
+\etapeajoutee
+
+De plus, pour $k=0$, $(Q^0)'=0$. En notant $P=\displaystyle\sum_{k=0}^{n}a_kX^k$, on a donc
+\[(P\circ Q)'=\sum_{k=0}^{n}a_k(Q^k)'=Q'\sum_{k=1}^{n}ka_kQ^{k-1}=Q'\times(P'\circ Q).\]
+\finpreuve
+
+% [R155]
+\preuve{Proposition~\ref{e:R155}}{R155}
+Soit $n\in\N$. Montrons par récurrence sur $k\in\intn{0}{n}$ que $(X^n)^{(k)}=\dfrac{n!}{(n-k)!}X^{n-k}$.
+
+Pour $k=0$, $(X^n)^{(0)}=X^n=\dfrac{n!}{n!}X^n$.
+
+Soit $k\in\N$ tel que $k<n$ et tel que la formule soit vraie au rang $k$. Alors
+\[(X^n)^{(k+1)}=\Bigl(\frac{n!}{(n-k)!}X^{n-k}\Bigr)'=\frac{n!}{(n-k)!}\,(n-k)\,X^{n-k-1}=\frac{n!}{(n-k-1)!}X^{n-(k+1)}.\]
+
+Enfin, $(X^n)^{(n)}=n!$ est constant, donc $(X^n)^{(n+1)}=0$, et la dérivée du polynôme nul étant nulle, $(X^n)^{(k)}=0$ pour tout $k>n$.
+\etapeajoutee
+\finpreuve
+
+% [R157]
+\preuve{Proposition~\ref{e:R157}}{R157}
+On raisonne par récurrence sur $k$, en utilisant la linéarité de la dérivation (proposition~\ref{e:R149}).
+
+Pour $k=0$, $(\lambda P+\mu Q)^{(0)}=\lambda P+\mu Q=\lambda P^{(0)}+\mu Q^{(0)}$.
+
+Soit $k\in\N$ tel que la formule soit vraie au rang $k$. Alors
+\[(\lambda P+\mu Q)^{(k+1)}=\bigl(\lambda P^{(k)}+\mu Q^{(k)}\bigr)'=\lambda P^{(k+1)}+\mu Q^{(k+1)}.\]
+\etapeajoutee
+\finpreuve
+
+% [R158]
+\preuve{Proposition~\ref{e:R158}}{R158}
+On écrit $P=\displaystyle\sum_{i=0}^{n}a_iX^i$. Par linéarité (proposition~\ref{e:R157}), et d'après la proposition~\ref{e:R155}, pour $k\in\intn{0}{n}$,
+\[P^{(k)}=\sum_{i=0}^{n}a_i(X^i)^{(k)}=\sum_{i=k}^{n}a_i(X^i)^{(k)}=\sum_{i=k}^{n}a_i\,\frac{i!}{(i-k)!}\,X^{i-k},\]
+car $(X^i)^{(k)}=0$ si $i<k$.
+
+Si $k>n$, alors $(X^i)^{(k)}=0$ pour tout $i\in\intn{0}{n}$, donc $P^{(k)}=0$.
+\etapeajoutee
+\finpreuve
+
+\preuve{Proposition~\ref{e:R159}}{R159}
+% [R159]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Supposons $P=\displaystyle\sum_{i=0}^{n}a_iX^i$ avec $\deg(P)=n\geqslant k$. On a donc $a_n\neq 0$. La linéarité de la dérivée d'ordre $k$ (proposition~\ref{e:R157}) et le calcul de $(X^i)^{(k)}$ (proposition~\ref{e:R155}) montrent qu'alors :
+\[P^{(k)}=\sum_{i=k}^{n}i(i-1)\cdots(i-k+1)\,a_iX^{i-k},\]
+avec $n(n-1)\cdots(n-k+1)a_n\neq 0$, d'où l'on déduit $P^{(k)}\neq 0$ et $\deg\bigl(P^{(k)}\bigr)=n-k$.
+\item Si $\deg(P)<k$, tous les $X^i$ apparaissant dans la somme définissant $P$ ont un polynôme dérivé d'ordre $k$ nul, donc, d'après la proposition~\ref{e:R157}, $P^{(k)}=0$.
+\end{itemize}
+
+% [R159]
+\textbf{Deuxième preuve.} Posons $d=\deg(P)$. Si $d\geqslant 0$, on montre par récurrence sur $k\in\intn{0}{d}$ que $\deg\bigl(P^{(k)}\bigr)=d-k$. C'est vrai pour $k=0$. Si c'est vrai au rang $k<d$, alors $\deg\bigl(P^{(k)}\bigr)=d-k\geqslant 1$, donc, d'après la proposition~\ref{e:R147}, $\deg\bigl(P^{(k+1)}\bigr)=d-k-1$. Ensuite, $P^{(d)}$ est de degré $0$, donc constant, d'où $P^{(k)}=0$ pour tout $k>d$. Enfin, si $P=0$, toutes ses dérivées sont nulles.
+\etapeajoutee
+\finpreuve
+
+% [R162]
+\preuve{Proposition~\ref{e:R162}}{R162}
+On raisonne par récurrence sur $n$, à partir de $(PQ)'=P'Q+PQ'$ et de la relation de Pascal.
+
+Pour $n=0$, $(PQ)^{(0)}=PQ=\dbinom{0}{0}P^{(0)}Q^{(0)}$.
+
+Soit $n\in\N$ tel que la formule soit vraie au rang $n$. D'après la propriété~\ref{e:R150} et la proposition~\ref{e:R151},
+\[\begin{aligned}
+(PQ)^{(n+1)}&=\Bigl(\sum_{k=0}^{n}\binom{n}{k}P^{(k)}Q^{(n-k)}\Bigr)'\\
+&=\sum_{k=0}^{n}\binom{n}{k}P^{(k+1)}Q^{(n-k)}+\sum_{k=0}^{n}\binom{n}{k}P^{(k)}Q^{(n+1-k)}\\
+&=\sum_{k=1}^{n+1}\binom{n}{k-1}P^{(k)}Q^{(n+1-k)}+\sum_{k=0}^{n}\binom{n}{k}P^{(k)}Q^{(n+1-k)}\\
+&=P^{(0)}Q^{(n+1)}+\sum_{k=1}^{n}\Bigl(\binom{n}{k-1}+\binom{n}{k}\Bigr)P^{(k)}Q^{(n+1-k)}+P^{(n+1)}Q^{(0)}\\
+&=\sum_{k=0}^{n+1}\binom{n+1}{k}P^{(k)}Q^{(n+1-k)}.
+\end{aligned}\]
+\etapeajoutee
+\finpreuve
+
+\preuve{Théorème~\ref{e:R163}}{R163}
+% [R163]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Soit $P=\displaystyle\sum_{i=0}^{n}a_iX^i$. Pour tout $k\in\intn{0}{n}$, on a :
+\[P^{(k)}=\sum_{i=0}^{n}a_i(X^i)^{(k)}=\sum_{i=k}^{n}a_i\,\frac{i!}{(i-k)!}\,X^{i-k},\]
+car $(X^i)^{(k)}=0$ si $i<k$. En écrivant
+\[P^{(k)}=a_k\,k!+X\sum_{i=k+1}^{n}a_i\,\frac{i!}{(i-k)!}\,X^{i-k-1}\]
+puis en évaluant ce polynôme en $0$, on obtient $a_k=\dfrac{\widetilde{P^{(k)}}(0)}{k!}$. On vient donc de démontrer la formule de Taylor en $0$ :
+\[P=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(0)}{k!}X^k.\]
+\item Démontrons maintenant cette formule en $\alpha$. Considérons le polynôme $Q=P(X+\alpha)$, qui a le même degré que $P$ (résultat~\ref{e:R54}). D'après ce qui précède,
+\[Q=\sum_{k=0}^{n}\frac{\widetilde{Q^{(k)}}(0)}{k!}X^k.\]
+Or, pour tout $k\in\N$, $Q^{(k)}=P^{(k)}(X+\alpha)$ (proposition~\ref{e:R153}), donc $\widetilde{Q^{(k)}}(0)=\widetilde{P^{(k)}}(\alpha)$. Alors
+\[P(X+\alpha)=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}X^k\]
+et, en remplaçant l'indéterminée $X$ par $X-\alpha$ (c'est-à-dire en composant à droite par $X-\alpha$), il vient :
+\[P=\sum_{k=0}^{n}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}(X-\alpha)^k.\]
+\end{itemize}
+
+% [R164]
+\textbf{Deuxième preuve.}
+\begin{itemize}
+\item Soit $p\in\N$. Montrons la formule de Taylor pour $X^p$. On a, notamment grâce à la formule du binôme :
+\[\begin{aligned}
+\sum_{k=0}^{+\infty}\frac{\widetilde{(X^p)^{(k)}}(\alpha)}{k!}(X-\alpha)^k
+&=\sum_{k=0}^{p}\frac{p(p-1)\cdots(p-k+1)\,\alpha^{p-k}}{k!}(X-\alpha)^k\\
+&=\sum_{k=0}^{p}\binom{p}{k}(X-\alpha)^k\alpha^{p-k}\\
+&=\bigl((X-\alpha)+\alpha\bigr)^p=X^p.
+\end{aligned}\]
+\item Soit maintenant $P\in\K[X]$, que l'on écrit $P=\displaystyle\sum_{p=0}^{n}a_pX^p$, avec $n\in\N$. On a alors :
+\[\begin{aligned}
+\sum_{k=0}^{+\infty}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}(X-\alpha)^k
+&=\sum_{k=0}^{+\infty}\sum_{p=0}^{n}a_p\,\frac{\widetilde{(X^p)^{(k)}}(\alpha)}{k!}(X-\alpha)^k\\
+&=\sum_{p=0}^{n}a_p\sum_{k=0}^{+\infty}\frac{\widetilde{(X^p)^{(k)}}(\alpha)}{k!}(X-\alpha)^k\\
+&=\sum_{p=0}^{n}a_pX^p=P,
+\end{aligned}\]
+en utilisant le premier point, et en n'oubliant pas que la somme portant sur $k$ est, malgré les apparences, une somme finie.
+\end{itemize}
+\finpreuve
+
+\preuve{Proposition~\ref{e:R167}}{R167}
+% [R167]
+\textbf{Première preuve.} Soit $\alpha$ une racine d'ordre $m$ du polynôme non constant $P$. On peut écrire (résultat~\ref{e:R116}) :
+\[P=(X-\alpha)^mQ\qquad\text{avec}\qquad\widetilde{Q}(\alpha)\neq 0.\]
+Alors, en dérivant la relation précédente, on obtient :
+\[P'=(X-\alpha)^{m-1}\bigl(mQ+(X-\alpha)Q'\bigr)=(X-\alpha)^{m-1}Q_1,\]
+avec $\widetilde{Q_1}(\alpha)=m\widetilde{Q}(\alpha)\neq 0$ puisque $m\geqslant 1$ et $\widetilde{Q}(\alpha)\neq 0$. Cela prouve le résultat.
+
+% [R167]
+\textbf{Deuxième preuve.} Le résultat découle du théorème~\ref{e:R169}. En effet, pour tout $i\in\intn{0}{m-1}$, $\widetilde{P^{(i)}}(\alpha)=0$, et $\widetilde{P^{(m)}}(\alpha)\neq 0$. Or $(P')^{(i)}=P^{(i+1)}$, donc $\widetilde{(P')^{(i)}}(\alpha)=0$ pour tout $i\in\N$ tel que $i\leqslant m-2$, et $\widetilde{(P')^{(m-1)}}(\alpha)\neq 0$. Comme $P$ n'est pas constant, $P'\neq 0$, et $\alpha$ est donc racine d'ordre $m-1$ de $P'$.
+\etapeajoutee
+\finpreuve
+
+% [R168]
+\preuve{Proposition~\ref{e:R168}}{R168}
+\textbf{(i) $\Rightarrow$ (ii).} Soit $\alpha$ une racine d'ordre au moins $m$ de $P$. Si $P=0$, toutes les dérivées de $P$ sont nulles et (ii) est vraie.
+\etapeajoutee
+
+Supposons $P\neq 0$. À l'aide de la proposition~\ref{e:R167} et par une récurrence finie, on obtient que, pour tout $k\in\intn{0}{m}$, le scalaire $\alpha$ est racine d'ordre au moins $m-k$ de $P^{(k)}$.
+
+En effet, c'est vrai pour $k=0$. Supposons que ce soit vrai pour un entier $k\in\intn{0}{m-1}$. Comme $(X-\alpha)^m$ divise $P\neq 0$, on a $\deg(P)\geqslant m>k$, donc $P^{(k)}\neq 0$ (proposition~\ref{e:R159}). Ayant $\alpha$ pour racine, $P^{(k)}$ n'est pas constant. Son ordre $s$ en $\alpha$ vérifie $s\geqslant m-k$, et $\alpha$ est racine d'ordre $s-1\geqslant m-k-1$ de $P^{(k+1)}$.
+\etapeajoutee
+
+Donc $\alpha$ est racine des polynômes $P,P',\dots,P^{(m-1)}$.
+
+\textbf{(ii) $\Rightarrow$ (i).} Supposons (ii). La formule de Taylor (théorème~\ref{e:R163}) permet d'écrire :
+\[P=\sum_{k=0}^{+\infty}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}(X-\alpha)^k.\]
+Puisque, pour tout $k\in\intn{0}{m-1}$, $\widetilde{P^{(k)}}(\alpha)=0$, on a :
+\[P=\sum_{k=m}^{+\infty}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}(X-\alpha)^k=(X-\alpha)^m\sum_{k=m}^{+\infty}\frac{\widetilde{P^{(k)}}(\alpha)}{k!}(X-\alpha)^{k-m}.\]
+Par suite, $P$ est divisible par $(X-\alpha)^m$, donc $\alpha$ est racine d'ordre au moins $m$ de $P$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R169}}{R169}
+% [R169]
+\textbf{Première preuve.} L'équivalence de (i) et (ii) est le résultat~\ref{e:R116}. Montrons l'équivalence de (i) et (iii).
+
+Si $m=0$, dire que $\alpha$ est d'ordre $0$, c'est dire que $\alpha$ n'est pas racine de $P$, c'est-à-dire $\widetilde{P}(\alpha)\neq 0$.
+
+Si $m\in\N^*$, on utilise la proposition~\ref{e:R168}, en sachant que « $\alpha$ est racine de $P$ d'ordre $m$ » signifie que $\alpha$ est racine d'ordre au moins $m$, mais pas d'ordre au moins $m+1$.
+
+% [R170]
+\textbf{Deuxième preuve.} La formule de Taylor fournit la division euclidienne de $P$ par $(X-\alpha)^m$ :
+\[P=\sum_{i=0}^{+\infty}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^i=(X-\alpha)^m\sum_{i=m}^{+\infty}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^{i-m}+\underbrace{\sum_{i=0}^{m-1}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^i}_{\text{degré strictement inférieur à }m}.\]
+On en tire les équivalences suivantes (résultat~\ref{e:R75}) :
+\[\begin{aligned}
+\alpha\text{ est d'ordre au moins }m\text{ dans }P
+&\iff(X-\alpha)^m\text{ divise }P\\
+&\iff\sum_{i=0}^{m-1}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^i=0\\
+&\iff\sum_{i=0}^{m-1}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}X^i=0\quad\text{(après composition à droite par }X+\alpha)\\
+&\iff\forall i\in\intn{0}{m-1},\ \widetilde{P^{(i)}}(\alpha)=0.
+\end{aligned}\]
+A fortiori, $\alpha$ est d'ordre au moins $m+1$ dans $P$ si, et seulement si, $\widetilde{P^{(i)}}(\alpha)=0$ pour tout $i\in\intn{0}{m}$. Donc $\alpha$ est d'ordre exactement $m$ si, et seulement si, $\widetilde{P^{(i)}}(\alpha)=0$ pour tout $i\in\intn{0}{m-1}$ mais $\widetilde{P^{(m)}}(\alpha)\neq 0$.
+
+% [R170]
+\textbf{Troisième preuve.}
+
+\textbf{(i) $\Rightarrow$ (ii).} Par définition, $(X-\alpha)^m$ divise $P$ : il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$. Si $\widetilde{Q}(\alpha)=0$, cela entraînerait, d'après le résultat~\ref{e:R89}, que $X-\alpha$ divise $Q$, et par suite que $(X-\alpha)^{m+1}$ divise $P$, ce qui est contraire à notre hypothèse. Donc $\widetilde{Q}(\alpha)\neq 0$.
+
+\textbf{(ii) $\Rightarrow$ (iii).} D'après le théorème de la division euclidienne (résultat~\ref{e:R68}) de $P$ par $(X-\alpha)^m$, il existe un unique couple de polynômes $(Q,R)\in\K[X]^2$ tel que $P=(X-\alpha)^mQ+R$ et $\deg(R)<m$. D'autre part, la formule de Taylor appliquée à $P$ en $\alpha$ donne :
+\[P=\widetilde{P}(\alpha)+\dots+\frac{\widetilde{P^{(m-1)}}(\alpha)}{(m-1)!}(X-\alpha)^{m-1}+(X-\alpha)^m\sum_{i=m}^{\deg(P)}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^{i-m}.\]
+En invoquant l'unicité de $Q$ et $R$ dans la division euclidienne de $P$ par $(X-\alpha)^m$, on en déduit que, en notant $n=\deg(P)$ :
+\[R=\widetilde{P}(\alpha)+\widetilde{P'}(\alpha)(X-\alpha)+\dots+\frac{\widetilde{P^{(m-1)}}(\alpha)}{(m-1)!}(X-\alpha)^{m-1},\]
+\[Q=\frac{\widetilde{P^{(m)}}(\alpha)}{m!}+\frac{\widetilde{P^{(m+1)}}(\alpha)}{(m+1)!}(X-\alpha)+\dots+\frac{\widetilde{P^{(n)}}(\alpha)}{n!}(X-\alpha)^{n-m}.\]
+Par hypothèse, $P=(X-\alpha)^mQ$, donc $R=0$ et par conséquent :
+\[\widetilde{P}(\alpha)=0,\quad\widetilde{P'}(\alpha)=0,\quad\dots,\quad\widetilde{P^{(m-1)}}(\alpha)=0.\]
+Toujours par hypothèse, $\widetilde{Q}(\alpha)\neq 0$, d'où $\widetilde{P^{(m)}}(\alpha)\neq 0$.
+
+\textbf{(iii) $\Rightarrow$ (i).} La formule de Taylor appliquée à $P$ en $\alpha$ donne :
+\[P=(X-\alpha)^m\sum_{i=m}^{\deg(P)}\frac{\widetilde{P^{(i)}}(\alpha)}{i!}(X-\alpha)^{i-m}=(X-\alpha)^mQ,\]
+avec
+\[Q=\frac{\widetilde{P^{(m)}}(\alpha)}{m!}+\frac{\widetilde{P^{(m+1)}}(\alpha)}{(m+1)!}(X-\alpha)+\dots+\frac{\widetilde{P^{(n)}}(\alpha)}{n!}(X-\alpha)^{n-m}\quad\text{et}\quad n=\deg(P).\]
+Donc $(X-\alpha)^m$ divise $P$. Sachant que $\widetilde{P^{(m)}}(\alpha)\neq 0$, on a $\widetilde{Q}(\alpha)\neq 0$, ce qui signifie que $Q$ n'est pas divisible par $X-\alpha$. On conclut donc que $(X-\alpha)^{m+1}$ ne divise pas $P$.
+\finpreuve

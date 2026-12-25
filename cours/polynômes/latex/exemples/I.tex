@@ -1,0 +1,34 @@
+\partieannexe{I}{Ensemble des polynômes à une indéterminée}
+
+% [R14]
+\exemple{Somme et produit avec des sommes jusqu'à $+\infty$}{R14}
+Étant donnés deux polynômes $P$ et $Q$, écrire $P=\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\sum_{k=0}^{+\infty}b_kX^k$ peut se révéler pratique pour écrire leur somme et leur produit :
+\[P+Q=\sum_{k=0}^{+\infty}(a_k+b_k)X^k\qquad\text{et}\qquad PQ=\sum_{k=0}^{+\infty}c_kX^k,\]
+avec
+\[c_k=\sum_{j=0}^{k}a_jb_{k-j}=\sum_{\substack{0\leqslant i,j\leqslant k\\ i+j=k}}a_ib_j.\]
+
+% [R23]
+\exemple{Formule de Vandermonde par identification des coefficients}{R23}
+Pour tous $a,b,n\in\N$, on a la \textbf{formule de Vandermonde} :
+\[\sum_{k=0}^{n}\binom{a}{k}\binom{b}{n-k}=\binom{a+b}{n}.\]
+En particulier, pour $a=b=n$ : $\sum_{k=0}^{n}\binom{n}{k}^2=\binom{2n}{n}$. Ces formules ont déjà été prouvées par double comptage au chapitre « Dénombrement ».
+
+En voici une autre démonstration. D'après la formule du binôme (proposition~\ref{e:R20}) :
+\[\sum_{k=0}^{a+b}\binom{a+b}{k}X^k=(X+1)^{a+b}=(X+1)^a(X+1)^b=\sum_{i=0}^{a}\binom{a}{i}X^i\times\sum_{j=0}^{b}\binom{b}{j}X^j.\]
+Le coefficient de degré $n$ de cette identité vaut $\binom{a+b}{n}$ à gauche et $\sum_{i=0}^{n}\binom{a}{i}\binom{b}{n-i}$ à droite, par définition du produit de deux polynômes. On conclut par identification des coefficients.
+
+% [R31]
+\exemple{Degré et coefficient dominant}{R31}
+Le polynôme $7X^3+2X^2-X+5$ a pour degré $3$ et pour coefficient dominant $7$, tandis que $X^2+3X-1$ est unitaire.
+
+% [R39]
+\exemple{Chute du degré d'une somme}{R39}
+Les polynômes $P=3X^3+3X-2$ et $Q=-3X^3+X^2$ sont de degré $3$, mais le degré de leur somme est strictement inférieur à $3$. Un exemple extrême est celui de $P$ et $-P$.
+
+% [R47]
+\exemple{Défaut d'intégrité pour les fonctions}{R47}
+Considérons les fonctions $f$ et $g$ de $\R$ dans $\R$ définies par
+\[f(x)=\begin{cases}0&\text{si }x<0,\\x^2&\text{si }x\geqslant0,\end{cases}\qquad\text{et}\qquad g(x)=\begin{cases}x^2&\text{si }x<0,\\0&\text{si }x\geqslant0.\end{cases}\]
+Ni $f$ ni $g$ n'est la fonction nulle, mais $fg$ est la fonction nulle.
+
+C'est pourquoi l'intégrité serait nettement plus difficile à prouver si l'on travaillait avec des fonctions polynomiales et non avec des polynômes. En effet, si $P(x)Q(x)=0$ pour tout $x\in\R$, alors en tout point l'une des fonctions $P$ et $Q$ s'annule, mais rien ne dit a priori que l'une des deux s'annule partout.

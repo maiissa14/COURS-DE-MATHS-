@@ -1,0 +1,153 @@
+\section{Divisibilité et division euclidienne}
+
+On étudie dans cette partie la relation de divisibilité entre polynômes, puis le théorème de la division euclidienne dans $\K[X]$.
+
+\subsection{Divisibilité}
+
+\subsubsection{Diviseurs et multiples}
+
+% [R57]
+\begin{encadre}{Remarque}
+L'arithmétique est, pour en donner une définition simple et générale, la théorie de la divisibilité dans les anneaux. La notion de divisibilité peut être définie dans n'importe quel anneau, et pas seulement dans $\Z$, et les anneaux sont plus ou moins semblables ou dissemblables selon les propriétés de leur relation de divisibilité. Les anneaux $\Z$ et $\K[X]$ sont quasiment identiques d'un point de vue arithmétique, car ils partagent un même théorème de la division euclidienne. Le fait de pouvoir factoriser des expressions polynomiales permet ainsi d'introduire un vocabulaire similaire à celui des entiers naturels (diviseur, multiple, quotient, reste, division euclidienne, algorithme d'Euclide, PGCD, \dots), avec quelques nuances.
+
+À partir du théorème de la division euclidienne dans $\K[X]$, identique à celui de $\Z$, deux chemins naturels d'étude de $\K[X]$ se présentent :
+\begin{itemize}
+\item la piste arithmétique (PGCD, relations de Bézout, lemme d'Euclide), qui mène à l'existence et à l'unicité d'une factorisation irréductible des polynômes, analogue polynomial de la factorisation première dans $\Z$ ; le long de ce chemin, les preuves sont essentiellement les mêmes que dans $\Z$ (voir le chapitre « Arithmétique des polynômes et fractions rationnelles ») ;
+\item la piste des racines, très spécifique aux polynômes, qui permet de contourner l'arithmétique pendant quelque temps.
+\end{itemize}
+\end{encadre}
+
+% [R58]
+\begin{defn}{Divisibilité, diviseur, multiple}{R58}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$. On dit que $B$ \textbf{divise} $A$ lorsqu'il existe $Q\in\K[X]$ tel que $A=BQ$. On note alors $B\mid A$. On dit aussi que $B$ est un \textbf{diviseur} de $A$, que $A$ est \textbf{divisible} par $B$ ou que $A$ est un \textbf{multiple} de $B$.
+\end{defn}
+
+% [R59]
+\begin{prop}{Diviseur nul et unicité du quotient exact}{R59}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$ tels que $B\mid A$.
+\begin{itemize}
+\item Si $B=0$, alors $A=0$ et le polynôme $Q$ tel que $A=BQ$ est quelconque. Mais on \textbf{ne dira pas} que $0$ est un diviseur de $0$.
+\item Si $B\neq0$, alors le polynôme $Q$ tel que $A=BQ$ est unique.
+\end{itemize}
+\end{prop}
+\renvoipreuve{R59}
+
+% [R60]
+\renvoiexemple{R60}{Une divisibilité lue sur des factorisations}
+
+% [R61]
+\begin{propriete}{Degré d'un diviseur d'un polynôme non nul}{R61}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$ tels que $B\mid A$.
+\begin{itemize}
+\item Si $A\neq0$, alors $\deg(B)\leq\deg(A)$.
+\item Par contraposée, si $\deg(B)>\deg(A)$, alors $A=0$.
+\end{itemize}
+\end{propriete}
+\renvoipreuve{R61}
+
+% [R62]
+\begin{propriete}{Divisibilité d'une combinaison linéaire de multiples}{R62}
+Soient $\K=\R$ ou $\C$ et $A,B,D\in\K[X]$. Si $D\mid A$ et $D\mid B$, alors $D\mid(AU+BV)$ pour tous $U,V\in\K[X]$.
+\end{propriete}
+\renvoipreuve{R62}
+
+% [R63]
+\begin{propriete}{Divisibilité, produits et puissances}{R63}
+Soient $\K=\R$ ou $\C$ et $A,B,C,D\in\K[X]$. Si $B\mid A$ et $D\mid C$, alors $BD\mid AC$. En particulier, si $B\mid A$, alors $B^k\mid A^k$ pour tout $k\in\N$.
+\end{propriete}
+\renvoipreuve{R63}
+
+% [R64]
+\begin{propriete}{Multiplication du diviseur par un scalaire non nul}{R64}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$. Si $B\mid A$, alors, pour tout $\lambda\in\K^*$, $\lambda B\mid A$.
+\end{propriete}
+\renvoipreuve{R64}
+
+% [R65]
+\begin{propriete}{Réflexivité et transitivité de la divisibilité}{R65}
+Soit $\K=\R$ ou $\C$.
+\begin{itemize}
+\item Réflexivité : pour tout $A\in\K[X]$, $A\mid A$.
+\item Transitivité : pour tous $A,B,C\in\K[X]$, si $A\mid B$ et $B\mid C$, alors $A\mid C$.
+\end{itemize}
+\end{propriete}
+\renvoipreuve{R65}
+
+\subsubsection{Polynômes associés}
+
+% [R66]
+\begin{thm}{Polynômes associés et double divisibilité}{R66}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$. On dit que $A$ et $B$ sont \textbf{associés} lorsqu'il existe $\lambda\in\K^*$ tel que $A=\lambda B$.
+
+On a l'équivalence :
+\[
+\bigl(A\mid B \text{ et } B\mid A\bigr)\quad\Longleftrightarrow\quad \exists\lambda\in\K^*,\ A=\lambda B.
+\]
+Ainsi, la relation de divisibilité n'est pas antisymétrique sur $\K[X]$.
+\end{thm}
+\principe{Si $A=\lambda B$, on écrit aussi $B=\lambda^{-1}A$. Réciproquement, on écrit $A=BP$ et $B=AQ$, d'où $B=B(PQ)$. On distingue ensuite le cas $B=0$ du cas $B\neq0$, où l'intégrité et le degré montrent que $P$ est une constante non nulle.}
+\renvoipreuve{R66}
+
+% [R67]
+\begin{propriete}{Relation d'ordre sur les polynômes unitaires ou nuls}{R67}
+Soit $\K=\R$ ou $\C$. La relation de divisibilité est une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls de $\K[X]$. En particulier, si $A,B\in\K[X]$ sont unitaires et vérifient $A\mid B$ et $B\mid A$, alors $A=B$.
+\end{propriete}
+\principe{La réflexivité et la transitivité viennent de la propriété~\ref{e:R65}. Pour l'antisymétrie, les deux polynômes sont associés, et la comparaison des coefficients dominants impose $\lambda=1$ lorsqu'ils sont non nuls.}
+\renvoipreuve{R67}
+
+\subsection{Division euclidienne}
+
+\subsubsection{Théorème de la division euclidienne}
+
+% [R68]
+\begin{thm}{Division euclidienne}{R68}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$ avec $B\neq0$. Il existe un unique couple $(Q,R)\in\K[X]^2$ tel que
+\[
+A=BQ+R\qquad\text{et}\qquad\deg(R)<\deg(B).
+\]
+On appelle $A$ le \textbf{dividende} de la division euclidienne de $A$ par $B$, $B$ son \textbf{diviseur}, $Q$ son \textbf{quotient} et $R$ son \textbf{reste}.
+\end{thm}
+% [R68,R69]
+\principe{Pour l'unicité, on considère deux couples $(Q_1,R_1)$ et $(Q_2,R_2)$ et l'on étudie le degré de $(Q_1-Q_2)B=R_2-R_1$. Première preuve de l'existence : on choisit $Q$ tel que $\deg(A-BQ)$ soit minimal, puis on montre par l'absurde que ce degré est strictement inférieur à $\deg(B)$. Deuxième preuve de l'existence : on raisonne par récurrence sur le degré de $A$, en suivant l'algorithme de la division posée.}
+\renvoipreuve{R68}
+
+% [R70]
+\begin{encadre}{Remarque}
+La condition $\deg(R)<\deg(B)$ signifie que $R=0$ ou que $0\leq\deg(R)<\deg(B)$. Autrement dit, lorsque $B\neq0$, si l'on note $b=\deg(B)\in\N$, alors $R\in\K_{b-1}[X]$.
+\end{encadre}
+
+\subsubsection{Algorithme de la division euclidienne}
+
+% [R71]
+\renvoimethode{R71}{Effectuer une division euclidienne}
+
+% [R72]
+\renvoiexemple{R72}{Division d'un polynôme de degré $5$ par \texorpdfstring{$X^2+2$}{X2+2}}
+
+% [R73]
+\renvoiexemple{R73}{Division d'un polynôme de degré $4$ par \texorpdfstring{$X^2-2$}{X2-2}}
+
+% [R74]
+\renvoiexemple{R74}{Division d'un polynôme de degré $4$ par \texorpdfstring{$X^2+2X+3$}{X2+2X+3}}
+
+\subsubsection{Division euclidienne et divisibilité}
+
+% [R75]
+\begin{prop}{Divisibilité et reste nul}{R75}
+Soient $\K=\R$ ou $\C$ et $A,B\in\K[X]$ avec $B\neq0$. Le polynôme $B$ divise $A$ si, et seulement si, le reste de la division euclidienne de $A$ par $B$ est nul.
+\end{prop}
+\principe{Si le reste est nul, l'égalité de la division euclidienne donne $A=BQ$. Réciproquement, si $A=BQ$, l'unicité de la division euclidienne montre que le reste est nul.}
+\renvoipreuve{R75}
+
+% [R76]
+\renvoimethode{R76}{Montrer qu'un polynôme en divise un autre}
+
+% [R77]
+Telle qu'elle est définie, la notion de divisibilité aurait pu dépendre du corps $\K$, mais il n'en est rien.
+
+% [R77]
+\begin{thm}{Divisibilité dans \texorpdfstring{$\C[X]$}{C[X]} de polynômes réels}{R77}
+Soient $A,B\in\R[X]$. Le polynôme $B$ divise $A$ dans $\C[X]$ si, et seulement si, $B$ divise $A$ dans $\R[X]$.
+\end{thm}
+\principe{La division euclidienne dans $\R[X]$ est aussi une division euclidienne dans $\C[X]$ ; l'unicité dans $\C[X]$ montre que les deux coïncident.}
+\renvoipreuve{R77}

@@ -1,0 +1,72 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+% [R60]
+\exemple{Une divisibilité lue sur des factorisations}{R60}
+Le polynôme $B=(X-1)(X-2)$ divise $A=(X-1)^2(X-2)(X^2+X+1)$. En effet, $A=BC$, où $C=(X-1)(X^2+X+1)$.
+
+% [R72]
+\exemple{Division d'un polynôme de degré $5$ par \texorpdfstring{$X^2+2$}{X2+2}}{R72}
+On effectue la division euclidienne de $A=2X^5-3X^4+3X^3+5X+1$ par $B=X^2+2$.
+\[
+\begin{array}{r|l}
+2X^5-3X^4+3X^3+5X+1 & X^2+2\\
+\cline{2-2}
+-(2X^5+4X^3)\phantom{{}+5X+1} & 2X^3-3X^2-X+6\\
+\cline{1-1}
+-3X^4-X^3+5X+1 & \\
+-(-3X^4-6X^2)\phantom{{}+5X+1} & \\
+\cline{1-1}
+-X^3+6X^2+5X+1 & \\
+-(-X^3-2X)\phantom{{}+1} & \\
+\cline{1-1}
+6X^2+7X+1 & \\
+-(6X^2+12) & \\
+\cline{1-1}
+7X-11 &
+\end{array}
+\]
+\etapeajoutee
+
+Le monôme $2X^3$ du quotient a été choisi pour que le produit $2X^3(X^2+2)=2X^5+4X^3$ ait précisément le même degré et le même coefficient dominant que $2X^5-3X^4+3X^3+5X+1$ ; on recommence alors le procédé avec la différence de ces deux polynômes, qui est maintenant de degré $4$, etc. On a alors :
+\[
+2X^5-3X^4+3X^3+5X+1=(X^2+2)\underbrace{(2X^3-3X^2-X+6)}_{\text{quotient}}+\underbrace{(7X-11)}_{\text{reste}}.
+\]
+
+% [R73]
+\exemple{Division d'un polynôme de degré $4$ par \texorpdfstring{$X^2-2$}{X2-2}}{R73}
+Posons la division euclidienne de $A=X^4-5X^3+6X-2$ par $B=X^2-2$.
+\[
+\begin{array}{r|l}
+A\leftrightarrow\quad X^4-5X^3+6X-2 & X^2-2\quad\leftrightarrow B\\
+\cline{2-2}
+-5X^3+2X^2+6X-2 & X^2-5X+2\\
+2X^2-4X-2 & \\
+-4X+2 &
+\end{array}
+\]
+Le quotient est $X^2-5X+2$ et le reste est $-4X+2$.
+
+% [R74]
+\exemple{Division d'un polynôme de degré $4$ par \texorpdfstring{$X^2+2X+3$}{X2+2X+3}}{R74}
+Déterminer le quotient et le reste de la division euclidienne du polynôme $A=2X^4+7X^3+11X^2+9X-2$ par $B=X^2+2X+3$.
+
+\textbf{Solution.} On pose :
+\[
+\begin{array}{r|l}
+2X^4+7X^3+11X^2+9X-2 & X^2+2X+3\\
+\cline{2-2}
+-(2X^4+4X^3+6X^2)\phantom{{}+9X-2} & 2X^2+3X-1\\
+\cline{1-1}
+3X^3+5X^2+9X-2 & \\
+-(3X^3+6X^2+9X)\phantom{{}-2} & \\
+\cline{1-1}
+-X^2-2 & \\
+-(-X^2-2X-3) & \\
+\cline{1-1}
+2X+1 &
+\end{array}
+\]
+On obtient donc $Q=2X^3+3X-1$ et $R=2X+1$. On peut ainsi écrire :
+\[
+2X^4+7X^3+11X^2+9X-2=(X^2+2X+3)(2X^3+3X-1)+(2X+1).
+\]

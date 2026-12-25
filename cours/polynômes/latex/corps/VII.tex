@@ -1,0 +1,246 @@
+\section{Décomposition en éléments simples}
+
+Dans toute cette partie, $\K$ désigne $\R$ ou $\C$, et l'on décompose les fonctions rationnelles en une combinaison de fractions plus simples.
+
+\subsection{Fonctions rationnelles}
+
+\subsubsection{Définitions}
+
+% [R217]
+\begin{defn}{Fonction rationnelle}{R217}
+Soient $A$ une partie infinie de $\K$ et $f : A \to \K$. On dit que $f$ est une \textbf{fonction rationnelle} lorsqu'il existe deux polynômes $(P,Q) \in \K[X]^2$ vérifiant :
+\[
+\forall x \in A, \quad \widetilde{Q}(x) \neq 0 \quad \text{et} \quad f(x) = \frac{\widetilde{P}(x)}{\widetilde{Q}(x)}.
+\]
+\end{defn}
+
+% [R217]
+\begin{encadre}{Remarque}
+Dans la définition précédente, la partie $A$ étant non vide, le polynôme $Q$ est nécessairement non nul.
+\end{encadre}
+
+% [R218]
+\begin{defn}{Fraction rationnelle, forme irréductible}{R218}
+Une \textbf{fraction rationnelle} à coefficients dans $\K$ et d'indéterminée $X$ est une expression de la forme $f = P/Q$, où $(P,Q) \in \K[X]^2$ et où $Q$ n'est pas le polynôme nul. L'ensemble des fractions rationnelles est noté $\K(X)$.
+
+On dit que $f$ est présentée sous \textbf{forme irréductible} lorsque, de plus, $P$ et $Q$ sont premiers entre eux et $Q$ est unitaire.
+\end{defn}
+
+% [R219]
+\begin{defn}{Zéros et pôles d'une fraction rationnelle}{R219}
+Soient $f = P/Q$ une fraction rationnelle irréductible et $\alpha \in \K$. On dit que $\alpha$ est un \textbf{zéro} (respectivement un \textbf{pôle}) de $f$ de multiplicité $m$ lorsque $\alpha$ est une racine de $P$ (respectivement de $Q$) d'ordre de multiplicité $m$.
+\end{defn}
+
+% [R220]
+\renvoiexemple{R220}{Une fonction rationnelle réelle}
+
+% [R221]
+\renvoiexemple{R221}{Une fonction rationnelle complexe}
+
+% [R222]
+\begin{encadre}{Remarque}
+Toute fonction polynomiale est en particulier une fonction rationnelle.
+\end{encadre}
+
+% [R223]
+\renvoiexemple{R223}{Fonction rationnelle définie par un couple de polynômes}
+
+\subsubsection{Partie entière}
+
+% [R224]
+\begin{prop}{Partie entière d'une fonction rationnelle}{R224}
+Soit $(P,Q) \in \K[X]^2$ avec $Q \neq 0$. Il existe un unique couple $(E,R) \in \K[X]^2$, avec $\deg(R) < \deg(Q)$, tel que, pour tout $x \in \K$ vérifiant $\widetilde{Q}(x) \neq 0$ :
+\[
+\frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \frac{\widetilde{R}(x)}{\widetilde{Q}(x)}.
+\]
+Le polynôme $E$ est appelé la \textbf{partie entière} de la fonction rationnelle $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$ (et de la fraction rationnelle $P/Q$). C'est le quotient dans la division euclidienne de $P$ par $Q$.
+\end{prop}
+
+% [R224]
+\principe{Traduire la relation cherchée en une égalité entre valeurs de polynômes ; en déduire l'égalité de polynômes $P = EQ + R$, car elle a lieu sur une partie infinie ; reconnaître le couple (quotient, reste) de la division euclidienne de $P$ par $Q$.}
+
+% [R224]
+\renvoipreuve{R224}
+
+% [R225]
+\renvoiexemple{R225}{Calcul d'une partie entière}
+
+% [R226]
+\begin{propriete}{Degré de la partie entière}{R226}
+Soient $(P,Q) \in \K[X]^2$ avec $Q \neq 0$ et $E$ la partie entière de $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$.
+\begin{itemize}
+\item Si $\deg(P) < \deg(Q)$, alors $E = 0$.
+\item Si $\deg(P) \geqslant \deg(Q)$, alors $\deg(E) = \deg(P) - \deg(Q)$.
+\end{itemize}
+\end{propriete}
+
+% [R226]
+\principe{Écrire la division euclidienne $P = EQ + R$ ; si $\deg(P) < \deg(Q)$, utiliser l'unicité du couple (quotient, reste) ; sinon, comparer les degrés de $EQ$ et de $R$.}
+
+% [R226]
+\renvoipreuve{R226}
+
+\subsection{Cas des pôles simples}
+
+\subsubsection{Théorème de décomposition}
+
+% [R227]
+\begin{thm}{Décomposition en éléments simples, dénominateur scindé à racines simples}{R227}
+Soit $(P,Q) \in \K[X]^2$ avec $Q$ non nul. On suppose le polynôme $Q$ scindé à racines simples, et l'on note $\alpha_1, \ldots, \alpha_r$ ses racines.
+
+Alors il existe des scalaires $\lambda_1, \ldots, \lambda_r$ de $\K$ et un polynôme $E \in \K[X]$, uniques, tels que, pour tout $x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}$ :
+\[
+\frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \frac{\lambda_k}{x - \alpha_k}.
+\]
+De plus, $E$ est la partie entière de $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$, et :
+\[
+\forall k \in \intn{1}{r}, \quad \lambda_k = \frac{\widetilde{P}(\alpha_k)}{\widetilde{Q'}(\alpha_k)}.
+\]
+\end{thm}
+
+% [R227]
+\principe{Effectuer la division euclidienne $P = EQ + R$ ; écrire $R$ à l'aide des polynômes de Lagrange associés aux racines de $Q$ ; simplifier chaque quotient $L_k/Q$ ; identifier le coefficient obtenu à $\widetilde{P}(\alpha_k)/\widetilde{Q'}(\alpha_k)$.}
+
+% [R227]
+\renvoipreuve{R227}
+
+% [R228]
+\begin{defn}{Décomposition en éléments simples, pôles simples}{R228}
+La forme donnée par le théorème~\ref{e:R227} s'appelle la \textbf{décomposition en éléments simples} de la fonction rationnelle $f : x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$.
+
+Lorsque $Q$ est un polynôme scindé à racines simples, on dit que toute fonction rationnelle de la forme $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$ est \textbf{à pôles simples}.
+\end{defn}
+
+% [R229]
+\begin{propriete}{Autre expression du coefficient relatif à un pôle simple}{R229}
+Sous les hypothèses et avec les notations du théorème~\ref{e:R227}, soit $k \in \intn{1}{r}$. On peut écrire $Q = (X - \alpha_k) Q_k$ pour un certain polynôme $Q_k$. Alors :
+\[
+\lambda_k = \frac{\widetilde{P}(\alpha_k)}{\widetilde{Q_k}(\alpha_k)}.
+\]
+\end{propriete}
+
+% [R229]
+\principe{Dériver l'égalité $Q = (X - \alpha_k)Q_k$ ; évaluer en $\alpha_k$ pour obtenir $\widetilde{Q'}(\alpha_k) = \widetilde{Q_k}(\alpha_k)$.}
+
+% [R229]
+\renvoipreuve{R229}
+
+\subsubsection{Calcul des coefficients}
+
+% [R230]
+\renvoimethode{R230}{Décomposer en éléments simples : démarche générale}
+
+% [R231]
+\renvoimethode{R231}{Calculer le coefficient relatif à un pôle simple}
+
+% [R232]
+\renvoiexemple{R232}{Décomposition avec deux pôles simples réels}
+
+% [R233]
+\renvoiexemple{R233}{Décomposition de \texorpdfstring{$1/(z^3-1)$}{1/(z3-1)} sur \texorpdfstring{$\C$}{C}}
+
+% [R234]
+\renvoiexemple{R234}{Décomposition avec une partie entière non nulle}
+
+% [R235]
+\renvoiexemple{R235}{Décomposition de \texorpdfstring{$Q'/Q$}{Q'/Q}, racines simples}
+
+% [R236]
+\begin{propriete}{Décomposition de \texorpdfstring{$Q'/Q$}{Q'/Q} quand \texorpdfstring{$Q$}{Q} est scindé}{R236}
+Soit $Q \in \K[X]$ un polynôme scindé, de racines distinctes $\alpha_1, \ldots, \alpha_r$ et de multiplicités respectives $m_1, \ldots, m_r$. Alors :
+\[
+\forall x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}, \quad \frac{\widetilde{Q'}(x)}{\widetilde{Q}(x)} = \sum_{k=1}^{r} \frac{m_k}{x - \alpha_k}.
+\]
+\etapeajoutee
+\end{propriete}
+
+% [R236]
+\principe{Écrire $Q$ sous forme factorisée ; dériver ce produit ; diviser par $\widetilde{Q}(x)$.}
+
+% [R236]
+\renvoipreuve{R236}
+
+\subsection{Autres décompositions}
+
+\subsubsection{Pôle multiple}
+
+% [R237]
+\begin{encadre}{Remarque}
+Toutes les fonctions rationnelles ne rentrent pas dans le cadre du théorème~\ref{e:R227}, puisque celui-ci ne s'applique qu'à celles de la forme $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$ avec $Q$ scindé à racines simples. Dans les autres cas, on admet la forme de la décomposition en éléments simples recherchée, et certaines techniques permettent d'en déterminer les coefficients.
+
+Le calcul du coefficient relatif à un pôle simple se généralise au cas de pôles doubles ou triples. Soit $\alpha$ un pôle d'ordre $m$ de $f = P/Q$. Dans la suite, on note $Q_{\alpha}$ le quotient de $Q$ par $(X - \alpha)^m$, de sorte que $Q = (X - \alpha)^m Q_{\alpha}$ avec $\widetilde{Q_{\alpha}}(\alpha) \neq 0$. La fonction $f$ s'écrit alors de deux manières différentes :
+\[
+f(x) = G(x) + \frac{\lambda_0}{(x-\alpha)^m} + \frac{\lambda_1}{(x-\alpha)^{m-1}} + \cdots + \frac{\lambda_{m-1}}{x-\alpha}
+\qquad \text{et} \qquad
+f(x) = \frac{\widetilde{P}(x)}{(x-\alpha)^m \, \widetilde{Q_{\alpha}}(x)}.
+\]
+La première expression, qui fait apparaître une fraction rationnelle $G$ n'ayant pas de pôle en $\alpha$, doit être fournie par l'énoncé.
+\end{encadre}
+
+% [R238]
+\renvoimethode{R238}{Obtenir le coefficient du terme de plus haut ordre d'un pôle multiple}
+
+% [R239]
+\renvoiexemple{R239}{Décomposition avec un pôle triple}
+
+\subsubsection{Facteur irréductible de degré 2}
+
+% [R240]
+\begin{encadre}{Remarque}
+Lorsque $\K = \R$, la décomposition de $Q$ en produit d'irréductibles peut faire apparaître des polynômes irréductibles de degré 2. Soit $X^2 + \beta X + \gamma$ un tel polynôme, sans racine réelle. Dans la suite, on note $Q_1$ le quotient de $Q$ par $X^2 + \beta X + \gamma$, et l'on suppose que $X^2 + \beta X + \gamma$ ne divise pas $Q_1$. La décomposition en éléments simples de $f = P/Q$ peut alors prendre l'allure suivante :
+\[
+f(x) = G(x) + \frac{b_0 + c_0 x}{x^2 + \beta x + \gamma} = \frac{\widetilde{P}(x)}{(x^2 + \beta x + \gamma)\, \widetilde{Q_1}(x)}.
+\]
+\end{encadre}
+
+% [R241]
+\renvoimethode{R241}{Obtenir les coefficients relatifs à un facteur irréductible de degré 2}
+
+% [R242]
+\renvoiexemple{R242}{Décomposition sur \texorpdfstring{$\R$}{R} avec un facteur de degré 2}
+
+\subsubsection{Autres relations entre les coefficients}
+
+% [R243]
+\renvoimethode{R243}{Obtenir d'autres relations sur les coefficients}
+
+% [R244]
+\renvoiexemple{R244}{Pôle simple, pôle double et facteur de degré 2}
+
+\subsubsection{Forme générale de la décomposition}
+
+Les deux théorèmes suivants indiquent la forme de la décomposition en éléments simples dans le cas général. Ils sont cohérents avec les décompositions obtenues en présence d'un pôle multiple ou d'un facteur irréductible de degré 2.
+
+% [R245]
+\begin{thm}{Décomposition en éléments simples, dénominateur scindé (hors programme PTSI et PT)}{R245}
+Soit $(P,Q) \in \K[X]^2$ avec $Q \neq 0$. On suppose le polynôme $Q$ scindé. On note $E$ la partie entière de $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$, $\alpha_1, \ldots, \alpha_r$ les racines de $Q$ et $m_1, \ldots, m_r$ les multiplicités associées. Alors il existe des scalaires $\lambda_{k,\ell}$ tels que :
+\[
+\forall x \in \K \setminus \{\alpha_1, \ldots, \alpha_r\}, \quad \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \sum_{\ell=1}^{m_k} \frac{\lambda_{k,\ell}}{(x - \alpha_k)^{\ell}}.
+\]
+\end{thm}
+
+% [R246]
+\begin{thm}{Décomposition en éléments simples d'une fonction rationnelle réelle (hors programme PTSI et PT)}{R246}
+Soit $(P,Q) \in \R[X]^2$ avec $Q \neq 0$. On suppose que le polynôme $Q$ a l'écriture suivante comme produit de polynômes irréductibles dans $\R[X]$ :
+\[
+Q = \prod_{k=1}^{r} (X - \alpha_k)^{m_k} \prod_{k=1}^{q} R_k^{s_k},
+\]
+où $\alpha_1, \ldots, \alpha_r$ sont les racines distinctes de $Q$, et $R_1, \ldots, R_r$ des polynômes irréductibles de degré 2, unitaires et distincts.
+
+Alors, en notant $E$ la partie entière de $x \mapsto \dfrac{\widetilde{P}(x)}{\widetilde{Q}(x)}$, il existe des réels $\lambda_{k,\ell}$, $a_{k,\ell}$ et $b_{k,\ell}$ tels que, pour tout $x \in \R \setminus \{\alpha_1, \ldots, \alpha_r\}$ :
+\[
+\frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \sum_{\ell=1}^{m_k} \frac{\lambda_{k,\ell}}{(x - \alpha_k)^{\ell}} + \sum_{k=1}^{q} \sum_{\ell=1}^{s_k} \frac{a_{k,\ell}\, x + b_{k,\ell}}{\widetilde{R_k}(x)^{\ell}}.
+\]
+\end{thm}
+
+\subsection{Applications}
+
+\subsubsection{Primitives et dérivées \texorpdfstring{$n$}{n}-ièmes}
+
+La décomposition en éléments simples s'applique au calcul de primitives et de dérivées $n$-ièmes.
+
+% [R247]
+\renvoiexemple{R247}{Primitive d'une fonction rationnelle}
+
+% [R248]
+\renvoiexemple{R248}{Dérivée \texorpdfstring{$n$}{n}-ième d'une fonction rationnelle}

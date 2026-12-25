@@ -1,0 +1,20 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+% [R71]
+\begin{methode}{Effectuer une division euclidienne}{R71}
+\seraccrocheA{II.B.2}
+\Pour effectuer la division euclidienne de $A\in\K[X]$ par $B\in\K[X]\setminus\{0\}$, avec $\K=\R$ ou $\C$, lorsque $A$ et $B$ sont donnés explicitement, on pose la division comme pour une division d'entiers. On applique ainsi l'algorithme qui suit la preuve d'existence par récurrence du théorème~\ref{e:R68}.
+\begin{enumerate}
+\item Écrire les polynômes $A$ et $B$ dans l'ordre des puissances décroissantes. Laisser des espaces lorsqu'une puissance de $X$ manque dans le dividende.
+\item Poser la division : $A$ à gauche, $B$ à droite, le quotient $Q$ sous $B$ et le reste $R$ au bas de la colonne de $A$.
+\item Trouver les termes du quotient un à un (monôme par monôme), en partant de ceux de plus haut degré : choisir le monôme $cX^i$ de telle sorte que $cX^iB$ et $A$ aient le même degré et le même coefficient dominant.
+\item On se ramène ainsi à la division euclidienne de $A-cX^iB$, de degré strictement inférieur à celui de $A$, par $B$ : recommencer avec ce polynôme.
+\item S'arrêter lorsqu'on aboutit à un polynôme de degré strictement inférieur à celui de $B$ : c'est le reste $R$.
+\end{enumerate}
+\end{methode}
+
+% [R76]
+\begin{methode}{Montrer qu'un polynôme en divise un autre}{R76}
+\seraccrocheA{II.B.3}
+\Pour démontrer qu'un polynôme $A$ est divisible par un polynôme $B\neq0$, on peut effectuer la division euclidienne de $A$ par $B$ et montrer que le reste est nul (proposition~\ref{e:R75}).
+\end{methode}

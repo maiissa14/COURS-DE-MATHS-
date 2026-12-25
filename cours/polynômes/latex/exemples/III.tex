@@ -1,0 +1,106 @@
+\partieannexe{III}{Fonctions polynomiales et racines}
+
+% [R81]
+\exemple{Une fonction polynomiale associée}{R81}
+La fonction définie sur $\K$ par $x\longmapsto x^4+5x+10$ est la fonction polynomiale associée au polynôme $X^4+5X+10$.
+
+% [R83]
+\exemple{Un quotient qui est une fonction polynomiale}{R83}
+La fonction $f$ définie sur $\R\setminus\{1\}$ par $f(x)=\dfrac{x^2-1}{x-1}$ est polynomiale. En effet, en posant $P=X+1$, on a
+\[\forall x\in\R\setminus\{1\},\qquad f(x)=P(x).\]
+
+% [R86]
+\exemple{Une évaluation par la méthode de Horner}{R86}
+Si $P=3X^3-4X^2-7X+2$ et $\alpha=3$, on calcule
+\[P(\alpha)=\bigl((3\times 3-4)\times 3-7\bigr)\times 3+2=26\]
+en $3$ additions et $3$ multiplications, au lieu des $3$ additions et $5$ multiplications demandées par la méthode la plus naïve (deux multiplications pour calculer les puissances $\alpha^2$ et $\alpha^3$, puis trois multiplications par les coefficients).
+
+% [R93]
+\exemple{Reste de la division de \texorpdfstring{$X^n$}{Xn} par \texorpdfstring{$X^2-3X+2$}{X2-3X+2}}{R93}
+Pour tout $n\in\N$, le reste de la division euclidienne de $X^n$ par $X^2-3X+2$ vaut $(2^n-1)X-(2^n-2)$.
+
+En effet, soit $n\in\N$. La division euclidienne de $X^n$ par $X^2-3X+2$ s'écrit
+\[X^n=(X-1)(X-2)Q+aX+b\]
+pour certains $Q\in\R[X]$ et $a,b\in\R$. Après évaluation en $1$ et $2$, $1=a+b$ et $2^n=2a+b$, donc $a=2^n-1$ et $b=2-2^n$.
+
+% [R95]
+\exemple{Trois racines et factorisation}{R95}
+Soit $P\in\K[X]$. Si $-1$, $1$ et $2$ sont racines de $P$, alors il existe un polynôme $Q\in\K[X]$ tel que $P=(X+1)(X-1)(X-2)Q$. De plus, $\deg(Q)=\deg(P)-3$.
+
+Réciproquement, si $X(X+3)(X-4)\mid P$, alors $0$, $-3$ et $4$ sont des racines de $P$.
+
+% [R98]
+\exemple{Cinq racines en degré au plus quatre}{R98}
+Soit $P$ un polynôme tel que $\deg(P)\leqslant 4$. Si $P$ admet pour racines $0$, $-1$, $6$, $7$ et $12$, alors on peut conclure que $P=0$.
+
+% [R103]
+\exemple{Unicité du polynôme \texorpdfstring{$P$}{P} tel que \texorpdfstring{$P(\cos x)=\cos(nx)$}{P(cos x) = cos(nx)}}{R103}
+Soit $n\in\N$. On peut montrer qu'il existe un polynôme $P\in\R[X]$ tel que
+\[\forall x\in\R,\qquad P(\cos x)=\cos(nx).\]
+Montrons son unicité. S'il existe deux tels polynômes $P$ et $Q$, on a
+\[\forall x\in\R,\qquad P(\cos x)=Q(\cos x),\]
+donc, comme la fonction cosinus a pour image $[-1,1]$,
+\[\forall u\in[-1,1],\qquad P(u)=Q(u).\]
+Ainsi, les polynômes $P$ et $Q$ coïncident en une infinité de points, donc $P=Q$ (théorème~\ref{e:R102}).
+
+% [R104]
+\exemple{Des valeurs connues sur les entiers naturels}{R104}
+Soit $P\in\C[X]$. On suppose que $P(n)=n^3-n^2+1$ pour tout $n\in\N$. Alors $P=X^3-X^2+1$, donc après coup, $P(z)=z^3-z^2+1$ pour tout $z\in\C$.
+
+En effet, on connaît les valeurs, et même une expression polynomiale, de $P$ sur $\N$, mais un polynôme n'est pas une fonction. Les coefficients de l'expression de $P$ sur $\N$ sont-ils les coefficients de $P$ tout court ? La réponse est oui. Par hypothèse, le polynôme $P-X^3+X^2-1$ admet tout entier naturel pour racine : il possède donc une infinité de racines, donc il est nul (corollaire~\ref{e:R97}). En d'autres termes, $P=X^3-X^2+1$.
+
+% [R105]
+\exemple{Une fonction qui n'est pas polynomiale}{R105}
+La fonction $x\longmapsto\sqrt[3]{x^2+1}$ n'est pas polynomiale sur $\R$.
+
+En effet, supposons par l'absurde qu'il existe un polynôme $P\in\R[X]$ tel que $P(x)=\sqrt[3]{x^2+1}$ pour tout $x\in\R$. Le polynôme $P^3-X^2-1$ possède alors une infinité de racines, en l'occurrence tous les réels ; il est donc nul (corollaire~\ref{e:R97}), et ainsi $P^3=X^2+1$. En particulier, $3\deg(P)=2$, donc $\deg(P)=\frac{2}{3}$ : contradiction.
+
+% [R106]
+\exemple{Calcul de \texorpdfstring{$P(-1)$}{P(-1)} quand \texorpdfstring{$P(k)=1/k$}{P(k) = 1/k}}{R106}
+Soit $P\in\R[X]$. On suppose que $P$ est de degré $n\in\N$ et que $P(k)=\dfrac1k$ pour tout $k\in\intn{1}{n+1}$. Dans ces conditions, $P(-1)=n+1$.
+
+\textbf{Analyse des hypothèses.} Le polynôme $XP(X)-1$ admet $1,2,\dots,n+1$ pour racines, soit déjà $n+1$ racines distinctes. Or il est justement de degré $n+1$, donc (corollaire~\ref{e:R100})
+\[XP(X)-1=\lambda\prod_{k=1}^{n+1}(X-k)\qquad\text{pour un certain }\lambda\in\R^*.\]
+Évaluons en $0$ : $-1=\lambda\prod_{k=1}^{n+1}(-k)$, c'est-à-dire $\lambda=\dfrac{(-1)^n}{(n+1)!}$. Ainsi
+\[XP(X)=1+\frac{(-1)^n}{(n+1)!}\prod_{k=1}^{n+1}(X-k).\]
+
+\textbf{Calcul de $P(-1)$.} Évaluons ce résultat en $-1$ :
+\[-P(-1)=1+\frac{(-1)^n}{(n+1)!}\prod_{k=1}^{n+1}\bigl(-(k+1)\bigr)=1+\frac{(-1)^n}{(n+1)!}\times(-1)^{n+1}(n+2)!=1-(n+2),\]
+donc $P(-1)=n+1$.
+
+% [R107]
+\exemple{Polynômes tels que \texorpdfstring{$\int_0^1 (P(t))^2e^{-t}\,\mathrm{d}t=0$}{l'intégrale soit nulle}}{R107}
+Déterminer tous les polynômes $P\in\R[X]$ qui vérifient
+\[\int_0^1\bigl(P(t)\bigr)^2e^{-t}\,\mathrm{d}t=0.\]
+La fonction $t\longmapsto\bigl(P(t)\bigr)^2e^{-t}$ étant continue et positive sur $[0,1]$, on en déduit qu'elle est nulle sur $[0,1]$. Comme $e^{-t}$ ne s'annule jamais, on en déduit que $P$ admet une infinité de racines, donc que c'est le polynôme nul.
+
+\textbf{Cas $\K=\C$.} Pour $P\in\C[X]$, le carré $\bigl(P(t)\bigr)^2$ n'est pas nécessairement positif et la conclusion est fausse. Posons, pour $k\in\{0,1,2\}$, $m_k=\int_0^1t^ke^{-t}\,\mathrm{d}t$. Comme $m_2\neq 0$, l'équation $m_0+2cm_1+c^2m_2=0$, d'inconnue $c$, admet une solution $c\in\C$. Le polynôme $P=1+cX$ est non nul et
+\[\int_0^1(1+ct)^2e^{-t}\,\mathrm{d}t=m_0+2cm_1+c^2m_2=0.\]
+\etapeajoutee
+
+% [R110]
+\exemple{Les polynômes de Lagrange de trois points}{R110}
+Soient $x_1,x_2,x_3\in\K$ deux à deux distincts. Pour $n=3$,
+\[L_1=\frac{(X-x_2)(X-x_3)}{(x_1-x_2)(x_1-x_3)},\quad L_2=\frac{(X-x_1)(X-x_3)}{(x_2-x_1)(x_2-x_3)},\quad L_3=\frac{(X-x_1)(X-x_2)}{(x_3-x_1)(x_3-x_2)}.\]
+
+% [R112]
+\exemple{Interpolation de \texorpdfstring{$\sin\frac{x\pi}{2}$}{sin(x pi/2)} aux points \texorpdfstring{$0$}{0} à \texorpdfstring{$4$}{4}}{R112}
+Notons $f$ la fonction $x\longmapsto\sin\dfrac{x\pi}{2}$ sur $[0,4]$, pour laquelle $f(0)=f(2)=f(4)=0$, $f(1)=1$ et $f(3)=-1$. Notons ensuite $L_0,\dots,L_4$ les polynômes de Lagrange de $0,\dots,4$.
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-1.jpg}\\\textit{Courbe de $L_0$ : elle vaut $1$ en $0$ et s'annule en $1,2,3,4$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-2.jpg}\\\textit{Courbe de $L_1$ : elle vaut $1$ en $1$ et s'annule en $0,2,3,4$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-3.jpg}\\\textit{Courbe de $L_2$ : elle vaut $1$ en $2$ et s'annule en $0,1,3,4$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-4.jpg}\\\textit{Courbe de $L_3$ : elle vaut $1$ en $3$ et s'annule en $0,1,2,4$.}\end{center}
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-5.jpg}\\\textit{Courbe de $L_4$ : elle vaut $1$ en $4$ et s'annule en $0,1,2,3$.}\end{center}
+
+Le polynôme d'interpolation de Lagrange de $f$ aux points $0,\dots,4$ vaut alors
+\[f(0)L_0+\dots+f(4)L_4=L_1-L_3.\]
+Or
+\[L_1=-\frac16X(X-2)(X-3)(X-4)\qquad\text{et}\qquad L_3=-\frac16X(X-1)(X-2)(X-4),\]
+donc
+\[\begin{aligned}
+L_1-L_3&=-\frac16X(X-2)(X-3)(X-4)+\frac16X(X-1)(X-2)(X-4)\\
+&=\frac13X(X-2)(X-4).
+\end{aligned}\]
+
+\begin{center}\includegraphics[width=0.6\linewidth,height=0.35\textheight,keepaspectratio]{figures/Cours-Polynomes-et-racines-p12-6.jpg}\\\textit{Les courbes $y=\sin\frac{x\pi}{2}$ (en pointillés) et $y=L_1(x)-L_3(x)$ prennent les mêmes valeurs en $0,1,2,3,4$.}\end{center}

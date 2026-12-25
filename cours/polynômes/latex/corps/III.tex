@@ -1,0 +1,260 @@
+\section{Fonctions polynomiales et racines}
+
+Dans toute cette partie, $\K$ désigne $\R$ ou $\C$ : on évalue un polynôme en un scalaire, on étudie ses racines, puis on construit un polynôme de valeurs imposées.
+
+\subsection{Évaluation et fonction polynomiale}
+
+\subsubsection{Évaluation en un point}
+
+% [R78]
+\begin{defn}{Évaluation d'un polynôme en un scalaire}{R78}
+Soient $P=\sum_{k=0}^{+\infty}a_kX^k\in\K[X]$ et $\alpha\in\K$. On appelle \textbf{évaluation} de $P$ en $\alpha$ le scalaire
+\[P(\alpha)=\sum_{k=0}^{+\infty}a_k\alpha^k.\]
+\end{defn}
+
+% [R78]
+\begin{encadre}{Remarque}
+Malgré les apparences, la somme qui définit $P(\alpha)$ est finie : pour tout entier naturel $n$ supérieur ou égal à $\deg(P)$, on a $P(\alpha)=\sum_{k=0}^{n}a_k\alpha^k$.
+\end{encadre}
+
+% [R79]
+\begin{prop}{Évaluation d'une combinaison linéaire et d'un produit}{R79}
+Soient $P,Q\in\K[X]$ et $\alpha,\lambda,\mu\in\K$. Alors
+\[(\lambda P+\mu Q)(\alpha)=\lambda P(\alpha)+\mu Q(\alpha)\qquad\text{et}\qquad (PQ)(\alpha)=P(\alpha)\,Q(\alpha),\]
+et le polynôme constant $1$ a pour évaluation $1$. Ainsi, l'application $\K[X]\longrightarrow\K$, $P\longmapsto P(\alpha)$, est linéaire et c'est un morphisme d'anneaux.
+\end{prop}
+\principe{Écrire $P$ et $Q$ avec leurs coefficients ; regrouper les coefficients pour la combinaison linéaire ; développer le produit en une somme double, puis la factoriser après évaluation.}
+\renvoipreuve{R79}
+
+\subsubsection{Fonction polynomiale}
+
+% [R80]
+\begin{defn}{Fonction polynomiale associée à un polynôme}{R80}
+Soit $P=\sum_{k=0}^{n}a_kX^k\in\K[X]$. On appelle \textbf{fonction polynomiale associée} à $P$ la fonction
+\[\widetilde{P}:\left\{\begin{array}{ccc}\K&\longrightarrow&\K\\ x&\longmapsto&P(x)=\sum_{k=0}^{n}a_kx^k.\end{array}\right.\]
+\end{defn}
+
+% [R80]
+\begin{encadre}{Vocabulaire}
+Pour calculer $\widetilde{P}(\alpha)$ avec $\alpha\in\K$, on dit qu'on \textbf{substitue} $\alpha$ à $X$. La fonction $\widetilde{P}$ est souvent notée $P$, par abus : dans la pratique, on écrit souvent $\widetilde{P}=P$ et on confond polynôme et fonction polynomiale. On garde la notation $\widetilde{P}$ quand on veut la distinguer du polynôme $P$.
+\end{encadre}
+
+% [R79]
+\begin{encadre}{Remarque}
+L'application $P\longmapsto\widetilde{P}$ est un morphisme d'anneaux de $\K[X]$ dans l'anneau $\K^{\K}$ : pour tous $P,Q\in\K[X]$, $\widetilde{P+Q}=\widetilde{P}+\widetilde{Q}$ et $\widetilde{PQ}=\widetilde{P}\,\widetilde{Q}$.
+\end{encadre}
+
+% [R81]
+\renvoiexemple{R81}{Une fonction polynomiale associée}
+
+% [R82]
+\begin{defn}{Fonction polynomiale sur une partie de \texorpdfstring{$\K$}{K}}{R82}
+Soient $\mathcal{I}$ une partie de $\K$ et $f\in\K^{\mathcal{I}}$. On dit que $f$ est \textbf{polynomiale} lorsqu'il existe un polynôme $P\in\K[X]$ tel que
+\[\forall x\in\mathcal{I},\qquad f(x)=P(x).\]
+\end{defn}
+
+% [R83]
+\renvoiexemple{R83}{Un quotient qui est une fonction polynomiale}
+
+% [R84]
+\begin{propriete}{Fonction associée à une composée de polynômes}{R84}
+Soient $P,Q\in\K[X]$. Alors $\widetilde{P\circ Q}=\widetilde{P}\circ\widetilde{Q}$.
+\end{propriete}
+\principe{Écrire $P\circ Q=\sum_{k=0}^{n}a_kQ^k$, puis évaluer en un scalaire $x$ quelconque à l'aide des règles sur les combinaisons linéaires et les produits.}
+\renvoipreuve{R84}
+
+% [R84]
+\begin{encadre}{Mise en garde}
+Dans l'égalité $\widetilde{P\circ Q}=\widetilde{P}\circ\widetilde{Q}$, le symbole $\circ$ a deux sens très différents : composition de polynômes à gauche, composition de fonctions à droite.
+\end{encadre}
+
+\subsubsection{Méthode de Horner}
+
+% [R85]
+La méthode de Horner permet d'évaluer un polynôme de degré au plus $n$ à l'aide de $n$ multiplications et $n$ additions (ou soustractions) dans $\K$.
+\renvoimethode{R85}{Évaluer un polynôme par la méthode de Horner}
+
+% [R86]
+\renvoiexemple{R86}{Une évaluation par la méthode de Horner}
+
+\subsection{Racines d'un polynôme}
+
+\subsubsection{Racine et division par \texorpdfstring{$X-\alpha$}{X - alpha}}
+
+% [R87]
+\begin{thm}{Reste de la division euclidienne par \texorpdfstring{$X-\alpha$}{X - alpha}}{R87}
+Soient $P\in\K[X]$ et $\alpha\in\K$. Le reste de la division euclidienne de $P$ par $X-\alpha$ est $P(\alpha)$.
+\end{thm}
+\principe{Le reste est de degré strictement inférieur à $1$, donc constant ; on évalue l'égalité de division en $\alpha$.}
+\renvoipreuve{R87}
+
+% [R88]
+\begin{defn}{Racine d'un polynôme}{R88}
+Soient $P\in\K[X]$ et $\alpha\in\K$. On dit que $\alpha$ est une \textbf{racine} (ou un \textbf{zéro}) de $P$ dans $\K$ lorsque $P(\alpha)=0$.
+\end{defn}
+
+% [R89]
+\begin{thm}{Racine et divisibilité par \texorpdfstring{$X-\alpha$}{X - alpha}}{R89}
+Soient $P\in\K[X]$ et $\alpha\in\K$. Alors $\alpha$ est racine de $P$ si et seulement si $X-\alpha$ divise $P$, c'est-à-dire si et seulement s'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)Q$.
+\end{thm}
+\principe{$X-\alpha$ divise $P$ si et seulement si le reste de la division est nul ; ce reste est constant ; en évaluant en $\alpha$, on voit qu'il vaut $P(\alpha)$.}
+\renvoipreuve{R89}
+
+% [R89]
+\renvoimethode{R89}{Montrer qu'un scalaire est racine d'un polynôme}
+
+% [R90]
+\begin{encadre}{Mise en garde}
+La précision « racine \emph{dans} $\K$ » n'est pas superflue. Le polynôme $X^2+1$ n'a pas de racine dans $\R$, mais il en a deux dans $\C$, à savoir $i$ et $-i$.
+\end{encadre}
+
+% [R91]
+\begin{prop}{Quotient par \texorpdfstring{$X-\alpha$}{X - alpha} avec l'algorithme de Horner}{R91}
+Soient $n\in\N^*$, $P=\sum_{k=0}^{n}a_kX^k\in\K[X]$ de degré $n$ et $\alpha\in\K$. Alors le quotient $Q=\sum_{k=0}^{n-1}q_kX^k$ de la division euclidienne de $P$ par $X-\alpha$ est donné par
+\[q_{n-1}=a_n,\qquad\forall k\in\intn{1}{n-1},\quad q_{k-1}=a_k+q_k\alpha,\]
+et le reste vérifie $P(\alpha)=a_0+q_0\alpha$.
+\end{prop}
+\principe{Écrire $P=(X-\alpha)Q+P(\alpha)$ ; développer le membre de droite ; identifier les coefficients de même degré.}
+\renvoipreuve{R91}
+
+% [R91]
+\renvoimethode{R91}{Calculer le quotient par l'algorithme de Horner}
+
+% [R92]
+\renvoimethode{R92}{Calculer un reste par évaluation}
+
+% [R93]
+\renvoiexemple{R93}{Reste d'une puissance de l'indéterminée}
+
+\subsubsection{Nombre de racines distinctes}
+
+% [R94]
+\begin{prop}{Divisibilité par le produit des \texorpdfstring{$X-\alpha_i$}{X - alpha i}}{R94}
+Soient $P\in\K[X]$, $r\in\N^*$ et $\alpha_1,\dots,\alpha_r$ des éléments de $\K$ deux à deux distincts. Alors $\alpha_1,\dots,\alpha_r$ sont des racines de $P$ si et seulement si $\prod_{i=1}^{r}(X-\alpha_i)$ divise $P$.
+\end{prop}
+\principe{Récurrence sur $r$ ; le cas $r=1$ est la caractérisation d'une racine ; pour l'hérédité, on factorise par les $r$ premiers facteurs et on montre que le quotient s'annule en la racine restante.}
+\renvoipreuve{R94}
+
+% [R95]
+\renvoiexemple{R95}{Trois racines et factorisation}
+
+% [R96]
+\begin{corol}{Nombre maximal de racines distinctes}{R96}
+Soit $n\in\N$. Un polynôme de $\K[X]$ de degré $n$ admet au plus $n$ racines distinctes. Autrement dit, si le nombre de racines distinctes d'un polynôme $P$ est strictement supérieur à son degré, alors $P=0$.
+\end{corol}
+\principe{Le produit des $X-\alpha_i$ divise le polynôme non nul ; on compare les degrés.}
+\renvoipreuve{R96}
+
+% [R97]
+\begin{corol}{Polynôme nul et nombre de racines}{R97}
+Soit $n\in\N$.
+\begin{itemize}
+\item Un polynôme de $\K_n[X]$ admettant au moins $n+1$ racines distinctes est nul.
+\item Un polynôme de $\K[X]$ admettant une infinité de racines est nul.
+\end{itemize}
+\end{corol}
+\principe{Par contraposée : un polynôme non nul a au plus autant de racines distinctes que son degré.}
+\renvoipreuve{R97}
+
+% [R97]
+\begin{encadre}{Remarque}
+Cette propriété n'a l'air de rien, mais elle peut être très utile dans des exercices un peu théoriques, voire dans des démonstrations de théorèmes : si, pour un polynôme $P$ de degré au plus $n$, on trouve $n+1$ racines distinctes (ou davantage), alors $P$ est le polynôme nul.
+\end{encadre}
+
+% [R98]
+\renvoiexemple{R98}{Cinq racines en degré au plus quatre}
+
+% [R99]
+\begin{encadre}{Remarque}
+Le polynôme nul admet une infinité de racines.
+\end{encadre}
+
+% [R100]
+\begin{corol}{Polynôme de degré \texorpdfstring{$n$}{n} ayant \texorpdfstring{$n$}{n} racines distinctes}{R100}
+Soient $n\in\N^*$ et $P\in\K[X]\setminus\{0\}$ de degré $n$ et de coefficient dominant $a_n$. Si $P$ admet $n$ racines deux à deux distinctes $\alpha_1,\dots,\alpha_n$, alors
+\[P=a_n\prod_{i=1}^{n}(X-\alpha_i).\]
+\end{corol}
+\principe{Le produit des $X-\alpha_i$ divise $P$ ; le quotient est de degré $0$ ; on identifie les coefficients dominants.}
+\renvoipreuve{R100}
+
+% [R100]
+\begin{encadre}{Remarque}
+Autrement dit, si l'on connaît $n$ racines deux à deux distinctes d'un polynôme de degré $n$ et son coefficient dominant, alors on connaît entièrement ce polynôme.
+\end{encadre}
+
+\subsubsection{Montrer que deux polynômes sont égaux}
+
+% [R101]
+\renvoimethode{R101}{Montrer qu'un polynôme est nul ou que deux polynômes sont égaux}
+
+% [R102]
+La connaissance d'une fonction polynomiale n'équivaut pas, a priori, à la connaissance de son expression, c'est-à-dire de ses coefficients. Le théorème suivant justifie l'identification des coefficients pour les fonctions polynomiales.
+
+% [R102]
+\begin{thm}{Un polynôme est déterminé par sa fonction polynomiale}{R102}
+On suppose que $\K$ est $\R$ ou $\C$. Soient $P,Q\in\K[X]$. Si les fonctions polynomiales $\widetilde{P}$ et $\widetilde{Q}$ coïncident sur une partie \emph{infinie} de $\K$, alors $P=Q$.
+
+En particulier, le morphisme d'anneaux $P\longmapsto\widetilde{P}$ de $\K[X]$ dans $\K^{\K}$ est injectif : un polynôme de $\K[X]$ est entièrement déterminé par la donnée de sa fonction polynomiale.
+\end{thm}
+\principe{Si la fonction polynomiale est nulle sur une partie infinie, le polynôme a une infinité de racines, donc il est nul ; appliquer ceci à la différence $P-Q$.}
+\renvoipreuve{R102}
+
+% [R103]
+\renvoiexemple{R103}{Unicité d'un polynôme lié au cosinus}
+% [R104]
+\renvoiexemple{R104}{Des valeurs connues sur les entiers naturels}
+% [R105]
+\renvoiexemple{R105}{Une fonction qui n'est pas polynomiale}
+% [R106]
+\renvoiexemple{R106}{Calcul d'une valeur à partir des valeurs en des entiers}
+% [R107]
+\renvoiexemple{R107}{Polynômes annulant une intégrale}
+
+\subsection{Interpolation de Lagrange}
+
+\subsubsection{Polynômes de Lagrange}
+
+% [R108]
+\begin{encadre}{Remarque}
+Étant donnés des réels $x_1,\dots,x_n$ tels que $x_1<\dots<x_n$ et des réels $y_1,\dots,y_n$ quelconques, le \textbf{problème de l'interpolation} consiste à construire des fonctions $f:[x_1,x_n]\longrightarrow\R$ telles que $f(x_i)=y_i$ pour tout $i\in\intn{1}{n}$. Il existe beaucoup de fonctions de ce genre : on peut par exemple en construire une en reliant linéairement les points de coordonnées $(x_1,y_1),\dots,(x_n,y_n)$. La méthode d'interpolation de Lagrange propose une autre approche.
+\end{encadre}
+
+% [R109]
+\begin{defn}{Polynômes de Lagrange}{R109}
+Soient $x_1,\dots,x_n\in\K$ deux à deux distincts. Pour tout $i\in\intn{1}{n}$, on pose
+\[L_i=\prod_{\substack{1\leqslant k\leqslant n\\ k\neq i}}\frac{X-x_k}{x_i-x_k}.\]
+Les polynômes $L_1,\dots,L_n$ sont appelés les \textbf{polynômes de Lagrange} de $x_1,\dots,x_n$.
+
+\medskip
+\textbf{Propriété fondamentale.} Pour tout $i\in\intn{1}{n}$, $\deg(L_i)=n-1$, et pour tous $i,j\in\intn{1}{n}$,
+\[L_i(x_j)=\delta_{ij},\]
+où $\delta_{ij}$ vaut $1$ si $i=j$ et $0$ sinon. En particulier, $L_i$ admet $x_1,\dots,x_{i-1},x_{i+1},\dots,x_n$ pour racines.
+\end{defn}
+\principe{$L_i$ est, à une constante non nulle près, un produit de $n-1$ facteurs de degré $1$ ; en $x_j$ avec $j\neq i$, un facteur s'annule ; en $x_i$, tous les facteurs valent $1$.}
+\renvoipreuve{R109}
+
+% [R110]
+\renvoiexemple{R110}{Les polynômes de Lagrange de trois points}
+
+\subsubsection{Polynôme d'interpolation}
+
+% [R111]
+\begin{thm}{Polynôme d'interpolation de Lagrange de degré minimal}{R111}
+Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Pour tous $y_1,\dots,y_n\in\K$, le polynôme $y_1L_1+\dots+y_nL_n$ est le seul polynôme $P\in\K_{n-1}[X]$ tel que
+\[\forall i\in\intn{1}{n},\qquad P(x_i)=y_i.\]
+On rappelle que $\K_{n-1}[X]$ est l'ensemble des polynômes de $\K[X]$ de degré au plus $n-1$.
+\end{thm}
+\principe{Existence : vérifier que la combinaison des $L_i$ convient. Unicité : la différence de deux solutions est de degré au plus $n-1$ et a $n$ racines distinctes.}
+\renvoipreuve{R111}
+
+% [R112]
+\renvoiexemple{R112}{Interpolation d'un sinus en cinq points}
+
+% [R113]
+\begin{thm}{Détermination d'un polynôme par ses valeurs}{R113}
+Soient $x_1,\dots,x_n\in\K$ deux à deux distincts et $L_1,\dots,L_n$ leurs polynômes de Lagrange. Pour tout $P\in\K_{n-1}[X]$,
+\[P=\sum_{i=1}^{n}P(x_i)L_i,\]
+et aucun autre polynôme de la forme $\sum_{i=1}^{n}y_iL_i$ ne coïncide avec $P$.
+\end{thm}
+\principe{$P$ est une solution du problème d'interpolation aux valeurs $P(x_i)$ ; on applique le théorème précédent.}
+\renvoipreuve{R113}
