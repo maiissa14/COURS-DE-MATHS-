@@ -1,0 +1,40 @@
+\partieannexe{V}{Congruences}
+
+% [R122]
+\begin{methode}{Calculer une puissance modulo \texorpdfstring{$n$}{n}}{R122}
+\seraccrocheA{V.A.3}
+\Pour trouver le reste de la division euclidienne de $a^m$ par $n$ :
+\begin{enumerate}
+\item On remplace $a$ par un entier plus simple qui lui est congru modulo $n$ : son reste, ou un petit entier négatif. Par exemple, $34\equiv-3\ [37]$.
+\item On calcule les puissances de proche en proche, \textbf{en réduisant modulo $n$ à chaque étape}.
+\item Pour aller plus vite, on écrit l'exposant $m$ en base $2$, et l'on calcule $a$, $a^2$, $a^4$, $a^8$, … par élévations successives au carré. On multiplie ensuite les puissances utiles.
+\item On termine par un entier $r\in\intn{0}{n-1}$ : c'est le reste cherché (proposition~\ref{e:R115}).
+\end{enumerate}
+Si $n$ est un nombre premier $p$ qui ne divise pas $a$, on commence par la division euclidienne de $m$ par $p-1$ : si $m=(p-1)q+s$, alors $a^m\equiv a^s\ [p]$ d'après le corollaire~\ref{e:R137}.
+\end{methode}
+
+% [R126]
+\begin{methode}{Trouver un inverse modulo \texorpdfstring{$n$}{n}}{R126}
+\seraccrocheA{V.B.1}
+\Pour déterminer un inverse de $a$ modulo $n$ :
+\begin{enumerate}
+\item On vérifie que $a\wedge n=1$. Sinon, il n'y a pas d'inverse.
+\item On trouve une relation de Bézout $au+nv=1$ en remontant l'algorithme d'Euclide (méthode~M\ref{me:R34}).
+\item Alors $au\equiv1\ [n]$ : $u$ est un inverse de $a$ modulo $n$.
+\end{enumerate}
+Si $n$ est petit, on peut aussi trouver un inverse par quelques essais.
+\end{methode}
+
+% [R131]
+\begin{methode}{Résoudre \texorpdfstring{$ax\equiv b\ [n]$}{ax congru à b modulo n}}{R131}
+\seraccrocheA{V.B.2}
+\Pour résoudre l'équation $ax\equiv b\ [n]$ d'inconnue $x\in\Z$ :
+\begin{enumerate}
+\item On calcule $d=a\wedge n$. Si $d\nmid b$, il n'y a pas de solution.
+\item Sinon, on écrit l'équation sous la forme $ax-nk=b$ avec $k\in\Z$, et l'on divise par $d$ : $a'x-n'k=b'$, avec $a'\wedge n'=1$.
+\item On cherche une solution particulière $(x_0,k_0)$, à la main ou en remontant l'algorithme d'Euclide.
+\item On soustrait, puis on applique le lemme de Gauss : $x=x_0+\ell n'$, avec $\ell\in\Z$. La valeur de $k$ ne sert pas.
+\item On regroupe les solutions en $d$ classes modulo $n$ : $x_0$, $x_0+n'$, …, $x_0+(d-1)n'$.
+\end{enumerate}
+Il vaut mieux refaire ces calculs que retenir la formule.
+\end{methode}

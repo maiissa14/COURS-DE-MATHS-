@@ -1,0 +1,163 @@
+\section{PGCD et théorème de Bézout}
+
+Cette partie définit le plus grand commun diviseur de deux entiers, le calcule par l'algorithme d'Euclide, puis l'exprime comme combinaison de ces deux entiers. Elle se termine par le cas de plusieurs entiers.
+
+\subsection{PGCD de deux entiers}
+\subsubsection{Définition}
+
+% [R16]
+Soit $a$ et $b$ deux entiers relatifs non tous les deux nuls. L'ensemble $\mathcal{D}(a)\cap\mathcal{D}(b)$ des diviseurs communs à $a$ et $b$ est une partie de $\Z$ non vide, car elle contient $1$. Elle est majorée par $\max(|a|,|b|)$, et même par $\min(|a|,|b|)$ si $a$ et $b$ sont tous les deux non nuls (propriété~\ref{e:R4}). Elle possède donc un plus grand élément, supérieur ou égal à $1$.
+
+% [R17]
+\begin{defn}{PGCD de deux entiers}{R17}
+Soit $a$ et $b$ deux entiers relatifs \textbf{non tous les deux nuls}. On appelle \textbf{PGCD} (plus grand commun diviseur) de $a$ et $b$, et l'on note $a\wedge b$ ou $\operatorname{pgcd}(a,b)$, le plus grand des diviseurs communs à $a$ et $b$ :
+\[a\wedge b=\max\bigl(\mathcal{D}(a)\cap\mathcal{D}(b)\bigr).\]
+Comme un entier a les mêmes diviseurs que son opposé, on a $a\wedge b=|a|\wedge|b|$ : on peut toujours se ramener à des entiers naturels.
+\end{defn}
+
+% [R18]
+\begin{encadre}{Remarque}
+Deux entiers non tous les deux nuls ont toujours un PGCD supérieur ou égal à $1$. De plus, $a\wedge b=b\wedge a$.
+\end{encadre}
+% [R19]
+\renvoiexemple{R19}{premiers calculs de PGCD et cas particuliers}
+
+% [R20]
+\begin{encadre}{Notation}
+Si $a=b=0$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\Z=\mathcal{D}(0)$, qui n'a pas de plus grand élément. On pose, par convention, $0\wedge0=0$. L'égalité $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$, établie au théorème~\ref{e:R26}, est alors vraie dans tous les cas.
+\end{encadre}
+
+\subsubsection{Algorithme d'Euclide}
+
+% [R21]
+\begin{lemme}{Lemme de l'algorithme d'Euclide}{R21}
+Soit $(a,b,q,r)\in\Z^4$ tel que $a=bq+r$. Alors
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(b)\cap\mathcal{D}(r)\qquad\text{et, en particulier,}\qquad a\wedge b=b\wedge r.\]
+C'est vrai pour \textbf{tout} entier $q$ : $a\wedge b=b\wedge(a-bq)$. Lorsque $b\in\N^*$, on choisit pour $q$ le quotient de la division euclidienne de $a$ par $b$, afin que l'algorithme soit rapide.
+\end{lemme}
+\principe{montrer les deux inclusions, à l'aide de $a=bq+r$ et de $r=a-bq$.}
+\renvoipreuve{R21}
+
+% [R22]
+L'\textbf{algorithme d'Euclide} calcule un PGCD en répétant ce lemme : tant que $b\neq0$, on remplace $(a,b)$ par $(b,r)$, où $r$ est le reste de la division euclidienne de $a$ par $b$. Le PGCD est \textbf{le dernier reste non nul}.
+\renvoimethode{R22}{calculer un PGCD par l'algorithme d'Euclide}
+% [R24]
+\renvoiexemple{R24}{PGCD de $782$ et $221$}
+% [R25]
+\renvoiexemple{R25}{PGCD de $600$ et $124$, puis de $9945$ et $3003$}
+
+% [R23]
+\begin{encadre}{Remarque}
+On applique l'algorithme à deux entiers naturels $a$ et $b$.
+\begin{itemize}
+\item \textbf{Terminaison.} À chaque étape, le nouveau reste est strictement inférieur au \textbf{diviseur}, c'est-à-dire au reste précédent. \corrsource{} Les restes forment donc une suite strictement décroissante d'entiers naturels : $b>r_1>r_2>\dots\geq0$. Une telle suite atteint $0$, et l'algorithme se termine.
+\item Si $b=0$, on n'effectue aucune division, et le résultat obtenu est bien $a=a\wedge0$.
+\item Si $a<b$, la première division a pour reste $a$ : l'algorithme commence par échanger $a$ et $b$. Ensuite, on a toujours $a>b$.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{PGCD et divisibilité}
+
+% [R26]
+\begin{thm}{Caractérisation du PGCD par la divisibilité}{R26}
+Soit $(a,b)\in\Z^2$ et $d=a\wedge b$. Alors $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire
+\[\forall n\in\Z\qquad(n\mid a\ \text{ et }\ n\mid b)\iff n\mid d.\tag{$*$}\]
+De plus, le PGCD de $a$ et $b$ est le \textbf{seul} entier naturel $d$ qui vérifie $(*)$.
+
+En particulier, tout diviseur commun à $a$ et $b$ divise $a\wedge b$. Par exemple, $4\mid16$ et $4\mid24$, donc $4$ divise $16\wedge24$, qui vaut $8$.
+\end{thm}
+\principe{se ramener à $a$ et $b$ naturels, puis montrer par récurrence forte sur $b$ la propriété « pour tout $a$, $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$ », en utilisant la division euclidienne de $a$ par $b$ et le lemme~\ref{e:R21}.}
+% [R26,R27]
+\renvoipreuve{R26}
+% [R28]
+\renvoimethode{R28}{déterminer un PGCD par un diviseur commun}
+
+% [R29]
+\begin{encadre}{Remarque}
+Soit $a$ et $b$ deux entiers naturels non tous les deux nuls. Leur PGCD est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)\cap\N$ à la fois pour l'ordre naturel $\leq$, par définition, et pour la relation de divisibilité, d'après le théorème~\ref{e:R26}.
+
+Lorsque $a=b=0$, il n'existe pas de plus grand diviseur commun pour l'ordre naturel, mais $0$ est bien le plus grand pour la divisibilité, car tout entier divise $0$. La convention $0\wedge0=0$ prend alors tout son sens.
+\end{encadre}
+
+% [R30]
+\begin{prop}{Homogénéité du PGCD}{R30}
+Soit $(a,b)\in\Z^2$ et $k\in\N^*$. Alors $(ka)\wedge(kb)=k(a\wedge b)$.
+\end{prop}
+\principe{$k$ divise $(ka)\wedge(kb)$, que l'on écrit $kd$ avec $d\in\N$. On vérifie que $d$ divise $a$ et $b$, puis que tout diviseur commun à $a$ et $b$ divise $d$.}
+\renvoipreuve{R30}
+
+\subsection{Théorème de Bézout}
+\subsubsection{Coefficients de Bézout}
+
+% [R31]
+\begin{thm}{Théorème de Bézout (hors programme PTSI et PT)}{R31}
+Soit $(a,b)\in\Z^2$. Il existe $(u,v)\in\Z^2$ tel que
+\[au+bv=a\wedge b.\]
+Un tel couple $(u,v)$ est appelé un \textbf{couple de coefficients de Bézout} de $a$ et $b$.
+\end{thm}
+\principe{se ramener à $a$ et $b$ naturels, puis raisonner par récurrence forte sur $b$. Si $a=bq+r$ et si $bu'+rv'=d$, on remplace $r$ par $a-bq$.}
+\renvoipreuve{R31}
+
+% [R32]
+\begin{encadre}{Remarque}
+Un couple de coefficients de Bézout n'est pas unique. Si $(u,v)$ en est un, alors $(u-b,v+a)$ en est un aussi, car $a(u-b)+b(v+a)=au+bv$, et il est différent du premier dès que $(a,b)\neq(0,0)$.
+\end{encadre}
+
+% [R33]
+\begin{encadre}{Mise en garde}
+Si l'on trouve deux entiers $u'$ et $v'$ tels que $au'+bv'=d$, on ne peut pas en déduire que $d=a\wedge b$. On sait seulement que $a\wedge b$ divise $d$. Par exemple, pour $a=12$ et $b=8$, on a $12\times1+8\times3=36$, et pourtant $12\wedge8=4$.
+\end{encadre}
+
+\subsubsection{Calcul des coefficients}
+
+% [R34]
+D'après la preuve du théorème~\ref{e:R31}, un couple de coefficients de Bézout de $b$ et $r$, avec $a=bq+r$, donne un couple de coefficients de Bézout de $a$ et $b$. Il suffit donc de \textbf{remonter} les calculs de l'algorithme d'Euclide en partant de la fin.
+\renvoimethode{R34}{remonter l'algorithme d'Euclide}
+% [R35]
+\renvoiexemple{R35}{coefficients de Bézout de $19$ et $7$}
+% [R36]
+\renvoiexemple{R36}{coefficients de Bézout de $600$ et $124$}
+% [R37]
+\renvoiexemple{R37}{coefficients de Bézout de $9945$ et $3003$}
+
+\subsection{PGCD d'un nombre fini d'entiers}
+\subsubsection{Définition et caractérisation}
+
+% [R38]
+\begin{defn}{PGCD d'une famille finie d'entiers (hors programme PTSI et PT)}{R38}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. On appelle \textbf{PGCD} de $a_1,\dots,a_k$ le plus grand diviseur positif commun à tous les $a_i$.
+\end{defn}
+
+% [R39]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Ce PGCD existe : l'ensemble des diviseurs positifs communs à tous les $a_i$ est non vide, car il contient $1$, et il est majoré par $\max(|a_1|,\dots,|a_k|)$, car l'un au moins des $a_i$ est non nul.
+\item Si $k=1$, le PGCD est $|a_1|$.
+\item Si l'un des $a_i$ est nul, on peut le supprimer de la famille sans changer le PGCD, puisque tout entier divise $0$. On peut donc se limiter au cas où tous les $a_i$ sont non nuls.
+\end{itemize}
+\end{encadre}
+
+% [R40]
+\begin{prop}{Diviseurs communs d'une famille finie (hors programme PTSI et PT)}{R40}
+Soit $k\in\N^*$, $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur PGCD. Alors
+\[\mathcal{D}(d)=\bigcap_{i=1}^k\mathcal{D}(a_i).\]
+\end{prop}
+\principe{se ramener à des entiers tous non nuls, puis raisonner par récurrence sur $k$, en montrant que le PGCD de $(a_1,\dots,a_{k+1})$ est $d'\wedge a_{k+1}$, où $d'$ est le PGCD de $(a_1,\dots,a_k)$.}
+\renvoipreuve{R40}
+
+% [R41]
+\begin{propriete}{Notation et calcul par récurrence (hors programme PTSI et PT)}{R41}
+Le PGCD de $a_1,\dots,a_k$ est noté $a_1\wedge\dots\wedge a_k$ ou $\displaystyle\bigwedge_{i=1}^ka_i$. Si $a_1,\dots,a_{k+1}$ sont tous non nuls, alors
+\[a_1\wedge\dots\wedge a_{k+1}=(a_1\wedge\dots\wedge a_k)\wedge a_{k+1},\]
+ce qui permet de calculer un PGCD de proche en proche. Cette égalité est établie dans la preuve de la proposition~\ref{e:R40}.
+\end{propriete}
+
+\subsubsection{Relation de Bézout}
+
+% [R42]
+\begin{prop}{Relation de Bézout pour une famille finie (hors programme PTSI et PT)}{R42}
+Soit $k\in\N^*$, $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur PGCD. Il existe $(u_1,\dots,u_k)\in\Z^k$ tel que
+\[d=a_1u_1+\dots+a_ku_k.\]
+\end{prop}
+\principe{raisonner par récurrence sur $k$, en utilisant $(a_1\wedge\dots\wedge a_k)\wedge a_{k+1}=a_1\wedge\dots\wedge a_{k+1}$ et le théorème de Bézout pour deux entiers.}
+\renvoipreuve{R42}

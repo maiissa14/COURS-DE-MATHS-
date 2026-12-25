@@ -1,0 +1,92 @@
+\partieannexe{II}{PGCD et théorème de Bézout}
+
+% [R19]
+\exemple{Premiers calculs de PGCD et cas particuliers}{R19}
+\begin{itemize}
+\item L'ensemble des diviseurs positifs de $12$ est $\{1,2,3,4,6,12\}$, et celui de $15$ est $\{1,3,5,15\}$. Les seuls diviseurs positifs communs à $12$ et $15$ sont donc $1$ et $3$, et $12\wedge15=3$.
+\item De même, $21\wedge14=7$, $12\wedge32=4$ et $21\wedge26=1$.
+\item Pour tout $a\in\N$, on a $a\wedge0=a$ : si $a\neq0$, l'entier $a$ est le plus grand diviseur de $a$, et il divise aussi $0$ ; si $a=0$, c'est la convention.
+\item Pour tout $a\in\N$, on a $a\wedge1=1$, car les seuls diviseurs de $1$ sont $1$ et $-1$.
+\item Pour tout $a\in\N$ et tout $k\in\Z$, on a $a\wedge(ka)=a$ : si $a\neq0$, l'entier $a$ est le plus grand diviseur de $a$, et il divise aussi $ka$ ; si $a=0$, c'est la convention.
+\end{itemize}
+
+% [R24]
+\exemple{PGCD de $782$ et $221$}{R24}
+Les divisions euclidiennes successives sont
+\[\begin{aligned}
+782&=3\times221+119,\\
+221&=1\times119+102,\\
+119&=1\times102+17,\\
+102&=6\times17+0.
+\end{aligned}\]
+On en déduit
+\[782\wedge221=221\wedge119=119\wedge102=102\wedge17=17\wedge0=17.\]
+
+% [R25]
+\exemple{PGCD de $600$ et $124$, puis de $9945$ et $3003$}{R25}
+\[\begin{aligned}
+600&=124\times4+104\\
+124&=104\times1+20\\
+104&=20\times5+4\\
+20&=4\times5+0
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+9945&=3003\times3+936\\
+3003&=936\times3+195\\
+936&=195\times4+156\\
+195&=156\times1+39\\
+156&=39\times4+0
+\end{aligned}\]
+Le PGCD est le dernier reste non nul. Donc $600\wedge124=4$ et $9945\wedge3003=39$.
+
+% [R35]
+\exemple{Coefficients de Bézout de $19$ et $7$}{R35}
+On pose $a=19$ et $b=7$.
+\begin{itemize}
+\item La première division euclidienne s'écrit $a=bq_1+c$, avec $q_1=2$ et $c=5$.
+\item La deuxième s'écrit $b=cq_2+d$, avec $q_2=1$ et $d=2$.
+\item La troisième s'écrit $c=dq_3+e$, avec $q_3=2$ et $e=1$.
+\end{itemize}
+La division suivante, $2=2\times1+0$, a un reste nul, donc $19\wedge7=1$. On remonte les calculs.
+\begin{itemize}
+\item On a $1=c-2d$.
+\item Or $d=b-c$, donc $1=c-2(b-c)=-2b+3c$.
+\item Enfin $c=a-2b$, donc $1=-2b+3(a-2b)=3a-8b$.
+\end{itemize}
+En présentation condensée, la colonne de gauche se lit de haut en bas, et celle de droite de bas en haut. À droite, on remplace l'entier encadré par sa valeur tirée de la ligne de gauche.
+\[\begin{aligned}
+19&=2\times7+\boxed5\\
+7&=1\times5+\boxed2\\
+5&=2\times2+1
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+1&=3\times19-8\times7\\
+1&=-2\times7+3\times\boxed5\\
+1&=1\times5-2\times\boxed2
+\end{aligned}\]
+Vérification : $3\times19-8\times7=57-56=1$.
+
+% [R36]
+\exemple{Coefficients de Bézout de $600$ et $124$}{R36}
+On reprend les divisions de l'exemple précédent (page~\pageref{ex:R25}), qui donnent $600\wedge124=4$. On part de la dernière ligne dont le reste est non nul, puis on remplace le reste de la ligne précédente, et ainsi de suite :
+\[\begin{aligned}
+4&=104-20\times5\\
+&=104-(124-104\times1)\times5\\
+&=124\times(-5)+104\times6\\
+&=124\times(-5)+(600-124\times4)\times6\\
+&=600\times6+124\times(-29).
+\end{aligned}\]
+Le couple $(u,v)=(6,-29)$ convient. Vérification : $600\times6+124\times(-29)=3600-3596=4$.
+
+% [R37]
+\exemple{Coefficients de Bézout de $9945$ et $3003$}{R37}
+On a $9945\wedge3003=39$ (page~\pageref{ex:R25}). On remonte les divisions :
+\[\begin{aligned}
+39&=195-156\times1\\
+&=195-(936-195\times4)=936\times(-1)+195\times5\\
+&=936\times(-1)+(3003-936\times3)\times5=3003\times5+936\times(-16)\\
+&=3003\times5+(9945-3003\times3)\times(-16)=9945\times(-16)+3003\times53.
+\end{aligned}\]
+Vérification : $9945\times(-16)+3003\times53=-159\,120+159\,159=39$.

@@ -1,0 +1,40 @@
+\partieannexe{III}{Entiers premiers entre eux, lemme de Gauss et PPCM}
+
+% [R49]
+\begin{methode}{Se ramener à des entiers premiers entre eux}{R49}
+\seraccrocheA{III.A.2}
+\Pour ramener un problème sur deux entiers $a$ et $b$ non tous les deux nuls à deux entiers premiers entre eux :
+\begin{enumerate}
+\item On calcule $d=a\wedge b$.
+\item On pose $a'=\dfrac ad$ et $b'=\dfrac bd$. Ce sont des entiers premiers entre eux (proposition~\ref{e:R47}).
+\item On remplace $a$ par $da'$ et $b$ par $db'$, puis on simplifie par $d$. On peut alors appliquer le lemme de Gauss à $a'$ et $b'$.
+\end{enumerate}
+\end{methode}
+
+% [R62]
+\begin{methode}{Résoudre \texorpdfstring{$ax+by=c$ dans $\Z^2$}{ax + by = c}}{R62}
+\seraccrocheA{III.B.3}
+\Pour résoudre l'équation $ax+by=c$ d'inconnue $(x,y)\in\Z^2$, avec $a$ et $b$ non nuls :
+\begin{enumerate}
+\item \textbf{Existence.} On calcule $d=a\wedge b$ par l'algorithme d'Euclide. Si $d\nmid c$, il n'y a pas de solution, et l'on s'arrête.
+\item \textbf{Solution particulière.} On remonte l'algorithme d'Euclide pour obtenir $au+bv=d$. On multiplie par $\dfrac cd$ : on obtient $(x_0,y_0)=\left(\dfrac cdu,\dfrac cdv\right)$.
+\item \textbf{Toutes les solutions.} On écrit $ax+by=c$ et $ax_0+by_0=c$, on soustrait, puis on \textbf{simplifie par} $d$ :
+\[a'(x-x_0)=-b'(y-y_0)\qquad\text{avec }a'\wedge b'=1.\]
+Sans cette simplification, le lemme de Gauss ne s'applique pas, et la suite serait fausse.
+\item Le lemme de Gauss donne $a'\mid y-y_0$, donc $y=y_0+a'k$ avec $k\in\Z$. On reporte dans l'égalité précédente : $x=x_0-b'k$, avec \textbf{le même} $k$.
+\item On vérifie que ces couples sont solutions, puis on conclut. On teste une valeur de $k$ au hasard.
+\end{enumerate}
+Il vaut mieux refaire ces étapes à chaque fois que retenir la formule.
+\end{methode}
+
+% [R70]
+\begin{methode}{Déterminer un PPCM par un multiple commun}{R70}
+\seraccrocheA{III.C.2}
+\Pour montrer qu'un entier naturel $m$ est le PPCM de deux entiers non nuls $a$ et $b$ :
+\begin{enumerate}
+\item On vérifie que $m$ est un multiple de $a$ et de $b$.
+\item On montre que tout multiple commun à $a$ et $b$ est un multiple de $m$ :
+\[\forall n\in\N\qquad(a\mid n\ \text{ et }\ b\mid n)\Longrightarrow m\mid n.\]
+\end{enumerate}
+L'implication réciproque est alors automatique, car $a$ et $b$ divisent $m$.
+\end{methode}

@@ -1,0 +1,182 @@
+\section{Congruences}
+
+Cette partie introduit le calcul modulo $n$, qui ne retient des entiers que leur reste dans la division par $n$. Elle l'applique aux critères de divisibilité, aux équations et au petit théorème de Fermat.
+
+\subsection{Congruence modulo \texorpdfstring{$n$}{n}}
+\subsubsection{Définition et classes}
+
+% [R112]
+\begin{defn}{Congruence modulo \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}{R112}
+Soit $n\in\Z$ et $(a,b)\in\Z^2$. On dit que $a$ est \textbf{congru} à $b$ \textbf{modulo} $n$, et l'on note $a\equiv b\ [n]$ ou $a\equiv b\pmod n$, lorsque $n$ divise $b-a$, c'est-à-dire lorsqu'il existe $k\in\Z$ tel que
+\[b=a+kn.\]
+En particulier, $a\equiv0\ [n]$ si, et seulement si, $n\mid a$.
+\end{defn}
+% [R116]
+\renvoiexemple{R116}{premiers exemples de congruences}
+
+% [R112]
+\begin{encadre}{Remarque}
+Les congruences modulo $n$ et modulo $-n$ sont identiques, car $n$ et $-n$ ont les mêmes multiples. Dans la suite, on suppose donc $n\in\N$.
+\end{encadre}
+
+% [R113]
+\begin{prop}{Relation d'équivalence (hors programme PTSI et PT)}{R113}
+Soit $n\in\N$. La congruence modulo $n$ est une relation d'équivalence sur $\Z$. Pour tout $(a,b,c)\in\Z^3$ :
+\begin{itemize}
+\item \textbf{réflexivité} : $a\equiv a\ [n]$ ;
+\item \textbf{symétrie} : si $a\equiv b\ [n]$, alors $b\equiv a\ [n]$ ;
+\item \textbf{transitivité} : si $a\equiv b\ [n]$ et $b\equiv c\ [n]$, alors $a\equiv c\ [n]$.
+\end{itemize}
+\end{prop}
+\principe{revenir à la définition.}
+\renvoipreuve{R113}
+
+% [R114]
+\begin{encadre}{Vocabulaire}
+Les classes d'équivalence de cette relation sont appelées \textbf{classes de congruence modulo} $n$. La classe de $a\in\Z$, parfois notée $\overline a$, est l'ensemble $\{a+kn\mid k\in\Z\}$ des entiers congrus à $a$ modulo $n$. On a $\overline a=\overline b$ si, et seulement si, $a\equiv b\ [n]$.
+\end{encadre}
+
+% [R115]
+\begin{prop}{Représentant entre $0$ et \texorpdfstring{$n-1$}{n-1} (hors programme PTSI et PT)}{R115}
+Soit $n\in\N^*$. Pour tout $a\in\Z$, il existe un \textbf{unique} entier $r\in\intn{0}{n-1}$ tel que $a\equiv r\ [n]$ : c'est le reste de la division euclidienne de $a$ par $n$.
+
+Il existe donc exactement $n$ classes de congruence modulo $n$.
+\end{prop}
+\principe{c'est le théorème de la division euclidienne.}
+\renvoipreuve{R115}
+
+\subsubsection{Compatibilité avec les opérations}
+
+% [R117]
+\begin{prop}{Compatibilité avec la somme et le produit (hors programme PTSI et PT)}{R117}
+Soit $n\in\N$ et $(a,b,a',b')\in\Z^4$. Si $a\equiv a'\ [n]$ et $b\equiv b'\ [n]$, alors
+\[a+b\equiv a'+b'\ [n]\qquad\text{et}\qquad ab\equiv a'b'\ [n].\]
+\end{prop}
+\principe{écrire $a'b'-ab=a'(b'-b)+(a'-a)b$.}
+% [R117,R119]
+\renvoipreuve{R117}
+
+% [R118]
+\begin{corol}{Puissances et congruences (hors programme PTSI et PT)}{R118}
+Soit $n\in\N$ et $(a,b)\in\Z^2$. Si $a\equiv b\ [n]$, alors, pour tout $k\in\N$, $a^k\equiv b^k\ [n]$.
+\end{corol}
+\principe{raisonner par récurrence sur $k$, à l'aide de la compatibilité avec le produit.}
+\renvoipreuve{R118}
+
+\subsubsection{Calculs de restes}
+
+% [R120]
+\begin{prop}{Critère de divisibilité par 9}{R120}
+Soit $N\in\N$, d'écriture décimale $\overline{a_k\dots a_1a_0}$, c'est-à-dire $N=a_0+10a_1+\dots+10^ka_k$. Alors $N\equiv a_0+a_1+\dots+a_k\ [9]$.
+
+En particulier, $N$ est divisible par $9$ si, et seulement si, la somme de ses chiffres est divisible par $9$.
+\end{prop}
+\principe{$10\equiv1\ [9]$, donc $10^i\equiv1\ [9]$ pour tout $i\in\N$.}
+\renvoipreuve{R120}
+% [R121]
+\renvoiexemple{R121}{$488\,889$ est divisible par $9$}
+
+% [R122]
+\renvoimethode{R122}{calculer une puissance modulo $n$}
+% [R123]
+\renvoiexemple{R123}{reste de la division de $2^{21}$ par $37$}
+
+\subsection{Inverse et équations modulo \texorpdfstring{$n$}{n}}
+\subsubsection{Inverse modulo \texorpdfstring{$n$}{n}}
+
+% [R124]
+\begin{defn}{Inverse modulo \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}{R124}
+Soit $(a,b)\in\Z^2$ et $n\in\N^*$. On dit que $b$ est un \textbf{inverse} de $a$ \textbf{modulo} $n$ lorsque $ab\equiv1\ [n]$.
+\end{defn}
+
+% [R125]
+\begin{prop}{Existence d'un inverse modulo \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}{R125}
+Soit $(a,n)\in\Z\times\N^*$. L'entier $a$ admet un inverse modulo $n$ si, et seulement si, $a\wedge n=1$.
+\end{prop}
+\principe{$ab\equiv1\ [n]$ signifie qu'il existe $q\in\Z$ tel que $ab=1+nq$ : c'est une identité de Bézout.}
+\renvoipreuve{R125}
+% [R126]
+\renvoimethode{R126}{trouver un inverse modulo $n$}
+
+\subsubsection{Équation \texorpdfstring{$ax\equiv b\ [n]$}{ax congru à b modulo n}}
+
+% [R127]
+\begin{prop}{Équation avec un coefficient inversible (hors programme PTSI et PT)}{R127}
+Soit $(a,b,c)\in\Z^3$ et $n\in\N^*$. On suppose que $b$ est un inverse de $a$ modulo $n$. Alors
+\[\forall x\in\Z\qquad ax\equiv c\ [n]\iff x\equiv bc\ [n].\]
+\end{prop}
+\principe{multiplier par $b$ dans un sens, par $a$ dans l'autre.}
+\renvoipreuve{R127}
+
+% [R128]
+\begin{encadre}{Remarque}
+Ainsi, \textbf{si $a\wedge n=1$}, l'équation $ax\equiv c\ [n]$ d'inconnue $x\in\Z$ admet une unique solution modulo $n$, c'est-à-dire une seule classe de solutions.
+\end{encadre}
+% [R129]
+\renvoiexemple{R129}{équation $3x\equiv2\ [7]$}
+
+% [R130]
+\begin{prop}{Équation \texorpdfstring{$ax\equiv b\ [n]$}{ax congru à b modulo n}, cas général (hors programme PTSI et PT)}{R130}
+Soit $(a,b)\in\Z^2$, $n\in\N^*$ et $d=a\wedge n$. On considère l'équation $ax\equiv b\ [n]$ d'inconnue $x\in\Z$.
+\begin{enumerate}
+\item Elle admet des solutions si, et seulement si, $d\mid b$.
+\item Dans ce cas, si $x_0$ est une solution, les solutions sont exactement les entiers
+\[x=x_0+\ell\,\frac nd,\qquad\ell\in\Z.\]
+Elles forment exactement $d$ classes de congruence modulo $n$.
+\end{enumerate}
+\end{prop}
+\principe{l'équation équivaut à l'existence de $k\in\Z$ tel que $ax-kn=b$ : c'est une équation étudiée à la proposition~\ref{e:R61}.}
+\renvoipreuve{R130}
+% [R131]
+\renvoimethode{R131}{résoudre $ax\equiv b\ [n]$}
+% [R132]
+\renvoiexemple{R132}{équation $9x\equiv6\ [24]$}
+
+\subsection{Petit théorème de Fermat}
+\subsubsection{Coefficients binomiaux modulo \texorpdfstring{$p$}{p}}
+
+% [R133]
+\begin{lemme}{Coefficients binomiaux divisibles par \texorpdfstring{$p$}{p} (hors programme PTSI et PT)}{R133}
+Soit $p$ un nombre premier. Pour tout $k\in\intn{1}{p-1}$, $p$ divise $\dbinom pk$, c'est-à-dire $\dbinom pk\equiv0\ [p]$.
+\end{lemme}
+\principe{exploiter la relation $k\binom pk=p\binom{p-1}{k-1}$ et le lemme de Gauss.}
+% [R133,R134]
+\renvoipreuve{R133}
+
+% [R135]
+\begin{prop}{Puissance \texorpdfstring{$p$}{p}-ième d'une somme (hors programme PTSI et PT)}{R135}
+Soit $p$ un nombre premier. Pour tout $(a,b)\in\Z^2$, $(a+b)^p\equiv a^p+b^p\ [p]$.
+\end{prop}
+\principe{appliquer la formule du binôme de Newton et le lemme~\ref{e:R133}.}
+\renvoipreuve{R135}
+
+\subsubsection{Théorème et corollaire}
+
+% [R136]
+\begin{thm}{Petit théorème de Fermat (hors programme PTSI et PT)}{R136}
+Soit $p$ un nombre \textbf{premier}. Pour tout $a\in\Z$, $a^p\equiv a\ [p]$.
+\end{thm}
+\principe{se ramener à $a\in\N$, puis raisonner par récurrence, à l'aide de $(a+1)^p\equiv a^p+1\ [p]$.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{corol}{Forme avec l'exposant \texorpdfstring{$p-1$}{p-1} (hors programme PTSI et PT)}{R137}
+Soit $p$ un nombre \textbf{premier} et $a\in\Z$ un entier \textbf{non multiple de} $p$. Alors $a^{p-1}\equiv1\ [p]$.
+\end{corol}
+\principe{multiplier $a^p\equiv a\ [p]$ par un inverse de $a$ modulo $p$.}
+\renvoipreuve{R137}
+% [R138]
+\renvoiexemple{R138}{reste de la division de $14^{3141}$ par $17$}
+
+\subsubsection{Une application}
+
+% [R139]
+\begin{encadre}{Remarque}
+\textbf{L'arithmétique est au cœur du cryptage des communications.} Pour crypter un message, on commence par le transformer en un ou plusieurs nombres. Le codage et le décodage font appel à plusieurs notions de ce chapitre.
+\begin{itemize}
+\item On choisit deux nombres premiers $p$ et $q$, que l'on garde secrets, et l'on pose $n=pq$. Même si l'on connaît $n$, il est très difficile de retrouver $p$ et $q$, qui ont des centaines de chiffres.
+\item La clé secrète et la clé publique se calculent à l'aide de l'algorithme d'Euclide et des coefficients de Bézout.
+\item Les calculs de cryptage se font modulo $n$.
+\item Le décodage fonctionne grâce à une variante du petit théorème de Fermat.
+\end{itemize}
+\end{encadre}

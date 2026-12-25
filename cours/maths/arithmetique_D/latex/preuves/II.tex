@@ -1,0 +1,88 @@
+\partieannexe{II}{PGCD et théorème de Bézout}
+
+% [R21]
+\preuve{Lemme~\ref{e:R21}}{R21}
+\begin{itemize}
+\item Soit $n\in\mathcal{D}(b)\cap\mathcal{D}(r)$. Alors $n$ divise $bq+r=a$ (proposition~\ref{e:R9}), et $n$ divise $b$. Donc $n\in\mathcal{D}(a)\cap\mathcal{D}(b)$.
+\item Soit $n\in\mathcal{D}(a)\cap\mathcal{D}(b)$. Alors $n$ divise $a-bq=r$ (proposition~\ref{e:R9}), et $n$ divise $b$. Donc $n\in\mathcal{D}(b)\cap\mathcal{D}(r)$.
+\end{itemize}
+Les deux ensembles sont donc égaux. Si $(a,b)\neq(0,0)$, alors $(b,r)\neq(0,0)$, car $b=r=0$ entraînerait $a=0$. Les deux PGCD sont donc les plus grands éléments de deux ensembles égaux, et $a\wedge b=b\wedge r$. Si $a=b=0$, alors $r=0$, et $a\wedge b=0=b\wedge r$ par convention.
+\finpreuve
+
+% [R26]
+\preuve{Théorème~\ref{e:R26}}{R26}
+\textbf{Première preuve.} Comme $\mathcal{D}(a)=\mathcal{D}(|a|)$, $\mathcal{D}(b)=\mathcal{D}(|b|)$ et $a\wedge b=|a|\wedge|b|$, il suffit de traiter le cas où $a$ et $b$ sont des entiers naturels.
+
+\textit{Égalité des ensembles.} Pour tout $b\in\N$, on note $H_b$ la propriété : « pour tout $a\in\N$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$ ». On raisonne par récurrence forte.
+\begin{itemize}
+\item \textit{Cas $b=0$.} Soit $a\in\N$. On a $a\wedge0=a$ : si $a\neq0$, car $a$ est le plus grand diviseur de $a$ et divise $0$ ; si $a=0$, par convention. Donc $\mathcal{D}(a)\cap\mathcal{D}(0)=\mathcal{D}(a)\cap\Z=\mathcal{D}(a)=\mathcal{D}(a\wedge0)$, ce qui prouve $H_0$.
+\item \textit{Hérédité.} Soit $b\in\N^*$. On suppose $H_r$ vraie pour tout $r\in\N$ tel que $r<b$. Soit $a\in\N$. La division euclidienne de $a$ par $b$ s'écrit $a=bq+r$ avec $0\leq r<b$. En appliquant $H_r$ à l'entier $b$, on a $\mathcal{D}(b)\cap\mathcal{D}(r)=\mathcal{D}(b\wedge r)$. Le lemme~\ref{e:R21} donne alors
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(b)\cap\mathcal{D}(r)=\mathcal{D}(b\wedge r)=\mathcal{D}(a\wedge b).\]
+Donc $H_b$ est vraie.
+\end{itemize}
+Par récurrence forte, $H_b$ est vraie pour tout $b\in\N$.
+
+\textit{Unicité.} Soit $d$ et $d'$ deux entiers naturels qui vérifient $(*)$. Puisque $d\mid d$, la propriété $(*)$ pour $d$ donne $d\mid a$ et $d\mid b$. La propriété $(*)$ pour $d'$ donne alors $d\mid d'$. En échangeant les rôles de $d$ et $d'$, on obtient $d'\mid d$. Donc $d$ et $d'$ sont associés, et ils sont égaux puisqu'ils sont positifs (proposition~\ref{e:R7}).
+\finpreuve
+
+% [R27]
+\textbf{Deuxième preuve de l'équivalence $(*)$, par le théorème de Bézout.} Cette preuve est possible car celle du théorème~\ref{e:R31} n'utilise que le lemme~\ref{e:R21}. Soit $d=a\wedge b$ et $n\in\Z$.
+\begin{itemize}
+\item Supposons $n\mid a$ et $n\mid b$. D'après le théorème~\ref{e:R31}, il existe $(u,v)\in\Z^2$ tel que $au+bv=d$. Or $n\mid au$ et $n\mid bv$, donc $n\mid au+bv=d$.
+\item Réciproquement, supposons $n\mid d$. Comme $d\mid a$ et $d\mid b$, on a $n\mid a$ et $n\mid b$ par transitivité (propriété~\ref{e:R6}).
+\end{itemize}
+\finpreuve
+
+% [R30]
+\preuve{Proposition~\ref{e:R30}}{R30}
+Si $a=b=0$, les deux membres sont nuls. On suppose désormais $(a,b)\neq(0,0)$.
+\begin{itemize}
+\item L'entier $k$ divise $ka$ et $kb$, donc il divise leur PGCD (théorème~\ref{e:R26}). Comme $k>0$ et $(ka)\wedge(kb)>0$, il existe $d\in\N^*$ tel que $(ka)\wedge(kb)=kd$.
+\item L'entier $kd$ divise $ka$ et $kb$, et $k\neq0$. D'après la proposition~\ref{e:R9}, $d$ divise $a$ et $b$.
+\item Soit $n$ un diviseur commun à $a$ et $b$. Alors $kn$ divise $ka$ et $kb$, donc $kn$ divise leur PGCD $kd$ (théorème~\ref{e:R26}). Comme $k\neq0$, $n$ divise $d$ (proposition~\ref{e:R9}).
+\item Réciproquement, si $n\mid d$, alors $n$ divise $a$ et $b$, car $d$ divise $a$ et $b$.
+\end{itemize}
+L'entier naturel $d$ vérifie donc $(\forall n\in\Z,\ (n\mid a\text{ et }n\mid b)\iff n\mid d)$. D'après l'unicité dans le théorème~\ref{e:R26}, $d=a\wedge b$. Donc $(ka)\wedge(kb)=k(a\wedge b)$.
+\finpreuve
+
+% [R31]
+\preuve{Théorème~\ref{e:R31}}{R31}
+\textit{Réduction aux entiers naturels.} Il existe $\varepsilon$ et $\varepsilon'$ dans $\{-1,1\}$ tels que $|a|=\varepsilon a$ et $|b|=\varepsilon'b$. Si $|a|u+|b|v=|a|\wedge|b|$, alors $a(\varepsilon u)+b(\varepsilon'v)=a\wedge b$. Il suffit donc de traiter le cas où $a$ et $b$ sont des entiers naturels.
+
+Pour tout $b\in\N$, on note $H_b$ la propriété : « pour tout $a\in\N$, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b$ ». On raisonne par récurrence forte.
+\begin{itemize}
+\item $H_0$ est vraie : pour tout $a\in\N$, $a\times1+0\times0=a=a\wedge0$.
+\item Soit $b\in\N^*$. On suppose $H_r$ vraie pour tout $r\in\intn{0}{b-1}$. Soit $a\in\N$ et $d=a\wedge b$. La division euclidienne de $a$ par $b$ s'écrit $a=bq+r$ avec $0\leq r<b$. D'après le lemme~\ref{e:R21}, $d=b\wedge r$. La propriété $H_r$, appliquée à l'entier $b$, donne $(u',v')\in\Z^2$ tel que $bu'+rv'=d$. En remplaçant $r$ par $a-bq$, on obtient
+\[d=bu'+(a-bq)v'=av'+b(u'-qv').\]
+Donc $au+bv=d$ avec $u=v'$ et $v=u'-qv'$. Ainsi, $H_b$ est vraie.
+\end{itemize}
+Par récurrence forte, $H_b$ est vraie pour tout $b\in\N$.
+\finpreuve
+
+% [R40]
+\preuve{Proposition~\ref{e:R40}}{R40}
+Supprimer les $a_i$ nuls ne change ni le PGCD, ni l'intersection, car $\mathcal{D}(0)=\Z$. On peut donc supposer tous les $a_i$ non nuls. On raisonne par récurrence sur $k$.
+\begin{itemize}
+\item \textit{Cas $k=1$.} On a $d=|a_1|$, donc $\mathcal{D}(d)=\mathcal{D}(a_1)$.
+\item \textit{Hérédité.} Soit $k\in\N^*$. On suppose le résultat vrai pour toute famille de $k$ entiers non nuls. Soit $a_1,\dots,a_{k+1}$ des entiers non nuls, et $d'$ le PGCD de $a_1,\dots,a_k$. L'hypothèse de récurrence donne
+\[\mathcal{D}(d')=\mathcal{D}(a_1)\cap\dots\cap\mathcal{D}(a_k).\]
+D'après le théorème~\ref{e:R26}, $\mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(d')\cap\mathcal{D}(a_{k+1})$. Donc
+\[\mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(a_1)\cap\dots\cap\mathcal{D}(a_{k+1}).\]
+Comme $d'\wedge a_{k+1}$ est strictement positif, c'est le plus grand élément de $\mathcal{D}(d'\wedge a_{k+1})$ (propriété~\ref{e:R4}), donc de $\mathcal{D}(a_1)\cap\dots\cap\mathcal{D}(a_{k+1})$. Le PGCD $d$ de $a_1,\dots,a_{k+1}$ est donc $d=d'\wedge a_{k+1}$, et
+\[\mathcal{D}(d)=\bigcap_{i=1}^{k+1}\mathcal{D}(a_i).\]
+\end{itemize}
+Le résultat est donc vrai pour tout $k\in\N^*$. L'égalité $d=d'\wedge a_{k+1}$ est celle de la propriété~\ref{e:R41}.
+\finpreuve
+
+% [R42]
+\preuve{Proposition~\ref{e:R42}}{R42}
+Si certains $a_i$ sont nuls, on les supprime, puis on leur attribue le coefficient $u_i=0$. On peut donc supposer tous les $a_i$ non nuls. On raisonne par récurrence sur $k$.
+\begin{itemize}
+\item \textit{Cas $k=1$.} On a $d=|a_1|=a_1u_1$ avec $u_1=1$ si $a_1>0$, et $u_1=-1$ si $a_1<0$.
+\item \textit{Hérédité.} Soit $k\in\N^*$. On suppose le résultat vrai pour toute famille de $k$ entiers non nuls. Soit $a_1,\dots,a_{k+1}$ des entiers non nuls, et $d'$ le PGCD de $a_1,\dots,a_k$. Il existe des entiers $u'_1,\dots,u'_k$ tels que
+\[d'=a_1u'_1+\dots+a_ku'_k.\]
+D'autre part, $d=a_1\wedge\dots\wedge a_{k+1}=d'\wedge a_{k+1}$ (propriété~\ref{e:R41}). Le théorème de Bézout (théorème~\ref{e:R31}) donne $(v,u_{k+1})\in\Z^2$ tel que $d'v+a_{k+1}u_{k+1}=d$. En remplaçant $d'$, on obtient
+\[d=a_1u_1+\dots+a_{k+1}u_{k+1}\qquad\text{avec}\qquad\forall i\in\intn{1}{k}\quad u_i=u'_iv.\]
+\end{itemize}
+Le résultat est donc vrai pour tout $k\in\N^*$.
+\finpreuve

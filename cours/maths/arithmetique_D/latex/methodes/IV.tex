@@ -1,0 +1,53 @@
+\partieannexe{IV}{Nombres premiers}
+
+% [R77]
+\begin{methode}{Montrer qu'un entier est premier, ou qu'il ne l'est pas}{R77}
+\seraccrocheA{IV.A.1}
+\Pour montrer qu'un entier $p$ est premier, on vérifie que $p\geq2$ et que
+\[\forall(a,b)\in\N^2\qquad p=ab\Longrightarrow(a=1\ \text{ ou }\ b=1).\]
+\Pour montrer qu'un entier $n\geq2$ n'est pas premier, on utilise la négation : $n$ n'est pas premier si, et seulement si, il existe $(a,b)\in\intn{2}{n-1}^2$ tel que $n=ab$.
+\end{methode}
+
+% [R83]
+\begin{methode}{Tester si un entier est premier}{R83}
+\seraccrocheA{IV.A.3}
+\Pour savoir si un entier $n\geq2$ est premier :
+\begin{enumerate}
+\item On cherche les nombres premiers $p\leq\sqrt n$. Par exemple, pour $n\leq100$, il suffit de prendre $2$, $3$, $5$ et $7$.
+\item On teste si l'un d'eux divise $n$, avec $p\neq n$.
+\item Si oui, $n$ n'est pas premier. Si aucun ne divise $n$, alors $n$ est premier (propriété~\ref{e:R82}).
+\end{enumerate}
+\end{methode}
+
+% [R85]
+\begin{methode}{Crible d'Ératosthène}{R85}
+\seraccrocheA{IV.A.3}
+\Pour donner la liste des nombres premiers strictement inférieurs à un entier $n\geq3$ :
+\begin{enumerate}
+\item On écrit tous les entiers de $2$ à $n-1$.
+\item L'entier $p=2$ est premier : on barre tous ses multiples stricts.
+\item Le premier nombre non barré après $p$ est premier. On le note à nouveau $p$, et l'on barre tous ses multiples stricts.
+\item Tant qu'il reste un nombre non barré après $p$, on reprend à l'étape 3.
+\item Les nombres premiers strictement inférieurs à $n$ sont les nombres non barrés.
+\end{enumerate}
+\end{methode}
+
+% [R92]
+\begin{methode}{Montrer que des entiers sont premiers entre eux par leurs diviseurs premiers}{R92}
+\seraccrocheA{IV.A.4}
+\Pour montrer que des entiers non tous nuls sont premiers entre eux, il suffit de montrer qu'ils n'ont \textbf{aucun diviseur premier commun}. En effet, si leur PGCD $d$ était supérieur ou égal à $2$, il admettrait un diviseur premier (corollaire~\ref{e:R79}), qui serait commun à tous ces entiers.
+
+En pratique, on suppose par l'absurde qu'un nombre premier $p$ divise tous ces entiers, et l'on cherche une contradiction, souvent à l'aide du lemme d'Euclide.
+\end{methode}
+
+% [R108]
+\begin{methode}{Calculer un PGCD ou un PPCM par décomposition}{R108}
+\seraccrocheA{IV.B.3}
+\Pour déterminer le PGCD de deux entiers, on dispose de deux méthodes : l'algorithme d'Euclide (méthode~M\ref{me:R22}) et la décomposition en facteurs premiers. Voici la seconde.
+\begin{enumerate}
+\item On décompose les deux entiers, puis on les écrit avec les mêmes nombres premiers, en ajoutant des exposants nuls.
+\item Pour le PGCD, on prend le \textbf{plus petit} exposant de chaque facteur premier.
+\item Pour le PPCM, on prend le \textbf{plus grand} exposant de chaque facteur premier.
+\end{enumerate}
+Cette méthode donne aussi le PGCD lorsqu'un seul des deux entiers a une décomposition simple : on teste alors si ses facteurs premiers, avec leurs exposants, divisent l'autre entier.
+\end{methode}

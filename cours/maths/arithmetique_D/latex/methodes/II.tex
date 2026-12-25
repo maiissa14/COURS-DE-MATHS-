@@ -1,0 +1,58 @@
+\partieannexe{II}{PGCD et théorème de Bézout}
+
+% [R22]
+\begin{methode}{Calculer un PGCD par l'algorithme d'Euclide}{R22}
+\seraccrocheA{II.A.2}
+\Pour calculer $a\wedge b$, avec $a$ et $b$ entiers naturels et $b\neq0$ (sinon, on remplace $a$ et $b$ par leurs valeurs absolues) :
+\begin{enumerate}
+\item On effectue la division euclidienne de $a$ par $b$ : $a=bq_1+r_1$. Alors $a\wedge b=b\wedge r_1$. Si $r_1=0$, alors $a\wedge b=b$.
+\item Sinon, on divise $b$ par $r_1$ : $b=r_1q_2+r_2$, et $a\wedge b=r_1\wedge r_2$.
+\item On continue à diviser chaque reste par le suivant : $r_{k-2}=r_{k-1}q_k+r_k$, et $a\wedge b=r_{k-1}\wedge r_k$.
+\item On s'arrête au premier reste nul : $r_{k-1}=r_kq_{k+1}+0$. Alors $a\wedge b=r_k\wedge0=r_k$ : c'est le \textbf{dernier reste non nul}.
+\end{enumerate}
+En Python :
+\begin{verbatim}
+def pgcd(a, b):
+    while b != 0:
+        (a, b) = (b, a % b)
+    return a
+\end{verbatim}
+\end{methode}
+
+% [R28]
+\begin{methode}{Déterminer un PGCD par un diviseur commun}{R28}
+\seraccrocheA{II.A.3}
+\Pour montrer qu'un entier naturel $d$ est le PGCD de deux entiers $a$ et $b$ non tous les deux nuls :
+\begin{enumerate}
+\item On vérifie que $d$ divise $a$ et $b$.
+\item On montre que tout diviseur commun à $a$ et $b$ divise $d$ :
+\[\forall n\in\N\qquad(n\mid a\ \text{ et }\ n\mid b)\Longrightarrow n\mid d.\]
+\end{enumerate}
+L'implication réciproque, indispensable pour appliquer le théorème~\ref{e:R26}, est alors automatique : si $n\mid d$, alors $n$ divise $a$ et $b$, car $d$ divise $a$ et $b$.
+\end{methode}
+
+% [R34]
+\begin{methode}{Remonter l'algorithme d'Euclide}{R34}
+\seraccrocheA{II.B.2}
+\Pour trouver $a\wedge b$ et un couple de coefficients de Bézout de $a$ et $b$ :
+\begin{enumerate}
+\item On pose $a_0=a$ et $a_1=b$, et l'on effectue les divisions successives de $a_{k-1}$ par $a_k$ jusqu'à un reste nul :
+\[\begin{aligned}
+a_0&=q_1a_1+a_2\\
+a_1&=q_2a_2+a_3\\
+&\ \,\vdots\\
+a_{s-2}&=q_{s-1}a_{s-1}+a_s\\
+a_{s-1}&=q_sa_s+0.
+\end{aligned}\]
+Le PGCD est $d=a_s$. Si $s=1$, alors $b\mid a$, $d=b$ et le couple $(0,1)$ convient.
+\item L'avant-dernière ligne donne $d=a_{s-2}-q_{s-1}a_{s-1}$, c'est-à-dire $d=u_{s-1}a_{s-2}+v_{s-1}a_{s-1}$ avec $(u_{s-1},v_{s-1})=(1,-q_{s-1})$.
+\item On remplace $a_{s-1}$ par $a_{s-3}-q_{s-2}a_{s-2}$, tiré de la ligne précédente, et l'on regroupe : $d=u_{s-2}a_{s-3}+v_{s-2}a_{s-2}$.
+\item De proche en proche, on arrive à $d=u_1a_0+v_1a_1=au_1+bv_1$.
+\end{enumerate}
+\textbf{Conseils.}
+\begin{itemize}
+\item À chaque ligne, on \textbf{reformate} l'expression avant de continuer. Par exemple, $104-(124-104\times1)\times5$ se réécrit $124\times(-5)+104\times6$, afin de pouvoir remplacer ensuite $104$.
+\item On ne développe jamais les restes : on les garde comme des lettres.
+\item On vérifie le résultat à la fin, par exemple $600\times6+124\times(-29)=4$.
+\end{itemize}
+\end{methode}

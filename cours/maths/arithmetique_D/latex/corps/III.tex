@@ -1,0 +1,198 @@
+\section{Entiers premiers entre eux, lemme de Gauss et PPCM}
+
+Cette partie étudie les entiers dont le PGCD vaut $1$, en déduit le lemme de Gauss et ses applications, puis définit le PPCM et le relie au PGCD.
+
+\subsection{Entiers premiers entre eux}
+\subsubsection{Définition et identité de Bézout}
+
+% [R43]
+\begin{defn}{Entiers premiers entre eux}{R43}
+Soit $(a,b)\in\Z^2$. On dit que $a$ et $b$ sont \textbf{premiers entre eux} lorsque $a\wedge b=1$, c'est-à-dire lorsque leur seul diviseur positif commun est $1$. On dit aussi que $a$ est premier avec $b$.
+\end{defn}
+
+% [R44]
+\begin{encadre}{Remarque}
+Si $a$ et $b$ sont premiers entre eux, alors tout diviseur de $a$ est premier avec tout diviseur de $b$. En effet, un diviseur commun à un diviseur de $a$ et à un diviseur de $b$ est un diviseur commun à $a$ et $b$.
+\end{encadre}
+
+% [R45]
+\begin{thm}{Identité de Bézout (hors programme PTSI et PT)}{R45}
+Soit $(a,b)\in\Z^2$. Les entiers $a$ et $b$ sont premiers entre eux si, et seulement si, il existe $(u,v)\in\Z^2$ tel que
+\[au+bv=1.\]
+\end{thm}
+\principe{le sens direct est le théorème de Bézout. Réciproquement, un diviseur commun à $a$ et $b$ divise $au+bv=1$.}
+\renvoipreuve{R45}
+% [R46]
+\renvoiexemple{R46}{deux entiers consécutifs}
+
+\subsubsection{Se ramener à des entiers premiers entre eux}
+
+% [R47]
+\begin{prop}{Factorisation par le PGCD}{R47}
+Soit $(a,b)\in\Z^2$ et $d=a\wedge b$. Il existe deux entiers $a'$ et $b'$ \textbf{premiers entre eux} tels que
+\[a=da'\qquad\text{et}\qquad b=db'.\]
+\end{prop}
+\principe{l'existence de $a'$ et $b'$ est immédiate. Pour montrer qu'ils sont premiers entre eux, diviser par $d$ une relation de Bézout entre $a$ et $b$, ou bien utiliser que $d$ est le plus grand diviseur commun.}
+% [R47,R48]
+\renvoipreuve{R47}
+% [R49]
+\renvoimethode{R49}{se ramener à des entiers premiers entre eux}
+
+% [R50]
+\begin{encadre}{Remarque}
+Réciproquement, si $a=ka'$ et $b=kb'$ avec $k\in\N^*$ et $a'\wedge b'=1$, alors $a\wedge b=k(a'\wedge b')=k$, d'après la proposition~\ref{e:R30}.
+\end{encadre}
+
+\subsubsection{Produits d'entiers premiers avec un entier}
+
+% [R51]
+\begin{prop}{Produit de deux entiers premiers avec \texorpdfstring{$a$}{a} (hors programme PTSI et PT)}{R51}
+Soit $(a,b,c)\in\Z^3$. Si $a\wedge b=1$ et $a\wedge c=1$, alors $a\wedge(bc)=1$.
+\end{prop}
+\principe{multiplier membre à membre les identités de Bézout des couples $(a,b)$ et $(a,c)$.}
+\renvoipreuve{R51}
+
+% [R52]
+\begin{corol}{Produit de plusieurs facteurs (hors programme PTSI et PT)}{R52}
+Soit $k\in\N^*$ et $(a,b_1,\dots,b_k)\in\Z^{k+1}$. Le produit $b_1\cdots b_k$ est premier avec $a$ si, et seulement si, chacun des facteurs $b_1,\dots,b_k$ est premier avec $a$.
+\end{corol}
+\principe{raisonner par récurrence sur le nombre de facteurs.}
+\renvoipreuve{R52}
+
+% [R53]
+\begin{corol}{Puissances d'entiers premiers entre eux (hors programme PTSI et PT)}{R53}
+Soit $a$ et $b$ deux entiers relatifs premiers entre eux. Alors, pour tout $(m,n)\in\N^2$, $a^m\wedge b^n=1$.
+\end{corol}
+
+\subsubsection{Entiers premiers entre eux dans leur ensemble}
+
+% [R54]
+\begin{defn}{Entiers premiers entre eux dans leur ensemble (hors programme PTSI et PT)}{R54}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. On dit que $a_1,\dots,a_k$ sont \textbf{premiers entre eux dans leur ensemble} lorsque leurs seuls diviseurs communs sont $1$ et $-1$, c'est-à-dire lorsque leur PGCD est égal à $1$.
+\end{defn}
+
+% [R55]
+\begin{encadre}{Mise en garde}
+Soit $k\geq2$. On dit que $a_1,\dots,a_k$ sont \textbf{premiers entre eux deux à deux} lorsque, pour tout $(i,j)\in\intn{1}{k}^2$ tel que $i\neq j$, on a $a_i\wedge a_j=1$.
+
+Des entiers premiers entre eux deux à deux sont premiers entre eux dans leur ensemble : un diviseur commun à tous les $a_i$ divise en particulier $a_1$ et $a_2$, donc vaut $1$ ou $-1$. \textbf{La réciproque est fausse.}
+\end{encadre}
+% [R56]
+\renvoiexemple{R56}{les entiers $6$, $10$ et $15$}
+
+% [R57]
+\begin{prop}{Identité de Bézout pour une famille finie (hors programme PTSI et PT)}{R57}
+Soit $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. Les entiers $a_1,\dots,a_k$ sont premiers entre eux dans leur ensemble si, et seulement si, il existe $(u_1,\dots,u_k)\in\Z^k$ tel que
+\[\sum_{i=1}^ku_ia_i=1.\]
+\end{prop}
+\principe{le sens direct est la proposition~\ref{e:R42}. Réciproquement, un diviseur commun à tous les $a_i$ divise la somme.}
+\renvoipreuve{R57}
+
+\subsection{Lemme de Gauss et applications}
+\subsubsection{Lemme de Gauss}
+
+% [R58]
+\begin{thm}{Lemme de Gauss (hors programme PTSI et PT)}{R58}
+Soit $(a,b,c)\in\Z^3$. Si $a\mid bc$ et $a\wedge b=1$, alors $a\mid c$.
+\end{thm}
+\principe{multiplier par $c$ une identité de Bézout $au+bv=1$ : on obtient $c=acu+bcv$.}
+\renvoipreuve{R58}
+% [R59]
+\renvoiexemple{R59}{usage du lemme de Gauss}
+
+\subsubsection{Forme irréductible d'un rationnel}
+
+% [R60]
+\begin{prop}{Forme irréductible d'un rationnel}{R60}
+Soit $r\in\Q$.
+\begin{enumerate}
+\item Il existe $(a,b)\in\Z\times\N^*$ tel que $r=\dfrac ab$ et $a\wedge b=1$. On dit que la fraction $\dfrac ab$ est une \textbf{forme irréductible} de $r$.
+\item Si $(a',b')\in\Z\times\Z^*$ est un autre couple tel que $r=\dfrac{a'}{b'}$, alors $a\mid a'$ et $b\mid b'$. Plus précisément, il existe $k\in\Z$ tel que $a'=ka$ et $b'=kb$.
+\item La forme irréductible de $r$ est unique.
+\end{enumerate}
+\end{prop}
+\principe{diviser le numérateur et le dénominateur par leur PGCD. L'unicité est une conséquence du lemme de Gauss.}
+\renvoipreuve{R60}
+
+\subsubsection{Équations \texorpdfstring{$ax+by=c$}{ax + by = c}}
+
+% [R61]
+\begin{prop}{Équation \texorpdfstring{$ax+by=c$}{ax + by = c} (hors programme PTSI et PT)}{R61}
+Soit $(a,b,c)\in\Z^3$ avec $(a,b)\neq(0,0)$. On note $d=a\wedge b$, puis $a=da'$ et $b=db'$. On considère l'équation
+\[ax+by=c,\qquad(x,y)\in\Z^2.\tag{$E$}\]
+\begin{enumerate}
+\item L'équation $(E)$ possède des solutions si, et seulement si, $d\mid c$.
+\item Si $d\mid c$, alors $(E)$ possède une infinité de solutions. Si $(x_0,y_0)$ est l'une d'elles, les solutions sont exactement les couples
+\[(x,y)=(x_0-b'k,\ y_0+a'k),\qquad k\in\Z.\]
+\end{enumerate}
+\corrsource
+\end{prop}
+\principe{le premier point vient du théorème de Bézout. Pour le second, soustraire deux solutions, \textbf{simplifier par} $d$, puis appliquer le lemme de Gauss.}
+\renvoipreuve{R61}
+% [R62]
+\renvoimethode{R62}{résoudre $ax+by=c$}
+% [R63]
+\renvoiexemple{R63}{équation $161x+368y=115$}
+
+\subsection{PPCM}
+\subsubsection{Définition}
+
+% [R64]
+\begin{defn}{PPCM de deux entiers non nuls}{R64}
+Soit $a$ et $b$ deux entiers \textbf{non nuls}. On appelle \textbf{PPCM} (plus petit commun multiple) de $a$ et $b$, et l'on note $a\vee b$ ou $\operatorname{ppcm}(a,b)$, le plus petit des multiples \textbf{strictement positifs} communs à $a$ et $b$.
+
+Il existe : l'ensemble des multiples strictement positifs communs à $a$ et $b$ est une partie de $\N$ non vide, car elle contient $|ab|$. Elle possède donc un plus petit élément. \corrsource
+\end{defn}
+
+% [R65]
+\begin{encadre}{Notation}
+\begin{itemize}
+\item Comme un entier a les mêmes multiples que son opposé, $a\vee b=|a|\vee|b|$ : on peut se ramener à des entiers naturels.
+\item Si $a=0$ ou $b=0$, on pose, par convention, $a\vee b=0$. La caractérisation du théorème~\ref{e:R68} est encore vraie dans ce cas.
+\end{itemize}
+\end{encadre}
+% [R66]
+\renvoiexemple{R66}{PPCM de $12$ et $9$}
+
+\subsubsection{PPCM et divisibilité}
+
+% [R67]
+Le PGCD est le plus grand des diviseurs positifs communs, aussi bien pour l'ordre naturel que pour la divisibilité. Le PPCM de deux entiers non nuls est, par définition, le plus petit des multiples strictement positifs communs pour l'ordre naturel. Le théorème suivant montre qu'il est aussi le plus petit pour la divisibilité.
+
+% [R68]
+\begin{thm}{Caractérisation du PPCM par la divisibilité}{R68}
+Soit $(a,b)\in\Z^2$ et $m=a\vee b$. Les multiples de $m$ sont exactement les multiples communs à $a$ et $b$ :
+\[\forall n\in\Z\qquad(a\mid n\ \text{ et }\ b\mid n)\iff m\mid n.\tag{$**$}\]
+De plus, le PPCM de $a$ et $b$ est le \textbf{seul} entier naturel $m$ qui vérifie $(**)$.
+\end{thm}
+\principe{montrer que le reste de la division euclidienne par $m$ de tout multiple commun à $a$ et $b$ est nul.}
+\renvoipreuve{R68}
+% [R70]
+\renvoimethode{R70}{déterminer un PPCM par un multiple commun}
+
+% [R69]
+\begin{encadre}{Mise en garde}
+Si $a\mid c$ et $b\mid c$, on ne peut pas en déduire que $ab\mid c$. Par exemple, $6\mid36$ et $9\mid36$, mais $6\times9=54$ ne divise pas $36$. En revanche, $6\vee9=18$ divise bien $36$. La conclusion $ab\mid c$ est vraie si $a$ et $b$ sont premiers entre eux (proposition~\ref{e:R72}).
+\end{encadre}
+
+% [R71]
+\begin{prop}{Homogénéité du PPCM}{R71}
+Soit $(a,b)\in\Z^2$ et $k\in\N^*$. Alors $(ka)\vee(kb)=k(a\vee b)$.
+\end{prop}
+\principe{montrer que $k(a\vee b)$ est un multiple commun à $ka$ et $kb$, et que tout multiple commun à $ka$ et $kb$ est un multiple de $k(a\vee b)$.}
+\renvoipreuve{R71}
+
+\subsubsection{Lien entre le PGCD et le PPCM}
+
+% [R72]
+\begin{prop}{Produit du PGCD et du PPCM}{R72}
+Soit $(a,b)\in\Z^2$.
+\begin{enumerate}
+\item Si $a$ et $b$ sont \textbf{premiers entre eux}, alors $a\vee b=|ab|$. En particulier :
+\[\forall n\in\Z\qquad(a\mid n\ \text{ et }\ b\mid n)\Longrightarrow ab\mid n.\]
+\item Dans tous les cas, $(a\wedge b)(a\vee b)=|ab|$.
+\end{enumerate}
+\end{prop}
+\principe{pour le premier point, écrire $n=ka$ et appliquer le lemme de Gauss. Pour le second, écrire $a=da'$ et $b=db'$ avec $a'\wedge b'=1$, puis utiliser la proposition~\ref{e:R71}.}
+% [R72,R73]
+\renvoipreuve{R72}
