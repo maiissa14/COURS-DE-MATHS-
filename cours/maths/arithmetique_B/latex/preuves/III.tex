@@ -1,0 +1,108 @@
+\partieannexe{III}{Lemme de Gauss, PPCM et équations}
+
+% [R90]
+\preuve{Théorème~\ref{e:R90}}{R90}
+Supposons $a \mid bc$ et $a \wedge b = 1$. D'après l'identité de Bézout (voir~\ref{e:R68}), il existe deux entiers relatifs $u$ et $v$ tels que $au+bv=1$, ce qui implique $acu+bcv=c$. Comme $a \mid bc$, on a $a \mid bcv$ ; de plus $a \mid acu$. Donc :
+\[
+a \mid acu + bcv = c.
+\]
+\finpreuve
+
+% [R93]
+\preuve{Proposition~\ref{e:R93}}{R93}
+Soient $a_{0} \in \Z$ et $b_{0} \in \N^{*}$ tels que $t = a_{0}/b_{0}$.
+\begin{enumerate}
+\item En notant $d$ le PGCD de $a_{0}$ et $b_{0}$, il existe deux entiers $a$ et $b$ tels que $a_{0}=da$ et $b_{0}=db$. On a directement l'égalité :
+\[
+t = \frac{a_{0}}{b_{0}} = \frac{da}{db} = \frac{a}{b},
+\]
+et $b$ est strictement positif (car $b_{0}$ et $d$ le sont). D'autre part, d'après~\ref{e:R72}, $a$ et $b$ sont premiers entre eux.
+\item Si $t = a'/b'$, alors $ba' = ab'$. Donc $b$ divise $ab'$ ; comme il est premier avec $a$, il divise $b'$ (lemme de Gauss, théorème~\ref{e:R90}). Soit $k \in \Z$ tel que $b' = kb$. En divisant par $b \neq 0$ l'égalité $ba' = akb$, on obtient $a' = ka$, donc $a$ divise $a'$.
+\item Si $a'/b'$ est une autre forme irréductible de $t$, alors $b$ divise $b'$ et $b'$ divise $b$ d'après ce qui précède, donc $b = b'$ (ce sont des entiers positifs). On en déduit alors $a = a'$.
+\end{enumerate}
+\finpreuve
+
+% [R95]
+\preuve{Proposition~\ref{e:R95}}{R95}
+L'ensemble des multiples strictement positifs communs à $a$ et $b$ est une partie de $\N$, non vide car elle contient $ab$, ce qui justifie l'existence de son plus petit élément.
+\finpreuve
+
+% [R101]
+\preuve{Théorème~\ref{e:R101}}{R101}
+\begin{itemize}
+\item Puisque $m$ est un multiple de $a$ et $b$, on a, pour tout $n \in \N$, l'implication :
+\[
+m \mid n \implies (a \mid n \text{ et } b \mid n).
+\]
+\item Soit $n \in \N$ tel que $a \mid n$ et $b \mid n$. En effectuant la division euclidienne de $n$ par $m$, on a l'égalité :
+\[
+n = qm + r \qquad \text{avec} \qquad 0 \leqslant r < m.
+\]
+Alors $r = n - qm$ est un multiple commun à $a$ et $b$, positif ou nul et strictement inférieur à $m$. Par définition de $m$, on en déduit $r = 0$ et donc $n = qm$ est un multiple de $m$.
+\end{itemize}
+\finpreuve
+
+% [R102]
+\preuve{Proposition~\ref{e:R102}}{R102}
+S'il existe deux entiers naturels $m$ et $m'$ vérifiant l'équivalence, alors, comme dans le cas du PGCD, on a $m \mid m'$ et $m' \mid m$, puis $m = m'$ (voir~\ref{e:R13}).
+\finpreuve
+
+% [R106]
+\preuve{Proposition~\ref{e:R106}}{R106}
+Posons $m = a \vee b$. C'est un multiple de $a$ et $b$, donc $km$ est un multiple de $ka$ et $kb$. Soit $n$ un multiple de $ka$ et $kb$. C'est en particulier un multiple de $k$ et l'on peut donc écrire $n = kc$, avec $c \in \N$. On a donc $ka \mid kc$ et $kb \mid kc$, avec $k \neq 0$, ce qui prouve que $c$ est un multiple commun à $a$ et $b$. Ainsi, $c$ est un multiple de $m = a \vee b$. Par suite, $n = kc$ est un multiple de $km$. Donc $(ka) \vee (kb) = km = k(a \vee b)$.
+\finpreuve
+
+% [R107]
+\preuve{Proposition~\ref{e:R107}}{R107}
+Supposons $a \wedge b = 1$. Tout d'abord, $ab$ est un multiple de $a$ et $b$. Il reste à montrer que :
+\[
+\forall n \in \N \qquad (a \mid n \text{ et } b \mid n) \implies ab \mid n.
+\]
+Soit $n$ un multiple de $a$ et $b$. Alors il existe $k \in \N$ tel que $n = ka$, et $b$ divise donc $ka$. Comme il est premier avec $a$, il divise $k$ (lemme de Gauss, théorème~\ref{e:R90}). En écrivant $k = k'b$, on obtient $n = k'(ab)$.
+\finpreuve
+
+% [R108]
+\preuve{Proposition~\ref{e:R108}}{R108}
+
+\textbf{Première preuve.} On suppose que $a$ et $b$ sont des entiers naturels non nuls. On a $d = a \wedge b \neq 0$. Ainsi, on peut écrire $a = da'$ et $b = db'$ avec $a' \wedge b' = 1$ (voir~\ref{e:R72}). On a alors :
+\[
+\begin{aligned}
+ab = d^{2}a'b' &= d^{2}(a' \vee b') && \text{(proposition~\ref{e:R107})}\\
+&= d\,\big((da') \vee (db')\big) && \text{(proposition~\ref{e:R106})}\\
+&= d\,(a \vee b).
+\end{aligned}
+\]
+
+% [R109]
+\textbf{Deuxième preuve.} Posons $d = a \wedge b$ et $m = \dfrac{|ab|}{a \wedge b}$. Pour simplifier, on suppose $a > 0$ et $b > 0$. On écrit $a = da'$ et $b = db'$. Alors $ab = d^{2}a'b'$ et donc $m = da'b'$. Ainsi $m = ab' = a'b$ est un multiple de $a$ et de $b$.
+
+Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$, alors $n = ka = k'b$, donc $kda' = k'db'$ et $ka' = k'b'$. Or $a' \wedge b' = 1$ et $a' \mid k'b'$, donc $a' \mid k'$. Donc $a'b \mid k'b$ et ainsi $m = a'b \mid k'b = n$.
+\finpreuve
+
+% [R110]
+\preuve{Proposition~\ref{e:R110}}{R110}
+\begin{enumerate}
+\item Le premier point est une conséquence du théorème de Bézout (voir~\ref{e:R53}).
+\item On suppose $d \mid c$ et on dispose d'une solution $(x_0,y_0)$. Soit $(x,y) \in \Z^{2}$ une solution de $(E)$. On a :
+\[
+ax + by = c \qquad \text{et} \qquad ax_0 + by_0 = c.
+\]
+La différence de ces deux égalités conduit à $a(x-x_0) + b(y-y_0) = 0$. Écrivons $a = da'$ et $b = db'$ avec $a' \wedge b' = 1$ (voir~\ref{e:R72}). En simplifiant par $d \neq 0$, on obtient :
+\[
+a'(x-x_0) = -b'(y-y_0).
+\]
+Ainsi $a' \mid b'(y-y_0)$ ; or $a' \wedge b' = 1$, donc par le lemme de Gauss (théorème~\ref{e:R90}) $a' \mid y-y_0$.
+
+Si $a' \neq 0$, il existe donc $k \in \Z$ tel que $y - y_0 = -a'k$. L'égalité précédente donne $a'(x-x_0) = a'b'k$, d'où $x - x_0 = b'k$ (c'est le même $k$ pour $x$ et pour $y$).
+
+Si $a' = 0$, alors $b' = \pm 1$, l'égalité précédente donne $y = y_0$, et l'entier $k = b'(x-x_0)$ vérifie $x - x_0 = b'k$.
+
+Dans les deux cas, $(x,y) = (x_0 + b'k,\; y_0 - a'k)$.
+
+Réciproquement, pour tout $k \in \Z$ :
+\[
+a(x_0 + b'k) + b(y_0 - a'k) = ax_0 + by_0 + da'b'k - db'a'k = c,
+\]
+donc tout couple de cette forme est solution de $(E)$. Comme $a'$ et $b'$ ne sont pas tous les deux nuls, il y a une infinité de solutions.
+\end{enumerate}
+\finpreuve

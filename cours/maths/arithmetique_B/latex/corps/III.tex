@@ -1,0 +1,213 @@
+\section{Lemme de Gauss, PPCM et équations}
+
+Le théorème de Bézout donne le lemme de Gauss, outil qui permet d'étudier le PPCM et de résoudre les équations $ax+by=c$ en nombres entiers.
+
+\subsection{Lemme de Gauss}
+
+\subsubsection{Énoncé et premier exemple}
+
+% [R90]
+\begin{thm}{Lemme de Gauss}{R90}
+Soient $a$, $b$ et $c$ trois entiers relatifs. On suppose que $a \mid bc$ et que $a \wedge b = 1$. Alors $a \mid c$.
+\end{thm}
+% [R90]
+\principe{écrire une relation de Bézout $au+bv=1$ ; la multiplier par $c$, ce qui donne $acu+bcv=c$ ; constater que $a$ divise les deux termes du membre de gauche.}
+% [R90]
+\renvoipreuve{R90}
+% [R91]
+\renvoiexemple{R91}{si $4 \mid 7c$, alors $4 \mid c$}
+
+\subsubsection{Forme irréductible d'un rationnel}
+
+% [R92]
+On peut écrire sous forme irréductible une fraction d'entiers naturels à l'aide de la seule maximalité du PGCD.
+% [R92]
+\renvoiexemple{R92}{écriture irréductible d'une fraction}
+
+% [R94]
+\begin{defn}{Forme irréductible d'un rationnel}{R94}
+Soit $t$ un nombre rationnel. On dit que la fraction $\dfrac{a}{b}$ est une \textbf{forme irréductible} de $t$ lorsque $t = \dfrac{a}{b}$ avec $(a,b) \in \Z \times \N^{*}$ et $a$, $b$ premiers entre eux.
+\end{defn}
+
+% [R93]
+\begin{prop}{Existence et unicité de la forme irréductible}{R93}
+Soit $t$ un nombre rationnel.
+\begin{enumerate}
+\item Il existe un couple $(a,b) \in \Z \times \N^{*}$ tel que $t = \dfrac{a}{b}$, avec $a$ et $b$ premiers entre eux.
+\item Si $(a,b)$ est un tel couple et si $(a',b') \in \Z \times \Z^{*}$ est un autre couple tel que $t = \dfrac{a'}{b'}$, alors $a \mid a'$ et $b \mid b'$.
+\item En particulier, $t$ admet une unique forme irréductible.
+\end{enumerate}
+\end{prop}
+% [R93]
+\principe{pour l'existence, diviser le numérateur et le dénominateur par leur PGCD ; pour la divisibilité, écrire $ba'=ab'$ et appliquer le lemme de Gauss ; en déduire l'unicité.}
+% [R93]
+\renvoipreuve{R93}
+
+\subsection{PPCM}
+
+\subsubsection{Définition et conventions}
+
+% [R95]
+\begin{prop}{Existence d'un plus petit multiple commun}{R95}
+Soient $a$ et $b$ deux entiers naturels non nuls. Alors l'ensemble des multiples strictement positifs communs à $a$ et $b$ admet un plus petit élément.
+\end{prop}
+% [R95]
+\principe{remarquer que cet ensemble est une partie de $\N$ ; vérifier qu'il contient $ab$, donc qu'il est non vide.}
+% [R95]
+\renvoipreuve{R95}
+
+% [R96]
+\begin{defn}{PPCM de deux entiers naturels non nuls}{R96}
+Soient $a$ et $b$ deux entiers naturels non nuls. On appelle \textbf{PPCM} de $a$ et $b$, noté $a \vee b$, le plus petit des multiples strictement positifs communs à $a$ et $b$.
+\end{defn}
+% [R96]
+\begin{encadre}{Erreur à éviter}
+Le PPCM n'est pas « le plus petit entier supérieur ou égal à $0$ divisible par $a$ et par $b$ ». Par exemple, avec $a=12$ et $b=9$, l'entier $0$ est divisible par $12$ et par $9$ et serait donc le PPCM, alors que le PPCM de $12$ et $9$ vaut $36$. Il faut demander un multiple \emph{strictement positif}, avec $a$ et $b$ non nuls.
+\end{encadre}
+% [R97]
+\renvoiexemple{R97}{PPCM de 12 et 9}
+
+% [R98]
+\begin{defn}{PPCM de deux entiers relatifs non nuls}{R98}
+Soient $a$ et $b$ deux entiers relatifs non nuls. On définit le \textbf{PPCM} de $a$ et $b$ comme le PPCM de $|a|$ et $|b|$. En notant $m = a \vee b$, on a alors :
+\[
+\forall n \in \Z \qquad (a \mid n \text{ et } b \mid n) \iff m \mid n.
+\]
+\end{defn}
+
+% [R99]
+\begin{encadre}{Remarque}
+Lorsque $a=0$ ou $b=0$, on pose par convention $a \vee b = 0$. La propriété caractéristique
+\[
+\forall n \in \Z \qquad (a \mid n \text{ et } b \mid n) \iff m \mid n,
+\]
+avec $m = a \vee b$, est encore vérifiée.
+\end{encadre}
+
+% [R100]
+\begin{encadre}{Remarque}
+Soient $a$ et $b$ deux entiers naturels non nuls. Le PGCD de $a$ et $b$ est le plus grand des diviseurs positifs communs à $a$ et $b$, aussi bien pour l'ordre naturel de $\N^{*}$ que pour la divisibilité (voir~\ref{e:R46}). Le PPCM est le plus petit des multiples strictement positifs communs à $a$ et $b$. Mais est-il aussi le plus petit pour l'ordre de divisibilité, c'est-à-dire a-t-on :
+\[
+\forall n \in \N \qquad (a \mid n \text{ et } b \mid n) \iff a \vee b \mid n \ ?
+\]
+Le théorème~\ref{e:R101} répond positivement à la question.
+\end{encadre}
+
+\subsubsection{Caractérisation par la divisibilité}
+
+% [R101]
+\begin{thm}{Multiples communs et PPCM}{R101}
+Soient $a$ et $b$ deux entiers naturels non nuls et $m$ leur PPCM. Alors les multiples de $m$ sont exactement les multiples communs à $a$ et $b$, c'est-à-dire :
+\[
+\forall n \in \N \qquad (a \mid n \text{ et } b \mid n) \iff m \mid n. \qquad (\ast)
+\]
+\end{thm}
+% [R101]
+\principe{un multiple de $m$ est multiple de $a$ et de $b$ ; réciproquement, effectuer la division euclidienne par $m$ d'un multiple commun ; montrer que le reste est nul.}
+% [R101]
+\renvoipreuve{R101}
+
+% [R102]
+\begin{prop}{Le PPCM est caractérisé par cette équivalence}{R102}
+Soient $a$ et $b$ deux entiers naturels non nuls. Alors le PPCM de $a$ et $b$ est le seul entier $m \in \N$ vérifiant :
+\[
+\forall n \in \N \qquad (a \mid n \text{ et } b \mid n) \iff m \mid n.
+\]
+\end{prop}
+% [R102]
+\principe{prendre deux entiers vérifiant l'équivalence ; montrer qu'ils se divisent l'un l'autre ; conclure qu'ils sont égaux.}
+% [R102]
+\renvoipreuve{R102}
+% [R103]
+\renvoimethode{R103}{prouver qu'un entier est le PPCM}
+
+% [R104]
+\begin{prop}{Divisibilité par le PPCM}{R104}
+Soient $a$, $b$ et $c$ des entiers. On suppose que $a \mid c$ et $b \mid c$. Alors $a \vee b \mid c$.
+\end{prop}
+% [R104]
+C'est l'une des implications de la propriété caractéristique du PPCM (théorème~\ref{e:R101} et définition~\ref{e:R98}).
+
+% [R105]
+\begin{encadre}{Mise en garde}
+Les hypothèses $a \mid c$ et $b \mid c$ n'entraînent pas que $ab \mid c$. Par exemple, $6 \mid 36$ et $9 \mid 36$, mais $6 \times 9$ ne divise pas $36$. En revanche, $6 \vee 9 = 18$ divise bien $36$.
+\end{encadre}
+
+% [R106]
+\begin{prop}{PPCM de \texorpdfstring{$ka$}{ka} et \texorpdfstring{$kb$}{kb}}{R106}
+Soit $(a,b,k) \in (\N^{*})^{3}$. Alors $(ka) \vee (kb) = k (a \vee b)$.
+\end{prop}
+% [R106]
+\principe{avec $m = a \vee b$, constater que $km$ est un multiple commun à $ka$ et $kb$ ; écrire un multiple commun quelconque sous la forme $kc$ ; montrer que $c$ est un multiple de $m$.}
+% [R106]
+\renvoipreuve{R106}
+
+\subsubsection{Lien avec le PGCD}
+
+% [R107]
+\begin{prop}{PPCM de deux entiers premiers entre eux}{R107}
+Soient $a$ et $b$ deux entiers naturels non nuls. On suppose que $a$ et $b$ sont premiers entre eux. Alors $a \vee b = ab$ et, en particulier :
+\[
+\forall n \in \Z \qquad (a \mid n \text{ et } b \mid n) \implies ab \mid n.
+\]
+\end{prop}
+% [R107]
+\principe{remarquer que $ab$ est un multiple commun ; écrire un multiple commun $n=ka$ ; appliquer le lemme de Gauss pour obtenir $b \mid k$.}
+% [R107]
+\renvoipreuve{R107}
+
+% [R108]
+\begin{prop}{Produit du PGCD et du PPCM}{R108}
+Soient $a$ et $b$ deux entiers relatifs non tous les deux nuls. Alors :
+\[
+(a \wedge b)(a \vee b) = |ab|.
+\]
+En particulier, si $a$ et $b$ sont des entiers naturels non nuls, $(a \wedge b)(a \vee b) = ab$.
+\end{prop}
+% [R108]
+\principe{poser $d = a \wedge b$, puis $a=da'$ et $b=db'$ avec $a' \wedge b' = 1$ ; utiliser $a' \vee b' = a'b'$ ; factoriser par $d$ dans le PPCM.}
+% [R108,R109]
+\renvoipreuve{R108}
+
+\subsection{Équations \texorpdfstring{$ax+by=c$}{ax + by = c}}
+
+\subsubsection{Structure des solutions}
+
+% [R110]
+\begin{prop}{Solutions entières de \texorpdfstring{$ax+by=c$}{ax + by = c}}{R110}
+Soient $a$, $b$ et $c$ des entiers relatifs, avec $a$ et $b$ non tous les deux nuls. On considère l'équation
+\[
+ax + by = c \qquad (E)
+\]
+d'inconnue $(x,y) \in \Z^{2}$, et on note $d = a \wedge b$.
+\begin{enumerate}
+\item L'équation $(E)$ possède des solutions si et seulement si $d \mid c$.
+\item Si $d \mid c$, alors il existe une infinité de solutions entières : ce sont exactement les couples
+\[
+(x,y) = \left(x_0 + \frac{b}{d}\,k,\; y_0 - \frac{a}{d}\,k\right), \qquad k \in \Z,
+\]
+où $(x_0,y_0)$ est une solution particulière.
+\end{enumerate}
+\end{prop}
+% [R110]
+\principe{obtenir l'existence par le théorème de Bézout ; soustraire les égalités vérifiées par deux solutions ; simplifier par $d$ ; appliquer le lemme de Gauss ; vérifier la réciproque.}
+% [R110]
+\renvoipreuve{R110}
+
+\subsubsection{Méthode et exemple complet}
+
+% [R111]
+La résolution se fait en trois étapes : calculer le PGCD, chercher une solution particulière, puis déterminer toutes les solutions.
+% [R111]
+\renvoimethode{R111}{résoudre $ax+by=c$}
+% [R112]
+\renvoiexemple{R112}{$161x+368y=115$ : existence de solutions}
+% [R113]
+\renvoiexemple{R113}{$161x+368y=115$ : solution particulière}
+% [R114]
+\renvoiexemple{R114}{$161x+368y=115$ : toutes les solutions}
+
+% [R115]
+\begin{encadre}{Mise en garde}
+Avant d'appliquer le lemme de Gauss, n'oubliez surtout pas de simplifier l'égalité par le PGCD de $a$ et $b$, sinon la suite du raisonnement serait fausse.
+\end{encadre}

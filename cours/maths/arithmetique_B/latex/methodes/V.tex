@@ -1,0 +1,31 @@
+\partieannexe{V}{Congruences}
+
+% [R170]
+\begin{methode}{Trouver le représentant entre $0$ et $n-1$}{R170}
+\seraccrocheA{V.A.2}
+\Pour trouver un « bon » représentant de $a$ modulo $n$, c'est-à-dire un entier $r$ tel que $0 \leqslant r < n$ et $a \equiv r \ [n]$ :
+\begin{enumerate}
+\item effectuer la division euclidienne de $a$ par $n$ : $a = nq + r$ avec $0 \leqslant r < n$ ;
+\item conclure que $a \equiv r \ [n]$.
+\end{enumerate}
+\end{methode}
+
+% [R178]
+\begin{methode}{Calculer une puissance modulo $n$}{R178}
+\seraccrocheA{V.A.4}
+\Pour calculer une puissance d'un entier modulo $n$, sans calculer d'abord la puissance elle-même :
+\begin{itemize}
+\item \textbf{Réductions successives} : calculer les puissances une à une, en réduisant modulo $n$ à chaque étape et en réutilisant le résultat précédent ; un représentant négatif peut simplifier les calculs.
+\item \textbf{Exposant en base $2$}, encore plus efficace : écrire l'exposant comme somme de puissances de $2$, calculer les puissances correspondantes par élévations au carré successives en réduisant à chaque fois, puis multiplier les termes utiles.
+\end{itemize}
+\end{methode}
+
+% [R182]
+\begin{methode}{Trouver un inverse modulo $n$}{R182}
+\seraccrocheA{V.B.1}
+\Pour déterminer explicitement un inverse de $a$ modulo $n$, lorsqu'il existe, c'est-à-dire lorsque $a \wedge n = 1$ :
+\begin{enumerate}
+\item expliciter une relation de Bézout $au + nv = 1$ pour le couple $(a,n)$ ;
+\item en déduire que $au \equiv 1 \ [n]$ : l'entier $u$ est un inverse de $a$ modulo $n$.
+\end{enumerate}
+\end{methode}

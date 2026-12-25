@@ -1,0 +1,22 @@
+\partieannexe{III}{Lemme de Gauss, PPCM et équations}
+
+% [R103]
+\begin{methode}{Prouver qu'un entier est le PPCM}{R103}
+\seraccrocheA{III.B.2}
+\Pour déterminer le PPCM de deux entiers non nuls $a$ et $b$, il suffit d'exhiber un multiple $m$ positif commun à $a$ et $b$ qui vérifie l'implication :
+\[
+\forall n \in \N \qquad (a \mid n \text{ et } b \mid n) \implies m \mid n.
+\]
+L'implication réciproque est alors une conséquence immédiate du fait que $a$ et $b$ divisent $m$.
+\end{methode}
+
+% [R111]
+\begin{methode}{Résoudre \texorpdfstring{$ax+by=c$}{ax + by = c}}{R111}
+\seraccrocheA{III.C.2}
+\Pour trouver les solutions entières de $ax+by=c$, avec $a$ et $b$ non tous les deux nuls, on procède en trois étapes. Il est bon de refaire toutes les étapes de la démonstration à chaque fois.
+\begin{enumerate}
+\item \textbf{Y a-t-il des solutions ?} Calculer $a \wedge b$ par l'algorithme d'Euclide, puis vérifier que $a \wedge b$ divise $c$.
+\item \textbf{Trouver une solution particulière.} Effectuer la remontée de l'algorithme d'Euclide pour obtenir des coefficients de Bézout, puis multiplier l'égalité obtenue par l'entier $c/(a \wedge b)$ : on obtient $(x_0,y_0)$.
+\item \textbf{Trouver toutes les solutions.} Soustraire l'égalité vérifiée par $(x_0,y_0)$ de celle vérifiée par une solution $(x,y)$ ; simplifier par $a \wedge b$ ; appliquer le lemme de Gauss ; vérifier enfin que les couples obtenus sont solutions.
+\end{enumerate}
+\end{methode}

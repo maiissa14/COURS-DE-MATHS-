@@ -1,0 +1,263 @@
+\section{Congruences}
+
+Les congruences permettent de calculer avec les restes de la division euclidienne : on les utilise pour les critères de divisibilité, les équations de congruence et le petit théorème de Fermat.
+
+\subsection{Congruence modulo \texorpdfstring{$n$}{n}}
+
+\subsubsection{Définition et classes}
+
+% [R164]
+\begin{defn}{Congruence modulo $n$}{R164}
+Soient $n \in \N$ et $(a,b) \in \Z^2$. On dit que $a$ est \textbf{congru à $b$ modulo $n$} lorsque $n$ divise $b-a$. On note alors $a \equiv b \ [n]$. Ainsi
+\[ a \equiv b \ [n] \iff \exists k \in \Z, \quad b = a + kn. \]
+\end{defn}
+
+% [R164]
+\begin{encadre}{Remarque}
+On note aussi $a \equiv b \pmod{n}$. Selon les ouvrages, le module est un entier relatif, puis naturel, ou un entier $n \geqslant 2$ ; le programme ne tranche pas. Ici $n$ est un entier naturel, non nul dès qu'il est question de classes, de restes ou d'inverses. Pour $n = 0$, la relation est l'égalité ; pour $n = 1$, elle est toujours vraie.
+\end{encadre}
+
+% [R165]
+\begin{propriete}{Divisibilité et congruence}{R165}
+Soient $n \in \N$ et $a \in \Z$. Alors
+\[ n \mid a \iff a \equiv 0 \ [n]. \]
+\end{propriete}
+
+% [R166]
+\begin{encadre}{Remarque}
+Les relations de congruence modulo $n$ et modulo $-n$ sont identiques. On peut donc supposer $n \in \N$.
+\end{encadre}
+
+% [R167]
+\begin{prop}{La congruence est une relation d'équivalence}{R167}
+Soit $n \in \N$. La congruence modulo $n$ est une relation d'équivalence sur $\Z$ : pour tout $(a,b,c) \in \Z^3$,
+\begin{itemize}
+\item (réflexivité) $a \equiv a \ [n]$ ;
+\item (symétrie) $a \equiv b \ [n] \implies b \equiv a \ [n]$ ;
+\item (transitivité) $\big( a \equiv b \ [n] \text{ et } b \equiv c \ [n] \big) \implies a \equiv c \ [n]$.
+\end{itemize}
+\end{prop}
+% [R167]
+\principe{Revenir à la définition : $n$ divise $0$ ; $n$ divise aussi l'opposé de tout entier qu'il divise ; une somme de deux multiples de $n$ est un multiple de $n$.}
+% [R167]
+\renvoipreuve{R167}
+
+% [R168]
+\begin{defn}{Classes de congruence}{R168}
+Soit $n \in \N^*$. On appelle \textbf{classes de congruence modulo $n$} les classes d'équivalence de la relation de congruence modulo $n$.
+\end{defn}
+
+\subsubsection{Division euclidienne et représentants}
+
+% [R169]
+\begin{prop}{Nombre de classes}{R169}
+Soit $n \in \N^*$. Alors il existe exactement $n$ classes de congruence modulo $n$. Plus précisément,
+\[ \forall a \in \Z, \quad \exists ! r \in \intn{0}{n-1}, \quad a \equiv r \ [n]. \]
+\end{prop}
+% [R169]
+\principe{Appliquer le théorème de la division euclidienne à la division par $n$.}
+% [R169]
+\renvoipreuve{R169}
+
+% [R170]
+\renvoimethode{R170}{trouver le représentant entre $0$ et $n-1$}
+
+\subsubsection{Compatibilité avec les opérations}
+
+% [R171]
+\begin{prop}{Compatibilité avec l'addition et la multiplication}{R171}
+Soient $n \in \N$ et $(a,b,a',b') \in \Z^4$. On suppose que $a \equiv a' \ [n]$ et $b \equiv b' \ [n]$. Alors
+\[ a+b \equiv a'+b' \ [n] \quad \text{et} \quad a \times b \equiv a' \times b' \ [n]. \]
+\end{prop}
+% [R171]
+\principe{\begin{enumerate}
+\item Traduire les hypothèses : $a'-a$ et $b'-b$ sont des multiples de $n$.
+\item Écrire $(a'+b')-(a+b)$ comme somme de ces deux différences.
+\item Écrire $a'b'-ab$ comme combinaison de ces deux différences.
+\end{enumerate}}
+% [R171]
+\renvoipreuve{R171}
+
+% [R173]
+\begin{propriete}{Compatibilité avec les puissances}{R173}
+Soient $n \in \N$ et $(a,b) \in \Z^2$. On suppose que $a \equiv b \ [n]$. Alors
+\[ \forall k \in \N, \quad a^k \equiv b^k \ [n]. \]
+\end{propriete}
+% [R173]
+\principe{Appliquer la compatibilité avec la multiplication au produit de la congruence par elle-même, puis raisonner par récurrence.}
+% [R173]
+\renvoipreuve{R173}
+
+% [R174]
+\renvoiexemple{R174}{premiers exemples de congruences}
+
+\subsubsection{Critères de divisibilité et calculs de restes}
+
+% [R175]
+\begin{propriete}{Critère de divisibilité par $9$}{R175}
+Soit $N \in \N$ dont l'écriture en base $10$ a pour chiffres $c_0, \dots, c_s$, c'est-à-dire $N = \sum_{i=0}^{s} 10^i c_i$. Alors
+\[ N \equiv \sum_{i=0}^{s} c_i \ [9]. \]
+En particulier, $N$ est divisible par $9$ si et seulement si la somme de ses chiffres est divisible par $9$.
+\end{propriete}
+% [R175]
+\principe{\begin{enumerate}
+\item Partir de $10 \equiv 1 \ [9]$ et en déduire, par produit, que $10^i \equiv 1 \ [9]$.
+\item Réduire modulo $9$ l'écriture décimale de $N$.
+\end{enumerate}}
+% [R175]
+\renvoipreuve{R175}
+% [R176]
+\renvoiexemple{R176}{$488\,889$ est divisible par $9$}
+
+% [R177]
+\begin{propriete}{Critère de divisibilité par $3$}{R177}
+Un entier naturel est divisible par $3$ si et seulement si la somme de ses chiffres en base $10$ est divisible par $3$.
+\end{propriete}
+% [R177]
+\begin{encadre}{Remarque}
+La démonstration est à faire : elle est la même que pour le critère par $9$, puisque $10 \equiv 1 \ [3]$.
+\end{encadre}
+
+% [R178]
+\renvoimethode{R178}{calculer une puissance modulo $n$}
+% [R179]
+\renvoiexemple{R179}{reste de $2^{21}$ modulo $37$}
+
+\subsection{Équations de congruence}
+
+\subsubsection{Inverse modulo \texorpdfstring{$n$}{n}}
+
+% [R180]
+\begin{defn}{Inverse modulo $n$}{R180}
+Soient $(a,b) \in \Z^2$ et $n \in \N^*$. On dit que $b$ est un \textbf{inverse de $a$ modulo $n$} lorsque $ab \equiv 1 \ [n]$.
+\end{defn}
+
+% [R181]
+\begin{prop}{Existence d'un inverse}{R181}
+Soient $a \in \Z$ et $n \in \N^*$. Alors $a$ admet un inverse modulo $n$ si et seulement si $a \wedge n = 1$.
+\end{prop}
+% [R181]
+\principe{\begin{enumerate}
+\item Traduire $ab \equiv 1 \ [n]$ par une égalité entre entiers $ab = 1 + nq$.
+\item Conclure avec le théorème de Bézout.
+\end{enumerate}}
+% [R181]
+\renvoipreuve{R181}
+% [R182]
+\renvoimethode{R182}{trouver un inverse modulo $n$}
+
+% [R183]
+\begin{prop}{Équation $ax \equiv c \ [n]$ lorsque $a$ est inversible}{R183}
+Soient $(a,b,c) \in \Z^3$ et $n \in \N^*$. On suppose que $b$ est un inverse de $a$ modulo $n$. Alors
+\[ \forall x \in \Z, \quad ax \equiv c \ [n] \iff x \equiv bc \ [n]. \]
+\end{prop}
+% [R183]
+\principe{\begin{enumerate}
+\item Sens direct : multiplier la congruence par $b$.
+\item Réciproque : multiplier la congruence par $a$.
+\end{enumerate}}
+% [R183]
+\renvoipreuve{R183}
+
+% [R184]
+\begin{encadre}{Remarque}
+Si $a \wedge n = 1$, l'équation $ax \equiv c \ [n]$ d'inconnue $x \in \Z$ admet donc une unique solution modulo $n$.
+\end{encadre}
+
+% [R185]
+\renvoiexemple{R185}{résoudre $3x \equiv 2 \ [7]$}
+
+\subsubsection{Cas général}
+
+% [R186]
+\begin{prop}{Équation $ax \equiv c \ [n]$, cas général}{R186}
+Soient $a \in \Z^*$, $c \in \Z$ et $n \geqslant 2$ un entier. On considère l'équation $ax \equiv c \ [n]$ d'inconnue $x \in \Z$. Alors :
+\begin{enumerate}
+\item il existe des solutions si et seulement si $(a \wedge n) \mid c$ ;
+\item dans ce cas, si $x_0$ est une solution particulière, les solutions sont les entiers
+\[ x = x_0 + \ell \, \frac{n}{a \wedge n}, \quad \ell \in \Z. \]
+Il y a donc $a \wedge n$ classes de solutions modulo $n$.
+\end{enumerate}
+\end{prop}
+% [R186]
+\principe{\begin{enumerate}
+\item Transformer la congruence en l'équation $ax - ny = c$ d'inconnues entières $x$ et $y$.
+\item En déduire la condition d'existence.
+\item Diviser par $a \wedge n$, puis utiliser la résolution de l'équation obtenue.
+\end{enumerate}}
+% [R186]
+\renvoipreuve{R186}
+% [R187]
+\renvoiexemple{R187}{résoudre $9x \equiv 6 \ [24]$}
+
+% [R188]
+\begin{encadre}{Remarque}
+L'équation $9x \equiv 6 \ [24]$ a été considérée comme une équation sur des entiers. On peut aussi considérer que $9$, $x$ et $6$ sont des classes d'équivalence modulo $24$, et l'on note alors $\overline{9x} = \overline{6}$. On trouve comme solutions trois classes d'équivalence :
+\[ \overline{x_1} = \overline{6}, \quad \overline{x_2} = \overline{14}, \quad \overline{x_3} = \overline{22}. \]
+\end{encadre}
+
+\subsection{Petit théorème de Fermat}
+
+\subsubsection{Coefficients binomiaux modulo \texorpdfstring{$p$}{p}}
+
+% [R189]
+\begin{lemme}{Divisibilité des coefficients binomiaux}{R189}
+Soit $p$ un nombre premier. Alors, pour tout $k \in \intn{1}{p-1}$, $p$ divise $\dbinom{p}{k}$, c'est-à-dire
+\[ \binom{p}{k} \equiv 0 \ [p]. \]
+\end{lemme}
+% [R189]
+\principe{\begin{enumerate}
+\item Exploiter la relation $k \dbinom{p}{k} = p \dbinom{p-1}{k-1}$.
+\item Comme $p$ et $k$ sont premiers entre eux, conclure avec le lemme de Gauss.
+\end{enumerate}}
+% [R189]
+\renvoipreuve{R189}
+
+% [R191]
+\begin{prop}{Puissance $p$-ième d'une somme}{R191}
+Soient $p$ un nombre premier et $(a,b) \in \Z^2$. Alors
+\[ (a+b)^p \equiv a^p + b^p \ [p]. \]
+\end{prop}
+% [R191]
+\principe{\begin{enumerate}
+\item Développer $(a+b)^p$ par la formule du binôme de Newton.
+\item Les coefficients binomiaux d'indices $1$ à $p-1$ sont divisibles par $p$.
+\end{enumerate}}
+% [R191]
+\renvoipreuve{R191}
+
+\subsubsection{Théorème et applications}
+
+% [R192]
+\begin{thm}{Petit théorème de Fermat}{R192}
+Soient $p$ un nombre premier et $a \in \Z$. Alors
+\[ a^p \equiv a \ [p]. \]
+\end{thm}
+% [R192]
+\principe{\begin{enumerate}
+\item Se ramener au cas $a \in \N$.
+\item Raisonner par récurrence sur $a$, en utilisant $(a+1)^p \equiv a^p + 1 \ [p]$.
+\end{enumerate}}
+% [R192]
+\renvoipreuve{R192}
+
+% [R194]
+\begin{corol}{Cas d'un entier non multiple de $p$}{R194}
+Soient $p$ un nombre premier et $a \in \Z$. On suppose que $p$ ne divise pas $a$. Alors
+\[ a^{p-1} \equiv 1 \ [p]. \]
+\end{corol}
+% [R194]
+\principe{\begin{enumerate}
+\item Introduire un inverse $b$ de $a$ modulo $p$.
+\item Multiplier par $b$ la congruence $a^p \equiv a \ [p]$.
+\end{enumerate}}
+% [R194]
+\renvoipreuve{R194}
+
+% [R195]
+\renvoiexemple{R195}{reste de $14^{3141}$ modulo $17$}
+
+% [R196]
+\begin{encadre}{Remarque}
+L'arithmétique est au cœur du cryptage des communications. Pour crypter un message, on le transforme d'abord en un ou plusieurs nombres. On choisit deux nombres premiers $p$ et $q$, que l'on garde secrets, et on pose $n = p \times q$ : même en connaissant $n$, il est très difficile de retrouver $p$ et $q$ (qui sont des nombres ayant des centaines de chiffres). La clé secrète et la clé publique se calculent à l'aide de l'algorithme d'Euclide et des coefficients de Bézout ; les calculs de cryptage se font modulo $n$ ; le décodage fonctionne grâce à une variante du petit théorème de Fermat.
+\end{encadre}

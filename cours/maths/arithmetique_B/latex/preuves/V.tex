@@ -1,0 +1,125 @@
+\partieannexe{V}{Congruences}
+
+% [R167]
+\preuve{Proposition~\ref{e:R167}}{R167}
+Soient $(a,b,c) \in \Z^3$. On utilise la définition.
+
+\emph{Réflexivité.} $n$ divise $a - a = 0$, donc $a \equiv a \ [n]$.
+
+\emph{Symétrie.} Si $a \equiv b \ [n]$, alors $n$ divise $b-a$, donc $n$ divise $a-b$ : ainsi $b \equiv a \ [n]$.
+
+\emph{Transitivité.} Si $a \equiv b \ [n]$ et $b \equiv c \ [n]$, alors $n$ divise $b-a$ et $c-b$, donc $n$ divise leur somme $c-a$ : ainsi $a \equiv c \ [n]$.
+\finpreuve
+
+% [R169]
+\preuve{Proposition~\ref{e:R169}}{R169}
+C'est le théorème de la division euclidienne (théorème~\ref{e:R17}).
+\finpreuve
+
+% [R171]
+\preuve{Proposition~\ref{e:R171}}{R171}
+\textbf{Première preuve.} Supposons $a \equiv a' \ [n]$ et $b \equiv b' \ [n]$. Alors $a'-a$ et $b'-b$ sont des multiples de $n$, donc il en est de même de
+\[ (a'+b') - (a+b) = (a'-a) + (b'-b) \quad \text{et} \quad a'b' - ab = a'(b'-b) + (a'-a)b. \]
+
+% [R172]
+\textbf{Deuxième preuve} (pour la multiplication). Supposons $a \equiv b \ [n]$ et $c \equiv d \ [n]$. Puisque $a \equiv b \ [n]$, il existe $k \in \Z$ tel que $a = b + kn$, et puisque $c \equiv d \ [n]$, il existe $\ell \in \Z$ tel que $c \equiv d + \ell n$. Alors
+\[ a \times c = (b+kn) \times (d+\ell n) = bd + (b\ell + dk + k\ell n)n, \]
+qui est bien de la forme $bd + mn$ avec $m \in \Z$. Ainsi $ac \equiv bd \ [n]$.
+\finpreuve
+
+% [R173]
+\preuve{Propriété~\ref{e:R173}}{R173}
+C'est une conséquence de la compatibilité avec la multiplication (proposition~\ref{e:R171}) : en multipliant la congruence $a \equiv b \ [n]$ par elle-même, on obtient $a^2 \equiv b^2 \ [n]$. On continue par récurrence.
+\finpreuve
+
+% [R175]
+\preuve{Propriété~\ref{e:R175}}{R175}
+On a $N = c_0 + 10 c_1 + \dots + 10^s c_s$. Comme $10 \equiv 1 \ [9]$, on a, par produit, $10^i \equiv 1 \ [9]$ pour tout $i \in \N$. Donc
+\[ N \equiv c_0 + \dots + c_s \ [9]. \]
+Or $9$ divise $N$ si et seulement si $N \equiv 0 \ [9]$. Ainsi $N$ est divisible par $9$ si et seulement si la somme de ses chiffres est divisible par $9$.
+\finpreuve
+
+% [R181]
+\preuve{Proposition~\ref{e:R181}}{R181}
+L'entier $a$ admet un inverse modulo $n$ si et seulement s'il existe $(q,b) \in \Z^2$ tel que $ab = 1 + nq$, ce qui, d'après le théorème de Bézout (théorème~\ref{e:R68}), équivaut à $a \wedge n = 1$.
+\finpreuve
+
+% [R183]
+\preuve{Proposition~\ref{e:R183}}{R183}
+Soit $x \in \Z$. Le sens direct découle du fait que, si $ax \equiv c \ [n]$, alors, en multipliant de part et d'autre par $b$, on obtient $x \equiv bc \ [n]$. Le sens réciproque s'obtient de même en multipliant par $a$.
+\finpreuve
+
+% [R186]
+\preuve{Proposition~\ref{e:R186}}{R186}
+\textbf{1.}
+\[
+\begin{aligned}
+& x \in \Z \text{ est une solution de l'équation } ax \equiv c \ [n] \\
+\iff{} & \exists y \in \Z, \quad ax = c + yn \\
+\iff{} & \exists y \in \Z, \quad ax - yn = c \\
+\iff{} & (a \wedge n) \mid c \quad \text{(théorème~\ref{e:R110})}.
+\end{aligned}
+\]
+Nous avons juste transformé l'équation $ax \equiv c \ [n]$ en une équation $ax - ny = c$ étudiée auparavant (théorème~\ref{e:R110}) : seules les notations changent, $ax + by = c$ devient $ax - ny = c$.
+
+\textbf{2.} Supposons qu'il existe des solutions. Notons $d = a \wedge n$ et écrivons $a = da'$, $n = dn'$ et $c = dc'$ (car, d'après le premier point, $d \mid c$). L'équation $ax - ny = c$ d'inconnues $x, y \in \Z$ est alors équivalente à l'équation
+\[ a'x - n'y = c'. \qquad (\star) \]
+Nous savons résoudre cette équation (théorème~\ref{e:R110}) : si $(x_0, y_0)$ est une solution particulière de $(\star)$, alors on connaît toutes les solutions $(x,y)$. En particulier, $x = x_0 + \ell n'$ avec $\ell \in \Z$ (les $y$ ne nous intéressent pas ici).
+
+Ainsi les solutions $x \in \Z$ sont de la forme $x = x_0 + \ell \dfrac{n}{a \wedge n}$, $\ell \in \Z$, où $x_0$ est une solution particulière de $ax \equiv c \ [n]$. Et modulo $n$, cela donne bien $a \wedge n$ classes distinctes.
+\finpreuve
+
+% [R189]
+\preuve{Lemme~\ref{e:R189}}{R189}
+\textbf{Première preuve.} Si $k \in \intn{1}{p-1}$, les égalités
+\[ \binom{p}{k} = \overbrace{\frac{p(p-1)(p-2)\cdots}{k!}}^{k \text{ facteurs}} = \overbrace{\frac{p(p-1)(p-2)\cdots}{k(k-1)!}}^{k-1 \text{ facteurs}} = \frac{p}{k} \binom{p-1}{k-1} \]
+donnent $k \dbinom{p}{k} = p \dbinom{p-1}{k-1}$ et prouvent donc que $p$ divise $k \dbinom{p}{k}$. Comme $p$ et $k$ sont premiers entre eux, le lemme de Gauss (théorème~\ref{e:R90}) entraîne que $p$ divise $\dbinom{p}{k}$.
+
+% [R190]
+\textbf{Deuxième preuve.} On a $\dbinom{p}{k} = \dfrac{p!}{k!(p-k)!}$, donc $p! = k!(p-k)! \dbinom{p}{k}$. Ainsi $p$ divise $k!(p-k)! \dbinom{p}{k}$. Or, comme $1 \leqslant k \leqslant p-1$, $p$ ne divise pas $k!$ (sinon $p$ diviserait l'un des facteurs de $k!$, mais ils sont tous strictement inférieurs à $p$). De même, $p$ ne divise pas $(p-k)!$. Donc, par le lemme d'Euclide (théorème~\ref{e:R124}), $p$ divise $\dbinom{p}{k}$.
+\finpreuve
+
+% [R191]
+\preuve{Proposition~\ref{e:R191}}{R191}
+C'est une conséquence immédiate de la formule du binôme de Newton et du lemme~\ref{e:R189} :
+\[ (a+b)^p = a^p + \sum_{k=1}^{p-1} \binom{p}{k} a^k b^{p-k} + b^p \equiv a^p + b^p \ [p]. \]
+\finpreuve
+
+% [R192]
+\preuve{Théorème~\ref{e:R192}}{R192}
+\textbf{Première preuve.} Par compatibilité de la congruence avec la multiplication, la classe de $a^p$ modulo $p$ ne dépend que de la classe de $a$. Comme tout entier relatif est congru modulo $p$ à un entier naturel (proposition~\ref{e:R169}), il suffit donc de prouver le résultat lorsque $a$ est un entier naturel.
+
+Démontrons par récurrence sur $a \in \N$ la propriété $H_a$ : « $a^p \equiv a \ [p]$ ».
+\begin{itemize}
+\item $H_0$ est évidente.
+\item Soit $a \in \N$ ; supposons $H_a$. Alors, d'après la proposition~\ref{e:R191},
+\[ (a+1)^p \equiv a^p + 1^p \equiv a^p + 1 \ [p], \]
+puis, d'après $H_a$,
+\[ (a+1)^p \equiv a+1 \ [p]. \]
+D'où $H_{a+1}$.
+\end{itemize}
+
+% [R193]
+\textbf{Deuxième preuve.} Nous le montrons par récurrence pour les $a \geqslant 0$.
+\begin{itemize}
+\item Si $a = 0$, alors $0 \equiv 0 \ [p]$.
+\item Fixons $a \geqslant 0$ et supposons que $a^p \equiv a \ [p]$. Calculons $(a+1)^p$ à l'aide de la formule du binôme de Newton :
+\[ (a+1)^p = a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} + 1. \]
+Réduisons maintenant modulo $p$ :
+\[
+\begin{aligned}
+(a+1)^p &\equiv a^p + \binom{p}{p-1} a^{p-1} + \binom{p}{p-2} a^{p-2} + \dots + \binom{p}{1} + 1 \ [p] \\
+&\equiv a^p + 1 \ [p] \quad \text{grâce au lemme~\ref{e:R189}} \\
+&\equiv a + 1 \ [p] \quad \text{à cause de l'hypothèse de récurrence.}
+\end{aligned}
+\]
+\end{itemize}
+Par le principe de récurrence, nous avons démontré le petit théorème de Fermat pour tout $a \geqslant 0$. On en déduit le cas des $a \leqslant 0$ : un tel entier $a$ est congru modulo $p$ à un entier naturel $r$ (proposition~\ref{e:R169}), et par compatibilité avec les puissances (propriété~\ref{e:R173}), $a^p \equiv r^p \equiv r \equiv a \ [p]$.
+\finpreuve
+
+% [R194]
+\preuve{Corollaire~\ref{e:R194}}{R194}
+Comme $a$ n'est pas multiple du nombre premier $p$, on a $a \wedge p = 1$. D'après la proposition~\ref{e:R181}, il existe $b \in \Z$ tel que $ab \equiv 1 \ [p]$.
+
+En multipliant la relation $a^p \equiv a \ [p]$ (théorème~\ref{e:R192}) par $b$ et en utilisant la compatibilité de la congruence avec la multiplication, on obtient $a^{p-1} \equiv 1 \ [p]$.
+\finpreuve

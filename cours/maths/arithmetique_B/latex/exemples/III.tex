@@ -1,0 +1,72 @@
+\partieannexe{III}{Lemme de Gauss, PPCM et équations}
+
+% [R91]
+\exemple{Si \texorpdfstring{$4 \mid 7c$}{4 | 7c}, alors \texorpdfstring{$4 \mid c$}{4 | c}}{R91}
+Soit $c$ un entier. Si $4 \mid 7 \times c$, alors, comme $4$ et $7$ sont premiers entre eux, $4 \mid c$.
+
+% [R92]
+\exemple{Écriture sous forme irréductible d'une fraction}{R92}
+Soit $(a,b) \in \N \times \N^{*}$, $d = a \wedge b$ et $(a',b') \in \N \times \N^{*}$ tel que :
+\[
+a = a'd \qquad \text{et} \qquad b = b'd.
+\]
+L'entier $d$ étant non nul, on a $\dfrac{a}{b} = \dfrac{a'}{b'}$. Par ailleurs, $a' \wedge b'$ est un diviseur commun à $a'$ et $b'$, donc $(a' \wedge b')d$ est un diviseur commun à $a$ et $b$. Par maximalité de $d$, il vient $a' \wedge b' = 1$. On dit de $\dfrac{a'}{b'}$ que c'est une fraction irréductible.
+
+% [R97]
+\exemple{PPCM de 12 et 9}{R97}
+On a $12 \vee 9 = 36$.
+
+% [R112]
+\exemple{\texorpdfstring{$161x+368y=115$}{161x + 368y = 115} : existence de solutions}{R112}
+On cherche les solutions entières de
+\[
+161x + 368y = 115. \qquad (E)
+\]
+\textbf{Première étape. Y a-t-il des solutions ?} On effectue l'algorithme d'Euclide pour calculer le PGCD de $a = 161$ et $b = 368$ :
+\[
+\begin{aligned}
+368 &= 161 \times 2 + 46\\
+161 &= 46 \times 3 + 23\\
+46 &= 23 \times 2 + 0
+\end{aligned}
+\]
+Donc $368 \wedge 161 = 23$. Comme $115 = 5 \times 23$, alors $368 \wedge 161$ divise $115$. Par le théorème de Bézout, l'équation $(E)$ admet des solutions entières.
+
+% [R113]
+\exemple{\texorpdfstring{$161x+368y=115$}{161x + 368y = 115} : solution particulière}{R113}
+\textbf{Deuxième étape. Trouver une solution particulière : la remontée de l'algorithme d'Euclide.} On effectue la remontée de l'algorithme d'Euclide pour calculer les coefficients de Bézout :
+\[
+\begin{aligned}
+23 &= 161 - 3 \times 46\\
+23 &= 161 - 3 \times 46\\
+23 &= 161 + (368 - 2 \times 161) \times (-3)\\
+23 &= 161 \times 7 + 368 \times (-3)
+\end{aligned}
+\]
+On trouve donc $161 \times 7 + 368 \times (-3) = 23$. Comme $115 = 5 \times 23$, en multipliant par $5$ on obtient :
+\[
+161 \times 35 + 368 \times (-15) = 115.
+\]
+Ainsi $(x_0,y_0) = (35,-15)$ est une solution particulière de $(E)$.
+
+% [R114]
+\exemple{\texorpdfstring{$161x+368y=115$}{161x + 368y = 115} : toutes les solutions}{R114}
+\textbf{Troisième étape. Recherche de toutes les solutions.} Soit $(x,y) \in \Z^{2}$ une solution de $(E)$. Nous savons que $(x_0,y_0)$ est aussi solution. Ainsi :
+\[
+161x + 368y = 115 \qquad \text{et} \qquad 161x_0 + 368y_0 = 115
+\]
+(on n'a aucun intérêt à remplacer $x_0$ et $y_0$ par leurs valeurs). La différence de ces deux égalités conduit à
+\[
+\begin{aligned}
+& 161 \times (x-x_0) + 368 \times (y-y_0) = 0\\
+\implies\ & 23 \times 7 \times (x-x_0) + 23 \times 16 \times (y-y_0) = 0\\
+\implies\ & 7(x-x_0) = -16(y-y_0) \qquad (\ast)
+\end{aligned}
+\]
+Nous avons simplifié par $23$, qui est le PGCD de $161$ et $368$. (Attention, n'oubliez surtout pas cette simplification, sinon la suite du raisonnement serait fausse.)
+
+Ainsi $7 \mid 16(y-y_0)$ ; or $7 \wedge 16 = 1$, donc par le lemme de Gauss $7 \mid y-y_0$. Il existe donc $k \in \Z$ tel que $y - y_0 = 7 \times k$. Repartons de l'équation $(\ast)$ : $7(x-x_0) = -16(y-y_0)$. On obtient maintenant $7(x-x_0) = -16 \times 7 \times k$, d'où $x - x_0 = -16k$. (C'est le même $k$ pour $x$ et pour $y$.) Nous avons donc $(x,y) = (x_0 - 16k,\; y_0 + 7k)$. Il n'est pas dur de voir que tout couple de cette forme est solution de l'équation $(E)$. Il reste donc juste à substituer $(x_0,y_0)$ par sa valeur et nous obtenons :
+
+les solutions entières de $161x + 368y = 115$ sont les $(x,y) = (35 - 16k,\; -15 + 7k)$, $k$ parcourant $\Z$.
+
+Pour se rassurer, prenez une valeur de $k$ au hasard et vérifiez que vous obtenez bien une solution de l'équation.

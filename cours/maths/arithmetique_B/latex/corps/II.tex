@@ -1,0 +1,369 @@
+\section{PGCD et théorème de Bézout}
+
+Cette partie définit le plus grand diviseur commun de deux entiers, le calcule par l'algorithme d'Euclide, puis étudie le théorème de Bézout et les entiers premiers entre eux.
+
+\subsection{PGCD de deux entiers}
+
+\subsubsection{Définition et premiers calculs}
+
+% [R26]
+\begin{prop}{Existence d'un plus grand diviseur commun}{R26}
+Soient $a$ et $b$ deux entiers naturels. On suppose qu'ils ne sont pas tous les deux nuls. Alors l'ensemble des diviseurs communs à $a$ et $b$ possède un plus grand élément, supérieur ou égal à $1$.
+\end{prop}
+% [R26]
+\principe{vérifier que l'ensemble des diviseurs communs est non vide (il contient $1$) ; le majorer ; en déduire qu'il possède un plus grand élément.}
+% [R26]
+\renvoipreuve{R26}
+
+% [R27]
+\begin{defn}{PGCD de deux entiers naturels}{R27}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls. On appelle \textbf{PGCD} de $a$ et $b$, et l'on note $a \wedge b$, le plus grand des diviseurs communs à $a$ et $b$.
+\end{defn}
+
+% [R27]
+\begin{encadre}{Notation}
+Le PGCD de $a$ et $b$ se note aussi $\operatorname{pgcd}(a,b)$.
+\end{encadre}
+
+% [R28]
+\begin{defn}{PGCD de deux entiers relatifs}{R28}
+Soient $a$ et $b$ deux entiers relatifs non tous les deux nuls. On appelle \textbf{PGCD} de $a$ et $b$, et l'on note $a \wedge b$, le plus grand entier qui divise à la fois $a$ et $b$. C'est aussi le PGCD de $|a|$ et $|b|$ : les diviseurs et les multiples d'un entier sont les mêmes que ceux de son opposé.
+\end{defn}
+
+% [R29]
+\begin{encadre}{Remarque}
+Deux entiers non tous les deux nuls ont toujours un PGCD supérieur ou égal à $1$.
+\end{encadre}
+
+% [R30]
+\renvoiexemple{R30}{PGCD de 12 et 15}
+% [R31]
+\renvoiexemple{R31}{trois calculs de PGCD}
+% [R32]
+\renvoiexemple{R32}{PGCD de $a$ et $0$}
+% [R33]
+\renvoiexemple{R33}{PGCD de $a$ et $ka$, de $a$ et $1$}
+
+% [R34]
+\begin{encadre}{Remarque}
+Si $a = b = 0$, on a $\mathcal{D}(a) \cap \mathcal{D}(b) = \Z = \mathcal{D}(0)$. Deux conventions existent : ne définir le PGCD que lorsque l'un au moins des deux entiers est non nul (c'est le choix du programme), ou poser $0 \wedge 0 = 0$. Dans ce cours, le PGCD est défini pour des entiers non tous les deux nuls, et l'on pose de plus, \textbf{par convention}, $0 \wedge 0 = 0$, ce qui permet d'avoir, dans tous les cas :
+\[ \mathcal{D}(a) \cap \mathcal{D}(b) = \mathcal{D}(a \wedge b). \]
+\end{encadre}
+
+\subsubsection{Algorithme d'Euclide}
+
+% [R35]
+\begin{lemme}{Lemme de l'algorithme d'Euclide}{R35}
+Soient $a$ et $b$ deux entiers naturels. On suppose que $b \neq 0$ et que $a = bq + r$, avec $q$ et $r$ des entiers naturels. Alors
+\[ \mathcal{D}(a) \cap \mathcal{D}(b) = \mathcal{D}(b) \cap \mathcal{D}(r) \]
+et, en particulier, $a \wedge b = b \wedge r$.
+\end{lemme}
+% [R35]
+\principe{montrer que tout diviseur commun à $b$ et $r$ divise $a$ grâce à $a = bq + r$ ; obtenir l'inclusion réciproque avec $r = a - bq$ ; en déduire l'égalité des plus grands éléments.}
+% [R35]
+\renvoipreuve{R35}
+
+% [R37]
+\begin{encadre}{Remarque}
+On a même $a \wedge b = b \wedge (a - qb)$ pour tout $q \in \Z$. Mais, pour optimiser l'algorithme d'Euclide, on applique le lemme avec pour $q$ le quotient.
+\end{encadre}
+
+% [R38]
+\renvoimethode{R38}{algorithme d'Euclide et programme Python}
+% [R39]
+\renvoimethode{R39}{divisions successives}
+
+% [R40]
+\begin{encadre}{Remarque}
+Dans l'algorithme d'Euclide :
+\begin{itemize}
+\item lorsque $b = 0$, on n'effectue aucune division et le résultat obtenu est bien $a = a \wedge 0$ ;
+\item lorsque $a < b$, la première division donne $a$ pour reste et l'algorithme commence donc par échanger $a$ et $b$. Par la suite, on a toujours $a > b$.
+\end{itemize}
+\end{encadre}
+
+% [R41]
+\begin{encadre}{Terminaison de l'algorithme d'Euclide}
+La terminaison de l'algorithme est assurée par le fait que la variable entière $b$ est positive à partir de la première itération, diminue strictement à chaque itération et donc finit par s'annuler. Les restes forment une suite strictement décroissante d'entiers positifs ou nuls :
+\[ b > r_2 > r_3 > \dots \geq 0, \]
+nous sommes donc sûrs d'obtenir un reste nul.
+\end{encadre}
+
+% [R42]
+\begin{propriete}{PGCD et dernier reste non nul}{R42}
+Soient $a \in \N$ et $b \in \N^*$. On effectue l'algorithme d'Euclide à partir de $a$ et $b$. Alors $a \wedge b$ est le dernier reste non nul.
+\end{propriete}
+
+% [R43]
+\renvoiexemple{R43}{PGCD de 782 et 221}
+% [R44]
+\renvoiexemple{R44}{PGCD de 600 et 124}
+% [R45]
+\renvoiexemple{R45}{PGCD de 9945 et 3003}
+
+\subsubsection{Caractérisation par la divisibilité}
+
+% [R46]
+\begin{thm}{Diviseurs communs et PGCD}{R46}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d = a \wedge b$. Alors $\mathcal{D}(d) = \mathcal{D}(a) \cap \mathcal{D}(b)$, c'est-à-dire :
+\[ \forall n \in \N \quad (n \mid a \text{ et } n \mid b) \Longleftrightarrow n \mid d. \qquad (\ast) \]
+\end{thm}
+% [R46]
+\principe{démontrer par récurrence forte sur $b$ la propriété « pour tout $a$, $\mathcal{D}(a) \cap \mathcal{D}(b) = \mathcal{D}(a \wedge b)$ » ; utiliser la division euclidienne de $a$ par $b$ et le lemme~\ref{e:R35}.}
+% [R46]
+\renvoipreuve{R46}
+
+% [R47]
+\begin{prop}{Unicité dans la caractérisation du PGCD}{R47}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls. Alors $a \wedge b$ est le seul élément $d \in \N^*$ à vérifier l'équivalence :
+\[ \forall n \in \N \quad (n \mid a \text{ et } n \mid b) \Longleftrightarrow n \mid d. \]
+\end{prop}
+% [R47]
+\principe{prendre deux entiers $d$ et $d'$ qui conviennent ; montrer que chacun divise l'autre ; conclure grâce à leur signe.}
+% [R47]
+\renvoipreuve{R47}
+
+% [R48]
+\begin{propriete}{PGCD de deux entiers relatifs}{R48}
+Soient $a$ et $b$ deux entiers relatifs (avec la convention $0 \wedge 0 = 0$ si $a = b = 0$). Alors leur PGCD est l'unique entier naturel $d$ tel que $\mathcal{D}(d) = \mathcal{D}(a) \cap \mathcal{D}(b)$, c'est-à-dire tel que $d$ divise $a$ et $b$ et :
+\[ \forall n \in \Z \quad (n \mid a \text{ et } n \mid b) \Longrightarrow n \mid d. \]
+\end{propriete}
+
+% [R49]
+\renvoimethode{R49}{prouver qu'un entier est le PGCD}
+
+% [R50]
+\begin{prop}{PGCD de $ka$ et $kb$}{R50}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $k \in \N^*$. Alors :
+\[ (ka) \wedge (kb) = k (a \wedge b). \]
+\end{prop}
+% [R50]
+\principe{noter $d$ le quotient de $(ka) \wedge (kb)$ par $k$ ; vérifier que $d$ divise $a$ et $b$ ; vérifier que tout diviseur commun à $a$ et $b$ divise $d$.}
+% [R50]
+\renvoipreuve{R50}
+
+% [R51]
+\begin{encadre}{Remarque}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d = a \wedge b$. Par définition, $d$ est le plus grand élément de $\mathcal{D}(a) \cap \mathcal{D}(b)$ au sens de l'ordre naturel $\leq$ de $\N$. De plus, on a l'implication :
+\[ n \in \mathcal{D}(a) \cap \mathcal{D}(b) \Longrightarrow n \mid d, \]
+donc $d$ est aussi le plus grand élément de $\mathcal{D}(a) \cap \mathcal{D}(b)$ au sens de la divisibilité.
+
+Ainsi, le PGCD de $a$ et $b$ est le plus grand élément de $\mathcal{D}(a) \cap \mathcal{D}(b)$ à la fois pour l'ordre naturel et pour la relation de divisibilité.
+\end{encadre}
+
+% [R52]
+\begin{encadre}{Remarque}
+En revanche, lorsque $a = b = 0$, parmi les diviseurs communs à $a$ et $b$ (c'est-à-dire tous les entiers), il n'en existe pas de plus grand pour l'ordre naturel de $\N$, mais $0$ est bien le plus grand d'entre eux pour la relation de divisibilité. La convention $0 \wedge 0 = 0$ prend alors tout son sens.
+\end{encadre}
+
+\subsection{Coefficients de Bézout}
+
+\subsubsection{Existence et conséquences}
+
+% [R53]
+\begin{thm}{Existence des coefficients de Bézout}{R53}
+Soient $a$ et $b$ deux entiers relatifs (avec la convention $0 \wedge 0 = 0$ si $a = b = 0$). Alors il existe des entiers relatifs $u$ et $v$ tels que :
+\[ au + bv = a \wedge b. \]
+\end{thm}
+% [R53]
+\principe{se ramener à $a$ et $b$ naturels ; raisonner par récurrence sur $b$ ; écrire $a = bq + r$ ; à partir d'un couple $(u', v')$ tel que $bu' + rv' = a \wedge b$, en déduire $u$ et $v$.}
+% [R53]
+\renvoipreuve{R53}
+
+% [R54]
+\begin{defn}{Couple de coefficients de Bézout}{R54}
+Soient $a$ et $b$ deux entiers relatifs. On dit qu'un couple $(u,v) \in \Z^2$ est un \textbf{couple de coefficients de Bézout} de $a$ et $b$ lorsque $au + bv = a \wedge b$.
+\end{defn}
+
+% [R56]
+\begin{encadre}{Remarque}
+Il n'y a pas unicité d'un tel couple de coefficients de Bézout. En effet, si $(u,v)$ est un tel couple et $d = a \wedge b$, alors $(u - b, v + a)$ en est un autre car $a(u-b) + b(v+a) = d$.
+\end{encadre}
+
+% [R57]
+\begin{encadre}{Mise en garde}
+Soient $a$, $b$ et $n$ des entiers. Si l'on trouve deux entiers $u$ et $v$ tels que $au + bv = n$, cela n'implique pas que $n = a \wedge b$. On sait seulement alors que $a \wedge b$ divise $n$.
+\end{encadre}
+% [R57]
+\renvoiexemple{R57}{une combinaison qui ne donne pas le PGCD}
+
+% [R59]
+D'après le théorème~\ref{e:R46}, tout diviseur commun à $a$ et $b$ divise leur PGCD.
+
+% [R59]
+\renvoiexemple{R59}{un diviseur commun divise le PGCD}
+
+\subsubsection{Calcul par remontée de l'algorithme d'Euclide}
+
+% [R60]
+\renvoimethode{R60}{remonter l'algorithme d'Euclide}
+% [R61]
+\renvoiexemple{R61}{coefficients de Bézout de 19 et 7}
+% [R62]
+\renvoimethode{R62}{remontée générale}
+% [R63]
+\renvoiexemple{R63}{coefficients de Bézout de 600 et 124}
+% [R64]
+\renvoimethode{R64}{présenter et vérifier la remontée}
+% [R65]
+\renvoiexemple{R65}{coefficients de Bézout de 9945 et 3003}
+
+\subsection{Entiers premiers entre eux}
+
+\subsubsection{Définition et théorème de Bézout}
+
+% [R66]
+\begin{defn}{Entiers premiers entre eux}{R66}
+Soient $a$ et $b$ deux entiers relatifs. On dit que $a$ et $b$ sont \textbf{premiers entre eux} lorsque le seul diviseur positif commun à $a$ et $b$ est $1$, c'est-à-dire lorsque $a \wedge b = 1$.
+\end{defn}
+
+% [R67]
+\begin{propriete}{Diviseurs d'entiers premiers entre eux}{R67}
+Soient $a$ et $b$ deux entiers relatifs. On suppose que $a$ et $b$ sont premiers entre eux. Alors tout diviseur de $a$ est premier avec tout diviseur de $b$.
+\end{propriete}
+
+% [R68]
+\begin{thm}{Théorème de Bézout}{R68}
+Soient $a$ et $b$ deux entiers relatifs. Alors :
+\[ a \wedge b = 1 \Longleftrightarrow \exists (u,v) \in \Z^2, \ au + bv = 1. \]
+\end{thm}
+% [R68]
+\principe{pour le sens direct, utiliser l'existence des coefficients de Bézout ; pour la réciproque, remarquer que tout diviseur commun à $a$ et $b$ divise $au + bv = 1$.}
+% [R68]
+\renvoipreuve{R68}
+
+% [R70]
+\begin{encadre}{Remarque}
+Deux entiers consécutifs sont premiers entre eux.
+\end{encadre}
+% [R70]
+\renvoiexemple{R70}{deux entiers consécutifs}
+% [R71]
+\renvoipreuve{R71}
+
+\subsubsection{Réduction à des entiers premiers entre eux}
+
+% [R72]
+\begin{prop}{Réduction par le PGCD}{R72}
+Soient $a$ et $b$ deux entiers relatifs et $d = a \wedge b$ (avec la convention $0 \wedge 0 = 0$ si $a = b = 0$). Alors il existe deux entiers $a'$ et $b'$ premiers entre eux tels que $a = da'$ et $b = db'$.
+\end{prop}
+% [R72]
+\principe{l'existence de $a'$ et $b'$ est immédiate ; pour montrer qu'ils sont premiers entre eux, utiliser une relation de Bézout entre $a$ et $b$.}
+% [R72]
+\renvoipreuve{R72}
+
+% [R73]
+\renvoimethode{R73}{se ramener à des entiers premiers entre eux}
+
+% [R74]
+\begin{encadre}{Remarque}
+Réciproquement, si $a = ka'$ et $b = kb'$, avec $a' \wedge b' = 1$ et $k \in \N^*$, alors $a \wedge b = k$ d'après la proposition~\ref{e:R50}.
+\end{encadre}
+
+\subsubsection{Produits et puissances}
+
+% [R75]
+\begin{prop}{Entier premier avec deux entiers}{R75}
+Soient $a$, $b$ et $c$ trois entiers relatifs. On suppose que $a \wedge b = 1$ et $a \wedge c = 1$. Alors $a \wedge (bc) = 1$.
+\end{prop}
+% [R75]
+\principe{écrire les identités de Bézout des couples $(a,b)$ et $(a,c)$ ; les multiplier membre à membre.}
+% [R75]
+\renvoipreuve{R75}
+
+% [R76]
+\begin{corol}{Produit premier avec un entier}{R76}
+Soient $a, b_1, \dots, b_s$ des entiers relatifs, avec $s \in \N^*$. Alors le produit $b_1 \cdots b_s$ est premier avec $a$ si, et seulement si, chacun des facteurs $b_i$ est premier avec $a$.
+\end{corol}
+% [R76]
+\principe{un facteur divise le produit ; pour la réciproque, raisonner par récurrence sur le nombre de facteurs.}
+% [R76]
+\renvoipreuve{R76}
+
+% [R77]
+\begin{corol}{Puissances d'entiers premiers entre eux}{R77}
+Soient $a$ et $b$ deux entiers relatifs. On suppose que $a$ et $b$ sont premiers entre eux. Alors :
+\[ \forall (m,n) \in \N^2 \quad a^m \wedge b^n = 1. \]
+\end{corol}
+
+\subsection{Extension à un nombre fini d'entiers}
+
+\subsubsection{PGCD d'une famille finie}
+
+% [R78]
+\begin{defn}{PGCD d'un nombre fini d'entiers}{R78}
+Soient $s \in \N^*$ et $(a_1, \dots, a_s) \in \Z^s \setminus \{(0, \dots, 0)\}$. On appelle \textbf{PGCD} de $a_1, \dots, a_s$ le plus grand diviseur positif commun à tous les $a_i$. On le note $a_1 \wedge \dots \wedge a_s$ ou $\displaystyle\bigwedge_{i=1}^{s} a_i$.
+\end{defn}
+
+% [R79]
+\begin{encadre}{Remarque}
+L'existence est justifiée par le fait que l'ensemble des diviseurs positifs communs à tous les $a_i$ est non vide (puisqu'il contient $1$) et majoré, par exemple par $\max(|a_1|, \dots, |a_s|)$.
+\end{encadre}
+
+% [R80]
+\begin{encadre}{Remarque}
+Lorsque $s = 1$, le PGCD est évidemment $d = |a_1|$.
+\end{encadre}
+
+% [R81]
+\begin{encadre}{Remarque}
+Il est clair que si l'un des $a_i$ est nul, on peut le supprimer de la famille sans changer le PGCD, puisque tout entier est un diviseur de $0$. On pourra donc dans la suite se limiter au cas où tous les $a_i$ sont non nuls.
+\end{encadre}
+
+% [R82]
+\begin{prop}{Diviseurs communs à une famille finie}{R82}
+Soient $s \in \N^*$, $(a_1, \dots, a_s) \in \Z^s \setminus \{(0, \dots, 0)\}$ et $d$ leur PGCD. Alors :
+\[ \mathcal{D}(d) = \bigcap_{i=1}^{s} \mathcal{D}(a_i). \]
+\end{prop}
+% [R82]
+\principe{se ramener à des entiers tous non nuls ; raisonner par récurrence sur $s$ ; montrer que le PGCD de $(a_1, \dots, a_{s+1})$ est $d' \wedge a_{s+1}$, où $d'$ est le PGCD de $(a_1, \dots, a_s)$.}
+% [R82]
+\renvoipreuve{R82}
+
+% [R83]
+\begin{propriete}{Calcul du PGCD de proche en proche}{R83}
+Soient $s \in \N^*$ et $a_1, \dots, a_{s+1}$ des entiers relatifs. On suppose qu'ils sont tous non nuls. Alors :
+\[ a_1 \wedge a_1 \wedge \dots \wedge a_{s+1} = (a_1 \wedge \dots \wedge a_s) \wedge a_{s+1}, \]
+ce qui permet de calculer le PGCD par récurrence.
+\end{propriete}
+
+% [R84]
+\begin{prop}{Identité de Bézout pour une famille finie}{R84}
+Soient $s \in \N^*$, $(a_1, \dots, a_s) \in \Z^s \setminus \{(0, \dots, 0)\}$ et $d$ leur PGCD. Alors :
+\[ \exists (u_1, \dots, u_s) \in \Z^s \quad d = a_1 u_1 + \dots + a_s u_s. \]
+\end{prop}
+% [R84]
+\principe{raisonner par récurrence sur $s$ en utilisant la relation $(a_1 \wedge \dots \wedge a_s) \wedge a_{s+1} = a_1 \wedge \dots \wedge a_{s+1}$.}
+% [R84]
+\renvoipreuve{R84}
+
+\subsubsection{Entiers premiers entre eux dans leur ensemble}
+
+% [R85]
+\begin{defn}{Entiers premiers entre eux dans leur ensemble}{R85}
+Soient $s \in \N^*$ et $a_1, \dots, a_s$ des entiers relatifs. On dit que $a_1, \dots, a_s$ sont \textbf{premiers entre eux dans leur ensemble} lorsqu'ils n'ont pas de diviseurs communs autres que $1$ ou $-1$, c'est-à-dire lorsque leur PGCD est égal à $1$.
+\end{defn}
+
+% [R86]
+\begin{defn}{Entiers premiers entre eux deux à deux}{R86}
+Soient $s \geq 2$ et $(a_1, \dots, a_s) \in \Z^s$. On dit que les entiers $a_i$ sont \textbf{premiers entre eux deux à deux} lorsque :
+\[ \forall (i,j) \in \intn{1}{s}^2 \quad i \neq j \Longrightarrow a_i \wedge a_j = 1. \]
+\end{defn}
+
+% [R87]
+\begin{encadre}{Mise en garde}
+Ne pas confondre la propriété « les entiers $a_1, \dots, a_s$ sont premiers entre eux dans leur ensemble » avec le fait que les entiers $a_i$ soient premiers entre eux deux à deux. Il est clair que si les $a_i$ sont premiers entre eux deux à deux (avec $s \geq 2$), alors ils sont premiers entre eux dans leur ensemble, mais \textbf{la réciproque est fausse}.
+\end{encadre}
+
+% [R88]
+\renvoiexemple{R88}{les entiers 6, 10 et 15}
+
+% [R89]
+\begin{prop}{Identité de Bézout et familles premières entre elles}{R89}
+Soient $s \in \N^*$ et $a_1, \dots, a_s$ des entiers relatifs. Alors $a_1, \dots, a_s$ sont premiers entre eux dans leur ensemble si, et seulement s'il existe une famille $(u_i)_{1 \leq i \leq s}$ d'entiers relatifs telle que :
+\[ \sum_{i=1}^{s} u_i a_i = 1. \]
+\end{prop}
+% [R89]
+\principe{l'implication directe découle de l'identité de Bézout pour une famille finie ; la réciproque est évidente.}
+% [R89]
+\renvoipreuve{R89}

@@ -1,0 +1,68 @@
+\partieannexe{II}{PGCD et théorème de Bézout}
+
+% [R38]
+\begin{methode}{Algorithme d'Euclide en Python}{R38}
+\seraccrocheA{II.A.2}
+\Pour calculer un PGCD, on utilise le lemme~\ref{e:R35} et la division euclidienne : si $b$ est non nul, le PGCD de $a$ et $b$ est le même que celui de $b$ et du reste $r$ de la division euclidienne de $a$ par $b$. Il suffit donc de remplacer $(a,b)$ par $(b,r)$ et de recommencer.
+\begin{verbatim}
+def pgcd(a,b):
+    while b != 0:
+    (a,b) = (b,a%b)
+    return a
+\end{verbatim}
+\end{methode}
+
+% [R39]
+\begin{methode}{Écrire les divisions euclidiennes successives}{R39}
+\seraccrocheA{II.A.2}
+\Pour calculer le PGCD de $a, b \in \N^*$, on peut supposer $a \geq b$. On pose $r_0 = a$, $r_1 = b$ et l'on calcule des divisions euclidiennes successives. Le PGCD sera le dernier reste non nul.
+\begin{itemize}
+\item Division de $a$ par $b$ : $a = b q_1 + r_2$. Par le lemme~\ref{e:R35}, $a \wedge b = b \wedge r_2$ ; si $r_2 = 0$, alors $a \wedge b = b$, sinon on continue.
+\item $b = r_2 q_2 + r_3$, et $a \wedge b = b \wedge r_2 = r_2 \wedge r_3$.
+\item $r_2 = r_3 q_3 + r_4$, et $a \wedge b = r_3 \wedge r_4$.
+\item \dots
+\item $r_{N-2} = r_{N-1} q_{N-1} + r_N$, et $a \wedge b = r_{N-1} \wedge r_N$.
+\item $r_{N-1} = r_N q_N + 0$, et $a \wedge b = r_N \wedge 0 = r_N$.
+\end{itemize}
+\end{methode}
+
+% [R49]
+\begin{methode}{Prouver qu'un entier est le PGCD}{R49}
+\seraccrocheA{II.A.3}
+\Pour déterminer le PGCD de deux entiers $a$ et $b$ non tous les deux nuls, il suffit d'exhiber un diviseur $d$ commun à $a$ et $b$ qui vérifie l'implication :
+\[ \forall n \in \N \quad (n \mid a \text{ et } n \mid b) \Longrightarrow n \mid d. \]
+L'implication réciproque (indispensable pour déterminer le PGCD d'après le théorème~\ref{e:R46}) est alors une conséquence immédiate du fait que $d$ divise $a$ et $b$.
+\end{methode}
+
+% [R60]
+\begin{methode}{Obtenir des coefficients de Bézout}{R60}
+\seraccrocheA{II.B.2}
+\Pour obtenir un couple de coefficients de Bézout, on remarque que, lorsque l'on connaît un tel couple pour $b$ et $r$, avec $a = bq + r$, on en connaît un pour $a$ et $b$. Dans l'algorithme d'Euclide, il suffit donc de remonter les calculs en partant de la fin. On dit que l'on « remonte » l'algorithme d'Euclide.
+\end{methode}
+
+% [R62]
+\begin{methode}{Remontée générale de l'algorithme d'Euclide}{R62}
+\seraccrocheA{II.B.2}
+\Pour trouver le PGCD et un couple de coefficients de Bézout de deux entiers $a$ et $b$, on pose $r_0 = a$, $r_1 = b$ et l'on effectue les divisions euclidiennes successives de $r_{k-1}$ par $r_k$ jusqu'à obtenir un reste nul :
+\[ \begin{aligned} r_0 &= q_1 r_1 + r_2 \\ r_1 &= q_2 r_2 + r_3 \\ &\ \,\vdots \\ r_{N-3} &= q_{N-2} r_{N-2} + r_{N-1} \\ r_{N-2} &= q_{N-1} r_{N-1} + r_N \\ r_{N-1} &= q_N r_N + r_{N+1} \quad \text{avec} \quad r_{N+1} = 0. \end{aligned} \]
+Le PGCD de $a$ et $b$ est donc $d = r_N$ ; l'avant-dernière équation donne immédiatement $r_N = r_{N-2} - q_{N-1} r_{N-1}$, soit :
+\[ d = u_{N-1} r_{N-2} + v_{N-1} r_{N-1} \quad \text{avec} \quad (u_{N-1}, v_{N-1}) = (1, -q_{N-1}). \]
+En utilisant l'équation précédente, on exprime $r_{N-1}$ en fonction de $r_{N-3}$ et $r_{N-2}$, ce qui donne une nouvelle relation du type $d = u_{N-2} r_{N-3} + v_{N-2} r_{N-2}$. De proche en proche, on arrive ainsi à la relation de Bézout $d = u_1 r_0 + v_1 r_1$ cherchée.
+\end{methode}
+
+% [R64]
+\begin{methode}{Présenter et vérifier la remontée}{R64}
+\seraccrocheA{II.B.2}
+\Pour mener correctement la remontée, on soigne les calculs et leur présentation : c'est un algorithme, on doit aboutir au bon résultat.
+\begin{itemize}
+\item Dans la partie droite, il faut à chaque ligne bien la reformater. Par exemple, $104 - (124 - 104 \times 1) \times 5$ se réécrit en $124 \times (-5) + 104 \times 6$ afin de pouvoir remplacer ensuite $104$.
+\item Ne pas oublier de vérifier les calculs : c'est rapide et l'on est certain qu'ils sont exacts. Par exemple, on vérifie à la fin que $600 \times 6 + 124 \times (-29) = 4$.
+\end{itemize}
+\end{methode}
+
+% [R73]
+\begin{methode}{Se ramener à deux entiers premiers entre eux}{R73}
+\seraccrocheA{II.C.2}
+\Pour se ramener à deux entiers premiers entre eux, lorsque $a$ et $b$ sont deux entiers non tous les deux nuls, on considère
+\[ a' = \frac{a}{a \wedge b} \qquad \text{et} \qquad b' = \frac{b}{a \wedge b}. \]
+\end{methode}

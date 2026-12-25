@@ -1,0 +1,81 @@
+\partieannexe{II}{PGCD et théorème de Bézout}
+
+% [R30]
+\exemple{PGCD de 12 et 15}{R30}
+L'ensemble des diviseurs positifs de $12$ est $\{1,2,3,4,6,12\}$ et celui de $15$ est $\{1,3,5,15\}$, donc $1$ et $3$ sont les seuls diviseurs positifs communs à $12$ et $15$, et le plus grand d'entre eux est $12 \wedge 15 = 3$.
+
+% [R31]
+\exemple{Trois calculs de PGCD}{R31}
+On a $21 \wedge 14 = 7$, $12 \wedge 32 = 4$ et $21 \wedge 26 = 1$.
+
+% [R32]
+\exemple{PGCD de $a$ et $0$}{R32}
+Si $a$ est un entier naturel non nul, on a $a \wedge 0 = a$ puisque $a$ est le plus grand diviseur de $a$ et qu'il divise également $0$. Avec la convention $0 \wedge 0 = 0$, l'égalité $a \wedge 0 = a$ est vraie pour tout $a \geq 0$.
+
+% [R33]
+\exemple{PGCD de $a$ et $ka$, de $a$ et $1$}{R33}
+Soit $a$ un entier strictement positif (ou $a \geq 0$ avec la convention $0 \wedge 0 = 0$). On a $a \wedge ka = a$ pour tout $k \in \Z$, et $a \wedge 1 = 1$.
+
+% [R43]
+\exemple{PGCD de 782 et 221 par l'algorithme d'Euclide}{R43}
+On a les divisions euclidiennes successives suivantes :
+\[ 782 = 3 \times 221 + 119, \quad 221 = 119 + 102, \quad 119 = 102 + 17 \quad \text{et} \quad 102 = 6 \times 17 + 0. \]
+On en déduit :
+\[ 782 \wedge 221 = 221 \wedge 119 = 119 \wedge 102 = 102 \wedge 17 = 17 \wedge 0 = 17. \]
+
+% [R44]
+\exemple{PGCD de 600 et 124}{R44}
+\[ \begin{aligned} 600 &= 124 \times 4 + 104 \\ 124 &= 104 \times 1 + 20 \\ 104 &= 20 \times 5 + 4 \\ 20 &= 4 \times 5 + 0 \end{aligned} \]
+Ainsi $600 \wedge 124 = 4$.
+
+% [R45]
+\exemple{PGCD de 9945 et 3003}{R45}
+\[ \begin{aligned} 9945 &= 3003 \times 3 + 936 \\ 3003 &= 936 \times 3 + 195 \\ 936 &= 195 \times 4 + 156 \\ 195 &= 156 \times 1 + 39 \\ 156 &= 39 \times 4 + 0 \end{aligned} \]
+Ainsi $9945 \wedge 3003 = 39$.
+
+% [R57]
+\exemple{Une combinaison qui ne donne pas le PGCD}{R57}
+Prenons $a = 12$ et $b = 8$. On a $12 \times 1 + 8 \times 3 = 36$, alors que $12 \wedge 8 = 4$.
+
+% [R59]
+\exemple{Un diviseur commun divise le PGCD}{R59}
+On a $4 \mid 16$ et $4 \mid 24$, donc $4$ doit diviser $16 \wedge 24$, qui vaut effectivement $8$.
+
+% [R61]
+\exemple{Coefficients de Bézout de 19 et 7}{R61}
+Soient $a = 19$ et $b = 7$.
+\begin{itemize}
+\item La première division euclidienne s'écrit $a = bq_1 + r_2$, avec $q_1 = 2$ et $r_2 = 5$.
+\item La deuxième est $b = r_2 q_2 + r_3$, avec $q_2 = 1$ et $r_3 = 2$.
+\item Enfin, $r_2 = r_3 q_3 + r_4$, avec $q_3 = 2$ et $r_4 = 1$.
+\end{itemize}
+Le PGCD de $a$ et $b$ est donc $1$.
+\begin{itemize}
+\item On écrit alors $1 = r_2 - 2 r_3$.
+\item Mais $r_3 = b - r_2$, ce qui donne $1 = r_2 - 2(b - r_2) = -2b + 3 r_2$.
+\item Enfin, $r_2 = a - 2b$, donc $1 = -2b + 3(a - 2b) = 3a - 8b$.
+\end{itemize}
+\[ \begin{array}{ll} 19 = 2 \times 7 + \boxed{5} & \qquad 1 = 3 \times 19 - 8 \times 7 \\ 7 = 1 \times 5 + \boxed{2} & \qquad 1 = -2 \times 7 + 3 \times \boxed{5} \\ 5 = 2 \times 2 + 1 & \qquad 1 = 1 \times 5 - 2 \times \boxed{2} \end{array} \]
+(Dans les équations de droite, on remplace l'entier encadré par la valeur tirée de l'équation de gauche correspondante.)
+
+% [R63]
+\exemple{Coefficients de Bézout de 600 et 124}{R63}
+Nous reprenons les calculs effectués pour trouver $600 \wedge 124 = 4$. La partie gauche est l'algorithme d'Euclide. La partie droite s'obtient de bas en haut : on exprime le PGCD à l'aide de la dernière ligne où le reste est non nul, puis on remplace le reste de la ligne précédente, et ainsi de suite jusqu'à arriver à la première ligne.
+\[ \begin{array}{ll} 600 = 124 \times 4 + 104 & \qquad 4 = 124 \times (-5) + (600 - 124 \times 4) \times 6 = 600 \times 6 + 124 \times (-29) \\ 124 = 104 \times 1 + 20 & \qquad 4 = 104 - (124 - 104 \times 1) \times 5 = 124 \times (-5) + 104 \times 6 \\ 104 = 20 \times 5 + 4 & \qquad 4 = 104 - 20 \times 5 \\ 20 = 4 \times 5 + 0 & \end{array} \]
+Ainsi, pour $u = 6$ et $v = -29$, on a $600 \times 6 + 124 \times (-29) = 4$.
+
+% [R65]
+\exemple{Coefficients de Bézout de 9945 et 3003}{R65}
+Calculons les coefficients de Bézout correspondant à $9945 \wedge 3003 = 39$.
+\[ \begin{array}{ll} 9945 = 3003 \times 3 + 936 & \qquad 39 = 9945 \times (-16) + 3003 \times 53 \\ 3003 = 936 \times 3 + 195 & \qquad 39 = \dots \\ 936 = 195 \times 4 + 156 & \qquad 39 = \dots \\ 195 = 156 \times 1 + 39 & \qquad 39 = 195 - 156 \times 1 \\ 156 = 39 \times 4 + 0 & \end{array} \]
+À vous de finir les calculs. On obtient $9945 \times (-16) + 3003 \times 53 = 39$.
+
+% [R70]
+\exemple{Deux entiers consécutifs sont premiers entre eux}{R70}
+Si $n \in \Z$, on peut écrire :
+\[ 1 = 1 \times (n+1) + (-1) \times n, \]
+ce qui constitue une identité de Bézout et permet de conclure.
+
+% [R88]
+\exemple{Premiers entre eux dans leur ensemble mais pas deux à deux}{R88}
+En prenant $a = 6$, $b = 10$ et $c = 15$, on a $a \wedge b \wedge c = 1$, tandis que $a \wedge b = 2$, $a \wedge c = 3$ et $b \wedge c = 5$.

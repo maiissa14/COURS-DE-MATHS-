@@ -1,0 +1,70 @@
+\partieannexe{IV}{Nombres premiers}
+
+% [R117]
+\exemple{Des nombres premiers}{R117}
+Les entiers $2$, $3$, $5$, $7$, $11$, \dots, $65\,537$, \dots, $314\,159$, \dots, $2\,718\,281$, \dots\ sont premiers.
+
+% [R118]
+\exemple{Des entiers qui ne sont pas premiers}{R118}
+Les entiers $4=2\times 2$, $6=2\times 3$ et $8=2\times 4$ ne sont pas premiers.
+
+% [R122]
+\exemple{Deux nombres premiers distincts}{R122}
+Deux nombres premiers distincts sont premiers entre eux puisqu'aucun des deux ne divise l'autre.
+
+% [R125]
+\exemple{L'hypothèse « premier » est indispensable}{R125}
+Le résultat du corollaire~\ref{e:R123} est faux sans l'hypothèse « premier ». Par exemple, $6$ divise $4\times 3$ mais ne divise ni $4$ ni $3$.
+
+% [R126]
+\exemple{La racine carrée d'un nombre premier est irrationnelle}{R126}
+Si $p$ est un nombre premier, $\sqrt{p}$ n'est pas un nombre rationnel.
+
+La preuve se fait par l'absurde : écrivons $\sqrt{p}=\dfrac{a}{b}$ avec $a\in\Z$, $b\in\N^*$ et $a\wedge b=1$. Alors $p=\dfrac{a^2}{b^2}$, donc $pb^2=a^2$. Ainsi $p\mid a^2$, donc, par le lemme d'Euclide (\ref{e:R124}), $p\mid a$. On peut alors écrire $a=pa'$ avec $a'$ un entier. De l'équation $pb^2=a^2$ on tire alors $b^2=pa'^2$. Ainsi $p\mid b^2$ et donc $p\mid b$. Maintenant $p\mid a$ et $p\mid b$, donc $a$ et $b$ ne sont pas premiers entre eux. Ce qui contredit $a\wedge b=1$. Conclusion : $\sqrt{p}$ n'est pas rationnel.
+
+% [R134]
+\exemple{Crible d'Ératosthène de 2 à 25}{R134}
+On écrit les entiers de $2$ à $25$. À chaque étape, on encadre le nombre premier obtenu et on barre ses multiples stricts ; la liste suivante ne reprend que les nombres non barrés.
+\[ 2\ \ 3\ \ 4\ \ 5\ \ 6\ \ 7\ \ 8\ \ 9\ \ 10\ \ 11\ \ 12\ \ 13\ \ 14\ \ 15\ \ 16\ \ 17\ \ 18\ \ 19\ \ 20\ \ 21\ \ 22\ \ 23\ \ 24\ \ 25 \]
+Un diviseur positif d'un entier $n$ est inférieur ou égal à $n$. Donc $2$ ne peut avoir comme diviseurs positifs que $1$ et $2$ et est donc premier. On encadre $2$, puis on barre tous les multiples suivants de $2$, qui ne sont donc pas premiers (car divisibles par $2$) :
+\[ \boxed{2}\ \ 3\ \ 5\ \ 7\ \ 9\ \ 11\ \ 13\ \ 15\ \ 17\ \ 19\ \ 21\ \ 23\ \ 25 \]
+Le premier nombre restant de la liste est $3$ et il est nécessairement premier : il n'est pas divisible par un diviseur plus petit (sinon il serait barré). On encadre $3$ et on barre tous les multiples de $3$ ($6$, $9$, $12$, \dots) :
+\[ \boxed{2}\ \ \boxed{3}\ \ 5\ \ 7\ \ 11\ \ 13\ \ 17\ \ 19\ \ 23\ \ 25 \]
+Le premier nombre restant est $5$ : il est donc premier. On barre les multiples de $5$ :
+\[ \boxed{2}\ \ \boxed{3}\ \ \boxed{5}\ \ 7\ \ 11\ \ 13\ \ 17\ \ 19\ \ 23 \]
+$7$ est donc premier ; on barre les multiples de $7$ (ici, pas de nouveaux nombres à barrer). Ainsi de suite : $11$, $13$, $17$, $19$, $23$ sont premiers.
+\[ \boxed{2}\ \ \boxed{3}\ \ \boxed{5}\ \ \boxed{7}\ \ \boxed{11}\ \ \boxed{13}\ \ \boxed{17}\ \ \boxed{19}\ \ \boxed{23} \]
+
+% [R136]
+\exemple{Le nombre 89 est premier}{R136}
+L'entier $89$ n'est pas divisible par $2$, $3$, $5$, $7$ ; c'est donc un nombre premier (propriété~\ref{e:R135}).
+
+% [R140]
+\exemple{Décompositions de 24 et de 36}{R140}
+L'écriture $24=2^3\times 3$ est la décomposition en facteurs premiers. Par contre, $36=2^2\times 9$ n'est pas la décomposition en facteurs premiers : c'est $36=2^2\times 3^2$.
+
+% [R145]
+\exemple{Décomposition de 7007}{R145}
+\[ 7007=7\times 7\times 11\times 13=7^2\times 11^1\times 13^1. \]
+
+% [R151]
+\exemple{Valuations de 7007}{R151}
+On a $v_7(7007)=2$, $v_{11}(7007)=v_{13}(7007)=1$ et $\forall p\in\mathcal{P}\setminus\{7,11,13\}\quad v_p(7007)=0$.
+
+% [R152]
+\exemple{Valuations de 1}{R152}
+Pour tout nombre premier $p$, on a $v_p(1)=0$.
+
+% [R162]
+\exemple{PGCD de 201387 et 3000}{R162}
+Calculons le PGCD de $a=201387$ et $b=3000$. La décomposition de $b$ en facteurs premiers est immédiate : $3000=2^3\times 3\times 5^3$. Le PGCD recherché est donc de la forme $2^{\alpha}\times 3^{\beta}\times 5^{\gamma}$, avec $\alpha\leq 3$, $\beta\leq 1$ et $\gamma\leq 3$. Comme ni $2$ ni $5$ ne divisent $a$, mais que $3$ le divise (la somme des chiffres est un multiple de $3$), on en déduit $a\wedge b=3$.
+
+% [R163]
+\exemple{PGCD et PPCM de 504 et 300}{R163}
+\[ 504=2^3\times 3^2\times 7,\qquad 300=2^2\times 3\times 5^2. \]
+Pour calculer le PGCD, on réécrit ces décompositions :
+\[ 504=2^3\times 3^2\times 5^0\times 7^1,\qquad 300=2^2\times 3^1\times 5^2\times 7^0. \]
+Le PGCD est le nombre obtenu en prenant le plus petit exposant de chaque facteur premier :
+\[ 504\wedge 300=2^2\times 3^1\times 5^0\times 7^0=12. \]
+Pour le PPCM, on prend le plus grand exposant de chaque facteur premier :
+\[ 504\vee 300=2^3\times 3^2\times 5^2\times 7^1=12600. \]

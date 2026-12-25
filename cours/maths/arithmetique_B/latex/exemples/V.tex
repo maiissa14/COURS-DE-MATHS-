@@ -1,0 +1,70 @@
+\partieannexe{V}{Congruences}
+
+% [R174]
+\exemple{Premiers exemples de congruences}{R174}
+\begin{itemize}
+\item $15 \equiv 1 \ [7]$, $72 \equiv 2 \ [7]$, $3 \equiv -11 \ [7]$.
+\item $5x + 8 \equiv 3 \ [5]$ pour tout $x \in \Z$.
+\item Pour tout $k \in \N$, $11^k \equiv 1^k \equiv 1 \ [10]$.
+\end{itemize}
+
+% [R176]
+\exemple{$488\,889$ est divisible par $9$}{R176}
+Soit $N = 488\,889$. Ici $c_0 = 9$ est le chiffre des unités, $c_1 = 8$ celui des dizaines, etc. Cette écriture décimale signifie
+\[ N = 4 \cdot 10^5 + 8 \cdot 10^4 + 8 \cdot 10^3 + 8 \cdot 10^2 + 8 \cdot 10 + 9. \]
+Donc
+\[
+\begin{aligned}
+N &= 4 \cdot 10^5 + 8 \cdot 10^4 + 8 \cdot 10^3 + 8 \cdot 10^2 + 8 \cdot 10 + 9 \\
+&\equiv 4 + 8 + 8 + 8 + 8 + 9 \ [9] \\
+&\equiv 45 \ [9] \qquad \text{et on refait la somme des chiffres de } 45 \\
+&\equiv 9 \ [9] \\
+&\equiv 0 \ [9].
+\end{aligned}
+\]
+Ainsi nous savons que $488\,889$ est divisible par $9$ sans avoir effectué de division euclidienne.
+
+% [R179]
+\exemple{Reste de $2^{21}$ modulo $37$}{R179}
+On souhaite calculer $2^{21}$ modulo $37$, plus exactement trouver $r$ tel que $0 \leqslant r < 37$ et $2^{21} \equiv r \ [37]$. Il y a plusieurs méthodes.
+\begin{enumerate}
+\item On calcule $2^{21}$, puis on fait la division euclidienne de $2^{21}$ par $37$ : le reste est notre résultat. C'est laborieux !
+\item On calcule successivement les $2^k$ modulo $37$ : $2^1 \equiv 2 \ [37]$, $2^2 \equiv 4 \ [37]$, $2^3 \equiv 8 \ [37]$, $2^4 \equiv 16 \ [37]$, $2^5 \equiv 32 \ [37]$. Ensuite on n'oublie pas d'utiliser les congruences : $2^6 \equiv 64 \equiv 27 \ [37]$, $2^7 \equiv 2 \cdot 2^6 \equiv 2 \cdot 27 \equiv 54 \equiv 17 \ [37]$, et ainsi de suite, en utilisant le calcul précédent à chaque étape. C'est assez efficace et on peut raffiner : par exemple, on trouve $2^8 \equiv 34 \ [37]$, donc aussi $2^8 \equiv -3 \ [37]$, et donc $2^9 \equiv 2 \cdot 2^8 \equiv 2 \cdot (-3) \equiv -6 \equiv 31 \ [37]$, etc.
+\item Il existe une méthode encore plus efficace : on écrit l'exposant $21$ en base $2$ : $21 = 2^4 + 2^2 + 2^0 = 16 + 4 + 1$. Alors $2^{21} = 2^{16} \cdot 2^4 \cdot 2^1$. Il est facile de calculer successivement chacun de ces termes, car les exposants sont des puissances de $2$. Ainsi $2^8 \equiv (2^4)^2 \equiv 16^2 \equiv 256 \equiv 34 \equiv -3 \ [37]$ et $2^{16} \equiv (2^8)^2 \equiv (-3)^2 \equiv 9 \ [37]$. Nous obtenons
+\[ 2^{21} \equiv 2^{16} \cdot 2^4 \cdot 2^1 \equiv 9 \times 16 \times 2 \equiv 288 \equiv 29 \ [37]. \]
+\end{enumerate}
+
+% [R185]
+\exemple{Résoudre $3x \equiv 2 \ [7]$}{R185}
+On cherche à résoudre l'équation $3x \equiv 2 \ [7]$ d'inconnue $x \in \Z$.
+
+Tout d'abord, on observe que $5$ est un inverse de $3$ modulo $7$, puisque $3 \times 5 = 15 \equiv 1 \ [7]$.
+
+Ensuite, d'après la proposition~\ref{e:R183}, les solutions sont exactement les entiers relatifs congrus à $10$ modulo $7$, c'est-à-dire congrus à $3$ modulo $7$.
+
+% [R187]
+\exemple{Résoudre $9x \equiv 6 \ [24]$}{R187}
+Résolvons l'équation $9x \equiv 6 \ [24]$. Comme $9 \wedge 24 = 3$ divise $6$, la proposition~\ref{e:R186} affirme qu'il existe des solutions. Nous allons les calculer (il est toujours préférable de refaire rapidement les calculs que d'apprendre la formule).
+
+Trouver $x$ tel que $9x \equiv 6 \ [24]$ est équivalent à trouver $x$ et $y$ tels que $9x = 6 + 24y$. Mise sous la forme $9x - 24y = 6$, il s'agit alors d'une équation déjà étudiée (théorème~\ref{e:R110}). Il y a bien des solutions, car $9 \wedge 24 = 3$ divise $6$. En divisant par le PGCD, on obtient l'équation équivalente
+\[ 3x - 8y = 2. \]
+Pour le calcul du PGCD et d'une solution particulière, nous utilisons normalement l'algorithme d'Euclide et sa remontée. Ici, il est facile de trouver une solution particulière $(x_0 = 6, y_0 = 2)$ à la main.
+
+On termine comme pour les équations $ax + by = c$. Si $(x,y)$ est une solution de $3x - 8y = 2$, alors par soustraction on obtient $3(x-x_0) - 8(y-y_0) = 0$, et on trouve $x = x_0 + 8\ell$ avec $\ell \in \Z$ (le terme $y$ ne nous intéresse pas). Nous avons donc trouvé les $x$ qui sont solutions de $3x - 8y = 2$, ce qui équivaut à $9x - 24y = 6$, ce qui équivaut encore à $9x \equiv 6 \ [24]$. Les solutions sont de la forme $x = 6 + 8\ell$. On préfère les regrouper en $3$ classes modulo $24$ :
+\[ x_1 = 6 + 24k, \quad x_2 = 14 + 24k, \quad x_3 = 22 + 24k \quad \text{avec } k \in \Z. \]
+
+% [R195]
+\exemple{Reste de $14^{3141}$ modulo $17$}{R195}
+Calculons $14^{3141}$ modulo $17$. Le nombre $17$ étant premier, on sait par le petit théorème de Fermat (corollaire~\ref{e:R194}) que $14^{16} \equiv 1 \ [17]$. Écrivons la division euclidienne de $3141$ par $16$ :
+\[ 3141 = 16 \times 196 + 5. \]
+Alors
+\[
+\begin{aligned}
+14^{3141} &\equiv 14^{16 \times 196 + 5} \equiv 14^{16 \times 196} \times 14^5 \\
+&\equiv (14^{16})^{196} \times 14^5 \equiv 1^{196} \times 14^5 \\
+&\equiv 14^5 \ [17].
+\end{aligned}
+\]
+Il ne reste plus qu'à calculer $14^5$ modulo $17$. Cela peut se faire rapidement : $14 \equiv -3 \ [17]$, donc $14^2 \equiv (-3)^2 \equiv 9 \ [17]$, $14^3 \equiv 14^2 \times 14 \equiv 9 \times (-3) \equiv -27 \equiv 7 \ [17]$, $14^5 \equiv 14^2 \times 14^3 \equiv 9 \times 7 \equiv 63 \equiv 12 \ [17]$.
+
+Conclusion : $14^{3141} \equiv 14^5 \equiv 12 \ [17]$.
