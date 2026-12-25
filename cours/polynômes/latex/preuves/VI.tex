@@ -16,7 +16,7 @@ Montrons par récurrence sur $n\geqslant 1$ la propriété $H_n$ : « tout polyn
 
 \textbf{Initialisation.} La propriété $H_1$ est vraie car tout polynôme de degré $1$ est irréductible (\ref{e:R183}).
 
-\textbf{Hérédité.} Soit $n\geqslant 2$. Supposons $H_0,\dots,H_{n-1}$ et montrons $H_n$. Soit $A$ un polynôme de degré $n$. Montrons que $A$ est le produit de polynômes irréductibles.
+\textbf{Hérédité.} Soit $n\geqslant 2$. Supposons $H_1,\dots,H_{n-1}$ \corrsource{} et montrons $H_n$. Soit $A$ un polynôme de degré $n$. Montrons que $A$ est le produit de polynômes irréductibles.
 \begin{itemize}
 \item Si $A$ est irréductible, alors $A$ est le produit d'un seul polynôme irréductible : lui-même.
 \item Sinon, on peut trouver deux polynômes non constants $B$ et $C$ tels que $A=BC$. Les polynômes $B$ et $C$ étant alors de degré au plus $n-1$, l'hypothèse de récurrence assure que $B$ et $C$ sont produits de polynômes irréductibles, donc $A$ aussi.

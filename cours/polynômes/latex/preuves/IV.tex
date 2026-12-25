@@ -130,8 +130,9 @@ donc, après identification :
 
 % [R140]
 \preuve{Théorème~\ref{e:R140}}{R140}
-En développant $(X-\alpha_1)\cdots(X-\alpha_n)$, on obtient $2^n$ termes dont chacun repose sur un choix de $X$ ou $-\alpha_1$, puis $X$ ou $-\alpha_2$, \dots, et enfin $X$ ou $-\alpha_n$. Un terme de degré $k\in\intn{1}{n}$ apparaît chaque fois qu'on choisit $k$ fois l'indéterminée $X$ et $n-k$ coefficients $-\alpha_i$, donc le coefficient de degré $k$ de $(X-\alpha_1)\cdots(X-\alpha_n)$ est la somme des mini-contributions
+En développant $(X-\alpha_1)\cdots(X-\alpha_n)$, on obtient $2^n$ termes dont chacun repose sur un choix de $X$ ou $-\alpha_1$, puis $X$ ou $-\alpha_2$, \dots, et enfin $X$ ou $-\alpha_n$. Un terme de degré $n-k$, avec $k\in\intn{1}{n}$, apparaît chaque fois qu'on choisit $n-k$ fois l'indéterminée $X$ et $k$ coefficients $-\alpha_i$, donc le coefficient de degré $n-k$ de $(X-\alpha_1)\cdots(X-\alpha_n)$ est la somme des mini-contributions
 \[(-1)^k\sum_{1\leqslant i_1<\dots<i_k\leqslant n}\alpha_{i_1}\cdots\alpha_{i_k}.\]
+\corrsource{}
 Le résultat en découle. Par identification des coefficients, on en tire, pour tout $k\in\intn{1}{n}$,
 \[\sigma_k=(-1)^k\frac{a_{n-k}}{a_n}.\]
 \finpreuve

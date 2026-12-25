@@ -28,14 +28,14 @@ X^3-1=(X-1)\left(X-e^{i\frac{2\pi}{3}}\right)\left(X-e^{-i\frac{2\pi}{3}}\right)
 
 % [R198]
 \exemple{Factorisation de $X^2-2X\cos\alpha+1$ dans $\C[X]$}{R198}
-Soit $\alpha\in\R$. Pour $P=X^2-2X\cos(\alpha)+1$, on cherche ses racines à l'aide du discriminant. On trouve $\Delta=-\sin^2(\alpha)$, ce qui nous donne les racines $\cos(\alpha)\pm i\sin(\alpha)$. On en déduit que
+Soit $\alpha\in\R$. Pour $P=X^2-2X\cos(\alpha)+1$, on cherche ses racines à l'aide du discriminant. On trouve $\Delta=-4\sin^2(\alpha)$ \corrsource{}, ce qui nous donne les racines $\cos(\alpha)\pm i\sin(\alpha)$. On en déduit que
 \[
 P=\bigl(X-\cos(\alpha)-i\sin(\alpha)\bigr)\bigl(X-\cos(\alpha)+i\sin(\alpha)\bigr).
 \]
 
 % [R199]
 \exemple{Factorisation de $X^3+(-3+i)X^2+(3-2i)X-1+i$}{R199}
-Factorisons dans $\C[X]$ le polynôme $P=X^3+(-3+i)X^2+(3-2i)X-1+i$. Il est clair que $\widetilde{P}(1)=\widetilde{P'}(1)=0$, donc $1$ est une racine double ; il nous reste une dernière racine à déterminer. Sachant que la somme des racines comptées avec leurs multiplicités vaut $(-3+i)$, on en déduit que la dernière racine est $1-i$. En résumé,
+Factorisons dans $\C[X]$ le polynôme $P=X^3+(-3+i)X^2+(3-2i)X-1+i$. Il est clair que $\widetilde{P}(1)=\widetilde{P'}(1)=0$, donc $1$ est une racine double ; il nous reste une dernière racine à déterminer. Sachant que la somme des racines comptées avec leurs multiplicités vaut $(3-i)$ \corrsource{}, on en déduit que la dernière racine est $1-i$. En résumé,
 \[
 P=(X-1)^2(X-1+i).
 \]
@@ -64,9 +64,10 @@ Le polynôme $X^2+X+1$ est irréductible dans $\R[X]$ car son discriminant est n
 \[
 \begin{aligned}
 \widetilde{P}(j)&=5e^{i4\pi}+3e^{i\frac{8\pi}{3}}+e^{i\frac{4\pi}{3}}-2e^{i\frac{2\pi}{3}}-4\\
-&=5+3\alpha+\alpha^2-2\alpha-4=\alpha^2+\alpha+1=0.
+&=5+3j+j^2-2j-4=j^2+j+1=0.
 \end{aligned}
 \]
+\corrsource{}
 On en déduit, d'après le théorème~\ref{e:R203}, que l'on a aussi $\widetilde{P}(\overline{j})=0$, et donc $X^2+X+1$ divise $P$.
 
 % [R213]
@@ -123,10 +124,11 @@ P=\left(X-e^{\frac{i\pi}{3}}\right)\left(X-e^{\frac{2i\pi}{3}}\right)\left(X+e^{
 \textbf{Étape 2.} On développe les produits de facteurs conjugués :
 \[
 \begin{aligned}
-\left(X-e^{\frac{i\pi}{3}}\right)\left(X-e^{\frac{2i\pi}{3}}\right)&=X^2-2\operatorname{Re}\left(e^{\frac{i\pi}{3}}\right)X+1=X^2-X+1,\\
-\left(X+e^{\frac{i\pi}{3}}\right)\left(X+e^{\frac{2i\pi}{3}}\right)&=X^2+2\operatorname{Re}\left(e^{\frac{i\pi}{3}}\right)X+1=X^2+X+1.
+\left(X-e^{\frac{i\pi}{3}}\right)\left(X+e^{\frac{2i\pi}{3}}\right)&=X^2-2\operatorname{Re}\left(e^{\frac{i\pi}{3}}\right)X+1=X^2-X+1,\\
+\left(X+e^{\frac{i\pi}{3}}\right)\left(X-e^{\frac{2i\pi}{3}}\right)&=X^2+2\operatorname{Re}\left(e^{\frac{i\pi}{3}}\right)X+1=X^2+X+1.
 \end{aligned}
 \]
+\corrsource{}
 
 \textbf{Étape 3.} Il existe donc $a\in\C$ tel que $P=a(X^2+X+1)(X^2-X+1)$. Finalement, en identifiant le coefficient dominant, nous obtenons la décomposition de $P$ dans $\R[X]$ :
 \[

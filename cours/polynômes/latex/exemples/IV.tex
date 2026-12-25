@@ -34,7 +34,8 @@ où $a_n\in\C$. Enfin, un simple examen des coefficients dominants des deux poly
 % [R134]
 \exemple{Forme scindée de \texorpdfstring{$X^3+27$}{X3+27} sur \texorpdfstring{$\C$}{C}}{R134}
 Le polynôme $X^3+27$ est scindé sur $\C$ et sa forme scindée est
-\[X^3+27=(X-3)\bigl(X-3e^{\frac{i\pi}{3}}\bigr)\bigl(X-3e^{-\frac{i\pi}{3}}\bigr).\]
+\[X^3+27=(X+3)\bigl(X-3e^{\frac{i\pi}{3}}\bigr)\bigl(X-3e^{-\frac{i\pi}{3}}\bigr).\]
+\corrsource{}
 
 \emph{Démonstration.} Pour tout $z\in\C$ :
 \[\begin{aligned}
@@ -69,7 +70,7 @@ Le polynôme $X^3-3X+4$ est scindé sur $\C$ d'après le théorème de d'Alember
 
 On arrive au résultat sans jamais avoir eu la moindre idée de ce que valent $x$, $y$ et $z$.
 
-\emph{Démonstration.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-2X+5$ s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
+\emph{Démonstration.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-3X+4$ \corrsource{} s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
 \[\begin{aligned}
 (X-xy)(X-xz)(X-yz)&=X^3-(xy+xz+yz)X^2+\bigl(x^2yz+xy^2z+xyz^2\bigr)X-x^2y^2z^2\\
 &=X^3-\sigma_2X^2+\sigma_1\sigma_3X-\sigma_3^2\\

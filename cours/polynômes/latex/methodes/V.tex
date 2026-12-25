@@ -41,13 +41,13 @@ Pour démontrer que $\alpha$ est racine d'ordre au moins $m$ de $P$ :
 \begin{enumerate}
 \item si $\deg(B)=n$, on sait que $\deg(R)\leqslant n-1$ : on doit déterminer les $n$ coefficients de $R$, pour cela il faut $n$ équations ;
 \item pour obtenir ces équations, on évalue la relation $A=BQ+R$ aux points $\alpha$ qui annulent $B$ ;
-\item s'il en manque, c'est que $B$ a des racines multiples : on dérive alors la relation $A=BQ+R$ et on évalue en $\alpha$ pour obtenir plus d'équations ;
+\item s'il en manque, c'est que $B$ n'est pas scindé sur $\K$ (on évalue alors aussi aux racines complexes de $B$) \corrsource{} ou que $B$ a des racines multiples : on dérive alors la relation $A=BQ+R$ et on évalue en $\alpha$ pour obtenir plus d'équations ;
 \item on résout le système linéaire obtenu.
 \end{enumerate}
 
 \textbf{Illustration.} Soient $A,B\in\K[X]$ avec $B\neq 0$. Le reste de la division euclidienne de $A$ par $B$ peut être calculé à partir des racines de $B$. Pour $B=(X-2)^3(X+3)$, cette division s'écrit
 \[A=(X-2)^3(X+3)Q+aX^3+bX^2+cX+d\]
-pour certains $Q\in\R[X]$ et $(a,b,c,d)\in\R^4$. On n'obtient que deux équations linéaires en évaluant en $2$ et en $-3$, alors qu'il nous en faut quatre pour calculer $a$, $b$, $c$ et $d$. Mais la multiplicité de $2$ dans $B$ cache deux équations supplémentaires. Pour les faire surgir, on dérive. Le réel $2$ est de multiplicité au moins $3$ dans $BQ=(X-2)^3(X+3)Q$, donc au moins $2$ dans $(BQ)'$ et au moins $1$ dans $(BQ)''$. Deux nouvelles équations en découlent :
+pour certains $Q\in\K[X]$ et $(a,b,c,d)\in\K^4$. \corrsource{} On n'obtient que deux équations linéaires en évaluant en $2$ et en $-3$, alors qu'il nous en faut quatre pour calculer $a$, $b$, $c$ et $d$. Mais la multiplicité de $2$ dans $B$ cache deux équations supplémentaires. Pour les faire surgir, on dérive. Le réel $2$ est de multiplicité au moins $3$ dans $BQ=(X-2)^3(X+3)Q$, donc au moins $2$ dans $(BQ)'$ et au moins $1$ dans $(BQ)''$. Deux nouvelles équations en découlent :
 \[\widetilde{A'}(2)=12a+4b+c\qquad\text{et}\qquad\widetilde{A''}(2)=12a+2b,\]
 et on conclut en résolvant un système linéaire $4\times 4$.
 \end{methode}
