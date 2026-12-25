@@ -1,6 +1,6 @@
 # Bilan : arithmétique
 
-170 notions, dont 99 hors programme ; 1 figures.
+170 notions, dont 68 hors programme ; 1 figures.
 
 Contrôle réussi.
 
@@ -109,6 +109,3 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
-## Publication
-
-PDF publié : bibliotheque/Algèbre linéaire/Arithmetique.pdf

@@ -71,7 +71,7 @@ Soient $a$ et $b$ deux entiers relatifs. Les entiers $a$ et $b$ sont premiers en
 \renvoiexemple{R59}{Deux entiers consécutifs, par l'identité de Bézout}
 
 % [R61]
-\begin{prop}{Factorisation par le PGCD (hors programme PTSI et PT)}{R61}
+\begin{prop}{Factorisation par le PGCD}{R61}
 Soient $(a,b)\in\Z^2$ et $d=a\wedge b$. Alors il existe deux entiers relatifs $a'$ et $b'$ premiers entre eux tels que
 \[ a=da' \quad\text{et}\quad b=db'. \]
 \end{prop}
@@ -83,7 +83,7 @@ Cette écriture est souvent utile.
 \renvoimethode{R62}{Se ramener à deux entiers premiers entre eux}
 
 % [R63]
-\begin{propriete}{Réciproque de la factorisation par le PGCD (hors programme PTSI et PT)}{R63}
+\begin{propriete}{Réciproque de la factorisation par le PGCD}{R63}
 Soient $a'$ et $b'$ deux entiers relatifs premiers entre eux et $k\in\N^*$. Si $a=ka'$ et $b=kb'$, alors $a\wedge b=k$.
 \end{propriete}
 \renvoipreuve{R63}
@@ -122,7 +122,7 @@ Soient $a$, $b$ et $c$ trois entiers relatifs. Si $a$ divise $bc$ et si $a$ est 
 \renvoiexemple{R68}{Si 4 divise 7c, alors 4 divise c}
 
 % [R69]
-\begin{prop}{Forme irréductible d'un rationnel (hors programme PTSI et PT)}{R69}
+\begin{prop}{Forme irréductible d'un rationnel}{R69}
 Soit $r$ un nombre rationnel.
 \begin{enumerate}
 \item Il existe un couple $(a,b)\in\Z\times\N^*$ tel que $r=\dfrac{a}{b}$, avec $a$ et $b$ premiers entre eux. La fraction $\dfrac{a}{b}$ est alors appelée \textbf{forme irréductible} de $r$.
@@ -164,23 +164,23 @@ Il est bon de refaire toutes les étapes de la démonstration à chaque fois.
 \subsubsection{Définition et propriétés}
 
 % [R74]
-\begin{defn}{PGCD d'une famille d'entiers (hors programme PTSI et PT)}{R74}
+\begin{defn}{PGCD d'une famille d'entiers}{R74}
 Soient $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. Le \textbf{PGCD} de $a_1,\dots,a_k$ est le plus grand diviseur positif commun à tous les $a_i$. On le note $a_1\wedge\cdots\wedge a_k$ ou $\displaystyle\bigwedge_{i=1}^{k}a_i$.
 \end{defn}
 
 % [R75]
-\begin{propriete}{Existence du PGCD d'une famille (hors programme PTSI et PT)}{R75}
+\begin{propriete}{Existence du PGCD d'une famille}{R75}
 Soient $k\in\N^*$ et $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$. L'ensemble des diviseurs positifs communs à tous les $a_i$ admet un plus grand élément.
 \end{propriete}
 \renvoipreuve{R75}
 
 % [R76]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Lorsque $k=1$, le PGCD est $d=\lvert a_1\rvert$. Si l'un des $a_i$ est nul, on peut le supprimer de la famille sans changer le PGCD, puisque tout entier est un diviseur de $0$. On pourra donc se limiter au cas où tous les $a_i$ sont non nuls.
 \end{encadre}
 
 % [R77]
-\begin{prop}{Diviseurs communs d'une famille (hors programme PTSI et PT)}{R77}
+\begin{prop}{Diviseurs communs d'une famille}{R77}
 Soient $k\in\N^*$, $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur PGCD. Alors
 \[ \mathcal{D}(d)=\bigcap_{i=1}^{k}\mathcal{D}(a_i). \]
 \end{prop}
@@ -188,7 +188,7 @@ Soient $k\in\N^*$, $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur 
 \renvoipreuve{R77}
 
 % [R78]
-\begin{propriete}{Calcul de proche en proche (hors programme PTSI et PT)}{R78}
+\begin{propriete}{Calcul de proche en proche}{R78}
 Soient $k\in\N^*$ et $a_1,\dots,a_{k+1}$ des entiers relatifs tous non nuls. Alors
 \[ a_1\wedge a_2\wedge\cdots\wedge a_{k+1}=(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1}, \]
 ce qui permet de calculer le PGCD par récurrence.
@@ -206,12 +206,12 @@ Soient $k\in\N^*$, $(a_1,\dots,a_k)\in\Z^k\setminus\{(0,\dots,0)\}$ et $d$ leur 
 \subsubsection{Entiers premiers entre eux dans leur ensemble}
 
 % [R80]
-\begin{defn}{Entiers premiers entre eux dans leur ensemble (hors programme PTSI et PT)}{R80}
+\begin{defn}{Entiers premiers entre eux dans leur ensemble}{R80}
 On dit que les entiers $a_1,\dots,a_k$ sont \textbf{premiers entre eux dans leur ensemble} lorsqu'ils n'ont pas de diviseurs communs autres que $1$ et $-1$, c'est-à-dire lorsque leur PGCD est égal à $1$.
 \end{defn}
 
 % [R81]
-\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+\begin{encadre}{Mise en garde}
 Soient $k\geqslant 2$ et $(a_1,\dots,a_k)\in\Z^k$. Ne pas confondre la propriété « les entiers $a_1,\dots,a_k$ sont premiers entre eux dans leur ensemble » avec le fait que les entiers $a_i$ soient \textbf{premiers entre eux deux à deux}, c'est-à-dire que
 \[ \forall (i,j)\in\intn{1}{k}^2,\quad i\neq j \implies a_i\wedge a_j=1. \]
 Si les $a_i$ sont premiers entre eux deux à deux, alors ils sont premiers entre eux dans leur ensemble, mais la réciproque est fausse.
@@ -251,7 +251,7 @@ Le PPCM n'est pas le plus petit entier positif ou nul divisible par $a$ et par $
 Le PPCM est le plus petit multiple commun strictement positif pour l'ordre usuel. Le théorème suivant montre qu'il l'est aussi pour la divisibilité.
 
 % [R87]
-\begin{thm}{Caractérisation du PPCM (hors programme PTSI et PT)}{R87}
+\begin{thm}{Caractérisation du PPCM}{R87}
 Soient $a$ et $b$ deux entiers naturels non nuls et $m=a\vee b$. Les multiples de $m$ sont exactement les multiples communs à $a$ et $b$, c'est-à-dire
 \[ \forall n\in\N,\quad (a\mid n \text{ et } b\mid n)\iff m\mid n. \qquad (\ast) \]
 De plus, le PPCM de $a$ et $b$ est le seul élément $m\in\N$ à vérifier l'équivalence $(\ast)$.
@@ -263,7 +263,7 @@ De plus, le PPCM de $a$ et $b$ est le seul élément $m\in\N$ à vérifier l'éq
 \renvoimethode{R88}{Montrer qu'un entier est le PPCM de a et b}
 
 % [R89]
-\begin{propriete}{PPCM de \texorpdfstring{$ka$}{ka} et \texorpdfstring{$kb$}{kb} (hors programme PTSI et PT)}{R89}
+\begin{propriete}{PPCM de \texorpdfstring{$ka$}{ka} et \texorpdfstring{$kb$}{kb}}{R89}
 Soit $(a,b,k)\in(\N^*)^3$. Alors
 \[ (ka)\vee(kb)=k(a\vee b). \]
 \end{propriete}
@@ -271,13 +271,13 @@ Soit $(a,b,k)\in(\N^*)^3$. Alors
 \renvoipreuve{R89}
 
 % [R90]
-\begin{defn}{PPCM de deux entiers relatifs non nuls (hors programme PTSI et PT)}{R90}
+\begin{defn}{PPCM de deux entiers relatifs non nuls}{R90}
 Soient $a$ et $b$ deux entiers relatifs non nuls. On appelle \textbf{PPCM} de $a$ et $b$ le PPCM de $\lvert a\rvert$ et $\lvert b\rvert$. En notant $m=a\vee b$, on a alors
 \[ \forall n\in\Z,\quad (a\mid n \text{ et } b\mid n)\iff m\mid n. \]
 \end{defn}
 
 % [R91]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
+\begin{encadre}{Remarque}
 Lorsque $a=0$ ou $b=0$, on pose par convention $a\vee b=0$. La propriété caractéristique
 \[ \forall n\in\Z,\quad (a\mid n \text{ et } b\mid n)\iff m\mid n, \]
 avec $m=a\vee b$, est encore vérifiée.
@@ -286,7 +286,7 @@ avec $m=a\vee b$, est encore vérifiée.
 \subsubsection{Lien entre PGCD et PPCM}
 
 % [R92]
-\begin{prop}{PPCM de deux entiers premiers entre eux (hors programme PTSI et PT)}{R92}
+\begin{prop}{PPCM de deux entiers premiers entre eux}{R92}
 Soient $a$ et $b$ deux entiers naturels non nuls premiers entre eux. Alors $a\vee b=ab$ et, en particulier,
 \[ \forall n\in\Z,\quad (a\mid n \text{ et } b\mid n)\implies ab\mid n. \]
 \end{prop}

@@ -2,7 +2,7 @@
 |---|---|---|---|
 | C1 | III | R85 | PPCM : le plus petit multiple commun strictement positif (L1, L3). La version de L4 (plus petit entier positif ou nul) donnerait toujours 0 ; ppcm(12, 9) = 36 |
 | D1 | toutes | - | L2 traite des polynômes : rien n'en est repris, sauf la phrase sur les entiers citée en R137. Aucun énoncé sur les polynômes dans le cours |
-| D2 | toutes | - | Hors programme : le programme PTSI se limite à N (divisibilité, division euclidienne, PGCD, PPCM, algorithme d'Euclide, nombres premiers, décomposition). Extension à Z, caractérisations par la divisibilité, Bézout, Gauss, valuations, congruences et Fermat le dépassent. Suivre la colonne décision du tableau |
+| D2 | toutes | - | Hors programme : seulement les grands thèmes absents de la liste (Bézout, Gauss, congruences, Fermat, valuations) et ce qui s'en sert directement. Aucune mention pour les prolongements (extension à ℤ, PGCD et PPCM, familles d'entiers, lemme d'Euclide, irrationalité). |
 | D3 | I | R1,R2,R16,R17 | Énoncer d'abord dans N (programme), puis l'extension à Z |
 | D4 | II | R42,R46 | Le PGCD est défini pour (a, b) différent de (0, 0) ; la convention 0 pour le PGCD de 0 et 0 vient après la caractérisation |
 | D5 | III | R91,R92 | Le PPCM est défini pour a et b non nuls ; convention 0 si l'un est nul, à donner après la caractérisation |

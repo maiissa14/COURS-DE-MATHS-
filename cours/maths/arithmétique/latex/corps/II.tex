@@ -98,7 +98,7 @@ Soient $a\in\N$ et $b\in\N^*$. Alors $a\wedge b$ est le dernier reste non nul de
 \subsection{Caractérisation du PGCD par la divisibilité}
 
 % [R39]
-\begin{thm}{Diviseurs communs et PGCD (hors programme PTSI et PT)}{R39}
+\begin{thm}{Diviseurs communs et PGCD}{R39}
 Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d=a\wedge b$. Alors $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire :
 \[\forall n\in\N,\qquad (n\mid a \text{ et } n\mid b)\iff n\mid d.\qquad (\ast)\]
 De plus, le PGCD de $a$ et $b$ est le seul élément $d\in\N^*$ à vérifier l'équivalence $(\ast)$.
@@ -107,20 +107,20 @@ De plus, le PGCD de $a$ et $b$ est le seul élément $d\in\N^*$ à vérifier l'�
 \renvoipreuve{R39}
 
 % [R41]
-\renvoiexemple{R41}{4 divise le PGCD de 16 et 24 (hors programme PTSI et PT)}
+\renvoiexemple{R41}{4 divise le PGCD de 16 et 24}
 
 % [R42]
-\begin{encadre}{Remarque : le PGCD de $0$ et $0$ (hors programme PTSI et PT)}
+\begin{encadre}{Remarque : le PGCD de $0$ et $0$}
 Si $a=b=0$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\N=\mathcal{D}(0)$. On peut donc poser, par convention, $0\wedge 0=0$, ce qui permet d'avoir, dans tous les cas :
 \[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b).\]
 Lorsque $a=b=0$, parmi les diviseurs communs à $a$ et $b$ (c'est-à-dire tous les entiers), il n'en existe pas de plus grand pour l'ordre naturel de $\N$, mais $0$ est bien le plus grand d'entre eux pour la relation de divisibilité. La convention $0\wedge 0=0$ prend alors tout son sens.
 \end{encadre}
 
 % [R43]
-\renvoimethode{R43}{Montrer qu'un entier est le PGCD de deux entiers (hors programme PTSI et PT)}
+\renvoimethode{R43}{Montrer qu'un entier est le PGCD de deux entiers}
 
 % [R44]
-\begin{prop}{PGCD de $ka$ et $kb$ (hors programme PTSI et PT)}{R44}
+\begin{prop}{PGCD de $ka$ et $kb$}{R44}
 Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $k\in\N^*$. Alors
 \[(ka)\wedge(kb)=k\,(a\wedge b).\]
 \end{prop}
@@ -128,7 +128,7 @@ Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $k\in\N^*$. Al
 \renvoipreuve{R44}
 
 % [R45]
-\begin{encadre}{Remarque : deux ordres pour un même maximum (hors programme PTSI et PT)}
+\begin{encadre}{Remarque : deux ordres pour un même maximum}
 Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d=a\wedge b$. D'après la définition~\ref{e:R24}, $d$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de l'ordre naturel $\leq$ de $\N$. De plus, pour tout $n\in\N$, on a l'implication
 \[n\in\mathcal{D}(a)\cap\mathcal{D}(b)\implies n\mid d,\]
 donc $d$ est aussi le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de la divisibilité. Ainsi, le PGCD de $a$ et $b$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ à la fois pour l'ordre naturel et pour la relation de divisibilité.
@@ -140,12 +140,12 @@ Dans la suite de cette sous-partie, on note $\mathcal{D}(a)$ l'ensemble des divi
 
 % [R46]
 Les diviseurs et les multiples d'un entier $a$ sont les mêmes que ceux de $-a$. On peut donc étendre la définition du PGCD aux entiers relatifs.
-\begin{defn}{PGCD de deux entiers relatifs (hors programme PTSI et PT)}{R46}
+\begin{defn}{PGCD de deux entiers relatifs}{R46}
 Soient $a$ et $b$ deux entiers relatifs. On appelle \textbf{PGCD} de $a$ et $b$, et on note $a\wedge b$, le PGCD de $\lvert a\rvert$ et $\lvert b\rvert$ (avec la convention $0\wedge 0=0$).
 \end{defn}
 
 % [R47]
-\begin{propriete}{Caractérisation du PGCD dans \texorpdfstring{$\Z$}{Z} (hors programme PTSI et PT)}{R47}
+\begin{propriete}{Caractérisation du PGCD dans \texorpdfstring{$\Z$}{Z}}{R47}
 Soient $a$ et $b$ deux entiers relatifs. Alors $a\wedge b$ est l'unique entier naturel $d$ tel que $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire tel que $d$ divise $a$ et $b$ et
 \[\forall n\in\Z,\qquad (n\mid a \text{ et } n\mid b)\implies n\mid d.\]
 \end{propriete}
