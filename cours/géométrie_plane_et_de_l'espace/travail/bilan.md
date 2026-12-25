@@ -1,62 +1,45 @@
 # Bilan : géométrie_plane_et_de_l'espace
 
-385 notions, dont 14 hors programme ; 86 figures.
+385 notions, dont 14 hors programme ; 112 figures.
 
 ## Questions pour toi
 
 - R248 — preuves/VI.tex — L3 p.5 — la source conclut alpha = 1 à partir du seul exemple i∧j = k : comment justifier le signe pour deux vecteurs quelconques ?
+- R283 — preuves/VII.tex — L7 p.23 — les sources énoncent l'équation d'un plan en repère quelconque mais ne la démontrent qu'en repère orthonormé : faut-il laisser ainsi ?
 
-**À régler avant publication :**
-- NOTIONS MANQUANTES : R272 (VII.A.1), R273 (VII.A.1), R274 (VII.A.1), R275 (VII.A.1), R276 (VII.A.1), R277 (VII.A.1), R278 (VII.A.1), R279 (VII.A.1), R280 (VII.A.2), R281 (VII.A.2), R282 (VII.A.2), R283 (VII.A.3), R284 (VII.A.3), R285 (VII.A.3), R286 (VII.A.3), R287 (VII.A.3), R288 (VII.A.3), R289 (VII.A.3), R290 (VII.A.3), R291 (VII.A.3), R292 (VII.A.3), R293 (VII.A.4), R294 (VII.A.4), R295 (VII.A.4), R296 (VII.A.4), R297 (VII.A.4), R298 (VII.A.5), R299 (VII.A.5), R300 (VII.A.5), R301 (VII.A.5), R302 (VII.A.5), R303 (VII.A.5), R304 (VII.A.5), R305 (VII.B.1), R306 (VII.B.1), R307 (VII.B.1), R308 (VII.B.2), R309 (VII.B.2), R310 (VII.B.2), R311 (VII.B.3), R312 (VII.B.3), R313 (VII.B.3), R314 (VII.B.3), R315 (VII.B.3), R316 (VII.B.3), R317 (VII.B.3), R318 (VII.B.3), R319 (VII.B.4), R320 (VII.B.4), R321 (VII.B.4), R322 (VII.B.4), R323 (VII.B.4), R324 (VIII.A.1), R325 (VIII.A.1), R326 (VIII.A.1), R327 (VIII.A.1), R328 (VIII.A.2), R329 (VIII.A.2), R330 (VIII.A.2), R331 (VIII.A.2), R332 (VIII.A.2), R333 (VIII.A.3), R334 (VIII.A.3), R335 (VIII.A.3), R336 (VIII.A.3), R337 (VIII.B.1), R338 (VIII.B.1), R339 (VIII.B.1), R340 (VIII.B.1), R341 (VIII.B.1), R342 (VIII.B.2), R343 (VIII.B.2), R344 (VIII.B.2), R345 (VIII.B.2), R346 (VIII.B.2), R347 (VIII.B.2), R348 (VIII.B.2), R349 (VIII.B.2), R350 (VIII.B.3), R351 (VIII.B.3), R352 (VIII.B.3), R353 (VIII.B.3), R354 (VIII.B.3), R355 (VIII.B.3), R356 (VIII.B.3), R357 (VIII.B.3), R358 (VIII.B.3), R359 (IX.A.1), R360 (IX.A.1), R361 (IX.A.1), R362 (IX.A.1), R363 (IX.A.1), R364 (IX.A.1), R365 (IX.A.1), R366 (IX.A.1), R367 (IX.A.1), R368 (IX.A.1), R369 (IX.A.2), R370 (IX.A.2), R371 (IX.A.2), R372 (IX.A.2), R373 (IX.A.2), R374 (IX.A.2), R375 (IX.A.2), R376 (IX.A.3), R377 (IX.B.1), R378 (IX.B.1), R379 (IX.B.1), R380 (IX.B.1), R381 (IX.B.2), R382 (IX.B.2), R383 (IX.B.2), R384 (IX.B.2), R385 (IX.B.2)
-- Parties à relancer : VII, VIII, IX
-- Renvoi cassé : e:R127
-- R276 (VII.A.1) : figure geometrie-de-l-espace-1-p11-1.jpg absente du cours
-- R288 (VII.A.3) : figure geometrie-de-l-espace-1-p12-2.jpg absente du cours
-- R307 (VII.B.1) : figure geometrie-de-l-espace-1-p14-1.jpg absente du cours
-- R325 (VIII.A.1) : figure geometrie-de-l-espace-1-p15-1.jpg absente du cours
-- R337 (VIII.B.1) : figure geometrie-de-l-espace-1-p16-2.jpg absente du cours
-- R329, R328 (VIII.A.2) : figure geometrie-de-l-espace-1-p16-4.jpg absente du cours
-- R344 (VIII.B.2) : figure geometrie-de-l-espace-1-p17-3.jpg absente du cours
-- R369 (IX.A.2) : figure geometrie-de-l-espace-1-p18-1.jpg absente du cours
-- R328 (VIII.A.2) : figure geometrie-de-l-espace-2-p3-1.jpg absente du cours
-- R307 (VII.B.1) : figure geometrie-de-l-espace-2-p4-1.jpg absente du cours
-- R337 (VIII.B.1) : figure geometrie-de-l-espace-2-p4-2.jpg absente du cours
-- R290 (VII.A.3) : figure geometrie-de-l-espace-2-p7-1.jpg absente du cours
-- R277 (VII.A.1) : figure geometrie-de-l-espace-4-p8-1.jpg absente du cours
-- R337 (VIII.B.1) : figure geometrie-de-l-espace-4-p11-1.jpg absente du cours
-- R350 (VIII.B.3) : figure geometrie-de-l-espace-4-p12-1.jpg absente du cours
-- R377 (IX.B.1) : figure geometrie-de-l-espace-4-p13-1.jpg absente du cours
-- R381 (IX.B.2) : figure geometrie-de-l-espace-4-p14-1.jpg absente du cours
-- R359 (IX.A.1) : figure geometrie-du-plan-et-de-l-espace-3-p19-2.jpg absente du cours
-- R276 (VII.A.1) : figure geometrie-du-plan-et-de-l-espace-3-p22-1.jpg absente du cours
-- R301, R302 (VII.A.5) : figure geometrie-du-plan-et-de-l-espace-3-p24-3.jpg absente du cours
-- R370 (IX.A.2) : figure geometrie-du-plan-et-de-l-espace-3-p24-4.jpg absente du cours
-- R298 (VII.A.5) : figure geometrie-du-plan-et-de-l-espace-3-p25-1.jpg absente du cours
-- R307 (VII.B.1) : figure geometrie-du-plan-et-de-l-espace-3-p25-2.jpg absente du cours
-- R329 (VIII.A.2) : figure geometrie-du-plan-et-de-l-espace-3-p26-2.jpg absente du cours
-- R346 (VIII.B.2) : figure geometrie-du-plan-et-de-l-espace-3-p26-3.jpg absente du cours
-- R337 (VIII.B.1) : figure geometrie-du-plan-et-de-l-espace-3-p27-1.jpg absente du cours
+Contrôle réussi.
 
-## Erreurs de maths corrigées : 0
+## Erreurs de maths corrigées : 12
+
+- R56, L7 p.11 : un vecteur de l'espace → un vecteur du plan (la base est une base du plan)
+- R72, L7 p.12 : v(x, y') → v(x', y') (la condition écrite est xy' - x'y = 0)
+- R128, L5 p.7 : $y_H=(2a+2b-2)/5$ → $y_H=(2a+b-2)/5$ ($y_H=b-2t$ avec $t=(1+2b-a)/5$)
+- R242, L1 p.21 : $\vec n$ se déduit de $\lVert\vec v\rVert\sin\theta\,\vec\jmath$ → de $\lVert\vec u\rVert\,\lVert\vec v\rVert\sin\theta\,\vec\jmath$ ($\vec n$ contient le facteur $\lVert\vec u\rVert$)
+- R244, L3 p.6 : linéarité par rapport à la première variable → par rapport à la seconde variable (le calcul porte sur $\vec u\wedge(\lambda\vec v+\mu\vec w)$)
+- R313, L7 p.7 : un point et un vecteur normal (droite de l'espace) → un point et deux vecteurs normaux non colinéaires (un seul vecteur normal ne détermine pas une droite de l'espace)
+- R343, L3 p.10 : $\overrightarrow{AM}\cdot\vec n$ → $\overrightarrow{AM_0}\cdot\vec n$ (le point étudié est $M_0$)
+- R336, L3 p.22 : $H\in\mathcal D$ → $K\in\mathcal D$ (le projeté sur la droite est noté $K$)
+- R336, L3 p.22 : les coordonnées de $H$ → les coordonnées de $K$ (même confusion de nom)
+- R341, L3 p.24 : $x=t$ → $x=t_0$ (les autres coordonnées sont écrites avec $t_0$)
+- R341, L3 p.24 : $d(M_0,\mathcal D)^2=\lVert\overrightarrow{M_0M}\rVert^2$ → $d(M_0,\mathcal D)^2$ est le minimum de $\lVert\overrightarrow{M_0M}\rVert^2$ (l'égalité n'a lieu qu'au projeté)
+- R358, L2 p.9 : du point $B$ → du point $H_2$ (aucun point $B$ dans l'exercice)
 
 ## Erreurs de maths laissées telles quelles : 0
 
-## Erreurs signalées mais non traitées : 5
+## Erreurs signalées mais non traitées : 0
 
-- R56 — corps/II.tex — L7 p.11 — Soit u un vecteur de l'espace (théorème sur une base orthonormée du plan) — Soit u un vecteur du plan — la base (i, j) est une base du plan
-- R72 — corps/II.tex — L7 p.12 — v de coordonnées (x, y') — v de coordonnées (x', y') — la condition écrite ensuite est xy' - x'y = 0
-- R128 — exemples/III.tex — L5 p.7 — y_H = (2a+2b-2)/5 — y_H = (2a+b-2)/5 — b - 2t avec t = (1+2b-a)/5, et x_H - 2y_H = 1
-- R242 — preuves/VI.tex — L1 p.21 — les vecteurs w et n se déduisent de \lVert v\rVert sin θ i et \lVert v\rVert sin θ j par une même rotation — n se déduit de \lVert u\rVert \lVert v\rVert sin θ j — n contient le facteur \lVert u\rVert
-- R244 — preuves/VI.tex — L3 p.6 — l'antisymétrie et la linéarité par rapport à la première variable — l'antisymétrie et la linéarité par rapport à la seconde variable — le calcul porte sur u∧(λv+μw)
-
-## Fautes d'écriture corrigées par le rédacteur : 4
+## Fautes d'écriture corrigées par le rédacteur : 8
 
 - R25 — corps/I.tex — L5 p.1 — (\vec{i},\overrightarrow{OM})(2\pi]) — (\vec{\imath},\overrightarrow{OM}) [2\pi]
 - R11 — preuves/I.tex — L7 p.9 — avec x∈ colinéaire à j (donc de la forme y.j, avec y∈R ) — avec x∈R) et d'un vecteur colinéaire à j (donc de la forme y.j, avec y∈R)
 - R63 — preuves/II.tex — L6 p.6 — u,v)=0[π] — (u,v)≡0[π]
+- R374 — exemples/IX.tex — L3 p.25 — parenthèse fermante en trop après le quotient de normes par \lVert\vec{u}\rVert — parenthèse supprimée
 - R243 — preuves/VI.tex — L1 p.21 — λ(\lVert u\rVert (x j - y i) + μ ... — λ\lVert u\rVert (x j - y i) + μ ...
+- R333 — methodes/VIII.tex — L3 p.21 — M_0H ∧ n = 0 — M_0H ∧ n = vecteur nul
+- R337 — preuves/VIII.tex — L1 p.16 — double flèche sur u — simple flèche sur u
+- R341 — exemples/VIII.tex — L3 p.24 — parenthèse fermante en trop après la norme de u — parenthèse supprimée
 
-## Erreurs des sources absentes du cours : 35
+## Erreurs des sources absentes du cours : 53
 
 - R43 — L7 p.8 — coefficient l au lieu de λ devant v ; bonne formule prise dans L4
 - R52 — L6 p.5 — carré en trop sur la norme de u dans la majoration (D8)
@@ -81,6 +64,8 @@
 - R155 — L7 p.21 — « M appartient au cercle » remplacé par « M appartient à la tangente en A » (D24)
 - R156 — L6 p.16 — (x-1)² + y = 1 lu (x-1)² + y² = 1 (D26)
 - R156 — L6 p.16 — distance d(M,D3) lue d(Ω,D3) (D26)
+- R359 — L3 p.12 — « points du plan » remplacé par « points de l'espace », version donnée par L7 (décision D47)
+- R385 — L3 p.14 — « réflexion par rapport à la droite » écrit « symétrie orthogonale par rapport à la droite » (décision D48)
 - R175 — L7 p.22 — « non coplanaires » remplacé par « non colinéaires » (décision D39)
 - R187 — L3 p.1 — « repère cartésien du plan » lu « de l'espace » (décision D27)
 - R217 — L3 p.4 — carré manquant au membre de gauche de Pythagore, écrit d'après la décision D49
@@ -93,10 +78,26 @@
 - R263 — L7 p.15 — dernier terme écrit avec w' (décision D35) ; « produit vectoriel trilinéaire » de L2 lu « produit mixte »
 - R266 — L7 p.16 — deux échanges successifs reformulés d'après la décision D34
 - R267 — L7 p.15 — « x'y' - x''y' » remplacé par la version correcte x'y'' - x''y' des autres sources
+- R272 — L7 p.22 — D39 : « non coplanaires » remplacé par « non colinéaires » dans la définition du plan vectoriel
+- R277 — L7 p.22 — D39 : « trois points distincts » remplacé par « trois points non alignés »
+- R277 — L3 p.8 — « les points AM, AB et AC sont coplanaires » : ce sont des vecteurs
+- R278 — L2 p.2 — D38 : texte « u et v sont colinéaires » et « point M du plan » corrigé en coplanarité et point de l'espace
+- R280 — L7 p.22 — D40 : théorème intitulé « équations d'une droite » au lieu d'un plan
+- R284 — L7 p.23 — D40 : « (a, b, 0) non nul » remplacé par « (a, b, c) non nul »
+- R287 — L7 p.23 — D40 : vecteurs directeurs notés n et n' au lieu de u et v
+- R306 — L3 p.10 — D41 : « points non alignés » et vecteur sans « non nul » corrigés
+- R307 — L7 p.25 — D42 : « n ∧ n » remplacé par « n ∧ n' »
+- R342 — L1 p.22 — D44 : « c(z + λc) » remplacé par « c(z_0 + tc) »
+- R344 — L1 p.17 — D44 : distance notée d(A,P) au lieu de celle de M, écrite d(M_0,P)
+- R346 — L1 p.17 — D44 : d(A,P) = HM écrite d(M_0,P)
+- R344 — L2 p.3 — D44 : produit mixte sans crochets et d(M,P) au lieu de d(M_0,P)
+- R347 — L3 p.22 — d(M_0,D) pour la distance à un plan remplacé par d(M_0,P)
+- R349 — L3 p.23 — D46 : plan (ABC) remplacé par (BCD)
+- R351 — L2 p.8 — D45 : second plan dirigé par u et u ∧ u' remplacé par u' et u ∧ u'
 
 ## Contradictions entre sources : 0
 
-## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 15
+## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 21
 
 - R104 — exemples/III.tex — L5 p.5 — paramétrage annoncé mais non écrit — x = 1+2t, y = 2-t, t réel
 - R140 — corps/IV.tex — L5 p.4 — points supposés distincts (trois points) — ajout de « distincts »
@@ -104,6 +105,8 @@
 - R161 — corps/IV.tex — L5 p.9 — hypothèse de centres distincts (D25) — ajout de « de centres distincts »
 - R163 — corps/IV.tex — L6 p.8 — image du vecteur nul, angle non défini — r(0) = 0
 - R168 — corps/IV.tex — L6 p.9 — image du vecteur nul, angle non défini — s(0) = 0
+- R376 — preuves/IX.tex — L1 p.19 — la source conclut par « on est ramené au problème précédent » sans relier les cas aux conditions sur les rayons — calcul de x0, factorisation de R1^2 - x0^2 et discussion du signe
+- R382 — corps/IX.tex — L3 p.14 — hypothèse « K unitaire » absente — « vecteur normal unitaire » ajouté
 - R189 — corps/V.tex — L2 p.5 — vecteur orthogonal au plan sans hypothèse de non-nullité — ajout de « non nul »
 - R210 — preuves/V.tex — L1 p.5 — cas d'un vecteur nul non traité — les deux membres sont nuls et les vecteurs sont colinéaires
 - R211 — preuves/V.tex — L1 p.5 — cas d'un vecteur nul non traité — les deux membres sont nuls et la colinéarité positive a lieu avec le coefficient 0
@@ -113,8 +116,14 @@
 - R263 — preuves/VI.tex — L1 p.8 — deux variables « de la même façon » — calculs pour la deuxième et la troisième variable
 - R264 — preuves/VI.tex — L1 p.10 — deux relations « de même » — développements de [w,v,u] et [u,w,v]
 - R266 — preuves/VI.tex — L1 p.10 — seule la première permutation circulaire était démontrée — égalité pour [w,u,v]
+- R281 — corps/VII.tex — L7 p.23 — la réciproque ne supposait pas les deux vecteurs non colinéaires — hypothèse ajoutée
+- R301,R302,R303 — corps/VII.tex — L7 p.23 — points A et B distincts non supposés — hypothèse ajoutée
+- R296 — methodes/VII.tex — L3 p.17 — vecteur u orthogonal à n non supposé non nul — « non nul » ajouté
+- R314 — methodes/VII.tex — L2 p.7 — vecteur n orthogonal à u non supposé non nul — « non nul » ajouté
 
-## Passages illisibles ou incomplets : 0
+## Passages illisibles ou incomplets : 1
+
+- R291 — L1 p.11 — troisième coordonnée de A absente ; rétablie à 1 d'après le déterminant de la source
 
 ## Exercices sans correction écartés : 1
 

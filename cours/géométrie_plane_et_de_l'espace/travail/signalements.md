@@ -47,6 +47,14 @@ EVITEE | R155 | - | L7 p.21 | « M appartient au cercle » remplacé par « M ap
 EVITEE | R156 | - | L6 p.16 | (x-1)² + y = 1 lu (x-1)² + y² = 1 (D26)
 EVITEE | R156 | - | L6 p.16 | distance d(M,D3) lue d(Ω,D3) (D26)
 
+## IX
+
+COMPLETE | R376 | preuves/IX.tex | L1 p.19 | la source conclut par « on est ramené au problème précédent » sans relier les cas aux conditions sur les rayons | calcul de x0, factorisation de R1^2 - x0^2 et discussion du signe
+COMPLETE | R382 | corps/IX.tex | L3 p.14 | hypothèse « K unitaire » absente | « vecteur normal unitaire » ajouté
+EVITEE | R359 | - | L3 p.12 | « points du plan » remplacé par « points de l'espace », version donnée par L7 (décision D47)
+EVITEE | R385 | - | L3 p.14 | « réflexion par rapport à la droite » écrit « symétrie orthogonale par rapport à la droite » (décision D48)
+COQUILLE | R374 | exemples/IX.tex | L3 p.25 | parenthèse fermante en trop après le quotient de normes par \lVert\vec{u}\rVert | parenthèse supprimée
+
 ## V
 
 COMPLETE | R189 | corps/V.tex | L2 p.5 | vecteur orthogonal au plan sans hypothèse de non-nullité | ajout de « non nul »
@@ -77,6 +85,44 @@ EVITEE | R263 | - | L7 p.15 | dernier terme écrit avec w' (décision D35) ; « 
 EVITEE | R266 | - | L7 p.16 | deux échanges successifs reformulés d'après la décision D34
 EVITEE | R267 | - | L7 p.15 | « x'y' - x''y' » remplacé par la version correcte x'y'' - x''y' des autres sources
 COQUILLE | R243 | preuves/VI.tex | L1 p.21 | λ(\lVert u\rVert (x j - y i) + μ ... | λ\lVert u\rVert (x j - y i) + μ ...
+
+## VII
+
+COMPLETE | R281 | corps/VII.tex | L7 p.23 | la réciproque ne supposait pas les deux vecteurs non colinéaires | hypothèse ajoutée
+COMPLETE | R301,R302,R303 | corps/VII.tex | L7 p.23 | points A et B distincts non supposés | hypothèse ajoutée
+COMPLETE | R296 | methodes/VII.tex | L3 p.17 | vecteur u orthogonal à n non supposé non nul | « non nul » ajouté
+COMPLETE | R314 | methodes/VII.tex | L2 p.7 | vecteur n orthogonal à u non supposé non nul | « non nul » ajouté
+ERREUR | R313 | methodes/VII.tex | L7 p.7 | déterminer une droite de l'espace connaissant un point et un vecteur directeur, ou un point et un vecteur normal | un point et un vecteur directeur, ou un point et deux vecteurs normaux non colinéaires | un point et un seul vecteur normal ne déterminent pas une droite de l'espace
+EVITEE | R272 | - | L7 p.22 | D39 : « non coplanaires » remplacé par « non colinéaires » dans la définition du plan vectoriel
+EVITEE | R277 | - | L7 p.22 | D39 : « trois points distincts » remplacé par « trois points non alignés »
+EVITEE | R277 | - | L3 p.8 | « les points AM, AB et AC sont coplanaires » : ce sont des vecteurs
+EVITEE | R278 | - | L2 p.2 | D38 : texte « u et v sont colinéaires » et « point M du plan » corrigé en coplanarité et point de l'espace
+EVITEE | R280 | - | L7 p.22 | D40 : théorème intitulé « équations d'une droite » au lieu d'un plan
+EVITEE | R284 | - | L7 p.23 | D40 : « (a, b, 0) non nul » remplacé par « (a, b, c) non nul »
+EVITEE | R287 | - | L7 p.23 | D40 : vecteurs directeurs notés n et n' au lieu de u et v
+EVITEE | R306 | - | L3 p.10 | D41 : « points non alignés » et vecteur sans « non nul » corrigés
+EVITEE | R307 | - | L7 p.25 | D42 : « n ∧ n » remplacé par « n ∧ n' »
+ILLISIBLE | R291 | - | L1 p.11 | troisième coordonnée de A absente ; rétablie à 1 d'après le déterminant de la source
+QUESTION | R283 | preuves/VII.tex | L7 p.23 | les sources énoncent l'équation d'un plan en repère quelconque mais ne la démontrent qu'en repère orthonormé : faut-il laisser ainsi ?
+
+## VIII
+
+ERREUR | R343 | preuves/VIII.tex | L3 p.10 | valeur absolue de AM scalaire n | remplacer le vecteur AM par AM_0 | le point dont on cherche la distance est M_0
+ERREUR | R336 | exemples/VIII.tex | L3 p.22 | H appartient à D (conditions sur le projeté K) | K appartient à D | le projeté sur la droite est noté K
+ERREUR | R336 | exemples/VIII.tex | L3 p.22 | En reportant les coordonnées de H dans la dernière équation | les coordonnées de K | le projeté sur la droite est noté K
+ERREUR | R341 | exemples/VIII.tex | L3 p.24 | x = t | x = t_0 | les deux autres coordonnées sont écrites avec t_0
+ERREUR | R341 | exemples/VIII.tex | L3 p.24 | d(M_0,D)^2 = norme de M_0M au carré | d(M_0,D)^2 est le minimum sur t de la norme de M_0M au carré | l'égalité n'a lieu qu'au point projeté
+ERREUR | R358 | exemples/VIII.tex | L2 p.9 | les coordonnées (x_H2, y_H2, z_H2) du point B | du point H_2 (noté H' dans la source) | aucun point B dans l'exercice
+EVITEE | R342 | - | L1 p.22 | D44 : « c(z + λc) » remplacé par « c(z_0 + tc) »
+EVITEE | R344 | - | L1 p.17 | D44 : distance notée d(A,P) au lieu de celle de M, écrite d(M_0,P)
+EVITEE | R346 | - | L1 p.17 | D44 : d(A,P) = HM écrite d(M_0,P)
+EVITEE | R344 | - | L2 p.3 | D44 : produit mixte sans crochets et d(M,P) au lieu de d(M_0,P)
+EVITEE | R347 | - | L3 p.22 | d(M_0,D) pour la distance à un plan remplacé par d(M_0,P)
+EVITEE | R349 | - | L3 p.23 | D46 : plan (ABC) remplacé par (BCD)
+EVITEE | R351 | - | L2 p.8 | D45 : second plan dirigé par u et u ∧ u' remplacé par u' et u ∧ u'
+COQUILLE | R333 | methodes/VIII.tex | L3 p.21 | M_0H ∧ n = 0 | M_0H ∧ n = vecteur nul
+COQUILLE | R337 | preuves/VIII.tex | L1 p.16 | double flèche sur u | simple flèche sur u
+COQUILLE | R341 | exemples/VIII.tex | L3 p.24 | parenthèse fermante en trop après la norme de u | parenthèse supprimée
 
 ## lecteur
 

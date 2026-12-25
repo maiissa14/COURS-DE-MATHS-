@@ -34,10 +34,11 @@ ce qui se traduit par
 \[ \left\{\begin{aligned} x+2y-z-1&=0\\ -y-2z+2&=0\\ x+z-2&=0\\ 2x-y-2&=0 \end{aligned}\right.\iff\left\{\begin{aligned} x+2y-z-1&=0\\ z&=2-x\\ y&=2x-2. \end{aligned}\right. \]
 On en déduit alors $x=\dfrac76$, $y=\dfrac13$, $z=\dfrac56$.
 \item Si on note $K(x,y,z)$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$, alors il vérifie les conditions
-\[ \left\{\begin{aligned} &H\in\mathcal{D}\\ &\overrightarrow{M_0K}\cdot\vec{u}=0. \end{aligned}\right. \]
+\[ \left\{\begin{aligned} &K\in\mathcal{D}\\ &\overrightarrow{M_0K}\cdot\vec{u}=0. \end{aligned}\right. \]
+\corrsource
 Ce qui signifie, d'une part, qu'il existe $t\in\R$ tel que
 \[ \left\{\begin{aligned} x&=2+t\\ y&=1+2t\\ z&=t \end{aligned}\right. \]
-et, d'autre part, que $\overrightarrow{M_0K}\cdot\vec{u}=x+2y+z-2=0$. En reportant les coordonnées de $H$ dans la dernière équation obtenue, il vient $t=-\dfrac13$, ce qui nous donne $x=2-\dfrac13=\dfrac53$, $y=1-\dfrac23=\dfrac13$, $z=-\dfrac13$.
+et, d'autre part, que $\overrightarrow{M_0K}\cdot\vec{u}=x+2y+z-2=0$. En reportant les coordonnées de $K$ \corrsource dans la dernière équation obtenue, il vient $t=-\dfrac13$, ce qui nous donne $x=2-\dfrac13=\dfrac53$, $y=1-\dfrac23=\dfrac13$, $z=-\dfrac13$.
 \end{itemize}
 
 % [R340]
@@ -57,14 +58,15 @@ L'espace est muni d'un repère orthonormé direct. Calculer la distance de $M_0(
 \[ d(M_0,\mathcal{D})=\frac{\lVert\overrightarrow{AM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}=\frac{\lVert\vec{n}(-2,-1,1)\rVert}{\sqrt3}=\frac{\sqrt6}{\sqrt3}=\sqrt2. \]
 
 \textbf{Méthode 2.} Si on note $H(x,y,z)$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$, alors, d'une part, il existe $t_0\in\R$ tel que
-\[ \left\{\begin{aligned} x&=t\\ y&=-t_0\\ z&=2+t_0 \end{aligned}\right. \]
+\[ \left\{\begin{aligned} x&=t_0\\ y&=-t_0\\ z&=2+t_0 \end{aligned}\right. \]
+\corrsource
 et, d'autre part, on a $\overrightarrow{M_0H}\cdot\vec{u}=0$, c'est-à-dire $x-y+z-5=0$. On obtient ainsi $t_0=1$, ce qui nous donne
 \[ x=1,\quad y=-1,\quad z=3. \]
 On obtient alors $d(M_0,\mathcal{D})=\lVert\overrightarrow{M_0H}(0,1,1)\rVert=\sqrt2$.
 
 \textbf{Méthode 3.} $d(M_0,\mathcal{D})$ est le minimum de la distance de $M_0$ à un point $M$ parcourant $\mathcal{D}$. Cette distance, étant positive, sera minimale si, et seulement si, $d(M_0,\mathcal{D})^2$ l'est. Or
-\[ \begin{aligned} d(M_0,\mathcal{D})^2&=\lVert\overrightarrow{M_0M}\rVert^2=(t-1)^2+(-t+2)^2+t^2\\ &=3t^2-6t+5 \end{aligned} \]
-admet son minimum pour $t=t_0=1$. On trouve alors $d(M_0,\mathcal{D})=\sqrt2$.
+\[ \begin{aligned} \lVert\overrightarrow{M_0M}\rVert^2&=(t-1)^2+(-t+2)^2+t^2\\ &=3t^2-6t+5 \end{aligned} \]
+admet son minimum, qui est $d(M_0,\mathcal{D})^2$, pour $t=t_0=1$. \corrsource On trouve alors $d(M_0,\mathcal{D})=\sqrt2$.
 
 Le paramètre trouvé $t=1$ nous fournit aussi les coordonnées du projeté orthogonal du point $M_0$ sur la droite $\mathcal{D}$ : on obtient ainsi $H(1,-1,3)$.
 
@@ -130,7 +132,7 @@ La distance entre les deux droites est la distance entre les points $H_1$ et $H_
 
 Les coordonnées $(x_{H_1},y_{H_1},z_{H_1})$ du point $H_1$ vérifient le système de quatre équations
 \[ \left\{\begin{aligned} 2x_{H_1}+5y_{H_1}+z_{H_1}-9&=0\\ x_{H_1}+3y_{H_1}+2z_{H_1}-5&=0\\ x_{H_1}+8y_{H_1}+17z_{H_1}-10&=0\\ -x_{H_1}+4y_{H_1}+7z_{H_1}-13&=0 \end{aligned}\right.\iff\left\{\begin{aligned} x_{H_1}&=-\tfrac{53}{12}\\ y_{H_1}&=\tfrac{15}{4}\\ z_{H_1}&=-\tfrac{11}{12}. \end{aligned}\right. \]
-De la même façon, les coordonnées $(x_{H_2},y_{H_2},z_{H_2})$ du point $B$ vérifient les équations
+De la même façon, les coordonnées $(x_{H_2},y_{H_2},z_{H_2})$ du point $H_2$ \corrsource vérifient les équations
 \[ \left\{\begin{aligned} 2x_{H_2}+3y_{H_2}-3z_{H_2}-7&=0\\ x_{H_2}+2y_{H_2}-z_{H_2}-5&=0\\ x_{H_2}+8y_{H_2}+17z_{H_2}-10&=0\\ -x_{H_2}+4y_{H_2}+7z_{H_2}-13&=0 \end{aligned}\right.\iff\left\{\begin{aligned} x_{H_2}&=-\tfrac{17}{4}\\ y_{H_2}&=\tfrac{49}{12}\\ z_{H_2}&=-\tfrac{13}{12}. \end{aligned}\right. \]
 Finalement, la distance entre les droites $\mathcal{D}_1$ et $\mathcal{D}_2$ vaut $H_1H_2=\dfrac{1}{\sqrt6}$.
 
