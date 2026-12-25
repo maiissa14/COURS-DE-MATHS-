@@ -26,7 +26,13 @@
 \setlength{\parskip}{0.55\baselineskip}
 \raggedbottom
 \sloppy
-% ---------- Couleurs (noir, blanc, gris uniquement) ----------
+% ---------- Couleurs ----------
+\definecolor{cGrand}{HTML}{5C0701}   % I, II, III, annexes et leurs « Partie »
+\definecolor{cMoyen}{HTML}{831100}   % A, B, C et titres des preuves
+\definecolor{cPetit}{HTML}{B51A00}   % 1, 2, 3
+\definecolor{cExemple}{HTML}{011D57} % titres des exemples
+\definecolor{cRenvoiEx}{HTML}{3F6FC4} % « Exemple : voir page »
+\definecolor{cMethode}{HTML}{263E0F} % méthodes et leurs renvois
 \definecolor{grisclair}{HTML}{F0F0F0}
 \definecolor{grisrenvoi}{gray}{0.42}
 \colorlet{grissource}{black!25}
@@ -59,10 +65,10 @@
 \renewcommand{\thesubsection}{\Alph{subsection}}
 \renewcommand{\thesubsubsection}{\arabic{subsubsection}}
 \renewcommand{\theparagraph}{\alph{paragraph}}
-\titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesection.}{0.6em}{}[\vspace{-0.1\baselineskip}\titlerule]
-\titleformat{name=\section,numberless}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{}{0em}{}[\vspace{-0.1\baselineskip}\titlerule]
-\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{0.6em}{}
-\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+\titleformat{\section}{\color{cGrand}\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesection.}{0.6em}{}[\vspace{-0.1\baselineskip}\titlerule]
+\titleformat{name=\section,numberless}{\color{cGrand}\normalfont\fontsize{12}{14}\selectfont\bfseries}{}{0em}{}[\vspace{-0.1\baselineskip}\titlerule]
+\titleformat{\subsection}{\color{cMoyen}\normalfont\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\color{cPetit}\normalfont\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
 \titleformat{\paragraph}[runin]{\normalfont\bfseries}{\theparagraph)}{0.5em}{}
 \titlespacing*{\section}{0pt}{1.6\baselineskip}{0.8\baselineskip}
 \titlespacing*{\subsection}{0pt}{1.3\baselineskip}{0.6\baselineskip}
@@ -105,13 +111,13 @@
   before skip=0.8\baselineskip, after skip=0.6\baselineskip,
   before upper={\textbf{\textit{#1}}\ \textemdash\ }}
 % ---------- Méthodes : compteur propre M1, M2… ----------
-\newtcolorbox[auto counter,number format=\arabic]{methode}[2]{enhanced, colback=grisclair, colframe=black,
+\newtcolorbox[auto counter,number format=\arabic]{methode}[2]{enhanced, colback=grisclair, colframe=cMethode,
   boxrule=0.5pt, rightrule=1.6pt, bottomrule=1.6pt, arc=0mm,
   left=2.5mm, right=2.5mm, top=2.0mm, bottom=2.0mm,
   attach boxed title to top left={xshift=3.5mm},
-  boxed title style={colback=white, colframe=black, boxrule=0.5pt, arc=0mm, sharp corners,
+  boxed title style={colback=white, colframe=cMethode, boxrule=0.5pt, arc=0mm, sharp corners,
     left=2mm, right=2mm, top=0.75mm, bottom=0.75mm},
-  fonttitle=\bfseries, coltitle=black,
+  fonttitle=\bfseries, coltitle=cMethode,
   title={Méthode M\thetcbcounter{} : #1}, label={me:#2},
   before skip=1.1\baselineskip, after skip=0.6\baselineskip}
 % ---------- Cadre « programme officiel » ----------
@@ -125,13 +131,13 @@
 % ---------- Renvois et blocs de démonstration ----------
 \newcommand{\principe}[1]{\par\nopagebreak\vspace{-0.35\baselineskip}\noindent{\color{grisrenvoi}\itshape Principe de démonstration : #1}}
 \newcommand{\renvoipreuve}[1]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Preuve complète : voir page~\pageref{pr:#1}.}}
-\newcommand{\renvoiexemple}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Exemple : voir page~\pageref{ex:#1} (#2).}}
-\newcommand{\renvoimethode}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{grisrenvoi}\itshape Méthode M\ref{me:#1} : voir page~\pageref{me:#1} (#2).}}
+\newcommand{\renvoiexemple}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{cRenvoiEx}\itshape Exemple : voir page~\pageref{ex:#1} (#2).}}
+\newcommand{\renvoimethode}[2]{\par\nopagebreak\vspace{-0.4\baselineskip}\noindent{\color{cMethode}\itshape Méthode M\ref{me:#1} : voir page~\pageref{me:#1} (#2).}}
 % ---------- Annexes ----------
-\newcommand{\partieannexe}[2]{\needspace{6\baselineskip}\par\vspace{0.5\baselineskip}\noindent\textbf{Partie #1 \textemdash\ #2}\addcontentsline{toc}{subsection}{Partie #1 \textemdash\ #2}\par\nopagebreak}
-\newcommand{\preuve}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textbf{Preuve \textemdash\ #1.}\phantomsection\label{pr:#2}\ }
+\newcommand{\partieannexe}[2]{\needspace{6\baselineskip}\par\vspace{0.5\baselineskip}\noindent\textcolor{cGrand}{\textbf{Partie #1 \textemdash\ #2}}\addcontentsline{toc}{subsection}{Partie #1 \textemdash\ #2}\par\nopagebreak}
+\newcommand{\preuve}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textcolor{cMoyen}{\textbf{Preuve \textemdash\ #1.}}\phantomsection\label{pr:#2}\ }
 \newcommand{\finpreuve}{\nobreak\hfill$\square$\par}
-\newcommand{\exemple}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textbf{Exemple \textemdash\ #1.}\phantomsection\label{ex:#2}\ }
+\newcommand{\exemple}[2]{\par\bigskip\needspace{4\baselineskip}\noindent\textcolor{cExemple}{\textbf{Exemple \textemdash\ #1.}}\phantomsection\label{ex:#2}\ }
 \newcommand{\seraccrocheA}[1]{\noindent\textit{Se rattache à : #1}\par}
 \newcommand{\Pour}{\textbf{Pour}\ }
 \newcommand{\rubrique}[1]{\par\noindent\textit{#1}\ }
