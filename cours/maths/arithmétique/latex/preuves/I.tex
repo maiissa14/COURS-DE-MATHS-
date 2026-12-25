@@ -1,110 +1,119 @@
 \partieannexe{I}{Divisibilité et division euclidienne}
 
-% [R4]
-\preuve{Propriété~\ref{e:R4}}{R4}
-Il existe un entier naturel $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $k \geqslant 1$. Ainsi $b \leqslant a$.
+% [R7]
+\preuve{Propriété~\ref{e:R7}}{R7}
+Supposons $a \mid b$ et $b \mid c$. Il existe alors des entiers $k$ et $k'$ tels que $b = ka$ et $c = k'b$ (entiers naturels si l'on travaille dans $\N$, relatifs si l'on travaille dans $\Z$). On a donc $c = (k'k)a$, où $k'k$ est un entier de même nature. Ainsi $a \mid c$. \etapeajoutee
+\finpreuve
+
+% [R8]
+\preuve{Propriété~\ref{e:R8}}{R8}
+Supposons que $d$ divise $a$ et $b$. Il existe donc deux entiers $k$ et $k'$ tels que $a = kd$ et $b = k'd$. Alors pour tout $(u, v) \in \Z^2$, on a $au + bv = (ku + k'v)d$, donc $d$ divise $au + bv$.
+
+En particulier, avec $u = v = 1$, $d$ divise $a + b$.
 \finpreuve
 
 % [R9]
 \preuve{Propriété~\ref{e:R9}}{R9}
-Il existe un entier $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $|k| \geqslant 1$. Ainsi $|b| \leqslant |a|$.
+Soit $n \in \Z^*$. Si $bn$ divise $an$, alors il existe un entier $k$ tel que $an = kbn$. En simplifiant par $n \neq 0$, on obtient $a = kb$, donc $b$ divise $a$.
+
+La réciproque est immédiate (et ne nécessite d'ailleurs pas l'hypothèse $n \neq 0$).
 \finpreuve
 
-% [R12]
-\preuve{Proposition~\ref{e:R12}}{R12}
+% [R10]
+\preuve{Proposition~\ref{e:R10}}{R10}
 \begin{itemize}
 \item Supposons $a \mid b$ et $b \mid a$. Il existe alors des entiers relatifs $k$ et $k'$ tels que $b = ka$ et $a = k'b$, ce qui donne $a = k'ka$.
 \begin{itemize}
-\item Si $a = 0$, alors $b = k\,0 = 0$ et $|a| = |b| = 0$.
-\item Si $a \neq 0$, alors $k'k = 1$. Comme $k$ et $k'$ sont des entiers relatifs, on en déduit $|k| = |k'| = 1$, ce qui montre que $|a| = |b|$.
+\item Si $a = 0$, alors $b = k0 = 0$ et $\lvert a\rvert = \lvert b\rvert = 0$.
+\item Si $a \neq 0$, alors $k'k = 1$. Comme $k$ et $k'$ sont des entiers relatifs, on en déduit $\lvert k\rvert = \lvert k'\rvert = 1$, ce qui montre que $\lvert a\rvert = \lvert b\rvert$.
 \end{itemize}
-\item Si $|a| = |b|$, alors $a = b$ ou $a = -b$. Donc $a \mid b$ et $b \mid a$.
+\item Si $\lvert a\rvert = \lvert b\rvert$, alors $a = b$ ou $a = -b$. Donc $a \mid b$ et $b \mid a$.
 \end{itemize}
 \finpreuve
 
-% [R14]
-\preuve{Proposition~\ref{e:R14}}{R14}
-Supposons que $d$ divise $a$ et $b$. Il existe donc deux entiers $k$ et $k'$ tels que $a = kd$ et $b = k'd$. Alors, pour tout $(u, v) \in \Z^2$, on a $au + bv = (ku + k'v)d$, donc $d$ divise $au + bv$.
+% [R12]
+\preuve{Propriété~\ref{e:R12}}{R12}
+\begin{itemize}
+\item Dans $\N$ : il existe un entier naturel $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $k \geq 1$. D'où $b \leq a$.
+\item Dans $\Z$ : il existe un entier $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $\lvert k\rvert \geq 1$. D'où $\lvert b\rvert \leq \lvert a\rvert$.
+\end{itemize}
+\finpreuve
+
+% [R15]
+\preuve{Proposition~\ref{e:R15}}{R15}
+Montrons que la divisibilité est une relation d'ordre sur $\N$. Soient $a, b \in \N$.
+\begin{itemize}
+\item Réflexivité : $a = 1 \times a$, donc $a \mid a$.
+\item Antisymétrie : supposons $a \mid b$ et $b \mid a$. Il existe $k, k' \in \N$ tels que $b = ka$ et $a = k'b$. Si $a = 0$, alors $b = k \times 0 = 0$, donc $a = b$. Si $a \neq 0$, alors $b \neq 0$, car $b = 0$ entraînerait $a = k' \times 0 = 0$. La propriété~\ref{e:R12} donne alors $a \leq b$ et $b \leq a$, donc $a = b$.
+\item Transitivité : c'est la propriété~\ref{e:R7}.
+\end{itemize}
+Sur $\Z$, ce n'est pas une relation d'ordre, car elle n'est pas antisymétrique : $1 = (-1) \times (-1)$ et $-1 = (-1) \times 1$, donc $-1 \mid 1$ et $1 \mid -1$, alors que $1 \neq -1$. \etapeajoutee
 \finpreuve
 
 % [R16]
-\preuve{Proposition~\ref{e:R16}}{R16}
-Soit $n \in \Z^*$. Si $bn$ divise $an$, alors il existe un entier $k$ tel que $an = kbn$. En simplifiant par $n \neq 0$, on obtient $a = kb$, donc $b$ divise $a$.
+\preuve{Théorème~\ref{e:R16}}{R16}
+Soit $A = \{ n \in \N \mid bn \leq a \}$.
 
-La réciproque est immédiate (et ne nécessite d’ailleurs pas l’hypothèse $n \neq 0$).
+\textbf{Unicité.} Soit $(q, r) \in \N^2$ tel que $a = bq + r$ et $0 \leq r < b$. Alors $bq \leq a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n \geq q + 1$ :
+\[ a < bq + b = b(q+1) \leq nb \quad\text{donc}\quad n \notin A. \]
+Ainsi, $q$ est le plus grand élément de $A$, ce qui prouve son unicité. Alors $r = a - bq$ est aussi unique.
+
+\textbf{Existence.} L'ensemble $A$ est une partie de $\N$ non vide et majorée. En effet, puisque $b \geq 1$ et $a \geq 0$, on a $ab \geq a$ et ainsi :
+\begin{itemize}
+\item $0 \in A$ car $a \geq 0$, donc $A$ est non vide ;
+\item $(1 + a)b > ab \geq a$, donc :
+\[ \forall n \in \N \quad n \geq 1 + a \implies bn > a \implies n \notin A, \]
+ce qui prouve que $A$ est majorée par $1 + a$.
+\end{itemize}
+Donc $A$ admet un plus grand élément $q$ qui vérifie alors :
+\begin{itemize}
+\item $bq \leq a$ puisque $q \in A$,
+\item $b(q+1) > a$ puisque $q + 1 \notin A$.
+\end{itemize}
+En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leq r < b(q+1) - bq = b$.
 \finpreuve
 
 % [R17]
 \preuve{Théorème~\ref{e:R17}}{R17}
-Soit $A = \{ n \in \N : bn \leqslant a \}$.
+\textbf{Première preuve.}
 
-\textbf{Unicité.} Soit $(q, r) \in \N^2$ tel que $a = bq + r$ et $0 \leqslant r < b$. Alors $bq \leqslant a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n \geqslant q + 1$ :
-\[ a < bq + b = b(q+1) \leqslant nb \quad \text{donc} \quad n \notin A. \]
+Soit $A = \{ n \in \Z \mid nb \leq a \}$.
+
+\textbf{Unicité.} Soit $(q, r) \in \Z^2$ tel que $a = bq + r$ et $0 \leq r < b$. Alors $bq \leq a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n \geq q + 1$ :
+\[ a < bq + b = b(q+1) \leq nb \quad\text{donc}\quad n \notin A. \]
 Ainsi, $q$ est le plus grand élément de $A$, ce qui prouve son unicité. Alors $r = a - bq$ est aussi unique.
 
-\textbf{Existence.} L’ensemble $A$ est une partie de $\N$ non vide et majorée. En effet, puisque $b \geqslant 1$ et $a \geqslant 0$, on a $ab \geqslant a$ et ainsi :
+\textbf{Existence.} L'ensemble $A$ est une partie de $\Z$ non vide et majorée. En effet, puisque $b \geq 1$, on a $\lvert a\rvert b \geq \lvert a\rvert$ et ainsi :
 \begin{itemize}
-\item $0 \in A$ car $a \geqslant 0$, donc $A$ est non vide ;
-\item $(1+a)b > ab \geqslant a$, donc
-\[ \forall n \in \N \quad n \geqslant 1 + a \implies bn > a \implies n \notin A, \]
-ce qui prouve que $A$ est majorée par $1 + a$.
+\item $-\lvert a\rvert b \leq -\lvert a\rvert \leq a$, ce qui prouve que $A$ contient $-\lvert a\rvert$ donc est non vide,
+\item $(1 + \lvert a\rvert)b > \lvert a\rvert b \geq \lvert a\rvert \geq a$, donc :
+\[ \forall n \in \Z \quad n \geq 1 + \lvert a\rvert \implies nb > a \implies n \notin A, \]
+ce qui prouve que $A$ est majorée par $1 + \lvert a\rvert$.
 \end{itemize}
-Donc $A$ admet un plus grand élément $q$, qui vérifie alors :
+Donc $A$ admet un plus grand élément $q$ qui vérifie alors :
 \begin{itemize}
-\item $bq \leqslant a$ puisque $q \in A$ ;
-\item $b(q+1) > a$ puisque $q + 1 \notin A$.
-\end{itemize}
-En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leqslant r < b(q+1) - bq = b$.
-\finpreuve
-
-% [R19]
-\preuve{Théorème~\ref{e:R19}}{R19}
-
-\textbf{Première preuve.} Soit $A = \{ n \in \Z : nb \leqslant a \}$.
-
-\textbf{Unicité.} Soit $(q, r) \in \Z^2$ tel que $a = bq + r$ et $0 \leqslant r < b$. Alors $bq \leqslant a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n \geqslant q + 1$ :
-\[ a < bq + b = b(q+1) \leqslant nb \quad \text{donc} \quad n \notin A. \]
-Ainsi, $q$ est le plus grand élément de $A$, ce qui prouve son unicité. Alors $r = a - bq$ est aussi unique.
-
-\textbf{Existence.} L’ensemble $A$ est une partie de $\Z$ non vide et majorée. En effet, puisque $b \geqslant 1$, on a $|a|b \geqslant |a|$ et ainsi :
-\begin{itemize}
-\item $-|a|b \leqslant -|a| \leqslant a$, ce qui prouve que $A$ contient $-|a|$, donc est non vide ;
-\item $(1+|a|)b > |a|b \geqslant |a| \geqslant a$, donc
-\[ \forall n \in \Z \quad n \geqslant 1 + |a| \implies nb > a \implies n \notin A, \]
-ce qui prouve que $A$ est majorée par $1 + |a|$.
-\end{itemize}
-Donc $A$ admet un plus grand élément $q$, qui vérifie alors :
-\begin{itemize}
-\item $qb \leqslant a$ puisque $q \in A$ ;
+\item $qb \leq a$ puisque $q \in A$,
 \item $(q+1)b > a$ puisque $q + 1 \notin A$.
 \end{itemize}
-En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leqslant r < (q+1)b - bq = b$.
+En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leq r < (q+1)b - bq = b$.
 
-\textbf{Deuxième preuve.}
+% [R18]
+\textbf{Deuxième preuve.} (Unicité seulement ; elle vaut aussi pour le théorème~\ref{e:R16}.)
 
-\textbf{Existence.} On peut supposer $a \geqslant 0$ pour simplifier. Soit $A = \{ n \in \N \mid bn \leqslant a \}$. C’est un ensemble non vide car $n = 0 \in A$. De plus, pour $n \in A$, on a $n \leqslant a$. Il y a donc un nombre fini d’éléments dans $A$ ; notons $q = \max A$ le plus grand élément. Alors $qb \leqslant a$ car $q \in A$, et $(q+1)b > a$ car $q + 1 \notin A$, donc
-\[ qb \leqslant a < (q+1)b = qb + b. \]
-On définit alors $r = a - qb$ ; $r$ vérifie alors $0 \leqslant r = a - qb < b$.
-
-\textbf{Unicité.} Supposons que $q'$, $r'$ soient deux entiers qui vérifient les conditions du théorème. Tout d’abord $a = bq + r = bq' + r'$ et donc $b(q - q') = r' - r$. D’autre part $0 \leqslant r' < b$ et $0 \leqslant r < b$, donc $-b < r' - r < b$. Mais $r' - r = b(q - q')$, donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$ et donc $q = q'$. Repartant de $r' - r = b(q - q')$, on obtient maintenant $r = r'$.
+Soient $(q, r)$ et $(q', r')$ deux couples d'entiers qui vérifient les conditions du théorème. Tout d'abord $a = bq + r = bq' + r'$, et donc $b(q - q') = r' - r$. D'autre part, $0 \leq r' < b$ et $0 \leq r < b$, donc $-b < r' - r < b$. Mais $r' - r = b(q - q')$, donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$, et donc $q = q'$. Repartant de $r' - r = b(q - q')$, on obtient maintenant $r = r'$.
 \finpreuve
 
-% [R24]
-\preuve{Proposition~\ref{e:R24}}{R24}
-Notons $q$ et $r$ le quotient et le reste de la division euclidienne de $a$ par $b$.
-\begin{itemize}
-\item Si $r = 0$, alors $a = bq$ et donc $b \mid a$.
-\item Réciproquement, si $b \mid a$, alors on a $a = bk + 0$ avec $k \in \N$ et $0 \leqslant 0 < b$. L’unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
-\end{itemize}
-On a donc l’équivalence $b \mid a \iff r = 0$.
+% [R20]
+\preuve{Propriété~\ref{e:R20}}{R20}
+Si $q$ désigne le quotient de la division euclidienne de $a$ par $b \in \N^*$, on a $bq \leq a < bq + b$, c'est-à-dire $q \leq \dfrac{a}{b} < q + 1$. Donc $q = \left\lfloor \dfrac{a}{b} \right\rfloor$.
 \finpreuve
 
-% [R25]
-\preuve{Proposition~\ref{e:R25}}{R25}
-Notons $q$ et $r$ le quotient et le reste de la division euclidienne de $a$ par $b$.
+% [R22]
+\preuve{Proposition~\ref{e:R22}}{R22}
+Notons $q$ et $r$ le quotient et le reste de la division euclidienne de $a$ par $b$ (théorèmes~\ref{e:R16} et~\ref{e:R17}).
 \begin{itemize}
 \item Si $r = 0$, alors $a = bq$ et donc $b \mid a$.
-\item Réciproquement, si $b \mid a$, alors on a $a = kb + 0$ avec $k \in \Z$ et $0 \leqslant 0 < b$. L’unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
+\item Réciproquement, si $b \mid a$, alors on a $a = bk + 0$ avec $k$ entier ($k \in \N$ si $a \in \N$, $k \in \Z$ si $a \in \Z$) et $0 \leq 0 < b$. L'unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
 \end{itemize}
-On a donc l’équivalence $b \mid a \iff r = 0$.
+On a donc l'équivalence $b \mid a \iff r = 0$.
 \finpreuve

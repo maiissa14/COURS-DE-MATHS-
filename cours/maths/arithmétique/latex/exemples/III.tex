@@ -1,207 +1,127 @@
-\partieannexe{III}{Bézout, entiers premiers entre eux et Gauss}
+\partieannexe{III}{Théorèmes de Bézout et de Gauss, PPCM}
 
-% [R66]
-\exemple{4 divise 16 et 24 (hors programme PTSI et PT)}{R66}
-On a $4\mid16$ et $4\mid24$, donc $4$ doit diviser $16\wedge24$, qui effectivement vaut $8$.
-
-% [R69]
-\exemple{Coefficients de Bézout de 19 et 7 (hors programme PTSI et PT)}{R69}
-Dans la suite, on note $a_0=19$ et $a_1=7$, puis $a_2$, $a_3$, $a_4$ les restes successifs (la lettre $d$ désignant le PGCD). Les divisions euclidiennes successives sont :
-\[\begin{aligned}
-a_0&=q_1a_1+a_2&&\text{avec}\quad q_1=2,\ a_2=5,\\
-a_1&=q_2a_2+a_3&&\text{avec}\quad q_2=1,\ a_3=2,\\
-a_2&=q_3a_3+a_4&&\text{avec}\quad q_3=2,\ a_4=1.
-\end{aligned}\]
-Le PGCD de $19$ et $7$ est donc $1$. On remonte alors les calculs :
+% [R52]
+\exemple{Coefficients de Bézout de 19 et 7 (hors programme PTSI et PT)}{R52}
+Soient $a=19$ et $b=7$. On pose $r_0=a$ et $r_1=b$.
 \begin{itemize}
-\item on écrit $1=a_2-2a_3$ ;
-\item mais $a_3=a_1-a_2$, ce qui donne $1=a_2-2(a_1-a_2)=-2a_1+3a_2$ ;
-\item enfin, $a_2=a_0-2a_1$, donc $1=-2a_1+3(a_0-2a_1)=3a_0-8a_1$.
+\item La première division euclidienne s'écrit $r_0=q_1r_1+r_2$, avec $q_1=2$ et $r_2=5$.
+\item La deuxième est $r_1=q_2r_2+r_3$, avec $q_2=1$ et $r_3=2$.
+\item Enfin, $r_2=q_3r_3+r_4$, avec $q_3=2$ et $r_4=1$.
 \end{itemize}
-Ainsi $19\times3+7\times(-8)=1$.
+Le PGCD de $a$ et $b$ est donc $1$.
+\begin{itemize}
+\item On écrit alors $1=r_2-2r_3$.
+\item Mais $r_3=b-r_2$, ce qui donne $1=r_2-2(b-r_2)=-2b+3r_2$.
+\item Enfin, $r_2=a-2b$, donc $1=-2b+3(a-2b)=3a-8b$.
+\end{itemize}
+Avec les nombres :
+\[ \begin{array}{l@{\qquad}l}
+19=2\times 7+\boxed{5} & 1=3\times 19-8\times 7\\
+7=1\times 5+\boxed{2} & 1=-2\times 7+3\times\boxed{5}\\
+5=2\times 2+1 & 1=1\times 5-2\times\boxed{2}
+\end{array} \]
+Dans les équations de droite, on remplace l'entier encadré par la valeur tirée de l'équation de gauche correspondante.
 
-% [R70]
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt},
-    entoure/.style={circle, draw=black!60, minimum size=4.8mm}]
-  % descente (à gauche)
-  \foreach \y/\a/\p in {0/19/{2\times 7}, -0.7/7/{1\times 5}, -1.4/5/{2\times 2}}
-  {
-    \node[anchor=east] at (0.35,\y) {$\a$};
-    \node at (0.65,\y) {$=$};
-    \node at (1.2,\y) {$\p$};
-    \node at (1.8,\y) {$+$};
-  }
-  \node[entoure] (g5) at (2.35,0) {$5$};
-  \node[entoure] (g2) at (2.35,-0.7) {$2$};
-  \node at (2.35,-1.4) {$1$};
-  \draw[->, thick] (-0.5,0.1) -- (-0.5,-1.5);
-  % remontée (à droite)
-  \foreach \y in {0,-0.7,-1.4}
-  {
-    \node at (3.9,\y) {$1$};
-    \node at (4.3,\y) {$=$};
-  }
-  \node at (5.1,0) {$3\times 19$};
-  \node at (6.05,0) {$-$};
-  \node at (6.7,0) {$8\times$};
-  \node at (7.3,0) {$7$};
-  \node at (5.1,-0.7) {$-2\times 7$};
-  \node at (6.05,-0.7) {$+$};
-  \node at (6.7,-0.7) {$3\times$};
-  \node[entoure] (d5) at (7.3,-0.7) {$5$};
-  \node at (5.1,-1.4) {$1\times 5$};
-  \node at (6.05,-1.4) {$-$};
-  \node at (6.7,-1.4) {$2\times$};
-  \node[entoure] (d2) at (7.3,-1.4) {$2$};
-  \draw[->, thick] (8.35,-1.5) -- (8.35,0.1);
-  % liaisons entre les entiers entourés
-  \draw[black!60, rounded corners=3pt] (g5.north) -- (2.35,0.5) -- (7.9,0.5) -- (7.9,-0.7) -- (d5.east);
-  \draw[black!60, rounded corners=3pt] (g2.east) -- (2.9,-0.7) -- (2.9,-1.95) -- (7.3,-1.95) -- (d2.south);
-\end{tikzpicture}
-\end{center}
-Dans les équations de droite, on remplace l'entier entouré par la valeur tirée de l'équation de gauche correspondante.
+% [R53]
+\exemple{Coefficients de Bézout de 600 et 124 (hors programme PTSI et PT)}{R53}
+Calculons les coefficients de Bézout pour $a=600$ et $b=124$. L'algorithme d'Euclide donne
+\[ \begin{aligned}
+600&=124\times 4+104\\
+124&=104\times 1+20\\
+104&=20\times 5+4\\
+20&=4\times 5+0,
+\end{aligned} \]
+donc $600\wedge 124=4$. On exprime le PGCD à l'aide de la dernière ligne où le reste est non nul, puis on remplace le reste de la ligne précédente, et ainsi de suite jusqu'à la première ligne :
+\[ \begin{aligned}
+4&=104-20\times 5\\
+4&=104-(124-104\times 1)\times 5\\
+4&=124\times(-5)+104\times 6\\
+4&=124\times(-5)+(600-124\times 4)\times 6\\
+4&=600\times 6+124\times(-29).
+\end{aligned} \]
+Ainsi, pour $u=6$ et $v=-29$, on a $600\times 6+124\times(-29)=4$.
 
-% [R71]
-\exemple{Coefficients de Bézout de 600 et 124 (hors programme PTSI et PT)}{R71}
-La partie gauche est l'algorithme d'Euclide, qui donne $600\wedge124=4$. La partie droite s'obtient de \emph{bas en haut} : on exprime le PGCD à l'aide de la dernière ligne où le reste est non nul, puis on remplace le reste de la ligne précédente, et ainsi de suite jusqu'à la première ligne.
-\[\begin{array}{l|l}
-600=124\times4+104 & 4=600\times6+124\times(-29)\\
- & \phantom{4}=124\times(-5)+(600-124\times4)\times6\\
-124=104\times1+20 & 4=124\times(-5)+104\times6\\
- & \phantom{4}=104-(124-104\times1)\times5\\
-104=20\times5+\mathbf{4} & 4=104-20\times5\\
-20=4\times5+0 &
-\end{array}\]
-Par exemple, $104-(124-104\times1)\times5$ se réécrit en $124\times(-5)+104\times6$ afin de pouvoir remplacer ensuite $104$.
+% [R54]
+\exemple{Coefficients de Bézout de 9945 et 3003 (hors programme PTSI et PT)}{R54}
+Calculons les coefficients de Bézout correspondant à $9945\wedge 3003=39$. L'algorithme d'Euclide donne
+\[ \begin{aligned}
+9945&=3003\times 3+936\\
+3003&=936\times 3+195\\
+936&=195\times 4+156\\
+195&=156\times 1+39\\
+156&=39\times 4+0.
+\end{aligned} \]
+On remonte les calculs :
+\[ 39=195-156\times 1. \]
+Puis
+\[ \begin{aligned}
+39&=195-(936-195\times 4)\times 1=936\times(-1)+195\times 5\\
+39&=936\times(-1)+(3003-936\times 3)\times 5=3003\times 5+936\times(-16)\\
+39&=3003\times 5+(9945-3003\times 3)\times(-16).
+\end{aligned} \]
+\etapeajoutee
 
-Ainsi, pour $u=6$ et $v=-29$, on a $600\times6+124\times(-29)=4$, ce que l'on vérifie à la fin.
+On obtient $9945\times(-16)+3003\times 53=39$.
 
-% [R72]
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
-  \foreach \y/\a/\b/\q/\r in {0/600/124/4/104, -1.1/124/104/1/20,
-      -2.1/104/20/5/{\mathbf{4}}, -2.6/20/4/5/0}
-  {
-    \node[anchor=east] at (0.5,\y) {$\a$};
-    \node at (0.85,\y) {$=$};
-    \node at (1.45,\y) {$\b$};
-    \node at (2.05,\y) {$\times$};
-    \node at (2.4,\y) {$\q$};
-    \node at (2.8,\y) {$+$};
-    \node at (3.4,\y) {$\r$};
-  }
-  % flèche en U : descente puis remontée
-  \draw[->, thick] (4.1,-0.1) .. controls (4.1,-3.25) and (4.9,-3.25) .. (4.9,-0.1);
-  \foreach \y in {0,-1.1,-2.1}
-    \node at (5.55,\y) {$4=$};
-  \draw (6.15,0.42) -- (6,0.42) -- (6,-0.42) -- (6.15,-0.42);
-  \draw (6.15,-0.68) -- (6,-0.68) -- (6,-1.52) -- (6.15,-1.52);
-  \draw (6.15,-1.88) -- (6,-1.88) -- (6,-2.32) -- (6.15,-2.32);
-  \node[anchor=west] at (6.25,0.22) {$600\times 6+124\times(-29)$};
-  \node[anchor=west] at (6.25,-0.22) {$124\times(-5)+(600-124\times 4)\times 6$};
-  \node[anchor=west] at (6.25,-0.88) {$124\times(-5)+104\times 6$};
-  \node[anchor=west] at (6.25,-1.32) {$104-(124-104\times 1)\times 5$};
-  \node[anchor=west] at (6.25,-2.1) {$104-20\times 5$};
-\end{tikzpicture}
-\end{center}
+% [R59]
+\exemple{Deux entiers consécutifs sont premiers entre eux, par Bézout (hors programme PTSI et PT)}{R59}
+Si $n\in\Z$, on peut écrire
+\[ 1=1\times(n+1)+(-1)\times n, \]
+ce qui constitue une identité de Bézout et permet de conclure (théorème~\ref{e:R58}).
+
+% [R60]
+\exemple{Deux entiers consécutifs sont premiers entre eux, par un diviseur commun}{R60}
+Soient $a\in\Z$ et $d$ un diviseur commun à $a$ et à $a+1$. Alors $d$ divise aussi $a+1-a$. Donc $d$ divise $1$, et alors $d=-1$ ou $d=1$. Le plus grand diviseur commun à $a$ et $a+1$ est donc $1$. Ainsi $a\wedge(a+1)=1$.
+
+% [R68]
+\exemple{Si 4 divise 7c, alors 4 divise c (hors programme PTSI et PT)}{R68}
+Soit $c\in\Z$. Si $4\mid 7c$, comme $4$ et $7$ sont premiers entre eux, alors $4\mid c$ d'après le lemme de Gauss~\ref{e:R67}.
 
 % [R73]
-\exemple{Coefficients de Bézout de 9945 et 3003 (hors programme PTSI et PT)}{R73}
-Calculons les coefficients de Bézout correspondant à $9945\wedge3003=39$. Les lignes en pointillés restent à compléter.
-\[\begin{array}{l|l}
-9945=3003\times3+936 & 39=9945\times(-16)+3003\times53\\
-3003=936\times3+195 & 39=\cdots\\
-936=195\times4+156 & 39=\cdots\\
-195=156\times1+\mathbf{39} & 39=195-156\times1\\
-156=39\times4+0 &
-\end{array}\]
-On obtient $9945\times(-16)+3003\times53=39$.
+\exemple{Résolution de 161x + 368y = 115 (hors programme PTSI et PT)}{R73}
+Trouvons les solutions entières de
+\[ 161x+368y=115. \qquad (E) \]
 
-% [R74]
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=1pt}]
-  \foreach \y/\a/\b/\q/\r in {0/9945/3003/3/936, -0.5/3003/936/3/195,
-      -1/936/195/4/156, -1.5/195/156/1/{\mathbf{39}}, -2/156/39/4/0}
-  {
-    \node[anchor=east] at (0.6,\y) {$\a$};
-    \node at (0.95,\y) {$=$};
-    \node at (1.65,\y) {$\b$};
-    \node at (2.35,\y) {$\times$};
-    \node at (2.7,\y) {$\q$};
-    \node at (3.1,\y) {$+$};
-    \node at (3.7,\y) {$\r$};
-  }
-  % flèche en U : descente puis remontée
-  \draw[->, thick] (4.4,-0.1) .. controls (4.4,-2.1) and (5.2,-2.1) .. (5.2,-0.1);
-  \foreach \y/\e in {0/{9945\times(-16)+3003\times 53},
-      -0.5/{3003\times 5+936\times(-16)},
-      -1/{936\times(-1)+195\times 5},
-      -1.5/{195-156\times 1}}
-  {
-    \node at (5.95,\y) {$39=$};
-    \node[anchor=west] at (6.45,\y) {$\e$};
-  }
-\end{tikzpicture}
-\end{center}
+\textbf{Première étape : y a-t-il des solutions ?} On effectue l'algorithme d'Euclide pour calculer le PGCD de $a=161$ et $b=368$ :
+\[ \begin{aligned}
+368&=161\times 2+46\\
+161&=46\times 3+23\\
+46&=23\times 2+0.
+\end{aligned} \]
+Donc $368\wedge 161=23$. Comme $115=5\times 23$, le PGCD divise $115$. D'après la proposition~\ref{e:R70}, l'équation $(E)$ admet des solutions entières.
 
-% [R78]
-\exemple{Deux entiers consécutifs sont premiers entre eux}{R78}
-Soit $a\in\Z$. Les entiers $a$ et $a+1$ sont premiers entre eux.
+\textbf{Deuxième étape : une solution particulière.} On effectue la remontée de l'algorithme d'Euclide :
+\[ \begin{aligned}
+23&=161-3\times 46\\
+23&=161+(368-2\times 161)\times(-3)\\
+23&=161\times 7+368\times(-3).
+\end{aligned} \]
+On trouve donc $161\times 7+368\times(-3)=23$. Comme $115=5\times 23$, en multipliant par $5$ on obtient
+\[ 161\times 35+368\times(-15)=115. \]
+Ainsi $(x_0,y_0)=(35,-15)$ est une solution particulière de $(E)$.
 
-\textit{Première justification.} Soit $d$ un diviseur commun à $a$ et à $a+1$. Alors $d$ divise aussi $a+1-a$. Donc $d$ divise $1$, et alors $d=-1$ ou $d=+1$. Le plus grand diviseur commun à $a$ et $a+1$ est donc $1$, et ainsi $a\wedge(a+1)=1$.
-
-\textit{Deuxième justification (hors programme PTSI et PT).} On peut écrire
-\[1=1\times(a+1)+(-1)\times a,\]
-ce qui constitue une identité de Bézout et permet de conclure.
-
-% [R80]
-\exemple{Une combinaison qui ne donne pas le PGCD (hors programme PTSI et PT)}{R80}
-Pour $a=12$ et $b=8$, on a $12\times1+8\times3=36$, alors que $12\wedge8=4$.
-
-% [R95]
-\exemple{Les entiers 6, 10 et 15 (hors programme PTSI et PT)}{R95}
-En prenant $a=6$, $b=10$ et $c=15$, on a $a\wedge b\wedge c=1$, tandis que $a\wedge b=2$, $a\wedge c=3$ et $b\wedge c=5$. Ces entiers sont premiers entre eux dans leur ensemble, mais pas deux à deux.
-
-% [R98]
-\exemple{Application du lemme de Gauss (hors programme PTSI et PT)}{R98}
-Soit $c\in\Z$. Si $4\mid7c$, alors, comme $4$ et $7$ sont premiers entre eux, on a $4\mid c$.
-
-% [R105]
-\exemple{\texorpdfstring{Résolution de $161x+368y=115$}{Résolution de 161x + 368y = 115} (hors programme PTSI et PT)}{R105}
-On cherche les solutions entières de
-\[(E)\qquad161x+368y=115.\]
-
-\textit{Première étape : existence de solutions, par l'algorithme d'Euclide.}
-\[\begin{aligned}
-368&=161\times2+46,\\
-161&=46\times3+\mathbf{23},\\
-46&=23\times2+0.
-\end{aligned}\]
-Donc $368\wedge161=23$. Comme $115=5\times23$, $368\wedge161$ divise $115$. Par le théorème de Bézout, l'équation $(E)$ admet des solutions entières.
-
-\textit{Deuxième étape : solution particulière, par la remontée de l'algorithme d'Euclide.}
-\[\begin{aligned}
-23&=161-3\times46\\
-&=161+(368-2\times161)\times(-3)\\
-&=161\times7+368\times(-3).
-\end{aligned}\]
-On a $161\times7+368\times(-3)=23$. Comme $115=5\times23$, en multipliant par $5$ on obtient
-\[161\times35+368\times(-15)=115.\]
-Ainsi $(x_0,y_0)=(35,-15)$ est une \textbf{solution particulière} de $(E)$.
-
-\textit{Troisième étape : recherche de toutes les solutions.} Soit $(x,y)\in\Z^2$ une solution de $(E)$. Le couple $(x_0,y_0)$ est aussi solution. Ainsi
-\[161x+368y=115\quad\text{et}\quad161x_0+368y_0=115\]
+\textbf{Troisième étape : toutes les solutions.} Soit $(x,y)\in\Z^2$ une solution de $(E)$. Nous savons que $(x_0,y_0)$ est aussi solution. Ainsi
+\[ 161x+368y=115 \quad\text{et}\quad 161x_0+368y_0=115 \]
 (on n'a aucun intérêt à remplacer $x_0$ et $y_0$ par leurs valeurs). La différence de ces deux égalités conduit à
-\[\begin{aligned}
-&161\times(x-x_0)+368\times(y-y_0)=0\\
-\implies\ &23\times7\times(x-x_0)+23\times16\times(y-y_0)=0\\
-\implies\ &7(x-x_0)=-16(y-y_0)\qquad(*)
-\end{aligned}\]
-Nous avons simplifié par $23$, qui est le PGCD de $161$ et $368$. (Attention : n'oubliez surtout pas cette simplification, sinon la suite du raisonnement serait fausse.)
+\[ \begin{aligned}
+&161\,(x-x_0)+368\,(y-y_0)=0\\
+\implies\ & 23\times 7\,(x-x_0)+23\times 16\,(y-y_0)=0\\
+\implies\ & 7\,(x-x_0)=-16\,(y-y_0). \qquad (\ast)
+\end{aligned} \]
+Nous avons simplifié par $23$, qui est le PGCD de $161$ et $368$. (N'oubliez surtout pas cette simplification, sinon la suite du raisonnement serait fausse.)
 
-Ainsi $7\mid16(y-y_0)$. Or $7\wedge16=1$, donc par le lemme de Gauss $7\mid y-y_0$. Il existe donc $k\in\Z$ tel que $y-y_0=7k$. En repartant de l'équation $(*)$, on obtient $7(x-x_0)=-16\times7k$, d'où $x-x_0=-16k$ (c'est le même $k$ pour $x$ et pour $y$). Nous avons donc $(x,y)=(x_0-16k,\;y_0+7k)$. Il n'est pas difficile de voir que tout couple de cette forme est solution de $(E)$. En substituant à $(x_0,y_0)$ sa valeur :
+Ainsi $7\mid 16\,(y-y_0)$, or $7\wedge 16=1$, donc, par le lemme de Gauss, $7\mid y-y_0$. Il existe donc $k\in\Z$ tel que $y-y_0=7k$. Repartant de l'équation $(\ast)$, on obtient $7\,(x-x_0)=-16\times 7\times k$, d'où $x-x_0=-16k$. (C'est le même $k$ pour $x$ et pour $y$.) Nous avons donc $(x,y)=(x_0-16k,\ y_0+7k)$.
 
-les solutions entières de $161x+368y=115$ sont les couples
-\[(x,y)=(35-16k,\;-15+7k),\qquad k\in\Z.\]
-Pour se rassurer, on peut prendre une valeur de $k$ au hasard et vérifier que l'on obtient bien une solution de l'équation.
+Réciproquement, pour tout $k\in\Z$,
+\[ 161\,(x_0-16k)+368\,(y_0+7k)=115+k\,(-161\times 16+368\times 7)=115+k\,(-2576+2576)=115. \]
+\etapeajoutee
+
+En substituant $(x_0,y_0)$ par sa valeur : les solutions entières de $161x+368y=115$ sont les couples $(x,y)=(35-16k,\ -15+7k)$, $k$ parcourant $\Z$.
+
+% [R82]
+\exemple{Les entiers 6, 10 et 15 (hors programme PTSI et PT)}{R82}
+En prenant $a=6$, $b=10$ et $c=15$, on a $a\wedge b\wedge c=1$, tandis que $a\wedge b=2$, $a\wedge c=3$ et $b\wedge c=5$. Ces entiers sont donc premiers entre eux dans leur ensemble, mais pas deux à deux.
+
+% [R86]
+\exemple{PPCM de 12 et 9}{R86}
+On a $12\vee 9=36$.

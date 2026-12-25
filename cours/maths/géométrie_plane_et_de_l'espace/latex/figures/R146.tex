@@ -1,9 +1,0 @@
-\begin{tikzpicture}[>=stealth]
-% D : direction (2,1)/sqrt5 ; H=(2,1) ; M0 = H + 0.9(-1,2)
-\coordinate (H) at (2,1); \coordinate (M0) at (1.1,2.8); \coordinate (M) at (-0.4,-0.2);
-\draw (-1.4,-0.7)--(4,2) node[right] {$\mathcal D$};
-\draw[very thick] (M0)--(H) node[midway,right] {$d(M_0,\mathcal D)$};
-\draw[dashed] (M0)--(M);
-\draw ({2-0.224},{1-0.112}) -- ({2-0.336},{1+0.112}) -- ({2-0.112},{1+0.224});
-\fill (M0) circle (1.3pt) node[above] {$M_0$}; \fill (H) circle (1.3pt) node[below right] {$H$}; \fill (M) circle (1.3pt) node[below right] {$M$};
-\end{tikzpicture}

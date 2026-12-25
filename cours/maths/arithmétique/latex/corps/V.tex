@@ -1,206 +1,236 @@
 \section{Congruences}
 
-Cette partie présente les congruences modulo un entier, l'inverse modulo \(n\) et le petit théorème de Fermat.
+Cette partie étudie la congruence modulo un entier, les équations de congruence et le petit théorème de Fermat.
 
-\subsection{\texorpdfstring{Congruence modulo $n$}{Congruence modulo n}}
+\subsection{Relation de congruence}
 
-\subsubsection{Définition}
+\subsubsection{Définition et classes}
 
-% [R147]
-\begin{defn}{\texorpdfstring{Entiers congrus modulo $n$}{Entiers congrus modulo n} (hors programme PTSI et PT)}{R147}
-Soit \(n\in\Z\). On dit que deux entiers relatifs \(a\) et \(b\) sont \textbf{congrus modulo \(n\)} lorsque \(n\) divise \(b-a\), c'est-à-dire lorsqu'il existe un entier \(k\in\Z\) tel que \(b=a+kn\). On écrit \(a\equiv b\ [n]\).
+% [R140]
+\begin{defn}{Congruence modulo \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}{R140}
+Soient $n \in \N$ et $a, b \in \Z$. On dit que $a$ est \textbf{congru} à $b$ \textbf{modulo} $n$ lorsque $n$ divise $b - a$. On note alors $a \equiv b \ [n]$.
+
+Autre formulation :
+\[
+a \equiv b \ [n] \iff \exists k \in \Z, \quad a = b + kn.
+\]
 \end{defn}
-On rencontre aussi les écritures \(a\equiv b \pmod n\) et \(a=b \pmod n\) ; dans la suite, on note \(a\equiv b\ [n]\).
 
-% [R148]
-\begin{propriete}{Divisibilité et congruence à zéro (hors programme PTSI et PT)}{R148}
-Soient \(n\ge 2\) un entier et \(a\in\Z\). Alors
-\[n\mid a \iff a\equiv 0\ [n].\]
+% [R140]
+\begin{encadre}{Notation}
+On rencontre aussi les notations $a \equiv b \pmod n$ et $a = b \pmod n$.
+\end{encadre}
+
+% [R141]
+\begin{propriete}{Divisibilité et congruence à 0 (hors programme PTSI et PT)}{R141}
+Soient $n \in \N$ et $a \in \Z$. Alors $n \mid a$ si et seulement si $a \equiv 0 \ [n]$.
 \end{propriete}
 
-% [R149]
-\renvoiexemple{R149}{quelques congruences}
-
-% [R150]
-\begin{propriete}{La congruence est une relation d'équivalence (hors programme PTSI et PT)}{R150}
-Soit \(n\in\Z\). La relation de \textbf{congruence modulo \(n\)} est une relation d'équivalence sur \(\Z\) : pour tout \((a,b,c)\in\Z^3\),
+% [R142]
+\begin{prop}{Relation d'équivalence (hors programme PTSI et PT)}{R142}
+Soit $n \in \N$. La congruence modulo $n$ est une relation d'équivalence sur $\Z$ :
 \begin{itemize}
-\item (réflexivité) \(a\equiv a\ [n]\) ;
-\item (symétrie) si \(a\equiv b\ [n]\), alors \(b\equiv a\ [n]\) ;
-\item (transitivité) si \(a\equiv b\ [n]\) et \(b\equiv c\ [n]\), alors \(a\equiv c\ [n]\).
+\item (réflexivité) pour tout $a \in \Z$, $a \equiv a \ [n]$ ;
+\item (symétrie) pour tous $a, b \in \Z$, si $a \equiv b \ [n]$, alors $b \equiv a \ [n]$ ;
+\item (transitivité) pour tous $a, b, c \in \Z$, si $a \equiv b \ [n]$ et $b \equiv c \ [n]$, alors $a \equiv c \ [n]$.
 \end{itemize}
-Les classes d'équivalence sont appelées \textbf{classes de congruence modulo \(n\)}.
-\end{propriete}
-\principe{revenir à la définition de la congruence modulo \(n\) pour chacune des trois propriétés.}
-\renvoipreuve{R150}
-
-Les relations de congruence modulo \(n\) et modulo \(-n\) sont évidemment identiques. Dans la suite, on peut donc supposer \(n\in\N\).
-
-\subsubsection{Classes de congruence}
-
-% [R151]
-\begin{prop}{Nombre de classes de congruence (hors programme PTSI et PT)}{R151}
-Soit \(n\in\N^*\). Il existe exactement \(n\) classes de congruence modulo \(n\). Plus précisément :
-\[\forall k\in\Z\quad \exists!\,r\in\intn{0}{n-1}\quad k\equiv r\ [n].\]
+Les classes d'équivalence sont appelées \textbf{classes de congruence modulo} $n$.
 \end{prop}
-\principe{appliquer le théorème de la division euclidienne.}
-\renvoipreuve{R151}
+\principe{On revient à la définition : on écrit chaque congruence sous la forme $a = b + kn$ avec $k \in \Z$, puis on vérifie les trois propriétés.}
+\renvoipreuve{R142}
 
-% [R152]
-\renvoimethode{R152}{trouver un « bon » représentant modulo un entier}
+% [R142]
+\begin{encadre}{Remarque}
+Les relations de congruence modulo $n$ et modulo $-n$ sont identiques. On peut donc supposer $n \in \N$.
+\end{encadre}
+
+% [R143]
+\begin{prop}{Nombre de classes de congruence (hors programme PTSI et PT)}{R143}
+Soit $n \in \N^*$. Il existe exactement $n$ classes de congruence modulo $n$. Plus précisément :
+\[
+\forall k \in \Z, \quad \exists ! \, r \in \intn{0}{n-1}, \quad k \equiv r \ [n].
+\]
+\end{prop}
+\principe{On effectue la division euclidienne de $k$ par $n$ : le reste est l'unique entier $r$ cherché. Chaque classe contient alors exactement un entier de $\intn{0}{n-1}$.}
+\renvoipreuve{R143}
+
+% [R144]
+\renvoimethode{R144}{Trouver le représentant entre $0$ et $n-1$}
+
+% [R145]
+\renvoiexemple{R145}{Exemples de congruences}
 
 \subsubsection{Compatibilité avec les opérations}
 
-% [R153]
-\begin{prop}{Compatibilité avec l'addition et la multiplication (hors programme PTSI et PT)}{R153}
-Soit \(n\in\N\). La congruence modulo \(n\) est \textbf{compatible} avec l'addition et la multiplication de \(\Z\), ce qui signifie :
-\[\forall (a,b,a',b')\in\Z^4\quad
-\begin{cases}a\equiv a'\ [n]\\ b\equiv b'\ [n]\end{cases}
+% [R146]
+\begin{prop}{Compatibilité avec l'addition et la multiplication (hors programme PTSI et PT)}{R146}
+Soit $n \in \N$. La congruence modulo $n$ est compatible avec l'addition et la multiplication de $\Z$ : pour tout $(a, b, a', b') \in \Z^4$,
+\[
+\left\{ \begin{array}{l} a \equiv a' \ [n] \\ b \equiv b' \ [n] \end{array} \right.
 \implies
-\begin{cases}a+b\equiv a'+b'\ [n]\\ a\times b\equiv a'\times b'\ [n].\end{cases}\]
-\corrsource
+\left\{ \begin{array}{l} a + b \equiv a' + b' \ [n] \\ a \times b \equiv a' \times b' \ [n]. \end{array} \right.
+\]
 \end{prop}
-\principe{écrire que \(a'-a\) et \(b'-b\) sont des multiples de \(n\), puis exprimer la différence des sommes et celle des produits à l'aide de ces deux nombres.}
-\renvoipreuve{R153}
+\principe{On montre que les différences $(a' + b') - (a + b)$ et $a'b' - ab$ sont des multiples de $n$, en les exprimant à l'aide de $a' - a$ et $b' - b$.}
+\renvoipreuve{R146}
+
+% [R148]
+\begin{propriete}{Compatibilité avec les puissances (hors programme PTSI et PT)}{R148}
+Soient $n \in \N$ et $a, b \in \Z$. Si $a \equiv b \ [n]$, alors pour tout $k \in \N$, $a^k \equiv b^k \ [n]$.
+\end{propriete}
+\principe{On multiplie la congruence $a \equiv b \ [n]$ par elle-même, puis on raisonne par récurrence.}
+\renvoipreuve{R148}
+
+\subsubsection{Critères de divisibilité et calculs de puissances}
+
+% [R149]
+\begin{prop}{Critère de divisibilité par 9 (hors programme PTSI et PT)}{R149}
+Soit $N \in \N$ dont l'écriture en base 10 est $a_k \cdots a_2 a_1 a_0$ ($a_0$ est le chiffre des unités, $a_1$ celui des dizaines, etc.), de sorte que $N = a_0 + 10 a_1 + \dots + 10^k a_k$. Alors
+\[
+N \equiv a_0 + a_1 + \dots + a_k \ [9].
+\]
+Ainsi, $N$ est divisible par 9 si et seulement si la somme de ses chiffres est divisible par 9.
+\end{prop}
+\principe{On part de $10 \equiv 1 \ [9]$, on en déduit $10^i \equiv 1 \ [9]$ pour tout $i \in \N$, puis on réduit l'écriture décimale de $N$ modulo 9.}
+\renvoipreuve{R149}
+
+% [R150]
+\renvoiexemple{R150}{488889 est divisible par 9}
+
+% [R151]
+\begin{propriete}{Critère de divisibilité par 3 (hors programme PTSI et PT)}{R151}
+Un entier naturel est divisible par 3 si et seulement si la somme de ses chiffres (en base 10) est divisible par 3.
+\end{propriete}
+\principe{Même démarche que pour le critère par 9, à partir de $10 \equiv 1 \ [3]$.}
+\renvoipreuve{R151}
+
+% [R152]
+\renvoimethode{R152}{Calculer une puissance modulo $n$}
+
+% [R153]
+\renvoiexemple{R153}{Reste de $2^{21}$ modulo 37}
+
+\subsection{Équations de congruence}
+
+\subsubsection{Inverse modulo \texorpdfstring{$n$}{n}}
 
 % [R154]
-\begin{propriete}{Compatibilité avec les puissances (hors programme PTSI et PT)}{R154}
-Soient \(n\ge 2\) un entier et \((a,a')\in\Z^2\). Si \(a\equiv a'\ [n]\), alors
-\[\forall j\in\N\quad a^j\equiv a'^{\,j}\ [n].\]
-\end{propriete}
-\principe{appliquer la compatibilité avec la multiplication, puis raisonner par récurrence.}
-\renvoipreuve{R154}
+\begin{defn}{Inverse modulo \texorpdfstring{$n$}{n} (hors programme PTSI et PT)}{R154}
+Soient $(a, b) \in \Z^2$ et $n \in \N^*$. On dit que $b$ est un \textbf{inverse de} $a$ \textbf{modulo} $n$ lorsque $ab \equiv 1 \ [n]$.
+\end{defn}
 
 % [R155]
-\begin{propriete}{Critère de divisibilité par 9 (hors programme PTSI et PT)}{R155}
-Soit \(N\) un entier naturel. Alors \(N\) est divisible par \(9\) si, et seulement si, la somme de ses chiffres (en base \(10\)) est divisible par \(9\).
-\end{propriete}
-\principe{remarquer que \(10\equiv 1\ [9]\), en déduire que \(N\) est congru modulo \(9\) à la somme de ses chiffres.}
+\begin{prop}{Existence d'un inverse (hors programme PTSI et PT)}{R155}
+Soit $(a, n) \in \Z \times \N^*$. Alors $a$ admet un inverse modulo $n$ si et seulement si $a \wedge n = 1$.
+\end{prop}
+\principe{L'existence d'un inverse $b$ équivaut à l'existence d'une égalité $ab = 1 + nq$ avec $q \in \Z$, ce qui relève du théorème de Bézout.}
 \renvoipreuve{R155}
 
 % [R156]
-\renvoiexemple{R156}{divisibilité de 488\,889 par 9}
+\renvoimethode{R156}{Calculer un inverse modulo $n$}
 
 % [R157]
-\renvoimethode{R157}{calculer une puissance modulo un entier}
+\begin{prop}{Résolution de \texorpdfstring{$ax \equiv c \ [n]$}{ax = c [n]} avec un inverse (hors programme PTSI et PT)}{R157}
+Soient $(a, b, c) \in \Z^3$ et $n \in \N^*$. On suppose que $b$ est un inverse de $a$ modulo $n$ (ce qui impose $a \wedge n = 1$). Alors
+\[
+\forall x \in \Z, \quad ax \equiv c \ [n] \iff x \equiv bc \ [n].
+\]
+L'équation $ax \equiv c \ [n]$, d'inconnue $x \in \Z$, admet donc une unique solution modulo $n$.
+\end{prop}
+\principe{On multiplie la congruence par $b$ dans le sens direct, et par $a$ dans le sens réciproque.}
+\renvoipreuve{R157}
 
 % [R158]
-\renvoiexemple{R158}{calcul d'une puissance de 2 modulo 37}
+\renvoiexemple{R158}{Résolution de $3x \equiv 2 \ [7]$}
 
-\subsection{\texorpdfstring{Inverse modulo $n$}{Inverse modulo n}}
-
-Dans la suite, on note \(b\) un inverse de \(a\) modulo \(n\) et \(c\) le second membre d'une équation de congruence.
-
-\subsubsection{Définition et existence}
+\subsubsection{Équation \texorpdfstring{$ax \equiv b$}{ax = b} modulo \texorpdfstring{$n$}{n}}
 
 % [R159]
-\begin{defn}{\texorpdfstring{Inverse modulo $n$}{Inverse modulo n} (hors programme PTSI et PT)}{R159}
-Soient \((a,b)\in\Z^2\) et \(n\in\N^*\). On dit que \(b\) est \textbf{inverse de \(a\) modulo \(n\)} lorsque \(ab\equiv 1\ [n]\).
-\end{defn}
+\begin{prop}{Existence de solutions (hors programme PTSI et PT)}{R159}
+Soient $a \in \Z^*$, $b \in \Z$ et $n \geqslant 2$ un entier. L'équation $ax \equiv b \ [n]$, d'inconnue $x \in \Z$, admet des solutions si et seulement si $(a \wedge n) \mid b$.
+\end{prop}
+\principe{On transforme la congruence en l'équation $ax - kn = b$ d'inconnues $(x, k) \in \Z^2$, puis on applique le critère d'existence de solutions entières.}
+\renvoipreuve{R159}
 
 % [R160]
-\begin{prop}{Existence d'un inverse (hors programme PTSI et PT)}{R160}
-Soit \((a,n)\in\Z\times\N^*\). Alors \(a\) admet un inverse modulo \(n\) si, et seulement si, \(a\wedge n=1\).
+\begin{prop}{Ensemble des solutions (hors programme PTSI et PT)}{R160}
+Soient $a \in \Z^*$, $b \in \Z$ et $n \geqslant 2$ un entier. On suppose que l'équation $ax \equiv b \ [n]$, d'inconnue $x \in \Z$, admet une solution particulière $x_0$. Alors ses solutions sont exactement les entiers de la forme
+\[
+x = x_0 + \ell \, \frac{n}{a \wedge n}, \quad \ell \in \Z.
+\]
+Elles forment $a \wedge n$ classes modulo $n$.
 \end{prop}
-\principe{traduire l'existence d'un inverse par une égalité \(ab=1+nq\) avec \((q,b)\in\Z^2\), puis utiliser le théorème de Bézout.}
+\principe{On divise l'équation $ax - kn = b$ par $d = a \wedge n$, on résout l'équation obtenue, puis on regroupe les solutions selon leur classe modulo $n$.}
 \renvoipreuve{R160}
 
 % [R161]
-\renvoimethode{R161}{déterminer un inverse par une relation de Bézout}
-
-\subsubsection{Équation de congruence avec un coefficient inversible}
+\renvoiexemple{R161}{Résolution de $9x \equiv 6 \ [24]$}
 
 % [R162]
-\begin{prop}{Résolution avec un coefficient inversible (hors programme PTSI et PT)}{R162}
-Soient \((a,b,c)\in\Z^3\) et \(n\in\N^*\). On suppose que \(b\) est inverse de \(a\) modulo \(n\). Alors :
-\[\forall x\in\Z\quad ax\equiv c\ [n]\iff x\equiv bc\ [n].\]
-\end{prop}
-\principe{multiplier la congruence par \(b\) pour le sens direct, par \(a\) pour la réciproque.}
-\renvoipreuve{R162}
-
-% [R163]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
-Lorsque \(a\) est inversible modulo \(n\), l'équation \(ax\equiv c\ [n]\) d'inconnue \(x\in\Z\) admet donc une unique solution modulo \(n\).
+\begin{encadre}{Remarque}
+(Hors programme PTSI et PT.) L'équation $9x \equiv 6 \ [24]$ a été vue comme une équation d'entiers. On peut aussi considérer que $9$, $x$ et $6$ désignent des classes d'équivalence modulo 24, la classe de $x$ modulo $n$ étant notée $\overline{x}$. On note alors $\overline{9x} = \overline{6}$, et l'on trouve comme solutions trois classes d'équivalence :
+\[
+\overline{x_1} = \overline{6}, \quad \overline{x_2} = \overline{14}, \quad \overline{x_3} = \overline{22}.
+\]
+C'est le sens du mot « classe » employé ci-dessus.
 \end{encadre}
-
-% [R164]
-\renvoiexemple{R164}{résolution d'une équation modulo 7}
-
-\subsubsection{Équation de congruence : cas général}
-
-% [R165]
-\begin{prop}{\texorpdfstring{Équation $ax\equiv c\ [n]$}{Équation ax congru à c modulo n} (hors programme PTSI et PT)}{R165}
-Soient \(a\in\Z^*\), \(c\in\Z\) et \(n\ge 2\) un entier. On considère l'équation \(ax\equiv c\ [n]\), d'inconnue \(x\in\Z\).
-\begin{enumerate}
-\item Il existe des solutions si, et seulement si, \(a\wedge n\) divise \(c\).
-\item Lorsqu'il en existe, les solutions sont les entiers de la forme
-\[x=x_0+\ell\,\frac{n}{a\wedge n},\quad \ell\in\Z,\]
-où \(x_0\) est une solution particulière. Il existe donc \(a\wedge n\) classes de solutions modulo \(n\).
-\end{enumerate}
-\end{prop}
-\principe{traduire la congruence en une équation \(ax-kn=c\) d'inconnues entières, puis diviser par \(a\wedge n\) et utiliser la forme des solutions de cette équation.}
-\renvoipreuve{R165}
-
-% [R167]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
-Expliquons le terme de « classe ». Dans l'exemple ci-dessous, l'équation \(9x\equiv 6\ [24]\) est considérée comme une équation d'entiers. On peut aussi considérer que \(9\), \(x\) et \(6\) sont des classes d'équivalence modulo \(24\) : dans la suite de cette remarque, la barre au-dessus d'une lettre ou d'un nombre désigne une classe (et non une écriture en base \(10\)). On note alors \(\overline{9}\,\overline{x}=\overline{6}\) et l'on trouve comme solutions trois classes d'équivalence :
-\[\overline{x_1}=\overline{6},\quad \overline{x_2}=\overline{14},\quad \overline{x_3}=\overline{22}.\]
-\end{encadre}
-
-% [R166]
-\renvoiexemple{R166}{résolution d'une équation modulo 24}
 
 \subsection{Petit théorème de Fermat}
 
-Dans la suite, \(p\) désigne un nombre premier, \(a\) l'entier du petit théorème de Fermat et \(b\) un inverse de \(a\) modulo \(p\) ; la lettre \(n\) reste réservée au module.
+\subsubsection{Énoncés et démonstrations}
 
-\subsubsection{Coefficients binomiaux et puissance d'une somme}
+% [R163]
+\begin{lemme}{Divisibilité des coefficients binomiaux (hors programme PTSI et PT)}{R163}
+Soit $p$ un nombre premier. Pour tout $k \in \intn{1}{p-1}$, $p$ divise $\dbinom{p}{k}$, c'est-à-dire $\dbinom{p}{k} \equiv 0 \ [p]$.
+\end{lemme}
+\principe{On exploite la relation $k \dbinom{p}{k} = p \dbinom{p-1}{k-1}$, puis le lemme de Gauss.}
+\renvoipreuve{R163}
+
+% [R165]
+\begin{prop}{Puissance \texorpdfstring{$p$}{p}-ième d'une somme (hors programme PTSI et PT)}{R165}
+Soit $p$ un nombre premier. Pour tout $(a, b) \in \Z^2$,
+\[
+(a + b)^p \equiv a^p + b^p \ [p].
+\]
+\end{prop}
+\principe{On développe par la formule du binôme de Newton : tous les termes intermédiaires sont divisibles par $p$.}
+\renvoipreuve{R165}
+
+% [R166]
+\begin{thm}{Petit théorème de Fermat (hors programme PTSI et PT)}{R166}
+Soient $p$ un nombre premier et $a \in \Z$. Alors
+\[
+a^p \equiv a \ [p].
+\]
+\end{thm}
+\principe{On se ramène à $a \in \N$, puis on raisonne par récurrence en utilisant $(a + 1)^p \equiv a^p + 1 \ [p]$.}
+\renvoipreuve{R166}
+
+% [R167]
+\begin{corol}{Cas où \texorpdfstring{$p$}{p} ne divise pas \texorpdfstring{$a$}{a} (hors programme PTSI et PT)}{R167}
+Soient $p$ un nombre premier et $a \in \Z$ tel que $p$ ne divise pas $a$. Alors
+\[
+a^{p-1} \equiv 1 \ [p].
+\]
+\end{corol}
+\principe{On introduit un inverse de $a$ modulo $p$, puis on multiplie par celui-ci la congruence $a^p \equiv a \ [p]$.}
+\renvoipreuve{R167}
+
+\subsubsection{Applications}
 
 % [R168]
-\begin{prop}{Divisibilité des coefficients binomiaux (hors programme PTSI et PT)}{R168}
-Soit \(p\) un nombre premier. Pour tout \(k\in\intn{1}{p-1}\), le coefficient binomial \(\dbinom{p}{k}\) est divisible par \(p\), c'est-à-dire \(\dbinom{p}{k}\equiv 0\ [p]\).
-\end{prop}
-\principe{exploiter la relation \(k\dbinom{p}{k}=p\dbinom{p-1}{k-1}\).}
-\renvoipreuve{R168}
+\renvoimethode{R168}{Calculer une grande puissance modulo un nombre premier}
 
 % [R169]
-\begin{prop}{Puissance d'une somme modulo un nombre premier (hors programme PTSI et PT)}{R169}
-Soit \(p\) un nombre premier. Pour tout \((a,b)\in\Z^2\), on a
-\[(a+b)^p\equiv a^p+b^p\ [p].\]
-\end{prop}
-\principe{développer par la formule du binôme de Newton, puis utiliser la divisibilité des coefficients binomiaux par \(p\).}
-\renvoipreuve{R169}
-
-\subsubsection{Petit théorème de Fermat}
+\renvoiexemple{R169}{Reste de $14^{3141}$ modulo 17}
 
 % [R170]
-\begin{corol}{Petit théorème de Fermat (hors programme PTSI et PT)}{R170}
-Pour tout nombre premier \(p\) et tout entier relatif \(a\), on a
-\[a^p\equiv a\ [p].\]
-\end{corol}
-\principe{se ramener à \(a\in\N\), puis faire une récurrence en utilisant \((a+1)^p\equiv a^p+1^p\ [p]\).}
-\renvoipreuve{R170}
-
-% [R171]
-\begin{corol}{Cas d'un entier non multiple de \texorpdfstring{$p$}{p} (hors programme PTSI et PT)}{R171}
-Soient \(p\) un nombre premier et \(a\) un entier non multiple de \(p\). Alors
-\[a^{p-1}\equiv 1\ [p].\]
-\end{corol}
-\principe{introduire un entier \(b\) tel que \(ab\equiv 1\ [p]\).}
-\renvoipreuve{R171}
-
-% [R172]
-\renvoiexemple{R172}{calcul d'une puissance de 14 modulo 17}
-
-\subsubsection{Application au cryptage}
-
-% [R173]
-\begin{encadre}{Remarque (hors programme PTSI et PT)}
-L'arithmétique est au cœur du cryptage des communications. Pour crypter un message, on commence par le transformer en un (ou plusieurs) nombres. Le processus de codage et de décodage fait appel à plusieurs notions de ce chapitre :
+\begin{encadre}{Remarque}
+(Hors programme PTSI et PT.) L'arithmétique est au cœur du cryptage des communications. Pour crypter un message, on commence par le transformer en un ou plusieurs nombres. Le principe est le suivant.
 \begin{itemize}
-\item on choisit deux nombres premiers \(p\) et \(q\) que l'on garde secrets et on pose \(n=p\times q\) (dans cette remarque, \(n\) est le module du cryptage). Le principe est que, même en connaissant \(n\), il est très difficile de retrouver \(p\) et \(q\) (qui sont des nombres ayant des centaines de chiffres) ;
-\item la clé secrète et la clé publique se calculent à l'aide de l'algorithme d'Euclide et des coefficients de Bézout ;
-\item les calculs de cryptage se font modulo \(n\) ;
-\item le décodage fonctionne grâce à une variante du petit théorème de Fermat.
+\item On choisit deux nombres premiers $p$ et $q$, que l'on garde secrets, et l'on pose $n = p \times q$. Même en connaissant $n$, il est très difficile de retrouver $p$ et $q$ (qui sont des nombres ayant des centaines de chiffres).
+\item La clé secrète et la clé publique se calculent à l'aide de l'algorithme d'Euclide et des coefficients de Bézout.
+\item Les calculs de cryptage se font modulo $n$.
+\item Le décodage fonctionne grâce à une variante du petit théorème de Fermat.
 \end{itemize}
 \end{encadre}

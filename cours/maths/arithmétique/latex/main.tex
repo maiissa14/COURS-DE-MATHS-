@@ -3,6 +3,9 @@
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setdefaultlanguage{french}
+% guillemets français : définis ici s'ils ne le sont pas déjà
+\providecommand{\og}{«~}
+\providecommand{\fg}{~»}
 \setmainfont{Latin Modern Roman}
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.72cm,bottom=2.4cm,headheight=14pt,headsep=0.9cm,footskip=24.5pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -14,6 +17,7 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{titletoc}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
@@ -37,6 +41,7 @@
 \definecolor{grisrenvoi}{gray}{0.42}
 \colorlet{grissource}{black!25}
 \newcommand{\corrsource}{\textcolor{grissource}{(corrigé par rapport à la source)}}
+\newcommand{\etapeajoutee}{\textcolor{grissource}{(étape ajoutée)}}
 % ---------- Raccourcis mathématiques ----------
 \newcommand{\K}{\mathbb{K}}
 \newcommand{\N}{\mathbb{N}}

@@ -1,81 +1,56 @@
-\partieannexe{II}{PGCD et PPCM}
+\partieannexe{II}{PGCD et algorithme d'Euclide}
+
+% [R26]
+\exemple{PGCD de 12 et 15}{R26}
+L'ensemble des diviseurs positifs de $12$ est $\{1,2,3,4,6,12\}$ et celui de $15$ est $\{1,3,5,15\}$. Donc $1$ et $3$ sont les seuls diviseurs positifs communs à $12$ et $15$, et le plus grand d'entre eux est $3$ : ainsi $12\wedge 15=3$.
+
+% [R27]
+\exemple{Trois PGCD}{R27}
+On a $21\wedge 14=7$, $12\wedge 32=4$ et $21\wedge 26=1$.
 
 % [R29]
-\exemple{PGCD par les listes de diviseurs}{R29}
-L'ensemble des diviseurs positifs de $12$ est $\{1,2,3,4,6,12\}$ et celui de $15$ est $\{1,3,5,15\}$, donc $1$ et $3$ sont les seuls diviseurs positifs communs à $12$ et $15$. Le plus grand d'entre eux est $3$, donc $12\wedge15=3$.
+\exemple{Écriture irréductible d'une fraction}{R29}
+Soient $(a,b)\in\N\times\N^*$, $d=a\wedge b$ et $(a',b')\in\N\times\N^*$ tel que
+\[a=a'd \quad\text{et}\quad b=b'd.\]
+L'entier $d$ étant non nul, on a $\dfrac{a}{b}=\dfrac{a'}{b'}$. Par ailleurs, $a'\wedge b'$ est un diviseur commun à $a'$ et $b'$, donc $(a'\wedge b')\,d$ est un diviseur commun à $a$ et $b$. Par maximalité de $d$, il vient $a'\wedge b'=1$.
 
-% [R30]
-\exemple{Trois calculs de PGCD}{R30}
-$21\wedge14=7$, \quad $12\wedge32=4$, \quad $21\wedge26=1$.
+On dit de $\dfrac{a'}{b'}$ que c'est une \textbf{fraction irréductible}.
 
-% [R31]
-\exemple{PGCD avec zéro}{R31}
-Si $a$ est un entier naturel non nul, on a $a\wedge0=a$ puisque $a$ est le plus grand diviseur de $a$ et qu'il divise également $0$.
-
-% [R32]
-\exemple{PGCD avec un multiple et avec un}{R32}
-On a $a\wedge(ka)=a$, pour tout $k\in\Z$ et $a>0$ \corrsource. Cas particulier : pour tout $a\ge0$, $a\wedge1=1$.
-
-% [R45]
-\exemple{Un calcul de PPCM}{R45}
-$12\vee9=36$.
-
-% [R49]
-\exemple{Un produit qui ne divise pas}{R49}
-On a $6\mid36$ et $9\mid36$, mais $6\times9$ ne divise pas $36$. Par contre, $6\vee9=18$ divise bien $36$.
-
-% [R56]
-\exemple{Algorithme d'Euclide sur 782 et 221}{R56}
-Calculons $782\wedge221$ en utilisant l'algorithme d'Euclide. On a les divisions euclidiennes successives suivantes :
+% [R36]
+\exemple{PGCD de 782 et 221}{R36}
+Calculons $782\wedge 221$ en utilisant l'algorithme d'Euclide. On a les divisions euclidiennes successives suivantes :
 \[\begin{aligned}
-782&=3\times221+119, & 221&=119+102,\\
-119&=102+17, & 102&=6\times17+0.
+782&=3\times 221+119,\\
+221&=1\times 119+102,\\
+119&=1\times 102+17,\\
+102&=6\times 17+0.
 \end{aligned}\]
 On en déduit :
-\[782\wedge221=221\wedge119=119\wedge102=102\wedge17=17\wedge0=17.\]
+\[782\wedge 221=221\wedge 119=119\wedge 102=102\wedge 17=17\wedge 0=17.\]
 
-% [R57]
-\exemple{Algorithme d'Euclide sur 600 et 124}{R57}
-Calculons le PGCD de $a=600$ et $b=124$.
+% [R37]
+\exemple{PGCD de 600 et 124}{R37}
+Calculons le PGCD de $a=600$ et $b=124$ :
 \[\begin{aligned}
-600&=124\times4+104\\
-124&=104\times1+20\\
-104&=20\times5+\mathbf{4}\\
-20&=4\times5+0
+600&=124\times 4+104,\\
+124&=104\times 1+20,\\
+104&=20\times 5+4,\\
+20&=4\times 5+0.
 \end{aligned}\]
-% [R58]
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt}]
-  \foreach \i/\y/\a/\b/\q/\r in {1/0/600/124/4/104, 2/-0.9/124/104/1/20,
-      3/-1.8/104/20/5/4, 4/-2.7/20/4/5/0}
-  {
-    \node (a\i) at (0,\y) {$\a$};
-    \node at (1,\y) {$=$};
-    \node (b\i) at (2,\y) {$\b$};
-    \node at (3,\y) {$\times$};
-    \node at (3.6,\y) {$\q$};
-    \node at (4.3,\y) {$+$};
-    \node (r\i) at (5.2,\y) {$\r$};
-  }
-  % le diviseur devient le dividende de la ligne suivante
-  \draw[->, thick] (b1.south west) -- (a2.north east);
-  \draw[->, thick] (b2.south west) -- (a3.north east);
-  % le reste devient le diviseur de la ligne suivante
-  \draw[->, thick, black!45] (r1.south west) -- (b2.north east);
-  \draw[->, thick, black!45] (r2.south west) -- (b3.north east);
-\end{tikzpicture}
-\end{center}
+Ainsi $600\wedge 124=4$.
 
-Ainsi $600\wedge124=4$.
-
-% [R59]
-\exemple{Algorithme d'Euclide sur 9945 et 3003}{R59}
-Calculons $9945\wedge3003$.
+% [R38]
+\exemple{PGCD de 9945 et 3003}{R38}
+Calculons $9945\wedge 3003$ :
 \[\begin{aligned}
-9945&=3003\times3+936\\
-3003&=936\times3+195\\
-936&=195\times4+156\\
-195&=156\times1+\mathbf{39}\\
-156&=39\times4+0
+9945&=3003\times 3+936,\\
+3003&=936\times 3+195,\\
+936&=195\times 4+156,\\
+195&=156\times 1+39,\\
+156&=39\times 4+0.
 \end{aligned}\]
-Ainsi $9945\wedge3003=39$.
+Ainsi $9945\wedge 3003=39$.
+
+% [R41]
+\exemple{4 divise le PGCD de 16 et 24 (hors programme PTSI et PT)}{R41}
+On a $4\mid 16$ et $4\mid 24$, donc $4$ doit diviser $16\wedge 24$ (théorème~\ref{e:R39}), qui effectivement vaut $8$.

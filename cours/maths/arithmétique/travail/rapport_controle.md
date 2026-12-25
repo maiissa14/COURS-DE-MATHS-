@@ -1,5 +1,9 @@
-Lignes du tableau : 173 ; traitées : 173 ; MANQUANTES : aucune
-Notions hors programme : 78
-cours/maths/arithmétique/latex/corps/IV.tex:71 « à faire » : \principe{raisonner par récurrence forte sur $n$ ; si $n$ es
-cours/maths/arithmétique/latex/preuves/IV.tex:33 « à faire » : \textbf{Hérédité.} Soit $n\ge 3$ tel que $\mathcal{H}_k$ soi
-signalements.md recréé (10 fichiers)
+Notions : 170 ; traitées : 170 ; hors programme : 99 ; figures : 1
+Avis : cours/maths/arithmétique/latex/corps/I.tex:37 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/corps/I.tex:45 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/corps/II.tex:31 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/corps/II.tex:123 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/methodes/V.tex:4 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/methodes/V.tex:12 formule dans un titre sans \texorpdfstring
+Avis : cours/maths/arithmétique/latex/methodes/V.tex:25 formule dans un titre sans \texorpdfstring
+RÉSULTAT : OK

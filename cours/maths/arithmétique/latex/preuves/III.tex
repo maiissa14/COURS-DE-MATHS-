@@ -1,141 +1,229 @@
-\partieannexe{III}{Bézout, entiers premiers entre eux et Gauss}
+\partieannexe{III}{Théorèmes de Bézout et de Gauss, PPCM}
+
+% [R48]
+\preuve{Théorème~\ref{e:R48}}{R48}
+Quitte à remplacer $a$ par $\lvert a\rvert$ et $b$ par $\lvert b\rvert$, il suffit de traiter le cas où $a$ et $b$ sont des entiers naturels.
+
+En effet, $\lvert a\rvert\wedge\lvert b\rvert=a\wedge b$, et si $\lvert a\rvert u+\lvert b\rvert v=a\wedge b$, il suffit de changer le signe de $u$ lorsque $a<0$, et celui de $v$ lorsque $b<0$. \etapeajoutee
+
+Démontrons, par récurrence sur $b\in\N$, la propriété $H_b$ : « pour tout $a\in\N$, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b$ ».
+\begin{itemize}
+\item $H_0$ est vraie car, pour tout $a\in\N$, on a $a\times 1+0\times 0=a=a\wedge 0$.
+\item Soit $b\in\N^*$. Supposons la propriété vraie jusqu'au rang $b-1$. Soit $a\in\N$ ; notons $d=a\wedge b$. On effectue la division euclidienne de $a$ par $b$ :
+\[ a=bq+r \quad\text{avec}\quad 0\leqslant r<b. \]
+D'après le résultat~\ref{e:R30}, on a $d=b\wedge r$, et la propriété $H_r$ montre qu'il existe $(u',v')\in\Z^2$ tel que
+\[ bu'+rv'=d. \]
+On a donc
+\[ bu'+(a-bq)v'=d, \]
+ce qui donne $au+bv=d$ avec $u=v'$ et $v=u'-qv'$. D'où $H_b$.
+\end{itemize}
+\finpreuve
+
+% [R40]
+\preuve{Énoncé~\ref{e:R39}, par le théorème de Bézout (hors programme PTSI et PT)}{R40}
+Soient $a,b\in\Z$ et $d$ un entier tel que $d\mid a$ et $d\mid b$. D'après le théorème~\ref{e:R48}, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b$. Comme $d\mid au$ et $d\mid bv$, on a $d\mid au+bv$. Donc $d\mid a\wedge b$.
+\finpreuve
+
+% [R57]
+\preuve{Propriété~\ref{e:R57}}{R57}
+Soient $\alpha$ un diviseur de $a$, $\beta$ un diviseur de $b$ et $\delta=\alpha\wedge\beta$. Comme $\delta$ divise $\alpha$, il divise $a$ ; comme $\delta$ divise $\beta$, il divise $b$ (résultat~\ref{e:R7}). Ainsi $\delta$ divise $a\wedge b=1$ (résultat~\ref{e:R39}). Puisque $\delta\in\N$, on a $\delta=1$. \etapeajoutee
+\finpreuve
+
+% [R58]
+\preuve{Théorème~\ref{e:R58}}{R58}
+% [R58]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Si $a$ et $b$ sont premiers entre eux, alors $a\wedge b=1$ et, d'après le théorème~\ref{e:R48}, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b=1$.
+\item S'il existe deux entiers relatifs $u$ et $v$ tels que $au+bv=1$, alors tout diviseur commun à $a$ et $b$ divise $au+bv$, donc est égal à $1$ ou à $-1$. On en déduit que $a$ et $b$ sont premiers entre eux.
+\end{itemize}
+% [R58]
+\textbf{Deuxième preuve.} Le sens direct est une conséquence du théorème de Bézout~\ref{e:R48}. Pour la réciproque, on suppose qu'il existe $u,v\in\Z$ tels que $au+bv=1$. Comme $a\wedge b$ divise $a$, alors $a\wedge b$ divise $au$. De même $a\wedge b$ divise $bv$. Donc $a\wedge b$ divise $au+bv=1$. Donc $a\wedge b=1$.
+\finpreuve
+
+% [R61]
+\preuve{Proposition~\ref{e:R61}}{R61}
+\begin{itemize}
+\item Dans le cas où $(a,b)=(0,0)$, on choisit $a'=b'=1$ et l'on a directement $a'\wedge b'=1\wedge 1=1$.
+\item Sinon, comme $d$ divise $a$ et $b$, il existe $a'$ et $b'$ tels que $a=da'$ et $b=db'$. Puisque $d$ est le PGCD de $a$ et $b$, il existe des entiers $u$ et $v$ tels que $d=au+bv$ (théorème~\ref{e:R48}). Comme $a$ ou $b$ est non nul, on a $d\neq 0$, donc $1=a'u+b'v$, puis $a'\wedge b'=1$ (théorème~\ref{e:R58}).
+\end{itemize}
+\finpreuve
 
 % [R63]
-\preuve{Théorème~\ref{e:R63} (hors programme PTSI et PT)}{R63}
-Quitte à remplacer $a$ par $|a|$ et $b$ par $|b|$, il suffit de traiter le cas où $a$ et $b$ sont des entiers naturels. Démontrons, par récurrence sur $b\in\N$, la propriété $\mathcal{H}_b$ : « pour tout $a\in\N$, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b$ ».
-\begin{itemize}
-\item $\mathcal{H}_0$ est vraie car, pour tout $a\in\N$, on a $a\times1+0\times0=a=a\wedge0$.
-\item Soit $b\in\N^*$. Supposons la propriété vraie jusqu'au rang $b-1$. Soit $a\in\N$ ; notons $d=a\wedge b$. On effectue la division euclidienne de $a$ par $b$ :
-\[a=bq+r\quad\text{avec}\quad 0\leq r<b.\]
-D'après le lemme~\ref{e:R33}, on a $d=b\wedge r$, et la propriété $\mathcal{H}_r$ montre qu'il existe $(u',v')\in\Z^2$ tel que
-\[bu'+rv'=d.\]
-On a donc $bu'+(a-bq)v'=d$, ce qui donne $au+bv=d$ avec $u=v'$ et $v=u'-qv'$. D'où $\mathcal{H}_b$.
-\end{itemize}
+\preuve{Propriété~\ref{e:R63}}{R63}
+D'après le résultat~\ref{e:R44} sur le PGCD de $ka'$ et $kb'$,
+\[ a\wedge b=(ka')\wedge(kb')=k\,(a'\wedge b')=k. \]
+\etapeajoutee
+\finpreuve
+
+% [R64]
+\preuve{Proposition~\ref{e:R64}}{R64}
+Supposons $a\wedge b=1$ et $a\wedge c=1$. D'après l'identité de Bézout~\ref{e:R58}, il existe $(u,v,u',v')\in\Z^4$ tel que
+\[ au+bv=1 \qquad\text{et}\qquad au'+cv'=1. \]
+En multipliant membre à membre ces deux égalités, on obtient une relation du type $aU+bcV=1$, avec $U$ et $V$ entiers. Plus précisément,
+\[ 1=(au+bv)(au'+cv')=a\,(auu'+cuv'+bvu')+bc\,(vv'), \]
+donc $U=auu'+cuv'+bvu'$ et $V=vv'$ conviennent. \etapeajoutee
+
+Ceci prouve que $a$ et $bc$ sont premiers entre eux.
 \finpreuve
 
 % [R65]
-\preuve{Corollaire~\ref{e:R65} (hors programme PTSI et PT)}{R65}
-Soit $(u,v)$ un couple de coefficients de Bézout de $a$ et $b$. Comme $d\mid au$ et $d\mid bv$, on a $d\mid au+bv$. D'après le théorème de Bézout, $au+bv=a\wedge b$, donc $d\mid a\wedge b$.
-\finpreuve
+\preuve{Corollaire~\ref{e:R65}}{R65}
+Si un entier $a$ est premier avec le produit $c=b_1\cdots b_k$, il est premier avec tous les $b_i$, puisque ce sont des diviseurs de $c$ (propriété~\ref{e:R57}).
 
-% [R77]
-\preuve{Théorème~\ref{e:R77} (hors programme PTSI et PT)}{R77}
-\textit{Première preuve.}
+Pour la réciproque, démontrons par récurrence sur $k\in\N^*$ la propriété $H_k$ : « si $b_1,\dots,b_k$ sont des entiers premiers avec $a$, alors $b_1\cdots b_k$ est premier avec $a$ ».
 \begin{itemize}
-\item Si $a$ et $b$ sont premiers entre eux, alors $a\wedge b=1$ et, d'après le théorème~\ref{e:R63}, il existe $(u,v)\in\Z^2$ tel que $au+bv=a\wedge b=1$.
-\item S'il existe deux entiers relatifs $u$ et $v$ tels que $au+bv=1$, alors tout diviseur commun à $a$ et $b$ divise $au+bv$, donc est égal à $1$ ou à $-1$. On en déduit que $a$ et $b$ sont premiers entre eux.
-\end{itemize}
-
-\textit{Deuxième preuve.} Le sens $\implies$ est une conséquence du théorème de Bézout. Pour le sens réciproque, on suppose qu'il existe $u,v\in\Z$ tels que $au+bv=1$. Comme $a\wedge b$ divise $a$, $a\wedge b$ divise $au$. De même, $a\wedge b$ divise $bv$. Donc $a\wedge b$ divise $au+bv=1$. Donc $a\wedge b=1$.
-\finpreuve
-
-% [R81]
-\preuve{Proposition~\ref{e:R81} (hors programme PTSI et PT)}{R81}
-\begin{itemize}
-\item Dans le cas où $(a,b)=(0,0)$, on choisit $a'=b'=1$ et l'on a directement $a'\wedge b'=1\wedge1=1$.
-\item Sinon, comme $d$ divise $a$ et $b$, il est clair qu'il existe $a'$ et $b'$ tels que $a=da'$ et $b=db'$. Puisque $d$ est le PGCD de $a$ et $b$, il existe des entiers $u$ et $v$ tels que $d=au+bv$. Comme $a$ ou $b$ est non nul, on a $d\neq0$, donc $1=a'u+b'v$, puis $a'\wedge b'=1$.
+\item La propriété $H_1$ est évidente.
+\item Soit $k\in\N^*$ ; supposons $H_k$. Soient $b_1,\dots,b_{k+1}$ premiers avec $a$. L'hypothèse $H_k$ nous dit que $b_1\cdots b_k$ est premier avec $a$. Comme $b_{k+1}$ est aussi premier avec $a$, le produit $(b_1\cdots b_k)\,b_{k+1}$ est premier avec $a$ d'après la proposition~\ref{e:R64}. D'où $H_{k+1}$.
 \end{itemize}
 \finpreuve
 
-% [R82]
-\preuve{Proposition~\ref{e:R82}}{R82}
-L'entier $d$ étant non nul, on a $\dfrac{a}{b}=\dfrac{a'}{b'}$. Par ailleurs, $a'\wedge b'$ est un diviseur commun à $a'$ et $b'$, donc $(a'\wedge b')d$ est un diviseur commun à $a$ et $b$. Par maximalité de $d$, il vient $a'\wedge b'=1$.
+% [R66]
+\preuve{Corollaire~\ref{e:R66}}{R66}
+Soit $(m,n)\in\N^2$. Si $m=0$ ou $n=0$, l'un des entiers $a^m$, $b^n$ vaut $1$, donc $a^m\wedge b^n=1$.
+
+Supposons $m\geqslant 1$ et $n\geqslant 1$. Comme $a\wedge b=1$, le corollaire~\ref{e:R65}, appliqué au produit $b^n=b\times\cdots\times b$ de $n$ facteurs, donne $a\wedge b^n=1$. Le même corollaire, appliqué à l'entier $b^n$ et au produit $a^m=a\times\cdots\times a$ de $m$ facteurs, donne alors $b^n\wedge a^m=1$. \etapeajoutee
 \finpreuve
 
-% [R85]
-\preuve{Proposition~\ref{e:R85} (hors programme PTSI et PT)}{R85}
-Supposons $a\wedge b=1$ et $a\wedge c=1$. D'après l'identité de Bézout, il existe $(u,v,u',v')\in\Z^4$ tel que
-\[au+bv=1\quad\text{et}\quad au'+cv'=1.\]
-En multipliant membre à membre ces deux égalités, on obtient alors immédiatement une relation du type $aU+bcV=1$, avec $U$ et $V$ entiers, ce qui prouve que $a$ et $bc$ sont premiers entre eux.
+% [R67]
+\preuve{Théorème~\ref{e:R67}}{R67}
+Supposons $a\mid bc$ et $a\wedge b=1$. D'après l'identité de Bézout~\ref{e:R58}, il existe deux entiers relatifs $u$ et $v$ tels que $au+bv=1$. En multipliant cette égalité par $c$, on obtient $acu+bcv=c$. Or $a\mid acu$ et, comme $a\mid bc$, on a $a\mid bcv$. Donc $a$ divise $acu+bcv=c$.
 \finpreuve
 
-% [R86]
-\preuve{Corollaire~\ref{e:R86} (hors programme PTSI et PT)}{R86}
-Si un entier $a$ est premier avec un produit $c=b_1\cdots b_k$, il est premier avec tous les $b_i$, puisque ce sont des diviseurs de $c$. Pour la réciproque, démontrons par récurrence sur $k$ la propriété $\mathcal{H}_k$ : « si $b_1,\dots,b_k$ sont des entiers premiers avec $a$, alors $b_1\cdots b_k$ est premier avec $a$ ».
+% [R69]
+\preuve{Proposition~\ref{e:R69}}{R69}
+Soient $a_0\in\Z$ et $b_0\in\N^*$ tels que $r=\dfrac{a_0}{b_0}$.
+\begin{enumerate}
+\item En notant $d$ le PGCD de $a_0$ et $b_0$, il existe deux entiers $a$ et $b$ tels que $a_0=da$ et $b_0=db$. On a directement l'égalité
+\[ r=\frac{a_0}{b_0}=\frac{da}{db}=\frac{a}{b}, \]
+et $b$ est strictement positif (car $b_0$ et $d$ le sont). D'autre part, d'après la proposition~\ref{e:R61}, $a$ et $b$ sont premiers entre eux.
+\item Si $r=\dfrac{a'}{b'}$, alors $ba'=ab'$. Donc $b$ divise $ab'$ ; comme il est premier avec $a$, il divise $b'$ (lemme de Gauss~\ref{e:R67}). Soit $k\in\Z$ tel que $b'=kb$. En divisant par $b\neq 0$ l'égalité $ba'=akb$, on obtient $a'=ka$, donc $a$ divise $a'$.
+\item Si $\dfrac{a'}{b'}$ est une autre forme irréductible de $r$, alors $b$ divise $b'$ et $b'$ divise $b$ d'après ce qui précède, donc $b=b'$ (ce sont des entiers positifs). On en déduit alors $a=a'$.
+\end{enumerate}
+\finpreuve
+
+% [R70]
+\preuve{Proposition~\ref{e:R70}}{R70}
+Notons $d=a\wedge b$.
+
+Supposons que $(x,y)\in\Z^2$ soit une solution. Comme $d$ divise $a$ et $b$, il divise $ax+by=c$ (résultat~\ref{e:R8}). \etapeajoutee
+
+Réciproquement, supposons que $d$ divise $c$ et écrivons $c=dk$ avec $k\in\Z$. D'après le théorème de Bézout~\ref{e:R48}, il existe $(u,v)\in\Z^2$ tel que $au+bv=d$. En multipliant par $k$, on obtient $a(ku)+b(kv)=dk=c$. Ainsi $(ku,kv)$ est une solution. \etapeajoutee
+\finpreuve
+
+% [R71]
+\preuve{Proposition~\ref{e:R71}}{R71}
+D'après la proposition~\ref{e:R61}, on écrit $a=da'$ et $b=db'$ avec $a'\wedge b'=1$. Soit $(x,y)\in\Z^2$ une solution. On a
+\[ ax+by=c \quad\text{et}\quad ax_0+by_0=c. \]
+La différence de ces deux égalités donne $a(x-x_0)+b(y-y_0)=0$. Après simplification par $d\neq 0$,
+\[ a'(x-x_0)=-b'(y-y_0). \]
+\etapeajoutee
 \begin{itemize}
-\item La propriété $\mathcal{H}_1$ est évidente.
-\item Soit $k\in\N^*$ ; supposons $\mathcal{H}_k$. Soit $b_1,\dots,b_{k+1}$ premiers avec $a$. L'hypothèse $\mathcal{H}_k$ nous dit que $b_1\cdots b_k$ est premier avec $a$. Comme $b_{k+1}$ est aussi premier avec $a$, le produit $(b_1\cdots b_k)b_{k+1}$ est premier avec $a$ d'après la proposition~\ref{e:R85}. D'où $\mathcal{H}_{k+1}$.
+\item Si $a'\neq 0$ : $a'$ divise $b'(y-y_0)$ et $a'\wedge b'=1$, donc $a'$ divise $y-y_0$ d'après le lemme de Gauss~\ref{e:R67}. Il existe $\ell\in\Z$ tel que $y-y_0=a'\ell$. Alors $a'(x-x_0)=-b'a'\ell$, d'où $x-x_0=-b'\ell$. En posant $k=-\ell$, on obtient $(x,y)=(x_0+b'k,\ y_0-a'k)$. \etapeajoutee
+\item Si $a'=0$ : alors $b\neq 0$ et, comme $a'\wedge b'=1$, on a $b'=1$ ou $b'=-1$. L'égalité ci-dessus donne $y=y_0$. En posant $k=b'(x-x_0)$, on a $x=x_0+b'k$, donc $(x,y)=(x_0+b'k,\ y_0-a'k)$. \etapeajoutee
 \end{itemize}
+
+Réciproquement, pour tout $k\in\Z$,
+\[ a(x_0+b'k)+b(y_0-a'k)=c+k\,(ab'-ba')=c+kd\,(a'b'-b'a')=c. \]
+\etapeajoutee
+
+Enfin, $(a',b')\neq(0,0)$, donc des valeurs distinctes de $k$ donnent des couples distincts : il y a une infinité de solutions. \etapeajoutee
 \finpreuve
 
-% [R90]
-\preuve{Proposition~\ref{e:R90} (hors programme PTSI et PT)}{R90}
-Conformément à la remarque précédente, on peut supposer tous les $a_i$ non nuls. Raisonnons par récurrence sur $k$.
+% [R75]
+\preuve{Propriété~\ref{e:R75}}{R75}
+L'ensemble des diviseurs positifs communs à tous les $a_i$ est non vide, puisqu'il contient $1$, et majoré, par exemple par $\max(\lvert a_1\rvert,\dots,\lvert a_k\rvert)$. Il admet donc un plus grand élément.
+\finpreuve
+
+% [R77,R78]
+\preuve{Proposition~\ref{e:R77} et propriété~\ref{e:R78}}{R77}
+D'après la remarque précédant la proposition, on peut supposer tous les $a_i$ non nuls. Raisonnons par récurrence sur $k$.
 \begin{itemize}
 \item Pour $k=1$, le résultat est trivial.
 \item Soit $k\in\N^*$. Supposons le résultat vrai pour n'importe quel $k$-uplet d'entiers non nuls. Considérons $k+1$ entiers non nuls $a_1,\dots,a_{k+1}$. Notons $d'$ le PGCD de $(a_1,\dots,a_k)$. L'hypothèse de récurrence donne
-\[\mathcal{D}(d')=\mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_k).\]
-Alors $\mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(d')\cap\mathcal{D}(a_{k+1})$ d'après le résultat~\ref{e:R43}. On en déduit
-\[\mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_{k+1}),\]
+\[ \mathcal{D}(d')=\mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_k). \]
+Alors $\mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(d')\cap\mathcal{D}(a_{k+1})$ d'après le résultat~\ref{e:R47}. On en déduit
+\[ \mathcal{D}(d'\wedge a_{k+1})=\mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_{k+1}), \]
 et comme $d'\wedge a_{k+1}$ est un entier strictement positif, c'est le plus grand élément de l'ensemble
-\[\mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_{k+1}).\]
+\[ \mathcal{D}(a_1)\cap\cdots\cap\mathcal{D}(a_{k+1}). \]
 On en déduit que le PGCD de $(a_1,\dots,a_{k+1})$ est $d=d'\wedge a_{k+1}$, et donc que
-\[\mathcal{D}(d)=\bigcap_{i=1}^{k+1}\mathcal{D}(a_i),\]
+\[ \mathcal{D}(d)=\bigcap_{i=1}^{k+1}\mathcal{D}(a_i), \]
 ce qui montre le résultat pour $k+1$.
 \end{itemize}
 \finpreuve
 
-% [R92]
-\preuve{Proposition~\ref{e:R92} (hors programme PTSI et PT)}{R92}
-Comme précédemment, on peut supposer les $a_i$ tous non nuls.
+% [R79]
+\preuve{Proposition~\ref{e:R79}}{R79}
+Comme précédemment, on peut supposer les $a_i$ tous non nuls. Raisonnons par récurrence sur $k$.
 \begin{itemize}
-\item Le résultat est immédiat si $k=1$, puisqu'alors $d=|a_1|$ et qu'il suffit donc de prendre $u_1=\pm1$.
-\item Soit $k\in\N^*$. Supposons le résultat vrai pour tout $k$-uplet d'entiers non nuls. Considérons $k+1$ entiers non nuls $a_1,a_2,\dots,a_{k+1}$. Notons $d'$ le PGCD de $(a_1,\dots,a_k)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1,\dots,u'_k$ tels que $d'=a_1u'_1+\cdots+a_ku'_k$. D'autre part, en notant
-\[d=a_1\wedge\cdots\wedge a_{k+1}=(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1}=d'\wedge a_{k+1},\]
-l'identité de Bézout (théorème~\ref{e:R63}) nous fournit $(u_{k+1},v_{k+1})\in\Z^2$ tels que $d'v_{k+1}+a_{k+1}u_{k+1}=d$. On obtient alors
-\[d=a_1u_1+\cdots+a_{k+1}u_{k+1}\quad\text{avec}\quad\forall i\in\intn{1}{k}\quad u_i=u'_iv_{k+1}.\]
+\item Le résultat est immédiat si $k=1$, puisqu'alors $d=\lvert a_1\rvert$ et qu'il suffit donc de prendre $u_1=\pm 1$.
+\item Soit $k\in\N^*$. Supposons le résultat vrai pour tout $k$-uplet d'entiers non nuls. Considérons $k+1$ entiers non nuls $a_1,a_2,\dots,a_{k+1}$. Notons $d'$ le PGCD de $(a_1,\dots,a_k)$. L'hypothèse de récurrence donne l'existence d'entiers $u'_1,\dots,u'_k$ tels que $d'=a_1u'_1+\cdots+a_ku'_k$.
+
+D'autre part, en notant
+\[ d=a_1\wedge\cdots\wedge a_{k+1}=(a_1\wedge\cdots\wedge a_k)\wedge a_{k+1}=d'\wedge a_{k+1} \]
+(propriété~\ref{e:R78}), le théorème~\ref{e:R48} fournit $(u_{k+1},v_{k+1})\in\Z^2$ tel que $d'v_{k+1}+a_{k+1}u_{k+1}=d$. On obtient alors
+\[ d=a_1u_1+\cdots+a_{k+1}u_{k+1} \qquad\text{avec}\qquad \forall i\in\intn{1}{k},\ u_i=u'_iv_{k+1}. \]
 \end{itemize}
 \finpreuve
 
-% [R96]
-\preuve{Proposition~\ref{e:R96} (hors programme PTSI et PT)}{R96}
-L'implication directe est une conséquence de la proposition~\ref{e:R92}. La réciproque est évidente.
+% [R83]
+\preuve{Proposition~\ref{e:R83}}{R83}
+L'implication directe est une conséquence de la proposition~\ref{e:R79}. La réciproque est évidente.
 \finpreuve
 
-% [R97]
-\preuve{Théorème~\ref{e:R97} (hors programme PTSI et PT)}{R97}
-Supposons $a\mid bc$ et $a\wedge b=1$. D'après l'identité de Bézout, il existe deux entiers relatifs $u$ et $v$ tels que $au+bv=1$. En multipliant cette égalité par $c$, on obtient $acu+bcv=c$. Or $a\mid acu$ et, comme $a\mid bc$, on a $a\mid bcv$. Donc
-\[a\mid acu+bcv=c.\]
+% [R84]
+\preuve{Propriété~\ref{e:R84}}{R84}
+L'ensemble des multiples strictement positifs communs à $a$ et $b$ est une partie de $\N$, non vide car elle contient $ab$, ce qui justifie l'existence de son plus petit élément.
 \finpreuve
 
-% [R99]
-\preuve{Proposition~\ref{e:R99} (hors programme PTSI et PT)}{R99}
-Soit $a_0\in\Z$ et $b_0\in\N^*$ tels que $x=a_0/b_0$.
-\begin{enumerate}
-\item En notant $d$ le PGCD de $a_0$ et $b_0$, il existe deux entiers $a$ et $b$ tels que $a_0=da$ et $b_0=db$. On a directement l'égalité
-\[x=\frac{a_0}{b_0}=\frac{da}{db}=\frac{a}{b},\]
-et $b$ est strictement positif (car $b_0$ et $d$ le sont). D'autre part, d'après la proposition~\ref{e:R81}, $a$ et $b$ sont premiers entre eux.
-\item Si $x=a_1/b_1$, alors $ba_1=ab_1$. Donc $b$ divise $ab_1$ ; comme il est premier avec $a$, il divise $b_1$. Soit $k\in\Z$ tel que $b_1=kb$. En divisant par $b\neq0$ l'égalité $ba_1=akb$, on obtient $a_1=ka$, donc $a$ divise $a_1$.
-\item Si $a_1/b_1$ est une autre forme irréductible de $x$, alors $b$ divise $b_1$ et $b_1$ divise $b$ d'après ce qui précède, donc $b=b_1$ (ce sont des entiers positifs). On en déduit alors $a=a_1$.
-\end{enumerate}
+% [R87]
+\preuve{Théorème~\ref{e:R87}}{R87}
+\begin{itemize}
+\item Puisque $m$ est un multiple de $a$ et $b$, on a l'implication
+\[ \forall n\in\N,\quad m\mid n\implies (a\mid n \text{ et } b\mid n). \]
+\item Soit $n\in\N$ tel que $a\mid n$ et $b\mid n$. En effectuant la division euclidienne de $n$ par $m$, on a l'égalité
+\[ n=qm+r \quad\text{avec}\quad 0\leqslant r<m. \]
+Alors $r=n-qm$ est un multiple commun à $a$ et $b$, positif ou nul et strictement inférieur à $m$. Par définition de $m$, on en déduit $r=0$, et donc $n=qm$ est un multiple de $m$.
+\end{itemize}
+Unicité : s'il existe deux entiers naturels $m$ et $m'$ vérifiant $(\ast)$, alors, comme dans le cas du PGCD, on a $m\mid m'$ et $m'\mid m$, puis $m=m'$.
+
+En détail : comme $m'\mid m'$, l'équivalence $(\ast)$ vérifiée par $m'$ donne $a\mid m'$ et $b\mid m'$, puis l'équivalence vérifiée par $m$ donne $m\mid m'$. En échangeant les rôles de $m$ et $m'$, on obtient $m'\mid m$. \etapeajoutee
 \finpreuve
 
-% [R100]
-\preuve{Proposition~\ref{e:R100} (hors programme PTSI et PT)}{R100}
+% [R89]
+\preuve{Propriété~\ref{e:R89}}{R89}
+Posons $m=a\vee b$. C'est un multiple de $a$ et $b$, donc $km$ est un multiple de $ka$ et $kb$.
+
+Soit $n$ un multiple de $ka$ et $kb$. C'est en particulier un multiple de $k$, et l'on peut donc écrire $n=kc$, avec $c\in\N$. On a donc $ka\mid kc$ et $kb\mid kc$, avec $k\neq 0$, ce qui prouve que $c$ est un multiple commun à $a$ et $b$. Ainsi, $c$ est un multiple de $m=a\vee b$. Par suite, $n=kc$ est un multiple de $km$.
+
+Donc $(ka)\vee(kb)=km=k(a\vee b)$.
+\finpreuve
+
+% [R92]
+\preuve{Proposition~\ref{e:R92}}{R92}
 Supposons $a\wedge b=1$. Tout d'abord, $ab$ est un multiple de $a$ et $b$. Il reste à montrer que
-\[\forall n\in\Z\quad (a\mid n\ \text{et}\ b\mid n)\implies ab\mid n.\]
-Soit $n$ un multiple de $a$ et $b$. Alors il existe $k\in\Z$ tel que $n=ka$, et $b$ divise donc $ka$. Comme il est premier avec $a$, il divise $k$. En écrivant $k=k'b$, on obtient $n=k'(ab)$.
+\[ \forall n\in\N,\quad (a\mid n \text{ et } b\mid n)\implies ab\mid n. \]
+Soit $n$ un multiple de $a$ et $b$. Alors il existe $k\in\N$ tel que $n=ka$, et $b$ divise donc $ka$. Comme il est premier avec $a$, il divise $k$ (lemme de Gauss~\ref{e:R67}). En écrivant $k=k'b$, on obtient $n=k'(ab)$. Ainsi $ab=a\vee b$ (théorème~\ref{e:R87}).
+
+Pour $n\in\Z$, il suffit d'appliquer ce résultat à $\lvert n\rvert$. \etapeajoutee
 \finpreuve
 
-% [R101]
-\preuve{Proposition~\ref{e:R101}}{R101}
-\textit{Première preuve (hors programme PTSI et PT).} On a $d=a\wedge b\neq0$. Ainsi, on peut écrire $a=da'$ et $b=db'$ avec $a'\wedge b'=1$. On a alors
-\[\begin{aligned}
-ab=d^2a'b'&=d^2(a'\vee b')&&\text{(d'après la proposition~\ref{e:R100})}\\
-&=d\,\big((da')\vee(db')\big)&&\text{(d'après le résultat~\ref{e:R51})}\\
+% [R94]
+\preuve{Théorème~\ref{e:R94} (démonstration hors programme PTSI et PT)}{R94}
+% [R94]
+\textbf{Première preuve.} On a $d=a\wedge b\neq 0$. Ainsi, on peut écrire $a=da'$ et $b=db'$ avec $a'\wedge b'=1$ (proposition~\ref{e:R61}). On a alors
+\[ \begin{aligned}
+ab&=d^2a'b'\\
+&=d^2\,(a'\vee b') && \text{(proposition~\ref{e:R92})}\\
+&=d\,\big((da')\vee(db')\big) && \text{(propriété~\ref{e:R89})}\\
 &=d\,(a\vee b).
-\end{aligned}\]
+\end{aligned} \]
 
-\textit{Deuxième preuve.} On utilise la décomposition en facteurs premiers, étudiée dans la partie IV (voir le résultat~\ref{e:R139}). Si
-\[a=\prod_{i=1}^{r}p_i^{\alpha_i}\quad\text{et}\quad b=\prod_{i=1}^{r}p_i^{\beta_i},\]
-où $p_1,\dots,p_r$ sont des nombres premiers distincts, alors
-\[a\wedge b=\prod_{i=1}^{r}p_i^{\min(\alpha_i,\beta_i)}\quad\text{et}\quad a\vee b=\prod_{i=1}^{r}p_i^{\max(\alpha_i,\beta_i)}.\]
-Or, pour tout couple d'entiers $(\alpha,\beta)$, on a $\max(\alpha,\beta)+\min(\alpha,\beta)=\alpha+\beta$. On retrouve donc la formule $(a\wedge b)(a\vee b)=ab$.
-\finpreuve
+% [R95]
+\textbf{Deuxième preuve.} Posons $d=a\wedge b$ et $m=\dfrac{ab}{d}$, avec ici $a>0$ et $b>0$. On écrit $a=da'$ et $b=db'$, avec $a'\wedge b'=1$. Alors $ab=d^2a'b'$, et donc $m=da'b'$. Ainsi $m=ab'=a'b$ est un multiple de $a$ et de $b$.
 
-% [R102]
-\preuve{Proposition~\ref{e:R102} (hors programme PTSI et PT)}{R102}
-Posons $d=a\wedge b$ et $m=\dfrac{|ab|}{a\wedge b}$. Si $a=0$ ou $b=0$, les deux membres de la formule sont nuls, avec la convention adoptée pour le PPCM lorsque l'un des entiers est nul. Pour simplifier, on suppose ensuite $a>0$ et $b>0$. On écrit $a=da'$ et $b=db'$. Alors $ab=d^2a'b'$ et donc $m=da'b'$. Ainsi $m=ab'=a'b$ est un multiple de $a$ et de $b$.
+Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$, alors $n=ka=\ell b$, donc $kda'=\ell db'$ et $ka'=\ell b'$. Or $a'\wedge b'=1$ et $a'\mid \ell b'$, donc $a'\mid\ell$ (lemme de Gauss~\ref{e:R67}). Donc $a'b\mid\ell b$, et ainsi $m=a'b\mid\ell b=n$.
 
-Il reste à montrer que c'est le plus petit multiple. Si $n$ est un autre multiple de $a$ et de $b$, alors $n=ka=k'b$, donc $kda'=k'db'$ et $ka'=k'b'$. Or $a'\wedge b'=1$ et $a'\mid k'b'$, donc $a'\mid k'$. Donc $a'b\mid k'b$, et ainsi $m=a'b\mid k'b=n$.
+% [R94]
+\textbf{Cas des entiers relatifs.} Si $a$ et $b$ sont non nuls, alors $a\wedge b=\lvert a\rvert\wedge\lvert b\rvert$ et $a\vee b=\lvert a\rvert\vee\lvert b\rvert$ ; d'après ce qui précède, leur produit vaut $\lvert a\rvert\,\lvert b\rvert=\lvert ab\rvert$. Si $a=0$ ou $b=0$, alors $a\vee b=0$, et les deux membres sont nuls. \etapeajoutee
 \finpreuve

@@ -1,400 +1,575 @@
-# Partie I : lignes du tableau
+# Dossier de la partie I
 
-| R1 | Divisibilité dans ℕ : b divise a, diviseur, multiple (k ∈ ℕ) | définition | L1:p2 | I.A.1 | garder L1 ; version du programme PTSI |
-| R2 | Notations : ensemble des diviseurs naturels de a ∈ ℕ ; ensemble bℕ des multiples | notation | L1:p2 | I.A.1 | garder L1 ; écrire 𝒟_ℕ(a) (voir notations.md) |
-| R3 | 1 divise tous les entiers naturels et n'est divisible que par 1 ; 0 multiple de tous, diviseur que de lui-même | remarque | L1:p2 | I.A.1 | garder L1 |
-| R4 | a naturel non nul et b divise a : b ≤ a (avec justification) ; nombre fini de diviseurs ; 𝒟_ℕ(0) = ℕ infini | propriété + preuve | L1:p2,L2:p3,L4:p7 | I.A.1 | mixte : hypothèse a ≠ 0 de L1, énoncé dans ℕ* et mise en garde de L2 (faux dans ℕ : 1 divise 0) ; L4 p7 le rappelle sans preuve |
-| R5 | Divisibilité dans ℤ : b divise a, diviseur, multiple (k ∈ ℤ) | définition | L2:p2,L4:p1 | I.A.2 | mixte (énoncés identiques ; cofacteur k, noté q dans L4) ; ligne séparée de R1 (cadre différent) |
-| R6 | Notations 𝒟(a) pour a ∈ ℤ et bℤ | notation | L2:p2 | I.A.2 | garder L2 |
-| R7 | 1 et -1 divisent tous les entiers et ne sont divisibles que par 1 et -1 ; 0 multiple de tous, diviseur que de lui-même | remarque | L2:p2,L4:p1 | I.A.2 | mixte ; L4 donne « a divise 0 », « 1 divise a » et « si a divise 1 alors a = 1 ou a = -1 » |
-| R8 | Exemples de divisibilité : 7 divise 21, 6 divise 48, a est pair si et seulement si 2 divise a | exemple | L4:p1 | I.A.2 | garder L4 |
-| R9 | a non nul et b divise a : valeur absolue de b ≤ valeur absolue de a (avec justification) ; nombre fini de diviseurs ; 𝒟(0) = ℤ infini | propriété + preuve | L2:p2 | I.A.2 | garder L2 ; ligne séparée de R4 |
-| R10 | On peut se limiter à ℕ : un entier et son opposé ont les mêmes diviseurs et les mêmes multiples | remarque | L2:p3,6 | I.A.2 | garder L2 |
-| R11 | Transitivité de la divisibilité | propriété | L1:p2,L4:p1 | I.A.3 | mixte : énoncé pour a, b, c ∈ ℤ (L4), cadre ℕ dans L1 ; pas de preuve dans les sources |
-| R12 | a divise b et b divise a équivaut à égalité des valeurs absolues ; entiers associés | proposition + définition + preuve | L2:p2,19,L4:p1 | I.A.3 | garder L2 (équivalence) ; L4 ne donne que le sens direct (b = a ou b = -a) ; principe de démonstration donné |
-| R13 | La divisibilité est une relation d'ordre sur ℕ, pas sur ℤ | remarque | L2:p3 | I.A.3 | garder L2 ; retirer les renvois à des exemples d'autres chapitres du livre |
-| R14 | d diviseur commun à a et b : d divise au + bv | proposition + preuve | L2:p3,19 | I.A.3 | garder L2 ; énoncé à compléter : introduire d ∈ ℤ |
-| R15 | a divise b et a divise c entraînent a divise b + c | propriété | L4:p1 | I.A.3 | garder L4 ; cas particulier de R14, gardé à part ; pas de preuve dans la source ; énoncé à compléter : a, b, c ∈ ℤ |
-| R16 | n non nul : bn divise an équivaut à b divise a | proposition + preuve | L2:p3,19 | I.A.3 | garder L2 ; énoncé : n entier non nul, preuve écrite pour n ∈ ℕ* (ERREUR signalée) |
-| R17 | Théorème de la division euclidienne dans ℕ ; quotient et reste | théorème + définition + preuve | L1:p3,8 | I.B.1 | garder L1 ; version du programme PTSI ; principe de démonstration donné |
-| R18 | a ∈ ℕ, b ∈ ℕ* : le quotient est la partie entière de a/b (avec justification) | remarque | L1:p3 | I.B.1 | garder L1 |
-| R19 | Théorème de la division euclidienne dans ℤ (a ∈ ℤ, b ∈ ℕ*) ; quotient et reste | théorème + définition + preuve | L2:p3,19,L4:p1-2 | I.B.2 | mixte (énoncés identiques) ; ligne séparée de R17 ; principe de démonstration donné (L2) ; deux preuves : première L2 p19, deuxième L4 p2 (existence rédigée seulement pour a ≥ 0, unicité par encadrement de q - q'), incomplétude signalée |
-| R20 | Division euclidienne posée de 6789 par 34 : 6789 = 34 × 199 + 23 | exemple | L4:p2 | I.B.2 | garder L4 |
-| R21 | Division posée de 6789 par 34 et schéma dividende, diviseur, quotient, reste | figure | L4:p2 | I.B.2 | figure à extraire, dans l'exemple R20 (Annexe B) |
-| R22 | a ∈ ℤ, b ∈ ℕ* : le quotient est la partie entière de a/b (avec justification) | remarque | L2:p3 | I.B.2 | garder L2 |
-| R23 | Si a ∈ ℕ et b ∈ ℕ*, le quotient est un entier naturel | remarque | L2:p3 | I.B.2 | garder L2 |
-| R24 | a ∈ ℕ, b ∈ ℕ* : b divise a si et seulement si le reste est nul | proposition + preuve | L1:p3,8 | I.B.3 | garder L1 |
-| R25 | a ∈ ℤ, b ∈ ℕ* : b divise a si et seulement si le reste est nul | proposition + preuve | L2:p3,19,L4:p2 | I.B.3 | mixte ; ligne séparée de R24 (cadre différent) ; L4 l'énonce sans preuve détaillée |
+## Plan
 
-# Passages sources
+I. Divisibilité et division euclidienne
+  A. Divisibilité
+    1. Définition et notations
+    2. Premières propriétés
+    3. Divisibilité et ordre
+  B. Division euclidienne
+    1. Théorème de la division euclidienne
+    2. Quotient, reste et divisibilité
+II. PGCD et algorithme d'Euclide
+III. Théorèmes de Bézout et de Gauss, PPCM
+IV. Nombres premiers
+V. Congruences
 
-## L1 p. 2
-Arithmétique dans $\mathbb{N}$ (chapitre 18)
+## Notations
 
-I Divisibilité dans $\mathbb{N}$
+| contexte | rôle | notation | variantes renommées |
+| --|---|---|---|
+| global | b divise a | $b \mid a$ | |
+| global | ensemble des diviseurs de a | $\mathcal{D}(a)$ | div(a) |
+| global | ensemble des multiples de b | $b\mathbb{N}$ dans N, $b\mathbb{Z}$ dans Z | |
+| global | quotient de la division euclidienne | $q$ | |
+| global | reste de la division euclidienne | $r$ | |
+| global | partie entière de x | $\lfloor x \rfloor$ | |
+| global | PGCD de a et b | $a \wedge b$ | pgcd(a, b), gcd(a, b) |
+| global | PPCM de a et b | $a \vee b$ | ppcm(a, b) |
+| global | intervalle d'entiers | $\llbracket 1, n \rrbracket$ | [1, n] pour des entiers |
+| global | ensemble des nombres premiers | $\mathcal{P}$ | P |
+| global | nombre premier | $p$ | |
 
-1 Diviseurs, multiples
+## Décisions
 
-**Définition 1**
-Étant donné deux entiers naturels $a$ et $b$, on dit que $b$ **divise** $a$, et l'on note $b \mid a$, s'il existe $k \in \mathbb{N}$ tel que $a = kb$.
-On dit aussi que $b$ est un **diviseur** de $a$, ou que $a$ est un **multiple** de $b$.
+| id | parties | notions | décision |
+|---|---|---|---|
+| D1 | toutes | - | L2 traite des polynômes : rien n'en est repris, sauf la phrase sur les entiers citée en R137. Aucun énoncé sur les polynômes dans le cours |
+| D2 | toutes | - | Hors programme : le programme PTSI se limite à N (divisibilité, division euclidienne, PGCD, PPCM, algorithme d'Euclide, nombres premiers, décomposition). Extension à Z, caractérisations par la divisibilité, Bézout, Gauss, valuations, congruences et Fermat le dépassent. Suivre la colonne décision du tableau |
+| D3 | I | R1,R2,R16,R17 | Énoncer d'abord dans N (programme), puis l'extension à Z |
+| D13 | toutes | - | Les renvois des sources à des pages, propositions et exemples numérotés sont remplacés par des renvois internes au cours |
 
-**Notations**
-- L'ensemble des diviseurs de $a \in \mathbb{N}$ sera noté $\mathcal{D}(a)$.
-- L'ensemble des multiples de $b \in \mathbb{N}$ sera noté $b\mathbb{N} = \{ bq \mid q \in \mathbb{N} \}$.
+## Figures à insérer dans cette partie (toutes)
 
-**Remarques**
-- $1$ divise tous les entiers, mais n'est divisible que par $1$.
-- $0$ est un multiple de tous les entiers, mais n'est diviseur que de lui-même.
-- **Transitivité de la divisibilité.** Étant donné trois entiers $a$, $b$ et $c$, on a :
-  $$(a \mid b \quad\text{et}\quad b \mid c) \implies a \mid c.$$
-- Si $a$ est un entier naturel non nul et si $b$ divise $a$, alors $b \leqslant a$. En effet, il existe un entier naturel $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $k \geqslant 1$.
-  Les diviseurs d'un entier non nul sont donc en nombre fini (alors que $\mathcal{D}(0) = \mathbb{N}$ est infini).
+| image | ce qu'elle montre | notion |
+|---|---|---|
+| ch_arithmetique-p2-1.jpg | division posée de 6789 par 34 (quotient 199, reste 23) et schéma dividende, diviseur, quotient, reste | R19 |
 
-## L1 p. 3
-2 Division euclidienne sur $\mathbb{N}$
+## Programme officiel (pour latex/attendus.tex)
 
-**Théorème 1**
-Soit $a$ un entier naturel et $b$ un entier naturel *non nul*. Il existe un unique couple d'entiers naturels $(q, r)$ tel que :
-$$a = bq + r \quad\text{et}\quad 0 \leqslant r < b. \qquad (*)$$
-- $q$ est appelé **quotient de la division euclidienne** de $a$ par $b$,
-- $r$ est appelé **reste de la division euclidienne** de $a$ par $b$.
+## Programme PTSI (lignes 312-316)
 
-Démonstration page 658
+```
+Cette section regroupe les différents points de vocabulaire, notations, outils et raisonnements nécessaires aux étudiants
+pour la conception et la rédaction efficace d’une démonstration mathématique. Ces notions doivent être introduites de
+manière progressive. Leur acquisition est un objectif pour la fin du premier semestre.
+Le programme se limite strictement aux notions de base figurant ci-dessous. Toute étude systématique de la logique, de la
+théorie des ensembles ou de l’arithmétique est hors programme.
+```
 
-**Principe de démonstration.** On peut procéder par analyse-synthèse : si le couple $(q, r)$ convient, alors $q$ est le plus grand entier $n$ tel que $bn \leqslant a$ et $r = a - bq$. On vérifie alors qu'un tel couple existe et convient.
+## Programme PTSI (lignes 349-368)
 
-**Remarque** Si $q$ désigne le quotient de la division euclidienne de $a$ par $b \in \mathbb{N}^*$, on a $bq \leqslant a < bq + b$, c'est-à-dire $q \leqslant \dfrac{a}{b} < q + 1$. Donc $q = \left\lfloor \dfrac{a}{b} \right\rfloor$ où $\lfloor x \rfloor$ est la partie entière de $x$.
+```
+C ONTENUS                                                  C APACITÉS & C OMMENTAIRES
 
-**Proposition 2**
-Étant donné $a \in \mathbb{N}$ et $b \in \mathbb{N}^*$, on a $b \mid a$ si, et seulement si, le reste de la division euclidienne de $a$ par $b$ est nul.
-Démonstration page 658
 
-II PGCD, PPCM
+c) Ensembles de nombres usuels
 
-1 Définitions
+Entiers naturels, divisibilité dans N, diviseurs, multiples.
+Théorème de la division euclidienne.
+PGCD de deux entiers naturels dont l’un au moins est               Le PGCD de a et b est défini comme étant le plus grand
+non nul.                                                           élément (pour l’ordre naturel dans N) de l’ensemble des
+                                                                   diviseurs communs à a et b.
+PPCM.
+Algorithme d’Euclide.
+Nombre premier.
+L’ensemble des nombres premiers est infini.
+Existence et unicité de la décomposition d’un entier na-           La démonstration est hors programme.
+turel non nul en produit de nombres premiers.                      Application au calcul du PGCD et du PPCM.
+Entiers relatifs, nombres décimaux, rationnels, réels, irra-       La construction des ensembles de nombres usuels, en
+tionnels.                                                          particulier celle de R, est hors programme.
 
-Soit $a$ et $b$ deux entiers naturels non tous les deux nuls.
-L'ensemble des diviseurs communs à $a$ et $b$ est une partie de $\mathbb{N}$, non vide puisqu'elle contient $1$, et majorée, par exemple, par $\max(a,b)$ (et même par $\min(a,b)$, si $a$ et $b$ sont tous les deux non nuls). Elle possède donc un plus grand élément, supérieur ou égal à $1$.
+d) Applications
+```
 
-**Définition 2**
-Soit $a$ et $b$ deux entiers naturels *non tous les deux nuls*.
-Le **PGCD** de $a$ et $b$, noté $a \wedge b$, est le plus grand des diviseurs communs à $a$ et $b$.
+## Cadre des sources (hypothèses valables dans toute la zone)
 
-**Remarque**
-Deux entiers non tous les deux nuls ont toujours un PGCD supérieur ou égal à $1$.
+| zone | cadre |
+|---|---|
+| L1:l15-414 | a, b, n, k sont des entiers naturels, D(a) est l'ensemble des diviseurs naturels de a |
+| L3:l27-127 | a et b sont des entiers relatifs, D(a) est l'ensemble des diviseurs relatifs de a |
 
-**Ex. 1.** L'ensemble des diviseurs de $12$ est $\{1,2,3,4,6,12\}$ et celui de $15$ est $\{1,3,5,15\}$, donc $1$ et $3$ sont les seuls diviseurs communs à $12$ et $15$ et le plus grand d'entre eux est $3$ donc $12 \wedge 15 = 3$.
+## Énoncés des autres parties (pour les renvois)
 
-**Ex. 2.** Si $a$ est un entier naturel non nul, on a $a \wedge 0 = a$ puisque $a$ est le plus grand diviseur de $a$ et qu'il divise également $0$.
+R23 Existence du plus grand diviseur commun
+R28 PGCD de a et 0, de a et 1, de a et ka
+R30 Lemme d'Euclide pour le calcul : si a = bq + r, le PGCD de a
+R33 Terminaison de l'algorithme d'Euclide
+R34 Le PGCD est le dernier reste non nul
+R39 Les diviseurs communs de a et b sont les diviseurs du PGCD,
+R44 PGCD de ka et kb
+R47 Caractérisation du PGCD de deux entiers relatifs
+R48 Coefficients de Bézout, existence
+R57 Les diviseurs d'entiers premiers entre eux sont premiers ent
+R58 Identité de Bézout, caractérisation des entiers premiers ent
+R61 Écriture a = da' et b = db' avec a' et b' premiers entre eux
+R63 Réciproque : si a = ka' et b = kb' avec a' et b' premiers en
+R64 Un entier premier avec b et c est premier avec bc
+R65 Un entier est premier avec un produit si et seulement s'il l
+R66 Puissances d'entiers premiers entre eux
+R67 Lemme de Gauss
+R69 Forme irréductible d'un rationnel, existence et unicité
+R70 L'équation ax + by = c a des solutions entières si et seulem
+R71 Ensemble des solutions entières de ax + by = c
+R75 Existence du PGCD d'une famille
+R77 Les diviseurs communs d'une famille sont les diviseurs de so
+R78 Calcul du PGCD d'une famille de proche en proche
+R79 Relation de Bézout pour une famille
+R83 Identité de Bézout pour une famille
+R84 Existence du plus petit multiple commun strictement positif
+R87 Les multiples communs de a et b sont les multiples du PPCM,
+R89 PPCM de ka et kb
+R92 Si a et b sont premiers entre eux, leur PPCM est ab et ab di
+R94 Produit du PGCD et du PPCM
+R100 Tout entier supérieur ou égal à 2 a un diviseur premier
+R101 Tout entier supérieur ou égal à 2 est un produit de nombres
+R102 L'ensemble des nombres premiers est infini
+R105 Un entier non premier a un facteur premier inférieur ou égal
+R109 Un nombre premier est premier avec tout entier qu'il ne divi
+R111 Lemme d'Euclide : un nombre premier divise un produit si et
+R115 La racine carrée d'un nombre premier est irrationnelle
+R116 Décomposition en facteurs premiers, existence et unicité
+R123 Diviseurs d'un entier dont on connaît la décomposition
+R124 Nombre de diviseurs d'un entier
+R125 Divisibilité lue sur les exposants
+R126 PGCD et PPCM lus sur les exposants
+R132 Caractérisation de la valuation : n = p^k q avec q premier a
+R134 Les exposants de la décomposition sont les valuations
+R135 Décomposition écrite comme produit sur tous les nombres prem
+R136 Valuation d'un produit
+R138 Divisibilité et valuations
+R139 Valuations du PGCD et du PPCM
+R141 n divise a si et seulement si a est congru à 0
+R142 La congruence est une relation d'équivalence, classes de con
+R143 Il existe exactement n classes modulo n
+R146 Compatibilité avec l'addition et la multiplication
+R148 Compatibilité avec les puissances
+R149 Critère de divisibilité par 9
+R151 Critère de divisibilité par 3
+R155 a a un inverse modulo n si et seulement si a et n sont premi
+R157 Résolution de ax ≡ c avec un inverse de a, solution unique m
+R159 L'équation ax ≡ b modulo n a des solutions si et seulement s
+R160 Solutions de ax ≡ b modulo n, nombre de classes
+R163 p divise les coefficients binomiaux de p et k, k entre 1 et
+R165 Puissance p d'une somme modulo p
+R166 Petit théorème de Fermat
+R167 Fermat quand p ne divise pas a : a puissance p - 1 congru à
 
-## L1 p. 8
-Démonstrations
+## Erreurs des sources déjà repérées
 
-**Théorème 1** Soit $A = \{ n \in \mathbb{N} : bn \leqslant a \}$.
+ERREUR | R17 | - | L3 p.19 | abs(a) b ≤ -abs(a) ≤ a, pour montrer que A n'est pas vide | -abs(a) b ≤ -abs(a) ≤ a | signe moins oublié ; faux pour a = 1, b = 1
 
-**Unicité.** Soit $(q,r) \in \mathbb{N}^2$ tel que $a = bq + r$ et $0 \leqslant r < b$. Alors $bq \leqslant a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n \geqslant q+1$ :
-$$a < bq + b = b(q+1) \leqslant nb \quad\text{donc}\quad n \notin A.$$
-Ainsi, $q$ est le plus grand élément de $A$, ce qui prouve son unicité. Alors $r = a - bq$ est aussi unique.
+## Lignes du tableau
 
-**Existence.** L'ensemble $A$ est une partie de $\mathbb{N}$ non vide et majorée. En effet, puisque $b \geqslant 1$ et $a \geqslant 0$, on a $ab \geqslant a$ et ainsi :
-- $0 \in A$ car $a \geqslant 0$, donc $A$ est non vide ;
-- $(1+a)b > ab \geqslant a$, donc :
-  $$\forall n \in \mathbb{N} \quad n \geqslant 1 + a \implies bn > a \implies n \notin A,$$
-  ce qui prouve que $A$ est majorée par $1 + a$.
+| id | notion | nature | sources | place | décision |
+|---|---|---|---|---|---|
+| R1 | Divisibilité dans N, diviseur, multiple | définition | L1:l20-24 | I.A.1 | garder L1 |
+| R2 | Divisibilité dans Z | définition | L3:l32-36,L4:l28-34 | I.A.1 | mixte ; HP PT/PTSI |
+| R3 | Ensembles des diviseurs D(a) et des multiples bN (et bZ) | définition | L1:l26-30,L3:l38-42 | I.A.1 | mixte |
+| R4 | Exemples de divisibilité, nombres pairs | exemple | L4:l36-38 | I.A.1 | garder L4 |
+| R5 | Diviseurs et multiples de 1 et de -1 | propriété | L1:l32-34,L3:l44-46,L4:l40,L4:l42 | I.A.2 | mixte, dans N puis dans Z |
+| R6 | 0 est multiple de tous les entiers et ne divise que lui-même | propriété | L1:l36,L3:l48,L4:l40 | I.A.2 | mixte |
+| R7 | Transitivité de la divisibilité | propriété | L1:l38-42,L4:l46 | I.A.2 | à compléter : preuve (absente des sources) |
+| R8 | Un diviseur commun de a et b divise au + bv, en particulier a + b | propriété + preuve | L3:l79-87,L3:l1007-1009,L4:l48 | I.A.2 | mixte |
+| R9 | Simplification : bn divise an si et seulement si b divise a, n non nul | propriété + preuve | L3:l79-81,l89-95,L3:l1011-1013 | I.A.2 | garder L3 |
+| R10 | Divisibilité mutuelle dans Z, entiers associés | proposition + preuve | L3:l54-58,L3:l62,L3:l995-1005,L4:l44 | I.A.2 | mixte ; HP PT/PTSI |
+| R11 | On peut se limiter à N : un entier et son opposé ont mêmes diviseurs et mêmes multiples | remarque | L3:l69 | I.A.2 | garder L3 |
+| R12 | Un diviseur d'un entier non nul est majoré par lui (valeurs absolues dans Z) | propriété + preuve | L1:l44,L3:l50 | I.A.3 | mixte |
+| R13 | Un entier non nul a un nombre fini de diviseurs, 0 en a une infinité | remarque | L1:l46,L3:l52 | I.A.3 | mixte |
+| R14 | Divisibilité et ordre naturel sur N*, faux pour 0 | mise en garde | L3:l71-77 | I.A.3 | garder L3 |
+| R15 | La divisibilité est une relation d'ordre sur N, pas sur Z | remarque | L3:l65-67 | I.A.3 | à compléter : justification sur N et contre-exemple dans Z (les exemples cités sont hors des sources) |
+| R16 | Division euclidienne dans N, quotient et reste | théorème + preuve | L1:l51-63,L1:l67,L1:l311-341,L4:l75-85 | I.B.1 | garder L1 |
+| R17 | Division euclidienne dans Z par un entier naturel non nul | théorème + preuve | L3:l99-111,L3:l115,L3:l1015-1043,L4:l50-59 | I.B.1 | garder L3 ; HP PT/PTSI |
+| R18 | Unicité de la division euclidienne par encadrement de r' - r | preuve | L4:l87 | I.B.1 | autre preuve de R17, partie unicité (vaut aussi pour R16) |
+| R19 | Division posée de 6789 par 34 | exemple | L4:l63-73,L4:l73 | I.B.1 | garder L4 |
+| R20 | Quotient égal à la partie entière de a/b | propriété + preuve | L1:l69,L3:l117-119 | I.B.2 | mixte |
+| R21 | Le quotient est naturel quand a est naturel | remarque | L3:l121 | I.B.2 | garder L3 |
+| R22 | b divise a si et seulement si le reste de la division de a par b est nul | proposition + preuve | L1:l71-75,L1:l343-349,L3:l123-127,L3:l1045-1051,L4:l61 | I.B.2 | mixte |
 
-Donc $A$ admet un plus grand élément $q$ qui vérifie alors :
-- $bq \leqslant a$ puisque $q \in A$,
-- $b(q+1) > a$ puisque $q + 1 \notin A$.
+# Extraits des sources
 
-En posant $r = a - bq$, on a alors $a = bq + r$ et $0 \leqslant r < b(q+1) - bq = b$.
+## L1 p. 1, lignes 12-83
+2 Décomposition en produit de facteurs premiers 655
+Exercices 660
 
-**Proposition 2** Notons $q$ et $r$ le quotient et le reste de la division euclidienne de $a$ par $b$.
-- Si $r = 0$, alors $a = bq$ et donc $b \mid a$.
-- Réciproquement, si $b \mid a$, alors on a $a = bk + 0$ avec $k \in \mathbb{N}$ et $0 \leqslant 0 < b$. L'unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
+<!-- p. 2 -->
+### I Divisibilité dans IN
 
-On a donc l'équivalence $b \mid a \iff r = 0$.
-
-**Lemme 3** L'entier $b$ est non nul donc $a \wedge b = \max (\mathcal{D}(a) \cap \mathcal{D}(b))$ et $b \wedge r = \max (\mathcal{D}(b) \cap \mathcal{D}(r))$ existent.
-La relation $a = bq + r$ montre que tout diviseur commun à $b$ et $r$ est un diviseur de $a$ (et de $b$) donc $\mathcal{D}(b) \cap \mathcal{D}(r) \subset \mathcal{D}(a) \cap \mathcal{D}(b)$.
-L'inclusion réciproque provient de même de la relation $r = a - bq$.
-
-**Proposition 4** Pour tout $n \geqslant 2$, on note $\mathcal{H}_n$ la propriété « $n$ est un produit de nombres premiers ».
-**Initialisation** $\mathcal{H}_2$ est vérifiée car $2$ est un nombre premier.
-**Hérédité** Soit $n \geqslant 3$ tel que $H_k$ soit vérifiée pour tout $k \in [\![2, n-1]\!]$.
-Si $n$ est un nombre premier, comme pour l'initialisation, il n'y a rien à faire.
-Sinon, il existe $(a,b) \in [\![2, n-1]\!]^2$ tel que $n = ab$. Par hypothèse de récurrence forte, $a$ et $b$ sont des produits de nombres premiers donc $n$ l'est aussi.
-
-**Proposition 5** Si $n$ est un entier naturel, l'entier $N = n! + 1$ admet un diviseur premier $p$ (éventuellement lui-même). Si $p \leqslant n$, alors $p$ divise $N$ et $n!$ et donc leur différence $1$, ce qui est impossible. Donc $p > n$.
-On a montré que, pour tout entier $n$, il existe un nombre premier $p$ strictement supérieur à $n$, ce qui prouve que l'ensemble des nombres premiers est non majoré, donc infini.
-
-## L2 p. 2
-Arithmétique dans $\mathbb{Z}$ — 17
-
-[FIGURE p.2 : pastille décorative portant le numéro de chapitre « 17 »]
-
-## I Divisibilité dans $\mathbb{Z}$
 ### 1 Diviseurs, multiples
 
-**Définition 1.** Étant donné deux entiers relatifs $a$ et $b$, on dit que $b$ **divise** $a$, et l’on note $b \mid a$, s’il existe $k\in\mathbb{Z}$ tel que $a = kb$.
-On dit aussi que $b$ est un **diviseur** de $a$, ou que $a$ est un **multiple** de $b$.
+### Définition 1
 
-**Notations**
-- L’ensemble des diviseurs de $a\in\mathbb{Z}$ est noté $\mathcal{D}(a)$.
-- L’ensemble des multiples de $b\in\mathbb{Z}$ est noté $b\mathbb{Z} = \{bq \mid q\in\mathbb{Z}\}$.
+Étant donné deux entiers naturels $a$ et $b$, on dit que $b$ divise $a$, et l'on note $b \mid a$, s'il existe $k \in \mathbb{N}$ tel que $a = kb$.
 
-**Remarques**
-- $1$ et $-1$ divisent tous les entiers, mais ne sont divisibles que par $1$ et $-1$.
-- $0$ est un multiple de tous les entiers, mais n’est diviseur que de lui-même.
-- Si $a$ est non nul et si $b$ divise $a$, alors $|b|\leqslant|a|$. En effet, il existe un entier $k$ tel que $a=kb$, et puisque $a\neq0$, on a $k\neq0$ donc $|k|\geqslant1$.
-  Les diviseurs d’un entier $a$ non nul sont donc en nombre fini (alors que $\mathcal{D}(0)=\mathbb{Z}$ est infini).
+On dit aussi que b est un diviseur de a, ou que a est un multiple de b.
 
-**Proposition 1.** Soit $(a,b)\in\mathbb{Z}^2$.
-On a $(a\mid b \text{ et } b\mid a) \iff |a|=|b|$. Deux tels entiers sont dits **associés**.
-*(Démonstration page 659)*
+### Notations
 
-*Principe de démonstration.* Deux entiers $k$ et $k'$ tels que $kk'=1$ sont égaux à $\pm1$.
+- L'ensemble des diviseurs de $a \in \mathbb{N}$ sera noté $\mathcal{D}(a)$.
 
-## L2 p. 3
-**Remarques**
-- La divisibilité est une relation d’ordre sur $\mathbb{N}$, mais pas sur $\mathbb{Z}$ (voir les exemples 55 de la page 50 et 2.25 de la page 56).
-- Pour tout ce qui concerne la divisibilité, on peut se limiter à $\mathbb{N}$ puisqu’un entier a les mêmes diviseurs et les mêmes multiples que son opposé.
-- La divisibilité sur $\mathbb{N}^*$ est liée à l’ordre naturel de $\mathbb{N}^*$ par la relation :
-  $$a\mid b \implies a\leqslant b.$$
-  Ce résultat est faux dans $\mathbb{N}$ puisque, par exemple, $1\mid0$.
+- L'ensemble des multiples de $b \in \mathbb{N}$ sera noté $b\mathbb{N} = \left\{ bq \mid q \in \mathbb{N} \right\}$.
 
-**Proposition 2.** Soit $(a,b)\in\mathbb{Z}^2$.
-- Si $(u,v)\in\mathbb{Z}^2$, alors : $$(d\mid a \text{ et } d\mid b) \implies d\mid au+bv.$$
-- Si $n$ est un entier *non nul*, alors : $$bn\mid an \iff b\mid a.$$
+### Remarques
 
-*(Démonstration page 659)*
+- 1 divise tous les entiers, mais n'est divisible que par 1.
 
-### 2 Division euclidienne sur $\mathbb{Z}$
+- 0 est un multiple de tous les entiers, mais n'est diviseur que de lui-même.
 
-**Théorème 3.** Soit $a$ un entier relatif et $b$ un entier naturel *non nul*. Il existe un unique couple d’entiers relatifs $(q,r)$ tel que :
-$$a=bq+r \quad\text{et}\quad 0\leqslant r<b. \qquad (*)$$
-- $q$ est appelé **quotient de la division euclidienne** de $a$ par $b$,
-- $r$ est appelé **reste de la division euclidienne** de $a$ par $b$.
+- Transitivité de la divisibilité. Étant donné trois entiers $a$, $b$ et $c$, on $a$ :
 
-*(Démonstration page 659)*
+$$
+(a \mid b \quad \text { et } \quad b \mid c) \implies a \mid c.
+$$
 
-*Principe de démonstration.* On peut procéder par analyse-synthèse : si le couple $(q,r)$ convient, alors $q$ est le plus grand entier $n$ tel que $nb\leqslant a$ et $r=a-bq$. On vérifie alors qu’un tel couple existe et convient.
+- Si $a$ est un entier naturel non nul et si $b$ divise $a$, alors $b \leqslant a$. En effet, il existe un entier naturel $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $k \geqslant 1$.
 
-**Remarques**
-- Si $q$ est le quotient de la division euclidienne de $a$ par $b\in\mathbb{N}^*$, on a $bq\leqslant a<bq+b$ c’est-à-dire $q\leqslant\dfrac{a}{b}<q+1$. Donc $q=\left\lfloor\dfrac{a}{b}\right\rfloor$ où $\lfloor x\rfloor$ désigne la partie entière de $x$.
-- Si $(a,b)\in\mathbb{N}\times\mathbb{N}^*$, le quotient de la division euclidienne de $a$ par $b$ est un entier naturel.
+Les diviseurs d'un entier non nul sont donc en nombre fini (alors que $\mathcal{D}(0) = \mathbb{N}$ est infini).
 
-**Proposition 4.** Étant donné $a\in\mathbb{Z}$ et $b\in\mathbb{N}^*$, on a $b\mid a$ si, et seulement si, le reste de la division euclidienne de $a$ par $b$ est nul.
-*(Démonstration page 659)*
+<!-- p. 3 -->
+### 2 Division euclidienne sur IN
 
-## L2 p. 6
-**Remarques**
-- Lorsque $b=0$, on n’effectue aucune division et le résultat obtenu est bien $a=a\wedge0$.
-- Lorsque $a<b$, la première division donne $a$ pour reste et l’algorithme commence donc par échanger $a$ et $b$. Par la suite, on a toujours $a>b$.
-- La terminaison de l’algorithme est assurée par le fait que la variable entière $b$ diminue strictement à chaque itération et donc finit par s’annuler.
-- Le PGCD est alors le dernier reste non nul.
+### Théorème 1
 
-### 4 Extension au cas des entiers relatifs
+Soit $a$ un entier naturel et $b$ un entier naturel non nul. Il existe un unique couple d'entiers naturels $(q,r)$ tel que :
 
-Les diviseurs et les multiples d’un entier $a$ sont les mêmes que ceux de $-a$. On peut donc étendre les définitions des PGCD aux entiers relatifs de la façon suivante.
+$$
+a = b q + r \quad \text { et } \quad 0 \leqslant r < b.\tag{*}
+$$
 
-**Définition 3.** Soit $a$ et $b$ deux entiers relatifs.
-Le PGCD de $a$ et $b$, noté $a\wedge b$, est le PGCD de $|a|$ et $|b|$.
+(*)
 
-On conserve de façon évidente le résultat fondamental suivant : si $a$ et $b$ sont deux entiers relatifs, leur PGCD est l’unique entier naturel $d$ tel que $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c’est-à-dire tel que $d$ divise $a$ et $b$ et :
-$$\forall n\in\mathbb{Z}\quad (n\mid a \text{ et } n\mid b)\implies n\mid d.$$
+- $q$ est appelé quotient de la division euclidienne de $a$ par $b$,
 
-### 5 Coefficients de Bézout
+- $r$ est appelé reste de la division euclidienne de $a$ par $b$.
 
-**Théorème 8.** Soit $a$ et $b$ deux entiers relatifs. Il existe des entiers relatifs $u$ et $v$ tels que :
-$$au+bv=a\wedge b.$$
-Un tel $(u,v)$ est appelé un couple de **coefficients de Bézout** de $a$ et $b$.
-*(Démonstration page 660)*
+Principe de démonstration. On peut procéder par analyse-synthèse : si le couple $(q, r)$ convient, alors q est le plus grand entier n tel que $bn \leqslant a$ et r = a - bq. On vérifie alors qu'un tel couple existe et convient.
 
-*Principe de démonstration.* Quitte à remplacer $a$ par $|a|$ et $b$ par $|b|$, il suffit de traiter le cas où $a$ et $b$ sont des entiers naturels. On démontre l’existence de $u$ et $v$ par une récurrence sur $b$ similaire à celle du théorème 6 de la page 644 : si $a=bq+r$ et si l’on dispose d’un couple $(u',v')$ tel que $bu'+rv'=d$, où $d=a\wedge b=b\wedge r$, alors on trouve facilement $u$ et $v$ tels que $au+bv=d$.
+Remarque Si $q$ désigne le quotient de la division euclidienne de $a$ par $b \in \mathbb{N}^*$, on a $bq \leqslant a < bq + b$, c'est-à-dire $q \leqslant \frac{a}{b} < q + 1$. Donc $q = \left\lfloor \frac{a}{b} \right\rfloor$ où $\lfloor x \rfloor$ est la partie entière de $x$.
 
-**Remarque.** Il n’y a pas unicité d’un tel couple de coefficients de Bézout. En effet, si $(u,v)$ est un tel couple, alors $(u-b,v+a)$ en est un autre car $a(u-b)+b(v+a)=d$.
+Proposition 2
 
-*(Exo 17.1)*
-#### Obtention des coefficients de Bézout par l’algorithme d’Euclide
+Étant donné $a \in \mathbb{N}$ et $b \in \mathbb{N}^*$, on a $b \mid a$ si, et seulement si, le reste de la division euclidienne de $a$ par $b$ est nul.
 
-Comme on l’a vu dans la démonstration précédente, lorsque l’on connaît un couple de coefficients de Bézout de $b$ et $r$, avec $a=bq+r$, on connaît un couple de coefficients de Bézout de $a$ et $b$.
-Dans l’algorithme d’Euclide, il suffit donc de remonter les calculs en partant de la fin.
+.Démonstration page 658.
 
-## L2 p. 19
+### II PGCD, PPCM
+
+### 1 Définitions
+
+Soit a et b deux entiers naturels non tous les deux nuls.
+
+L'ensemble des diviseurs communs à $a$ et $b$ est une partie de $\mathbb{N}$, non vide puisqu'elle contient 1, et majorée, par exemple, par $\max(a,b)$ (et même par $\min(a,b)$, si $a$ et $b$ sont tous les deux non nuls). Elle possède donc un plus grand élément, supérieur ou égal à 1.
+
+## L1 p. 7, lignes 303-357
+On peut utiliser la deuxième, même si seul l'un des deux nombres a une décomposition simple.
+
+Ex. 7. Calculons le PGCD de $a = 201387$ et $b = 3000$. La décomposition de $b$ en facteurs premiers est immédiate: $3000 = 2^{3} \times 3 \times 5^{3}$. Le PGCD recherché est donc de la forme $2^{\alpha} \times 3^{\beta} \times 5^{\gamma}$, avec $\alpha \leqslant 3$, $\beta \leqslant 1$ et $\gamma \leqslant 3$. Comme ni 2 ni 5 ne divisent $a$ mais que 3 le divise (la somme des chiffres est un multiple de 3), on en déduit $a \wedge b = 3$.
+
+<!-- p. 8 -->
 ## Démonstrations
 
-**Proposition 1**
-- Supposons $a\mid b$ et $b\mid a$. Il existe alors des entiers relatifs $k$ et $k'$ tels que $b=ka$ et $a=k'b$, ce qui donne $a=k'ka$.
-  - Si $a=0$, alors $b=k\,0=0$ et $|a|=|b|=0$.
-  - Si $a\neq0$, alors $k'k=1$. Comme $k$ et $k'$ sont des entiers relatifs, on en déduit $|k|=|k'|=1$, ce qui montre que $|a|=|b|$.
-- Si $|a|=|b|$, alors $a=b$ ou $a=-b$. Donc $a\mid b$ et $b\mid a$.
+Théorème 1 Soit $A = \{n \in \mathbb{N} : bn \leqslant a\}$.
 
-**Proposition 2**
-- Supposons que $d$ divise $a$ et $b$. Il existe donc deux entiers $k$ et $k'$ tels que $a=kd$ et $b=k'd$. Alors pour tout $(u,v)\in\mathbb{Z}^2$, on a $au+bv=(ku+k'v)d$, donc $d$ divise $au+bv$.
-- Soit $n\in\mathbb{N}^*$. Si $bn$ divise $an$, alors il existe un entier $k$ tel que $an=kbn$. En simplifiant par $n\neq0$, on obtient $a=kb$, donc $b$ divise $a$.
-  La réciproque est immédiate (et ne nécessite d’ailleurs pas l’hypothèse $n\neq0$).
+Unicité. Soit $(q,r)\in\mathbb{N}^{2}$ tel que $a=bq+r$ et $0\leqslant r<b$. Alors $bq\leqslant a$, ce qui prouve que q est dans A, et, pour tout $n\geqslant q+1$ :
 
-**Théorème 3** Soit $A=\{n\in\mathbb{Z} : nb\leqslant a\}$.
+$$
+a < b q + b = b (q + 1) \leqslant n b \quad \text { donc } \quad n \notin A.
+$$
 
-**Unicité.** Soit $(q,r)\in\mathbb{Z}^2$ tel que $a=bq+r$ et $0\leqslant r<b$. Alors $bq\leqslant a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n\geqslant q+1$ :
-$$a<bq+b=b(q+1)\leqslant nb\quad\text{donc}\quad n\notin A.$$
-Ainsi, $q$ est le plus grand élément de $A$, ce qui prouve son unicité. Alors $r=a-bq$ est aussi unique.
+Ainsi, q est le plus grand élément de A, ce qui prouve son unicité. Alors r = a - bq est aussi unique.
 
-**Existence.** L’ensemble $A$ est une partie de $\mathbb{Z}$ non vide et majorée. En effet, puisque $b\geqslant1$, on a $|a|b\geqslant|a|$ et ainsi :
-- $-|a|b\leqslant-|a|\leqslant a$, ce qui prouve que $A$ contient $-|a|$ donc est non vide,
-- $(1+|a|)b>|a|b\geqslant|a|\geqslant a$, donc :
-  $$\forall n\in\mathbb{Z}\quad n\geqslant1+|a|\implies nb>a\implies n\notin A,$$
-  ce qui prouve que $A$ est majorée par $1+|a|$.
+Existence. L'ensemble $A$ est une partie de IN non vide et majorée. En effet, puisque $b \geqslant 1$ et $a \geqslant 0$, on a $ab \geqslant a$ et ainsi :
 
-Donc $A$ admet un plus grand élément $q$ qui vérifie alors :
-- $qb\leqslant a$ puisque $q\in A$,
+- $0 \in A$ car $a \geqslant 0$, donc $A$ est non vide;
+
+- $(1 + a)b > ab \geqslant a$, donc :
+
+$$
+\forall n \in \mathbb {N} \quad n \geqslant 1 + a \Longrightarrow b n > a \Longrightarrow n \notin A,
+$$
+
+ce qui prouve que A est majorée par $1 + a$.
+
+Donc A admet un plus grand élément q qui vérifie alors :
+
+- $bq \leqslant a$ puisque $q \in A$,
+
+- $b(q+1) > a$ puisque $q + 1 \notin A$.
+
+En posant r = a - bq, on a alors $a = bq + r$ et $0 \leqslant r < b(q + 1) - bq = b$.
+
+Proposition 2 Notons q et r le quotient et le reste de la division euclidienne de a par b.
+
+- Si r = 0, alors a = bq et donc b | a.
+
+- Réciproquement, si $b \mid a$, alors on a $a = bk + 0$ avec $k \in \mathbb{N}$ et $0 \leqslant 0 < b$. L'unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
+
+On a donc l'équivalence $b \mid a \Longleftrightarrow r = 0$.
+
+Lemme 3 L'entier b est non nul donc $a \wedge b = \max \left( \mathcal{D}(a) \cap \mathcal{D}(b) \right)$ et $b \wedge r = \max \left( \mathcal{D}(b) \cap \mathcal{D}(r) \right)$ existent.
+
+La relation $a = bq + r$ montre que tout diviseur commun à b et r est un diviseur de a (et de b) donc $\mathcal{D}(b) \cap \mathcal{D}(r) \subset \mathcal{D}(a) \cap \mathcal{D}(b)$.
+
+L'inclusion réciproque provient de même de la relation $r = a - bq$.
+
+Proposition 4 Pour tout $n \geqslant 2$, on note $\mathcal{H}_{n}$ la propriété « $n$ est un produit de nombres premiers».
+
+## L3 p. 1, lignes 24-135
+3 Petit théorème de Fermat ..... 658
+Exercices ..... 665
+
+<!-- p. 2 -->
+### I Divisibilité dans Z
+
+### 1 Diviseurs, multiples
+
+### Définition 1
+
+Étant donné deux entiers relatifs $a$ et $b$, on dit que $b$ $\mathbf{divise}$ $a$, et l'on note $b \mid a$, s'il existe $k \in \mathbb{Z}$ tel que $a = kb$.
+
+On dit aussi que b est un diviseur de a, ou que a est un multiple de b.
+
+### Notations
+
+- L'ensemble des diviseurs de $a \in \mathbb{Z}$ est noté $\mathcal{D}(a)$.
+
+- L'ensemble des multiples de $b \in \mathbb{Z}$ est noté $b\mathbb{Z} = \{bq \mid q \in \mathbb{Z}\}$.
+
+### Remarques
+
+- 1 et -1 divisent tous les entiers, mais ne sont divisibles que par 1 et -1.
+
+- 0 est un multiple de tous les entiers, mais n'est diviseur que de lui-même.
+
+- Si $a$ est non nul et si $b$ divise $a$, alors $|b| \leqslant |a|$. En effet, il existe un entier $k$ tel que $a = kb$, et puisque $a \neq 0$, on a $k \neq 0$ donc $|k| \geqslant 1$.
+
+Les diviseurs d'un entier $a$ non nul sont donc en nombre fini (alors que $\mathcal{D}(0) = \mathbb{Z}$ est infini).
+
+### Proposition 1
+
+Soit $(a,b)\in \mathbb{Z}^2$
+
+On a $(a \mid b \quad \text{et} \quad b \mid a) \Longleftrightarrow |a| = |b|$. Deux tels entiers sont dits associés.
+
+Principe de démonstration. Deux entiers $k$ et $k'$ tels que $kk' = 1$ sont égaux à $\pm 1$.
+
+<!-- p. 3 -->
+### Remarques
+
+- La divisibilité est une relation d'ordre sur IN, mais pas sur Z (voir les exemples 55 de la page 50 et 2.25 de la page 56).
+
+- Pour tout ce qui concerne la divisibilité, on peut se limiter à IN puisqu'un entier a les mêmes diviseurs et les mêmes multiples que son opposé.
+
+- La divisibilité sur $\mathbb{N}^*$ est liée à l'ordre naturel de $\mathbb{N}^*$ par la relation :
+
+$$
+a \mid b \Longrightarrow a \leqslant b.
+$$
+
+Ce résultat est faux dans IN puisque, par exemple, 1 | 0.
+
+### Proposition 2
+
+Soit $(a,b)\in \mathbb{Z}^2$
+
+- Si $(u,v)\in \mathbb{Z}^2$, alors :
+
+$$
+\left(d \mid a \quad \text { et } \quad d \mid b\right) \Longrightarrow d \mid a u + b v.
+$$
+
+- Si $n$ est un entier non nul, alors :
+
+$$
+b n \mid a n \Longleftrightarrow b \mid a.
+$$
+
+.Démonstration page 659.
+
+### 2 Division euclidienne sur Z
+
+### Théorème 3
+
+Soit $a$ un entier relatif et $b$ un entier naturel non nul. Il existe un unique couple d'entiers relatifs $(q,r)$ tel que :
+
+$$
+a = b q + r \quad \text { et } \quad 0 \leqslant r < b.\tag{$(*)\}
+$$
+
+(*)
+
+- $q$ est appelé quotient de la division euclidienne de $a$ par $b$,
+
+- $r$ est appelé reste de la division euclidienne de $a$ par $b$.
+
+Principe de démonstration. On peut procéder par analyse-synthèse : si le couple $(q, r)$ convient, alors q est le plus grand entier n tel que $nb \leqslant a$ et r = a - bq. On vérifie alors qu'un tel couple existe et convient.
+
+### Remarques
+
+- Si $q$ est le quotient de la division euclidienne de $a$ par $b \in \mathbb{N}^*$, on a $bq \leqslant a < bq + b$ c'est-à-dire $q \leqslant \frac{a}{b} < q + 1$. Donc $q = \left\lfloor \frac{a}{b} \right\rfloor$ où $\lfloor x \rfloor$ désigne la partie entière de $x$.
+
+- Si $(a, b) \in \mathbb{N} \times \mathbb{N}^*$, le quotient de la division euclidienne de $a$ par $b$ est un entier naturel.
+
+### Proposition 4
+
+Étant donné $a \in \mathbb{Z}$ et $b \in \mathbb{N}^*$, on a $b \mid a$ si, et seulement si, le reste de la division euclidienne de $a$ par $b$ est nul.
+
+-Démonstration page 659.
+
+<!-- p. 4 -->
+### II PGCD, PPCM
+
+### 1 Définition du PGCD
+
+Soit $a$ et $b$ deux entiers naturels non tous les deux nuls.
+
+## L3 p. 18, lignes 987-1059
+Soit $p$ un nombre premier et $n$ un entier non multiple de $p$. Alors $n^{p-1} \equiv 1[p]$.
+
+Principe de démonstration. Introduire un entier k tel que $nk \equiv 1[p]$.
+
+<!-- p. 19 -->
+## Démonstrations
+
+### Proposition 1
+
+- Supposons $a \mid b$ et $b \mid a$. Il existe alors des entiers relatifs $k$ et $k'$ tels que $b = ka$ et $a = k'b$, ce qui donne $a = k'ka$.
+
+\* Si $a = 0$, alors $b = k0 = 0$ et $|a| = |b| = 0$.
+
+\* Si $a \neq 0$, alors $k' k = 1$. Comme $k$ et $k'$ sont des entiers relatifs, on en déduit $|k| = |k'| = 1$, ce qui montre que $|a| = |b|$.
+
+- Si $|a| = |b|$, alors a = b ou a = -b. Donc a | b et b | a.
+
+### Proposition 2
+
+- Supposons que $d$ divise $a$ et $b$. Il existe donc deux entiers $k$ et $k'$ tels que $a = kd$ et $b = k'd$. Alors pour tout $(u,v) \in \mathbb{Z}^2$, on a $au + bv = (ku + k'v)d$, donc $d$ divise $au + bv$.
+
+- Soit $n \in \mathbb{N}^*$. Si $bn$ divise $an$, alors il existe un entier $k$ tel que $an = kbn$. En simplifiant par $n \neq 0$, on obtient $a = kb$, donc $b$ divise $a$.
+
+La réciproque est immédiate (et ne nécessite d'ailleurs pas l'hypothèse $n \neq 0$ ).
+
+Théorème 3 Soit $A = \{n \in \mathbb{Z} : n b \leqslant a\}$.
+
+Unicité. Soit $(q,r)\in \mathbb{Z}^2$ tel que $a = bq + r$ et $0\leqslant r < b$. Alors $bq\leqslant a$, ce qui prouve que $q$ est dans $A$, et, pour tout $n\geqslant q + 1$ :
+
+$$
+a < b q + b = b (q + 1) \leqslant n b \quad \text { donc } \quad n \notin A.
+$$
+
+Ainsi, q est le plus grand élément de A, ce qui prouve son unicité. Alors r = a - bq est aussi unique.
+
+Existence. L'ensemble $A$ est une partie de $\mathbb{Z}$ non vide et majorée. En effet, puisque $b \geqslant 1$, on a $|a| b \geqslant |a|$ et ainsi :
+
+- $|a| b \leqslant -|a| \leqslant a$, ce qui prouve que $A$ contient $-|a|$ donc est non vide,
+
+- $(1 + |a|) b > |a| b \geqslant |a| \geqslant a, \text{donc} :$
+
+$$
+\forall n \in \mathbb {Z} \quad n \geqslant 1 + | a | \Longrightarrow n b > a \Longrightarrow n \notin A,
+$$
+
+ce qui prouve que A est majorée par $1 + |a|$.
+
+Donc A admet un plus grand élément q qui vérifie alors :
+
+- $qb \leqslant a$ puisque $q \in A$,
+
 - $(q+1)b>a$ puisque $q+1\notin A$.
 
-En posant $r=a-bq$, on a alors $a=bq+r$ et $0\leqslant r<(q+1)b-bq=b$.
+En posant r = a - bq, on a alors $a = bq + r$ et $0 \leqslant r < (q + 1)b - bq = b$.
 
-**Proposition 4** Notons $q$ et $r$ le quotient et le reste de la division euclidienne de $a$ par $b$.
-- Si $r=0$, alors $a=bq$ et donc $b\mid a$.
-- Réciproquement, si $b\mid a$, alors on a $a=kb+0$ avec $k\in\mathbb{Z}$ et $0\leqslant0<b$. L’unicité de la division euclidienne nous donne donc $k=q$ et $r=0$.
+Proposition 4 Notons q et r le quotient et le reste de la division euclidienne de a par b.
 
-On a donc l’équivalence $b\mid a\iff r=0$.
+- Si r = 0, alors a = bq et donc b | a.
 
-**Lemme 5** L’entier $b$ est non nul donc $a\wedge b=\max\mathcal{D}(a)\cap\mathcal{D}(b)$ et $b\wedge r=\max\mathcal{D}(b)\cap\mathcal{D}(r)$ existent.
-La relation $a=qb+r$ montre que tout diviseur commun à $b$ et $r$ est un diviseur de $a$ (et de $b$) donc $\mathcal{D}(b)\cap\mathcal{D}(r)\subset\mathcal{D}(a)\cap\mathcal{D}(b)$.
-L’inclusion réciproque provient de même de la relation $r=b(-q)+a$.
+- Réciproquement, si $b \mid a$, alors on a $a = kb + 0$ avec $k \in \mathbb{Z}$ et $0 \leqslant 0 < b$. L'unicité de la division euclidienne nous donne donc $k = q$ et $r = 0$.
 
-## L4 p. 1
-Arithmétique
+On a donc l'équivalence $b \mid a \Longleftrightarrow r = 0$.
 
+Lemme 5 L'entier b est non nul donc $a \wedge b = \max \mathcal{D}(a) \cap \mathcal{D}(b)$ et $b \wedge r = \max \mathcal{D}(b) \cap \mathcal{D}(r)$ existent.
 
-Vidéo  partie 1. Division euclidienne et pgcd
-Vidéo  partie 2. Théorème de Bézout
-Vidéo  partie 3. Nombres premiers
-Vidéo  partie 4. Congruences
-Fiche d’exercices  Arithmétique dans Z
+La relation $a = qb + r$ montre que tout diviseur commun à $b$ et $r$ est un diviseur de $a$ (et de $b$ ) donc $\mathcal{D}(b) \cap \mathcal{D}(r) \subset \mathcal{D}(a) \cap \mathcal{D}(b)$.
 
+L'inclusion réciproque provient de même de la relation $r = b(-q) + a$.
 
+<!-- p. 20 -->
 
-Préambule
-Une motivation : l’arithmétique est au cœur du cryptage des communications. Pour crypter un message on commence
-par le transformer en un –ou plusieurs– nombres. Le processus de codage et décodage fait appel à plusieurs notions
-de ce chapitre :
- • On choisit deux nombres premiers p et q que l’on garde secrets et on pose n = p × q. Le principe étant que même
-   connaissant n il est très difficile de retrouver p et q (qui sont des nombres ayant des centaines de chiffres).
- • La clé secrète et la clé publique se calculent à l’aide de l’algorithme d’Euclide et des coefficients de Bézout.
- • Les calculs de cryptage se feront modulo n.
- • Le décodage fonctionne grâce à une variante du petit théorème de Fermat.
+## L4 p. 1, lignes 20-95
+- Les calculs de cryptage se feront modulo $n$.
 
+- Le décodage fonctionne grâce à une variante du petit théorème de Fermat.
 
+### 1. Division euclidienne et pgcd
 
-1. Division euclidienne et pgcd
+### 1.1. Divisibilité et division euclidienne
 
-1.1. Divisibilité et division euclidienne
+Définition 1.
 
-   Définition 1.
-   Soient a, b ∈ Z. On dit que b divise a et on note b|a s’il existe q ∈ Z tel que
+Soient $a, b \in \mathbb{Z}$. On dit que $b$ divise $a$ et on note $b|a$ s'il existe $q \in \mathbb{Z}$ tel que
 
-                                                            a = bq.
+$a = bq$.
 
+$a = bq$.
 
-Exemple 1.
- • 7|21 ; 6|48 ; a est pair si et seulement si 2|a.
- • Pour tout a ∈ Z on a a|0 et aussi 1|a.
- • Si a|1 alors a = +1 ou a = −1.
- • (a|b et b|a) =⇒ b = ±a
- • (a|b et b|c) =⇒ a|c
- • (a|b et a|c) =⇒ a|b + c
+### Exemple 1.
 
-   Théorème 1 (Division euclidienne).
-   Soit a ∈ Z et b ∈ N \ {0}. Il existe des entiers q, r ∈ Z tels que
+- 7|21; 6|48; $a$ est pair si et seulement si 2| $a$.
 
-                                              a = bq + r        et      0⩽r < b
+- Pour tout $a \in \mathbb{Z}$ on a $a|0$ et aussi $1|a$.
 
-   De plus q et r sont uniques.
+- Si $a|1$ alors $a = +1$ ou $a = -1$.
 
-## L4 p. 2
-Terminologie : $q$ est le **quotient** et $r$ est le **reste**.
-Nous avons donc l'équivalence : $r = 0$ si et seulement si $b$ divise $a$.
+- $(a|b \text{ et } b|a) \implies b = \pm a$
 
-Exemple 2.
+- $(a|b$ et $b|c) \Longrightarrow a|c$
+
+- $(a|b \text{ et } a|c) \implies a|b + c$
+
+Théorème 1 (Division euclidienne).
+
+Soit $a \in \mathbb{Z}$ et $b \in \mathbb{N} \setminus \{0\}$. Il existe des entiers $q, r \in \mathbb{Z}$ tels que
+
+<table><tr><td>a=bq+r</td><td>et</td><td>0≤r</td></tr></table>
+
+De plus q et r sont uniques.
+
+<!-- p. 2 -->
+Terminologie : q est le quotient et r est le reste.
+
+Nous avons donc l'équivalence : r = 0 si et seulement si b divise a.
+
+### Exemple 2.
+
 Pour calculer $q$ et $r$ on pose la division « classique ». Si $a = 6789$ et $b = 34$ alors
-$$6789 = 34 \times 199 + 23$$
-On a bien $0 \le 23 < 34$ (sinon c'est que l'on n'a pas été assez loin dans les calculs).
 
-[FIGURE p.2 : division euclidienne posée de 6789 par 34 (retraits successifs 34, 306, 306 ; restes partiels 338, 329 ; quotient 199 ; reste 23), à côté du schéma légendé « dividende, diviseur, quotient, reste »]
+$$
+6 7 8 9 = 34 \times 1 9 9 + 23
+$$
+
+On a bien $0 \leqslant 23 < 34$ (sinon c'est que l'on n'a pas été assez loin dans les calculs).
+
+![Figure](figures/ch_arithmetique-p2-1.jpg)
 
 Démonstration.
-**Existence.** On peut supposer $a \ge 0$ pour simplifier. Soit $\mathcal{N} = \{n \in \mathbb{N} \mid bn \le a\}$. C'est un ensemble non vide car $n = 0 \in \mathcal{N}$. De plus pour $n \in \mathcal{N}$, on a $n \le a$. Il y a donc un nombre fini d'éléments dans $\mathcal{N}$, notons $q = \max \mathcal{N}$ le plus grand élément.
-Alors $qb \le a$ car $q \in \mathcal{N}$, et $(q+1)b > a$ car $q+1 \notin \mathcal{N}$, donc
-$$qb \le a < (q+1)b = qb + b.$$
-On définit alors $r = a - qb$, $r$ vérifie alors $0 \le r = a - qb < b$.
-**Unicité.** Supposons que $q', r'$ soient deux entiers qui vérifient les conditions du théorème. Tout d'abord $a = bq + r = bq' + r'$ et donc $b(q - q') = r' - r$. D'autre part $0 \le r' < b$ et $0 \le r < b$ donc $-b < r' - r < b$ (notez au passage la manipulation des inégalités). Mais $r' - r = b(q - q')$ donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$ et donc $q = q'$. Repartant de $r' - r = b(q - q')$ on obtient maintenant $r = r'$. $\square$
 
-1.2. pgcd de deux entiers
+Existence. On peut supposer $a \geqslant 0$ pour simplifier. Soit $\mathcal{N} = \{n \in \mathbb{N} \mid bn \leqslant a\}$. C'est un ensemble non vide car $n = 0 \in \mathcal{N}$. De plus pour $n \in \mathcal{N}$, on a $n \leqslant a$. Il y a donc un nombre fini d'éléments dans $\mathcal{N}$, notons $q = \max \mathcal{N}$ le plus grand élément.
 
-Définition 2.
-Soient $a, b \in \mathbb{Z}$ deux entiers, non tous les deux nuls. Le plus grand entier qui divise à la fois $a$ et $b$ s'appelle le **plus grand diviseur commun** de $a$, $b$ et se note $\mathrm{pgcd}(a,b)$.
+Alors $qb \leqslant a$ car $q \in N$, et $(q + 1)b > a$ car $q + 1 \notin N$, donc
 
-Exemple 3.
-- $\mathrm{pgcd}(21,14) = 7$, $\mathrm{pgcd}(12,32) = 4$, $\mathrm{pgcd}(21,26) = 1$.
-- $\mathrm{pgcd}(a,ka) = a$, pour tout $k \in \mathbb{Z}$ et $a \ge 0$.
-- Cas particuliers. Pour tout $a \ge 0$ : $\mathrm{pgcd}(a,0) = a$ et $\mathrm{pgcd}(a,1) = 1$.
+$$
+q b \leqslant a < (q + 1) b = q b + b.
+$$
 
-1.3. Algorithme d'Euclide
+On définit alors $r = a - qb$, $r$ vérifie alors $0 \leqslant r = a - qb < b$.
 
-Lemme 1.
-Soient $a, b \in \mathbb{N}^*$. Écrivons la division euclidienne $a = bq + r$. Alors
-$$\boxed{\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r)}$$
+Unicité. Supposons que $q', r'$ soient deux entiers qui vérifient les conditions du théorème. Tout d'abord $a = bq + r = bq' + r'$ et donc $b(q - q') = r' - r$. D'autre part $0 \leqslant r' < b$ et $0 \leqslant r < b$ donc $-b < r' - r < b$ (notez au passage la manipulation des inégalités). Mais $r' - r = b(q - q')$ donc on obtient $-b < b(q - q') < b$. On peut diviser par $b > 0$ pour avoir $-1 < q - q' < 1$. Comme $q - q'$ est un entier, la seule possibilité est $q - q' = 0$ et donc $q = q'$. Repartant de $r' - r = b(q - q')$ on obtient maintenant $r = r'$.
 
-En fait on a même $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b, a - qb)$ pour tout $q \in \mathbb{Z}$. Mais pour optimiser l'algorithme d'Euclide on applique le lemme avec $q$ le quotient.
+### 1.2. pgcd de deux entiers
 
-Démonstration. Nous allons montrer que les diviseurs de $a$ et de $b$ sont exactement les mêmes que les diviseurs de $b$ et $r$. Cela impliquera le résultat car les plus grands diviseurs seront bien sûr les mêmes.
-- Soit $d$ un diviseur de $a$ et de $b$. Alors $d$ divise $b$ donc aussi $bq$, en plus $d$ divise $a$ donc $d$ divise $a - bq = r$.
+### Définition 2.
 
-## L4 p. 7
-3. Nombres premiers
+Soient $a, b \in \mathbb{Z}$ deux entiers, non tous les deux nuls. Le plus grand entier qui divise à la fois $a$ et $b$ s'appelle le plus grand diviseur commun de $a, b$ et se note $\operatorname{pgcd}(a, b)$.
 
-Les nombres premiers sont –en quelque sorte– les briques élémentaires des entiers : tout entier s'écrit comme produit de nombres premiers.
-
-3.1. Une infinité de nombres premiers
-
-Définition 5.
-Un **nombre premier** $p$ est un entier $\ge 2$ dont les seuls diviseurs positifs sont 1 et $p$.
-
-Exemples : 2, 3, 5, 7, 11 sont premiers, $4 = 2 \times 2$, $6 = 2 \times 3$, $8 = 2 \times 4$ ne sont pas premiers.
-
-Lemme 2.
-Tout entier $n \ge 2$ admet un diviseur qui est un nombre premier.
-
-Démonstration. Soit $\mathcal{D}$ l'ensemble des diviseurs de $n$ qui sont $\ge 2$ :
-$$\mathcal{D} = \{k \ge 2 \mid k|n\}.$$
-L'ensemble $\mathcal{D}$ est non vide (car $n \in \mathcal{D}$), notons alors $p = \min \mathcal{D}$.
-Supposons, par l'absurde, que $p$ ne soit pas un nombre premier alors $p$ admet un diviseur $q$ tel que $1 < q < p$ mais alors $q$ est aussi un diviseur de $n$ et donc $q \in \mathcal{D}$ avec $q < p$. Ce qui donne une contradiction car $p$ est le minimum. Conclusion : $p$ est un nombre premier. Et comme $p \in \mathcal{D}$, $p$ divise $n$. $\square$
-
-Proposition 4.
-Il existe une infinité de nombres premiers.
-
-Démonstration. Par l'absurde, supposons qu'il n'y ait qu'un nombre fini de nombres premiers que l'on note $p_1 = 2$, $p_2 = 3$, $p_3$,..., $p_n$. Considérons l'entier $N = p_1 \times p_2 \times \cdots \times p_n + 1$. Soit $p$ un diviseur premier de $N$ (un tel $p$ existe par le lemme précédent), alors d'une part $p$ est l'un des entiers $p_i$ donc $p|p_1 \times \cdots \times p_n$, d'autre part $p|N$ donc $p$ divise la différence $N - p_1 \times \cdots \times p_n = 1$. Cela implique que $p = 1$, ce qui contredit que $p$ soit un nombre premier.
-Cette contradiction nous permet de conclure qu'il existe une infinité de nombres premiers. $\square$
-
-3.2. Eratosthène et Euclide
-
-Comment trouver les nombres premiers ? Le **crible d'Eratosthène** permet de trouver les premiers nombres premiers. Pour cela on écrit les premiers entiers : pour notre exemple de 2 à 25.
-
-2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
-
-Rappelons-nous qu'un diviseur positif d'un entier $n$ est inférieur ou égal à $n$. Donc 2 ne peut avoir comme diviseurs que 1 et 2 et est donc premier. On entoure 2. Ensuite on raye (ici en grisé) tous les multiples suivants de 2 qui ne seront donc pas premiers (car divisible par 2) :
-
-[FIGURE p.7 : crible, étape 1 : liste de 2 à 25, 2 entouré, les autres multiples de 2 grisés]
-
-Le premier nombre restant de la liste est 3 et est nécessairement premier : il n'est pas divisible par un diviseur plus petit (sinon il serait rayé). On entoure 3 et on raye tous les multiples de 3 (6, 9, 12, ...).
-
-[FIGURE p.7 : crible, étape 2 : 2 et 3 entourés, multiples de 2 et de 3 grisés]
-
-Le premier nombre restant est 5 et est donc premier. On raye les multiples de 5.
-
-[FIGURE p.7 : crible, étape 3 : 2, 3 et 5 entourés, multiples de 2, 3 et 5 grisés]
-
-7 est donc premier, on raye les multiples de 7 (ici pas de nouveaux nombres à barrer). Ainsi de suite : 11, 13, 17, 19, 23 sont premiers.
-
-[FIGURE p.7 : crible terminé : 2, 3, 5, 7, 11, 13, 17, 19, 23 entourés, les autres nombres jusqu'à 23 grisés (la ligne s'arrête à 23)]
+### Exemple 3.
