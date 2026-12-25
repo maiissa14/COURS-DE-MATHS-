@@ -1,0 +1,167 @@
+\section{Divisibilité et division euclidienne}
+
+Cette partie définit la divisibilité entre entiers, puis établit la division euclidienne.
+
+\subsection{Divisibilité}
+
+\subsubsection{Définition et notations}
+
+% [R1]
+\begin{defn}{Divisibilité dans \texorpdfstring{$\N$}{N}}{R1}
+Soient $a, b \in \N$. On dit que $b$ \textbf{divise} $a$, et l'on note $b \mid a$, lorsqu'il existe $k \in \N$ tel que $a = kb$.
+
+On dit aussi que $b$ est un \textbf{diviseur} de $a$, ou que $a$ est un \textbf{multiple} de $b$.
+\end{defn}
+
+% [R2]
+\begin{defn}{Divisibilité dans \texorpdfstring{$\Z$}{Z} (hors programme PTSI et PT)}{R2}
+Soient $a, b \in \Z$. On dit que $b$ \textbf{divise} $a$, et l'on note $b \mid a$, lorsqu'il existe $k \in \Z$ tel que $a = kb$.
+
+On dit aussi que $b$ est un \textbf{diviseur} de $a$, ou que $a$ est un \textbf{multiple} de $b$.
+\end{defn}
+
+% [R3]
+\begin{defn}{Ensembles des diviseurs et des multiples}{R3}
+\begin{itemize}
+\item Pour $a \in \N$, on note $\mathcal{D}(a)$ l'ensemble des diviseurs de $a$ dans $\N$. Pour $b \in \N$, on note $b\N = \{ bq \mid q \in \N \}$ l'ensemble des multiples de $b$ dans $\N$.
+\item Pour $a \in \Z$, on note $\mathcal{D}(a)$ l'ensemble des diviseurs de $a$ dans $\Z$. Pour $b \in \Z$, on note $b\Z = \{ bq \mid q \in \Z \}$ l'ensemble des multiples de $b$ dans $\Z$.
+\end{itemize}
+\end{defn}
+
+% [R4]
+\renvoiexemple{R4}{Divisibilité et nombres pairs}
+
+\subsubsection{Premières propriétés}
+
+% [R5]
+\begin{propriete}{Diviseurs et multiples de $1$ et de $-1$}{R5}
+\begin{itemize}
+\item Dans $\N$ : $1$ divise tous les entiers, mais n'est divisible que par $1$.
+\item Dans $\Z$ : $1$ et $-1$ divisent tous les entiers, mais ne sont divisibles que par $1$ et $-1$.
+\end{itemize}
+\end{propriete}
+
+% [R6]
+\begin{propriete}{Le cas de $0$}{R6}
+Dans $\N$ comme dans $\Z$, $0$ est un multiple de tous les entiers, mais n'est diviseur que de lui-même.
+\end{propriete}
+
+% [R7]
+\begin{propriete}{Transitivité de la divisibilité}{R7}
+Soient $a, b, c$ trois entiers naturels (ou relatifs). Alors
+\[ (a \mid b \quad\text{et}\quad b \mid c) \implies a \mid c. \]
+\end{propriete}
+\principe{Écrire $b = ka$ et $c = k'b$, puis remplacer $b$ dans la seconde égalité.}
+\renvoipreuve{R7}
+
+% [R8]
+\begin{propriete}{Diviseur commun et combinaisons}{R8}
+Soient $a, b, d \in \Z$. Pour tous $u, v \in \Z$,
+\[ (d \mid a \quad\text{et}\quad d \mid b) \implies d \mid au + bv. \]
+En particulier, si $d \mid a$ et $d \mid b$, alors $d \mid a + b$.
+\end{propriete}
+\principe{Écrire $a$ et $b$ comme des multiples de $d$, puis factoriser $d$ dans $au + bv$.}
+\renvoipreuve{R8}
+
+% [R9]
+\begin{propriete}{Simplification par un entier non nul}{R9}
+Soient $a, b \in \Z$ et $n$ un entier non nul. Alors
+\[ bn \mid an \iff b \mid a. \]
+\end{propriete}
+\principe{Écrire la relation de divisibilité sous forme d'égalité, puis simplifier par $n \neq 0$. La réciproque est immédiate.}
+\renvoipreuve{R9}
+
+% [R10]
+\begin{prop}{Divisibilité mutuelle, entiers associés (hors programme PTSI et PT)}{R10}
+Soit $(a, b) \in \Z^2$. Alors
+\[ (a \mid b \quad\text{et}\quad b \mid a) \iff \lvert a\rvert = \lvert b\rvert, \]
+c'est-à-dire $b = a$ ou $b = -a$. Deux tels entiers sont dits \textbf{associés}.
+\end{prop}
+\principe{Deux entiers $k$ et $k'$ tels que $kk' = 1$ sont égaux à $\pm 1$.}
+\renvoipreuve{R10}
+
+% [R11]
+\begin{encadre}{Remarque}
+Pour tout ce qui concerne la divisibilité, on peut se limiter à $\N$, puisqu'un entier a les mêmes diviseurs et les mêmes multiples que son opposé.
+\end{encadre}
+
+\subsubsection{Divisibilité et ordre}
+
+% [R12]
+\begin{propriete}{Majoration des diviseurs d'un entier non nul}{R12}
+\begin{itemize}
+\item Soient $a, b \in \N$ avec $a \neq 0$. Si $b \mid a$, alors $b \leq a$.
+\item Soient $a, b \in \Z$ avec $a \neq 0$. Si $b \mid a$, alors $\lvert b\rvert \leq \lvert a\rvert$.
+\end{itemize}
+\end{propriete}
+\principe{Écrire $a = kb$ et remarquer que $k \neq 0$, puisque $a \neq 0$.}
+\renvoipreuve{R12}
+
+% [R13]
+\begin{encadre}{Remarque}
+D'après la propriété~\ref{e:R12}, les diviseurs d'un entier $a$ non nul sont en nombre fini. En revanche, $0$ a une infinité de diviseurs : $\mathcal{D}(0) = \N$ dans $\N$, et $\mathcal{D}(0) = \Z$ dans $\Z$.
+\end{encadre}
+
+% [R14]
+\begin{encadre}{Mise en garde}
+Sur $\N^*$, la divisibilité est liée à l'ordre naturel : pour tous $a, b \in \N^*$,
+\[ a \mid b \implies a \leq b. \]
+Ce résultat est faux dans $\N$ puisque, par exemple, $1 \mid 0$.
+\end{encadre}
+
+% [R15]
+\begin{prop}{Divisibilité et relation d'ordre}{R15}
+La divisibilité est une relation d'ordre sur $\N$, mais pas sur $\Z$.
+\end{prop}
+\principe{Sur $\N$, vérifier la réflexivité, l'antisymétrie et la transitivité. Sur $\Z$, trouver deux entiers distincts qui se divisent l'un l'autre.}
+\renvoipreuve{R15}
+
+\subsection{Division euclidienne}
+
+\subsubsection{Théorème de la division euclidienne}
+
+% [R16]
+\begin{thm}{Division euclidienne dans \texorpdfstring{$\N$}{N}}{R16}
+Soient $a \in \N$ et $b \in \N^*$. Il existe un unique couple d'entiers naturels $(q, r)$ tel que
+\[ a = bq + r \quad\text{et}\quad 0 \leq r < b. \]
+On dit que $q$ est le \textbf{quotient} et que $r$ est le \textbf{reste} de la division euclidienne de $a$ par $b$.
+\end{thm}
+\principe{Procéder par analyse-synthèse : si le couple $(q, r)$ convient, alors $q$ est le plus grand entier $n$ tel que $bn \leq a$, et $r = a - bq$. On vérifie alors qu'un tel couple existe et convient.}
+\renvoipreuve{R16}
+
+% [R17]
+\begin{thm}{Division euclidienne dans \texorpdfstring{$\Z$}{Z} (hors programme PTSI et PT)}{R17}
+Soient $a \in \Z$ et $b \in \N^*$. Il existe un unique couple d'entiers relatifs $(q, r)$ tel que
+\[ a = bq + r \quad\text{et}\quad 0 \leq r < b. \]
+On dit que $q$ est le \textbf{quotient} et que $r$ est le \textbf{reste} de la division euclidienne de $a$ par $b$.
+\end{thm}
+\principe{Procéder par analyse-synthèse : si le couple $(q, r)$ convient, alors $q$ est le plus grand entier $n$ tel que $nb \leq a$, et $r = a - bq$. On vérifie alors qu'un tel couple existe et convient.}
+% [R18]
+\principe{Pour l'unicité, on peut aussi encadrer $r' - r$, où $r$ et $r'$ sont les restes de deux couples qui conviennent.}
+\renvoipreuve{R17}
+
+% [R19]
+\renvoiexemple{R19}{Division posée de $6789$ par $34$}
+
+\subsubsection{Quotient, reste et divisibilité}
+
+% [R20]
+\begin{propriete}{Quotient et partie entière}{R20}
+Soient $a$ un entier (naturel ou relatif) et $b \in \N^*$. Le quotient $q$ de la division euclidienne de $a$ par $b$ vérifie $bq \leq a < bq + b$, et
+\[ q = \left\lfloor \frac{a}{b} \right\rfloor, \]
+où $\lfloor x \rfloor$ désigne la partie entière de $x$.
+\end{propriete}
+\principe{Encadrer $a$ entre $bq$ et $bq + b$, puis diviser par $b > 0$.}
+\renvoipreuve{R20}
+
+% [R21]
+\begin{encadre}{Remarque}
+Si $(a, b) \in \N \times \N^*$, le quotient de la division euclidienne de $a$ par $b$ est un entier naturel.
+\end{encadre}
+
+% [R22]
+\begin{prop}{Divisibilité et reste}{R22}
+Soient $a$ un entier (naturel ou relatif) et $b \in \N^*$. Alors $b \mid a$ si, et seulement si, le reste de la division euclidienne de $a$ par $b$ est nul.
+\end{prop}
+\principe{Si le reste est nul, l'égalité de la division donne la divisibilité. Réciproquement, utiliser l'unicité de la division euclidienne.}
+\renvoipreuve{R22}

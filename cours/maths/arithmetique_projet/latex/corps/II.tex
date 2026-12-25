@@ -1,0 +1,153 @@
+\section{PGCD et algorithme d'Euclide}
+Cette partie définit le plus grand diviseur commun de deux entiers, le calcule par divisions euclidiennes successives, puis le caractérise par la divisibilité.
+
+Dans les trois premières sous-parties, on note $\mathcal{D}(a)$ l'ensemble des diviseurs naturels de l'entier naturel $a$.
+
+\subsection{Définition et premiers exemples}
+
+% [R23]
+\begin{propriete}{Existence du plus grand diviseur commun}{R23}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls. Alors l'ensemble $\mathcal{D}(a)\cap\mathcal{D}(b)$ des diviseurs communs à $a$ et $b$ possède un plus grand élément, et celui-ci est supérieur ou égal à $1$.
+\end{propriete}
+\principe{Vérifier que l'ensemble des diviseurs communs est une partie de $\N$ non vide (il contient $1$) et majorée, donc qu'il possède un plus grand élément.}
+\renvoipreuve{R23}
+
+% [R24]
+\begin{defn}{PGCD de deux entiers naturels}{R24}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls. On appelle \textbf{PGCD} de $a$ et $b$, et on note $a\wedge b$, le plus grand des diviseurs communs à $a$ et $b$.
+\end{defn}
+
+% [R25]
+\begin{encadre}{Remarque}
+Deux entiers naturels non tous les deux nuls ont toujours un PGCD supérieur ou égal à $1$.
+\end{encadre}
+
+% [R26]
+\renvoiexemple{R26}{PGCD de 12 et 15}
+% [R27]
+\renvoiexemple{R27}{Trois PGCD}
+
+% [R28]
+\begin{propriete}{PGCD avec $0$, avec $1$ et avec un multiple}{R28}
+Soit $a\in\N$.
+\begin{itemize}
+\item Si $a\neq 0$, alors $a\wedge 0=a$.
+\item On a $a\wedge 1=1$.
+\item Si $a\neq 0$ \etapeajoutee, alors, pour tout $k\in\Z$, $a\wedge(ka)=a$ (lorsque $k<0$, le PGCD est entendu au sens de la définition~\ref{e:R46}).
+\end{itemize}
+\end{propriete}
+\renvoipreuve{R28}
+
+% [R29]
+\renvoiexemple{R29}{Écriture irréductible d'une fraction}
+
+\subsection{Algorithme d'Euclide}
+
+% [R30]
+\begin{lemme}{Lemme d'Euclide pour le calcul du PGCD}{R30}
+Soient $a\in\N$ et $b\in\N^*$. On suppose que $a=bq+r$ avec $q\in\N$ et $r\in\N$. Alors
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(b)\cap\mathcal{D}(r)\]
+et, en particulier, $a\wedge b=b\wedge r$.
+\end{lemme}
+\principe{Montrer les deux inclusions : un diviseur commun à $a$ et $b$ divise $r=a-bq$, et un diviseur commun à $b$ et $r$ divise $a=bq+r$. Les deux ensembles étant égaux, ils ont le même plus grand élément.}
+\renvoipreuve{R30}
+
+% [R30]
+\begin{encadre}{Remarque}
+On a même $a\wedge b=b\wedge(a-qb)$ pour tout $q\in\Z$. Mais, pour optimiser l'algorithme d'Euclide, on applique le lemme avec pour $q$ le quotient de la division euclidienne.
+\end{encadre}
+
+% [R31]
+\begin{encadre}{Notation}
+Soient $a\in\N$ et $b\in\N^*$. Dans l'algorithme d'Euclide, on pose $r_0=a$ et $r_1=b$, puis, tant que $r_k\neq 0$ (avec $k\geq 1$), on note $q_k$ et $r_{k+1}$ le quotient et le reste de la division euclidienne de $r_{k-1}$ par $r_k$ :
+\[r_{k-1}=q_k r_k+r_{k+1},\qquad 0\leq r_{k+1}<r_k.\]
+\end{encadre}
+\renvoimethode{R31}{Algorithme d'Euclide}
+% [R32]
+\renvoimethode{R32}{Programme Python de l'algorithme d'Euclide}
+
+% [R33]
+\begin{propriete}{Terminaison de l'algorithme d'Euclide}{R33}
+Soient $a\in\N$ et $b\in\N^*$. Alors l'algorithme d'Euclide appliqué à $a$ et $b$ se termine : on obtient un reste nul après un nombre fini de divisions euclidiennes.
+\end{propriete}
+\principe{Chaque reste est strictement plus petit que le diviseur. Les restes successifs forment donc une suite strictement décroissante d'entiers naturels, qui finit par atteindre $0$.}
+\renvoipreuve{R33}
+
+% [R34]
+\begin{propriete}{Le PGCD est le dernier reste non nul}{R34}
+Soient $a\in\N$ et $b\in\N^*$. Alors $a\wedge b$ est le dernier reste non nul de l'algorithme d'Euclide appliqué à $a$ et $b$, en comptant $r_1=b$ parmi les restes.
+\end{propriete}
+\principe{Appliquer le lemme~\ref{e:R30} à chaque division euclidienne, jusqu'au reste nul, puis utiliser $r_k\wedge 0=r_k$.}
+\renvoipreuve{R34}
+
+% [R35]
+\begin{encadre}{Remarques}
+\begin{itemize}
+\item Lorsque $b=0$ (et $a\neq 0$), on n'effectue aucune division et le résultat obtenu est bien $a=a\wedge 0$.
+\item Lorsque $a<b$, la première division donne $a$ pour reste et l'algorithme commence donc par échanger $a$ et $b$. Par la suite, le dividende est toujours strictement supérieur au diviseur.
+\end{itemize}
+\end{encadre}
+
+% [R36]
+\renvoiexemple{R36}{PGCD de 782 et 221}
+% [R37]
+\renvoiexemple{R37}{PGCD de 600 et 124}
+% [R38]
+\renvoiexemple{R38}{PGCD de 9945 et 3003}
+
+\subsection{Caractérisation du PGCD par la divisibilité}
+
+% [R39]
+\begin{thm}{Diviseurs communs et PGCD (hors programme PTSI et PT)}{R39}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d=a\wedge b$. Alors $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire :
+\[\forall n\in\N,\qquad (n\mid a \text{ et } n\mid b)\iff n\mid d.\qquad (\ast)\]
+De plus, le PGCD de $a$ et $b$ est le seul élément $d\in\N^*$ à vérifier l'équivalence $(\ast)$.
+\end{thm}
+\principe{Démontrer par récurrence forte sur $b$ la propriété « pour tout $a$, $\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b)$ » en effectuant la division euclidienne de $a$ par $b$ et en appliquant le lemme~\ref{e:R30}. Pour l'unicité, montrer que deux entiers vérifiant $(\ast)$ se divisent mutuellement.}
+\renvoipreuve{R39}
+
+% [R41]
+\renvoiexemple{R41}{4 divise le PGCD de 16 et 24 (hors programme PTSI et PT)}
+
+% [R42]
+\begin{encadre}{Remarque : le PGCD de $0$ et $0$ (hors programme PTSI et PT)}
+Si $a=b=0$, on a $\mathcal{D}(a)\cap\mathcal{D}(b)=\N=\mathcal{D}(0)$. On peut donc poser, par convention, $0\wedge 0=0$, ce qui permet d'avoir, dans tous les cas :
+\[\mathcal{D}(a)\cap\mathcal{D}(b)=\mathcal{D}(a\wedge b).\]
+Lorsque $a=b=0$, parmi les diviseurs communs à $a$ et $b$ (c'est-à-dire tous les entiers), il n'en existe pas de plus grand pour l'ordre naturel de $\N$, mais $0$ est bien le plus grand d'entre eux pour la relation de divisibilité. La convention $0\wedge 0=0$ prend alors tout son sens.
+\end{encadre}
+
+% [R43]
+\renvoimethode{R43}{Montrer qu'un entier est le PGCD de deux entiers (hors programme PTSI et PT)}
+
+% [R44]
+\begin{prop}{PGCD de $ka$ et $kb$ (hors programme PTSI et PT)}{R44}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $k\in\N^*$. Alors
+\[(ka)\wedge(kb)=k\,(a\wedge b).\]
+\end{prop}
+\principe{Noter $d$ le quotient de la division de $(ka)\wedge(kb)$ par $k$. Vérifier que $d$ divise $a$ et $b$, puis que tout diviseur commun à $a$ et $b$ divise $d$.}
+\renvoipreuve{R44}
+
+% [R45]
+\begin{encadre}{Remarque : deux ordres pour un même maximum (hors programme PTSI et PT)}
+Soient $a$ et $b$ deux entiers naturels non tous les deux nuls et $d=a\wedge b$. D'après la définition~\ref{e:R24}, $d$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de l'ordre naturel $\leq$ de $\N$. De plus, pour tout $n\in\N$, on a l'implication
+\[n\in\mathcal{D}(a)\cap\mathcal{D}(b)\implies n\mid d,\]
+donc $d$ est aussi le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ au sens de la divisibilité. Ainsi, le PGCD de $a$ et $b$ est le plus grand élément de $\mathcal{D}(a)\cap\mathcal{D}(b)$ à la fois pour l'ordre naturel et pour la relation de divisibilité.
+\end{encadre}
+
+\subsection{Extension aux entiers relatifs}
+
+Dans la suite de cette sous-partie, on note $\mathcal{D}(a)$ l'ensemble des diviseurs, dans $\Z$, de l'entier relatif $a$.
+
+% [R46]
+Les diviseurs et les multiples d'un entier $a$ sont les mêmes que ceux de $-a$. On peut donc étendre la définition du PGCD aux entiers relatifs.
+\begin{defn}{PGCD de deux entiers relatifs (hors programme PTSI et PT)}{R46}
+Soient $a$ et $b$ deux entiers relatifs. On appelle \textbf{PGCD} de $a$ et $b$, et on note $a\wedge b$, le PGCD de $\lvert a\rvert$ et $\lvert b\rvert$ (avec la convention $0\wedge 0=0$).
+\end{defn}
+
+% [R47]
+\begin{propriete}{Caractérisation du PGCD dans \texorpdfstring{$\Z$}{Z} (hors programme PTSI et PT)}{R47}
+Soient $a$ et $b$ deux entiers relatifs. Alors $a\wedge b$ est l'unique entier naturel $d$ tel que $\mathcal{D}(d)=\mathcal{D}(a)\cap\mathcal{D}(b)$, c'est-à-dire tel que $d$ divise $a$ et $b$ et
+\[\forall n\in\Z,\qquad (n\mid a \text{ et } n\mid b)\implies n\mid d.\]
+\end{propriete}
+\principe{Se ramener à $\lvert a\rvert$ et $\lvert b\rvert$, car la divisibilité ne dépend pas des signes, puis appliquer le théorème~\ref{e:R39}. Obtenir l'unicité par divisibilité mutuelle.}
+\renvoipreuve{R47}

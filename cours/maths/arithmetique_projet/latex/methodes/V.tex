@@ -1,0 +1,43 @@
+\partieannexe{V}{Congruences}
+
+% [R144]
+\begin{methode}{Trouver le représentant entre $0$ et $n-1$ (hors programme PTSI et PT)}{R144}
+\seraccrocheA{V.A.1}
+\Pour{trouver un « bon » représentant de $a \in \Z$ modulo $n \in \N^*$.}
+
+On peut faire la division euclidienne de $a$ par $n$ : $a = qn + r$. Alors $a \equiv r \ [n]$ et $0 \leqslant r < n$.
+\end{methode}
+
+% [R152]
+\begin{methode}{Calculer une puissance modulo $n$ (hors programme PTSI et PT)}{R152}
+\seraccrocheA{V.A.3}
+\Pour{trouver l'entier $r$ tel que $0 \leqslant r < n$ et $a^m \equiv r \ [n]$.}
+
+Les calculs bien menés avec les congruences sont souvent très rapides. Plusieurs façons de procéder :
+\begin{enumerate}
+\item \textbf{Calcul direct.} On calcule $a^m$, puis on fait la division euclidienne de $a^m$ par $n$ : le reste est le résultat. C'est laborieux.
+\item \textbf{Puissances successives.} On calcule successivement les $a^k$ modulo $n$, en utilisant à chaque étape le calcul précédent et en réduisant modulo $n$. On peut raffiner en remplaçant un reste par un nombre négatif qui lui est congru et qui est plus petit en valeur absolue.
+\item \textbf{Exposant en base 2}, encore plus efficace. On écrit l'exposant $m$ en base 2, ce qui décompose $a^m$ en un produit de puissances de $a$ dont les exposants sont des puissances de 2. On les calcule successivement par élévations au carré, puis on les multiplie.
+\end{enumerate}
+\end{methode}
+
+% [R156]
+\begin{methode}{Calculer un inverse modulo $n$ (hors programme PTSI et PT)}{R156}
+\seraccrocheA{V.B.1}
+\Pour{déterminer explicitement un inverse de $a$ modulo $n$, sous réserve d'existence.}
+
+Conformément à la démonstration de la proposition~\ref{e:R155}, on explicite une relation de Bézout pour le couple $(a, n)$.
+\end{methode}
+
+% [R168]
+\begin{methode}{Calculer une grande puissance modulo un nombre premier (hors programme PTSI et PT)}{R168}
+\seraccrocheA{V.C.2}
+\Pour{calculer $a^m$ modulo un nombre premier $p$ qui ne divise pas $a$, lorsque l'exposant $m$ est grand.}
+
+\begin{enumerate}
+\item Par le petit théorème de Fermat (\ref{e:R167}), $a^{p-1} \equiv 1 \ [p]$.
+\item On écrit la division euclidienne de $m$ par $p - 1$ : $m = (p-1) q + r$.
+\item Alors $a^m \equiv (a^{p-1})^q \times a^r \equiv a^r \ [p]$.
+\item Il ne reste plus qu'à calculer $a^r$ modulo $p$.
+\end{enumerate}
+\end{methode}

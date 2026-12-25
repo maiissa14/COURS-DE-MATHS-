@@ -1,0 +1,304 @@
+\section{Nombres premiers}
+
+Les nombres premiers sont en quelque sorte les briques élémentaires des entiers : tout entier supérieur ou égal à $2$ s'écrit comme produit de nombres premiers.
+
+\subsection{L'ensemble des nombres premiers}
+
+\subsubsection{Définition}
+
+% [R96]
+\begin{defn}{Nombre premier}{R96}
+On dit qu'un entier naturel $p$ est un \textbf{nombre premier} lorsque $p \geqslant 2$ et que les seuls diviseurs positifs de $p$ sont $1$ et $p$.
+\end{defn}
+
+% [R97]
+\renvoiexemple{R97}{Nombres premiers et nombres non premiers}
+
+% [R98]
+\begin{encadre}{Notation}
+L'ensemble des nombres premiers est noté $\mathcal{P}$.
+\end{encadre}
+
+% [R99]
+\begin{encadre}{Remarque}
+La principale raison pour laquelle on choisit de dire que $1$ n'est pas un nombre premier est que, sinon, il n'y aurait plus unicité de la décomposition en facteurs premiers :
+\[
+24 = 2^{3} \times 3 = 1 \times 2^{3} \times 3 = 1^{2} \times 2^{3} \times 3 = \cdots
+\]
+\end{encadre}
+
+\subsubsection{Diviseurs premiers et infinité des nombres premiers}
+
+% [R100]
+\begin{lemme}{Existence d'un diviseur premier}{R100}
+Tout entier naturel $n \geqslant 2$ admet un diviseur premier.
+\end{lemme}
+\principe{Considérer l'ensemble des diviseurs de $n$ supérieurs ou égaux à $2$, qui contient $n$. Montrer, par l'absurde, que son plus petit élément est un nombre premier.}
+\renvoipreuve{R100}
+
+% [R101]
+\begin{prop}{Produit de nombres premiers}{R101}
+Tout entier naturel $n \geqslant 2$ est un produit de nombres premiers.
+\end{prop}
+\principe{Procéder par récurrence forte sur $n$. Si $n$ est premier, il n'y a rien à faire. Sinon, écrire $n = ab$ avec $a, b \in \intn{2}{n-1}$ et appliquer l'hypothèse de récurrence à $a$ et à $b$.}
+\renvoipreuve{R101}
+
+% [R102,R103]
+\begin{thm}{Infinité des nombres premiers}{R102}
+L'ensemble $\mathcal{P}$ des nombres premiers est infini.
+\end{thm}
+\principe{Pour $n \in \N$, considérer un diviseur premier $p$ de $n! + 1$. Montrer que $p > n$. En déduire que $\mathcal{P}$ n'est pas majoré, donc qu'il est infini.}
+\renvoipreuve{R102}
+
+\subsubsection{Reconnaître et lister les nombres premiers}
+
+% [R104]
+\renvoimethode{R104}{Montrer qu'un entier est premier ou ne l'est pas}
+
+% [R105]
+\begin{propriete}{Petit facteur premier d'un entier non premier}{R105}
+Soit $n \geqslant 2$ un entier qui n'est pas premier. Alors $n$ admet un diviseur premier $p$ tel que $p \leqslant \sqrt{n}$.
+
+Par conséquent, un entier $n \geqslant 2$ qui n'est divisible par aucun nombre premier inférieur ou égal à $\sqrt{n}$ est premier.
+\end{propriete}
+\principe{Écrire $n = ab$ avec $a, b \geqslant 2$. Montrer par l'absurde que $a \leqslant \sqrt{n}$ ou $b \leqslant \sqrt{n}$. Prendre un diviseur premier de ce facteur.}
+\renvoipreuve{R105}
+
+% [R106]
+\renvoiexemple{R106}{Primalité de 89}
+
+% [R107]
+\renvoimethode{R107}{Crible d'Ératosthène}
+
+% [R108]
+\renvoiexemple{R108}{Crible d'Ératosthène de 2 à 25}
+
+\subsection{Nombres premiers et divisibilité}
+
+\subsubsection{Lemme d'Euclide}
+
+% [R109]
+\begin{prop}{Nombre premier et entiers premiers entre eux}{R109}
+Soit $p \in \mathcal{P}$. Alors $p$ est premier avec tout entier qu'il ne divise pas. En particulier :
+\[
+\forall k \in \intn{1}{p-1}, \qquad k \wedge p = 1.
+\]
+\end{prop}
+\principe{Prendre un entier $k$ non multiple de $p$ et un diviseur positif $d$ commun à $k$ et $p$. Comme $p$ est premier, $d$ vaut $1$ ou $p$. Exclure $d = p$.}
+\renvoipreuve{R109}
+
+% [R110]
+\renvoiexemple{R110}{Deux nombres premiers distincts}
+
+% [R111,R112]
+\begin{corol}{Lemme d'Euclide (hors programme PTSI et PT)}{R111}
+Soit $p \in \mathcal{P}$, $k \in \N^{*}$ et $a_1, \dots, a_k$ des entiers. Alors :
+\[
+p \mid \prod_{i=1}^{k} a_i \iff \exists i \in \intn{1}{k}, \quad p \mid a_i.
+\]
+Autrement dit, un nombre premier divise un produit si et seulement s'il divise l'un de ses facteurs.
+\end{corol}
+\principe{Si $p$ ne divise aucun facteur, il est premier avec chacun d'eux, donc avec leur produit, et il ne divise donc pas ce produit. La réciproque est évidente.}
+\renvoipreuve{R111}
+
+% [R113]
+\begin{encadre}{Mise en garde (hors programme PTSI et PT)}
+Le résultat est faux sans l'hypothèse \og premier \fg. Par exemple, $6$ divise $4 \times 3$ mais ne divise ni $4$ ni $3$.
+\end{encadre}
+
+% [R114]
+\renvoimethode{R114}{Montrer que des entiers sont premiers entre eux}
+
+\subsubsection{Irrationalité de la racine carrée d'un nombre premier}
+
+% [R115]
+\begin{propriete}{Irrationalité de \texorpdfstring{$\sqrt{p}$}{racine de p}}{R115}
+Soit $p \in \mathcal{P}$. Alors $\sqrt{p}$ n'est pas un nombre rationnel.
+\end{propriete}
+\principe{Par l'absurde, écrire $\sqrt{p} = \frac{a}{b}$ sous forme irréductible, d'où $pb^{2} = a^{2}$. Le lemme d'Euclide donne $p \mid a$, puis $p \mid b$. Contradiction avec $a \wedge b = 1$.}
+\renvoipreuve{R115}
+
+\subsection{Décomposition en facteurs premiers}
+
+\subsubsection{Existence et unicité}
+
+% [R116,R117,R118]
+\begin{thm}{Décomposition en facteurs premiers}{R116}
+Soit $n$ un entier naturel supérieur ou égal à $2$. Il existe un entier $r \in \N^{*}$, des nombres premiers $p_1 < \cdots < p_r$ et des entiers $\alpha_1, \dots, \alpha_r$ de $\N^{*}$ tels que :
+\[
+n = \prod_{i=1}^{r} p_i^{\alpha_i},
+\]
+et cette décomposition est unique.
+
+Les nombres premiers $p_1, \dots, p_r$ sont appelés les \textbf{facteurs premiers} de $n$.
+\end{thm}
+\principe{Existence : $n$ est un produit de nombres premiers ; regrouper les facteurs identiques et les ranger par ordre croissant. Unicité : les facteurs premiers d'une décomposition sont exactement les diviseurs premiers de $n$. Comparer ensuite les exposants en simplifiant par une puissance de $p_i$, et conclure avec la primalité.}
+\renvoipreuve{R116}
+
+% [R119]
+\begin{encadre}{Remarque}
+Soit $n \in \N^{*}$. Si $\{p_1, \dots, p_r\}$ est un ensemble de nombres premiers contenant tous les facteurs premiers de $n$, on peut aussi écrire :
+\[
+n = \prod_{i=1}^{r} p_i^{\alpha_i},
+\]
+en prenant $\alpha_i = 0$ si $p_i$ n'est pas un diviseur de $n$.
+
+Avec cette convention, $1$ peut s'écrire sous cette forme en prenant tous les $\alpha_i$ nuls.
+\end{encadre}
+
+% [R120]
+\begin{encadre}{Remarque}
+Étant donné deux entiers naturels non nuls $a$ et $b$, on peut écrire :
+\[
+a = \prod_{i=1}^{r} p_i^{\alpha_i} \qquad \text{et} \qquad b = \prod_{i=1}^{r} p_i^{\beta_i},
+\]
+en utilisant les mêmes nombres premiers. Il suffit pour cela de prendre tous les facteurs premiers du produit $ab$.
+\end{encadre}
+
+% [R121]
+\renvoiexemple{R121}{Décomposition de 7007}
+
+% [R122]
+\renvoiexemple{R122}{Décompositions de 24 et de 36}
+
+\subsubsection{Diviseurs d'un entier décomposé}
+
+% [R123]
+\begin{prop}{Diviseurs d'un entier décomposé}{R123}
+Soit $n \in \N^{*}$ dont la décomposition en facteurs premiers est $n = \displaystyle\prod_{i=1}^{k} p_i^{\alpha_i}$. Alors les diviseurs de $n$ dans $\N$ sont les entiers $d$ qui s'écrivent :
+\[
+d = \prod_{i=1}^{k} p_i^{\delta_i} \qquad \text{avec} \qquad \forall i \in \intn{1}{k}, \quad 0 \leqslant \delta_i \leqslant \alpha_i.
+\]
+\end{prop}
+\principe{Vérifier que ces entiers divisent $n$. Réciproquement, écrire $n = dc$, décomposer $d$ et $c$, puis utiliser l'unicité de la décomposition en facteurs premiers.}
+\renvoipreuve{R123}
+
+% [R124]
+\begin{corol}{Nombre de diviseurs}{R124}
+Soit $n \in \N^{*}$ dont la décomposition en facteurs premiers est $n = \displaystyle\prod_{i=1}^{k} p_i^{\alpha_i}$. Alors le nombre de diviseurs positifs de $n$ est :
+\[
+\prod_{i=1}^{k} (1 + \alpha_i).
+\]
+\end{corol}
+\principe{Un diviseur est déterminé par le $k$-uplet de ses exposants $(\delta_1, \dots, \delta_k)$. Compter ces $k$-uplets.}
+\renvoipreuve{R124}
+
+% [R125]
+\begin{propriete}{Divisibilité lue sur les exposants}{R125}
+Soit $a$ et $b$ deux entiers naturels non nuls, écrits $a = \displaystyle\prod_{i=1}^{k} p_i^{\alpha_i}$ et $b = \displaystyle\prod_{i=1}^{k} p_i^{\beta_i}$, où $p_1, \dots, p_k$ sont des nombres premiers distincts. Alors :
+\[
+a \mid b \iff \forall i \in \intn{1}{k}, \quad \alpha_i \leqslant \beta_i.
+\]
+\end{propriete}
+\principe{Appliquer la description des diviseurs de $b$, puis l'unicité de la décomposition en facteurs premiers.}
+\renvoipreuve{R125}
+
+\subsubsection{Calcul du PGCD et du PPCM}
+
+% [R126]
+\begin{prop}{PGCD et PPCM lus sur les exposants}{R126}
+Soit $a$ et $b$ deux entiers naturels non nuls, écrits $a = \displaystyle\prod_{i=1}^{k} p_i^{\alpha_i}$ et $b = \displaystyle\prod_{i=1}^{k} p_i^{\beta_i}$, où $p_1, \dots, p_k$ sont des nombres premiers distincts. Alors :
+\[
+a \wedge b = \prod_{i=1}^{k} p_i^{\min(\alpha_i, \beta_i)} \qquad \text{et} \qquad a \vee b = \prod_{i=1}^{k} p_i^{\max(\alpha_i, \beta_i)}.
+\]
+\end{prop}
+\principe{Poser $d = \prod p_i^{\min(\alpha_i, \beta_i)}$ : c'est un diviseur commun à $a$ et $b$. Montrer que tout diviseur positif commun est inférieur ou égal à $d$. Raisonner de façon analogue sur les multiples communs avec les maxima.}
+\renvoipreuve{R126}
+
+% [R127]
+\renvoiexemple{R127}{PGCD et PPCM de 504 et 300}
+
+% [R128]
+\renvoimethode{R128}{Deux méthodes pour calculer un PGCD}
+
+% [R129]
+\begin{encadre}{Remarque}
+Les expressions précédentes redonnent la formule du produit du PGCD et du PPCM (résultat~\ref{e:R94}).
+\end{encadre}
+\principe{Écrire $a$ et $b$ avec les mêmes nombres premiers, puis utiliser $\max(\alpha, \beta) + \min(\alpha, \beta) = \alpha + \beta$.}
+\renvoipreuve{R129}
+
+% [R130]
+\renvoiexemple{R130}{PGCD de 201387 et 3000}
+
+\subsection{Valuations \texorpdfstring{$p$}{p}-adiques}
+
+\subsubsection{Définition et caractérisation}
+
+% [R131]
+\begin{defn}{Valuation \texorpdfstring{$p$}{p}-adique (hors programme PTSI et PT)}{R131}
+Soit $p \in \mathcal{P}$ et $n \in \N^{*}$. On appelle \textbf{valuation $p$-adique} de $n$, et l'on note $v_p(n)$, le plus grand entier $k \in \N$ tel que $p^{k}$ divise $n$.
+\end{defn}
+\principe{L'ensemble des $k \in \N$ tels que $p^{k} \mid n$ est non vide et majoré : il admet donc un plus grand élément.}
+\renvoipreuve{R131}
+
+% [R132]
+\begin{lemme}{Caractérisation de la valuation (hors programme PTSI et PT)}{R132}
+Soit $p \in \mathcal{P}$, $n \in \N^{*}$ et $k \in \N$. Alors $v_p(n) = k$ si et seulement s'il existe $q \in \N^{*}$ premier avec $p$ tel que $n = p^{k} q$.
+\end{lemme}
+\principe{Si $k = v_p(n)$, écrire $n = p^{k} q$ et observer que $p$ ne divise pas $q$. Réciproquement, montrer que $p^{k}$ divise $n$ mais pas $p^{k+1}$.}
+\renvoipreuve{R132}
+
+% [R133]
+\renvoiexemple{R133}{Valuations de 7007 et de 1}
+
+% [R134]
+\begin{propriete}{Exposants et valuations (hors programme PTSI et PT)}{R134}
+Soit $n \in \N^{*}$ tel que $n = \displaystyle\prod_{i=1}^{r} p_i^{\alpha_i}$, où $p_1 < \cdots < p_r$ sont des nombres premiers et $\alpha_1, \dots, \alpha_r$ des entiers de $\N^{*}$. Alors :
+\[
+\forall i \in \intn{1}{r}, \qquad v_{p_i}(n) = \alpha_i,
+\]
+et ainsi :
+\[
+n = \prod_{i=1}^{r} p_i^{v_{p_i}(n)}.
+\]
+\end{propriete}
+\principe{Pour chaque $i$, écrire $n = p_i^{\alpha_i} q$ avec $q$ premier avec $p_i$, puis appliquer la caractérisation de la valuation.}
+\renvoipreuve{R134}
+
+% [R135]
+\begin{propriete}{Produit sur tous les nombres premiers (hors programme PTSI et PT)}{R135}
+Soit $n \in \N^{*}$, de facteurs premiers $p_1, \dots, p_r$. Pour tout $p \in \mathcal{P} \setminus \{p_1, \dots, p_r\}$, on a $v_p(n) = 0$. La décomposition en facteurs premiers de $n$ se réécrit donc :
+\[
+n = \prod_{p \in \mathcal{P}} p^{v_p(n)}.
+\]
+Ce produit a bien un sens, puisqu'il n'y a qu'un nombre fini de $p \in \mathcal{P}$ tels que $v_p(n)$ soit non nul, c'est-à-dire tels que $p^{v_p(n)} \neq 1$.
+\end{propriete}
+
+\subsubsection{Propriétés}
+
+% [R136]
+\begin{prop}{Valuation d'un produit (hors programme PTSI et PT)}{R136}
+Soit $p \in \mathcal{P}$ et $(a, b) \in (\N^{*})^{2}$. Alors :
+\[
+v_p(ab) = v_p(a) + v_p(b).
+\]
+\end{prop}
+\principe{Écrire $a = p^{v_p(a)} q$ et $b = p^{v_p(b)} q'$ avec $q$ et $q'$ premiers avec $p$. Alors $qq'$ est premier avec $p$ : conclure avec la caractérisation de la valuation.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+La valuation d'un produit redonne directement l'unicité de la décomposition en facteurs premiers (théorème~\ref{e:R116}).
+\end{encadre}
+\renvoipreuve{R116}
+
+% [R138]
+\begin{prop}{Divisibilité et valuations (hors programme PTSI et PT)}{R138}
+Soit $a$ et $b$ deux entiers naturels non nuls. Alors :
+\[
+b \mid a \iff \forall p \in \mathcal{P}, \quad v_p(b) \leqslant v_p(a).
+\]
+\end{prop}
+\principe{Sens direct : $p^{v_p(b)}$ divise $b$, donc $a$. Réciproque : poser $c = \prod_{p \in \mathcal{P}} p^{v_p(a) - v_p(b)}$ et vérifier que $a = bc$.}
+\renvoipreuve{R138}
+
+% [R139]
+\begin{prop}{Valuations du PGCD et du PPCM (hors programme PTSI et PT)}{R139}
+Soit $a$ et $b$ deux entiers naturels non nuls. Alors, pour tout $p \in \mathcal{P}$ :
+\[
+v_p(a \wedge b) = \min\bigl(v_p(a), v_p(b)\bigr) \qquad \text{et} \qquad v_p(a \vee b) = \max\bigl(v_p(a), v_p(b)\bigr).
+\]
+\end{prop}
+\principe{Poser $d = \prod p^{\min(v_p(a), v_p(b))}$ et $m = \prod p^{\max(v_p(a), v_p(b))}$ et vérifier que ces produits ont un sens. Caractériser les diviseurs communs et les multiples communs par les valuations. En déduire $d = a \wedge b$ et $m = a \vee b$.}
+\renvoipreuve{R139}
