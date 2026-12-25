@@ -108,7 +108,9 @@ for i, (c1, r1, n1) in enumerate(notes):
             if r1 == r2 and n1 != n2: avis.append(f"DOUBLE NOTATION : « {r1} » = {n1} ({c1}) et {n2} ({c2})")
 
 # 4. figures : celles que le tableau cite doivent être insérées ou signalées ; copiées à côté du cours, pour que latex/ se suffise
-figures = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", bloc)))
+figures = sorted(set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", bloc)
+    # image redessinée en TikZ : sa commande reste en commentaire
+    + [x for t in tous.values() for x in re.findall(r"(?m)^\s*%\s*\\includegraphics(?:\[[^\]]*\])?\{(figures/[^}]+)\}", t)]))
 for x in figures:
     src = f"sources/{C}/{x}"
     if os.path.exists(src):

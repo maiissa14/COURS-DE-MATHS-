@@ -16,6 +16,7 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
 |---|---|---|
 | `2b_lecteur.md` | Opus 5.6, moyen | titre, note de l'utilisatrice |
 | `3_redaction.md` | Sonnet 5.6, moyen (élevé si le dossier dépasse 120 Ko) | Partie P |
+| `3c_dessinateur.md` | Haiku 5.5, bas | rien |
 | `3b_correction.md` | Sonnet 5.6, moyen | rien |
 | `4_depannage.md` | Sonnet 5.6, bas | lignes en cause |
 | `1_conversion.md` (secours) | Sonnet 5.6, moyen | clé, PDF, titre, pages |
@@ -25,6 +26,7 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
 1. **Taille** : `python3 systeme/outils/decoupage.py "C"`. « À DÉCOUPER » : propose un découpage en vrais chapitres (d'après `systeme/suivi chapitres faits et manquants` et les titres affichés) et attends la réponse. Ensuite, pour chacun, `python3 systeme/outils/decoupage.py "C" nouveau_nom L1:1-20 L2:3-9`, puis `… "C" --reste nom1 nom2` ; fais les étapes 2 à 7 pour chaque nouveau chapitre.
 2. **Lecteur** : un agent. Au retour, `wc -c cours/C/travail/passages/*.md`.
 3. **Rédaction** : un agent par partie, dans l'ordre du plan.
+3 bis. **Figures** : un agent 3c, s'il y a des `\includegraphics` dans `cours/C/latex`.
 4. **Contrôle** : `python3 systeme/outils/controle.py "C"`. `Avis` : ne bloque pas.
    - Notion, preuve, exemple, méthode ou figure absents : `python3 systeme/outils/passages.py "C" III R12,R15`, puis agent 3 « Partie III, relance : R12, R15 (ce qui manque) ».
    - `ÉLÉMENT PERDU` : relance le lecteur avec ces lignes, puis l'agent 3 pour les notions qu'il ajoute.
