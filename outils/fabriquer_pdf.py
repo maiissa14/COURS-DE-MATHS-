@@ -2,7 +2,7 @@
 
 Publie un cours quand son rapport de contrôle vient de changer, ou quand on le demande à la main.
 Sinon (essai), compile tous les cours sans rien publier."""
-import os, shutil, subprocess, sys, tempfile, unicodedata
+import os, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,7 +59,8 @@ def compiler(d, sortie):
             return []
         journal = w / 'passe.txt'
         lignes = journal.read_text(errors='ignore').splitlines() if journal.is_file() else r.stderr.splitlines()
-        erreurs = [l[:200] for l in lignes if l.startswith('! ') or '.tex:' in l or 'rror' in l]
+        debut = next((i for i, l in enumerate(lignes) if l.startswith('! ') or re.search(r'\.tex:\d+:', l)), None)
+        erreurs = [l[:200] for l in lignes[debut:debut + 4]] if debut is not None else []
         return erreurs[:6] or lignes[-6:] or ['compilation impossible']
 
 
