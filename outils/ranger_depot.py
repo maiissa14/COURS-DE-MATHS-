@@ -1,8 +1,8 @@
 """Range les sources que l'on vient de déposer (lancé par GitHub Actions) : sans agent.
 
-Dans sources/maths/<chapitre>/ : renomme les nouveaux .md en L1, L2…, tient fichiers.md à jour,
+Dans sources/maths/<chapitre>/ : ouvre les .zip et les sous-dossiers déposés, renomme les nouveaux .md en L1, L2…, tient fichiers.md à jour,
 range les images dans figures/ et écrit depot.md (ce qui reste à faire à la main ou par un agent)."""
-import os, re, subprocess, sys, unicodedata
+import os, re, shutil, subprocess, sys, unicodedata, zipfile
 from pathlib import Path
 
 ROOT = Path.cwd()
@@ -32,7 +32,36 @@ def ordre(f):
     return [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', f.name)]
 
 
+def aplatir(d):
+    """Sort les .md et les images des .zip et des sous-dossiers déposés, puis retire ceux-ci. Rend les noms en double."""
+    doubles = []
+
+    def poser(nom, octets):
+        nom = nfc(Path(nom).name)
+        cible = d / nom
+        if nom.startswith('.') or Path(nom).suffix.lower() not in ('.md', *IMAGES) or RESERVES.fullmatch(nom):
+            return
+        if cible.exists() and cible.read_bytes() != octets:
+            doubles.append(nom)
+            return
+        cible.write_bytes(octets)
+
+    for z in [f for f in d.iterdir() if f.suffix.lower() == '.zip']:
+        with zipfile.ZipFile(z) as a:
+            for i in a.infolist():
+                if not i.is_dir() and '__MACOSX' not in i.filename:
+                    poser(i.filename, a.read(i))
+        z.unlink()
+    for s in [f for f in d.iterdir() if f.is_dir() and f.name != 'figures']:
+        for f in sorted(s.rglob('*')):
+            if f.is_file():
+                poser(f.name, f.read_bytes())
+        shutil.rmtree(s)
+    return doubles
+
+
 def ranger(d):
+    doubles = aplatir(d)
     fichiers = list(d.iterdir())
     a_ranger = any((f.suffix.lower() == '.md' and not RESERVES.fullmatch(f.name)) or f.suffix.lower() in IMAGES for f in fichiers)
     if not a_ranger and not (d / 'depot.md').exists():
@@ -57,6 +86,8 @@ def ranger(d):
     liste.write_text('\n'.join(lignes) + '\n', encoding='utf-8')
     bilan = subprocess.run([sys.executable, 'prompts/outils/ranger_sources.py', 'maths', d.name], capture_output=True, text=True, check=True).stdout
     sans = [p.name for p in sorted(d.glob('L*.md'), key=ordre) if not re.search(r'<!-- p\. \d+ -->', p.read_text(encoding='utf-8'))]
+    if doubles:
+        bilan += f"FICHIERS EN DOUBLE, NON PRIS : {', '.join(doubles)}\n"
     (d / 'depot.md').write_text(f"# Dépôt rangé par GitHub\n\n```\n{bilan}PAGES NON MARQUÉES : {', '.join(sans) or 'aucune'}\n```\n", encoding='utf-8')
     print(f'{d.name} :\n{bilan}')
 
