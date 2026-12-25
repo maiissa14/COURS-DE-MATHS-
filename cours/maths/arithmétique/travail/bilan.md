@@ -111,4 +111,4 @@ Contrôle réussi.
 
 ## Publication
 
-PDF publié : bibliotheque/Essais/Arithmetique_projet.pdf
+PDF publié : bibliotheque/Algèbre linéaire/Arithmetique.pdf
