@@ -3,7 +3,7 @@
 Chaque dossier de bibliotheque/ est une étagère, chaque PDF dedans est un livre.
 titre.txt : première ligne le titre, deuxième ligne le nom affiché dessous.
 """
-import hashlib, json, pathlib, re, shutil, sys, unicodedata
+import hashlib, json, pathlib, re, shutil, subprocess, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / 'bibliotheque'
@@ -20,9 +20,20 @@ def order(path):
     return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', plain)]
 
 
+# Toutes les pages de révision sont refaites avec la page commune du moment : un cours écrit plus tôt a aussi les nouveautés
+subprocess.run([sys.executable, str(ROOT / 'systeme' / 'outils' / 'revisions' / 'construire.py')], check=False)
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'systeme' / 'site', OUT)
 (OUT / 'cours').mkdir()
+
+# La liste des cours à réviser vient des réglages de chacun : plusieurs cours peuvent être ajoutés en même temps sans que
+# l'un efface l'autre.
+pages = {}
+for f in sorted((ROOT / 'systeme' / 'outils' / 'revisions' / 'cours').glob('*/cours.json')):
+    c = json.loads(f.read_text(encoding='utf-8'))
+    if c.get('publie') and (OUT / 'revisions' / f.parent.name / 'index.html').exists():
+        pages[c['livre']] = f.parent.name
+(OUT / 'revisions' / 'cours.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf-8')
 
 # Un navigateur garde les fichiers dix minutes ou plus : js/ et css/ portent donc l'empreinte de leur contenu
 # (js-1a2b3c4d/), et une nouvelle version n'est jamais mélangée à l'ancienne. version.txt permet à une page restée

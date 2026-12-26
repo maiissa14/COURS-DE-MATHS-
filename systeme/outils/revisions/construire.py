@@ -147,5 +147,9 @@ if __name__=="__main__":
     if a[:1]==["lire"]: texte(a[1],a[2])
     else:
         conf={d.name:json.loads((d/"cours.json").read_text()) for d in sorted((ICI/"cours").iterdir()) if (d/"cours.json").exists()}
-        for nom in a or [n for n,c in conf.items() if c["publie"]]: page(nom)
+        for nom in a: page(nom)
+        for nom in [] if a else [n for n,c in conf.items() if c["publie"]]:
+            # un cours en erreur garde sa page précédente et n'empêche pas les autres
+            try: page(nom)
+            except Exception as e: print("ERREUR",nom,":",repr(e)[:300])
         (SITE/"cours.json").write_text(json.dumps({c["livre"]:n for n,c in conf.items() if c["publie"]},ensure_ascii=False)+"\n")
