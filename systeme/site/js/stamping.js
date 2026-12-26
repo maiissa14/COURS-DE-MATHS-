@@ -553,8 +553,9 @@ function labelOf(look, seed) {
   const best = [...LEATHERS].sort((p, q) => far(q) - far(p));
   return best[Math.floor(hash01(seed, 5) * 2)];
 }
-const GOLD = '#d9ab5f';
-const foilOf = (look) => (luminance(look.cloth) < 0.3 ? look.accent : look.ink);
+// tout est frappé en blanc (un rien bleuté : la flamme le jaunit)
+export const BLANC = '#f3f5ff';
+const foilOf = () => BLANC;
 
 /** What stamps a spine: how its styles are called by the ones who look after a book's details (ui.js). */
 export const SPINES = [
@@ -698,7 +699,7 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
     put(T, a + (to - a - T.long) / 2);
   }
   x.restore();
-  return stamped(x, { cloth: look.cloth, foil: label ? GOLD : foilOf(look), label: label || (matiere && matiere.couleur) }, aniso);
+  return stamped(x, { cloth: look.cloth, foil: BLANC, label: label || (matiere && matiere.couleur) }, aniso);
 }
 
 // ------------------------------------------------------------------ the cover
@@ -852,5 +853,5 @@ export function boiteArt(part, look, W, H, aniso, res = 72) {
       dieOf(look).draw(x, 0.95, false);
       x.restore();
     }
-  return stamped(x, { cloth: look.cloth, foil: look.accent }, aniso);
+  return stamped(x, { cloth: look.cloth, foil: BLANC }, aniso);
 }

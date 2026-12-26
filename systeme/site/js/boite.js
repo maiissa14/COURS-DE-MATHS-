@@ -1,4 +1,4 @@
-// La boîte des révisions : un coffret de toile dorée, au tout début de la rangée, avant le premier livre. On la touche :
+// La boîte des révisions : un coffret de toile noire, au tout début de la rangée, avant le premier livre. On la touche :
 // elle vient vers nous, son couvercle s'ouvre, les fiches se soulèvent, et l'une d'elles s'envole et devient la page
 // « Révisions » (la liste des cours). Un cours choisi ouvre ses révisions (revisions/<cours>/).
 //
@@ -23,8 +23,8 @@ const FICHE = [L - 2 * E - 0.9, 9.9];
 const NOMBRE = 11;
 const OUVRIR = 2.15; // secondes, de la main posée sur la boîte à la page
 const FERMER = 1.35;
-const LOOK = { cloth: '#2c4a78', accent: '#dcb066', ink: '#dcb066', material: 'cloth' };
-const CREME = '#f3e8cf';
+const LOOK = { cloth: '#0f0f11', accent: '#f3f5ff', ink: '#f3f5ff', material: 'cloth' };
+const PAPIER = '#ffffff';
 const S = SHELF_SCALE;
 const nu = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const ressort = (t) => 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.35); // dépasse à peine, puis se pose
@@ -73,16 +73,57 @@ function toile(w, h, dessin) {
   return t;
 }
 
-/** Une fiche : du bristol crème, un filet rouge, des lignes bleues. */
-const bristol = () =>
-  toile(1024, 600, (x, w, h) => {
-    x.fillStyle = CREME;
-    x.fillRect(0, 0, w, h);
-    x.fillStyle = 'rgba(90,120,165,.34)';
-    for (let y = 150; y < h - 20; y += 52) x.fillRect(0, y, w, 2.5);
-    x.fillStyle = 'rgba(178,52,48,.75)';
-    x.fillRect(0, 98, w, 4);
-  });
+/** Le mot à mot d'un texte, ligne par ligne comme le navigateur l'a coupé : [{ texte, x, haut }]. */
+function lignes(noeud) {
+  const out = [];
+  const r = document.createRange();
+  for (const m of noeud.data.matchAll(/\S+\s*/g)) {
+    r.setStart(noeud, m.index);
+    r.setEnd(noeud, m.index + m[0].trimEnd().length);
+    const b = r.getBoundingClientRect();
+    const l = out[out.length - 1];
+    if (l && Math.abs(l.haut - b.top) < 3) l.texte += m[0];
+    else out.push({ texte: m[0], x: b.left, haut: b.top });
+  }
+  return out;
+}
+
+/** Dessine la page telle qu'elle est à l'écran : c'est elle que porte la fiche qui s'envole. */
+function peindre(page, x, w, h, k) {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.fillStyle = PAPIER;
+  x.fillRect(0, 0, w * k, h * k);
+  x.scale(k, k);
+  x.textBaseline = 'alphabetic';
+  for (const el of page.querySelectorAll('h1, h2, button, small, .fr-cours > span')) {
+    const b = el.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > h) continue;
+    const c = getComputedStyle(el);
+    const bord = parseFloat(c.borderTopWidth);
+    if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || bord) {
+      x.beginPath();
+      x.roundRect(b.left + bord / 2, b.top + bord / 2, b.width - bord, b.height - bord, Math.min(b.height / 2, parseFloat(c.borderTopLeftRadius) || 0));
+      x.fillStyle = c.backgroundColor;
+      x.fill();
+      if (bord) {
+        x.lineWidth = bord;
+        x.strokeStyle = c.borderTopColor;
+        x.stroke();
+      }
+    }
+    if (el.tagName === 'H2') {
+      x.fillStyle = c.getPropertyValue('--teinte') || '#b9b4b0';
+      x.beginPath();
+      x.roundRect(b.left, b.top + b.height / 2 - 4, 22, 9, 2);
+      x.fill();
+    }
+    x.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+    x.fillStyle = c.color;
+    for (const n of el.childNodes)
+      if (n.nodeType === 3)
+        for (const l of lignes(n)) x.fillText(l.texte.trimEnd(), l.x, l.haut + x.measureText('x').fontBoundingBoxAscent);
+  }
+}
 
 export class Boite {
   constructor(app) {
@@ -134,8 +175,8 @@ export class Boite {
         gloss: 0.2,
         map: toile(64, 256, (x, w, h) => {
           const k = x.createLinearGradient(0, 0, 0, h);
-          k.addColorStop(0, sombre ? '#8d7350' : '#c7ab7b');
-          k.addColorStop(1, '#3a2c1c');
+          k.addColorStop(0, sombre ? '#8e8e92' : '#d9d9dc');
+          k.addColorStop(1, '#3b3b40');
           x.fillStyle = k;
           x.fillRect(0, 0, w, h);
         }),
@@ -160,7 +201,7 @@ export class Boite {
     pose(pave(L + f, E, P + f), [bord, bord, peau('dessus', L, P), papier(false), bord, bord], 0, HC - E / 2, z0, c);
 
     // le laiton : porte-étiquette, fermoir, coins
-    const laiton = makeSkin({ color: 0xc8933f, rough: 0.34, gloss: 1, metal: 0.85 });
+    const laiton = makeSkin({ color: 0xeef2fb, rough: 0.4, gloss: 0.9, metal: 0.25 });
     const [ew, eh] = [8.6, 2.7];
     const devant = P / 2 + 0.02;
     for (const s of [-1, 1]) {
@@ -178,14 +219,20 @@ export class Boite {
 
     // les fiches et leurs onglets, aux couleurs des matières
     const [fw, fh] = FICHE;
-    const face = bristol();
-    const mf = makeSkin({ map: face, rough: 0.92, gloss: 0.2 });
-    const tranche = makeSkin({ color: 0xe6d9ba, rough: 0.95, gloss: 0.1 });
+    const mf = makeSkin({ color: 0xffffff, rough: 0.92, gloss: 0.2 });
+    // l'image de la page, peinte au moment d'ouvrir ; la première fiche en montre le haut
+    this.image = toile(8, 8, () => {});
+    this.apercu = toile(1024, Math.round((1024 * fh) / fw), (x, w, h) => {
+      x.fillStyle = PAPIER;
+      x.fillRect(0, 0, w, h);
+    });
+    const premiere = makeSkin({ map: this.apercu, rough: 0.92, gloss: 0.2 });
+    const tranche = makeSkin({ color: 0xdedede, rough: 0.95, gloss: 0.1 });
     const teintes = ['#c62f35', '#2f86d6', '#dd9a2f', '#2fa866', '#9a55cf'].map((h) => makeSkin({ color: h, rough: 0.8, gloss: 0.3 }));
     this.fiches = [];
     for (let i = 0; i < NOMBRE; i++) {
       const k = new THREE.Group();
-      const m = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.09), [tranche, tranche, tranche, tranche, mf, mf]);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.09), [tranche, tranche, tranche, tranche, i ? mf : premiere, mf]);
       m.position.y = fh / 2;
       m.userData.boite = true;
       k.add(m);
@@ -204,8 +251,9 @@ export class Boite {
     }
     // celle qui s'envole
     // (passée devant la bougie, elle serait dans le noir : elle garde sa propre clarté, de la flamme à la page)
-    const clair = (this.clair = new THREE.MeshBasicMaterial({ map: face, toneMapped: false }));
-    this.volante = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.09), [clair, clair, clair, clair, clair, clair]);
+    const clair = (this.clair = new THREE.MeshBasicMaterial({ map: this.image, toneMapped: false }));
+    const bord1 = (this.clairBord = new THREE.MeshBasicMaterial({ toneMapped: false }));
+    this.volante = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.09), [bord1, bord1, bord1, bord1, clair, clair]);
     this.volante.renderOrder = 5;
     this.volante.visible = false;
     app.scene.add(this.volante);
@@ -215,9 +263,9 @@ export class Boite {
   async ecrire() {
     await document.fonts.load('400 40px "Folio Caps"').catch(() => {});
     this.etiquette.uniforms.art.value = toile(860, 270, (x, w, h) => {
-      x.fillStyle = '#f2e6cb';
+      x.fillStyle = '#ffffff';
       x.fillRect(0, 0, w, h);
-      x.fillStyle = '#33211a';
+      x.fillStyle = '#1d1b1a';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.font = '400 122px "Folio Caps", "Folio Serif", serif';
@@ -286,13 +334,13 @@ export class Boite {
     const cam = app.camera;
     // tout près de l'œil, aux proportions de l'écran et un peu plus grande que lui
     const loin = 16;
-    const haut = 2 * Math.tan((cam.fov * Math.PI) / 360) * loin * 1.08;
+    const haut = 2 * Math.tan((cam.fov * Math.PI) / 360) * loin;
     const large = haut * (app.width / app.height);
     const monte = easeOutCubic(clamp(v / 0.42, 0, 1));
     const avance = smoothstep(0.16, 1, v);
     const b = app.cameraBase;
     const y0 = de.p.y + 9.5 * S * monte; // d'abord elle sort de la boîte
-    volante.position.set(lerp(de.p.x, b.x, avance) + Math.sin(avance * Math.PI) * 3, lerp(y0, b.y, avance), lerp(de.p.z + 2 * monte, b.z - loin, avance));
+    volante.position.set(lerp(de.p.x, b.x, avance) + Math.sin(avance * Math.PI) * 3, lerp(y0, b.y, avance), lerp(de.p.z + 2 * monte, b.z - loin - 0.045 * S, avance));
     const e = (this._e ||= new THREE.Euler());
     const q = (this._q ||= new THREE.Quaternion());
     q.setFromEuler(e.set(-0.16 * Math.sin(avance * Math.PI), Math.PI * easeInOutCubic(clamp((v - 0.12) / 0.74, 0, 1)), 0.1 * Math.sin(avance * Math.PI)));
@@ -300,7 +348,12 @@ export class Boite {
     const g = Math.pow(avance, 1.5);
     const nuit = app.lighting && app.lighting.candleLit ? 1 : 0;
     this.clair.color.setRGB(1, 1, 1).lerp((this._f ||= new THREE.Color(0.76, 0.55, 0.34)), nuit * (1 - smoothstep(0.1, 0.8, avance)));
+    this.clairBord.color.copy(this.clair.color).multiplyScalar(0.8);
     volante.scale.set(lerp(S, large / FICHE[0], g), lerp(S, haut / FICHE[1], g), S);
+    // l'image garde ses proportions : une fiche moins haute que l'écran n'en montre que le haut
+    const montre = (app.width / app.height) * ((volante.scale.y * FICHE[1]) / (volante.scale.x * FICHE[0]));
+    this.image.repeat.set(1, montre);
+    this.image.offset.set(0, 1 - montre);
   }
 
   /** Vrai tant que ça bouge. */
@@ -314,8 +367,10 @@ export class Boite {
       this.app.invalidate();
     }
     this.fleches();
+    document.body.toggleAttribute('data-boite', this.but > 0 || this.t > 0.45);
     if (this.demande && Math.abs(shelf.p + 1) < 0.06) {
       this.demande = false;
+      this.preparer();
       this.but = 1;
     }
     if (this.t === this.but) return this.demande;
@@ -371,23 +426,24 @@ export class Boite {
   }
 
   // ------------------------------------------------------------------ la page
-  montrer() {
-    if (this.page) return;
+  /** La page, déjà écrite mais encore cachée, et son image sur la fiche. */
+  preparer() {
     const { app } = this;
+    if (this.prete) this.prete.remove();
     const p = document.createElement('section');
     p.id = 'fiche-revisions';
+    p.className = 'prete';
+    p.tabIndex = -1;
     p.setAttribute('role', 'dialog');
     p.setAttribute('aria-modal', 'true');
     p.setAttribute('aria-labelledby', 'fr-titre');
     p.innerHTML = '<div><header><h1 id="fr-titre">Révisions</h1><button type="button" id="fr-fermer">Refermer la boîte</button></header><div id="fr-liste"></div></div>';
     const liste = p.querySelector('#fr-liste');
-    let n = 0;
     for (const s of app.shelves) {
       const cours = app.shelf.entries.map((e) => e.meta).filter((m) => m.shelf === s.id);
       if (!cours.length) continue;
       const h = document.createElement('h2');
       h.textContent = s.name;
-      h.style.setProperty('--n', n++);
       const matiere = matiereDe(s.name);
       if (matiere) h.style.setProperty('--teinte', matiere.couleur);
       liste.append(h);
@@ -396,7 +452,6 @@ export class Boite {
         const d = this.cours[nu(m.title)];
         const l = document.createElement(d ? 'button' : 'p');
         l.className = 'fr-cours';
-        l.style.setProperty('--n', n++);
         const nom = document.createElement('span');
         nom.textContent = m.title;
         const etat = document.createElement('small');
@@ -411,9 +466,38 @@ export class Boite {
     }
     p.querySelector('#fr-fermer').addEventListener('click', () => this.refermer());
     document.body.append(p);
+    this.prete = p;
+    this.photographier(p);
+  }
+
+  /** Peint sur la fiche ce que la page montre à cet instant. */
+  photographier(p) {
+    const { width: w, height: h, renderer } = this.app;
+    const k = Math.min(renderer.getPixelRatio(), 2);
+    const c = this.image.image;
+    c.width = Math.round(w * k);
+    c.height = Math.round(h * k);
+    peindre(p, c.getContext('2d'), w, h, k);
+    this.image.dispose(); // (sa taille a pu changer)
+    this.image.needsUpdate = true;
+    const a = this.apercu.image;
+    const x = a.getContext('2d');
+    x.fillStyle = PAPIER;
+    x.fillRect(0, 0, a.width, a.height);
+    const H = (c.height * a.width) / c.width;
+    x.drawImage(c, 0, 0, a.width, H);
+    this.apercu.needsUpdate = true;
+  }
+
+  montrer() {
+    if (this.page) return;
+    if (!this.prete) this.preparer();
+    const p = this.prete;
+    this.prete = null;
+    p.classList.remove('prete');
     this.page = p;
     history.pushState({ revisions: 1 }, '');
-    p.querySelector('#fr-fermer').focus({ preventScroll: true });
+    p.focus({ preventScroll: true });
     requestAnimationFrame(() => p.classList.add('la'));
   }
 
@@ -421,6 +505,7 @@ export class Boite {
     const p = this.page;
     if (!p || this.cadre) return;
     this.page = null;
+    this.photographier(p); // (là où on l'a laissée)
     p.classList.remove('la');
     p.classList.add('part');
     if (!parRetour && history.state && history.state.revisions) history.replaceState(null, '');

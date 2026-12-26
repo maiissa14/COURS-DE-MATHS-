@@ -99,6 +99,8 @@ export class Lighting {
 
   /** At start-up: the room light that was on last time comes back on. */
   restore() {
+    // tant qu'on n'a pas choisi soi-même : lumière du jour sur fond clair, bougie sur fond sombre
+    if (this.app.deJour) return;
     this.dayMoved = this.store.day < 1;
     if (this.store.room) {
       this.stand(this.source(this.store.room));

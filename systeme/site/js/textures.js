@@ -122,8 +122,7 @@ export function themePalette(look) {
   };
   const own = clamp((s - 0.08) / 0.2, 0, 1);
   const bg = '#' + depth(h, clamp(s, 0.08, 0.38)).lerp(depth(28 / 360, 0.17), 0.85 * (1 - own)).getHexString();
-  const foil = look.accent && luminance(look.accent) > 0.3 ? look.accent : null;
-  const fg = foil || hslToHex(h, clamp(s + 0.15, 0.25, 0.6), 0.78);
+  const fg = '#ffffff';
   return { bg, fg };
 }
 

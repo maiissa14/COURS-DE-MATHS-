@@ -11,19 +11,23 @@
 body[data-mode="reading"] #signature { display: none; }
 
 /* L'écran de chargement : la bougie, le titre, et un livre de plus sur l'étagère à chaque cours arrivé. */
-#chargement { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; color: #e3c48a; background: radial-gradient(circle at 50% 22%, #5a4332 0, #2a211e 40%, #1d1817 100%); transition: opacity .8s ease, visibility .8s; }
+#chargement { --fond: #fff; --encre: #1a1917; }
+@media (prefers-color-scheme: dark) { #chargement { --fond: #000; --encre: #fff; } }
+html[data-mur='light'] #chargement { --fond: #fff; --encre: #1a1917; }
+html[data-mur='dark'] #chargement, html[data-mur='color'] #chargement { --fond: #000; --encre: #fff; }
+#chargement { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; color: var(--encre); background: var(--fond); transition: opacity .8s ease, visibility .8s; }
 #chargement .avis { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(20px + env(safe-area-inset-right, 0px)); margin: 0 0 0 20px; text-align: right; font: 400 clamp(17px, 2.4vw, 26px) / 1.2 "Folio Display", "Folio Serif", Georgia, serif; opacity: .85; }
 #chargement.fini { opacity: 0; visibility: hidden; }
 #chargement .bougie { display: flex; flex-direction: column; align-items: center; margin-bottom: 4vh; }
 #chargement .flamme { width: 20px; height: 40px; margin-bottom: 5px; border-radius: 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff6d0, #ffc14d 55%, #e8761a); box-shadow: 0 0 40px 14px rgba(255, 170, 60, .35); transform-origin: 50% 100%; animation: vacille 1.7s ease-in-out infinite; }
 #chargement .cire { width: 28px; height: min(80px, 10vh); border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #cdb99b, #f7ead2 45%, #b7a184); }
-#chargement .coupelle { width: 86px; height: 12px; border-radius: 50%; background: linear-gradient(#d9ab5f, #6f5126); }
+#chargement .coupelle { width: 86px; height: 12px; border-radius: 50%; background: linear-gradient(#9a9a9e, #3c3c40); }
 #chargement h1 { margin: 0 16px; text-align: center; font: 400 clamp(38px, 8vw, 76px) / 1.02 "Folio Display", "Folio Serif", Georgia, serif; }
 #chargement h1 small { display: block; margin-top: 14px; font-size: .5em; opacity: .85; }
 #chargement .rayon { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: min(92vw, 640px); height: min(220px, 24vh); margin-top: 6vh; }
-#chargement .rayon span { flex: 0 1 42px; border-radius: 3px; box-shadow: inset 0 14px 0 -11px #e3c48a, inset 0 -14px 0 -11px #e3c48a; opacity: .1; transform: translateY(-10px); transition: opacity .5s ease, transform .5s ease; }
+#chargement .rayon span { flex: 0 1 42px; border-radius: 3px; box-shadow: inset 0 14px 0 -11px #fff, inset 0 -14px 0 -11px #fff; opacity: .1; transform: translateY(-10px); transition: opacity .5s ease, transform .5s ease; }
 #chargement .rayon span.la { opacity: 1; transform: none; }
-#chargement .planche { width: 100%; height: 16px; margin-bottom: 8vh; background: #4a3930; }
+#chargement .planche { width: 100%; height: 16px; margin-bottom: 8vh; background: color-mix(in srgb, var(--encre) 16%, var(--fond)); }
 @keyframes vacille { 30% { transform: scale(.92, 1.08) rotate(-2deg); } 60% { transform: scale(1.06, .94) rotate(1.5deg); } 80% { transform: scale(.96, 1.03) rotate(-.5deg); } }
 @media (prefers-reduced-motion: reduce) { #chargement .flamme { animation: none; } #chargement .rayon span { transition: none; } }
 
@@ -36,30 +40,32 @@ body[data-mode="shelf"] #bar-name { font-size: 20px; color: var(--fg); }
 @media (max-width: 600px) { body[data-mode="shelf"] #bar-name { font-size: min(18px, 4.6vw); } }
 
 /* La boîte des révisions : les flèches de la rangée, la fiche devenue page, et la révision d'un cours par-dessus. */
-.fleche { position: fixed; top: 54%; z-index: 12; width: 48px; height: 48px; margin-top: -24px; padding: 0; display: grid; place-items: center; border: 1px solid rgb(217 169 91 / .35); border-radius: 50%; background: rgb(20 14 11 / .42); color: #e8c98c; cursor: pointer; }
+.fleche { position: fixed; top: 54%; z-index: 12; width: 48px; height: 48px; margin-top: -24px; padding: 0; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .4); border-radius: 50%; background: rgb(15 15 15 / .45); color: #fff; cursor: pointer; }
 .fleche[hidden] { display: none; }
 .fleche svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.fleche:focus-visible { outline: 2px solid #e8c98c; outline-offset: 2px; }
+.fleche:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #fleche-g { left: max(10px, env(safe-area-inset-left)); }
 #fleche-d { right: max(10px, env(safe-area-inset-right)); }
-#fiche-revisions { position: fixed; inset: 0; z-index: 400; overflow-y: auto; color: #33211a; background: #f3e8cf; opacity: 0; transition: opacity .24s ease; font-family: "Folio Serif", Georgia, serif; -webkit-user-select: none; user-select: none; }
+#bar, #signature { transition: opacity .3s; }
+body[data-boite] #bar, body[data-boite] #signature { opacity: 0; pointer-events: none; }
+#fiche-revisions { position: fixed; inset: 0; z-index: 400; overflow-y: auto; color: #1d1b1a; background: #fff; opacity: 0; transition: opacity .16s linear; font-family: "Folio Serif", Georgia, serif; -webkit-user-select: none; user-select: none; }
 #fiche-revisions.la { opacity: 1; }
 #fiche-revisions > div { max-width: 760px; margin: auto; padding: max(26px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 60px max(20px, env(safe-area-inset-left)); }
-#fiche-revisions header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; padding-bottom: 14px; border-bottom: 3px solid #b23430; }
+#fiche-revisions header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; padding-bottom: 8px; }
 #fiche-revisions h1 { margin: 0; font: 400 clamp(46px, 10vw, 76px) / 1 "Folio Display", "Folio Serif", serif; }
-#fr-fermer { min-height: 44px; padding: 0 18px; border: 1px solid #a58c6c; border-radius: 99px; background: none; color: inherit; font: 17px "Folio Serif", serif; cursor: pointer; }
-#fiche-revisions h2 { margin: 28px 0 2px; font-weight: 400; font-size: 18px; color: #6d5546; }
+#fr-fermer { min-height: 44px; padding: 0 18px; border: 1px solid #b9b4b0; border-radius: 99px; background: none; color: inherit; font: 17px "Folio Serif", serif; cursor: pointer; }
+#fiche-revisions h2 { margin: 28px 0 2px; font-weight: 400; font-size: 18px; color: #5f5a57; }
 #fiche-revisions h2::before { content: ''; display: inline-block; width: 22px; height: 9px; margin-right: 10px; border-radius: 2px; background: var(--teinte, #a58c6c); }
-.fr-cours { display: flex; width: 100%; min-height: 56px; margin: 0; padding: 10px 4px; align-items: center; justify-content: space-between; gap: 16px; border: 0; border-bottom: 1px solid rgb(90 120 165 / .4); background: none; color: inherit; font: 23px/1.25 "Folio Serif", serif; text-align: left; }
-.fr-cours small { flex: none; font-size: 16px; color: #75604f; }
-p.fr-cours span { color: #75604f; }
+.fr-cours { display: flex; width: 100%; min-height: 56px; margin: 0; padding: 10px 4px; align-items: center; justify-content: space-between; gap: 16px; border: 0; background: none; color: inherit; font: 23px/1.25 "Folio Serif", serif; text-align: left; }
+.fr-cours small { flex: none; font-size: 16px; color: #6b6562; }
+p.fr-cours span { color: #6b6562; }
 button.fr-cours { cursor: pointer; }
 button.fr-cours small { padding: 8px 18px; border-radius: 99px; background: #5c0701; color: #fff; }
 #fiche-revisions :focus-visible { outline: 2px solid #5c0701; outline-offset: 2px; }
-#fiche-revisions h1, #fr-fermer, #fiche-revisions h2, .fr-cours { opacity: 0; transform: translateY(12px); }
-#fiche-revisions.la h1, #fiche-revisions.la #fr-fermer, #fiche-revisions.la h2, #fiche-revisions.la .fr-cours { opacity: 1; transform: none; transition: opacity .4s ease, transform .45s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(80ms + min(var(--n, 0), 12) * 32ms); }
+#fiche-revisions.prete { visibility: hidden; }
 #fiche-revisions.part * { transition: none !important; }
 #revision { position: fixed; inset: 0; z-index: 500; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transform: translateX(40px); transition: opacity .3s ease, transform .32s ease; }
 #revision.la { opacity: 1; transform: none; }
 @media (max-width: 600px) { .fleche { width: 44px; height: 44px; } #fleche-g { left: 6px; } #fleche-d { right: 6px; } .fr-cours { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { #fiche-revisions, #fiche-revisions *, #revision { transition: none !important; } }
+#fiche-revisions:focus { outline: none; }

@@ -33,6 +33,7 @@ export class RoomUI {
       const b = e.target.closest('[data-light]');
       if (!b) return;
       const id = b.dataset.light;
+      this.app.choisirLumiere();
       const out = L().isOn(id) && L().choice === id;
       L().setChoice(id);
       if (LIGHTS[id].timer) {
@@ -188,9 +189,9 @@ export class RoomUI {
 
   syncRoom() {
     const app = this.app;
-    choose($('lp-wall'), 'wall', app.theme);
+    choose($('lp-wall'), 'wall', app.mur);
     choose($('lp-board'), 'board', app.plank);
     const m = app.shelf && app.reader ? app.currentMeta() : null;
-    for (const w of WALLS) $('lp-wall').querySelector(`[data-wall="${w.key}"]`).style.background = w.bg || (m ? themePalette(m.look).bg : '#3a4a3f');
+    for (const w of WALLS) $('lp-wall').querySelector(`[data-wall="${w.key}"]`).style.background = w.key === 'auto' ? 'linear-gradient(120deg, #e6e3db 50%, #000 50%)' : w.bg || (m ? themePalette(m.look).bg : '#3a4a3f');
   }
 }

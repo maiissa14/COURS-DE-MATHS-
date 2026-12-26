@@ -6,6 +6,11 @@
 <title>Bibliothèque de mathématiques</title>
 <meta name="description" content="Cours de mathématiques sur les étagères d'une bibliothèque en 3D.">
 <meta name="theme-color" content="#e6e3db">
+<script>
+// avant tout affichage : l'écran de chargement prend le fond choisi, ou celui de l'appareil
+try { const m = localStorage.getItem('folio.theme'); if (m && m !== 'auto') document.documentElement.dataset.mur = m; } catch {}
+document.querySelector('meta[name="theme-color"]').content = (document.documentElement.dataset.mur || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light' ? '#ffffff' : '#000000';
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">

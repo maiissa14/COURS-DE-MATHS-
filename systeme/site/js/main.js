@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Shelf, SHELF_Z } from './shelf.js';
 import { Reader } from './reader.js';
 import { Lighting } from './lighting.js';
-import { Palette, WALLS } from './palette.js';
+import { Palette, WALLS, murDe, quandAppareilChange } from './palette.js';
 import { Stage } from './stage.js';
 import { LampShow } from './lampshow.js';
 import { Titles } from './titles.js';
@@ -105,7 +105,13 @@ class App {
     this.livingWear = loadLivingWear(); // books wear as you read them (an option in Settings)
     this.strongThrough = loadStrongThrough(); // the other side's print shows more than it would (another)
     this.handledCache = new WeakMap();
-    this.theme = WALLS.some((w) => w.key === pref('theme', 'color')) ? pref('theme', 'color') : 'color';
+    this.mur = WALLS.some((w) => w.key === pref('theme', 'auto')) ? pref('theme', 'auto') : 'auto';
+    this.theme = murDe(this.mur);
+    quandAppareilChange(() => {
+      if (this.mur !== 'auto') return;
+      this.setWall('auto');
+    });
+    this.lumiereChoisie = pref('lumiere', '0') === '1';
     this.dirty = 3;
     this.lastT = performance.now() / 1000;
     this.pending = null;
@@ -783,7 +789,7 @@ class App {
     clearTimeout(this.paperPrepT);
     const type = this.paperFor(entry.meta).type;
     this.paperPrepT = setTimeout(() => this.shared.paper.prepare(type), 2500);
-    this.ui.setShelfName(entry.meta.shelfName);
+    this.ui.setShelfName(this.boite.survol ? '' : entry.meta.shelfName);
     if (this.theme === 'color') this.setTheme(entry.look);
   }
 
@@ -794,13 +800,36 @@ class App {
     this.invalidate();
   }
 
+  /** Fond clair et aucune lampe choisie : la pièce est à la lumière du jour. */
+  get deJour() {
+    return this.theme === 'light' && !this.lumiereChoisie;
+  }
+
+  /** L'éclairage qui va avec le fond, tant qu'on n'en a pas choisi un. */
+  eclairer() {
+    if (this.lumiereChoisie) return;
+    const L = this.lighting;
+    if (this.deJour) for (const id in L.sources) L.sources[id].stop('switch');
+    else L.restore();
+    this.ui.syncLight(L);
+    this.invalidate();
+  }
+
+  /** Une lampe touchée : l'éclairage ne suit plus le fond. */
+  choisirLumiere() {
+    this.lumiereChoisie = true;
+    setPref('lumiere', '1');
+  }
+
   /** The wall: plaster ('light'), black ('dark'), or the colour of the book you are at ('color'). */
   setWall(theme) {
-    this.theme = theme;
+    this.mur = theme;
+    this.theme = murDe(theme);
     setPref('theme', theme);
     const e = this.shelf.entries[this.shelf.selected];
     this.setTheme(this.reader.isOpen ? this.reader.entry.look : e && e.look);
     this.shelf.setPlank(this.plank, this.theme === 'dark');
+    this.eclairer();
   }
 
   selectBook(id) {
