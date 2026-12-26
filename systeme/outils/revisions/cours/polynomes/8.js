@@ -66,3 +66,8 @@ g:[
 [R`x^p-x+1=0+1=\overline1\neq\overline0`,R`Et $X^p-X+1$ vaut $\overline1$ partout : il n'a aucune racine dans $\mathbb F_p$.`]]}
 });
 METHODES({R255:{ex:["R256"],h:"Division euclidienne, racines, puis évaluation en $M$.",t:R`On remplace un calcul impossible (multiplier $M$ par elle-même $k$ fois, avec $k$ inconnu) par un petit système. Si $\Pi$ est de degré $2$, avec deux racines distinctes $r_1$ et $r_2$, on n'a que deux inconnues : $r_1^k=ar_1+b$ et $r_2^k=ar_2+b$, puis $M^k=aM+bI_n$. Si $\Pi$ a une racine double, il manque une équation : on dérive, comme en partie V.`}});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R253:{t:R`Un polynôme annulateur donne deux renseignements. **(i)** Toutes les puissances de $M$, même $M^{100}$, s'écrivent avec seulement $I_n,M,\dots,M^{d-1}$. Si $M^2=3M-2I_n$, alors tout s'écrit $aM+bI_n$.<p>**(ii)** Si le terme constant n'est pas nul, $M$ est inversible. Ici : $M^2-3M=-2I_n$, donc $M\times\frac{3I_n-M}2=I_n$. Si le terme constant est nul, on ne peut rien conclure : il ne faut pas dire que $M$ n'est pas inversible.`},
+R262:{t:R`Sur $\R$, beaucoup de fonctions ne sont pas polynomiales, comme $\exp$ ou $\sin$. Sur $\mathbb F_p$, elles le sont **toutes**, parce qu'il n'y a que $p$ points : une fonction est juste une liste de $p$ valeurs, et on peut toujours faire passer un polynôme par $p$ points.<p>Exemple dans $\mathbb F_2$ : la fonction qui échange $\overline0$ et $\overline1$ est donnée par $X+\overline1$.`}
+});

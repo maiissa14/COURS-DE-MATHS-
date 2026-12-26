@@ -30,7 +30,7 @@ Pour chaque partie P (I, II…), trois actions :
 ```js
 // ---- Partie II ----
 COURS({
-R61:{h:R`Indice de la carte.`, p:R`Indice de la preuve.`, t:R`L'idée, en mots simples.`,
+R61:{h:R`Indice de la carte.`, p:R`Indice de la preuve.`, t:R`Ce que dit la propriété, un petit cas, le piège.`,
  g:[[R`A=BQ\quad\text{avec }Q\neq0`,R`$B$ divise $A$, donc un tel $Q$ existe.`],
     [R`\deg(A)=\deg(B)+\z{\deg(Q)}`,R`Degré d'un produit (théorème~\ref{e:R37}).`]]},
 R58:{h:R`…`, l:[[R`B\mid A`,R`On lit « $B$ divise $A$ »…`]]},
@@ -43,7 +43,7 @@ METHODES({R71:{ex:["R72","R73"], h:R`Indice.`, t:R`Quand la choisir, le piège, 
 |---|---|
 | `t` | texte ; nouveau paragraphe : `<p>` ; gras : `**mot**` |
 | `l` | énoncé lu morceau par morceau `[formule, explication]` |
-| `g` | raisonnement ligne par ligne `[formule, explication]` ; `\z{…}` met en couleur ce qui change |
+| `g` | preuve ou calcul, ligne par ligne `[formule, explication]` ; `\z{…}` met en couleur ce qui change |
 | `v` | étapes dessinées `[{v:dessin, t:texte}]` |
 | `h` / `p` | indice de la carte / de la preuve |
 | `q` / `ex` | question d'un exemple / exemples d'une méthode |
@@ -55,11 +55,13 @@ Dessins pour `v` : `tl([["$A$","$1$",["$2$","on new"]]])` tableau ; `fa(["x",["y
 - Ne change jamais un identifiant : la progression de l'utilisatrice en dépend.
 
 ## Quoi écrire
+**Ne confonds jamais** expliquer une propriété et expliquer sa preuve. Dans `t`, `l` et `v`, on ne démontre rien : pas de « on suppose », pas de « récurrence ». Le raisonnement va dans `g`.
+
 Tous les éléments ont une explication, mais son contenu dépend de ce qui aide **vraiment** :
 
 | Élément | Contenu |
 |---|---|
-| Énoncé avec preuve | `g` : la preuve détaillée, avec les lettres. `t` en plus si l'idée mérite une phrase |
+| Énoncé avec preuve | **Deux explications séparées.** `t`, `l` ou `v` : ce que **dit** l'énoncé, un petit cas, à quoi il sert, le piège (affiché dans le cours). `g` : la preuve détaillée, avec les lettres (affichée seulement avec la preuve). Les deux sont obligatoires |
 | Définition ou énoncé sans preuve | `l` s'il y a beaucoup de symboles, sinon `t` |
 | Notion qui se voit | `v` : une figure ou un tableau qui évolue |
 | Remarque, vocabulaire | `t` : 2 à 4 phrases |
@@ -75,7 +77,7 @@ Tous les éléments ont une explication, mais son contenu dépend de ce qui aide
 **Figures.** La page montre l'originale tant qu'elle n'est pas refaite. Redessine-les toutes (`FG["nom-du-fichier-sans-extension"]=()=>…`, dans le fichier de la partie) : ouvre l'image, garde les mêmes courbes, points et légendes, avec `graph`, `cb` ou un SVG. Anime dans `v` quand le mouvement aide. Image ambiguë : laisse l'originale et signale-la.
 
 ## Ce que l'utilisatrice a déjà refusé
-Ne le réintroduis pas : flashcards dans le cours ; explications voyantes, jaunes ou encadrées ; doré ; bandeau « En construction » ; « Pourquoi ? » à chaque ligne ; explication réduite à un exemple chiffré ; interactif sans intérêt ; question au recto d'une carte de cours (seulement le numéro et le nom) ; boutons en bas du lecteur autres que Bon, Bof, Mauvais ; changements sans transition ; vérification du cours à sa place.
+Ne le réintroduis pas : flashcards dans le cours ; explications voyantes, jaunes ou encadrées ; doré ; bandeau « En construction » ; « Pourquoi ? » à chaque ligne ; explication réduite à un exemple chiffré ; explication de la preuve à la place de celle de la propriété ; interactif sans intérêt ; question au recto d'une carte de cours (seulement le numéro et le nom) ; boutons en bas du lecteur autres que Bon, Bof, Mauvais ; changements sans transition ; vérification du cours à sa place.
 
 La page commune contient déjà tout ça pour chaque cours, sans rien faire : lecteur, clavier, Exporter, Importer et « Réinitialiser la progression » (le cours ou une partie). Ne le recode pas.
 

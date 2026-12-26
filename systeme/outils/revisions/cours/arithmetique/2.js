@@ -109,3 +109,11 @@ R31:{ex:["R36","R37","R38"],h:R`Remplace $(a,b)$ par $(b,r)$.`,t:R`Le choix par 
 R32:{ex:["R36"],h:R`Une boucle tant que $b$ n'est pas nul.`,t:R`La ligne clé remplace $(a,b)$ par $(b,\ a\bmod b)$, les deux en même temps. Quand $b$ vaut $0$, le PGCD est dans $a$.`},
 R43:{ex:["R41","R29"],h:R`Deux choses à vérifier sur ton candidat $d$.`,t:R`Utile pour une preuve avec des lettres, quand on ne peut pas calculer.<p>Il faut : $d$ divise $a$ et $b$, **et** tout diviseur commun divise $d$. Le piège : oublier la première partie.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R23:{t:R`Avant de parler **du** plus grand diviseur commun, il faut être sûr qu'il existe. C'est le cas dès que $a$ et $b$ ne sont pas tous les deux nuls. Il vaut au moins $1$, puisque $1$ divise tout le monde.<p>Si $a=b=0$, tous les entiers sont des diviseurs communs : il n'y a pas de plus grand, d'où l'hypothèse.`},
+R28:{t:R`Trois cas à connaître par cœur, pour ne pas lancer l'algorithme d'Euclide inutilement :\[12\wedge0=12,\qquad12\wedge1=1,\qquad12\wedge36=12\]Le premier surprend souvent : tout nombre divise $0$, donc les diviseurs communs à $12$ et $0$ sont simplement ceux de $12$. Le troisième dit : quand l'un divise l'autre, le PGCD est le plus petit des deux.`},
+R33:{t:R`L'énoncé garantit que l'algorithme ne tourne pas sans fin : on finit toujours par tomber sur un reste nul. Pour $48$ et $18$ : $48=2\times18+12$, puis $18=1\times12+6$, puis $12=2\times6+0$, et c'est fini.<p>Les restes diminuent à chaque étape ($18$, $12$, $6$, $0$) : c'est ce qui rend l'arrêt certain.`},
+R34:{t:R`L'algorithme donne le PGCD : c'est le dernier reste **avant** le zéro. Pour $48$ et $18$, les restes sont $12$, $6$, $0$, donc $48\wedge18=6$.<p>La précision « en comptant $r_1=b$ » règle le cas où la première division tombe juste. Pour $36$ et $12$ : $36=3\times12+0$, le dernier reste non nul est $b=12$, et c'est bien le PGCD.`},
+R47:{t:R`Le PGCD n'est pas seulement le plus **grand** des diviseurs communs : tous les autres le **divisent**. Pour $48$ et $36$, le PGCD est $12$, et les diviseurs communs $1,2,3,4,6,12$ sont exactement les diviseurs de $12$.<p>C'est cette version qu'on utilise dans les preuves : si $n$ divise $a$ et $b$, on peut écrire directement $n\mid a\wedge b$.`}
+});

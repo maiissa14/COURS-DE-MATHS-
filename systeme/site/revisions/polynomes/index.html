@@ -803,6 +803,16 @@ v:[
 });
 METHODES({R41:{ex:["R31","R39"],h:"Trois outils : les formules sur les degrés, une majoration suivie d'un coefficient, ou le terme dominant."}});
 COURS({R34:{h:"Par quoi faut-il diviser pour que le premier coefficient devienne $1$ ?"},R38:{h:R`Deux cas : $\lambda\neq0$ et $\lambda=0$.`},R37:{p:R`Avec $m=\deg P$ et $n=\deg Q$, regarde les coefficients de $PQ$ au-delà du rang $m+n$, puis au rang $m+n$.`}});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R16:{t:R`« Espace vectoriel » est une façon courte de dire deux choses : quand on additionne deux polynômes ou qu'on en multiplie un par un nombre, on obtient encore un polynôme, et les règles de calcul habituelles marchent.<p>À quoi ça sert : tout ce que tu sais sur les espaces vectoriels (combinaisons linéaires, familles libres, bases, applications linéaires) s'applique aux polynômes. Un polynôme joue ici le rôle d'un **vecteur**.`},
+R20:{t:R`C'est la formule du binôme que tu connais, avec des polynômes à la place des nombres. Dans chaque terme, la somme des deux exposants vaut toujours $n$. Pour $n=3$ :\[(P+Q)^3=Q^3+3PQ^2+3P^2Q+P^3\]Les deux écritures de l'énoncé sont la même somme, lue dans un sens ou dans l'autre.<p>On s'en sert surtout avec $P=X$ et $Q=1$ : $(X+1)^n=\sum\binom nkX^k$.`},
+R25:{t:R`L'énoncé définit les trois opérations directement sur les listes de coefficients. La somme et le produit par $\lambda$ se font case par case. Le produit est plus subtil : $p_k$ rassemble tous les $a_ib_j$ dont les rangs s'additionnent pour donner $k$.<p>Ce qu'il y a à retenir : le résultat est encore une liste qui finit par des zéros, donc encore un polynôme. Les opérations sont bien définies.`},
+R45:{t:R`On ne sort jamais de $\K_n[X]$ avec des additions et des multiplications par des nombres. Avec deux polynômes de degré au plus $2$, par exemple, $3P-5Q$ est encore de degré au plus $2$.<p>Attention : c'est faux pour le produit. $X^2\times X^2=X^4$ n'est plus dans $\K_2[X]$. « Sous-espace vectoriel » permet ensuite de parler de la dimension de $\K_n[X]$, qui vaut $n+1$ : il y a $n+1$ coefficients à choisir.`},
+R50:{t:R`Ce sont les règles du degré, vues depuis le premier terme au lieu du dernier. Avec $P=X^2+X^5$ et $Q=X^3-X^4$ : $\operatorname{val}(PQ)=2+3=5$, et $\operatorname{val}(P+Q)=2$.<p>Pour la somme, c'est $\geqslant$ et pas $=$, car les premiers termes peuvent s'annuler : $(X^2+X^5)+(-X^2)=X^5$ a pour valuation $5$, pas $2$.`},
+R53:{t:R`On peut faire les calculs avant ou après avoir remplacé $X$ par $R$ : le résultat est le même. Exemple avec $P=X+1$, $Q=X-1$ et $R=X^2$. En multipliant d'abord : $PQ=X^2-1$, puis $X^4-1$. En remplaçant d'abord : $(X^2+1)(X^2-1)=X^4-1$.<p>Piège : cela concerne ce qui est **à gauche** de $\circ$. En général, $P(Q+R)\neq P(Q)+P(R)$ : avec $P=X^2$, on a $(Q+R)^2\neq Q^2+R^2$.`},
+R54:{t:R`Pour un produit, les degrés s'**additionnent**. Pour une composée, ils se **multiplient**. Avec $P=X^2$ et $Q=X^3+1$ : $P\circ Q=(X^3+1)^2=X^6+\dots$, de degré $2\times3=6$, alors que $PQ$ est de degré $5$.<p>L'hypothèse « $Q$ non constant » est indispensable : si $Q$ est un nombre, $P\circ Q$ est un nombre aussi, qui peut même valoir $0$.`}
+});
 // ---- Partie II ----
 COURS({
 R57e:{t:R`L'idée à retenir : avec les polynômes, on peut refaire toute l'arithmétique des entiers. Un polynôme peut en diviser un autre, on peut poser une division avec un reste, parler de diviseurs communs… Le rôle de la « taille » d'un entier est joué par le **degré**. Dans ce chapitre, on suit surtout la seconde piste, celle des racines.`},
@@ -904,6 +914,16 @@ R74:{q:R`Déterminer le quotient et le reste de la division euclidienne de $2X^4
 METHODES({
 R71:{ex:["R72","R73","R74"],h:"Même geste que pour des entiers : on élimine le plus gros morceau, puis on recommence.",v:divi([5,-3,1,2],[-1,1])},
 R76:{h:"Que doit valoir le reste ?",t:R`C'est la méthode à utiliser quand on ne voit pas de factorisation. Par exemple, $X^2-1$ divise-t-il $X^4+X^3-X-1$ ? On pose la division : le quotient est $X^2+X+1$ et le reste est $0$, donc oui. Si on connaît les racines du diviseur, il y a plus rapide : vérifier que ce sont aussi des racines de l'autre (partie III).`}
+});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R59:{t:R`Quand $B$ divise $A$, on a envie de parler **du** quotient, comme pour $12=3\times4$. L'énoncé dit que c'est permis dès que $B\neq0$ : il n'y a qu'un seul $Q$ possible.<p>Pour $B=0$, $A=0\times Q$ vaut toujours $0$ : tous les $Q$ conviennent, donc le mot « quotient » n'a plus de sens. C'est pour cela qu'on suppose presque toujours $B\neq0$.`},
+R61:{t:R`Un diviseur n'est jamais plus grand que ce qu'il divise, et pour un polynôme, « grand » se mesure avec le degré. Un polynôme de degré $2$ ne peut donc pas avoir de diviseur de degré $3$.<p>Le second point est le plus utile dans les exercices : si on montre qu'un polynôme de degré $5$ divise $A$, alors que $A$ est de degré au plus $4$, on peut conclure $A=0$.`},
+R62:{t:R`Si $D$ divise deux polynômes, il divise tout ce qu'on peut fabriquer avec eux en multipliant et en additionnant. Exemple : $X-1$ divise $X^2-1$ et $X^2-X$, donc il divise aussi leur différence, $X-1$.<p>Dans les exercices, on choisit $U$ et $V$ pour faire disparaître les termes gênants et obtenir quelque chose de simple.`},
+R63:{t:R`On peut multiplier deux divisibilités entre elles : comme $2\mid6$ et $5\mid10$ donnent $10\mid60$. Avec des polynômes : $X-1$ divise $X^2-1$, donc $(X-1)^3$ divise $(X^2-1)^3$.<p>Piège : on ne peut pas faire pareil en gardant le même $A$. $X$ divise $X$ et $X$ divise $X$, mais $X^2$ ne divise pas $X$.`},
+R64:{t:R`Les constantes non nulles ne comptent pas dans la divisibilité. Puisque $X-1$ divise $X^2-1$, les polynômes $2X-2$, $-X+1$ et $\frac X3-\frac13$ le divisent aussi.<p>Conséquence pratique : on peut toujours remplacer un diviseur par sa version unitaire, plus simple à manipuler.`},
+R65:{t:R`Deux réflexes que tu as déjà avec les entiers. **Réflexivité** : tout polynôme se divise lui-même. **Transitivité** : la divisibilité se transmet, comme $3\mid6$ et $6\mid24$ donnent $3\mid24$. Ici : $X-1$ divise $X^2-1$, qui divise $X^4-1$, donc $X-1$ divise $X^4-1$.`},
+R75:{t:R`C'est un test : pour savoir si $B$ divise $A$, on pose la division et on regarde le reste. Reste nul : oui. Reste non nul : non, et on est sûr qu'aucune autre écriture ne marchera.<p>C'est la même chose qu'avec les entiers : $17=5\times3+2$, le reste n'est pas nul, donc $5$ ne divise pas $17$.`}
 });
 // ---- Partie III ----
 COURS({
@@ -1082,6 +1102,15 @@ g:[
 [R`a=0,\quad b=1`,R`En additionnant, $2b=2$. Le reste est $1$.`]]},
 R101:{ex:["R98","R103","R104","R105","R106","R107"],h:"Coefficients, degré, ou nombre de racines : lequel est le plus facile ici ?",t:R`Comment choisir ? Si tu connais les coefficients, montre qu'ils sont nuls. Si tu connais des **valeurs**, compte les racines : c'est le cas le plus fréquent. Pour une égalité $P=Q$, travaille toujours sur la différence $P-Q$. Et si les valeurs données ne sont pas nulles, comme $P(k)=\frac1k$, fabrique un nouveau polynôme qui s'annule, ici $XP-1$.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R84:{t:R`On peut composer les formules, puis fabriquer la fonction, ou fabriquer les deux fonctions, puis les enchaîner. Avec $P=X^2$ et $Q=X+3$, au point $x=1$ : par les formules, $(1+3)^2=16$. Par les fonctions, $Q(1)=4$, puis $P(4)=16$.<p>C'est ce qui autorise à écrire simplement $P(Q(x))$ sans se demander de quelle composition on parle.`},
+R87:{t:R`Pour diviser par $X-\alpha$, si on ne veut que le **reste**, il n'y a aucune division à poser : on remplace $X$ par $\alpha$. Le reste de $X^3+2X-5$ par $X-2$ est $P(2)=8+4-5=7$.<p>Attention au signe : pour $X+1=X-(-1)$, on évalue en $-1$. Et cela ne marche que pour un diviseur de degré $1$.`},
+R91:{t:R`L'énoncé donne le quotient par $X-\alpha$ sans poser de division. On part du coefficient dominant, et chaque nombre se déduit du précédent : « multiplier par $\alpha$, ajouter le coefficient suivant ». Le dernier nombre obtenu est le reste $P(\alpha)$.<p>Si $\alpha$ est racine, ce reste vaut $0$, et les autres nombres donnent directement la factorisation.`,v:horner([1,0,-7,6],2)},
+R94:{t:R`On sait déjà qu'une racine donne un facteur. Ici, on peut sortir **tous** les facteurs d'un coup : si $1$, $2$ et $5$ sont racines, alors $(X-1)(X-2)(X-5)$ divise $P$.<p>Le mot important est « distincts ». Savoir deux fois que $1$ est racine ne permet pas de sortir $(X-1)^2$ : pour cela, il faut la multiplicité (partie IV).`},
+R96:{t:R`Un polynôme de degré $3$ a au plus $3$ racines, parce que chaque racine utilise un facteur de degré $1$. Il peut en avoir moins : $X^2+1$ n'en a aucune dans $\R$.<p>La seconde phrase est celle qu'on utilise : si on trouve plus de racines que le degré ne le permet, c'est que le polynôme est nul. L'hypothèse « de degré $n$ » cache que $P\neq0$ : le polynôme nul, lui, a une infinité de racines.`},
+R100:{t:R`Quand on a trouvé autant de racines distinctes que le degré, le travail est fini : on peut écrire $P$ complètement. Si $P$ est de degré $2$, avec les racines $1$ et $4$ et le coefficient dominant $3$, alors $P=3(X-1)(X-4)$.<p>L'erreur classique est d'oublier le coefficient dominant devant le produit.`}
+});
 // ---- Partie IV ----
 const mul3=[["simple",x=>x,"traverse"],["double",x=>x*x,"rebondit"],["triple",x=>x*x*x,"s'aplatit et traverse"]];
 COURS({
@@ -1222,6 +1251,18 @@ g:[
 });
 METHODES({R128:{ex:["R126"],h:R`Compare les racines de $Q$ à celles de $P$.`,
 t:R`Exemple : montrer que $Q=(X-1)^2(X+1)$ divise $P=X^3-X^2-X+1$. On a $P(-1)=-1-1+1+1=0$. Et $P(1)=0$, $P'(1)=3-2-1=0$ : $1$ est racine d'ordre au moins $2$. Donc $Q$ divise $P$. (Ici ils sont même égaux.) Attention à ne pas oublier les **multiplicités** : vérifier seulement $P(1)=0$ ne suffirait pas.`}});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R116:{t:R`Comment savoir si on a sorti **assez** de facteurs ? On écrit $P=(X-\alpha)^mQ$ et on regarde ce qui reste. Si $Q(\alpha)=0$, on peut encore en sortir un. Si $Q(\alpha)\neq0$, on est au bout, et l'ordre est exactement $m$.<p>Exemple : $P=(X-1)^2(X^2-1)$. L'ordre de $1$ n'est pas $2$, car $Q=X^2-1$ s'annule en $1$. En sortant un facteur de plus, $P=(X-1)^3(X+1)$, et cette fois $Q(1)=2\neq0$ : l'ordre est $3$.`},
+R120:{t:R`C'est la version complète de « une racine donne un facteur » : on sort tous les facteurs en même temps, chacun avec sa puissance. Si $2$ est racine double et $5$ racine triple, alors $(X-2)^2(X-5)^3$ divise $P$.<p>La seconde partie compte les degrés : ces facteurs prennent $2+3=5$ degrés, donc $\deg(P)\geqslant5$. C'est très utile pour montrer qu'un polynôme est nul ou qu'on a trouvé toutes ses racines.`},
+R124:{t:R`On savait qu'un polynôme de degré $n$ a au plus $n$ racines distinctes. Ici, c'est plus fort : même en comptant une racine double pour deux et une triple pour trois, on ne dépasse pas $n$.<p>Exemple : si un polynôme de degré $4$ a une racine triple, il peut avoir au plus **une** autre racine, simple.`},
+R125:{t:R`C'est le théorème précédent, prêt à l'emploi : on compte les racines avec leurs multiplicités, et si on dépasse la limite, $P=0$.<p>Exemple : $P\in\K_3[X]$ avec $1$ et $2$ racines doubles. Cela fait $4$ racines pour un degré au plus $3$, donc $P=0$. En comptant seulement les racines distinctes, on n'en verrait que $2$, et on ne pourrait rien dire.`},
+R130:{t:R`Pour savoir si un polynôme est scindé, il suffit de compter. $P=(X-1)^2(X+3)$ est de degré $3$ et ses racines comptées avec multiplicité sont $1,1,-3$ : trois, le compte est bon, il est scindé.<p>$Q=(X-1)(X^2+1)$ est aussi de degré $3$, mais il n'a qu'une racine réelle : il en manque deux, donc il n'est pas scindé sur $\R$. Sur $\C$, on retrouve $i$ et $-i$, et le compte est bon.`},
+R131:{t:R`Un cas où l'on conclut sans calcul : on sait que le degré est au plus $n$, et on trouve $n$ racines distinctes. Alors le degré vaut exactement $n$, il n'y a pas d'autre racine, elles sont toutes simples, et $P$ est scindé.<p>« Non nul » est indispensable : le polynôme nul est aussi dans $\K_n[X]$ et a toutes les racines qu'on veut.`},
+R136:{t:R`En degré $2$, la somme et le produit des racines se lisent sur les coefficients, sans calculer $\Delta$. Pour $2X^2-6X+4$ : somme $-\frac{-6}2=3$ et produit $\frac42=2$. Les racines sont $1$ et $2$.<p>Très pratique pour trouver la seconde racine quand on en connaît une, ou pour vérifier un calcul. Attention au signe $-$ devant la somme.`},
+R139:{t:R`En degré $3$, il y a trois renseignements : la somme des racines, la somme des produits deux à deux, et le produit des trois. Pour $X^3-6X^2+11X-6$ : somme $6$, produits deux à deux $11$, produit $6$. Ce sont bien $1$, $2$ et $3$.<p>Pour retenir les signes : ils alternent, $-$, $+$, $-$, en commençant par un moins pour la somme.`},
+R142:{t:R`On lit les relations à l'envers. Si on connaît $\sigma_1,\dots,\sigma_n$ pour des nombres inconnus, on peut écrire tout de suite un polynôme dont ces nombres sont les racines. Par exemple, trois nombres avec $\sigma_1=6$, $\sigma_2=11$ et $\sigma_3=6$ sont racines de $X^3-6X^2+11X-6$.<p>C'est la généralisation du système somme-produit à plus de deux nombres.`}
+});
 // ---- Partie V ----
 COURS({
 R145:{h:R`Que devient $a_kX^k$ ? Et le terme constant ?`,
@@ -1395,6 +1436,21 @@ R161:{h:"Quatre outils : la formule, le terme à terme, Leibniz, ou une récurre
 R172:{ex:["R173"],h:"Forme factorisée ou développée ? La méthode n'est pas la même.",t:R`Forme factorisée : on lit l'exposant, mais attention aux facteurs cachés. Dans $(X-1)^2(X^2-1)$, le second facteur contient encore $X-1$ : l'ordre de $1$ est $3$, pas $2$. Forme développée : on calcule $P(\alpha)$, $P'(\alpha)$… et on s'arrête à la première valeur non nulle.`},
 R174:{ex:["R175","R176"],h:"Il manque des équations ? Dérive l'égalité.",t:R`Règle de comptage : une racine simple du diviseur donne une équation, une racine double en donne deux ($A$ et $A'$), une racine triple en donne trois ($A$, $A'$ et $A''$). Au total, on en a toujours autant que le degré du diviseur, donc autant que d'inconnues dans le reste.`},
 R177:{ex:["R178"],h:R`Une condition en $\beta$, et combien en $\alpha$ ?`,t:R`On vérifie les deux facteurs séparément : une valeur nulle en $\beta$ pour $X-\beta$, et $m$ valeurs nulles en $\alpha$ pour $(X-\alpha)^m$. Comme $\alpha\neq\beta$, on peut ensuite sortir les deux ensemble. Au total, $m+1$ calculs, sans poser de division.`}
+});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R146:{t:R`On a défini $P'$ par une règle de calcul sur les coefficients, sans limite. Il fallait vérifier que, pour un polynôme réel, cela donne la même chose que la dérivée du lycée. C'est ce que dit cet énoncé.<p>Tu peux donc utiliser $P'$ pour étudier les variations de $\widetilde P$, son signe, ses tangentes, exactement comme avant.`},
+R147:{t:R`Dériver fait perdre **exactement** un degré, sauf pour les constantes, qui disparaissent. $X^3+X$ est de degré $3$, sa dérivée $3X^2+1$ est de degré $2$.<p>La dernière phrase est utile dans les exercices : pour prouver qu'un polynôme est constant, il suffit de montrer que sa dérivée est nulle.`},
+R149:{t:R`On peut dériver terme à terme et sortir les constantes : $(5P-2Q)'=5P'-2Q'$. C'est ce que tu fais sans y penser quand tu dérives $5X^3-2X^2$ en $15X^2-4X$.<p>« Application linéaire » veut dire que la dérivation respecte les additions et les multiplications par un nombre. Elle ne respecte pas les produits : $(PQ)'\neq P'Q'$.`},
+R150:{t:R`C'est la même règle, avec autant de termes qu'on veut. On l'utilise dès qu'il y a un $\sum$ : la dérivée d'une somme finie est la somme des dérivées. Par exemple, $\Bigl(\sum_{k=1}^n\frac{X^k}k\Bigr)'=\sum_{k=1}^nX^{k-1}$.`},
+R151:{t:R`Comme pour les fonctions : on dérive un facteur à la fois, en gardant l'autre, et on additionne. Exemple avec $P=X^2$ et $Q=X+1$ : $2X(X+1)+X^2=3X^2+2X$. En développant d'abord, $X^3+X^2$ donne bien la même dérivée.<p>L'intérêt : on peut dériver un produit **sans le développer**, ce qui garde les facteurs visibles.`},
+R153:{t:R`Pour dériver $P(Q)$, on dérive l'extérieur en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur. Avec $P=X^5$ et $Q=X^2+1$ : $\bigl((X^2+1)^5\bigr)'=2X\times5(X^2+1)^4$. L'erreur classique est d'oublier le facteur $Q'$.<p>Le cas $Q=X+\alpha$ est spécial : $Q'=1$, il n'y a donc rien à ajouter. $\bigl((X-3)^4\bigr)'=4(X-3)^3$.`},
+R157:{t:R`On peut dériver $k$ fois terme à terme : inutile de s'arrêter à chaque étape pour réécrire la somme. Pour trouver la dérivée dixième de $3X^{12}-X^4$, on s'occupe de chaque terme séparément (et le second a déjà disparu).`},
+R158:{t:R`C'est la formule directe pour dériver $k$ fois, sans passer par les étapes. Chaque $X^i$ devient $\frac{i!}{(i-k)!}X^{i-k}$, et les puissances plus petites que $k$ disparaissent, d'où la somme qui commence à $i=k$.<p>Exemple avec $k=2$ et $P=X^4+5X$ : $4\times3\,X^2+0=12X^2$.`},
+R159:{t:R`Chaque dérivation enlève un degré, donc $k$ dérivations en enlèvent $k$. Un polynôme de degré $7$ dérivé $3$ fois est de degré $4$. Dérivé $7$ fois, c'est une constante. Dérivé $8$ fois, il est nul.<p>À retenir sous cette forme : $P\in\K_n[X]$ exactement quand $P^{(n+1)}=0$.`},
+R162:{t:R`C'est la formule du binôme, avec des dérivées à la place des puissances. Pour $n=2$ : $(PQ)''=PQ''+2P'Q'+P''Q$.<p>Elle est surtout rentable quand l'un des deux facteurs est un petit polynôme : ses dérivées s'annulent vite, et il ne reste que deux ou trois termes, même pour $n$ très grand.`},
+R167:{t:R`Une racine d'ordre $m$ perd un ordre à chaque dérivation. Si $1$ est racine triple de $P$, elle est double pour $P'$, simple pour $P''$, et n'est plus racine de $P^{(3)}$.<p>Attention, le sens inverse est faux : $\alpha$ peut être racine de $P'$ sans être racine de $P$. Avec $P=X^2+1$, on a $P'(0)=0$ alors que $P(0)=1$.`},
+R168:{t:R`Un test pour « ordre au moins $m$ » : on vérifie que $P$ et ses $m-1$ premières dérivées s'annulent en $\alpha$. Cela fait $m$ conditions. Pour une racine au moins double : $P(\alpha)=P'(\alpha)=0$. Pour une racine au moins triple, on ajoute $P''(\alpha)=0$.<p>Piège : la liste s'arrête à $P^{(m-1)}$, pas à $P^{(m)}$, car elle commence à $P=P^{(0)}$.`}
 });
 // ---- Partie VI ----
 const r2=Math.SQRT1_2,r3=Math.sqrt(3)/2;
@@ -1575,6 +1631,18 @@ R195:{ex:["R196","R197","R198","R199"],h:"Trouver les racines, leurs multiplicit
 R207:{ex:["R206","R208"],h:R`Évalue $P$ en une racine complexe du diviseur.`,t:R`Si $P$ est réel, une **seule** évaluation suffit : l'autre racine est la conjuguée, elle marche automatiquement. Pour $X^2+1$, on évalue en $i$. Pour $X^2+X+1$, on évalue en $j$, avec $j^3=1$. Pour $X^2-X+1$, on évalue en $e^{\frac{i\pi}3}=-\overline j$.`},
 R212:{ex:["R213","R214","R215","R216"],h:R`Passe par $\C[X]$, puis regroupe les conjugués. Ou cherche une identité remarquable.`,t:R`Avant de te lancer dans les complexes, regarde trois choses : une racine réelle évidente, un facteur commun, ou une identité remarquable cachée. À la fin, vérifie que chaque facteur de degré $2$ a bien un discriminant strictement négatif. Sinon, il se coupe encore.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R183:{t:R`Un polynôme de degré $1$, comme $3X-5$, ne peut plus être découpé : c'est la plus petite brique. Il joue le rôle de $2$, $3$ ou $5$ chez les entiers. Et c'est vrai partout, dans $\R[X]$ comme dans $\C[X]$.`},
+R184:{t:R`Si un polynôme de degré au moins $2$ a une racine, on peut mettre $X-\alpha$ en facteur, donc il n'est pas irréductible. L'énoncé dit la même chose à l'envers.<p>Le piège est la réciproque : ne pas avoir de racine ne suffit pas pour être irréductible. $(X^2+1)^2$ n'a pas de racine réelle, et pourtant il se découpe.`},
+R187:{t:R`Tout polynôme non constant se découpe en briques incassables, comme $60=2\times2\times3\times5$. Exemple dans $\R[X]$ : $X^3-X=X(X-1)(X+1)$.<p>L'énoncé affirme que ce découpage **existe**. Il ne dit pas comment le trouver : c'est l'objet du reste de cette partie.`},
+R192:{t:R`Dans $\C[X]$, les seules briques sont les polynômes de degré $1$. Dès que le degré est au moins $2$, on peut encore couper. Même $X^2+1$, qui résiste dans $\R[X]$, se coupe en $(X-i)(X+i)$.`},
+R193:{t:R`Sur $\C$, tout polynôme non nul se découpe entièrement en facteurs de degré $1$. En pratique : dès qu'on accepte les complexes, on peut toujours écrire $P=\lambda(X-\alpha_1)\cdots(X-\alpha_n)$, et donc toujours utiliser la somme et le produit des racines.`},
+R201:{t:R`Pour savoir si $B$ divise $A$, on compare les racines complexes et leurs multiplicités, comme on compare les exposants des nombres premiers pour les entiers. $B=(X-1)^2(X+i)$ divise $A=(X-1)^3(X+i)(X-5)$, car $2\leqslant3$ et $1\leqslant1$.<p>Il faut regarder **toutes** les racines complexes. Avec seulement les racines réelles, on se tromperait.`},
+R202:{t:R`Un critère pour reconnaître les polynômes à coefficients réels : conjuguer le nombre avant de l'évaluer revient à conjuguer le résultat. Exemple avec $P=X^2+3$ et $z=i$ : $P(\overline i)=(-i)^2+3=2$ et $\overline{P(i)}=\overline2=2$.<p>Le sens utile au quotidien est celui-ci : si $P$ est réel, alors $P(\overline z)=\overline{P(z)}$. Donc si $P(z)=0$, on a aussi $P(\overline z)=0$.`},
+R209:{t:R`Dans $\R[X]$, il y a deux sortes de briques : les polynômes de degré $1$, et ceux de degré $2$ avec $\Delta<0$, comme $X^2+1$ ou $X^2+X+1$. Rien d'autre.<p>Conséquence qui surprend : tout polynôme réel de degré au moins $3$ peut se découper, même quand il n'a aucune racine réelle. $X^4+1$ en est un exemple.`},
+R210:{t:R`C'est la forme finale de tout polynôme réel : un nombre, des facteurs $X-\alpha_i$ (un par racine réelle) et des facteurs de degré $2$ sans racine réelle. Exemple : $2(X-1)^3(X^2+X+1)$, avec $\lambda=2$, la racine réelle $1$ d'ordre $3$ et un seul trinôme.<p>L'une des deux familles peut être vide : $X^4+1$ n'a que des facteurs de degré $2$, $X^2-1$ n'a que des facteurs de degré $1$.`}
+});
 // ---- Partie VII ----
 COURS({
 R217:{h:"Un quotient de deux polynômes. Quelle condition sur le dénominateur ?",t:R`Une fonction rationnelle est un quotient de deux fonctions polynomiales, comme $\frac{x^2+1}{x-3}$. Il faut enlever les points où le dénominateur s'annule : ici, $3$. C'est l'équivalent, pour les polynômes, des fractions pour les entiers.`},
@@ -1707,6 +1775,11 @@ R238:{ex:["R239","R244"],h:R`Multiplie par $(x-\alpha)^m$, puis remplace $x$ par
 R241:{ex:["R244","R242"],h:"Remplace $x$ par une racine complexe du facteur.",t:R`Une seule évaluation en un nombre complexe donne **deux** équations réelles : la partie réelle et la partie imaginaire. C'est ce qui rend la méthode rapide. Pour $x^2+1$, on prend $i$. Pour $x^2+x+1$, on prend $j$, en utilisant $j^2=-1-j$.`},
 R243:{ex:["R239","R242","R244"],h:"Une limite, une valeur simple, la parité, ou la conjugaison.",t:R`Exemple avec la parité : $f(x)=\frac1{x^2-1}=\frac a{x-1}+\frac b{x+1}$. $f$ est paire, donc $f(-x)=\frac a{-x-1}+\frac b{-x+1}=\frac{-b}{x-1}+\frac{-a}{x+1}$ est la même décomposition : $a=-b$. Un seul coefficient à calculer, $a=\frac12$. La limite de $xf(x)$ à l'infini est l'outil le plus rapide pour le dernier coefficient en $\frac1{x-\alpha}$.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R226:{t:R`Avant tout calcul, on compare les degrés du haut et du bas. Haut plus petit : la partie entière est nulle, pas de division à faire. Sinon, on connaît d'avance le degré de la partie entière.<p>Pour $\frac{x^3-2x+7}{x^2+x-2}$ : $3-2=1$, donc $E$ est de la forme $ax+b$. Si les degrés sont égaux, $E$ est une constante : le quotient des coefficients dominants.`},
+R236:{t:R`Le quotient $\frac{Q'}Q$ se décompose sans aucun calcul : un terme par racine, et le coefficient est la multiplicité. Pour $Q=(X-1)^3(X+2)$ : $\frac{Q'}Q=\frac3{x-1}+\frac1{x+2}$.<p>Même si une racine est multiple, il n'y a que des pôles **simples**. On s'en sert pour étudier les racines de $Q'$ à partir de celles de $Q$.`}
+});
 // ---- Partie VIII ----
 COURS({
 R249:{h:R`On remplace $X$ par $M$. Que devient le terme constant $a_0$ ?`,t:R`C'est la même idée que l'évaluation en un nombre, avec une matrice carrée. $M^k$ est un produit de matrices, et tout reste une matrice de même taille. « Carrée » est obligatoire : sinon $M\times M$ n'existe pas.`,
@@ -1775,6 +1848,11 @@ g:[
 [R`x^p-x+1=0+1=\overline1\neq\overline0`,R`Et $X^p-X+1$ vaut $\overline1$ partout : il n'a aucune racine dans $\mathbb F_p$.`]]}
 });
 METHODES({R255:{ex:["R256"],h:"Division euclidienne, racines, puis évaluation en $M$.",t:R`On remplace un calcul impossible (multiplier $M$ par elle-même $k$ fois, avec $k$ inconnu) par un petit système. Si $\Pi$ est de degré $2$, avec deux racines distinctes $r_1$ et $r_2$, on n'a que deux inconnues : $r_1^k=ar_1+b$ et $r_2^k=ar_2+b$, puis $M^k=aM+bI_n$. Si $\Pi$ a une racine double, il manque une équation : on dérive, comme en partie V.`}});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R253:{t:R`Un polynôme annulateur donne deux renseignements. **(i)** Toutes les puissances de $M$, même $M^{100}$, s'écrivent avec seulement $I_n,M,\dots,M^{d-1}$. Si $M^2=3M-2I_n$, alors tout s'écrit $aM+bI_n$.<p>**(ii)** Si le terme constant n'est pas nul, $M$ est inversible. Ici : $M^2-3M=-2I_n$, donc $M\times\frac{3I_n-M}2=I_n$. Si le terme constant est nul, on ne peut rien conclure : il ne faut pas dire que $M$ n'est pas inversible.`},
+R262:{t:R`Sur $\R$, beaucoup de fonctions ne sont pas polynomiales, comme $\exp$ ou $\sin$. Sur $\mathbb F_p$, elles le sont **toutes**, parce qu'il n'y a que $p$ points : une fonction est juste une liste de $p$ valeurs, et on peut toujours faire passer un polynôme par $p$ points.<p>Exemple dans $\mathbb F_2$ : la fonction qui échange $\overline0$ et $\overline1$ est donnée par $X+\overline1$.`}
+});
 // Figures redessinées : FG["Cours-Polynomes-et-racines-p12-1"] FG["Cours-Polynomes-et-racines-p12-2"] FG["Cours-Polynomes-et-racines-p12-3"] FG["Cours-Polynomes-et-racines-p12-4"] FG["Cours-Polynomes-et-racines-p12-5"] (boucle) et la 6e
 // ---- Figures redessinées : mêmes courbes, mêmes points que dans le cours ----
 const Lg=i=>x=>{let p=1;for(let k=0;k<5;k++)if(k!=i)p*=(x-k)/(i-k);return p},dif=x=>x*(x-2)*(x-4)/3,sn=x=>Math.sin(x*Math.PI/2);
@@ -1793,7 +1871,8 @@ AN.x112=[
 {v:graph([{f:sn,d:1,c:BL},{f:dif,k:.3}],Sp)+leg(BL,"y=\\sin\\dfrac{x\\pi}{2}")+leg(VI,"y=\\tfrac13x(x-2)(x-4)"),t:R`On compare les deux courbes. Elles passent toutes les deux par les cinq points, mais elles ne sont pas confondues entre ces points : l'interpolation garantit les valeurs **aux points choisis**, et rien ailleurs. On remarque aussi que le degré est $3$ : « au plus $4$ » n'oblige pas à atteindre $4$.`}];
 for(const r in G)AN["g"+r]=G[r].map((_,i)=>({v:`<ol class="calc">${G[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:G[r][i][1]}));
 for(const r in LE)AN["l"+r]=LE[r].map((_,i)=>({v:`<ol class="calc">${LE[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:LE[r][i][1]}));
-const src=(r,a)=>G[r]?r:G[a]?a:null;
+// La preuve détaillée (g) ne s'affiche qu'avec la preuve ; sous un énoncé qui en a une, on explique l'énoncé (t, l, v)
+const src=(r,a)=>a==r&&D.pr[r]?null:G[r]?r:G[a]?a:null;
 const has=(r,a)=>S[a]||TX[a]||LE[r]||src(r,a)||AN[a];
 const deux=(r,a)=>{const l=a==r&&LE[r],g=src(r,a);return(TX[a]?`<p>${T(TX[a])}</p>`:"")+(l?anim("l"+r,"L'énoncé, morceau par morceau"):"")+(g?anim("g"+g,X[g]?.k=="Définition"?"D'où ça vient":"Le raisonnement en détail"):"")+(AN[a]?anim(a,g||l?"Sur un exemple":"Pas à pas"):"")};
 for(const c of C)c.h=({Cours:H,Preuves:HP,Exemples:HX,Méthodes:HM}[c.d]||{})[c.r];

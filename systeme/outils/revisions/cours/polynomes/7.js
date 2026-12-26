@@ -130,3 +130,8 @@ R238:{ex:["R239","R244"],h:R`Multiplie par $(x-\alpha)^m$, puis remplace $x$ par
 R241:{ex:["R244","R242"],h:"Remplace $x$ par une racine complexe du facteur.",t:R`Une seule évaluation en un nombre complexe donne **deux** équations réelles : la partie réelle et la partie imaginaire. C'est ce qui rend la méthode rapide. Pour $x^2+1$, on prend $i$. Pour $x^2+x+1$, on prend $j$, en utilisant $j^2=-1-j$.`},
 R243:{ex:["R239","R242","R244"],h:"Une limite, une valeur simple, la parité, ou la conjugaison.",t:R`Exemple avec la parité : $f(x)=\frac1{x^2-1}=\frac a{x-1}+\frac b{x+1}$. $f$ est paire, donc $f(-x)=\frac a{-x-1}+\frac b{-x+1}=\frac{-b}{x-1}+\frac{-a}{x+1}$ est la même décomposition : $a=-b$. Un seul coefficient à calculer, $a=\frac12$. La limite de $xf(x)$ à l'infini est l'outil le plus rapide pour le dernier coefficient en $\frac1{x-\alpha}$.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R226:{t:R`Avant tout calcul, on compare les degrés du haut et du bas. Haut plus petit : la partie entière est nulle, pas de division à faire. Sinon, on connaît d'avance le degré de la partie entière.<p>Pour $\frac{x^3-2x+7}{x^2+x-2}$ : $3-2=1$, donc $E$ est de la forme $ax+b$. Si les degrés sont égaux, $E$ est une constante : le quotient des coefficients dominants.`},
+R236:{t:R`Le quotient $\frac{Q'}Q$ se décompose sans aucun calcul : un terme par racine, et le coefficient est la multiplicité. Pour $Q=(X-1)^3(X+2)$ : $\frac{Q'}Q=\frac3{x-1}+\frac1{x+2}$.<p>Même si une racine est multiple, il n'y a que des pôles **simples**. On s'en sert pour étudier les racines de $Q'$ à partir de celles de $Q$.`}
+});

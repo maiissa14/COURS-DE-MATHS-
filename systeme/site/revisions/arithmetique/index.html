@@ -339,6 +339,12 @@ R19:{q:R`Effectue la division euclidienne de $6789$ par $34$.`,h:R`Pose la divis
  [R`6789=34\times199+23`,R`Les chiffres $1,9,9$ forment le quotient.`],
  [R`0\leq23<34`,R`Le reste est bien plus petit que le diviseur. Sinon, on n'est pas allé assez loin.`]]}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R9:{t:R`On peut multiplier ou simplifier une divisibilité par un même nombre non nul sans rien changer. Comme $3\mid12$, on a $15\mid60$ (on a multiplié par $5$), et inversement.<p>« Non nul » est indispensable : avec $n=0$, on aurait toujours $0\mid0$, même quand $b$ ne divise pas $a$.`},
+R12:{t:R`Un diviseur n'est jamais plus grand que le nombre qu'il divise. Les diviseurs de $12$ sont donc tous entre $1$ et $12$ : il n'y en a qu'un nombre fini. Avec des nombres négatifs, on compare les valeurs absolues.<p>L'hypothèse $a\neq0$ compte : $0$ est divisible par tous les entiers, même les très grands.`},
+R20:{t:R`Le quotient est « combien de fois $b$ entre dans $a$ », c'est-à-dire $\frac ab$ arrondi vers le **bas**. Pour $17$ et $5$ : $\frac{17}5=3{,}4$, donc $q=3$.<p>Attention avec les négatifs : pour $-17$, on a $-3{,}4$, et la partie entière est $-4$, pas $-3$. Le reste vaut alors $-17+20=3$, qui est bien positif.`}
+});
 // ---- Partie II ----
 COURS({
 R23:{h:R`Montre que l'ensemble des diviseurs communs est non vide et majoré.`,p:R`Que vaut un diviseur d'un entier non nul, au maximum ?`,
@@ -449,6 +455,14 @@ METHODES({
 R31:{ex:["R36","R37","R38"],h:R`Remplace $(a,b)$ par $(b,r)$.`,t:R`Le choix par défaut pour un PGCD, surtout avec de grands nombres.<p>Le piège : répondre par le dernier reste, qui est $0$. La réponse est le dernier reste **non nul**.`},
 R32:{ex:["R36"],h:R`Une boucle tant que $b$ n'est pas nul.`,t:R`La ligne clé remplace $(a,b)$ par $(b,\ a\bmod b)$, les deux en même temps. Quand $b$ vaut $0$, le PGCD est dans $a$.`},
 R43:{ex:["R41","R29"],h:R`Deux choses à vérifier sur ton candidat $d$.`,t:R`Utile pour une preuve avec des lettres, quand on ne peut pas calculer.<p>Il faut : $d$ divise $a$ et $b$, **et** tout diviseur commun divise $d$. Le piège : oublier la première partie.`}
+});
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R23:{t:R`Avant de parler **du** plus grand diviseur commun, il faut être sûr qu'il existe. C'est le cas dès que $a$ et $b$ ne sont pas tous les deux nuls. Il vaut au moins $1$, puisque $1$ divise tout le monde.<p>Si $a=b=0$, tous les entiers sont des diviseurs communs : il n'y a pas de plus grand, d'où l'hypothèse.`},
+R28:{t:R`Trois cas à connaître par cœur, pour ne pas lancer l'algorithme d'Euclide inutilement :\[12\wedge0=12,\qquad12\wedge1=1,\qquad12\wedge36=12\]Le premier surprend souvent : tout nombre divise $0$, donc les diviseurs communs à $12$ et $0$ sont simplement ceux de $12$. Le troisième dit : quand l'un divise l'autre, le PGCD est le plus petit des deux.`},
+R33:{t:R`L'énoncé garantit que l'algorithme ne tourne pas sans fin : on finit toujours par tomber sur un reste nul. Pour $48$ et $18$ : $48=2\times18+12$, puis $18=1\times12+6$, puis $12=2\times6+0$, et c'est fini.<p>Les restes diminuent à chaque étape ($18$, $12$, $6$, $0$) : c'est ce qui rend l'arrêt certain.`},
+R34:{t:R`L'algorithme donne le PGCD : c'est le dernier reste **avant** le zéro. Pour $48$ et $18$, les restes sont $12$, $6$, $0$, donc $48\wedge18=6$.<p>La précision « en comptant $r_1=b$ » règle le cas où la première division tombe juste. Pour $36$ et $12$ : $36=3\times12+0$, le dernier reste non nul est $b=12$, et c'est bien le PGCD.`},
+R47:{t:R`Le PGCD n'est pas seulement le plus **grand** des diviseurs communs : tous les autres le **divisent**. Pour $48$ et $36$, le PGCD est $12$, et les diviseurs communs $1,2,3,4,6,12$ sont exactement les diviseurs de $12$.<p>C'est cette version qu'on utilise dans les preuves : si $n$ divise $a$ et $b$, on peut écrire directement $n\mid a\wedge b$.`}
 });
 // ---- Partie III ----
 COURS({
@@ -640,6 +654,26 @@ R62:{ex:["R29"],h:R`Divise par le PGCD.`,t:R`Le premier réflexe quand un énonc
 R72:{ex:["R73"],h:R`Existence, solution particulière, toutes les solutions.`,t:R`Le piège : oublier de simplifier par le PGCD avant Gauss, et donner un $k$ différent pour $x$ et $y$.`},
 R88:{ex:["R86"],h:R`Un multiple commun qui divise tous les autres.`,t:R`Utile dans une preuve avec des lettres.<p>Vérifie que $a$ et $b$ divisent $m$, **puis** que tout multiple commun est multiple de $m$.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R57:{t:R`Si deux entiers n'ont aucun facteur en commun, leurs morceaux non plus. $20$ et $63$ sont premiers entre eux, donc $10$ (diviseur de $20$) et $21$ (diviseur de $63$) le sont aussi.<p>Pratique pour passer d'un renseignement sur de gros nombres à un renseignement sur leurs facteurs.`},
+R58:{t:R`Deux entiers sont premiers entre eux exactement quand on peut fabriquer $1$ avec eux. Pour $5$ et $3$ : $5\times2+3\times(-3)=1$. Trouver un seul couple $(u,v)$ suffit donc comme preuve.<p>Ce couple n'est pas unique : $5\times(-1)+3\times2=1$ marche aussi. Et attention, trouver $au+bv=2$ ne prouve pas que le PGCD vaut $2$ : seul le cas $1$ permet de conclure.`},
+R61:{t:R`On sort tout ce que $a$ et $b$ ont en commun, et ce qui reste n'a plus rien en commun. Pour $18$ et $24$ : $d=6$, donc $18=6\times3$ et $24=6\times4$, avec $3$ et $4$ premiers entre eux. C'est ce qu'on fait pour simplifier $\frac{18}{24}$ en $\frac34$.<p>C'est le réflexe numéro un quand un exercice parle de PGCD.`},
+R63:{t:R`C'est la lecture dans l'autre sens : si on voit $a$ et $b$ écrits comme $k$ fois deux nombres premiers entre eux, alors $k$ est leur PGCD. Comme $35=7\times5$ et $42=7\times6$, avec $5\wedge6=1$, on a $35\wedge42=7$ sans aucun calcul.`},
+R64:{t:R`Si $a$ n'a rien en commun avec $b$, ni avec $c$, il n'a rien en commun avec leur produit. $5$ est premier avec $4$ et avec $9$, donc avec $36$.<p>L'idée est simple : multiplier $b$ et $c$ ne fait apparaître aucun nouveau facteur premier.`},
+R65:{t:R`Le résultat précédent, avec autant de facteurs qu'on veut et dans les deux sens. Pour vérifier que $a$ est premier avec un produit, on le vérifie facteur par facteur. $7$ est premier avec $2$, $3$ et $10$, donc avec $60$.<p>Et si un seul facteur a quelque chose en commun avec $a$, c'est fini : $7$ n'est pas premier avec $2\times14$.`},
+R66:{t:R`Élever à une puissance ne crée pas de facteur nouveau : si $a$ et $b$ n'ont rien en commun, $a^m$ et $b^n$ non plus. Comme $2\wedge3=1$, on sait que $2^{50}\wedge3^{20}=1$ sans rien calculer.<p>On l'utilise beaucoup pour montrer qu'une racine n'est pas rationnelle, avec $a^2$ et $b^2$.`},
+R69:{t:R`Tout rationnel a une écriture « entièrement simplifiée », et une seule si on demande un dénominateur positif : $\frac{18}{24}$ devient $\frac34$.<p>Le deuxième point dit que toutes les autres écritures viennent de celle-là, en multipliant en haut et en bas : si $\frac34=\frac{a'}{b'}$, alors $a'$ est un multiple de $3$ et $b'$ un multiple de $4$. « Unique » sert à identifier numérateurs et dénominateurs.`},
+R70:{t:R`Un test à faire **avant** de chercher des solutions. $6x+9y=21$ : le PGCD est $3$, et $3\mid21$, donc il y a des solutions. $6x+9y=20$ : $3$ ne divise pas $20$, donc il n'y en a aucune.<p>On comprend pourquoi : $6x+9y$ est toujours un multiple de $3$, quels que soient $x$ et $y$.`},
+R75:{t:R`On peut parler du PGCD de trois nombres ou plus, dès qu'ils ne sont pas tous nuls. Pour $12$, $18$ et $30$, les diviseurs communs sont $1$, $2$, $3$ et $6$ : le plus grand est $6$. Un seul nombre non nul suffit à garantir qu'il n'y a qu'un nombre fini de diviseurs communs.`},
+R77:{t:R`Même idée qu'avec deux nombres : les diviseurs communs à toute la famille sont exactement les diviseurs du PGCD. Pour $12$, $18$ et $30$, le PGCD est $6$, et les diviseurs communs sont ceux de $6$.<p>Un entier divise tous les $a_i$ si, et seulement si, il divise $d$ : une seule vérification remplace toutes les autres.`},
+R79:{t:R`On peut fabriquer le PGCD avec les nombres de la famille, en les multipliant par des entiers bien choisis et en additionnant. Pour $6$, $10$ et $15$, dont le PGCD est $1$ : $6+10-15=1$.<p>L'énoncé garantit que les $u_i$ existent. Il ne dit pas comment les trouver, et ils ne sont pas uniques.`},
+R83:{t:R`Le théorème de Bézout avec plusieurs nombres. $6$, $10$ et $15$ sont premiers entre eux **dans leur ensemble**, puisque $6+10-15=1$.<p>Piège : cela ne veut pas dire premiers entre eux deux à deux. Ici, $6\wedge10=2$, $6\wedge15=3$ et $10\wedge15=5$ : aucune paire ne convient, et pourtant l'ensemble convient.`},
+R84:{t:R`Avant de parler **du** plus petit multiple commun, on vérifie qu'il existe. Pour $4$ et $6$, les multiples communs strictement positifs sont $12,24,36,\dots$ : le plus petit est $12$. Il y en a toujours au moins un, le produit $ab$.<p>« Strictement positifs » est nécessaire : sinon, le plus petit serait toujours $0$.`},
+R87:{t:R`Le PPCM n'est pas seulement le plus **petit** multiple commun : tous les autres en sont des **multiples**. Pour $4$ et $6$, le PPCM est $12$, et les multiples communs sont $0,12,24,36,\dots$, exactement les multiples de $12$.<p>En pratique, deux conditions ($4\mid n$ et $6\mid n$) deviennent une seule ($12\mid n$).`},
+R89:{t:R`On peut sortir un facteur commun d'un PPCM, comme d'un PGCD. $40\vee60=10\,(4\vee6)=10\times12=120$. Cela permet de faire le calcul avec des nombres plus petits.`},
+R92:{t:R`Quand deux nombres n'ont rien en commun, leur PPCM est leur produit : $4\vee9=36$. Donc si $4$ et $9$ divisent $n$, alors $36$ divise $n$.<p>L'hypothèse « premiers entre eux » est essentielle. $4$ et $6$ divisent $12$, mais $24$ ne divise pas $12$ : leur facteur commun $2$ serait compté deux fois.`}
+});
 // ---- Partie IV ----
 COURS({
 R96:{h:R`Combien de diviseurs positifs a-t-il ?`,t:R`Un nombre premier a **exactement deux** diviseurs positifs : $1$ et lui-même. Donc $1$ n'est pas premier.`},
@@ -801,6 +835,21 @@ R107:{ex:["R108"],h:R`Barrer les multiples.`,t:R`Pour une liste de premiers. Le 
 R114:{ex:["R110"],h:R`Cherche un diviseur premier commun.`,t:R`On suppose qu'un premier $p$ divise les deux, et on aboutit à une contradiction. Très pratique avec le lemme d'Euclide.`},
 R128:{ex:["R36","R127","R130"],h:R`Euclide ou décomposition ?`,t:R`Euclide pour de grands nombres. La décomposition si l'un des deux se factorise facilement.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R100:{t:R`Tout entier à partir de $2$ contient au moins un nombre premier. Pour $91$, c'est $7$. Si $n$ est lui-même premier, ce diviseur est $n$.<p>$1$ est exclu : son seul diviseur est $1$, qui n'est pas premier.`},
+R101:{t:R`Les nombres premiers sont les briques des entiers : $60=2\times2\times3\times5$. Un nombre premier est un produit d'un seul facteur, lui-même.<p>L'énoncé dit seulement que ce découpage **existe**. Qu'il soit unique est un résultat à part.`},
+R105:{t:R`Pour savoir si $n$ est premier, inutile de tester tous les nombres : on s'arrête à $\sqrt n$. Pour $97$, $\sqrt{97}\approx9{,}8$ : on teste $2$, $3$, $5$ et $7$. Aucun ne divise $97$, donc il est premier.<p>Pourquoi s'arrêter là ? Dans $n=a\times b$, les deux facteurs ne peuvent pas dépasser $\sqrt n$ en même temps. On trouve donc toujours le plus petit avant.`},
+R109:{t:R`Un nombre premier n'a que deux diviseurs, $1$ et lui-même. Donc, face à un entier, il n'y a que deux situations : soit il le divise, soit il n'a rien en commun avec lui. $7$ divise $21$, et $7$ est premier avec $20$. Pas de cas intermédiaire, contrairement à $6$ et $10$.<p>En particulier, $p$ est premier avec tous les entiers de $1$ à $p-1$.`},
+R111:{t:R`Un nombre premier ne peut pas se « partager » entre plusieurs facteurs : s'il divise un produit, il divise l'un des facteurs. $7\mid a\times b$ donne $7\mid a$ ou $7\mid b$.<p>C'est faux pour un nombre qui n'est pas premier : $6\mid4\times9=36$, mais $6$ ne divise ni $4$ ni $9$. Le $2$ vient de l'un et le $3$ de l'autre.`},
+R115:{t:R`$\sqrt2$, $\sqrt3$, $\sqrt5$, $\sqrt7$… ne peuvent jamais s'écrire comme une fraction d'entiers. Leur écriture décimale est infinie et ne se répète pas.<p>« $p$ premier » compte : $\sqrt4=2$ et $\sqrt9=3$ sont des rationnels.`},
+R123:{t:R`Pour fabriquer un diviseur de $n$, on prend les mêmes nombres premiers, avec des exposants plus petits ou égaux. Pour $12=2^2\times3^1$, l'exposant de $2$ vaut $0$, $1$ ou $2$, et celui de $3$ vaut $0$ ou $1$. On obtient $1,2,4,3,6,12$ : tous les diviseurs, sans oubli.<p>On sait même les compter : $3$ choix fois $2$ choix font $6$ diviseurs.`},
+R125:{t:R`Une fois les nombres décomposés, la divisibilité se lit sur les exposants, sans poser de division. $2^2\times3$ divise $2^3\times3\times5$, car $2\leqslant3$, $1\leqslant1$ et $0\leqslant1$.<p>On écrit les deux nombres avec la **même** liste de nombres premiers, en mettant l'exposant $0$ quand l'un manque.`},
+R132:{t:R`La valuation $v_p(n)$ compte combien de fois on peut diviser $n$ par $p$. Pour vérifier qu'on a bien tout sorti, on écrit $n=p^kq$ et on regarde si $p$ divise encore $q$.<p>Exemple : $40=2^3\times5$, et $5$ est premier avec $2$, donc $v_2(40)=3$. Avec $40=2^2\times10$, on n'a pas fini : $10$ contient encore un $2$.`},
+R134:{t:R`Les exposants de la décomposition sont exactement les valuations. Pour $360=2^3\times3^2\times5$ : $v_2(360)=3$, $v_3(360)=2$ et $v_5(360)=1$. Pour les autres nombres premiers, la valuation est $0$.<p>Conséquence : connaître toutes les valuations d'un entier, c'est le connaître entièrement.`},
+R138:{t:R`Pour savoir si $b$ divise $a$, on compare, pour chaque nombre premier, combien de fois il est dans $b$ et dans $a$. $b=12$ et $a=360$ : pour $2$, on a $2\leqslant3$ ; pour $3$, on a $1\leqslant2$. Donc $12\mid360$.<p>Il suffit qu'**un seul** nombre premier pose problème pour que $b$ ne divise pas $a$.`},
+R139:{t:R`Pour le PGCD, on garde le plus **petit** exposant ; pour le PPCM, le plus **grand**. Avec $12=2^2\times3$ et $90=2\times3^2\times5$ : PGCD $=2\times3=6$, PPCM $=2^2\times3^2\times5=180$.<p>C'est logique : un diviseur commun doit entrer dans les deux, un multiple commun doit contenir les deux.`}
+});
 // ---- Partie V ----
 COURS({
 R140:{h:R`Que doit diviser $n$ ?`,l:[[R`a\equiv b\ [n]`,R`Se lit « $a$ congru à $b$ modulo $n$ ».`],
@@ -887,9 +936,25 @@ R152:{ex:["R153"],h:R`Réduis à chaque étape.`,t:R`Exposant petit : puissances
 R156:{ex:["R158"],h:R`Bézout.`,t:R`Vérifie d'abord $a\wedge n=1$. Écris $au+nv=1$ : alors $u$ est un inverse de $a$.`},
 R168:{ex:["R169"],h:R`Petit théorème de Fermat.`,t:R`Quand le module est premier et l'exposant énorme, on réduit l'exposant modulo $p-1$.<p>Le piège : réduire l'exposant modulo $p$ au lieu de $p-1$.`}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R142:{t:R`« Congru » se comporte comme « égal » : un nombre est congru à lui-même, on peut lire la relation dans les deux sens, et on peut enchaîner. $17\equiv5\ [12]$ et $5\equiv-7\ [12]$ donnent $17\equiv-7\ [12]$.<p>Les classes regroupent les nombres qui ont le même reste. Modulo $3$, il y en a trois : $\{0,3,6,\dots\}$, $\{1,4,7,\dots\}$ et $\{2,5,8,\dots\}$, avec aussi les négatifs.`},
+R148:{t:R`On peut remplacer un nombre par un autre congru **avant** de calculer une puissance, ce qui rend les calculs très simples. $10\equiv1\ [9]$, donc $10^{50}\equiv1^{50}=1\ [9]$.<p>Piège : on ne peut pas remplacer l'**exposant** par un nombre congru. $4\equiv1\ [3]$, mais $2^4=16\equiv1$ alors que $2^1=2$.`},
+R149:{t:R`Un nombre et la somme de ses chiffres ont le même reste dans la division par $9$. Pour $4\,752$ : $4+7+5+2=18$, divisible par $9$, donc $4\,752$ aussi. Pour $1\,234$ : la somme est $10$, donc le reste est $1$.<p>L'énoncé donne plus qu'un critère : il donne le **reste**, même quand le nombre n'est pas divisible.`},
+R151:{t:R`Même règle que pour $9$ : on additionne les chiffres. $471$ : $4+7+1=12$, divisible par $3$, donc $471$ aussi. On peut recommencer si la somme est encore grande.<p>Attention, ce critère ne marche que pour $3$ et $9$. Pour $7$, par exemple, la somme des chiffres ne dit rien : $14$ est divisible par $7$, mais $1+4=5$ ne l'est pas.`},
+R155:{t:R`Un inverse de $a$ modulo $n$ est un nombre $b$ tel que $ab\equiv1$. Modulo $7$, l'inverse de $3$ est $5$, car $15\equiv1$. L'énoncé dit quand il existe : exactement quand $a$ et $n$ n'ont rien en commun.<p>Modulo $6$, $2$ n'a pas d'inverse : $2b$ est toujours pair, donc il ne vaut jamais $1$ modulo $6$.`},
+R157:{t:R`Avec des nombres réels, on résout $ax=c$ en divisant par $a$. Modulo $n$, on ne divise pas : on **multiplie par l'inverse**. Pour $3x\equiv4\ [7]$, l'inverse de $3$ est $5$, donc $x\equiv20\equiv6\ [7]$. Vérification : $3\times6=18\equiv4$.<p>« Unique modulo $n$ » veut dire : $6$, mais aussi $13$, $20$, $-1$… qui sont tous le même nombre modulo $7$.`},
+R159:{t:R`Un test avant de chercher. $4x\equiv6\ [10]$ : $4\wedge10=2$, et $2\mid6$, donc il y a des solutions (par exemple $x=4$). $4x\equiv5\ [10]$ : $2$ ne divise pas $5$, donc il n'y en a aucune. Normal : $4x$ et $10$ sont pairs, on ne peut pas tomber sur un nombre impair.`},
+R160:{t:R`Dès qu'on a une solution, on les a toutes : on avance par pas de $\frac n{a\wedge n}$. Pour $4x\equiv6\ [10]$, une solution est $4$ et le pas est $\frac{10}2=5$ : les solutions sont $\dots,-1,4,9,14,\dots$<p>Modulo $10$, cela fait **deux** solutions différentes, $4$ et $9$, autant que $a\wedge n$. Avec des congruences, une équation du premier degré peut donc avoir plusieurs solutions.`},
+R163:{t:R`Dans le triangle de Pascal, sur la ligne d'un nombre premier, tous les nombres sauf les deux bouts sont divisibles par lui. Ligne $5$ : $1,\z5,\z{10},\z{10},\z5,1$.<p>C'est faux si $p$ n'est pas premier. Ligne $4$ : $1,4,6,4,1$, et $4$ ne divise pas $6$.`},
+R165:{t:R`Modulo un nombre premier $p$, la puissance $p$-ième d'une somme est la somme des puissances $p$-ièmes : tous les termes du milieu du binôme disparaissent. Pour $p=3$ : $(1+1)^3=8\equiv2=1^3+1^3\ [3]$.<p>À ne surtout pas utiliser en dehors de ce cadre : sans le « modulo $p$ », c'est l'erreur classique $(a+b)^2=a^2+b^2$.`},
+R166:{t:R`Élever à la puissance $p$ ne change rien modulo $p$, quand $p$ est premier. Pour $p=5$ : $2^5=32\equiv2$ et $3^5=243\equiv3\ [5]$. Autrement dit, $p$ divise toujours $a^p-a$.<p>Cela sert à réduire d'énormes puissances sans les calculer.`},
+R167:{t:R`Quand $p$ ne divise pas $a$, on peut simplifier par $a$, et on obtient la forme la plus utilisée : $a^{p-1}\equiv1$. Modulo $7$ : $3^6\equiv1$. Pour calculer $3^{100}$, on écrit $100=6\times16+4$, donc $3^{100}\equiv3^4=81\equiv4\ [7]$.<p>L'hypothèse est nécessaire : si $p$ divise $a$, toutes les puissances de $a$ valent $0$ modulo $p$, jamais $1$.`}
+});
 for(const r in G)AN["g"+r]=G[r].map((_,i)=>({v:`<ol class="calc">${G[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:G[r][i][1]}));
 for(const r in LE)AN["l"+r]=LE[r].map((_,i)=>({v:`<ol class="calc">${LE[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:LE[r][i][1]}));
-const src=(r,a)=>G[r]?r:G[a]?a:null;
+// La preuve détaillée (g) ne s'affiche qu'avec la preuve ; sous un énoncé qui en a une, on explique l'énoncé (t, l, v)
+const src=(r,a)=>a==r&&D.pr[r]?null:G[r]?r:G[a]?a:null;
 const has=(r,a)=>S[a]||TX[a]||LE[r]||src(r,a)||AN[a];
 const deux=(r,a)=>{const l=a==r&&LE[r],g=src(r,a);return(TX[a]?`<p>${T(TX[a])}</p>`:"")+(l?anim("l"+r,"L'énoncé, morceau par morceau"):"")+(g?anim("g"+g,X[g]?.k=="Définition"?"D'où ça vient":"Le raisonnement en détail"):"")+(AN[a]?anim(a,g||l?"Sur un exemple":"Pas à pas"):"")};
 for(const c of C)c.h=({Cours:H,Preuves:HP,Exemples:HX,Méthodes:HM}[c.d]||{})[c.r];

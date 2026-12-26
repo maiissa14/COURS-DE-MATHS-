@@ -119,3 +119,9 @@ R19:{q:R`Effectue la division euclidienne de $6789$ par $34$.`,h:R`Pose la divis
  [R`6789=34\times199+23`,R`Les chiffres $1,9,9$ forment le quotient.`],
  [R`0\leq23<34`,R`Le reste est bien plus petit que le diviseur. Sinon, on n'est pas allé assez loin.`]]}
 });
+// Sous l'énoncé, on explique l'énoncé (la preuve a sa propre explication)
+COURS({
+R9:{t:R`On peut multiplier ou simplifier une divisibilité par un même nombre non nul sans rien changer. Comme $3\mid12$, on a $15\mid60$ (on a multiplié par $5$), et inversement.<p>« Non nul » est indispensable : avec $n=0$, on aurait toujours $0\mid0$, même quand $b$ ne divise pas $a$.`},
+R12:{t:R`Un diviseur n'est jamais plus grand que le nombre qu'il divise. Les diviseurs de $12$ sont donc tous entre $1$ et $12$ : il n'y en a qu'un nombre fini. Avec des nombres négatifs, on compare les valeurs absolues.<p>L'hypothèse $a\neq0$ compte : $0$ est divisible par tous les entiers, même les très grands.`},
+R20:{t:R`Le quotient est « combien de fois $b$ entre dans $a$ », c'est-à-dire $\frac ab$ arrondi vers le **bas**. Pour $17$ et $5$ : $\frac{17}5=3{,}4$, donc $q=3$.<p>Attention avec les négatifs : pour $-17$, on a $-3{,}4$, et la partie entière est $-4$, pas $-3$. Le reste vaut alors $-17+20=3$, qui est bien positif.`}
+});
