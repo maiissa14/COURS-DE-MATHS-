@@ -65,7 +65,7 @@ Pour trouver une base de $\mathcal L(E,F)$, intéressons-nous maintenant à la b
 &\underbrace{(\varepsilon_1,0_F,\ldots),\ldots,(\varepsilon_n,0_F,\ldots)}_{\text{base de }F\times\{0_F\}^{p-1}},\ \underbrace{(0_F,\varepsilon_1,0_F,\ldots),\ldots,(0_F,\varepsilon_n,0_F,\ldots)}_{\text{base de }\{0_F\}\times F\times\{0_F\}^{p-2}},\ \ldots,\\
 &\underbrace{(\ldots,0_F,\varepsilon_1),\ldots,(\ldots,0_F,\varepsilon_n)}_{\text{base de }\{0_F\}^{p-1}\times F}.
 \end{aligned}\]
-Pour tous $i\in\intn{1}{p}$ et $j\in\intn{1}{n}$, $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)$ est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\ldots,e_{i-1},e_{i+1},\ldots,e_p$ sur $0_E$ et $e_i$ sur $\varepsilon_j$ ; mais il se trouve que l'application linéaire $x\mapsto e_i^\star(x)\varepsilon_j$ fait la même chose, donc $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)=e_i^\star\varepsilon_j$.
+Pour tous $i\in\intn{1}{p}$ et $j\in\intn{1}{n}$, $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)$ est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\ldots,e_{i-1},e_{i+1},\ldots,e_p$ sur $0_F$\corrsource{} et $e_i$ sur $\varepsilon_j$ ; mais il se trouve que l'application linéaire $x\mapsto e_i^\star(x)\varepsilon_j$ fait la même chose, donc $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)=e_i^\star\varepsilon_j$.
 \finpreuve
 
 % [R121]
@@ -220,7 +220,7 @@ Montrons enfin par récurrence que $\operatorname{Ker}f^k=\operatorname{Ker}f^p$
 \preuve{Théorème~\ref{e:R165}}{R165}
 Soit $k\in\N$. Montrons que $\operatorname{Im}f^{k+1}\subset\operatorname{Im}f^k$. Pour tout $y\in\operatorname{Im}f^{k+1}$, $y=f^{k+1}(x)$ pour un certain $x\in E$, donc $y=f^k(f(x))\in\operatorname{Im}f^k$.
 
-Ensuite, $\dim\operatorname{Im}f^k=\dim E-\dim\operatorname{Ker}f^k$ pour tout $k\in\N$ d'après le théorème du rang, donc la stationnarité après croissance stricte de $(\operatorname{Ker}f^k)_{k\in\N}$ se traduit en stationnarité après décroissance stricte sur $(\operatorname{Im}f^k)_{k\in\N}$.
+Ensuite, $\dim\operatorname{Im}f^k=\dim E-\dim\operatorname{Ker}f^k$ pour tout $k\in\N$ d'après le théorème du rang, donc la stationnarité après croissance stricte de $(\operatorname{Ker}f^k)_{k\in\N}$ se traduit en stationnarité après décroissance stricte sur $(\operatorname{Im}f^k)_{k\in\N}$ lorsque $f$ n'est pas injectif ; si $f$ est injectif, les deux suites sont constantes.\corrsource
 \finpreuve
 
 % [R167]
