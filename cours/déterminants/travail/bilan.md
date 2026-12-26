@@ -181,3 +181,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/Nouveaux cours/déterminants.pdf
