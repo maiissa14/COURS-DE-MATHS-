@@ -88,7 +88,7 @@
 | R86 | Image directe d'un sous-espace vectoriel | théorème + preuve | L1.36,L1.37,L2.56,L2.57,L3.35,L3.36,L8.11,L10.78,L10.79,L10.81 | III.A.1 | mixte |
 | R87 | Image réciproque d'un sous-espace vectoriel | théorème + preuve | L1.36,L1.37,L2.67,L2.68,L3.35,L3.36,L8.11 | III.A.1 | mixte |
 | R88 | Noyau d'une application linéaire | définition | L1.38,L2.67,L3.37,L8.9,L10.82 | III.A.2 | mixte |
-| R89 | Image d'une application linéaire | définition | L1.38,L2.56,L3.37,L8.8,L10.78 | III.A.2 | mixte |
+| R89 | Image d'une application linéaire | définition | L1.38,L2.56,L3.37,L8.8,L10.78,L14.10 | III.A.2 | mixte |
 | R90 | Le noyau et l'image sont des sous-espaces vectoriels | corollaire | L1.39,L2.56,L2.67,L3.38,L8.10,L10.79,L10.83 | III.A.2 | mixte |
 | R91 | Preuve directe pour le noyau | preuve | L10.84 | III.A.2 | autre preuve de R90 |
 | R92 | Le noyau est l'ensemble des solutions de u(x) = 0_F ; u(x+k) = u(x) si k est dans Ker u | remarque | L2.69 | III.A.2 | garder L2 |
@@ -125,25 +125,25 @@
 | R123 | Plan de R^3 passant par l'origine | exemple | L10.87 | III.C.4 | garder L10 |
 | R124 | Ensemble des solutions de u(x) = b | théorème + preuve | L1.127,L1.128,L2.76,L2.78,L3.142,L3.143 | III.D.1 | mixte |
 | R125 | Solution générale = solution particulière + solution générale de l'équation homogène | remarque | L1.129,L2.77,L3.144 | III.D.1 | mixte |
-| R126 | Équation différentielle linéaire d'ordre 1 | exemple | L1.130,L3.145 | III.D.2 | mixte |
-| R127 | Équation différentielle linéaire d'ordre 2 à coefficients constants | exemple | L1.131,L3.146 | III.D.2 | mixte |
-| R128 | Système linéaire | exemple | L1.132,L3.147 | III.D.2 | mixte |
+| R126 | Équation différentielle linéaire d'ordre 1 | exemple | L1.130,L3.145,L5.13 | III.D.2 | mixte |
+| R127 | Équation différentielle linéaire d'ordre 2 à coefficients constants | exemple | L1.131,L3.146,L5.14 | III.D.2 | mixte |
+| R128 | Système linéaire | exemple | L1.132,L3.147,L5.10 | III.D.2 | mixte |
 | R129 | Suites arithmético-géométriques | exemple | L1.133 | III.D.2 | garder L1 |
 | R130 | Suite u_{n+2} = u_{n+1} + 2u_n - 4 | exemple | L2.79 | III.D.2 | garder L2 |
 | R131 | Image d'une famille de vecteurs | définition | L1.108,L3.95 | IV.A.1 | garder L1 |
 | R132 | Image d'un sous-espace engendré par une famille finie | proposition + preuve | L1.106,L1.107,L2.59,L3.93,L3.94 | IV.A.1 | garder L1 |
 | R133 | Image d'un sous-espace engendré, par double inclusion | preuve | L2.60 | IV.A.1 | autre preuve de R132 |
-| R134 | Image d'une famille génératrice ; Im u avec une base | corollaire + preuve | L1.109,L1.110,L2.59,L3.96,L3.97 | IV.A.1 | garder L1 |
+| R134 | Image d'une famille génératrice ; Im u avec une base | corollaire + preuve | L1.109,L1.110,L2.59,L3.96,L3.97,L5.5,L14.11,L14.12 | IV.A.1 | garder L1 |
 | R135 | Surjectivité et familles génératrices | corollaire + preuve | L1.111,L1.112,L3.98,L3.99 | IV.A.2 | garder L1 |
 | R136 | Image d'une famille libre par une application injective | proposition + preuve | L1.113,L1.114,L3.100,L3.101 | IV.A.2 | garder L1 |
-| R137 | Injectivité, surjectivité, bijectivité avec l'image d'une base | théorème + preuve | L1.115,L1.116,L2.92,L2.93,L3.102,L3.103 | IV.A.2 | garder L1 |
+| R137 | Injectivité, surjectivité, bijectivité avec l'image d'une base | théorème + preuve | L1.115,L1.116,L2.92,L2.93,L3.102,L3.103,L5.3 | IV.A.2 | garder L1 |
 | R138 | Application (x_1,…,x_n) donne x_1e_1+…+x_ne_n, famille libre ou génératrice | propriété + preuve | L2.91 | IV.A.2 | garder L2 |
 | R139 | Base de l'image de (2x+y, 3x+5y, y) | exemple | L2.61 | IV.A.3 | garder L2 |
 | R140 | Image de la dérivation sur K_n[X] | exemple | L2.62 | IV.A.3 | garder L2 |
 | R141 | Évaluation en n points, isomorphisme de K_{n-1}[X] sur K^n | exemple | L2.94,L3.104 | IV.A.3 | garder L3 |
-| R142 | Existence et unicité de u avec u(e_i) = f_i sur une base | théorème + preuve | L1.117,L1.118,L2.85,L3.105,L3.106 | IV.B.1 | garder L1 |
+| R142 | Existence et unicité de u avec u(e_i) = f_i sur une base | théorème + preuve | L1.117,L1.118,L2.85,L3.105,L3.106,L5.1,L14.6,L14.7,L14.9 | IV.B.1 | garder L1 |
 | R143 | Existence et unicité avec les formes coordonnées | preuve | L2.87 | IV.B.1 | autre preuve de R142 |
-| R144 | Une application linéaire est caractérisée par l'image d'une base | remarque | L1.119,L2.86,L3.107 | IV.B.1 | mixte |
+| R144 | Une application linéaire est caractérisée par l'image d'une base | remarque | L1.119,L2.86,L3.107,L5.2,L14.5 | IV.B.1 | mixte |
 | R145 | u est nulle si et seulement si elle s'annule sur une base | propriété | L1.121,L3.109 | IV.B.1 | garder L1 |
 | R146 | Définir une application linéaire ou montrer une égalité sur une base | méthode | L1.120,L3.108 | IV.B.2 | garder L1 |
 | R147 | Application de R^3 dans R^2 retrouvée avec trois valeurs | exemple | L2.84 | IV.B.2 | garder L2 |
@@ -275,3 +275,8 @@
 | R273 | Avec une base finie, un hyperplan est décrit par une équation linéaire non nulle | propriété | L2.131 | VII.B.3 | à compléter : a_i = φ(e_i), équation a_1x_1+…+a_nx_n = 0 |
 | R274 | Hyperplan affine | définition | L3.140 | VII.B.4 | garder L3 |
 | R275 | Hyperplan affine x+y+z = 1 de R^3 | exemple | L3.141 | VII.B.4 | garder L3 |
+| R276 | Équation linéaire u(x) = b, équation homogène associée | définition | L5.9 | III.D.1 | à compléter : l'équation homogène associée est u(x) = 0_F ; à placer avant R124 |
+| R277 | Résoudre une équation linéaire | méthode | L5.17 | III.D.1 | garder L5 |
+| R278 | Droites du plan, équation ax+by = c | exemple | L5.11 | III.D.2 | à compléter : application linéaire (x,y) donne ax+by, une solution particulière, noyau Vect((-b,a)), sans la dimension |
+| R279 | Plans et droites de l'espace, une ou deux équations linéaires | exemple | L5.12 | III.D.2 | à compléter : application linéaire de R^3 dans R puis dans R^2 dont ce sont les ensembles de solutions, sans la dimension |
+| R280 | Application de R^n dans R[X] avec u(e_i) = (X+1)^i | exemple | L14.8 | IV.B.2 | garder L14 |

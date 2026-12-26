@@ -41,3 +41,15 @@ Ainsi, $\operatorname{Ker} u$ est simplement l'ensemble des solutions de l'équa
 \seraccrocheA{III.C.4}
 \Pour montrer qu'une partie est un sous-espace vectoriel, il peut être efficace de montrer que c'est le noyau ou l'image d'une application linéaire.
 \end{methode}
+
+% [R277]
+\begin{methode}{Résoudre une équation linéaire}{R277}
+\seraccrocheA{III.D.1}
+\Pour résoudre une équation linéaire $u(x)=b$, avec $u\in\mathcal{L}(E,F)$ et $b\in F$, le principe est toujours le même :
+\begin{enumerate}
+\item trouver une solution particulière $x_0$ de l'équation ; lorsque c'est impossible, l'équation n'admet aucune solution ;
+\item résoudre alors l'équation en détaillant le noyau $\operatorname{Ker} u$, grâce aux équivalences
+\[u(x)=b\iff u(x)=u(x_0)\iff u(x-x_0)=0_F\iff x-x_0\in\operatorname{Ker} u ;\]
+\item les solutions sont les sommes de la solution particulière $x_0$ et des solutions de l'équation $u(y)=0_F$.
+\end{enumerate}
+\end{methode}

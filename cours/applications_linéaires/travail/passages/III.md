@@ -31,7 +31,7 @@ VII. Formes linéaires et hyperplans
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |
@@ -57,7 +57,7 @@ VII. Formes linéaires et hyperplans
 | global | transposée | $M^{\mathsf{T}}$ | |
 | global | restriction | $u_{\vert E'}$ | |
 | global | intervalle d'entiers | $\llbracket 1,n \rrbracket$ | [1, n] |
-| III | second membre d'une équation linéaire | $b$ | y_0 (L2) |
+| III | second membre d'une équation linéaire | $b$ (sauf R278 et R279) | y_0 (L2, L5), a (L5) |
 | III | solution particulière | $x_0$ | a (L3) |
 | III | ensemble des solutions | $\mathcal{F}_b$ | |
 
@@ -71,6 +71,7 @@ VII. Formes linéaires et hyperplans
 | D10 | III | R100 | L2 l311 : le signe × est un « différent de » ; lire : Im de la restriction = u(E'), différent en général de E' ∩ Im u |
 | D11 | III | R124, R126, R128 | donner les deux formulations : x_0 + Ker u, et sous-espace affine de direction Ker u |
 | D12 | III | R105 | L8 l248 : le système est celui de l'équation (E), et non (E_0) |
+| D27 | III | R278, R279 | garder les équations usuelles ax+by = c et ax+by+cz = d : le second membre est c, puis d, et b est un coefficient ; ne parler ni de dimension ni de rang |
 
 ## Figures à insérer dans cette partie (toutes)
 
@@ -89,6 +90,8 @@ VII. Formes linéaires et hyperplans
 | L10:l24-500 | les scalaires sont réels, les vecteurs sont des colonnes de R^n |
 | L10:l555-1113 | K est un corps quelconque dans la source ; ici K est R ou C |
 | L10:l854-1003 | E et F sont des K-espaces vectoriels, f est une application linéaire de E dans F |
+| L5:l43-110 | K est R ou C ; E et F sont des K-espaces vectoriels, f est une application linéaire de E dans F |
+| L14:l36-105 | K est R ou C ; E possède une base finie (e_1,…,e_n), F est un K-espace vectoriel quelconque |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -157,7 +160,7 @@ ERREUR | R107 | - | L10 p.40 | prendre y' = y | prendre y = y' | c'est y que l'o
 | R86 | Image directe d'un sous-espace vectoriel | théorème + preuve | L1:l258-266,L1:l1092-1120,L2:l220-222,L2:l224,L3:l251-259,L3:l1094-1126,L8:l46-50,L10:l856-864,L10:l866-870,L10:l878-895 | III.A.1 | mixte |
 | R87 | Image réciproque d'un sous-espace vectoriel | théorème + preuve | L1:l258-266,L1:l1092-1120,L2:l271-275,L2:l279,L3:l251-259,L3:l1094-1126,L8:l46-50 | III.A.1 | mixte |
 | R88 | Noyau d'une application linéaire | définition | L1:l268-278,L2:l271-275,L3:l261-271,L8:l34-36,l40,L10:l899-909 | III.A.2 | mixte |
-| R89 | Image d'une application linéaire | définition | L1:l268-278,L2:l220-222,L3:l261-271,L8:l34-38,L10:l856-864 | III.A.2 | mixte |
+| R89 | Image d'une application linéaire | définition | L1:l268-278,L2:l220-222,L3:l261-271,L8:l34-38,L10:l856-864,L14:l89 | III.A.2 | mixte |
 | R90 | Le noyau et l'image sont des sous-espaces vectoriels | corollaire | L1:l280,L2:l220-222,L2:l271-275,L3:l273,L8:l42-44,L10:l866-870,L10:l911-913 | III.A.2 | mixte |
 | R91 | Preuve directe pour le noyau | preuve | L10:l915 | III.A.2 | autre preuve de R90 |
 | R92 | Le noyau est l'ensemble des solutions de u(x) = 0_F ; u(x+k) = u(x) si k est dans Ker u | remarque | L2:l277 | III.A.2 | garder L2 |
@@ -194,11 +197,15 @@ ERREUR | R107 | - | L10 p.40 | prendre y' = y | prendre y = y' | c'est y que l'o
 | R123 | Plan de R^3 passant par l'origine | exemple | L10:l946-950 | III.C.4 | garder L10 |
 | R124 | Ensemble des solutions de u(x) = b | théorème + preuve | L1:l939-946,L1:l950-956,L2:l318-322,L2:l335-339,L3:l984-990,L3:l1386-1392 | III.D.1 | mixte |
 | R125 | Solution générale = solution particulière + solution générale de l'équation homogène | remarque | L1:l960,L2:l324-333,L3:l992 | III.D.1 | mixte |
-| R126 | Équation différentielle linéaire d'ordre 1 | exemple | L1:l964-986,L3:l997-1015 | III.D.2 | mixte |
-| R127 | Équation différentielle linéaire d'ordre 2 à coefficients constants | exemple | L1:l988,L3:l1017 | III.D.2 | mixte |
-| R128 | Système linéaire | exemple | L1:l991-1013,L3:l1019-1035 | III.D.2 | mixte |
+| R126 | Équation différentielle linéaire d'ordre 1 | exemple | L1:l964-986,L3:l997-1015,L5:l61 | III.D.2 | mixte |
+| R127 | Équation différentielle linéaire d'ordre 2 à coefficients constants | exemple | L1:l988,L3:l1017,L5:l63 | III.D.2 | mixte |
+| R128 | Système linéaire | exemple | L1:l991-1013,L3:l1019-1035,L5:l47-53 | III.D.2 | mixte |
 | R129 | Suites arithmético-géométriques | exemple | L1:l1015-1035 | III.D.2 | garder L1 |
 | R130 | Suite u_{n+2} = u_{n+1} + 2u_n - 4 | exemple | L2:l341-343 | III.D.2 | garder L2 |
+| R276 | Équation linéaire u(x) = b, équation homogène associée | définition | L5:l45 | III.D.1 | à compléter : l'équation homogène associée est u(x) = 0_F ; à placer avant R124 |
+| R277 | Résoudre une équation linéaire | méthode | L5:l100-110 | III.D.1 | garder L5 |
+| R278 | Droites du plan, équation ax+by = c | exemple | L5:l55-57 | III.D.2 | à compléter : application linéaire (x,y) donne ax+by, une solution particulière, noyau Vect((-b,a)), sans la dimension |
+| R279 | Plans et droites de l'espace, une ou deux équations linéaires | exemple | L5:l59 | III.D.2 | à compléter : application linéaire de R^3 dans R puis dans R^2 dont ce sont les ensembles de solutions, sans la dimension |
 
 # Extraits des sources
 
@@ -892,6 +899,62 @@ $$
 
 On a donc $F_{b}=a+Ker u$.
 
+## L5 p. 3, lignes 37-71
+Soit $E$ et $F$ deux $\mathbb{K}$ -espaces vectoriels de même dimension finie et $f \in \mathcal{L}(E, F)$ une application linéaire. Les assertions suivantes sont équivalentes :
+
+$f$ est bijective $\iff f$ est injective $\iff f$ est surjective
+
+<!-- p. 4 -->
+### Équations linéaires
+
+Définition : On appelle équation linéaire, une équation de la forme $f(x) = y_0$, où $f: E \to F$ est une application linéaire entre deux $\mathbb{K}$ -espaces vectoriels, $y_0$ est un vecteur de $F$ et $x \in E$ est l'inconnue de l'équation.
+
+Si p et n sont deux entiers naturels, on appelle système d'équations linéaires de n équations à p inconnues $x_{1}, \cdots, x_{p}$, toute équation de la forme :
+
+$$
+\left\{ \begin{array}{r c l} a_{1, 1} \cdot x_{1} + a_{1, 2} \cdot x_{2} + \dots + a_{1, p} \cdot x_{p} & = & y_{1} \\ a_{2, 1} \cdot x_{1} + a_{1, 2} \cdot x_{2} + \dots + a_{1, p} \cdot x_{p} & = & y_{2} \\ \vdots & \vdots & \vdots \\ a_{n, 1} \cdot x_{1} + a_{n, 2} \cdot x_{2} + \dots + a_{n, p} \cdot x_{p} & = & y_{n} \end{array} \right.
+$$
+
+avec les coefficients $a_{i,j} \in \mathbb{K}$ et $y_j$ connus.
+
+### Exemples :
+
+- Les droites du plan sont caractérisées par la donnée d'un système d'une équation à deux inconnues de la forme $a \cdot x + b \cdot y = c$, où le vecteur $(a, b)$ est non nul.
+
+- Les plans de l'espace sont caractérisé par un système d'une seule équation à trois inconnues de la forme $a \cdot x + b \cdot y + c \cdot z = d$ où le vecteur $(a, b, c)$ est non nul. Les droites de l'espace $\mathbb{R}^3$ sont caractérisées par un système de deux équations linéaires à trois inconnues, de la forme $\left\{ \begin{array}{c} a \cdot x + b \cdot y + c \cdot z = d \\ a' \cdot x + b' \cdot y + c' \cdot z = d' \end{array} \right.$, avec les vecteurs $(a, b, c)$ et $(a', b', c')$ non colinéaires.
+
+- Toute équation différentielle linéaire d'ordre 1 de la forme $a(x) \cdot y' + b(x) \cdot y = f(x)$ définie sur un intervalle $I$ où la fonction continue $a(\cdot)$ ne s'annule pas (les deux autres fonctions $b(\cdot)$ et $f(\cdot)$ étant également continues) peut être interprétée comme une équation linéaire dont les solutions de l'équation homogène associée forment un espace vectoriel de dimension 1.
+
+- De même, toute équation différentielle d'ordre 2 de la forme $a \cdot y'' + b \cdot y' + c \cdot y = f(x)$, avec $a \neq 0$ correspond à une équation linéaire. L'ensemble des solutions de l'équation homogène associée forment un espace de dimension 2.
+
+<!-- p. 11 -->
+### Isomorphismes d'espaces vectoriels de dimension finie
+
+Méthode 18.9.— Comment montrer que $f \in \mathcal{L}(E, F)$ est un isomorphisme. Soit $f \in \mathcal{L}(E, F)$ une application linéaire entre deux espaces vectoriels de dimensions finies. La caractérisation des isomorphismes en dimension finie est incontournable. Pour prouver que $f$ est un isomorphisme de $E$ sur $F$.
+
+1 On vérifie que $\dim E = \dim F$ (sinon, il ne peut exister d'isomorphisme de E sur F!)
+
+## L5 p. 11, lignes 92-111
+- De plus, pour tout $P \in \mathbb{R}_n[X]$, $\Phi(P) \in \mathbb{R}_n[X]$. Plus précisément, on vérifie aisément que pour tout polynôme $P \in \mathbb{R}_n[X]$, $\Phi(P)$ a le même degré que $P$.
+
+$\boxed{1}$ Déterminons le noyau de $\Phi$. Soit $P \in E$, tel que $\Phi(P) = 0_{\mathbb{R}_n[X]}$. Comme $P$ et $\Phi(P)$ ont même degré, une solution de cette équation a pour degré $-\infty$ (le degré du polynôme nul). Ainsi, $P$ est nécessairement le polynôme nul. Par conséquent $\text{Ker } \Phi = \{0_{\mathbb{R}_n[X]}\}$. $\Phi$ est donc injectif.
+
+② On peut conclure à l'aide du théorème 18.17 que $\Phi: E \to E$ est un automorphisme de $E$.
+
+### Équations linéaires
+
+### Méthode 18.10.— Comment résoudre une équation linéaire
+
+Étant donné une équation de la forme $f(x)=a$, avec $f:E\to F$ une application linéaire et $a\in F$, le principe de résolution est toujours le même :
+
+① Trouver une solution particulière $x_{0}$ à l'équation ; lorsque ceci est impossible, l'équation n'admet aucune solution.
+
+[2] Résoudre alors l'équation $f(x) = a \iff f(x) = f(x_0) \iff f(x - x_0) = 0 \iff x - x_0 \in \operatorname{Ker} f$ en détaillant le noyau $\operatorname{Ker} f$.
+
+3 Les solutions sont la somme d'une solution particulière $x_0$ avec les solutions à l'équation $f(u) = 0$.
+
+Mise en œuvre : exercice 18.14
+
 ## L8 p. 4, lignes 26-65
 Lorsque $E = F$, on dit qu'un endomorphisme bijectif $f: E \to E$ est appelé un automorphisme.
 
@@ -1178,8 +1241,6 @@ Un plan $\mathcal{P}$ passant par l'origine, d'équation $(ax + by + cz = 0)$, e
 
 Soient $E$ un $\mathbb{K}$ -espace vectoriel, $F$ et $G$ deux sous-espaces vectoriels de $E$, supplémentaires: $E = F \oplus G$. Soit $p$ la projection sur $F$ parallèlement à $G$. Déterminons le noyau et l'image de $p$.
 
-![Figure](figures/ev-dim-finie-appli-3-p41-1.jpg)
-
 Un vecteur $u$ de $E$ s'écrit d'une manière unique $u = v + w$ avec $v \in F$ et $w \in G$ et par définition $p(u) = v$.
 
 ## L10 p. 41, lignes 960-1011
@@ -1235,3 +1296,20 @@ Soient E et F deux K-espaces vectoriels. Remarquons tout d'abord que, similairem
 $$
 (f + g) (u) = f (u) + g (u) \quad \text { et } \quad (\lambda \cdot f) (u) = \lambda f (u).
 $$
+
+## L14 p. 7, lignes 81-97
+$$
+
+Enfin les coordonnées de $e_i$ sont $(0, \ldots, 0, 1, 0, \ldots, 0)$ (avec un 1 en $i$ -ème position), donc $f(e_i) = 1 \cdot v_i = v_i$. Ce qui termine la preuve du théorème.
+
+### 2.2. Rang d'une application linéaire
+
+Soient $E$ et $F$ deux $\mathbb{K}$ -espaces vectoriels et soit $f:E\to F$ une application linéaire. On rappelle que l'on note $f(E)$ par $\operatorname{Im}f$, c'est-à-dire $\operatorname{Im}f=\left\{f(x)|x\in E\right\}$. $\operatorname{Im}f$ est un sous-espace vectoriel de $F$.
+
+Proposition 5.
+
+Si E est de dimension finie, alors :
+
+- $\operatorname{Im} f = f(E)$ est un espace vectoriel de dimension finie.
+
+- $Si(e_1, \ldots, e_n)$ est une base de $E$, alors $\operatorname{Im} f = \operatorname{Vect}\big(f(e_1), \ldots, f(e_n)\big)$.

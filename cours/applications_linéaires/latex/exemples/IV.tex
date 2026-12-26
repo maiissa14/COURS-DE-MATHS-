@@ -35,6 +35,16 @@ u(x,y,z)&=u\bigl(x(1,0,0)+y(0,1,0)+z(0,0,1)\bigr)\\
 \exemple{Un endomorphisme défini sur une base}{R148}
 Un exercice peut commencer de la façon suivante : « Soit $E$ un $\R$-espace vectoriel possédant une base $(e_1,e_2)$. On note $u$ l'unique endomorphisme de $E$ défini par $u(e_1)=e_2$ et $u(e_2)=e_1+e_2$. »
 
+% [R280]
+\exemple{Une application de $\R^n$ dans $\R[X]$ avec $u(e_i)=(X+1)^i$}{R280}
+Soient $n\in\N^*$ et $(e_1,\dots,e_n)$ la base canonique de $\R^n$. Il existe une unique application linéaire $u:\R^n\to\R[X]$ telle que (théorème~\ref{e:R142}) :
+\[\forall i\in\intn{1}{n},\quad u(e_i)=(X+1)^i.\]
+Pour tout vecteur $(x_1,\dots,x_n)\in\R^n$, on a :
+\[\begin{aligned}
+u(x_1,\dots,x_n)&=u(x_1e_1+\dots+x_ne_n)\\
+&=x_1u(e_1)+\dots+x_nu(e_n)=\sum_{i=1}^{n}x_i(X+1)^i.
+\end{aligned}\]
+
 % [R149]
 \exemple{Formule de Taylor polynomiale dans $\K_n[X]$}{R149}
 Soient $n\in\N$ et $a\in\K$. Démontrons à nouveau la formule de Taylor polynomiale :

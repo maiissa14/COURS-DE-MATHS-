@@ -26,7 +26,7 @@ VII. Formes linéaires et hyperplans
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |
@@ -52,7 +52,7 @@ VII. Formes linéaires et hyperplans
 | global | transposée | $M^{\mathsf{T}}$ | |
 | global | restriction | $u_{\vert E'}$ | |
 | global | intervalle d'entiers | $\llbracket 1,n \rrbracket$ | [1, n] |
-| IV | images imposées des vecteurs de la base | $(f_i)_{i\in I}$ | y_i (L2) |
+| IV | images imposées des vecteurs de la base | $(f_i)_{i\in I}$ | y_i (L2, L5), v_i (L14) |
 | IV | sous-espaces supplémentaires de E où u est donnée | $E_1, E_2$ | |
 | IV | polynômes de Lagrange | $L_1,\dots,L_n$ | |
 
@@ -78,6 +78,7 @@ VII. Formes linéaires et hyperplans
 | L3:l27-1392 | K est R ou C ; E, F, G sont des K-espaces vectoriels |
 | L3:l693-813 | l'ensemble d'indices I peut être infini dans la source ; ici I est fini |
 | L2:l1-459 | K est un corps quelconque dans la source ; ici K est R ou C |
+| L14:l36-105 | K est R ou C ; E possède une base finie (e_1,…,e_n), F est un K-espace vectoriel quelconque |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -145,17 +146,17 @@ ERREUR | R154 | - | L2 p.8 | dernière ligne du calcul de u(λx+y), sans λ | λ
 | R131 | Image d'une famille de vecteurs | définition | L1:l787-789,L3:l703-705 | IV.A.1 | garder L1 |
 | R132 | Image d'un sous-espace engendré par une famille finie | proposition + preuve | L1:l781-783,L1:l785,L2:l234-236,L3:l697-699,L3:l701 | IV.A.1 | garder L1 |
 | R133 | Image d'un sous-espace engendré, par double inclusion | preuve | L2:l238-240 | IV.A.1 | autre preuve de R132 |
-| R134 | Image d'une famille génératrice ; Im u avec une base | corollaire + preuve | L1:l793-795,L1:l797,L2:l234-236,L3:l709-711,L3:l713 | IV.A.1 | garder L1 |
+| R134 | Image d'une famille génératrice ; Im u avec une base | corollaire + preuve | L1:l793-795,L1:l797,L2:l234-236,L3:l709-711,L3:l713,L5:l28,L14:l91-103,L14:l105 | IV.A.1 | garder L1 |
 | R135 | Surjectivité et familles génératrices | corollaire + preuve | L1:l801-807,L1:l809,L3:l717-723,L3:l725 | IV.A.2 | garder L1 |
 | R136 | Image d'une famille libre par une application injective | proposition + preuve | L1:l811-815,L1:l1217-1223,L3:l730-732,L3:l1225-1231 | IV.A.2 | garder L1 |
-| R137 | Injectivité, surjectivité, bijectivité avec l'image d'une base | théorème + preuve | L1:l820-832,L1:l1225-1239,L2:l431-437,L2:l439-445,L3:l734-746,L3:l1233-1247 | IV.A.2 | garder L1 |
+| R137 | Injectivité, surjectivité, bijectivité avec l'image d'une base | théorème + preuve | L1:l820-832,L1:l1225-1239,L2:l431-437,L2:l439-445,L3:l734-746,L3:l1233-1247,L5:l16-22 | IV.A.2 | garder L1 |
 | R138 | Application (x_1,…,x_n) donne x_1e_1+…+x_ne_n, famille libre ou génératrice | propriété + preuve | L2:l417-429 | IV.A.2 | garder L2 |
 | R139 | Base de l'image de (2x+y, 3x+5y, y) | exemple | L2:l242-244 | IV.A.3 | garder L2 |
 | R140 | Image de la dérivation sur K_n[X] | exemple | L2:l247-251 | IV.A.3 | garder L2 |
 | R141 | Évaluation en n points, isomorphisme de K_{n-1}[X] sur K^n | exemple | L2:l447,L3:l748-756 | IV.A.3 | garder L3 |
-| R142 | Existence et unicité de u avec u(e_i) = f_i sur une base | théorème + preuve | L1:l836-850,L1:l1242-1272,L2:l370,L3:l764-774,L3:l1250-1278 | IV.B.1 | garder L1 |
+| R142 | Existence et unicité de u avec u(e_i) = f_i sur une base | théorème + preuve | L1:l836-850,L1:l1242-1272,L2:l370,L3:l764-774,L3:l1250-1278,L5:l6-10,L14:l44-51,L14:l53,L14:l65-83 | IV.B.1 | garder L1 |
 | R143 | Existence et unicité avec les formes coordonnées | preuve | L2:l374-392 | IV.B.1 | autre preuve de R142 |
-| R144 | Une application linéaire est caractérisée par l'image d'une base | remarque | L1:l852,L2:l372,L3:l776 | IV.B.1 | mixte |
+| R144 | Une application linéaire est caractérisée par l'image d'une base | remarque | L1:l852,L2:l372,L3:l776,L5:l12,L14:l38-42 | IV.B.1 | mixte |
 | R145 | u est nulle si et seulement si elle s'annule sur une base | propriété | L1:l862,L3:l786 | IV.B.1 | garder L1 |
 | R146 | Définir une application linéaire ou montrer une égalité sur une base | méthode | L1:l854-858,L3:l778-782 | IV.B.2 | garder L1 |
 | R147 | Application de R^3 dans R^2 retrouvée avec trois valeurs | exemple | L2:l365-367 | IV.B.2 | garder L2 |
@@ -166,6 +167,7 @@ ERREUR | R154 | - | L2 p.8 | dernière ligne du calcul de u(λx+y), sans λ | λ
 | R152 | Définir ou comparer sur deux sous-espaces supplémentaires | méthode | L1:l919-923,L3:l833-839 | IV.C.1 | garder L1 |
 | R153 | Application de R_4[X] dans R_2[X] définie par ses restrictions | exemple | L2:l408-410 | IV.C.1 | garder L2 |
 | R154 | Application linéaire définie sur une somme directe de p sous-espaces | théorème + preuve | L2:l394-398,L2:l400-406 | IV.C.2 | garder L2 |
+| R280 | Application de R^n dans R[X] avec u(e_i) = (X+1)^i | exemple | L14:l55-63 | IV.B.2 | garder L14 |
 
 # Extraits des sources
 
@@ -842,3 +844,117 @@ Ainsi, l'application u répond bien au problème, ce qui prouve l'existence.
 Soit $\varphi$ une forme linéaire non nulle telle que $H = \operatorname{Ker} \varphi$. Comme $\varphi$ n'est pas l'application nulle, on peut trouver un vecteur $a$ de $E$ tel que $\varphi(a) \neq 0$. Posons $D = \operatorname{Vect}(a)$. Le sous-espace vectoriel $D$ est bien une droite vectorielle puisque $a \neq 0$ (car $\varphi(a) \neq 0$ ). Montrons que $E = H \oplus D$.
 
 \* Montrons $H \cap D = \{0\}$ ou, en fait, $H \cap D \subset \{0\}$. Soit donc $x \in H \cap D$.
+
+## L5 p. 3, lignes 1-36
+<!-- p. 3 -->
+### Applications linéaires en dimension finie
+
+### Construction d'applications linéaires
+
+Théorème 18.11.— Soit E et F deux espaces vectoriels sur le corps K. On suppose que E est de dimension finie. On note  $\mathcal{B}=(e_{1},e_{2},\ldots,e_{p})$  une base de E.
+
+Alors, pour tous vecteurs  $y_{1},\ldots,y_{p}$  de F, il existe une application linéaire  $f\in\mathcal{L}(E,F)$  unique telle que :
+
+$\forall i\in[1,p],f(e_{i})=y_{i}.$
+
+Commentaires : ainsi, $f$ est entièrement déterminée par la famille $\mathcal{F} = (f(e_1), f(e_2) \ldots, f(e_p))$ des images par $f$ des vecteurs de la base $\mathcal{B}$.
+
+### Image d'une base par une application linéaire
+
+Proposition 18.12.— Soit E et F deux K-espaces vectoriels, avec E de dimension finie, une base  $\mathcal{B} = (e_{1}, \ldots, e_{p})$  de E et  $f \in \mathcal{L}(E, F)$  une application linéaire. On note  $f(\mathcal{B}) = (f(e_{1}), \ldots, f(e_{p}))$  l'image de la base B par f. Alors:
+
+- f est injective si et seulement si la famille  $f(\mathcal{B})$  est libre;
+
+- f est surjective si et seulement si la famille  $f(\mathcal{B})$  est génératrice dans F;
+
+- f est un isomorphisme si et seulement si la famille  $f(\mathcal{B})$  est une base de F.
+
+### Rang d'une application linéaire
+
+Proposition-Définition 18.13.— Soit $f: E \to F$ une application linéaire. On suppose que $E$ est de dimension finie. Alors, Im $f$ de $F$ est un espace vectoriel de dimension finie (même si $F$ n'est pas de dimension finie). On appelle rang de $f$, la dimension de Im $f$. On note Rg $f = \dim \operatorname{Im} f$.
+
+Proposition 18.14.— Soit $f \in \mathcal{L}(E, F)$ une application linéaire, avec $E$ un espace de dimension finie. Alors, pour toute famille génératrice $(e_i)_{i \in I}$ de $E$, la famille $(f(e_i))_{i \in I}$ est une famille génératrice de l'espace $\operatorname{Im} f$.
+
+Théorème 18.15.— Théorème du rang —. Soit E et F deux espaces vectoriels, avec E de dimension finie. Soit $f: E \rightarrow F$ une application linéaire. Alors :
+
+$\dim E = \dim \operatorname{Ker} f + \dim \operatorname{Im} f$
+
+Corollaire 18.16.— Soit E et F deux espaces vectoriels, avec E de dimension finie. Si $f: E \to F$ est un isomorphisme, alors F est de dimension finie et dim F = dim E.
+
+### Théorème 18.17.— Caractérisation des isomorphismes en dimension finie —.
+
+## L14 p. 6, lignes 30-106
+3. Calculer le rang de $\begin{pmatrix}2&4&-5&-7\\-1&3&1&2\\1&a&-2&b\end{pmatrix}$ en fonction de a et b.
+
+4. Calculer les rangs précédents en utilisant les vecteurs lignes.
+
+5. Soit $f: E \to F$ une application linéaire. Quelle inégalité relie $\text{rg}(f(v_1), \ldots, f(v_p))$ et $\text{rg}(v_1, \ldots, v_p)$ ? Que se passe-t-il si $f$ est injective?
+
+### 2. Applications linéaires en dimension finie
+
+Lorsque $f: E \to F$ est une application linéaire et que $E$ est de dimension finie, la théorie de la dimension fournit de nouvelles propriétés très riches pour l'application linéaire $f$.
+
+### 2.1. Construction et caractérisation
+
+Une application linéaire $f: E \to F$, d'un espace vectoriel de dimension finie dans un espace vectoriel quelconque, est entièrement déterminée par les images des vecteurs d'une base de l'espace vectoriel $E$ de départ. C'est ce qu'affirme le théorème suivant :
+
+Théorème 2 (Construction d'une application linéaire).
+
+Soient E et F deux espaces vectoriels sur un même corps K. On suppose que l'espace vectoriel E est de dimension finie n et que $(e_{1},\ldots,e_{n})$ est une base de E. Alors pour tout choix $(v_{1},\ldots,v_{n})$ de n vecteurs de F, il existe une et une seule application linéaire $f:E\to F$ telle que, pour tout $i=1,\ldots,n$ :
+
+<!-- p. 7 -->
+$$
+f (e_{i}) = v_{i}.
+$$
+
+Le théorème ne fait aucune hypothèse sur la dimension de l'espace vectoriel d'arrivée $F$.
+
+### Exemple 6.
+
+Il existe une unique application linéaire $f : R^{n} \to R[X]$ telle que $f(e_{i}) = (X + 1)^{i}$ pour $i = 1, \ldots, n$ (où $(e_{1}, \ldots, e_{n})$ est la base canonique de $R^{n}$ ).
+
+Pour un vecteur $x = (x_{1},\ldots ,x_{n})$, on a
+
+$$
+f (x_{1}, \ldots , x_{n}) = f (x_{1} e_{1} + \dots + x_{n} e_{n}) = x_{1} f (e_{1}) + \dots + x_{n} f (e_{n}) = \sum_{i = 1}^{n} x_{i} (X + 1)^{i}.
+$$
+
+Démonstration.
+
+- Unicité. Supposons qu'il existe une application linéaire $f: E \to F$ telle que $f(e_i) = v_i$, pour tout $i = 1, \ldots, n$. Pour $x \in E$, il existe des scalaires $x_1, x_2, \ldots, x_n$ uniques tels que $x = \sum_{i=1}^{n} x_i e_i$. Comme $f$ est linéaire, on a
+
+$$
+f (x) = f \left(\sum_{i = 1}^{n} x_{i} e_{i}\right) = \sum_{i = 1}^{n} x_{i} f (e_{i}) = \sum_{i = 1}^{n} x_{i} v_{i}.\tag{*}
+$$
+
+$(*)$
+
+Donc, si elle existe, f est unique.
+
+- Existence. Nous venons de voir que s'il existe une solution c'est nécessairement l'application définie par l'équation (\*). Montrons qu'une application définie par l'équation (\*) est linéaire et vérifie $f(e_i) = v_i$. Si $(x_1, \ldots, x_n)$ (resp. $y = (y_1, \ldots, y_n)$ ) sont les coordonnées de $x$ (resp. $y$ ) dans la base $(e_1, \ldots, e_n)$, alors
+
+$$
+\begin{array}{r c l} (\lambda x + \mu y) & = & f \left(\sum_{i = 1}^{n} (\lambda x_{i} + \mu y_{i}) e_{i}\right) = \sum_{i = 1}^{n} (\lambda x_{i} + \mu y_{i}) f (e_{i}) \\ & = & \lambda \sum_{i = 1}^{n} x_{i} f (e_{i}) + \mu \sum_{i = 1}^{n} y_{i} f (e_{i}) = \lambda f (x) + \mu f (y). \end{array}
+$$
+
+Enfin les coordonnées de $e_i$ sont $(0, \ldots, 0, 1, 0, \ldots, 0)$ (avec un 1 en $i$ -ème position), donc $f(e_i) = 1 \cdot v_i = v_i$. Ce qui termine la preuve du théorème.
+
+### 2.2. Rang d'une application linéaire
+
+Soient $E$ et $F$ deux $\mathbb{K}$ -espaces vectoriels et soit $f:E\to F$ une application linéaire. On rappelle que l'on note $f(E)$ par $\operatorname{Im}f$, c'est-à-dire $\operatorname{Im}f=\left\{f(x)|x\in E\right\}$. $\operatorname{Im}f$ est un sous-espace vectoriel de $F$.
+
+Proposition 5.
+
+Si E est de dimension finie, alors :
+
+- $\operatorname{Im} f = f(E)$ est un espace vectoriel de dimension finie.
+
+- $Si(e_1, \ldots, e_n)$ est une base de $E$, alors $\operatorname{Im} f = \operatorname{Vect}\big(f(e_1), \ldots, f(e_n)\big)$.
+
+La dimension de cet espace vectoriel Im f est appelée rang de f :
+
+$$
+\operatorname{rg} (f) = \dim \operatorname{Im} f = \dim \operatorname{Vect} \left(f (e_{1}), \ldots , f (e_{n})\right)
+$$
+
+Démonstration. Il suffit de démontrer que tout élément de Im f est combinaison linéaire des vecteurs $f(e_{1}),\ldots,f(e_{n})$.

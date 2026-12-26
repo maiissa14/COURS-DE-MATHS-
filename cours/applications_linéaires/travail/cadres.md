@@ -14,3 +14,5 @@
 | L10:l24-500 | les scalaires sont réels, les vecteurs sont des colonnes de R^n |
 | L10:l555-1113 | K est un corps quelconque dans la source ; ici K est R ou C |
 | L10:l854-1003 | E et F sont des K-espaces vectoriels, f est une application linéaire de E dans F |
+| L5:l43-110 | K est R ou C ; E et F sont des K-espaces vectoriels, f est une application linéaire de E dans F |
+| L14:l36-105 | K est R ou C ; E possède une base finie (e_1,…,e_n), F est un K-espace vectoriel quelconque |

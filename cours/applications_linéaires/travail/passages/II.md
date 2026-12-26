@@ -24,7 +24,7 @@ VII. Formes linéaires et hyperplans
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |

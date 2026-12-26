@@ -29,7 +29,7 @@ VII. Formes linéaires et hyperplans
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |
@@ -84,12 +84,8 @@ VII. Formes linéaires et hyperplans
 | appli-5-p18-1.jpg | plan R_2[X], droite X^3R[X], 2X^3+X²-4 projeté sur X²-4 | R212 |
 | appli-5-p19-1.jpg | plan S_n(K), droite A_n(K), M = S+A et son image S-A | R233 |
 | appli-5-p19-3.jpg | plan F et droite G, p(x), p'(x), -p'(x) et s(x) | R218, R198 |
-| appli-p9-5.jpg | même dessin que appli-1-p11-2.jpg, à ne tracer qu'une fois | R190 |
-| appli-p11-4.jpg | même dessin que appli-1-p13-2.jpg, à ne tracer qu'une fois | R217 |
 | ev-appli-2-p5-2.jpg | plan F, droite G, x, p(x) et s(x) sur un seul dessin ; même idée que appli-5-p17-1.jpg | R191 |
-| ev-dim-finie-appli-3-p37-2.jpg | droites F et G, u = v+w, v = p(u) ; même dessin que appli-1-p11-2.jpg | R190 |
 | ev-dim-finie-appli-3-p38-1.jpg | plan F, droite G passant par 0, (x,y,z) et son image p(x,y,z) dans F, segment parallèle à G | R210 |
-| ev-dim-finie-appli-3-p41-1.jpg | même dessin que ev-dim-finie-appli-3-p37-2.jpg, à ne tracer qu'une fois | R190 |
 
 ## Cadre des sources (hypothèses valables dans toute la zone)
 
@@ -845,8 +841,6 @@ est appelée projection (ou projecteur) sur $F_{1}$ parallèlement à $F_{2}$.
 
 Remarque Une telle application est bien définie car tout vecteur x s'écrit de manière unique $x = x_{1} + x_{2}$ avec $(x_{1}, x_{2}) \in F_{1} \times F_{2}$.
 
-![Figure](figures/appli-p9-5.jpg)
-
 <!-- p. 10 -->
 
 Ex. 19. Dans IR $^{3}$, les sous-espaces vectoriels :
@@ -954,8 +948,6 @@ x_{1} - x_{2} = 2 x_{1} - (x_{1} + x_{2}) = 2 p (x) - x.
 $$
 
 Ainsi, une application $s: E \to E$ est la symétrie par rapport $F_{1}$ parallèlement à $F_{2}$ si, et seulement si, $s = 2p - \mathrm{Id}_{E}$, c'est-à-dire si, et seulement si, l'application $\frac{1}{2}(s + \mathrm{Id}_{E})$ est la projection sur $F_{1}$ parallèlement à $F_{2}$.
-
-![Figure](figures/appli-p11-4.jpg)
 
 $\mathbb{R}^{3}$
 
@@ -1354,8 +1346,6 @@ Projection.
 
 Soient $E$ un $\mathbb{K}$ -espace vectoriel et $F$ et $G$ deux sous-espaces vectoriels supplémentaires dans $E$, c'est-à-dire $E = F \oplus G$. Tout vecteur $u$ de $E$ s'écrit de façon unique $u = v + w$ avec $v \in F$ et $w \in G$. La projection sur $F$ parallèlement à $G$ est l'application $p: E \to E$ définie par $p(u) = v$.
 
-![Figure](figures/ev-dim-finie-appli-3-p37-2.jpg)
-
 - Une projection est une application linéaire.
 
 En effet, soient $u, u' \in E$, $\lambda, \mu \in \mathbb{K}$. On décompose $u$ et $u'$ en utilisant que $E = F \oplus G : u = v + w$, $u' = v' + w'$ avec $v, v' \in F$, $w, w' \in G$. Commençons par écrire
@@ -1420,8 +1410,6 @@ Un plan $\mathcal{P}$ passant par l'origine, d'équation $(ax + by + cz = 0)$, e
 ### Exemple 30.
 
 Soient $E$ un $\mathbb{K}$ -espace vectoriel, $F$ et $G$ deux sous-espaces vectoriels de $E$, supplémentaires: $E = F \oplus G$. Soit $p$ la projection sur $F$ parallèlement à $G$. Déterminons le noyau et l'image de $p$.
-
-![Figure](figures/ev-dim-finie-appli-3-p41-1.jpg)
 
 Un vecteur $u$ de $E$ s'écrit d'une manière unique $u = v + w$ avec $v \in F$ et $w \in G$ et par définition $p(u) = v$.
 

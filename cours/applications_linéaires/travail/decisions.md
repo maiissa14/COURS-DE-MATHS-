@@ -26,3 +26,4 @@
 | D24 | VII | R242 | L2 l666 mélange R^n et K^n : écrire K^n partout |
 | D25 | VII | R254, R255 | la base duale se prouve avec une base finie, sans parler de dimension |
 | D26 | VII | R261, R262 | dire seulement hyperplan, sans la dimension |
+| D27 | III | R278, R279 | garder les équations usuelles ax+by = c et ax+by+cz = d : le second membre est c, puis d, et b est un coefficient ; ne parler ni de dimension ni de rang |

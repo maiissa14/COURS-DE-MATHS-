@@ -26,7 +26,7 @@ VII. Formes linéaires et hyperplans
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |
@@ -648,8 +648,6 @@ $$
 Projection.
 
 Soient $E$ un $\mathbb{K}$ -espace vectoriel et $F$ et $G$ deux sous-espaces vectoriels supplémentaires dans $E$, c'est-à-dire $E = F \oplus G$. Tout vecteur $u$ de $E$ s'écrit de façon unique $u = v + w$ avec $v \in F$ et $w \in G$. La projection sur $F$ parallèlement à $G$ est l'application $p: E \to E$ définie par $p(u) = v$.
-
-![Figure](figures/ev-dim-finie-appli-3-p37-2.jpg)
 
 - Une projection est une application linéaire.
 

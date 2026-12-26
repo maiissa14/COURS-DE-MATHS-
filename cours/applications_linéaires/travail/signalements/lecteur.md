@@ -18,3 +18,6 @@ ECARTE | L10.45 | preuve du chapitre Espaces vectoriels
 QUESTION | L2 | les pages 22 et 23 (dimension d'une intersection d'hyperplans avec le rang, bidual, base antéduale) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Dimension finie ?
 QUESTION | L2 | les pages 2, 4, 6 et 7 (image et noyau d'une matrice, calculs par colonnes et par lignes) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Matrices d'applications linéaires ?
 QUESTION | L10 | les pages 4 à 14 (matrice d'une application de R^p dans R^n, composée, réciproque) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Matrices d'applications linéaires ?
+ECARTE | L5.4,L5.6,L5.7,L5.8,L5.15,L5.16 | rang, dimension et isomorphismes en dimension finie, traités dans Dimension finie
+ECARTE | L14.1,L14.2,L14.3 | rang d'une matrice et vecteurs lignes, traités dans Matrices d'applications linéaires
+ECARTE | L14.4 | mini-exercices sans corrigé

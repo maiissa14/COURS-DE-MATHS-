@@ -2,7 +2,7 @@
 |---|---|---|---|
 | global | corps des scalaires (R ou C) | $\mathbb{K}$ | IK, K |
 | global | espaces vectoriels de départ, d'arrivée, troisième espace | $E, F, G$ | |
-| global | applications linéaires | $u, v, w$ | f, g (L2, L8, L10) |
+| global | applications linéaires | $u, v, w$ | f, g (L2, L5, L8, L10, L14) |
 | global | ensemble des applications linéaires | $\mathcal{L}(E,F)$ | |
 | global | ensemble des endomorphismes | $\mathcal{L}(E)$ | |
 | global | groupe linéaire | $\mathrm{GL}(E)$ | GL cursif (L1, L3) |
@@ -29,10 +29,10 @@
 | global | restriction | $u_{\vert E'}$ | |
 | global | intervalle d'entiers | $\llbracket 1,n \rrbracket$ | [1, n] |
 | I | n fonctions composantes d'une application de R^p dans R^n | $u_1,\dots,u_n$ | f_1, …, f_n (L10) |
-| III | second membre d'une équation linéaire | $b$ | y_0 (L2) |
+| III | second membre d'une équation linéaire | $b$ (sauf R278 et R279) | y_0 (L2, L5), a (L5) |
 | III | solution particulière | $x_0$ | a (L3) |
 | III | ensemble des solutions | $\mathcal{F}_b$ | |
-| IV | images imposées des vecteurs de la base | $(f_i)_{i\in I}$ | y_i (L2) |
+| IV | images imposées des vecteurs de la base | $(f_i)_{i\in I}$ | y_i (L2, L5), v_i (L14) |
 | IV | sous-espaces supplémentaires de E où u est donnée | $E_1, E_2$ | |
 | IV | polynômes de Lagrange | $L_1,\dots,L_n$ | |
 | VI | sous-espaces supplémentaires d'un projecteur ou d'une symétrie | $F_1, F_2$ | F, G (L2, L8, L10) |

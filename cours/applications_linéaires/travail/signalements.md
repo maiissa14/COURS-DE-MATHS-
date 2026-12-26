@@ -37,6 +37,9 @@ COMPLETE | R119 | exemples/III.tex | L2 p.6 | calcul « après calcul » non éc
 COMPLETE | R120 | exemples/III.tex | L2 p.7 | affirmation que seule la fonction nulle de Ker S est continue | par continuité, f est nulle aussi aux points de πZ
 ERREUR | R107 | exemples/III.tex | L10 p.40 | prendre y' = y | prendre y = y' | c'est y que l'on choisit, comme dans la conclusion f(-x'/2, y', 0) = (x', y')
 EVITEE | R124 | - | L3 p.18 | le principe de démonstration prend « un élément a de F » au lieu d'une solution dans E ; le principe écrit prend une solution x_0 de l'ensemble des solutions
+COMPLETE | R276 | corps/III.tex | L5 p.4 | équation homogène associée non définie, demandée par la décision | l'équation homogène associée est u(x) = 0_F
+COMPLETE | R278 | exemples/III.tex | L5 p.4 | application linéaire, solution particulière et noyau absents, demandés par la décision | u(x,y) = ax+by, solution (ac, bc) divisé par a²+b², noyau Vect((-b,a)) par double inclusion
+COMPLETE | R279 | exemples/III.tex | L5 p.4 | applications linéaires absentes, demandées par la décision | u de R^3 dans R et v de R^3 dans R^2, ensembles x_0 + Ker u et x_0 + Ker v
 
 ## IV
 
@@ -102,3 +105,6 @@ ECARTE | L10.45 | preuve du chapitre Espaces vectoriels
 QUESTION | L2 | les pages 22 et 23 (dimension d'une intersection d'hyperplans avec le rang, bidual, base antéduale) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Dimension finie ?
 QUESTION | L2 | les pages 2, 4, 6 et 7 (image et noyau d'une matrice, calculs par colonnes et par lignes) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Matrices d'applications linéaires ?
 QUESTION | L10 | les pages 4 à 14 (matrice d'une application de R^p dans R^n, composée, réciproque) ne sont rangées dans aucun autre chapitre : faut-il les ajouter à Matrices d'applications linéaires ?
+ECARTE | L5.4,L5.6,L5.7,L5.8,L5.15,L5.16 | rang, dimension et isomorphismes en dimension finie, traités dans Dimension finie
+ECARTE | L14.1,L14.2,L14.3 | rang d'une matrice et vecteurs lignes, traités dans Matrices d'applications linéaires
+ECARTE | L14.4 | mini-exercices sans corrigé

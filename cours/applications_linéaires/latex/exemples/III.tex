@@ -157,6 +157,25 @@ L'ensemble $\{(x,y,z)\in\K^3\mid x+2y+3z=0\ \text{et}\ x+y=0\}$ est un sous-espa
 \exemple{Un plan de $\R^3$ passant par l'origine}{R123}
 Un plan $\Pi$ passant par l'origine, d'équation $ax+by+cz=0$, est un sous-espace vectoriel de $\R^3$. En effet, soit $u:\R^3\to\R$ l'application définie par $u(x,y,z)=ax+by+cz$. Il est facile de vérifier que $u$ est linéaire, de sorte que $\operatorname{Ker} u=\{(x,y,z)\in\R^3\mid ax+by+cz=0\}=\Pi$ est un sous-espace vectoriel.
 
+% [R278]
+\exemple{Droites du plan}{R278}
+Les droites du plan sont caractérisées par la donnée d'une équation à deux inconnues de la forme $ax+by=c$, où $a$, $b$, $c$ sont des réels et le vecteur $(a,b)$ est non nul. Soit $u:\R^2\to\R$, $(x,y)\mapsto ax+by$. L'application $u$ est linéaire, et la droite est l'ensemble des solutions de l'équation linéaire $u(x,y)=c$.
+\begin{itemize}
+\item Une solution particulière est $x_0=\left(\dfrac{ac}{a^2+b^2},\dfrac{bc}{a^2+b^2}\right)$, puisque $u(x_0)=\dfrac{(a^2+b^2)c}{a^2+b^2}=c$.
+\item Déterminons le noyau de $u$. On a $u(-b,a)=-ab+ba=0$, donc $\operatorname{Vect}((-b,a))\subset\operatorname{Ker} u$. Réciproquement, soit $(x,y)\in\operatorname{Ker} u$. Si $a\neq 0$, alors $x=-\dfrac{by}{a}$, donc $(x,y)=\dfrac{y}{a}(-b,a)$. Si $a=0$, alors $b\neq 0$ et $by=0$, donc $y=0$ et $(x,y)=-\dfrac{x}{b}(-b,a)$. Ainsi $\operatorname{Ker} u=\operatorname{Vect}((-b,a))$.
+\end{itemize}
+D'après le théorème~\ref{e:R124}, la droite est donc $x_0+\operatorname{Vect}((-b,a))$. \etapeajoutee
+
+% [R279]
+\exemple{Plans et droites de l'espace}{R279}
+\begin{itemize}
+\item Les plans de l'espace sont caractérisés par une seule équation à trois inconnues de la forme $ax+by+cz=d$, où le vecteur $(a,b,c)$ est non nul. Un tel plan est l'ensemble des solutions de l'équation linéaire $u(x,y,z)=d$, où $u:\R^3\to\R$, $(x,y,z)\mapsto ax+by+cz$, est linéaire.
+\item Les droites de l'espace $\R^3$ sont caractérisées par un système de deux équations linéaires à trois inconnues, de la forme
+\[\left\{\begin{array}{rcl}ax+by+cz&=&d\\a'x+b'y+c'z&=&d',\end{array}\right.\]
+avec les vecteurs $(a,b,c)$ et $(a',b',c')$ non colinéaires. Une telle droite est l'ensemble des solutions de l'équation linéaire $v(x,y,z)=(d,d')$, où $v:\R^3\to\R^2$, $(x,y,z)\mapsto(ax+by+cz,a'x+b'y+c'z)$, est linéaire.
+\end{itemize}
+Dans les deux cas, si $x_0$ est un point du plan (respectivement de la droite), le théorème~\ref{e:R124} montre que ce plan est $x_0+\operatorname{Ker} u$ (respectivement que cette droite est $x_0+\operatorname{Ker} v$). \etapeajoutee
+
 % [R126]
 \exemple{Équation différentielle linéaire d'ordre 1}{R126}
 Soient deux fonctions $a$ et $b$ continues sur un intervalle $I$ de $\R$ d'intérieur non vide, et l'équation différentielle linéaire du premier ordre

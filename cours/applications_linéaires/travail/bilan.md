@@ -1,6 +1,6 @@
 # Bilan : applications_linéaires
 
-275 notions, dont 15 hors programme ; 20 figures.
+280 notions, dont 15 hors programme ; 20 figures.
 
 ## Questions pour toi
 
@@ -39,7 +39,7 @@ Contrôle réussi.
 
 ## Contradictions entre sources : 0
 
-## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 44
+## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 47
 
 - R8 — preuves/I.tex — L1 p.3 — « une récurrence immédiate » — récurrence sur le nombre de vecteurs
 - R10 — preuves/I.tex — L1 p.3 — sens direct « immédiat » — calcul de u(λx+y)
@@ -60,6 +60,9 @@ Contrôle réussi.
 - R99 — preuves/III.tex — L2 p.6 — preuve absente, demandée par la décision — équivalence en une ligne entre appartenir au noyau de la restriction et appartenir à l'intersection de E' et Ker u
 - R119 — exemples/III.tex — L2 p.6 — calcul « après calcul » non écrit — résolution de 2b-d=b-2d=c-2a=2c-a=0
 - R120 — exemples/III.tex — L2 p.7 — affirmation que seule la fonction nulle de Ker S est continue — par continuité, f est nulle aussi aux points de πZ
+- R276 — corps/III.tex — L5 p.4 — équation homogène associée non définie, demandée par la décision — l'équation homogène associée est u(x) = 0_F
+- R278 — exemples/III.tex — L5 p.4 — application linéaire, solution particulière et noyau absents, demandés par la décision — u(x,y) = ax+by, solution (ac, bc) divisé par a²+b², noyau Vect((-b,a)) par double inclusion
+- R279 — exemples/III.tex — L5 p.4 — applications linéaires absentes, demandées par la décision — u de R^3 dans R et v de R^3 dans R^2, ensembles x_0 + Ker u et x_0 + Ker v
 - R135 — preuves/IV.tex — L1 p.15 — preuve réduite à « immédiat » — les deux sens rédigés avec le corollaire R134
 - R151 — preuves/IV.tex — L1 p.23 — restriction à E_2 traitée par « de même » — décomposition x = 0_E + x et calcul u(x) = w(x)
 - R159 — exemples/V.tex — L1 p.9 — linéarité de r admise par « de même », celle de s renvoyée à un exemple antérieur — vérification de la linéarité de s et de r
@@ -90,7 +93,7 @@ Contrôle réussi.
 
 - programme PTSI l.1531-1534 — lignes absentes du dossier : fin de la phrase « équivalence entre injectivité, sur- » et début de la phrase finissant par « dimension de Mn,p (K) » dans attendus.tex (marquées […])
 
-## Exercices sans correction écartés : 9
+## Exercices sans correction écartés : 12
 
 - L2.22,L2.23,L2.40,L2.41 — application associée à une matrice et matrice inversible, traitées dans Matrices d'applications linéaires
 - L2.63,L2.64,L2.65,L2.66,L2.80,L2.81,L2.82,L2.83 — image et noyau d'une matrice, traités dans Matrices d'applications linéaires
@@ -101,6 +104,9 @@ Contrôle réussi.
 - L10.2,L10.28,L10.44,L10.46,L10.59,L10.77,L10.107 — mini-exercices sans corrigé
 - L10.5,L10.7,L10.29,L10.32,L10.36,L10.37,L10.40,L10.41,L10.42,L10.43 — matrice d'une application linéaire, traitée dans Matrices d'applications linéaires
 - L10.45 — preuve du chapitre Espaces vectoriels
+- L5.4,L5.6,L5.7,L5.8,L5.15,L5.16 — rang, dimension et isomorphismes en dimension finie, traités dans Dimension finie
+- L14.1,L14.2,L14.3 — rang d'une matrice et vecteurs lignes, traités dans Matrices d'applications linéaires
+- L14.4 — mini-exercices sans corrigé
 
 ## Figures sans image : 0
 
