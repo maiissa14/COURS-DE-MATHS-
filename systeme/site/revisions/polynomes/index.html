@@ -19,8 +19,7 @@ p{margin:.5em 0}.in{max-width:1000px;margin:auto;padding:0 max(16px,3vw)}
 button,a.b,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
 button{cursor:pointer;transition:transform .16s var(--doux),opacity .2s;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){transform:scale(.97)}.tabs button:active{transform:none}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
 button.p{background:var(--band);color:#fff;border-color:transparent;font-weight:600}
-.note{background:#ffd98a;color:#3a2500;font-size:15px;padding:7px 0}
-nav.top{background:var(--band);color:#fff}nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+nav.top{background:var(--band);color:#fff;padding-top:env(safe-area-inset-top)}nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 nav.top a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}
 .hero{background:var(--band);color:#fff;position:relative;overflow:hidden}
 .hero .in{position:relative;padding-top:26px;padding-bottom:190px}.hero p{max-width:34em}
@@ -80,7 +79,7 @@ figure{margin:14px 0}.fg{display:block;width:100%;max-width:440px;height:auto}.f
 .tex{font-family:LM,"Latin Modern Roman","STIX Two Text",serif;font-size:19px;line-height:1.5}.tex .katex{font-size:1.04em}.tex .box>strong:first-child{font-size:17px}.tex button,.tex small,.tex .pill{font-family:"Source Sans 3",system-ui,sans-serif}
 .tex.card,.mini{background:var(--bg)}.te{color:var(--blue)}.tp b{color:var(--red)}.ind1{color:var(--green);border:1px solid var(--green);background:var(--greenb);padding:8px 14px}
 .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:22px}.mini{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}.mini button{margin-top:auto;align-self:flex-start}
-body:has(.lect) .note,body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;min-height:100dvh!important;max-width:760px;padding-top:12px!important;padding-bottom:0!important}.ltop{justify-content:space-between}.lect>.dots{margin:10px 0}
+body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;min-height:100dvh!important;max-width:760px;padding-top:12px!important;padding-bottom:0!important}.ltop{justify-content:space-between}.lect>.dots{margin:10px 0}
 .scene{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}.scene>button{border:0;background:none;padding:0;color:var(--mut);min-height:0}.scene>button span{position:sticky;top:42dvh;display:grid;place-items:center;height:52px;margin:0 auto}.scene>button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.scene>button:hover{color:var(--ink)}.pose{position:relative;display:flex}
 #carte{flex:1;margin:0;display:flex;flex-direction:column;cursor:pointer;border-width:1.5px;box-shadow:0 8px 26px #0002;touch-action:pan-y;-webkit-tap-highlight-color:transparent}#carte>.recto{flex:1}#hint{align-self:center;margin-top:14px;border:0;background:none;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px}.ind1.new{animation:pop .4s both}
 .vl{margin-top:14px}
@@ -99,7 +98,6 @@ body:has(.lect) .note,body:has(.lect) nav.top{display:none}.lect{display:flex;fl
 @media(max-width:600px){.lect{padding-left:4px!important;padding-right:4px!important}.lect .ltop,.lect .lbar,.lect>.dots{margin-left:10px;margin-right:10px}.scene{grid-template-columns:32px minmax(0,1fr) 32px;gap:2px}.calc .katex-display>.katex{font-size:1em!important}.tex{font-size:17.5px}.tex.card{padding:18px 9px}.mini{padding:12px 9px}.tex .box{padding:0 9px 8px}.tex .katex-display{font-size:.95em}.st .katex-display>.katex{font-size:1.06em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tr1{stroke-dasharray:none!important}}
 </style></head><body>
-<div class="note"><div class="in">En construction : début de I.A et de I.B, extraits de III.C et IV.B. Les flashcards contiennent déjà tout le chapitre.</div></div>
 <nav class="top"><div class="in"><a href="../../" id="sortir">← Révisions</a><a href="#vue">Polynômes</a></div></nav>
 <div id="app"></div>
 <dialog id="fiche" aria-label="Fiche"></dialog>
