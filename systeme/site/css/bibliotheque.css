@@ -43,11 +43,17 @@ body[data-espace="revisions"] #espaces i { transform: translateX(100%); }
 #espaces button[aria-pressed="true"] { color: #1b120c; }
 #espaces button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 99px; }
 body[data-mode="reading"] #espaces, body[data-cours] #espaces { display: none; }
+/* Les matières voisines : l'étagère du dessus et celle du dessous. */
+#rayons { position: fixed; left: 50%; bottom: calc(max(22px, env(safe-area-inset-bottom) + 10px) + 62px); transform: translateX(-50%); z-index: 19; display: flex; gap: 4px 22px; justify-content: center; max-width: calc(100% - 24px); transition: opacity .4s; }
+#rayons button { min-height: 44px; padding: 4px 8px; border: 0; background: none; color: #e8c98c; font: 16px/1.2 "Folio Serif", Georgia, serif; cursor: pointer; text-shadow: 0 1px 6px #000; }
+#rayons button:focus-visible { outline: 2px solid #e8c98c; }
+#rayons button[hidden], body[data-mode="reading"] #rayons, body[data-cours] #rayons { display: none; }
+body[data-espace="revisions"] #rayons { opacity: 0; pointer-events: none; visibility: hidden; }
 #espaces-dit { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 21; width: max-content; max-width: min(440px, calc(100% - 32px)); margin: 0; padding: 12px 18px; border-radius: 12px; background: #fffaf0; color: #2a1812; font: 16px/1.4 "Folio Serif", Georgia, serif; box-shadow: 0 8px 30px rgb(0 0 0 / .5); }
 #espaces-dit[hidden] { display: none; }
 #revision { position: fixed; inset: 0; z-index: 500; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .32s ease, transform .32s ease; }
 #revision.la { opacity: 1; transform: none; }
-body[data-espace="revisions"] #sort-btn, body[data-espace="revisions"] #lp-board { display: none; }
+body[data-espace="revisions"] #sort-btn { display: none; }
 #signature { transition: opacity .5s; }
 body[data-espace="revisions"] #signature { opacity: 0; pointer-events: none; }
 @media (max-width: 900px) { #signature { bottom: calc(max(22px, env(safe-area-inset-bottom) + 10px) + 62px); } }

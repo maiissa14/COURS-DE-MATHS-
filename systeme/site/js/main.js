@@ -98,7 +98,7 @@ class App {
     this.sort = ORDERS.some((o) => o.key === pref('sort', 'manual')) ? pref('sort', 'manual') : 'manual';
     this.group = GROUPS.some((g) => g.key === pref('group', 'shelves')) ? pref('group', 'shelves') : 'shelves';
     this.reverse = pref('reverse', '0') === '1';
-    this.plank = pref('plank', 'none');
+    this.plank = pref('plank', 'oak');
     this.shelves = loadShelves();
     this.marks = new Map();
     this.libraryPaper = loadLibraryPaper(); // the paper of every book that hasn't one of its own
@@ -137,7 +137,7 @@ class App {
     this.setTheme(null, true);
     this.ui.setSortLabel(this.arrangeLabel());
     this.shelf.onRowChange = (row) => this.onRowChange(row);
-    this.shelf.setPlank(this.revisions.actif ? 'oak' : this.plank, this.theme === 'dark');
+    this.shelf.setPlank(this.plank, this.theme === 'dark');
     this.resize();
     this.bindInput();
     await this.loadLibrary();
@@ -474,9 +474,11 @@ class App {
 
   /** Stand the books on the shelf as the current grouping and order say. */
   arrange(selectId = null, { animate = false } = {}) {
-    const L = this.revisions && this.revisions.actif ? this.revisions.rangement() : arrangeLayout(this.metas, { group: this.group, order: this.sort, reverse: this.reverse, shelves: this.shelves, marks: this.marks });
+    const L = this.revisions && (this.revisions.actif || this.group === 'shelves') ? this.revisions.rangement() : arrangeLayout(this.metas, { group: this.group, order: this.sort, reverse: this.reverse, shelves: this.shelves, marks: this.marks });
     this.shelf.setLayout(L, selectId, { animate });
     this.titles.set(this.shelf.entries.map((e) => e.meta));
+    this.revisions.voisines();
+    this.cadrer();
     this.ui.setSortLabel(this.arrangeLabel());
   }
 
@@ -766,6 +768,7 @@ class App {
   }
 
   onRowChange(row) {
+    this.revisions.voisines();
     this.titles.set(row.entries.map((e) => e.meta));
     if (!row.entries.length) this.ui.setShelfName('');
   }
@@ -804,7 +807,7 @@ class App {
     setPref('theme', theme);
     const e = this.shelf.entries[this.shelf.selected];
     this.setTheme(this.reader.isOpen ? this.reader.entry.look : e && e.look);
-    this.shelf.setPlank(this.revisions.actif ? 'oak' : this.plank, this.theme === 'dark');
+    this.shelf.setPlank(this.plank, this.theme === 'dark');
   }
 
   selectBook(id) {
@@ -1564,7 +1567,7 @@ class App {
       this.clock += dt;
       this.shelf.update(dt);
       this.revisions.update(dt);
-      if (this.revisions.actif) this.cadrer();
+      if (this.revisions.recul) this.cadrer();
       this.titles.update(dt, this.shelf.p);
       this.reader.update(dt, this.clock);
       this.lighting.update(dt);
@@ -1591,7 +1594,7 @@ class App {
     if (document.body.dataset.cours) return; // (une page de révision couvre tout)
     if (this.shelf.update(dt)) busy = true;
     if (this.revisions.update(dt)) busy = true;
-    if (this.revisions.actif && this.shelf.rowPos !== this.rowVue) {
+    if (this.revisions.recul && this.shelf.rowPos !== this.rowVue) {
       this.rowVue = this.shelf.rowPos;
       this.cadrer(); // le meuble reste en place quand on change d'étagère
     }

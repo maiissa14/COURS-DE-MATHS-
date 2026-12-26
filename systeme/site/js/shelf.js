@@ -71,7 +71,7 @@ export class Shelf {
     this.ghosts = [];
     this.raycaster = new THREE.Raycaster();
     this.plankStyle = 'none';
-    this.rowSpacing = ROW_SPACING;
+    this.rowSpacing = ROW_SPACING; // (de près, les autres étagères restent hors de l'écran : revisions.js)
     this.dark = false;
     this.lift = null;
   }
@@ -519,11 +519,13 @@ export class Shelf {
       const out = this.standing ? 11 : 12;
       const half = (Math.tan((camera.fov * Math.PI) / 360) * (cameraBase.z - z - out * S)) / S;
       const x = Math.min(8.3 + 1.6 * l.foot, (half * width) / height - l.foot - 0.6);
-      const table = (cameraBase.y - BASE_Y) / S - half - 0.7;
-      // (vers le meuble des révisions et au retour, la lampe descend ou remonte doucement)
-      const k = this.app.revisions ? this.app.revisions.recul : 0;
-      const pose = this.plankStyle === 'none' || k > 0 ? table * k : table;
-      return F.at.set(side * x, this.standing && !k ? 0 : pose, out);
+      if (this.mode === 'case' && !(this.app.reader && this.app.reader.isOpen)) {
+        // sur le meuble, la lampe est posée sur l'étagère choisie et n'en bouge pas quand la vue recule
+        const pres = this.app.revisions ? this.app.revisions.pres : 0;
+        const bord = (Math.tan((camera.fov * Math.PI) / 360) * (pres - FACE_PULL) * width) / height / S;
+        return F.at.set(side * Math.min(8.3 + 1.6 * l.foot, bord - l.foot - 0.6), 0, -2.4);
+      }
+      return F.at.set(side * x, this.standing ? 0 : (cameraBase.y - BASE_Y) / S - half - 0.7, out);
     };
     return F;
   }
@@ -563,7 +565,9 @@ export class Shelf {
     const t = performance.now();
     if (t - this.lastStep < 150) return;
     this.lastStep = t;
-    this.select(Math.round(this.pTarget) + dir);
+    const i = Math.round(this.pTarget) + dir;
+    if (i < 0 || i >= this.entries.length) return this.suivante(dir);
+    this.select(i);
   }
 
   wheel(delta) {
@@ -596,7 +600,11 @@ export class Shelf {
     this.dragging = false;
     const worldPerPx = this.app.worldPerPx(SHELF_Z);
     const fling = (-vxPx * worldPerPx) / 3.06; // books per second
-    this.select(Math.round(this.pTarget + fling * 0.22));
+    // au bout d'une étagère, on continue sur la suivante
+    const p = this.pTarget + fling * 0.22;
+    if (this.pTarget < -0.32) return this.suivante(-1);
+    if (this.pTarget > this.entries.length - 1 + 0.32) return this.suivante(1);
+    this.select(Math.round(p));
   }
 
   // the bookcase: up and down between shelves
@@ -614,6 +622,13 @@ export class Shelf {
     this.selected = -1; // re-announced by update
     this.row.pTarget = sel;
     this.app.invalidate();
+  }
+  /** L'étagère suivante (ou précédente), prise par son premier (ou dernier) livre. */
+  suivante(dir) {
+    const row = this.mode === 'case' ? this.rows[this.r + dir] : null;
+    if (!row) return this.select(Math.round(this.pTarget));
+    row.p = row.pTarget = dir > 0 ? 0 : Math.max(0, row.entries.length - 1);
+    this.goToRow(this.r + dir);
   }
   stepRow(dir) {
     this.goToRow(this.r + dir);
@@ -756,12 +771,10 @@ export class Shelf {
     // arranged books glide in from where they stood
     for (const e of this.all.values())
       if (e.off) {
-        e.off.multiplyScalar(dt > 0 ? Math.exp(-dt * (this.glide || 5.5)) : 1);
+        e.off.multiplyScalar(dt > 0 ? Math.exp(-dt * 5.5) : 1);
         if (e.off.lengthSq() < 1e-4) e.off = null;
         else {
           e.slot.position.add(e.off);
-          // en changeant d'étagère, un livre passe devant les planches, pas à travers
-          if (this.glide) e.slot.position.z += 11 * smoothstep(0.05, 2.5, Math.abs(e.off.y));
           moving = true;
         }
       }
@@ -840,7 +853,7 @@ export class Shelf {
     const planks = this.rows.filter((r) => r.deco && r.deco.plank && r.deco.plank.visible).map((r) => r.deco.plank);
     const board = (y1, thick) => all.unshift({ x: 0, z: (BACK_Z + FRONT_Z) / 2, yaw: 0, w: 300, t: (FRONT_Z - BACK_Z) / 2, y0: y1 - thick, y1, color: BLACK });
     for (const p of planks) board(p.position.y, p.userData.thickness);
-    const rows = this.rows.map((r, i) => (this.rowPos - i) * this.rowSpacing + BASE_Y).filter((y, i) => Math.abs(i - this.rowPos) < (this.app.revisions && this.app.revisions.actif ? 3 : 1.75));
+    const rows = this.rows.map((r, i) => (this.rowPos - i) * this.rowSpacing + BASE_Y).filter((y, i) => Math.abs(i - this.rowPos) < (this.mode === 'case' ? 3 : 1.75));
     const sweep = this.standing;
     const ledge = sweep || planks.length ? 0 : PLANK_T; // (a bookcase without planks: its boards come out of the wall)
     if (ledge) for (const y of rows) board(y, ledge);
@@ -861,7 +874,7 @@ export class Shelf {
     const caseMoving = this.rowDragging || Math.abs(this.rowPos - this.r) > 0.02;
     const below = app.reader && app.reader.isOpen ? 0.55 : caseMoving || app.width > app.height ? 1.7 : 0.55;
     // devant le meuble des révisions, on voit toutes les étagères
-    const meuble = app.revisions && app.revisions.actif;
+    const meuble = this.mode === 'case' && !(app.reader && app.reader.isOpen);
     const visible = meuble ? Math.abs(rel) < 3 : rel > -0.55 && rel < below;
     this.updateDeco(row, rowY, visible);
     if (!n) return false;
@@ -1000,10 +1013,6 @@ export class Shelf {
     if (d.plank) {
       d.plank.position.y = rowY + BASE_Y;
       d.plank.visible = visible;
-      // les planches du meuble sortent du mur
-      const s = this.app.revisions ? this.app.revisions.planches : 1;
-      d.plank.scale.z = s;
-      d.plank.position.z = BACK_Z * (1 - s);
     }
     if (d.plate) {
       const app = this.app;

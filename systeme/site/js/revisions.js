@@ -1,6 +1,7 @@
 // Les deux espaces du site. « Bibliothèque » : la rangée de livres, que l'on ouvre et que l'on feuillette. « Révisions » :
 // les mêmes livres, rangés par matière sur un meuble ; en toucher un ouvre ses révisions (revisions/<cours>/).
-// C'est une seule scène : pour passer de l'une à l'autre, les livres glissent à leur place et la vue recule.
+// C'est un seul meuble, une étagère par matière : la bibliothèque le montre de près, les révisions en entier. Pour passer
+// de l'une à l'autre, seule la vue recule ou s'approche ; aucun livre ne bouge.
 //
 // Rien à déclarer quand un PDF est ajouté : le meuble suit le catalogue. revisions/cours.json dit seulement quels
 // livres ont déjà leurs révisions.
@@ -9,7 +10,7 @@ import { clamp } from './anim.js';
 import { ROW_SPACING, SHELF_Z } from './shelf.js';
 import { sortBooks } from './arrange.js';
 
-const DUREE = 1.5; // secondes, le temps de reculer
+const DUREE = 1.25; // secondes, le temps de reculer
 const LIVRE = 19.5; // hauteur d'un livre sur l'étagère
 const ETAGERES = 3; // au plus à la fois à l'écran
 const doux = (t) => t * t * t * (t * (6 * t - 15) + 10);
@@ -21,9 +22,7 @@ export class Revisions {
     this.actif = false;
     this.t = 0; // 0 : bibliothèque, 1 : révisions
     this.recul = 0; // le même, adouci
-    this.planches = 1; // ce qui est déjà sorti du mur
     this.cours = {};
-    this.plancheAvant = null;
     this.cadre = null; // la page de révision ouverte
     fetch('revisions/cours.json')
       .then((r) => (r.ok ? r.json() : {}))
@@ -40,6 +39,12 @@ export class Revisions {
     });
     document.body.append(nav);
     this.nav = nav;
+    this.rayons = document.createElement('nav');
+    this.rayons.id = 'rayons';
+    this.rayons.setAttribute('aria-label', 'Autres matières');
+    this.rayons.innerHTML = '<button type="button" hidden></button><button type="button" hidden></button>';
+    [-1, 1].forEach((d, i) => this.rayons.children[i].addEventListener('click', () => this.app.shelf.stepRow(d)));
+    document.body.append(this.rayons);
     this.dire = document.createElement('p');
     this.dire.id = 'espaces-dit';
     this.dire.setAttribute('role', 'status');
@@ -78,15 +83,10 @@ export class Revisions {
     this.dire.hidden = true;
     app.clearPeek();
     app.ui.closePanel();
+    // (rangée autrement — par auteur, par titre… — la bibliothèque reprend d'abord ses étagères)
     const e = app.shelf.entries[app.shelf.selected];
-    if (oui) {
-      if (this.plancheAvant == null) this.plancheAvant = app.plank;
-      app.shelf.setPlank('oak', app.theme === 'dark');
-    }
-    if (oui) this.planches = 0.02;
-    app.shelf.glide = 3.6;
-    app.arrange(e && e.meta.id, { animate: true });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.t = oui ? 1 : 0;
+    if (app.group !== 'shelves') app.arrange(e && e.meta.id, { animate: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.t = this.recul = oui ? 1 : 0;
     this.marquer();
     app.cadrer();
     app.invalidate();
@@ -98,35 +98,40 @@ export class Revisions {
     if (this.t === but) return false;
     this.t = clamp(this.t + Math.sign(but - this.t) * (dt / DUREE), 0, 1);
     this.recul = doux(this.t);
-    const { shelf, theme } = this.app;
-    this.planches = Math.max(0.02, doux(clamp(this.actif ? this.t * 2.4 : (this.t - 0.6) * 2.5, 0, 1)));
-    // au retour, la planche rentre dans le mur avant de laisser la place au sol
-    if (!this.actif && this.plancheAvant != null && this.planches <= 0.02) {
-      this.planches = 1;
-      shelf.setPlank(this.plancheAvant, theme === 'dark');
-      this.plancheAvant = null;
-    } else if (!this.actif && this.plancheAvant == null) this.planches = 1;
-    if (this.planches < 0.98) for (const r of shelf.rows) for (const m of r.deco ? r.deco.labels : []) m.visible = false;
-    if (this.t === but) shelf.glide = null;
     this.app.cadrer();
     return true;
   }
 
   /** Où se met la caméra, entre sa place habituelle (`y`, `dist`) et celle d'où l'on voit le meuble. */
   camera(y, dist, tanH, aspect) {
-    if (!this.recul) return { y, dist };
     const sh = this.app.shelf;
-    const n = sh.mode === 'case' ? sh.rows.length : this.n || 1;
-    if (sh.mode === 'case') this.n = n;
+    if (!sh) return { y, dist };
+    const k = this.recul;
+    this.pres = dist; // (la distance de près : la lampe y prend sa place)
+    // de près, l'étagère du dessus et celle du dessous sont juste hors de l'écran ; elles y entrent quand on recule
+    const pres = Math.max(ROW_SPACING, dist * tanH + 13);
+    sh.rowSpacing = pres + (ROW_SPACING - pres) * k;
+    if (!k || sh.mode !== 'case') return { y, dist };
+    const n = sh.rows.length;
     const vues = Math.min(ETAGERES, Math.max(n, 2));
     const haut = (vues - 1) * ROW_SPACING + LIVRE;
     const large = Math.max(30, ...sh.rows.map((r) => r.entries.reduce((s, e) => s + e.d.T * 0.8 + 0.5, 20)));
     const loin = Math.max(haut / (0.7 * 2 * tanH), Math.min(large, 58) / (0.9 * 2 * tanH * aspect));
     // le milieu du meuble, ou l'étagère choisie s'il est trop haut
     const milieu = n <= ETAGERES ? (n - 1) / 2 : clamp(sh.rowPos, 1, n - 2);
-    const yc = sh.mode === 'case' ? (sh.rowPos - milieu) * ROW_SPACING : 0;
-    const k = this.recul;
+    const yc = (sh.rowPos - milieu) * ROW_SPACING;
     return { y: y + (yc - 0.4 - y) * k, dist: dist + (loin - dist) * k };
+  }
+
+  /** Les matières d'à côté, à portée de doigt dans la bibliothèque. */
+  voisines() {
+    const sh = this.app.shelf;
+    [-1, 1].forEach((d, i) => {
+      const r = sh && sh.mode === 'case' ? sh.rows[sh.r + d] : null;
+      const b = this.rayons.children[i];
+      b.hidden = !(r && r.label);
+      b.textContent = r ? (d < 0 ? `\u2191 ${r.label}` : `${r.label} \u2193`) : '';
+    });
   }
 
   /** On touche le livre tourné vers nous : ses révisions, si elles existent. */
