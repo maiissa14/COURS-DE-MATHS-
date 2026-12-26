@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Révisions : Polynômes</title>
+<title>Révisions : /*TITRE*/</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 <style>
@@ -60,9 +60,11 @@ a.rf{color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline;p
 #fiche::backdrop{background:#000a;animation:fd .34s both}#fiche[open]{animation:up .42s var(--doux)}@keyframes up{from{transform:translateY(100%)}}#fiche.ferme{animation:dn .28s cubic-bezier(.5,0,.8,.4) both}@keyframes dn{to{transform:translateY(100%)}}#fiche.ferme::backdrop{animation:ds .28s both}@keyframes ds{to{opacity:0}}
 #fiche>header{position:sticky;top:0;z-index:3;background:var(--band);padding:9px 14px;display:flex;gap:9px;flex-wrap:wrap}#fiche>header button{background:#fff;color:#5c0701;border:0;font-weight:700}#fiche>div{padding:18px max(14px,3vw) 60px}
 html:has(#fiche[open]:not(.ferme)){overflow:hidden}
+#clavier{background:none;border:1px solid #fff6;color:#fff;min-height:36px;padding:3px 13px;font-size:15px}@media(hover:none){#clavier{display:none}}
+#aide{border:0;border-radius:16px;padding:22px 26px;max-width:min(520px,94vw);max-height:88dvh;background:var(--bg);color:var(--ink)}#aide[open]{animation:pop .3s both}#aide::backdrop{background:#0008}#aide h3{margin:16px 0 4px}#aide dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:16px}#aide dt{font-weight:600}#aide dd{margin:0;color:var(--mut)}#aidex{margin-top:18px}
 .tabs.m{position:sticky;top:0;z-index:2;background:var(--bg)}.el,.it{scroll-margin-top:70px}
 .co{font-size:15px;color:var(--red)}.it{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:12px 0}.it[open]{padding-bottom:14px}.it>summary{font-size:18px}
-figure{margin:14px 0}.fg{display:block;width:100%;max-width:440px;height:auto}.fg .ax text{font:15px "Source Sans 3",sans-serif;fill:var(--mut);stroke:var(--bg);stroke-width:4px;paint-order:stroke}.exo .fg .ax text{stroke:var(--blueb)}.lg{font-size:17px;margin:2px 0}.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;color:var(--ink)}
+figure{margin:14px 0}figure img{display:block;max-width:100%;width:440px;height:auto;border-radius:6px;background:#fff}figcaption:empty{display:none}.fg{display:block;width:100%;max-width:440px;height:auto}.fg .ax text{font:15px "Source Sans 3",sans-serif;fill:var(--mut);stroke:var(--bg);stroke-width:4px;paint-order:stroke}.exo .fg .ax text{stroke:var(--blueb)}.lg{font-size:17px;margin:2px 0}.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;color:var(--ink)}
 .on .tr1,.vu .tr1{stroke-dasharray:1;animation:tr 1.5s ease-in-out both}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.on .fd,.vu .fd{animation:fd 1s both}@keyframes fd{from{opacity:0}}.on .pt,.vu .pt{animation:fd .35s both}figcaption{font-style:italic;font-size:16px;margin-top:5px}
 .an>.row{flex-wrap:nowrap}.an>.row button{padding:8px clamp(7px,2vw,16px)}
 .expl .an button.p{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400}.expl .an .dots i{background:var(--mut)}
@@ -84,7 +86,7 @@ body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;mi
 #carte{flex:1;margin:0;display:flex;flex-direction:column;cursor:pointer;border-width:1.5px;box-shadow:0 8px 26px #0002;touch-action:pan-y;-webkit-tap-highlight-color:transparent}#carte>.recto{flex:1}#hint{align-self:center;margin-top:14px;border:0;background:none;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px}.ind1.new{animation:pop .4s both}
 .vl{margin-top:14px}
 .lbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(14px,env(safe-area-inset-bottom));z-index:2}.rate .ch{outline:3px solid var(--ink);outline-offset:2px}
-.dv{border-collapse:collapse;margin:auto}.dv td{padding:3px 9px;white-space:nowrap;text-align:right}.dv td+td{border-left:1.5px solid currentColor;text-align:left}.dv .tr{border-bottom:1.5px solid currentColor}
+.dv{border-collapse:collapse;margin:auto}.dv td{padding:3px 9px;white-space:nowrap;text-align:right}.dv td+td{border-left:1.5px solid currentColor;text-align:left}.defile{overflow-x:auto}.tb{border-collapse:collapse;margin:8px auto}.tb td{padding:4px 9px;text-align:center}.bx{border:1.5px solid;padding:1px 5px}pre{overflow-x:auto;font-size:15px;line-height:1.45}.dv .tr{border-bottom:1.5px solid currentColor}
 .calc .now .hz{color:light-dark(#c2410c,#ffb454)}
 .calc{list-style:none;margin:8px 0;padding:0}.calc li{opacity:.5;border-left:3px solid var(--line);padding-left:8px;margin:2px 0}.calc li.now{opacity:1;border-color:var(--red)}.calc .katex-display{margin:.25em 0;text-align:left;padding:5px 3px}.calc .katex-display>.katex{text-align:left}
 .vl .expl{flex-basis:100%}
@@ -98,57 +100,51 @@ body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;mi
 @media(max-width:600px){.lect{padding-left:4px!important;padding-right:4px!important}.lect .ltop,.lect .lbar,.lect>.dots{margin-left:10px;margin-right:10px}.scene{grid-template-columns:32px minmax(0,1fr) 32px;gap:2px}.calc .katex-display>.katex{font-size:1em!important}.tex{font-size:17.5px}.tex.card{padding:18px 9px}.mini{padding:12px 9px}.tex .box{padding:0 9px 8px}.tex .katex-display{font-size:.95em}.st .katex-display>.katex{font-size:1.06em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tr1{stroke-dasharray:none!important}}
 </style></head><body>
-<nav class="top"><div class="in"><a href="../../" id="sortir">← Révisions</a><a href="#vue">Polynômes</a></div></nav>
+<nav class="top"><div class="in"><a href="../../" id="sortir">← Révisions</a><span class="row"><button id="clavier">Clavier</button><a href="#vue">/*TITRE*/</a></span></div></nav>
 <div id="app"></div>
 <dialog id="fiche" aria-label="Fiche"></dialog>
+<dialog id="aide" aria-label="Raccourcis clavier"></dialog>
 <script src="../../vendor/katex/katex.min.js"></script>
 <script>{
 const D=/*DATA*/;
 const $=s=>document.querySelector(s),R=String.raw;
-const mac={"\\K":"\\mathbb{K}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\z":"\\htmlClass{hz}{#1}","\\intn":"\\llbracket #1,#2\\rrbracket"};
+const mac={"\\etapeajoutee":"\\text{(étape ajoutée)}","\\corrsource":"\\text{(corrigé par rapport à la source)}","\\K":"\\mathbb{K}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\z":"\\htmlClass{hz}{#1}","\\intn":"\\llbracket #1,#2\\rrbracket"};
 const errs=window.__errs=[];
 const kmem=new Map,km=(t,d)=>{const k=(d?1:0)+t;let h=kmem.get(k);if(h===undefined)kmem.set(k,h=km1(t,d));return h};
-const km1=(t,d)=>{try{return katex.renderToString((!d&&/\\(sum|prod)/.test(t)?"\\displaystyle ":"")+t,{displayMode:d,strict:false,trust:c=>c.command=='\\htmlClass',macros:{...mac}})}catch(e){errs.push(e.message);return t}};
+const km1=(t,d)=>{t=t.replace(/@\{[^{}]*\}/g,"");try{return katex.renderToString((!d&&/\\(sum|prod)/.test(t)?"\\displaystyle ":"")+t,{displayMode:d,strict:false,trust:c=>c.command=='\\htmlClass',macros:{...mac,...D.mac}})}catch(e){errs.push(e.message);return t}};
 // Division posée : KaTeX ne gère pas \cline, on dessine donc le tableau en HTML
 const dv=m=>{const l=m.match(/\\begin\{array\}\{[^}]*\}([\s\S]*?)\\end\{array\}/)[1].split("\\\\");let h="",i=0;
 const rows=l.map(x=>{const cl=(x.match(/\\cline\{(\d)/)||[])[1];return{cl,c:x.replace(/\\cline\{[^}]*\}/g,"").split("&")}});
 return`<div class="katex-display"><table class="dv">${rows.map(({c},i)=>{const n=rows[i+1]?.cl;return`<tr>${[0,1].map(k=>`<td${n==k+1?' class="tr"':""}>${km((c[k]||"").trim(),false)}</td>`).join("")}</tr>`}).join("")}</table></div>`};
 // Petit convertisseur LaTeX vers HTML
-function T(s){s=s.replace(/^%.*$/gm,'').replace(/\\resizebox\{\\linewidth\}\{!\}\{(\$[^$]*\$)\}/g,(_,m)=>'\\['+m.slice(1,-1)+'\\]').replace(/\$[^$]+\$|\\\[[\s\S]*?\\\]/g,m=>m.replace(/~?\\ref\{e:(\w+)\}/g,(_,r)=>' '+D.refs[r])).replace(/\\seraccrocheA\{([^{}]*)\}/g,'\\textit{Se rattache à : $1}\n\n').replace(/\\(medskip|bigskip|smallskip|noindent)\b/g,'').replace(/\\rubrique\{([^{}]*)\}/g,'\n\n\\textit{$1} ').replace(/\\og\b\s*/g,'« ').replace(/\\fg(\{\})?/g,' »');const M=[],keep=h=>"\u0001"+(M.push(h)-1)+"\u0002";
+const tabl=t=>`<div class="defile"><table class="tb">${t.split("\\\\").filter(l=>l.trim()).map(l=>`<tr>${l.split("&").map(c=>`<td>${c.replace(/\\fbox\{([^{}]*)\}/g,'<b class="bx">$1</b>').replace(/\\rayer\{([^{}]*)\}/g,"<s>$1</s>")}</td>`).join("")}</tr>`).join("")}</table></div>`;
+function T(s){s=s.replace(/^%.*$/gm,'').replace(/\\def\\rayer.*%?\n?/g,"").replace(/(\\text\{)?\\reflectbox\{\$\\ddots\$\}(\})?/g,"⋰").replace(/\\oe(\{\}|\b) ?/g,"œ").replace(/\\renvoipreuve\{[^}]*\}|\\setcounter\{enumi\}\{(?!-1)[^}]*\}/g,"").replace(/\\resizebox\{\\linewidth\}\{!\}\{(\$[^$]*\$)\}/g,(_,m)=>'\\['+m.slice(1,-1)+'\\]').replace(/\$[^$]+\$|\\\[[\s\S]*?\\\]/g,m=>m.replace(/~?\\ref\{e:(\w+)\}/g,(_,r)=>' '+D.refs[r])).replace(/\\seraccrocheA\{([^{}]*)\}/g,'\\textit{Se rattache à : $1}\n\n').replace(/\\(medskip|bigskip|smallskip|noindent)\b/g,'').replace(/\\rubrique\{([^{}]*)\}/g,'\n\n\\textit{$1} ').replace(/\\og\b\s*/g,'« ').replace(/\\fg(\{\})?/g,' »');const M=[],keep=h=>"\u0001"+(M.push(h)-1)+"\u0002";
+ s=s.replace(/\\begin\{verbatim\}([\s\S]*?)\\end\{verbatim\}/g,(_,c)=>keep(`<pre>${c.replace(/&/g,"&amp;").replace(/</g,"&lt;").trim()}</pre>`));
  s=s.replace(/\\\[([\s\S]*?)\\\]/g,(_,m)=>keep(m.includes('\\cline')?dv(m):km(m,true))).replace(/\$([^$]+)\$/g,(_,m)=>keep(km(m,false)));
- s=s.replace(/\\FIG\{([^}]*)\}\{([^{}]*)\}/g,(_,u,l)=>keep(`<figure>${FG[u]()}<figcaption>${l.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}</figcaption></figure>`)).replace(/&/g,"&amp;").replace(/<(?!p>)/g,"&lt;").replace(/\\ref\{e:(\w+)\}/g,(_,r)=>D.box[r]?`<a class="rf" role="button" tabindex="0" data-ref="${r}">${D.refs[r]}</a>`:D.refs[r]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\\Pour\{([^{}]*)\}/g,"<b>Pour</b> $1").replace(/\\Pour/g,"<b>Pour</b>")
+ s=s.replace(/\\FIG\{([^}]*)\}\{([^{}]*)\}/g,(_,u,l)=>keep(`<figure>${FG[u]?FG[u]():`<img src="${D.img[u]}" alt="" loading="lazy">`}<figcaption>${l.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}</figcaption></figure>`)).replace(/\\begin\{tabular\}\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}([\s\S]*?)\\end\{tabular\}/g,(_,c)=>keep(tabl(c.replace(/\\hline/g,"")).replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i]))).replace(/&/g,"&amp;").replace(/<(?!p>)/g,"&lt;")
+ .replace(/\(page~\\pageref\{(\w+):(R\d+)\}\)|(?:de la )?page~\\pageref\{(\w+):(R\d+)\}/g,(_,a,b,c,d)=>{const k={ex:"exemple",pr:"preuve",me:"methode",e:"ref"}[a||c];return`(<a class="rf" role="button" tabindex="0" data-to="${k}:${b||d}">voir</a>)`})
+ .replace(/\\begin\{encadre\}\{([^{}]*)\}/g,"\n\n<b><i>$1</i></b> — ").replace(/\\end\{encadre\}/g,"").replace(/\\begin\{center\}\\itshape\s*([\s\S]*?)\\end\{center\}/g,"<i>$1</i>").replace(/\\itshape\b/g,"").replace(/\\textsuperscript\{([^{}]*)\}/g,"<sup>$1</sup>").replace(/\\par\b/g,"<p>").replace(/\\begin\{enumerate\}\s*\\setcounter\{enumi\}\{-1\}/g,'<ol start="0">').replace(/\\ref\{e:(\w+)\}/g,(_,r)=>D.box[r]?`<a class="rf" role="button" tabindex="0" data-ref="${r}">${D.refs[r]}</a>`:D.refs[r]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\\Pour\{([^{}]*)\}/g,"<b>Pour</b> $1").replace(/\\Pour/g,"<b>Pour</b>")
  .replace(/\\textbf\{([^{}]*)\}/g,"<b>$1</b>").replace(/\\(emph|textit)\{([^{}]*)\}/g,"<i>$2</i>")
  .replace(/\\etapeajoutee(\{\})?/g,'<span class="add">(étape ajoutée)</span>').replace(/\\corrsource(\{\})?/g,'<span class="add">(corrigé par rapport à la source)</span>').replace(/\\finpreuve/g,'<div class="sq">□</div>')
- .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\dots/g,'…').replace(/~/g,"\u00a0").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/\n\s*\n/g,"<p>");
+ .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\l?dots(\{\})?/g,'…').replace(/~/g,"\u00a0").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/\n\s*\n/g,"<p>");
  return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}
 const X=D.box,nom=r=>X[r].k+" "+X[r].n;
 // Explications simples et indices : textes ajoutés, à part du cours
-const S={
-R12:R`Pour trouver le coefficient de $X^k$, on cherche toutes les façons d'obtenir $X^k$ : un terme en $X^i$ dans $P$ et un terme en $X^j$ dans $Q$, avec $i+j=k$. On multiplie leurs coefficients, puis on additionne tout.`,
-R28:R`Le degré est le plus grand exposant qui apparaît vraiment, c'est-à-dire avec un coefficient non nul.`,
-R29:R`Le coefficient dominant est le nombre placé devant la plus grande puissance de $X$. S'il vaut $1$, le polynôme est unitaire.`,
-R36:R`En additionnant, on ne crée jamais de puissance plus grande que celles de départ. Mais si les deux degrés sont égaux, les termes les plus hauts peuvent s'annuler : le degré baisse alors.`,
-R37:R`Le terme le plus haut du produit vient des deux termes les plus hauts : $a_nX^n\times b_mX^m=a_nb_mX^{n+m}$. Comme $a_n$ et $b_m$ sont non nuls, leur produit l'est aussi : ce terme ne disparaît pas.`,
-R46:R`Comme avec les nombres : un produit est nul seulement si l'un des facteurs est nul.`,
-R48:R`On peut simplifier par $R$ des deux côtés, à condition que $R$ ne soit pas le polynôme nul.`,
-W:R`Si les deux termes les plus hauts sont opposés, comme $3X^3$ et $-3X^3$, ils disparaissent dans la somme.`,
-R129:R`Scindé veut dire « entièrement découpé » : on peut écrire $P$ comme un nombre multiplié par des morceaux $X-\alpha$, un par racine. Une racine double donne deux fois le même morceau.`,
-R135:R`On peut lire la somme et le produit des racines directement sur les coefficients, sans calculer les racines. Attention au signe : il y a toujours un $-$ pour la somme, et $(-1)^n$ pour le produit.`,
-R140:R`Si on connaît les racines, on peut retrouver tous les coefficients en développant. Chaque coefficient est, au signe et au facteur $a_n$ près, une somme de produits de racines : une par une pour $\sigma_1$, deux par deux pour $\sigma_2$, et ainsi de suite.`};
-const H={R12:R`Quelles puissances de $X$ faut-il multiplier pour obtenir $X^k$ ?`,R28:R`Regarde les coefficients $a_k$ non nuls : lequel a le plus grand indice $k$ ?`,R29:R`Commence par repérer le terme de plus haut degré.`,R36:R`Est-ce une égalité ou une inégalité ? Pense au cas où les termes les plus hauts s'annulent.`,R37:R`Multiplie seulement les deux termes de plus haut degré : $a_nX^n\times b_mX^m$.`,R46:R`Pense à la règle du produit nul dans $\R$.`,R48:R`Que faut-il supposer sur $R$ pour pouvoir simplifier ?`};
-const HP={R36:R`Pose $n=\max(\deg P,\deg Q)$ et regarde le coefficient de $X^n$.`,R46:"Utilise la formule du degré d'un produit.",R48:"Fais tout passer du même côté et factorise."};
-const HX={R31:R`Repère d'abord la plus grande puissance de $X$.`,R39:R`Additionne d'abord les deux termes en $X^3$.`};
+const S={};
+const H={};
+const HP={};
+const HX={};
 let nM=0;
 // Une preuve se révèle paragraphe par paragraphe, sans couper une liste en deux
 const etapes=x=>{const o=[];let n=0;for(const p of x.split(/\n\s*\n/)){if(n>0)o[o.length-1]+="\n\n"+p;else o.push(p);n+=(p.match(/\\begin\{(itemize|enumerate|aligned)\}/g)||[]).length-(p.match(/\\end\{(itemize|enumerate|aligned)\}/g)||[]).length}return o};
 const ED=q=>Object.fromEntries(D.cards.filter(c=>c.d==q).map(c=>[c.r,c]));
 D.ex=ED("Exemples");D.pr=ED("Preuves");D.me=ED("Méthodes");Object.keys(D.me).forEach((r,i)=>D.me[r].m=i+1);
 const ML={};
-const EXQ={R31:R`Donner le degré et le coefficient dominant de $7X^3+2X^2-X+5$. Le polynôme $X^2+3X-1$ est-il unitaire ?`,R39:R`Soient $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Que dire du degré de $P+Q$ ?`};
+const EXQ={};
 
-const C=D.cards.map(o=>{const c={id:`polynomes:${{Cours:"cours",Preuves:"preuve",Exemples:"exemple",Remarques:"remarque",Méthodes:"methode"}[o.d]}:${o.r}`,d:o.d,r:o.r,p:o.p,s:o.s,o};
+const C=D.cards.map(o=>{const c={id:`${D.slug}:${{Cours:"cours",Preuves:"preuve",Exemples:"exemple",Remarques:"remarque",Méthodes:"methode"}[o.d]}:${o.r}`,d:o.d,r:o.r,p:o.p,s:o.s,o};
 if(o.d=="Cours")Object.assign(c,{t:X[o.r].t,h:H[o.r],b:()=>box(o.r),pr:D.cards.some(q=>q.d=="Preuves"&&q.r==o.r)});
-if(o.d=="Remarques")Object.assign(c,{t:o.k+(o.on?" : "+nom(o.on):" : "+o.h),b:()=>`<div class="warn"><b><i>${o.k}</i></b> — ${T(o.x)}</div>`});
+if(o.d=="Remarques")Object.assign(c,{t:o.k+(o.on?" : "+nom(o.on):" : "+o.h),b:()=>`<div class="warn"><b><i>${T(o.k)}</i></b> — ${T(o.x)}</div>`});
 if(o.d=="Preuves")Object.assign(c,{t:"Démontrer : "+(X[o.r]?.t||o.t),h:HP[o.r],f:()=>X[o.r]?box(o.r):T(o.t),steps:etapes(o.x)});
 if(o.d=="Exemples")Object.assign(c,{t:o.t,h:HX[o.r],f:()=>EXQ[o.r]?T(EXQ[o.r]):"",b:()=>`<div class="te">${T(o.x)}</div>`});
 if(o.d=="Méthodes")Object.assign(c,{m:++nM,t:o.t,b:()=>`<div class="met">${T(o.x)}</div>`});
@@ -170,63 +166,7 @@ const later=t=>`<p class="mut">${t}</p>`;
 // Animations : chaque étape = {v: dessin, t: texte}
 const tl=(rows)=>`<div class="tl${rows[0].length>6?" fin":""}" style="grid-template-columns:repeat(${rows[0].length},minmax(0,1fr))">${rows.flat().map(c=>{const[x,k=""]=[].concat(c);return`<div class="${k}">${T(x)}</div>`}).join("")}</div>`;
 const fa=l=>`<div class="fa">${l.map(c=>{const[x,k=""]=[].concat(c);return`<span class="${k}">${km(x)}</span>`}).join("")}</div>`;
-const RT=[-2,-1,1,3];
-function gr(n,f=x=>(x+2)*(x+1)*(x-1)*(x-3),k=9){const X0=x=>(x+3)/7*560,Y=y=>120-y*k,p=[];for(let i=0;i<=140;i++){const x=-3+i/20;p.push(X0(x).toFixed(1)+","+Math.max(-40,Math.min(300,Y(f(x)))).toFixed(1))}
-return`<svg class="gr" viewBox="0 0 560 240" role="img" aria-label="Courbe du polynôme">`+`<path d="M0 120H560" stroke="var(--mut)"/>${[-2,-1,0,1,2,3].map(x=>`<path d="M${X0(x)} 116v8" stroke="var(--mut)"/>`).join("")}<polyline points="${p.join(" ")}" fill="none" stroke="var(--red)" stroke-width="3"/>${RT.slice(0,n).map((r,i)=>`<g class="${i==n-1?"new":""}"><circle cx="${X0(r)}" cy="120" r="8" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/><text x="${X0(r)+(i==0||i==2?-34:8)}" y="${i==0||i==2?147:i==1?152:150}">${String(r).replace("-","\u2212")}</text></g>`).join("")}</svg>`}
-const grid=step=>`<div class="grid"><div class="h"></div>${["1","2X","3X^2"].map(t=>`<div class="h">${km(t)}</div>`).join("")}${[4,5].map((y,j)=>`<div class="h">${km(j?"5X":"4")}</div>`+[1,2,3].map((x,i)=>{const d=i+j;return`<div class="${step==d+1?"on new":step>d+1?"was":""}">${step>d?km(x*y+(d?d>1?"X^"+d:"X":"")):"?"}</div>`}).join("")).join("")}</div>`;
-const F=["X+2","X+1","X-1","X-3"].map(x=>"("+x+")");
-const AN={R12:[
-R`On veut développer $(1+2X+3X^2)(4+5X)$. Chaque case est un produit $a_ib_j$. Les cases d'une même diagonale donnent la même puissance de $X$.`,
-R`Degré $0$ : une seule façon, $0+0$.\[c_0=a_0b_0=1\times4=4\]`,R`Degré $1$ : $0+1$ ou $1+0$.\[\begin{aligned}c_1&=a_0b_1+a_1b_0\\&=1\times5+2\times4\\&=5+8=13\end{aligned}\]`,
-R`Degré $2$ : $1+1$ ou $2+0$.\[\begin{aligned}c_2&=a_1b_1+a_2b_0\\&=2\times5+3\times4\\&=10+12=22\end{aligned}\]`,R`Degré $3$ : seulement $2+1$.\[c_3=a_2b_1=3\times5=15\]`,
-R`On rassemble les quatre coefficients :\[4+13X+22X^2+15X^3\]`].map((t,i)=>({v:grid(i),t})),
-R28:[
-{v:tl([["$5$","$0X$","$4X^2$","$0X^3$"]]),t:R`Prenons $P=5+4X^2$. On écrit tous les termes, même ceux dont le coefficient est nul.`},
-{v:tl([["$5$","$0X$","$4X^2$",["$0X^3$","no new"]]]),t:R`On part de la plus grande puissance. Le coefficient de $X^3$ est $0$ : ce terme ne compte pas.`},
-{v:tl([["$5$","$0X$",["$4X^2$","on new"],["$0X^3$","no"]]]),t:R`On descend. Le coefficient de $X^2$ est $4$, et $4\neq0$ : on s'arrête ici.`},
-{v:tl([[["$5$","was"],["$0X$","no"],["$4X^2$","on"],["$0X^3$","no"]]]),t:R`Les indices des coefficients non nuls sont $0$ et $2$. Le plus grand est $2$ :\[\deg(P)=\max\{0,2\}=2\]`},
-{v:tl([[["$0$","no new"],["$0X$","no new"],["$0X^2$","no new"],["$0X^3$","no new"]]]),t:R`Et le polynôme nul ? Aucun coefficient n'est non nul, donc il n'y a pas de plus grand indice. On convient que $\deg(0)=-\infty$.`}],
-R29:[
-{v:tl([["$7X^3$","$2X^2$","$-X$","$5$"]]),t:R`Prenons l'exemple du cours : $7X^3+2X^2-X+5$.`},
-{v:tl([[["$7X^3$","on new"],"$2X^2$","$-X$","$5$"]]),t:R`Le terme de plus haut degré est $7X^3$. Le degré est donc $3$.`},
-{v:tl([[["$7$","on new"],"$2X^2$","$-X$","$5$"]]),t:R`On garde seulement le nombre devant $X^3$ : le coefficient dominant est $7$. Comme $7\neq1$, le polynôme n'est pas unitaire.`},
-{v:tl([[["$1X^2$","on new"],"$3X$","$-1$"]]),t:R`Pour $X^2+3X-1$, le terme le plus haut est $X^2=1X^2$. Le coefficient dominant vaut $1$ : ce polynôme est unitaire.`}],
-R36:[
-{v:tl([["$P$","$0X^3$","$2X^2$","$X$","$1$"],["$Q$","$4X^3$","$X^2$","$0X$","$-5$"]]),t:R`Prenons $P=2X^2+X+1$ (degré $2$) et $Q=4X^3+X^2-5$ (degré $3$). On range les termes par degré.`},
-{v:tl([["$P$","$0X^3$",["$2X^2$","was"],["$X$","was"],["$1$","was"]],["$Q$","$4X^3$",["$X^2$","was"],["$0X$","was"],["$-5$","was"]],["$P+Q$","?",["$3X^2$","new was"],["$X$","new was"],["$-4$","new was"]]]),t:R`On additionne colonne par colonne :\[2+1=3,\ \ 1+0=1,\ \ 1-5=-4\]`},
-{v:tl([["$P$",["$0X^3$","on"],"$2X^2$","$X$","$1$"],["$Q$",["$4X^3$","on"],"$X^2$","$0X$","$-5$"],["$P+Q$",["$4X^3$","on new"],"$3X^2$","$X$","$-4$"]]),t:R`Dans la colonne la plus haute, $P$ n'a rien : $0+4=4\neq0$. Le terme $4X^3$ ne peut pas disparaître.`},
-{v:tl([["$P+Q$",["$4X^3$","on"],"$3X^2$","$X$","$-4$"]]),t:R`Les degrés sont différents, donc on a l'égalité :\[\deg(P+Q)=\max(2,3)=3\]`}],
-W:[
-{v:tl([["$P$","$3X^3$","$0X^2$","$3X$","$-2$"],["$Q$","$-3X^3$","$X^2$","$0X$","$0$"]]),t:R`L'exemple du cours : $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Les deux sont de degré $3$.`},
-{v:tl([["$P$",["$3X^3$","on"],"$0X^2$","$3X$","$-2$"],["$Q$",["$-3X^3$","on"],"$X^2$","$0X$","$0$"],["$P+Q$",["$0X^3$","no new"],"?","?","?"]]),t:R`Dans la colonne la plus haute, $3+(-3)=0$ : le terme en $X^3$ disparaît.`},
-{v:tl([["$P$","$3X^3$","$0X^2$","$3X$","$-2$"],["$Q$","$-3X^3$","$X^2$","$0X$","$0$"],["$P+Q$",["$0X^3$","no"],["$X^2$","on new"],["$3X$","new was"],["$-2$","new was"]]]),t:R`Il reste $P+Q=X^2+3X-2$, donc $\deg(P+Q)=2$. Le degré est passé de $3$ à $2$.`}],
-R37:[
-{v:fa(["(1+2X+3X^2)","(4+5X)"]),t:R`Petit cas : $P=1+2X+3X^2$ est de degré $2$ et $Q=4+5X$ est de degré $1$.`},
-{v:fa([["3X^2","on new"],["5X","on new"]]),t:R`On garde le terme le plus haut de chaque polynôme. Tous les autres produits donneront un degré plus petit.`},
-{v:fa([["3X^2\\times5X=15X^3","on new"]]),t:R`On multiplie les nombres et on ajoute les exposants : $3\times5=15$ et $2+1=3$.\[\deg(PQ)=3=2+1\]`},
-{v:fa([["a_nX^n","on new"],["b_mX^m","on new"]]),t:R`Cas général : $P$ est de degré $n$ et $Q$ de degré $m$, avec $a_n\neq0$ et $b_m\neq0$.`},
-{v:fa([["a_nb_mX^{n+m}","on new"]]),t:R`Le produit $a_nb_m$ de deux nombres non nuls est non nul. Le terme en $X^{n+m}$ existe donc vraiment :\[\deg(PQ)=n+m\]`}],
-R46:[
-{v:fa(["(X-1)","(X+2)"]),t:R`Prenons deux polynômes non nuls : $P=X-1$ et $Q=X+2$, chacun de degré $1$.`},
-{v:fa([["X\\times X=X^2","on new"]]),t:R`Le terme le plus haut du produit est $X^2$. Il ne peut pas disparaître, donc $PQ\neq0$.`},
-{v:fa([["\\deg(PQ)=\\deg(P)+\\deg(Q)","new"]]),t:R`En général, si $P\neq0$ et $Q\neq0$, leurs degrés sont des entiers. Leur somme aussi : $\deg(PQ)$ n'est pas $-\infty$, donc $PQ\neq0$.`},
-{v:fa([["PQ=0","on new"],["P=0\\ \\text{ou}\\ Q=0","on new"]]),t:R`On retourne la phrase : si $PQ=0$, alors l'un des deux est nul. La réciproque est immédiate, car $0\times Q=0$ et $P\times0=0$.`}],
-R129:[
-{v:gr(0),t:R`Petit cas avec $n=4$ : voici la courbe de $P=X^4-X^3-7X^2+X+6$. On cherche où elle coupe l'axe.`},
-{v:gr(1)+fa([[F[0],"on new"]]),t:R`Première racine : $-2$. Elle donne le morceau $X-(-2)=X+2$.`},
-{v:gr(2)+fa([F[0],[F[1],"on new"]]),t:R`Deuxième racine : $-1$. Elle donne $X+1$.`},
-{v:gr(4)+fa([F[0],F[1],[F[2],"on new"],[F[3],"on new"]]),t:R`Il reste les racines $1$ et $3$, qui donnent $X-1$ et $X-3$.`},
-{v:gr(4)+fa([["\\lambda=1","on new"],...F]),t:R`Le coefficient de $X^4$ est $1$, donc $\lambda=1$. On a tout découpé en facteurs de degré $1$ : $P$ est scindé sur $\R$.\[P=(X+2)(X+1)(X-1)(X-3)\]`},
-{v:gr(0,x=>x*x+1,14),t:R`À l'inverse, la courbe de $X^2+1$ ne coupe jamais l'axe : aucune racine réelle, donc pas scindé sur $\R$. Sur $\C$, il l'est : $X^2+1=(X-i)(X+i)$.`}],
-R135:[
-{v:fa(F),t:R`On reprend $P=(X+2)(X+1)(X-1)(X-3)$, de racines $-2,-1,1,3$. On développe un facteur à la fois.`},
-{v:fa([["(X+2)(X+1)","on new"],F[2],F[3]]),t:R`\[\begin{aligned}(X+2)(X+1)&=X^2+X+2X+2\\&=X^2+3X+2\end{aligned}\]`},
-{v:fa([["(X^2+3X+2)(X-1)","on new"],F[3]]),t:R`On distribue $X$, puis $-1$ :\[\begin{aligned}&X^3+3X^2+2X\\&\quad-X^2-3X-2\\&=X^3+2X^2-X-2\end{aligned}\]`},
-{v:fa([["(X^3+2X^2-X-2)(X-3)","on new"]]),t:R`On distribue $X$, puis $-3$ :\[\begin{aligned}&X^4+2X^3-X^2-2X\\&\quad-3X^3-6X^2+3X+6\\&=X^4-X^3-7X^2+X+6\end{aligned}\]`},
-{v:tl([["$X^4$",["$-X^3$","on new"],"$-7X^2$","$X$","$6$"]]),t:R`Somme des racines : $-2-1+1+3=1$. Dans le polynôme, $a_3=-1$ et $a_4=1$ :\[-\frac{a_3}{a_4}=-\frac{-1}{1}=1\]`},
-{v:tl([["$X^4$","$-X^3$","$-7X^2$","$X$",["$6$","on new"]]]),t:R`Produit des racines : $(-2)\times(-1)\times1\times3=6$. Dans le polynôme, $a_0=6$ :\[(-1)^4\,\frac{a_0}{a_4}=1\times\frac{6}{1}=6\]`},
-{v:fa([["-\\alpha_i\\,X^{n-1}","on new"]]),t:R`Cas général : pour obtenir $X^{n-1}$, on prend $X$ dans tous les facteurs sauf un, où l'on prend $-\alpha_i$. En additionnant tous les choix, puis en multipliant par $a_n$ :\[a_{n-1}=-a_n(\alpha_1+\dots+\alpha_n)\]`},
-{v:fa([["(-\\alpha_1)\\cdots(-\\alpha_n)","on new"]]),t:R`Pour le terme sans $X$, on prend $-\alpha_i$ partout. Il y a $n$ signes $-$ :\[a_0=a_n(-1)^n\alpha_1\cdots\alpha_n\]On divise par $a_n$, puis on multiplie par $(-1)^n$ :\[\alpha_1\cdots\alpha_n=(-1)^n\frac{a_0}{a_n}\]`}]};
+const AN={};
 /*ANIMS*/
 const pos={};let play=null;const Z=()=>ouverte()?$('#fiche'):document;
 const anim=(r,ti='Pas à pas')=>{const a=AN[r],p=pos[r]||0;return`<div class="an" data-an="${r}"><header><b>${ti}</b><small class="ct">${p+1}/${a.length}</small></header><div class="st">${a.map((s,i)=>`<div class="${i==p?"on":""}">${s.v}${T(s.t)}</div>`).join("")}</div><div class="dots"><i style="width:${100*(p+1)/a.length}%"></i></div><div class="row"><button data-a="-1" ${p?"":"disabled"}>Précédent</button><button data-a="0" class="p">Lecture</button><button data-a="1" ${p<a.length-1?"":"disabled"}>Suivant</button></div></div>`};
@@ -240,7 +180,7 @@ const plein=(r,a)=>(a==r&&S[r]&&X[r]?`<p>${T(S[r])}</p>`:"")+deux(r,a)+(a==r?wid
 const expl=(cle,r,a)=>has(r,a)||a==r&&W[r]?`<details class="expl" ${op(cle)} data-lz="ex:${r}:${a}"><summary>Explication</summary>${ouv.has(cle)?plein(r,a):""}</details>`:"";
 function remplir(d){const z=d.dataset?.lz;if(!z)return;delete d.dataset.lz;if(d.children.length>1)return;const[t,x,y]=z.split(":");d.insertAdjacentHTML("beforeend",t=="ex"?plein(x,y):FI[x](y)+`<p>${co(x,y)}</p>`)}
 const chips=l=>l?.length?`<div class="chips">${l.map(([k,r],i)=>chip(k,r,l.filter(x=>x[0]==k).length>1?k=="methode"?"M"+D.me[r].m:l.slice(0,i+1).filter(x=>x[0]==k).length:"")).join("")}</div>`:"";
-const el=o=>{if(o.h)return`<h3 class="ssec">${T(o.h)}</h3>`;if(o.tx)return`<p class="libre">${T(o.tx)}</p>`+chips(o.l);const r=o.r;if(!r)return chips(o.l);return`<article class="el" id="el-${r}">${o.e?`<div class="warn"><b><i>${o.e}</i></b> — ${T(o.x)}</div>`:box(r)}${o.p?`<p class="prin">Principe de démonstration : ${T(o.p)}</p>`:""}${chips(o.l)}${expl(r,r,r)}</article>`};
+const el=o=>{if(o.h)return`<h3 class="ssec">${T(o.h)}</h3>`;if(o.tx)return`<p class="libre">${T(o.tx)}</p>`+chips(o.l);const r=o.r;if(!r)return chips(o.l);return`<article class="el" id="el-${r}">${o.e?`<div class="warn"><b><i>${T(o.e)}</i></b> — ${T(o.x)}</div>`:box(r)}${o.p?`<p class="prin">Principe de démonstration : ${T(o.p)}</p>`:""}${chips(o.l)}${expl(r,r,r)}</article>`};
 const L=D.seq;
 const Lk=Object.keys(L),K2=k=>[k.slice(0,-1),k.slice(-1)];
 const where=(k,r)=>{for(const q of Lk)for(const o of L[q])if(k=="ref"?o.r==r:o.l?.some(l=>l[0]==k&&l[1]==r))return[q,o.r]};
@@ -263,7 +203,7 @@ const body=(L[part+sub]||[]).map(el).join("");
 return tabs+`<div class="tabs" data-g="p${part}">${P.s.map((s,i)=>`<button data-sub="${"ABCDEF"[i]}" aria-current="${"ABCDEF"[i]==sub}">${"ABCDEF"[i]}. ${T(s)}</button>`).join("")}</div><div id="corps">`+body+pn()+"</div></div>"}
 const pn=()=>{const i=Lk.indexOf(part+sub),b=(k,t)=>k?`<button data-pg="${k}">${t.replace("%",K2(k).join("."))}</button>`:"<span></span>";return i<0?"":`<div class="pn">${b(Lk[i-1],"← %")}${b(Lk[i+1],"% →")}</div>`}
 const deckv=()=>ordre(pick()).slice(0,nbv).map(c=>`<div class="mini tex"><div class="row" style="justify-content:space-between"><small>${c.d}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>${face(c)}<button data-one="${c.id}">Ouvrir cette carte</button></div>`).join("")+(pick().length>nbv?`<button id="plus">Voir plus de cartes</button>`:"");
-const V={vue:()=>`<label for="rech"><b>Rechercher dans le cours</b></label><input id="rech" type="search" placeholder="degré, intégrité, produit…" style="width:100%;margin:6px 0 4px"><div id="res" style="margin-bottom:22px"></div>${D.toc.map(p=>`<button class="course" data-part="${p.n}" style="padding:11px 16px"><b>${p.n}.</b> ${T(p.t)} <small>(${p.c} énoncés)</small>${bar(C.filter(c=>c.p==p.n))}</button>`).join("")}<p class="mut">Au total : 129 énoncés, 86 preuves, 68 exemples et 23 méthodes.</p>`,cours,
+const V={vue:()=>`<label for="rech"><b>Rechercher dans le cours</b></label><input id="rech" type="search" placeholder="un mot du cours…" style="width:100%;margin:6px 0 4px"><div id="res" style="margin-bottom:22px"></div>${D.toc.map(p=>`<button class="course" data-part="${p.n}" style="padding:11px 16px"><b>${p.n}.</b> ${T(p.t)} <small>(${p.c} énoncés)</small>${bar(C.filter(c=>c.p==p.n))}</button>`).join("")}<p class="mut">Au total : ${["Cours énoncés","Preuves preuves","Exemples exemples","Méthodes méthodes"].map(x=>{const[a,b]=x.split(" ");return C.filter(c=>c.d==a).length+" "+b}).join(", ")}.</p>`,cours,
 methodes:()=>`<h2>Méthodes</h2>${liste("methode",D.me)}`,
 exercices:()=>`<h2>Exemples corrigés</h2>${liste("exemple",D.ex)}<h2>Mes exercices</h2>${later("Vide pour l'instant : envoie-moi une photo, un PDF ou un fichier LaTeX et je les ajouterai ici.")}`,
 demos:()=>`<h2>Démonstrations</h2>${liste("preuve",D.pr)}`,
@@ -274,14 +214,14 @@ const pick=()=>C.filter(c=>(fpt=="Toutes"||c.p==fpt)&&(deck=="Tous"||c.d==deck)&
 const DO=["Cours","Remarques","Preuves","Exemples","Méthodes"],PN=D.toc.map(p=>p.n),rn=c=>+c.r.match(/\d+/)[0];
 const ordre=a=>[...a].sort((a,b)=>PN.indexOf(a.p)-PN.indexOf(b.p)||rn(a)-rn(b)||DO.indexOf(a.d)-DO.indexOf(b.d));
 let lu={};try{lu=JSON.parse(localStorage.getItem("revisions.lecteur.v1")||"{}")}catch(e){}
-const setk=()=>[fpt,deck,col].join("/");
+const setk=()=>(D.slug=="polynomes"?"":D.slug+":")+[fpt,deck,col].join("/");
 function start(auto,one){let q,k=null;if(auto){const due=C.filter(c=>st[c.id]&&st[c.id].due<=day(0)),z={r:0,o:1,v:2};due.sort((a,b)=>z[lv(a)]-z[lv(b)]);q=[...due,...ordre(C.filter(c=>!st[c.id])).slice(0,10)]}else{q=ordre(pick());k=setk()}
 const id=one||(k&&lu[k]),i=Math.max(0,q.findIndex(c=>c.id==id));
 ses={q,i,k,done:{},pre:{},seen:new Map,flip:false,h:false,s:1,dir:0};mem.seance=0;open("seance")}
 // Recto d'une carte, présenté comme dans le PDF du cours
 const face=c=>{const z=(a,t,k="")=>`<div class="recto ${k}"><b>${a}</b><span>${t}</span></div>`;
 if(c.d=="Cours")return z((c.pr?"★ ":"")+nom(c.r),T(c.t));
-if(c.d=="Remarques")return z(c.o.k,c.o.on?`à propos de : ${nom(c.o.on)}<br>${T(X[c.o.on].t)}`:T(c.o.h));
+if(c.d=="Remarques")return z(T(c.o.k),c.o.on?`à propos de : ${nom(c.o.on)}<br>${T(X[c.o.on].t)}`:T(c.o.h));
 if(c.d=="Méthodes")return z("Méthode M"+c.m,T(c.t),"v");
 if(c.d=="Exemples")return z("Exemple",T(c.t),"b")+(c.f()?`<div class="te">${c.f()}</div>`:"");
 return`<p class="tp"><b>Preuve — ${X[c.r]?nom(c.r):T(c.t)}.</b> Démontrer :</p>${c.f()}`};
@@ -291,7 +231,7 @@ if(ses.i>=ses.q.length){const a=[...ses.seen.keys()],n=cnt(a),w=a.filter(c=>lv(c
 return`<main class="in"><h2>${a.length?"Bilan de la séance":"Rien à revoir aujourd'hui"}</h2>${a.length?`<div class="kpi">${["v","o","r"].map(k=>`<div style="border-color:var(--${k})"><b>${n[k]}</b>${LN[k]}</div>`).join("")}</div><h3>À retravailler</h3>${w.map(c=>`<div class="off" style="color:inherit"><span>${T(c.t)} <small>${c.d}</small></span><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>`).join("")||"<p>Aucun point faible.</p>"}`:"<p>Tu peux lancer une séance libre depuis l'onglet Flashcards.</p>"}<p class="row">${go("vue","Vue d'ensemble")}${go("cartes","Flashcards")}</p></main>`}
 const c=ses.q[ses.i],s=c.steps,all=!s||ses.s>=s.length,n=lv(c)=="v"?st[c.id].n:0;
 const dn=ses.done[ses.i];
-const verso=()=>`${s?`<p class="tp"><b>Preuve</b></p>`+s.slice(0,ses.s).map(x=>`<div>${T(x)}</div>`).join("<br>")+(all?"":`<p><button id="more" class="p">Étape suivante (${ses.s} sur ${s.length})</button></p>`):c.b()}<div class="row vl">${c.d=="Cours"&&c.pr?`<button id="topr">Voir la preuve</button>`:""}${(()=>{const[u,a]=c.d=="Preuves"?[c.r,"p"+c.r]:c.d=="Cours"?[c.r,c.r]:c.d=="Remarques"?[c.r+"e",c.r+"e"]:c.d=="Exemples"?["","x"+c.r.slice(1)]:["","m"+c.r.slice(1)];return all?expl("k"+c.id,c.d=="Preuves"&&!G[u]?"":u,a):""})()}${c.d!="Cours"&&(X[c.r]||c.o.on)?`<button data-to="ref:${X[c.r]?c.r:c.o.on}">Voir la notion</button>`:""}</div>`;
+const verso=()=>`${s?`<p class="tp"><b>Preuve</b></p>`+s.slice(0,ses.s).map(x=>`<div>${T(x)}</div>`).join("<br>")+(all?"":`<p><button id="more" class="p">Étape suivante (${ses.s} sur ${s.length})</button></p>`):c.b()}<div class="row vl">${c.d=="Cours"&&c.pr?`<button id="topr">Voir la preuve</button>`:""}${(()=>{const[u,a]=c.d=="Preuves"?[c.r,"p"+c.r]:c.d=="Cours"?[c.r,c.r]:c.d=="Remarques"?(e=>[e,e])(c.r.replace(/-(\d+)$/,"")+"e"+(c.r.match(/-(\d+)$/)?.[1]||"")):c.d=="Exemples"?["","x"+c.r.slice(1)]:["","m"+c.r.slice(1)];return all?expl("k"+c.id,c.d=="Preuves"&&!G[u]?"":u,a):""})()}${c.d!="Cours"&&(X[c.r]||c.o.on)?`<button data-to="ref:${X[c.r]?c.r:c.o.on}">Voir la notion</button>`:""}</div>`;
 return`<main class="in lect"><div class="row ltop"><button data-go="cartes" aria-label="Fermer le lecteur">✕ Fermer</button><small>${ses.i+1} sur ${ses.q.length}, partie ${c.p}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>
 <div class="dots"><i style="width:${100*(ses.i+1)/ses.q.length}%"></i></div>
 <div class="scene"><button data-m="-1" aria-label="Carte précédente" ${ses.i?"":"disabled"}><span>${FL("M15 5l-7 7 7 7")}</span></button><div class="pose"><div class="card tex" id="carte" tabindex="0" role="button" aria-label="Carte, appuyer pour la retourner">${ses.flip?verso():face(c)+(ses.h?`<p class="ind1 ${ses.neuf?"new":""}"><i>Indice.</i> ${T(c.h)}</p>`:c.h?'<button id="hint">Un indice</button>':"")}</div></div><button data-m="1" aria-label="Carte suivante"><span>${FL("M9 5l7 7-7 7")}</span></button></div>
@@ -330,9 +270,9 @@ const rang=h=>TB.findIndex(t=>t[0]==h);
 // Hauteur où un onglet se rouvre : là où on l'avait laissé, sans faire redescendre la barre d'onglets
 const seuil=()=>{const p=$(".pan"),t=$(".tabs.m");return p&&t?p.getBoundingClientRect().top+scrollY-t.offsetHeight-22:0};
 const voulu=k=>{const z=seuil(),m=mem[k]||0;return z&&scrollY>=z-1?Math.max(m,z):m};
-const onglets=h=>`<h1>Polynômes</h1><div class="tabs m" data-g="m">${TB.map(([k,t])=>`<button data-go="${k}" aria-current="${k==h}">${t}</button>`).join("")}</div>`;
+const onglets=h=>`<h1>${D.titre}</h1><div class="tabs m" data-g="m">${TB.map(([k,t])=>`<button data-go="${k}" aria-current="${k==h}">${t}</button>`).join("")}</div>`;
 function draw(){let h=location.hash.slice(1)||"vue",a=$("#app");if(h=="fiche"||(!V[h]&&h!="seance"))h="vue";halt();
-if(h=="polynomes")h=tab="vue";if(V[h])tab=h;
+if(V[h])tab=h;
 const A=avant,N={h,part,sub,c:h=="seance"&&ses?ses.i:-1,q:ses},s0=scrollY,x=elan,sy=V[h]?voulu(key(h)):mem[key(h)]||0,foc=document.activeElement?.matches(":focus-visible")&&document.activeElement.dataset.m;elan=0;avant=N;
 // qu'est-ce qui change, et de quel côté ?
 let qui=null,d=0;if(A){if(V[h]&&V[A.h]){if(h!=A.h){qui=".pan";d=Math.sign(rang(h)-rang(A.h))}else if(h=="cours"){const r=k=>PN.indexOf(k);if(part!=A.part){qui="#part";d=Math.sign(r(part)-r(A.part))}else if(sub!=A.sub){qui="#corps";d=sub>A.sub?1:-1}}}
@@ -402,7 +342,30 @@ else if(d.d){const o=t.parentNode.querySelector("output"),w=W[d.w].v[d.k];wset(d
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset?.ref)fiche('ref',e.target.dataset.ref)});
 document.addEventListener("input",e=>{const d=e.target.dataset;if(d.w){wset(d.w,"x",+d.i,+e.target.value);e.target.parentNode.querySelector("b").textContent=e.target.value}});
 document.addEventListener("click",e=>{if(e.target.closest("#carte")&&!e.target.closest("button,a,summary,input,.expl")&&!String(getSelection()))flip()});
-document.addEventListener("keydown",e=>{if(location.hash!="#seance"||!ses||e.target.closest("input,select"))return;if(e.key=="ArrowRight")move(1);else if(e.key=="ArrowLeft")move(-1);else if((e.key==" "||e.key=="Enter")&&!e.target.closest("button,a")){e.preventDefault();flip()}});
+// ---- Au clavier ----
+const visible=e=>{const r=e.getBoundingClientRect();return r.bottom>120&&r.top<innerHeight-60};
+const lignes=()=>[...$("#app").querySelectorAll(".el,.it[id]")];
+const ici=()=>ouverte()?$("#fiche"):$("#carte")||lignes().find(e=>e.getBoundingClientRect().bottom>130);
+function explique(){const e=ici();if(!e)return;const s=e.matches(".it")&&!e.open?e.querySelector("summary"):e.querySelector(".expl>summary");if(s){s.click();if(s.getBoundingClientRect().top>innerHeight*.75)s.scrollIntoView({block:"center",behavior:calme()?"auto":"smooth"})}}
+function etape(k){const m=$("#more");if(k=="1"&&m&&!ouverte())return m.click();const a=[...(ouverte()?$("#fiche"):$("#app")).querySelectorAll(".an")].filter(e=>e.offsetParent&&visible(e)),b=a[0]?.querySelector(`[data-a="${k}"]`);if(b&&!b.disabled)b.click()}
+function voisin(d){const l=lignes();if(!l.length)return;let i=l.findIndex(e=>e.getBoundingClientRect().top>75+(d>0?8:-8));i=d>0?i<0?l.length-1:i:(i<0?l.length:i)-1;const e=l[Math.max(0,i)];scrollTo({top:e.getBoundingClientRect().top+scrollY-72,behavior:calme()?"auto":"smooth"})}
+function sousPartie(d){if(tab!="cours")return;const k=Lk[Lk.indexOf(part+sub)+d];if(k){[part,sub]=K2(k);draw()}}
+const TOUCHES=[["Partout",[["← →","onglet précédent, suivant (ou carte)"],["1 à 6","aller à un onglet"],["/","rechercher"],["Échap","fermer, revenir en arrière"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","élément suivant, précédent"],["Maj + → ←","sous-partie suivante, précédente"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"],["Tab, Entrée","atteindre un bouton, appuyer"]]],["Flashcards",[["Entrée","ouvrir le paquet"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
+function aide(){const d=$("#aide");d.innerHTML=`<h2>Au clavier</h2>${TOUCHES.map(([t,l])=>`<h3>${t}</h3><dl>${l.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>`).join("")}<button id="aidex" class="p">Fermer</button>`;d.showModal()}
+document.addEventListener("click",e=>{if(e.target.id=="clavier")aide();if(e.target.id=="aidex"||e.target.id=="aide")$("#aide").close()});
+document.addEventListener("keydown",e=>{const k=e.key,c=k.length==1?k.toLowerCase():k;if(e.ctrlKey||e.metaKey||e.altKey||$("#aide").open)return;
+if(e.target.closest("input,select")){if(k=="Escape")e.target.blur();return}
+const fait=f=>{e.preventDefault();f()},bouton=e.target.closest("button,a,summary");
+if(c=="e")return fait(explique);if(c=="s")return fait(()=>etape("1"));if(c=="p")return fait(()=>etape("-1"));if(c=="l")return fait(()=>etape("0"));if(k=="?")return fait(aide);
+if(ouverte())return;
+if(location.hash=="#seance"&&ses){const fin=ses.i>=ses.q.length;
+if(k=="ArrowRight")fait(()=>move(1));else if(k=="ArrowLeft")fait(()=>move(-1));else if(k=="Escape")fait(()=>open("cartes"));else if(!fin&&"123".includes(k)&&k.length==1){if(!e.repeat&&!tourne)fait(()=>rate(["ok","mid","bad"][k-1]))}else if(c=="i")fait(()=>$("#hint")?.click());else if((k==" "||k=="Enter")&&!bouton)fait(flip);return}
+if(k=="ArrowRight"||k=="ArrowLeft"){const d=k=="ArrowRight"?1:-1;fait(()=>e.shiftKey?sousPartie(d):TB[rang(tab)+d]&&open(TB[rang(tab)+d][0]))}
+else if(e.shiftKey&&(k=="ArrowDown"||k=="ArrowUp"))fait(()=>voisin(k=="ArrowDown"?1:-1));
+else if(/^[1-6]$/.test(k))fait(()=>open(TB[k-1][0]));
+else if(k=="/")fait(()=>{open("vue");setTimeout(()=>$("#rech")?.focus(),60)});
+else if(k=="Enter"&&tab=="cartes"&&!bouton)fait(()=>$("#st").click());
+else if(k=="Escape"&&parent!==window)fait(()=>$("#sortir").click())});
 // une figure se trace quand elle arrive à l'écran
 const oeil=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");oeil.unobserve(e.target)}}),{threshold:.35});
 const vig=new MutationObserver(()=>document.querySelectorAll("figure:not([data-o])").forEach(f=>{f.dataset.o=1;oeil.observe(f)}));vig.observe(document.body,{childList:true,subtree:true});
@@ -414,7 +377,7 @@ for(const k in ok)if(!st[k]||ok[k].due>=st[k].due)st[k]=ok[k];save();draw();$("#
 document.addEventListener("click",e=>{if(e.target.id=="sortir"&&parent!==window){e.preventDefault();parent.postMessage("revisions:fermer",location.origin)}});
 const nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 document.addEventListener("input",e=>{if(e.target.id!="rech")return;const q=nz(e.target.value.trim()),l=q?Object.keys(X).filter(r=>nz(nom(r)+X[r].t+(S[r]||"")).includes(q)&&1):[];
-$("#res").innerHTML=q?l.map(r=>`<button class="course" data-find="${r}">${nom(r)} : ${T(X[r].t)}<br><small>Polynômes, partie ${X[r].p}</small></button>`).join("")||"<p>Aucun résultat.</p>":""});
+$("#res").innerHTML=q?l.map(r=>`<button class="course" data-find="${r}">${nom(r)} : ${T(X[r].t)}<br><small>${D.titre}, partie ${X[r].p}</small></button>`).join("")||"<p>Aucun résultat.</p>":""});
 document.addEventListener("click",e=>{const r=e.target.closest("[data-find]")?.dataset.find;if(r)where("ref",r)?toCo(r):fiche("ref",r)});
 $("#fiche").addEventListener("cancel",e=>{e.preventDefault();closeF()});
 history.scrollRestoration="manual";

@@ -132,6 +132,7 @@ Les prochains chapitres sont suivis dans la [liste d'avancement](systeme/suivi%2
 | `bibliotheque/` | PDF publiés, un dossier par matière |
 | `cours/` | Cours rédigés en LaTeX |
 | `prompts/` | Consignes des agents |
+| `revisions/` | Consignes du site de révision (sans rapport avec `prompts/`) |
 | `systeme/` | Programmes, programmes officiels, site de la bibliothèque |
 
 ## Gérer la bibliothèque

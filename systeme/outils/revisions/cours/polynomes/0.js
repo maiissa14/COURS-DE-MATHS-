@@ -1,4 +1,77 @@
-const ok=(x,k="on new")=>[x,k];
+// ---- Polynômes : premières explications, écrites avant 1.js ----
+Object.assign(S,{
+R12:R`Pour trouver le coefficient de $X^k$, on cherche toutes les façons d'obtenir $X^k$ : un terme en $X^i$ dans $P$ et un terme en $X^j$ dans $Q$, avec $i+j=k$. On multiplie leurs coefficients, puis on additionne tout.`,
+R28:R`Le degré est le plus grand exposant qui apparaît vraiment, c'est-à-dire avec un coefficient non nul.`,
+R29:R`Le coefficient dominant est le nombre placé devant la plus grande puissance de $X$. S'il vaut $1$, le polynôme est unitaire.`,
+R36:R`En additionnant, on ne crée jamais de puissance plus grande que celles de départ. Mais si les deux degrés sont égaux, les termes les plus hauts peuvent s'annuler : le degré baisse alors.`,
+R37:R`Le terme le plus haut du produit vient des deux termes les plus hauts : $a_nX^n\times b_mX^m=a_nb_mX^{n+m}$. Comme $a_n$ et $b_m$ sont non nuls, leur produit l'est aussi : ce terme ne disparaît pas.`,
+R46:R`Comme avec les nombres : un produit est nul seulement si l'un des facteurs est nul.`,
+R48:R`On peut simplifier par $R$ des deux côtés, à condition que $R$ ne soit pas le polynôme nul.`,
+W:R`Si les deux termes les plus hauts sont opposés, comme $3X^3$ et $-3X^3$, ils disparaissent dans la somme.`,
+R129:R`Scindé veut dire « entièrement découpé » : on peut écrire $P$ comme un nombre multiplié par des morceaux $X-\alpha$, un par racine. Une racine double donne deux fois le même morceau.`,
+R135:R`On peut lire la somme et le produit des racines directement sur les coefficients, sans calculer les racines. Attention au signe : il y a toujours un $-$ pour la somme, et $(-1)^n$ pour le produit.`,
+R140:R`Si on connaît les racines, on peut retrouver tous les coefficients en développant. Chaque coefficient est, au signe et au facteur $a_n$ près, une somme de produits de racines : une par une pour $\sigma_1$, deux par deux pour $\sigma_2$, et ainsi de suite.`});
+Object.assign(H,{R12:R`Quelles puissances de $X$ faut-il multiplier pour obtenir $X^k$ ?`,R28:R`Regarde les coefficients $a_k$ non nuls : lequel a le plus grand indice $k$ ?`,R29:R`Commence par repérer le terme de plus haut degré.`,R36:R`Est-ce une égalité ou une inégalité ? Pense au cas où les termes les plus hauts s'annulent.`,R37:R`Multiplie seulement les deux termes de plus haut degré : $a_nX^n\times b_mX^m$.`,R46:R`Pense à la règle du produit nul dans $\R$.`,R48:R`Que faut-il supposer sur $R$ pour pouvoir simplifier ?`});
+Object.assign(HP,{R36:R`Pose $n=\max(\deg P,\deg Q)$ et regarde le coefficient de $X^n$.`,R46:"Utilise la formule du degré d'un produit.",R48:"Fais tout passer du même côté et factorise."});
+Object.assign(HX,{R31:R`Repère d'abord la plus grande puissance de $X$.`,R39:R`Additionne d'abord les deux termes en $X^3$.`});
+Object.assign(EXQ,{R31:R`Donner le degré et le coefficient dominant de $7X^3+2X^2-X+5$. Le polynôme $X^2+3X-1$ est-il unitaire ?`,R39:R`Soient $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Que dire du degré de $P+Q$ ?`});
+const RT=[-2,-1,1,3];
+function gr(n,f=x=>(x+2)*(x+1)*(x-1)*(x-3),k=9){const X0=x=>(x+3)/7*560,Y=y=>120-y*k,p=[];for(let i=0;i<=140;i++){const x=-3+i/20;p.push(X0(x).toFixed(1)+","+Math.max(-40,Math.min(300,Y(f(x)))).toFixed(1))}
+return`<svg class="gr" viewBox="0 0 560 240" role="img" aria-label="Courbe du polynôme">`+`<path d="M0 120H560" stroke="var(--mut)"/>${[-2,-1,0,1,2,3].map(x=>`<path d="M${X0(x)} 116v8" stroke="var(--mut)"/>`).join("")}<polyline points="${p.join(" ")}" fill="none" stroke="var(--red)" stroke-width="3"/>${RT.slice(0,n).map((r,i)=>`<g class="${i==n-1?"new":""}"><circle cx="${X0(r)}" cy="120" r="8" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/><text x="${X0(r)+(i==0||i==2?-34:8)}" y="${i==0||i==2?147:i==1?152:150}">${String(r).replace("-","\u2212")}</text></g>`).join("")}</svg>`}
+const grid=step=>`<div class="grid"><div class="h"></div>${["1","2X","3X^2"].map(t=>`<div class="h">${km(t)}</div>`).join("")}${[4,5].map((y,j)=>`<div class="h">${km(j?"5X":"4")}</div>`+[1,2,3].map((x,i)=>{const d=i+j;return`<div class="${step==d+1?"on new":step>d+1?"was":""}">${step>d?km(x*y+(d?d>1?"X^"+d:"X":"")):"?"}</div>`}).join("")).join("")}</div>`;
+const F=["X+2","X+1","X-1","X-3"].map(x=>"("+x+")");
+Object.assign(AN,{R12:[
+R`On veut développer $(1+2X+3X^2)(4+5X)$. Chaque case est un produit $a_ib_j$. Les cases d'une même diagonale donnent la même puissance de $X$.`,
+R`Degré $0$ : une seule façon, $0+0$.\[c_0=a_0b_0=1\times4=4\]`,R`Degré $1$ : $0+1$ ou $1+0$.\[\begin{aligned}c_1&=a_0b_1+a_1b_0\\&=1\times5+2\times4\\&=5+8=13\end{aligned}\]`,
+R`Degré $2$ : $1+1$ ou $2+0$.\[\begin{aligned}c_2&=a_1b_1+a_2b_0\\&=2\times5+3\times4\\&=10+12=22\end{aligned}\]`,R`Degré $3$ : seulement $2+1$.\[c_3=a_2b_1=3\times5=15\]`,
+R`On rassemble les quatre coefficients :\[4+13X+22X^2+15X^3\]`].map((t,i)=>({v:grid(i),t})),
+R28:[
+{v:tl([["$5$","$0X$","$4X^2$","$0X^3$"]]),t:R`Prenons $P=5+4X^2$. On écrit tous les termes, même ceux dont le coefficient est nul.`},
+{v:tl([["$5$","$0X$","$4X^2$",["$0X^3$","no new"]]]),t:R`On part de la plus grande puissance. Le coefficient de $X^3$ est $0$ : ce terme ne compte pas.`},
+{v:tl([["$5$","$0X$",["$4X^2$","on new"],["$0X^3$","no"]]]),t:R`On descend. Le coefficient de $X^2$ est $4$, et $4\neq0$ : on s'arrête ici.`},
+{v:tl([[["$5$","was"],["$0X$","no"],["$4X^2$","on"],["$0X^3$","no"]]]),t:R`Les indices des coefficients non nuls sont $0$ et $2$. Le plus grand est $2$ :\[\deg(P)=\max\{0,2\}=2\]`},
+{v:tl([[["$0$","no new"],["$0X$","no new"],["$0X^2$","no new"],["$0X^3$","no new"]]]),t:R`Et le polynôme nul ? Aucun coefficient n'est non nul, donc il n'y a pas de plus grand indice. On convient que $\deg(0)=-\infty$.`}],
+R29:[
+{v:tl([["$7X^3$","$2X^2$","$-X$","$5$"]]),t:R`Prenons l'exemple du cours : $7X^3+2X^2-X+5$.`},
+{v:tl([[["$7X^3$","on new"],"$2X^2$","$-X$","$5$"]]),t:R`Le terme de plus haut degré est $7X^3$. Le degré est donc $3$.`},
+{v:tl([[["$7$","on new"],"$2X^2$","$-X$","$5$"]]),t:R`On garde seulement le nombre devant $X^3$ : le coefficient dominant est $7$. Comme $7\neq1$, le polynôme n'est pas unitaire.`},
+{v:tl([[["$1X^2$","on new"],"$3X$","$-1$"]]),t:R`Pour $X^2+3X-1$, le terme le plus haut est $X^2=1X^2$. Le coefficient dominant vaut $1$ : ce polynôme est unitaire.`}],
+R36:[
+{v:tl([["$P$","$0X^3$","$2X^2$","$X$","$1$"],["$Q$","$4X^3$","$X^2$","$0X$","$-5$"]]),t:R`Prenons $P=2X^2+X+1$ (degré $2$) et $Q=4X^3+X^2-5$ (degré $3$). On range les termes par degré.`},
+{v:tl([["$P$","$0X^3$",["$2X^2$","was"],["$X$","was"],["$1$","was"]],["$Q$","$4X^3$",["$X^2$","was"],["$0X$","was"],["$-5$","was"]],["$P+Q$","?",["$3X^2$","new was"],["$X$","new was"],["$-4$","new was"]]]),t:R`On additionne colonne par colonne :\[2+1=3,\ \ 1+0=1,\ \ 1-5=-4\]`},
+{v:tl([["$P$",["$0X^3$","on"],"$2X^2$","$X$","$1$"],["$Q$",["$4X^3$","on"],"$X^2$","$0X$","$-5$"],["$P+Q$",["$4X^3$","on new"],"$3X^2$","$X$","$-4$"]]),t:R`Dans la colonne la plus haute, $P$ n'a rien : $0+4=4\neq0$. Le terme $4X^3$ ne peut pas disparaître.`},
+{v:tl([["$P+Q$",["$4X^3$","on"],"$3X^2$","$X$","$-4$"]]),t:R`Les degrés sont différents, donc on a l'égalité :\[\deg(P+Q)=\max(2,3)=3\]`}],
+W:[
+{v:tl([["$P$","$3X^3$","$0X^2$","$3X$","$-2$"],["$Q$","$-3X^3$","$X^2$","$0X$","$0$"]]),t:R`L'exemple du cours : $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Les deux sont de degré $3$.`},
+{v:tl([["$P$",["$3X^3$","on"],"$0X^2$","$3X$","$-2$"],["$Q$",["$-3X^3$","on"],"$X^2$","$0X$","$0$"],["$P+Q$",["$0X^3$","no new"],"?","?","?"]]),t:R`Dans la colonne la plus haute, $3+(-3)=0$ : le terme en $X^3$ disparaît.`},
+{v:tl([["$P$","$3X^3$","$0X^2$","$3X$","$-2$"],["$Q$","$-3X^3$","$X^2$","$0X$","$0$"],["$P+Q$",["$0X^3$","no"],["$X^2$","on new"],["$3X$","new was"],["$-2$","new was"]]]),t:R`Il reste $P+Q=X^2+3X-2$, donc $\deg(P+Q)=2$. Le degré est passé de $3$ à $2$.`}],
+R37:[
+{v:fa(["(1+2X+3X^2)","(4+5X)"]),t:R`Petit cas : $P=1+2X+3X^2$ est de degré $2$ et $Q=4+5X$ est de degré $1$.`},
+{v:fa([["3X^2","on new"],["5X","on new"]]),t:R`On garde le terme le plus haut de chaque polynôme. Tous les autres produits donneront un degré plus petit.`},
+{v:fa([["3X^2\\times5X=15X^3","on new"]]),t:R`On multiplie les nombres et on ajoute les exposants : $3\times5=15$ et $2+1=3$.\[\deg(PQ)=3=2+1\]`},
+{v:fa([["a_nX^n","on new"],["b_mX^m","on new"]]),t:R`Cas général : $P$ est de degré $n$ et $Q$ de degré $m$, avec $a_n\neq0$ et $b_m\neq0$.`},
+{v:fa([["a_nb_mX^{n+m}","on new"]]),t:R`Le produit $a_nb_m$ de deux nombres non nuls est non nul. Le terme en $X^{n+m}$ existe donc vraiment :\[\deg(PQ)=n+m\]`}],
+R46:[
+{v:fa(["(X-1)","(X+2)"]),t:R`Prenons deux polynômes non nuls : $P=X-1$ et $Q=X+2$, chacun de degré $1$.`},
+{v:fa([["X\\times X=X^2","on new"]]),t:R`Le terme le plus haut du produit est $X^2$. Il ne peut pas disparaître, donc $PQ\neq0$.`},
+{v:fa([["\\deg(PQ)=\\deg(P)+\\deg(Q)","new"]]),t:R`En général, si $P\neq0$ et $Q\neq0$, leurs degrés sont des entiers. Leur somme aussi : $\deg(PQ)$ n'est pas $-\infty$, donc $PQ\neq0$.`},
+{v:fa([["PQ=0","on new"],["P=0\\ \\text{ou}\\ Q=0","on new"]]),t:R`On retourne la phrase : si $PQ=0$, alors l'un des deux est nul. La réciproque est immédiate, car $0\times Q=0$ et $P\times0=0$.`}],
+R129:[
+{v:gr(0),t:R`Petit cas avec $n=4$ : voici la courbe de $P=X^4-X^3-7X^2+X+6$. On cherche où elle coupe l'axe.`},
+{v:gr(1)+fa([[F[0],"on new"]]),t:R`Première racine : $-2$. Elle donne le morceau $X-(-2)=X+2$.`},
+{v:gr(2)+fa([F[0],[F[1],"on new"]]),t:R`Deuxième racine : $-1$. Elle donne $X+1$.`},
+{v:gr(4)+fa([F[0],F[1],[F[2],"on new"],[F[3],"on new"]]),t:R`Il reste les racines $1$ et $3$, qui donnent $X-1$ et $X-3$.`},
+{v:gr(4)+fa([["\\lambda=1","on new"],...F]),t:R`Le coefficient de $X^4$ est $1$, donc $\lambda=1$. On a tout découpé en facteurs de degré $1$ : $P$ est scindé sur $\R$.\[P=(X+2)(X+1)(X-1)(X-3)\]`},
+{v:gr(0,x=>x*x+1,14),t:R`À l'inverse, la courbe de $X^2+1$ ne coupe jamais l'axe : aucune racine réelle, donc pas scindé sur $\R$. Sur $\C$, il l'est : $X^2+1=(X-i)(X+i)$.`}],
+R135:[
+{v:fa(F),t:R`On reprend $P=(X+2)(X+1)(X-1)(X-3)$, de racines $-2,-1,1,3$. On développe un facteur à la fois.`},
+{v:fa([["(X+2)(X+1)","on new"],F[2],F[3]]),t:R`\[\begin{aligned}(X+2)(X+1)&=X^2+X+2X+2\\&=X^2+3X+2\end{aligned}\]`},
+{v:fa([["(X^2+3X+2)(X-1)","on new"],F[3]]),t:R`On distribue $X$, puis $-1$ :\[\begin{aligned}&X^3+3X^2+2X\\&\quad-X^2-3X-2\\&=X^3+2X^2-X-2\end{aligned}\]`},
+{v:fa([["(X^3+2X^2-X-2)(X-3)","on new"]]),t:R`On distribue $X$, puis $-3$ :\[\begin{aligned}&X^4+2X^3-X^2-2X\\&\quad-3X^3-6X^2+3X+6\\&=X^4-X^3-7X^2+X+6\end{aligned}\]`},
+{v:tl([["$X^4$",["$-X^3$","on new"],"$-7X^2$","$X$","$6$"]]),t:R`Somme des racines : $-2-1+1+3=1$. Dans le polynôme, $a_3=-1$ et $a_4=1$ :\[-\frac{a_3}{a_4}=-\frac{-1}{1}=1\]`},
+{v:tl([["$X^4$","$-X^3$","$-7X^2$","$X$",["$6$","on new"]]]),t:R`Produit des racines : $(-2)\times(-1)\times1\times3=6$. Dans le polynôme, $a_0=6$ :\[(-1)^4\,\frac{a_0}{a_4}=1\times\frac{6}{1}=6\]`},
+{v:fa([["-\\alpha_i\\,X^{n-1}","on new"]]),t:R`Cas général : pour obtenir $X^{n-1}$, on prend $X$ dans tous les facteurs sauf un, où l'on prend $-\alpha_i$. En additionnant tous les choix, puis en multipliant par $a_n$ :\[a_{n-1}=-a_n(\alpha_1+\dots+\alpha_n)\]`},
+{v:fa([["(-\\alpha_1)\\cdots(-\\alpha_n)","on new"]]),t:R`Pour le terme sans $X$, on prend $-\alpha_i$ partout. Il y a $n$ signes $-$ :\[a_0=a_n(-1)^n\alpha_1\cdots\alpha_n\]On divise par $a_n$, puis on multiplie par $(-1)^n$ :\[\alpha_1\cdots\alpha_n=(-1)^n\frac{a_0}{a_n}\]`}]});
 function pl(f,pts){const x0=x=>(x+.6)/3.2*560,y0=y=>170-y*42,p=[];if(f)for(let i=0;i<=128;i++){const x=-.6+i*.025;p.push(x0(x).toFixed(1)+","+Math.max(-40,Math.min(280,y0(f(x)))).toFixed(1))}
 return`<svg class="gr" viewBox="0 0 560 230" role="img" aria-label="Courbe et points"><path d="M0 170H560M${x0(0)} 0V230" stroke="var(--mut)"/>${f?`<polyline class="new" points="${p.join(" ")}" fill="none" stroke="var(--red)" stroke-width="3"/>`:""}${pts.map(([x,y])=>`<circle cx="${x0(x)}" cy="${y0(y)}" r="9" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/>`).join("")}${[0,1,2].map(x=>`<text x="${x0(x)+10}" y="202">${x}</text>`).join("")}</svg>`}
 Object.assign(AN,{
@@ -165,12 +238,7 @@ pR37:[
 {v:tl([["$i$","$0$","$1$","$2$","$3$","$4$"],["$a_i$","$a_0$","$a_1$","$a_2$",["$0$","no"],["$0$","no"]],["$b_{4-i}$",["$0$","no"],["$0$","no"],["$0$","no"],"$b_1$","$b_0$"],["$=$",ok("$0$","no new"),ok("$0$","no new"),ok("$0$","no new"),ok("$0$","no new"),ok("$0$","no new")]]),t:R`Pour $c_4$, il y a un zéro dans toutes les colonnes : $c_4=0$. Le degré est donc exactement $3=2+1$.`},
 {v:fa([ok("c_{m+n}=a_mb_n\\neq0")]),t:R`Avec des degrés $m$ et $n$ quelconques, c'est le même dessin : au rang $m+n$ une seule colonne survit, et après il n'y a que des zéros.`}]
 });
-// À toi d'essayer : l'élève change les nombres
-const pf=a=>{let s="";for(let k=a.length-1;k>=0;k--){const c=a[k];if(!c)continue;const m=Math.abs(c),x=k?k>1?"X^{"+k+"}":"X":"";s+=(c<0?"-":s?"+":"")+(m==1&&k?"":m)+x}return s||"0"};
-const dg=a=>{for(let k=a.length-1;k>=0;k--)if(a[k])return k;return-1},dt=a=>dg(a)<0?"-\\infty":dg(a);
-const mul=(a,b)=>{const c=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>c[i+j]+=x*y));return c};
-const par=n=>n<0?`(${n})`:""+n;
-const W={
+Object.assign(W,{
 R2:{t:"Fabrique ton polynôme",l:{a:4},v:{a:[5,-2,0,4]},f:s=>`\\[P=${pf(s.a)}\\]`},
 R5e:{t:"Évalue P en un nombre",x:["x",-5,5],v:{x:[1]},f:s=>{const x=s.x[0];return`\\[\\begin{aligned}P(${x})&=3\\times${par(x)}^2+4\\times${par(x)}+1\\\\&=${3*x*x}${4*x<0?"":"+"}${4*x}+1\\\\&=${3*x*x+4*x+1}\\end{aligned}\\]`}},
 R7:{t:"Mets des coefficients à zéro et compte les termes",l:{a:4},v:{a:[1,-2,0,5]},f:s=>{const n=s.a.filter(x=>x).length;return`\\[${pf(s.a)}\\]`+["Aucun terme non nul : c'est le polynôme nul.","Un seul terme non nul : **monôme**.","Deux termes non nuls : **binôme**.","Trois termes non nuls : **trinôme**.","Quatre termes non nuls."][n]}},
@@ -182,16 +250,8 @@ R36:{t:"Essaie de faire baisser le degré",l:{P:3,Q:3},v:{P:[1,1,2],Q:[-5,0,3]},
 R37:{t:"Change P et Q",l:{P:3,Q:3},v:{P:[1,2,3],Q:[4,5,0]},f:s=>`\\[PQ=${pf(mul(s.P,s.Q))}\\]\\[\\deg(PQ)=${dt(mul(s.P,s.Q))}\\]$\\deg(P)=${dt(s.P)}$ et $\\deg(Q)=${dt(s.Q)}$ : additionne-les pour vérifier.`},
 R129:{t:"Déplace les racines",x:["racine",-3,3],v:{x:[-2,-1,1,3]},g:1,f:s=>`\\[P=${s.x.map(r=>r?`(X${r<0?"+":"-"}${Math.abs(r)})`:"X").join("")}\\]Si deux racines sont au même endroit, la racine est double et le facteur apparaît deux fois.`},
 R135:{t:"Déplace les racines et compare",x:["racine",-3,3],v:{x:[-2,-1,1,3]},g:1,f:s=>{const p=s.x.reduce((a,r)=>mul(a,[-r,1]),[1]);return`\\[${pf(p)}\\]Somme des racines : $${s.x.reduce((a,b)=>a+b)}$, et $-\\frac{a_3}{a_4}=${-p[3]||0}$.<p>Produit des racines : $${s.x.reduce((a,b)=>a*b)||0}$, et $(-1)^4\\frac{a_0}{a_4}=${p[0]||0}$.`}}
-};
-const nm=(i,k)=>`${["a","P"].includes(k)?"a":"b"}_${i}`;
-function crv(z){const f=x=>z.reduce((a,r)=>a*(x-r),1),X0=x=>(x+3.6)/7.2*560,p=[];for(let i=0;i<=180;i++){const x=-3.6+i*.04;p.push(X0(x).toFixed(1)+","+Math.max(-60,Math.min(300,110-f(x)*5)).toFixed(1))}
-return`<svg class="gr" viewBox="0 0 560 220" role="img" aria-label="Courbe selon les racines"><path d="M0 110H560" stroke="var(--mut)"/><polyline points="${p.join(" ")}" fill="none" stroke="var(--red)" stroke-width="3"/>${z.map(r=>`<circle cx="${X0(r)}" cy="110" r="10" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/>`).join("")}</svg>`}
-const wo=r=>{const w=W[r];return(w.g?crv(w.v.x):"")+T(w.f(w.v))};
-const wid=r=>{const w=W[r];if(!w)return"";const c=w.x?w.v.x.map((x,i)=>`<label class="rg"><span>${w.v.x.length>1?w.x[0]+" "+(i+1):w.x[0]} : <b>${x}</b></span><input type="range" id="w-${r}-${i}" data-w="${r}" data-i="${i}" min="${w.x[1]}" max="${w.x[2]}" value="${x}"></label>`).join(""):Object.keys(w.l).map(k=>`<div class="cf">${Object.keys(w.l).length>1?`<b>${k}</b>`:""}${w.v[k].map((x,i)=>`<div><button data-w="${r}" data-k="${k}" data-i="${i}" data-d="1" aria-label="Augmenter">+</button><output>${x}</output><button data-w="${r}" data-k="${k}" data-i="${i}" data-d="-1" aria-label="Diminuer">\u2212</button><small>${km(nm(i,k))}</small></div>`).join("")}</div>`).join("");
-return`<details class="try"><summary>À toi : ${w.t[0].toLowerCase()+w.t.slice(1)}</summary>${c}<div class="wo" id="wo-${r}">${wo(r)}</div></details>`};
-function wset(r,k,i,x){const w=W[r];w.v[k][i]=Math.max(-9,Math.min(9,x));$("#wo-"+r).innerHTML=wo(r)}
-// Calculs détaillés : [ligne, pourquoi]. \z{...} met en valeur ce qui vient de changer.
-const G={
+});
+Object.assign(G,{
 R10:[
 [R`P+Q=\sum_{k=0}^{n}a_kX^k+\sum_{k=0}^{n}b_kX^k`,R`On remplace $P$ et $Q$ par leur écriture. Pour avoir la même borne $n$ dans les deux sommes, on complète le plus court avec des coefficients nuls.`],
 [R`=\sum_{k=0}^{n}\z{\left(a_kX^k+b_kX^k\right)}`,R`Une somme ne dépend pas de l'ordre des termes. On met donc côte à côte les deux termes qui ont le même $k$, et les deux $\sum$ n'en font plus qu'un.`],
@@ -285,10 +345,9 @@ R140:[
 [R`=(-1)^k\,\z{\sigma_k}\,X^{n-k}`,R`La parenthèse est exactement la définition de $\sigma_k$.`],
 [R`a_{n-k}=a_n(-1)^k\sigma_k`,R`Dans la forme développée de $P$, le coefficient de $X^{n-k}$ s'appelle $a_{n-k}$. On identifie, sans oublier le $a_n$ placé devant.`],
 [R`\sigma_k=(-1)^k\frac{a_{n-k}}{a_n}`,R`On divise par $a_n\neq0$ et on multiplie par $(-1)^k$, puisque $(-1)^k\times(-1)^k=1$.`]]
-};
+});
 
-// Énoncés lus morceau par morceau : ce que veut dire chaque symbole
-const LE={
+Object.assign(LE,{
 R2:[
 [R`a_0+a_1X+a_2X^2+\dots+a_nX^n`,R`C'est une expression, pas une équation : il n'y a rien à résoudre. On additionne des termes, et chaque terme est un nombre multiplié par une puissance de $X$.`],
 [R`n\in\N`,R`$n$ est un entier naturel : les exposants sont $0,1,2,\dots,n$. Il n'y a jamais d'exposant négatif ni de fraction en exposant. $\frac1X$ et $\sqrt X$ ne sont donc pas des polynômes.`],
@@ -339,9 +398,8 @@ R140:[
 [R`\sigma_k=\sum_{i_1<\dots<i_k}\alpha_{i_1}\cdots\alpha_{i_k}`,R`Même idée avec $k$ racines : on en choisit $k$, on les multiplie, et on recommence pour tous les choix possibles.`],
 [R`\sigma_n=\alpha_1\alpha_2\cdots\alpha_n`,R`Pour $k=n$, on les prend toutes : il n'y a qu'un seul choix, c'est leur produit.`],
 [R`\sigma_k=(-1)^k\,\frac{a_{n-k}}{a_n}`,R`Les numéros se complètent : $\sigma_k$ va avec le coefficient $a_{n-k}$. La somme $\sigma_1$ se lit donc juste après le terme dominant, et le produit $\sigma_n$ se lit sur $a_0$.`]]
-};
-// Là où une phrase suffit, pas d'animation
-const TX={
+});
+Object.assign(TX,{
 R7:R`On compte seulement les termes **non nuls**. $5X^3$ en a un : monôme. $5X^3-2X$ en a deux : binôme. $5X^3-2X+1$ en a trois : trinôme. Le nombre de termes n'a rien à voir avec le degré : $X^{100}$ est un monôme de degré $100$, et $1+X$ est un binôme de degré $1$.<p>Dans la définition, $\lambda\in\K^*$ veut dire $\lambda\neq0$ : le polynôme nul n'est donc pas un monôme.`,
 R8e:R`Un nombre réel est un nombre complexe dont la partie imaginaire est nulle : $3=3+0i$. Un polynôme à coefficients réels a donc aussi des coefficients complexes. L'inverse est faux : $1+iX$ est dans $\C[X]$, mais pas dans $\R[X]$.<p>Cela sert tout le temps : pour étudier un polynôme réel, on a le droit de chercher ses racines dans $\C$.`,
 R9e:R`C'est seulement du vocabulaire, à reconnaître sans l'apprendre par cœur. Les noms viennent de la géométrie : « quadratique » vient du carré et « cubique » du cube. L'arité compte les lettres différentes : dans $X^2+3XYZ+5X^2Y$, il y a $X$, $Y$ et $Z$, donc trois indéterminées.`,
@@ -349,33 +407,9 @@ R30e:R`Le coefficient dominant est le dernier coefficient non nul. Dans le polyn
 R32e:R`Si $P=\lambda$ avec $\lambda\neq0$, le seul coefficient non nul est $a_0$ : le plus grand indice est $0$, donc $\deg(P)=0$. À l'inverse, si $\deg(P)=0$, il ne reste que $a_0$, et $a_0\neq0$.<p>Les mots « non nuls » sont importants : le polynôme constant $0$ a pour degré $-\infty$, pas $0$.`,
 R35e:R`Deux polynômes égaux ont les mêmes coefficients, donc le même dernier coefficient non nul, donc le même degré. L'inverse est faux : $X^2+1$ et $X^2+3$ ont le même degré sans être égaux.<p>On s'en sert surtout à l'envers : si les degrés sont différents, les polynômes sont différents. C'est un moyen rapide de prouver qu'une égalité est impossible.`,
 x31:R`Dans $7X^3+2X^2-X+5$, la plus grande puissance qui a un coefficient non nul est $X^3$ : le degré est $3$, et le nombre devant est $7$. Dans $X^2+3X-1$, la plus grande puissance est $X^2$, et le nombre devant est $1$, qu'on n'écrit pas : le polynôme est unitaire.`
-};
+});
 for(const k in TX)delete AN[k];
 // Tri : on retire les exemples qui répètent le calcul général
 for(const k of["pR16","pR36","R46","R16","R40e"])delete AN[k];
 AN.R37=AN.R37.slice(0,3);AN.R135=AN.R135.slice(0,6);AN.R111=AN.R111.slice(0,-1);AN.R38=AN.R38.slice(0,3);AN.R140=[...AN.R140.slice(0,6),AN.R140.at(-1)];AN.R6=null;delete AN.R6;delete AN.R33e;delete AN.R28;delete AN.R4;
 for(const k of Object.keys(W))if(!["R36","R135"].includes(k))delete W[k];
-// ---- Écriture des parties 1.js à 8.js ----
-// t : texte ; l : énoncé morceau par morceau ; g : raisonnement ligne par ligne ; v : images animées ; h : indice ; p : indice de la preuve
-const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=o.v};
-const COURS=o=>{for(const r in o){pose(r,o[r]);if(o[r].h)H[r]=o[r].h;if(o[r].p)HP[r]=o[r].p}};
-const EXEMPLES=o=>{for(const r in o){pose("x"+r.slice(1),o[r]);if(o[r].q)EXQ[r]=o[r].q;if(o[r].h)HX[r]=o[r].h}};
-const METHODES=o=>{for(const r in o){pose("m"+r.slice(1),o[r]);if(o[r].ex)ML[r]=o[r].ex;if(o[r].h)HM[r]=o[r].h}};
-const mono=(c,k)=>{const a=Array(k+1).fill(0);a[k]=c;return pf(a)};
-// Division posée, terme par terme (coefficients par degré croissant, diviseur unitaire)
-function divi(a,b){const n=dg(a),m=dg(b),F=[],q=Array(n-m+1).fill(0),L=(t,p,k)=>[t,...p.slice(0,n+1).reverse().map((c,i)=>c?[`$${mono(c,n-i)}$`,k||""]:["$0$","h"])];
-let r=[...a],R=[L("$A$",r)];F.push({v:tl(R),t:`On range les termes par puissances décroissantes, avec un $0$ quand une puissance manque. On divise par $B=${pf(b)}$, dont le terme dominant est $${mono(1,m)}$.`});
-while(dg(r)>=m){const d=dg(r),c=r[d],s=Array(n+1).fill(0);b.forEach((x,i)=>s[i+d-m]=x*c);q[d-m]=c;const r2=r.map((x,i)=>x-s[i]);
-R=[L("",r).map((c,i)=>i==n-d+1?[c[0],"on"]:c),L("$-$",s,"new was"),L("$=$",r2,"new")];
-F.push({v:tl(R)+`<p>Quotient pour l'instant : ${km(pf(q))}</p>`,t:`Le terme dominant est $${mono(c,d)}$. Par quoi multiplier $${mono(1,m)}$ pour l'obtenir ? Par $${mono(c,d-m)}$. On multiplie **tout** $B$ par $${mono(c,d-m)}$, puis on soustrait : le terme en $${mono(1,d)}$ disparaît.`});r=r2}
-F.push({v:fa([["Q="+pf(q),"on new"],["R="+pf(r),"on new"]]),t:(dg(r)<0?"Il ne reste rien : le reste est nul.":`Il reste $${pf(r)}$, de degré ${dg(r)}, plus petit que ${m} : on s'arrête.`)+`\\[${pf(a)}=(${pf(b)})(${pf(q)})${dg(r)<0?"":`+(${pf(r)})`}\\]`});return F}
-// Tableau de Horner, colonne par colonne (coefficients par degré décroissant)
-function horner(a,x){const n=a.length,F=[],s=[a[0]],c=k=>Array(n).fill("").map((_,i)=>k[i]===undefined||k[i]===""?"":`$${k[i]}$`);const px=par(x);
-F.push({v:tl([["$P$",...c(a)],["",...c([])],["",[`$${a[0]}$`,"on new"],...c([]).slice(1)]]),t:`Première ligne : les coefficients, du plus haut degré au plus petit, sans oublier les $0$. On descend le premier, $${a[0]}$, tel quel.`});const p=[""];
-for(let i=1;i<n;i++){const y=s[i-1]*x;p.push(y);s.push(a[i]+y);F.push({v:tl([["$P$",...c(a)],[`$\\times ${px}$`,...c(p).map((z,k)=>k==i?[z,"on new"]:k?z:"")],["",...c(s).map((z,k)=>k==i?[z,"on new"]:[z,k<i?"was":""])]]),t:`On multiplie le dernier résultat par $${x}$ : $${par(s[i-1])}\\times${px}=${y}$. On l'écrit sous $${a[i]}$, puis on additionne : $${a[i]}+${par(y)}=${s[i]}$.`})}
-const q=s.slice(0,-1).reverse();F.push({v:tl([["$P$",...c(a)],[`$\\times ${px}$`,...c(p)],["",...s.map((z,k)=>[`$${z}$`,k==n-1?"on new":"was"])]]),t:`Le dernier nombre est la valeur cherchée : $P(${x})=${s[n-1]}$. Les autres sont les coefficients du quotient par $X${x<0?"+":"-"}${Math.abs(x)}$ : \\[P=(X${x<0?"+":"-"}${Math.abs(x)})(${pf(q)})${s[n-1]?(s[n-1]<0?"":"+")+s[n-1]:""}\\]`});return F}
-// Courbes avec points marqués : cb([[f,couleur]],[[x,y,nom]],{x:[a,b],y:[c,d]})
-function cb(fs,pts=[],{x:[a,b]=[-3,3],y:[c,d]=[-4,4],lab="Courbe"}={}){const X0=x=>(x-a)/(b-a)*560,Y0=y=>(d-y)/(d-c)*250;let g="";for(let i=Math.ceil(a);i<=b;i++)g+=`M${X0(i)} ${Y0(0)-4}v8`;
-return`<svg class="gr" viewBox="0 0 560 250" role="img" aria-label="${lab}"><path d="M0 ${Y0(0)}H560${a<0&&b>0?`M${X0(0)} 0V250`:""}${g}" stroke="var(--mut)" fill="none"/>${fs.map(([f,k="var(--red)",e])=>{let p="",on=0;for(let i=0;i<=280;i++){const x=a+(b-a)*i/280,y=f(x);if(!isFinite(y)||y>d+3*(d-c)||y<c-3*(d-c)){on=0;continue}p+=(on?"L":"M")+X0(x).toFixed(1)+" "+Y0(y).toFixed(1);on=1}return`<path d="${p}" fill="none" stroke="${k}" stroke-width="3" ${e?'stroke-dasharray="7 6"':""}/>`}).join("")}${pts.map(([x,y,n])=>`<g class="new"><circle cx="${X0(x)}" cy="${Y0(y)}" r="8" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/>${n?`<text x="${Math.min(X0(x)+12,470)}" y="${Y0(y)-12}">${n}</text>`:""}</g>`).join("")}</svg>`}
-// Plan complexe : plan([[re,im,nom,classe]],{cercle:1})
-function plan(pts,{cercle=1,axe=0,e=1.6}={}){const X0=x=>160+x*100/e*1.5,Y0=y=>150-y*100/e*1.5;return`<svg class="gr" style="max-width:320px" viewBox="0 0 320 300" role="img" aria-label="Plan complexe"><path d="M0 150H320M160 0V300" stroke="var(--mut)"/>${cercle?`<circle cx="160" cy="150" r="${150/e*cercle}" fill="none" stroke="var(--line)" stroke-width="2"/>`:""}${pts.map(([x,y,n,k])=>`<g class="${k?"new":""}">${axe&&k&&y?`<path d="M${X0(x)} ${Y0(y)}V${Y0(-y)}" stroke="var(--red)" stroke-dasharray="5 5"/>`:""}<circle cx="${X0(x)}" cy="${Y0(y)}" r="8" fill="${k?"#e08a00":"var(--mut)"}" stroke="var(--bg)" stroke-width="2"/><text style="font-size:19px" x="${X0(x)+(x<-.3?-14:12)}" y="${Y0(y)+(y<0?24:-11)}" text-anchor="${x<-.3?"end":"start"}">${n.replace(/\^\((.*?)\)/,'<tspan dy="-8" style="font-size:14px">$1</tspan>')}</text></g>`).join("")}</svg>`}

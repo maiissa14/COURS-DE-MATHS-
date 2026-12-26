@@ -2,8 +2,8 @@
 
 Parle français, simplement : l'utilisatrice n'est pas développeuse. Prends les décisions techniques toi-même.
 
-- **« Ajoute le cours … », « continue les révisions », flashcards, exercices, animations :** suis `prompts/5_revisions.md`, en entier, avant d'écrire quoi que ce soit.
-- **Écrire un nouveau cours en LaTeX :** suis `prompts/PILOTE_COORDINATEUR.md`.
+- **Site de révision** (« Ajoute le cours … aux révisions », explications, flashcards, animations, exercices) : suis `revisions/PROMPT.md`, et rien dans `prompts/`.
+- **Écrire un cours en LaTeX :** suis `prompts/PILOTE_COORDINATEUR.md`, et rien dans `revisions/`.
 - Un agent lancé avec un autre fichier de `prompts/` suit ce fichier, pas celui-ci.
 - Ne modifie jamais les fichiers `cours/*/latex/` pour les révisions.
 - Le site est public : montre un aperçu et demande l'accord avant d'envoyer sur `main`.
