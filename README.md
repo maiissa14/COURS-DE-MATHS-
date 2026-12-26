@@ -2,7 +2,7 @@
 
 ## [Ouvrir la bibliothèque](https://maiissa14.github.io/CoursMaths/)
 
-Des cours de mathématiques approfondis, rangés sur des étagères en 3D, que l'on feuillette comme de vrais livres.
+Des cours de mathématiques approfondis, rangés par matière sur une étagère en 3D, que l'on feuillette comme de vrais livres.
 Rien à installer, et le site est en lecture seule.
 
 ## En bref
@@ -90,7 +90,7 @@ Plutôt qu'une liste de fichiers, j'ai voulu une bibliothèque interactive. Ajou
 
 ## Les cours
 
-| Cours sur les étagères | Pages |
+| Cours en ligne | Pages |
 |---|---|
 | Arithmétique | 65 |
 
@@ -109,7 +109,7 @@ Les prochains chapitres sont suivis dans la [liste d'avancement](systeme/suivi%2
 | Dossier | Contenu |
 |---|---|
 | `sources/` | Documents de départ, un dossier par chapitre |
-| `bibliotheque/` | PDF publiés, un dossier par étagère |
+| `bibliotheque/` | PDF publiés, un dossier par matière |
 | `cours/` | Cours rédigés en LaTeX |
 | `prompts/` | Consignes des agents |
 | `systeme/` | Programmes, programmes officiels, site de la bibliothèque |
@@ -117,19 +117,19 @@ Les prochains chapitres sont suivis dans la [liste d'avancement](systeme/suivi%2
 ## Gérer la bibliothèque
 
 
-Tout se passe dans le dossier [`bibliotheque/`](bibliotheque/) : **un dossier est une étagère, un PDF est un livre** dont le titre est le nom du fichier.
+Tout se passe dans le dossier [`bibliotheque/`](bibliotheque/) : **un dossier est une matière, un PDF est un livre** dont le titre est le nom du fichier. Les livres se suivent sur une seule étagère ; au pied de chaque tranche, un ruban de couleur et un emblème indiquent la matière.
 
 | Pour | Sur GitHub |
 |---|---|
-| Ajouter un cours | Ouvrir le dossier de l'étagère, puis **Add file → Upload files** |
+| Ajouter un cours | Ouvrir le dossier de la matière, puis **Add file → Upload files** |
 | Mettre à jour un cours | Déposer le nouveau PDF au même endroit avec **exactement le même nom** |
 | Retirer un cours | Ouvrir le PDF, puis **··· → Delete file** |
-| Créer une étagère | Dans `bibliotheque/`, **Add file → Create new file**, et taper `Topologie/.gitkeep` |
-| Supprimer une étagère | Ouvrir son dossier, puis **··· → Delete directory** |
-| Renommer une étagère | Créer la nouvelle, y redéposer les PDF, supprimer l'ancienne |
+| Créer une matière | Dans `bibliotheque/`, **Add file → Create new file**, et taper `Topologie/.gitkeep` |
+| Supprimer une matière | Ouvrir son dossier, puis **··· → Delete directory** |
+| Renommer une matière | Créer la nouvelle, y redéposer les PDF, supprimer l'ancienne |
 | Changer le titre ou le nom affiché | Modifier `bibliotheque/titre.txt` (ligne 1 : titre, ligne 2 : nom) |
 
-Les étagères sont classées par ordre alphabétique. Pour choisir l'ordre, numéroter les dossiers (`1 - Analyse`, `2 - Algèbre`) : le numéro ne s'affiche pas. Le navigateur limite chaque fichier déposé à 25 Mo.
+Le numéro devant le nom du dossier (`2 - Analyse`, `4 - Algèbre`) fixe l'ordre des matières et ne s'affiche pas ; les dossiers sans numéro viennent à la fin. Un cours sans matière choisie dans `systeme/outils/rangement.txt` arrive dans « Nouveaux cours ». Les couleurs et les emblèmes sont dans `systeme/site/js/matieres.js` ; un dossier qui n'y est pas garde un ornement ordinaire. Le navigateur limite chaque fichier déposé à 25 Mo.
 
 Après validation (**Commit changes**) sur la branche `main`, le site se met à jour en quelques minutes (onglet **Actions**).
 

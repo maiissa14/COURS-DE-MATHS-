@@ -756,7 +756,7 @@ class App {
 
   onRowChange(row) {
     this.titles.set(row.entries.map((e) => e.meta));
-    this.ui.setShelfName && this.ui.setShelfName(this.shelf.mode === 'case' ? row.label : null);
+    if (!row.entries.length) this.ui.setShelfName('');
   }
 
   sortedMetas() {
@@ -776,6 +776,7 @@ class App {
     clearTimeout(this.paperPrepT);
     const type = this.paperFor(entry.meta).type;
     this.paperPrepT = setTimeout(() => this.shared.paper.prepare(type), 2500);
+    this.ui.setShelfName(entry.meta.shelfName);
     if (this.theme === 'color') this.setTheme(entry.look);
   }
 

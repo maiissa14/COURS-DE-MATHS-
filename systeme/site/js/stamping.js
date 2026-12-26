@@ -7,6 +7,7 @@
 
 import * as THREE from 'three';
 import { clamp, hash01 } from './anim.js';
+import { matiereDe } from './matieres.js';
 import { luminance, hexToRgb, FONTS } from './textures.js';
 
 const TAU = Math.PI * 2;
@@ -590,11 +591,31 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
     x.restore();
   };
   coat(x, FOIL);
+  const matiere = matiereDe(meta.shelfName);
   const small = Math.min(0.5 * k, flat * 0.27);
   let from = lines(0.62 * k, 1) + 0.62 * k;
-  let to = lines(H - 0.62 * k, -1);
-  device(to - 0.5 * k - small, small);
-  to -= 0.5 * k + 2 * small + 0.62 * k;
+  let to;
+  if (matiere) {
+    // au pied : un mince ruban de la couleur de la matière entre deux filets, et son emblème au-dessus
+    const r = Math.min(0.68 * k, flat * 0.36);
+    const bas = H - 0.7 * k;
+    const h = 0.42 * k;
+    coat(x, LABEL);
+    x.fillRect(0, bas - h, arc, h);
+    coat(x, FOIL);
+    x.fillRect(0, bas, arc, 0.05 * k);
+    x.fillRect(0, bas - h - 0.05 * k, arc, 0.05 * k);
+    x.save();
+    x.translate(mid, bas - h - 0.55 * k - r);
+    x.scale(r, r);
+    matiere.dessin(x);
+    x.restore();
+    to = bas - h - 0.55 * k - 2 * r - 0.62 * k;
+  } else {
+    to = lines(H - 0.62 * k, -1);
+    device(to - 0.5 * k - small, small);
+    to -= 0.5 * k + 2 * small + 0.62 * k;
+  }
 
   if (style === 'sans') {
     // compartments between double lines, as on a tooled leather spine: a device, author and title, a device
@@ -612,34 +633,26 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
   const [main, rest] = titleParts(meta.title);
   const who = names(meta.author);
   const tall = Math.min(0.98 * k, (flat * 0.6) / 0.69); // capitals no taller than the flat of the spine takes
-  const text = Math.min(1.02 * k, (flat * 0.78) / 0.95);
   const aSize = Math.min(0.72 * k, (flat * 0.42) / 0.47);
 
   /** The title as it fits into `room`: [{ text, face, size, y }], and how long it gets. */
   const setTitle = (room) => {
-    const caps = capitals(main);
-    const full = rest ? `${main}: ${rest}` : main;
-    const out = (rows) => ({ rows, long: Math.max(...rows.map((r) => width(x, r.text, r.face, r.size))) });
-    // capitals, with what follows them in italics (beside them, or under them on a thick spine)
-    if (rest) {
-      const w = width(x, caps, 'caps', tall);
-      const wr = width(x, rest, 'italic', tall * 0.8);
-      const next = w + tall * 0.7;
-      if (next + wr <= room) return { rows: [{ text: caps, face: 'caps', size: tall, y: 0, dx: 0 }, { text: rest, face: 'italic', size: tall * 0.8, y: 0, dx: next }], long: next + wr };
-      const s = tall * 0.86;
-      if (flat > s * 2.5 && w * 0.86 <= room && width(x, rest, 'italic', s * 0.8) <= room) return out([{ text: caps, face: 'caps', size: s, y: -s * 0.57 }, { text: rest, face: 'italic', size: s * 0.8, y: s * 0.52 }]);
-      for (const k of [1, 0.86, 0.74]) if (width(x, full, 'roman', text * k) <= room) return out([{ text: full, face: 'roman', size: text * k, y: 0 }]);
-    }
-    // the title alone: capitals, then upper and lower case, then in two lines, and smaller only after that
-    for (const s of [1, 0.88]) if (width(x, caps, 'caps', tall * s) <= room) return out([{ text: caps, face: 'caps', size: tall * s, y: 0 }]);
-    for (const s of [1, 0.86, 0.74]) if (width(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
-    const size = text * 0.76;
-    if (flat > size * 2.3) {
-      const two = evenly(x, main, 'roman', 2);
-      if (two.every((t) => width(x, t, 'roman', size) <= room)) return out(two.map((t, i) => ({ text: t, face: 'roman', size, y: (i - (two.length - 1) / 2) * size * 1.08 })));
-    }
-    for (const s of [0.66, 0.58]) if (width(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
-    return out([{ text: cut(x, main, 'roman', text * 0.58, room), face: 'roman', size: text * 0.58, y: 0 }]);
+    // toujours en capitales : un peu plus petites si le titre est long, sur deux lignes si la tranche est assez large,
+    // sinon plus petites encore
+    const caps = capitals(rest ? `${main}: ${rest}` : main);
+    const two = evenly(x, caps, 'caps', 2);
+    const set = (texts, s) => {
+      const size = tall * s;
+      const long = Math.max(...texts.map((t) => width(x, t, 'caps', size)));
+      if (long > room || (texts.length > 1 && flat < size * 3)) return null;
+      return { rows: texts.map((t, i) => ({ text: t, face: 'caps', size, y: (i - (texts.length - 1) / 2) * size * 1.12 })), long };
+    };
+    for (const [texts, sizes] of [[[caps], [1, 0.92, 0.84, 0.76, 0.7]], [two, [0.8, 0.72, 0.66]], [[caps], [0.64, 0.58, 0.52]], [two, [0.6, 0.54]], [[caps], [0.46]]])
+      for (const s of sizes) {
+        const T = set(texts, s);
+        if (T) return T;
+      }
+    return set([cut(x, caps, 'caps', tall * 0.46, room)], 0.46) || { rows: [], long: 0 };
   };
   const put = (T, at) => {
     for (const r of T.rows) write(x, r.text, r.face, r.size, r.dx === undefined ? at + T.long / 2 : at + r.dx, r.y, r.dx === undefined ? 0.5 : 0);
@@ -685,7 +698,7 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
     put(T, a + (to - a - T.long) / 2);
   }
   x.restore();
-  return stamped(x, { cloth: look.cloth, foil: label ? GOLD : foilOf(look), label }, aniso);
+  return stamped(x, { cloth: look.cloth, foil: label ? GOLD : foilOf(look), label: label || (matiere && matiere.couleur) }, aniso);
 }
 
 // ------------------------------------------------------------------ the cover

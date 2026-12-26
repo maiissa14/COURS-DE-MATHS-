@@ -4,12 +4,11 @@
 //          'author'  sections by author's surname; authors with a single book share their letter's section
 //          'letter'  sections by the title's first letter
 //          'status'  reading now · not started · finished
-//          'shelves' your own shelves, stacked as a bookcase (one shelf per book)
+//          'shelves' your own shelves (here the subjects), one after the other on one shelf
 //   order  'added' · 'recent' · 'title' · 'author' · 'colour' · 'size' · 'progress' · 'marked' · 'manual'
 //
-// The first four give one row with sections (labels on the shelf's edge); 'shelves' gives a bookcase, a row
-// per shelf, each shelf in its own sections if its books carry one (an added folder's subfolders). The order
-// applies inside each section or shelf. Your shelves themselves are kept here too
+// The first four give one row with sections (labels on the shelf's edge); 'shelves' gives one row too, the books
+// of each shelf together, with no gap or label between shelves. The order applies inside each section or shelf. Your shelves themselves are kept here too
 // (names and order in localStorage; each book carries its shelf's id and name, so a book always finds its
 // shelf again).
 
@@ -174,10 +173,10 @@ export function newShelfId() {
 export function layout(metas, { group = 'none', order = 'added', reverse = false, shelves = [], marks = new Map() } = {}) {
   const sort = (list) => sortBooks(list, order, reverse, marks);
   if (group === 'shelves') {
-    const rows = shelves.map((s) => shelfRow(s, metas.filter((m) => m.shelf === s.id), sort));
+    // une seule étagère : les matières se suivent, chacune reconnaissable au pied de ses tranches (matieres.js)
+    const on = shelves.flatMap((s) => shelfRow(s, metas.filter((m) => m.shelf === s.id), sort).metas);
     const loose = metas.filter((m) => !m.shelf || !shelves.some((s) => s.id === m.shelf));
-    if (loose.length || !rows.length) rows.push({ key: 'shelf:none', shelfId: null, label: shelves.length ? 'Not on a shelf' : 'All books', metas: sort(loose) });
-    return { mode: 'case', rows };
+    return { mode: 'row', rows: [{ key: 'all', label: '', metas: [...on, ...sort(loose)], sections: null }] };
   }
   if (group === 'none') return { mode: 'row', rows: [{ key: 'all', label: '', metas: sort(metas), sections: null }] };
 

@@ -88,6 +88,13 @@ def rangement():
     return r
 
 
+def dossier(etagere):
+    """Le dossier de la matière, qu'il porte un numéro d'ordre ou non (« 4 - Algèbre » pour « Algèbre »)."""
+    nom = lambda s: re.sub(r'^\d+\s*[-_.)]\s*', '', nfc(s)).strip().lower()
+    biblio = ROOT / 'bibliotheque'
+    return next((d for d in sorted(biblio.iterdir()) if d.is_dir() and nom(d.name) == nom(etagere)), biblio / etagere)
+
+
 def main():
     cours, publier = choisir()
     print('Publication' if publier else 'Essai, rien ne sera publié', ':', ', '.join(c.name for c in cours))
@@ -112,10 +119,10 @@ def main():
             continue
         print(f'{d.name} : PDF fabriqué ({(sortie / f"{titre}.pdf").stat().st_size // 1024} Ko)')
         if publier:
-            cible = ROOT / 'bibliotheque' / etagere
+            cible = dossier(etagere)
             cible.mkdir(parents=True, exist_ok=True)
             shutil.copy(sortie / f'{titre}.pdf', cible / f'{titre}.pdf')
-            noter(d, f'PDF publié : bibliotheque/{etagere}/{titre}.pdf')
+            noter(d, f'PDF publié : bibliotheque/{cible.name}/{titre}.pdf')
     if echecs:
         sys.exit('Échec : ' + ', '.join(echecs))
 

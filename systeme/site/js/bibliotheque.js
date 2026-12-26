@@ -76,6 +76,15 @@ export async function syncCatalogue(app) {
   }
 
   const wanted = catalogue.shelves.flatMap((s) => s.books.map((b) => ({ ...b, shelf: s })));
+  // un PDF rangé dans un autre dossier reste le même livre : on le reconnaît à son contenu
+  const sources = new Set(wanted.map((b) => b.source));
+  for (const b of wanted) {
+    if (stored.has(b.source)) continue;
+    const moved = [...stored.values()].find((m) => m.hash === b.hash && !sources.has(m.source));
+    if (!moved) continue;
+    stored.delete(moved.source);
+    stored.set(b.source, moved);
+  }
   const failed = [];
   etagere(wanted.length, 0);
   for (let i = 0; i < wanted.length; i++) {
@@ -83,7 +92,7 @@ export async function syncCatalogue(app) {
     const old = stored.get(b.source);
     stored.delete(b.source);
     etagere(wanted.length, i / wanted.length);
-    const place = { shelf: shelfId(b.shelf.folder), shelfName: b.shelf.name, order: (i + 1) * 1024, title: b.title, url: b.url };
+    const place = { shelf: shelfId(b.shelf.folder), shelfName: b.shelf.name, order: (i + 1) * 1024, title: b.title, url: b.url, source: b.source };
     if (old && old.hash === b.hash) {
       if (Object.entries(place).some(([k, v]) => old[k] !== v)) await store.putBook(Object.assign(old, place));
       continue;

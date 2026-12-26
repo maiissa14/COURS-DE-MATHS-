@@ -4,6 +4,7 @@
 
 import { ICON, setIcon, nameIt } from './icons.js';
 import { clamp } from './anim.js';
+import { emblemeUrl, matiereDe } from './matieres.js';
 import { pageOf } from './leaves.js';
 import { $, esc, fill, typing } from './ui-common.js';
 import { RoomUI } from './ui-room.js';
@@ -158,7 +159,7 @@ export class UI {
   }
 
   // ------------------------------------------------------------------ the bar
-  /** In a bookcase, the name of the shelf you are at stands in the bar. */
+  /** The subject of the book you are at stands in the bar, with its emblem. */
   setShelfName(name) {
     this.shelfName = name || '';
     this.syncName();
@@ -168,6 +169,9 @@ export class UI {
     const m = this.reading && this.app.reader.meta;
     const name = m ? m.title : this.reading ? '' : this.shelfName;
     $('bar-name').textContent = name || '';
+    const matiere = this.reading ? null : matiereDe(name);
+    $('bar-name').style.setProperty('--embleme', matiere ? `url(${emblemeUrl(matiere)})` : 'none');
+    $('bar-name').classList.toggle('matiere', !!matiere);
     $('bar-name').hidden = !name;
     this.syncFinder();
     $('type-btn').hidden = !(m && m.text);

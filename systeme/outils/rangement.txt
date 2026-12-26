@@ -1,4 +1,6 @@
-# Où ranger le PDF de chaque cours : dossier du cours | étagère | titre du livre
-arithmétique | Algèbre linéaire | Arithmetique
-systèmes_linéaires_et_calcul_matriciel | Algèbre linéaire | Systèmes linéaires et calcul matriciel
-géométrie_plane_et_de_l'espace | Géométrie | Géométrie plane et de l'espace
+# Où ranger le PDF de chaque cours : dossier du cours | matière (sans le numéro) | titre du livre
+# Un cours absent de cette liste va dans « Nouveaux cours ».
+arithmétique | Algèbre | Arithmetique
+systèmes_linéaires_et_calcul_matriciel | Algèbre | Systèmes linéaires et calcul matriciel
+géométrie_plane_et_de_l'espace | Géométrie et courbes | Géométrie plane et de l'espace
+polynômes | Algèbre | Polynômes

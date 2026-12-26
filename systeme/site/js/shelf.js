@@ -135,6 +135,10 @@ export class Shelf {
           e = this.buildEntry(meta);
           this.all.set(meta.id, e);
         }
+        // sa matière ou son titre a changé : la tranche se refait (refreshEntry)
+        const spine = `${meta.shelfName || ''}|${meta.title}`;
+        if (e.spine && e.spine !== spine) this.refreshEntry(meta);
+        e.spine = spine;
         e.meta = meta;
         keep.add(meta.id);
         this.syncMarkers(e);
