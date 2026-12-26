@@ -38,123 +38,13 @@ b_{k,1} & & b_{k,j} & & b_{k,q} \\
 b_{p,1} & \dots & \boxed{b_{p,j}} & \dots & b_{p,q}
 \end{pmatrix}
 \]
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p5-3.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.00469cm,y=-0.00469cm,font=\tiny,every node/.style={inner sep=0pt},every node/.append style={scale=.66}]
-\fill (40,68) .. controls (4.09,149) and (4.09,311) .. (40,392) .. controls (9.41,311) and (9.41,149) .. cycle;
-\fill (407,68) .. controls (425.09,149) and (425.09,311) .. (407,392) .. controls (419.77,311) and (419.77,149) .. cycle;
-\fill (659,68) .. controls (623.09,149) and (623.09,311) .. (659,392) .. controls (628.41,311) and (628.41,149) .. cycle;
-\fill (1023,68) .. controls (1041.09,149) and (1041.09,311) .. (1023,392) .. controls (1035.77,311) and (1035.77,149) .. cycle;
-\node at (57,86) {$a_{1,1}$};
-\node at (222,86) {$a_{1,k}$};
-\node at (387,86) {$a_{1,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (100,82)--(178,82);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (265,82)--(343,82);
-\node at (57,227) {$a_{i,1}$};
-\node at (222,227) {$a_{i,k}$};
-\node at (387,227) {$a_{i,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (100,223)--(178,223);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (265,223)--(343,223);
-\node at (57,349) {$a_{n,1}$};
-\node at (222,349) {$a_{n,k}$};
-\node at (387,349) {$a_{n,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (105,345)--(166,345);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (270,345)--(331,345);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (57,115)--(57,195);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (57,260)--(57,318);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (387,115)--(387,195);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (387,260)--(387,318);
-\draw[rounded corners=3pt] (26,203) rectangle (420,255);
-\draw[rounded corners=3pt] (758,173) rectangle (946,271);
-\node at (851,222) {$\displaystyle\sum_{k=1}^{p}a_{i,k}b_{k,j}$};
-\draw[->,>=stealth,thick] (470,228)--(732,228);
-\draw[->,>=stealth,thick] (844,5)--(844,159);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p5-3.jpg}\end{center}
 \begin{center}\textit{La ligne $i$ de $A$ donne le coefficient $(i,j)$ du produit $AB$.}\end{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p5-3.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.00469cm,y=-0.00469cm,font=\tiny,every node/.style={inner sep=0pt},every node/.append style={scale=.66}]
-\fill (40,68) .. controls (4.09,149) and (4.09,311) .. (40,392) .. controls (9.41,311) and (9.41,149) .. cycle;
-\fill (407,68) .. controls (425.09,149) and (425.09,311) .. (407,392) .. controls (419.77,311) and (419.77,149) .. cycle;
-\fill (659,68) .. controls (623.09,149) and (623.09,311) .. (659,392) .. controls (628.41,311) and (628.41,149) .. cycle;
-\fill (1023,68) .. controls (1041.09,149) and (1041.09,311) .. (1023,392) .. controls (1035.77,311) and (1035.77,149) .. cycle;
-\node at (57,86) {$a_{1,1}$};
-\node at (222,86) {$a_{1,k}$};
-\node at (387,86) {$a_{1,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (100,82)--(178,82);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (265,82)--(343,82);
-\node at (57,227) {$a_{i,1}$};
-\node at (222,227) {$a_{i,k}$};
-\node at (387,227) {$a_{i,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (100,223)--(178,223);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (265,223)--(343,223);
-\node at (57,349) {$a_{n,1}$};
-\node at (222,349) {$a_{n,k}$};
-\node at (387,349) {$a_{n,p}$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (105,345)--(166,345);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (270,345)--(331,345);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (57,115)--(57,195);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (57,260)--(57,318);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (387,115)--(387,195);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (387,260)--(387,318);
-\draw[rounded corners=3pt] (26,203) rectangle (420,255);
-\draw[rounded corners=3pt] (758,173) rectangle (946,271);
-\node at (851,222) {$\displaystyle\sum_{k=1}^{p}a_{i,k}b_{k,j}$};
-\draw[->,>=stealth,thick] (470,228)--(732,228);
-\draw[->,>=stealth,thick] (844,5)--(844,159);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p5-3.jpg}\end{center}
 \begin{center}\textit{Coefficient $(i,j)$ du produit $AB$, avec la ligne $i$ de $A$ encadrée.}\end{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-1-p5-1.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01208cm,y=-0.01208cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (52,22) .. controls (1.46,75.5) and (1.46,182.5) .. (52,236) .. controls (9.44,182.5) and (9.44,75.5) .. cycle;
-\fill (290,22) .. controls (315.46,75.5) and (315.46,182.5) .. (290,236) .. controls (307.48,182.5) and (307.48,75.5) .. cycle;
-\node at (86,37) {$b_{1,1}$};
-\node at (86,218) {$b_{p,1}$};
-\node at (170,37) {$b_{1,j}$};
-\node at (170,218) {$b_{p,j}$};
-\node at (253,37) {$b_{1,q}$};
-\node at (253,218) {$b_{p,q}$};
-\node at (87,130) {$\vdots$};
-\node at (253,130) {$\vdots$};
-\node at (171,84) {$\vdots$};
-\node at (171,184) {$\vdots$};
-\node at (170,139) {$b_{k,j}$};
-\draw[dashed] (133,13) rectangle (200,244);
-\draw[->,>=latex,thick] (172,252)--(172,315);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-1-p5-1.jpg}\end{center}
 \begin{center}\textit{La colonne $j$ de la matrice $B$.}\end{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-1-p5-2.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.00686cm,y=-0.00686cm,font=\scriptsize,every node/.style={inner sep=0pt}]
-\fill (52,18) .. controls (6.78,69) and (6.78,171) .. (52,222) .. controls (13.43,171) and (13.43,69) .. cycle;
-\fill (294,18) .. controls (316.78,69) and (316.78,171) .. (294,222) .. controls (310.13,171) and (310.13,69) .. cycle;
-\fill (444,18) .. controls (398.78,69) and (398.78,171) .. (444,222) .. controls (405.43,171) and (405.43,69) .. cycle;
-\fill (691,18) .. controls (713.78,69) and (713.78,171) .. (691,222) .. controls (707.13,171) and (707.13,69) .. cycle;
-\node at (85,25) {$a_{1,1}$};
-\node at (172,25) {$\cdots$};
-\node at (261,25) {$a_{1,p}$};
-\node at (484,25) {$c_{1,1}$};
-\node at (650,25) {$c_{1,q}$};
-\node at (85,209) {$a_{n,1}$};
-\node at (172,209) {$\cdots$};
-\node at (261,209) {$a_{n,p}$};
-\node at (484,209) {$c_{n,1}$};
-\node at (650,209) {$c_{n,q}$};
-\node at (86,117) {$a_{i,1}$};
-\node at (132,117) {$\cdots$};
-\node at (175,117) {$a_{i,k}$};
-\node at (217,117) {$\cdots$};
-\node at (261,117) {$a_{i,p}$};
-\node at (567,117) {$c_{i,j}$};
-\draw[dashed] (14,84) rectangle (332,151);
-\draw[dashed] (532,83) rectangle (598,150);
-\draw[->,>=latex,thick] (343,117)--(407,117);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-1-p5-2.jpg}\end{center}
 \begin{center}\textit{La ligne $i$ de $A$ et le coefficient $c_{i,j}$ du produit $C = AB$.}\end{center}
 
 % [R44]

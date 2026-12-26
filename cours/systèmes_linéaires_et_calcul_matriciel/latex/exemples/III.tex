@@ -30,42 +30,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$ et $i,j\in\intn{1}{n}$ avec $i\neq j$. Notons $
 
 Le produit $PA$ n'est autre que la matrice $A$ à laquelle on a fait subir l'opération élémentaire $L_i\leftrightarrow L_j$ (voir~\ref{e:R89}).
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-1.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01164cm,y=-0.01164cm,font=\scriptsize,every node/.style={inner sep=0pt},bl/.style={draw={rgb,255:red,74;green,110;blue,158}}]
-\fill (67,6) .. controls (48.38,71.75) and (48.38,203.25) .. (67,269) .. controls (53.035,203.25) and (53.035,71.75) .. cycle;
-\fill (403,6) .. controls (412.38,71.75) and (412.38,203.25) .. (403,269) .. controls (407.725,203.25) and (407.725,71.75) .. cycle;
-\draw[dashed,bl] (172,12)--(172,81);
-\draw[dashed,bl] (172,101)--(172,176);
-\draw[dashed,bl] (172,196)--(172,265);
-\draw[dashed,bl] (298,12)--(298,81);
-\draw[dashed,bl] (298,101)--(298,176);
-\draw[dashed,bl] (298,196)--(298,265);
-\draw[dashed,bl] (93,90)--(163,90);
-\draw[dashed,bl] (182,90)--(289,90);
-\draw[dashed,bl] (307,90)--(397,90);
-\draw[dashed,bl] (93,185)--(163,185);
-\draw[dashed,bl] (182,185)--(289,185);
-\draw[dashed,bl] (307,185)--(397,185);
-\node at (77,28) {$1$};
-\node at (140,68) {$1$};
-\node at (172,90) {$0$};
-\node at (298,90) {$1$};
-\node at (203,115) {$1$};
-\node at (265,162) {$1$};
-\node at (172,185) {$1$};
-\node at (298,185) {$0$};
-\node at (328,209) {$1$};
-\node at (392,249) {$1$};
-\node at (109,46) {$\ddots$};
-\node at (235,134) {$\ddots$};
-\node at (361,227) {$\ddots$};
-\draw[->,>=stealth,bl] (30,90)--(77,90);
-\draw[->,>=stealth,bl] (30,185)--(77,185);
-\node[text={rgb,255:red,74;green,110;blue,158}] at (14,90) {$i$};
-\node[text={rgb,255:red,74;green,110;blue,158}] at (14,185) {$j$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-1.jpg}\end{center}
 \begin{center}\textit{Matrice de permutation : les lignes $i$ et $j$ sont échangées.}\end{center}
 
 À présent, si on choisit $i$ et $j$ dans $\intn{1}{p}$ et non dans $\intn{1}{n}$, et si on note $P$ la matrice obtenue par application de l'opération élémentaire $C_i\leftrightarrow C_j$ à la matrice $I_p$, le produit $AP$ n'est autre que la matrice $A$ à laquelle on a fait subir l'opération élémentaire $C_i\leftrightarrow C_j$ (voir~\ref{e:R91}).
@@ -74,26 +39,7 @@ Le produit $PA$ n'est autre que la matrice $A$ à laquelle on a fait subir l'op�
 \exemple{Matrice d'une dilatation de ligne ou de colonne}{R93}
 Soit $A\in\mathcal{M}_{n,p}(\K)$, $i\in\intn{1}{n}$ et $\lambda\in\K^*$. Notons $P$ la matrice obtenue par application de l'opération élémentaire $L_i\leftarrow\lambda L_i$ à la matrice $I_n$. Cette matrice est inversible car diagonale à coefficients diagonaux non nuls (voir~\ref{e:R326}).
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-2.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01370cm,y=-0.01370cm,font=\scriptsize,every node/.style={inner sep=0pt},bl/.style={draw={rgb,255:red,74;green,110;blue,158}}]
-\fill (63,11) .. controls (44.38,59) and (44.38,155) .. (63,203) .. controls (49.035,155) and (49.035,59) .. cycle;
-\fill (272,11) .. controls (281.38,59) and (281.38,155) .. (272,203) .. controls (276.725,155) and (276.725,59) .. cycle;
-\draw[dashed,bl] (168,14)--(168,91);
-\draw[dashed,bl] (168,112)--(168,200);
-\draw[dashed,bl] (90,101)--(158,101);
-\draw[dashed,bl] (179,101)--(262,101);
-\node at (73,30) {$1$};
-\node at (136,76) {$1$};
-\node at (168,101) {$\lambda$};
-\node at (198,133) {$1$};
-\node at (262,180) {$1$};
-\node at (104,49) {$\ddots$};
-\node at (230,152) {$\ddots$};
-\draw[->,>=stealth,bl] (26,101)--(73,101);
-\node[text={rgb,255:red,74;green,110;blue,158}] at (10,101) {$i$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-2.jpg}\end{center}
 \begin{center}\textit{Matrice de dilatation : $\lambda$ en position $(i,i)$.}\end{center}
 
 Le produit $PA$ n'est autre que la matrice $A$ à laquelle on a fait subir l'opération élémentaire $L_i\leftarrow\lambda L_i$ (voir~\ref{e:R89}).
@@ -106,31 +52,7 @@ Soit $A\in\mathcal{M}_{n,p}(\K)$, $i,j\in\intn{1}{n}$ avec $i\neq j$ et $\lambda
 
 Le produit $PA$ n'est autre que la matrice $A$ à laquelle on a fait subir l'opération élémentaire $L_i\leftarrow L_i+\lambda L_j$ (voir~\ref{e:R89}).
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-3.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01356cm,y=-0.01356cm,font=\scriptsize,every node/.style={inner sep=0pt},bl/.style={draw={rgb,255:red,74;green,110;blue,158}}]
-\fill (67,78) .. controls (48.38,121.5) and (48.38,208.5) .. (67,252) .. controls (53.035,208.5) and (53.035,121.5) .. cycle;
-\fill (277,78) .. controls (286.38,121.5) and (286.38,208.5) .. (277,252) .. controls (281.725,208.5) and (281.725,121.5) .. cycle;
-\draw[dashed,bl] (140,81)--(140,135);
-\draw[dashed,bl] (140,154)--(140,180);
-\draw[dashed,bl] (140,202)--(140,258);
-\draw[dashed,bl] (93,191)--(128,191);
-\draw[dashed,bl] (153,191)--(192,191);
-\draw[dashed,bl] (212,191)--(267,191);
-\node at (76,98) {$1$};
-\node at (139,144) {$1$};
-\node at (139,191) {$\lambda$};
-\node at (202,191) {$1$};
-\node at (265,238) {$1$};
-\node at (107,113) {$\ddots$};
-\node at (171,161) {$\ddots$};
-\node at (234,208) {$\ddots$};
-\draw[->,>=stealth,bl] (30,191)--(77,191);
-\draw[->,>=stealth,bl] (140,32)--(140,73);
-\node[text={rgb,255:red,74;green,110;blue,158}] at (13,191) {$i$};
-\node[text={rgb,255:red,74;green,110;blue,158}] at (140,15) {$j$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p13-3.jpg}\end{center}
 \begin{center}\textit{Matrice de transvection : $\lambda$ en position $(i,j)$.}\end{center}
 
 À présent, si on choisit $i$ et $j$ dans $\intn{1}{p}$ et non dans $\intn{1}{n}$, et si on note $P$ la matrice obtenue par application de l'opération élémentaire $C_j\leftarrow C_j+\lambda C_i$ à la matrice $I_p$, le produit $AP$ n'est autre que la matrice $A$ à laquelle on a fait subir l'opération élémentaire $C_j\leftarrow C_j+\lambda C_i$ (voir~\ref{e:R91}).

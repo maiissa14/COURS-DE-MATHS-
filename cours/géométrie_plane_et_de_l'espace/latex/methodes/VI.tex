@@ -11,17 +11,7 @@ Le vecteur $\vec{u}\wedge\vec{v}$ est le vecteur non nul caractérisé par :
 \item sa direction : $\vec{u}\wedge\vec{v}$ est orthogonal à $\vec{u}$ et à $\vec{v}$ ;
 \item son sens : $(\vec{u},\vec{v},\vec{u}\wedge\vec{v})$ est une base directe de l'espace.
 \end{itemize}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p6-1.jpg}
-\begin{tikzpicture}[x=0.01400cm,y=-0.01400cm,>=stealth,font=\footnotesize]
-\fill[black!40] (16,147) -- (110,111) -- (296,173) -- (202,204) -- cycle;
-\draw (34,140) -- (34,121) -- (16,115);
-\draw (16,128) -- (25,131) -- (25,151);
-\draw[->,thick] (16,147) -- (16,15);
-\draw[->] (16,147) -- (110,111);
-\draw[->,very thick] (16,147) -- (202,204);
-\node[right] at (22,26) {$\vec{u}\wedge\vec{v}$}; \node at (98,95) {$\vec{v}$}; \node at (141,204) {$\vec{u}$};
-\end{tikzpicture}\\
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p6-1.jpg}\\
 \textit{$\vec{u}\wedge\vec{v}$ est orthogonal au parallélogramme construit sur $\vec{u}$ et $\vec{v}$.}\end{center}
 \end{methode}
 
@@ -84,50 +74,7 @@ On prend successivement chaque valeur de la première colonne et on barre la lig
 On écrit d'abord les coordonnées des trois vecteurs en colonnes, côte à côte, pour former un tableau à trois lignes et trois colonnes.
 
 \textbf{Première présentation : recopier deux lignes dessous.} On recopie, sous la troisième ligne, les deux premières lignes du tableau. On ajoute les produits des trois diagonales principales et on soustrait les produits des trois diagonales secondaires.
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p10-1.jpg}
-\begin{tikzpicture}[x=0.01154cm,y=-0.01154cm,>=stealth,font=\footnotesize]
-\draw[dotted] (9,44) -- (295,42) -- (295,246) -- (9,246) -- cycle;
-\node (u0) at (36,72) {$u_1$};
-\node (v0) at (148,72) {$v_1$};
-\node (w0) at (263,72) {$w_1$};
-\node (u1) at (36,143) {$u_2$};
-\node (v1) at (148,143) {$v_2$};
-\node (w1) at (263,143) {$w_2$};
-\node (u2) at (36,214) {$u_3$};
-\node (v2) at (148,214) {$v_3$};
-\node (w2) at (263,214) {$w_3$};
-\node (u3) at (36,285) {$u_1$};
-\node (v3) at (148,285) {$v_1$};
-\node (w3) at (263,285) {$w_1$};
-\node (u4) at (36,356) {$u_2$};
-\node (v4) at (148,356) {$v_2$};
-\node (w4) at (263,356) {$w_2$};
-\draw ($(36,72)!0.24!(150,143)$) -- ($(36,72)!0.76!(150,143)$);
-\draw ($(150,143)!0.24!(264,214)$) -- ($(150,143)!0.76!(264,214)$);
-\draw ($(264,214)!0.24!(377,285)$) -- ($(264,214)!0.76!(377,285)$);
-\draw[dashed] ($(36,214)!0.24!(150,143)$) -- ($(36,214)!0.76!(150,143)$);
-\draw[dashed] ($(150,143)!0.24!(264,72)$) -- ($(150,143)!0.76!(264,72)$);
-\draw[dashed] ($(264,72)!0.24!(377,1)$) -- ($(264,72)!0.76!(377,1)$);
-\node at (370,285) {$+$};
-\node at (370,1) {$-$};
-\draw ($(36,143)!0.24!(150,214)$) -- ($(36,143)!0.76!(150,214)$);
-\draw ($(150,214)!0.24!(264,285)$) -- ($(150,214)!0.76!(264,285)$);
-\draw ($(264,285)!0.24!(377,356)$) -- ($(264,285)!0.76!(377,356)$);
-\draw[dashed] ($(36,285)!0.24!(150,214)$) -- ($(36,285)!0.76!(150,214)$);
-\draw[dashed] ($(150,214)!0.24!(264,143)$) -- ($(150,214)!0.76!(264,143)$);
-\draw[dashed] ($(264,143)!0.24!(377,72)$) -- ($(264,143)!0.76!(377,72)$);
-\node at (370,356) {$+$};
-\node at (370,72) {$-$};
-\draw ($(36,214)!0.24!(150,285)$) -- ($(36,214)!0.76!(150,285)$);
-\draw ($(150,285)!0.24!(264,356)$) -- ($(150,285)!0.76!(264,356)$);
-\draw ($(264,356)!0.24!(377,427)$) -- ($(264,356)!0.76!(377,427)$);
-\draw[dashed] ($(36,356)!0.24!(150,285)$) -- ($(36,356)!0.76!(150,285)$);
-\draw[dashed] ($(150,285)!0.24!(264,214)$) -- ($(150,285)!0.76!(264,214)$);
-\draw[dashed] ($(264,214)!0.24!(377,143)$) -- ($(264,214)!0.76!(377,143)$);
-\node at (370,427) {$+$};
-\node at (370,143) {$-$};
-\end{tikzpicture}\\
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p10-1.jpg}\\
 \textit{Règle de Sarrus : deux lignes recopiées, diagonales et signes.}\end{center}
 \begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p16-1.jpg}\\
 \textit{Diagonales comptées positivement et négativement.}\end{center}

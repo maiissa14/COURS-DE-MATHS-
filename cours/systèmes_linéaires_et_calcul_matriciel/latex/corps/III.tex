@@ -61,117 +61,19 @@ Elle s'obtient en échangeant les $i$-ème et $j$-ème lignes de $I_n$.
 Voici visuellement la forme des trois types de matrices d'opérations élémentaires.
 \end{encadre}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-2.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01143cm,y=-0.01143cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (26,6) .. controls (-0.6,77) and (-0.6,219) .. (26,290) .. controls (4.72,219) and (4.72,77) .. cycle;
-\fill (324,6) .. controls (337.4,77) and (337.4,219) .. (324,290) .. controls (332.08,219) and (332.08,77) .. cycle;
-\node at (48,31) {$1$};
-\node at (122,96) {$1$};
-\node at (233,96) {$\lambda$};
-\node at (233,208) {$1$};
-\node at (307,273) {$1$};
-\node at (289,42) {$(0)$};
-\node at (86,243) {$(0)$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (65,45)--(107,82);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (136,112)--(212,189);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (250,224)--(290,258);
-\draw (146,96)--(206,96);
-\draw (233,121)--(233,181);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-2.jpg}\end{center}
 \begin{center}\textit{Forme d'une matrice de transvection.}\end{center}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-3.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01205cm,y=-0.01205cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (26,6) .. controls (-0.6,77.5) and (-0.6,220.5) .. (26,292) .. controls (4.72,220.5) and (4.72,77.5) .. cycle;
-\fill (306,6) .. controls (319.4,77.5) and (319.4,220.5) .. (306,292) .. controls (314.08,220.5) and (314.08,77.5) .. cycle;
-\node at (46,37) {$1$};
-\node at (115,105) {$1$};
-\node at (149,133) {$\mu$};
-\node at (184,176) {$1$};
-\node at (291,281) {$1$};
-\node at (239,90) {$(0)$};
-\node at (99,227) {$(0)$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (60,55)--(100,92);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (200,193)--(275,265);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-3.jpg}\end{center}
 \begin{center}\textit{Forme d'une matrice de dilatation.}\end{center}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-2.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01205cm,y=-0.01205cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (26,6) .. controls (-0.6,77.5) and (-0.6,220.5) .. (26,292) .. controls (4.72,220.5) and (4.72,77.5) .. cycle;
-\fill (306,6) .. controls (319.4,77.5) and (319.4,220.5) .. (306,292) .. controls (314.08,220.5) and (314.08,77.5) .. cycle;
-\node at (46,37) {$1$};
-\node at (115,105) {$1$};
-\node at (149,133) {$\mu$};
-\node at (184,176) {$1$};
-\node at (291,281) {$1$};
-\node at (239,90) {$(0)$};
-\node at (99,227) {$(0)$};
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (60,55)--(100,92);
-\draw[line width=.9pt,line cap=round,dash pattern=on 0pt off 2.2pt] (200,193)--(275,265);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-2.jpg}\end{center}
 \begin{center}\textit{Forme d'une matrice de dilatation.}\end{center}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-4.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01238cm,y=-0.01238cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (26,6) .. controls (-0.6,77) and (-0.6,219) .. (26,290) .. controls (4.72,219) and (4.72,77) .. cycle;
-\fill (297,6) .. controls (310.4,77) and (310.4,219) .. (297,290) .. controls (305.08,219) and (305.08,77) .. cycle;
-\node at (40,31) {$1$};
-\node at (91,75) {$1$};
-\node at (117,101) {$0$};
-\node at (214,101) {$1$};
-\node at (139,126) {$1$};
-\node at (189,173) {$1$};
-\node at (117,200) {$1$};
-\node at (214,200) {$0$};
-\node at (238,222) {$1$};
-\node at (286,271) {$1$};
-\node at (265,51) {$(0)$};
-\node at (67,246) {$(0)$};
-\node at (65,55) {$\ddots$};
-\node at (164,150) {$\ddots$};
-\node at (262,246) {$\ddots$};
-\draw (139,101)--(192,101);
-\draw (139,200)--(192,200);
-\draw (117,124)--(117,176);
-\draw (214,124)--(214,176);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaires-p10-4.jpg}\end{center}
 \begin{center}\textit{Forme d'une matrice de permutation.}\end{center}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-3.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01238cm,y=-0.01238cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\fill (26,6) .. controls (-0.6,77) and (-0.6,219) .. (26,290) .. controls (4.72,219) and (4.72,77) .. cycle;
-\fill (297,6) .. controls (310.4,77) and (310.4,219) .. (297,290) .. controls (305.08,219) and (305.08,77) .. cycle;
-\node at (40,31) {$1$};
-\node at (91,75) {$1$};
-\node at (117,101) {$0$};
-\node at (214,101) {$1$};
-\node at (139,126) {$1$};
-\node at (189,173) {$1$};
-\node at (117,200) {$1$};
-\node at (214,200) {$0$};
-\node at (238,222) {$1$};
-\node at (286,271) {$1$};
-\node at (265,51) {$(0)$};
-\node at (67,246) {$(0)$};
-\node at (65,55) {$\ddots$};
-\node at (164,150) {$\ddots$};
-\node at (262,246) {$\ddots$};
-\draw (139,101)--(192,101);
-\draw (139,200)--(192,200);
-\draw (117,124)--(117,176);
-\draw (214,124)--(214,176);
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-et-systeme-lineaire-p10-3.jpg}\end{center}
 \begin{center}\textit{Forme d'une matrice de permutation.}\end{center}
 
 \subsubsection{Traduction par un produit matriciel}
@@ -411,39 +313,10 @@ Soit $X_1,\dots,X_r\in\K^n$. L'ensemble des combinaisons linéaires de $X_1,\dot
 Les $\operatorname{Vect}$ ont une interprétation géométrique très naturelle, comme le montrent les deux dessins suivants : une droite $\operatorname{Vect}(\vec{u})$, et des plans tels que $\operatorname{Vect}(\vec{v},\vec{w})$.
 \end{encadre}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-5.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01613cm,y=-0.01613cm,font=\normalsize,every node/.style={inner sep=0pt}]
-\draw[->,>=stealth,thick] (8,172)--(205,172);
-\draw[->,>=stealth,thick] (47,212)--(47,14);
-\coordinate (O) at (47,172); \coordinate (U) at (86,94);
-\draw[dashed,draw={rgb,255:red,120;green,85;blue,140}] ($(O)!-0.5!(U)$)--($(O)!2.03!(U)$);
-\draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (O)--(U);
-\fill[fill={rgb,255:red,74;green,110;blue,158}] (O) circle[radius=3.5];
-\node[text={rgb,255:red,74;green,110;blue,158}] at (111,108) {$\overrightarrow{u}$};
-\node[text={rgb,255:red,120;green,85;blue,140}] at (197,29) {$\mathrm{Vect}\bigl(\overrightarrow{u}\bigr)$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-5.jpg}\end{center}
 \begin{center}\textit{La droite $\operatorname{Vect}(\vec{u})$, passant par l'origine du plan.}\end{center}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-6.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01160cm,y=-0.01160cm,font=\scriptsize,every node/.style={inner sep=0pt}]
-\fill[fill={rgb,255:red,120;green,85;blue,140},fill opacity=.15] (264,71.5)--(405,63)--(372,207)--(162,220)--(170.5,173)--(232,216)--cycle;
-\fill[fill={rgb,255:red,120;green,85;blue,140},fill opacity=.32] (182.5,11.5)--(264,71.5)--(232,216)--(279,213.5)--(272,244)--(150,155)--cycle;
-\draw[dashed,thin,draw={rgb,255:red,120;green,85;blue,140}] (232,216)--(150,155)--(182.5,11.5)--(264,71.5)--(405,63)--(372,207)--(232,216)--(162,220)--(170.5,173);
-\draw[dashed,thin,draw={rgb,255:red,120;green,85;blue,140}] (264,71.5)--(232,216)--(272,244)--(279,213.5);
-\draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (253,119)--(214,90);
-\draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (253,119)--(243,166);
-\draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (253,119)--(323,115);
-\fill[fill={rgb,255:red,74;green,110;blue,158}] (253,119) circle[radius=3.5];
-\node[text={rgb,255:red,74;green,110;blue,158}] at (197,76) {$\overrightarrow{u}$};
-\node[text={rgb,255:red,74;green,110;blue,158}] at (264,175) {$\overrightarrow{v}$};
-\node[text={rgb,255:red,74;green,110;blue,158}] at (345,112) {$\overrightarrow{w}$};
-\node[text={rgb,255:red,120;green,85;blue,140}] at (74,76) {$\mathrm{Vect}\bigl(\overrightarrow{u},\overrightarrow{v}\bigr)$};
-\node[text={rgb,255:red,120;green,85;blue,140}] at (372,22) {$\mathrm{Vect}\bigl(\overrightarrow{v},\overrightarrow{w}\bigr)$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p6-6.jpg}\end{center}
 \begin{center}\textit{Les plans sécants $\operatorname{Vect}(\vec{u},\vec{v})$ et $\operatorname{Vect}(\vec{v},\vec{w})$.}\end{center}
 
 % [R122]

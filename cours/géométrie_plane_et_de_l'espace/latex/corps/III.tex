@@ -44,24 +44,9 @@ On dit que $\mathcal{D}$ est la droite passant par $A$ et de vecteur normal $\ve
 \[ M\in\mathcal{D} \iff \overrightarrow{AM}\cdot\vec{n} = 0. \]
 \end{prop}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p8-4.jpg}
-\begin{tikzpicture}[x=0.00776cm,y=-0.00776cm,>=stealth,font=\small]
-\coordinate (A) at (173,375);\coordinate (E) at (594,80);
-\draw ($(A)!-0.333!(E)$)--(E);\draw[very thick,-stealth] (A)--($(A)!0.33!(E)$);\draw[very thick,-stealth] (A)--($(A)!170*0.00776cm!90:(E)$) coordinate (n);
-\fill (A) circle[radius=6];\node at (197,412){$A$};\node at (338,313){$\vec u$};\node at (40,262){$\vec n$};\node at (540,65){$\mathcal D$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p8-4.jpg}\end{center}
 \begin{center}\textit{La droite $\mathcal{D}$, son vecteur directeur $\vec{u}$ et son vecteur normal $\vec{n}$ en $A$.}\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p19-4.jpg}
-\begin{tikzpicture}[x=0.00865cm,y=-0.00865cm,>=stealth,font=\small]
-\coordinate (M) at (696,348);\coordinate (A) at (889,412);
-\draw[very thick,black!70] ($(M)!-0.35!(A)$)--($(M)!2.1!(A)$);\draw[very thick,black!70,-stealth] (889,262)--(964,32);
-\draw[thick] (M) ++(-9,-9)--++(18,18) (M) ++(-9,9)--++(18,-18);\draw[thick] (A) ++(-9,-9)--++(18,18) (A) ++(-9,9)--++(18,-18);
-\node at (723,317){\sffamily M};\node at (913,381){\sffamily A};\node at (1058,412){$\mathcal D$};\node at (886,155){$\vec n$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p19-4.jpg}\end{center}
 \begin{center}\textit{Une droite, les points $A$ et $M$ et le vecteur normal $\vec{n}$.}\end{center}
 
 % [R81]
@@ -98,29 +83,9 @@ Soit $A$ et $B$ deux points distincts du plan. La médiatrice du segment $[AB]$ 
 \end{thm}
 
 % [R83,R84]
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-4.jpg}
-\begin{tikzpicture}[x=0.00952cm,y=-0.00952cm,>=stealth,font=\small]
-\coordinate (A) at (79,769);\coordinate (B) at (308,901);\coordinate (I) at ($(A)!0.5!(B)$);\coordinate (M) at ($(A)!(325,606)!90:(B)$);
-\coordinate (M) at ($(I)!(325,606)!($(I)!1!90:(B)$)$);
-\draw (A)--(B) (A)--(M)--(B);\draw[very thick] ($(I)!-0.7!(M)$)--($(I)!1.29!(M)$);\coordinate (ra1) at ($(I)!0.257cm!(M)$);\coordinate (ra2) at ($(I)!0.257cm!(A)$);\draw (ra1)--($(ra1)+(ra2)-(I)$)--(ra2);
-\coordinate (t) at ($(A)!0.5!(I)!0.000cm!(I)$);\draw ($(t)!0.133cm!70:(I)$)--($(t)!0.133cm!-110:(I)$);\coordinate (t) at ($(I)!0.5!(B)!0.000cm!(B)$);\draw ($(t)!0.133cm!70:(B)$)--($(t)!0.133cm!-110:(B)$);\coordinate (t) at ($(A)!0.5!(M)!-0.048cm!(M)$);\draw ($(t)!0.133cm!70:(M)$)--($(t)!0.133cm!-110:(M)$);\coordinate (t) at ($(A)!0.5!(M)!0.048cm!(M)$);\draw ($(t)!0.133cm!70:(M)$)--($(t)!0.133cm!-110:(M)$);\coordinate (t) at ($(M)!0.5!(B)!-0.048cm!(B)$);\draw ($(t)!0.133cm!70:(B)$)--($(t)!0.133cm!-110:(B)$);\coordinate (t) at ($(M)!0.5!(B)!0.048cm!(B)$);\draw ($(t)!0.133cm!70:(B)$)--($(t)!0.133cm!-110:(B)$);
-\foreach \p in {A,B,I,M} \fill (\p) circle[radius=5];
-\node at (35,745){$A$};\node at (351,929){$B$};\node at (310,557){$M$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-4.jpg}\end{center}
 \begin{center}\textit{La médiatrice de $[AB]$ : un point $M$ équidistant de $A$ et de $B$.}\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p20-1.jpg}
-\begin{tikzpicture}[x=0.00976cm,y=-0.00976cm,>=stealth,font=\small]
-\coordinate (A) at (638,776);\coordinate (B) at (996,956);\coordinate (I) at ($(A)!0.5!(B)$);\coordinate (M) at ($(I)!(959,582)!($(I)!1!90:(B)$)$);
-\draw[black!70] (A)--(B);\draw[thick,black!70] (A)--(M)--(B) ($(I)!-0.47!(M)$)--($(I)!1.18!(M)$);
-\filldraw[fill=green!10,draw=green!50!black,thick] (I)--($(I)!40*0.00976cm!(M)$)--($($(I)!40*0.00976cm!(M)$)+($(I)!40*0.00976cm!(B)$)-(I)$)--($(I)!40*0.00976cm!(B)$)--cycle;
-\coordinate (t) at ($(A)!0.5!(M)!-0.049cm!(M)$);\draw ($(t)!0.137cm!70:(M)$)--($(t)!0.137cm!-110:(M)$);\coordinate (t) at ($(A)!0.5!(M)!0.049cm!(M)$);\draw ($(t)!0.137cm!70:(M)$)--($(t)!0.137cm!-110:(M)$);\coordinate (t) at ($(M)!0.5!(B)!-0.049cm!(B)$);\draw ($(t)!0.137cm!70:(B)$)--($(t)!0.137cm!-110:(B)$);\coordinate (t) at ($(M)!0.5!(B)!0.049cm!(B)$);\draw ($(t)!0.137cm!70:(B)$)--($(t)!0.137cm!-110:(B)$);
-\draw[thick] (A) ++(-9,-9)--++(18,18) (A) ++(-9,9)--++(18,-18);\draw[thick] (B) ++(-9,-9)--++(18,18) (B) ++(-9,9)--++(18,-18);\draw[thick] (M) ++(-9,-9)--++(18,18) (M) ++(-9,9)--++(18,-18);\draw[thick] (I) ++(-9,-9)--++(18,18) (I) ++(-9,9)--++(18,-18);
-\node[font=\scriptsize\sffamily] at (622,753){A};\node[font=\scriptsize\sffamily] at (1018,962){B};\node[font=\scriptsize\sffamily] at (985,579){M};\node[font=\scriptsize\sffamily] at (784,876){I};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p20-1.jpg}\end{center}
 \begin{center}\textit{La médiatrice de $[AB]$ passe par le milieu $I$ du segment.}\end{center}
 
 % [R85]
@@ -154,14 +119,7 @@ Soit $A(x_A,y_A)$ et $B(x_B,y_B)$ deux points distincts. La droite $(AB)$ est $A
 \principe{La droite passe par $A$ et admet $\overrightarrow{AB}$ pour vecteur directeur ; appliquer le paramétrage par un point et un vecteur directeur.}
 \renvoipreuve{R88}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-1.jpg}
-\begin{tikzpicture}[x=0.00847cm,y=-0.00847cm,>=stealth,font=\small]
-\coordinate (A) at (157,140);\coordinate (B) at (447,89);
-\draw ($(A)!-0.5!(B)$)--($(A)!1.5!(B)$);\draw[very thick,-stealth] (A)--(B);\fill (A) circle[radius=5];
-\node at (162,167){$A$};\node at (453,115){$B$};\node at (298,90){$\overrightarrow{AB}$};\node at (559,42){$\mathcal D$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p10-1.jpg}\end{center}
 \begin{center}\textit{La droite $(AB)$ et son vecteur directeur $\overrightarrow{AB}$.}\end{center}
 
 % [R89]
@@ -188,15 +146,7 @@ Le plan est muni d'un repère orthonormé direct. Soit $A(x_A,y_A)$ un point du 
 \principe{Pour la réciproque : trouver un point $A$ de l'ensemble ; montrer par le produit mixte que tout point de l'ensemble est sur $A + \mathrm{Vect}(\vec{u})$ ; vérifier l'inclusion inverse par le paramétrage ; constater que $\vec{u}\cdot\vec{n} = 0$.}
 \renvoipreuve{R91}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-1.jpg}
-\begin{tikzpicture}[x=0.00776cm,y=-0.00776cm,>=stealth,font=\small]
-\coordinate (A) at (775,228);\coordinate (E) at (1043,68);
-\fill[black!10] (605,18) rectangle (1195,268);
-\draw ($(A)!-0.25!(E)$)--(E);\draw[thick,-stealth] (A)--($(A)!0.49!(E)$);\draw[thick,-stealth] (A)--($(A)!155*0.00776cm!90:(E)$);\coordinate (N) at ($(A)!155*0.00776cm!90:(E)$);\coordinate (ra1) at ($(A)!0.124cm!(E)$);\coordinate (ra2) at ($(A)!0.124cm!(N)$);\draw (ra1)--($(ra1)+(ra2)-(A)$)--(ra2);
-\node at (740,70){$\vec n=(a,b)$};\node at (1047,221){$\vec u=(-b,a)$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-1.jpg}\end{center}
 \begin{center}\textit{Une droite, son vecteur normal $(a,b)$ et son vecteur directeur $(-b,a)$.}\end{center}
 
 % [R92]
@@ -331,16 +281,7 @@ Le plan est muni d'un repère orthonormé direct. Soit $A$ un point du plan, $\v
 \end{itemize}
 \end{propriete}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p11-1.jpg}
-\begin{tikzpicture}[x=0.00937cm,y=-0.00937cm,>=stealth,font=\small]
-\coordinate (P) at (14,528);\coordinate (Q) at (481,995);\coordinate (A) at (130,809);
-\begin{scope}\clip (P)--(Q)--(481,620) .. controls (440,560) and (380,528) .. (290,528)--cycle;
-\foreach \c in {560,590,...,1500} \draw (0,\c)--(\c,0);\end{scope}
-\draw[very thick] (P)--(Q);\draw (12,691)--(318,996);\draw[-stealth] (A)--($(A)!165*0.00937cm!90:(318,996)$);\fill (A) circle[radius=5];
-\node[fill=white,inner sep=1pt] at (180,612){$\mathcal D_{\lambda_0}$};\node[fill=white,inner sep=2pt] at (278,719){$\vec u$};\node at (99,836){$A$};\node at (181,933){$\mathcal D_0$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p11-1.jpg}\end{center}
 \begin{center}\textit{Les lignes de niveau $0$ et $\lambda_0$, et le demi-plan hachuré.}\end{center}
 
 % [R120]
@@ -350,15 +291,7 @@ Le plan est muni d'un repère orthonormé direct. La droite $A + \mathrm{Vect}(\
 Le premier est l'ensemble des points $M$ tels que $(\vec{u},\overrightarrow{AM})$ soit une base directe ; le second est l'ensemble des points $M$ tels que $(\vec{u},\overrightarrow{AM})$ soit une base indirecte.
 \end{propriete}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p9-1.jpg}
-\begin{tikzpicture}[x=0.00865cm,y=-0.00865cm,>=stealth,font=\small]
-\coordinate (A) at (779,856);\coordinate (E) at (1122,617);
-\draw ($(A)!-0.335!(E)$)--(E);\draw[very thick,-stealth] (A)--($(A)!0.33!(E)$);\draw[very thick,-stealth] (A)--(927,583);\draw[very thick,-stealth] (A)--(763,953);\fill (A) circle[radius=5];
-\node at (759,829){$A$};\node at (907,553){$M$};\node at (781,983){$N$};\node at (912,808){$\vec u$};\node at (667,890){$\mathcal D$};
-\node[rotate=35] at (722,726){$[\vec u,\overrightarrow{AM}]>0$};\node[rotate=35] at (1031,857){$[\vec u,\overrightarrow{AN}]<0$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p9-1.jpg}\end{center}
 \begin{center}\textit{Les deux demi-plans et le signe du produit mixte $[\vec{u},\overrightarrow{AM}]$.}\end{center}
 
 % [R121]
@@ -388,26 +321,9 @@ Soit $\mathcal{D}$ une droite du plan, $M_0$ un point du plan et $H$ son projet�
 \principe{Pour $M$ sur $\mathcal{D}$, appliquer le théorème de Pythagore dans le triangle $M_0HM$ ; en déduire $M_0M^2\geqslant M_0H^2$ et le cas d'égalité.}
 \renvoipreuve{R123}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p12-1.jpg}
-\begin{tikzpicture}[x=0.00789cm,y=-0.00789cm,>=stealth,font=\small]
-\coordinate (M) at (164,316);\coordinate (A) at (224,91);\coordinate (E) at (591,70);\coordinate (H) at ($(M)!(A)!(E)$);
-\draw ($(M)!-0.333!(E)$)--(E);\draw (M)--(A)--(H);\coordinate (ra1) at ($(H)!0.253cm!(A)$);\coordinate (ra2) at ($(H)!0.253cm!(M)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
-\foreach \p in {A,M,H} \fill (\p) circle[radius=5];
-\node at (204,58){$A$};\node at (326,269){$H$};\node at (183,352){$M$};\node at (300,143){$d$};\node at (71,321){$\mathcal D$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p12-1.jpg}\end{center}
 \begin{center}\textit{Le projeté $H$ du point sur $\mathcal{D}$, la distance $d$ et un point $M$ de la droite.}\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p26-1.jpg}
-\begin{tikzpicture}[x=0.00818cm,y=-0.00818cm,>=stealth,font=\small]
-\coordinate (a) at (630,451);\coordinate (c) at (1102,263);\coordinate (M) at (819,73);\coordinate (H) at ($(a)!(M)!(c)$);\coordinate (b) at ($(a)!(732,411)!(c)$);
-\draw[thick,black!70] (a)--($(a)!1.12!(c)$) (M)--(a) (M)--(b) (M)--(H) (M)--(c);
-\filldraw[fill=green!10,draw=green!50!black,thick] (H)--($(H)!42*0.00818cm!(M)$)--($($(H)!42*0.00818cm!(M)$)+($(H)!42*0.00818cm!(c)$)-(H)$)--($(H)!42*0.00818cm!(c)$)--cycle;
-\draw[thick] (a) ++(-9,-9)--++(18,18) (a) ++(-9,9)--++(18,-18);\draw[thick] (b) ++(-9,-9)--++(18,18) (b) ++(-9,9)--++(18,-18);\draw[thick] (c) ++(-9,-9)--++(18,18) (c) ++(-9,9)--++(18,-18);\draw[thick] (M) ++(-9,-9)--++(18,18) (M) ++(-9,9)--++(18,-18);\draw[thick] (H) ++(-9,-9)--++(18,18) (H) ++(-9,9)--++(18,-18);
-\node[font=\scriptsize\sffamily] at (820,46){M};\node[font=\scriptsize\sffamily] at (953,348){H};\node[font=\scriptsize\sffamily] at (650,484){A\textsubscript{1}};\node[font=\scriptsize\sffamily] at (740,444){A\textsubscript{2}};\node[font=\scriptsize\sffamily] at (1112,296){A\textsubscript{3}};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p26-1.jpg}\end{center}
 \begin{center}\textit{Les distances de $M$ aux points de $\mathcal{D}$ sont minimales en $H$.}\end{center}
 
 % [R124]
@@ -429,16 +345,7 @@ Avec les notations de la propriété~\ref{e:R124} :
 % [R126]
 \renvoimethode{R126}{Déterminer les coordonnées du projeté orthogonal}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p13-3.jpg}
-\begin{tikzpicture}[x=0.00763cm,y=-0.00763cm,>=stealth,font=\small]
-\coordinate (a) at (20,897);\coordinate (b) at (573,623);\coordinate (M) at (23,554);\coordinate (H) at ($(a)!(M)!(b)$);
-\fill[black!12] (5,518) rectangle (595,911);
-\draw[thick] (a)--(b);\draw[dashed] (M)--(H);\coordinate (ra1) at ($(H)!0.397cm!(M)$);\coordinate (ra2) at ($(H)!0.397cm!(b)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
-\draw[thick,-stealth] (299,829)--(431,763);\draw[thick,-stealth] (298,691)--(231,556);\fill (M) circle[radius=7] (H) circle[radius=7];
-\node at (72,553){$M_0$};\node at (162,861){$H$};\node at (573,590){$\mathcal D$};\node at (295,611){$\overrightarrow{n}$};\node at (351,769){$\overrightarrow{u}$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p13-3.jpg}\end{center}
 \begin{center}\textit{Le point $M_0$, son projeté $H$ sur $\mathcal{D}$ et les vecteurs $\vec{n}$ et $\vec{u}$.}\end{center}
 
 % [R127]
@@ -466,15 +373,7 @@ Le plan est muni d'un repère orthonormé direct. Soit $\mathcal{D} = A + \mathr
 \principe{Calculer de deux façons l'aire du parallélogramme construit sur $\vec{u}$ et $\overrightarrow{AM_0}$.}
 \renvoipreuve{R131}
 
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-1.jpg}
-\begin{tikzpicture}[x=0.00847cm,y=-0.00847cm,>=stealth,font=\small]
-\coordinate (A) at (720,815);\coordinate (u) at (1024,704);\coordinate (M) at (886,639);\coordinate (H) at ($(A)!(M)!(u)$);\coordinate (S) at ($(u)+(M)-(A)$);
-\draw ($(A)!-0.335!(u)$)--($(A)!1.34!(u)$);\draw[very thick,-stealth] (A)--(u);\draw (A)--(M)--(S)--(u) (M)--(H);\coordinate (ra1) at ($(H)!0.178cm!(A)$);\coordinate (ra2) at ($(H)!0.178cm!(M)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
-\foreach \p in {A,M} \fill (\p) circle[radius=4];
-\node at (730,842){$A$};\node at (876,615){$M$};\node at (931,766){$H$};\node at (1035,730){$\vec u$};\node at (628,819){$\mathcal D$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-1.jpg}\end{center}
 \begin{center}\textit{Le parallélogramme construit sur $A$, $\vec{u}$ et $M$, de hauteur $MH$.}\end{center}
 
 % [R132]

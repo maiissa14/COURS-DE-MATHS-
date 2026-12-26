@@ -12,14 +12,7 @@ On considère le plan géométrique euclidien $E$ associé au plan vectoriel $\v
 \begin{propriete}{Représentants d'un même vecteur}{R1}
 Soient $A$, $B$, $C$, $D$ des points et $\vec{u}=\overrightarrow{AB}$. On a $\vec{u}=\overrightarrow{CD}$ si, et seulement si, le quadrilatère $ABDC$ est un parallélogramme, c'est-à-dire si, et seulement si, ses diagonales ont le même milieu.
 \end{propriete}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-3.jpg}
-\begin{tikzpicture}[x=0.00776cm,y=-0.00776cm,>=stealth,font=\small]
-\coordinate (A) at (64,284);\coordinate (B) at (170,75);\coordinate (C) at (482,337);\coordinate (D) at ($(B)+(C)-(A)$);
-\draw[thick] (B)--(D) (A)--(C);\draw[thick,-stealth] (A)--(B);\draw[thick,-stealth] (C)--(D);\draw[thick,loosely dotted] (A)--(D) (B)--(C);
-\node at (28,302){$A$};\node at (140,48){$B$};\node at (514,360){$C$};\node at (83,180){$\vec u$};\node at (567,233){$\vec u$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-3.jpg}\end{center}
 \begin{center}\itshape Parallélogramme et deux représentants du vecteur $\vec{u}$.\end{center}
 
 % [R2]
@@ -43,28 +36,14 @@ Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls du plan. On note $(\vec{u},
 L'angle étant orienté, on a $(\vec{v},\vec{u})=-(\vec{u},\vec{v})$, et la \textbf{relation de Chasles} : pour tous vecteurs non nuls $\vec{u}$, $\vec{v}$ et $\vec{w}$,
 \[(\vec{u},\vec{w})=(\vec{u},\vec{v})+(\vec{v},\vec{w}).\]
 \end{defn}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-4.jpg}
-\begin{tikzpicture}[x=0.00804cm,y=-0.00804cm,>=stealth,font=\small]
-\coordinate (O) at (640,468);
-\draw[very thick,-stealth] (O)--(743,184);\draw[very thick,-stealth] (O)--(1020,330);
-\draw[-stealth] (767,422) to[bend right=25] (688,341);\draw[-stealth] (1174,375) to[bend right=22] (989,54);
-\node at (850,452){$\vec u$};\node at (637,307){$\vec v$};\node at (815,333){$(\vec u,\vec v)$};\node[font=\Large] at (1167,170){$+$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p1-4.jpg}\end{center}
 \begin{center}\itshape Angle orienté $(\vec{u},\vec{v})$ et sens positif.\end{center}
 
 % [R5]
 \begin{defn}{Vecteurs colinéaires}{R5}
 Soient $\vec{u}$ et $\vec{v}$ deux vecteurs. On dit que $\vec{u}$ et $\vec{v}$ sont \textbf{colinéaires} lorsqu'il existe $\lambda\in\R$ tel que $\vec{u}=\lambda\vec{v}$ ou $\vec{v}=\lambda\vec{u}$.
 \end{defn}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-1.jpg}
-\begin{tikzpicture}[x=0.00865cm,y=-0.00865cm,>=stealth,font=\small]
-\draw[very thick,-stealth] (96,727)--(440,555);\draw[very thick,-stealth] (32,987)--($(32,987)+1.5*(440,555)-1.5*(96,727)$);
-\node at (257,578){$\vec u$};\node at (322,937){$\vec v=\frac32\vec u$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-1.jpg}\end{center}
 \begin{center}\itshape Vecteurs colinéaires : $\vec{v}=\frac{3}{2}\vec{u}$.\end{center}
 
 % [R6]
@@ -109,26 +88,9 @@ On dit que $(x,y)$ est le \textbf{couple de coordonnées} de $\vec{w}$ dans la b
 \end{thm}
 \principe{pour l'existence des coordonnées : construire le parallélogramme dont les côtés sont portés par les deux vecteurs de la base et dont la diagonale est le vecteur à décomposer ; écrire ce vecteur comme la somme des deux côtés.}
 \renvoipreuve{R11}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-2.jpg}
-\begin{tikzpicture}[x=0.00957cm,y=-0.00957cm,>=stealth,font=\small]
-\coordinate (O) at (657,957);\coordinate (xu) at (962,846);\coordinate (yv) at (768,651);\coordinate (W) at ($(xu)+(yv)-(O)$);
-\draw[very thick,-stealth] (O)--($(O)!0.49!(xu)$);\draw[very thick,-stealth] (O)--($(O)!0.365!(yv)$);\draw[very thick,-stealth] (O)--(W);
-\draw[-stealth] (O)--(xu);\draw[-stealth] (O)--(yv);\draw[-stealth] (xu)--(W);\draw[-stealth] (yv)--(W);
-\node at (750,978){$\vec u$};\node at (630,884){$\vec v$};\node at (897,552){$x\vec u$};\node at (1079,712){$y\vec v$};\node[rotate=45] at (832,710){$\vec w$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p2-2.jpg}\end{center}
 \begin{center}\itshape Décomposition de $\vec{w}$ sur la base $(\vec{u},\vec{v})$.\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-1.jpg}
-\begin{tikzpicture}[x=0.00789cm,y=-0.00789cm,>=stealth,font=\small]
-\coordinate (O) at (91,275);\coordinate (x) at (438,275);\coordinate (y) at (226,87);\coordinate (M) at ($(x)+(y)-(O)$);
-\draw (13,275)--(580,275);\draw ($(O)!-0.3!(y)$)--($(O)!1.3!(y)$);
-\draw[thick,-stealth] (O)--(302,275);\draw[thick,-stealth] (O)--($(O)!0.61!(y)$);\draw[thick,-stealth] (O)--(M);
-\draw[dashed] (y)--(M)--(x);\fill (x) circle[radius=5] (y) circle[radius=5];
-\node at (45,298){$O$};\node at (437,312){$x$};\node at (207,75){$y$};\node at (214,309){$\overrightarrow{i}$};\node at (110,212){$\overrightarrow{j}$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-1.jpg}\end{center}
 \begin{center}\itshape Coordonnées d'un vecteur dans une base quelconque.\end{center}
 
 % [R12]
@@ -150,15 +112,7 @@ Soit $(\vec{\imath},\vec{\jmath})$ un couple de vecteurs du plan. On dit que $(\
 \begin{defn}{Orientation du plan}{R14}
 Le plan étant muni d'un repère $(O,\vec{\imath},\vec{\jmath})$, on choisit de l'orienter dans le sens contraire des aiguilles d'une montre, appelé \textbf{sens positif} ou \textbf{sens trigonométrique}. Dans une base orthonormée directe $(\vec{\imath},\vec{\jmath})$, on passe ainsi du vecteur $\vec{\imath}$ au vecteur $\vec{\jmath}$ en tournant de $\dfrac{\pi}{2}$ dans le sens positif.
 \end{defn}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-1.jpg}
-\begin{tikzpicture}[x=0.00851cm,y=-0.00851cm,>=stealth,font=\small]
-\coordinate (O) at (734,392);
-\draw[very thick,-stealth] (O)--(1092,392);\draw[very thick,-stealth] (O)--(734,34);
-\draw (782,392)--(782,344)--(734,344);\draw[-stealth] (914,392) to[bend right=45] (736,212);
-\node at (662,453){$O$};\node at (916,465){$\vec\imath$};\node at (660,212){$\vec\jmath$};\node at (960,190){$+\dfrac{\pi}{2}$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-1.jpg}\end{center}
 \begin{center}\itshape Base orthonormée directe : angle $\frac{\pi}{2}$ de $\vec{\imath}$ vers $\vec{\jmath}$.\end{center}
 
 % [R15]
@@ -174,27 +128,9 @@ Soit $\mathcal{R}=(O,\vec{\imath},\vec{\jmath})$ un repère du plan et $M$ un po
 \[\overrightarrow{OM}=x\vec{\imath}+y\vec{\jmath}.\]
 On note alors $M(x,y)$ ou $M\big|^{x}_{y}$.
 \end{defn}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-1.jpg}
-\begin{tikzpicture}[x=0.00763cm,y=-0.00763cm,>=stealth,font=\small]
-\coordinate (O) at (148,797);\coordinate (M) at (415,663);
-\draw[-stealth] (15,797)--(550,797);\draw[-stealth] (148,860)--(148,529);
-\draw[dashed] (148,663)--(M)--(415,797);\draw[thick,-stealth] (O)--(214,797);\draw[thick,-stealth] (O)--(148,732);
-\fill (O) circle[radius=8] (M) circle[radius=8];
-\node at (108,838){$O$};\node at (185,841){$\vec\imath$};\node at (115,754){$\vec\jmath$};\node at (115,664){$y$};\node at (415,828){$x$};\node at (519,655){$M(x,y)$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-1.jpg}\end{center}
 \begin{center}\itshape Coordonnées cartésiennes $x$ et $y$ du point $M$.\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-3.jpg}
-\begin{tikzpicture}[x=0.00763cm,y=-0.00763cm,>=stealth,font=\small]
-\coordinate (O) at (686,919);\coordinate (M) at (994,611);
-\draw[-stealth] (610,919)--(1193,919);\draw[-stealth] (686,990)--(686,537);
-\draw[dashed] (686,611)--(M)--(994,919);\draw[thick,-stealth] (O)--(838,919);\draw[thick,-stealth] (O)--(686,768);\draw[thick,-stealth] (O)--(M);
-\foreach \p in {(O),(994,919),(686,611)} \fill \p circle[radius=8];
-\node at (724,956){$O$};\node at (842,959){$\overrightarrow{i}$};\node at (648,764){$\overrightarrow{j}$};\node at (655,607){$y$};\node at (994,949){$x$};\node at (1039,612){$M$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p2-3.jpg}\end{center}
 \begin{center}\itshape Coordonnées de $M$ dans un repère orthonormé direct.\end{center}
 
 % [R17]
@@ -256,37 +192,11 @@ On choisit le plus souvent $r$ positif. Alors, pour $M\neq O$, on a $r=OM$ et $\
 \[r=OM\quad\text{et}\quad(\vec{\imath},\overrightarrow{OM})\equiv\theta\ [2\pi].\]
 Le point $O$ a pour coordonnées polaires $(0,\theta)$, où $\theta$ est un réel quelconque.
 \end{defn}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-3.jpg}
-\begin{tikzpicture}[x=0.00974cm,y=-0.00974cm,>=stealth,font=\small]
-\coordinate (O) at (80,437);\coordinate (M) at (300,55);
-\draw[-stealth] (O)--(299,437);\draw[-stealth] (O)--(80,218);\draw (O)--(M);\draw[very thick,-stealth] (O)--($(O)!0.49!(M)$);
-\draw[-stealth] (153,437) to[bend right=30] (117,373);\fill (M) circle[radius=5];
-\node at (37,470){$O$};\node at (186,481){$\vec\imath$};\node at (35,330){$\vec\jmath$};\node at (203,127){$r$};\node at (236,283){$\vec u_\theta$};\node at (185,385){$\theta$};\node at (354,55){$M$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p3-3.jpg}\end{center}
 \begin{center}\itshape Coordonnées polaires $r$, $\theta$ et vecteur unitaire $\vec{u}_{\theta}$.\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-2.jpg}
-\begin{tikzpicture}[x=0.00763cm,y=-0.00763cm,>=stealth,font=\small]
-\coordinate (O) at (748,294);\coordinate (M) at (1015,160);
-\draw[-stealth] (614,294)--(1150,294);\draw[-stealth] (748,361)--(748,27);\draw[dashed] (O)--(M);
-\draw[thick,-stealth] (O)--(813,294);\draw[thick,-stealth] (O)--(748,229);
-\draw[-stealth] (882,294) to[bend right=14] (869,233);\fill (O) circle[radius=8] (M) circle[radius=8];
-\node at (707,336){$O$};\node at (785,340){$\vec\imath$};\node at (715,252){$\vec\jmath$};\node at (884,190){$\rho$};\node at (921,254){$\theta$};\node at (1118,152){$M(\rho,\theta)$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p1-2.jpg}\end{center}
 \begin{center}\itshape Coordonnées polaires (rayon, $\theta$) du point $M$.\end{center}
-\begin{center}
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p3-2.jpg}
-\begin{tikzpicture}[x=0.00833cm,y=-0.00833cm,>=stealth,font=\small]
-\coordinate (O) at (138,931);\coordinate (M) at (378,612);
-\draw[-stealth] (18,931)--(548,931);\draw[-stealth] (138,982)--(138,532);\draw ($(O)!-0.21!(M)$)--($(O)!1.21!(M)$);
-\draw[thick,-stealth] (O)--(322,931);\draw[thick,-stealth] (O)--(138,747);\draw[thick,-stealth] (O)--($(O)!0.48!(M)$);
-\draw[thick,-stealth] (239,931) to[bend right=20] (201,853);\fill (O) circle[radius=5] (M) circle[radius=8];
-\node at (108,905){$O$};\node at (295,967){$\overrightarrow{i}$};\node at (120,812){$\overrightarrow{j}$};\node at (195,802){$\overrightarrow{u}_{\theta}$};\node at (268,877){$\theta$};\node at (353,573){$M$};\node at (429,627){$r$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p3-2.jpg}\end{center}
 \begin{center}\itshape Axe dirigé par $\vec{u}_{\theta}$ et point $M$ de rayon $r$.\end{center}
 
 % [R25]

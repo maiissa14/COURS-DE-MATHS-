@@ -317,28 +317,7 @@ Soit $\mathcal{D}$ la droite d'équation $ax + by + c = 0$, avec $a, b, c \in \R
 Un petit principe important de géométrie analytique plane : alors que la droite $\mathcal{D}$ d'équation $ax + by + c = 0$ est orthogonale au vecteur $\vec{n}$ de coordonnées $(a,b)$, elle est \textbf{dirigée} par le vecteur de coordonnées $(-b,a)$.
 \end{encadre}
 
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p7-1.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.01646cm,y=-0.01646cm,font=\footnotesize,every node/.style={inner sep=0pt}]
-\coordinate (O) at (91,154); \coordinate (P) at (201,91); \coordinate (Q) at (28,44);
-\draw[->,>=stealth] (12,154)--(236,154); \draw[->,>=stealth] (91,192)--(91,6);
-\draw[dashed] (O |- P)--(P)--(O -| P); \draw[dashed] (O |- Q)--(Q)--(O -| Q);
-\foreach \p in {(201,154),(28,154),(151,154)} \draw[thick] \p ++(0,-4)--++(0,8);
-\foreach \p in {(91,44),(91,91),(91,77)} \draw[thick] \p ++(-4,0)--++(8,0);
-\draw[->,>=stealth,very thick] (O)--(151,154); \draw[->,>=stealth,very thick] (O)--(91,77);
-\draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (O)--(P); \draw[->,>=stealth,thick,draw={rgb,255:red,74;green,110;blue,158}] (O)--(Q);
-\coordinate (r) at ($(O)!0.09!(P)$); \coordinate (s) at ($(O)!0.09!(Q)$);
-\draw (r)--($(r)+(s)-(O)$)--(s);
-\fill[fill={rgb,255:red,74;green,110;blue,158}] (O) circle[radius=3];
-\node at (110,39) {$a$};
-\node at (72,89) {$b$};
-\node at (201,176) {$a$};
-\node at (28,176) {$-b$};
-\node at (109,176) {$O$};
-\node at (167,177) {$\vec{\imath}$};
-\node at (115,65) {$\vec{\jmath}$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/calcul-matriciel-4-p7-1.jpg}\end{center}
 \begin{center}\textit{Les vecteurs de coordonnées $(a,b)$ et $(-b,a)$ sont orthogonaux.}\end{center}
 
 % [R170]
@@ -354,33 +333,7 @@ est géométriquement l'intersection $\mathcal{D} \cap \mathcal{D}'$ :
 \end{propriete}
 
 % [R171]
-% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/systeme-3-p2-1.jpg}
-\begin{center}
-\begin{tikzpicture}[x=0.00567cm,y=-0.00567cm,font=\tiny,every node/.style={inner sep=0pt}]
-\draw[->,>=latex,thick,gray] (6,201)--(258,201);
-\draw[->,>=latex,thick,gray] (58,253)--(58,19);
-\node at (40,18) {$y$};
-\node at (265,215) {$x$};
-\draw[->,>=latex,thick,gray] (310,201)--(562,201);
-\draw[->,>=latex,thick,gray] (361,253)--(361,19);
-\node at (343,18) {$y$};
-\node at (569,215) {$x$};
-\draw[->,>=latex,thick,gray] (613,201)--(865,201);
-\draw[->,>=latex,thick,gray] (664,253)--(664,19);
-\node at (646,18) {$y$};
-\node at (872,215) {$x$};
-\draw[thick,draw={rgb,255:red,232;green,70;blue,10}] (110,253)--(162,45);
-\draw[thick,draw={rgb,255:red,232;green,70;blue,10}] (32,97)--(214,253);
-\draw[thick,draw={rgb,255:red,232;green,70;blue,10}] (335,190)--(517,34);
-\draw[thick,draw={rgb,255:red,232;green,70;blue,10}] (335,253)--(517,97);
-\draw[thick,draw={rgb,255:red,232;green,70;blue,10}] (639,97)--(847,149);
-\node at (183,44) {$D_1$};
-\node at (83,117) {$D_2$};
-\node at (538,33) {$D_1$};
-\node at (538,96) {$D_2$};
-\node at (796,167) {$D_1=D_2$};
-\end{tikzpicture}
-\end{center}
+\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/systeme-3-p2-1.jpg}\end{center}
 \begin{center}\textit{Droites $D_1$ et $D_2$ sécantes, parallèles distinctes, confondues.}\end{center}
 
 \subsubsection{Plans de l'espace}
