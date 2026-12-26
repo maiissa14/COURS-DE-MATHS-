@@ -396,7 +396,12 @@ export class Boite {
     if (b) b.addEventListener('click', () => this.aller());
     addEventListener('keydown', (e) => {
       if (this.cadre || !this.page) return;
-      if (e.key === 'Escape') this.refermer();
+      if (e.key === 'Escape' || e.key === 'Backspace') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.refermer();
+        return;
+      }
       const l = [...this.page.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
       const i = l.indexOf(document.activeElement);
       const pas = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -455,27 +460,24 @@ export class Boite {
     p.innerHTML = '<div><header><h1 id="fr-titre">Révisions</h1><button type="button" id="fr-fermer">Refermer la boîte</button></header><div id="fr-liste"></div></div>';
     const liste = p.querySelector('#fr-liste');
     for (const s of app.shelves) {
-      const cours = app.shelf.entries.map((e) => e.meta).filter((m) => m.shelf === s.id);
+      const cours = app.shelf.entries.map((e) => e.meta).filter((m) => m.shelf === s.id && this.cours[nu(m.title)]); // seulement ceux qui sont prêts
       if (!cours.length) continue;
       const h = document.createElement('h2');
       h.textContent = s.name;
       const matiere = matiereDe(s.name);
       if (matiere) h.style.setProperty('--teinte', matiere.couleur);
       liste.append(h);
-      // ceux qui sont prêts d'abord
-      for (const m of [...cours].sort((a, b) => !!this.cours[nu(b.title)] - !!this.cours[nu(a.title)])) {
+      for (const m of cours) {
         const d = this.cours[nu(m.title)];
-        const l = document.createElement(d ? 'button' : 'p');
+        const l = document.createElement('button');
         l.className = 'fr-cours';
         const nom = document.createElement('span');
         nom.textContent = m.title;
         const etat = document.createElement('small');
-        etat.textContent = d ? 'Ouvrir' : 'bientôt';
+        etat.textContent = 'Ouvrir';
         l.append(nom, etat);
-        if (d) {
-          l.type = 'button';
-          l.addEventListener('click', () => this.ouvrirCours(d, m.title));
-        }
+        l.type = 'button';
+        l.addEventListener('click', () => this.ouvrirCours(d, m.title));
         liste.append(l);
       }
     }

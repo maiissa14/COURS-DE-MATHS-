@@ -58,7 +58,6 @@ body[data-boite] #bar, body[data-boite] #signature { opacity: 0; pointer-events:
 #fiche-revisions h2::before { content: ''; display: inline-block; width: 22px; height: 9px; margin-right: 10px; border-radius: 2px; background: var(--teinte, #a58c6c); }
 .fr-cours { display: flex; width: 100%; min-height: 56px; margin: 0; padding: 10px 4px; align-items: center; justify-content: space-between; gap: 16px; border: 0; background: none; color: inherit; font: 23px/1.25 "Folio Serif", serif; text-align: left; }
 .fr-cours small { flex: none; font-size: 16px; color: #6b6562; }
-p.fr-cours span { color: #6b6562; }
 button.fr-cours { cursor: pointer; }
 button.fr-cours small { padding: 8px 18px; border-radius: 99px; background: #5c0701; color: #fff; }
 #fiche-revisions :focus-visible { outline: 2px solid #5c0701; outline-offset: 2px; }

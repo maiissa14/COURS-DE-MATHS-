@@ -60,7 +60,7 @@ a.rf{color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline;p
 #fiche::backdrop{background:#000a;animation:fd .34s both}#fiche[open]{animation:up .42s var(--doux)}@keyframes up{from{transform:translateY(100%)}}#fiche.ferme{animation:dn .28s cubic-bezier(.5,0,.8,.4) both}@keyframes dn{to{transform:translateY(100%)}}#fiche.ferme::backdrop{animation:ds .28s both}@keyframes ds{to{opacity:0}}
 #fiche>header{position:sticky;top:0;z-index:3;background:var(--band);padding:9px 14px;display:flex;gap:9px;flex-wrap:wrap}#fiche>header button{background:#fff;color:#5c0701;border:0;font-weight:700}#fiche>div{padding:18px max(14px,3vw) 60px}
 html:has(#fiche[open]:not(.ferme)){overflow:hidden}
-#clavier{background:none;border:1px solid #fff6;color:#fff;min-height:36px;padding:3px 13px;font-size:15px}@media(hover:none){#clavier{display:none}}
+#clavier{background:none;border:1px solid #fff6;color:#fff;min-height:36px;padding:3px 13px;font-size:15px}@media(hover:none){body:not(.clav) #clavier,body:not(.clav) #touches{display:none}}#touches{position:fixed;right:14px;bottom:10px;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:var(--bg);color:var(--mut);border:1px solid var(--line);font-size:14px;pointer-events:none}#touches kbd{font:600 13px "Source Sans 3",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:6px}#touches kbd:first-child{margin-left:0}body:has(.lect) #touches{display:none}
 .petit{border:0;border-radius:16px;padding:22px 26px;max-width:min(520px,94vw);max-height:88dvh;background:var(--bg);color:var(--ink)}.petit[open]{animation:pop .3s both}.petit::backdrop{background:#0008}#aide h3{margin:16px 0 4px}#aide dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:16px}#aide dt{font-weight:600}#aide dd{margin:0;color:var(--mut)}#aidex{margin-top:18px}
 .tabs.m{position:sticky;top:0;z-index:2;background:var(--bg)}.el,.it{scroll-margin-top:70px}
 .co{font-size:15px;color:var(--red)}.it{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:12px 0}.it[open]{padding-bottom:14px}.it>summary{font-size:18px}
@@ -102,6 +102,7 @@ body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;mi
 </style></head><body>
 <nav class="top"><div class="in"><a href="../../" id="sortir">← Révisions</a><span class="row"><button id="clavier">Clavier</button><a href="#vue">/*TITRE*/</a></span></div></nav>
 <div id="app"></div>
+<p id="touches"><kbd>Entrée</kbd> continuer <kbd>Effacer ⌫</kbd> revenir <kbd>?</kbd> toutes les touches</p>
 <dialog id="fiche" aria-label="Fiche"></dialog>
 <dialog id="raz" class="petit" aria-label="Réinitialiser la progression"></dialog>
 <dialog id="aide" class="petit" aria-label="Raccourcis clavier"></dialog>
@@ -395,39 +396,54 @@ function voisin(d){const l=lignes();if(!l.length)return;let i=l.findIndex(e=>e.g
 function sousPartie(d){if(tab!="cours")return;const k=Lk[Lk.indexOf(part+sub)+d];if(k){[part,sub]=K2(k);draw()}}
 // ---- « Continuer » : Entrée, encore Entrée… et tout le chapitre défile dans l'ordre ----
 // énoncé → explication → chaque étape → on referme → preuve, exemple, méthode (avec leur explication) → énoncé suivant → sous-partie suivante
-const lect={on:false,el:null,c:0,vus:new WeakSet,ouv:null,a:0,t:0};
+const lect={on:false,el:null,c:0,vus:new Set,ouv:null,a:0,t:0,pile:[]};
 const noeuds=()=>tab=="cours"?[...document.querySelectorAll("#corps>.el,#corps>.chips")]:[...document.querySelectorAll("#liste .it[id]")];
 const boite=()=>ouverte()?$("#fiche"):null;
 function voir(e,haut){const go=()=>{if(!e.isConnected)return;const b=e.getBoundingClientRect();if(haut)doux(b.top-(boite()?80:84));else if(b.bottom>innerHeight-30)doux(Math.min(b.bottom-innerHeight+50,b.top-90));else if(b.top<80)doux(b.top-110)};go();if(!haut&&!calme())setTimeout(go,360)}
-function pointe(n){document.querySelectorAll(".ici").forEach(x=>x.classList.remove("ici"));Object.assign(lect,{el:n,c:0,ouv:null,a:0});if(!n)return;n.classList.add("ici");voir(n,true)}
-function deplie(t){remplir(t);lect.vus.add(t);if(t.matches(".expl")){lect.ouv=t;lect.a=0;t.querySelectorAll(".an").forEach(a=>{pos[a.dataset.an]=0;show(a.dataset.an,0)})}if(!t.open)t.querySelector("summary").click();voir(t)}
+function pointe(n){document.querySelectorAll(".ici").forEach(x=>x.classList.remove("ici"));Object.assign(lect,{el:n,c:0,ouv:null,a:0,vus:new Set});if(!n)return;n.classList.add("ici");voir(n,true)}
+function deplie(t){remplir(t);lect.vus.add(t.dataset.x);if(t.matches(".expl")){lect.ouv=t;lect.a=0;t.querySelectorAll(".an").forEach(a=>{pos[a.dataset.an]=0;show(a.dataset.an,0)})}if(!t.open)t.querySelector("summary").click();voir(t)}
 // Un pas dans l'explication ouverte ; faux quand elle est finie
 function pas(){const e=lect.ouv;if(!e||!e.isConnected||!e.open)return false;const l=[...e.querySelectorAll(".an")];if(lect.a<l.length){const x=l[lect.a].dataset.an,p=pos[x]||0;if(p<AN[x].length-1){halt();show(x,p+1);voir(l[lect.a]);return true}if(++lect.a<l.length){voir(l[lect.a]);return true}}return false}
 // Le prochain bloc à ouvrir dans une fiche ou un élément de liste
-const suite=c=>[...c.querySelectorAll(".expl,.it:not([id])")].find(t=>!lect.vus.has(t)&&!(t.dataset.x||"").startsWith("en")&&!t.parentElement.closest("details:not([open])"));
+const suite=c=>[...c.querySelectorAll(".expl,.it:not([id])")].find(t=>!lect.vus.has(t.dataset.x)&&!(t.dataset.x||"").startsWith("en")&&!t.parentElement.closest("details:not([open])"));
 // Texte plus long que l'écran : on le lit d'abord
 function lire(bas){const b=bas.getBoundingClientRect();if(b.bottom>innerHeight+12){doux(Math.min(innerHeight*.7,b.bottom-innerHeight+60));return true}return false}
 function apres(){const l=noeuds(),i=l.indexOf(lect.el);if(l[i+1])return pointe(l[i+1]);if(tab!="cours")return pointe(null);const k=Lk[Lk.indexOf(part+sub)+1];if(!k)return open("methodes");[part,sub]=K2(k);mem["cours"+k]=0;draw();pointe(noeuds()[0])}
 function avance(){const f=boite();
-if(f){if(pas())return;const t=suite(f);if(t){if(!lire(t.querySelector("summary")))deplie(t);return}closeF();lect.ouv=null;const n=lect.el&&[...lect.el.querySelectorAll("[data-to]")];if(!n||!n[lect.c])apres();return}
+if(f){if(pas())return;const t=suite(f);if(t){if(!lire(t.querySelector("summary")))deplie(t);return}const l=noeuds();closeF(l.indexOf(lect.el)==l.length-1);lect.ouv=null;const n=lect.el&&[...lect.el.querySelectorAll("[data-to]")];if(!n||!n[lect.c])apres();return}
 let n=lect.el;if(!n||!n.isConnected||!visible(n)){const l=noeuds(),v=l.find(e=>e.getBoundingClientRect().bottom>130);return pointe(v||l[0])}
 if(n.matches(".it")){if(!n.open){deplie(n);voir(n,true);return}if(pas())return;const t=suite(n);if(t){if(!lire(t.querySelector("summary")))deplie(t);return}n.querySelector("summary").click();return apres()}
 const x=n.querySelector(":scope>.expl"),c=n.matches(".chips")?[...n.children]:[...n.querySelectorAll(":scope>.chips>button")];
-if(x&&!lect.vus.has(x)){if(!lire(x.querySelector("summary")))deplie(x);return}
+if(x&&!lect.vus.has(x.dataset.x)){if(!lire(x.querySelector("summary")))deplie(x);return}
 if(pas())return;
 if(x&&lect.ouv==x&&x.open){lect.ouv=null;x.querySelector("summary").click();if(c.length){voir(c[0]);return}return apres()}
 const b=c[lect.c++];if(b){fiche(...b.dataset.to.split(":"));return}apres()}
+// ---- « Revenir » : Retour arrière défait exactement le dernier pas ----
+const etat=()=>{const f=boite(),o=c=>c?[...c.querySelectorAll("details[data-x][open]")].map(d=>d.dataset.x).concat(c.matches("details[open]")?[c.dataset.x]:[]):[];return{tab,part,sub,lp,i:noeuds().indexOf(lect.el),c:lect.c,a:lect.a,vus:[...lect.vus],ouv:lect.ouv?.isConnected&&lect.ouv.open?lect.ouv.dataset.x:null,f:f?FS[FS.length-1].slice(0,2):null,oe:o(lect.el),of:o(f),p:lect.ouv?[...lect.ouv.querySelectorAll(".an")].map(a=>[a.dataset.an,pos[a.dataset.an]||0]):[],y:scrollY,fy:f?f.scrollTop:0}};
+function reculer(){const z=lect.pile.pop();if(!z){lect.on=false;return}halt();
+if(!z.f&&ouverte())closeF(z.tab!=tab);
+if(z.tab!=tab){({part,sub,lp}=z);addEventListener("hashchange",()=>remettre(z),{once:true});return open(z.tab)}
+remettre(z)}
+function remettre(z){if(z.part!=part||z.sub!=sub||z.lp!=lp){({part,sub,lp}=z);draw()}
+if(z.f&&!ouverte())fiche(...z.f);const n=noeuds()[z.i]||null;document.querySelectorAll(".ici").forEach(x=>x.classList.remove("ici"));n?.classList.add("ici");
+const regle=(c,l)=>{if(!c)return;for(const d of [...(c.matches("details[data-x]")?[c]:[]),...c.querySelectorAll("details[data-x]")]){const v=l.includes(d.dataset.x),o=d.open&&!d.classList.contains("ferme");if(v&&!o){remplir(d);d.querySelector("summary").click()}else if(!v&&o)d.querySelector("summary").click()}};
+regle(n,z.oe);if(z.f)regle($("#fiche"),z.of);
+const c=z.f?$("#fiche"):n;Object.assign(lect,{el:n,c:z.c,a:z.a,vus:new Set(z.vus),ouv:z.ouv&&c?[...c.querySelectorAll("details[data-x]")].find(d=>d.dataset.x==z.ouv)||null:null});
+for(const[x,p]of z.p)show(x,p);
+const g=()=>{const h=calme()?"auto":"smooth";scrollTo({top:z.y,behavior:h});if(z.f)$("#fiche").scrollTo({top:z.fy,behavior:h})};g();if(!calme())setTimeout(g,380)}
+// Hors de ce défilement : ferme la fiche, quitte les cartes, revient à la Vue d'ensemble, puis à la liste des cours
+function retour(){if(lect.on)return reculer();if(ouverte())return FS.length>1?$("#fp").click():closeF();if(location.hash=="#seance")return open("cartes");if(tab!="vue")return open("vue");if(parent!==window)$("#sortir").click()}
 function continuer(e){if(e.key!="Enter"||e.shiftKey||location.hash=="#seance"||!(tab=="cours"||LI.includes(tab)))return false;
-if(!lect.on){const a=active();if(ouverte()||a&&!(a.closest(".tabs,.parts")&&a.matches("[aria-current=true],[aria-pressed=true]")))return false;if(!/^#(cours|methodes|exercices|demos)$/.test(location.hash))return false;lect.on=true;document.activeElement?.blur()}
-e.preventDefault();const t=Date.now();if(e.repeat&&t-lect.t<900)return true;lect.t=t;avance();return true}
+if(!lect.on){const a=active();if(ouverte()||a&&!(a.closest(".tabs,.parts")&&a.matches("[aria-current=true],[aria-pressed=true]")))return false;if(!/^#(cours|methodes|exercices|demos)$/.test(location.hash))return false;lect.on=true;lect.pile=[];document.activeElement?.blur()}
+e.preventDefault();const t=Date.now();if(e.repeat&&t-lect.t<900)return true;lect.t=t;lect.pile.push(etat());if(lect.pile.length>400)lect.pile.shift();avance();return true}
 document.addEventListener("pointerdown",()=>lect.on=false,true);
-const TOUCHES=[["Entrée, encore Entrée…",[["Entrée","dans un chapitre : tout défile dans l'ordre, énoncé, explication, étapes, preuve, énoncé suivant"]]],["Se déplacer",[["→ ←","avancer, reculer là où tu es : A, B, C, puis la partie suivante"],["↓ ↑","élément suivant, précédent (la page suit)"],["Entrée","ouvrir l'élément choisi avec les flèches"],["Échap","fermer, revenir en arrière"],["1 à 6","aller à un gros onglet"],["/","rechercher"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","énoncé suivant, précédent"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"]]],["Flashcards",[["→ ←","carte suivante, précédente"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
+const TOUCHES=[["Avancer et reculer",[["Entrée","dans un chapitre : tout défile dans l'ordre, énoncé, explication, étapes, preuve, énoncé suivant"],["Effacer ⌫","revenir au pas d'avant"]]],["Se déplacer",[["→ ←","avancer, reculer là où tu es : A, B, C, puis la partie suivante"],["↓ ↑","élément suivant, précédent (la page suit)"],["Entrée","ouvrir l'élément choisi avec les flèches"],["Effacer ⌫","fermer, revenir en arrière (ou Échap)"],["1 à 6","aller à un gros onglet"],["/","rechercher"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","énoncé suivant, précédent"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"]]],["Flashcards",[["→ ←","carte suivante, précédente"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
 function aide(){const d=$("#aide");d.innerHTML=`<h2>Au clavier</h2>${TOUCHES.map(([t,l])=>`<h3>${t}</h3><dl>${l.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>`).join("")}<button id="aidex" class="p">Fermer</button>`;d.showModal()}
 document.addEventListener("click",e=>{if(e.target.id=="clavier")aide();if(e.target.id=="aidex"||e.target.id=="aide")$("#aide").close()});
 document.addEventListener("keydown",e=>{const k=e.key,c=k.length==1?k.toLowerCase():k;if(e.ctrlKey||e.metaKey||e.altKey||$("#aide").open)return;
 if($("#raz").open){const l=[...$("#raz").querySelectorAll("button:not(:disabled)")],p={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k];if(p){e.preventDefault();l[(l.indexOf(document.activeElement)+p+l.length)%l.length].focus()}return}
 const fait=f=>{e.preventDefault();f()},champ=e.target.closest("input,select");
-if(!champ&&continuer(e))return;if(k!="Enter"&&!["Shift","s","p","l","S","P","L"].includes(k))lect.on=false;
+document.body.classList.add("clav");if(!champ&&continuer(e))return;if(k=="Backspace"&&!champ)return fait(retour);if(k!="Enter"&&!["Shift","s","p","l","S","P","L"].includes(k))lect.on=false;
 if(champ){if(k=="Escape")champ.blur();else if(champ.type!="range"&&(k=="ArrowDown"||k=="ArrowUp"))fait(()=>verticale(k=="ArrowDown"?1:-1));else if(champ.tagName=="SELECT"&&(k=="ArrowRight"||k=="ArrowLeft"))fait(()=>{const n=champ.selectedIndex+(k=="ArrowRight"?1:-1);if(champ.options[n]){champ.selectedIndex=n;champ.dispatchEvent(new Event("change",{bubbles:true}))}});return}
 if(!e.shiftKey&&(k=="ArrowDown"||k=="ArrowUp"))return fait(()=>verticale(k=="ArrowDown"?1:-1));
 if(!e.shiftKey&&(k=="ArrowRight"||k=="ArrowLeft")&&(ouverte()||!active()?.closest(".tabs,.parts"))&&horizontale(k=="ArrowRight"?1:-1))return e.preventDefault();
