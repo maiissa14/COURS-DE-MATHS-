@@ -7,7 +7,7 @@
 @font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(../../fonts/revisions/source-sans-3-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"STIX Two Text";font-weight:400 700;src:url(../../fonts/revisions/stix-two-text-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"STIX Two Text";font-style:italic;font-weight:400 700;src:url(../../fonts/revisions/stix-two-text-latin-wght-italic.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#181212);--ink:light-dark(#201616,#f1e8e5);--mut:light-dark(#6b5a58,#b9a6a2);--line:light-dark(#dccfcc,#46332f);
+:root{--doux:cubic-bezier(.22,.8,.24,1);color-scheme:light dark;--bg:light-dark(#fff,#181212);--ink:light-dark(#201616,#f1e8e5);--mut:light-dark(#6b5a58,#b9a6a2);--line:light-dark(#dccfcc,#46332f);
 --soft:light-dark(#f7f1ef,#241a19);--band:light-dark(#5c0701,#3a0704);--red:light-dark(#831100,#ffab98);--blue:light-dark(#011d57,#a9c4ff);--blueb:light-dark(#edf2fc,#1a2236);
 --green:light-dark(#263e0f,#bfdc9f);--greenb:light-dark(#edf3ea,#1d2817);--r:#c9302c;--o:#e08a00;--v:#3f8f3a;--g:light-dark(#a89f9d,#7d706d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +17,7 @@ h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;line-height:1.12;margin:0 0 .
 h1{font-size:clamp(34px,6vw,50px)}h2{font-size:27px;color:var(--red)}h3{font-size:20px}
 p{margin:.5em 0}.in{max-width:1000px;margin:auto;padding:0 max(16px,3vw)}
 button,a.b,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
-button{cursor:pointer}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+button{cursor:pointer;transition:transform .16s var(--doux),opacity .2s;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){transform:scale(.97)}.tabs button:active{transform:none}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
 button.p{background:var(--band);color:#fff;border-color:transparent;font-weight:600}
 .note{background:#ffd98a;color:#3a2500;font-size:15px;padding:7px 0}
 nav.top{background:var(--band);color:#fff}nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
@@ -26,10 +26,10 @@ nav.top a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}
 .hero .in{position:relative;padding-top:26px;padding-bottom:190px}.hero p{max-width:34em}
 .hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:190px}
 .hero button{background:#fff;color:#5c0701;border:0;font-weight:700;font-size:19px;padding:12px 26px}
-main.in{padding-top:28px;padding-bottom:70px}section{margin-bottom:38px}
+main.in{padding-top:28px;padding-bottom:70px;min-height:calc(100dvh + 100px)}section{margin-bottom:38px}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px}
 .tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 13px;color:var(--mut)}
-.tabs button[aria-current=true]{color:var(--red);border-color:var(--red);font-weight:700}
+.tabs{position:relative}.tabs button{transition:color .25s}.tabs button[aria-current=true]{color:var(--red);font-weight:700}.tabs .trait{position:absolute;left:0;bottom:0;height:3px;width:1px;background:var(--red);transform-origin:0 0;pointer-events:none}
 .tabs.s button{min-width:44px;padding:8px 11px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.course{display:block;width:100%;text-align:left;padding:16px 18px;margin:10px 0;background:var(--soft)}
 .course b{font:700 21px "STIX Two Text",serif}.off{color:var(--mut);padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -58,9 +58,9 @@ details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;pa
 .prin{color:var(--mut);font-style:italic;font-size:16px}
 a.rf{color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline;padding:4px 1px}
 #fiche{border:0;padding:0;width:min(860px,100%);max-width:100%;height:100%;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
-#fiche::backdrop{background:#000a}#fiche[open]{animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
+#fiche::backdrop{background:#000a;animation:fd .34s both}#fiche[open]{animation:up .42s var(--doux)}@keyframes up{from{transform:translateY(100%)}}#fiche.ferme{animation:dn .28s cubic-bezier(.5,0,.8,.4) both}@keyframes dn{to{transform:translateY(100%)}}#fiche.ferme::backdrop{animation:ds .28s both}@keyframes ds{to{opacity:0}}
 #fiche>header{position:sticky;top:0;z-index:3;background:var(--band);padding:9px 14px;display:flex;gap:9px;flex-wrap:wrap}#fiche>header button{background:#fff;color:#5c0701;border:0;font-weight:700}#fiche>div{padding:18px max(14px,3vw) 60px}
-html:has(#fiche[open]){overflow:hidden}
+html:has(#fiche[open]:not(.ferme)){overflow:hidden}
 .tabs.m{position:sticky;top:0;z-index:2;background:var(--bg)}.el,.it{scroll-margin-top:70px}
 .co{font-size:15px;color:var(--red)}.it{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:12px 0}.it[open]{padding-bottom:14px}.it>summary{font-size:18px}
 figure{margin:14px 0}.fg{display:block;width:100%;max-width:440px;height:auto}.fg .ax text{font:15px "Source Sans 3",sans-serif;fill:var(--mut);stroke:var(--bg);stroke-width:4px;paint-order:stroke}.exo .fg .ax text{stroke:var(--blueb)}.lg{font-size:17px;margin:2px 0}.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;color:var(--ink)}
@@ -70,7 +70,7 @@ figure{margin:14px 0}.fg{display:block;width:100%;max-width:440px;height:auto}.f
 .expl .an{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;margin:10px 0 0}.expl .try{border:0;border-top:1px solid var(--line);border-radius:0;padding:2px 0;margin:0}.try>summary{font-weight:400;color:var(--mut);font-size:15px}
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}
 .hit{animation:hit 1.8s}@keyframes hit{0%,60%{outline:4px solid #e08a00;outline-offset:6px}100%{outline:4px solid transparent;outline-offset:6px}}
-.expl{margin:2px 0;padding:0;border:0}.expl>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;color:var(--mut);font:400 15px "Source Sans 3",system-ui,sans-serif;list-style:none}.expl>summary::-webkit-details-marker{display:none}.expl>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.expl[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}.expl>summary:hover{color:var(--ink)}
+.expl{margin:2px 0;padding:0;border:0}.expl>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;color:var(--mut);font:400 15px "Source Sans 3",system-ui,sans-serif;list-style:none}.expl>summary::-webkit-details-marker{display:none}.expl>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--doux)}.expl[open]:not(.ferme)>summary::after{transform:rotate(225deg) translate(-2px,-2px)}.expl>summary:hover{color:var(--ink)}
 .try{border:2px dashed var(--line);border-radius:12px;padding:2px 16px;margin:12px 0}.try[open]{padding-bottom:14px}
 .cf{display:flex;gap:8px;align-items:center;margin:8px 0}.cf>b{width:20px}.cf>div{display:grid;justify-items:center;gap:3px}.cf button{width:46px;padding:0;font-size:20px}.cf output{font-weight:700;font-size:20px}
 .rg{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px}.rg input{width:100%;padding:0;accent-color:#e08a00}
@@ -80,10 +80,11 @@ figure{margin:14px 0}.fg{display:block;width:100%;max-width:440px;height:auto}.f
 .tex{font-family:LM,"Latin Modern Roman","STIX Two Text",serif;font-size:19px;line-height:1.5}.tex .katex{font-size:1.04em}.tex .box>strong:first-child{font-size:17px}.tex button,.tex small,.tex .pill{font-family:"Source Sans 3",system-ui,sans-serif}
 .tex.card,.mini{background:var(--bg)}.te{color:var(--blue)}.tp b{color:var(--red)}.ind1{color:var(--green);border:1px solid var(--green);background:var(--greenb);padding:8px 14px}
 .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:22px}.mini{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}.mini button{margin-top:auto;align-self:flex-start}
-body:has(.lect) .note,body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;min-height:100dvh;max-width:760px;padding-top:12px!important;padding-bottom:0!important}.ltop{justify-content:space-between}.lect>.dots{margin:10px 0}
-#carte{flex:1;display:flex;flex-direction:column;cursor:pointer;border-width:1.5px;box-shadow:0 8px 26px #0002;touch-action:pan-y;-webkit-tap-highlight-color:transparent}#carte>.recto{flex:1}.tap{margin:auto 0 0;padding-top:16px;text-align:center;font:15px "Source Sans 3",sans-serif;color:var(--mut)}
-#carte.ind{animation:sd .24s}#carte.ing{animation:sg .24s}@keyframes sd{from{transform:translateX(70px);opacity:0}}@keyframes sg{from{transform:translateX(-70px);opacity:0}}.vl{margin-top:14px}
-.lbar{position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(12px,env(safe-area-inset-bottom));z-index:2}.lnav{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:10px;margin-top:9px}.lnav button{min-height:52px;font-size:18px}.lnav button[data-m]{font-size:26px;padding:0}.rate .ch{outline:3px solid var(--ink);outline-offset:2px}
+body:has(.lect) .note,body:has(.lect) nav.top{display:none}.lect{display:flex;flex-direction:column;min-height:100dvh!important;max-width:760px;padding-top:12px!important;padding-bottom:0!important}.ltop{justify-content:space-between}.lect>.dots{margin:10px 0}
+.scene{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}.scene>button{border:0;background:none;padding:0;color:var(--mut);min-height:0}.scene>button span{position:sticky;top:42dvh;display:grid;place-items:center;height:52px;margin:0 auto}.scene>button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.scene>button:hover{color:var(--ink)}.pose{position:relative;display:flex}
+#carte{flex:1;margin:0;display:flex;flex-direction:column;cursor:pointer;border-width:1.5px;box-shadow:0 8px 26px #0002;touch-action:pan-y;-webkit-tap-highlight-color:transparent}#carte>.recto{flex:1}#hint{align-self:center;margin-top:14px;border:0;background:none;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px}.ind1.new{animation:pop .4s both}
+.vl{margin-top:14px}
+.lbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(14px,env(safe-area-inset-bottom));z-index:2}.rate .ch{outline:3px solid var(--ink);outline-offset:2px}
 .dv{border-collapse:collapse;margin:auto}.dv td{padding:3px 9px;white-space:nowrap;text-align:right}.dv td+td{border-left:1.5px solid currentColor;text-align:left}.dv .tr{border-bottom:1.5px solid currentColor}
 .calc .now .hz{color:light-dark(#c2410c,#ffb454)}
 .calc{list-style:none;margin:8px 0;padding:0}.calc li{opacity:.5;border-left:3px solid var(--line);padding-left:8px;margin:2px 0}.calc li.now{opacity:1;border-color:var(--red)}.calc .katex-display{margin:.25em 0;text-align:left;padding:5px 3px}.calc .katex-display>.katex{text-align:left}
@@ -91,9 +92,11 @@ body:has(.lect) .note,body:has(.lect) nav.top{display:none}.lect{display:flex;fl
 .recto{display:grid;gap:6px;justify-items:center;align-content:center;text-align:center;min-height:190px;padding:10px}.recto b{font-size:1.5em;color:var(--red)}.recto span{font-size:1.25em;line-height:1.35}.recto.b b{color:var(--blue)}.recto.v b{color:var(--green)}.mini .recto{min-height:120px;font-size:.86em}
 .card{border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,4vw,34px);min-height:300px;background:var(--soft);margin:12px 0}
 .pill{display:inline-block;border-radius:99px;padding:1px 11px;font-size:14px;font-weight:600;color:#fff;background:#756865}.pill.r{background:#b42824}.pill.o{background:#9a5b00}.pill.v{background:#2f7a2b}
-.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rate button{color:#fff;border:0;font-weight:700;padding:11px 6px;line-height:1.25}.rate span{display:block;font-weight:400;font-size:14px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rate button{color:#fff;border:0;font-weight:700;font-size:18px;min-height:54px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;border:0;padding:0}.parts button{border-radius:99px;min-width:48px;padding:6px 15px}.parts button[aria-pressed=true]{background:var(--band);color:#fff;border-color:transparent;font-weight:600}
+#app{overflow-x:clip}.glis{touch-action:pan-y}.voile{position:absolute;left:0;right:0;overflow-x:visible;overflow-y:clip;pointer-events:none}.pan,#part,#corps{position:relative}.voile>*{margin-top:0}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.kpi div{border-top:5px solid;padding-top:6px}.kpi b{display:block;font-size:30px;line-height:1.1}
-@media(max-width:600px){.calc .katex-display>.katex{font-size:1em!important}.tex{font-size:17.5px}.tex.card{padding:18px 9px}.mini{padding:12px 9px}.tex .box{padding:0 9px 8px}.tex .katex-display{font-size:.95em}.st .katex-display>.katex{font-size:1.06em}}
+@media(max-width:600px){.lect{padding-left:4px!important;padding-right:4px!important}.lect .ltop,.lect .lbar,.lect>.dots{margin-left:10px;margin-right:10px}.scene{grid-template-columns:32px minmax(0,1fr) 32px;gap:2px}.calc .katex-display>.katex{font-size:1em!important}.tex{font-size:17.5px}.tex.card{padding:18px 9px}.mini{padding:12px 9px}.tex .box{padding:0 9px 8px}.tex .katex-display{font-size:.95em}.st .katex-display>.katex{font-size:1.06em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tr1{stroke-dasharray:none!important}}
 </style></head><body>
 <div class="note"><div class="in">En construction : début de I.A et de I.B, extraits de III.C et IV.B. Les flashcards contiennent déjà tout le chapitre.</div></div>
@@ -106,7 +109,8 @@ const D={"toc": [{"n": "I", "t": "Ensemble des polynômes à une indéterminée"
 const $=s=>document.querySelector(s),R=String.raw;
 const mac={"\\K":"\\mathbb{K}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\z":"\\htmlClass{hz}{#1}","\\intn":"\\llbracket #1,#2\\rrbracket"};
 const errs=window.__errs=[];
-const km=(t,d)=>{try{return katex.renderToString((!d&&/\\(sum|prod)/.test(t)?"\\displaystyle ":"")+t,{displayMode:d,strict:false,trust:c=>c.command=='\\htmlClass',macros:{...mac}})}catch(e){errs.push(e.message);return t}};
+const kmem=new Map,km=(t,d)=>{const k=(d?1:0)+t;let h=kmem.get(k);if(h===undefined)kmem.set(k,h=km1(t,d));return h};
+const km1=(t,d)=>{try{return katex.renderToString((!d&&/\\(sum|prod)/.test(t)?"\\displaystyle ":"")+t,{displayMode:d,strict:false,trust:c=>c.command=='\\htmlClass',macros:{...mac}})}catch(e){errs.push(e.message);return t}};
 // Division posée : KaTeX ne gère pas \cline, on dessine donc le tableau en HTML
 const dv=m=>{const l=m.match(/\\begin\{array\}\{[^}]*\}([\s\S]*?)\\end\{array\}/)[1].split("\\\\");let h="",i=0;
 const rows=l.map(x=>{const cl=(x.match(/\\cline\{(\d)/)||[])[1];return{cl,c:x.replace(/\\cline\{[^}]*\}/g,"").split("&")}});
@@ -159,7 +163,7 @@ Comme $3-3=0$, le terme en $X^3$ disparaît :
 Le coefficient de $X^2$ est $1\neq0$, donc $\deg(P+Q)=2<3$.`)}</div>`;
 const go=(h,f)=>`<button data-go="${h}">${f}</button>`;
 // Navigation
-let nbv=24,fpt="I",part="I",sub="B",tab="vue",ses=null,deck="Tous",col="toutes",timer=null;
+let nbv=24,fpt="Toutes",part="I",sub="B",tab="vue",ses=null,deck="Tous",col="toutes",timer=null;
 const TB=[["vue","Vue d'ensemble"],["cours","Cours"],["methodes","Méthodes"],["exercices","Exercices"],["demos","Démonstrations"],["cartes","Flashcards"]];
 const encours=()=>ses&&ses.i<ses.q.length&&ses.seen.size;
 const later=t=>`<p class="mut">${t}</p>`;
@@ -603,7 +607,7 @@ AN.x112=[
 {v:`<ol class="calc"><li class="now">${km("\\begin{aligned}&L_1-L_3\\\\&=-\\tfrac16X(X-2)(X-4)\\bigl[\\z{(X-3)-(X-1)}\\bigr]\\\\&=-\\tfrac16X(X-2)(X-4)\\times\\z{(-2)}\\\\&=\\tfrac13X(X-2)(X-4)\\end{aligned}",true)}</li></ol>`,t:R`On simplifie. $X$, $X-2$ et $X-4$ sont dans les deux polynômes : on les met en facteur avec $-\frac16$. Dans le crochet, $X-3-X+1=-2$. Enfin, $-\frac16\times(-2)=\frac26=\frac13$.`},
 {v:graph([{f:sn,d:1,c:BL},{f:dif,k:.3}],Sp)+leg(BL,"y=\\sin\\dfrac{x\\pi}{2}")+leg(VI,"y=\\tfrac13x(x-2)(x-4)"),t:R`On compare les deux courbes. Elles passent toutes les deux par les cinq points, mais elles ne sont pas confondues entre ces points : l'interpolation garantit les valeurs **aux points choisis**, et rien ailleurs. On remarque aussi que le degré est $3$ : « au plus $4$ » n'oblige pas à atteindre $4$.`}];
 
-const pos={};let play=null;const Z=()=>$('#fiche').open?$('#fiche'):document;
+const pos={};let play=null;const Z=()=>ouverte()?$('#fiche'):document;
 const anim=(r,ti='Pas à pas')=>{const a=AN[r],p=pos[r]||0;return`<div class="an" data-an="${r}"><header><b>${ti}</b><small class="ct">${p+1}/${a.length}</small></header><div class="st">${a.map((s,i)=>`<div class="${i==p?"on":""}">${s.v}${T(s.t)}</div>`).join("")}</div><div class="dots"><i style="width:${100*(p+1)/a.length}%"></i></div><div class="row"><button data-a="-1" ${p?"":"disabled"}>Précédent</button><button data-a="0" class="p">Lecture</button><button data-a="1" ${p<a.length-1?"":"disabled"}>Suivant</button></div></div>`};
 const halt=()=>{clearInterval(timer);timer=null;play=null;document.querySelectorAll('[data-a="0"]').forEach(b=>b.textContent="Lecture")};
 function show(r,p){const n=AN[r].length,b=Z().querySelector(`[data-an=${r}]`);if(!b)return halt();pos[r]=p;[...b.querySelector(".st").children].forEach((e,i)=>e.classList.toggle("on",i==p));b.querySelector(".ct").textContent=p+1+"/"+n;b.querySelector(".dots i").style.width=100*(p+1)/n+"%";b.querySelector('[data-a="-1"]').disabled=!p;b.querySelector('[data-a="1"]').disabled=p==n-1}
@@ -624,17 +628,17 @@ ref:r=>box(r)+(has(r,r)?`<details class="expl" ${op(r)}><summary>Explication</su
 const FT={exemple:r=>"Exemple : "+T(D.ex[r].t),methode:()=>"Méthode M1 : Déterminer le degré d'un polynôme",preuve:r=>`Preuve : ${nom(r)} (${T(X[r].t)})`,ref:r=>nom(r)};
 const item=(k,r)=>`<details class="it" id="it-${k}-${r}" ${op(k+r)}><summary>${FT[k](r)}</summary>${FI[k](r)}<p>${co(k,r)}</p></details>`;
 function cours(){const P=D.toc.find(p=>p.n==part);
-const tabs=`<div class="tabs s">${D.toc.map(p=>`<button data-part="${p.n}" aria-current="${p.n==part}">${p.n}</button>`).join("")}</div><h2>${part}. ${T(P.t)}</h2>`;
-if(!Lk.some(k=>K2(k)[0]==part))return tabs+P.s.map((s,i)=>`<div class="off"><span>${"ABC"[i]}. ${T(s)}</span><small>à venir</small></div>`).join("");
+const tabs=`<div class="tabs s" data-g="s">${D.toc.map(p=>`<button data-part="${p.n}" aria-current="${p.n==part}">${p.n}</button>`).join("")}</div><div id="part"><h2>${part}. ${T(P.t)}</h2>`;
+if(!Lk.some(k=>K2(k)[0]==part))return tabs+P.s.map((s,i)=>`<div class="off"><span>${"ABC"[i]}. ${T(s)}</span><small>à venir</small></div>`).join("")+"</div>";
 const body=L[part+sub]?L[part+sub].map(el).join("")+later("La suite de cette sous-section n'est pas encore faite."):later("Cette sous-section n'est pas encore faite.");
-return tabs+`<div class="tabs">${P.s.map((s,i)=>`<button data-sub="${"ABC"[i]}" aria-current="${"ABC"[i]==sub}">${"ABC"[i]}. ${T(s)}</button>`).join("")}</div>`+body+pn()}
+return tabs+`<div class="tabs" data-g="p${part}">${P.s.map((s,i)=>`<button data-sub="${"ABC"[i]}" aria-current="${"ABC"[i]==sub}">${"ABC"[i]}. ${T(s)}</button>`).join("")}</div><div id="corps">`+body+pn()+"</div></div>"}
 const pn=()=>{const i=Lk.indexOf(part+sub),b=(k,t)=>k?`<button data-pg="${k}">${t.replace("%",K2(k).join("."))}</button>`:"<span></span>";return i<0?"":`<div class="pn">${b(Lk[i-1],"← %")}${b(Lk[i+1],"% →")}</div>`}
 const deckv=()=>ordre(pick()).slice(0,nbv).map(c=>`<div class="mini tex"><div class="row" style="justify-content:space-between"><small>${c.d}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>${face(c)}<button data-one="${c.id}">Ouvrir cette carte</button></div>`).join("")+(pick().length>nbv?`<button id="plus">Voir plus de cartes</button>`:"");
 const V={vue:()=>`<label for="rech"><b>Rechercher dans le cours</b></label><input id="rech" type="search" placeholder="degré, intégrité, produit…" style="width:100%;margin:6px 0 4px"><div id="res" style="margin-bottom:22px"></div>${D.toc.map(p=>`<button class="course" data-part="${p.n}" style="padding:11px 16px"><b>${p.n}.</b> ${T(p.t)} <small>(${p.c} énoncés)</small></button>`).join("")}<p class="mut">Au total : 129 énoncés, 86 preuves, 68 exemples et 23 méthodes.</p>`,cours,
 methodes:()=>`<h2>Méthodes</h2>${item("methode","R41")}${later("M2 à M23 seront ajoutées avec leur partie.")}`,
 exercices:()=>`<h2>Exemples corrigés</h2>${Object.keys(D.ex).map(r=>item("exemple",r)).join("")}<h2>Mes exercices</h2>${later("Vide pour l'instant : envoie-moi une photo, un PDF ou un fichier LaTeX et je les ajouterai ici.")}`,
 demos:()=>`<h2>Démonstrations</h2>${Object.keys(D.pr).map(r=>item("preuve",r)).join("")}`,
-cartes:()=>`<h2>Flashcards</h2><div class="row"><label>Paquet<br><select id="fd">${["Tous","Cours","Remarques","Preuves","Exemples","Méthodes","Exercices"].map(x=>`<option ${x==deck?"selected":""}>${x}</option>`).join("")}</select></label><label>Partie<br><select id="fp1">${["Toutes",...D.toc.map(p=>p.n)].map(x=>`<option ${x==fpt?"selected":""}>${x}</option>`).join("")}</select></label><label>Couleur<br><select id="fc">${[["toutes","Toutes"],["r","Rouges"],["o","Orange"],["v","Vertes"],["g","Jamais vues"],["h","Avec indice"]].map(([k,t])=>`<option value="${k}" ${k==col?"selected":""}>${t}</option>`).join("")}</select></label></div>
+cartes:()=>`<h2>Flashcards</h2><div class="parts" role="group" aria-label="Que veux-tu revoir ?">${["Toutes",...D.toc.map(p=>p.n)].map(x=>`<button data-fp="${x}" aria-pressed="${x==fpt}">${x=="Toutes"?"Tout le cours":x}</button>`).join("")}</div><div class="row"><label>Paquet<br><select id="fd">${["Tous","Cours","Remarques","Preuves","Exemples","Méthodes","Exercices"].map(x=>`<option ${x==deck?"selected":""}>${x}</option>`).join("")}</select></label><label>Couleur<br><select id="fc">${[["toutes","Toutes"],["r","Rouges"],["o","Orange"],["v","Vertes"],["g","Jamais vues"],["h","Avec indice"]].map(([k,t])=>`<option value="${k}" ${k==col?"selected":""}>${t}</option>`).join("")}</select></label></div>
 <p id="nb"></p><div class="row"><button class="p" data-start="0" id="st">Ouvrir le paquet</button><button data-start="1">Réviser maintenant</button></div><p class="mut">« Ouvrir le paquet » fait défiler ces cartes dans l'ordre du cours. « Réviser maintenant » choisit celles à revoir aujourd'hui.</p><details class="it" ${op("liste")}><summary>Choisir une carte dans la liste</summary><div class="deck" id="deck">${deckv()}</div></details><section style="margin-top:30px"><h3>Ma progression</h3>${bar(C)}<p>Elle s'enregistre toute seule dans ce navigateur. Pour la passer du téléphone à l'iPad : Exporter ici, puis Importer là-bas.</p><div class="row"><button id="exp">Exporter</button><button id="imp">Importer</button><input type="file" id="impf" accept="application/json,.json" hidden><span id="sauv" role="status"></span></div></section>`};
 const pick=()=>C.filter(c=>(fpt=="Toutes"||c.p==fpt)&&(deck=="Tous"||c.d==deck)&&(col=="toutes"||(col=="h"?st[c.id]?.h:lv(c)==col)));
 // Ordre du cours : l'énoncé, ses remarques, sa preuve, ses exemples, ses méthodes
@@ -652,24 +656,24 @@ if(c.d=="Remarques")return z(c.o.k,c.o.on?`à propos de : ${nom(c.o.on)}<br>${T(
 if(c.d=="Méthodes")return z("Méthode M"+c.m,T(c.t),"v");
 if(c.d=="Exemples")return z("Exemple",T(c.t),"b")+(c.f()?`<div class="te">${c.f()}</div>`:"");
 return`<p class="tp"><b>Preuve — ${X[c.r]?nom(c.r):T(c.t)}.</b> Démontrer :</p>${c.f()}`};
+const FL=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function seance(){if(!ses)return`<main class="in"><p>Aucune séance en cours.</p>${go("vue","Vue d'ensemble")}</main>`;
 if(ses.i>=ses.q.length){const a=[...ses.seen.keys()],n=cnt(a),w=a.filter(c=>lv(c)=="r"||lv(c)=="o");
 return`<main class="in"><h2>${a.length?"Bilan de la séance":"Rien à revoir aujourd'hui"}</h2>${a.length?`<div class="kpi">${["v","o","r"].map(k=>`<div style="border-color:var(--${k})"><b>${n[k]}</b>${LN[k]}</div>`).join("")}</div><h3>À retravailler</h3>${w.map(c=>`<div class="off" style="color:inherit"><span>${T(c.t)} <small>${c.d}</small></span><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>`).join("")||"<p>Aucun point faible.</p>"}`:"<p>Tu peux lancer une séance libre depuis l'onglet Flashcards.</p>"}<p class="row">${go("vue","Vue d'ensemble")}${go("cartes","Flashcards")}</p></main>`}
 const c=ses.q[ses.i],s=c.steps,all=!s||ses.s>=s.length,n=lv(c)=="v"?st[c.id].n:0;
-const o=ses.pre[c.id]===undefined?st[c.id]:ses.pre[c.id],nx=ses.h?3:[4,10,30][Math.min(o?.lv=="v"?o.n:0,2)],dn=ses.done[ses.i];
+const dn=ses.done[ses.i];
 const verso=()=>`${s?`<p class="tp"><b>Preuve</b></p>`+s.slice(0,ses.s).map(x=>`<div>${T(x)}</div>`).join("<br>")+(all?"":`<p><button id="more" class="p">Étape suivante (${ses.s} sur ${s.length})</button></p>`):c.b()}<div class="row vl">${c.d=="Cours"&&c.pr?`<button id="topr">Voir la preuve</button>`:""}${(()=>{const[u,a]=c.d=="Preuves"?[c.r,"p"+c.r]:c.d=="Cours"?[c.r,c.r]:c.d=="Remarques"?[c.r+"e",c.r+"e"]:c.d=="Exemples"?["","x"+c.r.slice(1)]:["","m"+c.r.slice(1)];return all&&(c.d=="Preuves"?G[u]:has(u,a))?`<details class="expl" ${op("k"+c.id)}><summary>Explication</summary>${deux(u,a)}</details>`:""})()}${c.d!="Cours"&&(X[c.r]||c.o.on)?`<button data-to="ref:${X[c.r]?c.r:c.o.on}">Voir la notion</button>`:""}</div>`;
 return`<main class="in lect"><div class="row ltop"><button data-go="cartes" aria-label="Fermer le lecteur">✕ Fermer</button><small>${ses.i+1} sur ${ses.q.length}, partie ${c.p}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>
 <div class="dots"><i style="width:${100*(ses.i+1)/ses.q.length}%"></i></div>
-<div class="card tex ${ses.dir>0?"ind":ses.dir<0?"ing":""}" id="carte" tabindex="0" role="button" aria-label="Carte, appuyer pour la retourner">${ses.flip?verso():face(c)+(ses.h?`<p class="ind1"><i>Indice.</i> ${T(c.h)}</p>`:"")}<p class="tap">${ses.flip?"Appuie sur la carte pour revoir la question":"Appuie sur la carte pour la retourner"}</p></div>
-<div class="lbar">${ses.flip?`<div class="rate"><button data-r="bad" class="${dn=="bad"?"ch":""}" style="background:#b42824">Je ne connais pas<span>${ses.k?"demain":"dans 3 cartes"}</span></button><button data-r="mid" class="${dn=="mid"?"ch":""}" style="background:#9a5b00">Bof<span>dans 2 jours</span></button><button data-r="ok" class="${dn=="ok"?"ch":""}" style="background:#2f7a2b">Je connais bien<span>dans ${nx} jours</span></button></div>`:""}
-<div class="lnav"><button data-m="-1" aria-label="Carte précédente" ${ses.i?"":"disabled"}>←</button>${!ses.flip&&c.h&&!ses.h?'<button id="hint">Un indice</button>':'<button id="flip">Retourner</button>'}<button data-m="1" aria-label="Carte suivante">→</button></div></div></main>`}
+<div class="scene"><button data-m="-1" aria-label="Carte précédente" ${ses.i?"":"disabled"}><span>${FL("M15 5l-7 7 7 7")}</span></button><div class="pose"><div class="card tex" id="carte" tabindex="0" role="button" aria-label="Carte, appuyer pour la retourner">${ses.flip?verso():face(c)+(ses.h?`<p class="ind1 ${ses.neuf?"new":""}"><i>Indice.</i> ${T(c.h)}</p>`:c.h?'<button id="hint">Un indice</button>':"")}</div></div><button data-m="1" aria-label="Carte suivante"><span>${FL("M9 5l7 7-7 7")}</span></button></div>
+<div class="lbar"><div class="rate">${[["ok","Bon","#2f7a2b"],["mid","Bof","#9a5b00"],["bad","Mauvais","#b42824"]].map(([k,t,f])=>`<button data-r="${k}" class="${dn==k?"ch":""}" aria-pressed="${dn==k}" style="background:${f}">${t}</button>`).join("")}</div></div></main>`}
 // Passer d'une carte à l'autre, sans noter
-function move(d){if(ses.i+d<0||ses.i>=ses.q.length)return;ses.i+=d;ses.dir=d;ses.flip=ses.h=false;ses.s=1;mem.seance=0;if(ses.k){const c=ses.q[ses.i];if(c)lu[ses.k]=c.id;else delete lu[ses.k];try{localStorage.setItem("revisions.lecteur.v1",JSON.stringify(lu))}catch(e){}}draw()}
+function move(d,x=0){elan=x;if(ses.i+d<0||ses.i>=ses.q.length)return;ses.i+=d;ses.dir=d;ses.flip=ses.h=false;ses.s=1;mem.seance=0;if(ses.k){const c=ses.q[ses.i];if(c)lu[ses.k]=c.id;else delete lu[ses.k];try{localStorage.setItem("revisions.lecteur.v1",JSON.stringify(lu))}catch(e){}}draw()}
 // Retourner : la carte pivote, on change son contenu à mi-course
 let tourne=false;
 function flip(){if(tourne||!ses||ses.i>=ses.q.length)return;const e=$("#carte"),fin=()=>{ses.flip=!ses.flip;ses.dir=0;draw();return $("#carte")};
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!e.animate)return void fin();
-tourne=true;const P="perspective(1400px) ";e.animate([{transform:P+"rotateY(0)"},{transform:P+"rotateY(90deg)"}],{duration:190,easing:"ease-in",fill:"forwards"}).onfinish=()=>{tourne=false;if(location.hash!="#seance")return;fin().animate([{transform:P+"rotateY(-90deg)"},{transform:P+"rotateY(0)"}],{duration:230,easing:"ease-out"})}}
+tourne=true;const P="perspective(1500px) ";e.animate([{transform:P+"rotateY(0) scale(1)"},{transform:P+"rotateY(90deg) scale(.95)"}],{duration:210,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{tourne=false;if(location.hash!="#seance"||e!=$("#carte"))return;fin().animate([{transform:P+"rotateY(-90deg) scale(.95)"},{transform:P+"rotateY(0) scale(1)"}],{duration:340,easing:"cubic-bezier(.2,.75,.25,1)"})}}
 function rate(r){const i=ses.i,c=ses.q[i],old=ses.done[i];
 if(!(c.id in ses.pre))ses.pre[c.id]=st[c.id]||null;const o=ses.pre[c.id];
 // carte déjà manquée plus tôt dans la séance : elle reste rouge et revient demain
@@ -681,28 +685,88 @@ else if(!again){const n=o?.lv=="v"?o.n:0;st[c.id]=r=="mid"?{lv:"o",due:day(2),n:
 ses.seen.set(c,1);save();move(1)}
 /*TEST*/const mem={};let cur="",aim=null;
 const key=h=>h=="cours"?h+part+sub:h;
-addEventListener("scroll",()=>{if(cur&&!$("#fiche").open)mem[cur]=scrollY},{passive:true});
+addEventListener("scroll",()=>{if(cur&&!ouverte())mem[cur]=scrollY},{passive:true});
+// ---- Passages d'une page à l'autre : l'ancienne sort pendant que la nouvelle entre ----
+const DOUX="cubic-bezier(.22,.8,.24,1)",calme=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||!document.body.animate;
+let elan=0,sensF=0,avant=null;const traits={};
+// Pose `n`, qui était (ou sera) lue à la hauteur `sn`, par-dessus l'élément `p`, lu à la hauteur `s`
+function voile(p,n,s,sn){const v=document.createElement("div"),P=p.getBoundingClientRect().top+scrollY,h=Math.max(0,s-P);v.className="voile";v.inert=true;v.setAttribute("aria-hidden","true");v.style.top=h+"px";v.style.height=innerHeight+"px";n.style.position="relative";n.style.top=(s-sn-h)+"px";v.append(n);p.append(v);return v}
+function glisse(p,old,s0,d,x){if(!p||!old||calme())return;old.querySelectorAll(".voile").forEach(v=>v.remove());old.style.transform="";old.removeAttribute("id");const o={duration:x?300:380,easing:DOUX},w=innerWidth;
+const v=voile(p,old,scrollY,s0);v.style.left=-d*w+"px";v.style.right=d*w+"px";v.animate([{opacity:1},{opacity:1}],o).onfinish=()=>v.remove();
+p.animate([{transform:`translateX(${x+d*w}px)`},{transform:"none"}],o)}
+// Le trait sous l'onglet choisi glisse du précédent au nouveau
+function trait(z){(z||$("#app")).querySelectorAll(".tabs").forEach(t=>{const b=t.querySelector("[aria-current=true]");if(!b)return;const g=t.dataset.g,o=!z&&traits[g],n={x:b.offsetLeft,w:b.offsetWidth,s:0},i=document.createElement("i"),F=k=>({transform:`translateX(${k.x}px) scaleX(${k.w})`});i.className="trait";i.style.transform=F(n).transform;t.append(i);
+const but=Math.max(0,b.offsetLeft-(t.clientWidth-b.offsetWidth)/2);if(o&&!calme()){t.scrollLeft=o.s;t.scrollTo({left:but,behavior:"smooth"});if(o.x!=n.x)i.animate([F(o),F(n)],{duration:380,easing:DOUX})}else t.scrollLeft=but;if(z)return;traits[g]=n;n.s=t.scrollLeft;t.addEventListener("scroll",()=>n.s=t.scrollLeft,{passive:true})})}
+const rang=h=>TB.findIndex(t=>t[0]==h);
+// Hauteur où un onglet se rouvre : là où on l'avait laissé, sans faire redescendre la barre d'onglets
+const seuil=()=>{const p=$(".pan"),t=$(".tabs.m");return p&&t?p.getBoundingClientRect().top+scrollY-t.offsetHeight-22:0};
+const voulu=k=>{const z=seuil(),m=mem[k]||0;return z&&scrollY>=z-1?Math.max(m,z):m};
+const onglets=h=>`<h1>Polynômes</h1><div class="tabs m" data-g="m">${TB.map(([k,t])=>`<button data-go="${k}" aria-current="${k==h}">${t}</button>`).join("")}</div>`;
 function draw(){let h=location.hash.slice(1)||"vue",a=$("#app");if(h=="fiche"||(!V[h]&&h!="seance"))h="vue";halt();
 if(h=="polynomes")h=tab="vue";if(V[h])tab=h;
-a.innerHTML=h=="seance"?seance():V[h]?`<main class="in"><h1>Polynômes</h1><div class="tabs m">${TB.map(([k,t])=>`<button data-go="${k}" aria-current="${k==tab}">${t}</button>`).join("")}</div>${V[tab]()}</main>`:"";count();a.querySelectorAll('.tabs [aria-current=true]').forEach(x=>{const p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-60});
-cur=key(h);scrollTo(0,mem[cur]||0);if(aim){const e=document.getElementById(aim);aim=null;if(e){e.scrollIntoView();e.classList.add("hit")}}}
+const A=avant,N={h,part,sub,c:h=="seance"&&ses?ses.i:-1,q:ses},s0=scrollY,x=elan,sy=V[h]?voulu(key(h)):mem[key(h)]||0,foc=document.activeElement?.matches(":focus-visible")&&document.activeElement.dataset.m;elan=0;avant=N;
+// qu'est-ce qui change, et de quel côté ?
+let qui=null,d=0;if(A){if(V[h]&&V[A.h]){if(h!=A.h){qui=".pan";d=Math.sign(rang(h)-rang(A.h))}else if(h=="cours"){const r=k=>PN.indexOf(k);if(part!=A.part){qui="#part";d=Math.sign(r(part)-r(A.part))}else if(sub!=A.sub){qui="#corps";d=sub>A.sub?1:-1}}}
+else if(h=="seance"&&A.h=="seance"&&A.q==ses&&ses&&N.c!=A.c&&$("#carte")){qui="#carte";d=Math.sign(N.c-A.c)}else if(h!=A.h)qui="page"}
+const old=qui&&!calme()?qui=="page"?a.firstElementChild:$(qui):null;const bo=qui=="#carte"&&old?old.getBoundingClientRect():null;old?.remove();
+a.innerHTML=h=="seance"?seance():V[h]?`<main class="in glis">${onglets(tab)}<div class="pan">${V[tab]()}</div></main>`:"";count();trait();
+cur=key(h);scrollTo(0,sy);if(aim){const e=document.getElementById(aim);aim=null;if(e){e.scrollIntoView();e.classList.add("hit")}}
+if(foc)$(`[data-m="${foc}"]`)?.focus({preventScroll:true});
+if(!A&&!calme())a.animate([{opacity:0},{opacity:1}],{duration:260});
+if(!old)return;
+if(qui=="#carte")carteVole(old,bo,d,x);
+else if(qui=="page"){const in_=h=="seance",o={duration:in_?420:340,easing:DOUX},v=voile(a,old,scrollY,s0);a.style.position="relative";v.animate([{opacity:1,transform:"none"},{opacity:0,transform:in_?"scale(.97)":"scale(.94) translateY(30px)"}],{duration:200,easing:"ease-out",fill:"forwards"}).onfinish=()=>v.remove();v.style.zIndex=in_?0:3;v.style.background="var(--bg)";
+const m=a.firstElementChild;m.animate([{opacity:0,transform:in_?"translateY(46px) scale(.95)":"scale(1.02)"},{opacity:1,transform:"none"}],o)}
+else glisse($(qui),old,s0,d,x)}
+// La carte lue s'en va du côté du geste, la suivante arrive de l'autre
+function carteVole(old,r,d,x){const p=$(".pose"),n=$("#carte"),w=Math.min(innerWidth,900),o={duration:x?300:380,easing:DOUX};if(!p){$("#app").firstElementChild.animate([{opacity:0,transform:"translateY(24px)"},{opacity:1,transform:"none"}],o);return}old.style.transform="";old.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));old.removeAttribute("id");old.classList.add("partie");old.inert=true;old.style.cssText=`position:absolute;left:0;top:0;width:${r.width}px;height:${Math.min(r.height,innerHeight*1.2)}px;overflow:hidden;margin:0;box-shadow:0 8px 26px #0002;border-width:1.5px;pointer-events:none`;p.append(old);
+old.animate([{transform:tc(x)},{transform:tc(-d*w)}],{...o,fill:"forwards"}).onfinish=()=>old.remove();
+n.animate([{transform:`translateX(${x+d*w}px)`,opacity:.4},{transform:"none",opacity:1}],o)}
+const tc=x=>`translateX(${x}px) rotate(${(x/110).toFixed(2)}deg)`;
+// ---- Glisser au doigt : d'un onglet à l'autre, ou d'une carte à l'autre ----
+const G1={};
+const large=e=>{for(;e&&e!=document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}return false};
+document.addEventListener("touchstart",e=>{lacher(0);G1.on=0;if(e.touches.length>1||ouverte()||tourne)return;const t=e.touches[0],k=e.target.closest(".scene"),p=e.target.closest(".glis");if(!k&&!p||t.clientX<22||t.clientX>innerWidth-14||e.target.closest("input,select,.tabs")||large(e.target))return;Object.assign(G1,{on:1,k:!!k,e:k?$("#carte"):$(".pan"),x:t.clientX,y:t.clientY,t:e.timeStamp,dx:0,v:0,l:t.clientX,lt:e.timeStamp})},{passive:true});
+document.addEventListener("touchmove",e=>{if(!G1.on)return;const t=e.touches[0],dx=t.clientX-G1.x,dy=t.clientY-G1.y;
+if(G1.on==1){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){G1.on=0;return}if(Math.abs(dx)<10||Math.abs(dx)<1.3*Math.abs(dy))return;G1.on=2;G1.x=t.clientX;G1.i=rang(tab);G1.g={}}
+if(e.cancelable)e.preventDefault();
+let d=t.clientX-G1.x;if(e.timeStamp>G1.lt)G1.v=.6*G1.v+.4*(t.clientX-G1.l)/(e.timeStamp-G1.lt);G1.l=t.clientX;G1.lt=e.timeStamp;
+const s=d<0?1:-1,ok=G1.k?s>0||ses.i>0:!!TB[G1.i+s];if(!ok)d/=4;G1.dx=d;G1.ok=ok;
+if(calme())return;
+if(G1.k)G1.e.style.transform=tc(d);else{if(ok&&!G1.g[s]){const h=TB[G1.i+s][0],n=document.createElement("div");n.innerHTML=V[h]();const v=voile(G1.e,n,scrollY,voulu(key(h)));v.style.left=s*innerWidth+"px";v.style.right=-s*innerWidth+"px";trait(v);G1.g[s]=v}G1.e.style.transform=`translateX(${d}px)`}},{passive:false});
+// Au lâcher : assez loin ou assez vite, on passe ; sinon tout revient en place
+function lacher(fin){if(G1.on!=2){G1.on=0;return}G1.on=0;const{dx,e,k,v}=G1,s=dx<0?1:-1,va=fin&&G1.ok&&dx&&(Math.abs(dx)>innerWidth*.26||Math.abs(v)>.45&&Math.abs(dx)>24&&v*dx>0);
+if(va){if(k)move(s,calme()?0:dx);else{elan=calme()?0:dx;open(TB[G1.i+s][0])}return}
+const net=()=>Object.values(G1.g||{}).forEach(g=>g.remove());if(calme()||!dx)return net();e.style.transform="";const gg=Object.values(G1.g||{});e.animate([{transform:k?tc(dx):`translateX(${dx}px)`},{transform:"none"}],{duration:280,easing:DOUX}).onfinish=()=>gg.forEach(g=>g.remove())}
+document.addEventListener("touchend",()=>lacher(1),{passive:true});document.addEventListener("touchcancel",()=>lacher(0),{passive:true});
+// ---- Tout ce qui se déplie s'ouvre et se referme en douceur ----
+document.addEventListener("click",e=>{const s=e.target.closest("summary"),t=s?.parentNode;if(!s||calme()||e.defaultPrevented)return;e.preventDefault();
+const h0=t.getBoundingClientRect().height,ouvre=!t.open||t.classList.contains("ferme");t.__a?.cancel();t.classList.remove("ferme");
+t.open=false;const hf=t.getBoundingClientRect().height;t.open=true;const ho=t.getBoundingClientRect().height,h1=ouvre?ho:hf;if(!ouvre)t.classList.add("ferme");
+const ms=Math.min(460,Math.max(240,200+Math.abs(h1-h0)*.35));t.style.overflow="clip";
+const an=t.__a=t.animate([{height:h0+"px"},{height:h1+"px"}],{duration:ms,easing:DOUX});
+[...t.children].forEach(c=>c!=s&&c.animate(ouvre?[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]:[{opacity:1},{opacity:0}],{duration:ouvre?ms:ms*.6,easing:"ease-out",fill:ouvre?"none":"forwards"}));
+an.onfinish=()=>{t.style.overflow="";t.__a=null;if(!ouvre){t.open=false;t.classList.remove("ferme")}[...t.children].forEach(c=>c!=s&&c.getAnimations().forEach(x=>x.effect?.target==c&&x.playState=="finished"&&x.cancel()))}});
 // Ouvre un onglet ; chaque onglet se rouvre là où on l'avait laissé
 function open(h,id){aim=id||null;closeF(true);if(location.hash=="#"+h)draw();else location.hash=h}
 const toCo=r=>{const w=where("ref",r);if(w){[part,sub]=K2(w[0]);open("cours","el-"+r)}};
 // Fiche par-dessus la page : la page du dessous ne bouge pas
 const FS=[];
-function fiche(k,r){const d=$("#fiche");halt();if(d.open&&FS.length)FS[FS.length-1][2]=d.scrollTop;FS.push([k,r,0]);if(!d.open){d.showModal();back0=location.hash;history.pushState(null,"","#fiche")}drawF()}
+function fiche(k,r){const d=$("#fiche");halt();if(d.classList.contains("ferme"))finF();if(d.open&&FS.length)FS[FS.length-1][2]=d.scrollTop;FS.push([k,r,0]);if(d.open)sensF=1;if(!d.open){d.showModal();back0=location.hash;history.pushState(null,"","#fiche")}drawF()}
 let back0="";
-function drawF(){const d=$("#fiche"),[k,r,y]=FS[FS.length-1],h=back0.slice(1);d.innerHTML=`<header><button id="fx">← ${h=="cours"?"Retour au cours":h=="seance"?"Retour à la carte":"Fermer"}</button>${FS.length>1?'<button id="fp">Fiche précédente</button>':""}</header><div><h2>${FT[k](r)}</h2>${FI[k](r)}${h=="cours"?"":`<p>${co(k,r)}</p>`}</div>`;d.scrollTop=y}
-function closeF(keep){const d=$("#fiche");if(!d.open)return;halt();d.close();d.innerHTML="";FS.length=0;document.querySelectorAll("#app [data-an]").forEach(b=>show(b.dataset.an,pos[b.dataset.an]||0));if(location.hash=="#fiche"){if(keep)history.replaceState(null,"",back0||"#vue");else history.back()}}
+// la fiche redescend avant de se fermer pour de bon
+const ouverte=()=>{const d=$("#fiche");return d.open&&!d.classList.contains("ferme")};
+function finF(){const d=$("#fiche");clearTimeout(finF.t);if(!d.classList.contains("ferme")&&!calme())return;d.classList.remove("ferme");if(d.open)d.close();d.innerHTML=""}
+function drawF(){const d=$("#fiche"),[k,r,y]=FS[FS.length-1],h=back0.slice(1);d.innerHTML=`<header><button id="fx">← ${h=="cours"?"Retour au cours":h=="seance"?"Retour à la carte":"Fermer"}</button>${FS.length>1?'<button id="fp">Fiche précédente</button>':""}</header><div><h2>${FT[k](r)}</h2>${FI[k](r)}${h=="cours"?"":`<p>${co(k,r)}</p>`}</div>`;d.scrollTop=y;if(sensF&&!calme())d.lastElementChild.animate([{transform:`translateX(${sensF*60}px)`,opacity:0},{transform:"none",opacity:1}],{duration:300,easing:DOUX});sensF=0}
+function closeF(keep){const d=$("#fiche");if(!ouverte())return;halt();FS.length=0;if(calme())finF();else{d.classList.add("ferme");clearTimeout(finF.t);finF.t=setTimeout(finF,280)}document.querySelectorAll("#app [data-an]").forEach(b=>show(b.dataset.an,pos[b.dataset.an]||0));if(location.hash=="#fiche"){if(keep)history.replaceState(null,"",back0||"#vue");else history.back()}}
 function count(){const n=$("#nb");if(n){const k=pick().length;n.textContent=k?k+" cartes dans cette sélection":"Aucune carte dans cette sélection";$("#st").disabled=!k;const li=lu[setk()],ix=ordre(pick()).findIndex(c=>c.id==li);$("#st").textContent=ix>0?`Reprendre à la carte ${ix+1}`:"Ouvrir le paquet";$("#deck").innerHTML=deckv()}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.go){if(location.hash=="#"+d.go)scrollTo(0,0);else open(d.go)}else if(d.co)toCo(d.co);else if(d.pg){[part,sub]=K2(d.pg);mem[key("cours")]=0;open("cours")}else if(b.id=="fx")closeF();else if(b.id=="fp"){FS.pop();drawF()}else if(d.start)start(d.start=="1");else if(d.one)start(0,d.one);else if(d.a)ctl(b.closest("[data-an]").dataset.an,+d.a);else if(d.w||d.to){}else if(d.part){part=d.part;const k=Lk.filter(k=>K2(k)[0]==part);if(!k.includes(part+sub))sub=k[0]?.slice(-1)||"A";open("cours")}else if(d.sub){sub=d.sub;draw()}else if(d.r)rate(d.r);
-else if(b.id=="hint"){ses.h=true;ses.dir=0;draw()}else if(b.id=="flip")flip();else if(d.m)move(+d.m);else if(b.id=="more"){ses.s++;ses.dir=0;draw()}
+if(d.go){if(location.hash=="#"+d.go)scrollTo(0,0);else open(d.go)}else if(d.co)toCo(d.co);else if(d.pg){[part,sub]=K2(d.pg);mem[key("cours")]=0;open("cours")}else if(b.id=="fx")closeF();else if(b.id=="fp"){FS.pop();sensF=-1;drawF()}else if(d.start)start(d.start=="1");else if(d.one)start(0,d.one);else if(d.a)ctl(b.closest("[data-an]").dataset.an,+d.a);else if(d.w||d.to){}else if(d.part){part=d.part;const k=Lk.filter(k=>K2(k)[0]==part);if(!k.includes(part+sub))sub=k[0]?.slice(-1)||"A";open("cours")}else if(d.sub){sub=d.sub;draw()}else if(d.r)rate(d.r);
+else if(b.id=="hint"){ses.h=ses.neuf=true;ses.dir=0;draw();ses.neuf=false}else if(d.fp){fpt=d.fp;document.querySelectorAll("[data-fp]").forEach(x=>x.setAttribute("aria-pressed",x==b));count()}else if(d.m)move(+d.m);else if(b.id=="more"){ses.s++;ses.dir=0;draw()}
 else if(b.id=="topr")fiche("preuve",ses.q[ses.i].r)
 else if(b.id=="plus"){nbv+=24;count()}else if(b.id=="exp")exporter();else if(b.id=="imp")$("#impf").click()
 });
-document.addEventListener("change",e=>{if(e.target.id=="fd")deck=e.target.value;if(e.target.id=="fp1")fpt=e.target.value;if(e.target.id=="fc")col=e.target.value;count()});
+document.addEventListener("change",e=>{if(e.target.id=="fd")deck=e.target.value;if(e.target.id=="fc")col=e.target.value;count()});
 document.addEventListener("click",e=>{if(e.target.id=="fiche")return closeF();const t=e.target.closest("[data-to],[data-ref],[data-w]");if(!t)return;const d=t.dataset;
 if(d.ref)fiche("ref",d.ref);else if(d.to)fiche(...d.to.split(":"));
 else if(d.d){const o=t.parentNode.querySelector("output"),w=W[d.w].v[d.k];wset(d.w,d.k,+d.i,w[d.i]+ +d.d);o.textContent=w[d.i]}});
@@ -710,9 +774,6 @@ document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset?.ref
 document.addEventListener("input",e=>{const d=e.target.dataset;if(d.w){wset(d.w,"x",+d.i,+e.target.value);e.target.parentNode.querySelector("b").textContent=e.target.value}});
 document.addEventListener("click",e=>{if(e.target.closest("#carte")&&!e.target.closest("button,a,summary,input,.expl")&&!String(getSelection()))flip()});
 document.addEventListener("keydown",e=>{if(location.hash!="#seance"||!ses||e.target.closest("input,select"))return;if(e.key=="ArrowRight")move(1);else if(e.key=="ArrowLeft")move(-1);else if((e.key==" "||e.key=="Enter")&&!e.target.closest("button,a")){e.preventDefault();flip()}});
-let tx=null;
-document.addEventListener("touchstart",e=>{const k=e.target.closest("#carte");tx=null;if(!k||e.touches.length>1)return;const f=e.target.closest(".katex-display");if(f&&f.scrollWidth>f.clientWidth+2)return;tx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-document.addEventListener("touchend",e=>{if(!tx)return;const t=e.changedTouches[0],x=t.clientX-tx[0],y=t.clientY-tx[1];tx=null;if(Math.abs(x)>60&&Math.abs(x)>1.6*Math.abs(y))move(x<0?1:-1)},{passive:true});
 // une figure se trace quand elle arrive à l'écran
 const oeil=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");oeil.unobserve(e.target)}}),{threshold:.35});
 const vig=new MutationObserver(()=>document.querySelectorAll("figure:not([data-o])").forEach(f=>{f.dataset.o=1;oeil.observe(f)}));vig.observe(document.body,{childList:true,subtree:true});
@@ -729,5 +790,5 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-find]")?.d
 $("#fiche").addEventListener("cancel",e=>{e.preventDefault();closeF()});
 history.scrollRestoration="manual";
 let last=location.hash;
-addEventListener("hashchange",()=>{if($("#fiche").open){if(location.hash!="#fiche")closeF(true);last=location.hash;return}if(location.hash==last)return;last=location.hash;draw()});draw();
+addEventListener("hashchange",()=>{if(ouverte()){if(location.hash!="#fiche")closeF(true);last=location.hash;return}if(location.hash==last)return;last=location.hash;draw()});draw();
 }</script></body></html>

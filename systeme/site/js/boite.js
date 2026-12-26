@@ -345,7 +345,7 @@ export class Boite {
     q.setFromEuler(e.set(-0.16 * Math.sin(avance * Math.PI), Math.PI * easeInOutCubic(clamp((v - 0.12) / 0.74, 0, 1)), 0.1 * Math.sin(avance * Math.PI)));
     volante.quaternion.copy(de.q).slerp(q.clone(), clamp(v * 5, 0, 1));
     const g = Math.pow(avance, 1.5);
-    const nuit = app.lighting && app.lighting.candleLit ? 1 : 0;
+    const nuit = app.lighting && app.lighting.candleLit && !app.deJour ? 1 : 0;
     this.clair.color.setRGB(1, 1, 1).lerp((this._f ||= new THREE.Color(0.76, 0.55, 0.34)), nuit * (1 - smoothstep(0.1, 0.8, avance)));
     this.clairBord.color.copy(this.clair.color).multiplyScalar(0.8);
     volante.scale.set(lerp(S, large / FICHE[0], g), lerp(S, haut / FICHE[1], g), S);
@@ -535,7 +535,7 @@ export class Boite {
     if (!f) return;
     this.cadre = null;
     f.classList.remove('la');
-    setTimeout(() => f.remove(), 340);
+    setTimeout(() => f.remove(), 480);
     if (!parRetour) history.replaceState({ revisions: 1 }, '');
     this.app.invalidate();
     if (this.page) this.page.querySelector('.fr-cours').focus({ preventScroll: true });

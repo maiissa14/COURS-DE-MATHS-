@@ -155,7 +155,8 @@ class App {
     syncCatalogue(this)
       .catch((err) => console.error('catalogue', err))
       .finally(() => {
-        this.lighting.restore();
+        if (this.lumiereChoisie) this.lighting.restore();
+        else this.eclairer();
         this.ui.syncLight(this.lighting);
         const e = this.shelf.entries[this.shelf.selected];
         if (e && !this.reader.isOpen) this.setTheme(e.look);
@@ -804,17 +805,22 @@ class App {
     this.invalidate();
   }
 
-  /** Fond clair et aucune lampe choisie : la pièce est à la lumière du jour. */
+  /** Fond clair : il fait jour, et la bougie qui brûle n'y change rien (une lampe allumée, si). */
   get deJour() {
-    return this.theme === 'light' && !this.lumiereChoisie;
+    return this.theme === 'light' && !this.lighting.room;
   }
 
-  /** L'éclairage qui va avec le fond, tant qu'on n'en a pas choisi un. */
+  /** Tant qu'on n'a pas choisi soi-même : la bougie allumée, sur fond clair comme sur fond sombre. */
   eclairer() {
     if (this.lumiereChoisie) return;
     const L = this.lighting;
-    if (this.deJour) for (const id in L.sources) L.sources[id].stop('switch');
-    else L.restore();
+    // le soir, la lueur de la cheminée en plus ; en plein jour, la bougie seule
+    if (this.theme !== 'light') {
+      L.toggle('fire', true);
+      if (!L.source('fire').isBurning) L.source('fire').start(Infinity);
+    } else if (L.room) L.toggle(L.room, false);
+    if (!L.candleLit) L.lightCandle(this.ui.minutes);
+    L.dayMoved = true;
     this.ui.syncLight(L);
     this.invalidate();
   }
