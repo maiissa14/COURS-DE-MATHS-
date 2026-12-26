@@ -183,4 +183,4 @@ Contrôle réussi.
 
 ## Publication
 
-PDF publié : bibliotheque/Nouveaux cours/déterminants.pdf
+PDF publié : bibliotheque/4 - Algèbre/42. Déterminants.pdf
