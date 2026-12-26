@@ -12,6 +12,7 @@ Le cours existe déjà en LaTeX. Énoncés, remarques, preuves, exemples, métho
 - Fais **tout le cours d'une traite**, sans demander d'accord entre les parties et sans message d'avancement.
 - Travaille seul, sans lancer d'agent.
 - **Chaque fichier se lit une seule fois**, et seulement ceux-ci : ce guide, puis le texte d'une partie juste avant de l'écrire (action 1), puis les images des figures de cette partie. S'il est trop long pour une lecture, lis-le par morceaux qui se suivent, sans recouvrement.
+- **N'ouvre jamais un PDF.** Le texte du cours vient seulement de la commande `construire.py lire`, qui le prend dans `cours/<source>/latex/`.
 - N'ouvre rien d'autre : ni le LaTeX, ni `modele.html`, ni `outils.js`, ni les fichiers de Polynômes, ni `prompts/`, ni le README. Pas d'exploration du dépôt.
 - Ne relis pas ce que tu viens d'écrire : corrige avec un remplacement ciblé.
 - **Ne vérifie jamais le cours** : ni les énoncés, ni les preuves, ni les calculs, ni les exemples. Tout a déjà été vérifié quand les cours ont été écrits. Prends le texte comme juste et explique-le. Les contrôles de `verifier.sh` portent seulement sur l'affichage de la page.
