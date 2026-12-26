@@ -1,72 +1,79 @@
-## Bases et techniques
-- [ ] M1 Vocabulaire, notations (ensembles de nombres)
-- [ ] M2 Logique et raisonnements
-- [ ] M3 Ensembles et applications
-- [ ] M4 Techniques de calcul
-- [ ] M5 Calcul algébrique (et trigonométrie)
-- [ ] M6 Trigonométrie
-- [ ] M7 Nombres complexes
+Chapitres de mathématiques
 
-## Analyse
-- [ ] M8 Fonctions numériques : inégalités, valeur absolue, partie entière, étude de fonctions
-- [ ] M9 Nombres réels
-- [ ] M10 Suites numériques
-- [ ] M11 Limites et continuité
-- [ ] M12 Dérivation
-- [ ] M13 Relations de comparaison (analyse asymptotique)
-- [ ] M14 Développements limités
-- [ ] M15 Fonctions convexes
-- [ ] M16 Fonctions usuelles
-- [ ] M17 Primitives et calcul d'intégrales
-- [ ] M18 Intégration (intégrale de Riemann)
-- [ ] M19 Équations différentielles linéaires
-- [ ] M20 Séries numériques
-- [ ] M21 Familles sommables
-- [ ] M22 Intégrales généralisées
-- [ ] M23 Suites et séries de fonctions
-- [ ] M24 Séries entières
-- [ ] M25 Espaces vectoriels normés
-- [ ] M26 Topologie des espaces vectoriels normés
-- [ ] M27 Compacité, connexité par arc, evn de dimension finie
-- [ ] M28 Fonctions de plusieurs variables, calcul différentiel
-- [ ] M29 Intégrales dépendant d'un paramètre
+NOTIONS DE BASE
 
-## Algèbre
-- [ ] M35 Arithmétique dans N Z
-- [x] M36 Polynômes
-[x] M37 Fractions rationnelles
-- [x] M38 Systèmes linéaires
-[x] M39 Calcul matriciel
-- [x] M40 Espaces vectoriels
-[x] M41 Applications linéaires
-[x] M42 Dimension finie
-[x] M43 Matrices et représentation matricielle
-- [x] M44 Compléments d'algèbre linéaire
-- [x] M45 Déterminants
-- [x] M46 Réduction des endomorphismes et des matrices
-[x] M47 Polynômes d'endomorphismes
-- [ ] M48 Groupes (dont groupe symétrique)
-- [ ] M49 Anneaux et corps
-- [ ] M50 Dualité et formes bilinéaires
-- [ ] M51 Formes quadratiques
-- [ ] M52 Espaces préhilbertiens et euclidiens
-- [ ] M53 Isométries, endomorphismes d'un espace euclidien
-- [ ] M54 Matrices symétriques réelles, coniques
+* [ ]	1. Vocabulaire, notations (ensembles de nombres)
+* [ ]	2. Logique et raisonnements
+* [ ]	3. Ensembles et applications
+* [ ]	4. Techniques de calcul
+* [ ]	5. Calcul algébrique (et trigonométrie)
+* [ ]	6. Trigonométrie
+* [ ]	7. Nombres complexes
 
-## Géométrie
-- [x] M30 Géométrie du plan
-- [x] M31 Géométrie de l'espace
-- [ ] M32 Fonctions vectorielles d'une variable réelle
-- [ ] M33 Courbes planes paramétrées (étude métrique, enveloppes)
-- [ ] M34 Courbes et surfaces de l'espace
+ANALYSE
 
-## Dénombrement et probabilités
-- [ ] M55 Dénombrement
-- [ ] M56 Probabilités (espaces probabilisés)
-- [ ] M57 Conditionnement et indépendance
-- [ ] M58 Variables aléatoires discrètes
-- [ ] M59 Espérance, variance
-- [ ] M60 Vecteurs aléatoires, covariance
-- [ ] M61 Outils : inégalités, fonction de répartition, fonction génératrice, convolution
-- [ ] M62 Marche aléatoire simple
-- [ ] M63 Chaînes de Markov
+* [ ]	8. Fonctions numériques : inégalités, valeur absolue, partie entière, étude de fonctions
+* [ ]	9. Nombres réels
+* [ ]	10. Suites numériques
+* [ ]	11. Limites et continuité
+* [ ]	12. Dérivation
+* [ ]	13. Relations de comparaison (analyse asymptotique)
+* [ ]	14. Développements limités
+* [ ]	15. Fonctions convexes
+* [ ]	16. Fonctions usuelles
+* [ ]	17. Primitives et calcul d’intégrales
+* [ ]	18. Intégration (intégrale de Riemann)
+* [ ]	19. Équations différentielles linéaires
+* [ ]	20. Séries numériques
+* [ ]	21. Familles sommables
+* [ ]	22. Intégrales généralisées
+* [ ]	23. Suites et séries de fonctions
+* [ ]	24. Séries entières
+* [ ]	25. Espaces vectoriels normés
+* [ ]	26. Topologie des espaces vectoriels normés
+* [ ]	27. Compacité, connexité par arc, evn de dimension finie
+* [ ]	28. Fonctions de plusieurs variables, calcul différentiel
+* [ ]	29. Intégrales dépendant d’un paramètre
+
+GÉOMÉTRIE ET COURBES
+
+* [x]	30. Géométrie du plan et de l’espace
+* [ ]	31. Fonctions vectorielles d’une variable réelle
+* [ ]	32. Courbes planes paramétrées (étude métrique, enveloppes)
+* [ ]	33. Courbes et surfaces de l’espace
+
+ALGÈBRE
+
+* [x]	34. Arithmétique dans N
+* [x]	35. Polynômes et fractions rationnelles
+* [x]	36. Systèmes linéaires et calcul matriciel
+* [x]	37. Espaces vectoriels
+* [x]	38. Applications linéaires
+* [x]	39. Dimension finie
+* [x]	40. Matrices et représentation matricielle
+* [ ]	41. Compléments d’algèbre linéaire
+* [ ]	42. Déterminants
+* [ ]	43. Réduction des endomorphismes et des matrices
+* [ ]	44. Polynômes d’endomorphismes
+* [ ]	45. Groupes (dont groupe symétrique)
+* [ ]	46. Anneaux et corps
+
+ALGÈBRE BILINÉAIRE ET ESPACES EUCLIDIENS
+
+* [ ]	47. Dualité et formes bilinéaires
+* [ ]	48. Formes quadratiques
+* [ ]	49. Espaces préhilbertiens et euclidiens
+* [ ]	50. Isométries, endomorphismes d’un espace euclidien
+* [ ]	51. Matrices symétriques réelles, coniques
+
+PROBABILITÉS
+
+* [ ]	52. Dénombrement
+* [ ]	53. Probabilités (espaces probabilisés)
+* [ ]	54. Conditionnement et indépendance
+* [ ]	55. Variables aléatoires discrètes
+* [ ]	56. Espérance, variance
+* [ ]	57. Vecteurs aléatoires, covariance
+* [ ]	58. Outils : inégalités, fonction de répartition, fonction génératrice, convolution
+* [ ]	59. Marche aléatoire simple
+* [ ]	60. Chaînes de Markov
