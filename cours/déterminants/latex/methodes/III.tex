@@ -1,0 +1,97 @@
+\partieannexe{III}{Calcul et applications des déterminants}
+
+% [R108]
+\begin{methode}{Choisir et enchaîner les techniques de calcul}{R108}
+\seraccrocheA{III.B.1}
+\Pour calculer le déterminant d'une matrice $A\in\mathcal{M}_n(\K)$.
+
+\textbf{Reconnaître les cas directs.}
+\begin{itemize}
+\item Si $n=2$, effectuer le produit en croix.
+\item Si $A$ est triangulaire, faire le produit des coefficients diagonaux (voir~\ref{e:R61}).
+\item Si $A$ est triangulaire par blocs, faire le produit des déterminants des blocs diagonaux (théorème~\ref{e:R104}).
+\end{itemize}
+
+\textbf{Sinon, enchaîner.}
+\begin{enumerate}
+\item Effectuer des opérations sur les lignes ou les colonnes pour faire apparaître des zéros, idéalement une rangée nulle sauf en un coefficient.
+\item Développer par rapport à une ligne ou une colonne comportant un maximum de zéros et les coefficients les plus simples ($1$, $-1$, etc.). On se ramène ainsi à des déterminants avec une ligne et une colonne de moins.
+\item Reprendre à la première étape jusqu'à se ramener à des déterminants de taille $2$.
+\end{enumerate}
+
+\textbf{Signes.} Chaque coefficient $a_{i,j}$ de la rangée choisie, affecté du signe $(-1)^{i+j}$, est multiplié par le déterminant de la matrice $A_{i,j}$ obtenue en rayant la ligne et la colonne de ce coefficient ; en taille $3$, on peut développer par rapport à la rangée de son choix.
+
+\textbf{Autres voies.}
+\begin{itemize}
+\item Appliquer le pivot de Gauss pour se ramener à une matrice triangulaire (méthode « Calculer un déterminant par triangulation »), ce qui fournit souvent une expression factorisée.
+\item Si la somme des coefficients de chaque ligne est la même, remplacer la première colonne par la somme des colonnes (méthode « Exploiter des rangées de somme constante »).
+\item Pour une taille $n$ quelconque, chercher une relation de récurrence (méthode « Établir une relation de récurrence sur la taille »).
+\end{itemize}
+
+\textbf{Attention.} Ajouter à une rangée une combinaison linéaire des autres rangées parallèles change les coefficients mais pas le déterminant ; les échanges et les multiplications par un scalaire, eux, le modifient.
+\end{methode}
+
+% [R112]
+\begin{methode}{Calculer un déterminant par triangulation}{R112}
+\seraccrocheA{III.B.2}
+\Pour calculer un déterminant, en particulier lorsqu'on souhaite une expression factorisée.
+
+\begin{enumerate}
+\item Par des opérations élémentaires sur les lignes et les colonnes, à la manière du pivot de Gauss, se ramener à un déterminant triangulaire, ou diagonal, éventuellement triangulaire par blocs. Le procédé est semblable à la réduction de l'algorithme de Gauss-Jordan : échelonnement, puis réduction.
+\item Tenir compte à chaque étape de l'effet de l'opération, le déterminant étant linéaire par rapport à chaque rangée et antisymétrique :
+\begin{itemize}
+\item un échange $C_i\leftrightarrow C_j$ multiplie le déterminant par $-1$ (voir~\ref{e:R55}) ;
+\item une opération $C_i\leftarrow\lambda C_i$ le multiplie par $\lambda$ (voir~\ref{e:R54}) ;
+\item une opération $C_i\leftarrow C_i+\sum_{j\neq i}\lambda_jC_j$ le laisse inchangé (voir~\ref{e:R53}).
+\end{itemize}
+Par exemple, $L_1\leftarrow L_2-L_1$ multiplie le déterminant par $-1$, et $C_3\leftarrow 2C_3-C_1-C_2$ le multiplie par $2$.
+\item Faire le produit des coefficients diagonaux.
+\end{enumerate}
+\end{methode}
+
+% [R113]
+\begin{methode}{Pivot de Gauss écrit avec les matrices élémentaires}{R113}
+\seraccrocheA{III.B.2}
+\Pour calculer $\det(A)$ avec $A\in\mathcal{M}_n(\K)$ à l'aide de l'algorithme de Gauss.
+
+\begin{enumerate}
+\item Multiplier successivement $A$ par des matrices élémentaires $E_1,\ldots,E_r$ pour obtenir une matrice échelonnée, donc triangulaire :
+\[
+T=A\,E_1\cdots E_r.
+\]
+\item Appliquer $r$ fois la formule donnant le déterminant d'un produit par une matrice élémentaire (voir~\ref{e:R63}) :
+\[
+\begin{aligned}
+\det(T)&=\det(A\,E_1\cdots E_r)\\
+&=\det(A\,E_1\cdots E_{r-1})\det(E_r)\\
+&=\cdots\\
+&=\det(A)\det(E_1)\det(E_2)\cdots\det(E_r).
+\end{aligned}
+\]
+\item Comme on sait calculer le déterminant de la matrice triangulaire $T$ et ceux des matrices élémentaires $E_i$, en déduire $\det(A)$.
+\end{enumerate}
+\end{methode}
+
+% [R123]
+\begin{methode}{Exploiter des rangées de somme constante}{R123}
+\seraccrocheA{III.B.3}
+\Pour calculer un déterminant dont toutes les lignes, ou toutes les colonnes, ont la même somme.
+
+\begin{enumerate}
+\item Ajouter à une rangée toutes les autres : $C_1\leftarrow C_1+\cdots+C_n$ si la somme des coefficients de chaque ligne est la même, $L_1\leftarrow L_1+\cdots+L_n$ si c'est celle de chaque colonne. Plus généralement, ajouter à une colonne une ou plusieurs autres colonnes afin d'obtenir une colonne formée d'éléments identiques ou de $0$.
+\item Si la rangée obtenue est constante de valeur $x$, mettre $x$ en facteur : il apparaît une rangée de $1$ (et de $0$).
+\item Par des opérations élémentaires, faire apparaître un seul $1$ et des $0$ dans cette rangée.
+\item Développer par rapport à cette rangée.
+\end{enumerate}
+\end{methode}
+
+% [R126]
+\begin{methode}{Établir une relation de récurrence sur la taille}{R126}
+\seraccrocheA{III.B.4}
+\Pour exprimer en fonction de $n$ le terme général d'une suite $(D_n)_{n\in\N^*}$ de déterminants, $D_n$ étant de taille $n$.
+
+\begin{enumerate}
+\item Pour $n$ arbitraire, développer $D_n$ suivant une ligne ou une colonne afin de mettre en évidence une relation entre $D_n$ et $D_{n-1}$. Il est parfois nécessaire de développer suivant une deuxième ligne ou colonne pour obtenir une relation entre $D_n$, $D_{n-1}$ et $D_{n-2}$.
+\item Utiliser la relation obtenue et les valeurs initiales $D_1$, $D_2$ pour exprimer $D_n$ en fonction de $n$, par une suite récurrente connue, par un raisonnement en cascade ou par récurrence.
+\end{enumerate}
+\end{methode}

@@ -1,0 +1,63 @@
+\partieannexe{VI}{Formes multilinéaires alternées et déterminant}
+
+% [R227]
+\exemple{Applications bilinéaires usuelles (hors programme PTSI et PT)}{R227}
+\begin{itemize}
+\item Dans l'espace, le produit scalaire et le produit vectoriel sont bilinéaires.
+\item Pour tout $\K$-espace vectoriel $E$, la multiplication par un scalaire $(\lambda,x)\mapsto\lambda x$ est bilinéaire de $\K\times E$ dans $E$.
+\item Dans une $\K$-algèbre $\mathcal{A}$, l'application $(x,y)\mapsto xy$ est bilinéaire de $\mathcal{A}\times\mathcal{A}$ dans $\mathcal{A}$. Par exemple, le produit fonctionnel $(f,g)\mapsto fg$ est bilinéaire de $\R^{\R}\times\R^{\R}$ dans $\R^{\R}$.
+\item Le produit matriciel $(A,B)\mapsto AB$ est bilinéaire de $\mathcal{M}_{p,q}(\K)\times\mathcal{M}_{q,r}(\K)$ dans $\mathcal{M}_{p,r}(\K)$.
+\item Pour tous $\K$-espaces vectoriels $E$, $E'$ et $E''$, la composition $(f,g)\mapsto g\circ f$ est bilinéaire de $\mathcal{L}(E,E')\times\mathcal{L}(E',E'')$ dans $\mathcal{L}(E,E'')$.
+\end{itemize}
+
+% [R228]
+\exemple{Produits scalaires de $\R^2$ et $\R^3$ (hors programme PTSI et PT)}{R228}
+L'application
+\[\R^2\times\R^2\to\R,\qquad\bigl((x_1,x_2),(y_1,y_2)\bigr)\mapsto x_1y_1+x_2y_2\]
+est une forme bilinéaire sur $\R^2$, qui définit le produit scalaire usuel sur $\R^2$.
+
+De la même manière, l'application
+\[\R^3\times\R^3\to\R,\qquad\bigl((x_1,x_2,x_3),(y_1,y_2,y_3)\bigr)\mapsto x_1y_1+x_2y_2+x_3y_3\]
+est une forme bilinéaire sur $\R^3$, qui définit le produit scalaire usuel sur $\R^3$.
+
+% [R229]
+\exemple{Une forme bilinéaire en dimension $2$ (hors programme PTSI et PT)}{R229}
+Si $E$ est de dimension $2$ et $(e_1,e_2)$ est une base de $E$, l'application suivante est une forme bilinéaire sur $E$ :
+\[(x_1e_1+x_2e_2,\ y_1e_1+y_2e_2)\mapsto x_1y_2-x_2y_1.\]
+
+% [R230]
+\exemple{Trace d'un produit de matrices (hors programme PTSI et PT)}{R230}
+Soit $q$ un entier naturel non nul. L'application suivante est une forme bilinéaire sur $\mathcal{M}_q(\K)$ :
+\[\bigl(\mathcal{M}_q(\K)\bigr)^2\to\K,\qquad(A,B)\mapsto\operatorname{tr}(AB).\]
+
+% [R231]
+\exemple{Intégrale d'un produit de fonctions (hors programme PTSI et PT)}{R231}
+L'application qui, à tout couple $(f,g)$ de fonctions continues sur $[0,1]$ à valeurs dans $\R$, associe $\displaystyle\int_0^1f(t)g(t)\,\mathrm{d}t$ est une forme bilinéaire sur $\mathcal{C}^0([0,1],\R)$.
+
+% [R233]
+\exemple{Produit de $p$ formes linéaires (hors programme PTSI et PT)}{R233}
+Soient $\varphi_1,\ldots,\varphi_p$ des formes linéaires sur $E$. Alors l'application
+\[E^p\to\K,\qquad(u_1,\ldots,u_p)\mapsto\prod_{k=1}^{p}\varphi_k(u_k)\]
+est une forme $p$-linéaire sur $E$.
+
+% [R241]
+\exemple{Deux permutations défaites par échanges (hors programme PTSI et PT)}{R241}
+Soient $\varphi$ une forme $4$-linéaire alternée sur $E$ et $e_1,e_2,e_3,e_4$ des vecteurs de $E$. L'outil principal des calculs qui suivent est l'antisymétrie de $\varphi$.
+\begin{itemize}
+\item Si $\sigma$ est définie par $\sigma(1)=3$, $\sigma(2)=4$, $\sigma(3)=1$ et $\sigma(4)=2$, alors :
+\[\begin{aligned}\varphi(e_{\sigma(1)},e_{\sigma(2)},e_{\sigma(3)},e_{\sigma(4)})&=\varphi(e_3,e_4,e_1,e_2)\overset{e_1\leftrightarrow e_3}{=}-\varphi(e_1,e_4,e_3,e_2)\\&\overset{e_2\leftrightarrow e_4}{=}+\varphi(e_1,e_2,e_3,e_4).\end{aligned}\]
+\item Si $\sigma$ est définie par $\sigma(1)=2$, $\sigma(2)=4$, $\sigma(3)=1$ et $\sigma(4)=3$, alors :
+\[\begin{aligned}\varphi(e_{\sigma(1)},e_{\sigma(2)},e_{\sigma(3)},e_{\sigma(4)})&=\varphi(e_2,e_4,e_1,e_3)\overset{e_1\leftrightarrow e_2}{=}-\varphi(e_1,e_4,e_2,e_3)\\&\overset{e_2\leftrightarrow e_4}{=}+\varphi(e_1,e_2,e_4,e_3)\overset{e_3\leftrightarrow e_4}{=}-\varphi(e_1,e_2,e_3,e_4).\end{aligned}\]
+\etapeajoutee
+\end{itemize}
+Deux questions s'imposent après ces exemples. Peut-on \og défaire \fg{} toute permutation par des échanges successifs de deux valeurs ? Que dire des signes $+$ et $-$ que ces calculs mettent en évidence ?
+
+% [R249]
+\exemple{Déterminant de la matrice identité (hors programme PTSI et PT)}{R249}
+En notant $\mathcal{B}_n$ la base canonique de $\K^n$ : $\det(I_n)=\det_{\mathcal{B}_n}(\mathcal{B}_n)=1$.
+
+% [R252]
+\exemple{Endomorphisme permutant une base (hors programme PTSI et PT)}{R252}
+Soient $\sigma\in S_n$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. L'endomorphisme $f$ de $E$ défini par
+\[\forall i\in\intn{1}{n}\qquad f(e_i)=e_{\sigma(i)}\]
+a pour déterminant $\det(f)=\det_{\mathcal{B}}(e_{\sigma(1)},e_{\sigma(2)},\ldots,e_{\sigma(n)})=\varepsilon(\sigma)$.

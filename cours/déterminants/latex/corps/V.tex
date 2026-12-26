@@ -1,0 +1,175 @@
+\section{Groupe symétrique}
+Cette partie étudie les permutations de l'intervalle d'entiers $\intn{1}{n}$, leurs décompositions et leur signature.
+
+\subsection{Permutations, cycles et transpositions}
+
+% [R198]
+\begin{prop}{Groupe symétrique (hors programme PTSI et PT)}{R198}
+Soit $n\in\N^{*}$. On note $S_n$ l'ensemble des permutations de l'ensemble $\intn{1}{n}$, c'est-à-dire l'ensemble des bijections de $\intn{1}{n}$ dans lui-même. On a $S_1=\{\mathrm{Id}\}$.
+
+On suppose que $n\geqslant 2$. Alors, muni de la composition des applications, $S_n$ est un groupe de cardinal $n!$, que l'on appelle \textbf{groupe symétrique}. Si $n\geqslant 3$, le groupe $S_n$ n'est pas commutatif.
+\end{prop}
+\principe{La composition des bijections donne la structure de groupe. On compte les choix successifs des images de $1,2,\ldots,n$. Pour $n\geqslant 3$, on exhibe deux transpositions qui ne commutent pas.}
+\renvoipreuve{R198}
+
+% [R199]
+\begin{encadre}{Notation}
+Soit $n\geqslant 2$ (hors programme PTSI et PT).
+\begin{enumerate}
+\item Si $(\sigma,\tau)\in S_n^2$, la composée $\sigma\circ\tau$ est notée $\sigma\tau$ et appelée \textbf{produit} de $\sigma$ et $\tau$.
+\item Lorsque $p\in\Z$, on note $\sigma^{p}$ l'itéré $p$-ième d'une permutation $\sigma$.
+\item Une permutation $\sigma$ de $S_n$ pourra se noter de la manière suivante :
+\[\sigma=\begin{pmatrix}1&2&\cdots&n\\ \sigma(1)&\sigma(2)&\cdots&\sigma(n)\end{pmatrix}.\]
+\end{enumerate}
+\end{encadre}
+
+% [R200]
+\begin{defn}{Cycle et support (hors programme PTSI et PT)}{R200}
+Soient $n\geqslant 2$, un entier $p\geqslant 2$ et $a_1,\ldots,a_p$ des éléments de $\intn{1}{n}$ distincts deux à deux. L'application $\sigma$ définie sur $\intn{1}{n}$ par
+\[\forall x\in\intn{1}{n}\setminus\{a_1,\ldots,a_p\}\quad \sigma(x)=x,\qquad \forall i\in\intn{1}{p-1}\quad\sigma(a_i)=a_{i+1},\qquad \sigma(a_p)=a_1,\]
+est une permutation de $\intn{1}{n}$ que l'on note $(a_1\,a_2\,\cdots\,a_p)$.
+
+On dit qu'une telle permutation est un \textbf{$p$-cycle}, ou \textbf{cycle d'ordre $p$}. On appelle \textbf{support} du cycle $\sigma$ l'ensemble $\{a_1,\ldots,a_p\}$.
+\end{defn}
+
+% [R201]
+\begin{defn}{Transposition (hors programme PTSI et PT)}{R201}
+Soit $n\geqslant 2$. On dit qu'un $2$-cycle $\tau$ de $S_n$ est une \textbf{transposition}. Il existe alors deux éléments distincts $i$ et $j$ de $\intn{1}{n}$ tels que
+\[\tau(i)=j,\qquad \tau(j)=i\qquad\text{et}\qquad\forall x\notin\{i,j\}\quad\tau(x)=x.\]
+\end{defn}
+
+% [R202]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT)
+\begin{itemize}
+\item Une transposition $\tau$ vérifie $\tau^2=\mathrm{Id}$ ; on a donc $\tau^{-1}=\tau$ (c'est une involution).
+\item Par définition, $\mathrm{Id}$ n'est pas un cycle.
+\item Il y a plusieurs façons d'écrire le même $p$-cycle. Par exemple, les cycles suivants sont identiques :
+\[(a_1\,a_2\,\cdots\,a_p),\quad(a_2\,a_3\,\cdots\,a_p\,a_1),\quad\ldots,\quad(a_p\,a_1\,\cdots\,a_{p-1}).\]
+\item Le support d'un cycle $\sigma$ est l'ensemble des éléments $x\in\intn{1}{n}$ tels que $\sigma(x)\neq x$.
+\end{itemize}
+\end{encadre}
+
+% [R203]
+\renvoiexemple{R203}{Les groupes $S_2$ et $S_3$}
+
+\subsection{Décomposition d'une permutation}
+
+% [R204]
+\begin{prop}{Cycles à supports disjoints (hors programme PTSI et PT)}{R204}
+Soit $n\geqslant 2$. Deux cycles de $S_n$ à supports disjoints commutent.
+\end{prop}
+\principe{Soient $c_1$ et $c_2$ deux cycles à supports disjoints $A_1$ et $A_2$, et $x\in\intn{1}{n}$. On montre que $(c_1\circ c_2)(x)=(c_2\circ c_1)(x)$ en distinguant les cas $x\notin A_1\cup A_2$ et $x\in A_1\cup A_2$.}
+\renvoipreuve{R204}
+
+% [R205]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) Soient $c_1,c_2,\ldots,c_r$ des cycles de $S_n$ à supports disjoints deux à deux. Comme ces permutations commutent deux à deux, la permutation obtenue en composant tous ces cycles peut s'écrire
+\[\prod_{i\in\intn{1}{r}}c_i.\]
+\end{encadre}
+
+% [R206]
+\begin{prop}{Relation d'équivalence associée à une permutation (hors programme PTSI et PT)}{R206}
+Soient $n\geqslant 2$ et $\sigma\in S_n$. On définit sur $\intn{1}{n}$ la relation suivante :
+\[x\,\mathcal{R}_\sigma\, y\iff\exists k\in\Z\quad y=\sigma^{k}(x).\]
+Alors $\mathcal{R}_\sigma$ est une relation d'équivalence sur $\intn{1}{n}$.
+\end{prop}
+\principe{On vérifie la réflexivité avec $\sigma^0$, la symétrie avec $\sigma^{-k}$ et la transitivité avec $\sigma^{k+k'}$.}
+\renvoipreuve{R206}
+
+% [R207]
+\begin{prop}{Orbites d'une permutation (hors programme PTSI et PT)}{R207}
+Soient $n\geqslant 2$, $\sigma\in S_n$ et $x\in\intn{1}{n}$. Alors il existe un entier naturel non nul $p$ tel que $x,\sigma(x),\ldots,\sigma^{p-1}(x)$ soient deux à deux distincts et $\sigma^{p}(x)=x$.
+
+La classe d'équivalence de $x$ pour la relation d'équivalence $\mathcal{R}_\sigma$ est alors l'ensemble $\{x,\sigma(x),\ldots,\sigma^{p-1}(x)\}$, appelé \textbf{orbite} de $x$.
+
+Si $\sigma(x)\neq x$, la restriction de $\sigma$ à l'orbite de $x$ est le cycle $(x\,\sigma(x)\,\cdots\,\sigma^{p-1}(x))$.
+\end{prop}
+\principe{On montre que le plus petit élément de l'ensemble $\{q\in\N^{*} : \sigma^{q}(x)=x\}$ convient. La division euclidienne par $p$ donne ensuite la description de la classe de $x$.}
+\renvoipreuve{R207}
+
+% [R208]
+\renvoiexemple{R208}{Orbites et cycles d'une permutation de $S_8$}
+
+% [R209]
+\begin{thm}{Décomposition en produit de cycles à supports disjoints (hors programme PTSI et PT)}{R209}
+Soit $n\geqslant 2$. Toute permutation de $\intn{1}{n}$ autre que l'identité se décompose, de manière unique à l'ordre près des facteurs, en un produit de cycles à supports deux à deux disjoints.
+\end{thm}
+\principe{Unicité : les supports des cycles d'une telle décomposition sont les orbites non réduites à un point, et chaque cycle est induit par $\sigma$ sur son support. Existence : on prend les cycles induits par les restrictions de $\sigma$ à ces orbites, puis on vérifie que leur produit a la même action que $\sigma$ sur tout élément.}
+\renvoipreuve{R209}
+
+% [R210]
+\renvoimethode{R210}{Décomposer une permutation en cycles à supports disjoints}
+% [R211]
+\renvoiexemple{R211}{Décomposition d'une permutation de $S_6$}
+
+% [R212]
+\begin{lemme}{Un cycle est un produit de transpositions (hors programme PTSI et PT)}{R212}
+Soient $n\geqslant 2$, $p\geqslant 2$ et $a_1,\ldots,a_p$ des éléments de $\intn{1}{n}$ distincts deux à deux. Alors
+\[(a_1\,a_2)(a_2\,a_3)\cdots(a_{p-1}\,a_p)=(a_1\,a_2\,\cdots\,a_p).\]
+\end{lemme}
+\principe{On compare les images par les deux permutations : d'abord des éléments hors de $\{a_1,\ldots,a_p\}$, puis des $a_j$ avec $j\neq p$, enfin de $a_p$.}
+\renvoipreuve{R212}
+
+% [R213]
+\begin{thm}{Décomposition en produit de transpositions (hors programme PTSI et PT)}{R213}
+Soit $n\geqslant 2$. Toute permutation de $\intn{1}{n}$ est un produit de transpositions : on dit que $S_n$ est \textbf{engendré} par ses transpositions.
+\end{thm}
+\principe{On traite l'identité à part, puis on décompose la permutation en produit de cycles et chaque cycle en produit de transpositions.}
+\renvoipreuve{R213}
+
+% [R213]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) Quand on permute $n$ objets, quelle que soit la complexité apparente de la permutation, on peut toujours le faire pas à pas par des échanges de deux objets.
+\end{encadre}
+
+% [R214]
+\begin{encadre}{Mise en garde}
+(hors programme PTSI et PT) La décomposition d'une permutation en produit de transpositions \textbf{n'est pas unique}. Deux décompositions d'une même permutation en produit de $p$ et de $p'$ transpositions ne font pas forcément intervenir le même nombre de transpositions, mais $p$ et $p'$ ont toujours la même parité.
+\end{encadre}
+\renvoiexemple{R214}{Non-unicité de la décomposition en transpositions}
+
+% [R215]
+\renvoimethode{R215}{Décomposer une permutation en transpositions}
+% [R216]
+\renvoiexemple{R216}{Deux décompositions d'une permutation de $S_5$}
+
+\subsection{Signature}
+
+% [R217,R218]
+\begin{thm}{Signature (hors programme PTSI et PT)}{R217}
+Soit $n\geqslant 2$. Il existe un unique morphisme de groupes $\varepsilon$ de $S_n$ dans $\{-1,+1\}$ tel que
+\[\varepsilon(\tau)=-1\quad\text{pour toute transposition }\tau.\]
+On appelle \textbf{signature} cette application.
+\end{thm}
+\principe{Unicité : toute permutation est un produit de transpositions. Existence, première preuve : on pose $\varepsilon(\sigma)=(-1)^{n-nb(\sigma)}$, où $nb(\sigma)$ est le nombre d'orbites de $\sigma$, et on étudie l'effet d'une transposition sur ce nombre. Deuxième preuve : on utilise le produit des quotients $\frac{\sigma(j)-\sigma(i)}{j-i}$ sur les paires $\{i,j\}$.}
+\renvoipreuve{R217}
+
+% [R219]
+\begin{defn}{Permutation paire, impaire (hors programme PTSI et PT)}{R219}
+Soient $n\geqslant 2$ et $\sigma\in S_n$. On dit que $\sigma$ est \textbf{paire} lorsque $\varepsilon(\sigma)=1$, et \textbf{impaire} lorsque $\varepsilon(\sigma)=-1$.
+\end{defn}
+
+% [R220]
+\begin{corol}{Signature d'un produit de transpositions (hors programme PTSI et PT)}{R220}
+Soient $n\geqslant 2$ et $\sigma\in S_n$. Si $\sigma=\tau_1\cdots\tau_p$ est une décomposition de la permutation $\sigma$ en produit de transpositions, alors $\varepsilon(\sigma)=(-1)^{p}$.
+\end{corol}
+
+% [R221]
+\begin{thm}{Signature d'un cycle (hors programme PTSI et PT)}{R221}
+Soient $n\geqslant 2$ et $p\in\intn{2}{n}$. La signature d'un $p$-cycle de $S_n$ est $(-1)^{p-1}$.
+\end{thm}
+\principe{Un $p$-cycle s'écrit comme un produit de $p-1$ transpositions.}
+\renvoipreuve{R221}
+
+% [R222]
+\begin{corol}{Signature d'un produit de cycles (hors programme PTSI et PT)}{R222}
+Soient $n\geqslant 2$ et $c_1,\ldots,c_p$ des cycles de $S_n$ de longueurs respectives $\ell_1,\ldots,\ell_p$. Alors la permutation $\sigma=c_1\cdots c_p$ a pour signature
+\[\varepsilon(\sigma)=(-1)^{\alpha}\qquad\text{avec}\qquad\alpha=\sum_{i=1}^{p}(\ell_i-1).\]
+\end{corol}
+\renvoipreuve{R222}
+
+% [R223]
+\renvoimethode{R223}{Déterminer la signature d'une permutation}
+% [R224]
+\renvoiexemple{R224}{Signature de $(1\,5\,3)(2\,4\,6\,1)$}

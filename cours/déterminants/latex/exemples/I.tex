@@ -1,0 +1,149 @@
+\partieannexe{I}{Déterminant d'une matrice carrée}
+
+% [R5]
+\exemple{Colonne doublée}{R5}
+Soit $f:\mathcal{M}_3(\K)\to\K$ linéaire par rapport aux colonnes. Si
+\[
+A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\quad\text{et}\quad B=\begin{pmatrix}1&4&3\\4&10&6\\7&16&9\end{pmatrix},
+\]
+alors $f(B)=2f(A)$ par linéarité de $f$ par rapport à la deuxième colonne.
+
+% [R6]
+\exemple{Troisième colonne écrite comme une somme}{R6}
+Soit $f:\mathcal{M}_3(\K)\to\K$ linéaire par rapport aux colonnes. Si
+\[
+B=\begin{pmatrix}1&2&3\\2&3&4\\3&4&5\end{pmatrix}\quad\text{et}\quad C=\begin{pmatrix}1&2&5\\2&3&4\\3&4&3\end{pmatrix},
+\]
+alors, en posant $A=\begin{pmatrix}1&2&8\\2&3&8\\3&4&8\end{pmatrix}$, on a $f(A)=f(B)+f(C)$ par linéarité de $f$ par rapport à la troisième colonne.
+
+% [R13]
+\exemple{Somme de colonnes et facteur 2}{R13}
+\[
+\begin{vmatrix}1&2+3&-1\\2&3+2&5\\0&-1+4&2\end{vmatrix}=\begin{vmatrix}1&2&-1\\2&3&5\\0&-1&2\end{vmatrix}+\begin{vmatrix}1&3&-1\\2&2&5\\0&4&2\end{vmatrix}
+\]
+et
+\[
+\begin{vmatrix}1&3&6\\2&-1&-2\\0&4&12\end{vmatrix}=2\begin{vmatrix}1&3&3\\2&-1&-1\\0&4&6\end{vmatrix}.
+\]
+
+% [R14]
+\exemple{Facteur 5 et différence de colonnes}{R14}
+\[
+\begin{vmatrix}6&5&4\\7&-10&-3\\12&25&-1\end{vmatrix}=5\times\begin{vmatrix}6&1&4\\7&-2&-3\\12&5&-1\end{vmatrix}
+\]
+car la seconde colonne est un multiple de $5$.
+\[
+\begin{vmatrix}3&2&4-3\\7&-5&3-2\\9&2&10-4\end{vmatrix}=\begin{vmatrix}3&2&4\\7&-5&3\\9&2&10\end{vmatrix}-\begin{vmatrix}3&2&3\\7&-5&2\\9&2&4\end{vmatrix}
+\]
+par linéarité sur la troisième colonne.
+
+% [R15]
+\exemple{Matrice de taille 1}{R15}
+Pour tout $(\lambda)\in\mathcal{M}_1(\K)$, on a $\det(\lambda)=\lambda$.
+
+% [R18]
+\exemple{Échanges de colonnes de l'identité}{R18}
+Calculer les déterminants
+\[
+d_1=\begin{vmatrix}0&1\\1&0\end{vmatrix},\quad d_2=\begin{vmatrix}0&0&1\\0&1&0\\1&0&0\end{vmatrix},\quad d_4=\begin{vmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{vmatrix},
+\]
+puis, pour $n\in\N^*$, celui de la matrice $C_n=\begin{pmatrix}0&\cdots&0&1\\\vdots&\text{\reflectbox{$\ddots$}}&\text{\reflectbox{$\ddots$}}&0\\0&\text{\reflectbox{$\ddots$}}&\text{\reflectbox{$\ddots$}}&\vdots\\1&0&\cdots&0\end{pmatrix}\in\mathcal{M}_n(\R)$.
+
+\textbf{Corrigé.}
+\[
+d_1\underset{C_1\leftrightarrow C_2}{=}-\begin{vmatrix}1&0\\0&1\end{vmatrix}=-1,
+\]
+\[
+d_2=\begin{vmatrix}0&0&1\\0&1&0\\1&0&0\end{vmatrix}\underset{C_1\leftrightarrow C_3}{=}\begin{vmatrix}1&0&0\\0&1&0\\0&0&1\end{vmatrix}=-\det(I_3)=-1,
+\]
+\[
+d_4=\begin{vmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{vmatrix}=\begin{vmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{vmatrix}=1,
+\]
+\[
+\det(C_n)=1.
+\]
+$\det(C_n)=-1$ si $n=2k+1$, et $\det(C_n)=1$ si $n=2k$.
+
+% [R20] écarté : sans correction
+
+% [R23]
+\exemple{Déterminant de taille 2}{R23}
+Pour $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\det(A)=1\times4-2\times3=-2$.
+
+% [R24]
+\exemple{Un autre déterminant de taille 2}{R24}
+Calculer le déterminant de $A=\begin{pmatrix}2&3\\4&5\end{pmatrix}$.
+
+\textbf{Corrigé.} $\det(A)=\begin{vmatrix}2&3\\4&5\end{vmatrix}=2\times5-4\times3=-2$. \etapeajoutee
+% [R22] écarté : sans correction
+
+% [R29]
+\exemple{Règle de Sarrus}{R29}
+Calculons le déterminant de la matrice $A=\begin{pmatrix}2&1&0\\1&-1&3\\3&2&1\end{pmatrix}$. Par la règle de Sarrus :
+\[
+\begin{aligned}
+\det A={}&2\times(-1)\times1+1\times3\times3+0\times1\times2\\
+&-3\times(-1)\times0-2\times3\times2-1\times1\times1=-6.
+\end{aligned}
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-5-p2-3.jpg}\\ \textit{La règle de Sarrus sur la matrice $A$.}\end{center}
+
+% [R30]
+\exemple{Matrices triangulaires de taille 3}{R30}
+En utilisant la formule de la proposition~\ref{e:R26}, on obtient
+\[
+\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\0&a_{2,2}&a_{2,3}\\0&0&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}\qquad\text{et}\qquad\begin{vmatrix}a_{1,1}&0&0\\a_{2,1}&a_{2,2}&0\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}=a_{1,1}a_{2,2}a_{3,3}.
+\]
+
+% [R34] écarté : sans correction
+% [R35] écarté : sans correction
+
+% [R37]
+\exemple{Quatre aires orientées}{R37}
+La notion abstraite de déterminant est-elle satisfaisante ? Notons $\mathcal{B}_2$ la base canonique de $\R^2$. Le petit carré élémentaire que $\mathcal{B}_2$ engendre est à nos yeux, dans le monde physique, d'aire orientée $1$. Nous nous attendons donc à ce que $\det_{\mathcal{B}_2}$ soit une mesure de l'aire orientée des parallélogrammes au sens le plus intuitif du terme. Les figures suivantes sont convaincantes. Rappelons que l'aire d'un parallélogramme peut être calculée comme un produit « base $\times$ hauteur ».
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p6-1.jpg}\\ \textit{Rectangle indirect, $\vec u=(0,\frac32)$, $\vec v=(2,0)$.}\end{center}
+\[
+\begin{vmatrix}0&2\\\frac32&0\end{vmatrix}=-3
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p6-2.jpg}\\ \textit{Parallélogramme $\vec u=(2,\frac12)$, $\vec v=(0,1)$.}\end{center}
+\[
+\begin{vmatrix}2&0\\\frac12&1\end{vmatrix}=2
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p6-3.jpg}\\ \textit{Carré de côté $2$ tourné de l'angle $\theta$.}\end{center}
+\[
+\begin{vmatrix}2\cos\theta&-2\sin\theta\\2\sin\theta&2\cos\theta\end{vmatrix}=4
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p6-4.jpg}\\ \textit{Parallélogramme $\vec u=(2,\frac12)$, $\vec v=(\frac12,2)$.}\end{center}
+\[
+\begin{vmatrix}2&\frac12\\\frac12&2\end{vmatrix}=\frac{15}{4}
+\]
+
+% [R41] écarté : sans correction
+
+% [R43]
+\exemple{Déterminant de taille 3 par le produit mixte}{R43}
+Calculer le déterminant de $B=\begin{pmatrix}1&1&-1\\0&1&1\\1&0&0\end{pmatrix}$.
+
+\textbf{Corrigé.}
+\[
+\begin{aligned}
+\det(B)&=\begin{vmatrix}1&1&-1\\0&1&1\\1&0&0\end{vmatrix}=\begin{pmatrix}1\\0\\1\end{pmatrix}\cdot\left[\begin{pmatrix}1\\1\\0\end{pmatrix}\wedge\begin{pmatrix}-1\\1\\0\end{pmatrix}\right]\\
+&=1\times\begin{vmatrix}1&1\\0&0\end{vmatrix}+0\times(-1)+1\times\begin{vmatrix}1&-1\\1&1\end{vmatrix}\\
+&=1\times0-0+1\times2=2.
+\end{aligned}
+\]
+
+% [R45]
+\exemple{Dilatation et additivité des aires et des volumes orientés}{R45}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p1-3.jpg}\\ \textit{Parallélogramme de côtés $\frac32e_1$ et $2e_2$.}\end{center}
+\[
+\det_{\mathcal{B}}\Bigl(2e_2,\frac{3e_1}{2}\Bigr)=2\times\frac32\det_{\mathcal{B}}(e_2,e_1)=-3\det_{\mathcal{B}}(\mathcal{B})=-3.
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p1-4.jpg}\\ \textit{Parallélépipède $(\vec u,\vec v,\vec w)$ et son double $(2\vec u,2\vec v,2\vec w)$.}\end{center}
+\[
+\det_{\mathcal{B}}(2\vec u,2\vec v,2\vec w)=2^3\det_{\mathcal{B}}(\vec u,\vec v,\vec w).
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-6-p1-5.jpg}\\ \textit{Additivité : parallélogrammes $(\vec u,\vec v)$ et $(\vec u',\vec v)$ accolés.}\end{center}
+\[
+\det_{\mathcal{B}}(\vec u+\vec u',\vec v)=\det_{\mathcal{B}}(\vec u,\vec v)+\det_{\mathcal{B}}(\vec u',\vec v).
+\]

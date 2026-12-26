@@ -1,0 +1,399 @@
+\section{Calcul et applications des déterminants}
+
+Cette partie rassemble les techniques de calcul d'un déterminant, puis les applique à l'inversion des matrices, aux systèmes linéaires et au rang ; $\K$ désigne $\R$ ou $\C$.
+
+\subsection{Développement suivant une ligne ou une colonne}
+
+\subsubsection{Mineurs et cofacteurs}
+
+% [R86]
+\begin{defn}{Matrice extraite, mineur et cofacteur}{R86}
+Soient $n\geqslant 2$, $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$ et $(i,j)\in\intn{1}{n}^2$.
+\begin{itemize}
+\item On note $A_{i,j}\in\mathcal{M}_{n-1}(\K)$ la \textbf{matrice extraite} de $A$ obtenue en supprimant sa $i$-ème ligne et sa $j$-ème colonne :
+\[
+A_{i,j}=\begin{pmatrix}
+a_{1,1}&\cdots&a_{1,j-1}&a_{1,j+1}&\cdots&a_{1,n}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{i-1,1}&\cdots&a_{i-1,j-1}&a_{i-1,j+1}&\cdots&a_{i-1,n}\\
+a_{i+1,1}&\cdots&a_{i+1,j-1}&a_{i+1,j+1}&\cdots&a_{i+1,n}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{n,1}&\cdots&a_{n,j-1}&a_{n,j+1}&\cdots&a_{n,n}
+\end{pmatrix}.
+\]
+\item On appelle \textbf{mineur} d'indice $(i,j)$ le déterminant $\Delta_{i,j}=\det(A_{i,j})$ ; c'est un mineur d'ordre $n-1$ de $A$.
+\item On appelle \textbf{cofacteur} d'indice $(i,j)$, ou cofacteur de $a_{i,j}$, le scalaire $(-1)^{i+j}\Delta_{i,j}$.
+\end{itemize}
+\end{defn}
+
+% [R87]
+\begin{encadre}{Remarque}
+Le cofacteur d'indice $(i,j)$ est égal au mineur de même indice au signe près. Les signes $(-1)^{i+j}$ se distribuent comme les cases d'un échiquier, en commençant par un $+$ en haut à gauche, puisque $(-1)^{1+1}=1$ :
+\[
+\begin{pmatrix}
++&-&+&-&\cdots\\
+-&+&-&+&\cdots\\
++&-&+&-&\cdots\\
+-&+&-&+&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\ddots
+\end{pmatrix}.
+\]
+Ainsi le cofacteur d'indice $(1,1)$ est $+\Delta_{1,1}$, celui d'indice $(1,2)$ est $-\Delta_{1,2}$, celui d'indice $(2,1)$ est $-\Delta_{2,1}$.
+\end{encadre}
+
+% [R88]
+\renvoiexemple{R88}{Calcul de deux cofacteurs}
+
+% [R89]
+\renvoiexemple{R89}{Mineur et cofacteur d'indice (2,3)}
+
+\subsubsection{Rangée réduite au coefficient diagonal}
+
+% [R90]
+\begin{prop}{Dernière ligne nulle sauf le coefficient diagonal}{R90}
+Soient $n\geqslant 2$ et $A\in\mathcal{M}_n(\K)$ une matrice de la forme
+\[
+A=\left(\begin{array}{ccc|c}
+ & & & *\\
+ & A' & & \vdots\\
+ & & & *\\
+\hline
+0&\cdots&0&a_{n,n}
+\end{array}\right),
+\qquad A'\in\mathcal{M}_{n-1}(\K).
+\]
+Alors $\det(A)=a_{n,n}\det(A')$.
+\end{prop}
+\principe{La dernière colonne étant fixée, $B\mapsto\det\left(\begin{smallmatrix}B&*\\0&1\end{smallmatrix}\right)$ est linéaire et antisymétrique par rapport aux colonnes et vaut $1$ en $I_{n-1}$ : c'est le déterminant. On conclut par linéarité par rapport à la dernière ligne.}
+\renvoipreuve{R90}
+
+% [R91]
+\begin{corol}{Dernière colonne nulle sauf le coefficient diagonal}{R91}
+Soient $n\geqslant 2$ et $A\in\mathcal{M}_n(\K)$ une matrice de la forme
+\[
+A=\left(\begin{array}{ccc|c}
+ & & & 0\\
+ & A' & & \vdots\\
+ & & & 0\\
+\hline
+*&\cdots&*&a_{n,n}
+\end{array}\right),
+\qquad A'\in\mathcal{M}_{n-1}(\K).
+\]
+Alors $\det(A)=a_{n,n}\det(A')$.
+\end{corol}
+\principe{On applique la proposition~\ref{e:R90} à la transposée, qui a le même déterminant.}
+\renvoipreuve{R91}
+
+% [R92]
+Le déterminant d'une matrice triangulaire (voir~\ref{e:R61}) se retrouve alors par récurrence sur la taille.
+\renvoipreuve{R92}
+
+\subsubsection{Formules de développement}
+
+% [R93,R94,R95]
+\begin{thm}{Développement suivant une ligne ou une colonne}{R93}
+Soient $n\geqslant 2$ et $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item \textbf{Développement suivant la $j$-ème colonne :}
+\[
+\forall j\in\intn{1}{n},\qquad \det(A)=\sum_{i=1}^{n}(-1)^{i+j}a_{i,j}\,\Delta_{i,j}.
+\]
+\item \textbf{Développement suivant la $i$-ème ligne :}
+\[
+\forall i\in\intn{1}{n},\qquad \det(A)=\sum_{j=1}^{n}(-1)^{i+j}a_{i,j}\,\Delta_{i,j}.
+\]
+\end{itemize}
+\end{thm}
+\principe{Décomposer la colonne $C_j$ dans la base canonique et utiliser la linéarité ; amener, par échanges de colonnes puis de lignes, le coefficient $1$ en dernière position ; appliquer le corollaire~\ref{e:R91} ; passer aux lignes par transposition.}
+\renvoipreuve{R93}
+
+% [R93]
+\begin{encadre}{Vocabulaire}
+On appelle \textbf{rangée} une ligne ou une colonne. Un déterminant de taille $n$ s'écrit ainsi comme une combinaison linéaire de déterminants de taille $n-1$ : ceux de la matrice $A$ à laquelle on a supprimé une ligne et une colonne.
+\end{encadre}
+
+% [R96]
+\renvoiexemple{R96}{Tailles 2 et 3 retrouvées par développement}
+% [R97]
+\renvoiexemple{R97}{Développement suivant la troisième colonne avec un paramètre}
+% [R98]
+\renvoiexemple{R98}{Développements successifs en taille 4}
+% [R99]
+\renvoiexemple{R99}{Développement suivant la première colonne}
+% [R100]
+\renvoiexemple{R100}{Développement suivant une ligne presque nulle}
+% [R101]
+\renvoiexemple{R101}{Déterminant polynomial}
+% [R102]
+\renvoiexemple{R102}{Développement en taille 3}
+
+% [R103]
+Les formules de développement redonnent immédiatement le déterminant d'une matrice triangulaire (voir~\ref{e:R61}).
+\renvoipreuve{R103}
+
+\subsubsection{Matrices triangulaires par blocs}
+
+% [R104]
+\begin{thm}{Déterminant triangulaire par blocs}{R104}
+Soient $r\in\N^*$, $p_1,\ldots,p_r\in\N^*$, des matrices $A_1\in\mathcal{M}_{p_1}(\K),\ldots,A_r\in\mathcal{M}_{p_r}(\K)$ et $A$ une matrice triangulaire par blocs de la forme
+\[
+A=\begin{pmatrix}A_1&\star&\star\\ &\ddots&\star\\ &&A_r\end{pmatrix}.
+\]
+Alors $\det(A)=\det(A_1)\times\cdots\times\det(A_r)$.
+\end{thm}
+\principe{Pour deux blocs, écrire la matrice comme un produit de deux matrices triangulaires par blocs ayant chacune un bloc identité ; calculer chaque facteur par développement ; conclure par le déterminant d'un produit, puis récurrer sur le nombre de blocs.}
+\renvoipreuve{R104}
+
+% [R104]
+\begin{encadre}{Remarque}
+Le déterminant étant invariant par transposition, la même formule vaut pour une matrice triangulaire inférieure par blocs. Ce résultat est très utilisé dès qu'il est question de sous-espaces stables.
+\end{encadre}
+
+% [R105]
+\begin{encadre}{Mise en garde}
+En général, même pour des blocs carrés,
+\[
+\det\begin{pmatrix}A&B\\C&D\end{pmatrix}\neq\det(A)\det(D)-\det(B)\det(C).
+\]
+Par exemple, pour la matrice antidiagonale de uns de taille $4$, découpée en quatre blocs de taille $2$, on a $A=D=0$ et $B=C=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ : son déterminant vaut $1$, alors que $\det(A)\det(D)-\det(B)\det(C)=0-(-1)\times(-1)=-1$.
+\etapeajoutee
+\end{encadre}
+
+% [R106]
+\renvoiexemple{R106}{Une matrice triangulaire, une matrice par blocs}
+% [R107]
+\renvoiexemple{R107}{Matrice triangulaire par blocs de taille 5}
+
+\subsection{Méthodes de calcul}
+
+\subsubsection{Stratégie générale}
+
+% [R108]
+Plusieurs techniques se combinent : règle de la taille $2$, matrices triangulaires, opérations élémentaires, développement, récurrence.
+\renvoimethode{R108}{Choisir et enchaîner les techniques de calcul}
+
+% [R109]
+\begin{encadre}{Remarque}
+Développer suivant une ligne ramène le calcul d'un déterminant de taille $n$ à celui de $n$ déterminants de taille $n-1$. En itérant, on se ramène au calcul de $n!$ sous-déterminants, ce qui devient vite fastidieux. Le développement n'est donc utile pour un calcul explicite que si la matrice a beaucoup de zéros : on commence souvent par en faire apparaître un maximum par des opérations élémentaires qui ne modifient pas le déterminant, avant de développer suivant la rangée qui en a le plus.
+
+En règle générale, il vaut mieux privilégier la méthode du pivot, qui fournit plus souvent un résultat factorisé : ce que l'on veut savoir d'un déterminant, c'est souvent s'il est nul ou non.
+\end{encadre}
+
+% [R110]
+\renvoiexemple{R110}{Opérations puis développement en taille 4}
+% [R111]
+\renvoiexemple{R111}{Un déterminant de taille 4 calculé de deux façons}
+
+\subsubsection{Méthode du pivot}
+
+% [R112]
+Le déterminant d'une matrice triangulaire étant le produit de ses coefficients diagonaux, on peut ramener tout calcul à ce cas par des opérations élémentaires.
+\renvoimethode{R112}{Calculer un déterminant par triangulation}
+
+% [R113]
+\renvoimethode{R113}{Pivot de Gauss écrit avec les matrices élémentaires}
+
+% [R114]
+\renvoiexemple{R114}{Triangulation par les lignes}
+% [R115]
+\renvoiexemple{R115}{Une opération sur les colonnes}
+% [R116]
+\renvoiexemple{R116}{Suite d'opérations sur les colonnes}
+% [R117]
+\renvoiexemple{R117}{Gauss-Jordan sur les colonnes}
+% [R118]
+\renvoiexemple{R118}{Pivot sur les colonnes}
+% [R119]
+\renvoiexemple{R119}{Pivot sur les lignes en taille 4}
+% [R120]
+\renvoiexemple{R120}{Un déterminant de taille 4}
+% [R121]
+\renvoiexemple{R121}{Triangulation par les lignes en taille 3}
+% [R122]
+\renvoiexemple{R122}{La formule de la taille 2 par opérations sur les colonnes}
+
+\subsubsection{Rangées de somme constante}
+
+% [R123]
+Les déterminants à calculer sont souvent très réguliers, plus ou moins symétriques : lorsque toutes les rangées d'un même type ont la même somme, une opération fait apparaître un facteur commun.
+\renvoimethode{R123}{Exploiter des rangées de somme constante}
+
+% [R124]
+\renvoiexemple{R124}{Matrice à deux coefficients en taille 3}
+% [R125]
+\renvoiexemple{R125}{Un déterminant de taille 4 à sommes constantes}
+
+\subsubsection{Récurrence sur la taille}
+
+% [R126]
+Pour un déterminant de taille quelconque $n$, on cherche une relation liant les déterminants de tailles successives.
+\renvoimethode{R126}{Établir une relation de récurrence sur la taille}
+
+% [R127]
+\renvoiexemple{R127}{Matrice tridiagonale de uns}
+% [R128]
+\renvoiexemple{R128}{Matrice tridiagonale 3, 2, 1}
+% [R129]
+\renvoiexemple{R129}{Matrice antidiagonale de uns}
+
+\subsubsection{Déterminant de Vandermonde}
+
+% [R130]
+\renvoiexemple{R130}{Forme factorisée en taille 3}
+
+% [R131]
+\begin{defn}{Déterminant de Vandermonde}{R131}
+Soient $n\in\N$ et $x_0,\ldots,x_n\in\K$. On appelle \textbf{déterminant de Vandermonde} associé à la liste $(x_0,\ldots,x_n)$, et l'on note $V(x_0,\ldots,x_n)$, le déterminant de la matrice de taille $n+1$ suivante, appelée \textbf{matrice de Vandermonde} :
+\[
+\begin{pmatrix}
+1&1&\cdots&1\\
+x_0&x_1&\cdots&x_n\\
+x_0^2&x_1^2&\cdots&x_n^2\\
+\vdots&\vdots&&\vdots\\
+x_0^n&x_1^n&\cdots&x_n^n
+\end{pmatrix}.
+\]
+\end{defn}
+
+% [R131]
+\begin{encadre}{Remarque}
+On trouve aussi la matrice transposée, avec les puissances en colonnes ; elle a le même déterminant (voir~\ref{e:R82}).
+\end{encadre}
+
+% [R132]
+\begin{prop}{Valeur du déterminant de Vandermonde}{R132}
+Soient $n\in\N^*$ et $x_0,\ldots,x_n\in\K$. Alors
+\[
+V(x_0,x_1,\ldots,x_n)=\prod_{0\leqslant j<i\leqslant n}(x_i-x_j).
+\]
+\end{prop}
+\principe{Récurrence sur $n$. Le cas de scalaires non distincts est immédiat. Sinon, $x\mapsto V(x_0,\ldots,x_{n-1},x)$ est polynomiale, de degré au plus $n$, de coefficient de degré $n$ égal à $V(x_0,\ldots,x_{n-1})$, et s'annule en $x_0,\ldots,x_{n-1}$ : on la factorise.}
+\renvoipreuve{R132}
+
+% [R133]
+\begin{corol}{Inversibilité de la matrice de Vandermonde}{R133}
+Soient $n\in\N^*$ et $x_0,\ldots,x_n\in\K$. La matrice de Vandermonde associée à $(x_0,\ldots,x_n)$ est inversible si et seulement si les scalaires $x_0,\ldots,x_n$ sont deux à deux distincts.
+\end{corol}
+\principe{Si les scalaires sont distincts, le produit de la proposition~\ref{e:R132} est non nul ; sinon la matrice a deux colonnes identiques.}
+\renvoipreuve{R133}
+
+% [R133]
+\begin{encadre}{Remarque}
+Si l'on veut seulement la condition nécessaire et suffisante d'inversibilité, le calcul complet du déterminant est un moyen bien trop compliqué.
+\end{encadre}
+
+% [R134]
+\begin{encadre}{Remarque}
+Soient $x_0,\ldots,x_n\in\K$ deux à deux distincts. Dans cette remarque, $(L_0,\ldots,L_n)$ désigne la famille des polynômes de Lagrange associée à la liste $(x_0,\ldots,x_n)$, et non des lignes. La matrice de Vandermonde du corollaire~\ref{e:R133} est la transposée de la matrice de la base canonique de $\K_n[X]$ dans la base $(L_0,\ldots,L_n)$.
+\end{encadre}
+\renvoipreuve{R134}
+
+\subsection{Comatrice, systèmes et rang}
+
+\subsubsection{Comatrice et formule d'inversion}
+
+% [R135]
+\begin{defn}{Comatrice (hors programme PTSI et PT)}{R135}
+Soient $n\geqslant 2$ et $A\in\mathcal{M}_n(\K)$. On appelle \textbf{comatrice} de $A$, notée $\mathrm{Com}(A)$, la matrice des cofacteurs de $A$ :
+\[
+\mathrm{Com}(A)=\bigl((-1)^{i+j}\Delta_{i,j}\bigr)_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K).
+\]
+\end{defn}
+
+% [R136]
+\renvoiexemple{R136}{Comatrice d'une matrice de taille 3}
+% [R137]
+\renvoiexemple{R137}{Comatrice de la matrice des entiers de 1 à 9}
+
+% [R138]
+\begin{thm}{Comatrice et produit matriciel (hors programme PTSI et PT)}{R138}
+Soient $n\geqslant 2$ et $A\in\mathcal{M}_n(\K)$, inversible ou non. Alors
+\[
+A\,\mathrm{Com}(A)^\top=\mathrm{Com}(A)^\top A=\det(A)\,I_n.
+\]
+\end{thm}
+\principe{Le coefficient d'indice $(i,k)$ de $A\,\mathrm{Com}(A)^\top$ est le développement suivant une ligne du déterminant de $A$ si $k=i$, et d'une matrice ayant deux lignes identiques si $k\neq i$. Pour l'autre produit, on raisonne sur les colonnes.}
+\renvoipreuve{R138}
+
+% [R139]
+\begin{corol}{Inverse par la comatrice (hors programme PTSI et PT)}{R139}
+Soient $n\geqslant 2$ et $A\in\mathrm{GL}_n(\K)$. Alors
+\[
+A^{-1}=\frac{1}{\det(A)}\,\mathrm{Com}(A)^\top.
+\]
+\end{corol}
+\principe{On divise par $\det(A)\neq 0$ les égalités du théorème~\ref{e:R138}.}
+\renvoipreuve{R138}
+
+% [R140]
+\renvoiexemple{R140}{Inverse d'une matrice de taille 3 par la comatrice}
+
+% [R141]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+La formule d'inversion est plus satisfaisante pour l'esprit qu'en pratique : il ne faut surtout pas s'en servir pour inverser une matrice concrète, sauf en taille $2$. Elle ramène en effet le calcul de $A^{-1}$ à celui d'un déterminant de taille $n$ et de $n^2$ déterminants de taille $n-1$, ce qui est trop coûteux. La plupart du temps, il est préférable de résoudre un système linéaire. La formule joue en revanche un rôle théorique utile.
+\end{encadre}
+
+\subsubsection{Règle de Cramer}
+
+% [R142]
+\begin{encadre}{Remarque}
+La notion de système de Cramer (système $AX=B$ avec $A$ inversible) est au programme ; les formules de Cramer ci-dessous ne le sont pas.
+\end{encadre}
+
+% [R142]
+\begin{thm}{Règle de Cramer (hors programme PTSI et PT)}{R142}
+Soient $n\geqslant 2$, $A\in\mathcal{M}_n(\K)$ telle que $\det(A)\neq 0$ et $B\in\mathcal{M}_{n,1}(\K)$. Pour tout $j\in\intn{1}{n}$, on note $A^{(j)}$ la matrice obtenue en remplaçant la $j$-ème colonne de $A$ par le second membre $B$. Alors l'unique solution $(x_1,\ldots,x_n)$ du système $AX=B$ est donnée par
+\[
+\forall j\in\intn{1}{n},\qquad x_j=\frac{\det(A^{(j)})}{\det(A)}.
+\]
+\end{thm}
+\principe{Écrire $X=A^{-1}B$ avec la comatrice, puis reconnaître dans chaque coordonnée le développement de $\det(A^{(j)})$ suivant sa $j$-ème colonne.}
+\renvoipreuve{R142}
+
+% [R143]
+\renvoiexemple{R143}{Système de taille 3 résolu par la règle de Cramer}
+
+% [R144]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+La règle de Cramer n'est pas la méthode la plus efficace pour résoudre un système, mais elle est utile si le système contient des paramètres.
+\end{encadre}
+
+\subsubsection{Mineurs et rang}
+
+% [R145]
+\begin{defn}{Mineur d'ordre \texorpdfstring{$k$}{k} d'une matrice}{R145}
+Soient $A\in\mathcal{M}_{n,p}(\K)$, matrice à $n$ lignes et $p$ colonnes, non nécessairement carrée, et $k$ un entier tel que $1\leqslant k\leqslant n$ et $k\leqslant p$. On appelle \textbf{mineur d'ordre $k$} de $A$ le déterminant d'une matrice carrée de taille $k$ obtenue à partir de $A$ en supprimant $n-k$ lignes et $p-k$ colonnes.
+\end{defn}
+
+% [R146]
+\renvoiexemple{R146}{Mineurs d'une matrice à trois lignes et quatre colonnes}
+
+% [R147]
+\begin{defn}{Rang d'une matrice}{R147}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. On appelle \textbf{rang} de $A$, noté $\operatorname{rg}(A)$, la dimension de l'espace vectoriel engendré par ses vecteurs colonnes. C'est donc le nombre maximal de vecteurs colonnes linéairement indépendants.
+\end{defn}
+
+% [R148]
+\begin{thm}{Indépendance linéaire et mineurs}{R148}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$ et $v_1,\ldots,v_p$ des vecteurs de $E$ avec $p\leqslant n$. Pour tout $j\in\intn{1}{p}$, on écrit $v_j=\displaystyle\sum_{i=1}^{n}a_{i,j}e_i$, et l'on pose $A=(a_{i,j})\in\mathcal{M}_{n,p}(\K)$. Alors la famille $(v_1,\ldots,v_p)$ est libre si et seulement s'il existe un mineur d'ordre $p$ non nul extrait de $A$.
+\end{thm}
+\principe{Sens direct : compléter la famille en une base avec des vecteurs de $\mathcal{B}$ et développer le déterminant de la matrice de passage. Réciproque : extraire d'une relation de liaison un système carré de matrice inversible.}
+\renvoipreuve{R148}
+
+% [R149]
+\begin{thm}{Rang et mineurs non nuls}{R149}
+Soit $A\in\mathcal{M}_{n,p}(\K)$ non nulle. \etapeajoutee{} Le rang de $A$ est le plus grand entier $r$ tel qu'il existe un mineur d'ordre $r$ extrait de $A$ non nul.
+\end{thm}
+\principe{D'après le théorème~\ref{e:R148}, $k$ colonnes de $A$ sont libres si et seulement si l'on peut en extraire un mineur d'ordre $k$ non nul.}
+\renvoipreuve{R149}
+
+% [R150]
+\renvoiexemple{R150}{Rang d'une matrice selon un paramètre}
+
+% [R151]
+\begin{prop}{Rang de la transposée}{R151}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Alors $\operatorname{rg}(A)=\operatorname{rg}(A^\top)$.
+\end{prop}
+\principe{Les mineurs de $A^\top$ sont ceux de $A$ par transposition ; on applique le théorème~\ref{e:R149}.}
+\renvoipreuve{R151}

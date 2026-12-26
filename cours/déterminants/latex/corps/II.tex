@@ -1,0 +1,247 @@
+\section{Propriétés du déterminant}
+
+Cette partie donne les règles de calcul du déterminant sur les colonnes, puis son comportement vis-à-vis du produit, de l'inverse, de la similitude et de la transposition.
+
+\subsection{Règles sur les colonnes}
+
+\subsubsection{Déterminants nuls}
+
+% [R49]
+\begin{propriete}{Deux colonnes égales}{R49}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Si deux colonnes distinctes de $A$ sont égales, alors $\det(A)=0$.
+\end{propriete}
+\renvoipreuve{R49}
+
+% [R50]
+\begin{propriete}{Colonne nulle}{R50}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Si l'une des colonnes de $A$ est nulle, alors $\det(A)=0$.
+\end{propriete}
+\renvoipreuve{R50}
+
+% [R51]
+\begin{corol}{Colonne combinaison linéaire des autres}{R51}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$, de colonnes $C_1,\ldots,C_n$. S'il existe $j\in\intn{1}{n}$ tel que $C_j$ soit combinaison linéaire des autres colonnes, alors $\det(A)=0$.
+\end{corol}
+\renvoipreuve{R51}
+
+% [R52]
+\renvoiexemple{R52}{Trois déterminants nuls sans calcul}
+
+\subsubsection{Opérations élémentaires sur les colonnes}
+
+% [R53]
+\begin{thm}{Ajout d'une combinaison linéaire des autres colonnes}{R53}
+Soient $n\in\N^*$, $A=(C_1\mid\cdots\mid C_n)\in\mathcal{M}_n(\K)$, $j\in\intn{1}{n}$ et $(\lambda_k)_{k\in\intn{1}{n}\setminus\{j\}}$ des éléments de $\K$. Alors
+\[\det\Bigl(C_1\mid\cdots\mid C_j+\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_kC_k\mid\cdots\mid C_n\Bigr)=\det(A).\]
+En particulier, pour $k\neq j$ et $\lambda\in\K$, l'opération $C_j\leftarrow C_j+\lambda C_k$ ne change pas le déterminant.
+\end{thm}
+\principe{Développer par linéarité par rapport à la $j$-ème colonne ; chacun des déterminants ajoutés a deux colonnes égales, donc il est nul.}
+\renvoipreuve{R53}
+
+% [R54]
+\begin{thm}{Multiplication d'une colonne par un scalaire}{R54}
+Soient $n\in\N^*$, $A=(C_1\mid\cdots\mid C_n)\in\mathcal{M}_n(\K)$, $j\in\intn{1}{n}$ et $\lambda\in\K$. Alors
+\[\det(C_1\mid\cdots\mid\lambda C_j\mid\cdots\mid C_n)=\lambda\det(A).\]
+En particulier, l'opération $C_j\leftarrow\lambda C_j$, avec $\lambda\neq0$, multiplie le déterminant par $\lambda$.
+\end{thm}
+\renvoipreuve{R54}
+
+% [R55]
+\begin{thm}{Échange de deux colonnes}{R55}
+Soient $n\in\N^*$, $A\in\mathcal{M}_n(\K)$ et $i,j\in\intn{1}{n}$ avec $i\neq j$. L'opération $C_i\leftrightarrow C_j$ multiplie le déterminant par $-1$.
+\end{thm}
+\renvoipreuve{R55}
+
+% [R56]
+\begin{encadre}{Mise en garde}
+Les opérations élémentaires peuvent modifier le déterminant :
+\begin{itemize}
+\item $C_i\leftrightarrow C_j$ (avec $i\neq j$) le multiplie par $-1$ ;
+\item $C_i\leftarrow\lambda C_i$ le multiplie par $\lambda$ ;
+\item $C_i\leftarrow C_i+\sum_{j\neq i}\lambda_jC_j$ ne le change pas.
+\end{itemize}
+Il en est de même pour les lignes (corollaire~\ref{e:R84}). Il faut se méfier des facteurs cachés : par exemple, l'opération $L_1\leftarrow L_2-L_1$ multiplie le déterminant par $-1$, et l'opération $C_3\leftarrow 2C_3-C_1-C_2$ le multiplie par $2$.
+\end{encadre}
+
+% [R57]
+\begin{encadre}{Remarque}
+En pratique, on ne multiplie pour ainsi dire jamais une colonne par un scalaire $\lambda\neq1$.
+\end{encadre}
+
+% [R58]
+\begin{propriete}{Matrices équivalentes par colonnes}{R58}
+Soient $n\in\N^*$ et $A,B\in\mathcal{M}_n(\K)$ deux matrices équivalentes par colonnes. Alors
+\[\det(A)=0\iff\det(B)=0.\]
+\end{propriete}
+\renvoipreuve{R58}
+
+\subsubsection{Multiplication par un scalaire}
+
+% [R59]
+\begin{prop}{Déterminant de \texorpdfstring{$\lambda A$}{lambda A}}{R59}
+Soient $n\in\N^*$, $A\in\mathcal{M}_n(\K)$ et $\lambda\in\K$. Alors $\det(\lambda A)=\lambda^n\det(A)$.
+\end{prop}
+\renvoipreuve{R59}
+
+% [R60]
+\begin{encadre}{Mise en garde}
+Le déterminant n'est pas linéaire : en général, pour $\lambda,\mu\in\K$,
+\[\det(\lambda A+\mu B)\neq\lambda\det(A)+\mu\det(B),\]
+et on n'a aucune formule, en général, pour $\det(A+B)$. Par exemple, $\det(I_2+I_2)=\det(2I_2)=4$, alors que $\det(I_2)+\det(I_2)=2$. \etapeajoutee
+\end{encadre}
+
+\subsubsection{Matrices triangulaires}
+
+% [R61]
+\begin{thm}{Déterminant d'une matrice triangulaire}{R61}
+Soient $n\in\N^*$ et $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$ une matrice triangulaire (supérieure ou inférieure). Alors
+\[\det(A)=\prod_{i=1}^{n}a_{i,i}.\]
+\end{thm}
+\principe{Factoriser le coefficient diagonal d'une colonne par linéarité ; annuler le reste de sa ligne par des opérations $C_j\leftarrow C_j+\lambda C_k$ ; recommencer colonne après colonne jusqu'à obtenir $I_n$.}
+\renvoipreuve{R61}
+
+\subsubsection{Matrices élémentaires}
+
+% [R62]
+\begin{defn}{Matrices élémentaires des opérations sur les colonnes}{R62}
+Soient $n\in\N^*$ et $i,j\in\intn{1}{n}$ avec $i\neq j$. À chaque opération élémentaire sur les colonnes d'une matrice $A\in\mathcal{M}_n(\K)$, on associe une \textbf{matrice élémentaire} $E\in\mathcal{M}_n(\K)$ telle que la matrice obtenue par l'opération soit $A'=AE$ :
+\begin{itemize}
+\item pour $C_i\leftarrow\lambda C_i$ avec $\lambda\neq0$ : $E_{C_i\leftarrow\lambda C_i}=\mathrm{diag}(1,\ldots,1,\lambda,1,\ldots,1)$, matrice diagonale ne comportant que des $1$, sauf en position $(i,i)$ ;
+\item pour $C_i\leftarrow C_i+\lambda C_j$ avec $\lambda\in\K$ : $E_{C_i\leftarrow C_i+\lambda C_j}$ est la matrice identité, sauf en position $(j,i)$ où son coefficient vaut $\lambda$ ;
+\item pour $C_i\leftrightarrow C_j$ : $E_{C_i\leftrightarrow C_j}$ est la matrice identité, sauf que ses coefficients $(i,i)$ et $(j,j)$ sont nuls, tandis que les coefficients $(i,j)$ et $(j,i)$ valent $1$.
+\end{itemize}
+\end{defn}
+
+% [R63]
+\begin{prop}{Déterminants des matrices élémentaires}{R63}
+Soient $n\in\N^*$ et $i,j\in\intn{1}{n}$ avec $i\neq j$.
+\begin{enumerate}
+\item Pour tout $\lambda\in\K$ non nul, $\det(E_{C_i\leftarrow\lambda C_i})=\lambda$.
+\item Pour tout $\lambda\in\K$, $\det(E_{C_i\leftarrow C_i+\lambda C_j})=1$.
+\item $\det(E_{C_i\leftrightarrow C_j})=-1$.
+\item Pour toute matrice $A\in\mathcal{M}_n(\K)$ et toute matrice élémentaire $E$ ci-dessus, $\det(AE)=\det(A)\det(E)$.
+\end{enumerate}
+\end{prop}
+\renvoipreuve{R63}
+
+% [R64]
+\renvoiexemple{R64}{Déterminant d'une matrice de transvection}
+
+\subsection{Produit, inverse et similitude}
+
+\subsubsection{Déterminant d'un produit}
+
+% [R65]
+\begin{lemme}{Application linéaire et antisymétrique (hors programme PTSI et PT)}{R65}
+Soient $n\in\N^*$ et $\varphi:\mathcal{M}_n(\K)\to\K$ une application linéaire par rapport à chaque colonne et antisymétrique par rapport aux colonnes. Alors
+\[\forall M\in\mathcal{M}_n(\K),\quad\varphi(M)=\varphi(I_n)\det(M).\]
+\end{lemme}
+\renvoipreuve{R65}
+
+% [R66]
+\begin{thm}{Déterminant d'un produit}{R66}
+Soient $n\in\N^*$ et $A,B\in\mathcal{M}_n(\K)$. Alors $\det(AB)=\det(A)\det(B)$.
+\end{thm}
+\principe{Fixer $A$ ; vérifier que $\varphi:M\mapsto\det(AM)$ est linéaire par rapport à chaque colonne et antisymétrique ; appliquer le lemme~\ref{e:R65}, avec $\varphi(I_n)=\det(A)$.}
+\renvoipreuve{R66}
+
+% [R68]
+\begin{encadre}{Remarque}
+Pour tous $A,B\in\mathcal{M}_n(\K)$, on a $\det(AB)=\det(A)\det(B)=\det(B)\det(A)=\det(BA)$.
+\end{encadre}
+
+% [R69]
+\begin{propriete}{Déterminant d'une puissance}{R69}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Alors, pour tout $p\in\N$, $\det(A^p)=(\det A)^p$.
+\end{propriete}
+\renvoipreuve{R69}
+
+\subsubsection{Matrices inversibles}
+
+% [R70]
+\begin{thm}{Caractérisation des matrices inversibles}{R70}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Alors $A$ est inversible si et seulement si $\det(A)\neq0$. Dans ce cas,
+\[\det(A^{-1})=\frac{1}{\det(A)}.\]
+\end{thm}
+\principe{Si $A$ est inversible, passer au déterminant dans $AA^{-1}=I_n$. Si $A$ n'est pas inversible, une colonne de $A$ est combinaison linéaire des autres, donc $\det(A)=0$.}
+\renvoipreuve{R70}
+
+% [R72]
+\begin{corol}{Déterminant nul et colonnes liées}{R72}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Alors $\det(A)=0$ si et seulement si la famille des colonnes de $A$ est liée.
+\end{corol}
+\renvoipreuve{R72}
+
+% [R73]
+\begin{encadre}{Mise en garde}
+La caractérisation du théorème~\ref{e:R70} ne permet pas de calculer l'inverse d'une matrice.
+\end{encadre}
+
+% [R74]
+\begin{propriete}{Puissances relatives d'une matrice inversible}{R74}
+Soient $n\in\N^*$ et $A\in\mathrm{GL}_n(\K)$. Alors, pour tout $p\in\Z$, $\det(A^p)=(\det A)^p$.
+\end{propriete}
+\renvoipreuve{R74}
+
+% [R75]
+\begin{thm}{Inverse d'une matrice de taille 2}{R75}
+Soient $a,b,c,d\in\K$ et $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Alors $A$ est inversible si et seulement si $ad-bc\neq0$. Dans ce cas,
+\[A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.\]
+\end{thm}
+La formule d'inversion par la comatrice (théorème~\ref{e:R139}) redonne cette expression.
+\renvoipreuve{R75}
+
+% [R76]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) Le déterminant induit un morphisme de groupes de $(\mathrm{GL}_n(\K),\times)$ dans $(\K^*,\times)$.
+\end{encadre}
+
+% [R77]
+\renvoiexemple{R77}{Identité dont on change la dernière colonne}
+% [R78]
+\renvoiexemple{R78}{Une matrice de taille 3 inversible}
+
+\subsubsection{Matrices semblables}
+
+% [R79]
+\begin{prop}{Invariance par similitude}{R79}
+Soient $n\in\N^*$ et $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, alors $\det(A)=\det(B)$. Autrement dit, pour toute $P\in\mathrm{GL}_n(\K)$, $\det(P^{-1}AP)=\det(A)$.
+\end{prop}
+\renvoipreuve{R79}
+
+% [R81]
+\begin{encadre}{Mise en garde}
+La réciproque est fausse : deux matrices de même déterminant ne sont pas nécessairement semblables. Par exemple, $I_2$ et $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont pour déterminant $1$, mais elles ne sont pas semblables, car pour toute $P\in\mathrm{GL}_2(\K)$, $P^{-1}I_2P=I_2$. \etapeajoutee
+\end{encadre}
+
+\subsection{Transposée et règles sur les lignes}
+
+\subsubsection{Déterminant de la transposée}
+
+% [R82]
+\begin{thm}{Déterminant de la transposée}{R82}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. Alors $\det(A^{\top})=\det(A)$.
+\end{thm}
+\principe{Si $A$ n'est pas inversible, $A^{\top}$ ne l'est pas non plus et les deux déterminants sont nuls. Sinon, écrire $A$ comme produit de matrices élémentaires, vérifier que $\det(E^{\top})=\det(E)$ pour chacune, puis utiliser le théorème~\ref{e:R66}.}
+\renvoipreuve{R82}
+
+% [R83]
+\renvoiexemple{R83}{Matrice antisymétrique de taille impaire}
+
+\subsubsection{Règles sur les lignes}
+
+% [R84]
+\begin{corol}{Règles sur les lignes}{R84}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$, de lignes $L_1,\ldots,L_n$. Soient $i,j\in\intn{1}{n}$ avec $i\neq j$ et $\lambda\in\K$. Alors :
+\begin{enumerate}
+\item le déterminant est linéaire par rapport à chaque ligne ;
+\item l'opération $L_i\leftrightarrow L_j$ multiplie le déterminant par $-1$ ;
+\item l'opération $L_i\leftarrow\lambda L_i$ multiplie le déterminant par $\lambda$ ;
+\item l'opération $L_i\leftarrow L_i+\lambda L_j$, et plus généralement l'ajout à une ligne d'une combinaison linéaire des autres lignes, ne change pas le déterminant ;
+\item si $A$ a deux lignes identiques, une ligne nulle, ou une ligne combinaison linéaire des autres lignes, alors $\det(A)=0$.
+\end{enumerate}
+\end{corol}
+\renvoipreuve{R84}
+
+% [R85]
+\renvoimethode{R85}{Utiliser les règles de calcul}

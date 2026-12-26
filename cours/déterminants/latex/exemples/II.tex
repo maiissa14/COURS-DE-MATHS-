@@ -1,0 +1,45 @@
+\partieannexe{II}{Propriétés du déterminant}
+
+% [R52]
+\exemple{Trois déterminants nuls sans calcul}{R52}
+Sans les calculer explicitement, justifions que les déterminants suivants sont nuls :
+\[\begin{vmatrix}2&1&2\\1&3&1\\0&0&0\end{vmatrix},\qquad\begin{vmatrix}1&2&3\\1&2&4\\1&2&5\end{vmatrix}\qquad\text{et}\qquad\begin{vmatrix}1&2&3\\2&3&4\\3&4&5\end{vmatrix}.\]
+Le premier déterminant est nul, puisque les colonnes $1$ et $3$ sont identiques. Le second aussi, puisque la matrice a deux colonnes proportionnelles. Enfin, le troisième est nul car la deuxième colonne est la demi-somme des deux autres.
+
+Avec les règles sur les lignes (corollaire~\ref{e:R84}), on peut aussi dire que le premier est nul car sa troisième ligne est nulle, et que le troisième est nul car sa deuxième ligne est la demi-somme des deux autres.
+
+% [R53] écarté : sans correction
+
+% [R64]
+\exemple{Déterminant d'une matrice de transvection}{R64}
+Fixons $(i,j)\in\intn{1}{n}^2$ avec $i\neq j$, et $\lambda\in\K$. Soit $M=T_{i,j,\lambda}$ la matrice de transvection correspondante. Par linéarité par rapport à la $j$-ème colonne,
+\[\det(M)=\det(I_n)+\det(M'),\]
+où $M'$ est une matrice dont la $i$-ème colonne et la $j$-ème colonne sont proportionnelles. Ainsi $\det(M)=1$.
+
+% [R77]
+\exemple{Identité dont on change la dernière colonne}{R77}
+Soit $(\lambda_1,\ldots,\lambda_n)\in\K^n$. Par linéarité du déterminant selon la dernière colonne, et par non-inversibilité d'une matrice dont la dernière ligne est nulle,
+\[\begin{aligned}
+\begin{vmatrix}1&&(0)&\lambda_1\\0&\ddots&&\vdots\\\vdots&\ddots&1&\lambda_{n-1}\\0&\cdots&0&\lambda_n\end{vmatrix}
+&=\begin{vmatrix}1&&(0)&\lambda_1\\0&\ddots&&\vdots\\\vdots&\ddots&1&\lambda_{n-1}\\0&\cdots&0&0\end{vmatrix}
++\begin{vmatrix}1&0&\cdots&0\\0&\ddots&\ddots&\vdots\\\vdots&\ddots&1&0\\0&\cdots&0&\lambda_n\end{vmatrix}\\
+&=0+\lambda_n\det(I_n)=\lambda_n.
+\end{aligned}\]
+
+% [R78]
+\exemple{Une matrice de taille 3 inversible}{R78}
+La matrice $A=\begin{pmatrix}1&4&2\\1&5&1\\3&6&3\end{pmatrix}$ est-elle inversible ?
+
+Les opérations $C_2\leftarrow C_2-4C_1$ et $C_3\leftarrow C_3-2C_1$, puis $C_3\leftarrow C_3+C_2$, donnent
+\[\det(A)=\begin{vmatrix}1&0&0\\1&1&-1\\3&-6&-3\end{vmatrix}=\begin{vmatrix}1&0&0\\1&1&0\\3&-6&-9\end{vmatrix}=-9.\]
+\etapeajoutee
+
+Comme $\det(A)\neq0$, la matrice $A$ est inversible.
+
+% [R83]
+\exemple{Matrice antisymétrique de taille impaire}{R83}
+Soit $A\in\mathcal{A}_n(\K)$ une matrice antisymétrique, avec $n$ impair. Alors
+\[\det(A)=\det(A^{\top})=\det(-A)=(-1)^n\det(A)=-\det(A),\]
+donc $\det(A)=0$.
+
+% [R84] écarté : sans correction

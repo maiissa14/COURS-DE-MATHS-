@@ -1,0 +1,46 @@
+\partieannexe{V}{Groupe symétrique}
+
+% [R203]
+\exemple{Les groupes $S_2$ et $S_3$ (hors programme PTSI et PT)}{R203}
+\begin{itemize}
+\item On a $S_2=\{\mathrm{Id},(1\,2)\}$ et l'on remarque que le groupe $(S_2,\circ)$ est commutatif.
+\item Les $6$ éléments de $S_3$ sont :
+\begin{itemize}
+\item l'application $\mathrm{Id}$ ;
+\item les trois transpositions $\tau_1=(2\,3)$, $\tau_2=(1\,3)$ et $\tau_3=(1\,2)$ ;
+\item les deux $3$-cycles $\sigma_1=(1\,2\,3)$ et $\sigma_2=\sigma_1^{-1}=(3\,2\,1)$.
+\end{itemize}
+\end{itemize}
+
+% [R208]
+\exemple{Orbites et cycles d'une permutation de $S_8$ (hors programme PTSI et PT)}{R208}
+Soit $\sigma=\begin{pmatrix}1&2&3&4&5&6&7&8\\7&2&8&5&1&3&4&6\end{pmatrix}$.
+
+Pour la relation d'équivalence $\mathcal{R}_\sigma$, on a, en notant $cl(x)$ l'orbite de $x$ :
+\[\begin{aligned}cl(1)&=\{1,7,4,5\}=cl(4)=cl(5)=cl(7);\\cl(3)&=\{3,8,6\}=cl(6)=cl(8);\\cl(2)&=\{2\}.\end{aligned}\]
+Tout élément de $\intn{1}{8}$ a la même image par $\sigma$ et par $(1\,7\,4\,5)(3\,8\,6)$ ; ces applications sont donc égales.
+
+Les cycles apparaissant dans la décomposition de $\sigma$ ont pour supports les orbites de $\sigma$ non réduites à un point.
+
+% [R211]
+\exemple{Décomposition d'une permutation de $S_6$ (hors programme PTSI et PT)}{R211}
+Pour décomposer en produit de cycles à supports disjoints la permutation
+\[\sigma=\begin{pmatrix}1&2&3&4&5&6\\2&6&4&5&3&1\end{pmatrix},\]
+on commence par expliciter les orbites non triviales :
+\[1\stackrel{\sigma}{\longmapsto}2\stackrel{\sigma}{\longmapsto}6\stackrel{\sigma}{\longmapsto}1\qquad\text{puis}\qquad3\stackrel{\sigma}{\longmapsto}4\stackrel{\sigma}{\longmapsto}5\stackrel{\sigma}{\longmapsto}1.\]
+On en déduit que $\sigma=(1\,2\,6)(3\,4\,5)$.
+
+% [R214]
+\exemple{Non-unicité de la décomposition en transpositions (hors programme PTSI et PT)}{R214}
+\[(1\,2\,3)=(1\,2)(2\,3)=(1\,3)(1\,2).\]
+
+% [R216]
+\exemple{Deux décompositions d'une permutation de $S_5$ (hors programme PTSI et PT)}{R216}
+\[\begin{aligned}\begin{pmatrix}1&2&3&4&5\\4&1&5&3&2\end{pmatrix}&=(1\,2)(1\,4)(4\,3)(3\,5)\\&=(1\,2)(1\,2)(4\,3)(3\,1)(2\,5)(3\,2).\end{aligned}\]
+
+% [R222] écarté : sans correction
+
+% [R224]
+\exemple{Signature de $(1\,5\,3)(2\,4\,6\,1)$ (hors programme PTSI et PT)}{R224}
+La permutation $(1\,5\,3)(2\,4\,6\,1)$ est une permutation paire car
+\[\varepsilon\big((1\,5\,3)(2\,4\,6\,1)\big)=\varepsilon\big((1\,5\,3)\big)\,\varepsilon\big((2\,4\,6\,1)\big)=(-1)^{3-1}(-1)^{4-1}=1.\]

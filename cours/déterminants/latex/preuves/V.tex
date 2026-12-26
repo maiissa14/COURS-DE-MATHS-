@@ -1,0 +1,196 @@
+\partieannexe{V}{Groupe symétrique}
+
+% [R198]
+\preuve{Proposition~\ref{e:R198}}{R198}
+La composée de deux bijections de $\intn{1}{n}$ dans lui-même en est encore une. La composition est associative, $\mathrm{Id}$ est une bijection et est neutre, et toute bijection $\sigma$ de $\intn{1}{n}$ admet une bijection réciproque $\sigma^{-1}$. Donc $(S_n,\circ)$ est un groupe.
+
+Pour construire une bijection $\sigma$ de $\intn{1}{n}$ dans lui-même, on choisit $\sigma(1)$ ($n$ choix), puis $\sigma(2)$ distinct de $\sigma(1)$ ($n-1$ choix), et ainsi de suite jusqu'à $\sigma(n)$ ($1$ choix). Donc $\operatorname{Card}(S_n)=n!$.
+
+On suppose que $n\geqslant 3$. Soient $\tau$ la transposition qui échange $1$ et $2$, et $\tau'$ la transposition qui échange $2$ et $3$. On a $(\tau\circ\tau')(1)=\tau(1)=2$ et $(\tau'\circ\tau)(1)=\tau'(2)=3$. Donc $\tau\circ\tau'\neq\tau'\circ\tau$ : le groupe $S_n$ n'est pas commutatif.
+\etapeajoutee
+\finpreuve
+
+% [R204]
+\preuve{Proposition~\ref{e:R204}}{R204}
+Soient $c_1$ et $c_2$ des cycles à supports respectifs $A_1$ et $A_2$. On suppose que $A_1\cap A_2=\varnothing$. Soit $x\in\intn{1}{n}$.
+
+\textbf{Premier cas :} $x\notin A_1\cup A_2$. Alors $x$ est invariant par $c_1$ et $c_2$, donc aussi par la composée de ces deux permutations. Dans ce cas :
+\[(c_1\circ c_2)(x)=x=(c_2\circ c_1)(x).\]
+
+\textbf{Deuxième cas :} $x\in A_1\cup A_2$. Alors $x$ est dans l'un de ces deux ensembles, mais pas dans l'autre. Supposons, par exemple, $x\in A_1$ et $x\notin A_2$.
+
+Alors, $c_2(x)=x$ et $(c_1\circ c_2)(x)=c_1(x)$.
+
+Par ailleurs, $c_1(x)\neq x$, donc $(c_1\circ c_1)(x)\neq c_1(x)$ par injectivité de $c_1$, ce qui implique que $c_1(x)\in A_1$ et donc $c_1(x)\notin A_2$. On a alors $(c_2\circ c_1)(x)=c_1(x)$.
+
+Dans ce cas :
+\[(c_1\circ c_2)(x)=c_1(x)=(c_2\circ c_1)(x).\]
+
+L'étude des deux cas précédents permet de conclure que $c_1\circ c_2=c_2\circ c_1$.
+\finpreuve
+
+% [R206]
+\preuve{Proposition~\ref{e:R206}}{R206}
+La relation $\mathcal{R}_\sigma$ vérifie les propriétés suivantes.
+
+\textbf{Réflexivité.} Pour tout $x\in\intn{1}{n}$, $x\,\mathcal{R}_\sigma\,x$ puisque $x=\sigma^{0}(x)$.
+
+\textbf{Symétrie.} Soit $(x,y)\in\intn{1}{n}^2$ tel que $x\,\mathcal{R}_\sigma\,y$. Il existe $k\in\Z$ tel que $y=\sigma^{k}(x)$ ; on a alors $x=\sigma^{-k}(y)$, donc $y\,\mathcal{R}_\sigma\,x$.
+
+\textbf{Transitivité.} Soit $(x,y,z)\in\intn{1}{n}^3$ tel que $x\,\mathcal{R}_\sigma\,y$ et $y\,\mathcal{R}_\sigma\,z$. Il existe $k$ et $k'$ entiers relatifs tels que $y=\sigma^{k}(x)$ et $z=\sigma^{k'}(y)$ ; on a alors $z=\sigma^{k+k'}(x)$ ; par suite, $x\,\mathcal{R}_\sigma\,z$.
+
+Donc $\mathcal{R}_\sigma$ est une relation d'équivalence.
+\finpreuve
+
+% [R207]
+\preuve{Proposition~\ref{e:R207}}{R207}
+L'application $\N\longrightarrow\intn{1}{n}$, $k\longmapsto\sigma^{k}(x)$, est une application non injective puisque $\N$ est un ensemble infini. Par suite, il existe deux entiers distincts $k$ et $\ell$ tels que $\sigma^{k}(x)=\sigma^{\ell}(x)$. Quitte à échanger $k$ et $\ell$, on peut supposer que $k<\ell$. Dans ce cas, on a :
+\[\sigma^{\ell-k}(x)=x\qquad\text{et}\qquad\ell-k\in\N^{*}.\]
+L'ensemble $A=\{q\in\N^{*} : \sigma^{q}(x)=x\}$ est donc une partie non vide de $\N^{*}$ qui admet alors un plus petit élément que l'on notera $p$.
+
+L'entier $p$ vérifie alors les propriétés suivantes :
+\begin{itemize}
+\item comme $p\in A$, $\sigma^{p}(x)=x$ ;
+\item les éléments $x,\sigma(x),\ldots,\sigma^{p-1}(x)$ sont deux à deux distincts. En effet, si l'on avait des entiers $i$ et $j$ tels que $0\leqslant i<j\leqslant p-1$ et $\sigma^{i}(x)=\sigma^{j}(x)$, alors $\sigma^{j-i}(x)=x$ et $0<j-i<p$, ce qui contredirait la définition de $p$.
+\end{itemize}
+Les éléments de l'orbite de $x$ sont bien dans la classe d'équivalence de $x$ pour la relation $\mathcal{R}_\sigma$. Réciproquement, si $y$ appartient à la classe d'équivalence de $x$, il existe $k\in\Z$ tel que $y=\sigma^{k}(x)$. Appelons $r$ le reste de la division euclidienne de $k$ par $p$ et $q$ le quotient. Alors :
+\[y=\sigma^{pq+r}(x)=\sigma^{r}\big(\sigma^{pq}(x)\big)=\sigma^{r}(x)\qquad\text{et}\qquad r\in\intn{0}{p-1}.\]
+Donc $y$ est dans l'orbite de $x$.
+
+L'orbite de $x$ est donc la classe d'équivalence de $x$ pour la relation $\mathcal{R}_\sigma$.
+
+Enfin, si $\sigma(x)\neq x$, $\sigma$ et $(x\,\sigma(x)\,\cdots\,\sigma^{p-1}(x))$ coïncident sur $\{x,\ldots,\sigma^{p-1}(x)\}$, en particulier puisque :
+\[\sigma\big(\sigma^{p-1}(x)\big)=\sigma^{p}(x)=x.\]
+\finpreuve
+
+% [R209]
+\preuve{Théorème~\ref{e:R209}}{R209}
+Soit $\sigma$ une permutation de $\intn{1}{n}$ autre que l'identité.
+
+\textbf{Unicité.} Supposons qu'il existe des cycles $c_1,\ldots,c_r$ à supports deux à deux disjoints tels que $\displaystyle\sigma=\prod_{i\in\intn{1}{r}}c_i$.
+\begin{itemize}
+\item Soit $j\in\intn{1}{r}$. Notons $A_j$ le support de $c_j$ et prenons $x\in A_j$. On a alors $c_i(x)=x$ si $i\neq j$, donc
+\[\sigma(x)=\Big(\prod_{i\in\intn{1}{r}}c_i\Big)(x)=c_j\bigg(\Big(\prod_{i\in\intn{1}{r}\setminus\{j\}}c_i\Big)(x)\bigg)=c_j(x),\]
+ce qui démontre que $A_j$ est stable par $\sigma$, que $\sigma|_{A_j}=c_j|_{A_i}$ et que $A_j$ est une orbite non triviale.
+\item Maintenant, soit $x\in\intn{1}{n}$ dont on note $\omega(x)$ l'orbite. Si $x$ est un point fixe de $\sigma$, alors $\omega(x)=\{x\}$. Sinon, il existe un unique $j\in\intn{1}{r}$ tel que $c_j(x)\neq x$. Alors $x\in A_j$ et comme précédemment, $\omega(x)=A_j$.
+\item On conclut que $r$ est précisément le nombre d'orbites non réduites à un point et que, à l'ordre près, $c_1,\ldots,c_r$ sont les cycles induits par les restrictions de $\sigma$ à ses orbites non triviales.
+\end{itemize}
+
+\textbf{Existence.} Considérons les orbites de $\sigma$ de cardinal au moins $2$ (il y en a au moins une puisque $\sigma\neq\mathrm{Id}$). Notons $r$ le nombre de ces orbites. D'après la proposition~\ref{e:R207}, les restrictions de $\sigma$ à chacune des orbites sont $r$ cycles $(c_i)_{1\leqslant i\leqslant r}$ dont les supports sont des orbites de $\sigma$. Par définition des orbites (classes d'équivalence de la relation $\mathcal{R}_\sigma$), les supports de ces cycles sont deux à deux disjoints. Notons
+\[\sigma'=\prod_{i\in\intn{1}{r}}c_i.\]
+\begin{itemize}
+\item Soit $x\in\intn{1}{n}$ invariant par $\sigma$. Alors l'orbite de $x$ étant réduite à $\{x\}$, l'élément $x$ n'appartient à aucun support des cycles définis ci-dessus et donc $x$ est invariant par $\sigma'$. On a alors $\sigma(x)=x=\sigma'(x)$.
+\item Soit $x\in\intn{1}{n}$ non invariant par $\sigma$. Alors $x$ appartient au support d'un (et un seul) cycle $c_j$. On obtient alors :
+\[\sigma'(x)=c_j\bigg(\Big(\prod_{i\in\intn{1}{r}\setminus\{j\}}c_i\Big)(x)\bigg)=c_j(x)=\sigma(x).\]
+\end{itemize}
+On en déduit que $\sigma=\sigma'$.
+\finpreuve
+
+% [R212]
+\preuve{Lemme~\ref{e:R212}}{R212}
+Posons $\sigma=(a_1\,a_2\,\cdots\,a_p)$ et $\sigma_1=(a_1\,a_2)(a_2\,a_3)\cdots(a_{p-1}\,a_p)$.
+
+Les éléments de $\intn{1}{n}\setminus\{a_1,a_2,\ldots,a_p\}$ sont fixes par ces deux permutations.
+
+Soit $j\in\intn{1}{p}$. Cherchons l'image par $\sigma_1$ de $a_j$. On obtient :
+\begin{itemize}
+\item si $j\neq p$, alors $\displaystyle\sigma_1(a_j)=\Big(\prod_{i=1}^{j}(a_i\,a_{i+1})\Big)(a_j)=a_{j+1}=\sigma(a_j)$ ;
+\item si $j=p$, alors on montre par récurrence (descendante) sur $k\in\intn{1}{p-1}$ que :
+\[\sigma_1(a_p)=\Big(\prod_{i=1}^{k}(a_i\,a_{i+1})\Big)(a_{k+1})=a_1=\sigma(a_p).\]
+Pour $k=p-1$, la première égalité est la définition de $\sigma_1$. Si elle est vraie au rang $k\in\intn{2}{p-1}$, comme $(a_k\,a_{k+1})(a_{k+1})=a_k$, on obtient $\displaystyle\sigma_1(a_p)=\Big(\prod_{i=1}^{k-1}(a_i\,a_{i+1})\Big)(a_k)$ : elle est vraie au rang $k-1$. Au rang $k=1$, on a $(a_1\,a_2)(a_2)=a_1$.
+\etapeajoutee
+\end{itemize}
+On a donc bien prouvé que $\forall x\in\intn{1}{n}\quad\sigma_1(x)=\sigma(x)$. Les deux applications sont en fait égales.
+\finpreuve
+
+% [R213]
+\preuve{Théorème~\ref{e:R213}}{R213}
+% [R213]
+\textbf{Première preuve.} Soit $\sigma\in S_n$.
+\begin{itemize}
+\item Si $\sigma=\mathrm{Id}$, alors $\mathrm{Id}=(1\,2)(1\,2)$.
+\item Si $\sigma$ est un cycle de longueur $p$, alors, en reprenant les calculs faits dans le lemme~\ref{e:R212}, on obtient que $\sigma=(a_1\,a_2\,\cdots\,a_p)$ se décompose en :
+\[\sigma=(a_1\,a_2)(a_2\,a_3)\cdots(a_{p-1}\,a_p).\]
+Donc $\sigma$ est bien un produit de transpositions.
+\item Dans le cas général, le théorème~\ref{e:R209} montre qu'il existe une décomposition de $\sigma$ en produit de cycles. D'après le point précédent, chaque cycle s'écrit alors comme un produit de transpositions et finalement on obtient l'écriture de la permutation $\sigma$ sous forme d'un produit de transpositions.
+\end{itemize}
+
+% [R213]
+\textbf{Deuxième preuve.} Sachant que $S_n$ est engendré par ses cycles (théorème~\ref{e:R209}), il nous suffit de montrer que tout cycle est un produit de transpositions. Or, pour tous $x_1,\ldots,x_p\in\intn{1}{n}$ distincts :
+\[(x_1\,\cdots\,x_p)=(x_1\,x_2)(x_2\,x_3)\cdots(x_{p-1}\,x_p).\]
+\finpreuve
+
+% [R217]
+\preuve{Théorème~\ref{e:R217}}{R217}
+% [R217]
+\textbf{Première preuve.}
+
+\textbf{Unicité.} Supposons qu'il existe une application $\varepsilon$ vérifiant les propriétés du théorème. Soit $\sigma\in S_n$. La permutation $\sigma$ se décompose en produit de transpositions (théorème~\ref{e:R213}) sous la forme $\sigma=\tau_1\cdots\tau_r$. Cela donne $\varepsilon(\sigma)=\varepsilon(\tau_1)\cdots\varepsilon(\tau_r)=(-1)^{r}$ et prouve l'unicité.
+
+\textbf{Existence.} Soit $\sigma$ une permutation. Notons $nb(\sigma)$ le nombre d'orbites de $\sigma$. En posant $\varepsilon(\sigma)=(-1)^{n-nb(\sigma)}$, on définit une application $\varepsilon$ de $S_n$ dans $\{-1,+1\}$.
+\begin{itemize}
+\item Toute transposition $\tau$ admet $n-1$ orbites. Donc $\varepsilon(\tau)=(-1)^{n-nb(\tau)}=-1$.
+\item Soient $\tau=(a\,b)$ une transposition et $\sigma$ une permutation de $S_n$ dont la décomposition en produit de cycles à supports disjoints est $\displaystyle\sigma=\prod_{i\in\intn{1}{x}}c_i$.
+
+Remarquons qu'alors $nb(\sigma)=r+k$, où $k$ est le nombre de points fixes de $\sigma$.
+\begin{itemize}
+\item Si $a$ et $b$ sont fixes par $\sigma$, alors $\tau\sigma$ est une décomposition en produit de cycles à supports disjoints ; il y a donc un cycle de plus dans la décomposition en produit de cycles à supports disjoints de $\tau\sigma$ que dans celle de $\sigma$, mais $\tau\sigma$ a une orbite de moins que $\sigma$ puisque $a$ et $b$ ne sont plus des points fixes de $\tau\sigma$. On a alors :
+\[\varepsilon(\tau\sigma)=-\varepsilon(\sigma).\]
+\item Si $b$ est fixe par $\sigma$, mais pas $a$, alors, quitte à permuter l'ordre des cycles apparaissant dans la décomposition de $\sigma$, on peut supposer que $a$ appartient au support de $c_1$ (et uniquement à celui-ci). Alors $(a\,b)c_1$ est un cycle : en écrivant $c_1=(a\,x_1\,\cdots\,x_p)$, où $b$ n'est pas dans le support de $c_1$, la composée $(a\,b)c_1$ envoie $a$ sur $x_1$, chaque $x_i$ sur $x_{i+1}$ pour $i<p$, $x_p$ sur $b$ et $b$ sur $a$, et fixe tous les autres éléments ; donc $(a\,b)c_1=(a\,x_1\,\cdots\,x_p\,b)$.
+\etapeajoutee
+
+Le nombre de cycles intervenant dans la décomposition de $\tau\sigma$ et de $\sigma$ est le même, mais on perd un point fixe. Donc $nb(\tau\sigma)=nb(\sigma)-1$. On a alors $\varepsilon(\tau\sigma)=-\varepsilon(\sigma)$.
+\item Si ni $a$ ni $b$ ne sont des points fixes de $\sigma$, on est amené à distinguer deux cas.
+\begin{itemize}
+\item Si $a$ et $b$ appartiennent au support du même cycle, alors $nb(\tau\sigma)=nb(\sigma)+1$. En effet, quitte à réordonner les cycles, ce cycle est $c_1=(a\,x_1\,\cdots\,x_p\,b\,y_1\,\cdots\,y_q)$, avec $p,q\in\N$. La composée $(a\,b)c_1$ envoie $a\mapsto x_1\mapsto\cdots\mapsto x_p\mapsto a$ (et fixe $a$ si $p=0$), et $b\mapsto y_1\mapsto\cdots\mapsto y_q\mapsto b$ (et fixe $b$ si $q=0$). L'orbite $\{a,x_1,\ldots,x_p,b,y_1,\ldots,y_q\}$ est donc remplacée par les deux orbites $\{a,x_1,\ldots,x_p\}$ et $\{b,y_1,\ldots,y_q\}$, les autres orbites étant inchangées.
+\etapeajoutee
+
+On a alors $\varepsilon(\tau\sigma)=-\varepsilon(\sigma)$.
+\item Si $a$ et $b$ appartiennent aux supports de deux cycles différents, quitte à réordonner les cycles dans le produit, on peut supposer que $c_1=(a\,x_1\,\cdots\,x_p)$ et $c_2=(b\,y_1\,\cdots\,y_q)$. Alors on obtient :
+\[\begin{aligned}(a\,b)(a\,x_1\,\cdots\,x_p)(b\,y_1\,\cdots\,y_q)&=(a\,x_1\,\cdots\,x_p\,b)(b\,y_1\,\cdots\,y_q)\\&=(a\,x_1\,\cdots\,x_p\,b\,y_1\,\cdots\,y_q).\end{aligned}\]
+La décomposition en produit de cycles de $\tau\sigma$ comporte donc un cycle de moins que celle de $\sigma$, le nombre de points fixes est le même. On a alors $\varepsilon(\tau\sigma)=-\varepsilon(\sigma)$.
+\end{itemize}
+\end{itemize}
+Dans tous les cas de figure, $\varepsilon(\tau\sigma)=-\varepsilon(\sigma)=\varepsilon(\tau)\varepsilon(\sigma)$.
+\item Soient $\sigma$ et $\sigma'$ des permutations de $S_n$. En décomposant $\sigma'$ en produit de transpositions, on montre alors, de proche en proche, que :
+\[\varepsilon(\sigma'\sigma)=\varepsilon(\tau_1\tau_2\cdots\tau_p\sigma)=-\varepsilon(\tau_2\cdots\tau_p\sigma)=\cdots=(-1)^{p}\varepsilon(\sigma),\]
+où $\tau_1\tau_2\cdots\tau_p$ est une décomposition de $\sigma'$ en produit de transpositions.
+
+Donc $\varepsilon(\sigma'\sigma)=\varepsilon(\sigma')\varepsilon(\sigma)$. L'application $\varepsilon$ vérifie donc les conditions du théorème.
+\end{itemize}
+
+% [R218]
+\textbf{Deuxième preuve} (démonstration hors programme PTSI et PT)\textbf{.}
+\begin{itemize}
+\item Notons $\mathcal{P}$ l'ensemble des paires $\{i,j\}$ d'entiers $i,j\in\intn{1}{n}$ distincts et, pour toute permutation $\sigma\in S_n$, $\mu_\sigma$ l'application $\mathcal{P}\longrightarrow\mathcal{P}$, $\{i,j\}\longmapsto\{\sigma(i),\sigma(j)\}$, bijective de réciproque $\mu_{\sigma^{-1}}$. Cette bijectivité nous autorise à effectuer le changement d'indice $\{u,v\}=\mu_\sigma\big(\{i,j\}\big)$ :
+\[\prod_{\{i,j\}\in\mathcal{P}}\lvert\sigma(j)-\sigma(i)\rvert=\prod_{\{u,v\}\in\mathcal{P}}\lvert v-u\rvert=\prod_{\{i,j\}\in\mathcal{P}}\lvert j-i\rvert.\]
+Ainsi, le produit $\displaystyle\varepsilon(\sigma)=\prod_{\{i,j\}\in\mathcal{P}}\frac{\sigma(j)-\sigma(i)}{j-i}$ vaut $\pm1$.
+\item Montrons que $\varepsilon$ est un morphisme de groupes. Pour tous $\sigma,\sigma'\in S_n$, via le changement d'indice $\{u,v\}=\mu_{\sigma'}\big(\{i,j\}\big)$ :
+\[\begin{aligned}\varepsilon(\sigma\sigma')&=\prod_{\{i,j\}\in\mathcal{P}}\frac{\sigma\sigma'(j)-\sigma\sigma'(i)}{j-i}=\prod_{\{i,j\}\in\mathcal{P}}\frac{\sigma\sigma'(j)-\sigma\sigma'(i)}{\sigma'(j)-\sigma'(i)}\times\prod_{\{i,j\}\in\mathcal{P}}\frac{\sigma'(j)-\sigma'(i)}{j-i}\\&=\prod_{\{u,v\}\in\mathcal{P}}\frac{\sigma(v)-\sigma(u)}{v-u}\times\prod_{\{i,j\}\in\mathcal{P}}\frac{\sigma'(j)-\sigma'(i)}{j-i}=\varepsilon(\sigma)\,\varepsilon(\sigma').\end{aligned}\]
+\item Soit $\tau=(a\,b)\in S_n$ une transposition avec $a<b$. Pour montrer que $\varepsilon(\tau)=-1$, passons simplement en revue les termes du produit qui définit $\varepsilon(\tau)$.
+\begin{itemize}
+\item Si $\{i,j\}$ ne contient ni $a$ ni $b$, alors $\dfrac{\tau(j)-\tau(i)}{j-i}=\dfrac{j-i}{j-i}=1$.
+\item Pour tout $i\in\intn{1}{n}$ distinct de $a$ et $b$, regroupons les termes d'indices $\{i,a\}$ et $\{i,b\}$. Leur contribution au produit vaut
+\[\frac{\tau(a)-\tau(i)}{a-i}\times\frac{\tau(b)-\tau(i)}{b-i}=\frac{b-i}{a-i}\times\frac{a-i}{b-i}=1.\]
+\item Pour finir, le terme d'indice $\{a,b\}$ vaut $-1$ car $\dfrac{\tau(b)-\tau(a)}{b-a}=\dfrac{a-b}{b-a}=-1$.
+\end{itemize}
+Donc $\varepsilon(\tau)=-1$.
+\item Pour l'unicité de la signature, soient $\eta$ et $\eta'$ deux morphismes de groupes de $S_n$ dans $\{\pm1\}$ qui envoient toute transposition sur $-1$. Pour tout $\sigma\in S_n$, $\sigma=\tau_1\cdots\tau_p$ pour certaines transpositions $\tau_1,\ldots,\tau_p$ (théorème~\ref{e:R213}), donc
+\[\eta(\sigma)=\eta(\tau_1)\cdots\eta(\tau_p)=(-1)^{p}=\eta'(\tau_1)\cdots\eta'(\tau_p)=\eta'(\tau_1\cdots\tau_p)=\eta'(\sigma).\]
+Comme voulu, $\eta=\eta'$.
+\end{itemize}
+\finpreuve
+
+% [R221]
+\preuve{Théorème~\ref{e:R221}}{R221}
+Pour tous $x_1,\ldots,x_p\in\intn{1}{n}$ distincts :
+\[(x_1\,\cdots\,x_p)=(x_1\,x_2)(x_2\,x_3)\cdots(x_{p-1}\,x_p),\]
+et cette décomposition fait intervenir $p-1$ transpositions, donc $\varepsilon\big((x_1\,\cdots\,x_p)\big)=(-1)^{p-1}$.
+\finpreuve
+
+% [R222]
+\preuve{Corollaire~\ref{e:R222}}{R222}
+La signature est un morphisme de groupes (théorème~\ref{e:R217}) et, d'après le théorème~\ref{e:R221}, $\varepsilon(c_i)=(-1)^{\ell_i-1}$ pour tout $i\in\intn{1}{p}$. Donc
+\[\varepsilon(\sigma)=\prod_{i=1}^{p}\varepsilon(c_i)=\prod_{i=1}^{p}(-1)^{\ell_i-1}=(-1)^{\alpha}.\]
+\etapeajoutee
+\finpreuve

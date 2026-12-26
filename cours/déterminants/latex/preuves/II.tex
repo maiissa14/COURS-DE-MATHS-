@@ -1,0 +1,290 @@
+\partieannexe{II}{Propriétés du déterminant}
+
+% [R49]
+\preuve{Propriété~\ref{e:R49}}{R49}
+Soit $A=(C_1\mid\cdots\mid C_n)\in\mathcal{M}_n(\K)$, avec $C_i=C_j$ et $i\neq j$. On échange les colonnes $i$ et $j$ : on obtient une matrice $B$ égale à $A$. Or, par antisymétrie, $\det(B)=-\det(A)$. Donc $\det(A)=-\det(A)$, d'où $\det(A)=0$.
+\finpreuve
+
+% [R50]
+\preuve{Propriété~\ref{e:R50}}{R50}
+C'est une conséquence directe de la linéarité par rapport aux colonnes : l'image du vecteur nul par une application linéaire vaut $0$.
+\finpreuve
+
+% [R51]
+\preuve{Corollaire~\ref{e:R51}}{R51}
+\textbf{Première preuve.}
+Soient $j\in\intn{1}{n}$ et $A=(C_1\mid\cdots\mid C_n)$ avec $C_j=\sum\limits_{\substack{k=1\\k\neq j}}^{n}\lambda_kC_k$. Par multilinéarité,
+\[\det(A)=\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_k\det(C_1\mid\cdots\mid C_{j-1}\mid C_k\mid C_{j+1}\mid\cdots\mid C_n).\]
+Chacune de ces matrices contient deux colonnes identiques, la $k$-ème et la $j$-ème. Donc (propriété~\ref{e:R49})
+\[\det(A)=\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_k\times0=0.\]
+
+% [R51]
+\textbf{Deuxième preuve.}
+En retranchant à cette colonne la combinaison des autres colonnes qui convient, on fait apparaître une colonne nulle et l'on ne change pas le déterminant (théorème~\ref{e:R53}). Le déterminant est donc nul (propriété~\ref{e:R50}).
+\finpreuve
+
+% [R53]
+\preuve{Théorème~\ref{e:R53}}{R53}
+\textbf{Cas d'une seule colonne ajoutée.} Soit $B$ obtenue à partir de $A$ par l'opération $C_j\leftarrow C_j+\lambda C_k$, avec $k\neq j$. Par linéarité de $\det$ par rapport à la $j$-ème colonne,
+\[\det(B)=\det(A)+\lambda\det(M),\]
+où $M$ est la matrice obtenue à partir de $A$ en remplaçant la $j$-ème colonne par la $k$-ième. Comme deux colonnes de $M$ sont égales, $\det(M)=0$ (propriété~\ref{e:R49}). Donc $\det(B)=\det(A)$.
+
+\textbf{Cas général.} Par linéarité par rapport à la $j$-ème colonne,
+\[\begin{aligned}
+&\det\Bigl(C_1\mid\cdots\mid C_{j-1}\mid C_j+\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_kC_k\mid C_{j+1}\mid\cdots\mid C_n\Bigr)\\
+&\quad=\det(C_1\mid\cdots\mid C_{j-1}\mid C_j\mid C_{j+1}\mid\cdots\mid C_n)+\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_k\det(C_1\mid\cdots\mid C_{j-1}\mid C_k\mid C_{j+1}\mid\cdots\mid C_n)\\
+&\quad=\det(A)+\sum_{\substack{k=1\\k\neq j}}^{n}\lambda_k\times0=\det(A).
+\end{aligned}\]
+\finpreuve
+
+% [R54]
+\preuve{Théorème~\ref{e:R54}}{R54}
+C'est la linéarité du déterminant par rapport à la $j$-ème colonne (définition du déterminant) :
+\[\det(C_1\mid\cdots\mid\lambda C_j\mid\cdots\mid C_n)=\lambda\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_n)=\lambda\det(A).\]
+\finpreuve
+
+% [R55]
+\preuve{Théorème~\ref{e:R55}}{R55}
+\textbf{Première preuve.}
+C'est l'antisymétrie du déterminant par rapport aux colonnes (définition du déterminant).
+
+% [R55]
+\textbf{Deuxième preuve}, à partir de la multilinéarité et du caractère alterné.
+Soit $A=(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)$. En échangeant les colonnes $i$ et $j$, on obtient la matrice $A'=(C_1\mid\cdots\mid C_j\mid\cdots\mid C_i\mid\cdots\mid C_n)$, où le vecteur $C_j$ se retrouve en colonne $i$ et le vecteur $C_i$ en colonne $j$. Introduisons la matrice
+\[B=(C_1\mid\cdots\mid C_i+C_j\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n).\]
+Cette matrice a deux colonnes égales, donc $\det(B)=0$ (propriété~\ref{e:R49}). D'un autre côté, par linéarité par rapport à chaque colonne,
+\[\begin{aligned}
+0=\det(B)&=\det(C_1\mid\cdots\mid C_i+C_j\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)\\
+&=\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)\\
+&\quad+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_j+C_i\mid\cdots\mid C_n)\\
+&=\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_j\mid\cdots\mid C_n)\\
+&\quad+\det(C_1\mid\cdots\mid C_i\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&\quad+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_j\mid\cdots\mid C_n)\\
+&\quad+\det(C_1\mid\cdots\mid C_j\mid\cdots\mid C_i\mid\cdots\mid C_n)\\
+&=\det(A)+0+0+\det(A'),
+\end{aligned}\]
+les deux déterminants du milieu étant nuls car ils ont deux colonnes égales. Donc $\det(A')=-\det(A)$.
+\finpreuve
+
+% [R58]
+\preuve{Propriété~\ref{e:R58}}{R58}
+On passe d'une matrice à l'autre par une suite d'opérations élémentaires sur les colonnes. Chacune ne change pas le déterminant, le multiplie par $-1$, ou le multiplie par un scalaire $\lambda\neq0$ (théorèmes~\ref{e:R53}, \ref{e:R54} et~\ref{e:R55}). Donc $\det(A)=0$ si et seulement si $\det(B)=0$.
+\finpreuve
+
+% [R59]
+\preuve{Proposition~\ref{e:R59}}{R59}
+\textbf{Première preuve.}
+Soient $A=(C_1\mid\cdots\mid C_n)\in\mathcal{M}_n(\K)$ et $\lambda\in\K$. Alors $\lambda A=(\lambda C_1\mid\cdots\mid\lambda C_n)$. En utilisant la linéarité du déterminant par rapport à chacune des colonnes, on factorise $\lambda$ dans chaque colonne :
+\[\begin{aligned}
+\det(\lambda A)&=\det(\lambda C_1\mid\lambda C_2\mid\cdots\mid\lambda C_n)=\lambda\det(C_1\mid\lambda C_2\mid\cdots\mid\lambda C_n)\\
+&=\lambda^2\det(C_1\mid C_2\mid\lambda C_3\mid\cdots\mid\lambda C_n)=\cdots=\lambda^n\det(C_1\mid\cdots\mid C_n)=\lambda^n\det(A).
+\end{aligned}\]
+\etapeajoutee
+
+% [R59]
+\textbf{Deuxième preuve}, par les endomorphismes.
+Soient $\mathcal{B}=(e_1,\ldots,e_n)$ la base canonique de $\K^n$ et $f$ l'endomorphisme de $\K^n$ canoniquement associé à $A$. On a (propriété~\ref{e:R182})
+\[\det(\lambda f)=\det_{\mathcal{B}}\bigl(\lambda f(e_1),\ldots,\lambda f(e_n)\bigr)=\lambda^n\det_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr)=\lambda^n\det(f).\]
+La matrice de $\lambda f$ dans la base canonique est $\lambda A$, donc
+\[\det(\lambda A)=\det(\lambda f)=\lambda^n\det(f)=\lambda^n\det(A).\]
+\finpreuve
+
+% [R61]
+\preuve{Théorème~\ref{e:R61}}{R61}
+\textbf{Cas triangulaire supérieur.} Soit
+\[A=\begin{pmatrix}a_{1,1}&a_{1,2}&a_{1,3}&\cdots&a_{1,n}\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{pmatrix}.\]
+On utilise l'algorithme du pivot de Gauss sur les colonnes. Par linéarité par rapport à la première colonne,
+\[\det(A)=a_{1,1}\begin{vmatrix}1&a_{1,2}&a_{1,3}&\cdots&a_{1,n}\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix}.\]
+On ajoute maintenant à chaque colonne $C_j$, pour $j\geqslant2$, la colonne $C_1$ multipliée par $-a_{1,j}$ : c'est l'opération élémentaire $C_j\leftarrow C_j-a_{1,j}C_1$. Ceci ne modifie pas le déterminant (théorème~\ref{e:R53}). Il vient
+\[\det(A)=a_{1,1}\begin{vmatrix}1&0&0&\cdots&0\\0&a_{2,2}&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix}.\]
+Par linéarité par rapport à la deuxième colonne, on en déduit
+\[\det(A)=a_{1,1}a_{2,2}\begin{vmatrix}1&0&0&\cdots&0\\0&1&a_{2,3}&\cdots&a_{2,n}\\0&0&a_{3,3}&\cdots&a_{3,n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&a_{n,n}\end{vmatrix},\]
+et l'on continue ainsi jusqu'à avoir parcouru toutes les colonnes. À l'étape $k$, la $k$-ème colonne a pour seul coefficient éventuellement non nul $a_{k,k}$, en position $(k,k)$ : on factorise $a_{k,k}$ par linéarité, puis on effectue $C_j\leftarrow C_j-a_{k,j}C_k$ pour tout $j>k$. \etapeajoutee\ Au bout de $n$ étapes, on obtient
+\[\det(A)=a_{1,1}a_{2,2}\cdots a_{n,n}\det(I_n)=\prod_{i=1}^{n}a_{i,i},\]
+car $\det(I_n)=1$.
+
+\textbf{Cas triangulaire inférieur.} On procède de la même façon en commençant par la dernière colonne. Pour $k$ allant de $n$ à $1$, à l'étape correspondante, la $k$-ème colonne a pour seul coefficient éventuellement non nul $a_{k,k}$, en position $(k,k)$ : on factorise $a_{k,k}$ par linéarité, puis on effectue $C_j\leftarrow C_j-a_{k,j}C_k$ pour tout $j<k$. On obtient encore $\det(A)=a_{n,n}\cdots a_{1,1}\det(I_n)=\prod\limits_{i=1}^{n}a_{i,i}$. \etapeajoutee
+\finpreuve
+
+% [R63]
+\preuve{Proposition~\ref{e:R63}}{R63}
+\begin{enumerate}
+\item La matrice $E_{C_i\leftarrow\lambda C_i}$ est diagonale ; tous ses coefficients diagonaux valent $1$, sauf un qui vaut $\lambda$. Donc son déterminant vaut $\lambda$ (théorème~\ref{e:R61}).
+\item La matrice $E_{C_i\leftarrow C_i+\lambda C_j}$ est triangulaire (inférieure ou supérieure) avec des $1$ sur la diagonale. Donc son déterminant vaut $1$ (théorème~\ref{e:R61}).
+\item La matrice $E_{C_i\leftrightarrow C_j}$ est obtenue en échangeant les colonnes $i$ et $j$ de la matrice $I_n$. Donc son déterminant vaut $-1$ (théorème~\ref{e:R55}).
+\item La matrice $AE$ est celle obtenue à partir de $A$ par l'opération élémentaire associée à $E$. D'après les théorèmes~\ref{e:R54}, \ref{e:R53} et~\ref{e:R55}, son déterminant vaut respectivement $\lambda\det(A)$, $\det(A)$ ou $-\det(A)$, c'est-à-dire dans les trois cas $\det(A)\det(E)$ d'après les points précédents. \etapeajoutee
+\end{enumerate}
+\finpreuve
+
+% [R65]
+\preuve{Lemme~\ref{e:R65}}{R65}
+\begin{itemize}
+\item Si $\varphi(I_n)\neq0$, on applique l'unicité du déterminant (théorème~\ref{e:R8}) à l'application $M\mapsto\frac{1}{\varphi(I_n)}\varphi(M)$.
+\item Supposons $\varphi(I_n)=0$ et fixons $M\in\mathcal{M}_n(\K)$ pour montrer que $\varphi(M)=0$.
+\begin{itemize}
+\item Si la matrice $M$ n'est pas inversible, il existe une colonne qui est combinaison linéaire des autres colonnes, et $\varphi(M)=0$ (la preuve du corollaire~\ref{e:R51} n'utilise que la linéarité par rapport à chaque colonne et l'antisymétrie).
+\item Si la matrice $M$ est inversible, il existe une suite d'opérations élémentaires sur les colonnes permettant d'obtenir la matrice $I_n$ à partir de la matrice $M$. Les transvections ne changent pas l'image par $\varphi$, les échanges remplacent l'image par $\varphi$ par son opposé et les dilatations multiplient l'image par $\varphi$ par un scalaire non nul. Ainsi, il existe un scalaire non nul $\lambda$ tel que $\lambda\varphi(M)=\varphi(I_n)=0$, ce qui conclut.
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R66]
+\preuve{Théorème~\ref{e:R66}}{R66}
+(Démonstration hors programme PTSI et PT.)
+
+\textbf{Première preuve.}
+Soit $A\in\mathcal{M}_n(\K)$. Vérifions que l'application $\varphi:M\mapsto\det(AM)$ est linéaire et antisymétrique par rapport aux colonnes de sa variable. On note $(C_1\mid\cdots\mid C_n)$ la matrice de $\mathcal{M}_n(\K)$ dont les colonnes sont $C_1,\ldots,C_n$ ; on a $A(C_1\mid\cdots\mid C_n)=(AC_1\mid\cdots\mid AC_n)$.
+\begin{itemize}
+\item Soient $M=(C_1\mid C_2\mid\cdots\mid C_n)$ et $N=(C_1'\mid C_2\mid\cdots\mid C_n)$ dans $\mathcal{M}_n(\K)$, et $(\lambda,\mu)\in\K^2$. Par linéarité du déterminant par rapport à la première colonne,
+\[\begin{aligned}
+\lambda\det(AM)+\mu\det(AN)&=\lambda\det(AC_1\mid AC_2\mid\cdots\mid AC_n)+\mu\det(AC_1'\mid AC_2\mid\cdots\mid AC_n)\\
+&=\det(\lambda AC_1+\mu AC_1'\mid AC_2\mid\cdots\mid AC_n)\\
+&=\det\bigl(A\,(\lambda C_1+\mu C_1'\mid C_2\mid\cdots\mid C_n)\bigr).
+\end{aligned}\]
+On démontre de même que $\varphi$ est linéaire par rapport à la $k$-ième colonne, pour tout $k\in\intn{2}{n}$ : la combinaison $\lambda C_k+\mu C_k'$ est transformée par $A$ en $\lambda AC_k+\mu AC_k'$, et la linéarité du déterminant par rapport à la $k$-ième colonne conclut. \etapeajoutee
+\item Soient maintenant $M=(C_1\mid C_2\mid\cdots\mid C_n)$ et $N=(C_2\mid C_1\mid\cdots\mid C_n)$. Par antisymétrie du déterminant,
+\[\det(AN)=\det(AC_2\mid AC_1\mid\cdots\mid AC_n)=-\det(AC_1\mid AC_2\mid\cdots\mid AC_n)=-\det(AM).\]
+On démontre de même que $\varphi$ est antisymétrique par rapport à deux colonnes quelconques : échanger $C_k$ et $C_l$ (avec $k\neq l$) échange $AC_k$ et $AC_l$, ce qui change le signe du déterminant. \etapeajoutee
+\end{itemize}
+D'après le lemme~\ref{e:R65}, pour tout $M\in\mathcal{M}_n(\K)$, $\varphi(M)=\varphi(I_n)\det(M)$, et en particulier $\det(AB)=\det(A)\det(B)$.
+
+% [R67]
+\textbf{Deuxième preuve}, par les matrices élémentaires.
+D'après la proposition~\ref{e:R63}, pour une matrice $A$ quelconque et $E$ une matrice d'une opération élémentaire,
+\[\det(AE)=\det(A)\det(E).\]
+\emph{Cas où $B$ est inversible.} La forme échelonnée réduite de $B$ par le pivot de Gauss est alors $I_n$, c'est-à-dire qu'il existe des matrices élémentaires $E_1,\ldots,E_r$ telles que $BE_1\cdots E_r=I_n$. D'après la remarque préliminaire appliquée $r$ fois,
+\[\det(BE_1E_2\cdots E_r)=\det(B)\det(E_1)\det(E_2)\cdots\det(E_r)=\det(I_n)=1.\]
+On en déduit
+\[\det(B)=\frac{1}{\det(E_1)\cdots\det(E_r)}.\]
+Pour la matrice $AB$, il vient $(AB)(E_1\cdots E_r)=AI_n=A$. Ainsi
+\[\det(ABE_1\cdots E_r)=\det(AB)\det(E_1)\cdots\det(E_r)=\det(A).\]
+Donc
+\[\det(AB)=\det(A)\times\frac{1}{\det(E_1)\cdots\det(E_r)}=\det(A)\det(B).\]
+\emph{Cas où $B$ n'est pas inversible.} Alors $\mathrm{rg}(B)<n$ : il existe une relation de dépendance linéaire entre les colonnes de $B$, ce qui revient à dire qu'il existe un vecteur colonne $X$ non nul \etapeajoutee\ tel que $BX=0$. Donc $\det(B)=0$ (corollaire~\ref{e:R51}). Or $BX=0$ implique $(AB)X=0$. Ainsi $AB$ n'est pas inversible non plus, d'où $\det(AB)=0=\det(A)\det(B)$.
+
+% [R66]
+\textbf{Troisième preuve}, par les formes $n$-linéaires alternées.
+Notons $\mathcal{B}_n$ la base canonique de $\K^n$, et $B_1,\ldots,B_n$ les colonnes de $B$. Montrons que $\varphi:(C_1,\ldots,C_n)\mapsto\det_{\mathcal{B}_n}(AC_1,\ldots,AC_n)$ est une forme $n$-linéaire alternée sur $(\K^n)^n$.
+\begin{itemize}
+\item Multilinéarité : pour tous $k\in\intn{1}{n}$, $C_k,C_k'\in\K^n$ et $\lambda\in\K$, les autres variables étant fixées,
+\[\begin{aligned}
+\varphi(\ldots,\lambda C_k+C_k',\ldots)&=\det_{\mathcal{B}_n}\bigl(\ldots,A(\lambda C_k+C_k'),\ldots\bigr)=\det_{\mathcal{B}_n}(\ldots,\lambda AC_k+AC_k',\ldots)\\
+&=\lambda\varphi(\ldots,C_k,\ldots)+\varphi(\ldots,C_k',\ldots).
+\end{aligned}\]
+\item Caractère alterné : si $C_k=C_l$ avec $k\neq l$, alors $AC_k=AC_l$, donc $\varphi(C_1,\ldots,C_n)=0$. \etapeajoutee
+\end{itemize}
+D'après le théorème~\ref{e:R245}, $\varphi$ est proportionnelle à $\det_{\mathcal{B}_n}$, et $\varphi(\mathcal{B}_n)=\det(A)$. \etapeajoutee\ Donc
+\[\det(AB)=\det_{\mathcal{B}_n}(AB_1,\ldots,AB_n)=\varphi(B_1,\ldots,B_n)=\det(A)\det_{\mathcal{B}_n}(B_1,\ldots,B_n)=\det(A)\det(B).\]
+
+% [R66]
+\textbf{Quatrième preuve}, par les endomorphismes.
+Soient $f$ et $g$ les endomorphismes de $\K^n$ canoniquement associés à $A$ et $B$, et $\mathcal{B}=(e_1,\ldots,e_n)$ la base canonique. On a (théorème~\ref{e:R180} et propriété~\ref{e:R182})
+\[\begin{aligned}
+\det(f\circ g)&=\det_{\mathcal{B}}\bigl((f\circ g)(e_1),\ldots,(f\circ g)(e_n)\bigr)=\det_{\mathcal{B}}\bigl(f(g(e_1)),\ldots,f(g(e_n))\bigr)\\
+&=\det(f)\det_{\mathcal{B}}\bigl(g(e_1),\ldots,g(e_n)\bigr)=\det(f)\det(g).
+\end{aligned}\]
+La matrice de $f\circ g$ dans la base canonique est $AB$, donc
+\[\det(AB)=\det(f\circ g)=\det(f)\det(g)=\det(A)\det(B).\]
+\finpreuve
+
+% [R69]
+\preuve{Propriété~\ref{e:R69}}{R69}
+On raisonne par récurrence sur $p\in\N$. Pour $p=0$, $\det(A^0)=\det(I_n)=1=(\det A)^0$. Si $\det(A^p)=(\det A)^p$, alors, par le théorème~\ref{e:R66},
+\[\det(A^{p+1})=\det(A^p)\det(A)=(\det A)^{p+1}.\]
+\etapeajoutee
+\finpreuve
+
+% [R70]
+\preuve{Théorème~\ref{e:R70}}{R70}
+\textbf{Première preuve.}
+\begin{itemize}
+\item Supposons $A$ inversible. Alors $AA^{-1}=I_n$ puis, par passage au déterminant (théorème~\ref{e:R66}), $\det(A)\det(A^{-1})=\det(I_n)=1$. Ainsi $\det(A)\neq0$ et $\det(A^{-1})=\frac{1}{\det A}$.
+\item Supposons $A$ non inversible. Alors elle est de rang strictement inférieur à $n$ : il existe une colonne de $A$ qui est combinaison linéaire des autres colonnes. On en déduit $\det(A)=0$ (corollaire~\ref{e:R51}).
+\end{itemize}
+
+% [R71]
+\textbf{Deuxième preuve}, par une matrice échelonnée.
+Soit $M\in\mathcal{M}_n(\K)$. La matrice $M$ est équivalente par colonnes à une matrice échelonnée $E$ (triangulaire). La matrice $E$ est inversible si et seulement si elle a $n$ pivots non nuls, si et seulement si le produit de ses coefficients diagonaux est non nul, si et seulement si $\det(E)\neq0$ (théorème~\ref{e:R61}), si et seulement si $\det(M)\neq0$ (propriété~\ref{e:R58}).
+
+% [R70]
+\textbf{Troisième preuve}, par les familles de vecteurs.
+La matrice $A$ est inversible si et seulement si la famille de ses colonnes est une base de $\K^n$, ce qui équivaut à la non-nullité de son déterminant dans la base canonique (théorème~\ref{e:R158}), c'est-à-dire à $\det(A)\neq0$.
+
+% [R70]
+\textbf{Quatrième preuve}, par les endomorphismes.
+Soit $f$ l'endomorphisme de $\K^n$ canoniquement associé à $A$. On sait que $\det(A)=\det(f)$ et que $A$ est inversible si et seulement si $f$ est bijectif. Grâce au théorème~\ref{e:R186}, on en déduit que $A$ est inversible si et seulement si $\det(A)\neq0$. Le théorème~\ref{e:R66} permet alors d'écrire $\det(A)\det(A^{-1})=\det(I_n)=1$.
+\finpreuve
+
+% [R72]
+\preuve{Corollaire~\ref{e:R72}}{R72}
+Si la famille des colonnes de $A$ est liée, alors l'une des colonnes est combinaison linéaire des autres (lorsque $n=1$, cette colonne est nulle), donc $\det(A)=0$ (corollaire~\ref{e:R51}, propriété~\ref{e:R50}). Réciproquement, si $\det(A)=0$, alors $A$ n'est pas inversible (théorème~\ref{e:R70}), donc $\mathrm{rg}(A)<n$ : la famille de ses $n$ colonnes est liée. \etapeajoutee
+\finpreuve
+
+% [R74]
+\preuve{Propriété~\ref{e:R74}}{R74}
+Pour $p\in\N$, c'est la propriété~\ref{e:R69}. Pour $p<0$, on applique cette propriété à la matrice $A^{-1}$ :
+\[\det(A^p)=\det\bigl((A^{-1})^{-p}\bigr)=\bigl(\det(A^{-1})\bigr)^{-p}=(\det A)^p,\]
+d'après le théorème~\ref{e:R70}.
+\finpreuve
+
+% [R75]
+\preuve{Théorème~\ref{e:R75}}{R75}
+D'après le théorème~\ref{e:R70}, $A$ est inversible si et seulement si $\det(A)\neq0$, et $\det(A)=ad-bc$ (théorème~\ref{e:R22}). Lorsque $ad-bc\neq0$, on vérifie directement que
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\times\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\frac{1}{ad-bc}\begin{pmatrix}ad-bc&-ab+ba\\cd-dc&-cb+da\end{pmatrix}=I_2.\]
+\etapeajoutee
+\finpreuve
+
+% [R79]
+\preuve{Proposition~\ref{e:R79}}{R79}
+\textbf{Première preuve.}
+Soient $A\in\mathcal{M}_n(\K)$ et $P\in\mathrm{GL}_n(\K)$. Par les théorèmes~\ref{e:R66} et~\ref{e:R70},
+\[\det(P^{-1}AP)=\det(P^{-1})\det(A)\det(P)=\det(A).\]
+
+% [R80]
+\textbf{Deuxième preuve}, avec $\det(MN)=\det(NM)$.
+Soient $A$ et $B$ semblables : il existe $P$ inversible telle que $A=P^{-1}BP$. Alors
+\[\det(A)=\det(P^{-1}\times BP)=\det(BP\times P^{-1})=\det(B\times I_n)=\det(B).\]
+On peut aussi écrire
+\[\det(P^{-1}AP)=\det(P^{-1}A)\det(P)=\det(P)\det(P^{-1}A)=\det(PP^{-1}A)=\det(A).\]
+\finpreuve
+
+% [R82]
+\preuve{Théorème~\ref{e:R82}}{R82}
+(Démonstration hors programme PTSI et PT.)
+
+\textbf{Première preuve.}
+\begin{itemize}
+\item Si $A$ n'est pas inversible, alors $A^{\top}$ n'est pas inversible et $\det(A^{\top})=0=\det(A)$.
+\item Supposons $A$ inversible. Il existe des matrices d'opérations élémentaires $E_1,\ldots,E_r$ telles que $A=E_1\cdots E_r$. On a alors $A^{\top}=E_r^{\top}\cdots E_1^{\top}$ puis, par la propriété multiplicative (théorème~\ref{e:R66}),
+\[\det(A)=\det(E_1)\cdots\det(E_r)\quad\text{et}\quad\det(A^{\top})=\det(E_r^{\top})\cdots\det(E_1^{\top}).\]
+Il reste à montrer le résultat sur les matrices élémentaires. Fixons $E$ une telle matrice :
+\begin{itemize}
+\item si $E$ est une matrice de dilatation ou d'échange, alors $E^{\top}=E$, donc $\det(E^{\top})=\det(E)$ ;
+\item si $E$ est une matrice de transvection, alors $E^{\top}$ est aussi une matrice de transvection, et $\det(E)=1=\det(E^{\top})$ (proposition~\ref{e:R63}).
+\end{itemize}
+Donc $\det(A^{\top})=\det(E_r)\cdots\det(E_1)=\det(A)$.
+\end{itemize}
+
+% [R82]
+\textbf{Deuxième preuve}, par la somme sur les permutations (théorème~\ref{e:R243}).
+On veut montrer que
+\[\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)}.\]
+On effectue le changement d'indice $j=\sigma(i)$ associé à la bijection $\sigma$, puis le changement d'indice $\varphi=\sigma^{-1}$ associé à la bijection $\sigma\mapsto\sigma^{-1}$ de $S_n$ sur $S_n$ (de réciproque elle-même). Par ailleurs, pour tout $\varphi\in S_n$, $\varepsilon(\varphi)=\pm1$, donc $\varepsilon(\varphi^{-1})=\varepsilon(\varphi)^{-1}=\varepsilon(\varphi)$. Ainsi
+\[\begin{aligned}
+\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}&=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{j,\sigma^{-1}(j)}=\sum_{\varphi\in S_n}\varepsilon(\varphi^{-1})\prod_{j=1}^{n}a_{j,\varphi(j)}\\
+&=\sum_{\varphi\in S_n}\varepsilon(\varphi)\prod_{j=1}^{n}a_{j,\varphi(j)}=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)}.
+\end{aligned}\]
+
+% [R82]
+\textbf{Troisième preuve}, par les formes $n$-linéaires alternées.
+La formule
+\[\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n),n}\]
+montre que $\det$ définit une forme $n$-linéaire sur l'espace vectoriel des matrices lignes, puisque dans chacun des produits intervient un et un seul élément de chaque ligne de $A$. D'autre part, si deux lignes sont égales, alors la matrice n'est pas inversible, donc son déterminant est nul (théorème~\ref{e:R70}) : cette forme $n$-linéaire est alternée. Les applications
+\[(C_1,\ldots,C_n)\mapsto\det(C_1\mid\cdots\mid C_n)\quad\text{et}\quad(C_1,\ldots,C_n)\mapsto\det\begin{pmatrix}C_1^{\top}\\\vdots\\C_n^{\top}\end{pmatrix}\]
+sont donc des formes $n$-linéaires alternées non nulles sur l'espace vectoriel des matrices colonnes. Elles sont donc proportionnelles (théorème~\ref{e:R245}) : il existe un scalaire $\lambda$ tel que la seconde soit égale à $\lambda$ fois la première. En les évaluant sur la base canonique, les deux valent $\det(I_n)=1$, donc $\lambda=1$. En les évaluant sur les colonnes de $A$, on obtient $\det(A^{\top})=\det(A)$. \etapeajoutee
+\finpreuve
+
+% [R84]
+\preuve{Corollaire~\ref{e:R84}}{R84}
+Les lignes de $A$ sont les transposées des colonnes de $A^{\top}$, et $\det(A)=\det(A^{\top})$ (théorème~\ref{e:R82}). Il suffit donc d'appliquer à $A^{\top}$ les règles démontrées sur les colonnes : linéarité et antisymétrie (définition du déterminant), propriétés~\ref{e:R49} et~\ref{e:R50}, corollaire~\ref{e:R51}, théorèmes~\ref{e:R53}, \ref{e:R54} et~\ref{e:R55}.
+\finpreuve

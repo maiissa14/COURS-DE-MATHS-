@@ -1,0 +1,36 @@
+\partieannexe{IV}{Familles de vecteurs et endomorphismes}
+
+% [R161]
+\begin{methode}{Justifier qu'une famille est une base}{R161}
+\seraccrocheA{IV.A.3}
+\Pour justifier qu'une famille $(u_1,\ldots,u_n)$ d'un $\K$-espace vectoriel $E$ de dimension $n$ est une base :
+\begin{enumerate}
+\item on choisit une base $\mathcal{B}$ dans laquelle on connaît les coordonnées de chaque vecteur $u_i$ ;
+\item on calcule $\det_{\mathcal{B}}(u_1,\ldots,u_n)$ ;
+\item on vérifie que ce déterminant est non nul.
+\end{enumerate}
+\end{methode}
+
+% [R190]
+\begin{methode}{Montrer qu'une matrice est inversible ou un endomorphisme bijectif}{R190}
+\seraccrocheA{IV.B.3}
+\Pour montrer qu'une matrice $A$ est inversible, on calcule son déterminant : $A$ est inversible si et seulement si $\det(A)\neq 0$.
+
+\Pour montrer qu'un endomorphisme $f$ d'un $\K$-espace vectoriel $E$ de dimension $n$ est bijectif (est un automorphisme), on calcule $\det(f)$ et on vérifie qu'il est non nul. Pour cela :
+\begin{enumerate}
+\item on détermine la matrice $A$ de $f$ dans une base $\mathcal{B}$ de $E$ ;
+\item on calcule $\det(A)$ (on rappelle que $\det(f)=\det(A)$).
+\end{enumerate}
+Pour calculer le déterminant d'un endomorphisme, on se ramène de façon quasi systématique à un calcul de déterminant matriciel.
+\end{methode}
+
+% [R195]
+\begin{methode}{Chercher les valeurs propres puis les vecteurs propres}{R195}
+\seraccrocheA{IV.C.1}
+\Pour chercher les éléments propres d'une matrice carrée $A$, le polynôme caractéristique permet de couper le travail en deux, au lieu de résoudre d'un seul coup l'équation $AX=\lambda X$, d'inconnue $X\in\K^n$, pour tout $\lambda\in\K$ :
+\begin{enumerate}
+\item on calcule d'abord $\chi_A$ ;
+\item le spectre de $A$ en découle, et l'on sait ainsi tout de suite pour quelles valeurs de $\lambda$ il est intéressant de résoudre l'équation $AX=\lambda X$ ;
+\item on résout $AX=\lambda X$ pour ces valeurs.
+\end{enumerate}
+\end{methode}

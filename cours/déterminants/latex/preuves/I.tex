@@ -1,0 +1,290 @@
+\partieannexe{I}{Déterminant d'une matrice carrée}
+
+% [R10]
+\preuve{Proposition~\ref{e:R10}}{R10}
+Soit $f:\mathcal{M}_n(\K)\to\K$ vérifiant (i) : $f$ est linéaire par rapport à chacune des colonnes.
+
+\textbf{Première implication.} On suppose (ii) : $f$ est nulle sur toute matrice ayant deux colonnes identiques. Soit $A=(C_1\ \cdots\ C_i\ \cdots\ C_j\ \cdots\ C_n)$. Si l'on échange les colonnes $i$ et $j$ de $A$, on obtient la matrice $A'=(C_1\ \cdots\ C_i\ \cdots\ C_j\ \cdots\ C_n)$, où le vecteur $C_j$ se retrouve en colonne $i$ et le vecteur $C_i$ en colonne $j$. Introduisons une troisième matrice $B=(C_1\ \cdots\ C_i+C_j\ \cdots\ C_j+C_i\ \cdots\ C_n)$. Cette matrice a deux colonnes distinctes égales, donc d'après (ii), $f(B)=0$. D'un autre côté, on peut développer en utilisant (i), la linéarité par rapport à chaque colonne :
+\[
+\begin{aligned}
+0=f(B)={}&f(C_1\ \cdots\ C_i+C_j\ \cdots\ C_j+C_i\ \cdots\ C_n)\\
+={}&f(C_1\ \cdots\ C_i\ \cdots\ C_j+C_i\ \cdots\ C_n)+f(C_1\ \cdots\ C_j\ \cdots\ C_j+C_i\ \cdots\ C_n)\\
+={}&f(C_1\ \cdots\ C_i\ \cdots\ C_j\ \cdots\ C_n)+f(C_1\ \cdots\ C_i\ \cdots\ C_i\ \cdots\ C_n)\\
+&+f(C_1\ \cdots\ C_j\ \cdots\ C_j\ \cdots\ C_n)+f(C_1\ \cdots\ C_j\ \cdots\ C_i\ \cdots\ C_n)\\
+={}&f(A)+0+0+f(A'),
+\end{aligned}
+\]
+encore grâce à (i) pour les deux déterminants nuls du milieu. Donc $f(A')=-f(A)$.
+
+\textbf{Réciproque.} On suppose $f$ antisymétrique par rapport aux colonnes. Soit $A$ une matrice dont les colonnes $i$ et $j$ (avec $i\neq j$) sont égales. On intervertit les deux colonnes $i$ et $j$ : on obtient une matrice $B=A$. Or $f(B)=-f(A)$, donc $f(A)=-f(A)$, donc $f(A)=0$. \etapeajoutee
+\finpreuve
+
+% [R16]
+\preuve{Propriété~\ref{e:R16}}{R16}
+La matrice nulle $0_n$ a, pour $n\geqslant2$, deux colonnes identiques : $\det(0_n)=0$ (\ref{e:R10}). Pour $n=1$, $\det(0)=0$ par linéarité par rapport à l'unique colonne. \etapeajoutee
+
+La matrice identité vérifie $\det(I_n)=1$ par la propriété (iii) du théorème~\ref{e:R8}. Avec $\mathcal{B}_n$ la base canonique de $\K^n$, on a aussi $\det(I_n)=\det_{\mathcal{B}_n}(\mathcal{B}_n)=1$.
+\finpreuve
+
+% [R17]
+\preuve{Propriété~\ref{e:R17}}{R17}
+\textbf{Première preuve.} On utilise la linéarité successivement par rapport à chacune des colonnes :
+\[
+\begin{aligned}
+\det(A)&=\begin{vmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{vmatrix}
+=\lambda_1\begin{vmatrix}1&0&\cdots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{vmatrix}
+=\lambda_1\lambda_2\begin{vmatrix}1&0&\cdots&0\\0&1&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\cdots&0&\lambda_n\end{vmatrix}\\
+&=\cdots=\lambda_1\lambda_2\cdots\lambda_n\det(I_n)=\lambda_1\cdots\lambda_n.
+\end{aligned}
+\]
+En prenant $\lambda_1=\cdots=\lambda_n=\lambda$, on obtient $\det(\lambda I_n)=\lambda^n$.
+
+% [R17]
+\textbf{Deuxième preuve.} Si l'on note $\mathcal{B}=(e_1,\ldots,e_n)$ la base canonique de $\K^n$, $A$ est la matrice de la famille $(\lambda_1e_1,\ldots,\lambda_ne_n)$ dans la base $\mathcal{B}$ (voir \ref{e:R250}), et l'on a donc
+\[
+\det(A)=\det_{\mathcal{B}}(\lambda_1e_1,\ldots,\lambda_ne_n)=\Bigl(\prod_{i=1}^{n}\lambda_i\Bigr)\det_{\mathcal{B}}(e_1,\ldots,e_n)=\prod_{i=1}^{n}\lambda_i.
+\]
+En particulier, $\det(I_n)=1$.
+
+% [R17]
+\textbf{Troisième preuve.} Une matrice diagonale est triangulaire : c'est un cas particulier du déterminant d'une matrice triangulaire, égal au produit des termes diagonaux (\ref{e:R61}).
+\finpreuve
+
+% [R19]
+\preuve{Théorème~\ref{e:R19} (hors programme PTSI et PT)}{R19}
+La preuve se fait par récurrence sur la taille des matrices.
+
+\textbf{Initialisation.} Dans le cas $n=1$, il est évident que toutes les propriétés souhaitées sont satisfaites.
+
+\textbf{Hérédité.} Supposons que l'application $\det:\mathcal{M}_{n-1}(\K)\to\K$ soit définie et satisfasse les propriétés (i) (linéarité par rapport à chaque colonne), (ii) (nullité s'il y a deux colonnes identiques) et (iii) ($\det(I_{n-1})=1$). Pour faciliter l'exposition, la preuve est d'abord faite pour $i=n$. Soit $A=(a_{i,j})$, notée aussi $A=(C_1\ \cdots\ C_n)$ où $C_j=\begin{pmatrix}a_{1,j}\\\vdots\\a_{n,j}\end{pmatrix}$ est la $j$-ème colonne de $A$. On note $\bar C_j=\begin{pmatrix}a_{1,j}\\\vdots\\a_{n-1,j}\end{pmatrix}$ la colonne à $n-1$ éléments, égale à $C_j$ privée de son dernier coefficient.
+
+\textbf{Propriété (i).} Il s'agit de vérifier que l'application
+\[
+A\mapsto\det A=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{n,2}+\cdots+(-1)^{n+n}a_{n,n}\det A_{n,n}
+\]
+est linéaire par rapport à chaque colonne. Prouvons-le pour la dernière colonne, c'est-à-dire
+\[
+\det(C_1,\ldots,C_{n-1},\lambda C'_n+\mu C''_n)=\lambda\det(C_1,\ldots,C_{n-1},C'_n)+\mu\det(C_1,\ldots,C_{n-1},C''_n).
+\]
+Notons $A,A',A''$ les matrices $(C_1\ \cdots\ C_{n-1}\ \lambda C'_n+\mu C''_n)$, $(C_1\ \cdots\ C_{n-1}\ C'_n)$ et $(C_1\ \cdots\ C_{n-1}\ C''_n)$, et $A_{n,j}$, $A'_{n,j}$, $A''_{n,j}$ les sous-matrices extraites en enlevant la $n$-ème ligne et la $j$-ème colonne. En comparant les matrices, on constate que $a'_{n,j}=a''_{n,j}=a_{n,j}$ si $j<n$, tandis que $a_{n,n}=\lambda a'_{n,n}+\mu a''_{n,n}$. De même, $A'_{n,n}=A''_{n,n}=A_{n,n}=(\bar C_1\ \cdots\ \bar C_{n-1})$ puisque la $n$-ème colonne est enlevée. Par contre, pour $j<n$, $A_{n,j}$, $A'_{n,j}$, $A''_{n,j}$ ont leurs $n-2$ premières colonnes identiques et diffèrent par la dernière. Comme ce sont des déterminants de taille $n-1$, on peut utiliser l'hypothèse de récurrence :
+\[
+\begin{aligned}
+\det A_{n,j}&=\det(\bar C_1,\ldots,\bar C_{j-1},\bar C_{j+1},\ldots,\bar C_{n-1},\lambda\bar C'_n+\mu\bar C''_n)\\
+&=\lambda\det(\bar C_1,\ldots,\bar C_{j-1},\bar C_{j+1},\ldots,\bar C_{n-1},\bar C'_n)\\
+&\quad+\mu\det(\bar C_1,\ldots,\bar C_{j-1},\bar C_{j+1},\ldots,\bar C_{n-1},\bar C''_n)\\
+&=\lambda\det A'_{n,j}+\mu\det A''_{n,j}.
+\end{aligned}
+\]
+Finalement, en mettant de côté dans la somme le $n$-ème terme :
+\[
+\begin{aligned}
+\det A&=(-1)^{n+1}a_{n,1}\det A_{n,1}+(-1)^{n+2}a_{n,2}\det A_{n,2}+\cdots+(-1)^{n+n}a_{n,n}\det A_{n,n}\\
+&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}\det A_{n,j}\Bigr)+(-1)^{2n}a_{n,n}\det A_{n,n}\\
+&=\Bigl(\sum_{j=1}^{n-1}(-1)^{n+j}a_{n,j}(\lambda\det A'_{n,j}+\mu\det A''_{n,j})\Bigr)+(-1)^{2n}(\lambda a'_{n,n}+\mu a''_{n,n})\det A_{n,n}\\
+&=\lambda\sum_{j=1}^{n}(-1)^{n+j}a'_{n,j}\det A'_{n,j}+\mu\sum_{j=1}^{n}(-1)^{n+j}a''_{n,j}\det A''_{n,j}\\
+&=\lambda\det A'+\mu\det A''.
+\end{aligned}
+\]
+La démonstration est similaire pour les autres colonnes (on peut aussi utiliser la propriété (ii) ci-dessous). En effet, soit $k<n$ et $C_k=\lambda C'_k+\mu C''_k$ ; notons $A'$ et $A''$ les matrices obtenues en remplaçant $C_k$ par $C'_k$, respectivement $C''_k$. Pour $j\neq k$, on a $a_{n,j}=a'_{n,j}=a''_{n,j}$ et la matrice $A_{n,j}$ contient la colonne $\bar C_k=\lambda\bar C'_k+\mu\bar C''_k$, donc par hypothèse de récurrence $\det A_{n,j}=\lambda\det A'_{n,j}+\mu\det A''_{n,j}$. Pour $j=k$, on a $a_{n,k}=\lambda a'_{n,k}+\mu a''_{n,k}$ et $A_{n,k}=A'_{n,k}=A''_{n,k}$. Par suite,
+\[
+\begin{aligned}
+\det A={}&\sum_{j\neq k}(-1)^{n+j}a_{n,j}(\lambda\det A'_{n,j}+\mu\det A''_{n,j})+(-1)^{n+k}(\lambda a'_{n,k}+\mu a''_{n,k})\det A_{n,k}\\
+={}&\lambda\det A'+\mu\det A''.
+\end{aligned}
+\]
+\etapeajoutee
+
+\textbf{Propriété (ii).} Supposons que $C_r=C_s$ avec $r<s$. Si $k$ est différent de $r$ et de $s$, la matrice $A_{n,k}$ possède encore deux colonnes identiques $\bar C_r$ et $\bar C_s$. Par hypothèse de récurrence, $\det A_{n,k}=0$. Par conséquent,
+\[
+\det A=(-1)^{n+r}\det A_{n,r}+(-1)^{n+s}\det A_{n,s}.
+\]
+Or $A_{n,r}$ et $A_{n,s}$ possèdent toutes les deux les mêmes colonnes : $A_{n,r}=(\bar C_1\ \cdots\ \bar C_{r-1}\ \bar C_{r+1}\ \cdots\ \bar C_s\ \cdots\ \bar C_n)$ et $A_{n,s}=(\bar C_1\ \cdots\ \bar C_r\ \cdots\ \bar C_{s-1}\ \bar C_{s+1}\ \cdots\ \bar C_n)$, car $\bar C_r=\bar C_s$. Pour passer de $A_{n,s}$ à $A_{n,r}$, il faut faire $s-r-1$ échanges successifs de colonnes $\bar C_j\longleftrightarrow\bar C_{j+1}$, qui par hypothèse de récurrence (et \ref{e:R10}) changent le signe par $(-1)^{s-r-1}$ : $\det A_{n,s}=(-1)^{s-r-1}\det A_{n,r}$. On conclut immédiatement que
+\[
+\det A=\bigl((-1)^{n+r}+(-1)^{n+2s-r-1}\bigr)\det A_{n,r}=0.
+\]
+La fonction étant linéaire par rapport à chaque colonne et nulle quand deux colonnes sont identiques, elle est antisymétrique par \ref{e:R10}. \etapeajoutee
+
+\textbf{Propriété (iii).} Si l'on considère pour $A$ la matrice identité $I_n$, ses coefficients $a_{i,j}$ vérifient $a_{i,j}=1$ si $i=j$ et $a_{i,j}=0$ si $i\neq j$. Donc $\det I_n=(-1)^{n+n}\det A_{n,n}$. Or la matrice $A_{n,n}$, obtenue à partir de l'identité en supprimant la dernière ligne et la dernière colonne, est la matrice identité de taille $(n-1)\times(n-1)$. Par hypothèse de récurrence, $\det I_{n-1}=1$. On en déduit $\det I_n=1$.
+
+\textbf{Cas d'une ligne $i$ quelconque.} Soit $i\in\intn{1}{n}$ et $\det A=\sum_{j=1}^{n}(-1)^{i+j}a_{i,j}\det A_{i,j}$ ; notons $\bar C_j$ la colonne $C_j$ privée de son $i$-ème coefficient.
+\begin{itemize}
+\item (i) Soit $k\in\intn{1}{n}$ et $C_k=\lambda C'_k+\mu C''_k$. Pour $j\neq k$, $a_{i,j}$ est inchangé et $\det A_{i,j}=\lambda\det A'_{i,j}+\mu\det A''_{i,j}$ par hypothèse de récurrence ; pour $j=k$, $a_{i,k}=\lambda a'_{i,k}+\mu a''_{i,k}$ et $A_{i,k}=A'_{i,k}=A''_{i,k}$. En sommant, $\det A=\lambda\det A'+\mu\det A''$.
+\item (ii) Si $C_r=C_s$ avec $r<s$, alors $\det A_{i,k}=0$ pour $k\notin\{r,s\}$, $a_{i,r}=a_{i,s}$ et $\det A_{i,s}=(-1)^{s-r-1}\det A_{i,r}$. Donc
+\[
+\det A=\bigl((-1)^{i+r}+(-1)^{i+s}(-1)^{s-r-1}\bigr)a_{i,r}\det A_{i,r}=0.
+\]
+\item (iii) Pour $A=I_n$, seul le terme $j=i$ est non nul : $\det I_n=(-1)^{2i}\det A_{i,i}=\det I_{n-1}=1$.
+\end{itemize}
+\etapeajoutee
+
+\textbf{Conclusion.} Le principe de récurrence termine la preuve du théorème d'existence du déterminant.
+\finpreuve
+
+% [R22]
+\preuve{Proposition~\ref{e:R22}}{R22}
+\textbf{Première preuve.} Posons $f:\begin{pmatrix}a&c\\b&d\end{pmatrix}\mapsto ad-bc$.
+\begin{itemize}
+\item Soit $A=\begin{pmatrix}a&c\\b&d\end{pmatrix}$ et $A'=\begin{pmatrix}a'&c\\b'&d\end{pmatrix}$. Soit $(\lambda,\mu)\in\K^2$. Alors
+\[
+\begin{aligned}
+f(\lambda A+\mu A')&=(\lambda a+\mu a')d-(\lambda b+\mu b')c\\
+&=\lambda(ad-bc)+\mu(a'd-b'c)=\lambda f(A)+\mu f(A').
+\end{aligned}
+\]
+Cela montre que $f$ est linéaire par rapport à la première colonne. On montre de même la linéarité par rapport à la seconde colonne : en remplaçant la colonne $\binom{c}{d}$ par $\lambda\binom{c}{d}+\mu\binom{c'}{d'}$, on obtient
+\[
+a(\lambda d+\mu d')-b(\lambda c+\mu c')=\lambda(ad-bc)+\mu(ad'-bc').
+\]
+\etapeajoutee
+\item Soit $A=\begin{pmatrix}a&c\\b&d\end{pmatrix}$ et $A'=\begin{pmatrix}c&a\\d&b\end{pmatrix}$. Alors $f(A')=cb-da=-(ad-bc)=-f(A)$, ce qui montre que $f$ est antisymétrique par rapport aux colonnes.
+\item Enfin, $f(I_2)=1\times1-0\times0=1$.
+\end{itemize}
+D'après le théorème~\ref{e:R8}, pour tout $A\in\mathcal{M}_2(\K)$, $f(A)=\det A$.
+
+% [R22]
+\textbf{Deuxième preuve.} Soit $E$ un $\K$-espace vectoriel de dimension $2$, de base $\mathcal{B}$, et $\vec u,\vec v\in E$ de coordonnées respectives $(x_1,x_2)$ et $(y_1,y_2)$ dans $\mathcal{B}$. On montre que
+\[
+\det_{\mathcal{B}}(\vec u,\vec v)=x_1y_2-x_2y_1,\quad\text{quantité que l'on note aussi}\quad\begin{vmatrix}x_1&y_1\\x_2&y_2\end{vmatrix}.
+\]
+On a (\ref{e:R247}) $\det_{\mathcal{B}}(\vec u,\vec v)=\sum_{\sigma\in S_2}\varepsilon(\sigma)x_{\sigma(1)}y_{\sigma(2)}$. Or $S_2=\{\mathrm{Id},(1\,2)\}$, donc
+\[
+\det_{\mathcal{B}}(\vec u,\vec v)=\underbrace{x_1y_2}_{\mathrm{Id}}-\underbrace{x_2y_1}_{(1\,2)}.
+\]
+\finpreuve
+
+% [R26]
+\preuve{Proposition~\ref{e:R26}}{R26}
+\textbf{Première preuve.} Posons, pour $A\in\mathcal{M}_3(\K)$,
+\[
+\begin{aligned}
+f(A)={}&a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3}\\
+&-a_{3,1}a_{2,2}a_{1,3}-a_{1,1}a_{3,2}a_{2,3}-a_{2,1}a_{1,2}a_{3,3}.
+\end{aligned}
+\]
+\begin{itemize}
+\item Soit $A\in\mathcal{M}_3(\K)$ et $A'\in\mathcal{M}_3(\K)$ obtenue en remplaçant la première colonne de $A$ par la colonne $\begin{pmatrix}a'_{1,1}\\a'_{2,1}\\a'_{3,1}\end{pmatrix}$. Soit $(\lambda,\mu)\in\K^2$. Alors
+\[
+\begin{aligned}
+f(\lambda A+\mu A')={}&(\lambda a_{1,1}+\mu a'_{1,1})a_{2,2}a_{3,3}+(\lambda a_{2,1}+\mu a'_{2,1})a_{3,2}a_{1,3}\\
+&+(\lambda a_{3,1}+\mu a'_{3,1})a_{1,2}a_{2,3}-(\lambda a_{3,1}+\mu a'_{3,1})a_{2,2}a_{1,3}\\
+&-(\lambda a_{1,1}+\mu a'_{1,1})a_{3,2}a_{2,3}-(\lambda a_{2,1}+\mu a'_{2,1})a_{1,2}a_{3,3}\\
+={}&\lambda f(A)+\mu f(A').
+\end{aligned}
+\]
+Cela montre que $f$ est linéaire par rapport à la première colonne. On montre de même la linéarité par rapport aux deux autres colonnes : chacun des six produits contient exactement un coefficient de la deuxième colonne et un de la troisième. Pour la deuxième, en remplaçant $a_{i,2}$ par $\lambda a_{i,2}+\mu a'_{i,2}$, les facteurs concernés sont $a_{2,2}$ (termes 1 et 4), $a_{3,2}$ (termes 2 et 5), $a_{1,2}$ (termes 3 et 6) ; en développant chaque produit, on obtient $\lambda$ fois la somme avec les $a_{i,2}$ plus $\mu$ fois la somme avec les $a'_{i,2}$. Pour la troisième, il en va ainsi avec les facteurs $a_{3,3}$ (termes 1 et 6), $a_{1,3}$ (termes 2 et 4), $a_{2,3}$ (termes 3 et 5). \etapeajoutee
+\item Soit $A\in\mathcal{M}_3(\K)$ et $A'$ obtenue en échangeant les deux premières colonnes de $A$. Alors
+\[
+\begin{aligned}
+f(A')={}&a_{1,2}a_{2,1}a_{3,3}+a_{2,2}a_{3,1}a_{1,3}+a_{3,2}a_{1,1}a_{2,3}\\
+&-a_{3,2}a_{2,1}a_{1,3}-a_{1,2}a_{3,1}a_{2,3}-a_{2,2}a_{1,1}a_{3,3}\\
+={}&-f(A),
+\end{aligned}
+\]
+ce qui montre que $f$ est antisymétrique par rapport aux deux premières colonnes. On démontre de même que $f$ est antisymétrique par rapport aux colonnes. En échangeant les colonnes $1$ et $3$ :
+\[
+\begin{aligned}
+f(A')={}&a_{1,3}a_{2,2}a_{3,1}+a_{2,3}a_{3,2}a_{1,1}+a_{3,3}a_{1,2}a_{2,1}\\
+&-a_{3,3}a_{2,2}a_{1,1}-a_{1,3}a_{3,2}a_{2,1}-a_{2,3}a_{1,2}a_{3,1}=-f(A).
+\end{aligned}
+\]
+En échangeant les colonnes $2$ et $3$ :
+\[
+\begin{aligned}
+f(A')={}&a_{1,1}a_{2,3}a_{3,2}+a_{2,1}a_{3,3}a_{1,2}+a_{3,1}a_{1,3}a_{2,2}\\
+&-a_{3,1}a_{2,3}a_{1,2}-a_{1,1}a_{3,3}a_{2,2}-a_{2,1}a_{1,3}a_{3,2}=-f(A).
+\end{aligned}
+\]
+\etapeajoutee
+\item Enfin, on a directement $f(I_3)=1$.
+\end{itemize}
+D'après le théorème~\ref{e:R8}, pour tout $A\in\mathcal{M}_3(\K)$, $f(A)=\det A$.
+
+% [R26]
+\textbf{Deuxième preuve.} Soit $E$ un $\K$-espace vectoriel de dimension $3$, de base $\mathcal{B}$, et $\vec u,\vec v,\vec w\in E$ de coordonnées respectives $(x_1,x_2,x_3)$, $(y_1,y_2,y_3)$ et $(z_1,z_2,z_3)$ dans $\mathcal{B}$. On montre que
+\[
+\det_{\mathcal{B}}(\vec u,\vec v,\vec w)=\underbrace{(x_1y_2z_3+x_2y_3z_1+x_3y_1z_2)}_{\text{diagonales descendantes}}-\underbrace{(x_3y_2z_1+x_2y_1z_3+x_1y_3z_2)}_{\text{diagonales montantes}}
+\]
+(règle de Sarrus), quantité que l'on note aussi $\begin{vmatrix}x_1&y_1&z_1\\x_2&y_2&z_2\\x_3&y_3&z_3\end{vmatrix}$. On a (\ref{e:R247}) $\det_{\mathcal{B}}(\vec u,\vec v,\vec w)=\sum_{\sigma\in S_3}\varepsilon(\sigma)x_{\sigma(1)}y_{\sigma(2)}z_{\sigma(3)}$. Or $S_3=\{\mathrm{Id},(1\,2\,3),(1\,3\,2),(1\,3),(1\,2),(2\,3)\}$, donc
+\[
+\det_{\mathcal{B}}(\vec u,\vec v,\vec w)=\underbrace{x_1y_2z_3}_{\mathrm{Id}}+\underbrace{x_2y_3z_1}_{(123)}+\underbrace{x_3y_1z_2}_{(132)}-\underbrace{x_3y_2z_1}_{(13)}-\underbrace{x_2y_1z_3}_{(12)}-\underbrace{x_1y_3z_2}_{(23)}.
+\]
+\finpreuve
+
+% [R33]
+\preuve{Théorème~\ref{e:R33}}{R33}
+Si $\vec u=x\vec\imath+y\vec\jmath$ et $\vec v=x'\vec\imath+y'\vec\jmath$, alors, par le théorème~\ref{e:R32} :
+\[
+\begin{aligned}
+\det(\vec u,\vec v)&=\det(x\vec\imath+y\vec\jmath,\,x'\vec\imath+y'\vec\jmath)\\
+&=x\det(\vec\imath,\,x'\vec\imath+y'\vec\jmath)+y\det(\vec\jmath,\,x'\vec\imath+y'\vec\jmath)\\
+&=xx'\det(\vec\imath,\vec\imath)+xy'\det(\vec\imath,\vec\jmath)+yx'\det(\vec\jmath,\vec\imath)+yy'\det(\vec\jmath,\vec\jmath)\\
+&=(xy'-yx')\det(\vec\imath,\vec\jmath)=xy'-yx'.
+\end{aligned}
+\]
+\finpreuve
+
+% [R35]
+\preuve{Proposition~\ref{e:R35}}{R35}
+\textbf{Première preuve.} Dans la suite, on note $v_1=\vec u$ et $v_2=\vec v$, comme sur les figures. Le résultat est vrai si $v_1=\binom{a}{0}$ et $v_2=\binom{0}{d}$. En effet, on a alors affaire à un rectangle de côtés $\lvert a\rvert$ et $\lvert d\rvert$, donc d'aire $\lvert ad\rvert$, alors que le déterminant de la matrice $\begin{pmatrix}a&0\\0&d\end{pmatrix}$ vaut $ad$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-5-p3-2.jpg}\\ \textit{Rectangle de côtés $a$ et $d$ sur les axes.}\end{center}
+Si les vecteurs $v_1$ et $v_2$ sont colinéaires, alors le parallélogramme est aplati, donc d'aire nulle ; on calcule facilement que lorsque deux vecteurs sont colinéaires, leur déterminant est nul.
+
+Dans la suite, on suppose que les vecteurs ne sont pas colinéaires. Notons $v_1=\binom{a}{c}$ et $v_2=\binom{b}{d}$. Si $a\neq0$, alors $v'_2=v_2-\frac{b}{a}v_1$ est un vecteur vertical : $v'_2=\binom{0}{d-\frac{b}{a}c}$. L'opération de remplacer $v_2$ par $v'_2$ ne change pas l'aire du parallélogramme (c'est comme si on avait coupé le triangle vert et qu'on l'avait collé à la place du triangle bleu).
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-5-p3-3.jpg}\\ \textit{Découpage : $v_2$ est remplacé par $v'_2$, vertical.}\end{center}
+Cette opération ne change pas non plus le déterminant, car on a toujours
+\[
+\det(v_1,v'_2)=\det\begin{pmatrix}a&0\\c&d-\frac{b}{a}c\end{pmatrix}=ad-bc=\det(v_1,v_2).
+\]
+On pose alors $v'_1=\binom{a}{0}$ : c'est un vecteur horizontal. Encore une fois, l'opération de remplacer $v_1$ par $v'_1$ ne change ni l'aire des parallélogrammes ni le déterminant, car
+\[
+\det(v'_1,v'_2)=\det\begin{pmatrix}a&0\\0&d-\frac{b}{a}c\end{pmatrix}=ad-bc=\det(v_1,v_2).
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-5-p4-1.jpg}\\ \textit{$v_1$ est remplacé par $v'_1$, horizontal : on obtient un rectangle.}\end{center}
+On s'est donc ramené au premier cas d'un rectangle aux côtés parallèles aux axes, pour lequel le résultat est déjà acquis.
+
+Si $a=0$, alors $v_1=\binom{0}{c}$ et, les vecteurs n'étant pas colinéaires, $c\neq0$ et $b\neq0$. Le vecteur $v'_2=v_2-\frac{d}{c}v_1=\binom{b}{0}$ est horizontal, et le remplacement de $v_2$ par $v'_2$ ne change pas l'aire. Le parallélogramme obtenu est un rectangle de côtés $\lvert c\rvert$ et $\lvert b\rvert$, d'aire $\lvert bc\rvert$. Or $\det(v_1,v'_2)=\begin{vmatrix}0&b\\c&0\end{vmatrix}=-bc=\det(v_1,v_2)$. \etapeajoutee
+
+% [R36]
+\textbf{Deuxième preuve} (par les affixes). On considère un parallélogramme $ABCD$ du plan $\R^2$, muni de sa base canonique $\mathcal{B}=(e_1,e_2)$. On écrit sous forme trigonométrique les affixes des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AD}$ :
+\[
+z_{\overrightarrow{AB}}=re^{i\theta}\qquad\text{et}\qquad z_{\overrightarrow{AD}}=r'e^{i\theta'},
+\]
+de sorte que $\overrightarrow{AB}=r\cos(\theta)e_1+r\sin(\theta)e_2$ et $\overrightarrow{AD}=r'\cos(\theta')e_1+r'\sin(\theta')e_2$. L'aire géométrique du parallélogramme $ABCD$ est alors donnée par $rr'\lvert\sin(\theta'-\theta)\rvert$. De plus,
+\[
+\begin{aligned}
+\det_{\mathcal{B}}(\overrightarrow{AB},\overrightarrow{AD})&=\begin{vmatrix}r\cos\theta&r'\cos\theta'\\r\sin\theta&r'\sin\theta'\end{vmatrix}\\
+&=rr'(\cos\theta\sin\theta'-\sin\theta\cos\theta')\\
+&=rr'\sin(\theta'-\theta).
+\end{aligned}
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/determinants-10-p13-1.jpg}\\ \textit{Parallélogramme $ABCD$, angles $\theta$ et $\theta'$, hauteur $r'\sin(\theta'-\theta)$.}\end{center}
+Ce réel est appelé \textbf{aire orientée} du parallélogramme $ABCD$.
+\finpreuve
+
+% [R40]
+\preuve{Théorème~\ref{e:R40}}{R40}
+Dans la base orthonormée directe $(\vec\imath,\vec\jmath,\vec k)$, le produit vectoriel $\vec u\wedge\vec v$ a pour coordonnées $(yz'-zy',\;zx'-xz',\;xy'-yx')$. Donc, d'après la définition~\ref{e:R38},
+\[
+\begin{aligned}
+\det(\vec u,\vec v,\vec w)&=(\vec u\wedge\vec v)\cdot\vec w\\
+&=x''(yz'-zy')+y''(zx'-xz')+z''(xy'-yx')\\
+&=xy'z''+x'y''z+x''yz'-x''y'z-y''z'x-z''x'y.
+\end{aligned}
+\]
+\etapeajoutee
+\finpreuve
+
+% [R41]
+\preuve{Propriété~\ref{e:R41} (volume du parallélépipède)}{R41}
+Le cas tridimensionnel se traite de façon analogue à celui de l'aire (\ref{e:R35}). Dans la suite, on note $v_1,v_2,v_3$ les trois vecteurs et $M$ la matrice de leurs coordonnées.
+
+Si les vecteurs sont coplanaires, le parallélépipède est aplati, de volume nul, et $\det(v_1,v_2,v_3)=0$ (\ref{e:R39}).
+
+Sinon, $\det(v_1,v_2,v_3)\neq0$. Remplacer un vecteur $v_j$ par $v_j+\lambda v_k$ (avec $k\neq j$) ne change ni le volume (même découpage que dans le plan) ni le déterminant (par linéarité et nullité lorsque deux vecteurs sont égaux, \ref{e:R47}). On effectue de telles opérations.
+\begin{itemize}
+\item La première ligne de $M$ n'est pas nulle. Si la première coordonnée de $v_1$ est nulle, on ajoute à $v_1$ un vecteur dont la première coordonnée ne l'est pas. On retranche ensuite à $v_2$ et $v_3$ des multiples de $v_1$ pour annuler leur première coordonnée.
+\item L'un de $v_2$, $v_3$ a alors une deuxième coordonnée non nulle (sinon ils seraient colinéaires). Si c'est nécessaire, on ajoute $v_3$ à $v_2$ pour que ce soit $v_2$, puis on retranche à $v_3$ un multiple de $v_2$ pour annuler sa deuxième coordonnée.
+\item La matrice est alors triangulaire inférieure, et sa diagonale $(\alpha,\beta,\gamma)$ ne contient pas de zéro (la famille reste libre). En retranchant des multiples de $v_3$ à $v_2$ et $v_1$, puis des multiples de $v_2$ à $v_1$, on obtient la matrice $\operatorname{diag}(\alpha,\beta,\gamma)$.
+\end{itemize}
+On obtient un pavé de côtés $\lvert\alpha\rvert,\lvert\beta\rvert,\lvert\gamma\rvert$, de volume $\lvert\alpha\beta\gamma\rvert$, et le déterminant vaut $\alpha\beta\gamma$ (\ref{e:R17}). Donc le volume est la valeur absolue du déterminant. \etapeajoutee
+\finpreuve

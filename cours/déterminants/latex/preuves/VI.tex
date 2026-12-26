@@ -1,0 +1,302 @@
+\partieannexe{VI}{Formes multilinéaires alternées et déterminant}
+
+% [R232]
+\preuve{Proposition~\ref{e:R232}}{R232}
+Soient $u$ et $v$ des vecteurs de $E$. Il existe des familles de scalaires $(a_i)_{1\leqslant i\leqslant n}$ et $(b_i)_{1\leqslant i\leqslant n}$ telles que $u=\sum_{i=1}^{n}a_ie_i$ et $v=\sum_{i=1}^{n}b_ie_i$. Alors :
+\[\begin{aligned}\varphi(u,v)&=\varphi\Bigl(\sum_{k=1}^{n}a_ke_k,\sum_{\ell=1}^{n}b_\ell e_\ell\Bigr)\\&=\sum_{k=1}^{n}a_k\,\varphi\Bigl(e_k,\sum_{\ell=1}^{n}b_\ell e_\ell\Bigr)\\&=\sum_{k=1}^{n}a_k\Bigl(\sum_{\ell=1}^{n}b_\ell\,\varphi(e_k,e_\ell)\Bigr)=\sum_{k=1}^{n}\sum_{\ell=1}^{n}a_kb_\ell\,\varphi(e_k,e_\ell).\end{aligned}\]
+\finpreuve
+
+% [R234]
+\preuve{Proposition~\ref{e:R234}}{R234}
+Vérifions cette formule par récurrence sur $p$.
+\begin{itemize}
+\item Soit $\varphi$ une forme $1$-linéaire sur $E$, c'est-à-dire une forme linéaire sur $E$. Si $u_1=\sum_{i=1}^{n}a_{i,1}e_i$, on a $\varphi(u_1)=\sum_{i=1}^{n}a_{i,1}\varphi(e_i)$, ce qui démontre la relation pour $p=1$.
+\item Supposons la formule vérifiée au rang $p-1$, avec $p\geqslant 2$. Soient $\varphi$ une forme $p$-linéaire sur $E$ et $u_1,\ldots,u_p$ des vecteurs de $E$, que l'on décompose dans la base $\mathcal{B}$ :
+\[\forall j\in\intn{1}{p}\qquad u_j=\sum_{i=1}^{n}a_{i,j}e_i.\]
+La linéarité de l'application $x\mapsto\varphi(u_1,\ldots,u_{p-1},x)$ implique
+\[\varphi(u_1,\ldots,u_p)=\sum_{i_p=1}^{n}a_{i_p,p}\,\varphi(u_1,\ldots,u_{p-1},e_{i_p}).\qquad(*)\]
+Pour tout entier $i_p\in\intn{1}{n}$, l'application $(x_1,\ldots,x_{p-1})\mapsto\varphi(x_1,\ldots,x_{p-1},e_{i_p})$ est une application $(p-1)$-linéaire et l'hypothèse de récurrence donne alors
+\[\varphi(u_1,\ldots,u_{p-1},e_{i_p})=\sum_{1\leqslant i_1,\ldots,i_{p-1}\leqslant n}a_{i_1,1}\cdots a_{i_{p-1},p-1}\,\varphi(e_{i_1},\ldots,e_{i_p}),\]
+ce qui, en remplaçant dans l'égalité $(*)$, donne
+\[\varphi(u_1,\ldots,u_p)=\sum_{i_p=1}^{n}a_{i_p,p}\Bigl(\sum_{1\leqslant i_1,\ldots,i_{p-1}\leqslant n}a_{i_1,1}\cdots a_{i_{p-1},p-1}\,\varphi(e_{i_1},\ldots,e_{i_p})\Bigr)\]
+et prouve la relation au rang $p$.
+\end{itemize}
+\finpreuve
+
+% [R237]
+\preuve{Proposition~\ref{e:R237}}{R237}
+Étant donnés $i$ et $j$ tels que $1\leqslant i<j\leqslant n$, fixons $u_1,\ldots,u_n$ dans $E$. L'application
+\[g:E^2\to\K,\qquad(x,y)\mapsto\varphi(u_1,\ldots,\underbrace{x}_{i\text{-ème}},\ldots,\underbrace{y}_{j\text{-ème}},\ldots,u_n)\]
+est une forme bilinéaire sur $E$ vérifiant, puisque $\varphi$ est alternée : $\forall x\in E\quad g(x,x)=0$.
+
+Montrons que $g(u_i,u_j)=-g(u_j,u_i)$. La bilinéarité de $g$ donne
+\[g(u_i+u_j,u_i+u_j)=g(u_i,u_i)+g(u_i,u_j)+g(u_j,u_i)+g(u_j,u_j),\]
+ce qui prouve le résultat, puisque
+\[g(u_i,u_i)=g(u_j,u_j)=g(u_i+u_j,u_i+u_j)=0.\]
+\finpreuve
+
+% [R238]
+\preuve{Réciproque : une forme antisymétrique est alternée}{R238}
+Soit $\varphi$ une forme $n$-linéaire antisymétrique. Soient $(u_1,\ldots,u_n)\in E^n$ et $1\leqslant i<j\leqslant n$ tels que $u_i=u_j$. Alors, par antisymétrie :
+\[\varphi(u_1,\ldots,\underbrace{u_i}_{i\text{-ème}},\ldots,\underbrace{u_j}_{j\text{-ème}},\ldots,u_n)=-\varphi(u_1,\ldots,\underbrace{u_j}_{i\text{-ème}},\ldots,\underbrace{u_i}_{j\text{-ème}},\ldots,u_n).\]
+Par ailleurs, puisque $u_i=u_j$ :
+\[\varphi(u_1,\ldots,\underbrace{u_i}_{i\text{-ème}},\ldots,\underbrace{u_j}_{j\text{-ème}},\ldots,u_n)=\varphi(u_1,\ldots,\underbrace{u_j}_{i\text{-ème}},\ldots,\underbrace{u_i}_{j\text{-ème}},\ldots,u_n).\]
+On en déduit que $\varphi(u_1,\ldots,u_i,\ldots,u_j,\ldots,u_n)=0$, ce qui prouve que $\varphi$ est alternée.
+\finpreuve
+
+% [R239]
+\preuve{Proposition~\ref{e:R239}}{R239}
+Comme la famille $(u_1,\ldots,u_n)$ est liée, il existe $i\in\intn{1}{n}$ tel que $u_i$ soit combinaison linéaire des autres vecteurs. En écrivant que $u_i=\sum_{k\neq i}\lambda_ku_k$, avec $\lambda_k\in\K$, on obtient par $n$-linéarité :
+\[\begin{aligned}\varphi(u_1,\ldots,u_n)&=\varphi\Bigl(u_1,\ldots,u_{i-1},\sum_{k\neq i}\lambda_ku_k,u_{i+1},\ldots,u_n\Bigr)\\&=\sum_{k\neq i}\lambda_k\,\varphi(u_1,\ldots,u_{i-1},u_k,u_{i+1},\ldots,u_n).\end{aligned}\]
+Pour tout $k\in\intn{1}{n}\setminus\{i\}$, la famille $(u_1,\ldots,u_{i-1},u_k,u_{i+1},\ldots,u_n)$ contient deux vecteurs égaux ; comme $\varphi$ est alternée, $\varphi(u_1,\ldots,u_{i-1},u_k,u_{i+1},\ldots,u_n)=0$. Donc $\varphi(u_1,\ldots,u_n)=0$.
+\finpreuve
+
+% [R240]
+\preuve{Corollaire~\ref{e:R240}}{R240}
+\textbf{Première preuve.}
+Soient $u_1,\ldots,u_n\in E$, $k\in\intn{1}{n}$ et $\lambda_1,\ldots,\lambda_{k-1},\lambda_{k+1},\ldots,\lambda_n\in\K$. Seule la $k$-ième variable est explicitée ci-après. Par $n$-linéarité :
+\[\varphi\Bigl(\ldots,u_k+\sum_{i\neq k}\lambda_iu_i,\ldots\Bigr)=\varphi(\ldots,u_k,\ldots)+\sum_{i\neq k}\lambda_i\,\varphi(\ldots,u_i,\ldots)=\varphi(\ldots,u_k,\ldots),\]
+car, dans chaque terme de la somme, $u_i$ figure deux fois.
+
+% [R240]
+\textbf{Deuxième preuve.}
+Si $x$ est une combinaison linéaire des vecteurs de la famille $(u_1,\ldots,u_{j-1},u_{j+1},\ldots,u_n)$, alors, d'après la proposition~\ref{e:R239} :
+\[\varphi(u_1,\ldots,u_{j-1},x,u_{j+1},\ldots,u_n)=0,\]
+et, par $n$-linéarité de $\varphi$ :
+\[\begin{aligned}\varphi(u_1,\ldots,u_{j-1},u_j+x,u_{j+1},\ldots,u_n)&=\varphi(u_1,\ldots,u_{j-1},u_j,u_{j+1},\ldots,u_n)\\&\quad+\varphi(u_1,\ldots,u_{j-1},x,u_{j+1},\ldots,u_n)\\&=\varphi(u_1,\ldots,u_{j-1},u_j,u_{j+1},\ldots,u_n).\end{aligned}\]
+\finpreuve
+
+% [R242]
+\preuve{Théorème~\ref{e:R242}}{R242}
+\textbf{Première preuve.}
+Soient $u_1,\ldots,u_n\in E$ et $\sigma\in S_n$. Si $\sigma$ est une transposition, le résultat est vrai par antisymétrie (proposition~\ref{e:R237}) :
+\[\varphi(u_{\sigma(1)},\ldots,u_{\sigma(n)})=-\varphi(u_1,\ldots,u_n)=\varepsilon(\sigma)\,\varphi(u_1,\ldots,u_n).\]
+Dans le cas général, $\sigma=\tau_1\cdots\tau_p$ pour certaines transpositions $\tau_1,\ldots,\tau_p$, donc :
+\[\begin{aligned}\varphi(u_{\sigma(1)},\ldots,u_{\sigma(n)})&=\varepsilon(\tau_p)\,\varphi(u_{\tau_1\cdots\tau_{p-1}(1)},\ldots,u_{\tau_1\cdots\tau_{p-1}(n)})\\&=\varepsilon(\tau_{p-1})\,\varepsilon(\tau_p)\,\varphi(u_{\tau_1\cdots\tau_{p-2}(1)},\ldots,u_{\tau_1\cdots\tau_{p-2}(n)})\\&=\varepsilon(\tau_1)\cdots\varepsilon(\tau_p)\,\varphi(u_1,\ldots,u_n)\\&=\varepsilon(\tau_1\cdots\tau_p)\,\varphi(u_1,\ldots,u_n)=\varepsilon(\sigma)\,\varphi(u_1,\ldots,u_n).\end{aligned}\]
+
+% [R242]
+\textbf{Deuxième preuve.}
+Puisque $\varphi$ est antisymétrique, pour toute transposition $\tau\in S_n$ et pour tout $(u_1,\ldots,u_n)\in E^n$, on a
+\[\varphi(u_{\tau(1)},\ldots,u_{\tau(n)})=-\varphi(u_1,\ldots,u_n)=\varepsilon(\tau)\,\varphi(u_1,\ldots,u_n).\]
+Soient $\sigma'\in S_n$, $\tau$ une transposition de $\intn{1}{n}$ et $(u_1,\ldots,u_n)\in E^n$. Pour tout $i\in\intn{1}{n}$, notons $v_i=u_{\sigma'(i)}$. Alors :
+\[\begin{aligned}\varphi(u_{\sigma'(1)},\ldots,u_{\sigma'(n)})&=\varphi(v_1,\ldots,v_n)\\&=-\varphi(v_{\tau(1)},\ldots,v_{\tau(n)})\\&=-\varphi(u_{\sigma'\tau(1)},\ldots,u_{\sigma'\tau(n)}).\end{aligned}\]
+On démontre ensuite le résultat par récurrence sur le nombre $p$ de facteurs apparaissant dans une décomposition de $\sigma$ en produit de transpositions. Pour $p=0$, $\sigma=\mathrm{Id}$ et le résultat est clair. Supposons-le vrai pour les produits de $p-1$ transpositions, avec $p\geqslant 1$, et soit $\sigma=\sigma'\tau$, où $\sigma'$ est un produit de $p-1$ transpositions et $\tau$ une transposition. Alors
+\[\varphi(u_{\sigma(1)},\ldots,u_{\sigma(n)})=-\varphi(u_{\sigma'(1)},\ldots,u_{\sigma'(n)})=-\varepsilon(\sigma')\,\varphi(u_1,\ldots,u_n)=\varepsilon(\sigma)\,\varphi(u_1,\ldots,u_n).\]
+\etapeajoutee
+\finpreuve
+
+% [R243]
+\preuve{Théorème~\ref{e:R243}}{R243}
+On a, pour tout $j\in\intn{1}{n}$, $u_j=\sum_{i=1}^{n}a_{i,j}e_i$. Par $n$-linéarité de $\varphi$ (proposition~\ref{e:R234}) :
+\[\varphi(u_1,\ldots,u_n)=\sum_{(i_1,\ldots,i_n)\in\intn{1}{n}^n}a_{i_1,1}\cdots a_{i_n,n}\,\varphi(e_{i_1},\ldots,e_{i_n}).\]
+Se donner un $n$-uplet $(i_1,\ldots,i_n)$ de $\intn{1}{n}^n$ revient à se donner une application $\sigma$ de $\intn{1}{n}$ dans lui-même, par la relation $\sigma(j)=i_j$. Donc
+\[\varphi(u_1,\ldots,u_n)=\sum_{\sigma\in\intn{1}{n}^{\intn{1}{n}}}a_{\sigma(1),1}\cdots a_{\sigma(n),n}\,\varphi(e_{\sigma(1)},\ldots,e_{\sigma(n)}).\]
+Lorsque $\sigma$ n'est pas bijective, la famille $(e_{\sigma(1)},\ldots,e_{\sigma(n)})$ possède au moins deux vecteurs égaux, et son image par la forme $n$-linéaire alternée $\varphi$ est nulle : on peut ne conserver que les $n$-listes d'éléments distincts, c'est-à-dire les permutations. Ainsi
+\[\varphi(u_1,\ldots,u_n)=\sum_{\sigma\in S_n}a_{\sigma(1),1}\cdots a_{\sigma(n),n}\,\varphi(e_{\sigma(1)},\ldots,e_{\sigma(n)}).\]
+Le théorème~\ref{e:R242} donne alors
+\[\varphi(u_1,\ldots,u_n)=\Bigl(\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}\cdots a_{\sigma(n),n}\Bigr)\varphi(e_1,\ldots,e_n).\]
+\finpreuve
+
+% [R244]
+\preuve{Théorème~\ref{e:R244}}{R244}
+\textbf{Première preuve.}
+Soit $(u_1,\ldots,u_n)\in E^n$. Il existe une famille de scalaires $(a_{i,j})_{1\leqslant i,j\leqslant n}$ telle que, pour tout $j\in\intn{1}{n}$, $u_j=\sum_{i=1}^{n}a_{i,j}e_i$.
+\begin{itemize}
+\item Notons $\varphi_0$ l'application de $E^n$ dans $\K$ définie par
+\[\varphi_0(u_1,\ldots,u_n)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}\cdots a_{\sigma(n),n}.\]
+Le théorème~\ref{e:R243} montre que toute forme $n$-linéaire alternée $\varphi$ est proportionnelle à $\varphi_0$, et plus précisément que
+\[\varphi=\varphi(e_1,\ldots,e_n)\,\varphi_0.\]
+En particulier, si $\varphi(e_1,\ldots,e_n)=1$, on a $\varphi=\varphi_0$, ce qui prouve l'unicité.
+\item Il reste à montrer que $\varphi_0$ est une forme $n$-linéaire alternée et qu'elle vérifie $\varphi_0(e_1,\ldots,e_n)=1$.
+\begin{itemize}
+\item L'expression de $\varphi_0$ prouve que c'est une forme $n$-linéaire.
+\item Montrons que si, pour $i\neq j$, on a $u_i=u_j$, alors $\varphi_0(u_1,\ldots,u_n)=0$. Notons $A_n$ l'ensemble des permutations de signature $1$. Soit $\tau=(i\,j)$. L'application $S_n\to S_n$, $\sigma\mapsto\sigma\tau$, est une involution. Sa restriction à $A_n$ est encore injective et définit une bijection de $A_n$ sur son image, qui est l'ensemble des permutations de signature $-1$. On peut donc écrire :
+\[\begin{aligned}\varphi_0(u_1,\ldots,u_n)&=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{k=1}^{n}a_{\sigma(k),k}\\&=\sum_{\substack{\sigma\in S_n\\\varepsilon(\sigma)=1}}\varepsilon(\sigma)\prod_{k=1}^{n}a_{\sigma(k),k}+\sum_{\substack{\sigma\in S_n\\\varepsilon(\sigma)=-1}}\varepsilon(\sigma)\prod_{k=1}^{n}a_{\sigma(k),k}\\&=\sum_{\sigma\in A_n}\prod_{k=1}^{n}a_{\sigma(k),k}-\sum_{\sigma\in A_n}\prod_{k=1}^{n}a_{\sigma\tau(k),k}.\end{aligned}\]
+Or, pour $\sigma\in S_n$ fixé, puisque $u_i=u_j$ :
+\[a_{\sigma\tau(i),i}=a_{\sigma(j),i}=a_{\sigma(j),j}\qquad\text{et}\qquad a_{\sigma\tau(j),j}=a_{\sigma(i),j}=a_{\sigma(i),i}.\]
+Par ailleurs, $a_{\sigma\tau(k),k}=a_{\sigma(k),k}$ pour $k\notin\{i,j\}$, donc
+\[\prod_{k=1}^{n}a_{\sigma\tau(k),k}=\prod_{k=1}^{n}a_{\sigma(k),k}\]
+et, par suite, $\varphi_0(u_1,\ldots,u_n)=0$.
+\item Enfin, vérifions que $\varphi_0(e_1,\ldots,e_n)=1$. Par définition de $\varphi_0$ :
+\[\varphi_0(e_1,\ldots,e_n)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,\delta_{\sigma(1),1}\cdots\delta_{\sigma(n),n},\]
+où $(\delta_{i,j})_{1\leqslant i,j\leqslant n}=I_n$ est la matrice de $(e_1,\ldots,e_n)$ dans la base $(e_1,\ldots,e_n)$. Dans cette somme :
+si $\sigma\neq\mathrm{Id}$, il existe $i\in\intn{1}{n}$ tel que $\sigma(i)\neq i$, donc $\delta_{\sigma(i),i}=0$ et le produit $\varepsilon(\sigma)\delta_{\sigma(1),1}\cdots\delta_{\sigma(n),n}$ est nul ;
+si $\sigma=\mathrm{Id}$, on a $\varepsilon(\sigma)\delta_{\sigma(1),1}\cdots\delta_{\sigma(n),n}=1$.
+Donc $\varphi_0(e_1,\ldots,e_n)=1$.
+\end{itemize}
+\end{itemize}
+
+% [R244]
+\textbf{Deuxième preuve} (existence). Posons, pour toute famille $(u_1,\ldots,u_n)$ de matrice $A=(a_{i,j})$ dans $\mathcal{B}$,
+\[{\det}_{\mathcal{B}}(u_1,\ldots,u_n)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}.\]
+\begin{itemize}
+\item Multilinéarité : soient $j\in\intn{1}{n}$, $\lambda\in\K$, et $u_j'$ un vecteur de coordonnées $(a'_{1,j},\ldots,a'_{n,j})$ dans $\mathcal{B}$. Les coordonnées de $\lambda u_j+u'_j$ sont les $\lambda a_{i,j}+a'_{i,j}$, et chaque produit contient exactement un facteur de la colonne $j$ :
+\[\begin{aligned}{\det}_{\mathcal{B}}(\ldots,\lambda u_j+u'_j,\ldots)&=\sum_{\sigma\in S_n}\varepsilon(\sigma)\bigl(\lambda a_{\sigma(j),j}+a'_{\sigma(j),j}\bigr)\prod_{i\neq j}a_{\sigma(i),i}\\&=\lambda\,{\det}_{\mathcal{B}}(\ldots,u_j,\ldots)+{\det}_{\mathcal{B}}(\ldots,u'_j,\ldots).\end{aligned}\]
+\etapeajoutee
+\item Caractère alterné : supposons que $u_u=u_v$ pour certains $u,v\in\intn{1}{n}$ distincts et posons $\tau=(u\,v)$. On effectue le changement d'indice $j=\tau(i)$ associé à la bijection $\tau$, puis le changement d'indice $\theta=\sigma\tau^{-1}$ associé à la bijection $\sigma\mapsto\sigma\tau^{-1}$ de $S_n$ sur lui-même :
+\[\begin{aligned}{\det}_{\mathcal{B}}(u_1,\ldots,u_n)&={\det}_{\mathcal{B}}(u_{\tau(1)},\ldots,u_{\tau(n)})=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),\tau(i)}\\&=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{\sigma\tau^{-1}(j),j}=\sum_{\theta\in S_n}\varepsilon(\theta\tau)\prod_{j=1}^{n}a_{\theta(j),j}\\&=\sum_{\theta\in S_n}\varepsilon(\theta)\,\varepsilon(\tau)\prod_{j=1}^{n}a_{\theta(j),j}=-\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}\\&=-{\det}_{\mathcal{B}}(u_1,\ldots,u_n),\end{aligned}\]
+donc $\det_{\mathcal{B}}(u_1,\ldots,u_n)=0$, car $2\neq0$ dans $\K$.
+\item Calcul de $\det_{\mathcal{B}}(\mathcal{B})$ : comme $\mathrm{Mat}_{\mathcal{B}}(\mathcal{B})=I_n=(b_{i,j})$, pour tout $\sigma\in S_n\setminus\{\mathrm{Id}\}$, $\prod_{i=1}^{n}b_{\sigma(i),i}=0$, car l'un au moins des facteurs est nul. Par conséquent :
+\[{\det}_{\mathcal{B}}(\mathcal{B})=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}b_{\sigma(i),i}=\varepsilon(\mathrm{Id})\prod_{i=1}^{n}b_{\mathrm{Id}(i),i}=1.\]
+\end{itemize}
+\finpreuve
+
+% [R245]
+\preuve{Théorème~\ref{e:R245}}{R245}
+D'après le théorème~\ref{e:R243}, pour toute famille $(u_1,\ldots,u_n)$ de vecteurs de $E$ de matrice $A$ dans $\mathcal{B}=(e_1,\ldots,e_n)$ :
+\[\varphi(u_1,\ldots,u_n)=\Bigl(\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}\Bigr)\varphi(e_1,\ldots,e_n).\]
+Le facteur entre parenthèses est $\det_{\mathcal{B}}(u_1,\ldots,u_n)$.
+\finpreuve
+
+% [R247]
+\preuve{Proposition~\ref{e:R247}}{R247}
+(i) On a $\det_{\mathcal{B}}(u_1,u_2)=\sum_{\sigma\in S_2}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}$, or $S_2=\{\mathrm{Id},(1\,2)\}$, donc
+\[{\det}_{\mathcal{B}}(u_1,u_2)=\underbrace{a_{1,1}a_{2,2}}_{\mathrm{Id}}-\underbrace{a_{2,1}a_{1,2}}_{(1\,2)}.\]
+
+(ii) On a $\det_{\mathcal{B}}(u_1,u_2,u_3)=\sum_{\sigma\in S_3}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}a_{\sigma(3),3}$, or $S_3=\{\mathrm{Id},(1\,2\,3),(1\,3\,2),(1\,3),(1\,2),(2\,3)\}$, donc
+\[\begin{aligned}{\det}_{\mathcal{B}}(u_1,u_2,u_3)={}&\underbrace{a_{1,1}a_{2,2}a_{3,3}}_{\mathrm{Id}}+\underbrace{a_{2,1}a_{3,2}a_{1,3}}_{(1\,2\,3)}+\underbrace{a_{3,1}a_{1,2}a_{2,3}}_{(1\,3\,2)}\\&-\underbrace{a_{3,1}a_{2,2}a_{1,3}}_{(1\,3)}-\underbrace{a_{2,1}a_{1,2}a_{3,3}}_{(1\,2)}-\underbrace{a_{1,1}a_{3,2}a_{2,3}}_{(2\,3)}.\end{aligned}\]
+\finpreuve
+
+% [R250]
+\preuve{Théorème~\ref{e:R250}}{R250}
+Les colonnes de $\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})$ sont exactement les coordonnées des vecteurs de $\mathcal{F}$ dans $\mathcal{B}$, et les deux déterminants sont définis par la même formule.
+\finpreuve
+
+% [R253]
+\preuve{Propriété~\ref{e:R17} (démonstration hors programme PTSI et PT)}{R253}
+Soit $D$ la matrice diagonale d'éléments diagonaux $\lambda_1,\ldots,\lambda_n$. Si l'on note $\mathcal{B}=(e_1,\ldots,e_n)$ la base canonique de $\K^n$, $D$ est la matrice de la famille $(\lambda_1e_1,\ldots,\lambda_ne_n)$ par rapport à la base $\mathcal{B}$ et l'on a donc
+\[\det(D)={\det}_{\mathcal{B}}(\lambda_1e_1,\ldots,\lambda_ne_n)=\Bigl(\prod_{i=1}^{n}\lambda_i\Bigr){\det}_{\mathcal{B}}(e_1,\ldots,e_n)=\prod_{i=1}^{n}\lambda_i.\]
+En particulier, $\det(I_n)=1$.
+\finpreuve
+
+% [R254]
+\preuve{Proposition~\ref{e:R254}}{R254}
+La formule
+\[\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n),n}\]
+montre que $A\mapsto\det(A)$ permet de définir une forme $n$-linéaire sur l'espace vectoriel des matrices lignes, puisque dans chacun des produits ci-dessus intervient un et un seul élément de chaque ligne de $A$. D'autre part, si deux lignes sont égales, alors la matrice n'est pas inversible et donc son déterminant est nul, ce qui prouve que cette forme $n$-linéaire est alternée.
+\finpreuve
+
+% [R255]
+\preuve{Théorème~\ref{e:R66} (démonstration hors programme PTSI et PT)}{R255}
+Notons $\mathcal{B}_n$ la base canonique de $\K^n$, $C_1,\ldots,C_n$ les colonnes de $A$ et $D_1,\ldots,D_n$ celles de $B$. Montrons que
+\[\varphi:(X_1,\ldots,X_n)\mapsto{\det}_{\mathcal{B}_n}(AX_1,\ldots,AX_n)\]
+est une forme $n$-linéaire alternée sur $\K^n$ ; le résultat en découlera.
+\begin{itemize}
+\item Multilinéarité : pour tous $k\in\intn{1}{n}$, $X_k,X'_k\in\K^n$ et $\lambda\in\K$, les autres variables étant fixées :
+\[\begin{aligned}\varphi(\ldots,\lambda X_k+X'_k,\ldots)&={\det}_{\mathcal{B}_n}(\ldots,A(\lambda X_k+X'_k),\ldots)={\det}_{\mathcal{B}_n}(\ldots,\lambda AX_k+AX'_k,\ldots)\\&=\lambda\,{\det}_{\mathcal{B}_n}(\ldots,AX_k,\ldots)+{\det}_{\mathcal{B}_n}(\ldots,AX'_k,\ldots)\\&=\lambda\,\varphi(\ldots,X_k,\ldots)+\varphi(\ldots,X'_k,\ldots).\end{aligned}\]
+\item Caractère alterné : si deux des colonnes $X_1,\ldots,X_n$ sont égales, $\varphi(X_1,\ldots,X_n)=0$ car $\det_{\mathcal{B}_n}$ est alternée.
+\end{itemize}
+Sachant que $\det_{\mathcal{B}_n}$ engendre la droite vectorielle des formes $n$-linéaires alternées sur $\K^n$ (théorème~\ref{e:R245}) :
+\[\varphi=\varphi(\mathcal{B}_n)\,{\det}_{\mathcal{B}_n}={\det}_{\mathcal{B}_n}(C_1,\ldots,C_n)\,{\det}_{\mathcal{B}_n}=\det(A)\,{\det}_{\mathcal{B}_n},\]
+donc
+\[\det(AB)={\det}_{\mathcal{B}_n}(AD_1,\ldots,AD_n)=\varphi(D_1,\ldots,D_n)=\det(A)\,{\det}_{\mathcal{B}_n}(D_1,\ldots,D_n)=\det(A)\det(B).\]
+\finpreuve
+
+% [R256]
+\preuve{Théorème~\ref{e:R180} (démonstration hors programme PTSI et PT)}{R256}
+Soit $f\in\mathcal{L}(E)$. On cherche un scalaire $\lambda$ tel que, pour toute base $\mathcal{B}$ de $E$ et pour tout $(u_1,\ldots,u_n)\in E^n$,
+\[{\det}_{\mathcal{B}}\bigl(f(u_1),\ldots,f(u_n)\bigr)=\lambda\,{\det}_{\mathcal{B}}(u_1,\ldots,u_n).\]
+
+\textbf{Unicité.} Si $\lambda$ convient, alors, en particulier pour $(u_1,\ldots,u_n)=\mathcal{B}$, on obtient $\lambda=\det_{\mathcal{B}}\bigl(f(\mathcal{B})\bigr)$. Cela prouve l'unicité, ainsi que $\det(f)=\det_{\mathcal{B}}\bigl(f(\mathcal{B})\bigr)$.
+
+\textbf{Existence.} Soit $\mathcal{B}$ une base de $E$. L'application de $E^n$ dans $\K$
+\[(u_1,\ldots,u_n)\mapsto{\det}_{\mathcal{B}}\bigl(f(u_1),\ldots,f(u_n)\bigr)\]
+est une forme $n$-linéaire alternée : elle est $n$-linéaire par linéarité de $f$ et multilinéarité de $\det_{\mathcal{B}}$, et, si $u_i=u_j$ avec $i\neq j$, alors $f(u_i)=f(u_j)$, donc elle s'annule. \etapeajoutee{} Elle est donc proportionnelle à $\det_{\mathcal{B}}$ (théorème~\ref{e:R245}). Par suite, il existe un scalaire $\lambda$ tel que, pour tout $(u_1,\ldots,u_n)\in E^n$ :
+\[{\det}_{\mathcal{B}}\bigl(f(u_1),\ldots,f(u_n)\bigr)=\lambda\,{\det}_{\mathcal{B}}(u_1,\ldots,u_n).\qquad(*)\]
+Il reste à prouver que le scalaire $\lambda$ ne dépend pas de la base $\mathcal{B}$ considérée. Soit $\mathcal{B}'$ une base quelconque de $E$. La forme $n$-linéaire $\det_{\mathcal{B}'}$ est proportionnelle à $\det_{\mathcal{B}}$, donc il existe un scalaire $\alpha$ tel que $\det_{\mathcal{B}'}=\alpha\,\det_{\mathcal{B}}$. En multipliant la relation $(*)$ par $\alpha$, on obtient, pour tout $(u_1,\ldots,u_n)\in E^n$ :
+\[{\det}_{\mathcal{B}'}\bigl(f(u_1),\ldots,f(u_n)\bigr)=\lambda\,{\det}_{\mathcal{B}'}(u_1,\ldots,u_n),\]
+ce qui prouve le résultat.
+\finpreuve
+
+% [R257]
+\preuve{Théorème~\ref{e:R182} (démonstration hors programme PTSI et PT)}{R257}
+Soit $\mathcal{B}=(e_i)_{1\leqslant i\leqslant n}$ une base de $E$. On a :
+\[\det(\lambda f)={\det}_{\mathcal{B}}\bigl(\lambda f(e_1),\ldots,\lambda f(e_n)\bigr)=\lambda^n\,{\det}_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr)=\lambda^n\det(f),\]
+et
+\[\begin{aligned}\det(f\circ g)&={\det}_{\mathcal{B}}\bigl((f\circ g)(e_1),\ldots,(f\circ g)(e_n)\bigr)\\&={\det}_{\mathcal{B}}\bigl(f(g(e_1)),\ldots,f(g(e_n))\bigr)\\&=\det(f)\,{\det}_{\mathcal{B}}\bigl(g(e_1),\ldots,g(e_n)\bigr)=\det(f)\det(g).\end{aligned}\]
+\finpreuve
+
+% [R258]
+\preuve{Résultats \ref{e:R59}, \ref{e:R66} et \ref{e:R79} (démonstration hors programme PTSI et PT)}{R258}
+Soient $f$ et $g$ les endomorphismes de $\K^n$ canoniquement associés à $A$ et $B$.
+\begin{itemize}
+\item La matrice de $\lambda f$ dans la base canonique de $\K^n$ est $\lambda A$ et l'on a :
+\[\det(\lambda A)=\det(\lambda f)=\lambda^n\det(f)=\lambda^n\det(A).\]
+\item La matrice de $f\circ g$ dans la base canonique de $\K^n$ est $AB$ et l'on a :
+\[\det(AB)=\det(f\circ g)=\det(f)\det(g)=\det(A)\det(B).\]
+\item On applique le résultat précédent : pour $P\in\mathrm{GL}_n(\K)$,
+\[\det(P^{-1}AP)=\det(P^{-1}A)\det(P)=\det(P)\det(P^{-1}A)=\det(PP^{-1}A)=\det(A).\]
+\end{itemize}
+\finpreuve
+
+% [R259]
+\preuve{Théorème~\ref{e:R70} (démonstration hors programme PTSI et PT)}{R259}
+Soit $f$ l'endomorphisme de $\K^n$ canoniquement associé à $A$. On sait déjà que $\det(A)=\det(f)$ et que $A$ est inversible si et seulement si $f$ est bijectif. Grâce au théorème~\ref{e:R186}, on en déduit que $A$ est inversible si et seulement si $\det(A)\neq0$. Le théorème~\ref{e:R66} permet alors d'écrire
+\[\det(A)\det(A^{-1})=\det(I_n)=1,\]
+et donc $\det(A^{-1})=(\det A)^{-1}$.
+\finpreuve
+
+% [R260]
+\preuve{Théorème~\ref{e:R82} (démonstration hors programme PTSI et PT)}{R260}
+\textbf{Première preuve.}
+On veut montrer que $\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)}$. On effectue ci-dessous le changement d'indice $j=\sigma(i)$ associé à la bijection $\sigma$, puis le changement d'indice $\theta=\sigma^{-1}$ associé à la bijection $\sigma\mapsto\sigma^{-1}$ de $S_n$ sur $S_n$ (de réciproque elle-même). Remarquons par ailleurs que, pour tout $\theta\in S_n$, $\varepsilon(\theta)=\pm1$, donc $\varepsilon(\theta^{-1})=\varepsilon(\theta)^{-1}=\varepsilon(\theta)$.
+\[\begin{aligned}\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}&=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{j,\sigma^{-1}(j)}=\sum_{\theta\in S_n}\varepsilon(\theta^{-1})\prod_{j=1}^{n}a_{j,\theta(j)}\\&=\sum_{\theta\in S_n}\varepsilon(\theta)\prod_{j=1}^{n}a_{j,\theta(j)}=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)}.\end{aligned}\]
+
+% [R260]
+\textbf{Deuxième preuve.}
+La relation $\det(A)=\det(A^{\top})$ s'écrit aussi
+\[\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}\cdots a_{\sigma(n),n}=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{1,\sigma(1)}\cdots a_{n,\sigma(n)}.\]
+Elle se retrouve en remarquant que, pour $\sigma\in S_n$, on a
+\[a_{\sigma(1),1}\cdots a_{\sigma(n),n}=a_{1,\sigma^{-1}(1)}\cdots a_{n,\sigma^{-1}(n)}\]
+par permutation des termes dans le produit ; et, comme $s\mapsto s^{-1}$ est une bijection de $S_n$ sur lui-même, on peut effectuer le changement d'indice $\sigma'=\sigma^{-1}$ dans la somme.
+\finpreuve
+
+% [R261]
+\preuve{Théorème~\ref{e:R82}, par la proportionnalité des formes alternées (démonstration hors programme PTSI et PT)}{R261}
+Les applications
+\[(C_1,\ldots,C_n)\mapsto\det\begin{pmatrix}C_1&\cdots&C_n\end{pmatrix}\qquad\text{et}\qquad(C_1,\ldots,C_n)\mapsto\det\begin{pmatrix}C_1^{\top}\\\vdots\\C_n^{\top}\end{pmatrix}\]
+sont des formes $n$-linéaires alternées non nulles sur l'espace vectoriel des matrices colonnes (voir~\ref{e:R254}). Elles sont donc proportionnelles et il existe un scalaire $\lambda$ tel que
+\[\forall A\in\mathcal{M}_n(\K)\qquad\det(A)=\lambda\det(A^{\top}).\]
+En prenant $A=I_n$, on en déduit $\lambda=1$.
+\finpreuve
+
+% [R262]
+\preuve{Théorème~\ref{e:R61}, par les permutations (démonstration hors programme PTSI et PT)}{R262}
+L'invariance par transposition permet de ne travailler qu'avec une matrice $A\in\mathcal{M}_n(\K)$ triangulaire supérieure. Dans la relation $\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}$, le produit est nul dès lors qu'il existe $i_0$ tel que $\sigma(i_0)>i_0$. Donc, si le terme associé à une permutation $\sigma$ est non nul, alors $a_{\sigma(i),i}\neq0$ pour tout $i\in\intn{1}{n}$, donc $\sigma(i)\leqslant i$. Montrons par récurrence forte qu'en réalité $\sigma(i)=i$.
+
+\emph{Initialisation :} $\sigma(1)=1$, car $\sigma(1)\leqslant1$ et $\sigma(1)\in\intn{1}{n}$.
+
+\emph{Hérédité :} soit $i\in\intn{1}{n-1}$. On suppose que $\sigma(j)=j$ pour tout $j\in\intn{1}{i}$. Nous savons d'une part que $\sigma(i+1)\leqslant i+1$, mais aussi d'autre part que $\sigma(i+1)\notin\intn{1}{i}$, par hypothèse de récurrence et injectivité de $\sigma$. Donc $\sigma(i+1)=i+1$.
+
+Ainsi, si le terme associé à une permutation $\sigma$ est non nul, forcément $\sigma=\mathrm{Id}$. Comme voulu :
+\[\det(A)=\varepsilon(\mathrm{Id})\prod_{i=1}^{n}a_{\mathrm{Id}(i),i}=a_{1,1}\times a_{2,2}\times\cdots\times a_{n,n}.\]
+\finpreuve
+
+% [R263]
+\preuve{Corollaire~\ref{e:R91}, par les permutations (démonstration hors programme PTSI et PT)}{R263}
+On a
+\[\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n),n},\]
+et, comme par hypothèse
+\[\forall\sigma\in S_n\qquad\sigma(n)\neq n\implies a_{\sigma(n),n}=0,\]
+la relation précédente s'écrit
+\[\det(A)=\sum_{\substack{\sigma\in S_n\\\sigma(n)=n}}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n-1),n-1}\,a_{n,n}.\]
+Or, la restriction à $\intn{1}{n-1}$ de toute permutation $\sigma$ vérifiant $\sigma(n)=n$ est une permutation $s$ de $\intn{1}{n-1}$. Réciproquement, en prolongeant une permutation $s\in S_{n-1}$ par $s(n)=n$, on obtient une permutation $\sigma\in S_n$. De plus, on a alors $\varepsilon(s)=\varepsilon(\sigma)$, puisqu'une décomposition de $s$ en produit de $k$ transpositions donne également une décomposition de $\sigma$ en produit de $k$ transpositions. Ainsi, $\sigma\mapsto\sigma_{|\intn{1}{n-1}}$ permet de définir une bijection de $\{\sigma\in S_n:\sigma(n)=n\}$ vers $S_{n-1}$ et l'on peut effectuer le changement d'indice $s=\sigma_{|\intn{1}{n-1}}$ :
+\[\det(A)=\sum_{s\in S_{n-1}}\varepsilon(s)\,a_{s(1),1}a_{s(2),2}\cdots a_{s(n-1),n-1}\,a_{n,n}=a_{n,n}\det(A').\]
+\finpreuve
+
+% [R264]
+\preuve{Théorème~\ref{e:R104}, par les formes alternées (démonstration hors programme PTSI et PT)}{R264}
+L'invariance par transposition permet de ne travailler qu'avec des matrices triangulaires supérieures par blocs.
+
+Prouvons le résultat pour $r=2$. Fixons $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_q(\K)$ et $X\in\mathcal{M}_{p,q}(\K)$, et notons $\mathcal{B}_p$ (resp. $\mathcal{B}_q$) la base canonique de $\K^p$ (resp. $\K^q$). On veut montrer que
+\[\begin{vmatrix}A&X\\0&B\end{vmatrix}=\det(A)\det(B).\]
+En notant $M$ la matrice de colonnes $M_1,\ldots,M_p$, l'application $\varphi:(M_1,\ldots,M_p)\mapsto\begin{vmatrix}M&X\\0&B\end{vmatrix}$ est une forme $p$-linéaire alternée sur $\K^p$, donc $\varphi=\varphi(\mathcal{B}_p)\det_{\mathcal{B}_p}$. En particulier, en notant $C_1,\ldots,C_p$ les colonnes de $A$ :
+\[\begin{vmatrix}A&X\\0&B\end{vmatrix}=\varphi(C_1,\ldots,C_p)=\varphi(\mathcal{B}_p)\,{\det}_{\mathcal{B}_p}(C_1,\ldots,C_p)=\begin{vmatrix}I_p&X\\0&B\end{vmatrix}\det(A).\]
+De même, en notant $N$ la matrice de lignes $N_1,\ldots,N_q$, l'application $\varphi':(N_1,\ldots,N_q)\mapsto\begin{vmatrix}I_p&X\\0&N\end{vmatrix}$ est une forme $q$-linéaire alternée sur $\K^q$, donc $\varphi'=\varphi'(\mathcal{B}_q)\det_{\mathcal{B}_q}$. En particulier, en notant $L_1,\ldots,L_q$ les lignes de $B$ :
+\[\begin{aligned}\begin{vmatrix}A&X\\0&B\end{vmatrix}&=\det(A)\begin{vmatrix}I_p&X\\0&B\end{vmatrix}=\det(A)\,\varphi'(L_1,\ldots,L_q)\\&=\det(A)\,\varphi'(\mathcal{B}_q)\,{\det}_{\mathcal{B}_q}(L_1,\ldots,L_q)=\det(A)\det(B)\begin{vmatrix}I_p&X\\0&I_q\end{vmatrix}.\end{aligned}\]
+Or la matrice $\begin{pmatrix}I_p&X\\0&I_q\end{pmatrix}$ est vraiment triangulaire, de déterminant $1$. Donc
+\[\begin{vmatrix}A&X\\0&B\end{vmatrix}=\det(A)\det(B).\]
+
+Le cas général s'en déduit par récurrence sur $r$ : le cas $r=1$ est évident ; si le résultat est vrai pour $r-1$ blocs, avec $r\geqslant 2$, on regroupe les $r-1$ premiers blocs en une matrice $A'$ triangulaire par blocs, et le cas de deux blocs donne $\det(A)=\det(A')\det(A_r)=\det(A_1)\cdots\det(A_r)$.
+\etapeajoutee
+\finpreuve

@@ -1,0 +1,148 @@
+\partieannexe{IV}{Familles de vecteurs et endomorphismes}
+
+% [R157]
+\preuve{Proposition~\ref{e:R157}}{R157}
+Notons $A=\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)$ et $C_1,\ldots,C_n$ ses colonnes : pour tout $j\in\intn{1}{n}$, $C_j$ est la colonne des coordonnées de $u_j$ dans $\mathcal{B}$. Par définition, $\det_{\mathcal{B}}(u_1,\ldots,u_n)=\det(C_1\mid\cdots\mid C_n)$. \etapeajoutee
+
+\begin{enumerate}
+\item Les coordonnées dans $\mathcal{B}$ d'une combinaison linéaire de vecteurs sont la même combinaison linéaire de leurs colonnes de coordonnées. La linéarité par rapport à $u_i$ est donc la linéarité du déterminant par rapport à la colonne $C_i$ (propriété~\ref{e:R12}). \etapeajoutee
+\item Si $u_i=u_j$ avec $i\neq j$, alors $C_i=C_j$, et le déterminant d'une matrice ayant deux colonnes égales est nul (\ref{e:R49}). \etapeajoutee
+\item Échanger $u_i$ et $u_j$ revient à effectuer l'opération $C_i\leftrightarrow C_j$, qui multiplie le déterminant par $-1$ (\ref{e:R55}). \etapeajoutee
+\item Ajouter à $u_i$ une combinaison linéaire des autres vecteurs revient à ajouter à $C_i$ la même combinaison linéaire des autres colonnes, ce qui ne change pas le déterminant (\ref{e:R53}). \etapeajoutee
+\end{enumerate}
+\finpreuve
+
+\preuve{Théorème~\ref{e:R158}}{R158}
+Soit $\mathcal{B}$ une base quelconque de $E$. Comme $\dim E=n$, la famille $(u_1,\ldots,u_n)$ de $n$ vecteurs est une base de $E$ si et seulement si elle est libre. Il reste à montrer qu'elle est une base si et seulement si $\det_{\mathcal{B}}(u_1,\ldots,u_n)\neq 0$ : la base $\mathcal{B}$ étant quelconque, on obtient alors les deux dernières assertions.
+
+% [R158]
+\textbf{Première preuve.} La famille $(u_1,\ldots,u_n)$ est une base de $E$ si et seulement si la matrice $\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)$ est inversible, c'est-à-dire si et seulement si $\det\bigl(\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)\bigr)\neq 0$, ce qui conclut.
+
+% [R158]
+\textbf{Deuxième preuve.} Notons $A=\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)$. On a les équivalences :
+\[ \begin{aligned}
+(u_1,\ldots,u_n)\text{ est une base de }E
+&\iff \operatorname{rg}(u_1,\ldots,u_n)=n\\
+&\iff \operatorname{rg}(A)=n\quad(A\text{ admet $n$ pivots non nuls})\\
+&\iff A\text{ est inversible}\\
+&\iff \det(A)\neq 0,
+\end{aligned} \]
+c'est-à-dire $\det_{\mathcal{B}}(u_1,\ldots,u_n)\neq 0$.
+
+% [R168]
+\textbf{Troisième preuve} (démonstration hors programme PTSI et PT). Si $\mathcal{F}=(u_1,\ldots,u_n)$ est une base de $E$, alors, d'après le corollaire~\ref{e:R167},
+\[ \det_{\mathcal{B}}(\mathcal{F})\,\det_{\mathcal{F}}(\mathcal{B})=\det_{\mathcal{B}}(\mathcal{B})=1, \]
+donc $\det_{\mathcal{B}}(\mathcal{F})$ est non nul, d'inverse $\det_{\mathcal{F}}(\mathcal{B})$.
+
+Pour la réciproque, raisonnons par contraposition. Si $\mathcal{F}$ n'est pas une base de $E$, alors $\mathcal{F}$ est liée, car de cardinal $n$ en dimension $n$. Or $\det_{\mathcal{B}}$ est $n$-linéaire alternée, donc $\det_{\mathcal{B}}(\mathcal{F})=0$ (\ref{e:R239}).
+\finpreuve
+
+% [R166]
+\preuve{Théorème~\ref{e:R166}}{R166}
+Comme $\mathcal{B}'$ est une base de $E$, toute forme $n$-linéaire alternée sur $E$ est proportionnelle à $\det_{\mathcal{B}'}$ (\ref{e:R245}), et en particulier la forme $n$-linéaire alternée $\det_{\mathcal{B}}$. Il existe donc un scalaire $\lambda\in\K$ tel que $\det_{\mathcal{B}}=\lambda\det_{\mathcal{B}'}$, c'est-à-dire
+\[ \forall(u_1,\ldots,u_n)\in E^n,\qquad\det_{\mathcal{B}}(u_1,\ldots,u_n)=\lambda\det_{\mathcal{B}'}(u_1,\ldots,u_n). \]
+En prenant $(u_1,\ldots,u_n)=\mathcal{B}'$, et puisque $\det_{\mathcal{B}'}(\mathcal{B}')=1$, on obtient $\lambda=\det_{\mathcal{B}}(\mathcal{B}')$.
+\finpreuve
+
+% [R167]
+\preuve{Corollaire~\ref{e:R167}}{R167}
+On prend $(u_1,\ldots,u_n)=\mathcal{B}$ dans la formule de changement de base (théorème~\ref{e:R166}) :
+\[ \det_{\mathcal{B}}(\mathcal{B}')\,\det_{\mathcal{B}'}(\mathcal{B})=\det_{\mathcal{B}}(\mathcal{B})=1. \]
+\finpreuve
+
+% [R169]
+\preuve{Définition~\ref{e:R169}}{R169}
+Soient $\mathcal{B}$, $\mathcal{B}'$ et $\mathcal{B}''$ trois bases de $E$.
+\begin{itemize}
+\item Réflexivité : $\det_{\mathcal{B}}(\mathcal{B})=1>0$.
+\item Symétrie : si $\mathcal{B}'$ a la même orientation que $\mathcal{B}$, alors $\det_{\mathcal{B}}(\mathcal{B}')>0$, donc $\det_{\mathcal{B}'}(\mathcal{B})=\dfrac{1}{\det_{\mathcal{B}}(\mathcal{B}')}>0$ (corollaire~\ref{e:R167}), autrement dit $\mathcal{B}$ a la même orientation que $\mathcal{B}'$.
+\item Transitivité : si $\mathcal{B}'$ a la même orientation que $\mathcal{B}$ et si $\mathcal{B}''$ a la même orientation que $\mathcal{B}'$, alors $\det_{\mathcal{B}}(\mathcal{B}')>0$ et $\det_{\mathcal{B}'}(\mathcal{B}'')>0$, donc $\det_{\mathcal{B}}(\mathcal{B}'')=\det_{\mathcal{B}}(\mathcal{B}')\det_{\mathcal{B}'}(\mathcal{B}'')>0$ (théorème~\ref{e:R166}), donc $\mathcal{B}''$ a la même orientation que $\mathcal{B}$.
+\item Deux classes d'équivalence : il s'agit de montrer que, si ni $\mathcal{B}'$ ni $\mathcal{B}''$ n'a la même orientation que $\mathcal{B}$, alors $\mathcal{B}'$ et $\mathcal{B}''$ ont la même orientation. En effet, si $\det_{\mathcal{B}}(\mathcal{B}')<0$ et $\det_{\mathcal{B}}(\mathcal{B}'')<0$, alors
+\[ \det_{\mathcal{B}'}(\mathcal{B}'')=\det_{\mathcal{B}'}(\mathcal{B})\det_{\mathcal{B}}(\mathcal{B}'')=\frac{\det_{\mathcal{B}}(\mathcal{B}'')}{\det_{\mathcal{B}}(\mathcal{B}')}>0. \]
+Il y a bien au moins deux classes : si $\mathcal{B}=(e_1,\ldots,e_n)$, la famille $\mathcal{B}_1=(-e_1,e_2,\ldots,e_n)$ est une base de $E$ et, par linéarité par rapport au premier vecteur, $\det_{\mathcal{B}}(\mathcal{B}_1)=-\det_{\mathcal{B}}(\mathcal{B})=-1<0$, donc $\mathcal{B}_1$ n'a pas la même orientation que $\mathcal{B}$. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R171]
+\preuve{Théorème~\ref{e:R171}}{R171}
+Soient $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$ et $P$ la matrice de passage de la base $\mathcal{B}$ à la base $\mathcal{B}'$. Notons $A=\mathrm{Mat}_{\mathcal{B}}(f)$ et $A'=\mathrm{Mat}_{\mathcal{B}'}(f)$. Ces matrices sont liées par la relation
+\[ A'=P^{-1}AP. \]
+Elles sont donc semblables, et elles ont alors le même déterminant (\ref{e:R79}). Le déterminant de la matrice de $f$ dans une base de $E$ ne dépend donc pas du choix de cette base.
+\finpreuve
+
+% [R174]
+\preuve{Proposition~\ref{e:R174}}{R174}
+Compte tenu de la définition de la matrice d'un endomorphisme dans une base, les colonnes de $\mathrm{Mat}_{\mathcal{B}}(f)$ sont les coordonnées de $f(e_1),\ldots,f(e_n)$ dans $\mathcal{B}$. Ainsi,
+\[ \det(f)=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(f)\bigr)=\det_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr). \]
+\finpreuve
+
+% [R175]
+\preuve{Théorème~\ref{e:R175}}{R175}
+Notons $\mathcal{B}_n$ la base canonique de $\K^n$ et $C_1,\ldots,C_n$ les colonnes de $A$. Par définition, $\det(A)$ est le déterminant de la famille $(C_1,\ldots,C_n)$ dans la base $\mathcal{B}_n$, donc
+\[ \det(\widehat{A})=\det\bigl(\mathrm{Mat}_{\mathcal{B}_n}(\widehat{A})\bigr)=\det_{\mathcal{B}_n}(C_1,\ldots,C_n)=\det(A). \]
+\finpreuve
+
+% [R180]
+\preuve{Théorème~\ref{e:R180}}{R180}
+Notons $\mathcal{F}=(u_1,\ldots,u_n)$ et $f(\mathcal{F})=\bigl(f(u_1),\ldots,f(u_n)\bigr)$. Alors, d'après le théorème~\ref{e:R66},
+\[ \begin{aligned}
+\det_{\mathcal{B}}\bigl(f(\mathcal{F})\bigr)&=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(f(\mathcal{F}))\bigr)=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(f)\,\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})\bigr)\\
+&=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(f)\bigr)\det\bigl(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})\bigr)=\det(f)\det_{\mathcal{B}}(\mathcal{F}).
+\end{aligned} \]
+\finpreuve
+
+% [R182]
+\preuve{Théorème~\ref{e:R182}}{R182}
+Soit $\mathcal{B}$ une base de $E$. On note $A=\mathrm{Mat}_{\mathcal{B}}(f)$ et $B=\mathrm{Mat}_{\mathcal{B}}(g)$.
+\begin{itemize}
+\item La matrice de $f\circ g$ dans la base $\mathcal{B}$ est $AB$. On en déduit, d'après le théorème~\ref{e:R66}, que
+\[ \det(f\circ g)=\det(AB)=\det(A)\det(B)=\det(f)\det(g). \]
+\item La matrice de $\lambda f$ dans la base $\mathcal{B}$ est $\lambda A$. On en déduit, par linéarité par rapport aux colonnes (\ref{e:R59}), que
+\[ \det(\lambda f)=\det(\lambda A)=\lambda^n\det(A)=\lambda^n\det(f). \]
+\end{itemize}
+% [R183]
+Enfin, $\det(f\circ g)=\det(f)\det(g)=\det(g)\det(f)=\det(g\circ f)$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R186}}{R186}
+% [R186]
+\textbf{Première preuve.} Soient $\mathcal{B}$ une base de $E$ et $A=\mathrm{Mat}_{\mathcal{B}}(f)$. On a $\det(f)=\det(A)$, donc, d'après le théorème~\ref{e:R70}, on a les équivalences
+\[ \det(f)\neq 0\iff\det(A)\neq 0\iff A\in\mathrm{GL}_n(\K)\iff f\in\mathrm{GL}(E). \]
+D'après le théorème~\ref{e:R182}, si $f$ est un automorphisme,
+\[ \det(f)\det(f^{-1})=\det(f\circ f^{-1})=\det(\mathrm{Id}_E)=1,\qquad\text{donc}\qquad\det(f^{-1})=\bigl(\det(f)\bigr)^{-1}. \]
+
+% [R187]
+\textbf{Deuxième preuve.} Soit $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. On a, d'après la proposition~\ref{e:R174},
+\[ \det(f)=\det_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr). \]
+Donc, d'après le théorème~\ref{e:R158}, le scalaire $\det(f)$ est non nul si et seulement si $\bigl(f(e_1),\ldots,f(e_n)\bigr)$ est une base de $E$, c'est-à-dire si et seulement si $f$ est un automorphisme de $E$. Le théorème~\ref{e:R182} permet alors d'écrire
+\[ \det(f)\det(f^{-1})=\det(\mathrm{Id}_E)=1,\qquad\text{et donc}\qquad\det(f^{-1})=\bigl(\det(f)\bigr)^{-1}. \]
+\finpreuve
+
+% [R194]
+\preuve{Théorème~\ref{e:R194}}{R194}
+\begin{enumerate}
+\item On note $\delta_{i,j}$ le symbole de Kronecker. D'après l'expression du déterminant comme somme sur les permutations (\ref{e:R249}),
+\[ \chi_A=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^n\bigl(\delta_{\sigma(i),i}X-a_{\sigma(i),i}\bigr), \]
+donc $\chi_A$ est un polynôme de degré au plus $n$. Dans cette somme, le terme associé à une permutation $\sigma$ est de degré $n$ si et seulement si $\sigma(i)=i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire $\sigma=\mathrm{Id}$, et le terme en question vaut
+\[ \varepsilon(\mathrm{Id})\prod_{i=1}^n\bigl(\delta_{i,i}X-a_{i,i}\bigr)=\prod_{i=1}^n(X-a_{i,i}). \]
+Le résultat en découle.
+\item Pour tout $\lambda\in\K$ :
+\[ \begin{aligned}
+\lambda\text{ est racine de }\chi_A&\iff\chi_A(\lambda)=0\iff\det(\lambda I_n-A)=0\\
+&\iff A-\lambda I_n\text{ n'est pas inversible}\\
+&\iff\operatorname{Ker}(A-\lambda I_n)\neq\{0\}\\
+&\iff\lambda\text{ est valeur propre de }A.
+\end{aligned} \]
+\item Soient $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, alors $B=P^{-1}AP$ pour une certaine matrice $P\in\mathrm{GL}_n(\K)$, donc
+\[ \begin{aligned}
+\chi_B(X)&=\det(XI_n-P^{-1}AP)=\det\bigl(P^{-1}(XI_n-A)P\bigr)\\
+&=\det(P)^{-1}\det(XI_n-A)\det(P)=\chi_A(X).
+\end{aligned} \]
+\end{enumerate}
+\finpreuve
+
+% [R197]
+\preuve{Théorème~\ref{e:R197}}{R197}
+Pour toutes bases $\mathcal{B}$ et $\mathcal{B}'$ de $E$, les matrices $\mathrm{Mat}_{\mathcal{B}}(f)$ et $\mathrm{Mat}_{\mathcal{B}'}(f)$ sont semblables dans $\mathcal{M}_n(\K)$, donc $XI_n-\mathrm{Mat}_{\mathcal{B}}(f)$ et $XI_n-\mathrm{Mat}_{\mathcal{B}'}(f)$ le sont dans $\mathcal{M}_n(\K(X))$ avec la même matrice de passage, donc
+\[ \det\bigl(XI_n-\mathrm{Mat}_{\mathcal{B}}(f)\bigr)=\det\bigl(XI_n-\mathrm{Mat}_{\mathcal{B}'}(f)\bigr). \]
+\finpreuve

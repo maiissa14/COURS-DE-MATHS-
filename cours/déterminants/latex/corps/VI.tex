@@ -1,0 +1,293 @@
+\section{Formes multilinéaires alternées et déterminant}
+Cette partie, complément hors programme logiquement indépendant de la définition du déterminant retenue dans la première partie, étudie les formes multilinéaires alternées et retrouve par elles le déterminant et ses propriétés.
+
+\subsection{Formes multilinéaires alternées}
+
+\subsubsection{Formes multilinéaires}
+
+% [R225]
+\begin{defn}{Forme bilinéaire (hors programme PTSI et PT)}{R225}
+Soit $E$ un $\K$-espace vectoriel. On dit qu'une application $\varphi$ de $E\times E$ dans $\K$ est une \textbf{forme $2$-linéaire}, ou \textbf{forme bilinéaire}, sur $E$ lorsque :
+\begin{enumerate}
+\item pour tout $x$ fixé dans $E$, l'application $E\to\K$, $y\mapsto\varphi(x,y)$, est linéaire ;
+\item pour tout $y$ fixé dans $E$, l'application $E\to\K$, $x\mapsto\varphi(x,y)$, est linéaire.
+\end{enumerate}
+\end{defn}
+
+% [R226]
+\begin{defn}{Application multilinéaire (hors programme PTSI et PT)}{R226}
+Soient $n\in\N^*$, $E_1,\ldots,E_n$ et $F$ des $\K$-espaces vectoriels et $\varphi:E_1\times\cdots\times E_n\to F$ une application. On dit que $\varphi$ est \textbf{$n$-linéaire} lorsque, pour tout $k\in\intn{1}{n}$ et pour tout
+\[(u_1,\ldots,u_{k-1},u_{k+1},\ldots,u_n)\in E_1\times\cdots\times E_{k-1}\times E_{k+1}\times\cdots\times E_n\]
+fixé, l'application $x\mapsto\varphi(u_1,\ldots,u_{k-1},x,u_{k+1},\ldots,u_n)$ est linéaire de $E_k$ dans $F$.
+
+On dit que $\varphi$ est \textbf{bilinéaire} si $n=2$, \textbf{trilinéaire} si $n=3$. Si $F=\K$, on dit que $\varphi$ est une \textbf{forme $n$-linéaire}. En particulier, pour $p\in\N^*$, une forme $p$-linéaire sur $E$ est une application $p$-linéaire de $E^p$ dans $\K$.
+\end{defn}
+
+% [R226]
+\begin{encadre}{Remarque}
+En résumé, pour tout $k\in\intn{1}{n}$, $\varphi$ est linéaire par rapport à sa $k$-ième variable quand on fixe les $n-1$ variables restantes. Une application $1$-linéaire n'est rien d'autre qu'une application linéaire.
+\end{encadre}
+
+% [R227]
+\renvoiexemple{R227}{Applications bilinéaires usuelles}
+% [R228]
+\renvoiexemple{R228}{Produits scalaires de $\R^2$ et $\R^3$}
+% [R229]
+\renvoiexemple{R229}{Une forme bilinéaire en dimension $2$}
+% [R230]
+\renvoiexemple{R230}{Trace d'un produit de matrices}
+% [R231]
+\renvoiexemple{R231}{Intégrale d'un produit de fonctions}
+
+% [R232]
+\begin{prop}{Expression d'une forme bilinéaire dans une base (hors programme PTSI et PT)}{R232}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}=(e_i)_{1\leqslant i\leqslant n}$ une base de $E$ et $\varphi$ une forme bilinéaire sur $E$. Si $u=\sum_{i=1}^{n}a_ie_i$ et $v=\sum_{i=1}^{n}b_ie_i$ sont des vecteurs de $E$, alors
+\[\varphi(u,v)=\sum_{k=1}^{n}\sum_{\ell=1}^{n}a_kb_\ell\,\varphi(e_k,e_\ell).\]
+Réciproquement, si $(y_{i,j})_{(i,j)\in\intn{1}{n}^2}$ est une famille de scalaires, l'application
+\[\Bigl(\sum_{i=1}^{n}a_ie_i,\ \sum_{j=1}^{n}b_je_j\Bigr)\longmapsto\sum_{(i,j)\in\intn{1}{n}^2}a_ib_j\,y_{i,j}\]
+est une forme bilinéaire sur $E$.
+\end{prop}
+\principe{Décomposer $u$ et $v$ dans la base ; développer par linéarité par rapport à la première variable, puis par rapport à la seconde.}
+\renvoipreuve{R232}
+
+% [R233]
+\renvoiexemple{R233}{Produit de $p$ formes linéaires}
+
+% [R234]
+\begin{prop}{Expression d'une forme \texorpdfstring{$p$}{p}-linéaire dans une base (hors programme PTSI et PT)}{R234}
+Soient $p\in\N^*$, $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}=(e_i)_{1\leqslant i\leqslant n}$ une base de $E$, $\varphi$ une forme $p$-linéaire sur $E$ et $u_1,\ldots,u_p$ des vecteurs de $E$ tels que
+\[\forall j\in\intn{1}{p}\qquad u_j=\sum_{i=1}^{n}a_{i,j}e_i.\]
+Alors
+\[\varphi(u_1,\ldots,u_p)=\sum_{(i_1,\ldots,i_p)\in\intn{1}{n}^p}a_{i_1,1}\cdots a_{i_p,p}\,\varphi(e_{i_1},\ldots,e_{i_p}).\]
+\end{prop}
+\principe{Récurrence sur $p$ : utiliser la linéarité par rapport à la dernière variable, puis appliquer l'hypothèse de récurrence à la forme $(p-1)$-linéaire obtenue en fixant le dernier vecteur à $e_{i_p}$.}
+\renvoipreuve{R234}
+
+% [R235]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) Soient $E$ un $\K$-espace vectoriel de dimension $n$ muni d'une base $(e_i)_{1\leqslant i\leqslant n}$, et $p\in\N^*$. Si $(y_{\gamma})$ est une famille de scalaires indexée par les applications $\gamma$ de $\intn{1}{p}$ dans $\intn{1}{n}$, l'application suivante est une forme $p$-linéaire sur $E$ :
+\[\Bigl(\sum_{i=1}^{n}a_{i,1}e_i,\ldots,\sum_{i=1}^{n}a_{i,p}e_i\Bigr)\longmapsto\sum_{\gamma\in\intn{1}{n}^{\intn{1}{p}}}a_{\gamma(1),1}\cdots a_{\gamma(p),p}\,y_{\gamma}.\]
+\end{encadre}
+
+\subsubsection{Formes alternées}
+
+% [R236]
+\begin{defn}{Forme \texorpdfstring{$n$}{n}-linéaire alternée (hors programme PTSI et PT)}{R236}
+Soient $n\in\N^*$, $E$ un $\K$-espace vectoriel et $\varphi$ une forme $n$-linéaire sur $E$. On dit que $\varphi$ est \textbf{alternée} lorsque $\varphi$ est nulle sur toute famille de vecteurs dont au moins deux sont égaux, c'est-à-dire lorsque, pour tout $(u_1,\ldots,u_n)\in E^n$ et pour tout $(i,j)\in\intn{1}{n}^2$ avec $i\neq j$ :
+\[u_i=u_j\implies\varphi(u_1,\ldots,u_n)=0.\]
+\end{defn}
+
+% [R237]
+\begin{prop}{Une forme alternée est antisymétrique (hors programme PTSI et PT)}{R237}
+Soient $E$ un $\K$-espace vectoriel et $\varphi$ une forme $n$-linéaire alternée sur $E$. Alors $\varphi$ est \textbf{antisymétrique}, c'est-à-dire que, pour tout $(u_1,\ldots,u_n)\in E^n$ et pour tous $i,j\in\intn{1}{n}$ tels que $i<j$ :
+\[\varphi(u_1,\ldots,\underbrace{u_j}_{i\text{-ème}},\ldots,\underbrace{u_i}_{j\text{-ème}},\ldots,u_n)=-\varphi(u_1,\ldots,\underbrace{u_i}_{i\text{-ème}},\ldots,\underbrace{u_j}_{j\text{-ème}},\ldots,u_n).\]
+\end{prop}
+\principe{Fixer les autres variables pour obtenir une forme bilinéaire nulle sur les couples $(x,x)$, puis développer sa valeur en $(u_i+u_j,u_i+u_j)$.}
+\renvoipreuve{R237}
+
+% [R238]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) La réciproque est vraie : une forme $n$-linéaire antisymétrique est alternée.
+\end{encadre}
+\renvoipreuve{R238}
+
+% [R239]
+\begin{prop}{Forme alternée et famille liée (hors programme PTSI et PT)}{R239}
+Soient $E$ un $\K$-espace vectoriel et $\varphi$ une forme $n$-linéaire alternée sur $E$. Si $(u_1,\ldots,u_n)$ est une famille liée de vecteurs de $E$, alors $\varphi(u_1,\ldots,u_n)=0$.
+\end{prop}
+\principe{Un des vecteurs est combinaison linéaire des autres ; développer par linéarité : chaque terme contient deux vecteurs égaux.}
+\renvoipreuve{R239}
+
+% [R240]
+\begin{corol}{Ajout d'une combinaison linéaire des autres vecteurs (hors programme PTSI et PT)}{R240}
+Soient $E$ un $\K$-espace vectoriel, $\varphi$ une forme $n$-linéaire alternée sur $E$ et $(u_1,\ldots,u_n)\in E^n$. Le scalaire $\varphi(u_1,\ldots,u_n)$ est inchangé si l'on ajoute à l'un des vecteurs de la famille une combinaison linéaire des autres.
+\end{corol}
+\principe{Développer par linéarité par rapport à la variable modifiée ; les termes ajoutés sont nuls.}
+\renvoipreuve{R240}
+
+% [R241]
+\renvoiexemple{R241}{Deux permutations défaites par échanges}
+
+% [R242]
+\begin{thm}{Effet d'une permutation sur une forme alternée (hors programme PTSI et PT)}{R242}
+Soient $E$ un $\K$-espace vectoriel, $\varphi$ une forme $n$-linéaire alternée sur $E$ et $\sigma\in S_n$. Alors
+\[\forall(u_1,\ldots,u_n)\in E^n\qquad\varphi(u_{\sigma(1)},\ldots,u_{\sigma(n)})=\varepsilon(\sigma)\,\varphi(u_1,\ldots,u_n).\]
+\end{thm}
+\principe{Pour une transposition, c'est l'antisymétrie ; décomposer ensuite $\sigma$ en produit de transpositions et les retirer une à une.}
+\renvoipreuve{R242}
+
+\subsubsection{Expression en dimension \texorpdfstring{$n$}{n}}
+
+% [R243]
+\begin{thm}{Expression d'une forme \texorpdfstring{$n$}{n}-linéaire alternée (hors programme PTSI et PT)}{R243}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$, $\varphi$ une forme $n$-linéaire alternée sur $E$ et $(u_1,\ldots,u_n)$ une famille de vecteurs de $E$ de matrice $A=(a_{i,j})_{1\leqslant i,j\leqslant n}$ dans $\mathcal{B}$. Alors
+\[\varphi(u_1,\ldots,u_n)=\Bigl(\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{j=1}^{n}a_{\sigma(j),j}\Bigr)\varphi(e_1,\ldots,e_n).\]
+\end{thm}
+\principe{Développer par $n$-linéarité ; ne garder que les termes où les indices sont deux à deux distincts, qui correspondent aux permutations ; remettre les vecteurs de base dans l'ordre grâce à la signature.}
+\renvoipreuve{R243}
+
+\subsection{Retour au déterminant}
+
+\subsubsection{Déterminant d'une famille}
+
+% [R244]
+\begin{thm}{Forme alternée valant $1$ sur une base (hors programme PTSI et PT)}{R244}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$.
+\begin{enumerate}
+\item Il existe une unique forme $n$-linéaire alternée $\varphi_0$ sur $E$ telle que $\varphi_0(e_1,\ldots,e_n)=1$.
+\item Toute forme $n$-linéaire alternée sur $E$ est proportionnelle à $\varphi_0$.
+\end{enumerate}
+\end{thm}
+\principe{L'unicité et la proportionnalité viennent de l'expression du théorème~\ref{e:R243}. Pour l'existence, définir $\varphi_0$ par la somme sur les permutations et vérifier qu'elle est $n$-linéaire, alternée et vaut $1$ sur $\mathcal{B}$.}
+\renvoipreuve{R244}
+
+On note $\det_{\mathcal{B}}$ cette forme $\varphi_0$.
+
+% [R245]
+\begin{thm}{Formes alternées et déterminant (hors programme PTSI et PT)}{R245}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$, $\mathcal{B}$ une base de $E$ et $\varphi$ une forme $n$-linéaire alternée sur $E$. Alors
+\[\varphi=\varphi(\mathcal{B})\,{\det}_{\mathcal{B}}.\]
+\end{thm}
+\principe{Appliquer l'expression du théorème~\ref{e:R243} et reconnaître $\det_{\mathcal{B}}$.}
+\renvoipreuve{R245}
+
+% [R245]
+\begin{encadre}{Vocabulaire}
+(hors programme PTSI et PT) L'ensemble des formes $n$-linéaires alternées d'un $\K$-espace vectoriel $E$ de dimension $n$ est une droite vectorielle engendrée par $\det_{\mathcal{B}}$, pour toute base $\mathcal{B}$ de $E$.
+\end{encadre}
+
+% [R246]
+\begin{defn}{Déterminant d'une famille de vecteurs (hors programme PTSI et PT)}{R246}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. Soit $(u_1,\ldots,u_n)$ une famille de vecteurs de $E$ de matrice $A=(a_{i,j})$ dans $\mathcal{B}$, c'est-à-dire
+\[\forall j\in\intn{1}{n}\qquad u_j=\sum_{i=1}^{n}a_{i,j}e_i.\]
+On appelle \textbf{déterminant de la famille $(u_1,\ldots,u_n)$ dans la base $\mathcal{B}$} le scalaire
+\[{\det}_{\mathcal{B}}(u_1,\ldots,u_n)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n),n}.\]
+L'application $\det_{\mathcal{B}}$ ainsi définie sur $E^n$ est l'unique forme $n$-linéaire alternée sur $E$ telle que $\det_{\mathcal{B}}(\mathcal{B})=1$ (théorème~\ref{e:R244}).
+\end{defn}
+
+% [R246]
+\begin{encadre}{Mise en garde}
+Seul le déterminant d'une famille de $n$ vecteurs dans un espace vectoriel de dimension $n$ est ainsi défini.
+\end{encadre}
+
+% [R247]
+\begin{prop}{Déterminants en dimensions $2$ et $3$ (hors programme PTSI et PT)}{R247}
+Soient $E$ un $\K$-espace vectoriel de base $\mathcal{B}$ et $(u_1,\ldots,u_n)$ une famille de vecteurs de $E$ de matrice $(a_{i,j})$ dans $\mathcal{B}$.
+\begin{enumerate}
+\item[(i)] Si $\dim E=n=2$ :
+\[{\det}_{\mathcal{B}}(u_1,u_2)=a_{1,1}a_{2,2}-a_{1,2}a_{2,1},\]
+quantité que l'on note aussi $\begin{vmatrix}a_{1,1}&a_{1,2}\\a_{2,1}&a_{2,2}\end{vmatrix}$.
+\item[(ii)] Si $\dim E=n=3$ (\textbf{règle de Sarrus}) :
+\[\begin{aligned}{\det}_{\mathcal{B}}(u_1,u_2,u_3)={}&(a_{1,1}a_{2,2}a_{3,3}+a_{2,1}a_{3,2}a_{1,3}+a_{3,1}a_{1,2}a_{2,3})\\&-(a_{3,1}a_{2,2}a_{1,3}+a_{2,1}a_{1,2}a_{3,3}+a_{1,1}a_{3,2}a_{2,3}),\end{aligned}\]
+quantité que l'on note aussi $\begin{vmatrix}a_{1,1}&a_{1,2}&a_{1,3}\\a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\end{vmatrix}$.
+\end{enumerate}
+\end{prop}
+\principe{Écrire la somme sur les permutations en énumérant les éléments de $S_2$, puis de $S_3$, avec leurs signatures.}
+\renvoipreuve{R247}
+
+% [R248]
+\begin{prop}{Permutation des vecteurs (hors programme PTSI et PT)}{R248}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$ et $\mathcal{B}$ une base de $E$. Pour tout $\sigma\in S_n$ et pour tout $(u_1,\ldots,u_n)\in E^n$ :
+\[{\det}_{\mathcal{B}}(u_{\sigma(1)},\ldots,u_{\sigma(n)})=\varepsilon(\sigma)\,{\det}_{\mathcal{B}}(u_1,\ldots,u_n).\]
+\end{prop}
+Elle résulte du théorème~\ref{e:R242}, appliqué à la forme $\det_{\mathcal{B}}$.
+
+\subsubsection{Déterminant d'une matrice}
+
+% [R249]
+\begin{defn}{Déterminant d'une matrice carrée (hors programme PTSI et PT)}{R249}
+Soient $n\in\N^*$ et $A=(a_{i,j})_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$. On appelle \textbf{déterminant de $A$} le déterminant de la famille de ses vecteurs colonnes dans la base canonique de $\K^n$, noté $\det(A)$ ou
+\[\begin{vmatrix}a_{1,1}&\cdots&a_{1,j}&\cdots&a_{1,n}\\\vdots&&\vdots&&\vdots\\a_{i,1}&\cdots&a_{i,j}&\cdots&a_{i,n}\\\vdots&&\vdots&&\vdots\\a_{n,1}&\cdots&a_{n,j}&\cdots&a_{n,n}\end{vmatrix}.\]
+On a donc
+\[\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1),1}a_{\sigma(2),2}\cdots a_{\sigma(n),n}.\]
+\end{defn}
+
+% [R249]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) D'après le théorème~\ref{e:R244} et la proposition~\ref{e:R10}, cette définition et celle du théorème~\ref{e:R8} donnent le même déterminant.
+\end{encadre}
+
+% [R249]
+\begin{encadre}{Mise en garde}
+Seul le déterminant d'une matrice carrée est ainsi défini.
+\end{encadre}
+\renvoiexemple{R249}{Déterminant de la matrice identité}
+
+% [R250]
+\begin{thm}{Déterminant d'une matrice et d'une famille (hors programme PTSI et PT)}{R250}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\geqslant 1$, $\mathcal{B}$ une base de $E$ et $\mathcal{F}$ une famille de $n$ vecteurs de $E$. Alors
+\[{\det}_{\mathcal{B}}(\mathcal{F})=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(\mathcal{F})\bigr).\]
+\end{thm}
+\principe{Les colonnes de la matrice sont les coordonnées des vecteurs, et les deux déterminants sont donnés par la même formule.}
+\renvoipreuve{R250}
+
+% [R251]
+\begin{encadre}{Remarque}
+(hors programme PTSI et PT) $\det(A)$ est un \og polynôme en les coefficients de la matrice $A$ \fg.
+\end{encadre}
+
+% [R252]
+\renvoiexemple{R252}{Endomorphisme permutant une base}
+
+% [R253]
+La multilinéarité redonne le déterminant d'une matrice diagonale (propriété~\ref{e:R17}).
+\renvoipreuve{R253}
+
+% [R254]
+\begin{prop}{Forme alternée par rapport aux lignes (hors programme PTSI et PT)}{R254}
+Soit $n\in\N^*$. L'application qui à une matrice carrée de taille $n$ associe son déterminant est une forme $n$-linéaire alternée par rapport aux lignes, c'est-à-dire sur l'espace vectoriel des matrices lignes. C'est aussi, par définition, une forme $n$-linéaire alternée sur l'espace vectoriel des matrices colonnes.
+\end{prop}
+\principe{Chaque produit de la somme sur les permutations contient un et un seul coefficient de chaque ligne ; une matrice ayant deux lignes égales n'est pas inversible.}
+\renvoipreuve{R254}
+
+\subsubsection{Autres démonstrations}
+
+% [R255]
+Le déterminant d'un produit (théorème~\ref{e:R66}) se démontre par les formes alternées.
+\principe{Montrer que $(X_1,\ldots,X_n)\mapsto\det(AX_1,\ldots,AX_n)$ est une forme $n$-linéaire alternée, donc un multiple du déterminant.}
+\renvoipreuve{R255}
+
+% [R256]
+L'effet d'un endomorphisme sur le déterminant d'une famille (théorème~\ref{e:R180}) se démontre aussi par les formes alternées.
+\principe{Composer $\det_{\mathcal{B}}$ avec $f$ donne une forme alternée, donc proportionnelle à $\det_{\mathcal{B}}$ ; vérifier que le coefficient ne dépend pas de $\mathcal{B}$.}
+\renvoipreuve{R256}
+
+% [R257]
+Le déterminant d'une composée et de $\lambda f$ (théorème~\ref{e:R182}) se calcule à partir du déterminant d'une famille.
+\principe{Évaluer le déterminant des images des vecteurs d'une base.}
+\renvoipreuve{R257}
+
+% [R258]
+Les formules sur $\det(\lambda A)$, $\det(AB)$ et sur les matrices semblables (\ref{e:R59}, \ref{e:R66}, \ref{e:R79}) se déduisent des endomorphismes associés.
+\principe{Traduire les résultats sur les endomorphismes de $\K^n$ canoniquement associés aux matrices.}
+\renvoipreuve{R258}
+
+% [R259]
+Il en va de même de la caractérisation des matrices inversibles (théorème~\ref{e:R70}).
+\principe{Utiliser l'endomorphisme canoniquement associé, puis le déterminant d'un produit.}
+\renvoipreuve{R259}
+
+% [R260]
+L'invariance par transposition (théorème~\ref{e:R82}) signifie que, dans la somme $\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^{n}a_{\sigma(i),i}$, on peut remplacer $a_{\sigma(i),i}$ par $a_{i,\sigma(i)}$. A fortiori, $A\mapsto\det(A)$ est $n$-linéaire par rapport aux lignes de $A$.
+\principe{Réordonner les facteurs de chaque produit, puis changer d'indice dans la somme avec $\sigma\mapsto\sigma^{-1}$.}
+\renvoipreuve{R260}
+
+% [R261]
+On peut aussi démontrer cette invariance par la proportionnalité des formes alternées.
+\principe{Comparer les formes $\det(A)$ et $\det(A^{\top})$ des colonnes de $A$, puis évaluer en $I_n$.}
+\renvoipreuve{R261}
+
+% [R262]
+Le déterminant d'une matrice triangulaire (théorème~\ref{e:R61}) se lit sur la somme sur les permutations.
+\principe{Montrer que seule la permutation identité donne un terme éventuellement non nul.}
+\renvoipreuve{R262}
+
+% [R263]
+Il en est de même du cas d'une dernière colonne nulle sauf le coefficient diagonal (corollaire~\ref{e:R91}).
+\principe{Ne garder que les permutations qui fixent $n$, qui s'identifient aux éléments de $S_{n-1}$.}
+\renvoipreuve{R263}
+
+% [R264]
+Enfin, le déterminant triangulaire par blocs (théorème~\ref{e:R104}) se démontre par les formes alternées.
+\principe{Considérer le déterminant comme forme alternée des colonnes du premier bloc, puis des lignes du second.}
+\renvoipreuve{R264}

@@ -1,0 +1,284 @@
+\section{Familles de vecteurs et endomorphismes}
+
+Cette partie étend le déterminant aux familles de $n$ vecteurs et aux endomorphismes d'un espace de dimension $n$, puis l'utilise pour reconnaître les bases et les automorphismes.
+
+\subsection{Déterminant d'une famille dans une base}
+
+\subsubsection{Définition}
+
+% [R152]
+\begin{defn}{Déterminant d'une famille de vecteurs dans une base}{R152}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$ et $(u_1,\ldots,u_n)$ une famille de $n$ vecteurs de $E$. On appelle \textbf{déterminant de la famille $(u_1,\ldots,u_n)$ dans la base $\mathcal{B}$}, noté $\det_{\mathcal{B}}(u_1,\ldots,u_n)$, le déterminant de la matrice $\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)$ :
+\[ \det_{\mathcal{B}}(u_1,\ldots,u_n)=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(u_1,\ldots,u_n)\bigr). \]
+Ainsi, si pour tout $j\in\intn{1}{n}$ les coordonnées de $u_j$ dans $\mathcal{B}$ sont $(a_{1,j},\ldots,a_{n,j})$, alors
+\[ \det_{\mathcal{B}}(u_1,\ldots,u_n)=\begin{vmatrix} a_{1,1} & a_{1,2} & \cdots & a_{1,n}\\ a_{2,1} & a_{2,2} & \cdots & a_{2,n}\\ \vdots & \vdots & \ddots & \vdots\\ a_{n,1} & a_{n,2} & \cdots & a_{n,n}\end{vmatrix}. \]
+\end{defn}
+
+% [R153]
+\begin{encadre}{Mise en garde}
+Le déterminant d'une famille de vecteurs \textbf{dépend de la base} $\mathcal{B}$ choisie. De plus, il n'est défini que pour une famille de \textbf{$n$ vecteurs} dans un espace vectoriel de \textbf{dimension $n$}.
+\end{encadre}
+
+% [R154]
+\renvoiexemple{R154}{Déterminant de la base dans elle-même}
+
+% [R155]
+\renvoiexemple{R155}{Colonnes d'une matrice dans la base canonique}
+
+% [R156]
+\renvoiexemple{R156}{Une famille dans deux bases}
+
+\subsubsection{Propriétés}
+
+% [R157]
+\begin{prop}{Propriétés du déterminant d'une famille}{R157}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}$ une base de $E$ et $(u_1,\ldots,u_n)\in E^n$.
+\begin{enumerate}
+\item $\det_{\mathcal{B}}(u_1,\ldots,u_n)$ est linéaire par rapport à chaque vecteur $u_i$.
+\item $\det_{\mathcal{B}}(u_1,\ldots,u_n)$ est nul dès que deux vecteurs parmi les $u_i$ sont égaux.
+\item L'échange de deux vecteurs de la famille multiplie le déterminant par $-1$ : pour tous $i,j\in\intn{1}{n}$ tels que $i<j$,
+\[ \det_{\mathcal{B}}(u_1,\ldots,u_i,\ldots,u_j,\ldots,u_n)=-\det_{\mathcal{B}}(u_1,\ldots,u_j,\ldots,u_i,\ldots,u_n). \]
+\item $\det_{\mathcal{B}}(u_1,\ldots,u_n)$ est inchangé si l'on ajoute à l'un des vecteurs une combinaison linéaire des autres.
+\end{enumerate}
+\end{prop}
+\renvoipreuve{R157}
+
+\subsubsection{Caractérisation des bases}
+
+% [R158]
+\begin{thm}{Caractérisation des bases}{R158}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $(u_1,\ldots,u_n)$ une famille de $n$ vecteurs de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $(u_1,\ldots,u_n)$ est une base de $E$ ;
+\item $(u_1,\ldots,u_n)$ est une famille libre de $E$ ;
+\item pour toute base $\mathcal{B}$ de $E$, $\det_{\mathcal{B}}(u_1,\ldots,u_n)\neq 0$ ;
+\item il existe une base $\mathcal{B}$ de $E$ telle que $\det_{\mathcal{B}}(u_1,\ldots,u_n)\neq 0$.
+\end{enumerate}
+\end{thm}
+\principe{Fixer une base $\mathcal{B}$ et la matrice $A$ de la famille dans $\mathcal{B}$. La famille est une base si et seulement si $A$ est inversible, c'est-à-dire si et seulement si $\det(A)\neq 0$.}
+\renvoipreuve{R158}
+
+% [R159]
+\begin{corol}{Famille liée et déterminant nul}{R159}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}$ une base de $E$ et $(u_1,\ldots,u_n)\in E^n$. La famille $(u_1,\ldots,u_n)$ est liée si et seulement si $\det_{\mathcal{B}}(u_1,\ldots,u_n)=0$.
+\end{corol}
+
+% [R160]
+\begin{corol}{Bases de \texorpdfstring{$\R^n$}{Rn}}{R160}
+Une famille de $n$ vecteurs de $\R^n$
+\[ \begin{pmatrix} a_{1,1}\\ a_{2,1}\\ \vdots\\ a_{n,1}\end{pmatrix},\quad \begin{pmatrix} a_{1,2}\\ a_{2,2}\\ \vdots\\ a_{n,2}\end{pmatrix},\quad \ldots,\quad \begin{pmatrix} a_{1,n}\\ a_{2,n}\\ \vdots\\ a_{n,n}\end{pmatrix} \]
+forme une base de $\R^n$ si et seulement si $\det\bigl((a_{i,j})_{1\leqslant i,j\leqslant n}\bigr)\neq 0$.
+\end{corol}
+
+% [R161]
+\renvoimethode{R161}{Justifier qu'une famille est une base}
+
+% [R162]
+\renvoiexemple{R162}{Une base de $\R^3$ donnée dans une base}
+
+% [R163]
+\renvoiexemple{R163}{Une famille liée de $\R^3$}
+
+% [R164]
+\renvoiexemple{R164}{Une base de $\R^3$ selon deux paramètres}
+
+% [R165]
+\renvoiexemple{R165}{La famille des $e_i+x$}
+
+\subsubsection{Changement de base et orientation}
+
+% [R166]
+\begin{thm}{Formule de changement de base (hors programme PTSI et PT)}{R166}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. Les formes $n$-linéaires $\det_{\mathcal{B}}$ et $\det_{\mathcal{B}'}$ sont proportionnelles. Plus précisément :
+\[ \forall (u_1,\ldots,u_n)\in E^n,\qquad \det_{\mathcal{B}}(u_1,\ldots,u_n)=\det_{\mathcal{B}}(\mathcal{B}')\,\det_{\mathcal{B}'}(u_1,\ldots,u_n). \]
+\end{thm}
+\principe{Toute forme $n$-linéaire alternée sur $E$ est proportionnelle à $\det_{\mathcal{B}'}$, en particulier $\det_{\mathcal{B}}$. On obtient le coefficient de proportionnalité en évaluant en $\mathcal{B}'$.}
+\renvoipreuve{R166}
+
+% [R167]
+\begin{corol}{Déterminants mutuels de deux bases (hors programme PTSI et PT)}{R167}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. Alors
+\[ \det_{\mathcal{B}}(\mathcal{B}')\,\det_{\mathcal{B}'}(\mathcal{B})=1,\qquad\text{c'est-à-dire}\qquad \det_{\mathcal{B}'}(\mathcal{B})=\frac{1}{\det_{\mathcal{B}}(\mathcal{B}')}. \]
+\end{corol}
+\renvoipreuve{R167}
+
+% [R169]
+\begin{defn}{Orientation d'un espace vectoriel réel}{R169}
+Soient $E$ un $\R$-espace vectoriel de dimension finie non nulle, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$. On dit que $\mathcal{B}'$ a la \textbf{même orientation} que $\mathcal{B}$ lorsque $\det_{\mathcal{B}}(\mathcal{B}')>0$.
+
+La relation ainsi définie sur l'ensemble des bases de $E$ est une relation d'équivalence qui possède exactement deux classes d'équivalence. \textbf{Orienter} $E$, c'est choisir arbitrairement d'appeler \textbf{directes} les bases de l'une des classes et \textbf{indirectes} les bases de l'autre.
+
+En particulier, on dit que $\R^n$ est muni de son \textbf{orientation canonique} lorsque sa base canonique est décrétée directe.
+\end{defn}
+\principe{Réflexivité, symétrie et transitivité découlent de $\det_{\mathcal{B}}(\mathcal{B})=1$ et de la formule de changement de base. On montre ensuite que deux bases qui n'ont pas la même orientation qu'une troisième ont la même orientation.}
+\renvoipreuve{R169}
+
+% [R170]
+\begin{encadre}{Remarque}
+L'orientation d'un $\R$-espace vectoriel repose sur l'idée que ses bases sont de deux sortes et que le choix d'une orientation est totalement arbitraire. Cet arbitraire n'est pas vraiment surprenant : on n'apprécie pas l'orientation d'un plan de la même façon selon que l'on se place au-dessus ou au-dessous de lui, les bases qui paraissent directes d'un côté paraissant indirectes de l'autre. La notion d'orientation ne s'en trouve pas ruinée, car l'essentiel est ceci : deux bases qui ont la même orientation quand on regarde le plan d'en haut ont aussi la même orientation quand on le regarde d'en bas.
+\end{encadre}
+
+\subsection{Déterminant d'un endomorphisme}
+
+\subsubsection{Définition et premiers exemples}
+
+% [R171]
+\begin{thm}{Indépendance par rapport à la base}{R171}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $f\in\mathcal{L}(E)$. Le déterminant de la matrice de $f$ dans une base de $E$ ne dépend pas de la base choisie.
+\end{thm}
+\principe{Les matrices de $f$ dans deux bases de $E$ sont semblables, et deux matrices semblables ont même déterminant.}
+\renvoipreuve{R171}
+
+% [R172]
+\begin{defn}{Déterminant d'un endomorphisme}{R172}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $f\in\mathcal{L}(E)$. On appelle \textbf{déterminant de l'endomorphisme} $f$, noté $\det(f)$, le déterminant de la matrice de $f$ dans n'importe quelle base de $E$. Pour toute base $\mathcal{B}$ de $E$ :
+\[ \det(f)=\det\bigl(\mathrm{Mat}_{\mathcal{B}}(f)\bigr). \]
+\end{defn}
+
+% [R173]
+\begin{encadre}{Mise en garde}
+Pour commencer, seul le déterminant d'un \textbf{endomorphisme} est ainsi défini. Ensuite, le déterminant d'une famille de vecteurs était relatif à une base, mais ce n'est plus le cas pour celui d'un endomorphisme.
+\end{encadre}
+
+% [R174]
+\begin{prop}{Déterminant et images des vecteurs d'une base}{R174}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $f\in\mathcal{L}(E)$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. Alors
+\[ \det(f)=\det_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr). \]
+\end{prop}
+\renvoipreuve{R174}
+
+% [R175]
+\begin{thm}{Endomorphisme canoniquement associé à une matrice}{R175}
+Soit $A\in\mathcal{M}_n(\K)$. Si l'on note $\widehat{A}$ l'endomorphisme de $\K^n$ canoniquement associé à $A$, alors $\det(\widehat{A})=\det(A)$.
+\end{thm}
+\principe{Écrire $\det(A)$ comme le déterminant de la famille des colonnes de $A$ dans la base canonique de $\K^n$, puis reconnaître la matrice de $\widehat{A}$ dans cette base.}
+\renvoipreuve{R175}
+
+% [R176]
+\renvoiexemple{R176}{Déterminant de l'identité}
+
+% [R177]
+\renvoiexemple{R177}{Déterminant d'une homothétie}
+
+% [R178]
+\renvoiexemple{R178}{Permutation circulaire d'une base}
+
+% [R179]
+\renvoiexemple{R179}{Transposition des matrices de taille 2}
+
+\subsubsection{Composition et effet sur une famille}
+
+% [R180]
+\begin{thm}{Effet d'un endomorphisme sur le déterminant d'une famille}{R180}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $f\in\mathcal{L}(E)$. Pour toute base $\mathcal{B}$ de $E$ et pour tout $(u_1,\ldots,u_n)\in E^n$ :
+\[ \det_{\mathcal{B}}\bigl(f(u_1),\ldots,f(u_n)\bigr)=\det(f)\,\det_{\mathcal{B}}(u_1,\ldots,u_n). \]
+Ainsi, $\det(f)$ est l'unique scalaire $\lambda$ tel que, pour toute base $\mathcal{B}$ de $E$ et tout $(u_1,\ldots,u_n)\in E^n$, $\det_{\mathcal{B}}\bigl(f(u_1),\ldots,f(u_n)\bigr)=\lambda\det_{\mathcal{B}}(u_1,\ldots,u_n)$.
+\end{thm}
+\principe{Écrire la matrice de la famille des images comme le produit de la matrice de $f$ par la matrice de la famille, puis prendre le déterminant.}
+\renvoipreuve{R180}
+
+% [R181]
+\renvoiexemple{R181}{Action d'un endomorphisme sur une aire orientée}
+
+% [R182]
+\begin{thm}{Déterminant d'une composée et de \texorpdfstring{$\lambda f$}{lambda f}}{R182}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $(f,g)\in\mathcal{L}(E)^2$ et $\lambda\in\K$. Alors
+\[ \det(f\circ g)=\det(f)\det(g)\qquad\text{et}\qquad\det(\lambda f)=\lambda^n\det(f). \]
+\end{thm}
+\principe{Considérer les matrices de ces endomorphismes dans une base de $E$ et utiliser les propriétés du déterminant des matrices.}
+\renvoipreuve{R182}
+
+% [R183]
+\begin{encadre}{Remarque}
+Si $(f,g)\in\mathcal{L}(E)^2$, alors $\det(f\circ g)=\det(g\circ f)$, même si en général $f\circ g\neq g\circ f$.
+\end{encadre}
+
+% [R184]
+\begin{encadre}{Mise en garde}
+Le déterminant \textbf{n'est pas linéaire}. En général, si $f,g\in\mathcal{L}(E)$ et $\lambda,\mu\in\K$ :
+\[ \det(\lambda f+\mu g)\neq\lambda\det(f)+\mu\det(g). \]
+\end{encadre}
+
+% [R185]
+\renvoiexemple{R185}{Endomorphisme de carré $-\mathrm{Id}_E$}
+
+\subsubsection{Caractérisation des automorphismes}
+
+% [R186]
+\begin{thm}{Caractérisation des automorphismes}{R186}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $f\in\mathcal{L}(E)$. L'endomorphisme $f$ est un automorphisme de $E$ si et seulement si $\det(f)\neq 0$, et l'on a alors
+\[ \det(f^{-1})=\bigl(\det(f)\bigr)^{-1}. \]
+\end{thm}
+\principe{Un endomorphisme est bijectif si et seulement si sa matrice dans une base est inversible. La formule s'obtient en prenant le déterminant de $f\circ f^{-1}=\mathrm{Id}_E$.}
+\renvoipreuve{R186}
+
+% [R188]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+L'application $\det$ induit un morphisme de groupes de $\mathrm{GL}(E)$ dans $\K^*$.
+\end{encadre}
+
+% [R189]
+\begin{thm}{Synthèse des équivalences}{R189}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$, $f\in\mathcal{L}(E)$ et $A$ sa matrice dans la base $\mathcal{B}$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $f$ est bijective ;
+\item $A$ est inversible ;
+\item $\operatorname{rg}(A)=n$ ;
+\item $\det(A)=\det(f)\neq 0$ ;
+\item $\bigl(f(e_1),\ldots,f(e_n)\bigr)$ est une base de $E$ ;
+\item $\det_{\mathcal{B}}\bigl(f(e_1),\ldots,f(e_n)\bigr)\neq 0$.
+\end{enumerate}
+\end{thm}
+Pour les démonstrations, voir le théorème~\ref{e:R186} (automorphismes), le théorème~\ref{e:R70} (inversibilité et déterminant), le théorème~\ref{e:R158} (caractérisation des bases) et la proposition~\ref{e:R174} (images des vecteurs d'une base). \etapeajoutee
+
+% [R190]
+\renvoimethode{R190}{Montrer qu'une matrice est inversible ou un endomorphisme bijectif}
+
+% [R191]
+\renvoiexemple{R191}{L'automorphisme $P\mapsto X^nP\left(\frac{1}{X}\right)$}
+
+% [R192]
+\renvoiexemple{R192}{Une combinaison de translations de polynômes}
+
+\subsection{Polynôme caractéristique}
+
+\subsubsection{Cas d'une matrice carrée}
+
+% [R193]
+\begin{encadre}{Remarque}
+La théorie des déterminants est valable sur n'importe quel corps, en particulier sur le corps $\K(X)$ des fractions rationnelles à coefficients dans $\K$. Pour tout $A\in\mathcal{M}_n(\K(X))$, les coefficients de $A$ sont des fractions rationnelles, donc
+\[ \det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)\prod_{i=1}^n a_{\sigma(i),i} \]
+est lui-même une fraction rationnelle. Si les coefficients de $A$ sont dans $\K[X]$, c'est-à-dire si ce sont des polynômes, alors $\det(A)$ est lui-même un polynôme, et c'est ce qui arrive le plus souvent.
+\end{encadre}
+
+% [R194]
+\begin{thm}{Polynôme caractéristique d'une matrice carrée}{R194}
+Soit $A\in\mathcal{M}_n(\K)$. Le polynôme $\chi_A(X)=\det(XI_n-A)$ est appelé le \textbf{polynôme caractéristique} de $A$.
+\begin{enumerate}
+\item $\chi_A$ est unitaire de degré $n$.
+\item Les racines de $\chi_A$ dans $\K$ sont exactement les valeurs propres de $A$ dans $\K$.
+\item Deux matrices semblables de $\mathcal{M}_n(\K)$ ont même polynôme caractéristique.
+\end{enumerate}
+\end{thm}
+\principe{Développer le déterminant comme somme sur les permutations : seule l'identité donne un terme de degré $n$. Traduire ensuite $\chi_A(\lambda)=0$ par la non-inversibilité de $A-\lambda I_n$, puis utiliser le déterminant d'un produit.}
+\renvoipreuve{R194}
+
+% [R195]
+\renvoimethode{R195}{Chercher les valeurs propres puis les vecteurs propres}
+
+% [R196]
+\renvoiexemple{R196}{Polynôme caractéristique de la matrice de uns}
+
+\subsubsection{Cas d'un endomorphisme}
+
+% [R197]
+\begin{thm}{Polynôme caractéristique d'un endomorphisme}{R197}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant 1$ et $f\in\mathcal{L}(E)$.
+\begin{enumerate}
+\item Le polynôme caractéristique de $\mathrm{Mat}_{\mathcal{B}}(f)$ ne dépend pas de la base $\mathcal{B}$ de $E$ choisie pour le calculer. On l'appelle le \textbf{polynôme caractéristique} de $f$, noté $\chi_f$. Pour tout $x\in\K$, $\chi_f(x)=\det(x\,\mathrm{Id}_E-f)$.
+\item $\chi_f$ est unitaire de degré $n$.
+\item Les racines de $\chi_f$ dans $\K$ sont exactement les valeurs propres de $f$.
+\end{enumerate}
+\end{thm}
+\principe{Les matrices de $f$ dans deux bases sont semblables, donc les matrices $XI_n-\mathrm{Mat}_{\mathcal{B}}(f)$ le sont aussi, avec la même matrice de passage.}
+\renvoipreuve{R197}
