@@ -23,7 +23,7 @@ Pour chaque partie P (I, II…), trois actions :
 2. Écris `N.js` en **une seule fois**.
 3. `systeme/outils/revisions/verifier.sh <cours> P` : corrige les formules en erreur et complète ce qui manque, jusqu'à « P complet ».
 
-À la fin : `verifier.sh <cours> tout`, mets `"publie": true` dans `cours.json`, relance `construire.py <cours>`, commit et push sur ta branche de travail. Envoie 2 ou 3 captures et demande l'accord avant `main`. Après une coupure, `ls` du dossier du cours dit où reprendre.
+À la fin : `verifier.sh <cours> tout`, mets `"publie": true` dans `cours.json`, relance `construire.py <cours>`, commit, push sur ta branche, puis **mets en ligne sans demander** : `git fetch origin main && git merge --no-edit origin/main && git push origin HEAD:main` (jamais de force). Si un contrôle échoue, corrige avant. Vérifie que la publication a réussi, puis termine par un message court : le lien, ce qui est fait, ce qui manque. Au besoin, 2 ou 3 captures. Après une coupure, `ls` du dossier du cours dit où reprendre.
 
 ## Format
 ```js
