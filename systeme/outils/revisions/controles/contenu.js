@@ -11,6 +11,7 @@ for(const[q,k]of[['ex','exemple'],['pr','preuve'],['me','methode']])for(const r 
 for(const c of C)ck(c.id,(c.b?c.b():'')+(c.f?c.f():'')+(c.steps||[]).join('').slice(0,0));
 for(const u in D.img)if(!FG[u])(o.fig=o.fig||[]).push(u);const m={};const add=(t,p,r)=>((m[p]=m[p]||{})[t]=(m[p][t]||[])).push(r);
 for(const k in L)for(const x of L[k])if(x.r&&!has(x.r,x.r))add('cours',k.slice(0,-1),x.r);
+for(const k in L)for(const x of L[k])if(x.r&&!x.e&&!__T.LE[x.r]&&!AN[x.r]&&!(__T.G[x.r]&&!D.pr[x.r]))add('sans animation',k.slice(0,-1),x.r);
 for(const r in D.ex){if(!has('','x'+r.slice(1)))add('exemples',D.ex[r].p,r);if(!EXQ[r])add('questions',D.ex[r].p,r)}
 for(const r in D.me)if(!has('','m'+r.slice(1)))add('méthodes',D.me[r].p,r);
 for(const r in D.pr)if(!__T.G[r])add('preuves',D.pr[r].p,r);

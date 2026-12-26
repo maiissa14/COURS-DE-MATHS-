@@ -20,7 +20,14 @@ const LE={};
 const TX={};
 // ---- Écriture des parties 1.js à 8.js ----
 // t : texte ; l : énoncé morceau par morceau ; g : raisonnement ligne par ligne ; v : images animées ; h : indice ; p : indice de la preuve
-const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=o.v};
+// Étapes en version courte : [dessin, texte]. Dessin = "formule" | ["formule",…] côte à côte (la dernière en fort) | [["$a$",…],…] tableau | un SVG
+const image=v=>Array.isArray(v)?Array.isArray(v[0])&&Array.isArray(v)&&v.every(Array.isArray)&&!["on","was","no","new","on new","new was"].includes(v[0][1])?tl(v):fa(v.map((x,i)=>Array.isArray(x)?x:[x,i==v.length-1?"on new":"was"])):/^\s*</.test(v)?v:fa([[v,"on new"]]);
+const etapesDe=l=>l.map(e=>Array.isArray(e)?{v:image(e[0]),t:e[1]}:e);
+// Droite graduée : droite(0,20,{pts:[[12,"12"]],sauts:[[0,5,"5"],[5,10,"5"]]})
+function droite(a,b,{pts=[],sauts=[],pas=1}={}){const X0=x=>24+(x-a)/(b-a)*512,g=[];for(let i=a;i<=b;i+=pas)g.push(`M${X0(i).toFixed(1)} 104v12`);return`<svg class="gr" viewBox="0 0 560 160" role="img" aria-label="Droite graduée"><path d="M8 110H552${g.join("")}" stroke="var(--mut)" fill="none"/>${sauts.map(([x,y,n])=>{const p=X0(x),q=X0(y),h=Math.min(78,22+Math.abs(q-p)*.35);return`<path class="new" d="M${p} 104Q${(p+q)/2} ${104-h*1.6} ${q} 104" fill="none" stroke="var(--red)" stroke-width="3"/>${n?`<text style="font-size:19px" text-anchor="middle" x="${(p+q)/2}" y="${96-h*.8}">${n}</text>`:""}`}).join("")}${pts.map(([x,n,k])=>`<circle cx="${X0(x)}" cy="110" r="8" fill="${k?"var(--mut)":"#e08a00"}" stroke="var(--bg)" stroke-width="2"/><text style="font-size:19px" text-anchor="middle" x="${X0(x)}" y="142">${n??x}</text>`).join("")}</svg>`}
+// Cadran modulo n : cadran(7,[3,5]) met en avant les classes 3 et 5
+function cadran(n,on=[],{saut=0}={}){const P=i=>{const t=2*Math.PI*i/n-Math.PI/2;return[160+105*Math.cos(t),130+105*Math.sin(t)]};let l="";if(saut)for(let i=0,k=0;k<n;k++){const j=(i+saut)%n,[a,b]=P(i),[c,d]=P(j);l+=`M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`;i=j;if(!i)break}return`<svg class="gr" style="max-width:300px" viewBox="0 0 320 262" role="img" aria-label="Cadran modulo ${n}"><circle cx="160" cy="130" r="105" fill="none" stroke="var(--line)" stroke-width="2"/>${l?`<path class="new" d="${l}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`:""}${Array.from({length:n},(_,i)=>{const[x,y]=P(i),o=on.includes(i);return`<circle cx="${x}" cy="${y}" r="19" fill="${o?"var(--band)":"var(--bg)"}" stroke="${o?"var(--band)":"var(--mut)"}" stroke-width="1.5"/><text style="font-size:18px;stroke:none;fill:${o?"#fff":"var(--ink)"}" text-anchor="middle" x="${x}" y="${y+6}">${i}</text>`}).join("")}</svg>`}
+const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=etapesDe(o.v)};
 const COURS=o=>{for(const r in o){pose(r,o[r]);if(o[r].h)H[r]=o[r].h;if(o[r].p)HP[r]=o[r].p}};
 const EXEMPLES=o=>{for(const r in o){pose("x"+r.slice(1),o[r]);if(o[r].q)EXQ[r]=o[r].q;if(o[r].h)HX[r]=o[r].h}};
 const METHODES=o=>{for(const r in o){pose("m"+r.slice(1),o[r]);if(o[r].ex)ML[r]=o[r].ex;if(o[r].h)HM[r]=o[r].h}};

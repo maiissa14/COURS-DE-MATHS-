@@ -9,7 +9,11 @@ await sw(150);await W(600);t('glisser retour '+await H(),await H()=='#vue');
 await sw(-40,{ms:60});await W(500);t('petit geste : reste',await H()=='#vue'&&await net()=='0,0');
 await sw(120);await W(500);t('bord : rien',await H()=='#vue');
 await sw(-20,{dy:-300});await W(500);t('défilement vertical intact',await H()=='#vue'&&await p.evaluate(()=>scrollY)>100);
-await p.evaluate(()=>scrollTo(0,0));for(const h of['cours','methodes','exercices','demos','cartes']){await sw(-140,{y:700});await W(650);t('→ '+h+' '+await H()+' '+await net(),await H()=='#'+h&&await net()=='0,0')}
+const ou=()=>p.evaluate(()=>location.hash+' '+[...document.querySelectorAll('.tabs.s [aria-current=true],.tabs[data-g^=p] [aria-current=true],.parts [aria-pressed=true]')].map(b=>b.dataset.sub||b.innerText).join(''));
+await p.evaluate(()=>scrollTo(0,0));const suite=[];for(let i=0;i<5;i++){await sw(-140,{y:700});await W(650);suite.push(await ou())}t('dans le cours : '+suite.join(', '),suite.join()=='#cours IA,#cours IB,#cours IC,#cours IIA,#cours IIB'&&await net()=='0,0');
+await sw(140,{y:700});await W(650);t('retour '+await ou(),await ou()=='#cours IIA');await p.evaluate(()=>scrollTo(0,0));{const b=await p.locator('#part>h2').boundingBox();await sw(-140,{y:b.y+8});await W(650);t('sur le titre de la partie : '+await ou(),await ou()=='#cours IIIA');const h=await p.locator('h1').boundingBox();await sw(-140,{y:h.y+10});await W(650);t('sur le grand titre : '+await ou(),(await ou()).startsWith('#methodes'))}
+await sw(-140,{y:700});await W(650);t('filtre : '+await ou(),await ou()=='#methodes I'&&await net()=='0,0');await sw(150,{y:700});await W(650);await sw(150,{y:700});await W(650);t('puis onglet : '+await ou(),(await ou()).startsWith('#cours'));
+await p.click('.tabs.m [data-go=cartes]');await W(650);
 t('trait sous le bon onglet',await p.evaluate(()=>{const i=document.querySelector('.tabs.m .trait').getBoundingClientRect(),b=document.querySelector('.tabs.m [aria-current=true]').getBoundingClientRect();return Math.abs(i.left-b.left)<2&&Math.abs(i.width-b.width)<2&&b.right<=391&&b.left>=0}));
 await p.screenshot({path:'g3.png'});
 await p.click('#st');await W(150);await p.screenshot({path:'g4.png'});await W(500);await p.screenshot({path:'g5.png'});
