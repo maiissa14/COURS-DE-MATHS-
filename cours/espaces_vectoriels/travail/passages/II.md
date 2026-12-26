@@ -145,6 +145,8 @@ R208 Partie d'une partie libre, partie contenant une partie liée
 R215 Famille génératrice quelconque
 R222 Unicité de la décomposition sur une famille libre quelconque
 R223 Décomposition dans une base quelconque
+R231 Une famille de plus de n vecteurs de R^n est liée
+R234 K[X] n'a pas de famille génératrice finie
 
 ## Erreurs des sources déjà repérées
 

@@ -11,8 +11,8 @@
 | appli-5-p19-1.jpg | FIGURE | plan S_n(K), droite A_n(K), M = S+A et son image S-A | R233 |
 | appli-5-p19-3.jpg | FIGURE | plan F et droite G, p(x), p'(x), -p'(x) et s(x) | R218,R198 |
 | appli-5-p21-1.jpg | FIGURE | plan H = Ker φ et droite Vect(v), E = H ⊕ Vect(v) | R264 |
-| appli-p9-5.jpg | FIGURE | même dessin que appli-1-p11-2.jpg, à ne tracer qu'une fois | R190 |
-| appli-p11-4.jpg | FIGURE | même dessin que appli-1-p13-2.jpg, à ne tracer qu'une fois | R217 |
+| appli-p9-5.jpg | DECOR | doublon : même dessin que appli-1-p11-2.jpg, à ne tracer qu'une fois | R190 |
+| appli-p11-4.jpg | DECOR | doublon : même dessin que appli-1-p13-2.jpg, à ne tracer qu'une fois | R217 |
 | ev-appli-2-p5-2.jpg | FIGURE | plan F, droite G, x, p(x) et s(x) sur un seul dessin ; même idée que appli-5-p17-1.jpg | R191 |
 | ev-dim-finie-appli-3-p6-1.jpg | FIGURE | (x,y) et son symétrique (-x,y) par rapport à (Oy) | R30 |
 | ev-dim-finie-appli-3-p6-2.jpg | FIGURE | (x,y) et son symétrique (x,-y) par rapport à (Ox) | R32 |
@@ -25,7 +25,7 @@
 | ev-dim-finie-appli-3-p10-2.jpg | FIGURE | X = (1,0), f(X) = (0,1), g(X), f∘g(X), g∘f(X), droite y = x et deux angles π/3 | R161 |
 | ev-dim-finie-appli-3-p11-1.jpg | FIGURE | trois vecteurs de même abscisse x, tous projetés sur (x,0) | R111 |
 | ev-dim-finie-appli-3-p37-1.jpg | FIGURE | deux dessins : u et -u ; u et λu | R183 |
-| ev-dim-finie-appli-3-p37-2.jpg | FIGURE | droites F et G, u = v+w, v = p(u) ; même dessin que appli-1-p11-2.jpg | R190 |
+| ev-dim-finie-appli-3-p37-2.jpg | DECOR | doublon : droites F et G, u = v+w, v = p(u) ; même dessin que appli-1-p11-2.jpg | R190 |
 | ev-dim-finie-appli-3-p38-1.jpg | FIGURE | plan F, droite G passant par 0, (x,y,z) et son image p(x,y,z) dans F, segment parallèle à G | R210 |
-| ev-dim-finie-appli-3-p41-1.jpg | FIGURE | même dessin que ev-dim-finie-appli-3-p37-2.jpg, à ne tracer qu'une fois | R190 |
+| ev-dim-finie-appli-3-p41-1.jpg | DECOR | doublon : même dessin que ev-dim-finie-appli-3-p37-2.jpg, à ne tracer qu'une fois | R190 |
 | ev-dim-finie-appli-3-p43-1.jpg | DECOR | ornement | - |

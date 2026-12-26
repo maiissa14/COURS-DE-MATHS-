@@ -1,5 +1,17 @@
 \partieannexe{III}{Familles finies de vecteurs}
 
+% [R243]
+\begin{methode}{Montrer qu'une famille est génératrice}{R243}
+\seraccrocheA{III.A.1}
+\Pour montrer qu'une famille finie $(x_1,\dots,x_n)$ de vecteurs de $E$ engendre $E$, c'est-à-dire que tout vecteur de $E$ peut s'écrire comme combinaison linéaire des vecteurs $x_1,\dots,x_n$ :
+\begin{enumerate}
+\item Soit $x\in E$ arbitraire. On cherche des scalaires $(\lambda_1,\dots,\lambda_n)$ tels que $\lambda_1x_1+\lambda_2x_2+\dots+\lambda_nx_n=x$.
+\item On traduit cette égalité vectorielle ; on obtient (souvent) un système linéaire.
+\item On montre que ce système est compatible, c'est-à-dire qu'il possède (au moins) une solution (que l'on ne cherche pas à calculer). Pour cela, on peut échelonner ce système et montrer qu'il est compatible.
+\end{enumerate}
+Ainsi, tout vecteur $x$ de $E$ peut s'écrire comme combinaison linéaire des vecteurs de la famille : cette famille est génératrice de $E$.
+\end{methode}
+
 % [R126]
 \begin{methode}{Montrer qu'une famille est libre}{R126}
 \seraccrocheA{III.B.1}
@@ -15,4 +27,36 @@
 \begin{methode}{Identifier les coefficients sur une famille libre}{R151}
 \seraccrocheA{III.B.4}
 \Pour exploiter l'égalité de deux vecteurs exprimés en fonction des vecteurs d'une même famille libre, on identifie les coefficients : les deux vecteurs sont égaux si et seulement si l'on peut identifier les coefficients des différents vecteurs de la famille (théorème~\ref{e:R150}).
+\end{methode}
+
+% [R244]
+\begin{methode}{Montrer qu'une famille est une base}{R244}
+\seraccrocheA{III.C.1}
+\Pour montrer qu'une famille finie $\mathcal{B}=(e_1,\dots,e_n)$ de vecteurs de $E$ est une base de $E$, on peut montrer que $\mathcal{B}$ est libre et génératrice, ou bien utiliser la caractérisation des bases par l'écriture unique (théorème~\ref{e:R156}) :
+\begin{enumerate}
+\item Soit $x\in E$ arbitraire. On cherche $(\lambda_1,\dots,\lambda_n)$ des scalaires tels que $\lambda_1e_1+\lambda_2e_2+\dots+\lambda_ne_n=x$.
+\item On traduit cette égalité vectorielle sous la forme d'un système linéaire.
+\item On montre qu'il admet une unique solution.
+\end{enumerate}
+Ainsi, tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de $e_1,\dots,e_n$. Par conséquent, $\mathcal{B}$ est une base de $E$.
+\end{methode}
+
+% [R245]
+\begin{methode}{Trouver une base d'un espace donné par des équations}{R245}
+\seraccrocheA{III.C.1}
+\Pour trouver une base d'un espace vectoriel $E$ donné par des équations :
+\begin{enumerate}
+\item Considérer un vecteur $x$.
+\item Résoudre les équations relativement au vecteur $x$ : il s'agit d'un système linéaire que l'on résout à l'aide du pivot de Gauss ; les variables principales s'expriment en fonction des variables libres (paramètres).
+\item Exprimer le vecteur $x$ comme combinaison linéaire d'une famille $\mathcal{B}$ de vecteurs en faisant intervenir les paramètres.
+\end{enumerate}
+Ainsi, tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire des vecteurs de $\mathcal{B}$, qui est donc une base de $E$ (théorème~\ref{e:R156}). En effet, les vecteurs de $\mathcal{B}$ appartiennent à $E$ (on les obtient en donnant à un paramètre la valeur $1$ et aux autres la valeur $0$), et l'écriture est unique car les paramètres sont des composantes de $x$ : ils sont imposés par $x$. \etapeajoutee
+\end{methode}
+
+% [R240]
+\begin{methode}{Base de \texorpdfstring{$\R^n$}{Rn} et matrice inversible}{R240}
+\seraccrocheA{III.C.2}
+\Pour montrer que $n$ vecteurs $x_1,\dots,x_n$ de $\R^n$ forment une base de $\R^n$, il suffit de montrer que la matrice $A$ constituée des composantes de ces vecteurs (chaque vecteur formant une colonne de $A$) est inversible.
+
+En effet, soient $u\in\R^n$ et $(\lambda_1,\dots,\lambda_n)\in\R^n$, et notons $U$ et $\Lambda$ les colonnes formées des composantes de $u$ et des scalaires $\lambda_1,\dots,\lambda_n$. L'égalité $\lambda_1x_1+\dots+\lambda_nx_n=u$ équivaut au système $A\Lambda=U$. Si $A$ est inversible, le système $AX=U$ a une unique solution : son existence montre que la famille $(x_1,\dots,x_n)$ est génératrice de $\R^n$ ; pour $U=0$, l'unique solution de $AX=0$ est $X=0$, donc la famille est libre. \etapeajoutee
 \end{methode}

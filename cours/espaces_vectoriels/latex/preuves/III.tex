@@ -1,5 +1,15 @@
 \partieannexe{III}{Familles finies de vecteurs}
 
+% [R234]
+\preuve{Propriété~\ref{e:R234}}{R234}
+Soit $(P_1,\dots,P_n)$ une famille finie de polynômes de $\K[X]$.
+\begin{itemize}
+\item Si la famille est vide ou formée de polynômes tous nuls, alors $\operatorname{Vect}(P_1,\dots,P_n)=\{0\}$, et $1$ n'appartient pas à ce sous-espace vectoriel.
+\item Sinon, notons $d$ le plus grand des degrés des polynômes non nuls de la famille. Toute combinaison linéaire de $P_1,\dots,P_n$ est nulle ou de degré au plus $d$. Donc $X^{d+1}\notin\operatorname{Vect}(P_1,\dots,P_n)$.
+\end{itemize}
+Dans les deux cas, $\operatorname{Vect}(P_1,\dots,P_n)\neq\K[X]$. \etapeajoutee
+\finpreuve
+
 % [R114]
 \preuve{Proposition~\ref{e:R114}}{R114}
 Étant donné que $\operatorname{Vect}(\mathcal{G}')$ est un sous-espace vectoriel de $E$ qui contient les vecteurs de $\mathcal{G}'$, donc ceux de $\mathcal{G}$, on déduit de la proposition~\ref{e:R91} que $\operatorname{Vect}(\mathcal{G})\subset\operatorname{Vect}(\mathcal{G}')$. Or, par hypothèse, $\operatorname{Vect}(\mathcal{G})=E$ et l'on a $\operatorname{Vect}(\mathcal{G}')\subset E$. Donc $\operatorname{Vect}(\mathcal{G}')=E$.
@@ -15,7 +25,8 @@
 
 % [R120]
 \preuve{Théorème~\ref{e:R120}}{R120}
-Dans chaque cas, la nouvelle famille, notée $\mathcal{A}$, est une famille de vecteurs de $E$. D'après la proposition~\ref{e:R117}, il suffit de montrer que chacun des vecteurs $x_1,\dots,x_n$ est combinaison linéaire de $\mathcal{A}$.
+% [R120]
+\textbf{Première preuve.} Dans chaque cas, la nouvelle famille, notée $\mathcal{A}$, est une famille de vecteurs de $E$. D'après la proposition~\ref{e:R117}, il suffit de montrer que chacun des vecteurs $x_1,\dots,x_n$ est combinaison linéaire de $\mathcal{A}$.
 \begin{enumerate}
 \item Si l'on échange deux vecteurs, la famille $\mathcal{A}$ est formée des mêmes vecteurs : chaque $x_j$ est un vecteur de $\mathcal{A}$.
 \item Supposons que l'on remplace $x_k$ par $\alpha x_k$ avec $\alpha\in\K$, $\alpha\neq0$. Les $x_j$ avec $j\neq k$ sont des vecteurs de $\mathcal{A}$, et $x_k=\dfrac1\alpha(\alpha x_k)$ est combinaison linéaire de $\mathcal{A}$.
@@ -23,6 +34,17 @@ Dans chaque cas, la nouvelle famille, notée $\mathcal{A}$, est une famille de v
 \item Supposons que $x_k=\sum_{i\neq k}\mu_ix_i$, où les $\mu_i$ sont des scalaires, et que l'on retire $x_k$. Les $x_j$ avec $j\neq k$ sont des vecteurs de $\mathcal{A}$, et $x_k$ est combinaison linéaire de $\mathcal{A}$.
 \end{enumerate}
 \etapeajoutee
+
+% [R235]
+\textbf{Deuxième preuve} (point 4, par substitution). Supposons que la famille $(x_1,\dots,x_n)$ engendre $E$, avec $n\ge2$, et que l'un des vecteurs, par exemple $x_n$, soit combinaison linéaire des autres. Comme les vecteurs $x_1,\dots,x_n$ engendrent $E$, pour tout $x\in E$, il existe des scalaires $\lambda_1,\dots,\lambda_n$ tels que
+\[x=\lambda_1x_1+\dots+\lambda_nx_n.\]
+Or l'hypothèse « $x_n$ est combinaison linéaire des vecteurs $x_1,\dots,x_{n-1}$ » se traduit par l'existence de scalaires $\mu_1,\dots,\mu_{n-1}$ tels que
+\[x_n=\mu_1x_1+\dots+\mu_{n-1}x_{n-1}.\]
+Alors le vecteur $x$ s'écrit
+\[x=\lambda_1x_1+\dots+\lambda_{n-1}x_{n-1}+\lambda_n\bigl(\mu_1x_1+\dots+\mu_{n-1}x_{n-1}\bigr).\]
+Donc
+\[x=(\lambda_1+\lambda_n\mu_1)x_1+\dots+(\lambda_{n-1}+\lambda_n\mu_{n-1})x_{n-1},\]
+ce qui prouve que $x$ est combinaison linéaire des vecteurs $x_1,\dots,x_{n-1}$. Si l'on remplace $x_n$ par n'importe lequel des vecteurs $x_i$, la démonstration est la même.
 \finpreuve
 
 % [R134]
@@ -123,6 +145,20 @@ On montre alors par récurrence que, pour tout $k\in\intn{0}{n}$, la famille $(P
 % [R150]
 \preuve{Théorème~\ref{e:R150}}{R150}
 Si $\sum_{i=1}^n\lambda_ix_i=\sum_{i=1}^n\mu_ix_i$, alors $\sum_{i=1}^n(\lambda_i-\mu_i)x_i=0_E$, ce qui, par liberté de la famille $(x_1,\dots,x_n)$, implique que, pour tout $i\in\intn{1}{n}$, $\lambda_i=\mu_i$.
+\finpreuve
+
+% [R231]
+\preuve{Proposition~\ref{e:R231}}{R231}
+Notons, pour tout $j\in\intn{1}{p}$, $x_j=(\alpha_{1,j},\alpha_{2,j},\dots,\alpha_{n,j})$. L'équation
+\[\lambda_1x_1+\lambda_2x_2+\dots+\lambda_px_p=0,\]
+d'inconnues $\lambda_1,\dots,\lambda_p$, donne alors le système suivant :
+\[\left\{\begin{aligned}
+\alpha_{1,1}\lambda_1+\alpha_{1,2}\lambda_2+\dots+\alpha_{1,p}\lambda_p&=0\\
+\alpha_{2,1}\lambda_1+\alpha_{2,2}\lambda_2+\dots+\alpha_{2,p}\lambda_p&=0\\
+&\ \,\vdots\\
+\alpha_{n,1}\lambda_1+\alpha_{n,2}\lambda_2+\dots+\alpha_{n,p}\lambda_p&=0.
+\end{aligned}\right.\]
+C'est un système homogène de $n$ équations à $p$ inconnues. Lorsque $p>n$, ce système a des solutions non nulles (voir le chapitre « Systèmes linéaires et calcul matriciel »), ce qui montre que la famille $(x_1,\dots,x_p)$ est liée.
 \finpreuve
 
 % [R154]

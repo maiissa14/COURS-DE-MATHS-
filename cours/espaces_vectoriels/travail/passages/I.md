@@ -179,6 +179,7 @@ Sous-espace stable par un endomorphisme. Endomor-                  Les étudiant
 | L10:l186-1200 | K est un corps quelconque dans la source ; ici K est R ou C |
 | L11:l24-1513 | K est R ou C |
 | L11:l77-1513 | E est un K-espace vectoriel |
+| L10:l1256-1759 | K est un corps quelconque dans la source ; ici K est R ou C ; E est un K-espace vectoriel ; familles finies |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -226,6 +227,8 @@ R208 Partie d'une partie libre, partie contenant une partie liée
 R215 Famille génératrice quelconque
 R222 Unicité de la décomposition sur une famille libre quelconque
 R223 Décomposition dans une base quelconque
+R231 Une famille de plus de n vecteurs de R^n est liée
+R234 K[X] n'a pas de famille génératrice finie
 
 ## Lignes du tableau
 
@@ -266,7 +269,7 @@ R223 Décomposition dans une base quelconque
 | R33 | Espace vectoriel K[X] | proposition | L7:l203-207,L10:l524-527,L11:l176-178 | I.C.4 | à compléter : vérification rapide des axiomes sur les coefficients |
 | R34 | Espace vectoriel des fractions rationnelles | exemple | L11:l180 | I.C.4 | garder L11 |
 | R35 | Liste des espaces et sous-espaces vectoriels de référence | méthode | L8:l153-169,L8:l171-177,L9:l87-91,L9:l319-329 | I.C.4 | mixte |
-| R36 | Combinaison linéaire d'une famille finie, coefficients | définition | L7:l212-222,L8:l59-65,L9:l333-343,L10:l769-779,L11:l184-192,L11:l195 | I.D.1 | mixte |
+| R36 | Combinaison linéaire d'une famille finie, coefficients | définition | L7:l212-222,L8:l59-65,L9:l333-343,L10:l769-779,L11:l184-192,L11:l195,L10:l1262-1270 | I.D.1 | mixte |
 | R37 | Combinaison linéaire de la famille vide | remarque | L7:l224,L11:l195 | I.D.1 | mixte |
 | R38 | Famille finie indexée par un ensemble fini | remarque | L7:l226 | I.D.1 | garder L7 |
 | R39 | Combinaison linéaire d'un seul vecteur | remarque | L10:l781 | I.D.1 | garder L10 |
@@ -1466,6 +1469,33 @@ Or ce système n'a aucune solution. Donc il n'existe pas $\lambda, \mu \in \math
 Théorème 3 (Caractérisation d'un sous-espace par la notion de combinaison linéaire).
 
 Soient E un K-espace vectoriel et F une partie non vide de E. F est un sous-espace vectoriel de E si et seulement si
+
+$$
+
+## L10 p. 45, lignes 1254-1278
+Les espaces vectoriels qui sont engendrés par un nombre fini de vecteurs sont appelés espaces vectoriels de dimension finie. Pour ces espaces, nous allons voir comment calculer une base, c'est-à-dire une famille minimale de vecteurs qui engendrent tout l'espace. Le nombre de vecteurs dans une base s'appelle la dimension et nous verrons comment calculer la dimension des espaces et des sous-espaces.
+
+### 1. Famille libre
+
+### 1.1. Combinaison linéaire (rappel)
+
+Soit E un K-espace vectoriel.
+
+Définition 1.
+
+Soient $v_1, v_2, \ldots, v_p, p \geqslant 1$ vecteurs d'un espace vectoriel $E$. Tout vecteur de la forme
+
+$$
+u = \lambda_{1} v_{1} + \lambda_{2} v_{2} + \dots + \lambda_{p} v_{p}
+$$
+
+(où $\lambda_1, \lambda_2, \ldots, \lambda_p$ sont des éléments de $\mathbb{K}$ ) est appelé combinaison linéaire des vecteurs $v_1, v_2, \ldots, v_p$. Les scalaires $\lambda_1, \lambda_2, \ldots, \lambda_p$ sont appelés coefficients de la combinaison linéaire.
+
+### 1.2. Définition
+
+Définition 2.
+
+Une famille $\{v_{1}, v_{2}, \ldots, v_{p}\}$ de E est une famille libre ou linéairement indépendante si toute combinaison linéaire nulle
 
 $$
 

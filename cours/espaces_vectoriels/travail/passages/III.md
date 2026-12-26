@@ -70,6 +70,9 @@ V. Compléments
 | D13 | III | R138, R141 | L9 l622 et l637 : coefficients dans K et non seulement dans R |
 | D14 | III | R145, R146 | R146 : garder la preuve directe, puis la justification par R145 |
 | D15 | III, V | R114, R205 | la version pour les parties va au V.B ; au III, seulement les familles |
+| D19 | III | R231, R239, R240, R241 | ne pas utiliser la dimension : seulement les résultats du chapitre Systèmes linéaires et calcul matriciel (un système homogène ayant plus d'inconnues que d'équations a une solution non nulle ; A inversible : AX=B a une unique solution) ; pas de déterminant (L10 l1727) |
+| D20 | III | R225, R226, R227, R228, R231, R232, R233, R238, R239, R241 | L10 écrit les vecteurs de R^n en colonnes : les écrire en n-uplets, comme le reste de la partie III ; leurs composantes sont les colonnes de la matrice |
+| D21 | III | R243, R244, R245 | méthodes de L5 : retirer toute phrase sur la dimension et les renvois aux théorèmes 18.x ; renvoyer à R156 pour l'écriture unique |
 
 ## Figures à insérer dans cette partie (toutes)
 
@@ -79,6 +82,9 @@ V. Compléments
 | ev-dim-finie-4-p11-2.jpg | deux vecteurs u et v sur une même droite, famille liée | R142 |
 | ev-dim-finie-4-p11-3.jpg | u et v dans un plan, w hors du plan, famille (u, v, w) libre | R142 |
 | ev-dim-finie-4-p11-4.jpg | u, v et w dans un même plan, famille (u, v, w) liée et (u, v) libre | R142 |
+| ev-dim-finie-appli-3-p51-1.jpg | v = λ_1 v_1 + λ_2 v_2 décomposé par un parallélogramme sur deux vecteurs non colinéaires du plan | R236 |
+| ev-dim-finie-appli-3-p52-2.jpg | même vecteur v de R^2 décomposé dans la base canonique (e_1, e_2) et dans la base (v_1, v_2) | R238 |
+| ev-dim-finie-appli-3-p52-3.jpg | les trois vecteurs e_1, e_2, e_3 de la base canonique de R^3 | R238 |
 
 ## Cadre des sources (hypothèses valables dans toute la zone)
 
@@ -93,6 +99,8 @@ V. Compléments
 | L11:l77-1513 | E est un K-espace vectoriel |
 | L11:l670-717 | n est un entier supérieur ou égal à 1, familles et parties finies |
 | L11:l809-984 | toutes les familles de vecteurs sont finies |
+| L10:l1256-1759 | K est un corps quelconque dans la source ; ici K est R ou C ; E est un K-espace vectoriel ; familles finies |
+| L5:l1-160 | K est R ou C ; E est un K-espace vectoriel ; familles finies |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -143,28 +151,28 @@ ERREUR | R143 | - | L7 p.17, L11 p.19 | pour une famille de plus de trois vecteu
 
 | id | notion | nature | sources | place | décision |
 |---|---|---|---|---|---|
-| R105 | Famille génératrice | définition | L7:l640-648,L8:l98-106,L9:l471-479,L11:l660-668 | III.A.1 | mixte |
-| R106 | Traduction avec l'existence de coefficients | propriété | L7:l650-656,L8:l98-106,L8:l116,L11:l670-684 | III.A.1 | mixte |
+| R105 | Famille génératrice | définition | L7:l640-648,L8:l98-106,L9:l471-479,L11:l660-668,L10:l1490-1501,L5:l12-18 | III.A.1 | mixte |
+| R106 | Traduction avec l'existence de coefficients | propriété | L7:l650-656,L8:l98-106,L8:l116,L11:l670-684,L10:l1490-1501,L5:l12-18 | III.A.1 | mixte |
 | R107 | L'ordre des vecteurs est sans effet | remarque | L7:l658,L11:l686 | III.A.1 | mixte |
 | R108 | Les vecteurs de la famille doivent appartenir à l'espace | mise en garde | L7:l680,L11:l713 | III.A.1 | mixte |
 | R109 | ((1,0),(0,1)) n'engendre pas la droite x=y | exemple | L7:l682,L11:l715 | III.A.1 | mixte |
-| R110 | Famille génératrice (e_1,…,e_n) de K^n | exemple | L7:l663-669,L11:l688-696 | III.A.2 | mixte |
+| R110 | Famille génératrice (e_1,…,e_n) de K^n | exemple | L7:l663-669,L11:l688-696,L10:l1505-1513 | III.A.2 | mixte |
 | R111 | (1,i) engendre le R-espace vectoriel C | exemple | L7:l671,L11:l698 | III.A.2 | mixte |
-| R112 | (1,X,…,X^n) engendre K_n[X] | exemple | L7:l672-676,L11:l700-704 | III.A.2 | mixte |
+| R112 | (1,X,…,X^n) engendre K_n[X] | exemple | L7:l672-676,L11:l700-704,L10:l1542-1544 | III.A.2 | mixte |
 | R113 | Les matrices élémentaires engendrent l'espace des matrices | exemple | L7:l678,L11:l706-708 | III.A.2 | mixte |
 | R114 | Sur-famille d'une famille génératrice | proposition + preuve | L7:l686-691,L8:l130,L11:l751-757,L11:l760-764 | III.A.3 | mixte |
 | R115 | (1,i,1+i) engendre C | exemple | L7:l697,L11:l772 | III.A.3 | mixte |
 | R116 | Sur-famille génératrice de K_2[X] | exemple | L7:l699,L11:l770 | III.A.3 | mixte |
-| R117 | Comparaison à une famille génératrice connue | proposition + preuve | L7:l704-706,L7:l708-710,L7:l1158-1162,L11:l776-782,L11:l1412-1416 | III.A.3 | mixte |
+| R117 | Comparaison à une famille génératrice connue | proposition + preuve | L7:l704-706,L7:l708-710,L7:l1158-1162,L11:l776-782,L11:l1412-1416,L10:l1550-1554 | III.A.3 | mixte |
 | R118 | Famille génératrice de R^3 par sommes deux à deux | exemple | L7:l712-724,L11:l784-796 | III.A.3 | mixte |
 | R119 | (1,j) engendre le R-espace vectoriel C | exemple | L7:l726,L11:l798-802 | III.A.3 | mixte |
-| R120 | Opérations qui conservent une famille génératrice | théorème | L9:l115-123,L9:l484-494,L9:l496 | III.A.3 | à compléter : preuve par la comparaison à une famille génératrice |
-| R121 | Famille libre, famille liée | définition | L7:l732-750,L8:l108-114,L8:l116,L9:l558-564,L9:l596-602,L11:l806-821 | III.B.1 | mixte |
-| R122 | Vecteurs indépendants ou dépendants, relation de dépendance linéaire | définition | L7:l752,L9:l608-614,L11:l823 | III.B.1 | mixte |
-| R123 | Famille liée : scalaires non tous nuls | propriété | L7:l755-757,L9:l596-602,L11:l806-821 | III.B.1 | mixte |
+| R120 | Opérations qui conservent une famille génératrice | théorème | L9:l115-123,L9:l484-494,L9:l496,L10:l1558-1562 | III.A.3 | à compléter : preuve par la comparaison à une famille génératrice |
+| R121 | Famille libre, famille liée | définition | L7:l732-750,L8:l108-114,L8:l116,L9:l558-564,L9:l596-602,L11:l806-821,L10:l1274-1286,l1288,L5:l20-24 | III.B.1 | mixte |
+| R122 | Vecteurs indépendants ou dépendants, relation de dépendance linéaire | définition | L7:l752,L9:l608-614,L11:l823,L10:l1288 | III.B.1 | mixte |
+| R123 | Famille liée : scalaires non tous nuls | propriété | L7:l755-757,L9:l596-602,L11:l806-821,L10:l1274-1286,l1288 | III.B.1 | mixte |
 | R124 | La famille vide est libre | remarque | L7:l759,L11:l825-827 | III.B.1 | mixte |
 | R125 | Permuter les vecteurs ne change pas la liberté | remarque | L7:l761,L11:l829 | III.B.1 | mixte |
-| R126 | Montrer qu'une famille est libre | méthode | L9:l566-568,L11:l870 | III.B.1 | mixte |
+| R126 | Montrer qu'une famille est libre | méthode | L9:l566-568,L11:l870,L5:l66-82 | III.B.1 | mixte |
 | R127 | (e_1,…,e_n) est libre dans K^n | exemple | L7:l765,L7:l767-773,L11:l831,L11:l833-839 | III.B.2 | mixte |
 | R128 | (1,i) est libre dans le R-espace vectoriel C | exemple | L7:l775,L11:l841 | III.B.2 | mixte |
 | R129 | (1,i) est liée dans le C-espace vectoriel C | exemple | L7:l777,L11:l843 | III.B.2 | mixte |
@@ -172,15 +180,15 @@ ERREUR | R143 | - | L7 p.17, L11 p.19 | pour une famille de plus de trois vecteu
 | R131 | Trois vecteurs liés de K^3 | exemple | L7:l781,L11:l847 | III.B.2 | mixte |
 | R132 | (1,X,…,X^n) est libre dans K_n[X] | exemple | L7:l783,L11:l849 | III.B.2 | mixte |
 | R133 | Les matrices élémentaires forment une famille libre | exemple | L7:l785-789,L11:l852-856 | III.B.2 | mixte |
-| R134 | Famille d'un seul vecteur | propriété + preuve | L7:l795-801,L8:l122,L9:l616-620,L11:l872-878 | III.B.3 | mixte |
+| R134 | Famille d'un seul vecteur | propriété + preuve | L7:l795-801,L8:l122,L9:l616-620,L11:l872-878,L10:l1382,L5:l54-64 | III.B.3 | mixte |
 | R135 | Vecteurs colinéaires | définition | L7:l804-812,L11:l880-884 | III.B.3 | mixte |
 | R136 | Colinéaires ne se traduit pas seulement par x=λy | mise en garde | L7:l814,L11:l886 | III.B.3 | mixte |
 | R137 | Colinéarité quand y est non nul | remarque | L7:l816,L11:l888 | III.B.3 | mixte |
-| R138 | Famille liée de deux vecteurs | proposition + preuve | L7:l818-822,L7:l1164-1174,L8:l124,L9:l622,L11:l890-894,L11:l1418-1430 | III.B.3 | mixte |
+| R138 | Famille liée de deux vecteurs | proposition + preuve | L7:l818-822,L7:l1164-1174,L8:l124,L9:l622,L11:l890-894,L11:l1418-1430,L10:l1384-1388,L10:l1390-1394,L5:l54-64 | III.B.3 | mixte |
 | R139 | Vecteurs de R^3 colinéaires ou non | exemple | L7:l824-830,L11:l896-902 | III.B.3 | mixte |
-| R140 | Famille liée si et seulement si un vecteur est combinaison des autres | théorème | L9:l604-606 | III.B.3 | à compléter : preuve dans les deux sens |
+| R140 | Famille liée si et seulement si un vecteur est combinaison des autres | théorème | L9:l604-606,L10:l1398-1400,L10:l1402-1435 | III.B.3 | à compléter : preuve dans les deux sens |
 | R141 | Famille liée de trois vecteurs | propriété | L9:l637 | III.B.3 | à compléter : cas particulier de R140 |
-| R142 | Vecteurs du plan non colinéaires, vecteurs de l'espace non coplanaires | remarque | L9:l625,L9:l627-635,L9:l639,L9:l641-648 | III.B.3 | garder L9 |
+| R142 | Vecteurs du plan non colinéaires, vecteurs de l'espace non coplanaires | remarque | L9:l625,L9:l627-635,L9:l639,L9:l641-648,L10:l1437-1441,L10:l1443,L10:l1445 | III.B.3 | garder L9 |
 | R143 | Deux à deux non colinéaires ne suffit pas pour être libre | mise en garde | L7:l834,L11:l907 | III.B.3 | mixte |
 | R144 | (1,0), (0,1), (1,1) dans R^2 | exemple | L7:l836,L11:l909 | III.B.3 | mixte |
 | R145 | Sous-famille d'une famille libre, sur-famille d'une famille liée | proposition + preuve | L7:l838-848,L7:l850-854,L7:l1176-1188,L8:l126-128,L9:l171,L9:l570-578,L11:l913-929,L11:l1432-1444 | III.B.4 | mixte |
@@ -189,21 +197,196 @@ ERREUR | R143 | - | L7 p.17, L11 p.19 | pour une famille de plus de trois vecteu
 | R148 | Ajout d'un vecteur à une famille libre | proposition + preuve | L7:l865-869,L7:l871,L7:l1191-1211,L8:l132,L11:l937-951,L11:l1447-1471 | III.B.4 | mixte |
 | R149 | Famille de polynômes de degrés deux à deux distincts | corollaire + preuve | L7:l873-877,L7:l879-887,L9:l173,L9:l590-594,L11:l953-957,L11:l959-969 | III.B.4 | mixte |
 | R150 | Unicité de la décomposition sur une famille libre | théorème + preuve | L7:l889-895,L7:l897,L9:l580-582,L11:l974-982,L11:l984 | III.B.4 | mixte |
-| R151 | Identifier les coefficients sur une famille libre | méthode | L9:l584-588 | III.B.4 | garder L9 |
-| R152 | Base d'un espace vectoriel | définition | L7:l901-913,L8:l134-138,L11:l1049-1061 | III.C.1 | mixte |
+| R151 | Identifier les coefficients sur une famille libre | méthode | L9:l584-588,L5:l105-123 | III.B.4 | garder L9 |
+| R152 | Base d'un espace vectoriel | définition | L7:l901-913,L8:l134-138,L11:l1049-1061,L10:l1609-1611,L5:l26 | III.C.1 | mixte |
 | R153 | La famille vide est une base de {0} | remarque | L7:l915,L11:l1063 | III.C.1 | mixte |
-| R154 | Décomposition d'un vecteur dans une base | théorème + preuve | L7:l918-922,L7:l924,L11:l1066-1070,L11:l1072 | III.C.1 | mixte |
-| R155 | Coordonnées d'un vecteur dans une base | définition | L7:l926-936,L8:l146,L9:l657-665,L11:l1074-1084 | III.C.1 | mixte |
-| R156 | Base si et seulement si tout vecteur s'écrit de façon unique | théorème | L8:l140-144,L9:l179,L9:l657-665,L9:l672-678,L9:l680-682 | III.C.1 | à compléter : preuve du sens réciproque (liberté par l'unicité de l'écriture de 0) |
+| R154 | Décomposition d'un vecteur dans une base | théorème + preuve | L7:l918-922,L7:l924,L11:l1066-1070,L11:l1072,L10:l1613-1619,L10:l1636-1646 | III.C.1 | mixte |
+| R155 | Coordonnées d'un vecteur dans une base | définition | L7:l926-936,L8:l146,L9:l657-665,L11:l1074-1084,L10:l1623,L5:l28,L5:l105-123 | III.C.1 | mixte |
+| R156 | Base si et seulement si tout vecteur s'écrit de façon unique | théorème | L8:l140-144,L9:l179,L9:l657-665,L9:l672-678,L9:l680-682,L5:l2-6 | III.C.1 | à compléter : preuve du sens réciproque (liberté par l'unicité de l'écriture de 0) |
 | R157 | Une famille libre est une base du sous-espace qu'elle engendre | corollaire | L9:l181,L9:l684-688 | III.C.1 | à compléter : une phrase de justification |
-| R158 | Base canonique de K^n | exemple | L7:l938-952,L9:l667-670,L11:l1086-1100 | III.C.2 | mixte |
-| R159 | Base canonique de K_n[X] | exemple | L7:l954,L9:l667-670,L11:l1102 | III.C.2 | mixte |
+| R158 | Base canonique de K^n | exemple | L7:l938-952,L9:l667-670,L11:l1086-1100,L10:l1731-1739 | III.C.2 | mixte |
+| R159 | Base canonique de K_n[X] | exemple | L7:l954,L9:l667-670,L11:l1102,L10:l1755-1757 | III.C.2 | mixte |
 | R160 | Base canonique de l'espace des matrices | exemple | L7:l956,L9:l667-670,L11:l1104 | III.C.2 | mixte |
 | R161 | Base (1,i) du R-espace vectoriel C | exemple | L7:l958,L11:l1106 | III.C.2 | mixte |
 | R162 | Base de K_n[X] formée de polynômes de degrés 0, 1, …, n | propriété | L9:l52 | III.C.2 | à compléter : énoncé exact et preuve par récurrence sur n, sans la dimension |
 | R163 | Base des polynômes de Lagrange | exemple | L11:l1108-1127 | III.C.2 | garder L11 |
+| R225 | Dans R^n, une famille est libre ou liée selon un système linéaire homogène | remarque | L10:l1293 | III.B.2 | garder L10 ; renvoyer à la méthode R126 |
+| R226 | Trois vecteurs liés de R^3 par la réduction de Gauss | exemple | L10:l1295-1339 | III.B.2 | garder L10 |
+| R227 | Trois vecteurs libres de R^3 par un système | exemple | L10:l1341-1349 | III.B.2 | à compléter : résolution du système (λ_1 = -λ_3, puis λ_2 = 0, puis λ_3 = 0) |
+| R228 | Trois vecteurs liés de R^4 | exemple | L10:l1351-1357 | III.B.2 | garder L10 |
+| R229 | Trois polynômes liés de R[X] | exemple | L10:l1362-1368 | III.B.2 | garder L10 |
+| R230 | Famille (cos, sin) libre, famille (cos^2, sin^2, 1) liée | exemple | L10:l1370-1378 | III.B.2 | garder L10 |
+| R231 | Une famille de plus de n vecteurs de R^n est liée | proposition + preuve | L10:l1447-1449,L10:l1451-1469 | III.B.4 | garder L10 ; preuve par les systèmes, voir D19 |
+| R232 | Deux vecteurs qui n'engendrent pas R^3 | exemple | L10:l1515-1523 | III.A.2 | garder L10 |
+| R233 | Deux familles génératrices différentes de R^2 | exemple | L10:l1526-1540 | III.A.2 | garder L10 |
+| R234 | K[X] n'a pas de famille génératrice finie | propriété + preuve | L10:l1544 | III.A.2 | à compléter : preuve par le degré maximal des polynômes de la famille |
+| R235 | Retirer un vecteur combinaison linéaire des autres, preuve par substitution | preuve | L10:l1564-1588 | III.A.3 | autre preuve de R120 (point 4 seulement) |
+| R236 | La notion de base généralise celle de repère | remarque | L10:l1603,L10:l1605 | III.C.1 | garder L10 |
+| R237 | Une base est ordonnée : permuter ses vecteurs permute les coordonnées | remarque | L10:l1625 | III.C.1 | garder L10 |
+| R238 | Base canonique et autre base de R^2, base canonique de R^3 | exemple | L10:l1652-1656,l1662,L10:l1658,L10:l1660 | III.C.2 | à compléter : ((3,1),(1,2)) est une base, par le système, λ_1 = (2x-y)/5 et λ_2 = (3y-x)/5 |
+| R239 | Trois vecteurs de R^3 forment une base : système et matrice inversible | exemple | L10:l1664-1729 | III.C.2 | à compléter : inversibilité de la matrice par le pivot, voir D19 |
+| R240 | Montrer que n vecteurs de R^n forment une base par une matrice inversible | méthode | L10:l1741-1743 | III.C.2 | à compléter : justification par les systèmes AX=B et AX=0, voir D19 |
+| R241 | Base de R^n formée des vecteurs (1,2,…,k,0,…,0) | exemple | L10:l1745-1751 | III.C.2 | à compléter : matrice triangulaire à coefficients diagonaux 1, 2, …, n non nuls, donc inversible |
+| R242 | Base (1, 1+X, …, 1+X+…+X^n) de R_n[X] | exemple | L10:l1759 | III.C.2 | à compléter : justification par les degrés échelonnés R162 |
+| R243 | Montrer qu'une famille est génératrice | méthode | L5:l86-100 | III.A.1 | garder L5 ; sans la remarque sur la dimension |
+| R244 | Montrer qu'une famille est une base | méthode | L5:l125-139 | III.C.1 | garder L5 ; seulement le cas sans dimension, retirer « dim E = p » |
+| R245 | Trouver une base d'un espace vectoriel donné par des équations | méthode | L5:l151-158 | III.C.1 | à compléter : l'écriture est unique car les paramètres sont des composantes de x |
 
 # Extraits des sources
+
+## L5 p. 1, lignes 1-36
+<!-- p. 1 -->
+Théorème 18.1.— Caractérisation des bases —. Soit E un espace vectoriel,  $\mathcal{B} = (e_{1}, \ldots, e_{p})$  une famille de vecteurs de E.
+
+$\mathcal{B}$  est un base de E si et seulement si
+
+Pour tout  $x \in E$, il existe un p-uplet  $(x_{1}, \ldots, x_{p}) \in \mathbb{K}^{p}$, unique tel que  $x = \sum_{i=1}^{p} x_{i} \cdot e_{i}$
+
+## Résumé de cours
+
+### Familles libres, génératrices, bases
+
+Définition : Soit $\mathcal{F} = (x_{1},\ldots ,x_{p})$ une famille de $p$ vecteurs d'un espace vectoriel $E$. On dit que :
+
+- $\mathcal{F}$ est une famille génératrice de $E$ si $\operatorname{Vect}(x_1, \ldots, x_p) = E$, c'est-à-dire si :
+
+$$
+\forall x \in E, \exists (\lambda_{1}, \dots , \lambda_{p}) \in \mathbb {K}^{p}, t e l s q u e x = \lambda_{1} \cdot x_{1} + \lambda_{2} \cdot x_{2} + \dots + \lambda_{p} \cdot x_{p}
+$$
+
+- $\mathcal{F}$ est une famille libre si la seule façon d'avoir une combinaison linéaire nulle des vecteurs $x_1, x_2, \cdots, x_p$ est de prendre tous les coefficients nuls, c'est-à-dire si :
+
+$$
+\forall (\lambda_{1}, \dots , \lambda_{p}) \in \mathbb {K}^{p}, \quad \lambda_{1} \cdot x_{1} + \lambda_{2} \cdot x_{2} + \dots + \lambda_{p} \cdot x_{p} = 0_{E} \quad \Rightarrow \quad \lambda_{1} = \dots = \lambda_{p} = 0
+$$
+
+- $\mathcal{F}$ est une base de $E$ si elle est à la fois libre et génératrice.
+
+Vocabulaire : Soit $\mathcal{B} = (e_1, \ldots, e_p)$ une base de $E$. Les scalaires $(x_1, \ldots, x_p)$ tels que $x = \sum_{i=1}^{p} x_i \cdot e_i$ s'appellent les coordonnées du vecteur $x$ dans la base $\mathcal{B}$.
+
+### Espaces vectoriels de dimension finie
+
+Définition : Un espace vectoriel est dit de dimension finie s'il a une famille génératrice finie.
+
+Théorème 18.2.— Théorèmes de la base incomplète et de la base extraite —. Soit E un K-espace vectoriel de dimension finie.
+
+- Si $\mathcal{L}$ est libre dans $E$, alors il existe une base $\mathcal{B}$ de $E$ telle que $\mathcal{L} \subset \mathcal{B}$.
+
+## L5 p. 1, lignes 46-161
+Vocabulaire : Si dim E = 1 (resp. 2) E est appelé droite vectorielle (resp. un plan vectoriel).
+
+<!-- p. 5 -->
+Méthodes
+
+### Familles de vecteurs en dimension finie
+
+### Familles finies de vecteurs libres, génératrices
+
+Soit $\mathcal{F} = (u_1, \ldots, u_p)$ une famille finie de vecteurs d'un espace vectoriel $E$.
+
+Il est facile de vérifier si $\mathcal{F}$ est libre lorsqu'elle ne contient que peu de vecteurs. Ainsi :
+
+▶ Si $\mathcal{F}=(u_{1})$, F est libre si et seulement si $u_{1}\neq0_{E}$.
+
+▶ Si $\mathcal{F}=(u_{1},u_{2})$, F est libre si et seulement si $u_{1}$ et $u_{2}$ ne sont pas colinéaires.
+
+En revanche, la situation se complique dès que $p \geqslant 3$. On a alors recours à la définition.
+
+### Méthode 18.1.— Comment montrer que F est une famille est libre
+
+Pour
+
+ur montrer que $\mathcal{F}$ est libre, on applique la définition à la lettre :
+
+☐ Soit $(\lambda_{1},\ldots,\lambda_{p})\in\mathbb{K}^{p}$ un p-uplet de scalaires tels que
+
+$$
+\lambda_{1} \cdot u_{1} + \lambda_{2} \cdot u_{2} + \dots + \lambda_{p} \cdot u_{p} = 0_{E}.
+$$
+
+② On traduit cette égalité vectorielle (on obtient souvent un système linéaire homogène).
+
+3 On montre que la seule solution est $\lambda_{1}=\cdots=\lambda_{p}=0$.
+
+On conclut que la seule combinaison linéaire de $u_{1}, \ldots, u_{p}$ qui donne le vecteur nul de E est la combinaison linéaire triviale $0 \cdot u_{1} + \cdots + 0 \cdot u_{p} = 0_{E}$. La famille F est libre.
+
+Remarque : si la dimension de E est connue, une condition nécessaire pour que F soit libre est que Card F soit inférieur à dim E. Ainsi, si p = Card F > dim E, alors F est forcément liée!
+
+### Méthode 18.2.— Comment montrer que F est une famille est génératrice de E
+
+$\mathcal{F}$ engendre $E$ lorsque tout vecteur de $E$ peut s'écrire comme combinaison linéaire des vecteurs $u_{1},\ldots ,u_{p}$. Pour le vérifier :
+
+☐ Soit $x \in E$ arbitraire. On cherche $(\lambda_{1}, \ldots, \lambda_{p})$ des scalaires tels que
+
+$$
+\lambda_{1} \cdot u_{1} + \lambda_{2} \cdot u_{2} + \dots + \lambda_{p} \cdot u_{p} = x.
+$$
+
+② On traduit cette égalité vectorielle, vous obtenez (souvent) un système linéaire.
+
+3 On montre que ce système est compatible, c'est-à-dire qu'il possède (au moins) une solution (que l'on ne cherche pas à calculer). Pour cela, on peut échelonner ce système et montrer qu'il est compatible.
+
+Ainsi, tout vecteur x de E peut s'écrire comme combinaison linéaire des vecteurs de F : cette famille est génératrice de E.
+
+Remarque : si la dimension de E est connue, une condition nécessaire pour que F soit génératrice est que Card F soit supérieur à dim E. Ainsi, si p = Card F < dim E, alors F ne peut être génératrice!
+
+<!-- p. 6 -->
+### Bases d'un espace vectoriel de dimension finie
+
+La notion de base est essentielle en algèbre linéaire de dimension finie. En effet, si E est un espace vectoriel de dimension finie, rapporté à une base $\mathcal{B} = (e_{1}, \ldots, e_{n})$ tout vecteur x de E s'écrit de façon unique sous la forme
+
+$$
+x = \sum_{i = 1}^{n} x_{i} \cdot e_{i}
+$$
+
+Ainsi, un vecteur est entièrement et uniquement déterminé par ses coordonnées dans la base B et plus généralement, toute égalité vectorielle (dans E) se traduit par l'égalité des coordonnées des vecteurs sous la forme d'un système d'équations linéaires :
+
+$$
+x = y \iff \left\{ \begin{array}{c} x_{1} = y_{1} \\ \cdot \\ x_{n} = y_{n} \end{array} , \text { où } (x_{i})_{1 \leqslant i \leqslant n} \text { et } (y_{i})_{1 \leqslant i \leqslant n} \right.
+$$
+
+désignent les coordonnées de $x$ et
+
+$$
+y.
+$$
+
+Méthode 18.3.— Comment montrer que B est une famille est une base de E
+
+Soit  $\mathcal{B} = (e_1, \ldots, e_p)$  une famille finie de vecteurs de E. Pour montrer que B est une base, tout dépend si la dimension de E est connue.
+
+▶ Si dim E n'est pas connue, vous pouvez montrer que B est libre et génératrice, ou bien utiliser la caractérisation des bases (théorème 18.1):
+
+① Soit  $x \in E$  arbitraire. On cherche  $(\lambda_1, \ldots, \lambda_p)$  des scalaires tels que
+
+$\lambda_1 \cdot e_1 + \lambda_2 \cdot e_2 + \cdots + \lambda_p \cdot e_p = x$.
+
+② On traduit cette égalité vectorielle sous la forme d'un système linéaire.
+
+③ On montre qu'il admet une unique solution.
+
+Ainsi, tout vecteur de E s'écrit de manière unique comme combinaison linéaire de  $e_1, \ldots, e_p$. Par conséquent B est une base de E et dim E = p.
+
+▶ Si dim E est connue, vous utilisez la caractérisation des bases (théorème 18.6):
+
+① On vérifie que B a exactement n vecteurs (si  $n \neq p$, B n'est pas une base de E).
+
+② On montre, au choix, que B est libre ou que B est génératrice.
+
+Ainsi, B est libre maximale ou génératrice minimale, c'est donc une base de E.
+
+### Mise en œuvre : exercice 18.4
+
+```txt
+Méthode 18.4.— Comment trouver une base d'un espace vectoriel
+Lorsqu'un espace vectoriel E est donné par des équations :
+① Considérer un vecteur x.
+② Résoudre les équations relativement au vecteur x : il s'agit d'un système linéaire que l'on résout à l'aide du pivot de Gauss : les variables principales s'expriment en fonction des variables libres (paramètres).
+③ Exprimer le vecteur x comme combinaison linéaire d'une famille B de vecteurs en faisant intervenir les paramètres.
+Ainsi tout vecteur de E s'écrit de manière unique comme combinaison linéaire de vecteurs de B, c'est une base de E.
+```
+
+### Mise en œuvre : exercice 18.2.
 
 ## L7 p. 13, lignes 632-966
 Soit $n \in \mathbb{N}$ et $(x_1, \ldots, x_n)$ une famille de vecteurs de $E$. Tout sous-espace vectoriel contenant les vecteurs $x_1, \ldots, x_n$ contient $\text{Vect}(x_1, \ldots, x_n)$.
@@ -899,6 +1082,491 @@ Conséquence
 Soit E un K-espace vectoriel et  $(u_{1};\ldots;u_{n})$  une famille de vecteurs de E. Soit  $F=\operatorname{Vect}(u_{1};\ldots;u_{n})$.
 
 $(u_{1};\ldots;u_{n})$  est une base de  $F\Leftrightarrow(u_{1};\ldots;u_{n})$  est une famille libre de F.
+
+## L10 p. 45, lignes 1266-1477
+$$
+u = \lambda_{1} v_{1} + \lambda_{2} v_{2} + \dots + \lambda_{p} v_{p}
+$$
+
+(où $\lambda_1, \lambda_2, \ldots, \lambda_p$ sont des éléments de $\mathbb{K}$ ) est appelé combinaison linéaire des vecteurs $v_1, v_2, \ldots, v_p$. Les scalaires $\lambda_1, \lambda_2, \ldots, \lambda_p$ sont appelés coefficients de la combinaison linéaire.
+
+### 1.2. Définition
+
+Définition 2.
+
+Une famille $\{v_{1}, v_{2}, \ldots, v_{p}\}$ de E est une famille libre ou linéairement indépendante si toute combinaison linéaire nulle
+
+$$
+\lambda_{1} \nu_{1} + \lambda_{2} \nu_{2} + \dots + \lambda_{p} \nu_{p} = 0
+$$
+
+est telle que tous ses coefficients sont nuls, c'est-à-dire
+
+$$
+\lambda_{1} = 0, \quad \lambda_{2} = 0, \quad \ldots \quad \lambda_{p} = 0.
+$$
+
+Dans le cas contraire, c'est-à-dire s'il existe une combinaison linéaire nulle à coefficients non tous nuls, on dit que la famille est liée ou linéairement dépendante. Une telle combinaison linéaire s'appelle alors une relation de dépendance linéaire entre les $v_{j}$.
+
+<!-- p. 46 -->
+### 1.3. Premiers exemples
+
+Pour des vecteurs de $\mathbb{R}^{n}$, décider si une famille $\{\nu_{1},\ldots,\nu_{p}\}$ est libre ou liée revient à résoudre un système linéaire.
+
+Exemple 1.
+
+Dans le R-espace vectoriel $R^{3}$, considérons la famille
+
+$$
+\left\{\left( \begin{array}{c} 1 \\ 2 \\ 3 \end{array} \right), \left( \begin{array}{c} 4 \\ 5 \\ 6 \end{array} \right), \left( \begin{array}{c} 2 \\ 1 \\ 0 \end{array} \right) \right\}.
+$$
+
+On souhaite déterminer si elle est libre ou liée. On cherche des scalaires $(\lambda_{1}, \lambda_{2}, \lambda_{3})$ tels que
+
+$$
+\lambda_{1} \left( \begin{array}{c} 1 \\ 2 \\ 3 \end{array} \right) + \lambda_{2} \left( \begin{array}{c} 4 \\ 5 \\ 6 \end{array} \right) + \lambda_{3} \left( \begin{array}{c} 2 \\ 1 \\ 0 \end{array} \right) = \left( \begin{array}{c} 0 \\ 0 \\ 0 \end{array} \right)
+$$
+
+ce qui équivaut au système :
+
+$$
+\left\{ \begin{array}{l c l c l c l} \lambda_{1} & + & 4 \lambda_{2} & + & 2 \lambda_{3} & = & 0 \\ 2 \lambda_{1} & + & 5 \lambda_{2} & + & \lambda_{3} & = & 0 \\ 3 \lambda_{1} & + & 6 \lambda_{2} & & & = & 0 \end{array} \right.
+$$
+
+On calcule (voir un peu plus bas) que ce système est équivalent à :
+
+$$
+\left\{ \begin{array}{l l l l l} \lambda_{1} & - & 2 \lambda_{3} & = & 0 \\ & \lambda_{2} & + & \lambda_{3} & = & 0 \end{array} \right.
+$$
+
+Ce système a une infinité de solutions et en prenant par exemple $\lambda_{3}=1$ on obtient $\lambda_{1}=2$ et $\lambda_{2}=-1$, ce qui fait que
+
+$$
+2 \left( \begin{array}{c} 1 \\ 2 \\ 3 \end{array} \right) - \left( \begin{array}{c} 4 \\ 5 \\ 6 \end{array} \right) + \left( \begin{array}{c} 2 \\ 1 \\ 0 \end{array} \right) = \left( \begin{array}{c} 0 \\ 0 \\ 0 \end{array} \right).
+$$
+
+La famille
+
+$$
+\left\{\left( \begin{array}{c} 1 \\ 2 \\ 3 \end{array} \right), \left( \begin{array}{c} 4 \\ 5 \\ 6 \end{array} \right), \left( \begin{array}{c} 2 \\ 1 \\ 0 \end{array} \right) \right\}
+$$
+
+est donc une famille liée.
+
+Voici les calculs de la réduction de Gauss sur la matrice associée au système :
+
+$$
+\left( \begin{array}{ccc} 1 & 4 & 2 \\ 2 & 5 & 1 \\ 3 & 6 & 0 \end{array} \right) \sim \left( \begin{array}{ccc} 1 & 4 & 2 \\ 0 & -3 & -3 \\ 0 & -6 & -6 \end{array} \right) \sim \left( \begin{array}{ccc} 1 & 4 & 2 \\ 0 & -3 & -3 \\ 0 & 0 & 0 \end{array} \right) \sim \left( \begin{array}{ccc} 1 & 4 & 2 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{array} \right) \sim \left( \begin{array}{ccc} 1 & 0 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{array} \right)
+$$
+
+Exemple 2.
+
+Soient $v_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$, $v_2 = \begin{pmatrix} 2 \\ -1 \\ 0 \end{pmatrix}$, $v_3 = \begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix}$. Est-ce que la famille $\{v_1, v_2, v_3\}$ est libre ou liée? Résolvons le système linéaire correspondant à l'équation $\lambda_1 v_1 + \lambda_2 v_2 + \lambda_3 v_3 = 0$ :
+
+$$
+\left\{ \begin{array}{ccccccc} \lambda_{1} & + & 2 \lambda_{2} & + & 2 \lambda_{3} & = & 0 \\ \lambda_{1} & - & \lambda_{2} & + & \lambda_{3} & = & 0 \\ \lambda_{1} & & & + & \lambda_{3} & = & 0 \end{array} \right.
+$$
+
+On résout ce système et on trouve comme seule solution $\lambda_{1}=0,\lambda_{2}=0,\lambda_{3}=0$. La famille $\{v_{1},v_{2},v_{3}\}$ est donc une famille libre.
+
+Exemple 3.
+
+Soient $v_{1}=\begin{pmatrix}2\\-1\\0\\3\end{pmatrix}$, $v_{2}=\begin{pmatrix}1\\2\\5\\-1\end{pmatrix}$ et $v_{3}=\begin{pmatrix}7\\-1\\5\\8\end{pmatrix}$. Alors $\{v_{1},v_{2},v_{3}\}$ forme une famille liée, car
+
+$$
+3 \nu_{1} + \nu_{2} - \nu_{3} = 0.
+$$
+
+<!-- p. 47 -->
+### 1.4. Autres exemples
+
+### Exemple 4.
+
+Les polynômes $P_{1}(X)=1-X$, $P_{2}(X)=5+3X-2X^{2}$ et $P_{3}(X)=1+3X-X^{2}$ forment une famille liée dans l'espace vectoriel R[X], car
+
+$$
+3 P_{1} (X) - P_{2} (X) + 2 P_{3} (X) = 0.
+$$
+
+Exemple 5.
+
+Dans le R-espace vectoriel $\mathcal{F}(\mathbb{R},\mathbb{R})$ des fonctions de R dans R, on considère la famille $\{\cos,\sin\}$. Montrons que c'est une famille libre. Supposons que l'on ait $\lambda\cos+\mu\sin=0$. Cela équivaut à
+
+$$
+\forall x \in \mathbb {R} \quad \lambda \cos (x) + \mu \sin (x) = 0.
+$$
+
+En particulier, pour x = 0, cette égalité donne $\lambda = 0$. Et pour $x = \frac{\pi}{2}$, elle donne $\mu = 0$. Donc la famille $\{\cos, \sin\}$ est libre. En revanche la famille $\{\cos^{2}, \sin^{2}, 1\}$ est liée car on a la relation de dépendance linéaire $\cos^{2} + \sin^{2} - 1 = 0$. Les coefficients de dépendance linéaire sont $\lambda_{1} = 1, \lambda_{2} = 1, \lambda_{3} = -1$.
+
+### 1.5. Famille liée
+
+Soit E un K-espace vectoriel. Si $v \neq 0$, la famille à un seul vecteur $\{v\}$ est libre (et liée si v = 0). Considérons le cas particulier d'une famille de deux vecteurs.
+
+Proposition 1.
+
+La famille $\{v_{1}, v_{2}\}$ est liée si et seulement si $v_{1}$ est un multiple de $v_{2}$ ou $v_{2}$ est un multiple de $v_{1}$.
+
+Ce qui se reformule ainsi par contraposition : « La famille $\{v_{1}, v_{2}\}$ est libre si et seulement si $v_{1}$ n'est pas un multiple de $v_{2}$ et $v_{2}$ n'est pas un multiple de $v_{1}$. »
+
+Démonstration.
+
+- Supposons la famille $\{v_1, v_2\}$ liée, alors il existe $\lambda_1, \lambda_2$ non tous les deux nuls tels que $\lambda_1 v_1 + \lambda_2 v_2 = 0$. Si c'est $\lambda_1$ qui n'est pas nul, on peut diviser par $\lambda_1$, ce qui donne $v_1 = -\frac{\lambda_2}{\lambda_1} v_2$ et $v_1$ est un multiple de $v_2$. Si c'est $\lambda_2$ qui n'est pas nul, alors de même $v_2$ est un multiple de $v_1$.
+
+- Réciproquement, si $v_1$ est un multiple de $v_2$, alors il existe un scalaire $\mu$ tel que $v_1 = \mu v_2$, soit $1v_1 + (-\mu)v_2 = 0$, ce qui est une relation de dépendance linéaire entre $v_1$ et $v_2$ puisque $1 \neq 0$ : la famille $\{v_1, v_2\}$ est alors liée. Même conclusion si c'est $v_2$ qui est un multiple de $v_1$.
+
+Généralisons tout de suite cette proposition à une famille d'un nombre quelconque de vecteurs.
+
+### Théorème 1.
+
+Soit E un K-espace vectoriel. Une famille $\mathcal{F} = \{v_1, v_2, \ldots, v_p\}$ de $p \geqslant 2$ vecteurs de E est une famille liée si et seulement si au moins un des vecteurs de $\mathcal{F}$ est combinaison linéaire des autres vecteurs de $\mathcal{F}$.
+
+Démonstration. C'est essentiellement la même démonstration que ci-dessus.
+
+- Supposons d'abord $\mathcal{F}$ liée. Il existe donc une relation de dépendance linéaire
+
+$$
+\lambda_{1} v_{1} + \lambda_{2} v_{2} + \dots + \lambda_{p} v_{p} = 0,
+$$
+
+avec $\lambda_{k} \neq 0$ pour au moins un indice $k$. Passons tous les autres termes à droite du signe égal. Il vient
+
+$$
+\lambda_{k} \nu_{k} = -\lambda_{1} \nu_{1} - \lambda_{2} \nu_{2} - \dots - \lambda_{p} \nu_{p},
+$$
+
+$$
+\nu_{k} = -\frac {\lambda_{1}}{\lambda_{k}} \nu_{1} - \frac {\lambda_{2}}{\lambda_{k}} \nu_{2} - \dots - \frac {\lambda_{p}}{\lambda_{k}} \nu_{p},
+$$
+
+où $v_k$ ne figure pas au second membre. Comme $\lambda_k \neq 0$, on peut diviser cette égalité par $\lambda_k$ et l'on obtient c'est-à-dire que $v_k$ est combinaison linéaire des autres vecteurs de $\mathcal{F}$, ce qui peut encore s'écrire $v_k \in \text{Vect}\left(\mathcal{F} \setminus \{v_k\}\right)$ (avec la notation ensembliste $A \setminus B$ pour l'ensemble des éléments de $A$ qui n'appartiennent pas à $B$ ).
+
+<!-- p. 48 -->
+- Réciproquement, supposons que pour un certain $k$, on ait $\nu_{k} \in \mathrm{Vect}\left(\mathcal{F} \setminus \{\nu_{k}\}\right)$. Ceci signifie que l'on peut écrire
+
+$$
+\nu_{k} = \mu_{1} \nu_{1} + \mu_{2} \nu_{2} + \dots + \mu_{p} \nu_{p},
+$$
+
+où $v_{k}$ ne figure pas au second membre. Passant $v_{k}$ au second membre, il vient
+
+$$
+0 = \mu_{1} v_{1} + \mu_{2} v_{2} + \dots - v_{k} + \dots + \mu_{p} v_{p},
+$$
+
+ce qui est une relation de dépendance linéaire pour $\mathcal{F}$ (puisque $-1 \neq 0$ ) et ainsi la famille $\mathcal{F}$ est liée.
+
+### 1.6. Interprétation géométrique de la dépendance linéaire
+
+- Dans $\mathbb{R}^2$ ou $\mathbb{R}^3$, deux vecteurs sont linéairement dépendants si et seulement s'ils sont colinéaires. Ils sont donc sur une même droite vectorielle.
+
+- Dans $\mathbb{R}^3$, trois vecteurs sont linéairement dépendants si et seulement s'ils sont coplanaires. Ils sont donc dans un même plan vectoriel.
+
+Proposition 2.
+
+Soit $\mathcal{F} = \{v_1, v_2, \ldots, v_p\}$ une famille de vecteurs de $\mathbb{R}^n$. Si $\mathcal{F}$ contient plus de $n$ éléments ( $c'$ -est-à-dire $p > n$ ), alors $\mathcal{F}$ est une famille liée.
+
+Démonstration. Supposons que
+
+$$
+v_{1} = \left( \begin{array}{c} v_{11} \\ v_{21} \\ \vdots \\ v_{n 1} \end{array} \right) \qquad v_{2} = \left( \begin{array}{c} v_{12} \\ v_{22} \\ \vdots \\ v_{n 2} \end{array} \right) \quad \ldots \quad v_{p} = \left( \begin{array}{c} v_{1 p} \\ v_{2 p} \\ \vdots \\ v_{n p} \end{array} \right).
+$$
+
+L'équation
+
+$$
+x_{1} v_{1} + x_{2} v_{2} + \dots + x_{p} v_{p} = 0
+$$
+
+donne alors le système suivant
+
+$$
+\left\{ \begin{array}{r c l} {v_{11} x_{1} + v_{12} x_{2} + \dots + v_{1 p} x_{p}} & = & 0 \\ {v_{21} x_{1} + v_{22} x_{2} + \dots + v_{2 p} x_{p}} & = & 0 \\ {\vdots} \\ {v_{n 1} x_{1} + v_{n 2} x_{2} + \dots + v_{n p} x_{p}} & = & 0 \end{array} \right.
+$$
+
+C'est un système homogène de n équations à p inconnues. Lorsque p > n, ce système a des solutions non triviales (voir le chapitre « Systèmes linéaires », dernier théorème) ce qui montre que la famille F est une famille liée.
+
+<!-- p. 49 -->
+### Mini-exercices.
+
+1. Pour quelles valeurs de $t \in R$, $\left\{\binom{-1}{t}, \binom{t^{2}}{-t}\right\}$ est une famille libre de $R^{2}$ ? Même question avec la famille $\left\{\binom{1}{t}, t^{2}\binom{t^{2}}{1}, t^{2}\binom{1}{1}\right\}$ de $R^{3}$.
+
+2. Montrer que toute famille contenant une famille liée est liée.
+
+## L10 p. 49, lignes 1482-1760
+5. Montrer que si $f: E \to F$ est une application linéaire injective et que $\{v_1, \ldots, v_p\}$ est une famille libre de $E$, alors $\{f(v_1), \ldots, f(v_p)\}$ est une famille libre de $F$.
+
+### 2. Famille génératrice
+
+Soit $E$ un espace vectoriel sur un corps $\mathbb{K}$.
+
+### 2.1. Définition
+
+### Définition 3.
+
+Soient $v_1, \ldots, v_p$ des vecteurs de $E$. La famille $\{v_1, \ldots, v_p\}$ est une famille génératrice de l'espace vectoriel $E$ si tout vecteur de $E$ est une combinaison linéaire des vecteurs $v_1, \ldots, v_p$.
+
+Ce qui peut s'écrire aussi :
+
+$$
+\forall \nu \in E \qquad \exists \lambda_{1}, \ldots , \lambda_{p} \in \mathbb {K} \qquad \nu = \lambda_{1} \nu_{1} + \dots + \lambda_{p} \nu_{p}
+$$
+
+On dit aussi que la famille $\{v_{1},\ldots,v_{p}\}$ engendre l'espace vectoriel $E$.
+Cette notion est bien sûr liée à la notion de sous-espace vectoriel engendré : les vecteurs $\{v_{1},\ldots,v_{p}\}$ forment une famille génératrice de $E$ si et seulement si $E=\operatorname{Vect}(v_{1},\ldots,v_{p})$.
+
+### 2.2. Exemples
+
+### Exemple 6.
+
+Considérons par exemple les vecteurs $v_{1}=\begin{pmatrix}1\\0\\0\end{pmatrix}$, $v_{2}=\begin{pmatrix}0\\1\\0\end{pmatrix}$ et $v_{3}=\begin{pmatrix}0\\0\\1\end{pmatrix}$ de $E=R^{3}$. La famille $\{v_{1},v_{2},v_{3}\}$ est génératrice car tout vecteur $v=\begin{pmatrix}x\\y\\z\end{pmatrix}$ de $R^{3}$ peut s'écrire
+
+$$
+\left( \begin{array}{c} x \\ y \\ z \end{array} \right) = x \left( \begin{array}{c} 1 \\ 0 \\ 0 \end{array} \right) + y \left( \begin{array}{c} 0 \\ 1 \\ 0 \end{array} \right) + z \left( \begin{array}{c} 0 \\ 0 \\ 1 \end{array} \right).
+$$
+
+Les coefficients sont ici $\lambda_{1}=x,\lambda_{2}=y,\lambda_{3}=z$.
+
+### Exemple 7.
+
+Soient maintenant les vecteurs $v_{1}=\begin{pmatrix}1\\1\\1\end{pmatrix}$, $v_{2}=\begin{pmatrix}1\\2\\3\end{pmatrix}$ de $E=R^{3}$. Les vecteurs $\{v_{1},v_{2}\}$ ne forment pas une famille génératrice de $R^{3}$. Par exemple, le vecteur $v=\begin{pmatrix}0\\1\\0\end{pmatrix}$ n'est pas dans $\operatorname{Vect}(v_{1},v_{2})$. En effet, si c'était le cas, alors il existerait $\lambda_{1},\lambda_{2}\in R$ tels que $v=\lambda_{1}v_{1}+\lambda_{2}v_{2}$. Ce qui s'écrirait aussi $\begin{pmatrix}0\\1\\0\end{pmatrix}=\lambda_{1}\begin{pmatrix}1\\1\\1\end{pmatrix}+\lambda_{2}\begin{pmatrix}1\\2\\3\end{pmatrix}$, d'où le système linéaire :
+
+$$
+\left\{ \begin{array}{r c l} \lambda_{1} + \lambda_{2} & = & 0 \\ \lambda_{1} + 2 \lambda_{2} & = & 1 \\ \lambda_{1} + 3 \lambda_{2} & = & 0 \end{array} \right.
+$$
+
+Ce système n'a pas de solution. (La première et la dernière ligne impliquent $\lambda_{1}=0,\lambda_{2}=0$, ce qui est incompatible avec la deuxième.)
+
+<!-- p. 50 -->
+### Exemple 8.
+
+Soit $E = \mathbb{R}^2$
+
+- Soient $v_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ et $v_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$. La famille $\{v_1, v_2\}$ est génératrice de $\mathbb{R}^2$ car tout vecteur de $\mathbb{R}^2$ se décompose comme $\begin{pmatrix} x \\ y \end{pmatrix} = x \begin{pmatrix} 1 \\ 0 \end{pmatrix} + y \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+
+- Soient maintenant $v_1' = \binom{2}{1}$ et $v_2' = \binom{1}{1}$. Alors $\{v_1', v_2'\}$ est aussi une famille génératrice. En effet, soit $v = \binom{x}{y}$ un élément quelconque de $\mathbb{R}^2$. Montrer que $v$ est combinaison linéaire de $v_1'$ et $v_2'$ revient à démontrer l'existence de deux réels $\lambda$ et $\mu$ tels que $v = \lambda v_1' + \mu v_2'$. Il s'agit donc d'étudier l'existence de solutions au système :
+
+$$
+\left\{ \begin{array}{r c l} 2 \lambda + \mu & = & x \\ \lambda + \mu & = & y \end{array} \right.
+$$
+
+l a pour solution $\lambda = x - y$ et $\mu = -x + 2y$, et ceci, quels que soient les réels $x$ et $y$.
+
+Ceci prouve qu'il peut exister plusieurs familles finies différentes, non incluses les unes dans les autres, engendrant le même espace vectoriel.
+
+### Exemple 9.
+
+Soit $R_{n}[X]$ l'espace vectoriel des polynômes de degré $\leqslant n$. Alors les polynômes $\{1,X,\ldots,X^{n}\}$ forment une famille génératrice. Par contre, l'espace vectoriel $R[X]$ de tous les polynômes ne possède pas de famille finie génératrice.
+
+### 2.3. Liens entre familles génératrices
+
+La proposition suivante est souvent utile :
+
+Proposition 3.
+
+Soit $\mathcal{F} = \left\{v_{1}, v_{2}, \ldots, v_{p}\right\}$ une famille génératrice de $E$. Alors $\mathcal{F}' = \left\{v_{1}', v_{2}', \ldots, v_{q}'\right\}$ est aussi une famille génératrice de $E$ si et seulement si tout vecteur de $\mathcal{F}$ est une combinaison linéaire de vecteurs de $\mathcal{F}'$.
+
+Démonstration. C'est une conséquence immédiate de la définition de Vect F et de Vect F'.
+
+Nous chercherons bientôt à avoir un nombre minimal de générateurs. Voici une proposition sur la réduction d'une famille génératrice.
+
+### Proposition 4.
+
+Si la famille de vecteurs $\{v_{1},\ldots,v_{p}\}$ engendre E et si l'un des vecteurs, par exemple $v_{p}$, est combinaison linéaire des autres, alors la famille $\{v_{1},\ldots,v_{p}\}\setminus\{v_{p}\}=\{v_{1},\ldots,v_{p-1}\}$ est encore une famille génératrice de E.
+
+Démonstration. En effet, comme les vecteurs $v_1, \ldots, v_p$ engendrent $E$, alors pour tout élément $v$ de $E$, il existe des scalaires $\lambda_1, \ldots, \lambda_p$ tels que
+
+$$
+\nu = \lambda_{1} \nu_{1} + \dots + \lambda_{p} \nu_{p}.
+$$
+
+Or l'hypothèse $v_{p}$ est combinaison linéaire des vecteurs $v_{1},\ldots,v_{p-1}$ se traduit par l'existence de scalaires $\alpha_{1},\ldots,\alpha_{p-1}$ tels que
+
+$$
+\nu_{p} = \alpha_{1} \nu_{1} + \dots + \alpha_{p - 1} \nu_{p - 1}.
+$$
+
+Alors, le vecteur ν s'écrit :
+
+$$
+\nu = \lambda_{1} \nu_{1} + \dots + \lambda_{p - 1} \nu_{p - 1} + \lambda_{p} \left(\alpha_{1} \nu_{1} + \dots + \alpha_{p - 1} \nu_{p - 1}\right).
+$$
+
+Donc
+
+$$
+\nu = \left(\lambda_{1} + \lambda_{p} \alpha_{1}\right) \nu_{1} + \dots + \left(\lambda_{p - 1} + \lambda_{p} \alpha_{p - 1}\right) \nu_{p - 1},
+$$
+
+ce qui prouve que v est combinaison linéaire des vecteurs $v_{1},\ldots,v_{p-1}$. Ceci achève la démonstration. Il est clair que si l'on remplace $v_{p}$ par n'importe lequel des vecteurs $v_{i}$, la démonstration est la même. ☐
+
+<!-- p. 51 -->
+Mini-exercices.
+
+1. À quelle condition sur $t \in \mathbb{R}$, la famille $\left\{\binom{0}{t-1}, \binom{t}{-t}\binom{t^2-t}{t-1}\right\}$ est une famille génératrice de $\mathbb{R}^2$ ?
+
+2. Même question avec la famille $\left\{\binom{1}{0}_{t}\binom{1}{t^{2}}\binom{1}{t^{2}}_{1}\right\}$ de $\mathbb{R}^3$.
+
+3. Montrer qu'une famille de vecteurs contenant une famille génératrice est encore une famille génératrice de E.
+
+4. Montrer que si $f: E \to F$ est une application linéaire surjective et que $\{v_1, \ldots, v_p\}$ est une famille génératrice de $E$, alors $\{f(v_1), \ldots, f(v_p)\}$ est une famille génératrice de $F$.
+
+### 3. Base
+
+La notion de base généralise la notion de repère. Dans $R^{2}$, un repère est donné par un couple de vecteurs non colinéaires. Dans $R^{3}$, un repère est donné par un triplet de vecteurs non coplanaires. Dans un repère, un vecteur se décompose suivant les vecteurs d'une base. Il en sera de même pour une base d'un espace vectoriel.
+
+![Figure](figures/ev-dim-finie-appli-3-p51-1.jpg)
+
+### 3.1. Définition
+
+Définition 4 (Base d'un espace vectoriel).
+
+Soit $E$ un $\mathbb{K}$ -espace vectoriel. Une famille $\mathcal{B} = (v_{1}, v_{2}, \ldots, v_{n})$ de vecteurs de $E$ est une base de $E$ si $\mathcal{B}$ est une famille libre et génératrice.
+
+Théorème 2.
+
+Soit $\mathcal{B} = (v_{1}, v_{2}, \ldots, v_{n})$ une base de l'espace vectoriel $E$. Tout vecteur $v \in E$ s'exprime de façon unique comme combinaison linéaire d'éléments de $\mathcal{B}$. Autrement dit, il existe des scalaires $\lambda_{1}, \ldots, \lambda_{n} \in \mathbb{K}$ uniques tels que :
+
+$$
+\nu = \lambda_{1} \nu_{1} + \lambda_{2} \nu_{2} + \dots + \lambda_{n} \nu_{n}.
+$$
+
+### Remarque.
+
+1. $(\lambda_{1},\ldots,\lambda_{n})$ s'appellent les coordonnées du vecteur v dans la base B.
+
+2. Il faut observer que pour une base $\mathcal{B} = (v_{1}, v_{2}, \ldots, v_{n})$ on introduit un ordre sur les vecteurs. Bien sûr, si on permutait les vecteurs on obtiendrait toujours une base, mais il faudrait aussi permuter les coordonnées.
+
+3. Notez que l'application
+
+$$
+\begin{array}{r c l}\phi&:&\mathbb {K}^{n} \quad \rightarrow \quad E\\(\lambda_{1}, \lambda_{2}, \ldots , \lambda_{n})&\mapsto&\lambda_{1} \nu_{1} + \lambda_{2} \nu_{2} + \dots + \lambda_{n} \nu_{n}\end{array}
+$$
+
+<!-- p. 52 -->
+est un isomorphisme de l'espace vectoriel $K^{n}$ vers l'espace vectoriel E.
+
+Preuve du théorème 2.
+
+- Par définition, $\mathcal{B}$ est une famille génératrice de $E$, donc pour tout $\nu \in E$ il existe $\lambda_1, \ldots, \lambda_n \in \mathbb{K}$ tels que
+
+$$
+\nu = \lambda_{1} \nu_{1} + \lambda_{2} \nu_{2} + \dots + \lambda_{n} \nu_{n}.
+$$
+
+Cela prouve la partie existence.
+
+- Il reste à montrer l'unicité des $\lambda_1, \lambda_2, \ldots, \lambda_n$. Soient $\mu_1, \mu_2, \ldots, \mu_n \in \mathbb{K}$ d'autres scalaires tels que $\nu = \mu_1\nu_1 + \mu_2\nu_2 + \cdots + \mu_n\nu_n$. Alors, par différence on a: $(\lambda_1 - \mu_1)\nu_1 + (\lambda_2 - \mu_2)\nu_2 + \cdots + (\lambda_n - \mu_n)\nu_n = 0$. Comme $\mathcal{B} = \{\nu_1, \ldots, \nu_n\}$ est une famille libre, ceci implique $\lambda_1 - \mu_1 = 0$, $\lambda_2 - \mu_2 = 0$, ..., $\lambda_n - \mu_n = 0$ et donc $\lambda_1 = \mu_1$, $\lambda_2 = \mu_2$, ..., $\lambda_n = \mu_n$.
+
+### 3.2. Exemples
+
+Exemple 10.
+
+1. Soient les vecteurs $e_{1}=\binom{1}{0}$ et $e_{2}=\binom{0}{1}$. Alors $(e_{1},e_{2})$ est une base de $R^{2}$, appelée base canonique de $R^{2}$.
+
+2. Soient les vecteurs $v_{1}=\binom{3}{1}$ et $v_{2}=\binom{1}{2}$. Alors $(v_{1},v_{2})$ forment aussi une base de $R^{2}$.
+
+![Figure](figures/ev-dim-finie-appli-3-p52-2.jpg)
+
+![Figure](figures/ev-dim-finie-appli-3-p52-3.jpg)
+
+3. De même dans $\mathbb{R}^3$, si $e_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$, $e_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$, $e_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$, alors $(e_1, e_2, e_3)$ forment la base canonique de $\mathbb{R}^3$.
+
+Exemple 11.
+
+Soient $v_{1}=\begin{pmatrix}1\\2\\1\end{pmatrix}$, $v_{2}=\begin{pmatrix}2\\9\\0\end{pmatrix}$ et $v_{3}=\begin{pmatrix}3\\3\\4\end{pmatrix}$. Montrons que la famille $\mathcal{B}=(v_{1},v_{2},v_{3})$ est une base de $R^{3}$. Dans les deux premiers points, nous ramenons le problème à l'étude d'un système linéaire.
+
+1. Montrons d'abord que $\mathcal{B}$ est une famille génératrice de $\mathbb{R}^3$. Soit $v = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}$ un vecteur quelconque de $\mathbb{R}^3$. On cherche $\lambda_1, \lambda_2, \lambda_3 \in \mathbb{R}$ tels que
+
+$$
+\nu = \lambda_{1} \nu_{1} + \lambda_{2} \nu_{2} + \lambda_{3} \nu_{3}.
+$$
+
+Ceci se reformule comme suit :
+
+$$
+\left( \begin{array}{c} a_{1} \\ a_{2} \\ a_{3} \end{array} \right) = \lambda_{1} \left( \begin{array}{c} 1 \\ 2 \\ 1 \end{array} \right) + \lambda_{2} \left( \begin{array}{c} 2 \\ 9 \\ 0 \end{array} \right) + \lambda_{3} \left( \begin{array}{c} 3 \\ 3 \\ 4 \end{array} \right) = \left( \begin{array}{c} \lambda_{1} + 2 \lambda_{2} + 3 \lambda_{3} \\ 2 \lambda_{1} + 9 \lambda_{2} + 3 \lambda_{3} \\ \lambda_{1} + 4 \lambda_{3} \end{array} \right).
+$$
+
+Ceci conduit au système suivant :
+
+$$
+\left\{ \begin{array}{r c l r c l r c l} \lambda_{1} & + & 2 \lambda_{2} & + & 3 \lambda_{3} & = & a_{1} \\ 2 \lambda_{1} & + & 9 \lambda_{2} & + & 3 \lambda_{3} & = & a_{2} \\ \lambda_{1} & & & + & 4 \lambda_{3} & = & a_{3}. \end{array} \right.\tag{S}
+$$
+
+$(S)$
+
+Il nous restera à montrer que ce système a une solution $\lambda_{1},\lambda_{2},\lambda_{3}$.
+
+<!-- p. 53 -->
+2. Pour montrer que B est une famille libre, il faut montrer que l'unique solution de
+
+$$
+\lambda_{1} v_{1} + \lambda_{2} v_{2} + \lambda_{3} v_{3} = 0
+$$
+
+est
+
+$$
+\lambda_{1} = \lambda_{2} = \lambda_{3} = 0.
+$$
+
+Ceci équivaut à montrer que le système
+
+$$
+\left\{ \begin{array}{r c c c c c c} \lambda_{1} & + & 2 \lambda_{2} & + & 3 \lambda_{3} & = & 0 \\ 2 \lambda_{1} & + & 9 \lambda_{2} & + & 3 \lambda_{3} & = & 0 \\ \lambda_{1} & & & + & 4 \lambda_{3} & = & 0 \end{array} \right.\tag{S'}
+$$
+
+$(S')$
+
+a une unique solution
+
+$$
+\lambda_{1} = \lambda_{2} = \lambda_{3} = 0.
+$$
+
+3. Nous pouvons maintenant répondre à la question sans explicitement résoudre les systèmes.
+
+Remarquons que les deux systèmes ont la même matrice de coefficients. On peut donc montrer simultanément que $\mathcal{B}$ est une famille génératrice et une famille libre de $\mathbb{R}^3$ en montrant que la matrice des coefficients est inversible. En effet, si la matrice des coefficients est inversible, alors (S) admet une solution $(\lambda_1, \lambda_2, \lambda_3)$ quel que soit $(a_1, a_2, a_3)$ et d'autre part (S') admet la seule solution $(0, 0, 0)$.
+
+Cette matrice est
+
+$$
+A = \left( \begin{array}{ccc} 1 & 2 & 3 \\ 2 & 9 & 3 \\ 1 & 0 & 4 \end{array} \right).
+$$
+
+Pour montrer qu'elle est inversible, on peut calculer son inverse ou seulement son déterminant qui vaut detA = -1 (le déterminant étant non nul la matrice est inversible).
+
+Conclusion : B est une famille libre et génératrice ; c'est une base de $R^{3}$.
+
+### Exemple 12.
+
+Les vecteurs de $\mathbb{K}^{n}$ :
+
+$$
+e_{1} = \left( \begin{array}{c} 1 \\ 0 \\ \vdots \\ 0 \end{array} \right) \quad e_{2} = \left( \begin{array}{c} 0 \\ 1 \\ \vdots \\ 0 \end{array} \right) \quad \ldots \quad e_{n} = \left( \begin{array}{c} 0 \\ \vdots \\ 0 \\ 1 \end{array} \right)
+$$
+
+forment une base de $K^{n}$, appelée la base canonique de $K^{n}$.
+
+### Remarque.
+
+L'exemple 11 se généralise de la façon suivante. Pour montrer que n vecteurs de $R^{n}$ forment une base de $R^{n}$, il suffit de montrer la chose suivante : la matrice A constituée des composantes de ces vecteurs (chaque vecteur formant une colonne de A) est inversible.
+
+Application : montrer que les vecteurs
+
+$$
+v_{1} = \left( \begin{array}{c} 1 \\ 0 \\ 0 \\ \vdots \\ 0 \end{array} \right) \qquad v_{2} = \left( \begin{array}{c} 1 \\ 2 \\ 0 \\ \vdots \\ 0 \end{array} \right) \qquad \ldots \qquad v_{n} = \left( \begin{array}{c} 1 \\ 2 \\ 3 \\ \vdots \\ n \end{array} \right)
+$$
+
+forment aussi une base de $\mathbb{R}^n$.
+
+Voici quelques autres exemples :
+
+Exemple 13.
+
+1. La base canonique de $\mathbb{R}_n[X]$ est $\mathcal{B} = (1, X, X^2, \ldots, X^n)$. Attention, il y a $n + 1$ vecteurs!
+
+2. Voici une autre base de $\mathbb{R}_{n}[X]:(1,1+X,1+X+X^{2},\ldots,1+X+X^{2}+\cdots+X^{n})$.
 
 ## L11 p. 13, lignes 652-723
 il est immédiat que $F = \text{Vect}(u, v)$ où $u = (1, 2, 3)$ et $v = (-2, 1, -2)$. En particulier, F est un sous-espace vectoriel de $IR^{3}$.

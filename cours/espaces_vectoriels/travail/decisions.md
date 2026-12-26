@@ -19,3 +19,6 @@
 | D16 | V | R194, R197, R203 | dans L11, le sous-espace affine et sa direction s'écrivent parfois avec la même lettre F (l1184, l1218, l1224, l1513) : distinguer toujours le sous-espace affine et sa direction |
 | D17 | V | R210, R218 | familles infinies : tout le V.C est hors programme ; ne rien en utiliser dans les parties I à IV |
 | D18 | I, II | R21, R66 | préciser toujours le corps (R ou C) pour l'espace C |
+| D19 | III | R231, R239, R240, R241 | ne pas utiliser la dimension : seulement les résultats du chapitre Systèmes linéaires et calcul matriciel (un système homogène ayant plus d'inconnues que d'équations a une solution non nulle ; A inversible : AX=B a une unique solution) ; pas de déterminant (L10 l1727) |
+| D20 | III | R225, R226, R227, R228, R231, R232, R233, R238, R239, R241 | L10 écrit les vecteurs de R^n en colonnes : les écrire en n-uplets, comme le reste de la partie III ; leurs composantes sont les colonnes de la matrice |
+| D21 | III | R243, R244, R245 | méthodes de L5 : retirer toute phrase sur la dimension et les renvois aux théorèmes 18.x ; renvoyer à R156 pour l'écriture unique |

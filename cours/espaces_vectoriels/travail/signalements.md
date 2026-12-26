@@ -46,6 +46,15 @@ EVITEE | R126 | - | L9 p.10 | x_p f_p écrit au lieu de x_p u_p ; la formule de 
 EVITEE | R131 | - | L11 p.17 | x_3 = (1,0-1) sans virgule ; la version de L7 est utilisée
 EVITEE | R149 | - | L9 p.4 et p.10 | hypothèse « non nuls » oubliée ; la version de L7 et L11 est utilisée
 EVITEE | R159 | - | L9 p.11 | (1, X, …, X^n) dite base canonique de K[X] ; K_n[X] retenu (décision D12)
+COMPLETE | R227 | exemples/III.tex | L10 p.46 | « on résout ce système » sans calcul | résolution : λ_1 = -λ_3, puis λ_2 = 0, puis λ_3 = 0
+COMPLETE | R234 | preuves/III.tex | L10 p.50 | K[X] sans famille génératrice finie affirmé sans preuve (preuve demandée par le dossier) | preuve par le plus grand degré des polynômes de la famille
+COMPLETE | R238 | exemples/III.tex | L10 p.52 | ((3,1),(1,2)) dite base sans justification | résolution du système et caractérisation par l'écriture unique
+COMPLETE | R239 | exemples/III.tex | L10 p.53 | inversibilité justifiée par le déterminant, non disponible | échelonnement de A par le pivot
+COMPLETE | R240 | methodes/III.tex | L10 p.53 | méthode sans justification | justification par les systèmes AX=U et AX=0
+COMPLETE | R241 | exemples/III.tex | L10 p.53 | « montrer que » sans corrigé | matrice triangulaire à coefficients diagonaux non nuls, donc inversible
+COMPLETE | R242 | exemples/III.tex | L10 p.53 | base affirmée sans justification | degrés échelonnés et propriété R162
+COMPLETE | R245 | methodes/III.tex | L5 p.6 | unicité de l'écriture affirmée sans justification | les vecteurs de B sont dans E et les paramètres sont des composantes de x
+COQUILLE | R233 | exemples/III.tex | L10 p.50 | l a pour solution | Il a pour solution
 
 ## IV
 
@@ -92,3 +101,7 @@ ECARTE | L10.12 | produit matriciel et produit scalaire, hors du chapitre
 ECARTE | L10.13,L10.24,L10.41,L10.59,L10.76,L10.111 | mini-exercices sans corrigé
 ECARTE | L10.14,L10.112 | traité dans Applications linéaires
 ECARTE | L10.90 | existence d'un supplémentaire, traitée dans Dimension finie
+ECARTE | L10.132,L10.142 | mini-exercices sans corrigé ; sur-familles et sous-familles déjà au R114 et au R145
+ECARTE | L10.149 | isomorphisme, traité dans Applications linéaires
+ECARTE | L5.6,L5.7,L5.8,L5.9,L5.10 | dimension finie, traitée dans Dimension finie
+ECARTE | L5.13,L5.15,L5.18 | utilise la dimension, traitée dans Dimension finie

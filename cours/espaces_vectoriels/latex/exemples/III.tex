@@ -24,6 +24,29 @@ Si $n\in\N$, alors $(1,X,\dots,X^n)$ est une famille génératrice de $\K_n[X]$ 
 La famille $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$ est une famille génératrice de $\mathcal{M}_{n,p}(\K)$, puisque toute matrice $A=(a_{i,j})_{1\le i\le n,\,1\le j\le p}\in\mathcal{M}_{n,p}(\K)$ s'écrit
 \[A=\sum_{\substack{1\le i\le n\\1\le j\le p}}a_{i,j}E_{i,j}.\]
 
+% [R232]
+\exemple{Deux vecteurs qui n'engendrent pas $\R^3$}{R232}
+Soient $x_1=(1,1,1)$ et $x_2=(1,2,3)$ dans $\R^3$. La famille $(x_1,x_2)$ n'est pas génératrice de $\R^3$. Par exemple, le vecteur $u=(0,1,0)$ n'est pas dans $\operatorname{Vect}(x_1,x_2)$. En effet, si c'était le cas, il existerait $\lambda_1,\lambda_2\in\R$ tels que $u=\lambda_1x_1+\lambda_2x_2$, d'où le système linéaire
+\[\left\{\begin{aligned}
+\lambda_1+\lambda_2&=0\\
+\lambda_1+2\lambda_2&=1\\
+\lambda_1+3\lambda_2&=0.
+\end{aligned}\right.\]
+Ce système n'a pas de solution : la première et la dernière ligne impliquent $\lambda_1=0$ et $\lambda_2=0$, ce qui est incompatible avec la deuxième.
+
+% [R233]
+\exemple{Deux familles génératrices différentes de $\R^2$}{R233}
+\begin{itemize}
+\item Soient $x_1=(1,0)$ et $x_2=(0,1)$. La famille $(x_1,x_2)$ est génératrice de $\R^2$ car tout vecteur $(x,y)$ de $\R^2$ se décompose sous la forme $(x,y)=x(1,0)+y(0,1)$.
+\item Soient maintenant $x_1'=(2,1)$ et $x_2'=(1,1)$. Alors $(x_1',x_2')$ est aussi une famille génératrice. En effet, soit $u=(x,y)$ un élément quelconque de $\R^2$. Montrer que $u$ est combinaison linéaire de $x_1'$ et $x_2'$ revient à démontrer l'existence de deux réels $\lambda$ et $\mu$ tels que $u=\lambda x_1'+\mu x_2'$. Il s'agit donc d'étudier l'existence de solutions au système
+\[\left\{\begin{aligned}
+2\lambda+\mu&=x\\
+\lambda+\mu&=y.
+\end{aligned}\right.\]
+Il a pour solution $\lambda=x-y$ et $\mu=-x+2y$, et ceci quels que soient les réels $x$ et $y$.
+\end{itemize}
+Ceci prouve qu'il peut exister plusieurs familles finies différentes, non incluses les unes dans les autres, engendrant le même espace vectoriel.
+
 % [R115]
 \exemple{$(1,i,1+i)$ engendre $\C$}{R115}
 Dans le $\R$-espace vectoriel $\C$, la famille $(1,i,1+i)$ est génératrice de $\C$ puisque la sous-famille $(1,i)$ est déjà génératrice.
@@ -77,6 +100,62 @@ Pour tout $n\in\N$, la famille $(1,X,\dots,X^n)$ est une famille libre de $\K_n[
 La famille $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$ est une famille libre de $\mathcal{M}_{n,p}(\K)$ puisque, étant donné une famille de scalaires $(\lambda_{i,j})_{1\le i\le n,\,1\le j\le p}$, l'égalité $\sum_{1\le i\le n,\,1\le j\le p}\lambda_{i,j}E_{i,j}=0$ implique immédiatement
 \[\forall(i,j)\in\intn{1}{n}\times\intn{1}{p},\quad\lambda_{i,j}=0.\]
 
+% [R226]
+\exemple{Trois vecteurs liés de $\R^3$ par la réduction de Gauss}{R226}
+Dans le $\R$-espace vectoriel $\R^3$, on considère la famille $(x_1,x_2,x_3)$ avec
+\[x_1=(1,2,3),\qquad x_2=(4,5,6),\qquad x_3=(2,1,0).\]
+On souhaite déterminer si elle est libre ou liée. On cherche des scalaires $\lambda_1,\lambda_2,\lambda_3$ tels que $\lambda_1x_1+\lambda_2x_2+\lambda_3x_3=(0,0,0)$, ce qui équivaut au système
+\[\left\{\begin{aligned}
+\lambda_1+4\lambda_2+2\lambda_3&=0\\
+2\lambda_1+5\lambda_2+\lambda_3&=0\\
+3\lambda_1+6\lambda_2&=0.
+\end{aligned}\right.\]
+On calcule (voir plus bas) que ce système est équivalent à
+\[\left\{\begin{aligned}
+\lambda_1-2\lambda_3&=0\\
+\lambda_2+\lambda_3&=0.
+\end{aligned}\right.\]
+Ce système a une infinité de solutions et, en prenant par exemple $\lambda_3=1$, on obtient $\lambda_1=2$ et $\lambda_2=-1$, ce qui fait que
+\[2x_1-x_2+x_3=(0,0,0).\]
+La famille $(x_1,x_2,x_3)$ est donc une famille liée.
+
+Voici les calculs de la réduction de Gauss sur la matrice associée au système :
+\[\begin{aligned}
+\begin{pmatrix}1&4&2\\2&5&1\\3&6&0\end{pmatrix}
+&\sim\begin{pmatrix}1&4&2\\0&-3&-3\\0&-6&-6\end{pmatrix}
+\sim\begin{pmatrix}1&4&2\\0&-3&-3\\0&0&0\end{pmatrix}\\
+&\sim\begin{pmatrix}1&4&2\\0&1&1\\0&0&0\end{pmatrix}
+\sim\begin{pmatrix}1&0&-2\\0&1&1\\0&0&0\end{pmatrix}.
+\end{aligned}\]
+
+% [R227]
+\exemple{Trois vecteurs libres de $\R^3$}{R227}
+Soient $x_1=(1,1,1)$, $x_2=(2,-1,0)$ et $x_3=(2,1,1)$. La famille $(x_1,x_2,x_3)$ est-elle libre ou liée ? Résolvons le système linéaire correspondant à l'équation $\lambda_1x_1+\lambda_2x_2+\lambda_3x_3=0$ :
+\[\left\{\begin{aligned}
+\lambda_1+2\lambda_2+2\lambda_3&=0\\
+\lambda_1-\lambda_2+\lambda_3&=0\\
+\lambda_1+\lambda_3&=0.
+\end{aligned}\right.\]
+La troisième équation donne $\lambda_1=-\lambda_3$. La deuxième devient alors $-\lambda_2=0$, donc $\lambda_2=0$. La première devient enfin $-\lambda_3+2\lambda_3=0$, donc $\lambda_3=0$. \etapeajoutee\ La seule solution est donc $\lambda_1=0$, $\lambda_2=0$, $\lambda_3=0$. La famille $(x_1,x_2,x_3)$ est par conséquent une famille libre.
+
+% [R228]
+\exemple{Trois vecteurs liés de $\R^4$}{R228}
+Soient $x_1=(2,-1,0,3)$, $x_2=(1,2,5,-1)$ et $x_3=(7,-1,5,8)$. Alors $(x_1,x_2,x_3)$ est une famille liée, car
+\[3x_1+x_2-x_3=0.\]
+
+% [R229]
+\exemple{Trois polynômes liés de $\R[X]$}{R229}
+Les polynômes $P_1=1-X$, $P_2=5+3X-2X^2$ et $P_3=1+3X-X^2$ forment une famille liée dans l'espace vectoriel $\R[X]$, car
+\[3P_1-P_2+2P_3=0.\]
+
+% [R230]
+\exemple{$(\cos,\sin)$ est libre, $(\cos^2,\sin^2,1)$ est liée}{R230}
+Dans le $\R$-espace vectoriel $\R^{\R}$ des fonctions de $\R$ dans $\R$, on considère la famille $(\cos,\sin)$. Montrons que c'est une famille libre. Supposons que l'on ait $\lambda\cos+\mu\sin=0$ avec $(\lambda,\mu)\in\R^2$. Cela équivaut à
+\[\forall x\in\R,\quad\lambda\cos(x)+\mu\sin(x)=0.\]
+En particulier, pour $x=0$, cette égalité donne $\lambda=0$. Et pour $x=\dfrac\pi2$, elle donne $\mu=0$. Donc la famille $(\cos,\sin)$ est libre.
+
+En revanche, la famille $(\cos^2,\sin^2,1)$ est liée car on a la relation de dépendance linéaire $\cos^2+\sin^2-1=0$. Les coefficients de dépendance linéaire sont $\lambda_1=1$, $\lambda_2=1$, $\lambda_3=-1$.
+
 % [R139]
 \exemple{Vecteurs de $\R^3$ colinéaires ou non}{R139}
 Dans $\R^3$, on considère $u=(1,-1,3)$, $v=(2,-2,6)$ et $w=(1,1,1)$.
@@ -97,6 +176,21 @@ où, pour tout $i\in\intn{1}{n}$, $e_i$ est le $n$-uplet nul ayant un $1$ pour $
 \[(\alpha_1,\dots,\alpha_n)=\sum_{i=1}^n\alpha_ie_i\]
 montre que les coordonnées du vecteur $u=(\alpha_1,\dots,\alpha_n)$ dans cette base canonique sont les coefficients du $n$-uplet $(\alpha_1,\dots,\alpha_n)$.
 
+% [R238]
+\exemple{Deux bases de $\R^2$, base canonique de $\R^3$}{R238}
+\begin{enumerate}
+\item Soient $e_1=(1,0)$ et $e_2=(0,1)$. Alors $(e_1,e_2)$ est une base de $\R^2$, appelée base canonique de $\R^2$.
+\item Soient $v_1=(3,1)$ et $v_2=(1,2)$. Alors $(v_1,v_2)$ est aussi une base de $\R^2$. En effet, soit $u=(x,y)\in\R^2$. Pour $(\lambda_1,\lambda_2)\in\R^2$, l'égalité $u=\lambda_1v_1+\lambda_2v_2$ équivaut au système
+\[\left\{\begin{aligned}
+3\lambda_1+\lambda_2&=x\\
+\lambda_1+2\lambda_2&=y,
+\end{aligned}\right.\]
+qui a une unique solution : $\lambda_1=\dfrac{2x-y}5$ et $\lambda_2=\dfrac{3y-x}5$. Tout vecteur de $\R^2$ s'écrit donc de manière unique comme combinaison linéaire de $(v_1,v_2)$, qui est par conséquent une base de $\R^2$ (théorème~\ref{e:R156}). \etapeajoutee
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p52-2.jpg}\\ \textit{Le même vecteur $v$ décomposé dans la base canonique $(e_1,e_2)$ et dans la base $(v_1,v_2)$.}\end{center}
+\item De même, dans $\R^3$, si $e_1=(1,0,0)$, $e_2=(0,1,0)$ et $e_3=(0,0,1)$, alors $(e_1,e_2,e_3)$ est la base canonique de $\R^3$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p52-3.jpg}\\ \textit{Les trois vecteurs de la base canonique de $\R^3$.}\end{center}
+\end{enumerate}
+
 % [R159]
 \exemple{Base canonique de $\K_n[X]$}{R159}
 La famille $(1,X,\dots,X^n)$ est une base de $\K_n[X]$ appelée \textbf{base canonique} de $\K_n[X]$. Ici aussi, les coordonnées dans cette base d'un polynôme de $\K_n[X]$ sont les coefficients de ce polynôme.
@@ -108,6 +202,50 @@ La famille des matrices élémentaires $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$, 
 % [R161]
 \exemple{La base $(1,i)$ du $\R$-espace vectoriel $\C$}{R161}
 La famille $(1,i)$ est une base du $\R$-espace vectoriel $\C$, puisqu'elle est libre et qu'elle est génératrice de $\C$, comme on l'a vu précédemment. Les coordonnées d'un nombre complexe dans la base $(1,i)$ sont ses parties réelle et imaginaire.
+
+% [R239]
+\exemple{Une base de $\R^3$ par une matrice inversible}{R239}
+Soient $x_1=(1,2,1)$, $x_2=(2,9,0)$ et $x_3=(3,3,4)$. Montrons que la famille $\mathcal{B}=(x_1,x_2,x_3)$ est une base de $\R^3$. Dans les deux premiers points, nous ramenons le problème à l'étude d'un système linéaire.
+\begin{enumerate}
+\item Montrons d'abord que $\mathcal{B}$ est une famille génératrice de $\R^3$. Soit $u=(\alpha_1,\alpha_2,\alpha_3)$ un vecteur quelconque de $\R^3$. On cherche $\lambda_1,\lambda_2,\lambda_3\in\R$ tels que
+\[u=\lambda_1x_1+\lambda_2x_2+\lambda_3x_3.\]
+Ceci se reformule comme suit :
+\[(\alpha_1,\alpha_2,\alpha_3)=(\lambda_1+2\lambda_2+3\lambda_3,\ 2\lambda_1+9\lambda_2+3\lambda_3,\ \lambda_1+4\lambda_3).\]
+Ceci conduit au système
+\[(S)\quad\left\{\begin{aligned}
+\lambda_1+2\lambda_2+3\lambda_3&=\alpha_1\\
+2\lambda_1+9\lambda_2+3\lambda_3&=\alpha_2\\
+\lambda_1+4\lambda_3&=\alpha_3.
+\end{aligned}\right.\]
+Il nous restera à montrer que ce système a une solution $(\lambda_1,\lambda_2,\lambda_3)$.
+\item Pour montrer que $\mathcal{B}$ est une famille libre, il faut montrer que l'unique solution de $\lambda_1x_1+\lambda_2x_2+\lambda_3x_3=0$ est $\lambda_1=\lambda_2=\lambda_3=0$. Ceci équivaut à montrer que le système
+\[(S')\quad\left\{\begin{aligned}
+\lambda_1+2\lambda_2+3\lambda_3&=0\\
+2\lambda_1+9\lambda_2+3\lambda_3&=0\\
+\lambda_1+4\lambda_3&=0
+\end{aligned}\right.\]
+a une unique solution $\lambda_1=\lambda_2=\lambda_3=0$.
+\item Nous pouvons maintenant répondre à la question sans résoudre explicitement les systèmes. Remarquons que les deux systèmes ont la même matrice de coefficients. On peut donc montrer simultanément que $\mathcal{B}$ est une famille génératrice et une famille libre de $\R^3$ en montrant que la matrice des coefficients est inversible. En effet, si la matrice des coefficients est inversible, alors $(S)$ admet une solution $(\lambda_1,\lambda_2,\lambda_3)$ quel que soit $(\alpha_1,\alpha_2,\alpha_3)$ et, d'autre part, $(S')$ admet la seule solution $(0,0,0)$. Cette matrice est
+\[A=\begin{pmatrix}1&2&3\\2&9&3\\1&0&4\end{pmatrix}.\]
+Pour montrer qu'elle est inversible, on l'échelonne par le pivot de Gauss. Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3-L_1$, puis $L_3\leftarrow L_3+\dfrac25L_2$, donnent
+\[A\sim\begin{pmatrix}1&2&3\\0&5&-3\\0&-2&1\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&5&-3\\0&0&-\frac15\end{pmatrix}.\]
+La matrice obtenue est triangulaire et ses coefficients diagonaux sont non nuls, donc $A$ est inversible. \etapeajoutee
+\end{enumerate}
+Conclusion : $\mathcal{B}$ est une famille libre et génératrice ; c'est une base de $\R^3$.
+
+% [R241]
+\exemple{La base des vecteurs $(1,2,\dots,k,0,\dots,0)$ de $\R^n$}{R241}
+Soit $n\in\N^*$. Montrons que les vecteurs de $\R^n$
+\[x_1=(1,0,0,\dots,0),\quad x_2=(1,2,0,\dots,0),\quad\dots,\quad x_n=(1,2,3,\dots,n)\]
+forment une base de $\R^n$. La matrice dont les colonnes sont les composantes de ces vecteurs est
+\[A=\begin{pmatrix}1&1&\cdots&1\\0&2&\cdots&2\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&n\end{pmatrix}.\]
+Elle est triangulaire supérieure et ses coefficients diagonaux $1,2,\dots,n$ sont non nuls, donc elle est inversible. La famille $(x_1,\dots,x_n)$ est par conséquent une base de $\R^n$. \etapeajoutee
+
+% [R242]
+\exemple{La base $(1,1+X,\dots,1+X+\dots+X^n)$ de $\R_n[X]$}{R242}
+Voici une autre base de $\R_n[X]$ :
+\[(1,\ 1+X,\ 1+X+X^2,\ \dots,\ 1+X+X^2+\dots+X^n).\]
+En effet, pour tout $k\in\intn{0}{n}$, le polynôme $P_k=1+X+\dots+X^k$ est de degré $k$. La famille $(P_0,\dots,P_n)$ est donc une base de $\R_n[X]$ d'après la propriété~\ref{e:R162}. \etapeajoutee
 
 % [R163]
 \exemple{La base des polynômes de Lagrange}{R163}

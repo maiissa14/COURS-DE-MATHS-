@@ -28,6 +28,8 @@ Par définition, une famille génératrice de $E$ est une famille de vecteurs de
 \end{encadre}
 % [R109]
 \renvoiexemple{R109}{$((1,0),(0,1))$ n'engendre pas la droite $x=y$}
+% [R243]
+\renvoimethode{R243}{Montrer qu'une famille est génératrice}
 
 \subsubsection{Exemples}
 
@@ -41,6 +43,17 @@ Voici des familles génératrices de référence.
 \renvoiexemple{R112}{$(1,X,\dots,X^n)$ engendre $\K_n[X]$}
 % [R113]
 \renvoiexemple{R113}{Les matrices élémentaires engendrent $\mathcal{M}_{n,p}(\K)$}
+% [R232]
+\renvoiexemple{R232}{Deux vecteurs qui n'engendrent pas $\R^3$}
+% [R233]
+\renvoiexemple{R233}{Deux familles génératrices différentes de $\R^2$}
+
+% [R234]
+\begin{propriete}{Pas de famille génératrice finie pour \texorpdfstring{$\K[X]$}{K[X]}}{R234}
+Le $\K$-espace vectoriel $\K[X]$ ne possède pas de famille génératrice finie.
+\end{propriete}
+\principe{Les combinaisons linéaires d'une famille finie de polynômes ont un degré majoré par le plus grand des degrés de ces polynômes.}
+\renvoipreuve{R234}
 
 \subsubsection{Propriétés}
 
@@ -128,6 +141,12 @@ Si $(x_1,\dots,x_n)$ est une famille libre (respectivement liée) de $E$, alors 
 
 Voici des exemples de familles libres ou liées.
 
+% [R225]
+\begin{encadre}{Remarque}
+Pour des vecteurs de $\R^n$, décider si une famille $(x_1,\dots,x_p)$ est libre ou liée revient à résoudre un système linéaire homogène.
+\end{encadre}
+\renvoimethode{R126}{Montrer qu'une famille est libre}
+
 % [R127]
 \renvoiexemple{R127}{La famille $(e_1,\dots,e_n)$ est libre dans $\K^n$}
 % [R128]
@@ -142,6 +161,16 @@ Voici des exemples de familles libres ou liées.
 \renvoiexemple{R132}{$(1,X,\dots,X^n)$ est libre dans $\K_n[X]$}
 % [R133]
 \renvoiexemple{R133}{Les matrices élémentaires forment une famille libre}
+% [R226]
+\renvoiexemple{R226}{Trois vecteurs liés de $\R^3$ par la réduction de Gauss}
+% [R227]
+\renvoiexemple{R227}{Trois vecteurs libres de $\R^3$}
+% [R228]
+\renvoiexemple{R228}{Trois vecteurs liés de $\R^4$}
+% [R229]
+\renvoiexemple{R229}{Trois polynômes liés de $\R[X]$}
+% [R230]
+\renvoiexemple{R230}{$(\cos,\sin)$ est libre, $(\cos^2,\sin^2,1)$ est liée}
 
 \subsubsection{Familles d'un, deux ou trois vecteurs}
 
@@ -262,6 +291,13 @@ Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille
 % [R151]
 \renvoimethode{R151}{Identifier les coefficients}
 
+% [R231]
+\begin{prop}{Famille de plus de $n$ vecteurs de \texorpdfstring{$\R^n$}{Rn}}{R231}
+Soient $n,p\in\N^*$ et $(x_1,\dots,x_p)$ une famille de vecteurs de $\R^n$. Si $p>n$, alors la famille $(x_1,\dots,x_p)$ est liée.
+\end{prop}
+\principe{L'équation $\lambda_1x_1+\dots+\lambda_px_p=0$ est un système homogène de $n$ équations à $p$ inconnues ; il a une solution non nulle lorsque $p>n$.}
+\renvoipreuve{R231}
+
 \subsection{Bases}
 
 \subsubsection{Base et coordonnées}
@@ -277,6 +313,12 @@ Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $\mathcal{B}=(e_1,\dots,e_n)$ u
 \begin{encadre}{Remarque}
 La famille vide est une base de $\{0_E\}$, puisqu'elle est libre et que le sous-espace vectoriel qu'elle engendre est $\{0_E\}$.
 \end{encadre}
+
+% [R236]
+\begin{encadre}{Remarque}
+La notion de base généralise la notion de repère. Dans $\R^2$, un repère est donné par un couple de vecteurs non colinéaires. Dans $\R^3$, un repère est donné par un triplet de vecteurs non coplanaires. Dans un repère, un vecteur se décompose suivant les vecteurs d'une base. Il en sera de même pour une base d'un espace vectoriel.
+\end{encadre}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p51-1.jpg}\\ \textit{Décomposition $v=\lambda_1v_1+\lambda_2v_2$ sur deux vecteurs non colinéaires du plan.}\end{center}
 
 % [R154]
 \begin{thm}{Décomposition d'un vecteur dans une base}{R154}
@@ -299,6 +341,11 @@ Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$, $(e_1,\dots,e_n)$ une base de $
 Lorsqu'on écrit l'égalité $x=\sum_{i=1}^n\lambda_ie_i$, on dit aussi que l'on \textbf{décompose} le vecteur $x$ dans la base $(e_1,\dots,e_n)$.
 \end{encadre}
 
+% [R237]
+\begin{encadre}{Remarque}
+Pour une base $\mathcal{B}=(e_1,\dots,e_n)$, on introduit un ordre sur les vecteurs. Si l'on permute les vecteurs, on obtient toujours une base, mais il faut aussi permuter les coordonnées.
+\end{encadre}
+
 % [R156]
 \begin{thm}{Caractérisation des bases par l'écriture unique}{R156}
 Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $\mathcal{B}=(e_1,\dots,e_n)$ une famille de vecteurs de $E$. Alors $\mathcal{B}$ est une base de $E$ si et seulement si tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de $\mathcal{B}$ :
@@ -311,6 +358,8 @@ Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $\mathcal{B}=(e_1,\dots,e_n)$
 \begin{encadre}{Remarque}
 En particulier, toute base de $E$ est une famille génératrice de $E$ et une famille libre de $E$.
 \end{encadre}
+% [R244]
+\renvoimethode{R244}{Montrer qu'une famille est une base}
 
 % [R157]
 \begin{corol}{Une famille libre est une base du sous-espace qu'elle engendre}{R157}
@@ -318,17 +367,27 @@ Soient $E$ un $\K$-espace vectoriel, $n\in\N$, $(x_1,\dots,x_n)$ une famille de 
 \end{corol}
 \principe{La famille engendre toujours $F$.}
 \renvoipreuve{R157}
+% [R245]
+\renvoimethode{R245}{Trouver une base d'un espace donné par des équations}
 
 \subsubsection{Exemples de bases}
 
 % [R158]
 \renvoiexemple{R158}{Base canonique de $\K^n$}
+% [R238]
+\renvoiexemple{R238}{Deux bases de $\R^2$, base canonique de $\R^3$}
 % [R159]
 \renvoiexemple{R159}{Base canonique de $\K_n[X]$}
 % [R160]
 \renvoiexemple{R160}{Base canonique de $\mathcal{M}_{n,p}(\K)$}
 % [R161]
 \renvoiexemple{R161}{La base $(1,i)$ du $\R$-espace vectoriel $\C$}
+% [R239]
+\renvoiexemple{R239}{Une base de $\R^3$ par une matrice inversible}
+% [R240]
+\renvoimethode{R240}{Base de $\R^n$ et matrice inversible}
+% [R241]
+\renvoiexemple{R241}{La base des vecteurs $(1,2,\dots,k,0,\dots,0)$ de $\R^n$}
 
 % [R162]
 \begin{propriete}{Base de \texorpdfstring{$\K_n[X]$}{Kn[X]} à degrés échelonnés}{R162}
@@ -336,5 +395,7 @@ Soient $n\in\N$ et $(P_0,\dots,P_n)$ une famille de polynômes de $\K[X]$ telle 
 \end{propriete}
 \principe{La liberté vient des degrés deux à deux distincts. Le caractère générateur se montre par récurrence sur $n$.}
 \renvoipreuve{R162}
+% [R242]
+\renvoiexemple{R242}{La base $(1,1+X,\dots,1+X+\dots+X^n)$ de $\R_n[X]$}
 % [R163]
 \renvoiexemple{R163}{La base des polynômes de Lagrange}

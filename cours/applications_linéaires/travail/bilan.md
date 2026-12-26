@@ -1,6 +1,6 @@
 # Bilan : applications_linéaires
 
-275 notions, dont 15 hors programme ; 24 figures.
+275 notions, dont 15 hors programme ; 20 figures.
 
 ## Questions pour toi
 
@@ -108,16 +108,17 @@ Contrôle réussi.
 
 ## Figures sans image dans les .md (à fournir) : 0
 
-## Images écartées car décoratives (à vérifier) : 5
+## Images écartées car décoratives (à vérifier) : 9
 
 - appli-5-p7-2.jpg : ornement
 - appli-5-p7-3.jpg : signe + d'une formule encadrée : solution générale de l'équation complète = solution particulière + solution générale de l'équation homogène
 - appli-5-p7-5.jpg : ornement
+- appli-p9-5.jpg : doublon : même dessin que appli-1-p11-2.jpg, à ne tracer qu'une fois
+- appli-p11-4.jpg : doublon : même dessin que appli-1-p13-2.jpg, à ne tracer qu'une fois
 - ev-dim-finie-appli-3-p10-1.jpg : ornement
+- ev-dim-finie-appli-3-p37-2.jpg : doublon : droites F et G, u = v+w, v = p(u) ; même dessin que appli-1-p11-2.jpg
+- ev-dim-finie-appli-3-p41-1.jpg : doublon : même dessin que ev-dim-finie-appli-3-p37-2.jpg, à ne tracer qu'une fois
 - ev-dim-finie-appli-3-p43-1.jpg : ornement
 
 ## Autres remarques des agents (hors format) : 0
 
-## Publication
-
-PDF publié : bibliotheque/4 - Algèbre/Applications linéaires.pdf

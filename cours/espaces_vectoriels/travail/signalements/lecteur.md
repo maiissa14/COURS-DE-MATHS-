@@ -16,3 +16,7 @@ ECARTE | L10.12 | produit matriciel et produit scalaire, hors du chapitre
 ECARTE | L10.13,L10.24,L10.41,L10.59,L10.76,L10.111 | mini-exercices sans corrigé
 ECARTE | L10.14,L10.112 | traité dans Applications linéaires
 ECARTE | L10.90 | existence d'un supplémentaire, traitée dans Dimension finie
+ECARTE | L10.132,L10.142 | mini-exercices sans corrigé ; sur-familles et sous-familles déjà au R114 et au R145
+ECARTE | L10.149 | isomorphisme, traité dans Applications linéaires
+ECARTE | L5.6,L5.7,L5.8,L5.9,L5.10 | dimension finie, traitée dans Dimension finie
+ECARTE | L5.13,L5.15,L5.18 | utilise la dimension, traitée dans Dimension finie

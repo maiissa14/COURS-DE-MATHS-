@@ -135,6 +135,8 @@ R166 Commutativité, F+{0}, F+E, F+F
 R167 Somme de deux sous-espaces engendrés
 R173 Caractérisations de la somme directe
 R178 Caractérisations des sous-espaces supplémentaires
+R231 Une famille de plus de n vecteurs de R^n est liée
+R234 K[X] n'a pas de famille génératrice finie
 
 ## Erreurs des sources déjà repérées
 

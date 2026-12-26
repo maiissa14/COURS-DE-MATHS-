@@ -13,3 +13,5 @@
 | L11:l484-555 | F1 et F2 sont deux sous-espaces vectoriels de E |
 | L11:l670-717 | n est un entier supérieur ou égal à 1, familles et parties finies |
 | L11:l809-984 | toutes les familles de vecteurs sont finies |
+| L10:l1256-1759 | K est un corps quelconque dans la source ; ici K est R ou C ; E est un K-espace vectoriel ; familles finies |
+| L5:l1-160 | K est R ou C ; E est un K-espace vectoriel ; familles finies |

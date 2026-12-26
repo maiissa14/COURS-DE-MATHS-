@@ -1,18 +1,13 @@
 # Bilan : espaces_vectoriels
 
-224 notions, dont 17 hors programme ; 24 figures.
+245 notions, dont 17 hors programme ; 26 figures.
 
 ## Questions pour toi
 
 - R218 — corps/V.tex — L11 p.20 — la source cite la « proposition 17 » : renvoi mis vers R145, est-ce bien elle ?
 - R223 — corps/V.tex — L11 p.21 — la définition d'une base pour une famille quelconque n'est pas dans le dossier (R223 utilise base = libre et génératrice) : faut-il l'énoncer en V.C.4 ?
 
-**À régler avant publication :**
-- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p48-1.jpg (L10:l1443)
-- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p48-2.jpg (L10:l1445)
-- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p51-1.jpg (L10:l1605)
-- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p52-2.jpg (L10:l1658)
-- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p52-3.jpg (L10:l1660)
+Contrôle réussi.
 
 ## Erreurs de maths corrigées : 3
 
@@ -26,7 +21,9 @@
 
 ## Erreurs signalées mais non traitées : 0
 
-## Fautes d'écriture corrigées par le rédacteur : 0
+## Fautes d'écriture corrigées par le rédacteur : 1
+
+- R233 — exemples/III.tex — L10 p.50 — l a pour solution — Il a pour solution
 
 ## Erreurs des sources absentes du cours : 11
 
@@ -46,7 +43,7 @@
 
 - R81 — L9 p.8, L11 p.8 — aucun théorème sur la réunion ; la réunion est un sous-espace ssi l'un est inclus dans l'autre — L11 : énoncé démontré
 
-## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 40
+## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 48
 
 - R4 — preuves/I.tex — L10 p.3 — « découle directement de la définition » — vérification des huit propriétés sur les composantes
 - R16 — preuves/I.tex — L7 p.20 — λ·0_E = 0_E montré « de même » — calcul détaillé à partir de 0_E + 0_E = 0_E
@@ -75,6 +72,14 @@
 - R157 — preuves/III.tex — L9 p.11 — aucune justification — la famille engendre F par définition
 - R162 — corps/III.tex — L9 p.2 — seule la mention du programme « bases de polynômes à degrés échelonnés » — énoncé exact
 - R162 — preuves/III.tex — L9 p.2 — aucune preuve — liberté par R149, caractère générateur par récurrence sur n
+- R227 — exemples/III.tex — L10 p.46 — « on résout ce système » sans calcul — résolution : λ_1 = -λ_3, puis λ_2 = 0, puis λ_3 = 0
+- R234 — preuves/III.tex — L10 p.50 — K[X] sans famille génératrice finie affirmé sans preuve (preuve demandée par le dossier) — preuve par le plus grand degré des polynômes de la famille
+- R238 — exemples/III.tex — L10 p.52 — ((3,1),(1,2)) dite base sans justification — résolution du système et caractérisation par l'écriture unique
+- R239 — exemples/III.tex — L10 p.53 — inversibilité justifiée par le déterminant, non disponible — échelonnement de A par le pivot
+- R240 — methodes/III.tex — L10 p.53 — méthode sans justification — justification par les systèmes AX=U et AX=0
+- R241 — exemples/III.tex — L10 p.53 — « montrer que » sans corrigé — matrice triangulaire à coefficients diagonaux non nuls, donc inversible
+- R242 — exemples/III.tex — L10 p.53 — base affirmée sans justification — degrés échelonnés et propriété R162
+- R245 — methodes/III.tex — L5 p.6 — unicité de l'écriture affirmée sans justification — les vecteurs de B sont dans E et les paramètres sont des composantes de x
 - R166 — preuves/IV.tex — L7 p.9 — égalités avec {0}, E et F « vérifiées aisément » — une justification courte par égalité
 - R167 — preuves/IV.tex — L9 p.9 — théorème sans preuve — preuve par double inclusion, demandée par la décision
 - R178 — preuves/IV.tex — L7 p.10 — équivalence de (i) et (ii) dite évidente — existence équivaut à F+G=E, unicité à somme directe
@@ -91,7 +96,7 @@
 
 ## Passages illisibles ou incomplets : 0
 
-## Exercices sans correction écartés : 9
+## Exercices sans correction écartés : 13
 
 - L7.81,L11.85 — renvoi à la dimension, traitée dans Dimension finie
 - L9.1 — copie du programme officiel, déjà dans programme_chapitre.md
@@ -102,6 +107,10 @@
 - L10.13,L10.24,L10.41,L10.59,L10.76,L10.111 — mini-exercices sans corrigé
 - L10.14,L10.112 — traité dans Applications linéaires
 - L10.90 — existence d'un supplémentaire, traitée dans Dimension finie
+- L10.132,L10.142 — mini-exercices sans corrigé ; sur-familles et sous-familles déjà au R114 et au R145
+- L10.149 — isomorphisme, traité dans Applications linéaires
+- L5.6,L5.7,L5.8,L5.9,L5.10 — dimension finie, traitée dans Dimension finie
+- L5.13,L5.15,L5.18 — utilise la dimension, traitée dans Dimension finie
 
 ## Figures sans image : 0
 
@@ -109,12 +118,12 @@
 
 ## Figures sans image dans les .md (à fournir) : 0
 
-## Images écartées car décoratives (à vérifier) : 1
+## Images écartées car décoratives (à vérifier) : 4
 
+- ev-dim-finie-appli-3-p16-1.jpg : doublon : même dessin que p2-1 : u, v, u+v, λu et -u, à ne tracer qu'une fois
 - ev-dim-finie-appli-3-p32-1.jpg : formule encadrée, sans dessin : u appartient à Vect(v_1,…,v_n) si et seulement s'il existe λ_1,…,λ_n dans K tels que u = λ_1 v_1 + … + λ_n v_n
+- ev-dim-finie-appli-3-p48-1.jpg : deux vecteurs de sens contraires sur une droite passant par 0, doublon de ev-dim-finie-4-p11-2.jpg déjà dans le cours
+- ev-dim-finie-appli-3-p48-2.jpg : trois vecteurs coplanaires de R^3, doublon de ev-dim-finie-4-p11-4.jpg déjà dans le cours
 
 ## Autres remarques des agents (hors format) : 0
 
-## Publication
-
-PDF non publié : le contrôle a trouvé les points à régler listés en haut.
