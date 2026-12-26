@@ -25,7 +25,7 @@ const OUVRIR = 2.15; // secondes, de la main posée sur la boîte à la page
 const FERMER = 1.35;
 const LOOK = { cloth: '#0f0f11', accent: '#f3f5ff', ink: '#f3f5ff', material: 'cloth' };
 const PAPIER = '#ffffff';
-const S = SHELF_SCALE;
+const S = SHELF_SCALE * 0.76; // un coffret plus petit que les livres
 const nu = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const ressort = (t) => 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.35); // dépasse à peine, puis se pose
 
