@@ -1,0 +1,78 @@
+\partieannexe{IV}{Multiplicité et polynômes scindés}
+
+% [R117]
+\exemple{Caractérisation d'une racine simple par factorisation}{R117}
+Soit $P\in\K[X]$ un polynôme non nul. Un élément $\alpha\in\K$ est racine simple (racine d'ordre $1$) de $P$ si, et seulement si :
+\[\exists Q\in\K[X],\qquad P=(X-\alpha)Q\quad\text{et}\quad Q(\alpha)\neq 0.\]
+
+% [R122]
+\exemple{Racines de \texorpdfstring{$(X-1)^4X^2(X+2)$}{(X-1)4 X2 (X+2)}}{R122}
+Le polynôme $(X-1)^4X^2(X+2)$ possède en tout trois racines distinctes, à savoir $1$ de multiplicité $4$, $0$ qui est double et $-2$ qui est simple. On dit en revanche qu'il possède $7=4+2+1$ racines comptées avec multiplicité.
+
+% [R123]
+\exemple{Racines de \texorpdfstring{$(X-1)(X-2)^2(X-3)^3$}{(X-1) (X-2)2 (X-3)3}}{R123}
+Le polynôme $(X-1)(X-2)^2(X-3)^3$ possède :
+\begin{itemize}
+\item $3$ racines distinctes : $1$, $2$, $3$ ;
+\item $6$ racines comptées avec leur ordre de multiplicité : $1$, $2$, $2$, $3$, $3$, $3$.
+\end{itemize}
+
+% [R126]
+\exemple{Un polynôme de \texorpdfstring{$\K_4[X]$}{K4[X]} divisible par \texorpdfstring{$(X-2)^3$}{(X-2)3} et \texorpdfstring{$(X-1)^2$}{(X-1)2}}{R126}
+Soit $P\in\K_4[X]$ tel que les polynômes $(X-2)^3$ et $(X-1)^2$ divisent $P$. On en déduit que $2$ est racine d'ordre au moins $3$ de $P$, et que $1$ est racine d'ordre au moins $2$ de $P$. La somme des ordres de multiplicité des racines de $P$ vaut donc au moins $5$. Comme $\deg(P)\leqslant 4$, on en déduit que $P$ est nul (corollaire~\ref{e:R125}).
+
+% [R133]
+\exemple{Factorisation de \texorpdfstring{$X^n-1$}{Xn-1} dans \texorpdfstring{$\C[X]$}{C[X]}}{R133}
+Pour tout $n\in\N^*$, le polynôme $X^n-1$ est scindé sur $\C$ et
+\[X^n-1=\prod_{\omega\in\mathbb{U}_n}(X-\omega)=\prod_{k=0}^{n-1}\Bigl(X-e^{\frac{2ik\pi}{n}}\Bigr).\]
+
+\emph{Démonstration.} Les racines de $X^n-1$ sont les nombres complexes $z$ qui vérifient $z^n=1$, c'est-à-dire les racines $n$-ièmes de l'unité : il s'agit de $1$, $\omega$, $\omega^2$, \dots, $\omega^{n-1}$, où l'on a noté $\omega=e^{\frac{2i\pi}{n}}$. Le polynôme $X^n-1$ est non nul et admet ainsi les $n$ éléments de $\mathbb{U}_n$ pour racines distinctes. Or il possède au plus $n$ racines comptées avec multiplicité, pour une raison de degré. Donc il en possède exactement $n$ : on a toutes les racines, elles sont toutes simples, et $X^n-1$ est scindé sur $\C$. En conséquence,
+\[X^n-1=a_n\prod_{k=0}^{n-1}(X-\omega^k),\]
+où $a_n\in\C$. Enfin, un simple examen des coefficients dominants des deux polynômes permet de conclure que $a_n=1$. Ainsi,
+\[X^n-1=\prod_{k=0}^{n-1}(X-\omega^k).\]
+
+% [R134]
+\exemple{Forme scindée de \texorpdfstring{$X^3+27$}{X3+27} sur \texorpdfstring{$\C$}{C}}{R134}
+Le polynôme $X^3+27$ est scindé sur $\C$ et sa forme scindée est
+\[X^3+27=(X+3)\bigl(X-3e^{\frac{i\pi}{3}}\bigr)\bigl(X-3e^{-\frac{i\pi}{3}}\bigr).\]
+\corrsource{}
+
+\emph{Démonstration.} Pour tout $z\in\C$ :
+\[\begin{aligned}
+z^3+27=0&\iff z^3=-27=\Bigl(3e^{\frac{i\pi}{3}}\Bigr)^3\\
+&\iff\exists k\in\intn{0}{2},\quad z=3e^{\frac{i\pi}{3}+\frac{2ik\pi}{3}}.
+\end{aligned}\]
+Les racines complexes de $X^3+27$ sont ainsi $3e^{\frac{i\pi}{3}}$ pour $k=0$, $-3$ pour $k=1$ et $3e^{-\frac{i\pi}{3}}$ pour $k=2$. Ces trois racines sont distinctes et $X^3+27$ est de degré $3$, donc $X^3+27$ est scindé sur $\C$ à racines simples, et il est par ailleurs unitaire.
+
+% [R138]
+\exemple{Somme et produit des racines \texorpdfstring{$n$}{n}-ièmes de l'unité}{R138}
+Pour tout $n\geqslant 2$ :
+\[\sum_{k=0}^{n-1}e^{\frac{2ik\pi}{n}}=\sum_{\omega\in\mathbb{U}_n}\omega=0\qquad\text{et}\qquad\prod_{k=0}^{n-1}e^{\frac{2ik\pi}{n}}=\prod_{\omega\in\mathbb{U}_n}\omega=(-1)^{n+1}.\]
+
+\emph{Démonstration.} Soit $n\geqslant 2$. Le polynôme $X^n-1$ étant unitaire, de degré $n$, et ayant comme racines les $n$ racines $n$-ièmes de l'unité, on a la factorisation
+\[X^n-1=\prod_{\omega\in\mathbb{U}_n}(X-\omega).\]
+Les expressions de la somme et du produit des racines en fonction des coefficients (proposition~\ref{e:R135}) donnent alors
+\[\prod_{\omega\in\mathbb{U}_n}\omega=(-1)^{n-1}\qquad\text{et}\qquad\sum_{\omega\in\mathbb{U}_n}\omega=0.\]
+
+% [R141]
+\exemple{Fonctions symétriques élémentaires pour \texorpdfstring{$n=4$}{n=4} (hors programme PTSI et PT)}{R141}
+Dans le cas où $n=4$, les fonctions symétriques élémentaires de $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ sont :
+\[\begin{aligned}
+\sigma_1&=\alpha_1+\alpha_2+\alpha_3+\alpha_4,\\
+\sigma_2&=\alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_1\alpha_4+\alpha_2\alpha_3+\alpha_2\alpha_4+\alpha_3\alpha_4,\\
+\sigma_3&=\alpha_1\alpha_2\alpha_3+\alpha_1\alpha_2\alpha_4+\alpha_1\alpha_3\alpha_4+\alpha_2\alpha_3\alpha_4,\\
+\sigma_4&=\alpha_1\alpha_2\alpha_3\alpha_4.
+\end{aligned}\]
+
+% [R144]
+\exemple{Polynôme de racines \texorpdfstring{$xy$, $xz$, $yz$}{xy, xz, yz} (hors programme PTSI et PT)}{R144}
+Le polynôme $X^3-3X+4$ est scindé sur $\C$ d'après le théorème de d'Alembert-Gauss (mais pas forcément sur $\R$). Dans la suite, on note $x$, $y$ et $z$ ses trois racines complexes comptées avec multiplicité. L'unique polynôme unitaire de degré $3$ dont les racines sont $xy$, $xz$ et $yz$ est alors le polynôme $X^3+3X^2-16$.
+
+On arrive au résultat sans jamais avoir eu la moindre idée de ce que valent $x$, $y$ et $z$.
+
+\emph{Démonstration.} Il s'agit de calculer explicitement les coefficients du polynôme $(X-xy)(X-xz)(X-yz)$. Posons pour cela $\sigma_1=x+y+z$, $\sigma_2=xy+yz+zx$ et $\sigma_3=xyz$. Les relations coefficients-racines du polynôme $X^3-3X+4$ \corrsource{} s'écrivent : $\sigma_1=0$, $\sigma_2=-3$ et $\sigma_3=-4$, donc :
+\[\begin{aligned}
+(X-xy)(X-xz)(X-yz)&=X^3-(xy+xz+yz)X^2+\bigl(x^2yz+xy^2z+xyz^2\bigr)X-x^2y^2z^2\\
+&=X^3-\sigma_2X^2+\sigma_1\sigma_3X-\sigma_3^2\\
+&=X^3+3X^2-16.
+\end{aligned}\]

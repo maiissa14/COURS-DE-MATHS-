@@ -1,0 +1,136 @@
+\partieannexe{III}{Fonctions polynomiales et racines}
+
+% [R79]
+\preuve{Proposition~\ref{e:R79}}{R79}
+Soient $P,Q\in\K[X]$ et $\alpha,\lambda,\mu\in\K$.
+
+\textbf{Combinaison linéaire.} Soit $n\in\N$ supérieur ou égal à $\deg(P)$ et à $\deg(Q)$. Écrivons $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{k=0}^{n}b_kX^k$. Alors $\lambda P+\mu Q=\sum_{k=0}^{n}(\lambda a_k+\mu b_k)X^k$, donc
+\[(\lambda P+\mu Q)(\alpha)=\sum_{k=0}^{n}(\lambda a_k+\mu b_k)\alpha^k=\lambda\sum_{k=0}^{n}a_k\alpha^k+\mu\sum_{k=0}^{n}b_k\alpha^k=\lambda P(\alpha)+\mu Q(\alpha).\]
+\etapeajoutee
+
+\textbf{Produit.} Si $P=\sum_{k=0}^{n}a_kX^k$ et $Q=\sum_{\ell=0}^{m}b_\ell X^\ell$, alors
+\[PQ=\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_kb_\ell X^{k+\ell}\]
+et, d'après les règles de calcul dans $\K$,
+\[\begin{aligned}
+(PQ)(\alpha)&=\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_kb_\ell\alpha^{k+\ell}\\
+&=\sum_{k=0}^{n}\sum_{\ell=0}^{m}a_k\alpha^kb_\ell\alpha^\ell=\left(\sum_{k=0}^{n}a_k\alpha^k\right)\left(\sum_{\ell=0}^{m}b_\ell\alpha^\ell\right)=P(\alpha)\,Q(\alpha).
+\end{aligned}\]
+\finpreuve
+
+% [R84]
+\preuve{Propriété~\ref{e:R84}}{R84}
+Soient $P=\sum_{k=0}^{n}a_kX^k$ et $Q$ deux polynômes de $\K[X]$. Par définition, $P\circ Q=\sum_{k=0}^{n}a_kQ^k$. Soit $x\in\K$. D'après la proposition~\ref{e:R79}, l'évaluation en $x$ respecte les combinaisons linéaires et les produits, donc en particulier les puissances. Ainsi
+\[(P\circ Q)(x)=\sum_{k=0}^{n}a_k\bigl(Q(x)\bigr)^k=P\bigl(Q(x)\bigr),\]
+c'est-à-dire $\widetilde{P\circ Q}(x)=\widetilde{P}\bigl(\widetilde{Q}(x)\bigr)$. Donc $\widetilde{P\circ Q}=\widetilde{P}\circ\widetilde{Q}$.
+\etapeajoutee
+\finpreuve
+
+% [R87]
+\preuve{Théorème~\ref{e:R87}}{R87}
+La division euclidienne de $P$ par $X-\alpha$ donne un unique couple $(Q,R)\in\K[X]^2$ tel que $P=(X-\alpha)Q+R$, où $R$ est une constante $a\in\K$ car $\deg(R)<\deg(X-\alpha)=1$. L'application d'évaluation $T\longmapsto T(\alpha)$ étant un morphisme d'anneaux,
+\[P(\alpha)=(\alpha-\alpha)Q(\alpha)+a=a.\]
+Le reste est donc $P(\alpha)$.
+\finpreuve
+
+% [R89]
+\preuve{Théorème~\ref{e:R89}}{R89}
+On sait (voir~\ref{e:R75}) que $X-\alpha$ divise $P$ si et seulement si le reste de la division euclidienne de $P$ par $X-\alpha$ est nul. Cette division euclidienne s'écrit
+\[P=(X-\alpha)Q+R\qquad\text{avec}\qquad\deg(R)<\deg(X-\alpha)=1.\]
+Le polynôme $R$ est donc constant et, en évaluant en $\alpha$, on obtient $R(\alpha)=P(\alpha)$. Ainsi le reste $R$ est le polynôme constant $P(\alpha)$. Ce reste est donc le polynôme nul si et seulement si $\alpha$ est racine de $P$. D'où le résultat.
+\finpreuve
+
+% [R91]
+\preuve{Proposition~\ref{e:R91}}{R91}
+On sait que le reste de la division euclidienne de $P$ par $X-\alpha$ vaut $\widetilde{P}(\alpha)$ (théorème~\ref{e:R87}). Cherchons à calculer le quotient. On a
+\[P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0=(X-\alpha)Q+\widetilde{P}(\alpha)\qquad\text{avec}\qquad\deg(Q)=n-1.\]
+Pour calculer $Q=q_{n-1}X^{n-1}+q_{n-2}X^{n-2}+\dots+q_1X+q_0$, on identifie les coefficients de même degré dans les deux membres :
+\[a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0=(X-\alpha)\bigl(q_{n-1}X^{n-1}+q_{n-2}X^{n-2}+\dots+q_1X+q_0\bigr)+\widetilde{P}(\alpha),\]
+soit
+\[\begin{aligned}
+a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0={}&q_{n-1}X^n+(q_{n-2}-\alpha q_{n-1})X^{n-1}+\dots\\
+&+(q_0-\alpha q_1)X+\widetilde{P}(\alpha)-q_0\alpha.
+\end{aligned}\]
+Par identification :
+\begin{itemize}
+\item $q_{n-1}=a_n$ ;
+\item pour $0<k<n$, $q_{k-1}-q_k\alpha=a_k$, c'est-à-dire $q_{k-1}=a_k+q_k\alpha$ ;
+\item $\widetilde{P}(\alpha)-q_0\alpha=a_0$, c'est-à-dire $\widetilde{P}(\alpha)=a_0+q_0\alpha$.
+\end{itemize}
+Ainsi, les $n$ valeurs $q_k$, pour $0\leqslant k\leqslant n-1$, sont les $n$ valeurs calculées par l'algorithme de Horner.
+\finpreuve
+
+% [R94]
+\preuve{Proposition~\ref{e:R94}}{R94}
+\textbf{Sens direct.} Démontrons par récurrence sur $r\in\N^*$ qu'un polynôme admettant $r$ racines distinctes, notées $\alpha_1,\dots,\alpha_r$, est divisible par $\prod_{i=1}^{r}(X-\alpha_i)$.
+\begin{itemize}
+\item C'est vrai pour $r=1$ d'après le théorème~\ref{e:R89}.
+\item Supposons le résultat vrai pour $r\in\N^*$ et démontrons-le pour $r+1$. Soit $P$ un polynôme admettant $r+1$ racines distinctes ; notons-les $\alpha_0,\alpha_1,\dots,\alpha_r$. D'après l'hypothèse de récurrence, il existe un polynôme $Q_1\in\K[X]$ tel que
+\[P=Q_1\prod_{i=1}^{r}(X-\alpha_i).\]
+Comme $\alpha_0$ est racine de $P$, on a $Q_1(\alpha_0)\prod_{i=1}^{r}(\alpha_0-\alpha_i)=0$, ce qui prouve $Q_1(\alpha_0)=0$ puisque $\prod_{i=1}^{r}(\alpha_0-\alpha_i)$ est un élément non nul de $\K$. Par suite, $Q_1$ est divisible par $X-\alpha_0$ : en écrivant $Q_1=(X-\alpha_0)Q_2$ avec $Q_2\in\K[X]$, on obtient
+\[P=Q_2\prod_{i=0}^{r}(X-\alpha_i),\]
+ce qui termine la récurrence.
+\end{itemize}
+
+\textbf{Réciproque.} Supposons que $\prod_{i=1}^{r}(X-\alpha_i)$ divise $P$. Alors, pour tout $i\in\intn{1}{r}$, $X-\alpha_i$ divise $P$, donc $\alpha_i$ est racine de $P$ d'après le théorème~\ref{e:R89}.
+\etapeajoutee
+\finpreuve
+
+% [R96]
+\preuve{Corollaire~\ref{e:R96}}{R96}
+Si $P\in\K[X]$ non nul admet $r$ racines distinctes $\alpha_1,\dots,\alpha_r$, la proposition~\ref{e:R94} montre qu'il est divisible par le produit $\prod_{i=1}^{r}(X-\alpha_i)$, d'où $r\leqslant\deg(P)$.
+\finpreuve
+
+% [R97]
+\preuve{Corollaire~\ref{e:R97}}{R97}
+Raisonnons par contraposée : soit $P\in\K[X]$ non nul, de degré $d\in\N$. D'après le corollaire~\ref{e:R96}, $P$ admet au plus $d$ racines distinctes.
+\begin{itemize}
+\item Si $P\in\K_n[X]$, alors $d\leqslant n$, donc $P$ admet au plus $n$ racines distinctes : il n'en admet pas $n+1$.
+\item Le nombre de racines de $P$ est au plus $d$ : il est fini.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R100]
+\preuve{Corollaire~\ref{e:R100}}{R100}
+D'après la proposition~\ref{e:R94}, il existe $Q\in\K[X]$ tel que $P=Q\prod_{i=1}^{n}(X-\alpha_i)$. En passant aux degrés, $n=\deg(Q)+n$, donc $\deg(Q)=0$ : $Q$ est une constante non nulle $c\in\K$. Comme $\prod_{i=1}^{n}(X-\alpha_i)$ est unitaire, le coefficient dominant de $P$ est $c$. Donc $c=a_n$ et $P=a_n\prod_{i=1}^{n}(X-\alpha_i)$.
+\etapeajoutee
+\finpreuve
+
+% [R102]
+\preuve{Théorème~\ref{e:R102}}{R102}
+\textbf{Injectivité.} Notons $f:P\longmapsto\widetilde{P}$ et montrons que $\operatorname{Ker}f=\{0\}$. Soit $P\in\operatorname{Ker}f$. La fonction $f(P)=\widetilde{P}$ est identiquement nulle sur $\K$, donc $P$ possède une infinité de racines car ici $\K\in\{\R,\C\}$, donc $P=0$ (corollaire~\ref{e:R97}).
+
+\textbf{Partie infinie.} Soient $P,Q\in\K[X]$ tels que $\widetilde{P}$ et $\widetilde{Q}$ coïncident sur une partie infinie $\mathcal{I}$ de $\K$. Pour tout $x\in\mathcal{I}$, $(P-Q)(x)=P(x)-Q(x)=0$. Le polynôme $P-Q$ admet donc une infinité de racines, donc il est nul d'après le corollaire~\ref{e:R97} : $P=Q$.
+\etapeajoutee
+\finpreuve
+
+% [R109]
+\preuve{Propriété des polynômes de Lagrange (définition~\ref{e:R109})}{R109}
+Soit $i\in\intn{1}{n}$.
+
+\textbf{Degré.} Les $x_k$ étant deux à deux distincts, $\prod_{k\neq i}(x_i-x_k)$ est non nul. Ainsi $L_i$ est le produit d'une constante non nulle par les $n-1$ polynômes $X-x_k$, $k\neq i$, chacun de degré $1$. Donc $\deg(L_i)=n-1$.
+
+\textbf{Valeurs aux points.} Soit $j\in\intn{1}{n}$.
+\begin{itemize}
+\item Si $j\neq i$, le produit qui définit $L_i(x_j)$ contient le facteur d'indice $k=j$, égal à $\dfrac{x_j-x_j}{x_i-x_j}=0$. Donc $L_i(x_j)=0$.
+\item Si $j=i$, chaque facteur vaut $\dfrac{x_i-x_k}{x_i-x_k}=1$. Donc $L_i(x_i)=1$.
+\end{itemize}
+Ainsi $L_i(x_j)=\delta_{ij}$.
+\etapeajoutee
+\finpreuve
+
+% [R111]
+\preuve{Théorème~\ref{e:R111}}{R111}
+Fixons $y_1,\dots,y_n\in\K$ quelconques.
+
+\textbf{Existence.} Posons $P=y_1L_1+\dots+y_nL_n$. Les polynômes $L_1,\dots,L_n$ sont de degré au plus $n-1$, donc $P$ aussi. Ensuite, pour tout $j\in\intn{1}{n}$,
+\[P(x_j)=y_1L_1(x_j)+\dots+y_nL_n(x_j)=y_j.\]
+
+\textbf{Unicité.} Soient $P,Q\in\K_{n-1}[X]$ deux polynômes tels que $P(x_i)=Q(x_i)=y_i$ pour tout $i\in\intn{1}{n}$. Le polynôme $P-Q$ est lui aussi de degré au plus $n-1$ et admet $x_1,\dots,x_n$ pour racines distinctes : il est donc nul (corollaire~\ref{e:R97}), autrement dit $P=Q$.
+\finpreuve
+
+% [R113]
+\preuve{Théorème~\ref{e:R113}}{R113}
+Pour tout $P\in\K_{n-1}[X]$, $P$ envoie $x_i$ sur $P(x_i)$ pour tout $i\in\intn{1}{n}$, donc d'après le théorème~\ref{e:R111},
+\[P=P(x_1)L_1+\dots+P(x_n)L_n.\]
+\finpreuve

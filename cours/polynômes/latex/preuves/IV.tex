@@ -1,0 +1,146 @@
+\partieannexe{IV}{Multiplicité et polynômes scindés}
+
+% [R114]
+\preuve{Définition~\ref{e:R114}}{R114}
+\textbf{Première preuve.} Soient $P\in\K[X]$ non nul et $\alpha\in\K$. Pour montrer que l'ensemble $\mathcal{M}=\{k\in\N\mid (X-\alpha)^k \text{ divise } P\}$ possède un plus grand élément, montrons que c'est une partie non vide majorée de $\N$. Déjà, $\mathcal{M}$ contient $0$. Montrons maintenant que $\deg(P)$ majore $\mathcal{M}$. Pour tout $k\in\mathcal{M}$, $P=(X-\alpha)^kQ$ pour un certain $Q\in\K[X]$. Or $Q\neq 0$ car $P\neq 0$, donc $\deg(Q)\geqslant 0$, et enfin
+\[k\leqslant\deg(Q)+k=\deg\bigl((X-\alpha)^kQ\bigr)=\deg(P).\]
+
+% [R114]
+\textbf{Deuxième preuve.} On suppose ici que $\alpha$ est racine de $P$. L'ensemble $\{k\in\N^*\mid (X-\alpha)^k \text{ divise } P\}$ est une partie de $\N$ non vide (elle contient $1$) et majorée par $\deg(P)$, d'après~\ref{e:R61}. Cet ensemble admet donc un plus grand élément.
+\finpreuve
+
+% [R116]
+\preuve{Proposition~\ref{e:R116}}{R116}
+\textbf{Première preuve.} Le premier point est immédiat à partir de la définition.
+
+Avant de montrer le second point, fixons $B\in\K[X]$ et montrons que $\alpha$ est racine d'ordre au moins $m+1$ du polynôme $(X-\alpha)^mB$ si, et seulement si, $B(\alpha)=0$.
+\begin{itemize}
+\item Supposons que $\alpha$ soit racine d'ordre au moins $m+1$ de $(X-\alpha)^mB$. On peut alors trouver un polynôme $B_1\in\K[X]$ tel que $(X-\alpha)^mB=(X-\alpha)^{m+1}B_1$. Le polynôme $(X-\alpha)^m$ n'étant pas nul, en utilisant l'intégrité de $\K[X]$ (\ref{e:R46}), on en déduit que $(X-\alpha)B_1=B$ et donc $B(\alpha)=0$.
+\item Réciproquement, si $B(\alpha)=0$, on peut trouver $B_1\in\K[X]$ tel que $B=(X-\alpha)B_1$, et alors $(X-\alpha)^mB=(X-\alpha)^{m+1}B_1$, ce qui montre que $\alpha$ est racine d'ordre au moins $m+1$ de $(X-\alpha)^mB$.
+\end{itemize}
+Montrons alors le second point. Supposons que $\alpha$ soit racine d'ordre $m$ de $P$. D'après le premier point, on peut trouver $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$, et ce qui précède donne alors $Q(\alpha)\neq 0$.
+
+Réciproquement, s'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$ et $Q(\alpha)\neq 0$, la racine $\alpha$ est d'ordre au moins $m$, mais pas d'ordre au moins $m+1$, donc elle est d'ordre $m$.
+
+% [R116]
+\textbf{Deuxième preuve} (sens direct du second point). Supposons que $\alpha$ soit racine d'ordre $m$ de $P$. Par définition, $(X-\alpha)^m$ divise $P$ : il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$. Si $Q(\alpha)=0$, cela entraînerait d'après~\ref{e:R89} que $X-\alpha$ divise $Q$, et par suite que $(X-\alpha)^{m+1}$ divise $P$, ce qui est contraire à notre hypothèse. Donc $Q(\alpha)\neq 0$.
+\finpreuve
+
+% [R120]
+\preuve{Théorème~\ref{e:R120}}{R120}
+\textbf{Première preuve.} La propriété est vraie si $P$ est le polynôme nul, car alors $P$ est divisible par tout polynôme. Supposons $P\neq 0$. Procédons par récurrence sur $r$.
+\begin{itemize}
+\item Si $r=1$, la propriété est vraie par définition de l'ordre d'une racine.
+\item Supposons la propriété vraie au rang $r\in\N^*$ et considérons $\alpha_0,\alpha_1,\dots,\alpha_r$ des racines distinctes de $P$, d'ordres de multiplicité respectivement au moins égaux à $m_0,m_1,\dots,m_r$. D'après l'hypothèse de récurrence, il existe un polynôme $B_1\in\K[X]$ tel que
+\[P=B_1\prod_{i=1}^{r}(X-\alpha_i)^{m_i}.\]
+Comme $P\neq 0$, on a $B_1\neq 0$. Notons $s$ l'ordre de multiplicité (éventuellement nul) de $\alpha_0$ en tant que racine de $B_1$ ; il existe alors $B\in\K[X]$ vérifiant
+\[B_1=(X-\alpha_0)^sB\qquad\text{et}\qquad B(\alpha_0)\neq 0.\]
+En posant $B_2=B\prod_{i=1}^{r}(X-\alpha_i)^{m_i}$, on a
+\[P=(X-\alpha_0)^sB_2\qquad\text{avec}\qquad B_2(\alpha_0)\neq 0\quad\text{car les }\alpha_i\text{ sont distincts.}\]
+Donc $\alpha_0$ est racine de $P$ d'ordre $s$. Cela prouve $s\geqslant m_0$. Par suite, le polynôme $\prod_{i=0}^{r}(X-\alpha_i)^{m_i}$ divise $(X-\alpha_0)^s\prod_{i=1}^{r}(X-\alpha_i)^{m_i}$ et donc aussi $P$. On a ainsi montré la propriété au rang $r+1$, ce qui achève la récurrence.
+\end{itemize}
+
+% [R120]
+\textbf{Deuxième preuve.} On suppose ici $P\neq 0$ et, pour tout $i\in\intn{1}{r}$, on note $m_i$ l'ordre de multiplicité de $\alpha_i$. Montrons par récurrence que, pour tout $k\in\intn{1}{r}$, $(X-\alpha_1)^{m_1}\cdots(X-\alpha_k)^{m_k}$ divise $P$.
+
+\emph{Initialisation :} $\alpha_1$ est racine de $P$ de multiplicité $m_1$, donc $(X-\alpha_1)^{m_1}$ divise $P$.
+
+\emph{Hérédité :} soit $k\in\intn{1}{r-1}$. Supposons que $(X-\alpha_1)^{m_1}\cdots(X-\alpha_k)^{m_k}$ divise $P$.
+\begin{itemize}
+\item Dans ces conditions, $P=(X-\alpha_1)^{m_1}\cdots(X-\alpha_k)^{m_k}A$ pour un certain $A\in\K[X]$.
+\item Ensuite, si on note $s$ la multiplicité de $\alpha_{k+1}$ dans $A$, $A=(X-\alpha_{k+1})^sB$ pour un certain $B\in\K[X]$ avec $B(\alpha_{k+1})\neq 0$. Et comme $(X-\alpha_{k+1})^s$ divise $A$, il divise aussi $P$, donc $s\leqslant m_{k+1}$.
+\item Enfin, $P=(X-\alpha_{k+1})^{m_{k+1}}C$ pour un certain $C\in\K[X]$ avec $C(\alpha_{k+1})\neq 0$.
+\end{itemize}
+Il découle de ces trois points que
+\[(X-\alpha_1)^{m_1}\cdots(X-\alpha_k)^{m_k}(X-\alpha_{k+1})^sB=(X-\alpha_{k+1})^{m_{k+1}}C.\]
+Divisons par $(X-\alpha_{k+1})^s$ grâce à l'intégrité de $\K[X]$ (\ref{e:R46}) :
+\[(X-\alpha_1)^{m_1}\cdots(X-\alpha_k)^{m_k}B=(X-\alpha_{k+1})^{m_{k+1}-s}C.\]
+Or le polynôme de gauche n'admet pas $\alpha_{k+1}$ pour racine, donc celui de droite non plus, donc $s=m_{k+1}$. Conclusion : $(X-\alpha_{k+1})^{m_{k+1}}$ divise $A$, donc $(X-\alpha_1)^{m_1}\cdots(X-\alpha_{k+1})^{m_{k+1}}$ divise $P$.
+\finpreuve
+
+% [R124]
+\preuve{Théorème~\ref{e:R124}}{R124}
+Soient $P\in\K[X]$ de degré $n$, $\alpha_1,\dots,\alpha_r$ ses racines distinctes et $m_1,\dots,m_r$ leurs multiplicités respectives (s'il n'y a aucune racine, il n'y a rien à montrer). D'après le théorème~\ref{e:R120}, le polynôme $\prod_{i=1}^{r}(X-\alpha_i)^{m_i}$ divise $P$. Comme $P\neq 0$, le degré de ce diviseur est inférieur ou égal à celui de $P$ (\ref{e:R61}). Or, le degré d'un produit étant la somme des degrés (\ref{e:R37}),
+\[\deg\Bigl(\prod_{i=1}^{r}(X-\alpha_i)^{m_i}\Bigr)=\sum_{i=1}^{r}m_i.\]
+Ainsi $m_1+\dots+m_r\leqslant n$.
+\etapeajoutee
+\finpreuve
+
+% [R125]
+\preuve{Corollaire~\ref{e:R125}}{R125}
+Soit $P\in\K_n[X]$ admettant au moins $n+1$ racines comptées avec multiplicité. Supposons $P\neq 0$. Alors $\deg(P)\leqslant n$ et, d'après le théorème~\ref{e:R124}, $P$ possède au plus $\deg(P)\leqslant n$ racines comptées avec multiplicité, ce qui est contradictoire. Donc $P=0$.
+\etapeajoutee
+\finpreuve
+
+% [R130]
+\preuve{Proposition~\ref{e:R130}}{R130}
+Soit $P\in\K[X]$ non nul. Notons $n=\deg(P)$, $\lambda$ le coefficient dominant de $P$, ainsi que $\alpha_1,\dots,\alpha_r$ ses racines distinctes et $m_1,\dots,m_r$ les ordres de multiplicité respectifs.
+\begin{itemize}
+\item Si $P$ est scindé, alors on a $P=\lambda\prod_{k=1}^{r}(X-\alpha_k)^{m_k}$, et donc immédiatement $\sum_{k=1}^{r}m_k=n$.
+\item Réciproquement, supposons que $\sum_{k=1}^{r}m_k=n$. D'après le théorème~\ref{e:R120}, $P$ est divisible par $\prod_{k=1}^{r}(X-\alpha_k)^{m_k}$. Il existe donc $Q\in\K[X]$ tel que
+\[P=\Bigl(\prod_{k=1}^{r}(X-\alpha_k)^{m_k}\Bigr)Q.\]
+Puisque $\sum_{k=1}^{r}m_k=n$, le degré du polynôme $\prod_{k=1}^{r}(X-\alpha_k)^{m_k}$ vaut $n$, et donc $\deg(Q)=0$. Par suite, $Q$ est constant non nul, et $P$ est scindé.
+\end{itemize}
+\finpreuve
+
+% [R131]
+\preuve{Corollaire~\ref{e:R131}}{R131}
+Soit $P\in\K_n[X]$ non nul admettant $n$ racines distinctes $\alpha_1,\dots,\alpha_n$ dans $\K$. Un polynôme non nul de degré $d$ a au plus $d$ racines distinctes (\ref{e:R96}), donc $n\leqslant\deg(P)$. Comme $P\in\K_n[X]$, on a $\deg(P)=n$. Chaque racine $\alpha_i$ est de multiplicité au moins $1$, donc la somme des multiplicités des racines de $P$ est au moins égale à $n$ ; elle est au plus égale à $n$ d'après le théorème~\ref{e:R124}. Elle vaut donc $n=\deg(P)$, et $P$ est scindé sur $\K$ d'après la proposition~\ref{e:R130}.
+\etapeajoutee
+\finpreuve
+
+% [R135]
+\preuve{Proposition~\ref{e:R135}}{R135}
+On développe l'expression $a_n\prod_{i=1}^{n}(X-\alpha_i)$, puis on identifie les coefficients de $P$ devant $X^{n-1}$ et devant $X^0$.
+
+Dans le développement, les termes en $X^{n-1}$ s'obtiennent en choisissant $-\alpha_i$ dans un seul facteur et $X$ dans tous les autres : le coefficient de $X^{n-1}$ est donc $-a_n\sum_{i=1}^{n}\alpha_i$. Le terme constant s'obtient en choisissant $-\alpha_i$ dans tous les facteurs : il vaut $a_n\prod_{i=1}^{n}(-\alpha_i)=(-1)^na_n\prod_{i=1}^{n}\alpha_i$. Ainsi
+\[a_{n-1}=-a_n\sum_{i=1}^{n}\alpha_i\qquad\text{et}\qquad a_0=(-1)^na_n\prod_{i=1}^{n}\alpha_i,\]
+d'où les deux formules, puisque $a_n\neq 0$.
+\etapeajoutee
+\finpreuve
+
+% [R136]
+\preuve{Propriété~\ref{e:R136}}{R136}
+On a
+\[P=a_2(X-\alpha_1)(X-\alpha_2)=a_2X^2-a_2(\alpha_1+\alpha_2)X+a_2\alpha_1\alpha_2,\]
+donc, après identification :
+\[\alpha_1+\alpha_2=-\frac{a_1}{a_2}\qquad\text{et}\qquad\alpha_1\alpha_2=\frac{a_0}{a_2}.\]
+\finpreuve
+
+% [R137]
+\preuve{Théorème~\ref{e:R137}}{R137}
+Supposons que $\alpha_1+\alpha_2=s$ et $\alpha_1\alpha_2=p$. Alors
+\[(X-\alpha_1)(X-\alpha_2)=X^2-(\alpha_1+\alpha_2)X+\alpha_1\alpha_2=X^2-sX+p,\]
+donc $\alpha_1$ et $\alpha_2$ sont les deux racines, comptées avec multiplicité, de $X^2-sX+p$.
+
+Réciproquement, supposons que $\alpha_1$ et $\alpha_2$ soient les deux racines, comptées avec multiplicité, de $X^2-sX+p$. D'après le théorème~\ref{e:R120}, $(X-\alpha_1)(X-\alpha_2)$ divise $X^2-sX+p$ ; ces deux polynômes sont unitaires de degré $2$, ils sont donc égaux. La propriété~\ref{e:R136} donne alors $\alpha_1+\alpha_2=s$ et $\alpha_1\alpha_2=p$.
+\etapeajoutee
+\finpreuve
+
+% [R139]
+\preuve{Propriété~\ref{e:R139}}{R139}
+On a
+\[\begin{aligned}
+P&=a_3(X-\alpha_1)(X-\alpha_2)(X-\alpha_3)\\
+&=a_3X^3-a_3(\alpha_1+\alpha_2+\alpha_3)X^2+a_3(\alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_2\alpha_3)X-a_3\alpha_1\alpha_2\alpha_3,
+\end{aligned}\]
+donc, après identification :
+\[\alpha_1+\alpha_2+\alpha_3=-\frac{a_2}{a_3},\qquad\alpha_1\alpha_2\alpha_3=-\frac{a_0}{a_3}\qquad\text{et}\qquad\alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_2\alpha_3=\frac{a_1}{a_3}.\]
+\finpreuve
+
+% [R140]
+\preuve{Théorème~\ref{e:R140}}{R140}
+En développant $(X-\alpha_1)\cdots(X-\alpha_n)$, on obtient $2^n$ termes dont chacun repose sur un choix de $X$ ou $-\alpha_1$, puis $X$ ou $-\alpha_2$, \dots, et enfin $X$ ou $-\alpha_n$. Un terme de degré $n-k$, avec $k\in\intn{1}{n}$, apparaît chaque fois qu'on choisit $n-k$ fois l'indéterminée $X$ et $k$ coefficients $-\alpha_i$, donc le coefficient de degré $n-k$ de $(X-\alpha_1)\cdots(X-\alpha_n)$ est la somme des mini-contributions
+\[(-1)^k\sum_{1\leqslant i_1<\dots<i_k\leqslant n}\alpha_{i_1}\cdots\alpha_{i_k}.\]
+\corrsource{}
+Le résultat en découle. Par identification des coefficients, on en tire, pour tout $k\in\intn{1}{n}$,
+\[\sigma_k=(-1)^k\frac{a_{n-k}}{a_n}.\]
+\finpreuve
+
+% [R142]
+\preuve{Proposition~\ref{e:R142}}{R142}
+Posons $Q=\prod_{i=1}^{n}(X-\alpha_i)$, polynôme unitaire de degré $n$, scindé sur $\K$, dont les racines comptées avec multiplicité sont $\alpha_1,\dots,\alpha_n$. D'après le théorème~\ref{e:R140},
+\[Q=X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}+\dots+(-1)^n\sigma_n.\]
+Or $Q(\alpha_i)=0$ pour tout $i\in\intn{1}{n}$ : les scalaires $\alpha_1,\dots,\alpha_n$ sont donc racines du polynôme $X^n-\sigma_1X^{n-1}+\sigma_2X^{n-2}+\dots+(-1)^n\sigma_n$.
+\etapeajoutee
+\finpreuve

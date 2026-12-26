@@ -1,0 +1,74 @@
+\partieannexe{VIII}{Compléments}
+
+% [R249]
+\exemple{Évaluation d'un polynôme avec terme constant (hors programme PTSI et PT)}{R249}
+Soit $M\in\mathcal{M}_n(\K)$. Si $P=X^2+3$, alors $P(M)=M^2+3I_n$.
+
+% [R251]
+\exemple{Un polynôme annulateur d'une matrice d'ordre 3 (hors programme PTSI et PT)}{R251}
+Le polynôme $X^3-2X^2-1$ annule
+\[M=\begin{pmatrix}1&1&1\\1&1&0\\0&1&0\end{pmatrix}\]
+car $M^3-2M^2-I_3=0$. En effet,
+\[M^2=\begin{pmatrix}2&3&1\\2&2&1\\1&1&0\end{pmatrix}\quad\text{et}\quad M^3=M^2\times M=\begin{pmatrix}5&6&2\\4&5&2\\2&2&1\end{pmatrix},\]
+donc $M^3-2M^2=I_3$. \etapeajoutee
+
+% [R252]
+\exemple{Un polynôme annulateur d'une matrice d'ordre 2 (hors programme PTSI et PT)}{R252}
+Soit $M\in\mathcal{M}_2(\C)$. On vérifie coefficient par coefficient que le polynôme $X^2-\operatorname{tr}(M)X+\det(M)$ annule $M$, c'est-à-dire que $M^2=\operatorname{tr}(M)M-\det(M)I_2$.
+
+En effet, posons $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ avec $a,b,c,d\in\C$. D'une part,
+\[M^2=\begin{pmatrix}a^2+bc&ab+bd\\ac+cd&bc+d^2\end{pmatrix}.\]
+D'autre part,
+\[\begin{aligned}
+\operatorname{tr}(M)M-\det(M)I_2
+&=(a+d)\begin{pmatrix}a&b\\c&d\end{pmatrix}-(ad-bc)\begin{pmatrix}1&0\\0&1\end{pmatrix}\\
+&=\begin{pmatrix}a^2+ad-ad+bc&ab+bd\\ac+cd&ad+d^2-ad+bc\end{pmatrix}\\
+&=\begin{pmatrix}a^2+bc&ab+bd\\ac+cd&bc+d^2\end{pmatrix}.
+\end{aligned}\]
+Les deux matrices sont égales. \etapeajoutee
+
+Par exemple, $X^2-6X-1$ annule $\begin{pmatrix}1&3\\2&5\end{pmatrix}$.
+
+% [R254]
+\exemple{Inverse d'une matrice d'ordre 3 (hors programme PTSI et PT)}{R254}
+Revenons à la matrice $M=\begin{pmatrix}1&1&1\\1&1&0\\0&1&0\end{pmatrix}$ et à son polynôme annulateur $X^3-2X^2-1$. Comme $M^3-2M^2=I_3$, alors
+\[M\times(M^2-2M)=(M^2-2M)\times M=I_3,\]
+donc $M$ est inversible et
+\[M^{-1}=M^2-2M=\begin{pmatrix}0&1&-1\\0&0&1\\1&-1&0\end{pmatrix}.\]
+
+% [R256]
+\exemple{Puissances d'une matrice d'ordre 3 (hors programme PTSI et PT)}{R256}
+On pose $M=\begin{pmatrix}1&1&1\\1&0&0\\1&0&0\end{pmatrix}$. Pour tout $k\in\N^*$ :
+\[M^k=\frac13\begin{pmatrix}2^{k+1}+(-1)^k&2^k-(-1)^k&2^k-(-1)^k\\2^k-(-1)^k&2^{k-1}+(-1)^k&2^{k-1}+(-1)^k\\2^k-(-1)^k&2^{k-1}+(-1)^k&2^{k-1}+(-1)^k\end{pmatrix}.\]
+
+En effet,
+\[M^2=\begin{pmatrix}3&1&1\\1&1&1\\1&1&1\end{pmatrix}\quad\text{et}\quad M^3=\begin{pmatrix}5&3&3\\3&1&1\\3&1&1\end{pmatrix}=M^2+2M,\]
+donc le polynôme $\Pi=X^3-X^2-2X=(X+1)X(X-2)$ annule $M$.
+
+À présent, soit $k\in\N^*$. La division euclidienne de $X^k$ par $\Pi$ s'écrit $X^k=\Pi Q+aX^2+bX+c$ pour certains $Q\in\R[X]$ et $a,b,c\in\R$. Évaluons en les racines de $\Pi$ :
+\[(-1)^k=a-b+c,\qquad 0=c\qquad\text{et}\qquad 2^k=4a+2b+c.\]
+Ainsi $c=0$, $a-b=(-1)^k$ et $2a+b=2^{k-1}$ ; en additionnant ces deux dernières égalités, $3a=2^{k-1}+(-1)^k$, puis $b=a-(-1)^k$. \etapeajoutee
+
+On obtient ainsi :
+\[a=\frac{2^{k-1}+(-1)^k}{3},\qquad b=\frac{2^{k-1}-2(-1)^k}{3}\qquad\text{et}\qquad c=0,\]
+donc :
+\[\begin{aligned}
+M^k&=\underbrace{\Pi(M)}_{=0}Q(M)+aM^2+bM+cI_3\\
+&=\frac{2^{k-1}+(-1)^k}{3}\begin{pmatrix}3&1&1\\1&1&1\\1&1&1\end{pmatrix}+\frac{2^{k-1}-2(-1)^k}{3}\begin{pmatrix}1&1&1\\1&0&0\\1&0&0\end{pmatrix}.
+\end{aligned}\]
+Il reste à additionner : le coefficient d'indice $(1,1)$ vaut $3a+b=\dfrac{2^{k+1}+(-1)^k}{3}$ ; les autres coefficients de la première ligne et de la première colonne valent $a+b=\dfrac{2^k-(-1)^k}{3}$ ; les quatre coefficients restants valent $a=\dfrac{2^{k-1}+(-1)^k}{3}$. On obtient la matrice annoncée. \etapeajoutee
+
+% [R258]
+\exemple{Puissances de \texorpdfstring{$X+\overline{1}$}{X+1} dans \texorpdfstring{$\mathbb{F}_3[X]$}{F3[X]} (hors programme PTSI et PT)}{R258}
+Dans $\mathbb{F}_3[X]$ :
+\[(X+\overline{1})^2=X^2+\overline{2}X+\overline{1}=X^2-X+\overline{1}\]
+et
+\[(X+\overline{1})^3=X^3+\overline{3}X^2+\overline{3}X+\overline{1}=X^3+\overline{1}.\]
+
+% [R260]
+\exemple{Factorisation de \texorpdfstring{$X^p-X$}{Xp-X} dans \texorpdfstring{$\mathbb{F}_p[X]$}{Fp[X]} (hors programme PTSI et PT)}{R260}
+Soit $p$ un nombre premier. Alors
+\[X^p-X=\prod_{x\in\mathbb{F}_p}(X-x).\]
+A fortiori, le polynôme $X^p-X+1$ n'a pas de racine dans $\mathbb{F}_p$.
+
+En effet, de degré $p$, $X^p-X$ possède au plus $p$ racines comptées avec multiplicité (voir~\ref{e:R124}). Cela dit, tout élément de $\mathbb{F}_p$ en est racine d'après le petit théorème de Fermat, donc $X^p-X$ est scindé sur $\mathbb{F}_p$ et le résultat proposé est sa forme scindée.

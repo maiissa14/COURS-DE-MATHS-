@@ -1,0 +1,101 @@
+\partieannexe{III}{Fonctions polynomiales et racines}
+
+% [R85]
+\begin{methode}{Évaluer un polynôme par la méthode de Horner (ou de Ruffini)}{R85}
+\seraccrocheA{III.A.3}
+\Pour{calculer $\widetilde{P}(\alpha)$, où $n\in\N^*$, $P=a_nX^n+a_{n-1}X^{n-1}+\dots+a_1X+a_0$ est de degré $n$ et $\alpha\in\K$.}
+
+On a
+\[P=\bigl(\bigl(\dots\bigl((a_nX+a_{n-1})X+a_{n-2}\bigr)X+\dots\bigr)X+a_1\bigr)X+a_0.\]
+Ainsi, pour calculer $\widetilde{P}(\alpha)$, on calcule
+\[\bigl(\bigl(\dots\bigl((a_n\alpha+a_{n-1})\alpha+a_{n-2}\bigr)\alpha+\dots\bigr)\alpha+a_1\bigr)\alpha+a_0,\]
+en $n$ multiplications et $n$ additions (ou soustractions).
+
+On peut présenter les calculs dans le tableau suivant, où l'on note $b_{n-1},\dots,b_1$ les résultats intermédiaires :
+\begin{center}\resizebox{\linewidth}{!}{$\begin{array}{|c|c|c|c|c|c|}
+\hline
+a_n & a_{n-1} & a_{n-2} & \dots & a_1 & a_0\\
+\hline
+a_n & b_{n-1}=a_n\alpha+a_{n-1} & b_{n-2}=b_{n-1}\alpha+a_{n-2} & \dots & b_1=b_2\alpha+a_1 & b_1\alpha+a_0\\
+\hline
+\end{array}$}\end{center}
+
+On peut aussi dresser un tableau de $3$ lignes, le polynôme étant écrit dans l'ordre des puissances décroissantes :
+\begin{enumerate}
+\item dans la première ligne, on écrit les $n+1$ coefficients ;
+\item dans la troisième ligne, on écrit le coefficient dominant dans la première colonne ;
+\item dans la deuxième ligne, on écrit le nombre de la troisième ligne de la colonne précédente multiplié par $\alpha$ ;
+\item dans la troisième ligne, on calcule la somme des cellules des lignes $1$ et $2$.
+\end{enumerate}
+\[\begin{array}{|c|c|c|c|c|c|}
+\hline
+a_n & a_{n-1} & a_{n-2} & \dots & a_1 & a_0\\
+\hline
+ & \times\alpha & \times\alpha & \dots\ \times\alpha & \times\alpha & \times\alpha\\
+\hline
+a_n & + & + & \dots & + & {+}={}\widetilde{P}(\alpha)\\
+\hline
+\end{array}\]
+Alors $\widetilde{P}(\alpha)$ est le dernier nombre de la troisième ligne.
+\end{methode}
+
+% [R89]
+\begin{methode}{Montrer que \texorpdfstring{$\alpha$}{alpha} est racine de \texorpdfstring{$P$}{P}}{R89}
+\seraccrocheA{III.B.1}
+\Pour{montrer qu'un scalaire $\alpha$ est racine d'un polynôme $P$.}
+
+\begin{itemize}
+\item Par la définition : $\alpha$ est racine de $P$ si et seulement si $P(\alpha)=0$.
+\item Par la caractérisation (théorème~\ref{e:R89}) : $\alpha$ est racine de $P$ si et seulement si $X-\alpha$ divise $P$.
+\end{itemize}
+\end{methode}
+
+% [R91]
+\begin{methode}{Quotient par \texorpdfstring{$X-\alpha$}{X - alpha} avec l'algorithme de Horner}{R91}
+\seraccrocheA{III.B.1}
+\Pour{effectuer la division euclidienne d'un polynôme $P=a_nX^n+\dots+a_0$ de degré $n\in\N^*$ par $X-\alpha$.}
+
+On dresse le tableau suivant, où la flèche $\to$ signifie « multiplier par $\alpha$ » : chaque valeur de la deuxième ligne, à partir de la deuxième colonne, est la somme du coefficient placé au-dessus et du produit par $\alpha$ de la valeur précédente.
+\begin{center}\resizebox{\linewidth}{!}{$\begin{array}{|l|c|c|c|c|c|c|}
+\hline
+\text{Coefficients de }P & a_n & a_{n-1} & \dots & a_2 & a_1 & a_0\\
+\hline
+\text{Coefficients de }Q & q_{n-1}=a_n & \xrightarrow{}\ q_{n-2}=a_{n-1}+q_{n-1}\alpha & \dots & \xrightarrow{}\ q_1=a_2+q_2\alpha & \xrightarrow{}\ q_0=a_1+q_1\alpha & \xrightarrow{}\ \text{reste }\widetilde{P}(\alpha)=a_0+q_0\alpha\\
+\hline
+\end{array}$}\end{center}
+Le quotient est $Q=q_{n-1}X^{n-1}+\dots+q_1X+q_0$ et le reste est $\widetilde{P}(\alpha)$.
+\end{methode}
+
+% [R92]
+\begin{methode}{Calculer le reste d'une division euclidienne par évaluation}{R92}
+\seraccrocheA{III.B.1}
+\Pour{calculer le reste $R$ de la division euclidienne de $A$ par $B$, lorsqu'on connaît les racines de $B$.}
+
+Via la notion de racine, on ramène souvent les problèmes de divisibilité à des problèmes d'évaluation, et vice versa.
+\begin{enumerate}
+\item Si $\deg(B)=p$, on sait que $\deg(R)\leqslant p-1$. On doit donc déterminer les $p$ coefficients de $R$ : pour cela, il faut $p$ équations.
+\item Pour obtenir ces équations, on évalue la relation $A=BQ+R$ aux points $\alpha$ qui annulent $B$.
+\end{enumerate}
+\end{methode}
+
+% [R101]
+\begin{methode}{Montrer qu'un polynôme est nul ou que deux polynômes sont égaux}{R101}
+\seraccrocheA{III.B.3}
+\Pour{montrer qu'un polynôme $P$ est nul, ou que deux polynômes sont égaux.}
+
+Pour montrer que $P$ est nul, on peut utiliser l'une des caractérisations suivantes :
+\begin{itemize}
+\item les coefficients de $P$ sont tous nuls ;
+\item $P$ est de degré strictement négatif ;
+\item $P$ est de degré inférieur ou égal à $n$ et a au moins $n+1$ racines comptées avec multiplicité (voir~\ref{e:R125}) ; autrement dit, le nombre de ses racines comptées avec leurs multiplicités dépasse le degré de $P$ ;
+\item $P$ possède une infinité de racines (corollaire~\ref{e:R97}).
+\end{itemize}
+
+\textbf{Égalité de deux polynômes.} On applique ces méthodes à la différence $P-Q$ pour montrer que deux polynômes $P$ et $Q$ sont égaux :
+\begin{itemize}
+\item soit, si l'on sait que $P$ et $Q$ appartiennent à $\K_n[X]$, en montrant que $P$ et $Q$ coïncident en $n+1$ points distincts ;
+\item soit en montrant que $P$ et $Q$ coïncident en une infinité de points.
+\end{itemize}
+
+\textbf{Exploiter des valeurs connues.} Évaluer, c'est passer d'une égalité polynomiale à une égalité de nombres ; faire le contraire, c'est remonter d'une collection d'égalités de nombres à une égalité polynomiale. Concrètement, quand on connaît certaines valeurs d'un polynôme $P$, il est souvent fructueux de les interpréter en termes de racines d'un autre polynôme $Q$. Si $Q$ a trop de racines, il est nul et on en tire des informations sur $P$.
+\end{methode}

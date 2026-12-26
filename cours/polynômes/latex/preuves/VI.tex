@@ -1,0 +1,158 @@
+\partieannexe{VI}{Factorisation dans \texorpdfstring{$\C[X]$}{C[X]} et \texorpdfstring{$\R[X]$}{R[X]}}
+
+% [R183]
+\preuve{Propriété~\ref{e:R183}}{R183}
+Soit $A$ un polynôme de degré $1$. Considérons des polynômes $B$ et $C$ tels que $A=BC$. On a alors $\deg(B)+\deg(C)=\deg(A)=1$. Comme $\deg(B)$ et $\deg(C)$ sont des entiers positifs, on en déduit $\deg(B)=0$ ou $\deg(C)=0$, autrement dit au moins l'un des deux polynômes $B$ et $C$ est constant. Cela prouve que $A$ est irréductible.
+\finpreuve
+
+% [R184]
+\preuve{Propriété~\ref{e:R184}}{R184}
+Si $\deg(P)\geqslant 2$ et si $P$ possède une racine $\alpha\in\K$, alors on peut trouver $Q\in\K[X]$ tel que $P=(X-\alpha)Q$ (voir~\ref{e:R89}) et $\deg(Q)=\deg(P)-1\geqslant 1$, ce qui montre que $P$ n'est pas irréductible.
+\finpreuve
+
+% [R187]
+\preuve{Théorème~\ref{e:R187}}{R187}
+Montrons par récurrence sur $n\geqslant 1$ la propriété $H_n$ : « tout polynôme de degré $n$ est le produit de polynômes irréductibles ».
+
+\textbf{Initialisation.} La propriété $H_1$ est vraie car tout polynôme de degré $1$ est irréductible (\ref{e:R183}).
+
+\textbf{Hérédité.} Soit $n\geqslant 2$. Supposons $H_1,\dots,H_{n-1}$ \corrsource{} et montrons $H_n$. Soit $A$ un polynôme de degré $n$. Montrons que $A$ est le produit de polynômes irréductibles.
+\begin{itemize}
+\item Si $A$ est irréductible, alors $A$ est le produit d'un seul polynôme irréductible : lui-même.
+\item Sinon, on peut trouver deux polynômes non constants $B$ et $C$ tels que $A=BC$. Les polynômes $B$ et $C$ étant alors de degré au plus $n-1$, l'hypothèse de récurrence assure que $B$ et $C$ sont produits de polynômes irréductibles, donc $A$ aussi.
+\end{itemize}
+\finpreuve
+
+% [R192]
+\preuve{Proposition~\ref{e:R192}}{R192}
+Les polynômes de degré $1$ sont irréductibles (\ref{e:R183}).
+
+Réciproquement, un polynôme irréductible $P$ de $\C[X]$ est non constant par définition et possède donc une racine $\alpha\in\C$ d'après le théorème de d'Alembert-Gauss (\ref{e:R189}). On peut donc trouver un polynôme $Q\in\C[X]$ tel que $P=(X-\alpha)Q$ (\ref{e:R89}). Par irréductibilité de $P$, on doit avoir $\deg(Q)=0$, et donc $\deg(P)=1$.
+\finpreuve
+
+% [R193]
+\preuve{Corollaire~\ref{e:R193}}{R193}
+\textbf{Première preuve.}
+C'est une conséquence du fait que tout polynôme non constant s'écrit comme produit d'irréductibles (\ref{e:R187}) et du fait que les irréductibles de $\C[X]$ sont de degré $1$ (\ref{e:R192}).
+
+% [R193]
+\textbf{Deuxième preuve.}
+On déduit du théorème de d'Alembert-Gauss, par récurrence sur $n\in\N$, que tout polynôme non nul de $\C[X]$ de degré $n$ est scindé.
+\begin{itemize}
+\item Pour $n=0$, $P$ est une constante non nulle, donc est scindé.
+\item Soit $n\geqslant 1$. Supposons que tout polynôme de $\C[X]$ de degré $n-1$ est scindé, et soit $P\in\C[X]$ de degré $n$. D'après le théorème~\ref{e:R189}, $P$ possède une racine $\alpha\in\C$, donc il existe $Q\in\C[X]$ tel que $P=(X-\alpha)Q$ (\ref{e:R89}). Alors $\deg(Q)=n-1$, donc $Q$ est scindé par hypothèse de récurrence : $Q$ est le produit d'une constante non nulle et de polynômes de la forme $X-\beta$ avec $\beta\in\C$. Il en est donc de même de $P=(X-\alpha)Q$, qui est scindé.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R201]
+\preuve{Théorème~\ref{e:R201}}{R201}
+Soient $\alpha_1,\dots,\alpha_r$ les racines complexes distinctes de $A$, $a_1,\dots,a_r$ leurs multiplicités dans $A$ et $\lambda$ le coefficient dominant de $A$, de sorte que, d'après le théorème~\ref{e:R194},
+\[
+A=\lambda\prod_{i=1}^{r}(X-\alpha_i)^{a_i}.
+\]
+
+$(\Rightarrow)$ Supposons que $B$ divise $A$ : il existe $Q\in\C[X]$, non nul car $A\neq 0$, tel que $A=BQ$. Toute racine de $B$ ou de $Q$ est racine de $A$. En notant $b_i$ et $c_i$ les multiplicités (éventuellement nulles) de $\alpha_i$ dans $B$ et dans $Q$, et $\mu$, $\nu$ les coefficients dominants de $B$ et de $Q$, le théorème~\ref{e:R194} donne
+\[
+B=\mu\prod_{i=1}^{r}(X-\alpha_i)^{b_i},\qquad Q=\nu\prod_{i=1}^{r}(X-\alpha_i)^{c_i},
+\qquad\text{donc}\qquad A=\mu\nu\prod_{i=1}^{r}(X-\alpha_i)^{b_i+c_i}.
+\]
+Par unicité de la factorisation, $a_i=b_i+c_i$, donc $b_i\leqslant a_i$ pour tout $i\in\intn{1}{r}$. Enfin, un complexe $\alpha$ qui n'est pas racine de $A$ n'est pas racine de $B$ : sa multiplicité est nulle dans les deux.
+
+$(\Leftarrow)$ Supposons que, pour tout $\alpha\in\C$, la multiplicité de $\alpha$ dans $B$ soit inférieure ou égale à sa multiplicité dans $A$. Alors toute racine de $B$ est racine de $A$. En notant $b_i$ la multiplicité (éventuellement nulle) de $\alpha_i$ dans $B$ et $\mu$ le coefficient dominant de $B$, on a donc
+\[
+B=\mu\prod_{i=1}^{r}(X-\alpha_i)^{b_i}.
+\]
+Puisque $a_i-b_i\geqslant 0$ pour tout $i\in\intn{1}{r}$, on peut poser
+\[
+Q=\frac{\lambda}{\mu}\prod_{i=1}^{r}(X-\alpha_i)^{a_i-b_i}\in\C[X].
+\]
+Alors $A=BQ$, donc $B$ divise $A$.
+\etapeajoutee
+\finpreuve
+
+% [R202]
+\preuve{Proposition~\ref{e:R202}}{R202}
+On écrit $P=\sum_{k=0}^{n}a_kX^k$ avec $a_0,\dots,a_n\in\C$.
+
+$(\Leftarrow)$ Supposons $P\in\R[X]$, c'est-à-dire $a_k\in\R$ pour tout $k\in\intn{0}{n}$. Alors, pour tout $z\in\C$,
+\[
+\overline{\widetilde{P}(z)}=\sum_{k=0}^{n}\overline{a_k}\,\overline{z}^{\,k}=\sum_{k=0}^{n}a_k\,\overline{z}^{\,k}=\widetilde{P}(\overline{z}).
+\]
+
+$(\Rightarrow)$ Supposons que, pour tout $z\in\C$, $\widetilde{P}(\overline{z})=\overline{\widetilde{P}(z)}$, et considérons le polynôme conjugué $\overline{P}=\sum_{k=0}^{n}\overline{a_k}X^k$. Pour tout $z\in\C$,
+\[
+\widetilde{\overline{P}}(z)=\sum_{k=0}^{n}\overline{a_k}z^k=\overline{\sum_{k=0}^{n}a_k\overline{z}^{\,k}}=\overline{\widetilde{P}(\overline{z})}=\overline{\overline{\widetilde{P}(z)}}=\widetilde{P}(z).
+\]
+Le polynôme $\overline{P}-P$ admet donc une infinité de racines : il est nul (\ref{e:R97}). Ainsi $\overline{P}=P$, donc $\overline{a_k}=a_k$ pour tout $k\in\intn{0}{n}$ (\ref{e:R4}), c'est-à-dire $P\in\R[X]$.
+\etapeajoutee
+\finpreuve
+
+\preuve{Théorème~\ref{e:R203}}{R203}
+% [R203]
+\textbf{Première preuve.}
+L'application $T\longmapsto\overline{T}$ est un automorphisme d'anneau de $\C[X]$, donc pour tout $k\in\N$ :
+\[
+\begin{aligned}
+(X-\alpha)^k \text{ divise } P
+&\iff \exists Q\in\C[X],\quad P=(X-\alpha)^kQ\\
+&\iff \exists Q\in\C[X],\quad \overline{P}=\overline{(X-\alpha)^kQ}\\
+&\iff \exists Q\in\C[X],\quad \overline{P}=(X-\overline{\alpha})^k\,\overline{Q}\\
+&\iff (X-\overline{\alpha})^k \text{ divise } \overline{P},
+\end{aligned}
+\]
+donc en effet, $\alpha$ et $\overline{\alpha}$ ont la même multiplicité dans $P$.
+
+% [R204]
+\textbf{Deuxième preuve.}
+Pour tout polynôme $Q\in\R[X]$, on a, d'après les propriétés de la conjugaison des nombres complexes, $\overline{\widetilde{Q}(\alpha)}=\widetilde{Q}(\overline{\alpha})$. En particulier, $\alpha$ est racine de $Q$ si, et seulement si, son conjugué $\overline{\alpha}$ l'est. En appliquant cette propriété aux différents polynômes dérivés de $P$, on a, pour tout $m\in\N$ (voir~\ref{e:R169}) :
+\[
+\begin{aligned}
+\alpha \text{ racine d'ordre } m \text{ de } P
+&\iff \widetilde{P}(\alpha)=\widetilde{P'}(\alpha)=\dots=\widetilde{P^{(m-1)}}(\alpha)=0 \text{ et } \widetilde{P^{(m)}}(\alpha)\neq 0\\
+&\iff \overline{\widetilde{P}(\alpha)}=\overline{\widetilde{P'}(\alpha)}=\dots=\overline{\widetilde{P^{(m-1)}}(\alpha)}=0 \text{ et } \overline{\widetilde{P^{(m)}}(\alpha)}\neq 0\\
+&\iff \widetilde{P}(\overline{\alpha})=\widetilde{P'}(\overline{\alpha})=\dots=\widetilde{P^{(m-1)}}(\overline{\alpha})=0 \text{ et } \widetilde{P^{(m)}}(\overline{\alpha})\neq 0\\
+&\iff \overline{\alpha} \text{ racine d'ordre } m \text{ de } P.
+\end{aligned}
+\]
+\finpreuve
+
+% [R209]
+\preuve{Proposition~\ref{e:R209}}{R209}
+\begin{itemize}
+\item Tout polynôme de degré $1$ est irréductible (\ref{e:R183}).
+\item Les polynômes de degré $2$ ayant un discriminant strictement négatif sont irréductibles car, n'admettant pas de racine réelle, ils ne possèdent aucun diviseur de degré $1$. En revanche, un polynôme de degré $2$ de discriminant positif ou nul possède au moins une racine $z\in\R$, donc n'est pas irréductible car il est divisible par $X-z$. Ainsi, un trinôme du second degré est irréductible si, et seulement s'il n'a pas de racine réelle, autrement dit si, et seulement si, son discriminant $\Delta$ est strictement négatif.
+\item Il reste à prouver que si $P\in\R[X]$ est de degré au moins $3$, il n'est pas irréductible. Soit $P$ un tel polynôme. D'après le théorème de d'Alembert-Gauss (\ref{e:R189}), $P$ admet au moins une racine complexe $z$.
+\begin{itemize}
+\item Si $z\in\R$, alors $P$ est divisible par $X-z$.
+\item Si $z\in\C\setminus\R$, alors, comme $P$ est à coefficients réels, $\overline{z}$ est aussi racine de $P$ (\ref{e:R203}). Mais alors $P$ est divisible par le polynôme $(X-z)(X-\overline{z})=X^2-2\operatorname{Re}(z)X+\lvert z\rvert^2$ (\ref{e:R77}), puisque $\overline{z}\neq z$ vu que $z$ n'est pas réel.
+
+Donc $P$ n'est pas irréductible, puisqu'il admet un diviseur de degré $2$ (et $1\leqslant 2<\deg(P)$).
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R210]
+\preuve{Théorème~\ref{e:R210}}{R210}
+D'après le corollaire~\ref{e:R193}, $P$ est scindé sur $\C$ et ses racines sont, d'après le théorème~\ref{e:R203}, ou réelles, ou complexes deux à deux conjuguées. On peut donc écrire
+\[
+P=\lambda(X-\alpha_1)^{m_1}\cdots(X-\alpha_r)^{m_r}\,(X-z_1)^{q_1}(X-\overline{z_1})^{q_1}\cdots(X-z_s)^{q_s}(X-\overline{z_s})^{q_s},
+\]
+où les $\alpha_i$ sont les racines réelles distinctes, de multiplicités $m_i$, et les $z_j$ sont les racines complexes de $P$, de multiplicités $q_j$ : plus précisément, $z_1,\overline{z_1},\dots,z_s,\overline{z_s}$ sont les racines non réelles de $P$, deux à deux distinctes \etapeajoutee.
+
+On a, pour tout $j\in\intn{1}{s}$ :
+\[
+(X-z_j)(X-\overline{z_j})=X^2-(z_j+\overline{z_j})X+z_j\overline{z_j}=X^2-2\operatorname{Re}(z_j)X+z_j\overline{z_j}.
+\]
+C'est un polynôme de la forme $X^2+\beta_jX+\gamma_j$ avec $\beta_j,\gamma_j$ réels, et il est clair que son discriminant est strictement négatif car il n'admet pas de racine réelle. D'où la conclusion.
+\finpreuve
+
+% [R211]
+\preuve{Corollaire~\ref{e:R211}}{R211}
+Soit $P\in\R[X]$ de degré impair ; en particulier, $P$ est non nul. Avec les notations du théorème~\ref{e:R210}, le degré d'un produit (\ref{e:R37}) donne
+\[
+\deg(P)=\sum_{i=1}^{r}m_i+2\sum_{j=1}^{s}q_j.
+\]
+Si $P$ n'avait aucune racine réelle, on aurait $r=0$, donc $\deg(P)=2\sum_{j=1}^{s}q_j$ serait pair, ce qui est faux. Ainsi $P$ admet au moins une racine réelle.
+\etapeajoutee
+\finpreuve

@@ -1,0 +1,19 @@
+\partieannexe{VIII}{Compléments}
+
+% [R253]
+\preuve{Théorème~\ref{e:R253}}{R253}
+Faisons l'hypothèse que $M$ possède un polynôme annulateur $\Pi=a_dX^d+\dots+a_1X+a_0$ avec $a_0,\dots,a_{d-1}\in\K$ et $a_d\in\K^*$. \corrsource{}
+
+(i) Soit $P\in\K[X]$. Par division euclidienne (théorème~\ref{e:R68}), $P=\Pi Q+R$ pour certains $Q\in\K[X]$ et $R\in\K_{d-1}[X]$ \corrsource{}, donc après évaluation en $M$ :
+\[P(M)=\Pi(M)Q(M)+R(M)=R(M),\]
+donc $P(M)$ est combinaison linéaire de $I_n,M,\dots,M^{d-1}$.
+
+(ii) Si $a_0\neq0$, alors :
+\[-a_0I_n=\sum_{k=1}^{d}a_kM^k=M\times\left(\sum_{k=1}^{d}a_kM^{k-1}\right)=\left(\sum_{k=1}^{d}a_kM^{k-1}\right)\times M,\]
+donc $M$ est inversible, d'inverse $-\dfrac{1}{a_0}\displaystyle\sum_{k=1}^{d}a_kM^{k-1}$.
+\finpreuve
+
+% [R262]
+\preuve{Théorème~\ref{e:R262}}{R262}
+Notons $L_0,\dots,L_{p-1}$ les polynômes de Lagrange de $\overline{0},\dots,\overline{p-1}$ (voir~\ref{e:R111}). Toute fonction $f:\mathbb{F}_p\longrightarrow\mathbb{F}_p$ coïncide avec la fonction polynomiale $\widetilde{P}$ si on note $P$ le polynôme $f(\overline{0})L_0+\dots+f(\overline{p-1})L_{p-1}$.
+\finpreuve

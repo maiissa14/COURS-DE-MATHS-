@@ -1,0 +1,150 @@
+\partieannexe{II}{Divisibilité et division euclidienne}
+
+% [R59]
+\preuve{Proposition~\ref{e:R59}}{R59}
+Soit $B\neq0$. Supposons que $A=BQ_1=BQ_2$ avec $Q_1,Q_2\in\K[X]$. Alors $(Q_1-Q_2)B=0$ et, par intégrité de $\K[X]$ (\ref{e:R46}), $Q_1-Q_2=0$, donc $Q_1=Q_2$.
+\finpreuve
+
+% [R61]
+\preuve{Propriété~\ref{e:R61}}{R61}
+Supposons $A\neq0$. Il existe alors un polynôme $Q$ non nul tel que $A=BQ$, et donc (\ref{e:R37}) :
+\[
+\deg(A)=\deg(B)+\deg(Q)\geq\deg(B).
+\]
+La deuxième affirmation est la contraposée de la première.
+\finpreuve
+
+% [R62]
+\preuve{Propriété~\ref{e:R62}}{R62}
+Supposons $D\mid A$ et $D\mid B$, et soient $U,V\in\K[X]$. Il existe $C,E\in\K[X]$ tels que $A=DC$ et $B=DE$. Alors
+\[
+AU+BV=DCU+DEV=D(CU+EV),
+\]
+avec $CU+EV\in\K[X]$. Donc $D\mid(AU+BV)$.
+\etapeajoutee
+\finpreuve
+
+% [R63]
+\preuve{Propriété~\ref{e:R63}}{R63}
+Supposons $B\mid A$ et $D\mid C$. Il existe $Q_1,Q_2\in\K[X]$ tels que $A=BQ_1$ et $C=DQ_2$. Alors, le produit étant commutatif et associatif (\ref{e:R18}),
+\[
+AC=BQ_1DQ_2=(BD)(Q_1Q_2),
+\]
+donc $BD\mid AC$.
+
+Soit $k\in\N$. Si $B\mid A$, avec $A=BQ_1$, alors $A^k=(BQ_1)^k=B^kQ_1^k$, donc $B^k\mid A^k$.
+\etapeajoutee
+\finpreuve
+
+% [R64]
+\preuve{Propriété~\ref{e:R64}}{R64}
+Supposons $B\mid A$ et soit $\lambda\in\K^*$. Il existe $Q\in\K[X]$ tel que $A=BQ$. Alors $A=(\lambda B)(\lambda^{-1}Q)$, avec $\lambda^{-1}Q\in\K[X]$. Donc $\lambda B\mid A$.
+\etapeajoutee
+\finpreuve
+
+% [R65]
+\preuve{Propriété~\ref{e:R65}}{R65}
+\textbf{Réflexivité.} Pour tout $A\in\K[X]$, $A=A\times1$, donc $A\mid A$.
+
+\textbf{Transitivité.} Soient $A,B,C\in\K[X]$ tels que $A\mid B$ et $B\mid C$. Il existe $Q_1,Q_2\in\K[X]$ tels que $B=AQ_1$ et $C=BQ_2$. Alors $C=A(Q_1Q_2)$, avec $Q_1Q_2\in\K[X]$. Donc $A\mid C$.
+\etapeajoutee
+\finpreuve
+
+% [R66]
+\preuve{Théorème~\ref{e:R66}}{R66}
+Si $A=\lambda B$ pour un certain $\lambda\in\K^*$, alors $B=\dfrac{1}{\lambda}A$, donc $A\mid B$ et $B\mid A$.
+
+Réciproquement, supposons que $A\mid B$ et $B\mid A$. Ainsi, $A=BP$ et $B=AQ$ pour certains $P,Q\in\K[X]$, donc $B=B(PQ)$.
+\begin{itemize}
+\item Si $B=0$, alors $A=BP=0$, donc $A=\lambda B$ pour $\lambda=1$.
+\item Si $B\neq0$, alors $PQ=1$ par intégrité de $\K[X]$ (\ref{e:R46}), donc $\deg(P)+\deg(Q)=0$ (\ref{e:R37}), donc $\deg(P)=\deg(Q)=0$ car $\deg(P)$ et $\deg(Q)$ appartiennent à $\N\cup\{-\infty\}$. Ainsi, $P$ est une constante non nulle $\lambda$ et $A=\lambda B$.
+\end{itemize}
+\finpreuve
+
+% [R67]
+\preuve{Propriété~\ref{e:R67}}{R67}
+La divisibilité est réflexive et transitive sur $\K[X]$ (\ref{e:R65}), donc aussi sur l'ensemble des polynômes unitaires ou nuls.
+
+Antisymétrie : soient $A$ et $B$ deux polynômes unitaires ou nuls tels que $A\mid B$ et $B\mid A$. D'après le théorème~\ref{e:R66}, il existe $\lambda\in\K^*$ tel que $A=\lambda B$.
+\begin{itemize}
+\item Si $B=0$, alors $A=0=B$.
+\item Si $B\neq0$, alors $A\neq0$ car $\lambda\neq0$. Les polynômes $A$ et $B$ sont donc unitaires. En comparant les coefficients dominants dans l'égalité $A=\lambda B$, on obtient $1=\lambda\times1$, donc $\lambda=1$ et $A=B$.
+\end{itemize}
+La relation de divisibilité est donc une relation d'ordre sur l'ensemble des polynômes unitaires ou nuls.
+\etapeajoutee
+\finpreuve
+
+% [R68]
+\preuve{Théorème~\ref{e:R68}}{R68}
+% [R68]
+\textbf{Première preuve.}
+
+\textbf{Existence.} Toute partie non vide de $\N\cup\{-\infty\}$ possède un plus petit élément. Notons $b$ le degré de $B$ et $\beta$ son coefficient dominant. L'ensemble $\mathcal{D}=\bigl\{\deg(A-BK)\mid K\in\K[X]\bigr\}$ est une partie non vide de $\N\cup\{-\infty\}$, donc possède un plus petit élément $r$. Notons $Q\in\K[X]$ un polynôme pour lequel $\deg(A-BQ)=r$, puis posons $R=A-BQ$. Est-il vrai que $\deg(R)<\deg(B)$ ? Par l'absurde, supposons $r\geq b$ et notons $\rho$ le coefficient dominant de $R$. Alors
+\[
+\deg\Bigl(R-\frac{\rho}{\beta}X^{r-b}B\Bigr)<r,
+\]
+car la soustraction de $\dfrac{\rho}{\beta}X^{r-b}B$ tue le terme dominant $\rho X^r$ de $R$. Pourtant,
+\[
+\deg\Bigl(R-\frac{\rho}{\beta}X^{r-b}B\Bigr)=\deg(A-BK)\in\mathcal{D}\qquad\text{pour } K=Q+\frac{\rho}{\beta}X^{r-b},
+\]
+donc la minimalité de $r$ est contredite, et $r<b$ comme voulu.
+
+\textbf{Unicité.} Soient $(Q_1,R_1)$ et $(Q_2,R_2)$ deux couples de division euclidienne de $A$ par $B$. Si $Q_1\neq Q_2$, alors $\deg(Q_1-Q_2)\geq0$, donc (\ref{e:R36}, \ref{e:R37}) :
+\[
+\begin{aligned}
+\deg(B)&\leq\deg(B)+\deg(Q_1-Q_2)\leq\deg\bigl(B(Q_1-Q_2)\bigr)=\deg(R_1-R_2)\\
+&\leq\max\bigl\{\deg(R_1),\deg(R_2)\bigr\}<\deg(B),
+\end{aligned}
+\]
+contradiction. Ainsi $Q_1=Q_2$, donc $R_1=A-BQ_1=A-BQ_2=R_2$.
+
+% [R69]
+\textbf{Deuxième preuve.}
+
+\textbf{Unicité.} Soient $(Q_1,R_1)\in\K[X]^2$ et $(Q_2,R_2)\in\K[X]^2$ tels que :
+\begin{itemize}
+\item $A=BQ_1+R_1$ avec $\deg(R_1)<\deg(B)$ ;
+\item $A=BQ_2+R_2$ avec $\deg(R_2)<\deg(B)$.
+\end{itemize}
+On a alors :
+\[
+(Q_1-Q_2)B=R_2-R_1.
+\]
+Les hypothèses sur $R_1$ et $R_2$ entraînent $\deg(R_2-R_1)<\deg(B)$. Par ailleurs, on a :
+\[
+\deg(R_2-R_1)=\deg\bigl((Q_1-Q_2)B\bigr)=\deg(Q_1-Q_2)+\deg(B).
+\]
+En retranchant $\deg(B)$ (qui est un entier car $B\neq0$), on obtient $\deg(Q_1-Q_2)<0$, donc $Q_1-Q_2=0$, d'où l'on tire $Q_1=Q_2$, puis $R_1=R_2$.
+
+\textbf{Existence.} Notons $m=\deg(B)$. On peut donc écrire $B=\displaystyle\sum_{k=0}^{m}b_kX^k$, avec $b_m\neq0$.
+
+Si $m=0$, le polynôme $B$ est constant non nul, donc il suffit de poser $Q=b_m^{-1}A$ et $R=0$. Dans la suite, on suppose donc $m\in\N^*$ et l'on démontre par récurrence sur $n\in\N^*$ la propriété $H_n$ : « Pour tout polynôme $A$ de $\K_{n-1}[X]$, il existe un couple $(Q,R)\in\K[X]^2$ tel que $A=BQ+R$ et $\deg(R)<m$. »
+\begin{itemize}
+\item La propriété $H_n$ est vraie pour tout entier $n\leq m$, car si $\deg(A)<m$, il suffit de prendre $R=A$ et $Q=0$.
+\item Supposons $H_n$ pour un certain $n\geq m$, et démontrons $H_{n+1}$. Soit $A\in\K_n[X]$. On peut écrire $A=\displaystyle\sum_{k=0}^{n}a_kX^k$, et alors le polynôme
+\[
+A_1=A-a_nb_m^{-1}X^{n-m}B\qquad (a)
+\]
+appartient à $\K_{n-1}[X]$ (on a éliminé le monôme $a_nX^n$ de $A$). On peut donc lui appliquer l'hypothèse de récurrence : il existe un couple $(Q_1,R)$ tel que
+\[
+A_1=BQ_1+R\qquad\text{avec}\qquad\deg(R)<m.\qquad (b)
+\]
+En posant $Q=Q_1+a_nb_m^{-1}X^{n-m}$ et en utilisant $(a)$ et $(b)$, on obtient $A=BQ+R$.
+\end{itemize}
+D'après le principe de récurrence, la propriété $H_n$ est vraie pour tout $n\in\N^*$, ce qui prouve l'existence pour tout $A\in\K[X]$.
+\finpreuve
+
+% [R75]
+\preuve{Proposition~\ref{e:R75}}{R75}
+\begin{itemize}
+\item Si le reste de la division euclidienne de $A$ par $B$ est nul, il existe $Q\in\K[X]$ tel que $A=BQ$, donc $B$ divise $A$.
+\item Réciproquement, si $B$ divise $A$, il existe un polynôme $Q$ tel que $A=BQ$, et l'unicité de la division euclidienne (\ref{e:R68}) prouve que $Q$ et $0$ sont respectivement les quotient et reste de la division euclidienne de $A$ par $B$, puisque $\deg(0)=-\infty<\deg(B)\in\N$.
+\end{itemize}
+\finpreuve
+
+% [R77]
+\preuve{Théorème~\ref{e:R77}}{R77}
+Si $B=0$, alors, dans $\C[X]$ comme dans $\R[X]$, $B$ divise $A$ si et seulement si $A=0$ : les deux affirmations sont donc équivalentes. \etapeajoutee
+
+Supposons désormais $B\neq0$. On peut effectuer a priori deux divisions euclidiennes de $A$ par $B$, une dans $\R[X]$ et une dans $\C[X]$. Cela dit, la division euclidienne dans $\R[X]$ est aussi une division euclidienne dans $\C[X]$, donc, par unicité de la division euclidienne dans $\C[X]$, les deux divisions euclidiennes coïncident et le résultat en découle (\ref{e:R75}).
+\finpreuve

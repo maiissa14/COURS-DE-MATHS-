@@ -1,0 +1,63 @@
+\partieannexe{V}{Dérivation}
+
+% [R161]
+\begin{methode}{Calculer les dérivées successives d'un polynôme}{R161}
+\seraccrocheA{V.B.1}
+\Pour calculer les dérivées successives d'un polynôme, on peut, suivant les cas :
+\begin{itemize}
+\item appliquer la formule pour la dérivée d'ordre $k$ de $P$ (proposition~\ref{e:R158}) ;
+\item dériver terme à terme ;
+\item utiliser la formule de Leibniz (proposition~\ref{e:R162}) si $P$ est présenté sous la forme d'un produit ;
+\item conjecturer une expression pour la dérivée d'ordre $k$ et la démontrer par récurrence.
+\end{itemize}
+\end{methode}
+
+% [R172]
+\begin{methode}{Déterminer l'ordre de multiplicité d'une racine}{R172}
+\seraccrocheA{V.C.1}
+\Pour déterminer l'ordre de multiplicité d'une racine $\alpha\in\K$ d'un polynôme non nul $P\in\K[X]$ :
+\begin{itemize}
+\item si $P$ est écrit sous forme factorisée, on cherche la plus grande puissance de $X-\alpha$ qui divise $P$ ;
+\item si $P$ est écrit sous forme développée, il est plus naturel de s'intéresser aux évaluations en $\alpha$ des polynômes dérivés successifs de $P$.
+\end{itemize}
+
+Pour établir que $\alpha$ est racine d'ordre $m$ de $P$, on utilise la définition ou la caractérisation (théorème~\ref{e:R169}) :
+\begin{itemize}
+\item trouver $Q\in\K[X]$ tel que $P=(X-\alpha)^mQ$ et $\widetilde{Q}(\alpha)\neq 0$ ;
+\item ou vérifier que $\widetilde{P}(\alpha)=\widetilde{P'}(\alpha)=\dots=\widetilde{P^{(m-1)}}(\alpha)=0$ et $\widetilde{P^{(m)}}(\alpha)\neq 0$.
+\end{itemize}
+
+Pour démontrer que $\alpha$ est racine d'ordre au moins $m$ de $P$ :
+\begin{itemize}
+\item on peut factoriser par $(X-\alpha)^m$, par exemple en montrant que le reste de la division euclidienne de $P$ par $(X-\alpha)^m$ est nul ;
+\item ou montrer que les dérivées successives de $P$ évaluées en $\alpha$ sont toutes nulles jusqu'à la $(m-1)$-ième (proposition~\ref{e:R168}).
+\end{itemize}
+\end{methode}
+
+% [R174]
+\begin{methode}{Calculer un reste quand le diviseur a des racines multiples}{R174}
+\seraccrocheA{V.C.2}
+\Pour calculer le reste $R$ de la division euclidienne de $A$ par $B\neq 0$ lorsque les coefficients ne sont pas explicites :
+\begin{enumerate}
+\item si $\deg(B)=n$, on sait que $\deg(R)\leqslant n-1$ : on doit déterminer les $n$ coefficients de $R$, pour cela il faut $n$ équations ;
+\item pour obtenir ces équations, on évalue la relation $A=BQ+R$ aux points $\alpha$ qui annulent $B$ ;
+\item s'il en manque, c'est que $B$ n'est pas scindé sur $\K$ (on évalue alors aussi aux racines complexes de $B$) \corrsource{} ou que $B$ a des racines multiples : on dérive alors la relation $A=BQ+R$ et on évalue en $\alpha$ pour obtenir plus d'équations ;
+\item on résout le système linéaire obtenu.
+\end{enumerate}
+
+\textbf{Illustration.} Soient $A,B\in\K[X]$ avec $B\neq 0$. Le reste de la division euclidienne de $A$ par $B$ peut être calculé à partir des racines de $B$. Pour $B=(X-2)^3(X+3)$, cette division s'écrit
+\[A=(X-2)^3(X+3)Q+aX^3+bX^2+cX+d\]
+pour certains $Q\in\K[X]$ et $(a,b,c,d)\in\K^4$. \corrsource{} On n'obtient que deux équations linéaires en évaluant en $2$ et en $-3$, alors qu'il nous en faut quatre pour calculer $a$, $b$, $c$ et $d$. Mais la multiplicité de $2$ dans $B$ cache deux équations supplémentaires. Pour les faire surgir, on dérive. Le réel $2$ est de multiplicité au moins $3$ dans $BQ=(X-2)^3(X+3)Q$, donc au moins $2$ dans $(BQ)'$ et au moins $1$ dans $(BQ)''$. Deux nouvelles équations en découlent :
+\[\widetilde{A'}(2)=12a+4b+c\qquad\text{et}\qquad\widetilde{A''}(2)=12a+2b,\]
+et on conclut en résolvant un système linéaire $4\times 4$.
+\end{methode}
+
+% [R177]
+\begin{methode}{Montrer que \texorpdfstring{$(X-\alpha)^m(X-\beta)$}{(X-a)m(X-b)} divise un polynôme}{R177}
+\seraccrocheA{V.C.2}
+\Pour montrer que $(X-\alpha)^m(X-\beta)$ divise $P$, où $m\in\N^*$ et $\alpha\neq\beta$
+\etapeajoutee, il suffit de prouver que :
+\[\widetilde{P}(\beta)=0\qquad\text{et}\qquad\widetilde{P}(\alpha)=\widetilde{P'}(\alpha)=\dots=\widetilde{P^{(m-1)}}(\alpha)=0.\]
+
+En particulier, pour établir qu'un polynôme irréductible dans $\R[X]$ divise $P$, on montre que les racines complexes de ce polynôme irréductible sont aussi racines de $P$.
+\end{methode}

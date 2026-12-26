@@ -1,0 +1,90 @@
+\partieannexe{VII}{Décomposition en éléments simples}
+
+% [R230]
+\begin{methode}{Décomposer en éléments simples : démarche générale}{R230}
+\seraccrocheA{VII.B.2}
+\Pour décomposer une fraction rationnelle $f \in \K(X)$ en une combinaison linéaire de fractions plus simples, notamment plus simples à primitiver.
+
+\begin{enumerate}
+\item[0.] Si nécessaire, présenter $f = P/Q$ sous forme irréductible. Il suffit pour cela de simplifier autant que possible numérateur et dénominateur.
+\item[1.] Déterminer la partie entière de $f$ : $E$ est le quotient de la division euclidienne de $P$ par $Q$. En particulier, lorsque $\deg(P) < \deg(Q)$, la partie entière de $f$ est nulle.
+\item[2.] Décomposer $Q$ en produit d'irréductibles de $\K[X]$ (factorisation dans $\C[X]$, théorème~\ref{e:R194}, ou dans $\R[X]$, théorème~\ref{e:R210}).
+\item[3.] Exprimer la décomposition en éléments simples de $f$ à l'aide de coefficients inconnus (forme donnée par le théorème~\ref{e:R227} dans le cas d'un dénominateur scindé à racines simples, ou par l'énoncé).
+\item[4.] Déterminer ces coefficients inconnus.
+\end{enumerate}
+
+\textbf{Cas d'un dénominateur scindé à racines simples.} On suppose que les étapes 1 et 2 ont permis de calculer la partie entière $E$ et de vérifier que $Q = \displaystyle\prod_{k=1}^{r} (X - \alpha_k)$ est scindé à racines simples. En ce cas, le théorème~\ref{e:R227} fournit l'expression de la décomposition à l'aide de coefficients à déterminer :
+\[
+f(x) = \frac{\widetilde{P}(x)}{\widetilde{Q}(x)} = \widetilde{E}(x) + \sum_{k=1}^{r} \frac{\lambda_k}{x - \alpha_k}.
+\]
+Pour déterminer les coefficients inconnus $\lambda_k$, il suffit d'obtenir des relations entre ces coefficients en nombre suffisant. Le secret consiste à jouer sur les deux expressions ci-dessus de $f$, soit sous forme de quotient, soit sous forme d'une somme. On peut par exemple évaluer $f$ en des points non polaires.
+\end{methode}
+
+% [R231]
+\begin{methode}{Calculer le coefficient relatif à un pôle simple}{R231}
+\seraccrocheA{VII.B.2}
+\Pour obtenir le coefficient $\lambda_k$ relatif à un pôle simple $\alpha_k$ de $f = P/Q \in \K(X)$, présentée sous forme irréductible.
+
+\begin{enumerate}
+\item La fraction $(x - \alpha_k) f(x) = \dfrac{(x - \alpha_k)\, \widetilde{P}(x)}{\widetilde{Q}(x)}$ \corrsource{} peut être simplifiée par $(x - \alpha_k)$.
+\item On trouve après simplification $(x - \alpha_k) f(x) = \dfrac{\widetilde{P}(x)}{\widetilde{Q_k}(x)}$, où $Q_k$ est un polynôme.
+\item En évaluant cette fraction en $\alpha_k$, on trouve $\lambda_k = \dfrac{\widetilde{P}(\alpha_k)}{\widetilde{Q_k}(\alpha_k)}$.
+\end{enumerate}
+
+\textbf{Choix de la formule.}
+\begin{itemize}
+\item La formule $\lambda_k = \dfrac{\widetilde{P}(\alpha_k)}{\widetilde{Q_k}(\alpha_k)}$ (propriété~\ref{e:R229}) est utilisée lorsque le dénominateur est factorisé.
+\item En revanche, on utilise $\lambda_k = \dfrac{\widetilde{P}(\alpha_k)}{\widetilde{Q'}(\alpha_k)}$ (théorème~\ref{e:R227}) lorsque le dénominateur apparaît sous forme développée, donc facile à dériver.
+\end{itemize}
+\end{methode}
+
+% [R238]
+\begin{methode}{Obtenir le coefficient du terme de plus haut ordre d'un pôle multiple}{R238}
+\seraccrocheA{VII.C.1}
+\Pour obtenir le coefficient $\lambda_0$ relatif au terme $\dfrac{1}{(x - \alpha)^m}$, où $\alpha$ est un pôle d'ordre $m$ de $f$.
+
+On écrit $Q = (X - \alpha)^m Q_{\alpha}$ avec $\widetilde{Q_{\alpha}}(\alpha) \neq 0$, et la forme de la décomposition, fournie par l'énoncé, est
+\[
+f(x) = G(x) + \frac{\lambda_0}{(x - \alpha)^m} + \frac{\lambda_1}{(x - \alpha)^{m-1}} + \cdots + \frac{\lambda_{m-1}}{x - \alpha}.
+\]
+\begin{enumerate}
+\item La deuxième expression $f(x) = \dfrac{\widetilde{P}(x)}{(x - \alpha)^m \widetilde{Q_{\alpha}}(x)}$ montre que $(x - \alpha)^m f(x) = \dfrac{\widetilde{P}(x)}{\widetilde{Q_{\alpha}}(x)}$ n'a pas de pôle en $\alpha$. On peut donc l'évaluer en ce point.
+\item On voit à l'aide de la première expression de $f$ que l'on obtient $\lambda_0$ :
+\[
+(x - \alpha)^m f(x) = \frac{\widetilde{P}(x)}{\widetilde{Q_{\alpha}}(x)} \xrightarrow[x = \alpha]{} \lambda_0 = \frac{\widetilde{P}(\alpha)}{\widetilde{Q_{\alpha}}(\alpha)}.
+\]
+\end{enumerate}
+\textbf{Remarque.} Dès lors que $\lambda_0$ est connu, on peut se ramener à un pôle d'ordre strictement inférieur à $m$ en considérant la fraction rationnelle $f(x) - \dfrac{\lambda_0}{(x - \alpha)^m}$.
+\end{methode}
+
+% [R241]
+\begin{methode}{Obtenir les coefficients relatifs à un facteur irréductible de degré 2}{R241}
+\seraccrocheA{VII.C.2}
+\Pour obtenir les coefficients $b_0$ et $c_0$ de la décomposition
+\[
+f(x) = G(x) + \frac{b_0 + c_0 x}{x^2 + \beta x + \gamma} = \frac{\widetilde{P}(x)}{(x^2 + \beta x + \gamma)\, \widetilde{Q_1}(x)}.
+\]
+\begin{enumerate}
+\item Choisir une racine complexe $\alpha \in \C$ de $X^2 + \beta X + \gamma$.
+\item Multiplier par $x^2 + \beta x + \gamma$ et évaluer en $\alpha$ :
+\[
+(x^2 + \beta x + \gamma) f(x) = \frac{\widetilde{P}(x)}{\widetilde{Q_1}(x)} \xrightarrow[x = \alpha]{} b_0 + c_0 \alpha = \frac{\widetilde{P}(\alpha)}{\widetilde{Q_1}(\alpha)}.
+\]
+\etapeajoutee
+\item Comme $b_0$ et $c_0$ sont réels tandis que $\alpha$ est complexe, on en déduit les valeurs de $b_0$ et $c_0$ par identification.
+\end{enumerate}
+\end{methode}
+
+% [R243]
+\begin{methode}{Obtenir d'autres relations sur les coefficients}{R243}
+\seraccrocheA{VII.C.3}
+\Pour déterminer les coefficients qui restent inconnus, en obtenant des relations supplémentaires entre les coefficients de la décomposition en éléments simples de $f$.
+
+On peut :
+\begin{itemize}
+\item évaluer $f(x)$ en des valeurs simples ;
+\item utiliser une limite à l'infini, lorsque $f$ est de degré strictement négatif ;
+\item utiliser la parité de $f$ : on écrit $f(-x) = \pm f(x)$, puis on en déduit une relation par unicité de la décomposition ;
+\item lorsqu'on cherche la décomposition dans $\C(X)$ d'une fraction à coefficients réels, les pôles sont réels ou conjugués. Par unicité de la décomposition, les parties polaires relatives à des pôles conjugués ont des coefficients conjugués.
+\end{itemize}
+\end{methode}
