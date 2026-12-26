@@ -1,7 +1,7 @@
 """Met côte à côte les figures qui se suivent (à la fabrication du PDF : les .tex du dépôt ne changent pas).
 
 Une figure = un bloc center avec \\includegraphics, et sa légende (dans le bloc ou dans le center suivant).
-Figures séparées seulement par des lignes vides ou des commentaires : réunies, trois par ligne au plus."""
+Figures séparées seulement par des lignes vides ou des commentaires : réunies, deux par ligne au plus."""
 import re
 from pathlib import Path
 
@@ -16,7 +16,7 @@ def case(m):
     legende = (m['legende'] or re.sub(r'^\s*\\\\(\[[^\]]*\])?', '', m['reste'])).strip()
     texte = '\\par\\smallskip{' + legende + '\\par}' if legende else ''
     image = re.sub(r'width=[0-9.]+\\linewidth', r'width=\\linewidth', m['image'])
-    return '\\begin{minipage}[t]{0.31\\linewidth}\\centering\n' + image + texte + '\n\\end{minipage}'
+    return '\\begin{minipage}[t]{0.47\\linewidth}\\centering\n' + image + texte + '\n\\end{minipage}'
 
 
 def transformer(t):
@@ -33,9 +33,14 @@ def transformer(t):
     return t
 
 
+def agrandir(t):
+    """Figures un peu plus grandes que la taille écrite dans les .tex."""
+    return t.replace(r'width=0.45\linewidth', r'width=0.6\linewidth').replace(r'height=0.11\textheight', r'height=0.16\textheight')
+
+
 def appliquer(dossier):
     for f in Path(dossier).rglob('*.tex'):
         avant = f.read_text(encoding='utf-8')
-        apres = transformer(avant)
+        apres = agrandir(transformer(avant))
         if apres != avant:
             f.write_text(apres, encoding='utf-8')
