@@ -6,6 +6,8 @@ Sinon (essai), compile tous les cours sans rien publier."""
 import os, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
+import cote_a_cote
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 COURS = ROOT / 'cours'
 IMAGE = 'texlive/texlive:latest'
@@ -57,6 +59,7 @@ def compiler(d, sortie):
         sources = ROOT / 'sources' / d.name / 'figures'
         if sources.is_dir():
             shutil.copytree(sources, w / 'figures', dirs_exist_ok=True)
+        cote_a_cote.appliquer(w)
         # « Latin Modern » est appelée par son nom : on montre les polices de TeX Live à fontconfig.
         script = ('cp /usr/local/texlive/*/texmf-var/fonts/conf/texlive-fontconfig.conf /etc/fonts/conf.d/09-texlive.conf 2>/dev/null; '
                   'fc-cache -f >/dev/null 2>&1; '
