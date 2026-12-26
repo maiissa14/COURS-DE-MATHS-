@@ -394,7 +394,17 @@ export class Boite {
     this.droite.addEventListener('click', () => this.app.shelf.step(1));
     const b = document.getElementById('rev-btn');
     if (b) b.addEventListener('click', () => this.aller());
-    addEventListener('keydown', (e) => e.key === 'Escape' && !this.cadre && this.page && this.refermer(), true);
+    addEventListener('keydown', (e) => {
+      if (this.cadre || !this.page) return;
+      if (e.key === 'Escape') this.refermer();
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        // la liste des cours se parcourt aux flèches
+        const l = [...this.page.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
+        const i = l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+        e.preventDefault();
+        l[(i + l.length) % l.length]?.focus();
+      }
+    }, true);
     addEventListener('message', (e) => e.origin === location.origin && e.data === 'revisions:fermer' && this.fermerCours());
     addEventListener('popstate', () => {
       const n = (history.state && history.state.revisions) || 0;
@@ -527,7 +537,7 @@ export class Boite {
     document.body.append(f);
     this.cadre = f;
     history.pushState({ revisions: 2 }, '');
-    f.addEventListener('load', () => f.classList.add('la'), { once: true });
+    f.addEventListener('load', () => (f.classList.add('la'), f.contentWindow.focus()), { once: true });
   }
 
   fermerCours(parRetour = false) {
