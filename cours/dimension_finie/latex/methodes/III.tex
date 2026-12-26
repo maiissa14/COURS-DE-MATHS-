@@ -1,0 +1,44 @@
+\partieannexe{III}{Applications linéaires en dimension finie}
+
+% [R116]
+\begin{methode}{Calculer une dimension par un isomorphisme}{R116}
+\seraccrocheA{III.A.1}
+\Pour{montrer qu'un espace vectoriel $E$ est de dimension finie et calculer sa dimension.}
+
+Au lieu d'exhiber une base, on peut montrer que $E$ est isomorphe à un espace vectoriel de dimension connue : on construit un isomorphisme entre $E$ et un espace vectoriel de référence $F$, et on conclut que $E$ est de dimension finie et $\dim E=\dim F$ (théorème~\ref{e:R110}). C'est, avec la suivante, l'une des méthodes les plus utilisées : déterminer une base $\mathcal B$ de $E$ ; alors $\dim E$ est égal au nombre de vecteurs de $\mathcal B$.
+
+On peut aussi parfois utiliser des opérations :
+\begin{itemize}
+\item $E$ est un produit cartésien : $\dim(E_1\times E_2)=\dim E_1+\dim E_2$ ;
+\item $E$ est une somme directe : $\dim(E_1\oplus E_2)=\dim E_1+\dim E_2$ ;
+\item $E$ est une somme : $\dim(E_1+E_2)=\dim E_1+\dim E_2-\dim(E_1\cap E_2)$.
+\end{itemize}
+\end{methode}
+
+% [R135]
+\begin{methode}{Déterminer le noyau et l'image d'une application linéaire}{R135}
+\seraccrocheA{III.C.3}
+\Pour{déterminer $\operatorname{Ker}f$ et $\operatorname{Im}f$, où $f\in\mathcal L(E,F)$ est définie sur un espace vectoriel de dimension finie $n$ rapporté à une base $\mathcal B=(e_1,\ldots,e_n)$.}
+
+\textbf{Pour déterminer $\operatorname{Ker}f$.}
+\begin{enumerate}
+\item Soit $x\in E$, décomposé dans la base $\mathcal B$ sous la forme $x=x_1e_1+\cdots+x_ne_n$. On traduit l'équation vectorielle $f(x)=0_F$ sous la forme d'un système d'équations linéaires.
+\item On résout ce système par la méthode de Gauss pour en déduire une base $(u_1,\ldots,u_p)$ de $\operatorname{Ker}f$. En particulier, on obtient également $\dim\operatorname{Ker}f=p$.
+\end{enumerate}
+\textbf{Pour déterminer $\operatorname{Im}f$.} On sait d'une part qu'elle est engendrée par les images des vecteurs de $\mathcal B$ :
+\[\operatorname{Im}f=\operatorname{Vect}\bigl(f(e_1),\ldots,f(e_n)\bigr),\]
+et d'autre part, d'après la formule du rang, que $\operatorname{Im}f$ est de dimension $n-p$. On obtient une base de $\operatorname{Im}f$ en choisissant $n-p$ vecteurs linéairement indépendants parmi $f(e_1),\ldots,f(e_n)$.
+\end{methode}
+
+% [R150]
+\begin{methode}{Montrer que \texorpdfstring{$f$}{f} est un isomorphisme en dimension finie}{R150}
+\seraccrocheA{III.D.2}
+\Pour{prouver que $f\in\mathcal L(E,F)$, avec $E$ et $F$ de dimensions finies, est un isomorphisme de $E$ sur $F$.}
+
+\begin{enumerate}
+\item On vérifie que $\dim E=\dim F$ (sinon, il ne peut exister d'isomorphisme de $E$ sur $F$).
+\item On montre que $f$ est injective (en vérifiant que son noyau est réduit à $\{0_E\}$).
+\item On conclut à l'aide du théorème~\ref{e:R144}.
+\end{enumerate}
+C'est le plus souvent l'injectivité qu'on montre pour en déduire la bijectivité.
+\end{methode}

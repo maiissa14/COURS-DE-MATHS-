@@ -1,0 +1,49 @@
+\begin{programme}{Attendus du programme officiel (PTSI)}
+\textbf{Espaces vectoriels et applications linéaires.} Les objectifs de cette section sont les suivants :
+\begin{itemize}
+\item acquérir les notions de base relatives aux espaces vectoriels et à l'indépendance linéaire ;
+\item reconnaître les problèmes linéaires et les traduire à l'aide des notions d'espace vectoriel et d'application linéaire ;
+\item définir la notion de dimension, qui décrit le nombre de degrés de liberté d'un problème linéaire ; on insistera sur les méthodes de calcul de dimension et on fera apparaître que ces méthodes reposent sur deux types de représentation : paramétrisation linéaire d'un sous-espace, description d'un sous-espace par équations linéaires.
+\end{itemize}
+En petite dimension, l'intuition géométrique permet d'interpréter les notions de l'algèbre linéaire, ce qui facilite leur extension au cas général : on en tirera parti par de nombreuses figures. $\K$ désigne $\R$ ou $\C$. Tout développement théorique sur les espaces de dimension infinie est hors programme.
+
+\textbf{B - Espaces de dimension finie}
+
+\textbf{a) Existence de bases}
+
+\emph{Contenus.} Un espace vectoriel est dit de dimension finie s'il possède une famille génératrice finie. Si $(x_i)_{1\le i\le n}$ engendre $E$ et si $(x_i)_{i\in I}$ est libre pour une certaine partie $I$ de $\{1,\ldots,n\}$, alors il existe une partie $J$ de $\{1,\ldots,n\}$ contenant $I$ pour laquelle $(x_j)_{j\in J}$ est une base de $E$.
+
+\emph{Capacités et commentaires.} Existence de bases en dimension finie. Théorèmes de la base extraite (de toute famille génératrice on peut extraire une base), de la base incomplète (toute famille libre peut être complétée en une base).
+
+\textbf{b) Dimension d'un espace de dimension finie}
+
+\emph{Contenus.} Dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ vecteurs est liée. Dimension d'un espace de dimension finie. Dans un espace de dimension $n$, caractérisation des bases comme familles libres ou génératrices de $n$ vecteurs. Rang d'une famille finie de vecteurs.
+
+\emph{Capacités et commentaires.} Dimension de $\K^n$, de $\K_n[X]$, de $\mathcal{M}_{n,p}(\K)$. Dimension de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 1, de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 2 à coefficients constants, de l'espace des suites vérifiant une relation de récurrence linéaire homogène d'ordre 2 à coefficients constants. Notation $\operatorname{rg}(x_1,\ldots,x_n)$.
+
+\textbf{c) Sous-espaces et dimension}
+
+\emph{Contenus.} Dimension d'un sous-espace d'un espace de dimension finie, cas d'égalité. Dimension d'une somme de deux sous-espaces : formule de Grassmann. Tout sous-espace d'un espace de dimension finie possède un supplémentaire. Caractérisation dimensionnelle des couples de sous-espaces supplémentaires. Base adaptée à un sous-espace, à une décomposition en somme directe de deux sous-espaces.
+
+\textbf{c) Détermination d'une application linéaire lorsque $E$ est de dimension finie}
+
+\emph{Contenus.} Si $(e_i)_{i\in I}$ est une base de $E$ et $(f_i)_{i\in I}$ une famille de vecteurs de $F$, alors il existe une unique application $u\in\mathcal{L}(E,F)$ telle que, pour tout $i\in I$, $u(e_i)=f_i$. Espaces vectoriels isomorphes, caractérisation par la dimension. Pour une application linéaire entre deux espaces de même dimension finie, équivalence entre injectivité, surjectivité et bijectivité. Un endomorphisme d'un espace de dimension finie inversible à gauche ou à droite est inversible. Dimension de $\mathcal{L}(E,F)$ si $E$ et $F$ sont de dimension finie. Si $E_1$ et $E_2$ sont des sous-espaces de $E$ tels que $E=E_1\oplus E_2$, si $u_1\in\mathcal{L}(E_1,F)$, $u_2\in\mathcal{L}(E_2,F)$, il existe une unique application $u\in\mathcal{L}(E,F)$ coïncidant avec $u_1$ sur $E_1$ et avec $u_2$ sur $E_2$.
+
+\emph{Capacités et commentaires.} Caractérisation de l'injectivité, de la surjectivité, de la bijectivité de $u$. La démonstration (de la dimension de $\mathcal{L}(E,F)$) peut être traitée plus tard, à l'aide de la dimension de $\mathcal{M}_{n,p}(\K)$.
+
+\textbf{d) Théorème du rang}
+
+\emph{Contenus.} Forme géométrique du théorème du rang : si $u\in\mathcal{L}(E,F)$ et si $S$ est un supplémentaire de $\operatorname{Ker}u$ dans $E$, alors $u$ induit un isomorphisme de $S$ sur $\operatorname{Im}u$. Théorème du rang : si $E$ est de dimension finie $n$ et $u\in\mathcal{L}(E,F)$, alors $n=\dim\operatorname{Ker}u+\operatorname{rg}(u)$.
+\end{programme}
+
+\begin{programme}{Attendus du programme officiel (PT)}
+\emph{Contenus.} Produit d'un nombre fini d'espaces vectoriels. Dimension dans le cas où ces espaces sont de dimension finie. Somme d'un nombre fini de sous-espaces vectoriels. Somme directe. En dimension finie, base adaptée à une décomposition en somme directe. Dimension d'une somme directe.
+
+\emph{Capacités et commentaires.} Caractérisation par l'unicité de la décomposition du vecteur nul. Pour la somme de plus de trois sous-espaces, toute autre caractérisation est hors programme.
+
+\textbf{d) Hyperplans en dimension finie}
+
+\emph{Contenus.} Hyperplan d'un espace vectoriel de dimension finie, défini comme sous-espace admettant une droite comme supplémentaire. Équations d'un hyperplan. Si $E$ est de dimension $n$, l'intersection de $p$ hyperplans est de dimension au moins $n-p$. Réciproquement, tout sous-espace de $E$ de dimension $n-p$ est l'intersection de $p$ hyperplans.
+
+\emph{Capacités et commentaires.} Système d'équations d'un sous-espace vectoriel. Interprétation géométrique de l'ensemble des solutions d'un système d'équations linéaires.
+\end{programme}

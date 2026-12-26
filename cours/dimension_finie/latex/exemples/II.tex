@@ -1,0 +1,124 @@
+\partieannexe{II}{Sous-espaces vectoriels en dimension finie}
+
+% [R64]
+\exemple{Sous-espaces de $\mathcal{F}(\R,\R)$}{R64}
+L'espace vectoriel $E=\mathcal{F}(\R,\R)$ des fonctions de $\R$ dans $\R$ contient le sous-espace vectoriel $F_1=\R_n[X]$ des (fonctions) polynômes de degré $\leqslant n$, qui est de dimension finie, et aussi le sous-espace vectoriel $F_2=\R[X]$ de l'ensemble des (fonctions) polynômes, qui est de dimension infinie.
+
+% [R66]
+\exemple{Une base de $F$ qu'on ne peut pas extraire}{R66}
+Dans $\R^2$, si l'on note $u=(1,1)$, alors la droite vectorielle $F=\operatorname{Vect}(u)$ ne contient aucun des deux vecteurs de la base canonique.
+
+% [R67]
+\exemple{Sous-espaces vectoriels d'une droite vectorielle}{R67}
+Si $E$ est une droite vectorielle, alors $E$ ne possède que deux sous-espaces vectoriels : l'espace nul et lui-même. En effet, si $F$ est un sous-espace vectoriel de $E$, comme $\dim E=1$, on a $\dim F\in\{0,1\}$. Si $\dim F=0$, alors $F=\{0_E\}$, et si $\dim F=1$, alors $F=E$.
+
+% [R68]
+\exemple{Sous-espaces vectoriels en dimension $2$}{R68}
+Si $E$ est un $\K$-espace vectoriel de dimension $2$, les sous-espaces vectoriels de $E$ sont :
+\begin{itemize}
+\item soit de dimension $0$ : c'est alors le sous-espace $\{0_E\}$ ;
+\item soit de dimension $1$ : ce sont les droites vectorielles, c'est-à-dire les sous-espaces $\K u=\operatorname{Vect}(u)$ engendrés par les vecteurs non nuls $u$ de $E$ ;
+\item soit de dimension $2$ : c'est alors l'espace $E$ tout entier.
+\end{itemize}
+
+% [R71]
+\exemple{Un plan de $\R^3$ donné de deux façons}{R71}
+Dans l'espace vectoriel $\R^3$, montrons l'égalité des sous-espaces vectoriels
+\[F=\operatorname{Vect}\big((1,1,-2),(-2,1,1)\big)\quad\text{et}\quad G=\{(x,y,z)\in\R^3 : x+y+z=0\}.\]
+\begin{itemize}
+\item On voit facilement que les vecteurs $(1,1,-2)$ et $(-2,1,1)$ appartiennent à $G$ ; le sous-espace vectoriel $F$ qu'ils engendrent est donc inclus dans $G$.
+\item Comme les vecteurs $(1,1,-2)$ et $(-2,1,1)$ ne sont pas proportionnels, ils forment une base du sous-espace vectoriel $F$ qu'ils engendrent, et donc $\dim F=2$.
+\item Comme $F\subset G\subset\R^3$, on a $\dim F\leqslant\dim G\leqslant\dim\R^3$ et donc $2\leqslant\dim G\leqslant 3$. Ainsi, le nombre entier $\dim G$ vaut $2$ ou $3$. Si l'on avait $\dim G=3$, alors on aurait $\dim G=\dim\R^3$ donc $G=\R^3$, ce qui est absurde puisque $(1,1,1)\notin G$. Par suite, on a $\dim F=\dim G=2$, et donc $F=G$ puisque $F\subset G$.
+\end{itemize}
+
+% [R72]
+\exemple{Équation et famille génératrice d'un plan}{R72}
+Soit les sous-espaces vectoriels de $\R^3$ suivants :
+\[F=\{(x,y,z)\in\R^3\mid 2x-3y+z=0\}\quad\text{et}\quad G=\operatorname{Vect}(u,v)\ \text{ où }u=(1,1,1)\text{ et }v=(2,1,-1).\]
+Est-ce que $F=G$ ?
+\begin{enumerate}
+\item On remarque que les vecteurs $u$ et $v$ ne sont pas colinéaires, donc $G$ est de dimension $2$ ; de plus, ils appartiennent à $F$, donc $G$ est contenu dans $F$.
+\item Pour trouver la dimension de $F$, on pourrait déterminer une base de $F$ et on montrerait alors que la dimension de $F$ est $2$. Mais il est plus judicieux ici de remarquer que $F$ est contenu strictement dans $\R^3$ (par exemple le vecteur $(1,0,0)$ de $\R^3$ n'est pas dans $F$), donc $\dim F<\dim\R^3=3$ ; mais puisque $F$ contient $G$, on a $\dim F\geqslant\dim G=2$, donc la dimension de $F$ ne peut être que $2$.
+\item On a donc démontré que $G\subset F$ et que $\dim G=\dim F$, ce qui entraîne $G=F$.
+\end{enumerate}
+
+% [R73]
+\exemple{Deux droites vectorielles}{R73}
+Deux droites vectorielles $F$ et $G$ sont soit égales, soit d'intersection réduite au vecteur nul.
+
+En effet, $F\cap G$ est un sous-espace vectoriel de $F$, donc $\dim(F\cap G)\in\{0,1\}$. Si $\dim(F\cap G)=0$, alors $F\cap G=\{0_E\}$. Si $\dim(F\cap G)=1$, alors $F\cap G$ est inclus dans $F$ et dans $G$ et a la même dimension qu'eux, donc $F=F\cap G=G$ (corollaire~\ref{e:R70}). \etapeajoutee
+
+% [R80]
+\exemple{Une famille de $\R^3$ de rang $2$}{R80}
+La famille $\mathcal{F}=\big((1,2,3),(3,2,1),(1,1,1)\big)$ d'éléments de $\R^3$ est de rang $2$, car :
+\begin{itemize}
+\item les vecteurs $(1,2,3)$ et $(3,2,1)$ n'étant pas colinéaires, on a $\operatorname{rg}\mathcal{F}\geqslant 2$ ;
+\item comme $(1,2,3)+(3,2,1)=4(1,1,1)$, on a
+\[\operatorname{Vect}\mathcal{F}=\operatorname{Vect}\big((1,2,3),(3,2,1)\big)\quad\text{et donc}\quad\operatorname{rg}\mathcal{F}\leqslant 2.\]
+\end{itemize}
+
+% [R82]
+\exemple{Dimension de $E^2$}{R82}
+Si $\dim E=n$, alors l'espace produit $E^2$ est de dimension finie et $\dim E^2=2n$.
+
+% [R86]
+\exemple{Dimension de $\K^n$}{R86}
+On retrouve ainsi que $\dim(\K^n)=n$.
+
+% [R95]
+\exemple{Une base de $\R^2$ adaptée à une droite}{R95}
+Dans $\R^2$, si l'on note $\mathcal{B}=(e_1,e_2)$ la base canonique, et si $F=\operatorname{Vect}(e_1+e_2)$, alors $(e_1+e_2,e_1)$ est une base de $\R^2$ adaptée à $F$.
+
+% [R96]
+\exemple{Une base de $\K_3[X]$ adaptée à un sous-espace}{R96}
+Dans $\K_3[X]$, l'ensemble $F=\{P\in\K_3[X] : P(1)=0\}$ est un sous-espace vectoriel car c'est le noyau de la forme linéaire
+\[\K_3[X]\longrightarrow\K,\qquad P\mapsto P(1).\]
+\begin{itemize}
+\item On constate que les polynômes $P_1=X-1$, $P_2=(X-1)^2$ et $P_3=(X-1)^3$ appartiennent à $F$. Puisque la famille $(P_1,P_2,P_3)$ est libre car échelonnée en degré, on obtient $\dim F\geqslant 3$.
+\item Il est clair que $F$ n'est pas égal à $\K_3[X]$ car, par exemple, le polynôme $1$ n'est pas dans $F$. Par suite, $\dim F=3$, et $(P_1,P_2,P_3)$ est une base de $F$.
+\item Une base de $\K_3[X]$ adaptée à $F$ est alors $(P_1,P_2,P_3,1)$.
+\end{itemize}
+
+% [R98]
+\exemple{Supplémentaire d'un plan de $\R^3$}{R98}
+Plaçons-nous dans $E=\R^3$ et considérons $H=\operatorname{Vect}(u_1,u_2)$, où $u_1=(1,-2,2)$ et $u_2=(1,1,2)$. Construisons un supplémentaire $D$ de $H$ dans $E$.
+\begin{enumerate}
+\item $\mathcal{F}=(u_1,u_2)$ est une famille génératrice de $H$ par construction. De plus, comme $u_1$ et $u_2$ sont deux vecteurs non colinéaires, ils sont linéairement indépendants : $\mathcal{F}$ est donc une base de $H$.
+\item Pour compléter $\mathcal{F}$ en une base de $E$, on va lui rajouter un vecteur de la base canonique de $E$. Posons $u_3=(1,0,0)$. On vérifie que $(u_1,u_2,u_3)$ est une base de $\R^3$. Soit $(\lambda_1,\lambda_2,\lambda_3)\in\R^3$ tel que
+\[\lambda_1u_1+\lambda_2u_2+\lambda_3u_3=0_E.\qquad(V)\]
+Cette équation vectorielle se traduit par le système aux coordonnées suivant :
+\[(V)\iff\left\{\begin{aligned}\lambda_1+\lambda_2+\lambda_3&=0\\-2\lambda_1+\lambda_2&=0\\2\lambda_1+2\lambda_2&=0\end{aligned}\right.\iff\left\{\begin{aligned}\lambda_1+\lambda_2+\lambda_3&=0\\3\lambda_2+2\lambda_3&=0\\2\lambda_3&=0\end{aligned}\right.\]
+Ce système est triangulaire de rang $3$, donc de Cramer : la seule solution est $\lambda_1=\lambda_2=\lambda_3=0$. La famille $(u_1,u_2,u_3)$ est donc libre maximale dans $E$ : c'est une base.
+\item On peut donc poser $D=\operatorname{Vect}(u_3)$. Cette droite vectorielle est un supplémentaire de $H$ :
+\[\R^3=H\oplus D.\]
+\end{enumerate}
+
+% [R104]
+\exemple{Intersection de deux plans en dimension $3$}{R104}
+Dans un $\K$-espace vectoriel $E$ de dimension $3$, montrons que l'intersection de deux plans vectoriels distincts $H_1$ et $H_2$ est une droite vectorielle. La formule de Grassmann donne :
+\[\begin{aligned}\dim(H_1\cap H_2)&=\dim H_1+\dim H_2-\dim(H_1+H_2)\\&=4-\dim(H_1+H_2).\end{aligned}\]
+Pour obtenir que $\dim(H_1\cap H_2)=1$, justifions que $\dim(H_1+H_2)=3$.
+\begin{itemize}
+\item Comme $H_1$ et $H_2$ ont même dimension, si l'un était inclus dans l'autre, ils seraient égaux. On en déduit que $H_2$ n'est pas inclus dans $H_1$ ; l'inclusion de $H_1$ dans $H_1+H_2$ est donc stricte, ce qui assure que $\dim(H_1+H_2)>\dim H_1$, c'est-à-dire $\dim(H_1+H_2)\geqslant 3$.
+\item L'inégalité $\dim(H_1+H_2)\leqslant 3$ est quant à elle immédiate car $H_1+H_2$ est un sous-espace vectoriel de $E$.
+\end{itemize}
+
+% [R105]
+\exemple{Intersection et somme en dimension $6$}{R105}
+Dans un espace vectoriel $E$ de dimension $6$, on considère deux sous-espaces $F$ et $G$ avec $\dim F=3$ et $\dim G=4$. Que peut-on dire de $F\cap G$ ? de $F+G$ ? Peut-on avoir $F\oplus G=E$ ?
+\begin{itemize}
+\item $F\cap G$ est un sous-espace vectoriel inclus dans $F$, donc $\dim(F\cap G)\leqslant\dim F=3$. Les dimensions possibles pour $F\cap G$ sont donc pour l'instant $0$, $1$, $2$, $3$.
+\item $F+G$ est un sous-espace vectoriel contenant $G$ et inclus dans $E$, donc $4=\dim G\leqslant\dim(F+G)\leqslant\dim E=6$. Les dimensions possibles pour $F+G$ sont donc $4$, $5$, $6$.
+\item La formule de Grassmann donne :
+\[\dim(F\cap G)=\dim F+\dim G-\dim(F+G)=3+4-\dim(F+G)=7-\dim(F+G).\]
+Comme $F+G$ est de dimension $4$, $5$ ou $6$, la dimension de $F\cap G$ est $3$, $2$ ou $1$.
+\item Conclusion : les dimensions possibles pour $F+G$ sont $4$, $5$ ou $6$ ; les dimensions correspondantes pour $F\cap G$ sont alors $3$, $2$ ou $1$. Dans tous les cas, $F\cap G\neq\{0_E\}$ et, en particulier, $F$ et $G$ ne sont jamais en somme directe dans $E$.
+\end{itemize}
+
+% [R109]
+\exemple{Deux droites supplémentaires dans $\K^2$}{R109}
+On a $\K^2=\operatorname{Vect}\big((1,0)\big)\oplus\operatorname{Vect}\big((1,1)\big)$ car :
+\begin{itemize}
+\item ces deux sous-espaces vectoriels de $\K^2$ sont de dimension $1$, et donc la somme de leurs dimensions est égale à celle de $\K^2$ ;
+\item ils sont en somme directe car les vecteurs $(1,0)$ et $(1,1)$ ne sont pas proportionnels.
+\end{itemize}

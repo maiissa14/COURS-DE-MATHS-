@@ -1,0 +1,93 @@
+\partieannexe{I}{Dimension d'un espace vectoriel}
+
+% [R10]
+\begin{methode}{Savoir si un espace vectoriel est de dimension finie}{R10}
+\seraccrocheA{I.A.1}
+\Pour savoir si un espace vectoriel est de dimension finie, on peut l'écrire sous la forme $\operatorname{Vect}(u_1,\ldots,u_n)$. On peut aussi regarder si une base (et pourquoi pas la base canonique) contient un nombre fini de vecteurs.
+\end{methode}
+
+% [R17]
+\begin{methode}{Extraire une base d'une famille génératrice}{R17}
+\seraccrocheA{I.A.3}
+\Pour extraire une base d'un espace vectoriel, on en détermine une famille génératrice et on enlève un par un des vecteurs combinaisons linéaires des autres.
+\end{methode}
+
+% [R36]
+\begin{methode}{Prouver qu'un espace est de dimension infinie}{R36}
+\seraccrocheA{I.B.4}
+\Pour prouver que $E$ est de dimension infinie, il suffit de prouver que, pour tout $p\in\N^*$, il existe dans $E$ une famille libre de cardinal $p$.
+\end{methode}
+
+% [R43]
+\begin{methode}{Encadrer la dimension}{R43}
+\seraccrocheA{I.C.1}
+\Pour encadrer $\dim E$, on considère une famille $(x_1,\ldots,x_p)$ de $p$ éléments d'un espace vectoriel $E$ de dimension finie.
+\begin{itemize}
+\item Si la famille $(x_1,\ldots,x_p)$ est génératrice de $E$, alors on a $\dim E\le p$.
+\item Si la famille $(x_1,\ldots,x_p)$ est libre, alors on a $\dim E\ge p$.
+\end{itemize}
+\end{methode}
+
+% [R51]
+\begin{methode}{Montrer qu'une famille est une base}{R51}
+\seraccrocheA{I.C.2}
+\Pour montrer qu'une famille finie $\mathcal{B}=(e_1,\ldots,e_p)$ de vecteurs de $E$ est une base, tout dépend si la dimension de $E$ est connue.
+
+\rubrique{Si $\dim E$ n'est pas connue :} on peut montrer que $\mathcal{B}$ est libre et génératrice, ou bien utiliser la caractérisation des bases par l'écriture unique :
+\begin{enumerate}
+\item soit $x\in E$ arbitraire ; on cherche des scalaires $(\lambda_1,\ldots,\lambda_p)$ tels que $\lambda_1e_1+\lambda_2e_2+\cdots+\lambda_pe_p=x$ ;
+\item on traduit cette égalité vectorielle sous la forme d'un système linéaire ;
+\item on montre qu'il admet une unique solution.
+\end{enumerate}
+Ainsi, tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de $e_1,\ldots,e_p$. Par conséquent, $\mathcal{B}$ est une base de $E$ et $\dim E=p$.
+
+\rubrique{Si $n=\dim E$ est connue :} on utilise la caractérisation des bases (théorème~\ref{e:R47}) :
+\begin{enumerate}
+\item on vérifie que $\mathcal{B}$ a exactement $n$ vecteurs (si $p\ne n$, $\mathcal{B}$ n'est pas une base de $E$) ;
+\item on montre, au choix, que $\mathcal{B}$ est libre ou que $\mathcal{B}$ est génératrice.
+\end{enumerate}
+Ainsi, $\mathcal{B}$ est libre maximale ou génératrice minimale : c'est donc une base de $E$.
+\end{methode}
+
+% [R54]
+\begin{methode}{$n$ vecteurs de $\R^n$ et matrice inversible}{R54}
+\seraccrocheA{I.C.2}
+\Pour montrer que $n$ vecteurs de $\R^n$ forment une base de $\R^n$, il suffit de montrer que la matrice $A$ constituée des composantes de ces vecteurs (chaque vecteur formant une colonne de $A$) est inversible.
+
+\rubrique{Application :} les vecteurs
+\[v_1=\begin{pmatrix}1\\0\\0\\\vdots\\0\end{pmatrix},\quad v_2=\begin{pmatrix}1\\2\\0\\\vdots\\0\end{pmatrix},\quad\ldots,\quad v_n=\begin{pmatrix}1\\2\\3\\\vdots\\n\end{pmatrix}\]
+forment une base de $\R^n$. En effet, la matrice de leurs composantes
+\[A=\begin{pmatrix}1&1&\cdots&1\\0&2&\cdots&2\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&n\end{pmatrix}\]
+est triangulaire supérieure, et ses coefficients diagonaux $1,2,\ldots,n$ sont non nuls : elle est donc inversible. \etapeajoutee
+\end{methode}
+
+% [R56]
+\begin{methode}{Calculer la dimension d'un espace vectoriel}{R56}
+\seraccrocheA{I.C.3}
+\Pour calculer la dimension d'un espace vectoriel $E$, la méthode la plus directe est d'utiliser le théorème de la dimension : cela revient à compter le nombre de vecteurs d'une de ses bases. On trouve une base de $E$ (une famille à la fois libre et génératrice) : son cardinal donne la dimension de $E$. Le théorème~\ref{e:R24} assure que, même si l'on choisissait une base différente, les deux bases auraient le même nombre d'éléments.
+
+\rubrique{Par des opérations} (formules annoncées ici, démontrées dans les parties II et III) :
+\begin{itemize}
+\item si $E$ est un produit cartésien : $\dim(E_1\times E_2)=\dim E_1+\dim E_2$ (théorème~\ref{e:R81}) ;
+\item si $E$ est une somme directe : $\dim(E_1\oplus E_2)=\dim E_1+\dim E_2$ (théorème~\ref{e:R90}) ;
+\item si $E$ est une intersection : $\dim(E_1\cap E_2)=\dim E_1+\dim E_2-\dim(E_1+E_2)$ (théorème~\ref{e:R100}).
+\end{itemize}
+
+\rubrique{Le plus souvent :}
+\begin{itemize}
+\item on détermine une base $\mathcal{B}$ de $E$ ; alors $\dim E$ est égale au nombre de vecteurs de $\mathcal{B}$ ;
+\item on construit un isomorphisme entre $E$ et un espace vectoriel de référence $F$, et on conclut que $E$ est de dimension finie et que $\dim E=\dim F$ (théorème~\ref{e:R110}).
+\end{itemize}
+\end{methode}
+
+% [R57]
+\begin{methode}{Trouver une base d'un espace défini par des équations}{R57}
+\seraccrocheA{I.C.3}
+\Pour trouver une base d'un espace vectoriel $E$ donné par des équations :
+\begin{enumerate}
+\item considérer un vecteur $x$ ;
+\item résoudre les équations relativement au vecteur $x$ : il s'agit d'un système linéaire que l'on résout à l'aide du pivot de Gauss ; les variables principales s'expriment en fonction des variables libres (paramètres) ;
+\item exprimer le vecteur $x$ comme combinaison linéaire d'une famille $\mathcal{B}$ de vecteurs en faisant intervenir les paramètres.
+\end{enumerate}
+Ainsi, tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de vecteurs de $\mathcal{B}$ : c'est une base de $E$.
+\end{methode}

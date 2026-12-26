@@ -1,0 +1,197 @@
+\partieannexe{I}{Dimension d'un espace vectoriel}
+
+% [R11]
+\preuve{Proposition~\ref{e:R11}}{R11}
+Soit $\mathcal{L}$ une sous-famille libre de $\mathcal{G}$. Notons $\Omega$ l'ensemble des sous-familles libres de $\mathcal{G}$ contenant $\mathcal{L}$. Il s'agit de montrer qu'il existe une famille $\mathcal{A}\in\Omega$ telle que $\mathcal{A}$ soit une base de $E$.
+\begin{itemize}
+\item L'ensemble $\Gamma=\{\operatorname{Card}\mathcal{A}\mid\mathcal{A}\in\Omega\}$ est une partie de $\N$, non vide (car $\operatorname{Card}\mathcal{L}\in\Gamma$) et majorée (par $\operatorname{Card}\mathcal{G}$). Par suite, $\Gamma$ admet un plus grand élément, que nous notons $p$.
+\item Soit $\mathcal{A}\in\Omega$ telle que $\operatorname{Card}\mathcal{A}=p$. Montrons que $\mathcal{A}$ est génératrice de $E$. Pour cela, puisque $\mathcal{G}$ est génératrice, il suffit de montrer que tout vecteur de $\mathcal{G}$ appartient à $\operatorname{Vect}(\mathcal{A})$. Soit $x\in\mathcal{G}$. En adjoignant le vecteur $x$ à la famille $\mathcal{A}$, on obtient une sous-famille de $\mathcal{G}$ contenant $\mathcal{L}$ et de cardinal $p+1$ ; par définition de $p$, cette famille est liée. La famille $\mathcal{A}$ étant libre, on a donc $x\in\operatorname{Vect}(\mathcal{A})$. D'où le caractère générateur de $\mathcal{A}$.
+\item La famille $\mathcal{A}$ appartenant à $\Omega$, elle est de plus libre, donc est une base de $E$. D'où le résultat.
+\end{itemize}
+\finpreuve
+
+% [R12]
+\preuve{Théorème~\ref{e:R12}}{R12}
+
+\textbf{Première preuve.}
+Soit $\mathcal{L}$ une famille libre. Puisque $E$ est de dimension finie, on dispose d'une famille génératrice finie $\mathcal{G}$. Notons $\mathcal{G}'$ la famille finie obtenue en adjoignant les éléments de $\mathcal{L}$ à ceux de $\mathcal{G}$. Alors $\mathcal{G}'$ est une sur-famille de $\mathcal{G}$, donc est génératrice de $E$, et contient $\mathcal{L}$. D'après la proposition~\ref{e:R11}, la famille $\mathcal{L}$ peut être complétée en une base de $E$ (à l'aide d'éléments de $\mathcal{G}'$).
+
+% [R16]
+\textbf{Deuxième preuve.}
+On sait qu'il existe une famille génératrice finie de $E$ : notons-la $\mathcal{G}$. On applique le théorème~\ref{e:R15} avec cette famille $\mathcal{L}$ et cette famille $\mathcal{G}$.
+\finpreuve
+
+% [R13]
+\preuve{Théorème~\ref{e:R13}}{R13}
+
+\textbf{Première preuve.}
+Soit $\mathcal{G}$ une famille génératrice finie de $E$. En utilisant la proposition~\ref{e:R11}, on peut compléter la famille vide (qui est une sous-famille libre de $\mathcal{G}$) en une base de $E$ à l'aide d'éléments de $\mathcal{G}$ ; on obtient ainsi une base de $E$ constituée d'éléments de $\mathcal{G}$.
+
+% [R16]
+\textbf{Deuxième preuve.}
+On applique le théorème~\ref{e:R15} avec $\mathcal{L}=\varnothing$ et la famille $\mathcal{G}$ de l'énoncé.
+\finpreuve
+
+% [R14]
+\preuve{Corollaire~\ref{e:R14}}{R14}
+
+\textbf{Première preuve.}
+Par définition, tout $\K$-espace vectoriel de dimension finie possède une famille génératrice finie ; le théorème de la base extraite (théorème~\ref{e:R13}) nous assure alors qu'on peut en extraire une base finie.
+
+% [R16]
+\textbf{Deuxième preuve.}
+On applique le théorème~\ref{e:R15} avec $\mathcal{L}=\varnothing$ et $\mathcal{G}$ une famille génératrice finie de $E$.
+\finpreuve
+
+% [R15]
+\preuve{Théorème~\ref{e:R15}}{R15}
+La démonstration est un algorithme.
+\begin{itemize}
+\item \emph{Étape 0.} Si $\mathcal{L}$ est une famille génératrice de $E$, on pose $\mathcal{F}=\varnothing$ et c'est fini puisque $\mathcal{L}$ est une famille génératrice et libre, donc une base. Sinon, on passe à l'étape suivante.
+\item \emph{Étape 1.} Comme $\mathcal{L}$ n'est pas une famille génératrice, il existe au moins un élément $g_1$ de $\mathcal{G}$ qui n'est pas combinaison linéaire des éléments de $\mathcal{L}$. (En effet, par l'absurde, si tous les éléments de $\mathcal{G}$ sont dans $\operatorname{Vect}(\mathcal{L})$, alors $\mathcal{L}$ serait aussi une famille génératrice.) On pose $\mathcal{L}_1=\mathcal{L}\cup(g_1)$. Alors la famille $\mathcal{L}_1$ vérifie les propriétés suivantes :
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal{L}\subsetneq\mathcal{L}_1\subset E$ : la famille $\mathcal{L}_1$ est strictement plus grande que $\mathcal{L}$ ;
+\item $\mathcal{L}_1$ est une famille libre. (En effet, si $\mathcal{L}_1$ n'était pas une famille libre, alors une combinaison linéaire nulle impliquerait que $g_1\in\operatorname{Vect}(\mathcal{L})$.)
+\end{enumerate}
+On recommence le même raisonnement à partir de $\mathcal{L}_1$ : si $\mathcal{L}_1$ est une famille génératrice de $E$, alors on pose $\mathcal{F}=(g_1)$ et on s'arrête. Sinon, on passe à l'étape suivante.
+\item \emph{Étape 2.} Il existe au moins un élément $g_2$ de $\mathcal{G}$ qui n'est pas combinaison linéaire des éléments de $\mathcal{L}_1$. Alors la famille $\mathcal{L}_2=\mathcal{L}_1\cup(g_2)=\mathcal{L}\cup(g_1,g_2)$ est strictement plus grande que $\mathcal{L}_1$ et est encore une famille libre. Si $\mathcal{L}_2$ est une famille génératrice, on pose $\mathcal{F}=(g_1,g_2)$ et c'est fini. Sinon, on passe à l'étape d'après.
+\end{itemize}
+L'algorithme consiste donc à construire une suite, strictement croissante pour l'inclusion, de familles libres où, si $\mathcal{L}_{k-1}$ n'engendre pas $E$, alors $\mathcal{L}_k$ est construite à partir de $\mathcal{L}_{k-1}$ en lui ajoutant un vecteur $g_k$ de $\mathcal{G}$, de sorte que $\mathcal{L}_k=\mathcal{L}_{k-1}\cup(g_k)$ reste une famille libre.
+
+\emph{L'algorithme se termine.} Comme la famille $\mathcal{G}$ est finie, le processus s'arrête en moins d'étapes qu'il y a d'éléments dans $\mathcal{G}$. Comme $\mathcal{G}$ est une famille génératrice, dans le pire des cas on peut être amené à prendre $\mathcal{F}=\mathcal{G}$.
+
+\emph{L'algorithme est correct.} Lorsque l'algorithme s'arrête, disons à l'étape $s$, on a $\mathcal{L}_s=\mathcal{L}\cup\mathcal{F}$ où $\mathcal{F}=(g_1,\ldots,g_s)$. Par construction, $\mathcal{L}_s$ est une famille finie, libre et aussi génératrice (car c'est la condition d'arrêt). Donc $\mathcal{L}\cup\mathcal{F}$ est une base de $E$.
+\finpreuve
+
+% [R19]
+\preuve{Lemme~\ref{e:R19}}{R19}
+
+\textbf{Première preuve.}
+Soit $H_n$ la propriété à démontrer. Procédons par récurrence sur $n\in\N$.
+\begin{itemize}
+\item $H_0$ est triviale ; en effet, si $E$ est un $\K$-espace vectoriel engendré par la famille vide, alors $E$ est l'espace nul, et donc la seule famille à un élément de $E$ est la famille $(0_E)$, qui est liée.
+\item Soit $n\ge1$. Supposons $H_{n-1}$ et montrons $H_n$. Soit $E=\operatorname{Vect}(g_1,\ldots,g_n)$ un $\K$-espace vectoriel engendré par $n$ vecteurs. Soit également $\mathcal{F}=(x_0,\ldots,x_n)$ une famille de $n+1$ vecteurs de $E$. Montrons que $\mathcal{F}$ est liée. Pour $k\in\intn{0}{n}$, il existe $\alpha_k\in\K$ et $z_k\in\operatorname{Vect}(g_1,\ldots,g_{n-1})$ tels que
+\[x_k=z_k+\alpha_kg_n.\]
+Si tous les scalaires $\alpha_k$ sont nuls, alors $(x_1,\ldots,x_n)$ est une famille de $n$ vecteurs appartenant à $\operatorname{Vect}(g_1,\ldots,g_{n-1})$ ; elle est donc liée d'après $H_{n-1}$. A fortiori, la sur-famille $(x_0,\ldots,x_n)$ est liée.
+
+Sinon, l'un au moins des $\alpha_k$ est non nul. Quitte à permuter les vecteurs, on peut alors supposer $\alpha_0\ne0$. Si, pour tout $k\in\intn{1}{n}$, on pose $y_k=x_k-\dfrac{\alpha_k}{\alpha_0}x_0$, on a alors
+\[y_k=(z_k+\alpha_kg_n)-\frac{\alpha_k}{\alpha_0}(z_0+\alpha_0g_n)=z_k-\frac{\alpha_k}{\alpha_0}z_0.\]
+Par suite, $(y_1,\ldots,y_n)$ est une famille de $n$ vecteurs appartenant à $\operatorname{Vect}(g_1,\ldots,g_{n-1})$. D'après $H_{n-1}$, cette famille est liée ; il existe donc des scalaires $\lambda_1,\ldots,\lambda_n$ non tous nuls tels que
+\[\sum_{k=1}^{n}\lambda_ky_k=0_E.\]
+En posant alors $\lambda_0=-\displaystyle\sum_{j=1}^{n}\frac{\alpha_j\lambda_j}{\alpha_0}$, on a $\displaystyle\sum_{k=0}^{n}\lambda_kx_k=0_E$. Cela prouve le caractère lié de la famille $(x_0,\ldots,x_n)$, puisqu'au moins l'un des $n$ derniers scalaires de la famille $(\lambda_0,\ldots,\lambda_n)$ est non nul.
+\end{itemize}
+Cela prouve $H_n$ et termine la récurrence.
+
+% [R20]
+\textbf{Deuxième preuve.}
+On démontre par récurrence que, pour tout $n\ge1$, la propriété suivante est vraie : « Dans un espace vectoriel engendré par $n$ vecteurs, toute famille ayant $n+1$ éléments est liée. »
+
+\emph{Initialisation.} Soit $E$ un espace vectoriel engendré par un vecteur noté $g_1$, et soit $(v_1,v_2)$ une famille de $E$ ayant deux éléments. Les vecteurs $v_1$ et $v_2$ peuvent s'écrire comme combinaisons linéaires du vecteur $g_1$ ; autrement dit, il existe des scalaires $\alpha_1,\alpha_2$ tels que $v_1=\alpha_1g_1$ et $v_2=\alpha_2g_1$, ce qui donne la relation $\alpha_2v_1-\alpha_1v_2=0_E$. En supposant $v_2$ non nul (sinon il est évident que $(v_1,v_2)$ est liée), le scalaire $\alpha_2$ est donc non nul. On a trouvé une combinaison linéaire nulle des vecteurs $v_1,v_2$, avec des coefficients non tous nuls. Donc la famille $(v_1,v_2)$ est liée.
+
+\emph{Hérédité.} On démontre que si la propriété est vraie au rang $n-1$ ($n\ge2$), alors elle est vraie au rang $n$. Soit $E$ un espace vectoriel engendré par $n$ vecteurs notés $g_1,g_2,\ldots,g_n$, et soit $(v_1,v_2,\ldots,v_n,v_{n+1})$ une famille de $E$ ayant $n+1$ éléments. Tout vecteur $v_j$, pour $j\in\intn{1}{n+1}$, est combinaison linéaire de $g_1,g_2,\ldots,g_n$, donc il existe des scalaires $\alpha_1^j,\alpha_2^j,\ldots,\alpha_n^j$ tels que
+\[v_j=\alpha_1^jg_1+\alpha_2^jg_2+\cdots+\alpha_n^jg_n.\]
+On utilise ici deux indices pour les scalaires ($j$ n'est pas un exposant) : l'indice $j$ indique qu'il s'agit de la décomposition du vecteur $v_j$, et l'indice $i$ de $\alpha_i^j$ indique à quel vecteur de la famille génératrice est associé ce coefficient. En particulier, pour $j=n+1$,
+\[v_{n+1}=\alpha_1^{n+1}g_1+\alpha_2^{n+1}g_2+\cdots+\alpha_n^{n+1}g_n.\]
+Si $v_{n+1}$ est nul, c'est terminé, la famille est liée ; sinon, au moins un des coefficients $\alpha_i^{n+1}$ est non nul. On suppose, pour alléger l'écriture, que $\alpha_n^{n+1}$ est non nul (sinon il suffit de changer l'ordre des vecteurs). On construit une nouvelle famille de $n$ vecteurs de $E$ de telle sorte que ces vecteurs appartiennent au sous-espace engendré par $(g_1,g_2,\ldots,g_{n-1})$. Pour $j\in\intn{1}{n}$, on définit $w_j$ par
+\[w_j=\alpha_n^{n+1}v_j-\alpha_n^jv_{n+1}=\sum_{k=1}^{n}\left(\alpha_n^{n+1}\alpha_k^j-\alpha_n^j\alpha_k^{n+1}\right)g_k.\]
+Le coefficient de $g_n$ est nul. Donc $w_j$ est bien combinaison linéaire de $g_1,g_2,\ldots,g_{n-1}$. On a $n$ vecteurs qui appartiennent à un espace vectoriel engendré par $n-1$ vecteurs ; on peut appliquer l'hypothèse de récurrence : la famille $(w_1,w_2,\ldots,w_n)$ est liée. Par conséquent, il existe des scalaires non tous nuls $\lambda_1,\lambda_2,\ldots,\lambda_n$ tels que
+\[\lambda_1w_1+\lambda_2w_2+\cdots+\lambda_nw_n=0_E.\]
+En remplaçant les $w_j$ par leur expression en fonction des vecteurs $v_i$, on obtient
+\[\alpha_n^{n+1}\lambda_1v_1+\alpha_n^{n+1}\lambda_2v_2+\cdots+\alpha_n^{n+1}\lambda_nv_n-\left(\lambda_1\alpha_n^1+\cdots+\lambda_n\alpha_n^n\right)v_{n+1}=0_E.\]
+Le coefficient $\alpha_n^{n+1}$ a été supposé non nul et au moins un des scalaires $\lambda_1,\ldots,\lambda_n$ est non nul ; on a donc une combinaison linéaire nulle des vecteurs $v_1,\ldots,v_n,v_{n+1}$ avec des coefficients qui ne sont pas tous nuls, ce qui prouve que ces vecteurs forment une famille liée.
+
+La démonstration par récurrence est ainsi achevée.
+\finpreuve
+
+% [R21]
+\preuve{Lemme~\ref{e:R21}}{R21}
+Posons $n=\operatorname{Card}\mathcal{G}$ et raisonnons par l'absurde : supposons que $\mathcal{L}$ contienne au moins $n+1$ vecteurs. Une sous-famille de $n+1$ vecteurs de $\mathcal{L}$ est une famille de cardinal $n+1$ d'un espace engendré par $n$ vecteurs ; elle est donc liée d'après le lemme~\ref{e:R19}. C'est impossible, car une sous-famille d'une famille libre est libre. Ainsi $\operatorname{Card}\mathcal{L}\le n=\operatorname{Card}\mathcal{G}$. \etapeajoutee
+\finpreuve
+
+% [R22]
+\preuve{Proposition~\ref{e:R22}}{R22}
+Supposons que
+\[v_1=\begin{pmatrix}v_{11}\\v_{21}\\\vdots\\v_{n1}\end{pmatrix},\quad v_2=\begin{pmatrix}v_{12}\\v_{22}\\\vdots\\v_{n2}\end{pmatrix},\quad\ldots,\quad v_p=\begin{pmatrix}v_{1p}\\v_{2p}\\\vdots\\v_{np}\end{pmatrix}.\]
+L'équation $x_1v_1+x_2v_2+\cdots+x_pv_p=0$ donne alors le système
+\[\left\{\begin{aligned}
+v_{11}x_1+v_{12}x_2+\cdots+v_{1p}x_p&=0\\
+v_{21}x_1+v_{22}x_2+\cdots+v_{2p}x_p&=0\\
+&\ \,\vdots\\
+v_{n1}x_1+v_{n2}x_2+\cdots+v_{np}x_p&=0.
+\end{aligned}\right.\]
+C'est un système homogène de $n$ équations à $p$ inconnues. Lorsque $p>n$, ce système a des solutions non triviales (voir l'étude des systèmes linéaires), ce qui montre que la famille $\mathcal{F}$ est une famille liée.
+\finpreuve
+
+% [R23]
+\preuve{Corollaire~\ref{e:R23}}{R23}
+L'espace $E$ est de dimension finie : il possède une famille génératrice finie $\mathcal{G}$. Si $\mathcal{F}$ est une famille infinie d'éléments de $E$, alors on peut en extraire une sous-famille finie de cardinal $\operatorname{Card}\mathcal{G}+1$. D'après le lemme~\ref{e:R19}, cette sous-famille est liée ; la famille $\mathcal{F}$ est donc liée aussi. Ainsi toute famille libre de $E$ est finie ; en particulier, toute base de $E$ est finie.
+\finpreuve
+
+% [R24]
+\preuve{Théorème~\ref{e:R24}}{R24}
+
+\textbf{Première preuve.}
+On suppose $E$ de dimension finie.
+\begin{itemize}
+\item Prouvons que toute base de $E$ est finie. L'espace $E$ possède une famille génératrice finie $\mathcal{G}$. Si $\mathcal{F}$ est une famille infinie d'éléments de $E$, alors on peut en extraire une sous-famille finie de cardinal $\operatorname{Card}\mathcal{G}+1$. D'après le lemme~\ref{e:R19}, cette sous-famille est liée ; la famille $\mathcal{F}$ est donc liée aussi, donc n'est pas une base de $E$.
+\item Prouvons maintenant que toutes les bases de $E$ ont même cardinal. Soit $\mathcal{B}_1$ et $\mathcal{B}_2$ deux bases de $E$. Puisque $\mathcal{B}_2$ est génératrice de $E$, tout élément de $\mathcal{B}_1$ en est combinaison linéaire. Comme $\mathcal{B}_1$ est libre, le lemme~\ref{e:R19} assure que $\operatorname{Card}\mathcal{B}_1\le\operatorname{Card}\mathcal{B}_2$. Vu les rôles symétriques joués par ces deux bases, on a l'inégalité inverse et donc l'égalité.
+\end{itemize}
+
+% [R25]
+\textbf{Deuxième preuve.}
+Soit $n$ le cardinal d'une base de $E$. Si $\mathcal{B}$ est une base quelconque de $E$, alors $\mathcal{B}$ est à la fois une famille libre et génératrice. D'après la proposition~\ref{e:R40} (dans sa deuxième preuve, qui ne repose que sur le lemme~\ref{e:R21}), elle possède donc à la fois au plus $n$ éléments et au moins $n$ éléments, donc exactement $n$ éléments.
+\finpreuve
+
+% [R39]
+\preuve{Proposition~\ref{e:R39}}{R39}
+
+(i)$\Rightarrow$(ii) Supposons $E$ de dimension infinie et construisons par récurrence une suite $(x_n)_{n\in\N}$ libre.
+\begin{itemize}
+\item Puisque $E$ n'est pas de dimension finie, il n'est pas réduit à $\{0_E\}$ et l'on peut y trouver un élément $x_0$ non nul. Ainsi $(x_0)$ est libre.
+\item Supposons construite une famille libre $(x_0,\ldots,x_k)$. Comme $E$ n'est pas de dimension finie, $(x_0,\ldots,x_k)$ n'est pas une famille génératrice de $E$. Il existe donc un $x_{k+1}\in E$ tel que $x_{k+1}\notin\operatorname{Vect}(x_0,\ldots,x_k)$. Par suite, $(x_0,\ldots,x_{k+1})$ est libre.
+\end{itemize}
+La suite $(x_n)_{n\in\N}$ ainsi construite est libre puisque, pour tout $k\in\N$, la famille $(x_0,\ldots,x_k)$ est libre.
+
+(ii)$\Rightarrow$(iii) Immédiat.
+
+(iii)$\Rightarrow$(i) Par contraposée. Si $E$ est de dimension finie, alors en notant $n=\dim E$, toute famille d'éléments de $E$ contenant strictement plus de $n$ éléments est liée (proposition~\ref{e:R40}).
+\finpreuve
+
+% [R40]
+\preuve{Proposition~\ref{e:R40}}{R40}
+
+\textbf{Première preuve.}
+On sait que toute base de $E$ est de cardinal $n$. Par conséquent :
+\begin{itemize}
+\item toute famille libre est de cardinal au plus $n$, car on peut la compléter en une base (théorème de la base incomplète, théorème~\ref{e:R12}) ;
+\item toute famille génératrice de $E$ est de cardinal au moins $n$, car on peut en extraire une base (théorème de la base extraite, théorème~\ref{e:R13}).
+\end{itemize}
+
+% [R41]
+\textbf{Deuxième preuve.}
+Soit $\mathcal{B}$ une base de $E$ telle que $\operatorname{Card}\mathcal{B}=n$.
+\begin{itemize}
+\item On applique le lemme~\ref{e:R21} à la famille $\mathcal{B}$ considérée comme génératrice ; alors une famille libre $\mathcal{L}$ vérifie $\operatorname{Card}\mathcal{L}\le\operatorname{Card}\mathcal{B}=n$.
+\item On applique le lemme~\ref{e:R21} à la famille $\mathcal{B}$ considérée maintenant comme une famille libre ; alors une famille génératrice $\mathcal{G}$ vérifie $n=\operatorname{Card}\mathcal{B}\le\operatorname{Card}\mathcal{G}$.
+\end{itemize}
+\finpreuve
+
+% [R47]
+\preuve{Théorème~\ref{e:R47}}{R47}
+
+\textbf{Première preuve.}
+Les implications (i)$\Rightarrow$(ii) et (i)$\Rightarrow$(iii) sont immédiates.
+
+(ii)$\Rightarrow$(i) Supposons (ii). Comme $\mathcal{B}$ est une famille libre finie d'éléments de $E$, on peut, par le théorème de la base incomplète (théorème~\ref{e:R12}), la compléter en une base $\mathcal{B}'$ de $E$. Comme $\dim E=n$, on a $\operatorname{Card}\mathcal{B}'=n$. Ainsi, $\mathcal{B}$ et $\mathcal{B}'$ ont même cardinal. Comme l'une est une sous-famille de l'autre, on a donc nécessairement $\mathcal{B}=\mathcal{B}'$ ; en particulier, $\mathcal{B}$ est une base de $E$.
+
+(iii)$\Rightarrow$(i) Supposons (iii). Puisque $\mathcal{B}$ est une famille génératrice finie de $E$, on peut, grâce au théorème de la base extraite (théorème~\ref{e:R13}), en extraire une base $\mathcal{B}'$. Comme $\dim E=n$, on a $\operatorname{Card}\mathcal{B}'=n$. Ainsi, $\mathcal{B}$ et $\mathcal{B}'$ ont même cardinal. Comme l'une est une sous-famille de l'autre, on a donc nécessairement $\mathcal{B}=\mathcal{B}'$ ; en particulier, $\mathcal{B}$ est une base de $E$.
+
+% [R47]
+\textbf{Deuxième preuve.}
+Soit $\mathcal{F}=(v_1,\ldots,v_n)$ une famille de $n$ vecteurs de $E$.
+\begin{itemize}
+\item Les implications (i)$\Rightarrow$(ii) et (i)$\Rightarrow$(iii) découlent de la définition d'une base.
+\item Voici la preuve de (ii)$\Rightarrow$(i). Si $\mathcal{F}$ est une famille libre ayant $n$ éléments, alors par le théorème de la base incomplète (théorème~\ref{e:R12}) il existe une famille $\mathcal{F}'$ telle que $\mathcal{F}\cup\mathcal{F}'$ soit une base de $E$. D'une part, $\mathcal{F}\cup\mathcal{F}'$ est une base de $E$ qui est de dimension $n$, donc par le théorème~\ref{e:R24}, $\operatorname{Card}(\mathcal{F}\cup\mathcal{F}')=n$. Mais d'autre part, $\operatorname{Card}(\mathcal{F}\cup\mathcal{F}')=\operatorname{Card}\mathcal{F}+\operatorname{Card}\mathcal{F}'$ (par l'algorithme du théorème~\ref{e:R15}) et par hypothèse $\operatorname{Card}\mathcal{F}=n$. Donc $\operatorname{Card}\mathcal{F}'=0$, ce qui implique que $\mathcal{F}'=\varnothing$ et donc que $\mathcal{F}$ est déjà une base de $E$.
+\item Voici la preuve de (iii)$\Rightarrow$(i). Par hypothèse, $\mathcal{F}$ est cette fois une famille génératrice. Par le théorème de la base extraite (théorème~\ref{e:R13}), on peut extraire de cette famille une base $\mathcal{B}\subset\mathcal{F}$. Puis, par le théorème~\ref{e:R24}, $\operatorname{Card}\mathcal{B}=n$, donc $n=\operatorname{Card}\mathcal{B}\le\operatorname{Card}\mathcal{F}=n$. Donc $\mathcal{B}=\mathcal{F}$ et $\mathcal{F}$ est bien une base.
+\end{itemize}
+\finpreuve

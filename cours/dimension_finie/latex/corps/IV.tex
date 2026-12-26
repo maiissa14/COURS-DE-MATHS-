@@ -1,0 +1,213 @@
+\section{Formes linéaires et hyperplans en dimension finie}
+
+Cette partie étudie les formes linéaires et les hyperplans d'un espace vectoriel de dimension finie, puis les intersections d'hyperplans et la dualité.
+
+\subsection{Formes linéaires et bases}
+
+Dans cette sous-partie et les deux suivantes, sauf mention contraire, $E$ est un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}=(e_1,\ldots,e_n)$ est une base de $E$.
+
+\subsubsection{Formes linéaires coordonnées}
+
+% [R171]
+\begin{defn}{Formes linéaires coordonnées}{R171}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. On note $e_1^*,\ldots,e_n^*$ les \textbf{formes linéaires coordonnées} dans la base $\mathcal{B}$. Pour tout $i\in\intn{1}{n}$, la forme linéaire $e_i^*$ est définie par son comportement sur la base $\mathcal{B}$ :
+\[ e_i^*(e_i)=1 \qquad\text{et}\qquad \forall j\in\intn{1}{n}\setminus\{i\},\quad e_i^*(e_j)=0. \]
+\end{defn}
+
+% [R172]
+\begin{prop}{Base des formes linéaires coordonnées}{R172}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. La famille $(e_1^*,\ldots,e_n^*)$ est une base de $\mathcal{L}(E,\K)$.
+\end{prop}
+% [R172]
+\principe{La famille a pour cardinal $n=\dim\mathcal{L}(E,\K)$ : il suffit donc de montrer qu'elle est libre, en évaluant une relation linéaire nulle en chaque vecteur $e_j$.}
+\renvoipreuve{R172}
+
+\subsubsection{Expression d'une forme linéaire dans une base}
+
+% [R173]
+\begin{propriete}{Expression d'une forme linéaire dans une base}{R173}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$. Conséquence de la proposition~\ref{e:R172} : toute forme linéaire $\varphi\in\mathcal{L}(E,\K)$ s'écrit de manière unique
+\[ \varphi=\sum_{k=1}^{n} a_k e_k^* \qquad\text{avec}\quad (a_1,\ldots,a_n)\in\K^n. \]
+Pour tout vecteur $x\in E$ s'écrivant $x=\sum_{k=1}^{n}x_k e_k$, on a alors $\varphi(x)=\sum_{k=1}^{n}a_k x_k$ ; on parle de l'\textbf{expression de $\varphi$ dans la base $\mathcal{B}$}.
+\end{propriete}
+
+% [R174]
+\begin{encadre}{Mise en garde}
+L'expression d'une forme linéaire dans une base dépend évidemment de la base utilisée.
+\end{encadre}
+
+% [R175]
+\renvoiexemple{R175}{Expression de $x_1+x_2$ dans la base $((1,1),(1,-1))$}
+
+\subsection{Hyperplans}
+
+\subsubsection{Dimension d'un hyperplan}
+
+% [R176]
+\begin{prop}{Dimension d'un hyperplan}{R176}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $H$ un sous-espace vectoriel de $E$. Alors $H$ est un \textbf{hyperplan} (vectoriel) de $E$ si, et seulement si, $\dim H=\dim E-1$.
+\end{prop}
+% [R176]
+\principe{Un hyperplan est un sous-espace possédant un supplémentaire de dimension $1$ ; en dimension finie, tout sous-espace possède un supplémentaire et la dimension d'une somme directe est la somme des dimensions.}
+\renvoipreuve{R176}
+
+% [R176]
+\begin{encadre}{Vocabulaire}
+Dans un $\K$-espace vectoriel $E$ de dimension $n$ $(n\geq 2)$, tout sous-espace vectoriel de $E$ de dimension $1$ est appelé \textbf{droite vectorielle} de $E$ et tout sous-espace vectoriel de $E$ de dimension $2$ est appelé \textbf{plan vectoriel} de $E$. Tout sous-espace vectoriel de $E$ de dimension $n-1$ est appelé \textbf{hyperplan} de $E$.
+\end{encadre}
+
+% [R177]
+\renvoiexemple{R177}{Hyperplans en dimension $2$ et en dimension $3$}
+% [R178]
+\renvoiexemple{R178}{Deux hyperplans obtenus pour une raison de dimension}
+% [R179]
+\renvoiexemple{R179}{Dimension de deux noyaux de formes linéaires non nulles}
+
+\subsubsection{Équations d'un hyperplan}
+
+% [R180]
+\begin{corol}{Équation d'un hyperplan}{R180}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}$ une base de $E$. Une partie $H$ de $E$ est un hyperplan de $E$ si, et seulement s'il existe une famille $(a_1,\ldots,a_n)\in\K^n$ de scalaires non tous nuls telle que
+\[ \forall x\in E,\qquad \Big(x\in H\iff \sum_{i=1}^{n}a_i x_i=0\Big), \]
+où $(x_1,\ldots,x_n)$ désigne la liste des coordonnées de $x$ dans la base $\mathcal{B}$.
+\end{corol}
+% [R180]
+\principe{Un hyperplan est le noyau d'une forme linéaire non nulle ; on écrit cette forme linéaire dans la base $\mathcal{B}$.}
+\renvoipreuve{R180}
+
+% [R181]
+\begin{defn}{Équation d'un hyperplan dans une base}{R181}
+Avec les notations du corollaire~\ref{e:R180}, la relation $\sum_{i=1}^{n}a_i x_i=0$ est appelée \textbf{équation de $H$ dans la base $\mathcal{B}$}.
+\end{defn}
+
+% [R182]
+\renvoiexemple{R182}{Équation d'une droite vectorielle en dimension $2$}
+% [R183]
+\renvoiexemple{R183}{Équation d'un plan vectoriel en dimension $3$}
+
+% [R184]
+\begin{prop}{Comparaison des équations d'un hyperplan}{R184}
+\begin{enumerate}
+\item Soient $E$ un $\K$-espace vectoriel, $H$ un hyperplan de $E$ et $\varphi,\psi$ deux formes linéaires non nulles de $E$ dont $H$ est le noyau. Alors il existe $\lambda\in\K^*$ tel que $\psi=\lambda\varphi$.
+\item Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$, $\mathcal{B}$ une base de $E$, $(a_1,\ldots,a_n)\in\K^n\setminus\{0\}$ et $(b_1,\ldots,b_n)\in\K^n\setminus\{0\}$. Les hyperplans d'équations respectives, dans la base $\mathcal{B}$,
+\[ \sum_{i=1}^{n}a_i x_i=0 \qquad\text{et}\qquad \sum_{i=1}^{n}b_i x_i=0 \]
+sont égaux si, et seulement si,
+\[ \exists\lambda\in\K^*,\qquad (b_1,\ldots,b_n)=\lambda(a_1,\ldots,a_n). \]
+\end{enumerate}
+Autrement dit, deux hyperplans sont égaux si, et seulement si, leurs équations dans une même base sont proportionnelles.
+\end{prop}
+% [R184]
+\principe{Première preuve : deux formes linéaires non nulles définissent le même hyperplan si, et seulement si, elles sont proportionnelles, et $(a_1,\ldots,a_n)$, $(b_1,\ldots,b_n)$ sont leurs coordonnées dans $(e_1^*,\ldots,e_n^*)$. Deuxième preuve (assertion 1, sans dimension finie) : on écrit $E=H\oplus\operatorname{Vect}(v)$ et on montre que $\varphi(v)\psi-\psi(v)\varphi$ est nulle.}
+\renvoipreuve{R184}
+
+% [R186]
+\begin{encadre}{Remarque}
+Tout hyperplan possède une et une seule « vraie » équation : toutes ses équations sont multiples les unes des autres.
+\end{encadre}
+% [R186]
+\renvoiexemple{R186}{Deux équations d'un même plan}
+
+\subsection{Intersections d'hyperplans}
+
+\subsubsection{Dimension minimale d'une intersection}
+
+% [R187]
+\begin{prop}{Dimension d'une intersection d'hyperplans : minoration}{R187}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$, $m\in\N^*$ et $H_1,\ldots,H_m$ des hyperplans de $E$. Alors $\bigcap_{i=1}^{m}H_i$ est un sous-espace vectoriel de $E$ et
+\[ \dim\Big(\bigcap_{i=1}^{m}H_i\Big)\geq \dim E-m. \]
+\end{prop}
+% [R187]
+\principe{On écrit $H_i=\operatorname{Ker}\varphi_i$, puis on applique le théorème du rang à l'application $x\mapsto(\varphi_1(x),\ldots,\varphi_m(x))$, à valeurs dans $\K^m$.}
+\renvoipreuve{R187}
+
+% [R188]
+\renvoiexemple{R188}{Intersection de noyaux de formes linéaires, éventuellement nulles}
+
+% [R189]
+\begin{encadre}{Remarque}
+Dans un système linéaire homogène à $m$ équations (non nulles) et $n$ inconnues, chacune des $m$ équations apparaît comme équation d'un hyperplan de $\R^n$. Ainsi, l'ensemble des solutions du système est l'intersection de $m$ hyperplans de $\R^n$. La proposition~\ref{e:R187} assure que le sous-espace vectoriel des solutions d'un tel système est de dimension au moins $n-m$.
+\end{encadre}
+
+% [R190]
+\begin{encadre}{Remarque}
+Dans $\R^3$, nous savons bien qu'une équation scalaire décrit un plan et que deux telles équations, pour peu qu'elles ne soient pas multiples l'une de l'autre, décrivent une droite. L'idée générale est que, dans un système linéaire, chaque équation occasionne potentiellement la perte d'une dimension par rapport au nombre total d'inconnues. Potentiellement seulement, parce que certaines équations peuvent être redondantes et ne pas compter vraiment dans le système.
+\end{encadre}
+% [R190]
+\renvoiexemple{R190}{Une équation redondante}
+
+\subsubsection{Sous-espace vectoriel défini par des équations}
+
+% [R191]
+\begin{prop}{Sous-espace vectoriel défini par des équations}{R191}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $m\in\N^*$. Si $F$ est un sous-espace vectoriel de $E$ avec $\dim F=n-m$, alors il existe $m$ hyperplans $H_1,\ldots,H_m$ de $E$ tels que
+\[ F=\bigcap_{i=1}^{m}H_i. \]
+\end{prop}
+% [R191]
+\principe{On part d'une base de $F$, qu'on complète en une base de $E$ ; $F$ est alors l'intersection des noyaux de $m$ formes linéaires coordonnées.}
+\renvoipreuve{R191}
+
+\subsection{Dualité}
+
+\subsubsection{Dual et bidual}
+
+% [R192]
+\begin{defn}{Dual et bidual}{R192}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. L'espace $E^*=\mathcal{L}(E,\K)$ est appelé le \textbf{dual} de $E$. Le dual de $E^*$, concrètement $\mathcal{L}\big(\mathcal{L}(E,\K),\K\big)$, est appelé le \textbf{bidual} de $E$ et noté $E^{**}$.
+\end{defn}
+
+% [R193]
+\begin{encadre}{Remarque}
+La dualité est une branche de l'algèbre linéaire hors programme dont l'objet est d'approfondir le lien qui unit $E$ à $E^*$.
+\end{encadre}
+
+% [R194]
+\begin{thm}{Isomorphisme de $E$ sur son bidual}{R194}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Pour tout $x\in E$, on note $\mathrm{ev}_x$ l'application $\varphi\mapsto\varphi(x)$ définie sur $E^*$. Alors l'application $x\mapsto\mathrm{ev}_x$ est un isomorphisme de $E$ sur $E^{**}$.
+\end{thm}
+% [R194]
+\principe{Les deux espaces ont la même dimension ; il suffit donc de montrer que l'application est linéaire, puis injective en construisant, pour $x\neq 0_E$, une forme linéaire qui ne s'annule pas en $x$.}
+\renvoipreuve{R194}
+
+\subsubsection{Base antéduale}
+
+% [R195]
+\begin{thm}{Base antéduale}{R195}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Pour toute base $\mathcal{F}$ de $E^*$, il existe une et une seule base $\mathcal{B}$ de $E$ dont $\mathcal{F}$ est la base duale, c'est-à-dire pour laquelle $\mathcal{F}=\mathcal{B}^*$. On l'appelle la \textbf{base antéduale} de $\mathcal{F}$.
+\end{thm}
+% [R195]
+\principe{On traduit la condition $\mathcal{F}=\mathcal{B}^*$, à l'aide de l'isomorphisme $x\mapsto\mathrm{ev}_x$, en une condition portant sur la base duale de $\mathcal{F}$.}
+\renvoipreuve{R195}
+
+% [R196]
+\renvoiexemple{R196}{Formes $P\mapsto P(x_i)$ et polynômes de Lagrange}
+
+\subsubsection{Anté-orthogonal}
+
+% [R197]
+\begin{thm}{Anté-orthogonal et sa dimension}{R197}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $A$ un sous-espace vectoriel de $E^*$. L'ensemble
+\[ A^{\circ}=\{x\in E\mid \forall\varphi\in A,\ \varphi(x)=0\}=\bigcap_{\varphi\in A}\operatorname{Ker}\varphi \]
+est un sous-espace vectoriel de $E$, appelé l'\textbf{anté-orthogonal} de $A$. En outre,
+\[ \dim A+\dim A^{\circ}=\dim E. \]
+\end{thm}
+% [R197]
+\principe{On complète une base de $A$ en une base de $E^*$, on prend sa base antéduale $(e_1,\ldots,e_n)$, et on identifie $A^{\circ}$ à un sous-espace engendré par des vecteurs de cette base.}
+\renvoipreuve{R197}
+
+\subsubsection{Dimension exacte d'une intersection d'hyperplans}
+
+% [R198]
+\begin{thm}{Dimension d'une intersection d'hyperplans}{R198}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq 1$, $m\in\N^*$ et $\varphi_1,\ldots,\varphi_m\in E^*$. Alors
+\[ \dim\big(\operatorname{Ker}\varphi_1\cap\cdots\cap\operatorname{Ker}\varphi_m\big)=n-\operatorname{rg}(\varphi_1,\ldots,\varphi_m). \]
+\end{thm}
+% [R198]
+\principe{L'intersection des noyaux est l'anté-orthogonal de $\operatorname{Vect}(\varphi_1,\ldots,\varphi_m)$ ; on applique alors le théorème~\ref{e:R197}.}
+\renvoipreuve{R198}
+
+% [R199]
+\begin{encadre}{Remarque}
+Dans un système linéaire, une équation peut être supprimée quand la contrainte qu'elle exprime est déjà portée par les autres équations. Le théorème~\ref{e:R198} précise que la redondance des équations associées aux formes linéaires $\varphi_1,\ldots,\varphi_m$ se mesure en termes de rang de la famille $(\varphi_1,\ldots,\varphi_m)$ dans le dual $E^*$. En particulier, dire que les équations sont non redondantes, c'est dire que la famille $(\varphi_1,\ldots,\varphi_m)$ est libre.
+
+Finalement, pour savoir ce qui se passe géométriquement quand on intersecte des hyperplans de $E$, on a associé à chacun d'eux une forme linéaire de $E$, c'est-à-dire un vecteur d'un autre espace vectoriel, le dual $E^*$. Les hyperplans sont en quelque sorte des vecteurs, mais dans le dual. L'idée selon laquelle des hyperplans intersectés sont redondants les uns par rapport aux autres restait floue tant qu'on la formulait dans $E$ ; elle devient claire quand on la formule dans $E^*$ en termes de rang.
+\end{encadre}

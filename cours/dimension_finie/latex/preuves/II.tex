@@ -1,0 +1,217 @@
+\partieannexe{II}{Sous-espaces vectoriels en dimension finie}
+
+% [R65]
+\preuve{Théorème~\ref{e:R65}}{R65}
+\textbf{Première preuve.}
+
+Toute famille libre de $F$ est aussi une famille libre de $E$, donc admet au plus $n$ éléments. Considérons-en une de cardinal maximal noté $p\leqslant n$ ; notons-la $(x_1,\ldots,x_p)$.
+
+Pour tout élément $x$ de $F$, la famille $(x_1,\ldots,x_p,x)$ possède $p+1$ éléments ; elle n'est donc pas libre par définition de $p$. Par liberté de $(x_1,\ldots,x_p)$, on a alors $x\in\operatorname{Vect}(x_1,\ldots,x_p)$. Par suite, la famille libre $(x_1,\ldots,x_p)$ est génératrice de $F$ ; il s'agit donc d'une base de $F$. Cela prouve que $F$ est de dimension finie et que $\dim F=p\leqslant n$.
+
+Prouvons maintenant que $F=E$ si, et seulement si, $p=n$.
+\begin{itemize}
+\item Si $E=F$, alors ils ont même dimension, c'est-à-dire $n=p$.
+\item Réciproquement, supposons $n=p$. Une base $(x_1,\ldots,x_n)$ de $F$ est alors une famille libre de $E$ possédant $n$ vecteurs. Il s'agit donc d'une base de $E$, puisque $E$ est de dimension $n$. Par suite, les espaces vectoriels $E$ et $F$ admettent $(x_1,\ldots,x_n)$ comme base commune et sont donc égaux.
+\end{itemize}
+
+% [R65]
+\textbf{Deuxième preuve.}
+
+Soit $E$ un espace vectoriel de dimension $n$ et $F$ un sous-espace vectoriel de $E$. Si $F=\{0_E\}$, il n'y a rien à montrer. On suppose donc $F\neq\{0_E\}$ et soit $v$ un élément non nul de $F$. La famille $(v)$ est une famille libre de $F$, donc $F$ contient des familles libres. Toute famille libre d'éléments de $F$ étant une famille libre d'éléments de $E$, comme $E$ est de dimension $n$, toutes les familles libres de $F$ ont au plus $n$ éléments.
+
+On considère l'ensemble $A$ des entiers $k$ tels qu'il existe une famille libre de $F$ ayant $k$ éléments :
+\[A=\{k\in\N\mid\text{il existe une famille libre }(v_1,\ldots,v_k)\text{ d'éléments de }F\}.\]
+Cet ensemble $A$ est non vide (car $1\in A$) ; $A$ est une partie bornée de $\N$ (puisque tout élément de $A$ est majoré par $n$), donc $A$ admet un maximum. Notons $p$ ce maximum et soit $(v_1,\ldots,v_p)$ une famille libre de $F$ ayant $p$ éléments.
+
+Montrons que $(v_1,\ldots,v_p)$ est aussi génératrice de $F$. Par l'absurde, s'il existe un élément $w$ de $F$ qui n'est pas dans $\operatorname{Vect}(v_1,\ldots,v_p)$, alors la famille $(v_1,\ldots,v_p,w)$ ne peut pas être libre (sinon $p$ ne serait pas le maximum de $A$). La famille $(v_1,\ldots,v_p,w)$ est donc liée, mais alors la relation de dépendance linéaire implique que $w\in\operatorname{Vect}(v_1,\ldots,v_p)$, ce qui est une contradiction.
+
+Conclusion : $(v_1,\ldots,v_p)$ est une famille libre et génératrice, donc est une base de $F$. On a ainsi démontré simultanément que :
+\begin{itemize}
+\item $F$ est de dimension finie (puisque $(v_1,\ldots,v_p)$ est une base de $F$) ;
+\item $\dim F=p$, donc $\dim F\leqslant\dim E$ (puisque toute famille libre de $F$ a au plus $n$ éléments) ;
+\item lorsque $p=n$, la famille $(v_1,\ldots,v_p)$, qui est une base de $F$, est aussi une base de $E$ (car c'est alors une famille libre de $E$ ayant exactement $n$ éléments). Tout élément de $E$ s'écrit comme combinaison linéaire de $v_1,\ldots,v_p$, d'où $E=F$.
+\end{itemize}
+\finpreuve
+
+% [R75]
+\preuve{Propriété~\ref{e:R75}}{R75}
+\textbf{Première preuve.}
+
+Comme la famille $\mathcal{F}$ est génératrice de l'espace vectoriel $\operatorname{Vect}\mathcal{F}$, on a
+\[\dim\operatorname{Vect}\mathcal{F}\leqslant p,\qquad\text{c'est-à-dire}\qquad\operatorname{rg}\mathcal{F}\leqslant p,\]
+avec égalité si, et seulement si, la famille $\mathcal{F}$ est libre.
+
+% [R75]
+\textbf{Deuxième preuve} (de l'inégalité).
+
+Par définition, $\mathcal{F}$ est une famille génératrice de $\operatorname{Vect}\mathcal{F}$, et d'une famille génératrice on peut toujours extraire une base (théorème~\ref{e:R13}). On a donc $\operatorname{rg}\mathcal{F}\leqslant p$.
+\finpreuve
+
+% [R76]
+\preuve{Propriété~\ref{e:R76}}{R76}
+Comme l'ensemble $\operatorname{Vect}\mathcal{F}$ est un sous-espace vectoriel de $E$, on a $\dim\operatorname{Vect}\mathcal{F}\leqslant\dim E$, c'est-à-dire $\operatorname{rg}\mathcal{F}\leqslant\dim E$. Avec la propriété~\ref{e:R75}, on obtient $\operatorname{rg}\mathcal{F}\leqslant\min(p,\dim E)$.
+\finpreuve
+
+% [R78]
+\preuve{Théorème~\ref{e:R78}}{R78}
+(i) C'est le cas d'égalité de la propriété~\ref{e:R75}.
+
+(ii) Posons $V=\operatorname{Vect}(u_1,\ldots,u_p)$, qui est un sous-espace vectoriel de $E$. La famille $(u_1,\ldots,u_p)$ est génératrice de $E$ si, et seulement si, $V=E$. D'après le théorème~\ref{e:R65}, $V=E$ si, et seulement si, $\dim V=\dim E$, c'est-à-dire $\operatorname{rg}(u_1,\ldots,u_p)=\dim E$. \etapeajoutee
+\finpreuve
+
+% [R79]
+\preuve{Théorème~\ref{e:R79}}{R79}
+Soit $(u_1,\ldots,u_p)$ une famille de vecteurs de $E$. Il suffit de montrer que chaque opération conserve le sous-espace engendré. Quitte à changer l'ordre, on fait porter les opérations (ii), (iii) et (iv) sur $u_1$.
+\begin{enumerate}
+\item[(i)] Changer l'ordre des vecteurs ne change pas l'ensemble des combinaisons linéaires de ces vecteurs.
+\item[(ii)] Soit $\lambda\in\K$ non nul. On a $\lambda u_1\in\operatorname{Vect}(u_1,\ldots,u_p)$ et $u_1=\lambda^{-1}(\lambda u_1)\in\operatorname{Vect}(\lambda u_1,u_2,\ldots,u_p)$. Donc $\operatorname{Vect}(\lambda u_1,u_2,\ldots,u_p)=\operatorname{Vect}(u_1,\ldots,u_p)$.
+\item[(iii)] Soit $v=u_1+\sum_{i=2}^{p}\alpha_iu_i$ avec $\alpha_2,\ldots,\alpha_p\in\K$. On a $v\in\operatorname{Vect}(u_1,\ldots,u_p)$ et $u_1=v-\sum_{i=2}^{p}\alpha_iu_i\in\operatorname{Vect}(v,u_2,\ldots,u_p)$. Donc $\operatorname{Vect}(v,u_2,\ldots,u_p)=\operatorname{Vect}(u_1,\ldots,u_p)$.
+\item[(iv)] Si $u_1$ est combinaison linéaire de $u_2,\ldots,u_p$ (c'est en particulier le cas si $u_1=0_E$), alors $u_1\in\operatorname{Vect}(u_2,\ldots,u_p)$, donc $\operatorname{Vect}(u_1,\ldots,u_p)=\operatorname{Vect}(u_2,\ldots,u_p)$.
+\end{enumerate}
+Dans chaque cas, le sous-espace engendré est inchangé, donc sa dimension, c'est-à-dire le rang, aussi. \etapeajoutee
+\finpreuve
+
+% [R81]
+\preuve{Proposition~\ref{e:R81}}{R81}
+Posons $n=\dim E$ et $p=\dim F$. Soit $(e_i)_{1\leqslant i\leqslant n}$ une base de $E$ et $(f_i)_{1\leqslant i\leqslant p}$ une base de $F$. Montrons que la famille
+\[\mathcal{G}=\big((e_1,0),(e_2,0),\ldots,(e_n,0),(0,f_1),(0,f_2),\ldots,(0,f_p)\big)\]
+est une base de $E\times F$. Commençons par remarquer que si $\lambda_1,\ldots,\lambda_n,\mu_1,\ldots,\mu_p$ sont des scalaires, alors, par les propriétés de calcul dans l'espace produit $E\times F$, on a
+\[\Big(\sum_{i=1}^{n}\lambda_ie_i,\sum_{i=1}^{p}\mu_if_i\Big)=\sum_{i=1}^{n}\lambda_i(e_i,0)+\sum_{i=1}^{p}\mu_i(0,f_i).\qquad(\star)\]
+
+Montrons que $\mathcal{G}$ engendre $E\times F$. Si $(x,y)\in E\times F$, alors les vecteurs $x$ et $y$ se décomposent dans les bases respectives $(e_i)_{1\leqslant i\leqslant n}$ et $(f_i)_{1\leqslant i\leqslant p}$ sous la forme
+\[x=\sum_{i=1}^{n}\lambda_ie_i\qquad\text{et}\qquad y=\sum_{i=1}^{p}\mu_if_i.\]
+Alors la relation $(\star)$ entraîne que $(x,y)$ est combinaison linéaire des vecteurs de la famille $\mathcal{G}$. D'où le caractère générateur de la famille $\mathcal{G}$.
+
+Montrons que $\mathcal{G}$ est libre. Soit $\lambda_1,\ldots,\lambda_n,\mu_1,\ldots,\mu_p$ des scalaires tels que
+\[\sum_{i=1}^{n}\lambda_i(e_i,0)+\sum_{i=1}^{p}\mu_i(0,f_i)=0.\]
+Alors la relation $(\star)$ donne $\sum_{i=1}^{n}\lambda_ie_i=0$ et $\sum_{i=1}^{p}\mu_if_i=0$, puis, par liberté des familles $(e_i)_{1\leqslant i\leqslant n}$ et $(f_i)_{1\leqslant i\leqslant p}$, on obtient
+\[\forall i\in\intn{1}{n},\ \lambda_i=0\qquad\text{et}\qquad\forall i\in\intn{1}{p},\ \mu_i=0.\]
+D'où la liberté de $\mathcal{G}$.
+
+Par suite, $\mathcal{G}$ est une base de $E\times F$. On en déduit que $\dim(E\times F)=\operatorname{Card}\mathcal{G}=n+p$.
+\finpreuve
+
+% [R87]
+\preuve{Proposition~\ref{e:R87}}{R87}
+1. Les familles $(e_1,\ldots,e_p)$ et $(e_{p+1},\ldots,e_n)$, sous-familles d'une base, sont toutes deux libres et sont donc des bases des sous-espaces vectoriels de $E$ qu'elles engendrent. Montrons que $F$ et $G$ sont supplémentaires dans $E$.
+
+Montrons que $F+G=E$. Soit $x\in E$ ; montrons que $x\in F+G$. Écrivons $x$ dans la base $(e_1,\ldots,e_n)$ sous la forme $x=\sum_{i=1}^{n}\lambda_ie_i$. En posant $y=\sum_{i=1}^{p}\lambda_ie_i$ et $z=\sum_{i=p+1}^{n}\lambda_ie_i$, on a alors $x=y+z$, avec $y\in F$ et $z\in G$. D'où $x\in F+G$.
+
+Montrons que $F\cap G=\{0_E\}$. Soit $x\in F\cap G$. Notons $(\lambda_1,\ldots,\lambda_p)$ ses composantes dans la base $(e_1,\ldots,e_p)$ de $F$, et $(\mu_{p+1},\ldots,\mu_n)$ ses composantes dans la base $(e_{p+1},\ldots,e_n)$ de $G$. On a alors
+\[x=\sum_{i=1}^{p}\lambda_ie_i,\quad x=\sum_{i=p+1}^{n}\mu_ie_i\quad\text{et donc}\quad\sum_{i=1}^{p}\lambda_ie_i=\sum_{i=p+1}^{n}\mu_ie_i.\]
+En posant $\lambda_i=-\mu_i$ pour tout $i\in\intn{p+1}{n}$, on a alors $\sum_{i=1}^{n}\lambda_ie_i=0_E$. Comme la famille $(e_1,\ldots,e_n)$ est libre, on en déduit que tous les $\lambda_i$ sont nuls et donc $x=0_E$.
+
+Ainsi, on a démontré $E=F\oplus G$.
+
+2. Montrons que $\mathcal{B}=(f_1,\ldots,f_p,g_1,\ldots,g_q)$ est une base de $E$.
+
+\emph{Caractère générateur.} Soit $x\in E$. Comme $E=F\oplus G$, il existe $y\in F$ et $z\in G$ tels que $x=y+z$. Le vecteur $y$ est combinaison linéaire des éléments de $(f_1,\ldots,f_p)$, et $z$ de ceux de $(g_1,\ldots,g_q)$. Par suite, $x$ est combinaison linéaire des éléments de $\mathcal{B}$, qui est donc une famille génératrice de $E$.
+
+\emph{Liberté.} Soit $(\lambda_1,\ldots,\lambda_p)\in\K^p$ et $(\mu_1,\ldots,\mu_q)\in\K^q$ tels que
+\[\sum_{i=1}^{p}\lambda_if_i+\sum_{i=1}^{q}\mu_ig_i=0_E.\]
+Posons $y=\sum_{i=1}^{p}\lambda_if_i$ et $z=\sum_{i=1}^{q}\mu_ig_i$. On a alors $y+z=0_E$, avec $y\in F$ et $z\in G$. Puisque $F$ et $G$ sont en somme directe, on a donc $y=0_E$ et $z=0_E$, c'est-à-dire
+\[\sum_{i=1}^{p}\lambda_if_i=0_E\qquad\text{et}\qquad\sum_{i=1}^{q}\mu_ig_i=0_E.\]
+Chacune des familles $(f_1,\ldots,f_p)$ et $(g_1,\ldots,g_q)$ étant libre, on en déduit que tous les scalaires sont nuls. Ainsi la famille $\mathcal{B}$ est libre.
+
+Par suite, $\mathcal{B}$ est une base de $E$.
+\finpreuve
+
+% [R89]
+\preuve{Propriété~\ref{e:R89}}{R89}
+Soit $x\in\operatorname{Vect}(e_1,\ldots,e_k)\cap\operatorname{Vect}(e_{k+1},\ldots,e_m)$. Il existe des scalaires $\lambda_1,\ldots,\lambda_m$ tels que
+\[x=\sum_{i=1}^{k}\lambda_ie_i=\sum_{i=k+1}^{m}\lambda_ie_i,\qquad\text{d'où}\qquad\sum_{i=1}^{k}\lambda_ie_i-\sum_{i=k+1}^{m}\lambda_ie_i=0_E.\]
+Par liberté de $(e_1,\ldots,e_m)$, tous les $\lambda_i$ sont nuls, donc $x=0_E$. \etapeajoutee
+\finpreuve
+
+% [R90]
+\preuve{Proposition~\ref{e:R90}}{R90}
+Notons $p=\dim F$ et $q=\dim G$. Considérons $(f_1,\ldots,f_p)$ une base de $F$, et $(g_1,\ldots,g_q)$ une base de $G$.
+
+Il est clair que la famille finie $(f_1,\ldots,f_p,g_1,\ldots,g_q)$ est génératrice de $F+G$, ce qui assure que $F+G$ est de dimension finie.
+
+Supposons $F$ et $G$ en somme directe. Alors $F$ et $G$ sont supplémentaires dans $F\oplus G$, et la famille $(f_1,\ldots,f_p,g_1,\ldots,g_q)$ est une base de $F\oplus G$ (proposition~\ref{e:R87}). Par suite, on a $\dim(F\oplus G)=p+q=\dim F+\dim G$.
+\finpreuve
+
+% [R91]
+\preuve{Corollaire~\ref{e:R91}}{R91}
+On raisonne par récurrence sur le nombre $p$ de sous-espaces. Pour $p=2$, c'est la proposition~\ref{e:R90}.
+
+Soit $p\geqslant 2$ tel que le résultat soit vrai pour $p$ sous-espaces, et supposons $E=F_1\oplus\cdots\oplus F_{p+1}$. Posons $H=F_1+\cdots+F_p$. Tout vecteur de $E$ se décompose de manière unique selon $F_1,\ldots,F_{p+1}$ : la somme $F_1+\cdots+F_p$ est donc directe, et si $x\in H\cap F_{p+1}$, les deux décompositions $x=x+0_E$ (avec $x\in H$) et $x=0_E+x$ (avec $x\in F_{p+1}$) coïncident, donc $x=0_E$. Ainsi $E=H\oplus F_{p+1}$ et $H=F_1\oplus\cdots\oplus F_p$.
+
+D'après la proposition~\ref{e:R90} et l'hypothèse de récurrence appliquée à $H$, qui est de dimension finie (théorème~\ref{e:R65}),
+\[\dim E=\dim H+\dim F_{p+1}=\dim F_1+\cdots+\dim F_p+\dim F_{p+1}.\]
+\etapeajoutee
+\finpreuve
+
+% [R92]
+\preuve{Proposition~\ref{e:R92}}{R92}
+Soit $E$ de dimension finie et $F$ un sous-espace vectoriel de $E$.
+
+On sait que $F$ est de dimension finie (théorème~\ref{e:R65}). Posons $p=\dim F$ et considérons $(e_1,\ldots,e_p)$ une base de $F$. C'est en particulier une famille libre de $E$.
+
+Complétons-la en une base $\mathcal{B}$ de $E$ de la forme $\mathcal{B}=(e_1,\ldots,e_p,e_{p+1},\ldots,e_n)$ (théorème~\ref{e:R12}). D'après le premier point de la proposition~\ref{e:R87}, $G=\operatorname{Vect}(e_{p+1},\ldots,e_n)$ est un supplémentaire de $F$.
+\finpreuve
+
+% [R100]
+\preuve{Théorème~\ref{e:R100}}{R100}
+\textbf{Première preuve.}
+
+Soit $S$ un supplémentaire de $F\cap G$ dans $G$ ; montrons que $F$ et $S$ sont supplémentaires dans $F+G$.
+
+Tout d'abord, $F$ et $S$ sont bien des sous-espaces vectoriels de $F+G$.
+
+Montrons que $F\cap S=\{0_E\}$. Soit $x\in F\cap S$. Par définition de $S$, on a $S\subset G$, donc $x$, en plus d'être dans $F$ et dans $S$, est aussi dans $G$. On a ainsi $x\in(F\cap G)\cap S$, donc $x=0_E$ puisque $F\cap G$ et $S$ sont en somme directe.
+
+Montrons que $F+S=F+G$. Soit $x\in F+G$. Écrivons $x=f+g$ avec $(f,g)\in F\times G$. Puisque $(F\cap G)\oplus S=G$, on peut écrire $g=g_1+g_2$ avec $g_1\in F\cap G$ et $g_2\in S$. Alors on a
+\[x=\underbrace{f+g_1}_{\in F}+\underbrace{g_2}_{\in S}\qquad\text{d'où}\qquad x\in F+S.\]
+
+Cela prouve que $F$ et $S$ sont supplémentaires dans $F+G$. Il en résulte que
+\[\dim(F+G)=\dim F+\dim S.\]
+Or, $S$ étant un supplémentaire de $F\cap G$ dans $G$, on a $\dim G=\dim(F\cap G)+\dim S$. En remplaçant $\dim S$ par $\dim G-\dim(F\cap G)$ dans la relation précédente, on peut conclure :
+\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G).\]
+
+% [R101]
+\textbf{Deuxième preuve.}
+
+Nous allons partir d'une base $\mathcal{B}_{F\cap G}=(u_1,\ldots,u_p)$ de $F\cap G$. On commence par compléter $\mathcal{B}_{F\cap G}$ en une base $\mathcal{B}_F=(u_1,\ldots,u_p,v_{p+1},\ldots,v_q)$ de $F$. On complète ensuite $\mathcal{B}_{F\cap G}$ en une base $\mathcal{B}_G=(u_1,\ldots,u_p,w_{p+1},\ldots,w_r)$ de $G$.
+
+Nous allons maintenant montrer que la famille
+\[(u_1,\ldots,u_p,v_{p+1},\ldots,v_q,w_{p+1},\ldots,w_r)\]
+est une base de $F+G$. Il est tout d'abord clair que c'est une famille génératrice de $F+G$ (car $\mathcal{B}_F$ est une famille génératrice de $F$ et $\mathcal{B}_G$ est une famille génératrice de $G$).
+
+Montrons que cette famille est libre. Soit une combinaison linéaire nulle :
+\[\sum_{i=1}^{p}\alpha_iu_i+\sum_{j=p+1}^{q}\beta_jv_j+\sum_{k=p+1}^{r}\gamma_kw_k=0_E.\qquad(1)\]
+On pose $u=\sum_{i=1}^{p}\alpha_iu_i$, $v=\sum_{j=p+1}^{q}\beta_jv_j$, $w=\sum_{k=p+1}^{r}\gamma_kw_k$. Alors, d'une part, $u+v\in F$ (car $\mathcal{B}_F$ est une base de $F$) ; mais comme l'équation (1) équivaut à $u+v+w=0_E$, on a $u+v=-w\in G$ (car $w\in G$). Maintenant $u+v\in F\cap G$ et aussi, bien sûr, $u\in F\cap G$, donc $v=\sum_{j=p+1}^{q}\beta_jv_j\in F\cap G$. Cela implique $\beta_j=0$ pour tout $j$ (car les $v_j$ complètent la base de $F\cap G$).
+
+La combinaison linéaire nulle (1) devient $\sum_{i=1}^{p}\alpha_iu_i+\sum_{k=p+1}^{r}\gamma_kw_k=0_E$. Or $\mathcal{B}_G$ est une base de $G$, donc $\alpha_i=0$ et $\gamma_k=0$ pour tous $i$, $k$. Ainsi $\mathcal{B}_{F+G}=(u_1,\ldots,u_p,v_{p+1},\ldots,v_q,w_{p+1},\ldots,w_r)$ est une base de $F+G$.
+
+Il ne reste plus qu'à compter le nombre de vecteurs de chaque base : $\dim(F\cap G)=\operatorname{Card}\mathcal{B}_{F\cap G}=p$, $\dim F=\operatorname{Card}\mathcal{B}_F=q$, $\dim G=\operatorname{Card}\mathcal{B}_G=r$, $\dim(F+G)=\operatorname{Card}\mathcal{B}_{F+G}=q+r-p$. Ce qui prouve bien
+\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G).\]
+\finpreuve
+
+% [R103]
+\preuve{Corollaire~\ref{e:R103}}{R103}
+Les sous-espaces $F$ et $G$ étant de dimension finie, on a, d'après la formule de Grassmann (théorème~\ref{e:R100}) :
+\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G).\]
+L'inégalité souhaitée vient du fait que $\dim(F\cap G)\geqslant 0$. Il y a égalité si, et seulement si, $\dim(F\cap G)=0$, c'est-à-dire $F\cap G=\{0_E\}$.
+\finpreuve
+
+% [R106]
+\preuve{Théorème~\ref{e:R106}}{R106}
+L'assertion (i) entraîne immédiatement (ii) et (iii) d'après ce que l'on a vu sur les dimensions de deux sous-espaces vectoriels supplémentaires (corollaire~\ref{e:R94}).
+
+(ii) $\Rightarrow$ (i). Supposons (ii), c'est-à-dire $F\cap G=\{0_E\}$ et $\dim E=\dim F+\dim G$ ; alors on a
+\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G)=\dim E.\]
+Comme $F+G$ est un sous-espace de $E$, on en déduit $F+G=E$, et donc (i).
+
+(iii) $\Rightarrow$ (i). Supposons (iii), c'est-à-dire $F+G=E$ et $\dim E=\dim F+\dim G$ ; alors on a
+\[\dim(F\cap G)=\dim F+\dim G-\dim(F+G)=0,\]
+et donc $F\cap G=\{0_E\}$, ce qui entraîne (i).
+\finpreuve
+
+% [R107]
+\preuve{Propriété~\ref{e:R107}}{R107}
+Supposons $E=F\oplus G$. D'après le deuxième point de la proposition~\ref{e:R87}, la famille obtenue en réunissant $\mathcal{B}'$ et $\mathcal{B}''$ est une base de $E$. Ses vecteurs sont donc deux à deux distincts, d'où $\mathcal{B}'\cap\mathcal{B}''=\varnothing$.
+
+Réciproquement, supposons que $\mathcal{B}'\cup\mathcal{B}''$ est une base de $E$ et que $\mathcal{B}'\cap\mathcal{B}''=\varnothing$. Cette base se fractionne en $\mathcal{B}'$ et $\mathcal{B}''$. D'après le premier point de la proposition~\ref{e:R87}, $\operatorname{Vect}\mathcal{B}'=F$ et $\operatorname{Vect}\mathcal{B}''=G$ sont supplémentaires dans $E$. \etapeajoutee
+\finpreuve

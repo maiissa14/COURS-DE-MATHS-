@@ -1,0 +1,246 @@
+\partieannexe{III}{Applications linéaires en dimension finie}
+
+% [R84]
+\preuve{Énoncé~\ref{e:R83}}{R83}
+Soient $E_1,\ldots,E_p$ des $\K$-espaces vectoriels de dimension finie. Montrons que $E_1\times\cdots\times E_p$ est de dimension finie et que
+\[\dim(E_1\times\cdots\times E_p)=\dim E_1+\cdots+\dim E_p.\]
+On procède par récurrence sur $p\in\N^*$.
+
+\textbf{Initialisation.} Pour $p=1$, il n'y a rien à démontrer. \etapeajoutee
+
+\textbf{Hérédité.} Soit $p\geqslant2$. On suppose le résultat vrai pour tout produit de $p-1$ espaces vectoriels de dimension finie. \etapeajoutee{} L'application
+\[\begin{array}{rcl}\varphi:E_1\times\cdots\times E_p&\longrightarrow&(E_1\times\cdots\times E_{p-1})\times E_p\\(x_1,\ldots,x_p)&\longmapsto&\bigl((x_1,\ldots,x_{p-1}),x_p\bigr)\end{array}\]
+est un isomorphisme d'espaces vectoriels : elle est linéaire, car les opérations se font composante par composante, et bijective, de réciproque $\bigl((x_1,\ldots,x_{p-1}),x_p\bigr)\mapsto(x_1,\ldots,x_p)$. \etapeajoutee
+
+Par hypothèse de récurrence, $E_1\times\cdots\times E_{p-1}$ est de dimension finie. La formule de la dimension d'un produit de deux espaces (énoncé~\ref{e:R81}) assure alors que $E_1\times\cdots\times E_p$ est de dimension finie et donne
+\[\dim(E_1\times\cdots\times E_p)=\dim(E_1\times\cdots\times E_{p-1})+\dim E_p=\dim E_1+\cdots+\dim E_p.\]
+\finpreuve
+
+% [R110]
+\preuve{Théorème~\ref{e:R110}}{R110}
+\textbf{Première preuve.}
+\begin{itemize}
+\item S'il existe un isomorphisme $f$ de $E$ sur $F$ et si $(e_i)_{1\leqslant i\leqslant n}$ est une base de $E$, alors la famille $(f(e_i))_{1\leqslant i\leqslant n}$ est une base de $F$, donc $F$ est de dimension finie $n$.
+\item Supposons $\dim E=\dim F=n$. Soient $(e_i)_{1\leqslant i\leqslant n}$ une base de $E$ et $(\varepsilon_i)_{1\leqslant i\leqslant n}$ une base de $F$. Il existe une (unique) application linéaire $f$ de $E$ dans $F$ telle que
+\[\forall i\in\intn{1}{n},\quad f(e_i)=\varepsilon_i.\]
+Comme $(f(e_i))_{1\leqslant i\leqslant n}$ est une base de $F$, l'application linéaire $f$ est un isomorphisme de $E$ sur $F$.
+\end{itemize}
+
+% [R111]
+\textbf{Deuxième preuve} (un isomorphisme conserve la dimension, par double inégalité). Soit $f:E\to F$ un isomorphisme. Si $E$ est de dimension finie, alors, comme $f$ est surjective, $F=\operatorname{Im}f$, donc $F$ est engendré par l'image d'une base de $E$. On a donc $F$ de dimension finie et $\dim F\leqslant\dim E$. De même, $f^{-1}:F\to E$ est un isomorphisme, donc $f^{-1}(F)=E$, ce qui prouve cette fois $\dim E\leqslant\dim F$. Si c'est $F$ qui est de dimension finie, on fait le même raisonnement avec $f^{-1}$.
+
+% [R112]
+\textbf{Troisième preuve} (deux espaces de même dimension sont isomorphes, en passant par $\K^n$). Soient $E$ et $F$ deux $\K$-espaces vectoriels de même dimension finie $n$. Nous allons montrer que $E$ est isomorphe à $\K^n$ ; $F$ le sera aussi par symétrie, et $E$ et $F$ seront alors isomorphes tout court. Donnons-nous une base $(e_1,\ldots,e_n)$ de $E$. L'application $(x_1,\ldots,x_n)\mapsto x_1e_1+\cdots+x_ne_n$ est un isomorphisme de $\K^n$ sur $E$ (propriété~\ref{e:R113}).
+\finpreuve
+
+% [R113]
+\preuve{Propriété~\ref{e:R113}}{R113}
+Notons $\varphi$ l'application $(x_1,\ldots,x_n)\mapsto x_1e_1+\cdots+x_ne_n$ de $\K^n$ dans $E$. Avec cette expression, $\varphi$ est l'unique application linéaire de $\K^n$ dans $E$ qui envoie la base canonique de $\K^n$ sur la famille $(e_1,\ldots,e_n)$.
+\begin{itemize}
+\item D'abord, $\varphi$ est surjective si et seulement si
+\[\forall x\in E,\quad\exists(x_1,\ldots,x_n)\in\K^n,\quad x=x_1e_1+\cdots+x_ne_n,\]
+c'est-à-dire si et seulement si la famille $(e_1,\ldots,e_n)$ engendre $E$.
+\item Ensuite, $\varphi$ est injective si et seulement si $\operatorname{Ker}\varphi=\{(0,\ldots,0)\}$, c'est-à-dire si et seulement si
+\[\forall(x_1,\ldots,x_n)\in\K^n,\quad x_1e_1+\cdots+x_ne_n=0_E\implies x_1=\cdots=x_n=0,\]
+c'est-à-dire si et seulement si la famille $(e_1,\ldots,e_n)$ est libre.
+\end{itemize}
+Comme $\mathcal B=(e_1,\ldots,e_n)$ est une base de $E$, $\varphi$ est un isomorphisme.
+\finpreuve
+
+% [R114]
+\preuve{Corollaire~\ref{e:R114}}{R114}
+Donnons-nous une base $(e_1,\ldots,e_n)$ de $E$. L'application $(x_1,\ldots,x_n)\mapsto x_1e_1+\cdots+x_ne_n$ est un isomorphisme de $\K^n$ sur $E$.
+\finpreuve
+
+% [R120]
+\preuve{Théorème~\ref{e:R120}}{R120}
+Dans la suite, on note $p=\dim E$ et $n=\dim F$. L'application
+\[\varphi:f\longmapsto\bigl(f(e_1),\ldots,f(e_p)\bigr)\]
+est clairement linéaire de $\mathcal L(E,F)$ dans $F^p$, et elle est bijective d'après la caractérisation d'une application linéaire par l'image d'une base :
+\[\forall(y_1,\ldots,y_p)\in F^p,\quad\exists!f\in\mathcal L(E,F),\quad\varphi(f)=(y_1,\ldots,y_p).\]
+Ainsi, $\varphi$ est un isomorphisme de $\mathcal L(E,F)$ sur $F^p$. Or $F^p$ est de dimension finie car $F$ l'est, donc $\mathcal L(E,F)$ est lui aussi de dimension finie par isomorphisme et
+\[\dim\mathcal L(E,F)=\dim F^p=p\times\dim F=\dim E\times\dim F.\]
+Pour trouver une base de $\mathcal L(E,F)$, intéressons-nous maintenant à la base suivante de $F^p$, que $\varphi^{-1}$ va transformer en une base de $\mathcal L(E,F)$ :
+\[\begin{aligned}
+&\underbrace{(\varepsilon_1,0_F,\ldots),\ldots,(\varepsilon_n,0_F,\ldots)}_{\text{base de }F\times\{0_F\}^{p-1}},\ \underbrace{(0_F,\varepsilon_1,0_F,\ldots),\ldots,(0_F,\varepsilon_n,0_F,\ldots)}_{\text{base de }\{0_F\}\times F\times\{0_F\}^{p-2}},\ \ldots,\\
+&\underbrace{(\ldots,0_F,\varepsilon_1),\ldots,(\ldots,0_F,\varepsilon_n)}_{\text{base de }\{0_F\}^{p-1}\times F}.
+\end{aligned}\]
+Pour tous $i\in\intn{1}{p}$ et $j\in\intn{1}{n}$, $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)$ est l'unique application linéaire de $E$ dans $F$ qui envoie $e_1,\ldots,e_{i-1},e_{i+1},\ldots,e_p$ sur $0_E$ et $e_i$ sur $\varepsilon_j$ ; mais il se trouve que l'application linéaire $x\mapsto e_i^\star(x)\varepsilon_j$ fait la même chose, donc $\varphi^{-1}(\ldots,0_F,\varepsilon_j,0_F,\ldots)=e_i^\star\varepsilon_j$.
+\finpreuve
+
+% [R121]
+\preuve{Proposition~\ref{e:R121}}{R121}
+Il suffit de démontrer que tout élément de $\operatorname{Im}f$ est combinaison linéaire des vecteurs $f(e_i)$. Soit $y$ un élément quelconque de $\operatorname{Im}f$. Il existe donc un élément $x$ de $E$ tel que $y=f(x)$.
+
+Traitons le cas d'une base $(e_1,\ldots,e_n)$ de $E$ : il existe des scalaires $x_1,\ldots,x_n$ tels que $x=\sum_{i=1}^{n}x_ie_i$. En utilisant la linéarité de $f$, on en déduit que $y=f(x)=\sum_{i=1}^{n}x_if(e_i)$.
+
+Pour une famille génératrice $(e_i)_{i\in I}$ quelconque de $E$, il existe de même une famille presque nulle de scalaires $(x_i)_{i\in I}$ telle que $x=\sum_{i\in I}x_ie_i$, et la linéarité de $f$ donne $y=\sum_{i\in I}x_if(e_i)$. \etapeajoutee
+\finpreuve
+
+% [R124]
+\preuve{Théorème~\ref{e:R124}}{R124}
+\begin{enumerate}
+\item Inclus dans $F$, $\operatorname{Im}f$ est de dimension finie et $\operatorname{rg}f=\dim\operatorname{Im}f\leqslant\dim F$, avec égalité si et seulement si $\operatorname{Im}f=F$, c'est-à-dire si et seulement si $f$ est surjective.
+\item Donnons-nous une base $(e_1,\ldots,e_n)$ de $E$. Alors $\operatorname{Im}f=\operatorname{Vect}\bigl(f(e_1),\ldots,f(e_n)\bigr)$, donc $\operatorname{Im}f$ est de dimension finie et $\operatorname{rg}f=\dim\operatorname{Im}f\leqslant n=\dim E$, avec égalité si et seulement si $\bigl(f(e_1),\ldots,f(e_n)\bigr)$ est libre, c'est-à-dire, puisque $(e_1,\ldots,e_n)$ est une base de $E$, si et seulement si $f$ est injective.
+\end{enumerate}
+\finpreuve
+
+% [R127]
+\preuve{Proposition~\ref{e:R127}}{R127}
+\textbf{Première preuve.} On a
+\[\operatorname{Im}(g\circ f)=g\bigl(f(E)\bigr)\subset g(F)=\operatorname{Im}g.\]
+\begin{itemize}
+\item Comme $\operatorname{Im}(g\circ f)\subset\operatorname{Im}g$, l'application $g\circ f$ est de rang fini et $\operatorname{rg}(g\circ f)\leqslant\operatorname{rg}g$.
+\item Comme $\operatorname{Im}(g\circ f)=g(f(E))=g(\operatorname{Im}f)$, on a
+\[\operatorname{rg}(g\circ f)=\dim g(\operatorname{Im}f)\leqslant\dim\operatorname{Im}f=\operatorname{rg}f,\]
+l'inégalité précédente provenant du fait que, si $(\varepsilon_1,\ldots,\varepsilon_r)$ est une base de $\operatorname{Im}f$, alors la famille $\bigl(g(\varepsilon_1),\ldots,g(\varepsilon_r)\bigr)$ est une famille génératrice de $g(\operatorname{Im}f)$.
+\end{itemize}
+
+% [R127]
+\textbf{Deuxième preuve}, lorsque $E$, $F$ et $G$ sont de dimension finie. D'une part,
+\[\operatorname{Im}(g\circ f)=\{g\circ f(x)\mid x\in E\}\subset\{g(y)\mid y\in F\}=\operatorname{Im}g,\]
+donc $\operatorname{rg}(g\circ f)\leqslant\operatorname{rg}g$. D'autre part,
+\[\operatorname{Im}(g\circ f)=\{g\circ f(x)\mid x\in E\}=\{g(y)\mid y\in\operatorname{Im}f\}=\operatorname{Im}g|_{\operatorname{Im}f},\]
+donc $\operatorname{rg}(g\circ f)=\operatorname{rg}\bigl(g|_{\operatorname{Im}f}\bigr)\leqslant\dim\operatorname{Im}f=\operatorname{rg}f$.
+\finpreuve
+
+% [R128]
+\preuve{Proposition~\ref{e:R128}}{R128}
+\textbf{Première preuve.} On a
+\[\operatorname{Im}(g\circ f)=\{g(f(x))\mid x\in E\}=\{g(y)\mid y\in\operatorname{Im}f\}=g(\operatorname{Im}f).\]
+\begin{itemize}
+\item Si $f$ est bijective, alors $\operatorname{Im}f=F$ et donc $\operatorname{Im}(g\circ f)=g(F)=\operatorname{Im}g$. D'où $\operatorname{rg}(g\circ f)=\operatorname{rg}g$.
+\item Si $g$ est bijective, alors $g$ induit un isomorphisme de $\operatorname{Im}f$ sur $g(\operatorname{Im}f)$. Ces deux sous-espaces vectoriels ont donc même dimension, d'où $\operatorname{rg}(g\circ f)=\operatorname{rg}f$.
+\end{itemize}
+
+% [R128]
+\textbf{Deuxième preuve}, lorsque $E$, $F$ et $G$ sont de dimension finie.
+\begin{itemize}
+\item Si $f$ est un isomorphisme, alors $\operatorname{Im}f=F$, donc $\operatorname{Im}(g\circ f)=\operatorname{Im}g$, donc $\operatorname{rg}(g\circ f)=\operatorname{rg}g$.
+\item Si $g$ est un isomorphisme, alors $g$ est injective, donc $g|_{\operatorname{Im}f}$ est un isomorphisme de $\operatorname{Im}f$ sur son image $\operatorname{Im}g|_{\operatorname{Im}f}=\operatorname{Im}(g\circ f)$, donc $\operatorname{rg}(g\circ f)=\operatorname{rg}f$.
+\end{itemize}
+\finpreuve
+
+% [R130]
+\preuve{Théorème~\ref{e:R130}}{R130}
+Comme, pour tout $x\in E$, on a $f(x)\in\operatorname{Im}f$, on peut considérer
+\[h:S\longrightarrow\operatorname{Im}f,\quad x\longmapsto f(x).\]
+L'application $h$ est évidemment linéaire puisque $f$ l'est ; montrons qu'elle est bijective.
+\begin{itemize}
+\item \textbf{Injectivité.} Le noyau de $h$ est
+\[\operatorname{Ker}h=\{x\in S\mid f(x)=0_F\}=S\cap\operatorname{Ker}f.\]
+Comme $S$ et $\operatorname{Ker}f$ sont en somme directe, on a $S\cap\operatorname{Ker}f=\{0_E\}$ ; par suite, $h$ est injective.
+\item \textbf{Surjectivité.} Soit $y\in\operatorname{Im}f$. Alors il existe $x\in E$ tel que $y=f(x)$. Puisque $E=S\oplus\operatorname{Ker}f$, il existe $(s,k)\in S\times\operatorname{Ker}f$ tel que $x=s+k$. On a alors
+\[y=f(x)=f(s)+\underbrace{f(k)}_{=0_F}=f(s).\]
+Puisque $s\in S$, il s'agit d'un antécédent de $y$ par $h$, ce qui montre la surjectivité de $h$.
+\end{itemize}
+Par suite, $h$ est un isomorphisme de $S$ sur $\operatorname{Im}f$.
+\finpreuve
+
+% [R132]
+\preuve{Théorème~\ref{e:R132}}{R132}
+\textbf{Première preuve.} Comme $E$ est de dimension finie, on peut considérer $S$ un supplémentaire de $\operatorname{Ker}f$ dans $E$. D'après la forme géométrique (théorème~\ref{e:R130}), les espaces vectoriels $S$ et $\operatorname{Im}f$ sont isomorphes. Comme $S$ est de dimension finie, $\operatorname{Im}f$ l'est aussi et $\dim\operatorname{Im}f=\dim S$. Par suite,
+\[\dim E=\dim S+\dim\operatorname{Ker}f=\dim\operatorname{Im}f+\dim\operatorname{Ker}f=\operatorname{rg}f+\dim\operatorname{Ker}f.\]
+
+% [R133]
+\textbf{Deuxième preuve}, par le théorème de la base incomplète.
+\begin{itemize}
+\item \textbf{Premier cas : $f$ est injective.} En désignant par $(e_1,\ldots,e_n)$ une base de $E$, la famille à $n$ éléments $\bigl(f(e_1),\ldots,f(e_n)\bigr)$ est une famille libre de $F$ (car $f$ est injective), donc une famille libre de $\operatorname{Im}f$. De plus, elle est génératrice de $\operatorname{Im}f$. Donc $\bigl(f(e_1),\ldots,f(e_n)\bigr)$ est une base de $\operatorname{Im}f$. Ainsi $\dim\operatorname{Im}f=n$, et comme $f$ est injective, $\dim\operatorname{Ker}f=0$ : le théorème du rang est vrai.
+\item \textbf{Deuxième cas : $f$ n'est pas injective.} Dans ce cas, le noyau de $f$ est un sous-espace de $E$ de dimension $p$ avec $1\leqslant p\leqslant n$. Soit $(\varepsilon_1,\ldots,\varepsilon_p)$ une base de $\operatorname{Ker}f$. D'après le théorème de la base incomplète (énoncé~\ref{e:R12}), il existe $n-p$ vecteurs $\varepsilon_{p+1},\ldots,\varepsilon_n$ de $E$ tels que $(\varepsilon_1,\ldots,\varepsilon_n)$ soit une base de $E$.
+
+Alors $\operatorname{Im}f$ est engendrée par les vecteurs $f(\varepsilon_1),\ldots,f(\varepsilon_n)$. Mais, comme pour tout $i\in\intn{1}{p}$ on a $f(\varepsilon_i)=0_F$, $\operatorname{Im}f$ est engendrée par les vecteurs $f(\varepsilon_{p+1}),\ldots,f(\varepsilon_n)$.
+
+Montrons que ces vecteurs forment une famille libre. Soient $\alpha_{p+1},\ldots,\alpha_n$ des scalaires tels que
+\[\alpha_{p+1}f(\varepsilon_{p+1})+\cdots+\alpha_nf(\varepsilon_n)=0_F.\]
+Puisque $f$ est linéaire, cette égalité équivaut à $f(\alpha_{p+1}\varepsilon_{p+1}+\cdots+\alpha_n\varepsilon_n)=0_F$, qui prouve que le vecteur $\alpha_{p+1}\varepsilon_{p+1}+\cdots+\alpha_n\varepsilon_n$ appartient au noyau de $f$. Il existe donc des scalaires $\lambda_1,\ldots,\lambda_p$ tels que
+\[\alpha_{p+1}\varepsilon_{p+1}+\cdots+\alpha_n\varepsilon_n=\lambda_1\varepsilon_1+\cdots+\lambda_p\varepsilon_p.\]
+Comme $(\varepsilon_1,\ldots,\varepsilon_n)$ est une base de $E$, les vecteurs $\varepsilon_1,\ldots,\varepsilon_n$ sont linéairement indépendants et par conséquent $\lambda_i=0$ pour tout $i\in\intn{1}{p}$, et $\alpha_i=0$ pour tout $i\in\intn{p+1}{n}$. Les vecteurs $f(\varepsilon_{p+1}),\ldots,f(\varepsilon_n)$ forment donc bien une base de $\operatorname{Im}f$. Ainsi $\operatorname{Im}f$ est de dimension $n-p$, ce qui achève la démonstration.
+\end{itemize}
+On remarquera le rôle essentiel joué par le théorème de la base incomplète dans cette démonstration.
+\finpreuve
+
+% [R144]
+\preuve{Théorème~\ref{e:R144}}{R144}
+\textbf{Première preuve.} Il suffit de montrer que « $f$ injective » et « $f$ surjective » sont équivalentes. D'après le théorème du rang et par égalité des dimensions de $E$ et de $F$, on a
+\[\operatorname{rg}f+\dim\operatorname{Ker}f=\dim E=\dim F.\qquad(\star)\]
+\begin{itemize}
+\item Si $f$ est injective, alors $\dim\operatorname{Ker}f=0$, et $(\star)$ donne $\operatorname{rg}f=\dim F$, c'est-à-dire $f$ surjective.
+\item Si $f$ est surjective, alors $\operatorname{rg}f=\dim F$, et $(\star)$ donne $\dim\operatorname{Ker}f=0$, c'est-à-dire $f$ injective.
+\end{itemize}
+
+% [R144]
+\textbf{Deuxième preuve.} D'après le théorème~\ref{e:R124}, $f$ est injective si et seulement si $\operatorname{rg}f=\dim E$, c'est-à-dire par hypothèse si et seulement si $\operatorname{rg}f=\dim F$, c'est-à-dire si et seulement si $f$ est surjective.
+\finpreuve
+
+% [R157]
+\preuve{Théorème~\ref{e:R157}}{R157}
+\textbf{Première preuve.} Les implications $(1)\implies(2)$ et $(1)\implies(3)$ sont immédiates.
+
+$(2)\implies(1)$. Supposons qu'il existe $g\in\mathcal L(E)$ tel que $g\circ f=\operatorname{Id}_E$ et montrons que $f$ est inversible. Puisque $f$ est un endomorphisme d'un $\K$-espace vectoriel de dimension finie, prouver son injectivité suffit. Soit $x\in\operatorname{Ker}f$. Alors, par linéarité de $g$, on a $(g\circ f)(x)=0_E$, donc $x=0_E$ puisque $g\circ f=\operatorname{Id}_E$. D'où l'injectivité de $f$.
+
+$(3)\implies(1)$. Supposons qu'il existe $g\in\mathcal L(E)$ tel que $f\circ g=\operatorname{Id}_E$ et montrons que $f$ est inversible. Puisque $f$ est un endomorphisme d'un $\K$-espace vectoriel de dimension finie, prouver sa surjectivité suffit. C'est le cas puisque, pour tout $x\in E$, on a $x=(f\circ g)(x)=f(g(x))$.
+
+% [R157]
+\textbf{Deuxième preuve.} Si $f\circ g=\operatorname{Id}_E$ pour un certain $g\in\mathcal L(E)$, nous savons que $f$ est surjective, et si $g\circ f=\operatorname{Id}_E$, que $f$ est injective. Le résultat découle donc du théorème~\ref{e:R144}.
+\finpreuve
+
+% [R160]
+\preuve{Proposition~\ref{e:R160}}{R160}
+Simple jeu d'écriture :
+\[\begin{aligned}
+g\circ f=0_{\mathcal L(E,G)}&\iff\forall x\in E,\ g(f(x))=0_G\\
+&\iff\forall y\in\operatorname{Im}f,\ g(y)=0_G\iff\operatorname{Im}f\subset\operatorname{Ker}g.
+\end{aligned}\]
+\finpreuve
+
+% [R162]
+\preuve{Proposition~\ref{e:R162}}{R162}
+Pour commencer, $\operatorname{Ker}g$ est stable par $f$ car, pour tout $x\in\operatorname{Ker}g$, $g(f(x))=f(g(x))=f(0_E)=0_E$, donc $f(x)\in\operatorname{Ker}g$.
+
+Ensuite, $\operatorname{Im}g$ est stable par $f$ car, pour tout $y\in\operatorname{Im}g$, $y=g(x)$ pour un certain $x\in E$, donc $f(y)=f(g(x))=g(f(x))\in\operatorname{Im}g$.
+\finpreuve
+
+% [R163]
+\preuve{Théorème~\ref{e:R163}}{R163}
+Soit $k\in\N$. Montrons que $\operatorname{Ker}f^k\subset\operatorname{Ker}f^{k+1}$. Pour tout $x\in\operatorname{Ker}f^k$, $f^{k+1}(x)=f(f^k(x))=f(0_E)=0_E$, donc $x\in\operatorname{Ker}f^{k+1}$. Montrons maintenant l'existence du rang $p$.
+\begin{itemize}
+\item Si $f$ est injectif, $f^2$ l'est aussi, donc $\operatorname{Ker}f=\operatorname{Ker}f^2=\{0_E\}$. Le plus petit entier cherché existe et vaut $1$.
+\item Supposons $f$ non injectif, c'est-à-dire $\dim\operatorname{Ker}f>0$. Comme toute partie non vide de $\N$ possède un plus petit élément, il nous suffit de montrer l'existence d'un entier $k\in\intn{1}{n}$ pour lequel $\operatorname{Ker}f^k=\operatorname{Ker}f^{k+1}$. Or, par l'absurde, si $\operatorname{Ker}f^k\neq\operatorname{Ker}f^{k+1}$ pour tout $k\in\intn{1}{n}$, alors, par croissance de la suite des noyaux itérés,
+\[0<\dim\operatorname{Ker}f<\dim\operatorname{Ker}f^2<\cdots<\dim\operatorname{Ker}f^{n+1},\]
+donc $\dim\operatorname{Ker}f^{n+1}\geqslant n+1>\dim E$ : contradiction.
+\end{itemize}
+Montrons enfin par récurrence que $\operatorname{Ker}f^k=\operatorname{Ker}f^p$ pour tout $k\geqslant p$, c'est-à-dire, par croissance, que $\operatorname{Ker}f^k\subset\operatorname{Ker}f^p$.
+
+\textbf{Initialisation.} $\operatorname{Ker}f^p\subset\operatorname{Ker}f^p$.
+
+\textbf{Hérédité.} Soit $k\geqslant p$. Si $\operatorname{Ker}f^k\subset\operatorname{Ker}f^p$, alors, pour tout $x\in\operatorname{Ker}f^{k+1}$, $f(x)\in\operatorname{Ker}f^k\subset\operatorname{Ker}f^p$ (hypothèse de récurrence), donc $f^{p+1}(x)=0_E$, c'est-à-dire $x\in\operatorname{Ker}f^{p+1}=\operatorname{Ker}f^p$. Cela montre bien que $\operatorname{Ker}f^{k+1}\subset\operatorname{Ker}f^p$.
+\finpreuve
+
+% [R165]
+\preuve{Théorème~\ref{e:R165}}{R165}
+Soit $k\in\N$. Montrons que $\operatorname{Im}f^{k+1}\subset\operatorname{Im}f^k$. Pour tout $y\in\operatorname{Im}f^{k+1}$, $y=f^{k+1}(x)$ pour un certain $x\in E$, donc $y=f^k(f(x))\in\operatorname{Im}f^k$.
+
+Ensuite, $\dim\operatorname{Im}f^k=\dim E-\dim\operatorname{Ker}f^k$ pour tout $k\in\N$ d'après le théorème du rang, donc la stationnarité après croissance stricte de $(\operatorname{Ker}f^k)_{k\in\N}$ se traduit en stationnarité après décroissance stricte sur $(\operatorname{Im}f^k)_{k\in\N}$.
+\finpreuve
+
+% [R167]
+\preuve{Théorème~\ref{e:R167}}{R167}
+D'après le théorème du rang, il suffit de montrer que $\operatorname{Ker}f^p$ et $\operatorname{Im}f^p$ sont en somme directe. Or, pour tout $x\in\operatorname{Ker}f^p\cap\operatorname{Im}f^p$, $x=f^p(t)$ pour un certain $t\in E$, donc $f^{2p}(t)=f^p(x)=0_E$, donc $t\in\operatorname{Ker}f^{2p}=\operatorname{Ker}f^p$ car $2p\geqslant p$, et enfin $x=f^p(t)=0_E$.
+
+Observons à présent que $f$ et $f^p$ commutent, donc $\operatorname{Im}f^p$ et $\operatorname{Ker}f^p$ sont stables par $f$ (proposition~\ref{e:R162}). Ainsi, $f|_{\operatorname{Ker}f^p}$ et $f|_{\operatorname{Im}f^p}$ sont des endomorphismes.
+
+Ensuite, pour tout $x\in\operatorname{Ker}f^p$, $\bigl(f|_{\operatorname{Ker}f^p}\bigr)^p(x)=f^p(x)=0_E$, donc $f|_{\operatorname{Ker}f^p}$ est nilpotent.
+
+Enfin,
+\[\operatorname{Ker}f|_{\operatorname{Im}f^p}=\operatorname{Im}f^p\cap\operatorname{Ker}f\subset\operatorname{Im}f^p\cap\operatorname{Ker}f^p=\{0_E\},\]
+donc la restriction de $f$ à $\operatorname{Im}f^p$ est injective, et c'est un automorphisme de $\operatorname{Im}f^p$ car $\operatorname{Im}f^p$ est de dimension finie. \etapeajoutee
+\finpreuve
+
+% [R168]
+\preuve{Théorème~\ref{e:R168}}{R168}
+Notons $p$ l'indice de nilpotence de $f$.
+\begin{enumerate}
+\item Par contraposition, si $\operatorname{Ker}f=\{0_E\}$, alors $f$ est injectif, donc $f^p$ aussi, avec $f^p=0_{\mathcal L(E)}$, donc $E=\operatorname{Ker}f^p=\{0_E\}$. De même, si $\operatorname{Im}f=E$, alors $f$ est surjectif, donc $f^p$ aussi, avec $f^p=0_{\mathcal L(E)}$, donc $E=\operatorname{Im}f^p=\{0_E\}$.
+\item Pour commencer, $\operatorname{Ker}f^{p-1}\neq\operatorname{Ker}f^p=\operatorname{Ker}f^{p+1}=E$ car $f^p=0_{\mathcal L(E)}$ et $f^{p-1}\neq0_{\mathcal L(E)}$, donc $p$ est l'indice de $f$ au sens de Fitting. En particulier, $p\leqslant n$, donc $\operatorname{Ker}f^n=\operatorname{Ker}f^p=E$, autrement dit $f^n=0_{\mathcal L(E)}$.
+\end{enumerate}
+\finpreuve

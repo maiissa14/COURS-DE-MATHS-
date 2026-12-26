@@ -1,0 +1,277 @@
+\partieannexe{III}{Applications linéaires en dimension finie}
+
+% [R117]
+\exemple{Suites récurrentes linéaires d'ordre 2}{R117}
+Soit $(a,b)\in\K^2$. On considère $E$ l'espace vectoriel des suites à valeurs dans $\K$ vérifiant la relation de récurrence linéaire d'ordre 2
+\[\forall n\in\N,\quad u_{n+2}=au_{n+1}+bu_n.\]
+Pour justifier que $\dim E=2$, on peut considérer l'application
+\[\varphi:E\longrightarrow\K^2,\quad u\longmapsto(u_0,u_1).\]
+En effet, $\varphi$ est linéaire, et elle est bijective car, pour tout $(a,b)\in\K^2$, il existe une unique suite $(u_n)_{n\in\N}$ dans $E$ telle que $(u_0,u_1)=(a,b)$. Par suite, $\varphi$ est un isomorphisme, ce qui entraîne $\dim E=\dim\K^2=2$.
+
+% [R118]
+\exemple{Les suites telles que \texorpdfstring{$u_{n+2}=u_{n+1}+u_n$}{u(n+2)=u(n+1)+u(n)}}{R118}
+Dans cet exemple, on note $\mathcal S$ l'ensemble des suites réelles $(u_n)_{n\in\N}$ telles que $\forall n\in\N$, $u_{n+2}=u_{n+1}+u_n$. Montrons que $\mathcal S$ est un plan vectoriel.
+\begin{itemize}
+\item On vérifie d'abord que $\mathcal S$ est un sous-espace vectoriel du $\R$-espace vectoriel $\R^{\N}$ des suites réelles. La suite nulle appartient à $\mathcal S$ et, pour tous $u,v\in\mathcal S$, $\lambda,\mu\in\R$ et $n\in\N$,
+\[\lambda u_{n+2}+\mu v_{n+2}=(\lambda u_{n+1}+\mu v_{n+1})+(\lambda u_n+\mu v_n),\]
+donc $\lambda u+\mu v\in\mathcal S$. \etapeajoutee
+\item Une suite de $\mathcal S$ est uniquement déterminée par ses deux premiers termes $u_0$ et $u_1$ : si $u,v\in\mathcal S$ ont les mêmes deux premiers termes, une récurrence montre que, pour tout $n\in\N$, $(u_n,u_{n+1})=(v_n,v_{n+1})$, puisque $u_{n+2}=u_{n+1}+u_n=v_{n+1}+v_n=v_{n+2}$. \etapeajoutee
+\item L'application $f:(u_n)_{n\in\N}\mapsto(u_0,u_1)$ est linéaire de $\mathcal S$ vers $\R^2$, et la remarque ci-dessus nous apprend que c'est un isomorphisme, car pour tout $(x,y)\in\R^2$, l'équation $f(u)=(x,y)$, d'inconnue $u\in\mathcal S$, a une seule solution. Les espaces $\mathcal S$ et $\R^2$ ont la même dimension : $\dim\mathcal S=2$.
+\item On vérifie facilement que, si $\lambda$ est une racine réelle du polynôme $X^2-X-1$, alors la suite géométrique $(\lambda^n)_{n\in\N}$ est un élément de $\mathcal S$. Les deux suites $u=\Bigl(\bigl(\tfrac{1+\sqrt5}{2}\bigr)^n\Bigr)_{n\in\N}$ et $v=\Bigl(\bigl(\tfrac{1-\sqrt5}{2}\bigr)^n\Bigr)_{n\in\N}$ sont donc dans $\mathcal S$.
+\item Enfin, si $\alpha u+\beta v=0$ est une combinaison linéaire nulle des vecteurs de la famille $(u,v)$, alors
+\[\forall n\in\N,\quad\alpha\Bigl(\frac{1+\sqrt5}{2}\Bigr)^n+\beta\Bigl(\frac{1-\sqrt5}{2}\Bigr)^n=0.\]
+En particulier, en prenant $n=0$ et $n=1$, on obtient $\alpha+\beta=0$ et $\alpha-\beta=0$, d'où $\alpha=\beta=0$. Ainsi, la famille $(u,v)$ est libre, à deux vecteurs, dans un espace de dimension 2 : c'est une base.
+\item Résultat des courses : tout élément $(w_n)_{n\in\N}$ de $\mathcal S$ est de la forme
+\[\forall n\in\N,\quad w_n=\alpha\Bigl(\frac{1+\sqrt5}{2}\Bigr)^n+\beta\Bigl(\frac{1-\sqrt5}{2}\Bigr)^n,\]
+avec deux constantes réelles $\alpha$ et $\beta$ déterminées par $w_0$ et $w_1$.
+\end{itemize}
+
+% [R119]
+\exemple{Matrices triangulaires par blocs}{R119}
+L'ensemble $\mathcal T$ des matrices par blocs de la forme $\begin{pmatrix}A&B\\0&C\end{pmatrix}$, $(A,B,C)$ décrivant $\mathcal M_n(\K)^3$, est un sous-espace vectoriel de dimension $3n^2$ de $\mathcal M_{2n}(\K)$.
+
+En effet, l'application $f:(A,B,C)\mapsto\begin{pmatrix}A&B\\0&C\end{pmatrix}$ est linéaire et injective sur $\mathcal M_n(\K)^3$ et admet $\mathcal T$ pour image. Il en découle à la fois que $\mathcal T$ est un sous-espace vectoriel de $\mathcal M_{2n}(\K)$ et que $f$ est un isomorphisme de $\mathcal M_n(\K)^3$ sur $\mathcal T$. En particulier,
+\[\dim\mathcal T=\dim\mathcal M_n(\K)^3=3\dim\mathcal M_n(\K)=3n^2.\]
+
+% [R126]
+\exemple{Rang d'une application linéaire de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}{R126}
+Soit $f:\R^3\to\R^2$ l'application linéaire définie par $f(x,y,z)=(3x-4y+2z,\,2x-3y-z)$. Quel est le rang de $f$ ?
+
+Si on note $e_1=(1,0,0)$, $e_2=(0,1,0)$ et $e_3=(0,0,1)$, alors $(e_1,e_2,e_3)$ est la base canonique de $\R^3$. Il s'agit de trouver le rang de la famille $(v_1,v_2,v_3)$, où
+\[v_1=f(e_1)=(3,2),\quad v_2=f(e_2)=(-4,-3),\quad v_3=f(e_3)=(2,-1).\]
+Commençons par estimer le rang sans faire de calculs.
+\begin{itemize}
+\item Nous avons une famille de 3 vecteurs, donc $\operatorname{rg}f\leqslant3$.
+\item Mais en fait les vecteurs $v_1,v_2,v_3$ vivent dans un espace de dimension 2, donc $\operatorname{rg}f\leqslant2$.
+\item $f$ n'est pas l'application linéaire nulle (autrement dit $v_1,v_2,v_3$ ne sont pas tous nuls), donc $\operatorname{rg}f\geqslant1$.
+\end{itemize}
+Donc le rang de $f$ vaut 1 ou 2. Il est facile de voir que $v_1$ et $v_2$ sont linéairement indépendants, donc le rang est 2 :
+\[\operatorname{rg}f=\operatorname{rg}\bigl(f(e_1),f(e_2),f(e_3)\bigr)=\dim\operatorname{Vect}(v_1,v_2,v_3)=2.\]
+
+% [R129]
+\exemple{Relation entre noyau et image}{R129}
+Soit $f$ l'endomorphisme de $\R^3$ défini par $f(x,y,z)=(x+y+2z,\,2x-y+z,\,x+2y+3z)$, et $(e_1,e_2,e_3)$ la base canonique de $\R^3$. La relation $f(e_3)=f(e_1)+f(e_2)$ montre que
+\[\operatorname{Im}f=\operatorname{Vect}\bigl(f(e_1),f(e_2),f(e_3)\bigr)=\operatorname{Vect}\bigl(f(e_1),f(e_2)\bigr),\]
+donc $\operatorname{Im}f$ est de dimension au plus 2. Cela dit, la relation $f(e_3)=f(e_1)+f(e_2)$ indique aussi que $(1,1,-1)\in\operatorname{Ker}f$, donc que $\operatorname{Ker}f$ est au moins de dimension 1. Ainsi, ce qu'on perd d'un côté, on le gagne de l'autre.
+
+% [R136]
+\exemple{Noyau et image d'un endomorphisme de \texorpdfstring{$\R^3$}{R3}}{R136}
+Déterminons l'image et le noyau de l'endomorphisme $f$ de $\R^3$ défini pour tout $x=(x_1,x_2,x_3)$ par
+\[f(x_1,x_2,x_3)=(-x_1+x_2+x_3,\;3x_1-2x_2-4x_3,\;-2x_1+x_2+3x_3).\]
+\begin{itemize}
+\item Soit $x=(x_1,x_2,x_3)\in\R^3$.
+\[\begin{aligned}
+x\in\operatorname{Ker}f&\iff f(x_1,x_2,x_3)=(0,0,0)\\
+&\iff\left\{\begin{array}{rcl}-x_1+x_2+x_3&=&0\\3x_1-2x_2-4x_3&=&0\\-2x_1+x_2+3x_3&=&0\end{array}\right.
+\iff\left\{\begin{array}{rcl}-x_1+x_2+x_3&=&0\\x_2-x_3&=&0\\0&=&0\end{array}\right.
+\end{aligned}\]
+Ce système est de rang 2, il y a une variable libre, $x_3$. On la passe au second membre et on résout par remontée. Il vient : $x\in\operatorname{Ker}f$ si et seulement si $x_1=2x_3$ et $x_2=x_3$, soit $(x_1,x_2,x_3)=x_3(2,1,1)$. Le noyau de $f$ est donc la droite vectorielle engendrée par $(2,1,1)$, donc $\dim\operatorname{Ker}f=1$, donc $\dim\operatorname{Im}f=\operatorname{rg}f=2$.
+\item L'image de $f$ est le plan vectoriel engendré par $f(1,0,0)=(-1,3,-2)$, $f(0,1,0)=(1,-2,1)$ et $f(0,0,1)=(1,-4,3)$. Une base de $\operatorname{Im}f$ est donc donnée par $\bigl((-1,3,-2),(1,-2,1)\bigr)$, car c'est une famille libre maximale de $\operatorname{Im}f$.
+\end{itemize}
+
+% [R137]
+\exemple{Noyau et image, avec le théorème du rang}{R137}
+Soit $f$ l'endomorphisme de $\R^3$ défini par $f(x,y,z)=(x+2y-z,\,2x-y+8z,\,x+y+z)$. Alors $\operatorname{Ker}f=\operatorname{Vect}\bigl((3,-2,-1)\bigr)$ et $\operatorname{Im}f=\operatorname{Vect}\bigl((1,2,1),(2,-1,1)\bigr)$.
+\begin{itemize}
+\item \textbf{Noyau.}
+\[\begin{aligned}
+(x,y,z)\in\operatorname{Ker}f&\iff\left\{\begin{array}{rcl}x+2y-z&=&0\\2x-y+8z&=&0\\x+y+z&=&0\end{array}\right.
+\iff\left\{\begin{array}{rcll}x+2y-z&=&0\\5y-10z&=&0&\quad L_2\leftarrow2L_1-L_2\\y-2z&=&0\end{array}\right.\\
+&\iff\left\{\begin{array}{rcll}x+3z&=&0&\quad L_1\leftarrow L_1-2L_2\\y-2z&=&0\end{array}\right.
+\end{aligned}\]
+Donc $\operatorname{Ker}f=\{(-3z,2z,z)\mid z\in\R\}=\operatorname{Vect}\bigl((3,-2,-1)\bigr)$.
+\item \textbf{Image.} $\operatorname{Im}f=\operatorname{Vect}\bigl((1,2,1),(2,-1,1),(-1,8,1)\bigr)$, et par ailleurs $\dim\operatorname{Im}f=3-\dim\operatorname{Ker}f=2$ d'après le théorème du rang. La famille $\bigl((1,2,1),(2,-1,1)\bigr)$ étant libre, elle constitue ainsi une base de $\operatorname{Im}f$.
+\end{itemize}
+
+% [R138]
+\exemple{Rang et noyau d'une application de \texorpdfstring{$\R^4$}{R4} dans \texorpdfstring{$\R^3$}{R3}}{R138}
+Soit l'application linéaire
+\[\begin{array}{rcl}f:\R^4&\longrightarrow&\R^3\\(x_1,x_2,x_3,x_4)&\longmapsto&(x_1-x_2+x_3,\;2x_1+2x_2+6x_3+4x_4,\;-x_1-2x_3-x_4).\end{array}\]
+Calculons le rang de $f$ et la dimension du noyau de $f$.
+
+\textbf{Première méthode.} On calcule d'abord le noyau :
+\[(x_1,x_2,x_3,x_4)\in\operatorname{Ker}f\iff\left\{\begin{array}{rcl}x_1-x_2+x_3&=&0\\2x_1+2x_2+6x_3+4x_4&=&0\\-x_1-2x_3-x_4&=&0.\end{array}\right.\]
+On résout ce système et on trouve qu'il est équivalent à
+\[\left\{\begin{array}{rcl}x_1-x_2+x_3&=&0\\x_2+x_3+x_4&=&0.\end{array}\right.\]
+On choisit $x_3$ et $x_4$ comme paramètres et on trouve
+\[\begin{aligned}
+\operatorname{Ker}f&=\{(-2x_3-x_4,\,-x_3-x_4,\,x_3,\,x_4)\mid x_3,x_4\in\R\}\\
+&=\{x_3(-2,-1,1,0)+x_4(-1,-1,0,1)\mid x_3,x_4\in\R\}\\
+&=\operatorname{Vect}\bigl((-2,-1,1,0),(-1,-1,0,1)\bigr).
+\end{aligned}\]
+Les deux vecteurs définissant le noyau sont linéairement indépendants, donc $\dim\operatorname{Ker}f=2$. Le théorème du rang donne sans calculs la dimension de l'image : $\dim\operatorname{Im}f=\dim\R^4-\dim\operatorname{Ker}f=4-2=2$. Donc le rang de $f$ est 2.
+
+\textbf{Deuxième méthode.} On calcule d'abord l'image. On note $(e_1,e_2,e_3,e_4)$ la base canonique de $\R^4$. Calculons $v_i=f(e_i)$ :
+\[v_1=(1,2,-1),\quad v_2=(-1,2,0),\quad v_3=(1,6,-2),\quad v_4=(0,4,-1).\]
+On met la famille $(v_1,v_2,v_3,v_4)$ sous forme échelonnée par des opérations qui ne changent pas son rang (énoncé~\ref{e:R79}) :
+\[\operatorname{rg}(v_1,v_2,v_3,v_4)=\operatorname{rg}\bigl((1,2,-1),(0,4,-1),(0,0,0),(0,0,0)\bigr)=2.\]
+Ainsi $\operatorname{rg}f=\dim\operatorname{Vect}\bigl(f(e_1),f(e_2),f(e_3),f(e_4)\bigr)=2$. Par le théorème du rang, $\dim\operatorname{Ker}f=\dim\R^4-\operatorname{rg}f=4-2=2$. On trouve bien sûr le même résultat par les deux méthodes.
+
+% [R139]
+\exemple{Rang et noyau de la dérivée seconde}{R139}
+Soient $n\geqslant1$ \etapeajoutee{} et l'application linéaire
+\[f:\R_n[X]\longrightarrow\R_n[X],\quad P\longmapsto P'',\]
+où $P''$ est la dérivée seconde de $P$. Quels sont le rang et la dimension du noyau de $f$ ?
+
+\textbf{Première méthode.} On calcule d'abord le noyau :
+\[P\in\operatorname{Ker}f\iff P''=0\iff P'=a\iff P=aX+b,\]
+où $a,b\in\R$ sont des constantes. Cela prouve que $\operatorname{Ker}f=\operatorname{Vect}(1,X)$. Donc $\dim\operatorname{Ker}f=2$. Par le théorème du rang,
+\[\operatorname{rg}f=\dim\R_n[X]-\dim\operatorname{Ker}f=(n+1)-2=n-1.\]
+
+\textbf{Deuxième méthode.} On calcule d'abord l'image : $(1,X,X^2,\ldots,X^n)$ est une base de l'espace de départ $\R_n[X]$, donc
+\[\operatorname{rg}f=\dim\operatorname{Vect}\bigl(f(1),f(X),\ldots,f(X^n)\bigr).\]
+Tout d'abord, $f(1)=0$ et $f(X)=0$. Pour $k\geqslant2$, $f(X^k)=k(k-1)X^{k-2}$. Comme les degrés sont échelonnés, il est clair que la famille $\bigl(f(X^2),\ldots,f(X^n)\bigr)=\bigl(2,6X,12X^2,\ldots,n(n-1)X^{n-2}\bigr)$ engendre un espace de dimension $n-1$, donc $\operatorname{rg}f=n-1$. Par le théorème du rang, $\dim\operatorname{Ker}f=(n+1)-(n-1)=2$.
+
+% [R140]
+\exemple{Noyau et image de \texorpdfstring{$P\mapsto P(X+1)-P(X)$}{P(X+1)-P(X)}}{R140}
+Soit $n\in\N^*$. Considérons l'endomorphisme $\Delta$ de $\R_n[X]$ défini par
+\[\forall P\in\R_n[X],\quad\Delta(P)=P(X+1)-P(X).\]
+\begin{itemize}
+\item Il est évident que $\R_0[X]\subset\operatorname{Ker}\Delta$. Montrons l'inclusion réciproque. Soit donc $P\in\R_n[X]$ tel que $\Delta(P)=0$. Alors on a $P(X+1)=P(X)$ et le polynôme $P(X)-P(0)$ possède une infinité de racines : tous les entiers. Par suite, il est nul et $P$ est constant. Ainsi, $\operatorname{Ker}\Delta=\R_0[X]$.
+\item D'après la formule du rang, on a $\dim\operatorname{Im}\Delta=n$. Comme $\operatorname{Im}\Delta$ est évidemment incluse dans $\R_{n-1}[X]$ (car les polynômes $P(X)$ et $P(X+1)$ ont le même coefficient en $X^n$), on en déduit, par égalité des dimensions, que $\operatorname{Im}\Delta=\R_{n-1}[X]$.
+\end{itemize}
+
+% [R141]
+\exemple{Résolution de \texorpdfstring{$P(X+1)=XP'(X)+1$}{P(X+1)=XP'(X)+1}}{R141}
+Rappelons (chapitre Applications linéaires) que les solutions d'une équation linéaire $f(x)=a$ sont les sommes d'une solution particulière $x_0$ et des éléments de $\operatorname{Ker}f$. Résolvons dans $\R[X]$ l'équation $P(X+1)=XP'(X)+1$. Posons
+\[f:\R[X]\to\R[X],\quad P(X)\mapsto P(X+1)-XP'(X).\]
+Il est clair que cette application est linéaire. L'équation à résoudre se transforme donc en $f(P)=1$, d'inconnue $P\in\R[X]$.
+\begin{enumerate}
+\item \textbf{Solution particulière.} Une solution évidente est le polynôme $P=1$.
+\item \textbf{Calcul de $\operatorname{Ker}f$.} Soit $P_0\in\operatorname{Ker}f$. On désigne par $d$ un entier strictement positif, supérieur ou égal à $\deg P_0$, de sorte que l'application
+\[f_d:\R_d[X]\to\R_d[X],\quad P(X)\mapsto P(X+1)-XP'(X)\]
+est bien définie, puisque si $P$ est de degré inférieur ou égal à $d$, il en est de même de $f_d(P)$. De plus, $P_0\in\R_d[X]$ appartient au noyau de $f_d$. On vient ainsi de transposer le problème en dimension finie, égale à $\dim\R_d[X]=d+1$.
+
+Étudions l'endomorphisme $f_d$ en examinant l'image par $f_d$ de la base canonique $(1,X,\ldots,X^d)$. Si l'entier $k$ est fixé entre 0 et $d$, la formule du binôme de Newton donne
+\[f_d(X^k)=(X+1)^k-kX^k=\sum_{j=0}^{k-1}\binom{k}{j}X^j+(1-k)X^k.\]
+On en déduit que la famille $\bigl(f_d(1),f_d(X^2),\ldots,f_d(X^d)\bigr)$ est à degrés deux à deux distincts, ce qui implique qu'elle est libre. De plus, il s'agit d'une famille de vecteurs de $\operatorname{Im}f_d$. Le rang de $f_d$ est donc supérieur ou égal à $d$ et, par le théorème du rang, $\dim\operatorname{Ker}f_d\leqslant1$.
+
+Enfin, les polynômes $f_d(1)=1$ et $f_d(X)=1$ sont égaux, ou encore $f_d(X-1)=0$. On en déduit que $\operatorname{Ker}f_d$ n'est pas réduit à $\{0\}$, donc $\dim\operatorname{Ker}f_d=1$. En outre, l'inclusion $\operatorname{Vect}(X-1)\subset\operatorname{Ker}f_d$ se transforme en égalité par les dimensions. On conclut que $P_0\in\operatorname{Vect}(X-1)$, et donc
+\[\operatorname{Ker}f=\operatorname{Vect}(X-1).\]
+\item \textbf{Conclusion.} Les solutions forment le sous-espace affine de $\R[X]$ passant par le polynôme constant égal à 1 et dirigé par $\operatorname{Vect}(X-1)$. Les solutions sont exactement les polynômes $1+\lambda(X-1)$, lorsque $\lambda$ décrit $\R$.
+\end{enumerate}
+
+% [R143]
+\exemple{Majoration de \texorpdfstring{$\dim\operatorname{Ker}f^{i+j}$}{dim Ker f\^{}(i+j)}}{R143}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f\in\mathcal L(E)$. Pour tous $i,j\in\N$ :
+\[\dim\operatorname{Ker}f^{i+j}\leqslant\dim\operatorname{Ker}f^i+\dim\operatorname{Ker}f^j.\]
+Le résultat nous suggère d'appliquer le théorème du rang à $f^i$ sur l'espace de départ $\operatorname{Ker}f^{i+j}$, donc à la restriction $g=f^i|_{\operatorname{Ker}f^{i+j}}$. Observons en amont que
+\[\operatorname{Ker}g=\operatorname{Ker}f^{i+j}\cap\operatorname{Ker}f^i=\operatorname{Ker}f^i,\]
+car pour tout $x\in\operatorname{Ker}f^i$, $f^{i+j}(x)=f^j(f^i(x))=f^j(0_E)=0_E$, donc $\operatorname{Ker}f^i\subset\operatorname{Ker}f^{i+j}$. Observons aussi que, pour tout $y\in\operatorname{Im}g$, $y=f^i(x)$ pour un certain $x\in\operatorname{Ker}f^{i+j}$, donc $f^j(y)=f^{i+j}(x)=0_E$, c'est-à-dire $y\in\operatorname{Ker}f^j$. Bref, $\operatorname{Im}g\subset\operatorname{Ker}f^j$. Finalement,
+\[\dim\operatorname{Ker}f^{i+j}=\dim\operatorname{Ker}g+\dim\operatorname{Im}g\leqslant\dim\operatorname{Ker}f^i+\dim\operatorname{Ker}f^j.\]
+
+% [R148]
+\exemple{\texorpdfstring{$P\mapsto XP$}{P donne XP} : injectif et non surjectif}{R148}
+L'endomorphisme $f:\K[X]\to\K[X]$, $P\mapsto XP$, est injectif mais non surjectif. En effet :
+\begin{itemize}
+\item si $P\in\operatorname{Ker}f$, $P$ vérifie $XP=0$ ; alors, par intégrité de $\K[X]$, on a $P=0$ ; d'où l'injectivité de $f$ ;
+\item en revanche, $f$ n'est pas surjectif, car tout polynôme de la forme $XP$ possède 0 comme racine, ce qui n'est pas le cas, par exemple, du polynôme constant 1.
+\end{itemize}
+
+% [R149]
+\exemple{\texorpdfstring{$P\mapsto P'$}{P donne P'} : surjectif et non injectif}{R149}
+L'endomorphisme $f:\K[X]\to\K[X]$, $P\mapsto P'$, est surjectif mais non injectif. En effet :
+\begin{itemize}
+\item l'endomorphisme $f$ est surjectif, puisque tout polynôme $P=\sum_{k=0}^{n}a_kX^k$ a au moins un antécédent par $f$, par exemple $\sum_{k=0}^{n}\frac{a_k}{k+1}X^{k+1}$ ;
+\item en revanche, $\operatorname{Ker}f$ contient le polynôme non nul 1, donc $f$ n'est pas injectif.
+\end{itemize}
+
+% [R151]
+\exemple{Un isomorphisme de \texorpdfstring{$\R^2$}{R2}}{R151}
+Soit $f:\R^2\to\R^2$ définie par $f(x,y)=(x-y,x+y)$. Une façon simple de montrer que l'application linéaire $f$ est bijective est de remarquer que l'espace de départ et l'espace d'arrivée ont même dimension. Ensuite on calcule le noyau :
+\[(x,y)\in\operatorname{Ker}f\iff(x-y,x+y)=(0,0)\iff\left\{\begin{array}{l}x+y=0\\x-y=0\end{array}\right.\iff(x,y)=(0,0).\]
+Ainsi $\operatorname{Ker}f=\{(0,0)\}$ est réduit au vecteur nul, ce qui prouve que $f$ est injective et donc, par le théorème~\ref{e:R144}, que $f$ est un isomorphisme.
+
+% [R152]
+\exemple{Un automorphisme de \texorpdfstring{$\R^3$}{R3}}{R152}
+L'application $\varphi:(x,y,z)\mapsto(x+y,-x+y,z)$ est un automorphisme de $\R^3$.
+
+\textbf{Première preuve.} $\varphi$ est un endomorphisme en dimension finie : il sera bijectif si nous montrons simplement qu'il est injectif. Or, pour tout $(x,y,z)\in\operatorname{Ker}\varphi$, $(x+y,-x+y,z)=(0,0,0)$, donc rapidement $x=y=z=0$. Comme voulu, $\operatorname{Ker}\varphi=\{(0,0,0)\}$.
+
+\textbf{Deuxième preuve.} En notant $(e_1,e_2,e_3)$ la base canonique de $\R^3$, la famille $\bigl(\varphi(e_1),\varphi(e_2),\varphi(e_3)\bigr)=\bigl((1,-1,0),(1,1,0),(0,0,1)\bigr)$ est clairement libre, donc c'est une base de $\R^3$, et $\varphi$ est un automorphisme.
+
+% [R153]
+\exemple{Un automorphisme de \texorpdfstring{$\K_n[X]$}{Kn[X]}}{R153}
+L'application $\psi:P\mapsto XP'+P(0)$ est un automorphisme de $\K_n[X]$ pour tout $n\in\N$.
+
+Fixons $n\in\N$. L'application $\psi$ est bien à valeurs dans $\K_n[X]$ car, pour tout $P\in\K_n[X]$,
+\[\begin{aligned}
+\deg\bigl(XP'+P(0)\bigr)&\leqslant\max\{\deg(XP'),\deg P(0)\}\\
+&\leqslant\max\{1+\deg P',\deg P(0)\}\leqslant\deg P\leqslant n.
+\end{aligned}\]
+Comme $\psi$ est un endomorphisme en dimension finie, $\psi$ sera bijective si nous montrons simplement qu'elle est injective. Soit $P\in\operatorname{Ker}\psi$. Aussitôt, $XP'=-P(0)$, donc $1+\deg P'\leqslant0$, ce qui n'est possible que si $P$ est constant. En retour, $\psi(P)=P(0)=0$, donc $P=0$. Comme voulu, $\operatorname{Ker}\psi=\{0\}$.
+
+% [R154]
+\exemple{\texorpdfstring{$P\mapsto P(X+1)+P(X)$}{P(X+1)+P(X)} est un automorphisme}{R154}
+Soient $E=\R_n[X]$ et $\Phi$ l'application qui à tout polynôme $P$ de $\R_n[X]$ associe $\Phi(P)=P(X+1)+P(X)$. Montrons que $\Phi$ est un automorphisme de $E$.
+
+\textbf{Montrons que $\Phi$ est un endomorphisme de $E$.}
+\begin{itemize}
+\item On vérifie tout d'abord que $\Phi$ est linéaire. Soient $(P,Q)\in E^2$ et $(\lambda,\mu)\in\R^2$. On a
+\[\begin{aligned}
+\Phi(\lambda P+\mu Q)&=(\lambda P+\mu Q)(X+1)+(\lambda P+\mu Q)(X)\\
+&=\lambda P(X+1)+\mu Q(X+1)+\lambda P(X)+\mu Q(X)\\
+&=\lambda[P(X+1)+P(X)]+\mu[Q(X+1)+Q(X)].
+\end{aligned}\]
+Ainsi $\Phi(\lambda P+\mu Q)=\lambda\Phi(P)+\mu\Phi(Q)$ : $\Phi$ est bien linéaire.
+\item De plus, pour tout $P\in\R_n[X]$, $\Phi(P)\in\R_n[X]$. Plus précisément, on vérifie aisément que, pour tout $P\in\R_n[X]$, $\Phi(P)$ a le même degré que $P$.
+\end{itemize}
+\textbf{Déterminons le noyau de $\Phi$.} Soit $P\in E$ tel que $\Phi(P)=0$. Comme $P$ et $\Phi(P)$ ont même degré, une solution de cette équation a pour degré $-\infty$ (le degré du polynôme nul). Ainsi, $P$ est nécessairement le polynôme nul. Par conséquent, $\operatorname{Ker}\Phi=\{0\}$ : $\Phi$ est donc injectif.
+
+\textbf{Conclusion.} D'après le théorème~\ref{e:R144}, $\Phi:E\to E$ est un automorphisme de $E$.
+
+% [R155]
+\exemple{Interpolation de Lagrange}{R155}
+Soient $n\in\N^*$ et $x_1,\ldots,x_n$ des éléments de $\K$ distincts. Montrons que, pour tout $(y_1,\ldots,y_n)\in\K^n$, il existe un unique $P\in\K_{n-1}[X]$ tel que
+\[\forall i\in\intn{1}{n},\quad P(x_i)=y_i.\]
+\textbf{Première méthode} (par l'injectivité). Considérons l'application
+\[\varphi:\K_{n-1}[X]\longrightarrow\K^n,\quad P\longmapsto\bigl(P(x_1),\ldots,P(x_n)\bigr).\]
+\begin{itemize}
+\item L'application $\varphi$ est clairement linéaire.
+\item Elle est injective : en effet, si $P\in\operatorname{Ker}\varphi$, alors le polynôme $P$ possède $n$ racines distinctes et, comme $P\in\K_{n-1}[X]$, on en déduit $P=0$.
+\item Comme $\dim\K_{n-1}[X]=n=\dim\K^n$, l'application linéaire $\varphi$ est donc bijective, ce qui prouve le résultat souhaité.
+\end{itemize}
+
+% [R156]
+\textbf{Deuxième méthode} (par l'image d'une base). Linéaire, l'application $\varphi$ transforme la base $(L_1,\ldots,L_n)$ des polynômes de Lagrange de $x_1,\ldots,x_n$ en une base de $\K^n$, à savoir la base canonique de $\K^n$, car $L_i(x_j)=\delta_{ij}$ pour tous $i,j\in\intn{1}{n}$. C'est donc un isomorphisme de $\K_{n-1}[X]$ sur $\K^n$.
+
+% [R159]
+\exemple{Une matrice carrée inversible à droite est inversible}{R159}
+Justifions que si une matrice admet un inverse à droite, alors c'est aussi un inverse à gauche. La preuve se fait en deux temps : (1) l'existence d'un inverse à gauche ; (2) l'égalité des inverses. Soit $A\in\mathcal M_n(\K)$ une matrice admettant un inverse à droite, c'est-à-dire qu'il existe $B\in\mathcal M_n(\K)$ tel que $AB=I_n$.
+\begin{enumerate}
+\item Soit $f:\mathcal M_n(\K)\to\mathcal M_n(\K)$ définie par $f(M)=MA$.
+\begin{enumerate}
+\item $f$ est une application linéaire, car $f(\lambda M+\mu N)=(\lambda M+\mu N)A=\lambda f(M)+\mu f(N)$.
+\item $f$ est injective : en effet, supposons $f(M)=O$ (où $O$ est la matrice nulle) ; cela donne $MA=O$. On multiplie cette égalité par $B$ à droite, ainsi $MAB=OB$, donc $MI_n=O$, donc $M=O$.
+\item Par le théorème~\ref{e:R144}, $f$ est donc aussi surjective.
+\item Comme $f$ est surjective, alors en particulier l'identité est dans l'image de $f$. C'est-à-dire qu'il existe $C\in\mathcal M_n(\K)$ tel que $f(C)=I_n$. C'est exactement dire que $C$ est un inverse à gauche de $A$ : $CA=I_n$.
+\end{enumerate}
+\item Nous avons $AB=I_n$ et $CA=I_n$. Montrons $B=C$. Calculons $CAB$ de deux façons :
+\[(CA)B=I_nB=B\quad\text{et}\quad C(AB)=CI_n=C,\]
+donc $B=C$.
+\end{enumerate}
+
+% [R161]
+\exemple{Rangs lorsque \texorpdfstring{$f^3=0$}{f3=0}}{R161}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f\in\mathcal L(E)$. Si $f^3=0_{\mathcal L(E)}$, alors $\operatorname{rg}f+\operatorname{rg}f^2\leqslant\dim E$.
+
+L'égalité $f\circ f^2=0_{\mathcal L(E)}$ montre que $\operatorname{Im}f^2\subset\operatorname{Ker}f$ (proposition~\ref{e:R160}), et donc en particulier que $\operatorname{rg}f^2\leqslant\dim\operatorname{Ker}f$. Ainsi, d'après le théorème du rang appliqué à $f$, $E$ étant de dimension finie :
+\[\dim E=\dim\operatorname{Ker}f+\operatorname{rg}f\geqslant\operatorname{rg}f+\operatorname{rg}f^2.\]
+
+% [R166]
+\exemple{Noyaux et images itérés de la dérivation}{R166}
+Notons $D$ l'endomorphisme $P\mapsto P'$ de $\K[X]$. Pour tout $k\in\N$,
+\[\operatorname{Ker}D^k=\K_{k-1}[X]\quad\text{et}\quad\operatorname{Im}D^k=\K[X].\ \etapeajoutee\]
+Donc $(\operatorname{Ker}D^k)_{k\in\N}$ est strictement croissante, alors que $(\operatorname{Im}D^k)_{k\in\N}$ est constante.
+
+% [R169]
+\exemple{Puissance \texorpdfstring{$n$}{n}-ième d'une matrice nilpotente}{R169}
+Soit $A\in\mathcal M_n(\K)$. Si $A$ est nilpotente, alors $A^n=0$.
+
+Considérons l'endomorphisme $f:X\mapsto AX$ de $\mathcal M_{n,1}(\K)$. Pour tout $k\in\N^*$, $f^k$ est l'endomorphisme $X\mapsto A^kX$, donc si $A$ est nilpotente, $f$ l'est aussi, donc $f^n=0$ d'après le théorème~\ref{e:R168}. En particulier, en notant $(E_{1,1},\ldots,E_{n,1})$ la base canonique de $\mathcal M_{n,1}(\K)$, la $j$-ième colonne de $A^n$ est $A^nE_{j,1}=f^n(E_{j,1})=0$ pour tout $j\in\intn{1}{n}$, donc $A^n=0$.
+
+% [R170]
+\exemple{Une matrice nilpotente sans racine carrée}{R170}
+Il n'existe pas de matrice $M\in\mathcal M_3(\K)$ pour laquelle $M^2=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$.
+
+La matrice de droite de l'équation, disons $N$, est nilpotente d'indice 3, car $N^2\neq0$ mais $N^3=0$. S'il existe une matrice $M\in\mathcal M_3(\K)$ pour laquelle $M^2=N$, $M$ est donc nilpotente d'indice 5 ou 6, car $M^4\neq0$ mais $M^6=0$ : contradiction, car l'indice de nilpotence d'une matrice carrée de taille 3 est inférieur ou égal à 3.

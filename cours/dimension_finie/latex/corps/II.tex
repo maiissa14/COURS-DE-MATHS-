@@ -1,0 +1,261 @@
+\section{Sous-espaces vectoriels en dimension finie}
+On étudie la dimension des sous-espaces vectoriels, le rang d'une famille de vecteurs, puis la dimension d'un produit, d'une somme et les supplémentaires.
+
+\subsection{Dimension d'un sous-espace vectoriel}
+\subsubsection{Majoration et cas d'égalité}
+Un sous-espace vectoriel d'un espace vectoriel peut être de dimension finie ou ne pas l'être.
+% [R64]
+\renvoiexemple{R64}{Sous-espaces de $\mathcal{F}(\R,\R)$}
+
+% [R65]
+\begin{thm}{Dimension d'un sous-espace vectoriel}{R65}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$ et $F$ un sous-espace vectoriel de $E$. Alors $F$ est de dimension finie et $\dim F\leqslant n$. De plus, $F=E$ si, et seulement si, $\dim F=n$.
+\end{thm}
+\principe{Parmi les familles libres de $F$, en considérer une de cardinal maximal ; montrer qu'elle engendre $F$ ; si son cardinal vaut $n$, c'est une base de $E$.}
+\renvoipreuve{R65}
+
+% [R66]
+\begin{encadre}{Mise en garde}
+Soit $E$ un espace vectoriel de dimension finie. Si $F$ est un sous-espace vectoriel de $E$, alors toute base de $F$ peut être complétée en une base de $E$. En revanche, il n'est pas toujours possible, d'une base de $E$, d'extraire une base de $F$.
+\end{encadre}
+\renvoiexemple{R66}{Une base de $F$ qu'on ne peut pas extraire}
+
+% [R67]
+\renvoiexemple{R67}{Sous-espaces vectoriels d'une droite vectorielle}
+
+% [R68]
+\begin{encadre}{Vocabulaire}
+Soit $E$ un $\K$-espace vectoriel de dimension $n\geqslant 2$. On appelle \textbf{droite vectorielle} de $E$ tout sous-espace vectoriel de $E$ de dimension $1$, \textbf{plan vectoriel} de $E$ tout sous-espace vectoriel de $E$ de dimension $2$, et \textbf{hyperplan} de $E$ tout sous-espace vectoriel de $E$ de dimension $n-1$. Pour $n=3$, un hyperplan est un plan vectoriel ; pour $n=2$, un hyperplan est une droite vectorielle.
+\end{encadre}
+\renvoiexemple{R68}{Sous-espaces vectoriels en dimension $2$}
+
+% [R69]
+\begin{encadre}{Remarque}
+L'espace usuel, que l'on peut identifier à $\R^3$, est de dimension $3$. Un sous-espace vectoriel de $\R^3$ est donc de dimension $0$, $1$, $2$ ou $3$. Ainsi $\R^3$ a pour seuls sous-espaces vectoriels $\{0_E\}$, les droites vectorielles, les plans vectoriels et $\R^3$.
+\end{encadre}
+
+\subsubsection{Égalité de deux sous-espaces vectoriels}
+Le théorème~\ref{e:R65} permet d'en déduire le résultat suivant.
+% [R70]
+\begin{corol}{Égalité de deux sous-espaces vectoriels}{R70}
+Soit $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. On suppose que $F$ est de dimension finie et que $G\subset F$. Alors
+\[F=G\iff\dim F=\dim G.\]
+\end{corol}
+Autrement dit, pour prouver que deux espaces vectoriels de dimension finie sont égaux, il suffit de montrer une inclusion et l'égalité des dimensions.
+\renvoimethode{R70}{Montrer que deux sous-espaces sont égaux}
+
+% [R71]
+\renvoiexemple{R71}{Un plan de $\R^3$ donné de deux façons}
+
+% [R72]
+\renvoiexemple{R72}{Équation et famille génératrice d'un plan}
+
+% [R73]
+\renvoiexemple{R73}{Deux droites vectorielles}
+
+\subsection{Rang d'une famille finie de vecteurs}
+\subsubsection{Définition et encadrement du rang}
+% [R74]
+\begin{defn}{Rang d'une famille de vecteurs}{R74}
+Soit $E$ un $\K$-espace vectoriel et $\mathcal{F}=(u_1,\ldots,u_p)$ une famille finie de vecteurs de $E$. On appelle \textbf{rang} de $\mathcal{F}$, et l'on note $\operatorname{rg}\mathcal{F}$, la dimension du sous-espace vectoriel de $E$ engendré par $\mathcal{F}$ :
+\[\operatorname{rg}(u_1,\ldots,u_p)=\dim\operatorname{Vect}(u_1,\ldots,u_p).\]
+\end{defn}
+
+% [R75]
+\begin{propriete}{Rang et nombre de vecteurs}{R75}
+Soit $\mathcal{F}$ une famille de $p$ vecteurs de $E$. Alors $\operatorname{rg}\mathcal{F}\leqslant p$, avec égalité si, et seulement si, la famille $\mathcal{F}$ est libre.
+\end{propriete}
+\renvoipreuve{R75}
+
+% [R76]
+\begin{propriete}{Encadrement du rang}{R76}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $\mathcal{F}$ une famille de $p$ vecteurs de $E$. Alors $\operatorname{rg}\mathcal{F}\leqslant\dim E$, et donc
+\[\operatorname{rg}\mathcal{F}\leqslant\min(p,\dim E).\]
+\end{propriete}
+\renvoipreuve{R76}
+
+% [R77]
+\begin{propriete}{Minoration du rang}{R77}
+Soit $\mathcal{F}$ une famille finie de vecteurs de $E$. Si $\mathcal{F}$ possède une sous-famille libre de cardinal $r$, alors $\operatorname{rg}\mathcal{F}\geqslant r$.
+\end{propriete}
+
+% [R78]
+\begin{thm}{Rang d'une famille libre, d'une famille génératrice}{R78}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $u_1,\ldots,u_p\in E$. Alors :
+\begin{enumerate}
+\item[(i)] $(u_1,\ldots,u_p)$ est libre si, et seulement si, $\operatorname{rg}(u_1,\ldots,u_p)=p$ ;
+\item[(ii)] $(u_1,\ldots,u_p)$ est génératrice de $E$ si, et seulement si, $\operatorname{rg}(u_1,\ldots,u_p)=\dim E$.
+\end{enumerate}
+\end{thm}
+\renvoipreuve{R78}
+
+\subsubsection{Calcul du rang}
+% [R79]
+\begin{thm}{Opérations qui conservent le rang}{R79}
+On ne change pas le rang d'une famille de vecteurs :
+\begin{enumerate}
+\item[(i)] en changeant l'ordre des vecteurs ;
+\item[(ii)] en multipliant un vecteur par un scalaire non nul ;
+\item[(iii)] en ajoutant à un vecteur de la famille une combinaison linéaire des autres vecteurs ;
+\item[(iv)] en enlevant de la famille le vecteur nul ou un vecteur qui est combinaison linéaire des autres.
+\end{enumerate}
+\end{thm}
+\renvoipreuve{R79}
+
+% [R80]
+\renvoiexemple{R80}{Une famille de $\R^3$ de rang $2$}
+
+\subsection{Produits, sommes et supplémentaires}
+\subsubsection{Dimension d'un produit}
+% [R81]
+\begin{prop}{Dimension d'un produit}{R81}
+Soit $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie. Alors $E\times F$ est de dimension finie et
+\[\dim(E\times F)=\dim E+\dim F.\]
+\end{prop}
+\principe{Prendre une base $(e_i)_{1\leqslant i\leqslant n}$ de $E$ et une base $(f_i)_{1\leqslant i\leqslant p}$ de $F$, puis montrer que $(e_1,0),\ldots,(e_n,0),(0,f_1),\ldots,(0,f_p)$ est une base de $E\times F$.}
+\renvoipreuve{R81}
+
+% [R82]
+\renvoiexemple{R82}{Dimension de $E^2$}
+
+Le résultat précédent s'étend au cas de plusieurs espaces vectoriels.
+% [R83]
+\begin{prop}{Dimension d'un produit de $p$ espaces}{R83}
+Soit un entier $p\geqslant 2$ et $E_1,\ldots,E_p$ des $\K$-espaces vectoriels de dimension finie. Alors $E_1\times\cdots\times E_p$ est de dimension finie et
+\[\dim(E_1\times\cdots\times E_p)=\dim E_1+\cdots+\dim E_p.\]
+\end{prop}
+La preuve, par isomorphisme, est donnée dans la partie III.
+
+% [R85]
+\begin{corol}{Dimension de $E^p$}{R85}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Alors, pour tout $p\in\N^*$, l'espace vectoriel $E^p$ est de dimension finie et $\dim E^p=p\dim E$.
+\end{corol}
+
+% [R86]
+\renvoiexemple{R86}{Dimension de $\K^n$}
+
+\subsubsection{Bases adaptées et somme directe}
+% [R87]
+\begin{prop}{Base fractionnée, bases concaténées}{R87}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n$ et $p\in[\![0,n]\!]$.
+\begin{enumerate}
+\item Soit $(e_1,\ldots,e_n)$ une base de $E$. Alors les sous-espaces vectoriels
+\[F=\operatorname{Vect}(e_1,\ldots,e_p)\qquad\text{et}\qquad G=\operatorname{Vect}(e_{p+1},\ldots,e_n)\]
+sont supplémentaires dans $E$.
+\item Soit $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$. Si $(f_1,\ldots,f_p)$ est une base de $F$ et $(g_1,\ldots,g_q)$ une base de $G$, alors la famille $(f_1,\ldots,f_p,g_1,\ldots,g_q)$ est une base de $E$. On dit qu'une telle base est \textbf{adaptée} à la décomposition $E=F\oplus G$.
+\end{enumerate}
+\end{prop}
+\principe{1. Montrer $E=F+G$ et $F\cap G=\{0_E\}$ en utilisant que $(e_1,\ldots,e_n)$ est une base. 2. Montrer que $(f_1,\ldots,f_p,g_1,\ldots,g_q)$ est génératrice et libre.}
+\renvoipreuve{R87}
+
+% [R88]
+\begin{encadre}{Remarque}
+En « concaténant » des bases de deux sous-espaces vectoriels supplémentaires de $E$, on obtient une base de $E$. En « fractionnant » en deux une base de $E$, on obtient des bases de deux sous-espaces vectoriels supplémentaires. Ainsi, lorsque $E$ est donné comme une somme directe de sous-espaces vectoriels, on obtient une base de $E$ en regroupant des bases de chacun des sous-espaces.
+\end{encadre}
+
+% [R89]
+\begin{propriete}{Famille libre coupée en deux}{R89}
+Soit $E$ un $\K$-espace vectoriel, $m\geqslant 2$ un entier et $k\in[\![1,m]\!]$. Si $(e_1,\ldots,e_m)$ est une famille libre de $E$, alors $\operatorname{Vect}(e_1,\ldots,e_k)$ et $\operatorname{Vect}(e_{k+1},\ldots,e_m)$ sont en somme directe.
+\end{propriete}
+\renvoipreuve{R89}
+
+% [R90]
+\begin{prop}{Dimension d'une somme directe}{R90}
+Soit $F$ et $G$ deux sous-espaces vectoriels de dimension finie de $E$. Alors $F+G$ est de dimension finie. De plus, si $F$ et $G$ sont en somme directe, alors
+\[\dim(F\oplus G)=\dim F+\dim G.\]
+\end{prop}
+\renvoipreuve{R90}
+
+% [R91]
+\begin{corol}{Somme directe de plusieurs sous-espaces}{R91}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, $p\geqslant 2$ un entier et $F_1,\ldots,F_p$ des sous-espaces vectoriels de $E$. Si $E=F_1\oplus F_2\oplus\cdots\oplus F_p$, alors
+\[\dim E=\dim F_1+\dim F_2+\cdots+\dim F_p.\]
+\end{corol}
+\renvoipreuve{R91}
+
+\subsubsection{Existence et construction d'un supplémentaire}
+% [R92]
+\begin{prop}{Existence d'un supplémentaire}{R92}
+Soit $E$ un $\K$-espace vectoriel de dimension finie. Alors tout sous-espace vectoriel $F$ de $E$ admet au moins un supplémentaire dans $E$.
+\end{prop}
+\renvoipreuve{R92}
+
+% [R93]
+\begin{defn}{Base adaptée à un sous-espace vectoriel}{R93}
+Soit $E$ un $\K$-espace vectoriel de dimension $n$ et $F$ un sous-espace vectoriel de $E$ de dimension $p$. On dit qu'une base $(e_1,\ldots,e_p,e_{p+1},\ldots,e_n)$ de $E$ est \textbf{adaptée} à $F$ lorsqu'elle « débute » par une base $(e_1,\ldots,e_p)$ de $F$.
+\end{defn}
+
+En particulier, pour deux sous-espaces supplémentaires :
+% [R94]
+\begin{corol}{Dimensions de deux supplémentaires}{R94}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels supplémentaires dans $E$. Alors
+\[\dim E=\dim F+\dim G.\]
+\end{corol}
+
+% [R95]
+\renvoiexemple{R95}{Une base de $\R^2$ adaptée à une droite}
+
+% [R96]
+\renvoiexemple{R96}{Une base de $\K_3[X]$ adaptée à un sous-espace}
+
+% [R97]
+\renvoimethode{R97}{Construire un supplémentaire}
+
+% [R98]
+\renvoiexemple{R98}{Supplémentaire d'un plan de $\R^3$}
+
+% [R99]
+\renvoimethode{R99}{Compléter une famille libre par échelonnement}
+
+\subsubsection{Formule de Grassmann}
+% [R100]
+\begin{thm}{Formule de Grassmann (théorème des quatre dimensions)}{R100}
+Soit $F$ et $G$ deux sous-espaces vectoriels de $E$. Si $F$ et $G$ sont de dimension finie, alors $F\cap G$ et $F+G$ sont aussi de dimension finie, et
+\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G).\]
+\end{thm}
+\principe{En notant $S$ un supplémentaire de $F\cap G$ dans $G$, montrer que $F$ et $S$ sont supplémentaires dans $F+G$.}
+\renvoipreuve{R100}
+
+% [R102]
+\begin{encadre}{Remarque}
+Cette formule est analogue à la formule pour les ensembles finis :
+\[\operatorname{Card}(A\cup B)=\operatorname{Card}A+\operatorname{Card}B-\operatorname{Card}(A\cap B).\]
+\end{encadre}
+
+% [R103]
+\begin{corol}{Majoration de la dimension d'une somme}{R103}
+Soit $F$ et $G$ deux sous-espaces vectoriels de dimension finie de $E$. Alors $\dim(F+G)\leqslant\dim F+\dim G$, avec égalité si, et seulement si, la somme est directe.
+\end{corol}
+\renvoipreuve{R103}
+
+% [R104]
+\renvoiexemple{R104}{Intersection de deux plans en dimension $3$}
+
+% [R105]
+\renvoiexemple{R105}{Intersection et somme en dimension $6$}
+
+\subsubsection{Caractérisation des supplémentaires}
+% [R106]
+\begin{thm}{Caractérisation dimensionnelle des supplémentaires}{R106}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels de $E$. Les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $F$ et $G$ sont supplémentaires dans $E$ ;
+\item[(ii)] $F\cap G=\{0_E\}$ et $\dim E=\dim F+\dim G$ ;
+\item[(iii)] $F+G=E$ et $\dim E=\dim F+\dim G$.
+\end{enumerate}
+\end{thm}
+\principe{Utiliser la formule de Grassmann.}
+\renvoipreuve{R106}
+
+% [R107]
+\begin{propriete}{Supplémentaires et réunion des bases}{R107}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, $F$, $G$ deux sous-espaces vectoriels de $E$, $\mathcal{B}'$ une base de $F$ et $\mathcal{B}''$ une base de $G$. Alors
+\[F\oplus G=E\iff\left\{\begin{aligned}&\mathcal{B}'\cup\mathcal{B}''\text{ est une base de }E,\\&\mathcal{B}'\cap\mathcal{B}''=\varnothing.\end{aligned}\right.\]
+\end{propriete}
+\renvoipreuve{R107}
+
+% [R108]
+\renvoimethode{R108}{Montrer que $E=F\oplus G$}
+
+% [R109]
+\renvoiexemple{R109}{Deux droites supplémentaires dans $\K^2$}

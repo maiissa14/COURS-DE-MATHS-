@@ -1,0 +1,107 @@
+\partieannexe{IV}{Formes linéaires et hyperplans en dimension finie}
+
+% [R172]
+\preuve{Proposition~\ref{e:R172}}{R172}
+Puisque $\dim\mathcal{L}(E,\K)=\dim E=n$ (résultat~\ref{e:R120}), et comme la famille $(e_1^*,\ldots,e_n^*)$ est de cardinal $n$, il suffit de démontrer qu'elle est libre (résultat~\ref{e:R47}).
+
+Soit $(a_1,\ldots,a_n)\in\K^n$ tel que $\sum_{i=1}^{n}a_i e_i^*=0$. Pour $j\in\intn{1}{n}$, en évaluant en $e_j$ la relation précédente (qui est une égalité entre deux formes linéaires), et par définition des formes linéaires coordonnées $e_1^*,\ldots,e_n^*$, il vient directement $a_j=0$. D'où la liberté.
+\finpreuve
+
+% [R176]
+\preuve{Proposition~\ref{e:R176}}{R176}
+Par définition, $H$ est un hyperplan de $E$ si, et seulement si, $H$ possède un supplémentaire de dimension $1$.
+
+Étant donné qu'en dimension finie, tout sous-espace vectoriel possède un supplémentaire (résultat~\ref{e:R92}) et que la dimension d'une somme directe est la somme des dimensions (résultat~\ref{e:R90}), on en déduit que $H$ est un hyperplan si, et seulement si, $\dim H=\dim E-1$.
+\finpreuve
+
+% [R180]
+\preuve{Corollaire~\ref{e:R180}}{R180}
+C'est une conséquence du fait qu'un hyperplan est le noyau d'une forme linéaire non nulle et de l'expression d'une forme linéaire dans la base $\mathcal{B}$ (propriété~\ref{e:R173}).
+\finpreuve
+
+% [R184]
+\preuve{Proposition~\ref{e:R184}}{R184}
+% [R184]
+\textbf{Première preuve.} (assertion 2) Soient $\varphi$ et $\psi$ les deux formes linéaires non nulles définies sur $E$ par
+\[ \forall x\in E,\qquad \varphi(x)=\sum_{i=1}^{n}a_i x_i \qquad\text{et}\qquad \psi(x)=\sum_{i=1}^{n}b_i x_i, \]
+ce qui s'écrit encore
+\[ \varphi=\sum_{i=1}^{n}a_i e_i^* \qquad\text{et}\qquad \psi=\sum_{i=1}^{n}b_i e_i^*. \]
+On sait que les deux hyperplans d'équations respectives $\varphi(x)=0$ et $\psi(x)=0$ sont égaux si, et seulement si, les formes linéaires $\varphi$ et $\psi$ sont proportionnelles. On en déduit le résultat puisque $(a_1,\ldots,a_n)$ et $(b_1,\ldots,b_n)$ sont les coordonnées respectives de $\varphi$ et de $\psi$ dans la base $(e_i^*)_{i\in\intn{1}{n}}$.
+
+% [R185]
+\textbf{Deuxième preuve.} (assertion 1, sans hypothèse de dimension finie) Puisque $H$ est un hyperplan, $E=H\oplus\operatorname{Vect}(v)$ pour un certain $v\in E$. La forme linéaire $\varphi(v)\psi-\psi(v)\varphi$ est alors nulle sur $H$ par définition de $\varphi$ et $\psi$, mais également nulle en $v$, donc nulle sur $E$ tout entier par linéarité. Or $\varphi(v)\neq 0$ (sans quoi $\varphi$ serait nulle sur $E$ tout entier), donc $\psi=\lambda\varphi$ avec $\lambda=\dfrac{\psi(v)}{\varphi(v)}$.
+\finpreuve
+
+% [R187]
+\preuve{Proposition~\ref{e:R187}}{R187}
+Pour tout $i\in\intn{1}{m}$, soit $\varphi_i\in\mathcal{L}(E,\K)$ une forme linéaire non nulle telle que $H_i=\operatorname{Ker}\varphi_i$. Considérons l'application
+\[ f:\ E\longrightarrow\K^m,\qquad x\longmapsto\big(\varphi_1(x),\ldots,\varphi_m(x)\big). \]
+Il est facile de vérifier que $f$ est linéaire et que $\operatorname{Ker}f=\bigcap_{i=1}^{m}H_i$.
+
+Comme $\operatorname{Im}f\subset\K^m$, on a $\operatorname{rg}f\leq m$, et le théorème du rang~\ref{e:R132} nous donne
+\[ \dim\Big(\bigcap_{i=1}^{m}H_i\Big)=\dim(\operatorname{Ker}f)=\dim E-\operatorname{rg}f\geq\dim E-m. \]
+\finpreuve
+
+% [R191]
+\preuve{Proposition~\ref{e:R191}}{R191}
+Soit $(e_{m+1},\ldots,e_n)$ une base de $F$. Complétons-la en une base $(e_1,\ldots,e_n)$ de $E$ (théorème de la base incomplète~\ref{e:R12}). On peut alors construire la famille des formes linéaires coordonnées $(e_1^*,\ldots,e_n^*)$. Pour $x=\sum_{i=1}^{n}x_i e_i\in E$, on a alors $x\in F$ si, et seulement si, $x\in\operatorname{Vect}(e_{m+1},\ldots,e_n)$, c'est-à-dire si, et seulement si,
+\[ \forall i\in\intn{1}{m},\quad x_i=0, \]
+ce qui équivaut à
+\[ \forall i\in\intn{1}{m},\quad e_i^*(x)=0. \]
+Par suite, on a $F=\bigcap_{i=1}^{m}\operatorname{Ker}e_i^*$, où chaque $e_i^*$ est une forme linéaire non nulle. Ainsi, $F$ est l'intersection de la famille des hyperplans $(\operatorname{Ker}e_i^*)_{i\in\intn{1}{m}}$.
+\finpreuve
+
+% [R194]
+\preuve{Théorème~\ref{e:R194}}{R194}
+Clairement, $\dim E^{**}=\dim E^*=\dim E$ (résultat~\ref{e:R120}). Pour montrer que l'application $\mathrm{ev}:x\mapsto\mathrm{ev}_x$ est un isomorphisme de $E$ sur $E^{**}$, il nous suffit donc de montrer que cette application est linéaire et injective (résultat~\ref{e:R144}).
+\begin{itemize}
+\item \emph{Linéarité.} Soient $x,y\in E$ et $\lambda\in\K$. Alors $\mathrm{ev}_{\lambda x+y}=\lambda\,\mathrm{ev}_x+\mathrm{ev}_y$ car, pour tout $\varphi\in E^*$,
+\[ \begin{aligned} \mathrm{ev}_{\lambda x+y}(\varphi)&=\varphi(\lambda x+y)=\lambda\varphi(x)+\varphi(y)\\ &=\lambda\,\mathrm{ev}_x(\varphi)+\mathrm{ev}_y(\varphi)=(\lambda\,\mathrm{ev}_x+\mathrm{ev}_y)(\varphi). \end{aligned} \]
+\item \emph{Injectivité.} Soit $x\in\operatorname{Ker}\mathrm{ev}$. Ainsi $\mathrm{ev}_x=0_{E^{**}}$, donc $\varphi(x)=0$ pour tout $\varphi\in E^*$. Raisonnons par l'absurde en supposant $x\neq 0_E$. Nous pouvons alors compléter la famille libre $(x)$ en une base $\mathcal{B}$ de $E$ (théorème de la base incomplète~\ref{e:R12}) et noter $\varphi_x$ l'unique forme linéaire de $E$ de valeur $1$ en $x$ et $0$ en les autres vecteurs de $\mathcal{B}$. Par construction, $\varphi_x(x)=1\neq 0$ : contradiction. Donc $x=0_E$.
+\end{itemize}
+\finpreuve
+
+% [R195]
+\preuve{Théorème~\ref{e:R195}}{R195}
+Introduisons les éléments de $\mathcal{F}$ : $\mathcal{F}=(\varphi_1,\ldots,\varphi_n)$, et notons $(\varphi_1^*,\ldots,\varphi_n^*)$ la base duale de $\mathcal{F}$. Pour toute base $\mathcal{B}=(e_1,\ldots,e_n)$ de $E$ :
+\[ \begin{aligned}
+\mathcal{F}=\mathcal{B}^* &\iff \mathcal{F}\text{ est la base duale de }\mathcal{B}\\
+&\iff \forall i,j\in\intn{1}{n},\ \varphi_i(e_j)=\delta_{ij}\\
+&\iff \forall i,j\in\intn{1}{n},\ \mathrm{ev}_{e_j}(\varphi_i)=\delta_{ij}\\
+&\iff (\mathrm{ev}_{e_j})_{1\leq j\leq n}\text{ est la base duale de }\mathcal{F}\\
+&\iff \forall j\in\intn{1}{n},\ \mathrm{ev}_{e_j}=\varphi_j^*\\
+&\iff \forall j\in\intn{1}{n},\ e_j=\mathrm{ev}^{-1}(\varphi_j^*),
+\end{aligned} \]
+où $\mathrm{ev}$ est l'isomorphisme du théorème~\ref{e:R194}. Ces équivalences prouvent à la fois l'existence et l'unicité de la base antéduale de $\mathcal{F}$.
+\finpreuve
+
+% [R197]
+\preuve{Théorème~\ref{e:R197}}{R197}
+Donnons-nous une base $(\varphi_1,\ldots,\varphi_p)$ de $A$, éventuellement vide, et complétons-la en une base $(\varphi_1,\ldots,\varphi_n)$ de $E^*$ (théorème de la base incomplète~\ref{e:R12}), puis notons $\mathcal{B}=(e_1,\ldots,e_n)$ la base antéduale de $(\varphi_1,\ldots,\varphi_n)$ (théorème~\ref{e:R195}). Pour tout $x\in E$ :
+\[ \begin{aligned}
+x\in A^{\circ} &\iff \forall\varphi\in A,\ \varphi(x)=0\\
+&\iff \forall i\in\intn{1}{p},\ \varphi_i(x)=0 &&\text{(car $(\varphi_1,\ldots,\varphi_p)$ engendre $A$)}\\
+&\iff \forall i\in\intn{1}{p},\ e_i^*(x)=0 &&\text{(par définition de $\mathcal{B}$)}\\
+&\iff \text{les $p$ premières coordonnées de $x$ dans $\mathcal{B}$ sont nulles}\\
+&\iff x\in\operatorname{Vect}(e_{p+1},\ldots,e_n).
+\end{aligned} \]
+Conclusion : $A^{\circ}=\operatorname{Vect}(e_{p+1},\ldots,e_n)$. Libre, $(e_{p+1},\ldots,e_n)$ est finalement une base de $A^{\circ}$, donc
+\[ \dim A^{\circ}=n-p=\dim E-\dim A. \]
+\finpreuve
+
+% [R198]
+\preuve{Théorème~\ref{e:R198}}{R198}
+\[ \begin{aligned}
+\operatorname{Ker}\varphi_1\cap\cdots\cap\operatorname{Ker}\varphi_m
+&=\{x\in E\mid\forall i\in\intn{1}{m},\ \varphi_i(x)=0\}\\
+&=\{x\in E\mid\forall\psi\in\operatorname{Vect}(\varphi_1,\ldots,\varphi_m),\ \psi(x)=0\}\\
+&=\operatorname{Vect}(\varphi_1,\ldots,\varphi_m)^{\circ},
+\end{aligned} \]
+donc d'après le théorème~\ref{e:R197} :
+\[ \begin{aligned}
+\dim\big(\operatorname{Ker}\varphi_1\cap\cdots\cap\operatorname{Ker}\varphi_m\big)
+&=\dim\operatorname{Vect}(\varphi_1,\ldots,\varphi_m)^{\circ}\\
+&=\dim E-\dim\operatorname{Vect}(\varphi_1,\ldots,\varphi_m)\\
+&=n-\operatorname{rg}(\varphi_1,\ldots,\varphi_m).
+\end{aligned} \]
+\finpreuve

@@ -1,0 +1,342 @@
+\section{Applications linéaires en dimension finie}
+On étudie ici les effets d'une application linéaire sur la dimension : isomorphismes, rang, théorème du rang, puis noyaux et images itérés.
+
+\subsection{Isomorphismes et dimension}
+\subsubsection{Espaces vectoriels isomorphes}
+
+% [R84]
+\begin{encadre}{Remarque}
+La formule donnant la dimension d'un produit $E_1\times\cdots\times E_p$ (énoncé~\ref{e:R83}) se démontre aussi par récurrence sur $p$, à l'aide d'un isomorphisme. \renvoipreuve{R83}
+\end{encadre}
+
+% [R110,R111,R112]
+\begin{thm}{Espaces isomorphes et dimension}{R110}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $E$ étant de dimension finie. Alors $F$ est isomorphe à $E$ si, et seulement si, $F$ est de dimension finie et $\dim F=\dim E$.
+\end{thm}
+\principe{L'image d'une base par un isomorphisme est une base. Réciproquement, on envoie une base de $E$ sur une base de $F$.}
+\renvoipreuve{R110}
+
+% [R113]
+\begin{propriete}{Isomorphisme associé à une base}{R113}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal B=(e_1,\ldots,e_n)$ une base de $E$. Alors l'application
+\[\begin{array}{rcl}\K^n&\longrightarrow&E\\(x_1,\ldots,x_n)&\longmapsto&\displaystyle\sum_{k=1}^{n}x_ke_k\end{array}\]
+est un isomorphisme de $\K^n$ sur $E$. Son isomorphisme réciproque associe à un vecteur de $E$ la liste de ses coordonnées dans la base $\mathcal B$.
+\end{propriete}
+\renvoipreuve{R113}
+
+% [R114]
+\begin{corol}{Tout espace de dimension \texorpdfstring{$n$}{n} est isomorphe à \texorpdfstring{$\K^n$}{Kn}}{R114}
+Tout $\K$-espace vectoriel de dimension $n$ est isomorphe à $\K^n$.
+\end{corol}
+\renvoipreuve{R114}
+
+% [R115]
+\begin{encadre}{Remarque}
+Voici une classification des espaces vectoriels de dimension finie : les $\K$-espaces vectoriels de dimension finie sont tous isomorphes à un et un seul $\K^n$. En d'autres termes, à isomorphisme près, on connaît tout d'un espace vectoriel de dimension finie quand on connaît sa dimension. Une telle classification est à la fois satisfaisante --- chouette, $\K^n$ est une grande vérité des mathématiques --- et décevante --- bof, quel manque d'exotisme !
+\end{encadre}
+
+% [R116]
+\renvoimethode{R116}{Calculer une dimension par un isomorphisme}
+
+% [R117]
+\renvoiexemple{R117}{Suites récurrentes linéaires d'ordre 2}
+% [R118]
+\renvoiexemple{R118}{Les suites telles que \texorpdfstring{$u_{n+2}=u_{n+1}+u_n$}{u(n+2)=u(n+1)+u(n)}}
+% [R119]
+\renvoiexemple{R119}{Matrices triangulaires par blocs}
+
+\subsubsection{Dimension de l'espace des applications linéaires}
+
+% [R120]
+\begin{thm}{Dimension et base de \texorpdfstring{$\mathcal L(E,F)$}{L(E,F)}}{R120}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie. Alors $\mathcal L(E,F)$ est de dimension finie et
+\[\dim\mathcal L(E,F)=\dim E\times\dim F.\]
+En particulier, $\dim\mathcal L(E)=(\dim E)^2$.
+
+De plus, pour toutes bases $(e_1,\ldots,e_p)$ de $E$ et $(\varepsilon_1,\ldots,\varepsilon_n)$ de $F$, la famille $(e_i^\star\varepsilon_j)_{1\leqslant i\leqslant p,\ 1\leqslant j\leqslant n}$ est une base de $\mathcal L(E,F)$, où $e_i^\star(x)$ désigne la $i$-ème coordonnée de $x$ dans la base $(e_1,\ldots,e_p)$.
+\end{thm}
+\principe{L'application $f\mapsto(f(e_1),\ldots,f(e_p))$ est un isomorphisme de $\mathcal L(E,F)$ sur $F^p$. Son isomorphisme réciproque transforme une base de $F^p$ en une base de $\mathcal L(E,F)$.}
+\renvoipreuve{R120}
+
+\subsection{Rang d'une application linéaire}
+\subsubsection{Définition et inégalités}
+
+% [R121]
+\begin{prop}{Image d'une famille génératrice}{R121}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $f\in\mathcal L(E,F)$. Si $(e_i)_{i\in I}$ est une famille génératrice de $E$, alors $(f(e_i))_{i\in I}$ est une famille génératrice de $\operatorname{Im}f$.
+
+En particulier, si $E$ est de dimension finie et si $(e_1,\ldots,e_n)$ est une base de $E$, alors $\operatorname{Im}f$ est de dimension finie et $\operatorname{Im}f=\operatorname{Vect}\bigl(f(e_1),\ldots,f(e_n)\bigr)$.
+\end{prop}
+\renvoipreuve{R121}
+
+% [R122]
+\begin{defn}{Application linéaire de rang fini, rang}{R122}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, pas nécessairement de dimension finie, et $f\in\mathcal L(E,F)$. On dit que $f$ est \textbf{de rang fini} lorsque $\operatorname{Im}f$ est de dimension finie. On appelle alors \textbf{rang} de $f$, noté $\operatorname{rg}f$, la dimension de $\operatorname{Im}f$.
+
+Lorsque $E$ est de dimension finie, $\operatorname{Im}f$ est de dimension finie, même si $F$ ne l'est pas.
+\end{defn}
+
+% [R123]
+\begin{encadre}{Remarque}
+Les notions de rang d'une famille de vecteurs et de rang d'une application linéaire ne sont pas sans rapport. Dans le cas où $E$ est de dimension finie et de base $\mathcal B$ :
+\[\operatorname{rg}f=\dim\operatorname{Im}f=\dim\operatorname{Vect}\bigl(f(\mathcal B)\bigr)=\operatorname{rg}\bigl(f(\mathcal B)\bigr).\]
+\end{encadre}
+
+% [R124]
+\begin{thm}{Inégalités sur le rang et cas d'égalité}{R124}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $f\in\mathcal L(E,F)$.
+\begin{enumerate}
+\item Si $F$ est de dimension finie, alors $f$ est de rang fini et $\operatorname{rg}f\leqslant\dim F$, avec égalité si, et seulement si, $f$ est surjective.
+\item Si $E$ est de dimension finie, alors $f$ est de rang fini et $\operatorname{rg}f\leqslant\dim E$, avec égalité si, et seulement si, $f$ est injective.
+\end{enumerate}
+En particulier, si $E$ et $F$ sont de dimension finie, $\operatorname{rg}f\leqslant\min(\dim E,\dim F)$.
+\end{thm}
+\principe{$\operatorname{Im}f$ est un sous-espace vectoriel de $F$. L'image d'une base de $E$ engendre $\operatorname{Im}f$, et elle est libre si, et seulement si, $f$ est injective.}
+\renvoipreuve{R124}
+
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p10-1.jpg}\end{center}
+\begin{center}\textit{$E$ contracté sur $\operatorname{Im}f$ ; $f$ injective si et seulement si $\operatorname{rg}f=\dim E$.}\end{center}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p10-2.jpg}\end{center}
+\begin{center}\textit{$f$ surjective ($F=\operatorname{Im}f$) si et seulement si $\operatorname{rg}f=\dim F$.}\end{center}
+
+% [R125]
+\begin{encadre}{Remarque}
+En général, une application ne peut que « contracter » son ensemble de définition ; donc, si $E$ et $F$ sont de dimension finie :
+\[\operatorname{rg}f\leqslant\dim E\quad\text{et}\quad\operatorname{rg}f\leqslant\dim F.\]
+\end{encadre}
+
+% [R126]
+\renvoiexemple{R126}{Rang d'une application linéaire de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}
+
+\subsubsection{Rang d'une composée}
+
+% [R127]
+\begin{prop}{Majoration du rang d'une composée}{R127}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels, et $f\in\mathcal L(E,F)$ et $g\in\mathcal L(F,G)$ deux applications linéaires de rang fini. Alors $g\circ f$ est de rang fini et
+\[\operatorname{rg}(g\circ f)\leqslant\min(\operatorname{rg}g,\operatorname{rg}f).\]
+\end{prop}
+\renvoipreuve{R127}
+
+% [R128]
+\begin{prop}{Composition par un isomorphisme}{R128}
+Soient $E$, $F$ et $G$ des $\K$-espaces vectoriels, $f\in\mathcal L(E,F)$ et $g\in\mathcal L(F,G)$.
+\begin{itemize}
+\item Si $f$ est un isomorphisme et si $g$ est de rang fini, alors $g\circ f$ est de rang fini et $\operatorname{rg}(g\circ f)=\operatorname{rg}g$.
+\item Si $g$ est un isomorphisme et si $f$ est de rang fini, alors $g\circ f$ est de rang fini et $\operatorname{rg}(g\circ f)=\operatorname{rg}f$.
+\end{itemize}
+\end{prop}
+\renvoipreuve{R128}
+
+\subsection{Théorème du rang}
+\subsubsection{Forme géométrique}
+
+% [R129]
+Le noyau et l'image d'une application linéaire sont fortement liés. \renvoiexemple{R129}{Relation entre noyau et image}
+
+% [R130]
+\begin{thm}{Forme géométrique du théorème du rang}{R130}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, pas nécessairement de dimension finie, et $f\in\mathcal L(E,F)$. Si $S$ est un supplémentaire de $\operatorname{Ker}f$ dans $E$, alors $f$ induit un isomorphisme de $S$ sur $\operatorname{Im}f$.
+\end{thm}
+\principe{On considère l'application $S\to\operatorname{Im}f$, $x\mapsto f(x)$. Elle est injective car $S\cap\operatorname{Ker}f=\{0_E\}$, et surjective car $E=S+\operatorname{Ker}f$.}
+\renvoipreuve{R130}
+
+% [R131]
+\begin{encadre}{Remarque}
+Dans l'égalité $E=S\oplus\operatorname{Ker}f$, $\operatorname{Ker}f$ est l'ensemble des éléments de $E$ que $f$ ne voit pas, donc $f$ ne voit passer que $S$, et comme $S$ ne touche $\operatorname{Ker}f$ que du bout de son zéro, $f$ est injective sur $S$, donc envoie bijectivement $S$ sur $\operatorname{Im}f$.
+
+De manière moins imagée, $(f|_S)^{-1}$ est l'application qui associe à tout élément de $\operatorname{Im}f$ son unique antécédent dans $S$.
+\end{encadre}
+
+\subsubsection{Théorème du rang}
+
+% [R132,R133]
+\begin{thm}{Théorème du rang}{R132}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $E$ étant de dimension finie, et $f\in\mathcal L(E,F)$. Alors $f$ est de rang fini et
+\[\dim E=\dim\operatorname{Ker}f+\operatorname{rg}f.\]
+\end{thm}
+\principe{On prend un supplémentaire $S$ de $\operatorname{Ker}f$ dans $E$. La forme géométrique donne un isomorphisme de $S$ sur $\operatorname{Im}f$. On en déduit $\operatorname{rg}f=\dim S=\dim E-\dim\operatorname{Ker}f$.}
+\renvoipreuve{R132}
+
+Dans la pratique, cette formule sert à déterminer la dimension du noyau connaissant le rang, ou bien le rang connaissant la dimension du noyau.
+
+% [R134]
+\begin{encadre}{Remarque}
+Morale de l'histoire : si je connais le noyau, je connais un peu l'image --- et vice versa. Plus précisément, le théorème du rang est une loi de conservation de la dimension au départ, au même titre qu'il existe une loi de conservation de l'énergie en mécanique newtonienne pour un système isolé. L'hypothèse selon laquelle $E$ est de dimension finie garantit que $\operatorname{Ker}f$ et $\operatorname{Im}f$ le sont aussi.
+\end{encadre}
+
+\subsubsection{Détermination du noyau et de l'image}
+
+Avant toute étude d'une application linéaire $f:E\to F$ entre espaces vectoriels de dimensions finies, il faut penser à la formule du rang, incontournable dans ce contexte.
+
+% [R135]
+\renvoimethode{R135}{Déterminer le noyau et l'image d'une application linéaire}
+% [R136]
+\renvoiexemple{R136}{Noyau et image d'un endomorphisme de \texorpdfstring{$\R^3$}{R3}}
+% [R137]
+\renvoiexemple{R137}{Noyau et image, avec le théorème du rang}
+% [R138]
+\renvoiexemple{R138}{Rang et noyau d'une application de \texorpdfstring{$\R^4$}{R4} dans \texorpdfstring{$\R^3$}{R3}}
+% [R139]
+\renvoiexemple{R139}{Rang et noyau de la dérivée seconde}
+% [R140]
+\renvoiexemple{R140}{Noyau et image de \texorpdfstring{$P\mapsto P(X+1)-P(X)$}{P(X+1)-P(X)}}
+% [R141]
+\renvoiexemple{R141}{Résolution de \texorpdfstring{$P(X+1)=XP'(X)+1$}{P(X+1)=XP'(X)+1}}
+
+\subsubsection{Théorème du rang sur un sous-espace vectoriel}
+
+% [R142]
+\begin{encadre}{Remarque}
+Étant donné $f\in\mathcal L(E,F)$, il arrive régulièrement qu'on applique le théorème du rang non pas sur $E$ tout entier, mais sur un sous-espace vectoriel plus petit $A$, de dimension finie \etapeajoutee. La formule s'écrit alors :
+\[\dim A=\dim\operatorname{Ker}f|_A+\dim\operatorname{Im}f|_A=\dim(A\cap\operatorname{Ker}f)+\dim f(A).\]
+\end{encadre}
+
+% [R143]
+\renvoiexemple{R143}{Majoration de \texorpdfstring{$\dim\operatorname{Ker}f^{i+j}$}{dim Ker f\^{}(i+j)}}
+
+\subsection{Applications linéaires entre espaces de même dimension}
+\subsubsection{Équivalence entre injectivité, surjectivité et bijectivité}
+
+% [R144]
+\begin{thm}{Applications linéaires entre espaces de même dimension finie}{R144}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de même dimension finie et $f\in\mathcal L(E,F)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $f$ est injective ;
+\item $f$ est surjective ;
+\item $f$ est bijective.
+\end{enumerate}
+\end{thm}
+\principe{Il suffit de montrer que l'injectivité et la surjectivité sont équivalentes. On utilise le théorème du rang et l'égalité $\dim E=\dim F$.}
+\renvoipreuve{R144}
+
+% [R145]
+\begin{encadre}{Remarque}
+Ce résultat est la version « applications linéaires » de la caractérisation des bases en dimension finie (énoncé~\ref{e:R47}), selon laquelle une famille de $n$ vecteurs en dimension $n\neq0$ est une base si et seulement si elle est libre ou génératrice. Cette fois, on ne dit pas que bijectif, surjectif et injectif sont équivalents en toute généralité, mais que c'est vrai pour les applications linéaires dont les espaces de départ et d'arrivée ont \textbf{même dimension finie}.
+\end{encadre}
+
+% [R146]
+\begin{corol}{Endomorphismes en dimension finie}{R146}
+Si $f$ est un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie, il est équivalent de dire que $f$ est injectif, que $f$ est surjectif ou que $f$ est bijectif (ou encore que $f$ est un automorphisme de $E$).
+\end{corol}
+
+% [R147]
+\begin{encadre}{Mise en garde}
+Le résultat précédent n'est valable qu'en dimension finie. Si un $\K$-espace vectoriel $E$ n'est pas de dimension finie :
+\begin{itemize}
+\item un endomorphisme de $E$ peut être injectif sans être surjectif ;
+\item un endomorphisme de $E$ peut être surjectif sans être injectif.
+\end{itemize}
+\end{encadre}
+
+% [R148]
+\renvoiexemple{R148}{\texorpdfstring{$P\mapsto XP$}{P donne XP} : injectif et non surjectif}
+% [R149]
+\renvoiexemple{R149}{\texorpdfstring{$P\mapsto P'$}{P donne P'} : surjectif et non injectif}
+
+\subsubsection{Montrer qu'une application linéaire est un isomorphisme}
+
+% [R150]
+\renvoimethode{R150}{Montrer que \texorpdfstring{$f$}{f} est un isomorphisme en dimension finie}
+% [R151]
+\renvoiexemple{R151}{Un isomorphisme de \texorpdfstring{$\R^2$}{R2}}
+% [R152]
+\renvoiexemple{R152}{Un automorphisme de \texorpdfstring{$\R^3$}{R3}}
+% [R153]
+\renvoiexemple{R153}{Un automorphisme de \texorpdfstring{$\K_n[X]$}{Kn[X]}}
+% [R154]
+\renvoiexemple{R154}{\texorpdfstring{$P\mapsto P(X+1)+P(X)$}{P(X+1)+P(X)} est un automorphisme}
+% [R155,R156]
+\renvoiexemple{R155}{Interpolation de Lagrange}
+
+\subsubsection{Inversibilité à gauche ou à droite}
+
+% [R157]
+\begin{thm}{Endomorphisme inversible à gauche ou à droite}{R157}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $f\in\mathcal L(E)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $f$ est inversible (c'est-à-dire $f$ est un automorphisme de $E$, $f\in\mathrm{GL}(E)$) ;
+\item $f$ est inversible à gauche (il existe $g\in\mathcal L(E)$ tel que $g\circ f=\operatorname{Id}_E$) ;
+\item $f$ est inversible à droite (il existe $g\in\mathcal L(E)$ tel que $f\circ g=\operatorname{Id}_E$).
+\end{enumerate}
+\end{thm}
+\principe{Les relations $g\circ f=\operatorname{Id}_E$ et $f\circ g=\operatorname{Id}_E$ entraînent respectivement l'injectivité et la surjectivité de $f$.}
+\renvoipreuve{R157}
+
+% [R158]
+\begin{encadre}{Remarque}
+Ce théorème est la version « endomorphismes » du résultat sur les matrices carrées selon lequel, pour tous $A,B\in\mathcal M_n(\K)$, $A$ et $B$ sont inversibles si $AB=I_n$.
+\end{encadre}
+
+% [R159]
+\renvoiexemple{R159}{Une matrice carrée inversible à droite est inversible}
+
+\subsection{Noyaux et images itérés}
+\subsubsection{Deux résultats sur les noyaux et les images}
+
+% [R160]
+\begin{prop}{Composée nulle}{R160}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels, $f\in\mathcal L(E,F)$ et $g\in\mathcal L(F,G)$. Alors $g\circ f=0_{\mathcal L(E,G)}$ si et seulement si $\operatorname{Im}f\subset\operatorname{Ker}g$.
+\end{prop}
+\renvoipreuve{R160}
+
+% [R161]
+\renvoiexemple{R161}{Rangs lorsque \texorpdfstring{$f^3=0$}{f3=0}}
+
+% [R162]
+\begin{prop}{Endomorphismes qui commutent}{R162}
+Soient $E$ un $\K$-espace vectoriel et $f,g\in\mathcal L(E)$. Si $f$ et $g$ commutent, alors $\operatorname{Im}g$ et $\operatorname{Ker}g$ sont stables par $f$.
+\end{prop}
+\renvoipreuve{R162}
+
+\subsubsection{Indice et décomposition de Fitting}
+
+% [R163]
+\begin{thm}{Noyaux itérés, indice}{R163}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant1$ \etapeajoutee{} et $f\in\mathcal L(E)$. La suite $(\operatorname{Ker}f^k)_{k\in\N}$ est croissante. Plus précisément, elle croît strictement pendant un certain temps, puis stationne. On appelle \textbf{indice} de $f$ le plus petit entier $p\in\intn{1}{n}$ pour lequel $\operatorname{Ker}f^p=\operatorname{Ker}f^{p+1}$.
+\end{thm}
+\principe{Les noyaux sont emboîtés. Si $f$ n'est pas injectif, une croissance stricte jusqu'au rang $n+1$ contredirait $\dim E=n$. Une récurrence montre ensuite que la suite stationne à partir du rang $p$.}
+\renvoipreuve{R163}
+
+% [R164]
+\begin{encadre}{Mise en garde}
+L'indice $p$ de $f$ est supérieur ou égal à $1$ par définition, il ne vaut jamais $0$. Pourtant, si $f$ est injectif, alors $\operatorname{Ker}f^k=\{0_E\}$ pour tout $k\in\N$, donc $\operatorname{Ker}f^0=\operatorname{Ker}f^1$. La suite $(\operatorname{Ker}f^k)_{k\in\N}$ a beau stationner dès le rang $0$, on considère quand même que $p=1$.
+\end{encadre}
+
+% [R165]
+\begin{thm}{Images itérées}{R165}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant1$, $f\in\mathcal L(E)$ et $p$ l'indice de $f$. La suite $(\operatorname{Im}f^k)_{k\in\N}$ est décroissante. Plus précisément, elle est strictement décroissante jusqu'au rang $p$, puis constante.
+\end{thm}
+\renvoipreuve{R165}
+
+% [R166]
+\begin{encadre}{Remarque}
+En dimension infinie, la suite des noyaux reste croissante et celle des images décroissante, mais on ne sait rien de plus en général.
+\end{encadre}
+\renvoiexemple{R166}{Noyaux et images itérés de la dérivation}
+
+% [R167]
+\begin{thm}{Décomposition de Fitting}{R167}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant1$, $f\in\mathcal L(E)$ et $p$ l'indice de $f$. Alors
+\[E=\operatorname{Im}f^p\oplus\operatorname{Ker}f^p.\]
+En outre, $f|_{\operatorname{Im}f^p}$ est un automorphisme de $\operatorname{Im}f^p$ et $f|_{\operatorname{Ker}f^p}$ est un endomorphisme nilpotent de $\operatorname{Ker}f^p$.
+\end{thm}
+\principe{D'après le théorème du rang, il suffit de montrer que la somme est directe. Les deux sous-espaces sont stables par $f$, et on étudie les deux restrictions.}
+\renvoipreuve{R167}
+
+\subsubsection{Endomorphismes nilpotents}
+
+% [R168]
+\begin{thm}{Deux propriétés des endomorphismes nilpotents}{R168}
+Soient $E$ un $\K$-espace vectoriel et $f\in\mathcal L(E)$ nilpotent.
+\begin{enumerate}
+\item \textbf{Noyau et image.} Si $E\neq\{0_E\}$, alors $\operatorname{Ker}f\neq\{0_E\}$ et $\operatorname{Im}f\neq E$.
+\item \textbf{Indice.} Si $E$ est de dimension finie $n\geqslant1$ \etapeajoutee, l'indice de nilpotence de $f$ coïncide avec son indice au sens de la décomposition de Fitting. En particulier, l'indice de nilpotence de $f$ est inférieur ou égal à $n$ et $f^n=0_{\mathcal L(E)}$.
+\end{enumerate}
+\end{thm}
+\principe{Pour le premier point, on raisonne par contraposition. Pour le second, on compare les noyaux itérés aux rangs $p-1$, $p$ et $p+1$, où $p$ est l'indice de nilpotence.}
+\renvoipreuve{R168}
+
+% [R169]
+\renvoiexemple{R169}{Puissance \texorpdfstring{$n$}{n}-ième d'une matrice nilpotente}
+% [R170]
+\renvoiexemple{R170}{Une matrice nilpotente sans racine carrée}

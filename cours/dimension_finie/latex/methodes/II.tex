@@ -1,0 +1,52 @@
+\partieannexe{II}{Sous-espaces vectoriels en dimension finie}
+
+% [R70]
+\begin{methode}{Montrer que deux sous-espaces sont égaux}{R70}
+\seraccrocheA{II.A.2}
+\Pour prouver que deux espaces vectoriels de dimension finie $F$ et $G$ sont égaux :
+\begin{enumerate}
+\item montrer une inclusion, par exemple $G\subset F$ ;
+\item montrer que $\dim F=\dim G$ (corollaire~\ref{e:R70}).
+\end{enumerate}
+\end{methode}
+
+% [R97]
+\begin{methode}{Construire un supplémentaire}{R97}
+\seraccrocheA{II.C.3}
+\Pour construire un supplémentaire d'un sous-espace vectoriel $F$ d'un espace vectoriel $E$ de dimension finie :
+\begin{enumerate}
+\item On construit une base $\mathcal{F}$ de $F$. Alors $\mathcal{F}$ est une famille libre de vecteurs de $E$.
+\item D'après le théorème de la base incomplète (théorème~\ref{e:R12}), $\mathcal{F}$ peut se compléter en une base de $E$ : il existe une famille $\mathcal{G}$ de vecteurs de $E$ telle que $\mathcal{B}=\mathcal{F}\cup\mathcal{G}$ soit une base de $E$.
+\item On pose $G=\operatorname{Vect}(\mathcal{G})$. Alors $G$ est un supplémentaire de $F$ dans $E$ : $E=F\oplus G$.
+\end{enumerate}
+En pratique : lorsque $E$ est rapporté à une base $\mathcal{B}$, on peut toujours compléter $\mathcal{F}$ en une base de $E$ en lui ajoutant des vecteurs de $\mathcal{B}$ (conséquence du théorème de la base incomplète).
+\end{methode}
+
+% [R99]
+\begin{methode}{Compléter une famille libre par échelonnement}{R99}
+\seraccrocheA{II.C.3}
+\Pour compléter une famille libre $(u_1,\ldots,u_p)$ de $E$, connaissant une base $(e_1,\ldots,e_n)$ de $E$ :
+\begin{enumerate}
+\item écrire la matrice des composantes des $p$ vecteurs et l'échelonner ;
+\item compléter par des vecteurs de la base de départ afin d'avoir une matrice échelonnée d'ordre $n$.
+\end{enumerate}
+\end{methode}
+
+% [R108]
+\begin{methode}{Montrer que $E=F\oplus G$}{R108}
+\seraccrocheA{II.C.5}
+\Pour montrer que deux sous-espaces vectoriels $F$ et $G$ d'un espace vectoriel $E$ de dimension finie sont supplémentaires, on peut :
+\begin{itemize}
+\item utiliser la caractérisation des sous-espaces supplémentaires (théorème~\ref{e:R106}). On montre que :
+  \begin{enumerate}
+  \item $F$ et $G$ s'intersectent transversalement : $F\cap G=\{0_E\}$ ;
+  \item $\dim F$ et $\dim G$ se complètent : $\dim F+\dim G=\dim E$ ;
+  \end{enumerate}
+\item utiliser une caractérisation par les bases :
+  \begin{enumerate}
+  \item on construit une base $\mathcal{F}$ de $F$ et une base $\mathcal{G}$ de $G$ ;
+  \item on montre que la réunion des deux bases $\mathcal{F}\cup\mathcal{G}$ est une base de $E$.
+  \end{enumerate}
+\end{itemize}
+Notation : $\mathcal{F}\cup\mathcal{G}$ désigne, abusivement, la famille composée des vecteurs de $\mathcal{F}$ et de $\mathcal{G}$.
+\end{methode}

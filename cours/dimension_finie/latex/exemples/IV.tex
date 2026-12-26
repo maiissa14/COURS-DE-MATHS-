@@ -1,0 +1,60 @@
+\partieannexe{IV}{Formes linéaires et hyperplans en dimension finie}
+
+% [R175]
+\exemple{Expression de $x_1+x_2$ dans la base $((1,1),(1,-1))$}{R175}
+Soit $\varphi$ la forme linéaire
+\[ \varphi:\ \R^2\longrightarrow\R,\qquad (x_1,x_2)\longmapsto x_1+x_2. \]
+Donnons l'expression de $\varphi$ dans la base $(u,v)$ avec $u=(1,1)$ et $v=(1,-1)$ (la famille $(u,v)$ est bien une base de $\R^2$ puisqu'elle est formée de deux vecteurs non colinéaires). On a
+\[ \varphi(u)=2 \qquad\text{et}\qquad \varphi(v)=0. \]
+Donc, pour $x\in\R^2$, en notant $(x'_1,x'_2)$ ses coordonnées dans la base $(u,v)$, on a $\varphi(x)=2x'_1$.
+
+% [R177]
+\exemple{Hyperplans en dimension $2$ et en dimension $3$}{R177}
+En dimension $2$, les hyperplans sont les droites vectorielles.
+
+En dimension $3$, les hyperplans sont les sous-espaces vectoriels de dimension $2$, c'est-à-dire les plans vectoriels.
+
+% [R178]
+\exemple{Deux hyperplans obtenus pour une raison de dimension}{R178}
+Pour tout $n\in\N$, pour une raison de dimension, $\K_n[X]$ est un hyperplan de $\K_{n+1}[X]$ et $\K^n\times\{0\}$ un hyperplan de $\K^{n+1}$.
+
+% [R179]
+\exemple{Dimension de deux noyaux de formes linéaires non nulles}{R179}
+\begin{itemize}
+\item L'ensemble $\{(x,y,z,t)\in\R^4\mid 2x+y=z+t\}$ est un sous-espace vectoriel de $\R^4$ de dimension $4-1=3$, en tant que noyau de la forme linéaire non nulle $(x,y,z,t)\longmapsto 2x+y-z-t$.
+\item L'ensemble $\{P\in\R_4[X]\mid P(0)=P(1)\}$ est un sous-espace vectoriel de $\R_4[X]$ de dimension $5-1=4$, en tant que noyau de la forme linéaire non nulle $P\longmapsto P(1)-P(0)$.
+\end{itemize}
+
+% [R182]
+\exemple{Équation d'une droite vectorielle en dimension $2$}{R182}
+En dimension $2$, une droite vectorielle possède une équation de la forme $ax+by=0$ avec $(a,b)\neq(0,0)$.
+
+% [R183]
+\exemple{Équation d'un plan vectoriel en dimension $3$}{R183}
+En dimension $3$, un plan vectoriel possède une équation de la forme $ax+by+cz=0$ avec $(a,b,c)\neq(0,0,0)$.
+
+% [R186]
+\exemple{Deux équations d'un même plan}{R186}
+En géométrie analytique plane, le plan d'équation $x+y+2z=0$ et le plan d'équation $2x+2y+4z=0$ sont un seul et même plan, et ce plan n'a pas d'autre équation réellement différente.
+
+% [R188]
+\exemple{Intersection de noyaux de formes linéaires, éventuellement nulles}{R188}
+Si $\varphi_1,\ldots,\varphi_m$ sont des formes linéaires sur $E$, avec $\dim E=n$, alors
+\[ \dim\Big(\bigcap_{i=1}^{m}\operatorname{Ker}\varphi_i\Big)\geq\dim E-m. \]
+Plus précisément, on a $\dim\big(\bigcap_{i=1}^{m}\operatorname{Ker}\varphi_i\big)\geq\dim E-k$, où $k$ est le nombre de formes linéaires non nulles de la famille $(\varphi_1,\ldots,\varphi_m)$.
+
+% [R190]
+\exemple{Une équation redondante}{R190}
+Le système linéaire
+\[ \left\{\begin{aligned} x+y-2z&=0\\ 2x-y+z&=0\\ 3x-z&=0 \end{aligned}\right. \]
+d'inconnue $(x,y,z)\in\R^3$ décrit une droite, et non un point de $\R^3$, car la troisième équation n'est jamais que la somme des deux premières.
+
+% [R196]
+\exemple{Formes $P\mapsto P(x_i)$ et polynômes de Lagrange}{R196}
+Soient $x_0,\ldots,x_n\in\K$ distincts. Les formes linéaires $\varphi_i:P\longmapsto P(x_i)$, $i$ décrivant $\intn{0}{n}$, forment une base de $\K_n[X]^*$, et sa base antéduale est la famille $(L_0,\ldots,L_n)$ des polynômes de Lagrange de $x_0,\ldots,x_n$.
+
+En effet, les formes linéaires étudiées sont linéairement indépendantes car, pour tous $\lambda_0,\ldots,\lambda_n\in\K$, si $\lambda_0\varphi_0+\cdots+\lambda_n\varphi_n=0_{\K_n[X]^*}$, alors $\lambda_0 L_j(x_0)+\cdots+\lambda_n L_j(x_n)=0$ pour tout $j\in\intn{0}{n}$ après évaluation en $L_j$, donc $\lambda_j=0$. Composée de $n+1=\dim\K_n[X]=\dim\K_n[X]^*$ vecteurs, la famille $(\varphi_0,\ldots,\varphi_n)$ est ainsi une base de $\K_n[X]^*$.
+
+D'après le théorème d'interpolation de Lagrange, la famille $(L_0,\ldots,L_n)$ est quant à elle une base de $\K_n[X]$. Enfin, pour tous $i,j\in\intn{0}{n}$,
+\[ \varphi_i(L_j)=L_j(x_i)=\delta_{ij}=L_i^*(L_j), \]
+donc $\varphi_i=L_i^*$, ce qui achève de montrer que $(L_0,\ldots,L_n)$ est la base antéduale de $(\varphi_0,\ldots,\varphi_n)$.

@@ -1,0 +1,209 @@
+\partieannexe{I}{Dimension d'un espace vectoriel}
+
+% [R5]
+\exemple{Les espaces de référence}{R5}
+Les $\K$-espaces vectoriels de référence $\K^n$, $\K_n[X]$ et $\mathcal{M}_{n,p}(\K)$ possèdent une base finie, donc sont de dimension finie. Par exemple, les polynômes $1,X,\ldots,X^n$ forment une famille génératrice de $\R_n[X]$.
+
+% [R6]
+\exemple{Le $\R$-espace vectoriel $\C$}{R6}
+Le $\R$-espace vectoriel $\C$ est de dimension finie, puisqu'une base en est $(1,i)$.
+
+% [R7]
+\exemple{L'espace nul}{R7}
+Le $\K$-espace vectoriel réduit au vecteur nul est de dimension finie, car il admet comme famille génératrice la famille vide.
+
+% [R8]
+\exemple{Un sous-espace engendré}{R8}
+Pour tout $(e_1,\ldots,e_p)\in E^p$, l'espace vectoriel $\operatorname{Vect}(e_1,\ldots,e_p)$ est de dimension finie.
+
+% [R9]
+\exemple{$\K[X]$ est de dimension infinie}{R9}
+Le $\K$-espace vectoriel $\K[X]$ est de dimension infinie. En effet, si $(P_1,\ldots,P_n)$ est une famille finie de polynômes, alors en notant $d=\max\{0,\deg P_1,\ldots,\deg P_n\}$, on a
+\[X^{d+1}\notin\operatorname{Vect}(P_1,\ldots,P_n),\]
+donc la famille $(P_1,\ldots,P_n)$ n'est pas génératrice de $\K[X]$. Ainsi, $\K[X]$ ne possède pas de famille génératrice finie.
+
+% [R18]
+\exemple{Extraire une base d'une famille de cinq polynômes}{R18}
+Soit $\R[X]$ le $\R$-espace vectoriel des polynômes réels et $E$ le sous-espace de $\R[X]$ engendré par la famille $\mathcal{G}=(P_1,P_2,P_3,P_4,P_5)$ définie par
+\[P_1(X)=1,\quad P_2(X)=X,\quad P_3(X)=X+1,\quad P_4(X)=1+X^3,\quad P_5(X)=X-X^3.\]
+Partons de $\mathcal{L}=\varnothing$ et cherchons $\mathcal{F}\subset\mathcal{G}$ telle que $\mathcal{F}$ soit une base de $E$.
+\begin{itemize}
+\item \emph{Étape 0.} Comme $\mathcal{L}$ n'est pas génératrice (vu que $\mathcal{L}=\varnothing$), on passe à l'étape suivante.
+\item \emph{Étape 1.} On pose $\mathcal{L}_1=\mathcal{L}\cup(P_1)=(P_1)$. Comme $P_1$ est non nul, $\mathcal{L}_1$ est une famille libre.
+\item \emph{Étape 2.} Considérons $P_2$. Comme les éléments $P_1$ et $P_2$ sont linéairement indépendants, $\mathcal{L}_2=(P_1,P_2)$ est une famille libre.
+\item \emph{Étape 3.} Considérons $P_3$ : ce vecteur est combinaison linéaire des vecteurs $P_1$ et $P_2$ car $P_3(X)=X+1=P_1(X)+P_2(X)$, donc $(P_1,P_2,P_3)$ est une famille liée. Considérons alors $P_4$. Les vecteurs $P_1$, $P_2$ et $P_4$ sont linéairement indépendants : si $aP_1+bP_2+cP_4=0$, c'est-à-dire $(a+c)+bX+cX^3=0$, alors $c=0$, $b=0$ puis $a=0$ \etapeajoutee. Alors $\mathcal{L}_3=(P_1,P_2,P_4)$ est une famille libre.
+\end{itemize}
+Il ne reste que le vecteur $P_5$ à considérer. Il s'agit, pour pouvoir conclure, d'étudier l'indépendance linéaire des vecteurs $P_1,P_2,P_4,P_5$. Or un calcul montre l'égalité
+\[P_1+P_2-P_4-P_5=0,\]
+ce qui prouve que la famille $(P_1,P_2,P_4,P_5)$ est liée. Donc, avec les notations de l'algorithme, $s=3$ et $\mathcal{L}_3=(P_1,P_2,P_4)$ est une base de $E$.
+
+% [R29]
+\exemple{Le $\K$-espace vectoriel $\K$}{R29}
+Le $\K$-espace vectoriel $\K$ est de dimension $1$. Il admet pour base la famille $(1)$, et plus généralement toute famille formée d'un unique élément non nul.
+
+% [R30]
+\exemple{La dimension de $\C$}{R30}
+Le $\R$-espace vectoriel $\C$ est de dimension $2$ ; il admet pour base $(1,i)$. Mais $\C$ est aussi un $\C$-espace vectoriel, de dimension $1$ d'après l'exemple précédent. Ainsi $\dim_{\R}\C=2$ et $\dim_{\C}\C=1$.
+
+% [R31]
+\exemple{La dimension de $\K^n$}{R31}
+Les vecteurs de $\K^n$
+\[e_1=\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix},\quad e_2=\begin{pmatrix}0\\1\\\vdots\\0\end{pmatrix},\quad\ldots,\quad e_n=\begin{pmatrix}0\\\vdots\\0\\1\end{pmatrix}\]
+forment une base de $\K^n$, appelée la \textbf{base canonique} de $\K^n$. Le $\K$-espace vectoriel $\K^n$ est donc de dimension $n$. En particulier, $\dim\R=1$, $\dim\R^2=2$ et $\dim\R^3=3$.
+
+La base canonique de $\R^2$ est $\left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix}\right)$. Les vecteurs $\left(\begin{pmatrix}2\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right)$ forment aussi une base de $\R^2$, et illustrent qu'une autre base contient le même nombre d'éléments.
+
+% [R32]
+\exemple{La dimension de $\K_n[X]$}{R32}
+Le $\K$-espace vectoriel $\K_n[X]$ est de dimension $n+1$, puisqu'il admet pour base sa \textbf{base canonique} $(X^k)_{0\le k\le n}=(1,X,X^2,\ldots,X^n)$, de cardinal $n+1$. Attention, il y a $n+1$ vecteurs.
+
+% [R33]
+\exemple{La dimension de $\mathcal{M}_{n,p}(\K)$}{R33}
+Le $\K$-espace vectoriel $\mathcal{M}_{n,p}(\K)$ est de dimension $np$, puisqu'il admet pour base sa \textbf{base canonique} $(E_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}$, formée des matrices élémentaires, de cardinal $np$. En particulier, on a $\dim\mathcal{M}_n(\K)=n^2$.
+
+Par exemple, toute matrice $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ de $\mathcal{M}_2(\R)$ se décompose de manière unique en
+\[M=aE_{1,1}+bE_{1,2}+cE_{2,1}+dE_{2,2}.\]
+
+% [R34]
+\exemple{Matrices symétriques et antisymétriques}{R34}
+Dans $\mathcal{M}_n(\K)$, les sous-espaces vectoriels $\mathcal{S}_n(\K)$ et $\mathcal{A}_n(\K)$ admettent respectivement pour bases les familles
+\[(E_{i,j}+E_{j,i})_{1\le i\le j\le n}\quad\text{et}\quad(E_{i,j}-E_{j,i})_{1\le i<j\le n}.\]
+On en déduit que
+\[\dim\mathcal{S}_n(\K)=\frac{n(n+1)}{2}\quad\text{et}\quad\dim\mathcal{A}_n(\K)=\frac{n(n-1)}{2}.\]
+
+% [R37]
+\exemple{La famille des $X^k$}{R37}
+On retrouve ainsi que $\K[X]$ est de dimension infinie. En effet, pour tout $p\in\N^*$, la famille $(1,X,\ldots,X^{p-1})$ est libre. De même, la famille infinie $(X^k)_{k\in\N}$ est libre ; elle forme une base de $\K[X]$.
+
+% [R38]
+\exemple{Trois espaces de dimension infinie}{R38}
+Les espaces vectoriels suivants ne sont pas de dimension finie :
+\begin{itemize}
+\item $\R[X]$, l'espace vectoriel de tous les polynômes ;
+\item $\mathcal{F}(\R,\R)$, l'espace vectoriel des fonctions de $\R$ dans $\R$ ;
+\item $\R^{\N}=\mathcal{F}(\N,\R)$, l'espace vectoriel des suites réelles.
+\end{itemize}
+
+% [R44]
+\exemple{Trois polynômes dans $\K_3[X]$}{R44}
+La famille $(X+1,2X^2-1,X^3+X+1)$ n'est pas génératrice de $\K_3[X]$, puisqu'elle ne comporte que $3$ éléments, alors que $\dim\K_3[X]=4$.
+
+% [R45]
+\exemple{Trois vecteurs d'un plan vectoriel}{R45}
+Trois vecteurs d'un même plan vectoriel forment une famille liée.
+
+% [R48]
+\exemple{Deux vecteurs non colinéaires d'un plan vectoriel}{R48}
+Si $E$ est un plan vectoriel, alors toute famille formée de deux vecteurs non colinéaires est une base de $E$.
+
+% [R49]
+\exemple{Polynômes de degrés échelonnés}{R49}
+Dans le $\K$-espace vectoriel $\K_n[X]$, considérons une famille $(P_0,\ldots,P_n)$ de $n+1$ polynômes tels que, pour tout $k\in\intn{0}{n}$, on ait $\deg P_k=k$.
+\begin{itemize}
+\item Cette famille est échelonnée en degré, donc libre.
+\item Comme $\dim\K_n[X]=n+1$, on en déduit immédiatement que cette famille de $n+1$ éléments de $\K_n[X]$ en est une base.
+\end{itemize}
+
+% [R50]
+\exemple{Une autre base de $\R_n[X]$}{R50}
+La famille $(1,1+X,1+X+X^2,\ldots,1+X+X^2+\cdots+X^n)$ est une autre base de $\R_n[X]$. En effet, pour tout $k\in\intn{0}{n}$, le polynôme $P_k=1+X+\cdots+X^k$ est de degré $k$ : on conclut par le résultat sur les polynômes de degrés échelonnés. \etapeajoutee
+
+% [R52]
+\exemple{Une base de $\R^3$ selon un paramètre}{R52}
+Pour quelles valeurs de $t\in\R$ les vecteurs suivants forment-ils une base de $\R^3$ ?
+\[v_1=\begin{pmatrix}1\\1\\4\end{pmatrix},\quad v_2=\begin{pmatrix}1\\3\\t\end{pmatrix},\quad v_3=\begin{pmatrix}1\\1\\t\end{pmatrix}.\]
+Nous avons une famille de $3$ vecteurs dans l'espace $\R^3$ de dimension $3$. Donc, pour montrer que la famille $(v_1,v_2,v_3)$ est une base, il suffit, par le théorème~\ref{e:R47}, de montrer que la famille est libre ou bien de montrer qu'elle est génératrice. Dans la pratique, il est souvent plus facile de vérifier qu'une famille est libre.
+
+À quelle condition la famille $(v_1,v_2,v_3)$ est-elle libre ? Soient $\lambda_1,\lambda_2,\lambda_3\in\R$ tels que $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$. Cela implique le système
+\[\left\{\begin{aligned}\lambda_1+\lambda_2+\lambda_3&=0\\\lambda_1+3\lambda_2+\lambda_3&=0\\4\lambda_1+t\lambda_2+t\lambda_3&=0.\end{aligned}\right.\]
+Ce système est équivalent à
+\[\left\{\begin{aligned}\lambda_1+\lambda_2+\lambda_3&=0\\2\lambda_2&=0\\(t-4)\lambda_2+(t-4)\lambda_3&=0\end{aligned}\right.\iff\left\{\begin{aligned}\lambda_1+\lambda_3&=0\\\lambda_2&=0\\(t-4)\lambda_3&=0.\end{aligned}\right.\]
+Si $t\ne4$, alors la seule solution est $(\lambda_1,\lambda_2,\lambda_3)=(0,0,0)$ et donc $(v_1,v_2,v_3)$ est une famille libre. Si $t=4$, alors par exemple $(\lambda_1,\lambda_2,\lambda_3)=(1,0,-1)$ est une solution non nulle, donc la famille n'est pas libre.
+
+Conclusion : si $t\ne4$, la famille est libre, donc par le théorème~\ref{e:R47} la famille $(v_1,v_2,v_3)$ est en plus génératrice, donc c'est une base de $\R^3$. Si $t=4$, la famille n'est pas libre et n'est donc pas une base.
+
+% [R53]
+\exemple{Une base de $\R^3$ par un système}{R53}
+Soient $v_1=\begin{pmatrix}1\\2\\1\end{pmatrix}$, $v_2=\begin{pmatrix}2\\9\\0\end{pmatrix}$ et $v_3=\begin{pmatrix}3\\3\\4\end{pmatrix}$. Montrons que la famille $\mathcal{B}=(v_1,v_2,v_3)$ est une base de $\R^3$. Dans les deux premiers points, nous ramenons le problème à l'étude d'un système linéaire.
+\begin{enumerate}
+\item Montrons d'abord que $\mathcal{B}$ est une famille génératrice de $\R^3$. Soit $v=\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}$ un vecteur quelconque de $\R^3$. On cherche $\lambda_1,\lambda_2,\lambda_3\in\R$ tels que $v=\lambda_1v_1+\lambda_2v_2+\lambda_3v_3$. Ceci se reformule comme suit :
+\[\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}=\lambda_1\begin{pmatrix}1\\2\\1\end{pmatrix}+\lambda_2\begin{pmatrix}2\\9\\0\end{pmatrix}+\lambda_3\begin{pmatrix}3\\3\\4\end{pmatrix}=\begin{pmatrix}\lambda_1+2\lambda_2+3\lambda_3\\2\lambda_1+9\lambda_2+3\lambda_3\\\lambda_1+4\lambda_3\end{pmatrix}.\]
+Ceci conduit au système
+\[(S)\quad\left\{\begin{aligned}\lambda_1+2\lambda_2+3\lambda_3&=a_1\\2\lambda_1+9\lambda_2+3\lambda_3&=a_2\\\lambda_1\phantom{{}+9\lambda_2}+4\lambda_3&=a_3.\end{aligned}\right.\]
+Il nous restera à montrer que ce système a une solution $\lambda_1,\lambda_2,\lambda_3$.
+\item Pour montrer que $\mathcal{B}$ est une famille libre, il faut montrer que l'unique solution de $\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0$ est $\lambda_1=\lambda_2=\lambda_3=0$. Ceci équivaut à montrer que le système
+\[(S')\quad\left\{\begin{aligned}\lambda_1+2\lambda_2+3\lambda_3&=0\\2\lambda_1+9\lambda_2+3\lambda_3&=0\\\lambda_1\phantom{{}+9\lambda_2}+4\lambda_3&=0\end{aligned}\right.\]
+a une unique solution $\lambda_1=\lambda_2=\lambda_3=0$.
+\item Nous pouvons maintenant répondre à la question sans résoudre explicitement les systèmes. Les deux systèmes ont la même matrice de coefficients. On peut donc montrer simultanément que $\mathcal{B}$ est une famille génératrice et une famille libre de $\R^3$ en montrant que la matrice des coefficients est inversible. En effet, si la matrice des coefficients est inversible, alors $(S)$ admet une solution $(\lambda_1,\lambda_2,\lambda_3)$ quel que soit $(a_1,a_2,a_3)$ et, d'autre part, $(S')$ admet la seule solution $(0,0,0)$. Cette matrice est
+\[A=\begin{pmatrix}1&2&3\\2&9&3\\1&0&4\end{pmatrix}.\]
+Montrons par le pivot qu'elle est inversible. Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3-L_1$, puis $L_3\leftarrow 5L_3+2L_2$, donnent
+\[\begin{pmatrix}1&2&3\\0&5&-3\\0&-2&1\end{pmatrix}\quad\text{puis}\quad\begin{pmatrix}1&2&3\\0&5&-3\\0&0&-1\end{pmatrix}.\]
+Cette matrice est triangulaire à coefficients diagonaux non nuls, donc $A$ est inversible. \etapeajoutee
+\end{enumerate}
+Conclusion : $\mathcal{B}$ est une famille libre et génératrice ; c'est une base de $\R^3$.
+
+% [R55]
+\exemple{Une autre base de $\mathcal{M}_2(\R)$}{R55}
+Les quatre matrices suivantes forment une base de $\mathcal{M}_2(\R)$ :
+\[M_1'=\begin{pmatrix}1&0\\1&0\end{pmatrix},\quad M_2'=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad M_3'=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad M_4'=\begin{pmatrix}1&3\\4&2\end{pmatrix}.\]
+En effet, soit $a,b,c,d\in\R$ tels que $aM_1'+bM_2'+cM_3'+dM_4'=0$. En identifiant les coefficients, on obtient
+\[\left\{\begin{aligned}a+b+d&=0\\c+3d&=0\\a+c+4d&=0\\b+2d&=0.\end{aligned}\right.\]
+Ainsi $b=-2d$, $c=-3d$, puis $a=-b-d=d$. La troisième équation donne alors $2d=0$, donc $a=b=c=d=0$. La famille est libre et possède $4=\dim\mathcal{M}_2(\R)$ éléments : c'est une base d'après le théorème~\ref{e:R47}. \etapeajoutee
+
+% [R58]
+\exemple{Un hyperplan de $\R^4$}{R58}
+Dans $E=\R^4$, considérons le sous-espace vectoriel
+\[F=\{(x_1,x_2,x_3,x_4) : x_1+x_2+x_3+x_4=0\}.\]
+Un vecteur $x=(x_1,x_2,x_3,x_4)\in\R^4$ appartient à $F$ si, et seulement s'il s'écrit
+\[x=(x_1,x_2,x_3,-x_1-x_2-x_3)=x_1f_1+x_2f_2+x_3f_3,\]
+avec $f_1=(1,0,0,-1)$, $f_2=(0,1,0,-1)$ et $f_3=(0,0,1,-1)$. Par conséquent, la famille $(f_1,f_2,f_3)$ est génératrice de $F$. De plus, elle est libre : si $\lambda_1f_1+\lambda_2f_2+\lambda_3f_3=0$, c'est-à-dire $(\lambda_1,\lambda_2,\lambda_3,-\lambda_1-\lambda_2-\lambda_3)=(0,0,0,0)$, alors $\lambda_1=\lambda_2=\lambda_3=0$ \etapeajoutee. Ainsi, c'est une base de $F$, et l'on a $\dim F=3$.
+
+% [R59]
+\exemple{Un sous-espace de $\R^4$ défini par deux équations}{R59}
+Déterminons une base de l'espace vectoriel
+\[E=\{x=(x_1,x_2,x_3,x_4)\in\R^4\mid x_1-2x_2+x_4=x_1-4x_2-x_3+3x_4=0\}.\]
+\begin{enumerate}
+\item Soit $x=(x_1,x_2,x_3,x_4)\in\R^4$.
+\item Appliquons l'algorithme de Gauss ; il vient :
+\[x\in E\iff\left\{\begin{aligned}x_1-2x_2+x_4&=0\\x_1-4x_2-x_3+3x_4&=0\end{aligned}\right.\iff\left\{\begin{aligned}x_1-2x_2+x_4&=0\\-2x_2+2x_4&=0.\end{aligned}\right.\]
+Ce système est de rang $2$ : il y a $2$ variables principales, $x_1$ et $x_2$, et $2$ variables libres, $x_3$ et $x_4$. On les passe au second membre et on résout par remontée pour obtenir :
+\[x\in E\iff\left\{\begin{aligned}x_1-2x_2&=-x_4\\-2x_2&=x_3-2x_4\end{aligned}\right.\iff\left\{\begin{aligned}x_1&=-x_3+x_4\\x_2&=-\tfrac12x_3+x_4.\end{aligned}\right.\]
+\item Ainsi
+\[x=\left(-x_3+x_4,\,-\tfrac12x_3+x_4,\,x_3,\,x_4\right)=x_3\left(-1,-\tfrac12,1,0\right)+x_4(1,1,0,1)=x_3u_1+x_4u_2,\]
+où l'on a noté $u_1=\left(-1,-\tfrac12,1,0\right)$ et $u_2=(1,1,0,1)$.
+\end{enumerate}
+La famille $(u_1,u_2)$ est donc génératrice de $E$. Comme ces deux vecteurs ne sont pas colinéaires, la famille est libre. C'est une base de $E$.
+
+% [R60]
+\exemple{Solutions d'un système homogène}{R60}
+L'ensemble des solutions d'un système d'équations linéaires homogène est un espace vectoriel. Considérons le système
+\[\left\{\begin{aligned}2x_1+2x_2-x_3+x_5&=0\\-x_1-x_2+2x_3-3x_4+x_5&=0\\x_1+x_2-2x_3-x_5&=0\\x_3+x_4+x_5&=0.\end{aligned}\right.\]
+La solution générale de ce système est
+\[x_1=-s-t,\quad x_2=s,\quad x_3=-t,\quad x_4=0,\quad x_5=t.\]
+En effet, en notant $L_1,\ldots,L_4$ les quatre équations, $L_1-2L_3$ donne $3x_3+3x_5=0$ et $L_2+L_3$ donne $-3x_4=0$ ; l'équation $L_4$ s'écrit alors $x_3+x_5=0$. Le système équivaut donc à $x_1+x_2-2x_3-x_5=0$, $x_3+x_5=0$, $x_4=0$, et l'on pose $x_2=s$, $x_5=t$. \etapeajoutee
+
+Donc les vecteurs solutions s'écrivent sous la forme
+\[\begin{pmatrix}x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix}=\begin{pmatrix}-s-t\\s\\-t\\0\\t\end{pmatrix}=\begin{pmatrix}-s\\s\\0\\0\\0\end{pmatrix}+\begin{pmatrix}-t\\0\\-t\\0\\t\end{pmatrix}=s\begin{pmatrix}-1\\1\\0\\0\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\-1\\0\\1\end{pmatrix}.\]
+Ceci montre que les vecteurs
+\[v_1=\begin{pmatrix}-1\\1\\0\\0\\0\end{pmatrix}\quad\text{et}\quad v_2=\begin{pmatrix}-1\\0\\-1\\0\\1\end{pmatrix}\]
+engendrent l'espace des solutions du système. D'autre part, $v_1$ et $v_2$ sont linéairement indépendants : la relation $sv_1+tv_2=0$ s'écrit $(-s-t,s,-t,0,t)=(0,0,0,0,0)$, d'où $s=t=0$ \etapeajoutee. Donc $(v_1,v_2)$ est une base de l'espace des solutions du système. Cet espace vectoriel est de dimension $2$.
+
+% [R61]
+\exemple{Équations différentielles linéaires d'ordre 1}{R61}
+Soit $a$ une fonction numérique continue sur un intervalle non trivial $I$. Si l'on désigne par $A$ une primitive de la fonction continue $a$ sur l'intervalle $I$ et si l'on pose $y_0\colon x\mapsto\exp(A(x))$, alors l'équation différentielle homogène
+\[y'-a(x)y=0\]
+a pour ensemble de solutions $S=\{ky_0\mid k\in\R\}=\operatorname{Vect}(y_0)$. Autrement dit, l'ensemble des solutions de cette équation différentielle est la droite vectorielle engendrée par la fonction non nulle $y_0$.
+
+Plus généralement, pour une équation différentielle linéaire d'ordre 1 de la forme $a(x)y'+b(x)y=f(x)$ définie sur un intervalle $I$ où la fonction continue $a$ ne s'annule pas ($b$ et $f$ étant également continues), les solutions de l'équation homogène associée forment un espace vectoriel de dimension $1$.
+
+% [R62]
+\exemple{Équations différentielles linéaires d'ordre 2}{R62}
+Pour $(a,b,c)\in\K^3$ avec $a\ne0$, l'équation différentielle homogène
+\[ay''+by'+cy=0\]
+admet pour ensemble de solutions un plan vectoriel, car engendré par deux fonctions non colinéaires. Ainsi, pour une équation $ay''+by'+cy=f(x)$ avec $a\ne0$, l'ensemble des solutions de l'équation homogène associée forme un espace de dimension $2$.
+
+% [R63]
+\exemple{Suites récurrentes linéaires d'ordre 2}{R63}
+Pour $(a,b)\in\R^2$, l'ensemble des suites $(u_n)_{n\in\N}$ vérifiant une relation de récurrence d'ordre 2 de la forme
+\[\forall n\in\N,\quad u_{n+2}=au_{n+1}+bu_n\]
+est un plan vectoriel, car engendré par deux suites non colinéaires.
