@@ -22,7 +22,7 @@ Déterminons les applications linéaires de $\K$ dans $\K$. Si $u\in\mathcal{L}(
 \[
 \forall x\in\K,\quad u(x)=u(x\,1)=x\,u(1).
 \]
-Par conséquent, si l'on pose $\lambda=u(1)$, on a : $\forall x\in E$, $u(x)=\lambda x$.
+Par conséquent, si l'on pose $\lambda=u(1)$, on a : $\forall x\in\K$, $u(x)=\lambda x$ \corrsource.
 
 Réciproquement, on vérifie aisément que, pour tout $\lambda\in\K$, l'application $\K\longrightarrow\K$, $x\longmapsto\lambda x$, est linéaire : pour tous $x,y,\alpha\in\K$, $\lambda(\alpha x+y)=\alpha(\lambda x)+\lambda y$. \etapeajoutee
 
@@ -226,7 +226,7 @@ La dérivation $f\mapsto f'$ permet de définir :
 \item une application linéaire de $\mathcal{C}^1(\R,\K)$ dans $\mathcal{C}^0(\R,\K)$ ;
 \item un endomorphisme de $\mathcal{C}^\infty(\R,\K)$.
 \end{itemize}
-Plus généralement, pour tout intervalle $I$, l'application $f\longmapsto f'$ est linéaire de $\mathcal{D}(I,\R)$ dans $\R^{\R}$, ou de $\mathcal{C}^1(I,\R)$ dans $\mathcal{C}^0(I,\R)$. Comme elle envoie $\mathcal{C}^\infty(I,\R)$ dans lui-même, c'est également un endomorphisme de $\mathcal{C}^\infty(I,\R)$.
+Plus généralement, pour tout intervalle $I$, l'application $f\longmapsto f'$ est linéaire de $\mathcal{D}(I,\R)$ dans $\R^{I}$ \corrsource, ou de $\mathcal{C}^1(I,\R)$ dans $\mathcal{C}^0(I,\R)$. Comme elle envoie $\mathcal{C}^\infty(I,\R)$ dans lui-même, c'est également un endomorphisme de $\mathcal{C}^\infty(I,\R)$.
 
 En effet, $(\lambda f+\mu g)'=\lambda f'+\mu g'$.
 
@@ -242,8 +242,9 @@ définie sur l'espace des fonctions continues par morceaux, est linéaire ; il e
 \exemple{Primitive nulle en zéro}{R47}
 Soit
 \[
-u:\mathcal{C}^0(\R,\R)\longrightarrow\mathcal{C}^1(\R,\R),\qquad f(x)\longmapsto\int_0^xf(t)\,\mathrm{d}t.
+u:\mathcal{C}^0(\R,\R)\longrightarrow\mathcal{C}^1(\R,\R),\qquad f\longmapsto\Bigl(x\longmapsto\int_0^xf(t)\,\mathrm{d}t\Bigr).
 \]
+\corrsource
 L'application $u$ est linéaire, car
 \[
 \int_0^x\bigl(\lambda f(t)+\mu g(t)\bigr)\mathrm{d}t=\lambda\int_0^xf(t)\,\mathrm{d}t+\mu\int_0^xg(t)\,\mathrm{d}t
