@@ -1,0 +1,60 @@
+\partieannexe{II}{Sous-espaces vectoriels}
+
+% [R57]
+\begin{methode}{Montrer que $F$ est un sous-espace vectoriel de $E$}{R57}
+\seraccrocheA{II.A.4}
+\Pour montrer qu'une partie $F$ d'un espace vectoriel $E$ est un sous-espace vectoriel de $E$, on met le plus souvent en œuvre la définition, ou le théorème~\ref{e:R53}.
+\begin{enumerate}
+\item On montre que $F$ est non vide : il suffit de vérifier que $0_E\in F$.
+\item On montre que $F$ est stable par combinaisons linéaires : on considère $(x,y)\in F^2$ et $(\lambda,\mu)\in\K^2$ arbitraires, et on vérifie que $\lambda x+\mu y$ appartient à $F$.
+\end{enumerate}
+Pour la stabilité, on prend deux éléments $x$ et $y$ de $F$ et on écrit immédiatement ce que cela signifie. On prend deux scalaires $\lambda$ et $\mu$ de $\K$ et on forme la combinaison linéaire $\lambda x+\mu y$. Il est souvent utile de lui donner un nom, par exemple $w=\lambda x+\mu y$. On démontre que $w\in F$. Il peut être utile d'écrire, même au brouillon, ce que signifie $w\in F$.
+
+On peut aussi vérifier que, pour tout couple $(x,x')\in F^2$ et pour tout scalaire $\lambda\in\K$, $\lambda x+x'$ appartient à $F$.
+\end{methode}
+
+% [R58]
+\begin{methode}{Montrer que $F$ n'est pas un sous-espace vectoriel de $E$}{R58}
+\seraccrocheA{II.A.4}
+\Pour démontrer qu'une partie $F$ n'est pas un sous-espace vectoriel de $E$, on regarde si le vecteur nul appartient ou non à $F$.
+\begin{enumerate}
+\item Si $0_E\notin F$, on conclut que $F$ n'est pas un sous-espace vectoriel de $E$.
+\item Si $0_E\in F$, on cherche une combinaison linéaire de deux vecteurs $x$ et $y$ de $F$, fixés, la plus simple possible, qui n'est pas dans $F$.
+\end{enumerate}
+\end{methode}
+
+% [R59]
+\begin{methode}{Montrer qu'un ensemble est un espace vectoriel}{R59}
+\seraccrocheA{II.A.4}
+\Pour démontrer qu'un ensemble $F$, muni de deux lois, est un $\K$-espace vectoriel, on a rarement recours à la définition en huit points. Dans la très grande majorité des cas, il est beaucoup plus facile de montrer que $F$ est un sous-espace vectoriel : il y a seulement trois propriétés à vérifier au lieu de huit.
+\begin{enumerate}
+\item Trouver un espace vectoriel de référence $E$ contenant $F$.
+\item Montrer que $F$ est un sous-espace vectoriel de $E$ (méthodes précédentes). Alors $F$ est un espace vectoriel d'après la proposition~\ref{e:R55}.
+\end{enumerate}
+En dernier recours, on peut utiliser la définition :
+\begin{itemize}
+\item démontrer les quatre propriétés de l'addition : associativité, commutativité, existence d'un élément neutre et existence d'opposés ;
+\item démontrer les quatre propriétés de la multiplication : associativité mixte, distributivité à droite et à gauche, et le fait que $1\cdot$ agit comme l'identité.
+\end{itemize}
+\end{methode}
+
+% [R60]
+\begin{methode}{Autres façons de montrer qu'un ensemble est un sous-espace vectoriel}{R60}
+\seraccrocheA{II.A.4}
+\Pour montrer que $F$ est un sous-espace vectoriel de $E$, on peut aussi, outre la définition :
+\begin{itemize}
+\item vérifier que $F$ est le sous-espace vectoriel engendré par une partie $A$ de $E$, c'est-à-dire l'ensemble de toutes les combinaisons linéaires de vecteurs de $A$ ; cette méthode est très efficace lorsqu'on connaît un paramétrage de $F$ ;
+\item vérifier que $F$ est l'intersection de sous-espaces vectoriels de $E$ ;
+\item vérifier que $F$ est la somme de sous-espaces vectoriels ;
+\item vérifier que $F$ est l'image ou le noyau d'une application linéaire ;
+\item dans $\K^n$, reconnaître que $F$ est un hyperplan.
+\end{itemize}
+\end{methode}
+
+% [R95]
+\begin{methode}{Montrer un sous-espace vectoriel en l'écrivant comme un Vect}{R95}
+\seraccrocheA{II.D.3}
+\Pour démontrer qu'une partie $F$ d'un $\K$-espace vectoriel $E$ est un sous-espace vectoriel de $E$, il peut être efficace de mettre en évidence que c'est le sous-espace vectoriel engendré par une certaine famille finie de vecteurs de $E$ : autrement dit, que $F$ est égal à l'ensemble des combinaisons linéaires d'un nombre fini de vecteurs de $E$.
+
+On prend un vecteur quelconque de $F$ et on cherche à le décomposer comme combinaison linéaire de vecteurs fixes de $E$.
+\end{methode}

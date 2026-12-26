@@ -1,0 +1,156 @@
+\section{Somme de deux sous-espaces vectoriels}
+Comme la réunion de deux sous-espaces vectoriels $F$ et $G$ n'est pas en général un sous-espace vectoriel (voir \ref{e:R84}), il est utile de connaître les sous-espaces vectoriels qui contiennent à la fois $F$ et $G$, et en particulier le plus petit d'entre eux (au sens de l'inclusion).
+
+\subsection{Somme}
+\subsubsection{Définition et propriétés}
+
+% [R164]
+\begin{defn}{Somme de deux sous-espaces vectoriels}{R164}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. On appelle \textbf{somme} de $F$ et $G$, et l'on note $F+G$, l'ensemble des vecteurs de $E$ qui s'écrivent comme la somme d'un élément de $F$ et d'un élément de $G$ :
+\[F+G=\{x_F+x_G \mid (x_F,x_G)\in F\times G\}.\]
+Autrement dit, pour tout $x\in E$ :
+\[x\in F+G \iff \exists x_F\in F,\ \exists x_G\in G,\quad x=x_F+x_G.\]
+\end{defn}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p28-2.jpg}\par\textit{Les droites $F$ et $G$ et le plan $F+G$ qui les contient.}\end{center}
+% [R164]
+\begin{encadre}{Remarque}
+$F+G$ est l'ensemble des combinaisons linéaires des vecteurs de $F$ et de $G$. Si l'on sait que $x\in F+G$, on peut écrire immédiatement $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$.
+\end{encadre}
+
+% [R165]
+\begin{prop}{La somme est le plus petit sous-espace contenant les deux}{R165}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Alors $F+G$ est un sous-espace vectoriel de $E$ contenant $F$ et $G$. De plus, si $H$ est un sous-espace vectoriel de $E$ contenant $F$ et $G$, alors $F+G\subset H$.
+
+Ainsi, $F+G$ est le plus petit sous-espace vectoriel de $E$ (au sens de l'inclusion) contenant $F$ et $G$.
+\end{prop}
+\principe{vérifier que $0_E\in F+G$ ; montrer la stabilité de $F+G$ en regroupant les termes de $F$ et ceux de $G$ ; écrire $x=x+0_E$ pour obtenir $F\subset F+G$ (de même pour $G$) ; enfin, si $H$ contient $F$ et $G$, utiliser la stabilité de $H$ par somme.}
+\renvoipreuve{R165}
+
+% [R166]
+\begin{propriete}{Règles de calcul sur les sommes}{R166}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Alors :
+\[F+G=G+F,\qquad F+\{0_E\}=F,\qquad F+E=E,\qquad F+F=F.\]
+\end{propriete}
+\renvoipreuve{R166}
+
+% [R167]
+\begin{thm}{Somme de deux sous-espaces engendrés}{R167}
+Soient $E$ un $\K$-espace vectoriel, $(x_1,\dots,x_n)$ et $(y_1,\dots,y_p)$ deux familles de vecteurs de $E$, $F=\operatorname{Vect}(x_1,\dots,x_n)$ et $G=\operatorname{Vect}(y_1,\dots,y_p)$. Alors
+\[F+G=\operatorname{Vect}(x_1,\dots,x_n,y_1,\dots,y_p).\]
+\end{thm}
+\renvoipreuve{R167}
+
+\subsubsection{Exemples}
+% [R168]
+\renvoiexemple{R168}{un plan et une droite de somme $\R^3$}
+% [R169]
+\renvoiexemple{R169}{somme de deux axes de $\R^3$}
+% [R170]
+\renvoiexemple{R170}{deux plans de $\R^3$, écriture non unique}
+
+\subsection{Somme directe}
+\subsubsection{Définition et caractérisations}
+
+% [R171]
+\begin{defn}{Somme directe}{R171}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. On dit que $F$ et $G$ sont \textbf{en somme directe} lorsque, pour tout $x\in F+G$, la décomposition $x=x_F+x_G$, avec $x_F\in F$ et $x_G\in G$, est unique.
+
+La somme $F+G$ se note alors $F\oplus G$.
+
+Certains ouvrages réservent l'expression « somme directe » au cas où l'on a de plus $F+G=E$ ; ici, on parle alors de sous-espaces supplémentaires.
+\end{defn}
+
+% [R172]
+\begin{encadre}{Remarque}
+Les sous-espaces vectoriels $F$ et $G$ sont en somme directe si l'application
+\[F\times G\longrightarrow F+G,\qquad (x_F,x_G)\longmapsto x_F+x_G\]
+est injective.
+\end{encadre}
+
+% [R173]
+\begin{prop}{Caractérisations de la somme directe}{R173}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $F$ et $G$ sont en somme directe ;
+\item[(ii)] $\forall (x_F,x_G)\in F\times G,\quad x_F+x_G=0_E \implies (x_F,x_G)=(0_E,0_E)$ ;
+\item[(iii)] $F\cap G=\{0_E\}$.
+\end{enumerate}
+\end{prop}
+\principe{montrer la chaîne d'implications (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (i) : unicité de la décomposition de $0_E$, puis écriture $x+(-x)=0_E$ pour $x\in F\cap G$, puis différence de deux décompositions, qui appartient à $F\cap G$.}
+\renvoipreuve{R173}
+
+% [R174]
+\renvoimethode{R174}{montrer qu'une somme est directe}
+
+\subsubsection{Exemples}
+% [R175]
+\renvoiexemple{R175}{fonctions constantes et fonctions nulles en un point}
+
+\subsection{Sous-espaces supplémentaires}
+\subsubsection{Définition et caractérisations}
+
+% [R176]
+\begin{defn}{Sous-espaces vectoriels supplémentaires}{R176}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. On dit que $F$ et $G$ sont \textbf{supplémentaires} dans $E$ lorsque $E=F\oplus G$, c'est-à-dire lorsque la somme $F+G$ est directe et vaut $E$ :
+\begin{itemize}
+\item $F+G=E$ : tous les vecteurs de $E$ peuvent s'exprimer comme une somme d'un vecteur de $F$ et d'un vecteur de $G$ ;
+\item $F\cap G=\{0_E\}$ : le seul vecteur commun à $F$ et $G$ est le vecteur nul.
+\end{itemize}
+\end{defn}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-appli-2-p2-1.jpg}\par\textit{Plan $F$, droite $G$ et décomposition $x=x_F+x_G$ par un parallélogramme.}\end{center}
+
+% [R177]
+\begin{defn}{Un supplémentaire}{R177}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Lorsque $F$ et $G$ sont supplémentaires dans $E$, on dit que $G$ est \textbf{un supplémentaire} de $F$ dans $E$ (et que $F$ est un supplémentaire de $G$ dans $E$).
+\end{defn}
+% [R177]
+\begin{encadre}{Remarque}
+L'existence d'un supplémentaire d'un sous-espace vectoriel sera prouvée dans le cadre des espaces vectoriels de dimension finie.
+\end{encadre}
+
+% [R178,R179]
+\begin{prop}{Caractérisations des sous-espaces supplémentaires}{R178}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. La propriété $E=F\oplus G$ équivaut à chacun des énoncés suivants :
+\begin{enumerate}
+\item[(i)] pour tout $x\in E$, il existe un unique $(x_F,x_G)\in F\times G$ tel que $x=x_F+x_G$ ;
+\item[(ii)] la somme $F+G$ est directe et est égale à $E$ ;
+\item[(iii)] $E=F+G$ et $F\cap G=\{0_E\}$.
+\end{enumerate}
+\end{prop}
+\principe{(i) traduit à la fois l'existence de la décomposition ($E=F+G$) et son unicité (somme directe) ; l'équivalence avec (iii) vient de la caractérisation de la somme directe par $F\cap G=\{0_E\}$.}
+\renvoipreuve{R178}
+
+% [R180]
+\begin{encadre}{Mise en garde}
+Ne pas confondre la notion de supplémentaire avec celle de complémentaire : le complémentaire d'un sous-espace vectoriel de $E$ n'est jamais un sous-espace vectoriel de $E$, puisqu'il ne contient pas $0_E$.
+\end{encadre}
+
+% [R181]
+\begin{encadre}{Mise en garde}
+En général, il n'y a pas unicité d'un supplémentaire. Ainsi, on ne parlera jamais « du » supplémentaire de $F$ mais uniquement « d'un » supplémentaire de $F$.
+\end{encadre}
+% [R181]
+\renvoiexemple{R183}{deux supplémentaires d'une même droite}
+
+% [R182]
+\renvoimethode{R182}{montrer que deux sous-espaces sont supplémentaires}
+
+\subsubsection{\texorpdfstring{Dans $\K^n$}{Dans K\textasciicircum n}}
+% [R183]
+\renvoiexemple{R183}{deux supplémentaires d'une même droite de $\K^2$}
+% [R184]
+\renvoiexemple{R184}{deux droites distinctes du plan passant par l'origine}
+% [R185,R186]
+\renvoiexemple{R185}{plan $x+y+z=0$ et droite $x=y=z$}
+% [R187]
+\renvoiexemple{R187}{plan $x-y-z=0$ et droite $y=z=0$}
+
+\subsubsection{Fonctions, matrices et polynômes}
+% [R188]
+\renvoiexemple{R188}{fonctions paires et fonctions impaires}
+% [R189]
+\renvoiexemple{R189}{décomposition de l'exponentielle}
+% [R190]
+\renvoiexemple{R190}{matrices symétriques et antisymétriques}
+% [R191]
+\renvoiexemple{R191}{multiples de $P$ et polynômes de degré inférieur}

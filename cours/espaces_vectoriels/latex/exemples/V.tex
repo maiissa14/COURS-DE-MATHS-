@@ -1,0 +1,65 @@
+\partieannexe{V}{Compléments}
+
+% [R201]
+\exemple{Sous-espaces vectoriels parmi les sous-espaces affines}{R201}
+Tout sous-espace vectoriel $F$ de $E$ est un sous-espace affine de $E$, et il est sa propre direction, comme le prouve l'égalité $F=0_E+F$.
+
+Inversement, un sous-espace affine $\mathcal{V}$ est un sous-espace vectoriel si, et seulement si, $0_E\in\mathcal{V}$.
+
+En effet, un sous-espace vectoriel contient $0_E$. Réciproquement, soit $\mathcal{V}=a+F$ tel que $0_E\in\mathcal{V}$. Il existe $f\in F$ tel que $0_E=a+f$, donc $a=-f\in F$. D'après le lemme~\ref{e:R195}, $\mathcal{V}=a+F$ est un sous-espace vectoriel de $E$. \etapeajoutee
+
+% [R202]
+\exemple{Droite affine de $\R^3$ donnée par un paramètre}{R202}
+L'ensemble $\mathcal{V}=\bigl\{(1+t,\,-4-2t,\,3t)\mid t\in\R\bigr\}$ est un sous-espace affine de $\R^3$ : c'est le sous-espace affine passant par le point $(1,-4,0)$ et dirigé par la droite vectorielle $\operatorname{Vect}\bigl((1,-2,3)\bigr)$. Ici, $\mathcal{V}$ est donc une droite affine.
+
+% [R204]
+\exemple{Trois positions d'une droite et d'un plan de l'espace}{R204}
+Dans l'espace $\R^3$, soit $\mathcal{V}$ une droite affine et $\mathcal{W}$ un plan affine.
+\begin{itemize}
+\item Dans le premier cas, $\mathcal{V}\cap\mathcal{W}$ est vide.
+\item Dans le deuxième, on a $\mathcal{V}\subset\mathcal{W}$. L'intersection est le sous-espace affine $\mathcal{V}$, qui est dirigé par une droite vectorielle. C'est donc une droite affine.
+\item Dans le troisième cas, $\mathcal{V}\cap\mathcal{W}$ est réduit à un point. Le sous-espace affine $\mathcal{V}\cap\mathcal{W}$ est donc dirigé par le sous-espace vectoriel $\{0_E\}$.
+\end{itemize}
+
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-p25-2.jpg}\end{center}
+\begin{center}\textit{Positions relatives d'une droite affine et d'un plan affine : intersection vide, droite contenue dans le plan, un point $a$.}\end{center}
+
+% [R205]
+\exemple{Une partie génératrice de $\C$}{R205}
+Dans le $\R$-espace vectoriel $\C$, la partie $\{1,i,1+i\}$ est génératrice de $\C$ puisqu'elle contient $\{1,i\}$, qui est déjà génératrice.
+
+% [R211]
+\exemple{Familles presque nulles ou non (hors programme PTSI et PT)}{R211}
+\begin{itemize}
+\item La suite des coefficients d'un polynôme de $\K[X]$ est une famille presque nulle ; c'est donc un élément de $\K^{(\N)}$.
+\item La suite $\bigl(1+(-1)^n\bigr)_{n\in\N}$ n'est pas élément de $\K^{(\N)}$ car son support est $2\N$.
+\item Une famille indexée par $\N$ est presque nulle si, et seulement si, elle est nulle à partir d'un certain rang, car les parties finies de $\N$ sont les parties majorées de $\N$.
+\end{itemize}
+
+% [R213]
+\exemple{Un polynôme est combinaison linéaire des $X^n$ (hors programme PTSI et PT)}{R213}
+Un polynôme est une combinaison linéaire de la famille $(X^n)_{n\in\N}$.
+
+% [R216]
+\exemple{La famille des $X^k$ engendre $\K[X]$ (hors programme PTSI et PT)}{R216}
+La famille $(X^k)_{k\in\N}$ est génératrice de $\K[X]$ puisque tout polynôme est combinaison linéaire (finie) de monômes de la forme $X^k$ avec $k\in\N$.
+
+% [R217]
+\exemple{Sous-espace engendré par les fonctions indicatrices de singletons (hors programme PTSI et PT)}{R217}
+Le sous-espace vectoriel de $\R^{\R}$ engendré par l'ensemble $\{\mathbb{1}_{\{a\}}\mid a\in\R\}$ des fonctions indicatrices de chaque singleton de $\R$ est l'ensemble des $f\in\R^{\R}$ vérifiant
+\[ \exists n\in\N^*\quad\exists(a_1,\dots,a_n)\in\R^n\quad\exists(\lambda_1,\dots,\lambda_n)\in\R^n\quad f=\sum_{k=1}^n\lambda_k\mathbb{1}_{\{a_k\}}. \]
+Il ne s'agit donc pas de l'espace vectoriel $\R^{\R}$, mais du sous-espace vectoriel des fonctions nulles sauf en un nombre fini de points.
+
+% [R220]
+\exemple{La famille des $X^k$ est libre dans $\K[X]$ (hors programme PTSI et PT)}{R220}
+La famille $(X^k)_{k\in\N}$ est une famille libre de $\K[X]$ puisque, pour tout $n\geqslant0$, la famille finie $(X^k)_{k\in\intn{0}{n}}$ est libre, comme on l'a déjà montré (voir~\ref{e:R149}).
+
+% [R221]
+\exemple{Les fonctions indicatrices de singletons forment une famille libre (hors programme PTSI et PT)}{R221}
+La famille des fonctions indicatrices $(\mathbb{1}_{\{a\}})_{a\in\R}$ est libre. En effet, étant donné $n\in\N^*$ et $a_1,\dots,a_n$ des réels distincts, si $(\lambda_1,\dots,\lambda_n)\in\R^n$ vérifie $\displaystyle\sum_{i=1}^n\lambda_i\mathbb{1}_{\{a_i\}}=0$, alors on a
+\[ \forall j\in\intn{1}{n}\quad\lambda_j=\sum_{i=1}^n\lambda_i\mathbb{1}_{\{a_i\}}(a_j)=0, \]
+donc $(\mathbb{1}_{\{a_1\}},\dots,\mathbb{1}_{\{a_n\}})$ est libre.
+
+% [R224]
+\exemple{Base canonique de $\K[X]$ (hors programme PTSI et PT)}{R224}
+La famille $(X^k)_{k\in\N}$ est une base de $\K[X]$, appelée \textbf{base canonique} de $\K[X]$. Les coefficients d'un polynôme $P\in\K[X]$ sont les coordonnées de ce polynôme dans la base canonique de $\K[X]$.

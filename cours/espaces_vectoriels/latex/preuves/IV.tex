@@ -1,0 +1,96 @@
+\partieannexe{IV}{Somme de deux sous-espaces vectoriels}
+
+% [R165]
+\preuve{Proposition~\ref{e:R165}}{R165}
+\textbf{Première preuve.}
+\begin{itemize}
+\item Par définition, on a $F+G\subset E$. De plus :
+\begin{itemize}
+\item le vecteur nul de $E$ appartient à $F$ et à $G$, et l'on a $0_E=0_E+0_E$, donc $0_E\in F+G$ ;
+\item soient $(x,y)\in(F+G)^2$ et $\lambda$ un scalaire. Par définition, il existe $(x_F,x_G)\in F\times G$ et $(y_F,y_G)\in F\times G$ tels que $x=x_F+x_G$ et $y=y_F+y_G$. On peut donc écrire :
+\[\lambda x+y=\lambda(x_F+x_G)+(y_F+y_G)=(\lambda x_F+y_F)+(\lambda x_G+y_G).\]
+Or $x_F$ et $y_F$ appartiennent à $F$, qui est un sous-espace vectoriel, donc $\lambda x_F+y_F$ appartient à $F$. De même, $\lambda x_G+y_G$ appartient à $G$. Ainsi, $\lambda x+y$ appartient à $F+G$.
+\end{itemize}
+Par suite, $F+G$ est un sous-espace vectoriel de $E$.
+\item De plus, on a $F\subset F+G$. En effet, si $x\in F$, alors on peut écrire $x=\underbrace{x}_{\in F}+\underbrace{0_E}_{\in G}$, donc $x\in F+G$. On montre de même que $G\subset F+G$.
+\item Enfin, étant donné un sous-espace vectoriel $H$ de $E$ contenant $F$ et $G$, montrons que $F+G\subset H$. Soit $x\in F+G$ ; il existe $(x_F,x_G)\in F\times G$ tel que $x=x_F+x_G$. Par hypothèse, on a $x_F\in H$ et $x_G\in H$, donc $x_F+x_G\in H$, c'est-à-dire $x\in H$, et l'inclusion est démontrée.
+\end{itemize}
+
+% [R165]
+\textbf{Deuxième preuve.}
+\begin{enumerate}
+\item Montrons que $F+G$ est un sous-espace vectoriel.
+\begin{itemize}
+\item $0_E\in F$ et $0_E\in G$, donc $0_E=0_E+0_E\in F+G$.
+\item Soient $x$ et $y$ des éléments de $F+G$. Comme $x$ est dans $F+G$, il existe $x_F$ dans $F$ et $x_G$ dans $G$ tels que $x=x_F+x_G$. Comme $y$ est dans $F+G$, il existe $y_F$ dans $F$ et $y_G$ dans $G$ tels que $y=y_F+y_G$. Alors
+\[x+y=(x_F+x_G)+(y_F+y_G)=(x_F+y_F)+(x_G+y_G)\in F+G,\]
+car $x_F+y_F\in F$ et $x_G+y_G\in G$.
+\item Soient $x\in F+G$ et $\lambda\in\K$. Il existe $x_F$ dans $F$ et $x_G$ dans $G$ tels que $x=x_F+x_G$. Alors $\lambda x=\lambda(x_F+x_G)=(\lambda x_F)+(\lambda x_G)\in F+G$, car $\lambda x_F\in F$ et $\lambda x_G\in G$.
+\end{itemize}
+\item L'ensemble $F+G$ contient $F$ et contient $G$ : en effet, tout élément $x$ de $F$ s'écrit $x=x+0_E$ avec $x$ appartenant à $F$ et $0_E$ appartenant à $G$ (puisque $G$ est un sous-espace vectoriel), donc $x$ appartient à $F+G$. De même pour un élément de $G$.
+
+Si $H$ est un sous-espace vectoriel contenant $F$ et $G$, montrons que $F+G\subset H$. Si $x_F\in F$, alors en particulier $x_F\in H$ (car $F\subset H$) ; de même, si $x_G\in G$, alors $x_G\in H$. Comme $H$ est un sous-espace vectoriel, $x_F+x_G\in H$.
+\end{enumerate}
+\finpreuve
+
+% [R166]
+\preuve{Propriété~\ref{e:R166}}{R166}
+\begin{itemize}
+\item Par commutativité de l'addition dans $E$, on a $x_F+x_G=x_G+x_F$ pour tout $(x_F,x_G)\in F\times G$, donc $F+G=G+F$.
+\item $F+\{0_E\}=\{x+0_E\mid x\in F\}=\{x\mid x\in F\}=F$. \etapeajoutee
+\item On a $F+E\subset E$. Réciproquement, tout $x\in E$ s'écrit $x=0_E+x$ avec $0_E\in F$ et $x\in E$, donc $E\subset F+E$. Ainsi $F+E=E$. \etapeajoutee
+\item Tout $x\in F$ s'écrit $x=x+0_E$ avec $x\in F$ et $0_E\in F$, donc $F\subset F+F$. Réciproquement, la somme de deux éléments de $F$ appartient à $F$, donc $F+F\subset F$. Ainsi $F+F=F$. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R167]
+\preuve{Théorème~\ref{e:R167}}{R167}
+On raisonne par double inclusion, en utilisant l'écriture des éléments d'un sous-espace engendré (\ref{e:R87}). \etapeajoutee
+\begin{itemize}
+\item Soit $z\in F+G$. Il existe $x_F\in F$ et $x_G\in G$ tels que $z=x_F+x_G$. Il existe $(\lambda_1,\dots,\lambda_n)\in\K^n$ et $(\mu_1,\dots,\mu_p)\in\K^p$ tels que $x_F=\sum_{i=1}^{n}\lambda_i x_i$ et $x_G=\sum_{j=1}^{p}\mu_j y_j$. Donc
+\[z=\sum_{i=1}^{n}\lambda_i x_i+\sum_{j=1}^{p}\mu_j y_j,\]
+et $z\in\operatorname{Vect}(x_1,\dots,x_n,y_1,\dots,y_p)$. \etapeajoutee
+\item Soit $z\in\operatorname{Vect}(x_1,\dots,x_n,y_1,\dots,y_p)$. Il existe des scalaires $\lambda_1,\dots,\lambda_n,\mu_1,\dots,\mu_p$ tels que $z=\sum_{i=1}^{n}\lambda_i x_i+\sum_{j=1}^{p}\mu_j y_j$. La première somme appartient à $F$ et la seconde à $G$, donc $z\in F+G$. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R173]
+\preuve{Proposition~\ref{e:R173}}{R173}
+\begin{itemize}
+\item Montrons (i) $\Rightarrow$ (ii). Supposons donc que $F$ et $G$ sont en somme directe. Soit $(x_F,x_G)\in F\times G$ tel que $x_F+x_G=0_E$. On a alors :
+\[\underbrace{x_F}_{\in F}+\underbrace{x_G}_{\in G}=0_E=\underbrace{0_E}_{\in F}+\underbrace{0_E}_{\in G}.\]
+L'unicité de la décomposition de $0_E$ comme somme d'un élément de $F$ et d'un élément de $G$ implique $(x_F,x_G)=(0_E,0_E)$.
+\item Montrons (ii) $\Rightarrow$ (iii). Supposons : $\forall(x_F,x_G)\in F\times G$, $x_F+x_G=0_E\Rightarrow(x_F,x_G)=(0_E,0_E)$. Soit $x\in F\cap G$. On a alors $-x\in F\cap G$ et l'on peut écrire :
+\[\underbrace{x}_{\in F}+\underbrace{(-x)}_{\in G}=0_E,\]
+ce qui implique $x=0_E$ et ainsi $F\cap G\subset\{0_E\}$. L'inclusion réciproque étant immédiate, on a donc l'égalité $F\cap G=\{0_E\}$.
+\item Montrons (iii) $\Rightarrow$ (i). Supposons $F\cap G=\{0_E\}$. Soit $x\in F+G$ ayant deux décompositions :
+\[x=x_F+x_G\quad\text{et}\quad x=y_F+y_G\quad\text{avec}\quad (x_F,y_F)\in F^2\quad\text{et}\quad (x_G,y_G)\in G^2.\]
+Comme $F$ et $G$ sont des sous-espaces vectoriels de $E$, on a :
+\[x_F-y_F\in F\quad\text{et}\quad y_G-x_G\in G.\]
+Par suite, $x_F-y_F=y_G-x_G\in F\cap G$, donc $x_F-y_F=y_G-x_G=0_E$ ; on en déduit $x_F=y_F$ et $y_G=x_G$, ce qui prouve l'unicité de la décomposition.
+\end{itemize}
+\finpreuve
+
+% [R178]
+\preuve{Proposition~\ref{e:R178}}{R178}
+\textbf{Première preuve.}
+
+Équivalence de (i) et (ii) : comme $F+G\subset E$, l'existence, pour tout $x\in E$, d'un couple $(x_F,x_G)\in F\times G$ tel que $x=x_F+x_G$ signifie que $F+G=E$ ; l'unicité de ce couple signifie alors que la somme $F+G$ est directe. \etapeajoutee
+
+L'équivalence de (iii) avec les autres énoncés est une conséquence de la proposition~\ref{e:R173}.
+
+% [R179]
+\textbf{Deuxième preuve.}
+\begin{itemize}
+\item Supposons $E=F\oplus G$, c'est-à-dire $F+G=E$ et $F\cap G=\{0_E\}$, et montrons que tout élément $x\in E$ se décompose de manière unique. Comme $F+G=E$, une telle décomposition existe. \etapeajoutee
+
+Soient donc $x=x_F+x_G$ et $x=y_F+y_G$ avec $x_F,y_F\in F$ et $x_G,y_G\in G$. On a alors $x_F+x_G=y_F+y_G$, donc $x_F-y_F=y_G-x_G$. Comme $F$ est un sous-espace vectoriel, $x_F-y_F\in F$ ; d'autre part, $G$ est aussi un sous-espace vectoriel, donc $y_G-x_G\in G$. Ainsi $x_F-y_F=y_G-x_G\in F\cap G$. Mais $F\cap G=\{0_E\}$, donc $x_F-y_F=0_E$ et aussi $y_G-x_G=0_E$. On en déduit $x_F=y_F$ et $x_G=y_G$, ce qu'il fallait démontrer.
+\item Supposons que tout $x\in E$ se décompose de manière unique et montrons $E=F\oplus G$.
+\begin{itemize}
+\item Montrons $F\cap G=\{0_E\}$. Si $x\in F\cap G$, il peut s'écrire des deux manières suivantes comme somme d'un élément de $F$ et d'un élément de $G$ :
+\[x=0_E+x\qquad\text{et}\qquad x=x+0_E.\]
+Par l'unicité de la décomposition, $x=0_E$.
+\item Montrons $F+G=E$. Il n'y a rien à prouver, car par hypothèse tout élément $x$ de $E$ se décompose en $x=x_F+x_G$, avec $x_F\in F$ et $x_G\in G$.
+\end{itemize}
+\end{itemize}
+\finpreuve

@@ -1,0 +1,158 @@
+\partieannexe{III}{Familles finies de vecteurs}
+
+% [R114]
+\preuve{Proposition~\ref{e:R114}}{R114}
+Étant donné que $\operatorname{Vect}(\mathcal{G}')$ est un sous-espace vectoriel de $E$ qui contient les vecteurs de $\mathcal{G}'$, donc ceux de $\mathcal{G}$, on déduit de la proposition~\ref{e:R91} que $\operatorname{Vect}(\mathcal{G})\subset\operatorname{Vect}(\mathcal{G}')$. Or, par hypothèse, $\operatorname{Vect}(\mathcal{G})=E$ et l'on a $\operatorname{Vect}(\mathcal{G}')\subset E$. Donc $\operatorname{Vect}(\mathcal{G}')=E$.
+\finpreuve
+
+% [R117]
+\preuve{Proposition~\ref{e:R117}}{R117}
+\begin{itemize}
+\item Supposons la famille $\mathcal{A}$ génératrice de $E$. Tout vecteur de $E$ est alors combinaison linéaire de $\mathcal{A}$, et a fortiori tout vecteur de $\mathcal{G}$.
+\item Réciproquement, supposons que tout vecteur de $\mathcal{G}$ est combinaison linéaire de $\mathcal{A}$. Ainsi tout vecteur de $\mathcal{G}$ appartient au sous-espace vectoriel $\operatorname{Vect}(\mathcal{A})$, donc $\operatorname{Vect}(\mathcal{G})\subset\operatorname{Vect}(\mathcal{A})$ d'après la proposition~\ref{e:R91}. Comme on a $\operatorname{Vect}(\mathcal{G})=E$, on en déduit $E\subset\operatorname{Vect}(\mathcal{A})$, et ainsi $E=\operatorname{Vect}(\mathcal{A})$.
+\end{itemize}
+\finpreuve
+
+% [R120]
+\preuve{Théorème~\ref{e:R120}}{R120}
+Dans chaque cas, la nouvelle famille, notée $\mathcal{A}$, est une famille de vecteurs de $E$. D'après la proposition~\ref{e:R117}, il suffit de montrer que chacun des vecteurs $x_1,\dots,x_n$ est combinaison linéaire de $\mathcal{A}$.
+\begin{enumerate}
+\item Si l'on échange deux vecteurs, la famille $\mathcal{A}$ est formée des mêmes vecteurs : chaque $x_j$ est un vecteur de $\mathcal{A}$.
+\item Supposons que l'on remplace $x_k$ par $\alpha x_k$ avec $\alpha\in\K$, $\alpha\neq0$. Les $x_j$ avec $j\neq k$ sont des vecteurs de $\mathcal{A}$, et $x_k=\dfrac1\alpha(\alpha x_k)$ est combinaison linéaire de $\mathcal{A}$.
+\item Supposons que l'on remplace $x_k$ par $y=x_k+\sum_{i\neq k}\mu_ix_i$, où les $\mu_i$ sont des scalaires. Les $x_j$ avec $j\neq k$ sont des vecteurs de $\mathcal{A}$, et $x_k=y-\sum_{i\neq k}\mu_ix_i$ est combinaison linéaire de $\mathcal{A}$.
+\item Supposons que $x_k=\sum_{i\neq k}\mu_ix_i$, où les $\mu_i$ sont des scalaires, et que l'on retire $x_k$. Les $x_j$ avec $j\neq k$ sont des vecteurs de $\mathcal{A}$, et $x_k$ est combinaison linéaire de $\mathcal{A}$.
+\end{enumerate}
+\etapeajoutee
+\finpreuve
+
+% [R134]
+\preuve{Proposition~\ref{e:R134}}{R134}
+\begin{itemize}
+\item Si $x=0_E$, alors $1\cdot x=0_E$ et, comme $1\neq0$, la famille $(x)$ est liée.
+\item Si $x\neq0_E$, alors, pour $\lambda\in\K$, on a $\lambda x=0_E\Longrightarrow\lambda=0$ (voir~\ref{e:R18}), et $(x)$ est donc une famille libre.
+\end{itemize}
+\finpreuve
+
+% [R137]
+\preuve{Colinéarité lorsque $y$ est non nul}{R137}
+Si l'on a $y=\mu x$ avec $\mu\in\K$, alors la non-nullité de $y$ implique que $\mu$ est non nul, ce qui permet d'écrire $x=\dfrac1\mu y$.
+\finpreuve
+
+% [R138]
+\preuve{Proposition~\ref{e:R138}}{R138}
+\begin{itemize}
+\item Supposons d'abord les vecteurs $x$ et $y$ colinéaires.
+\begin{itemize}
+\item Si $y=0_E$, alors la famille $(x,y)$ est liée.
+\item Sinon, d'après la remarque précédente, il existe $\lambda\in\K$ tel que $x=\lambda y$, et l'on a $1x-\lambda y=0_E$, donc la famille $(x,y)$ est liée.
+\end{itemize}
+\item Réciproquement, si la famille $(x,y)$ est liée, alors il existe deux scalaires $\alpha$ et $\beta$, non tous deux nuls, tels que $\alpha x+\beta y=0_E$. Les vecteurs $x$ et $y$ sont colinéaires, car :
+\begin{itemize}
+\item si $\alpha\neq0$, alors on a $x=(-\beta/\alpha)y$ ;
+\item sinon, on a $\beta\neq0$, et alors $y=(-\alpha/\beta)x$.
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R140]
+\preuve{Théorème~\ref{e:R140}}{R140}
+\begin{itemize}
+\item Supposons la famille $(x_1,\dots,x_n)$ liée. Il existe des scalaires $\lambda_1,\dots,\lambda_n$ non tous nuls tels que $\sum_{i=1}^n\lambda_ix_i=0_E$. Soit $j\in\intn{1}{n}$ tel que $\lambda_j\neq0$. Alors
+\[x_j=-\sum_{i\neq j}\frac{\lambda_i}{\lambda_j}x_i,\]
+donc $x_j$ est combinaison linéaire des autres vecteurs.
+\item Réciproquement, supposons qu'il existe $j\in\intn{1}{n}$ et des scalaires $\mu_i$, pour $i\neq j$, tels que $x_j=\sum_{i\neq j}\mu_ix_i$. Alors $1x_j+\sum_{i\neq j}(-\mu_i)x_i=0_E$, et le coefficient de $x_j$ est non nul. La famille est donc liée.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R141]
+\preuve{Propriété~\ref{e:R141}}{R141}
+On applique le théorème~\ref{e:R140} à la famille $(u,v,w)$, avec $n=3$ : elle est liée si et seulement si l'un des trois vecteurs est combinaison linéaire des deux autres. \etapeajoutee
+\finpreuve
+
+% [R145]
+\preuve{Proposition~\ref{e:R145}}{R145}
+\begin{itemize}
+\item L'énoncé est trivial dans le cas de la famille vide.
+
+Soient $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille libre d'éléments de $E$. On se donne alors une sous-famille de $(x_1,\dots,x_n)$. S'il s'agit de la famille vide, alors elle est libre. Sinon, puisque la liberté d'une famille ne dépend pas de l'ordre de ses éléments, on peut supposer que la sous-famille qui nous intéresse est $(x_1,\dots,x_p)$ avec $p\in\intn{1}{n}$.
+
+Soit $(\lambda_1,\dots,\lambda_p)\in\K^p$ tel que $\sum_{i=1}^p\lambda_ix_i=0_E$. Pour tout $i\in\intn{p+1}{n}$, posons $\lambda_i=0$. On obtient alors $\sum_{i=1}^n\lambda_ix_i=0_E$. Puisque $(x_1,\dots,x_n)$ est libre, on en déduit que, pour tout $i\in\intn{1}{n}$, et en particulier pour tout $i\in\intn{1}{p}$, on a $\lambda_i=0$. Par suite, $(x_1,\dots,x_p)$ est libre.
+\item Le second point est la contraposée du premier.
+\end{itemize}
+\finpreuve
+
+% [R146]
+\preuve{Propriété~\ref{e:R146}}{R146}
+% [R146]
+\textbf{Première preuve.} Soit $(x_1,\dots,x_n)$ une famille de vecteurs de $E$ contenant le vecteur nul : il existe $j\in\intn{1}{n}$ tel que $x_j=0_E$. En posant $\lambda_j=1$ et $\lambda_i=0$ pour $i\neq j$, on a $\sum_{i=1}^n\lambda_ix_i=0_E$. La famille est donc liée.
+
+% [R146]
+\textbf{Deuxième preuve.} La famille réduite au vecteur nul est liée (proposition~\ref{e:R134}). Toute sur-famille finie d'une famille liée est liée (proposition~\ref{e:R145}). Une famille contenant le vecteur nul est donc liée.
+
+% [R146]
+\textbf{Troisième preuve.} Prenons la famille $(x_1,\dots,x_n,0_E)$. Le vecteur nul s'écrit $0_E=0\cdot x_1+\dots+0\cdot x_n$, donc $0_E$ est combinaison linéaire des autres vecteurs, et la famille est liée d'après le théorème~\ref{e:R140}.
+\finpreuve
+
+% [R148]
+\preuve{Proposition~\ref{e:R148}}{R148}
+\begin{itemize}
+\item Supposons que $x$ soit combinaison linéaire des vecteurs $x_1,\dots,x_n$. Il existe alors des scalaires $\lambda_1,\dots,\lambda_n$ tels que $x=\sum_{i=1}^n\lambda_ix_i$. On a alors $1x+\sum_{i=1}^n(-\lambda_i)x_i=0_E$ ; par suite, la famille $(x_1,\dots,x_n,x)$ est liée.
+\item Supposons la famille $(x_1,\dots,x_n,x)$ liée. Alors il existe des scalaires $\alpha,\lambda_1,\dots,\lambda_n$ non tous nuls tels que
+\[\alpha x+\sum_{i=1}^n\lambda_ix_i=0_E.\]
+\begin{itemize}
+\item Si $\alpha=0$, alors on a $\sum_{i=1}^n\lambda_ix_i=0_E$ avec les $\lambda_i$ non tous nuls, ce qui est impossible puisque la famille $(x_1,\dots,x_n)$ est libre.
+\item Par suite, $\alpha$ est non nul et l'on peut alors écrire
+\[x=-\sum_{i=1}^n\frac{\lambda_i}{\alpha}x_i,\]
+ce qui prouve que $x\in\operatorname{Vect}(x_1,\dots,x_n)$.
+\end{itemize}
+\end{itemize}
+\finpreuve
+
+% [R149]
+\preuve{Corollaire~\ref{e:R149}}{R149}
+Quitte à modifier l'ordre des vecteurs, on peut supposer qu'une telle famille s'écrit $(P_0,P_1,\dots,P_n)$ avec
+\[0\le\deg P_0<\deg P_1<\dots<\deg P_n.\]
+On montre alors par récurrence que, pour tout $k\in\intn{0}{n}$, la famille $(P_0,\dots,P_k)$ est libre.
+\begin{itemize}
+\item Comme $P_0\neq0$, la famille $(P_0)$ est libre.
+\item Soit $k\in\intn{1}{n}$ tel que $(P_0,\dots,P_{k-1})$ soit libre. Une considération élémentaire de degré prouve que $P_k\notin\operatorname{Vect}(P_0,\dots,P_{k-1})$ : toute combinaison linéaire de $P_0,\dots,P_{k-1}$ est de degré au plus $\deg P_{k-1}$, et $\deg P_{k-1}<\deg P_k$. \etapeajoutee\ On déduit alors de la proposition~\ref{e:R148} que la famille $(P_0,\dots,P_k)$ est libre, ce qui achève la récurrence.
+\end{itemize}
+\finpreuve
+
+% [R150]
+\preuve{Théorème~\ref{e:R150}}{R150}
+Si $\sum_{i=1}^n\lambda_ix_i=\sum_{i=1}^n\mu_ix_i$, alors $\sum_{i=1}^n(\lambda_i-\mu_i)x_i=0_E$, ce qui, par liberté de la famille $(x_1,\dots,x_n)$, implique que, pour tout $i\in\intn{1}{n}$, $\lambda_i=\mu_i$.
+\finpreuve
+
+% [R154]
+\preuve{Théorème~\ref{e:R154}}{R154}
+L'existence de la décomposition provient de ce que la famille $(e_1,\dots,e_n)$ engendre $E$. L'unicité est conséquence du fait que cette famille est libre.
+\finpreuve
+
+% [R156]
+\preuve{Théorème~\ref{e:R156}}{R156}
+\begin{itemize}
+\item Si $\mathcal{B}$ est une base de $E$, alors tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de $\mathcal{B}$ : c'est le théorème~\ref{e:R154}.
+\item Réciproquement, supposons que tout vecteur de $E$ s'écrive de manière unique comme combinaison linéaire de $\mathcal{B}$. L'existence de cette écriture montre que $\mathcal{B}$ est génératrice de $E$. Soit $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $\sum_{i=1}^n\lambda_ie_i=0_E$. On a aussi $\sum_{i=1}^n0\cdot e_i=0_E$. Par unicité de l'écriture de $0_E$, on a $\lambda_i=0$ pour tout $i\in\intn{1}{n}$. Donc $\mathcal{B}$ est libre, et c'est une base de $E$. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R157]
+\preuve{Corollaire~\ref{e:R157}}{R157}
+Les vecteurs $x_1,\dots,x_n$ appartiennent à $F$ et, par définition de $F$, la famille $(x_1,\dots,x_n)$ engendre $F$ : elle est donc une base de $F$ si et seulement si elle est libre. \etapeajoutee
+\finpreuve
+
+% [R162]
+\preuve{Propriété~\ref{e:R162}}{R162}
+Pour tout $k\in\intn{0}{n}$, $\deg P_k=k\le n$, donc $P_k\in\K_n[X]$.
+\begin{itemize}
+\item \textbf{Liberté.} Les polynômes $P_0,\dots,P_n$ sont non nuls et de degrés deux à deux distincts, donc la famille est libre d'après le corollaire~\ref{e:R149}.
+\item \textbf{Caractère générateur.} Montrons par récurrence sur $n\in\N$ que toute famille $(P_0,\dots,P_n)$ telle que $\deg P_k=k$ pour tout $k\in\intn{0}{n}$ engendre $\K_n[X]$.
+\begin{itemize}
+\item Pour $n=0$ : $P_0$ est une constante non nulle $c$. Tout $P\in\K_0[X]$ est une constante $a$, et $P=\dfrac ac P_0$.
+\item Supposons la propriété vraie au rang $n$ et soit $(P_0,\dots,P_{n+1})$ telle que $\deg P_k=k$ pour tout $k\in\intn{0}{n+1}$. Soit $P\in\K_{n+1}[X]$. Notons $a$ le coefficient de $X^{n+1}$ dans $P$ et $c$ le coefficient dominant de $P_{n+1}$, qui est non nul. Le polynôme $P-\dfrac ac P_{n+1}$ appartient à $\K_n[X]$. Par hypothèse de récurrence, il est combinaison linéaire de $(P_0,\dots,P_n)$. Donc $P$ est combinaison linéaire de $(P_0,\dots,P_{n+1})$.
+\end{itemize}
+\end{itemize}
+\etapeajoutee
+\finpreuve

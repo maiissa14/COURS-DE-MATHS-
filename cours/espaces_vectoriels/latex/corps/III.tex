@@ -1,0 +1,340 @@
+\section{Familles finies de vecteurs}
+
+Cette partie étudie les familles finies de vecteurs d'un espace vectoriel : celles qui l'engendrent, celles qui sont libres et les bases. Toutes les familles considérées ici sont finies.
+
+\subsection{Familles génératrices}
+
+\subsubsection{Définition}
+
+% [R105]
+\begin{defn}{Famille génératrice}{R105}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $(x_1,\dots,x_n)$ une famille finie de vecteurs de $E$. On dit que $(x_1,\dots,x_n)$ est une \textbf{famille génératrice} de $E$ lorsque $E=\operatorname{Vect}(x_1,\dots,x_n)$. On dit aussi que la famille \textbf{engendre} l'espace vectoriel $E$.
+\end{defn}
+
+% [R106]
+\begin{propriete}{Traduction avec l'existence de coefficients}{R106}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille de vecteurs de $E$. D'après la description de $\operatorname{Vect}$ (voir~\ref{e:R87}), la famille $(x_1,\dots,x_n)$ est une famille génératrice de $E$ si et seulement si
+\[\forall x\in E,\ \exists(\lambda_1,\dots,\lambda_n)\in\K^n,\quad x=\sum_{i=1}^n\lambda_ix_i.\]
+\end{propriete}
+
+% [R107]
+\begin{encadre}{Remarque}
+Le caractère générateur d'une famille finie de vecteurs ne dépend pas de l'ordre dans lequel sont donnés les vecteurs de cette famille.
+\end{encadre}
+
+% [R108]
+\begin{encadre}{Mise en garde}
+Par définition, une famille génératrice de $E$ est une famille de vecteurs de $E$. Si $F$ est un sous-espace vectoriel de $E$ et si l'on souhaite prouver qu'une famille finie $\mathcal{G}$ est génératrice de $F$, on n'oubliera pas, en plus de montrer que tout vecteur de $F$ est combinaison linéaire de la famille $\mathcal{G}$, de vérifier que tout élément de $\mathcal{G}$ appartient à $F$.
+\end{encadre}
+% [R109]
+\renvoiexemple{R109}{$((1,0),(0,1))$ n'engendre pas la droite $x=y$}
+
+\subsubsection{Exemples}
+
+Voici des familles génératrices de référence.
+
+% [R110]
+\renvoiexemple{R110}{La famille $(e_1,\dots,e_n)$ engendre $\K^n$}
+% [R111]
+\renvoiexemple{R111}{$(1,i)$ engendre le $\R$-espace vectoriel $\C$}
+% [R112]
+\renvoiexemple{R112}{$(1,X,\dots,X^n)$ engendre $\K_n[X]$}
+% [R113]
+\renvoiexemple{R113}{Les matrices élémentaires engendrent $\mathcal{M}_{n,p}(\K)$}
+
+\subsubsection{Propriétés}
+
+% [R114]
+\begin{prop}{Sur-famille d'une famille génératrice}{R114}
+Soient $E$ un $\K$-espace vectoriel et $\mathcal{G}$, $\mathcal{G}'$ deux familles finies de vecteurs de $E$. Si $\mathcal{G}$ est génératrice de $E$ et si $\mathcal{G}$ est une sous-famille de $\mathcal{G}'$, alors $\mathcal{G}'$ engendre aussi $E$.
+\end{prop}
+\principe{$\operatorname{Vect}(\mathcal{G}')$ est un sous-espace vectoriel contenant les vecteurs de $\mathcal{G}$, donc il contient $\operatorname{Vect}(\mathcal{G})=E$.}
+\renvoipreuve{R114}
+% [R115]
+\renvoiexemple{R115}{$(1,i,1+i)$ engendre $\C$}
+% [R116]
+\renvoiexemple{R116}{Une sur-famille génératrice de $\K_2[X]$}
+
+% [R117]
+\begin{prop}{Comparaison à une famille génératrice connue}{R117}
+Soient $E$ un $\K$-espace vectoriel, $\mathcal{G}$ une famille finie génératrice de $E$ et $\mathcal{A}$ une famille finie de vecteurs de $E$. Alors la famille $\mathcal{A}$ est génératrice de $E$ si et seulement si tout vecteur de $\mathcal{G}$ est combinaison linéaire de $\mathcal{A}$.
+\end{prop}
+\principe{Le sens direct vient de la définition. Dans l'autre sens, tout sous-espace vectoriel contenant les vecteurs de $\mathcal{G}$ contient $\operatorname{Vect}(\mathcal{G})$, donc $E=\operatorname{Vect}(\mathcal{G})\subset\operatorname{Vect}(\mathcal{A})$.}
+\renvoipreuve{R117}
+% [R118]
+\renvoiexemple{R118}{Une famille génératrice de $\R^3$ par sommes deux à deux}
+% [R119]
+\renvoiexemple{R119}{$(1,j)$ engendre le $\R$-espace vectoriel $\C$}
+
+% [R120]
+\begin{thm}{Opérations qui conservent une famille génératrice}{R120}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille génératrice de $E$. Alors les familles suivantes sont encore génératrices de $E$ :
+\begin{enumerate}
+\item la famille obtenue en échangeant deux vecteurs ;
+\item la famille obtenue en multipliant un vecteur par un scalaire non nul ;
+\item la famille obtenue en ajoutant à un des vecteurs une combinaison linéaire des autres ;
+\item la famille obtenue en retirant un vecteur qui serait combinaison linéaire des autres.
+\end{enumerate}
+\end{thm}
+\principe{Dans chaque cas, montrer que tout vecteur de la famille $(x_1,\dots,x_n)$ est combinaison linéaire de la nouvelle famille, puis appliquer la comparaison à une famille génératrice connue.}
+\renvoipreuve{R120}
+
+% [R120]
+\begin{encadre}{Remarque}
+On peut aussi ajouter à une famille génératrice des vecteurs qui sont des combinaisons linéaires des autres. Mais cela présente peu d'intérêt.
+\end{encadre}
+
+\subsection{Familles libres}
+
+\subsubsection{Définition}
+
+Tout vecteur de $\operatorname{Vect}(x_1,\dots,x_n)$ s'écrit comme une combinaison linéaire des $x_i$. On étudie maintenant dans quelle mesure la famille des coefficients d'une telle décomposition est unique.
+
+% [R121]
+\begin{defn}{Famille libre, famille liée}{R121}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $(x_1,\dots,x_n)$ une famille de vecteurs de $E$.
+\begin{itemize}
+\item On dit que la famille $(x_1,\dots,x_n)$ est \textbf{libre} lorsque
+\[\forall(\lambda_1,\dots,\lambda_n)\in\K^n,\quad\sum_{i=1}^n\lambda_ix_i=0_E\Longrightarrow\bigl(\forall i\in\intn{1}{n},\ \lambda_i=0\bigr).\]
+\item Dans le cas contraire, on dit que la famille $(x_1,\dots,x_n)$ est \textbf{liée}.
+\end{itemize}
+Autrement dit, la famille est libre lorsque la seule combinaison linéaire nulle est celle dont tous les coefficients sont nuls.
+\end{defn}
+
+% [R122]
+\begin{encadre}{Vocabulaire}
+Si la famille $(x_1,\dots,x_n)$ est libre, on dit que les vecteurs $x_1,\dots,x_n$ sont \textbf{linéairement indépendants}. Si elle est liée, on dit qu'ils sont \textbf{linéairement dépendants}, et une relation $\sum_{i=1}^n\lambda_ix_i=0_E$, avec des scalaires non tous nuls, s'appelle une \textbf{relation de dépendance linéaire} entre $x_1,\dots,x_n$.
+\end{encadre}
+
+% [R123]
+\begin{propriete}{Caractérisation d'une famille liée}{R123}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $(x_1,\dots,x_n)$ une famille de vecteurs de $E$. La famille $(x_1,\dots,x_n)$ est liée si et seulement s'il existe des scalaires $\lambda_1,\dots,\lambda_n$ non tous nuls tels que $\sum_{i=1}^n\lambda_ix_i=0_E$.
+\end{propriete}
+
+% [R124]
+\begin{encadre}{Remarque}
+Dans le cas où $n=0$, la condition de liberté est vérifiée : la famille vide est libre.
+\end{encadre}
+
+% [R125]
+\begin{encadre}{Remarque}
+Si $(x_1,\dots,x_n)$ est une famille libre (respectivement liée) de $E$, alors il en est de même pour toute famille obtenue en permutant les vecteurs.
+\end{encadre}
+
+% [R126]
+\renvoimethode{R126}{Montrer qu'une famille est libre}
+
+\subsubsection{Exemples}
+
+Voici des exemples de familles libres ou liées.
+
+% [R127]
+\renvoiexemple{R127}{La famille $(e_1,\dots,e_n)$ est libre dans $\K^n$}
+% [R128]
+\renvoiexemple{R128}{$(1,i)$ est libre dans le $\R$-espace vectoriel $\C$}
+% [R129]
+\renvoiexemple{R129}{$(1,i)$ est liée dans le $\C$-espace vectoriel $\C$}
+% [R130]
+\renvoiexemple{R130}{$(1,j)$ est libre dans le $\R$-espace vectoriel $\C$}
+% [R131]
+\renvoiexemple{R131}{Trois vecteurs liés de $\K^3$}
+% [R132]
+\renvoiexemple{R132}{$(1,X,\dots,X^n)$ est libre dans $\K_n[X]$}
+% [R133]
+\renvoiexemple{R133}{Les matrices élémentaires forment une famille libre}
+
+\subsubsection{Familles d'un, deux ou trois vecteurs}
+
+% [R134]
+\begin{prop}{Famille d'un seul vecteur}{R134}
+Soient $E$ un $\K$-espace vectoriel et $x\in E$. La famille $(x)$ est libre si et seulement si $x\neq0_E$.
+\end{prop}
+\principe{Si $x=0_E$, écrire $1\cdot x=0_E$. Si $x\neq0_E$, utiliser la règle du produit nul.}
+\renvoipreuve{R134}
+
+% [R135]
+\begin{defn}{Vecteurs colinéaires}{R135}
+Soient $E$ un $\K$-espace vectoriel et $x,y\in E$. On dit que $x$ et $y$ sont \textbf{proportionnels}, ou \textbf{colinéaires}, lorsqu'il existe $\lambda\in\K$ tel que $x=\lambda y$ ou $y=\lambda x$.
+\end{defn}
+
+% [R136]
+\begin{encadre}{Mise en garde}
+Pour traduire que deux vecteurs $x$ et $y$ sont colinéaires, on ne peut pas, a priori, simplement écrire $x=\lambda y$ avec $\lambda\in\K$. En effet, si $y$ est nul et que $x$ ne l'est pas, alors $x$ et $y$ sont colinéaires puisque $y=0\cdot x$, mais on ne peut pas trouver de scalaire $\lambda$ tel que $x=\lambda y$.
+\end{encadre}
+
+% [R137]
+\begin{encadre}{Remarque}
+En revanche, si $y$ est non nul, la colinéarité de $x$ et $y$ peut effectivement se traduire par l'existence de $\lambda\in\K$ tel que $x=\lambda y$.
+\end{encadre}
+\renvoipreuve{R137}
+
+% [R138]
+\begin{prop}{Famille liée de deux vecteurs}{R138}
+Soient $E$ un $\K$-espace vectoriel et $x,y\in E$. La famille $(x,y)$ est liée si et seulement si les vecteurs $x$ et $y$ sont colinéaires, c'est-à-dire si l'un des deux est combinaison linéaire de l'autre : $x=\lambda y$ ou $y=\mu x$ avec $(\lambda,\mu)\in\K^2$. Autrement dit, la famille $(x,y)$ est libre si et seulement si $x$ et $y$ ne sont pas colinéaires.
+\end{prop}
+\principe{Si les vecteurs sont colinéaires, écrire une combinaison linéaire nulle non triviale. Réciproquement, partir de $\alpha x+\beta y=0_E$ et diviser par un coefficient non nul.}
+\renvoipreuve{R138}
+% [R139]
+\renvoiexemple{R139}{Vecteurs de $\R^3$ colinéaires ou non}
+
+% [R140]
+\begin{thm}{Famille liée et combinaison linéaire des autres}{R140}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille de vecteurs de $E$. La famille $(x_1,\dots,x_n)$ est liée si et seulement si l'un des vecteurs de cette famille est combinaison linéaire des autres vecteurs de cette famille.
+\end{thm}
+\principe{Dans un sens, isoler un vecteur dont le coefficient est non nul. Dans l'autre, tout faire passer dans le même membre.}
+\renvoipreuve{R140}
+
+% [R141]
+\begin{propriete}{Famille liée de trois vecteurs}{R141}
+Soient $E$ un $\K$-espace vectoriel et $u,v,w\in E$. La famille $(u,v,w)$ est liée si et seulement si l'un des trois vecteurs est combinaison linéaire des deux autres, ce qui se traduit par exemple par $w=\lambda u+\mu v$ avec $(\lambda,\mu)\in\K^2$.
+\end{propriete}
+\principe{C'est le cas de trois vecteurs du théorème~\ref{e:R140}.}
+\renvoipreuve{R141}
+
+% [R142]
+\begin{encadre}{Remarque}
+Dans l'ensemble des vecteurs du plan, une famille de deux vecteurs est libre si et seulement si ces deux vecteurs ne sont pas colinéaires, si et seulement s'ils forment une base du plan.
+
+Dans l'ensemble des vecteurs de l'espace, une famille de trois vecteurs est libre si et seulement si ces trois vecteurs ne sont pas coplanaires, si et seulement s'ils forment une base de l'espace.
+\end{encadre}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-4-p11-1.jpg}\quad\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-4-p11-2.jpg}\\ \textit{À gauche, la famille $(u,v)$ est libre ; à droite, elle est liée.}\end{center}
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-4-p11-3.jpg}\quad\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-4-p11-4.jpg}\\ \textit{À gauche, la famille $(u,v,w)$ est libre ; à droite, $(u,v)$ est libre et $(u,v,w)$ est liée.}\end{center}
+
+% [R143]
+\begin{encadre}{Mise en garde}
+Pour une famille de plus de trois vecteurs, le fait que les vecteurs soient deux à deux non colinéaires n'implique pas que la famille soit libre.
+\end{encadre}
+% [R144]
+\renvoiexemple{R144}{$(1,0)$, $(0,1)$, $(1,1)$ dans $\R^2$}
+
+\subsubsection{Propriétés}
+
+% [R145]
+\begin{prop}{Sous-famille d'une famille libre, sur-famille d'une famille liée}{R145}
+Soit $E$ un $\K$-espace vectoriel.
+\begin{itemize}
+\item Toute sous-famille d'une famille finie libre de $E$ est libre.
+\item Toute sur-famille finie d'une famille finie liée de $E$ est liée.
+\end{itemize}
+En particulier, on peut enlever autant de vecteurs que l'on veut à une famille libre, elle reste libre.
+\end{prop}
+\principe{Montrer que si $(x_1,\dots,x_n)$ est libre et $p\le n$, alors $(x_1,\dots,x_p)$ est libre. Le second point découle du premier.}
+\renvoipreuve{R145}
+
+% [R146]
+\begin{propriete}{Famille contenant le vecteur nul}{R146}
+Soit $E$ un $\K$-espace vectoriel. Toute famille finie de vecteurs de $E$ contenant le vecteur nul est liée.
+\end{propriete}
+\principe{Donner le coefficient $1$ au vecteur nul et le coefficient $0$ à tous les autres.}
+\renvoipreuve{R146}
+
+% [R147]
+\begin{encadre}{Remarque}
+Une famille contenant deux vecteurs colinéaires (en particulier, deux vecteurs égaux) est liée, puisque deux vecteurs colinéaires forment une famille liée.
+\end{encadre}
+
+% [R148]
+\begin{prop}{Ajout d'un vecteur à une famille libre}{R148}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$, $(x_1,\dots,x_n)$ une famille libre de vecteurs de $E$ et $x\in E$. Alors la famille $(x_1,\dots,x_n,x)$ est liée si et seulement si $x\in\operatorname{Vect}(x_1,\dots,x_n)$, c'est-à-dire si et seulement si $x$ est combinaison linéaire de $x_1,\dots,x_n$.
+\end{prop}
+\principe{Si $\alpha x+\sum_{i=1}^n\lambda_ix_i=0_E$ avec $\alpha$ non nul, alors $x=-\dfrac1\alpha\sum_{i=1}^n\lambda_ix_i$.}
+\renvoipreuve{R148}
+
+% [R149]
+\begin{corol}{Famille de polynômes de degrés deux à deux distincts}{R149}
+Toute famille finie de polynômes non nuls de $\K[X]$, de degrés deux à deux distincts, est libre.
+\end{corol}
+\principe{Ranger les polynômes par degrés croissants, puis montrer par récurrence, avec l'ajout d'un vecteur à une famille libre, que les premiers polynômes forment une famille libre.}
+\renvoipreuve{R149}
+
+% [R149]
+\begin{encadre}{Vocabulaire}
+Une telle famille est dite \textbf{échelonnée en degré}.
+\end{encadre}
+
+% [R150]
+\begin{thm}{Unicité de la décomposition sur une famille libre}{R150}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)$ une famille libre de vecteurs de $E$. Pour tous $(\lambda_1,\dots,\lambda_n)\in\K^n$ et $(\mu_1,\dots,\mu_n)\in\K^n$,
+\[\sum_{i=1}^n\lambda_ix_i=\sum_{i=1}^n\mu_ix_i\Longrightarrow\bigl(\forall i\in\intn{1}{n},\ \lambda_i=\mu_i\bigr).\]
+\end{thm}
+\principe{Faire la différence des deux membres et utiliser la liberté.}
+\renvoipreuve{R150}
+% [R151]
+\renvoimethode{R151}{Identifier les coefficients}
+
+\subsection{Bases}
+
+\subsubsection{Base et coordonnées}
+
+Tout vecteur de $\operatorname{Vect}(e_1,\dots,e_n)$ s'écrit comme une combinaison linéaire des $e_i$, et cette décomposition est unique si la famille est libre. La notion de base relie ces deux propriétés.
+
+% [R152]
+\begin{defn}{Base}{R152}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $\mathcal{B}=(e_1,\dots,e_n)$ une famille de vecteurs de $E$. On dit que $\mathcal{B}$ est une \textbf{base} de $E$ lorsqu'elle est libre et génératrice de $E$.
+\end{defn}
+
+% [R153]
+\begin{encadre}{Remarque}
+La famille vide est une base de $\{0_E\}$, puisqu'elle est libre et que le sous-espace vectoriel qu'elle engendre est $\{0_E\}$.
+\end{encadre}
+
+% [R154]
+\begin{thm}{Décomposition d'un vecteur dans une base}{R154}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(e_1,\dots,e_n)$ une base de $E$. Alors, pour tout $x\in E$, il existe un unique $n$-uplet $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $x=\sum_{i=1}^n\lambda_ie_i$.
+\end{thm}
+\principe{L'existence vient du caractère générateur, l'unicité de la liberté.}
+\renvoipreuve{R154}
+
+% [R155]
+\begin{defn}{Coordonnées dans une base}{R155}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$, $(e_1,\dots,e_n)$ une base de $E$, $x\in E$ et $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $x=\sum_{i=1}^n\lambda_ie_i$.
+\begin{itemize}
+\item La famille $(\lambda_i)_{1\le i\le n}$ est appelée famille des \textbf{coordonnées} (ou \textbf{composantes}) de $x$ dans la base $(e_1,\dots,e_n)$.
+\item Pour tout $i\in\intn{1}{n}$, le scalaire $\lambda_i$ est appelé la $i$-ème coordonnée (ou composante) de $x$ dans la base $(e_1,\dots,e_n)$.
+\end{itemize}
+\end{defn}
+
+% [R155]
+\begin{encadre}{Vocabulaire}
+Lorsqu'on écrit l'égalité $x=\sum_{i=1}^n\lambda_ie_i$, on dit aussi que l'on \textbf{décompose} le vecteur $x$ dans la base $(e_1,\dots,e_n)$.
+\end{encadre}
+
+% [R156]
+\begin{thm}{Caractérisation des bases par l'écriture unique}{R156}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $\mathcal{B}=(e_1,\dots,e_n)$ une famille de vecteurs de $E$. Alors $\mathcal{B}$ est une base de $E$ si et seulement si tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de $\mathcal{B}$ :
+\[\forall x\in E,\ \exists!(\lambda_1,\dots,\lambda_n)\in\K^n,\quad x=\sum_{i=1}^n\lambda_ie_i.\]
+\end{thm}
+\principe{Le sens direct est la décomposition dans une base. Pour la réciproque, l'existence donne le caractère générateur et l'unicité de l'écriture de $0_E$ donne la liberté.}
+\renvoipreuve{R156}
+
+% [R156]
+\begin{encadre}{Remarque}
+En particulier, toute base de $E$ est une famille génératrice de $E$ et une famille libre de $E$.
+\end{encadre}
+
+% [R157]
+\begin{corol}{Une famille libre est une base du sous-espace qu'elle engendre}{R157}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$, $(x_1,\dots,x_n)$ une famille de vecteurs de $E$ et $F=\operatorname{Vect}(x_1,\dots,x_n)$. Alors $(x_1,\dots,x_n)$ est une base de $F$ si et seulement si c'est une famille libre.
+\end{corol}
+\principe{La famille engendre toujours $F$.}
+\renvoipreuve{R157}
+
+\subsubsection{Exemples de bases}
+
+% [R158]
+\renvoiexemple{R158}{Base canonique de $\K^n$}
+% [R159]
+\renvoiexemple{R159}{Base canonique de $\K_n[X]$}
+% [R160]
+\renvoiexemple{R160}{Base canonique de $\mathcal{M}_{n,p}(\K)$}
+% [R161]
+\renvoiexemple{R161}{La base $(1,i)$ du $\R$-espace vectoriel $\C$}
+
+% [R162]
+\begin{propriete}{Base de \texorpdfstring{$\K_n[X]$}{Kn[X]} à degrés échelonnés}{R162}
+Soient $n\in\N$ et $(P_0,\dots,P_n)$ une famille de polynômes de $\K[X]$ telle que, pour tout $k\in\intn{0}{n}$, $\deg P_k=k$. Alors $(P_0,\dots,P_n)$ est une base de $\K_n[X]$. \etapeajoutee
+\end{propriete}
+\principe{La liberté vient des degrés deux à deux distincts. Le caractère générateur se montre par récurrence sur $n$.}
+\renvoipreuve{R162}
+% [R163]
+\renvoiexemple{R163}{La base des polynômes de Lagrange}

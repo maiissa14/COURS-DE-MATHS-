@@ -1,0 +1,123 @@
+\partieannexe{III}{Familles finies de vecteurs}
+
+% [R109]
+\exemple{$((1,0),(0,1))$ n'engendre pas la droite $x=y$}{R109}
+L'ensemble $F=\{(x,y)\in\K^2\mid x=y\}$ est un $\K$-espace vectoriel en tant que sous-espace vectoriel de $\K^2$. Si l'on pose $e_1=(1,0)$ et $e_2=(0,1)$, il est clair que tout vecteur de $F$ est combinaison linéaire de la famille $(e_1,e_2)$, car tout vecteur de $\K^2$ l'est. Néanmoins, $(e_1,e_2)$ n'est pas une famille génératrice de $F$, car $e_1\notin F$ (et $e_2\notin F$).
+
+% [R110]
+\exemple{La famille $(e_1,\dots,e_n)$ engendre $\K^n$}{R110}
+Soit $n\in\N^*$. Dans l'espace vectoriel $\K^n$, la famille $(e_i)_{1\le i\le n}$ définie par
+\[e_1=(1,0,0,\dots,0),\quad e_2=(0,1,0,\dots,0),\quad\dots,\quad e_n=(0,0,\dots,0,1)\]
+est une famille génératrice de $\K^n$ puisque, pour tout vecteur $u=(\alpha_1,\dots,\alpha_n)\in\K^n$, on a $u=\sum_{i=1}^n\alpha_ie_i$.
+
+% [R111]
+\exemple{$(1,i)$ engendre le $\R$-espace vectoriel $\C$}{R111}
+La famille $(1,i)$ est une famille génératrice de $\C$ en tant que $\R$-espace vectoriel.
+
+% [R112]
+\exemple{$(1,X,\dots,X^n)$ engendre $\K_n[X]$}{R112}
+Si $n\in\N$, alors $(1,X,\dots,X^n)$ est une famille génératrice de $\K_n[X]$ puisque, pour tout polynôme $P$ de degré au plus $n$, il existe $(a_0,a_1,\dots,a_n)\in\K^{n+1}$ tel que
+\[P=\sum_{k=0}^na_kX^k.\]
+
+% [R113]
+\exemple{Les matrices élémentaires engendrent $\mathcal{M}_{n,p}(\K)$}{R113}
+La famille $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$ est une famille génératrice de $\mathcal{M}_{n,p}(\K)$, puisque toute matrice $A=(a_{i,j})_{1\le i\le n,\,1\le j\le p}\in\mathcal{M}_{n,p}(\K)$ s'écrit
+\[A=\sum_{\substack{1\le i\le n\\1\le j\le p}}a_{i,j}E_{i,j}.\]
+
+% [R115]
+\exemple{$(1,i,1+i)$ engendre $\C$}{R115}
+Dans le $\R$-espace vectoriel $\C$, la famille $(1,i,1+i)$ est génératrice de $\C$ puisque la sous-famille $(1,i)$ est déjà génératrice.
+
+% [R116]
+\exemple{Une sur-famille génératrice de $\K_2[X]$}{R116}
+Comme la famille $(1,X,X^2)$ est une famille génératrice de l'espace vectoriel $\K_2[X]$, la sur-famille $(1,X,X^2,X^2-3X+1)$ est aussi une famille génératrice de $\K_2[X]$.
+
+% [R118]
+\exemple{Une famille génératrice de $\R^3$ par sommes deux à deux}{R118}
+Dans $\R^3$, posons $e_1=(1,0,0)$, $e_2=(0,1,0)$, $e_3=(0,0,1)$, puis
+\[u_1=e_2+e_3,\qquad u_2=e_1+e_3\qquad\text{et}\qquad u_3=e_1+e_2.\]
+Montrons que la famille $\mathcal{A}=(u_1,u_2,u_3)$ est génératrice de $\R^3$. La famille $\mathcal{G}=(e_1,e_2,e_3)$ étant génératrice de $\R^3$, il suffit de montrer que chacun des vecteurs de $\mathcal{G}$ est combinaison linéaire de $\mathcal{A}$. C'est bien le cas, puisque l'on a
+\[e_1=\frac12(u_2+u_3-u_1),\qquad e_2=\frac12(u_1+u_3-u_2)\qquad\text{et}\qquad e_3=\frac12(u_1+u_2-u_3).\]
+
+% [R119]
+\exemple{$(1,j)$ engendre le $\R$-espace vectoriel $\C$}{R119}
+Si $j=e^{2i\pi/3}$, alors $\mathcal{A}=(1,j)$ engendre le $\R$-espace vectoriel $\C$. En effet, $\mathcal{A}$ est une famille de vecteurs de $\C$, et les éléments de la famille génératrice $(1,i)$ sont combinaisons linéaires des vecteurs de $\mathcal{A}$ : c'est évident pour $1$, et l'on a
+\[i=\frac{2}{\sqrt3}\cdot j+\frac{1}{\sqrt3}\cdot1.\]
+
+% [R127]
+\exemple{La famille $(e_1,\dots,e_n)$ est libre dans $\K^n$}{R127}
+Dans $\K^3$, montrons que les vecteurs $e_1=(1,0,0)$, $e_2=(0,1,0)$ et $e_3=(0,0,1)$ forment une famille libre. Soit $(\lambda_1,\lambda_2,\lambda_3)\in\K^3$ tel que $\lambda_1e_1+\lambda_2e_2+\lambda_3e_3=0$. On a alors $(\lambda_1,\lambda_2,\lambda_3)=(0,0,0)$, donc $\lambda_1=\lambda_2=\lambda_3=0$.
+
+Plus généralement, dans $\K^n$, où $n$ est un entier naturel non nul, les vecteurs
+\[e_1=(1,0,0,\dots,0),\ e_2=(0,1,0,\dots,0),\ \dots,\ e_n=(0,0,\dots,0,1)\]
+forment une famille libre. En effet, si $(\lambda_1,\dots,\lambda_n)\in\K^n$ vérifie $\sum_{i=1}^n\lambda_ie_i=0$, alors $(\lambda_1,\dots,\lambda_n)=(0,\dots,0)$, donc $\lambda_i=0$ pour tout $i\in\intn{1}{n}$. \etapeajoutee
+
+% [R128]
+\exemple{$(1,i)$ est libre dans le $\R$-espace vectoriel $\C$}{R128}
+Dans le $\R$-espace vectoriel $\C$, la famille $(1,i)$ est libre puisque, pour tout $(a,b)\in\R^2$, on a $a+ib=0\Longrightarrow a=b=0$.
+
+% [R129]
+\exemple{$(1,i)$ est liée dans le $\C$-espace vectoriel $\C$}{R129}
+En revanche, dans le $\C$-espace vectoriel $\C$, la famille $(1,i)$ est liée, puisque l'on a la relation $i\cdot1+(-1)\cdot i=0$.
+
+% [R130]
+\exemple{$(1,j)$ est libre dans le $\R$-espace vectoriel $\C$}{R130}
+Dans le $\R$-espace vectoriel $\C$, la famille $(1,j)$ est libre. En effet, si $(a,b)\in\R^2$ vérifie $a+bj=0$, alors l'égalité des parties imaginaires donne $b\operatorname{Im}j=0$ et donc $b=0$ ; il est alors immédiat que $a=0$.
+
+% [R131]
+\exemple{Trois vecteurs liés de $\K^3$}{R131}
+Dans $\K^3$, les vecteurs $x_1=(-1,1,0)$, $x_2=(0,-1,1)$ et $x_3=(1,0,-1)$ sont linéairement dépendants puisque l'on a $x_1+x_2+x_3=0$.
+
+% [R132]
+\exemple{$(1,X,\dots,X^n)$ est libre dans $\K_n[X]$}{R132}
+Pour tout $n\in\N$, la famille $(1,X,\dots,X^n)$ est une famille libre de $\K_n[X]$ puisque, si $\lambda_0,\dots,\lambda_n$ sont des scalaires vérifiant $\sum_{p=0}^n\lambda_pX^p=0$, alors ils sont tous nuls.
+
+% [R133]
+\exemple{Les matrices élémentaires forment une famille libre}{R133}
+La famille $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$ est une famille libre de $\mathcal{M}_{n,p}(\K)$ puisque, étant donné une famille de scalaires $(\lambda_{i,j})_{1\le i\le n,\,1\le j\le p}$, l'égalité $\sum_{1\le i\le n,\,1\le j\le p}\lambda_{i,j}E_{i,j}=0$ implique immédiatement
+\[\forall(i,j)\in\intn{1}{n}\times\intn{1}{p},\quad\lambda_{i,j}=0.\]
+
+% [R139]
+\exemple{Vecteurs de $\R^3$ colinéaires ou non}{R139}
+Dans $\R^3$, on considère $u=(1,-1,3)$, $v=(2,-2,6)$ et $w=(1,1,1)$.
+\begin{itemize}
+\item Il est évident que l'on a $v=2u$. La famille $(u,v)$ est donc liée.
+\item En revanche, les vecteurs $u$ et $w$ ne sont pas colinéaires, donc la famille $(u,w)$ est libre.
+\end{itemize}
+
+% [R144]
+\exemple{$(1,0)$, $(0,1)$, $(1,1)$ dans $\R^2$}{R144}
+Les vecteurs $u=(1,0)$, $v=(0,1)$ et $w=(1,1)$ de $\R^2$ sont deux à deux non colinéaires, mais la famille $(u,v,w)$ est liée puisque $u+v-w=0$.
+
+% [R158]
+\exemple{Base canonique de $\K^n$}{R158}
+La famille $\mathcal{B}=(e_1,\dots,e_n)$ définie par
+\[e_1=(1,0,0,\dots,0),\ e_2=(0,1,0,\dots,0),\ \dots,\ e_n=(0,0,\dots,0,1),\]
+où, pour tout $i\in\intn{1}{n}$, $e_i$ est le $n$-uplet nul ayant un $1$ pour $i$-ème composante, est une base de $\K^n$ appelée \textbf{base canonique} de $\K^n$. L'égalité
+\[(\alpha_1,\dots,\alpha_n)=\sum_{i=1}^n\alpha_ie_i\]
+montre que les coordonnées du vecteur $u=(\alpha_1,\dots,\alpha_n)$ dans cette base canonique sont les coefficients du $n$-uplet $(\alpha_1,\dots,\alpha_n)$.
+
+% [R159]
+\exemple{Base canonique de $\K_n[X]$}{R159}
+La famille $(1,X,\dots,X^n)$ est une base de $\K_n[X]$ appelée \textbf{base canonique} de $\K_n[X]$. Ici aussi, les coordonnées dans cette base d'un polynôme de $\K_n[X]$ sont les coefficients de ce polynôme.
+
+% [R160]
+\exemple{Base canonique de $\mathcal{M}_{n,p}(\K)$}{R160}
+La famille des matrices élémentaires $(E_{i,j})_{1\le i\le n,\,1\le j\le p}$, où $E_{i,j}$ est la matrice nulle ayant un $1$ au coefficient de la $i$-ème ligne et $j$-ème colonne, est une base de $\mathcal{M}_{n,p}(\K)$, appelée \textbf{base canonique} de $\mathcal{M}_{n,p}(\K)$.
+
+% [R161]
+\exemple{La base $(1,i)$ du $\R$-espace vectoriel $\C$}{R161}
+La famille $(1,i)$ est une base du $\R$-espace vectoriel $\C$, puisqu'elle est libre et qu'elle est génératrice de $\C$, comme on l'a vu précédemment. Les coordonnées d'un nombre complexe dans la base $(1,i)$ sont ses parties réelle et imaginaire.
+
+% [R163]
+\exemple{La base des polynômes de Lagrange}{R163}
+Soient $n\in\N^*$ et $a_1,\dots,a_n$ des scalaires deux à deux distincts. Montrons que la famille $(L_1,\dots,L_n)$ des polynômes de Lagrange est une base de $\K_{n-1}[X]$.
+\begin{itemize}
+\item \textbf{Liberté.} Soit $(\lambda_1,\dots,\lambda_n)\in\K^n$ tel que $\sum_{k=1}^n\lambda_kL_k=0$. Alors, pour tout $i\in\intn{1}{n}$, on a
+\[0=\sum_{k=1}^n\lambda_kL_k(a_i)=\lambda_i,\]
+donc la famille $(L_1,\dots,L_n)$ est libre.
+\item \textbf{Caractère générateur.} Soit $P\in\K_{n-1}[X]$. D'après le théorème d'interpolation, le polynôme $\tilde P=\sum_{k=1}^nP(a_k)L_k$ est l'unique polynôme de $\K_{n-1}[X]$ tel que
+\[\forall i\in\intn{1}{n},\quad\tilde P(a_i)=P(a_i).\]
+On en déduit que $P=\tilde P$, et par conséquent $P$ est une combinaison linéaire de $(L_1,\dots,L_n)$. De plus, pour tout $k\in\intn{1}{n}$, on a $\deg(L_k)=n-1$, donc $L_k\in\K_{n-1}[X]$. On en déduit que la famille $(L_1,\dots,L_n)$ est génératrice de $\K_{n-1}[X]$.
+\end{itemize}
+Finalement, on a montré que $(L_1,\dots,L_n)$ est une base de $\K_{n-1}[X]$, et la famille des coordonnées dans cette base d'un polynôme $P$ de $\K_{n-1}[X]$ est $(P(a_1),\dots,P(a_n))$.

@@ -1,0 +1,280 @@
+\section{Compléments}
+
+Cette partie présente les sous-espaces affines, les parties génératrices et les parties libres, puis les familles quelconques de vecteurs.
+
+\subsection{Sous-espaces affines}
+
+\subsubsection{Translation}
+
+% [R192]
+\begin{defn}{Translation de vecteur $a$}{R192}
+Soit $E$ un $\K$-espace vectoriel et $a\in E$. On appelle \textbf{translation de vecteur $a$} l'application de $E$ dans $E$ définie par $x\mapsto a+x$. On la note $t_a$.
+\end{defn}
+
+% [R193]
+\begin{prop}{Composée et réciproque de translations}{R193}
+Soit $E$ un $\K$-espace vectoriel.
+\begin{itemize}
+\item Pour tout $a\in E$ et tout $b\in E$, on a $t_a\circ t_b=t_{a+b}=t_b\circ t_a$.
+\item Pour tout $a\in E$, la translation $t_a$ est bijective et $t_a^{-1}=t_{-a}$.
+\end{itemize}
+\end{prop}
+\principe{Évaluer les trois applications en un vecteur $x$ de $E$ et utiliser l'associativité et la commutativité de l'addition ; en déduire que $t_{-a}$ est la réciproque de $t_a$.}
+\renvoipreuve{R193}
+
+\subsubsection{Sous-espace affine}
+
+% [R194]
+\begin{defn}{Ensemble $a+F$}{R194}
+Soit $E$ un $\K$-espace vectoriel. Pour $a\in E$ et $F$ un sous-espace vectoriel de $E$, on note
+\[ a+F=\{a+f\mid f\in F\}=t_a(F). \]
+\end{defn}
+
+% [R194]
+\begin{encadre}{Remarque}
+Soit $x\in E$ et $\mathcal{V}=a+F$. On a $x\in\mathcal{V}$ si, et seulement si, $x-a\in F$.
+\end{encadre}
+
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-p24-1.jpg}\end{center}
+\begin{center}\textit{La droite affine passant par $a$ et la droite vectorielle parallèle passant par $O$ : le vecteur $x-a$ appartient à la direction.}\end{center}
+
+% [R195]
+\begin{lemme}{Quand $a+F$ est-il un sous-espace vectoriel ?}{R195}
+Soit $E$ un $\K$-espace vectoriel, $a\in E$ et $F$ un sous-espace vectoriel de $E$. L'ensemble $a+F$ est un sous-espace vectoriel de $E$ si, et seulement si, $a\in F$ ; dans ce cas, on a $a+F=F$.
+\end{lemme}
+\principe{Si $a+F$ est un sous-espace vectoriel, il contient $0_E$, d'où $a\in F$. Réciproquement, si $a\in F$, montrer que $a+F=F$ par double inclusion.}
+\renvoipreuve{R195}
+
+% [R196]
+\begin{lemme}{Égalité de $a+F$ et $a'+F'$}{R196}
+Soit $E$ un $\K$-espace vectoriel, $a\in E$ et $a'\in E$, et $F$, $F'$ deux sous-espaces vectoriels de $E$. Alors on a $a+F=a'+F'$ si, et seulement si, $F=F'$ et $a'-a\in F$.
+\end{lemme}
+\principe{Si les deux ensembles sont égaux, montrer d'abord que $a'-a\in F$, puis que $F'\subset F$ et, par symétrie, $F=F'$. Réciproquement, montrer l'égalité par double inclusion.}
+\renvoipreuve{R196}
+
+% [R197]
+\begin{defn}{Sous-espace affine, direction}{R197}
+Soit $E$ un $\K$-espace vectoriel. On dit qu'une partie $\mathcal{V}$ de $E$ est un \textbf{sous-espace affine} de $E$ lorsqu'il existe un vecteur $a\in E$ et un sous-espace vectoriel $F$ de $E$ tels que $\mathcal{V}=a+F$.
+
+Une telle partie $\mathcal{V}$ est alors appelée sous-espace affine de $E$ \textbf{passant par} $a$ et \textbf{dirigé par} $F$. D'après le lemme~\ref{e:R196}, le sous-espace vectoriel $F$ est unique ; il est appelé la \textbf{direction} du sous-espace affine $\mathcal{V}$.
+\end{defn}
+
+% [R198]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Un sous-espace affine $\mathcal{V}=a+F$ est non vide puisqu'il contient le vecteur $a$.
+\item Un singleton est un sous-espace affine dont la direction est le sous-espace trivial $\{0_E\}$.
+\end{itemize}
+\end{encadre}
+
+% [R199]
+\begin{prop}{Changement de point de départ}{R199}
+Soit $E$ un $\K$-espace vectoriel. Si $\mathcal{V}$ est le sous-espace affine de $E$ passant par $a\in E$ et dirigé par un sous-espace vectoriel $F$ de $E$, alors, pour tout $a'\in\mathcal{V}$, on a $\mathcal{V}=a'+F$.
+\end{prop}
+\principe{Pour $a'\in\mathcal{V}$, on a $a'-a\in F$ ; on applique alors le lemme~\ref{e:R196}.}
+\renvoipreuve{R199}
+
+% [R200]
+\begin{defn}{Droite affine}{R200}
+Soit $\mathcal{V}$ un sous-espace affine de $E$ de direction $F$. Lorsque $F$ est une droite vectorielle, c'est-à-dire lorsqu'il existe un vecteur $u$ non nul tel que $F=\operatorname{Vect}(u)$, on dit que $\mathcal{V}$ est une \textbf{droite affine}.
+\end{defn}
+
+% [R201]
+\renvoiexemple{R201}{Sous-espaces vectoriels parmi les sous-espaces affines}
+
+% [R202]
+\renvoiexemple{R202}{Droite affine de $\R^3$ donnée par un paramètre}
+
+\subsubsection{Intersection de deux sous-espaces affines}
+
+% [R203]
+\begin{prop}{Intersection de deux sous-espaces affines}{R203}
+Soit $E$ un $\K$-espace vectoriel, et $\mathcal{V}$, $\mathcal{W}$ deux sous-espaces affines de $E$, de directions respectives $F$ et $G$. Alors :
+\begin{itemize}
+\item soit $\mathcal{V}\cap\mathcal{W}$ est vide ;
+\item soit $\mathcal{V}\cap\mathcal{W}$ est un sous-espace affine de direction $F\cap G$.
+\end{itemize}
+\end{prop}
+\principe{Si l'intersection contient un point $a$, caractériser l'appartenance à $\mathcal{V}$ et à $\mathcal{W}$ par le vecteur $x-a$.}
+\renvoipreuve{R203}
+
+% [R204]
+\renvoiexemple{R204}{Trois positions d'une droite et d'un plan de l'espace}
+
+\subsection{Parties génératrices et parties libres}
+
+\subsubsection{Parties génératrices}
+
+% [R205]
+\begin{prop}{Partie génératrice}{R205}
+Soit $E$ un $\K$-espace vectoriel.
+
+On dit que $A$ est une \textbf{partie génératrice} de $E$ lorsque $A$ est une partie de $E$ telle que $E=\operatorname{Vect}(A)$. On dit aussi que $A$ \textbf{engendre} l'espace vectoriel $E$.
+\begin{itemize}
+\item Soit $n\in\N^*$. Une partie $A=\{g_1,\dots,g_n\}$ de $E$ est génératrice de $E$ si, et seulement si,
+\[ \forall x\in E\quad\exists(\lambda_1,\dots,\lambda_n)\in\K^n\quad x=\sum_{i=1}^n\lambda_ig_i. \]
+\item Une partie non vide $A$ de $E$ est génératrice de $E$ si, et seulement si,
+\[ \forall x\in E\quad\exists n\in\N^*\quad\exists(g_i)_{i\in\intn{1}{n}}\in A^n\quad\exists(\lambda_i)_{i\in\intn{1}{n}}\in\K^n\quad x=\sum_{i=1}^n\lambda_ig_i. \]
+Contrairement au cas fini, ici le \og $n$ \fg{} dépend de $x$.
+\item Soit $A$ et $B$ deux parties de $E$. Si $A$ est une partie génératrice de $E$ et si $A\subset B$, alors $B$ est une partie génératrice de $E$.
+\end{itemize}
+\end{prop}
+\principe{Pour le dernier point : $A\subset B\subset\operatorname{Vect}B$, et $\operatorname{Vect}A$ est le plus petit sous-espace vectoriel contenant $A$.}
+\renvoipreuve{R205}
+\renvoiexemple{R205}{Une partie génératrice de $\C$}
+
+\subsubsection{Parties libres}
+
+% [R206]
+\begin{defn}{Partie libre, partie liée}{R206}
+Soit $E$ un $\K$-espace vectoriel. On dit qu'une partie non vide $A$ de $E$ est \textbf{libre} lorsque la famille $(a)_{a\in A}$ est libre (définition~\ref{e:R218}). Dans le cas contraire, on dit qu'elle est \textbf{liée}.
+\end{defn}
+
+% [R206]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Comme la famille vide est libre, l'ensemble vide $\emptyset$ est une partie libre de $E$.
+\item Lorsque $A$ est une partie finie non vide de $E$, on peut noter $a_1,\dots,a_n$ ses éléments (supposés distincts deux à deux). La partie $A$ est alors libre si, et seulement si, la famille $(a_1,\dots,a_n)$ est libre.
+\end{itemize}
+\end{encadre}
+
+% [R207]
+\begin{encadre}{Mise en garde}
+Si $a_1,\dots,a_n$ sont des éléments quelconques de $E$, il se peut que la famille $(a_1,\dots,a_n)$ soit liée tandis que la partie $\{a_1,\dots,a_n\}$ est libre. Par exemple, si $a$ est un vecteur non nul de $E$, alors la famille $(a,a)$ est liée alors que $\{a,a\}=\{a\}$ est libre.
+\end{encadre}
+
+% [R208]
+\begin{propriete}{Parties d'une partie libre, parties contenant une partie liée}{R208}
+Soit $E$ un $\K$-espace vectoriel. Les propriétés des familles libres se traduisent en termes de parties libres. En particulier :
+\begin{itemize}
+\item toute partie d'une partie libre de $E$ est une partie libre ;
+\item toute partie de $E$ contenant une partie liée est liée.
+\end{itemize}
+\end{propriete}
+\principe{Revenir aux sous-familles finies pour le premier point ; en déduire le second par l'absurde.}
+\renvoipreuve{R208}
+
+% [R209]
+\renvoimethode{R209}{Montrer qu'une partie est libre, montrer qu'elle est liée}
+
+\subsection{Familles infinies de vecteurs (hors programme PTSI et PT)}
+
+\subsubsection{Combinaisons linéaires}
+
+% [R210]
+\begin{defn}{Support d'une famille de scalaires, famille presque nulle (hors programme PTSI et PT)}{R210}
+Soit $(\lambda_i)_{i\in I}$ une famille de scalaires indexée par un ensemble $I$.
+\begin{itemize}
+\item On appelle \textbf{support} de la famille $(\lambda_i)_{i\in I}$ l'ensemble $\{j\in I : \lambda_j\neq0\}$.
+\item On dit que la famille $(\lambda_i)_{i\in I}$ est \textbf{presque nulle}, ou à \textbf{support fini}, lorsque son support est fini.
+\end{itemize}
+On note $\K^{(I)}$ l'ensemble des familles presque nulles de $\K^I$.
+\end{defn}
+
+% [R210]
+\begin{encadre}{Remarque}
+Une famille indexée par un ensemble fini est évidemment à support fini.
+\end{encadre}
+
+% [R211]
+\renvoiexemple{R211}{Familles presque nulles ou non}
+
+% [R212]
+Plus généralement, si $\mathcal{A}$ est une famille quelconque d'éléments de $E$, éventuellement infinie, on peut définir la notion de combinaison linéaire d'éléments de $\mathcal{A}$. Néanmoins, en algèbre linéaire, on ne considère que des sommes finies : c'est pourquoi on a défini au préalable la notion de famille presque nulle.
+
+% [R212]
+\begin{defn}{Combinaison linéaire d'une famille quelconque (hors programme PTSI et PT)}{R212}
+Soit $E$ un $\K$-espace vectoriel et $\mathcal{A}=(a_i)_{i\in I}$ une famille d'éléments de $E$. On dit que $x\in E$ est une \textbf{combinaison linéaire de la famille} $\mathcal{A}$ lorsqu'il existe une famille presque nulle $(\lambda_i)_{i\in I}\in\K^{(I)}$ telle que
+\[ x=\sum_{i\in I}\lambda_ia_i=\sum_{i\in J}\lambda_ja_j \]
+où $J$ désigne le support de $(\lambda_i)_{i\in I}$ (ou n'importe quelle partie finie de $I$ contenant le support).
+\end{defn}
+
+% [R212]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Dans cette définition, la somme $\displaystyle\sum_{i\in I}\lambda_ia_i$ est bien une somme finie puisque la famille $(\lambda_i)_{i\in I}\in\K^{(I)}$ est à support fini.
+\item On rappelle qu'une somme indexée par l'ensemble vide est égale au vecteur nul.
+\end{itemize}
+\end{encadre}
+
+% [R213]
+\renvoiexemple{R213}{Un polynôme est combinaison linéaire des $X^n$}
+
+% [R214]
+\begin{corol}{Sous-espace engendré par une famille quelconque (hors programme PTSI et PT)}{R214}
+Soit $E$ un $\K$-espace vectoriel et $\mathcal{A}=(a_i)_{i\in I}$ une famille de vecteurs de $E$. On appelle \textbf{sous-espace vectoriel engendré par} $\mathcal{A}$ le sous-espace vectoriel engendré par la partie $A=\{a_i\mid i\in I\}$. On le note $\operatorname{Vect}\mathcal{A}$.
+
+Ce sous-espace vectoriel est l'ensemble des combinaisons linéaires de la famille $\mathcal{A}$ :
+\[ \operatorname{Vect}\mathcal{A}=\Bigl\{\sum_{i\in I}\lambda_ia_i \Bigm| (\lambda_i)_{i\in I}\in\K^{(I)}\Bigr\}. \]
+\end{corol}
+\principe{Appliquer la description de $\operatorname{Vect}A$ (proposition~\ref{e:R104}) et regrouper les coefficients d'un même indice.}
+\renvoipreuve{R214}
+
+% [R214]
+\begin{encadre}{Remarque}
+\begin{itemize}
+\item Les sommes qui apparaissent dans cette dernière description sont bien finies puisqu'il s'agit de familles de scalaires presque nulles.
+\item Ainsi, dans le cas particulier d'une famille finie $(x_1,\dots,x_n)\in E^n$, on a
+\[ \operatorname{Vect}(x_1,\dots,x_n)=\Bigl\{\sum_{i=1}^n\lambda_ix_i \Bigm| (\lambda_1,\dots,\lambda_n)\in\K^n\Bigr\}. \]
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Familles génératrices}
+
+% [R215]
+\begin{propriete}{Famille génératrice quelconque (hors programme PTSI et PT)}{R215}
+Soit $E$ un $\K$-espace vectoriel. Une famille $\mathcal{G}=(g_i)_{i\in I}$ de vecteurs de $E$ est une \textbf{famille génératrice} de $E$ si, et seulement si,
+\[ \forall x\in E\quad\exists(\lambda_i)_{i\in I}\in\K^{(I)}\quad x=\sum_{i\in I}\lambda_ig_i. \]
+\end{propriete}
+
+% [R216]
+\renvoiexemple{R216}{La famille des $X^k$ engendre $\K[X]$}
+
+% [R217]
+\renvoiexemple{R217}{Sous-espace engendré par les fonctions indicatrices de singletons}
+
+\subsubsection{Familles libres}
+
+% [R218]
+\begin{defn}{Famille libre quelconque (hors programme PTSI et PT)}{R218}
+Soit $E$ un $\K$-espace vectoriel. On dit qu'une famille d'éléments de $E$ est \textbf{libre} lorsque toutes ses sous-familles finies sont libres. On dit qu'elle est \textbf{liée} dans le cas contraire, c'est-à-dire lorsqu'elle possède une sous-famille finie liée.
+\end{defn}
+
+% [R218]
+\begin{encadre}{Remarque}
+Il est immédiat de vérifier que la proposition~\ref{e:R145} se généralise aux familles quelconques.
+\end{encadre}
+
+% [R219]
+\renvoimethode{R219}{Montrer qu'une famille indexée par $\N$ est libre}
+
+% [R220]
+\renvoiexemple{R220}{La famille des $X^k$ est libre dans $\K[X]$}
+
+% [R221]
+\renvoiexemple{R221}{Les fonctions indicatrices de singletons forment une famille libre}
+
+% [R222]
+Dans le cas d'une famille quelconque, on peut énoncer le théorème d'unicité de la décomposition à l'aide de familles à support fini.
+
+% [R222]
+\begin{thm}{Unicité de la décomposition sur une famille libre quelconque (hors programme PTSI et PT)}{R222}
+Soit $E$ un $\K$-espace vectoriel, $(x_i)_{i\in I}$ une famille libre de vecteurs de $E$, et $(\lambda_i)_{i\in I}$, $(\mu_i)_{i\in I}$ deux familles de scalaires presque nulles. Alors
+\[ \Bigl(\sum_{i\in I}\lambda_ix_i=\sum_{i\in I}\mu_ix_i\Bigr)\Longrightarrow\bigl(\forall i\in I\quad\lambda_i=\mu_i\bigr). \]
+\end{thm}
+\principe{Toutes les sommes sont en fait finies : se ramener au cas d'une famille libre finie (théorème~\ref{e:R150}).}
+\renvoipreuve{R222}
+
+\subsubsection{Bases}
+
+% [R223]
+\begin{thm}{Décomposition dans une base quelconque (hors programme PTSI et PT)}{R223}
+Soit $E$ un $\K$-espace vectoriel. Si $(e_i)_{i\in I}$ est une base de $E$, alors, pour tout vecteur $x\in E$, il existe une unique famille presque nulle $(\lambda_i)_{i\in I}\in\K^{(I)}$ telle que
+\[ x=\sum_{i\in I}\lambda_ie_i. \]
+La famille à support fini $(\lambda_i)_{i\in I}$ ci-dessus est appelée famille des \textbf{coordonnées} (ou \textbf{composantes}) de $x$ dans la base $(e_i)_{i\in I}$.
+\end{thm}
+\principe{L'existence vient du caractère générateur de la base, l'unicité de sa liberté.}
+\renvoipreuve{R223}
+
+% [R224]
+\renvoiexemple{R224}{Base canonique de $\K[X]$}

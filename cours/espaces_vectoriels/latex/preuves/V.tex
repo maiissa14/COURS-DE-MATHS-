@@ -1,0 +1,86 @@
+\partieannexe{V}{Compléments}
+
+% [R193]
+\preuve{Proposition~\ref{e:R193}}{R193}
+\begin{itemize}
+\item Pour $x\in E$, on a $(t_a\circ t_b)(x)=a+(b+x)$, $t_{a+b}(x)=(a+b)+x$ et $(t_b\circ t_a)(x)=b+(a+x)$. On conclut par associativité et commutativité de la loi $+$.
+\item La translation $t_a$ est bijective et admet pour réciproque la translation $t_{-a}$, puisque
+\[ t_a\circ t_{-a}=t_{-a}\circ t_a=t_0=\operatorname{Id}_E. \]
+\end{itemize}
+\finpreuve
+
+% [R195]
+\preuve{Lemme~\ref{e:R195}}{R195}
+Supposons que $a+F$ soit un sous-espace vectoriel. Alors il contient $0_E$ et il existe donc $f\in F$ tel que $a+f=0_E$, d'où $a=-f$ ; on en déduit $a\in F$.
+
+Réciproquement, supposons $a\in F$. Alors :
+\begin{itemize}
+\item tout $a+f$ avec $f\in F$ est élément de $F$ puisque $F$ est un sous-espace vectoriel ;
+\item si $f\in F$, alors l'écriture $f=a+(f-a)$ montre que $f\in a+F$.
+\end{itemize}
+On en déduit que $a+F=F$, ce qui prouve la réciproque ainsi que la dernière affirmation.
+\finpreuve
+
+% [R196]
+\preuve{Lemme~\ref{e:R196}}{R196}
+\begin{itemize}
+\item Supposons $a+F=a'+F'$.
+
+Comme $a'\in a'+F'=a+F$, on a $a'\in a+F$ et donc $a'-a\in F$. Par symétrie, on a aussi $a-a'\in F'$.
+
+Montrons que $F'\subset F$. Soit $x'\in F'$. On a alors $a'+x'\in a'+F'$ et donc $a'+x'\in a+F$. Par suite, il existe $x\in F$ tel que $a'+x'=a+x$ et donc $x'=a-a'+x$. Comme $a-a'$ et $x$ sont éléments du sous-espace vectoriel $F$, on en déduit $x'\in F$.
+
+Par symétrie, on obtient $F\subset F'$, ce qui entraîne $F=F'$.
+\item Réciproquement, supposons $F=F'$ et $a'-a\in F$. On a alors $a'-a\in F'$.
+
+Montrons $a+F\subset a'+F'$. Soit $x\in a+F$. Il existe alors $y\in F$ tel que $x=a+y$ et donc $x=a'+(a-a'+y)$. Comme $a'-a$ et $y$ sont deux éléments du sous-espace vectoriel $F=F'$, on en déduit $a-a'+y\in F'$ et donc $x\in a'+F'$.
+
+Par symétrie, on obtient $a'+F'\subset a+F$, ce qui entraîne $a'+F'=a+F$.
+\end{itemize}
+\finpreuve
+
+% [R199]
+\preuve{Proposition~\ref{e:R199}}{R199}
+C'est une conséquence du lemme~\ref{e:R196} puisque, si $a'\in\mathcal{V}=a+F$, alors $a'-a\in F$.
+\finpreuve
+
+% [R203]
+\preuve{Proposition~\ref{e:R203}}{R203}
+Supposons $\mathcal{V}\cap\mathcal{W}\neq\emptyset$ ; soit donc $a\in\mathcal{V}\cap\mathcal{W}$. Pour tout $x$ de $E$, on a
+\[ x\in\mathcal{V}\iff x-a\in F\qquad\text{et}\qquad x\in\mathcal{W}\iff x-a\in G. \]
+Ainsi, $x\in\mathcal{V}\cap\mathcal{W}\iff x-a\in F\cap G$. On en déduit que $\mathcal{V}\cap\mathcal{W}=a+(F\cap G)$.
+\finpreuve
+
+% [R205]
+\preuve{Proposition~\ref{e:R205}}{R205}
+On a $A\subset B\subset\operatorname{Vect}B$. Étant donné que $\operatorname{Vect}B$ est un sous-espace vectoriel de $E$ et que $\operatorname{Vect}A$ est le plus petit sous-espace vectoriel de $E$ contenant $A$ (voir~\ref{e:R103}), on en déduit que l'on a $E=\operatorname{Vect}A\subset\operatorname{Vect}B$. Ainsi $B$ est une partie génératrice de $E$.
+\finpreuve
+
+% [R208]
+\preuve{Propriété~\ref{e:R208}}{R208}
+\begin{itemize}
+\item Soit $A$ une partie libre de $E$ et $B$ une partie de $A$. Si $B=\emptyset$, alors $B$ est libre. Sinon, toute sous-famille finie de la famille $(b)_{b\in B}$ est aussi une sous-famille finie de la famille $(a)_{a\in A}$ ; cette dernière étant libre, cette sous-famille est libre (voir~\ref{e:R218} et~\ref{e:R145}). Donc $B$ est libre. \etapeajoutee
+\item Soit $B$ une partie de $E$ contenant une partie liée $C$. Si $B$ était libre, alors $C$ le serait aussi d'après le point précédent, ce qui est faux. Donc $B$ est liée. \etapeajoutee
+\end{itemize}
+\finpreuve
+
+% [R214]
+\preuve{Corollaire~\ref{e:R214}}{R214}
+On déduit ce résultat de la proposition~\ref{e:R104}, appliquée à la partie $A=\{a_i\mid i\in I\}$.
+
+Si $(\lambda_i)_{i\in I}\in\K^{(I)}$, alors $\displaystyle\sum_{i\in I}\lambda_ia_i$ est une somme finie, donc une combinaison linéaire de vecteurs de $A$ : elle appartient à $\operatorname{Vect}A$.
+
+Réciproquement, soit $x\in\operatorname{Vect}A$ non nul. Il existe $n\in\N^*$, des indices $i_1,\dots,i_n$ de $I$ et des scalaires $\mu_1,\dots,\mu_n$ tels que $\displaystyle x=\sum_{k=1}^n\mu_ka_{i_k}$. Pour $i\in I$, notons $\lambda_i$ la somme des $\mu_k$ pour les $k\in\intn{1}{n}$ tels que $i_k=i$ (nulle s'il n'y en a aucun). Le support de $(\lambda_i)_{i\in I}$ est inclus dans $\{i_1,\dots,i_n\}$, donc fini, et $\displaystyle x=\sum_{i\in I}\lambda_ia_i$. Enfin, $0_E$ s'obtient avec la famille nulle. \etapeajoutee
+\finpreuve
+
+% [R222]
+\preuve{Théorème~\ref{e:R222}}{R222}
+C'est une conséquence du théorème~\ref{e:R150} puisque toutes les sommes intervenant dans cette propriété sont en fait finies.
+
+Précisément, soit $J$ la réunion des supports de $(\lambda_i)_{i\in I}$ et de $(\mu_i)_{i\in I}$ : c'est une partie finie de $I$, et l'égalité s'écrit $\displaystyle\sum_{i\in J}\lambda_ix_i=\sum_{i\in J}\mu_ix_i$. La sous-famille finie $(x_i)_{i\in J}$ est libre, donc $\lambda_i=\mu_i$ pour tout $i\in J$. Enfin, pour $i\in I\setminus J$, on a $\lambda_i=0=\mu_i$. \etapeajoutee
+\finpreuve
+
+% [R223]
+\preuve{Théorème~\ref{e:R223}}{R223}
+Soit $x\in E$. La famille $(e_i)_{i\in I}$ est une base de $E$, donc elle est génératrice de $E$ : d'après la propriété~\ref{e:R215}, il existe $(\lambda_i)_{i\in I}\in\K^{(I)}$ telle que $\displaystyle x=\sum_{i\in I}\lambda_ie_i$. Elle est aussi libre : d'après le théorème~\ref{e:R222}, une telle famille est unique. \etapeajoutee
+\finpreuve

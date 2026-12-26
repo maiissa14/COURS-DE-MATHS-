@@ -1,0 +1,145 @@
+\partieannexe{IV}{Somme de deux sous-espaces vectoriels}
+
+% [R168]
+\exemple{Un plan et une droite de somme $\R^3$}{R168}
+Dans $\R^3$, considérons les deux sous-espaces vectoriels
+\[F=\{(x,y,z)\in\R^3 : x+y+z=0\}\quad\text{et}\quad G=\{(x,y,z)\in\R^3 : x=y=z\}\]
+et montrons que $F+G=\R^3$.
+
+Comme, par définition, on a $F+G\subset\R^3$, démontrons $\R^3\subset F+G$. Pour cela, raisonnons par analyse-synthèse. Soit $u=(x,y,z)\in\R^3$.
+
+\textbf{Analyse.} Soient $u_F=(x_F,y_F,z_F)\in F$ et $u_G=(x_G,y_G,z_G)\in G$. Supposons $u=u_F+u_G$. On a alors :
+\[\begin{aligned}x+y+z&=(x_F+x_G)+(y_F+y_G)+(z_F+z_G)\\&=(x_F+y_F+z_F)+(x_G+y_G+z_G)=0+3x_G.\end{aligned}\]
+Ainsi, en posant $s=\frac13(x+y+z)$, on a $u_G=(s,s,s)$ et $u_F=u-u_G=(x-s,y-s,z-s)$.
+
+\textbf{Synthèse.} On vérifie immédiatement qu'en posant $s=\frac13(x+y+z)$, puis $u_F=(x-s,y-s,z-s)$ et $u_G=(s,s,s)$, on a bien $u_F\in F$, $u_G\in G$ et $u=u_F+u_G$.
+
+Par suite, on a $F+G=\R^3$.
+
+% [R169]
+\exemple{Somme de deux axes de $\R^3$}{R169}
+Déterminons $F+G$ dans le cas où $F$ et $G$ sont les sous-espaces vectoriels de $\R^3$ suivants :
+\[F=\{(x,y,z)\in\R^3\mid y=z=0\}\quad\text{et}\quad G=\{(x,y,z)\in\R^3\mid x=z=0\}.\]
+Un élément $u$ de $F+G$ s'écrit $u=u_F+u_G$, où $u_F$ est un élément de $F$ et $u_G$ un élément de $G$. Comme $u_F\in F$, il existe $x\in\R$ tel que $u_F=(x,0,0)$, et comme $u_G\in G$, il existe $y\in\R$ tel que $u_G=(0,y,0)$. Donc $u=(x,y,0)$. Réciproquement, un tel élément $u=(x,y,0)$ est la somme de $(x,0,0)$ et de $(0,y,0)$. Donc
+\[F+G=\{(x,y,z)\in\R^3\mid z=0\}.\]
+On voit même que, pour cet exemple, tout élément de $F+G$ s'écrit de façon unique comme la somme d'un élément de $F$ et d'un élément de $G$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p29-1.jpg}\par\textit{$F$ axe des $x$, $G$ axe des $y$, et le plan $F+G$ d'équation $z=0$.}\end{center}
+
+% [R170]
+\exemple{Deux plans de $\R^3$ : écriture non unique}{R170}
+Soient $F$ et $G$ les deux sous-espaces vectoriels de $\R^3$ suivants :
+\[F=\{(x,y,z)\in\R^3\mid x=0\}\quad\text{et}\quad G=\{(x,y,z)\in\R^3\mid y=0\}.\]
+Montrons que $F+G=\R^3$. Par définition de $F+G$, tout élément de $F+G$ est dans $\R^3$. Réciproquement, si $u=(x,y,z)$ est un élément quelconque de $\R^3$ :
+\[u=(x,y,z)=(0,y,z)+(x,0,0),\]
+avec $(0,y,z)\in F$ et $(x,0,0)\in G$, donc $u$ appartient à $F+G$.
+
+Dans cet exemple, un élément de $\R^3$ ne s'écrit pas forcément de façon unique comme la somme d'un élément de $F$ et d'un élément de $G$. Par exemple :
+\[(1,2,3)=(0,2,3)+(1,0,0)=(0,2,0)+(1,0,3).\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p30-1.jpg}\par\textit{Les plans $F$ ($x=0$) et $G$ ($y=0$), sécants selon l'axe des $z$.}\end{center}
+
+% [R175]
+\exemple{Fonctions constantes et fonctions nulles en un point}{R175}
+Dans $\K^{\R}$, le sous-espace vectoriel des fonctions constantes et le sous-espace vectoriel des fonctions nulles en $1$ sont en somme directe, puisqu'une fonction constante et nulle en $1$ est nécessairement la fonction nulle.
+
+De même, le sous-espace vectoriel des fonctions constantes et celui des fonctions nulles en $0$ sont en somme directe, puisqu'une fonction constante et nulle en $0$ est nécessairement la fonction nulle.
+
+% [R183]
+\exemple{Deux supplémentaires d'une même droite de $\K^2$}{R183}
+Dans $\K^2$, considérons le sous-espace vectoriel $F=\{(x,y)\in\K^2 : y=0\}$ et les sous-espaces vectoriels
+\[G=\{(x,y)\in\K^2 : x=0\}\quad\text{et}\quad G'=\{(x,y)\in\K^2 : x=y\}.\]
+\begin{itemize}
+\item D'une part, $F$ et $G$ sont supplémentaires dans $\K^2$, puisque tout élément $(x,y)\in\K^2$ s'écrit de manière unique sous la forme $(x,0)+(0,y)$ avec $(x,0)\in F$ et $(0,y)\in G$. On peut aussi remarquer que $F\cap G=\{(0,0)\}$ et que, comme $(x,y)=(x,0)+(0,y)$, on a $F+G=\K^2$.
+\item D'autre part, montrons que $F$ et $G'$ sont supplémentaires dans $\K^2$.
+
+Montrons $F\cap G'=\{(0,0)\}$. Si $(x,y)\in F\cap G'$, alors d'une part $(x,y)\in F$, donc $y=0$, et d'autre part $(x,y)\in G'$, donc $x=y$. Ainsi $(x,y)=(0,0)$ : $F$ et $G'$ sont en somme directe.
+
+Montrons $F+G'=\K^2$. Soit $u=(x,y)\in\K^2$. Cherchons $u_F\in F$ et $u_{G'}\in G'$ tels que $u=u_F+u_{G'}$. Comme $u_F=(x_1,y_1)\in F$, on a $y_1=0$, et comme $u_{G'}=(x_2,y_2)\in G'$, on a $x_2=y_2$. Il s'agit donc de trouver $x_1$ et $x_2$ tels que
+\[(x,y)=(x_1,0)+(x_2,x_2).\]
+Donc $(x,y)=(x_1+x_2,x_2)$. Ainsi $x=x_1+x_2$ et $y=x_2$, d'où $x_1=x-y$ et $x_2=y$. On trouve bien $(x,y)=(x-y,0)+(y,y)$ avec $(x-y,0)\in F$ et $(y,y)\in G'$, ce qui prouve que tout élément de $\K^2$ est somme d'un élément de $F$ et d'un élément de $G'$.
+\end{itemize}
+Par conséquent, $G$ et $G'$ sont tous deux des supplémentaires de $F$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p31-2.jpg}\par\textit{Les droites $F$ (axe des $x$), $G$ (axe des $y$) et $G'$ ($x=y$).}\end{center}
+
+% [R184]
+\exemple{Deux droites distinctes du plan passant par l'origine}{R184}
+Deux droites distinctes du plan passant par l'origine forment des sous-espaces supplémentaires de $\R^2$.
+
+Soient $F=\operatorname{Vect}(u)$ et $G=\operatorname{Vect}(v)$ deux telles droites, avec $u=(a,b)$ et $v=(c,d)$ non nuls. Les droites étant distinctes, $u$ et $v$ ne sont pas colinéaires : si l'on avait $v=\lambda u$, alors $\lambda\neq 0$ (car $v\neq(0,0)$) et l'on aurait $\operatorname{Vect}(v)=\operatorname{Vect}(u)$. \etapeajoutee
+
+On en déduit que $ad-bc\neq 0$. En effet, supposons $ad-bc=0$. Si $a\neq 0$, alors $d=\frac{c}{a}b$, donc $v=\frac{c}{a}u$. Si $a=0$, alors $b\neq 0$ et $c=\frac{d}{b}a$, donc $v=\frac{d}{b}u$. Dans les deux cas, $u$ et $v$ seraient colinéaires. \etapeajoutee
+
+Montrons $F\cap G=\{(0,0)\}$. Soit $w\in F\cap G$ : il existe $\lambda,\mu\in\R$ tels que $w=\lambda u=\mu v$. Si $\lambda\neq 0$, alors $u=\frac{\mu}{\lambda}v$, ce qui est impossible. Donc $\lambda=0$ et $w=(0,0)$. \etapeajoutee
+
+Montrons $F+G=\R^2$. Soit $(x,y)\in\R^2$. Posons
+\[\lambda=\frac{dx-cy}{ad-bc}\quad\text{et}\quad\mu=\frac{ay-bx}{ad-bc}.\]
+On vérifie que $\lambda a+\mu c=x$ et $\lambda b+\mu d=y$, donc $(x,y)=\lambda u+\mu v$ avec $\lambda u\in F$ et $\mu v\in G$. \etapeajoutee
+
+% [R185]
+\exemple{Plan $x+y+z=0$ et droite $x=y=z$}{R185}
+Reprenons les deux sous-espaces vectoriels de $\R^3$
+\[F=\{(x,y,z)\in\R^3 : x+y+z=0\}\quad\text{et}\quad G=\{(x,y,z)\in\R^3 : x=y=z\}.\]
+Montrons que $F$ et $G$ sont en somme directe. Soit $u\in F\cap G$. Comme $u\in G$, il existe $x\in\R$ tel que $u=(x,x,x)$. Comme $u\in F$, on a alors $3x=0$, donc $x=0$ ; par suite, $u=(0,0,0)$, ce qui prouve que la somme $F+G$ est directe.
+
+Les sous-espaces vectoriels $F$ et $G$ sont supplémentaires dans $\R^3$. En effet, on a montré que $\R^3=F+G$ (page~\pageref{ex:R168}) et que $F\cap G=\{(0,0,0)\}$.
+
+% [R186]
+\textbf{Remarque.} La partie « analyse » du raisonnement montrant que $F+G=\R^3$ permet aussi de montrer que la somme est directe, puisqu'elle prouve l'unicité de la décomposition d'un vecteur comme somme d'un élément de $F$ et d'un élément de $G$.
+
+% [R187]
+\exemple{Plan $x-y-z=0$ et droite $y=z=0$}{R187}
+Est-ce que les sous-espaces vectoriels $F$ et $G$ de $\R^3$ définis par
+\[F=\{(x,y,z)\in\R^3\mid x-y-z=0\}\quad\text{et}\quad G=\{(x,y,z)\in\R^3\mid y=z=0\}\]
+sont supplémentaires dans $\R^3$ ?
+\begin{enumerate}
+\item On a $F\cap G=\{(0,0,0)\}$. En effet, si l'élément $u=(x,y,z)$ appartient à l'intersection de $F$ et de $G$, alors les coordonnées de $u$ vérifient $x-y-z=0$ (car $u$ appartient à $F$) et $y=z=0$ (car $u$ appartient à $G$), donc $u=(0,0,0)$.
+\item Il reste à démontrer que $F+G=\R^3$. Soit donc $u=(x,y,z)$ un élément quelconque de $\R^3$ ; il faut déterminer des éléments $u_F$ de $F$ et $u_G$ de $G$ tels que $u=u_F+u_G$. L'élément $u_F$ doit être de la forme $u_F=(y_1+z_1,y_1,z_1)$ et l'élément $u_G$ de la forme $u_G=(x_2,0,0)$. On a $u=u_F+u_G$ si et seulement si $y_1=y$, $z_1=z$, $x_2=x-y-z$. On a donc
+\[(x,y,z)=(y+z,y,z)+(x-y-z,0,0)\]
+avec $u_F=(y+z,y,z)$ dans $F$ et $u_G=(x-y-z,0,0)$ dans $G$.
+\end{enumerate}
+Conclusion : $F\oplus G=\R^3$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p31-3.jpg}\par\textit{Le plan $F$ et la droite $G$ qui le perce en $0$.}\end{center}
+
+% [R188]
+\exemple{Fonctions paires et fonctions impaires}{R188}
+Dans le $\R$-espace vectoriel $\R^{\R}$ des fonctions de $\R$ dans $\R$, on note $\mathcal{P}$ l'ensemble des fonctions paires et $\mathcal{I}$ l'ensemble des fonctions impaires. Montrons que $\mathcal{P}$ et $\mathcal{I}$ sont deux sous-espaces vectoriels supplémentaires : $\mathcal{P}\oplus\mathcal{I}=\R^{\R}$.
+
+\textbf{Sous-espaces vectoriels.} La fonction nulle est paire, car pour tout $x\in\R$, $0(-x)=0=0(x)$. Ensuite, soient $f,g\in\mathcal{P}$ et $\lambda\in\R$. Alors, pour tout $x\in\R$ :
+\[(\lambda f+g)(-x)=\lambda f(-x)+g(-x)=\lambda f(x)+g(x)=(\lambda f+g)(x).\]
+La fonction $\lambda f+g$ est donc dans $\mathcal{P}$.
+
+De même, la fonction nulle est impaire et, pour $f,g\in\mathcal{I}$, $\lambda\in\R$ et $x\in\R$ :
+\[(\lambda f+g)(-x)=\lambda f(-x)+g(-x)=-\lambda f(x)-g(x)=-(\lambda f+g)(x),\]
+donc $\lambda f+g\in\mathcal{I}$. \etapeajoutee
+
+\textbf{Intersection.} Soit $f\in\mathcal{P}\cap\mathcal{I}$, c'est-à-dire que $f$ est à la fois paire et impaire. Soit $x\in\R$. Comme $f(-x)=f(x)$ (car $f$ est paire) et $f(-x)=-f(x)$ (car $f$ est impaire), on a $f(x)=-f(x)$, ce qui implique $f(x)=0$. Ceci est vrai quel que soit $x\in\R$, donc $f$ est la fonction nulle. Ainsi $\mathcal{P}\cap\mathcal{I}=\{0\}$.
+
+\textbf{Somme.} Soit $f\in\R^{\R}$. Il s'agit de montrer que $f$ peut s'écrire comme la somme d'une fonction paire et d'une fonction impaire.
+
+\textit{Analyse.} Si $f=g+h$, avec $g\in\mathcal{P}$ et $h\in\mathcal{I}$, alors pour tout $x\in\R$, d'une part, (a) $f(x)=g(x)+h(x)$, et d'autre part, (b) $f(-x)=g(-x)+h(-x)=g(x)-h(x)$. Par somme et différence de (a) et (b), on tire que
+\[g(x)=\frac{f(x)+f(-x)}{2}\quad\text{et}\quad h(x)=\frac{f(x)-f(-x)}{2}.\]
+
+\textit{Synthèse.} Pour $f\in\R^{\R}$, on définit deux fonctions $g,h$ par $g(x)=\frac{f(x)+f(-x)}{2}$ et $h(x)=\frac{f(x)-f(-x)}{2}$. Alors $f=g+h$. De plus, pour tout $x\in\R$,
+\[g(-x)=\frac{f(-x)+f(x)}{2}=g(x)\quad\text{et}\quad h(-x)=\frac{f(-x)-f(x)}{2}=-h(x),\]
+\etapeajoutee\
+donc $g\in\mathcal{P}$ et $h\in\mathcal{I}$. Bilan : $\mathcal{P}+\mathcal{I}=\R^{\R}$.
+
+En conclusion, $\mathcal{P}$ et $\mathcal{I}$ sont supplémentaires dans $\R^{\R}$ : $\mathcal{P}\oplus\mathcal{I}=\R^{\R}$. Comme le prouvent ces calculs, les fonctions $g$ et $h$ obtenues sont uniques.
+
+% [R189]
+\exemple{Décomposition de l'exponentielle}{R189}
+La fonction exponentielle se décompose d'une seule façon en une fonction paire plus une fonction impaire. Voici cette décomposition :
+\[\exp=\mathrm{ch}+\mathrm{sh}.\]
+
+% [R190]
+\exemple{Matrices symétriques et matrices antisymétriques}{R190}
+Dans $\mathcal{M}_n(\K)$, les sous-espaces vectoriels $\mathcal{S}_n(\K)$ et $\mathcal{A}_n(\K)$ sont en somme directe. En effet, si $M\in\mathcal{S}_n(\K)\cap\mathcal{A}_n(\K)$, alors on a $M^{\mathsf{T}}=-M$ et $M^{\mathsf{T}}=M$, donc $M=-M$ et $M=0$.
+
+Ils sont supplémentaires, puisque toute matrice s'écrit de manière unique comme la somme d'une matrice symétrique et d'une matrice antisymétrique. En effet, soit $M\in\mathcal{M}_n(\K)$. Posons
+\[S=\frac{M+M^{\mathsf{T}}}{2}\quad\text{et}\quad A=\frac{M-M^{\mathsf{T}}}{2}.\]
+On a $S^{\mathsf{T}}=\frac{M^{\mathsf{T}}+M}{2}=S$ et $A^{\mathsf{T}}=\frac{M^{\mathsf{T}}-M}{2}=-A$, donc $S\in\mathcal{S}_n(\K)$ et $A\in\mathcal{A}_n(\K)$. De plus, $S+A=M$. L'unicité de cette écriture vient de ce que la somme est directe. \etapeajoutee
+
+% [R191]
+\exemple{Multiples de $P$ et polynômes de degré inférieur à celui de $P$}{R191}
+Soit $P\in\K[X]\setminus\{0\}$. Dans $\K[X]$, les sous-espaces vectoriels
+\[F=\{PQ\mid Q\in\K[X]\}\quad\text{et}\quad G=\{R\in\K[X] : \deg(R)<\deg(P)\}\]
+sont supplémentaires. En effet, le théorème de la division euclidienne dans $\K[X]$ affirme que tout élément de $\K[X]$ s'écrit de manière unique comme la somme d'un élément de $F$ et d'un élément de $G$.

@@ -1,0 +1,183 @@
+\partieannexe{I}{Structure d'espace vectoriel}
+
+% [R4]
+\preuve{Théorème~\ref{e:R4}}{R4}
+Soient $u$, $v$, $w$ des vecteurs de $\R^n$, de composantes respectives $(\alpha_1,\dots,\alpha_n)$, $(\beta_1,\dots,\beta_n)$, $(\gamma_1,\dots,\gamma_n)$, et soient $\lambda,\mu\in\R$. Chacune des propriétés découle directement de la définition de la somme et de la multiplication par un scalaire. Deux vecteurs de $\R^n$ sont égaux lorsqu'ils ont les mêmes composantes ; on compare donc, pour tout $i\in\intn{1}{n}$, les $i$-ièmes composantes, grâce aux règles de calcul dans $\R$ :
+\begin{enumerate}
+\item $\alpha_i+\beta_i=\beta_i+\alpha_i$ ;
+\item $\alpha_i+(\beta_i+\gamma_i)=(\alpha_i+\beta_i)+\gamma_i$ ;
+\item $\alpha_i+0=0+\alpha_i=\alpha_i$ ;
+\item $\alpha_i+(-\alpha_i)=0$ ;
+\item $1\times\alpha_i=\alpha_i$ ;
+\item $\lambda(\mu\alpha_i)=(\lambda\mu)\alpha_i$ ;
+\item $\lambda(\alpha_i+\beta_i)=\lambda\alpha_i+\lambda\beta_i$ ;
+\item $(\lambda+\mu)\alpha_i=\lambda\alpha_i+\mu\alpha_i$.
+\end{enumerate}
+\etapeajoutee
+\finpreuve
+
+% [R13]
+\preuve{Proposition~\ref{e:R13}}{R13}
+Soient $0_E\in E$ et $\tilde{0}_E\in E$ deux éléments neutres. Pour tout $x\in E$ :
+\[x+0_E=0_E+x=x\qquad\text{et}\qquad x+\tilde{0}_E=\tilde{0}_E+x=x.\]
+La première propriété, utilisée avec $x=\tilde{0}_E$, donne $\tilde{0}_E+0_E=0_E+\tilde{0}_E=\tilde{0}_E$. La deuxième, utilisée avec $x=0_E$, donne $0_E+\tilde{0}_E=\tilde{0}_E+0_E=0_E$. En comparant ces deux résultats, il vient $0_E=0_E+\tilde{0}_E=\tilde{0}_E$.
+\finpreuve
+
+% [R14]
+\preuve{Proposition~\ref{e:R14}}{R14}
+L'existence d'un opposé est donnée par la définition. Soit $x\in E$ et supposons que $x'\in E$ et $x''\in E$ vérifient
+\[x+x'=x'+x=0_E\qquad\text{et}\qquad x+x''=x''+x=0_E.\]
+On calcule $x'+(x+x'')$ de deux façons. D'une part,
+\[x'+(x+x'')=x'+0_E=x'.\]
+D'autre part, par associativité de l'addition,
+\[x'+(x+x'')=(x'+x)+x''=0_E+x''=x''.\]
+On en déduit $x'=x''$.
+\finpreuve
+
+% [R16]
+\preuve{Proposition~\ref{e:R16}}{R16}
+\textbf{Première preuve.} Soient $x\in E$ et $\lambda\in\K$.
+
+(i) Comme $0=0+0$, l'une des propriétés de la loi externe donne
+\[0\cdot x=(0+0)\cdot x=0\cdot x+0\cdot x.\]
+En ajoutant aux deux membres l'opposé de $0\cdot x$, on obtient $0_E=0\cdot x$.
+
+De même, on part de $0_E=0_E+0_E$ :
+\[\lambda\cdot 0_E=\lambda\cdot(0_E+0_E)=\lambda\cdot 0_E+\lambda\cdot 0_E.\]
+En ajoutant aux deux membres l'opposé de $\lambda\cdot 0_E$, on obtient $0_E=\lambda\cdot 0_E$. \etapeajoutee
+
+(ii) On a
+\[\lambda\cdot x+(-\lambda)\cdot x=(\lambda-\lambda)\cdot x=0\cdot x=0_E,\]
+donc $(-\lambda)\cdot x$ est l'opposé de $\lambda\cdot x$, et ainsi $(-\lambda)\cdot x=-(\lambda\cdot x)$. Pour l'autre relation, on remarque que
+\[\lambda\cdot(-x)+\lambda\cdot x=\lambda\cdot(-x+x)=\lambda\cdot 0_E=0_E,\]
+donc $\lambda\cdot(-x)=-(\lambda\cdot x)$.
+
+% [R16]
+\textbf{Deuxième preuve.} Ce sont des manipulations sur les axiomes. Soient $x\in E$ et $\lambda\in\K$.
+\begin{itemize}
+\item On part de l'égalité $0+0=0$ dans $\K$. D'où $(0+0)\cdot x=0\cdot x$. Par distributivité, $0\cdot x+0\cdot x=0\cdot x$. On ajoute l'élément neutre dans le membre de droite : $0\cdot x+0\cdot x=0\cdot x+0_E$. En ajoutant $-(0\cdot x)$ de chaque côté, on obtient $0\cdot x=0_E$.
+\item La preuve de $\lambda\cdot 0_E=0_E$ est celle détaillée dans la première preuve, à partir de l'égalité $0_E+0_E=0_E$.
+\item Montrer $(-1)\cdot x=-x$ signifie exactement que $(-1)\cdot x$ est l'opposé de $x$, c'est-à-dire que $x+(-1)\cdot x=0_E$. En effet,
+\[x+(-1)\cdot x=1\cdot x+(-1)\cdot x=(1+(-1))\cdot x=0\cdot x=0_E.\]
+\end{itemize}
+
+% [R17]
+\textbf{Troisième preuve} de (i) et (ii) (hors programme PTSI et PT). Soient $x_0\in E$ et $\lambda_0\in\K$. Les propriétés $(\lambda+\mu)\cdot x=\lambda\cdot x+\mu\cdot x$ et $\lambda\cdot(x+y)=\lambda\cdot x+\lambda\cdot y$ signifient que les applications
+\[\begin{array}{ccc}\K&\longrightarrow&E\\ \lambda&\longmapsto&\lambda\cdot x_0\end{array}\qquad\text{et}\qquad\begin{array}{ccc}E&\longrightarrow&E\\ x&\longmapsto&\lambda_0\cdot x\end{array}\]
+sont des morphismes de groupes. Les règles de calcul en sont la conséquence.
+
+Un morphisme de groupes envoie l'élément neutre sur l'élément neutre et l'opposé sur l'opposé. La première application donne donc $0\cdot x_0=0_E$ et, pour tout $\lambda\in\K$, $(-\lambda)\cdot x_0=-(\lambda\cdot x_0)$. La seconde donne $\lambda_0\cdot 0_E=0_E$ et, pour tout $x\in E$, $\lambda_0\cdot(-x)=-(\lambda_0\cdot x)$. \etapeajoutee
+\finpreuve
+
+% [R18]
+\preuve{Proposition~\ref{e:R18}}{R18}
+Le sens réciproque est assuré par le point (i) de la proposition~\ref{e:R16} : si $\lambda=0$ ou $x=0_E$, alors $\lambda\cdot x=0_E$.
+
+Montrons le sens direct. Supposons $\lambda\cdot x=0_E$ et $\lambda\neq 0$ ; montrons que $x=0_E$. Comme $\K$ est un corps et $\lambda\neq0$, le scalaire $\lambda$ est inversible. En multipliant par $\lambda^{-1}$ les deux membres de $\lambda\cdot x=0_E$, il vient
+\[x=1\cdot x=(\lambda^{-1}\lambda)\cdot x=\lambda^{-1}\cdot(\lambda\cdot x)=\lambda^{-1}\cdot 0_E=0_E.\]
+\finpreuve
+
+% [R19]
+\preuve{Propriété~\ref{e:R19}}{R19}
+Soient $(x,y)\in E^2$ et $(\lambda,\mu)\in\K^2$. Avec la distributivité puis la proposition~\ref{e:R16} :
+\[\lambda(x-y)=\lambda\bigl(x+(-y)\bigr)=\lambda x+\lambda(-y)=\lambda x+\bigl(-(\lambda y)\bigr)=\lambda x-\lambda y,\]
+\[(\lambda-\mu)x=\bigl(\lambda+(-\mu)\bigr)x=\lambda x+(-\mu)x=\lambda x+\bigl(-(\mu x)\bigr)=\lambda x-\mu x.\]
+\etapeajoutee
+\finpreuve
+
+% [R24]
+\preuve{Proposition~\ref{e:R24}}{R24}
+\textbf{Première preuve.} On vérifie les huit axiomes.
+\begin{itemize}
+\item La loi $+$ ainsi définie est commutative et associative car l'addition dans $\K$ l'est.
+\item Pour tout $(\alpha_1,\dots,\alpha_n)\in\K^n$,
+\[(\alpha_1,\dots,\alpha_n)+(0,\dots,0)=(0,\dots,0)+(\alpha_1,\dots,\alpha_n)=(\alpha_1,\dots,\alpha_n),\]
+donc $(0,\dots,0)$ est élément neutre pour $+$.
+\item On a
+\[(\alpha_1,\dots,\alpha_n)+(-\alpha_1,\dots,-\alpha_n)=(-\alpha_1,\dots,-\alpha_n)+(\alpha_1,\dots,\alpha_n)=(0,\dots,0),\]
+donc $(\alpha_1,\dots,\alpha_n)$ possède un opposé pour $+$.
+\end{itemize}
+Enfin, soient $u=(\alpha_1,\dots,\alpha_n)$, $v=(\beta_1,\dots,\beta_n)$ dans $\K^n$ et $(\lambda,\mu)\in\K^2$.
+\begin{itemize}
+\item $1\cdot u=(1\times\alpha_1,\dots,1\times\alpha_n)=u$.
+\item $\lambda\cdot(\mu\cdot u)=\lambda\cdot(\mu\alpha_1,\dots,\mu\alpha_n)=(\lambda\mu\alpha_1,\dots,\lambda\mu\alpha_n)=(\lambda\mu)\cdot u$.
+\item $\begin{aligned}[t](\lambda+\mu)\cdot u&=((\lambda+\mu)\alpha_1,\dots,(\lambda+\mu)\alpha_n)\\&=(\lambda\alpha_1,\dots,\lambda\alpha_n)+(\mu\alpha_1,\dots,\mu\alpha_n)=\lambda\cdot u+\mu\cdot u.\end{aligned}$
+\item $\begin{aligned}[t]\lambda\cdot(u+v)&=\lambda\cdot(\alpha_1+\beta_1,\dots,\alpha_n+\beta_n)\\&=(\lambda\alpha_1+\lambda\beta_1,\dots,\lambda\alpha_n+\lambda\beta_n)=\lambda\cdot u+\lambda\cdot v.\end{aligned}$
+\end{itemize}
+La loi externe vérifie donc les quatre conditions requises.
+
+% [R24]
+\textbf{Deuxième preuve.} Le corps $\K$ est un $\K$-espace vectoriel, et les lois de $\K^n$ sont les lois produits sur $\K\times\dots\times\K$. Il suffit d'appliquer la proposition~\ref{e:R26} avec $E_1=\dots=E_n=\K$.
+\finpreuve
+
+% [R26]
+\preuve{Proposition~\ref{e:R26}}{R26}
+Soient $x=(x_1,\dots,x_n)$, $y=(y_1,\dots,y_n)$, $z=(z_1,\dots,z_n)$ dans $E_1\times\dots\times E_n$ et $(\lambda,\mu)\in\K^2$.
+
+Addition : on utilise, composante par composante, les axiomes de chaque $E_i$.
+\begin{itemize}
+\item $x+y=(x_1+y_1,\dots,x_n+y_n)=(y_1+x_1,\dots,y_n+x_n)=y+x$.
+\item $x+(y+z)=(x_1+(y_1+z_1),\dots,x_n+(y_n+z_n))=((x_1+y_1)+z_1,\dots,(x_n+y_n)+z_n)=(x+y)+z$.
+\item $x+(0_{E_1},\dots,0_{E_n})=(x_1+0_{E_1},\dots,x_n+0_{E_n})=x$, et de même dans l'autre ordre par commutativité : $(0_{E_1},\dots,0_{E_n})$ est élément neutre.
+\item $x+(-x_1,\dots,-x_n)=(x_1+(-x_1),\dots,x_n+(-x_n))=(0_{E_1},\dots,0_{E_n})$, et dans l'autre ordre par commutativité : $x$ admet un opposé.
+\end{itemize}
+\etapeajoutee
+
+Loi externe : les quatre propriétés se déduisent des propriétés correspondantes dans chacun des $\K$-espaces vectoriels $E_1,\dots,E_n$. D'abord,
+\[\begin{aligned}
+\lambda\cdot(\mu\cdot x)&=\lambda\cdot(\mu x_1,\dots,\mu x_n)&&\text{(multiplication par $\mu$)}\\
+&=(\lambda(\mu x_1),\dots,\lambda(\mu x_n))&&\text{(multiplication par $\lambda$)}\\
+&=((\lambda\mu)x_1,\dots,(\lambda\mu)x_n)&&\text{(propriété de chacune des lois externes)}\\
+&=(\lambda\mu)\cdot x.
+\end{aligned}\]
+Ensuite :
+\begin{itemize}
+\item $1\cdot x=(1\cdot x_1,\dots,1\cdot x_n)=x$ ;
+\item $\lambda\cdot(x+y)=(\lambda(x_1+y_1),\dots,\lambda(x_n+y_n))=(\lambda x_1+\lambda y_1,\dots,\lambda x_n+\lambda y_n)=\lambda\cdot x+\lambda\cdot y$ ;
+\item $(\lambda+\mu)\cdot x=((\lambda+\mu)x_1,\dots,(\lambda+\mu)x_n)=(\lambda x_1+\mu x_1,\dots,\lambda x_n+\mu x_n)=\lambda\cdot x+\mu\cdot x$.
+\end{itemize}
+\etapeajoutee
+\finpreuve
+
+% [R28]
+\preuve{Proposition~\ref{e:R28}}{R28}
+Vérifions les propriétés portant sur la loi interne.
+\begin{itemize}
+\item La loi $+$ ainsi définie est commutative et associative car l'addition dans $E$ l'est.
+\item La fonction nulle $\Omega\to E$, $t\mapsto 0_E$, est élément neutre pour la loi $+$.
+\item Toute fonction $f\in E^\Omega$ a pour opposée la fonction $-f:\Omega\to E$, $t\mapsto -f(t)$.
+\end{itemize}
+Montrons les quatre propriétés portant sur la loi externe. Soient $f$ et $g$ deux éléments de $E^\Omega$ et $(\lambda,\mu)\in\K^2$.
+\begin{itemize}
+\item On a $1\cdot f=f$ car, pour tout $t\in\Omega$, $(1\cdot f)(t)=1\cdot f(t)=f(t)$.
+\item On a $\lambda\cdot(\mu\cdot f)=(\lambda\mu)\cdot f$ car, pour tout $t\in\Omega$,
+\[\bigl(\lambda\cdot(\mu\cdot f)\bigr)(t)=\lambda\cdot(\mu\cdot f(t))=(\lambda\mu)\cdot f(t)=((\lambda\mu)\cdot f)(t).\]
+\item On a $(\lambda+\mu)\cdot f=\lambda\cdot f+\mu\cdot f$ car, pour tout $t\in\Omega$,
+\[\bigl((\lambda+\mu)\cdot f\bigr)(t)=(\lambda+\mu)\cdot f(t)=\lambda\cdot f(t)+\mu\cdot f(t)=(\lambda\cdot f+\mu\cdot f)(t).\]
+\item On a $\lambda\cdot(f+g)=\lambda\cdot f+\lambda\cdot g$ car, pour tout $t\in\Omega$,
+\[\begin{aligned}\bigl(\lambda\cdot(f+g)\bigr)(t)&=\lambda\cdot((f+g)(t))=\lambda\cdot(f(t)+g(t))\\&=\lambda\cdot f(t)+\lambda\cdot g(t)=(\lambda\cdot f+\lambda\cdot g)(t).\end{aligned}\]
+\end{itemize}
+\finpreuve
+
+% [R31]
+\preuve{Corollaire~\ref{e:R31}}{R31}
+C'est une conséquence immédiate de la proposition~\ref{e:R28}, en prenant $E=\K$ et $\Omega=\N$.
+\finpreuve
+
+% [R32]
+\preuve{Corollaire~\ref{e:R32}}{R32}
+On remarque que $\mathcal{M}_{n,p}(\K)=\K^{\intn{1}{n}\times\intn{1}{p}}$. On applique alors la proposition~\ref{e:R28} avec $E=\K$ et $\Omega=\intn{1}{n}\times\intn{1}{p}$.
+\finpreuve
+
+% [R33]
+\preuve{Proposition~\ref{e:R33}}{R33}
+Soient $P$, $Q$, $R$ dans $\K[X]$, de coefficients respectifs $(\alpha_k)_{k\in\N}$, $(\beta_k)_{k\in\N}$, $(\gamma_k)_{k\in\N}$ (nuls à partir d'un certain rang), et $(\lambda,\mu)\in\K^2$. Les polynômes $P+Q$ et $\lambda P$ ont pour coefficients $\alpha_k+\beta_k$ et $\lambda\alpha_k$. Deux polynômes sont égaux lorsqu'ils ont les mêmes coefficients ; or, pour tout $k\in\N$ :
+\begin{itemize}
+\item $\alpha_k+\beta_k=\beta_k+\alpha_k$ et $\alpha_k+(\beta_k+\gamma_k)=(\alpha_k+\beta_k)+\gamma_k$ ;
+\item $\alpha_k+0=0+\alpha_k=\alpha_k$ : le polynôme nul est élément neutre ;
+\item $\alpha_k+(-\alpha_k)=(-\alpha_k)+\alpha_k=0$ : $-P$ est l'opposé de $P$ ;
+\item $1\times\alpha_k=\alpha_k$ et $\lambda(\mu\alpha_k)=(\lambda\mu)\alpha_k$ ;
+\item $\lambda(\alpha_k+\beta_k)=\lambda\alpha_k+\lambda\beta_k$ et $(\lambda+\mu)\alpha_k=\lambda\alpha_k+\mu\alpha_k$.
+\end{itemize}
+Les huit axiomes sont donc vérifiés. \etapeajoutee
+\finpreuve

@@ -1,0 +1,26 @@
+\partieannexe{IV}{Somme de deux sous-espaces vectoriels}
+
+% [R174]
+\begin{methode}{Montrer qu'une somme est directe}{R174}
+\seraccrocheA{IV.B.1}
+\Pour démontrer que deux sous-espaces vectoriels $F$ et $G$ de $E$ sont en somme directe, on prouve souvent la propriété $F\cap G=\{0_E\}$. Étant donné que $F\cap G$, comme tout sous-espace vectoriel, contient $0_E$, il suffit de montrer $F\cap G\subset\{0_E\}$, c'est-à-dire :
+\[\forall x\in E,\quad x\in F\cap G\implies x=0_E.\]
+\end{methode}
+
+% [R182]
+\begin{methode}{Montrer que deux sous-espaces sont supplémentaires}{R182}
+\seraccrocheA{IV.C.1}
+\Pour montrer que deux sous-espaces vectoriels $F$ et $G$ de $E$ sont supplémentaires dans $E$, deux pistes sont envisageables.
+
+\textbf{À l'aide de la définition.}
+\begin{enumerate}
+\item Montrer que $F\cap G=\{0_E\}$ : pour cela, prendre un vecteur arbitraire $x\in F\cap G$, puis montrer que $x=0_E$.
+\item Montrer que $F+G=E$ : pour cela, prendre un vecteur arbitraire $x\in E$ et « deviner » une décomposition $x=x_F+x_G$, avec $x_F$ dans $F$ et $x_G$ dans $G$.
+\end{enumerate}
+
+\textbf{À l'aide de la caractérisation.} Prendre un vecteur arbitraire $x\in E$ et montrer, par analyse-synthèse, qu'il existe un unique couple $(x_F,x_G)$ tel que $x=x_F+x_G$, $x_F\in F$ et $x_G\in G$. La phase d'analyse fournit l'unicité d'une telle écriture (ce qui prouve que la somme est directe) et celle de synthèse son existence (ce qui montre $F+G=E$).
+
+Il faut adapter les notations au problème considéré : dans l'espace $\R^{\R}$, par exemple, les vecteurs sont des fonctions, que l'on note plutôt $f$ ou $g$.
+
+La notion de dimension (autre chapitre) fournira une autre méthode.
+\end{methode}

@@ -1,0 +1,346 @@
+\section{Sous-espaces vectoriels}
+
+Cette partie étudie les parties d'un espace vectoriel qui sont elles-mêmes des espaces vectoriels pour les mêmes lois.
+
+\subsection{Définition et caractérisation}
+
+\subsubsection{Définition}
+
+% [R49]
+\begin{defn}{Sous-espace vectoriel}{R49}
+Soient $E$ un $\K$-espace vectoriel et $F$ une partie de $E$. On dit que $F$ est un \textbf{sous-espace vectoriel} de $E$ lorsque les trois conditions suivantes sont satisfaites :
+\begin{itemize}
+\item $0_E\in F$ ;
+\item $F$ est \textbf{stable par addition} : $\forall (x,y)\in F^2,\ x+y\in F$ ;
+\item $F$ est \textbf{stable par multiplication par un scalaire} : $\forall\lambda\in\K,\ \forall x\in F,\ \lambda x\in F$.
+\end{itemize}
+\end{defn}
+
+% [R49]
+\begin{encadre}{Remarque}
+La première condition signifie que le vecteur nul de $E$ doit aussi être dans $F$. La deuxième dit que la somme $x+y$ de deux vecteurs de $F$, qui est un vecteur de $E$, doit être un élément de $F$. La troisième dit que $F$ est stable pour la multiplication par un scalaire.
+\end{encadre}
+
+% [R50]
+\begin{encadre}{Remarque}
+On obtient une définition équivalente en remplaçant la condition « $0_E\in F$ » par la condition « $F\neq\varnothing$ ». Le moyen le plus simple de montrer que $F$ est non vide reste de vérifier qu'il contient le vecteur nul de $E$. Un ensemble qui ne contient pas le vecteur nul n'est pas un espace vectoriel.
+\end{encadre}
+
+% [R51]
+\begin{encadre}{Vocabulaire}
+Soit $E$ un $\K$-espace vectoriel. Les parties $E$ et $\{0_E\}$ sont des sous-espaces vectoriels de $E$, appelés \textbf{sous-espaces vectoriels triviaux} de $E$.
+\end{encadre}
+
+% [R52]
+\begin{encadre}{Mise en garde}
+Pour montrer que $F$ est un sous-espace vectoriel de $E$, il ne faut pas oublier de vérifier que $F\subset E$, lorsque cela n'est pas immédiat.
+\end{encadre}
+\renvoiexemple{R52}{Quand l'inclusion est-elle évidente ?}
+
+\subsubsection{Caractérisation par les combinaisons linéaires}
+
+% [R53]
+\begin{thm}{Caractérisation d'un sous-espace vectoriel}{R53}
+Soient $E$ un $\K$-espace vectoriel et $F$ une partie non vide de $E$. Alors $F$ est un sous-espace vectoriel de $E$ si et seulement si
+\[\forall (x,y)\in F^2,\ \forall(\lambda,\mu)\in\K^2,\quad \lambda x+\mu y\in F.\]
+Autrement dit, si et seulement si toute combinaison linéaire de deux éléments de $F$ appartient à $F$.
+\end{thm}
+\principe{Pour le sens direct, utiliser la stabilité par multiplication par un scalaire puis par addition. Pour la réciproque, choisir $\lambda=\mu=0$ (vecteur nul), puis $\lambda=\mu=1$ (addition), puis $\mu=0$ (multiplication par un scalaire).}
+\renvoipreuve{R53}
+
+% [R53]
+\begin{encadre}{Remarque}
+Les deux conditions de stabilité de la définition peuvent aussi se réécrire en une seule, qui leur est équivalente. Ainsi $F$ est un sous-espace vectoriel de $E$ si et seulement si
+\[0_E\in F\quad\text{et}\quad\forall\lambda\in\K,\ \forall(x,y)\in F^2,\ \lambda x+y\in F.\]
+\end{encadre}
+
+% [R54]
+\begin{encadre}{Remarque}
+On dit qu'une partie $F$ de $E$ est \textbf{stable par combinaison linéaire} lorsque
+\[\forall (x,y)\in F^2,\ \forall(\lambda,\mu)\in\K^2,\quad \lambda x+\mu y\in F.\]
+Un sous-espace vectoriel est stable par combinaison linéaire d'un nombre quelconque de vecteurs : toute combinaison linéaire d'éléments de $F$ est un élément de $F$.
+\end{encadre}
+\renvoipreuve{R54}
+
+\subsubsection{Un sous-espace vectoriel est un espace vectoriel}
+
+% [R55]
+\begin{prop}{Un sous-espace vectoriel est un espace vectoriel}{R55}
+Soient $E$ un $\K$-espace vectoriel et $F$ un sous-espace vectoriel de $E$. Les lois de $E$ induisent sur $F$ une loi de composition interne et une loi de composition externe :
+\[\begin{array}{ccc} F^2 & \longrightarrow & F\\ (x,y) & \longmapsto & x+y\end{array}
+\qquad\text{et}\qquad
+\begin{array}{ccc} \K\times F & \longrightarrow & F\\ (\lambda,x) & \longmapsto & \lambda x.\end{array}\]
+Muni de ces lois induites, $F$ est un $\K$-espace vectoriel.
+\end{prop}
+\principe{La stabilité de $F$ permet de restreindre les lois. Les propriétés de calcul vraies dans $E$ le restent dans $F$. Le vecteur nul appartient à $F$, et l'opposé de $x\in F$ est $(-1)\cdot x$, qui appartient à $F$.}
+\renvoipreuve{R55}
+
+% [R56]
+\begin{encadre}{Remarque}
+On trouve aussi la définition suivante : $F$ est un sous-espace vectoriel de $E$ lorsque $F$ est un sous-ensemble non vide de $E$ qui, muni des mêmes lois que $E$, est un $\K$-espace vectoriel.
+\end{encadre}
+
+\subsubsection{Méthodes}
+
+% [R57]
+\renvoimethode{R57}{Montrer que $F$ est un sous-espace vectoriel de $E$}
+% [R58]
+\renvoimethode{R58}{Montrer que $F$ n'est pas un sous-espace vectoriel de $E$}
+% [R59]
+\renvoimethode{R59}{Montrer qu'un ensemble est un espace vectoriel}
+% [R60]
+\renvoimethode{R60}{Autres façons de montrer qu'un ensemble est un sous-espace vectoriel}
+
+\subsection{Exemples}
+
+\subsubsection{\texorpdfstring{Dans $\K^n$}{Dans K\textasciicircum n}}
+
+% [R61]
+\renvoiexemple{R61}{L'ensemble d'équation $ax+by=0$}
+% [R62]
+\renvoiexemple{R62}{La droite d'équation $x+y=0$}
+
+% [R63]
+\begin{thm}{Solutions d'un système linéaire homogène}{R63}
+Soient $(n,p)\in(\N^*)^2$ et $A\in\mathcal{M}_{n,p}(\K)$. Soit $AX=0$ le système de $n$ équations linéaires homogènes à $p$ inconnues associé. Alors l'ensemble des vecteurs solutions est un sous-espace vectoriel de $\K^p$.
+\end{thm}
+\principe{Vérifier que $0$ est solution, puis que la somme de deux solutions et le produit d'une solution par un scalaire sont solutions.}
+\renvoipreuve{R63}
+
+% [R64]
+\renvoiexemple{R64}{Un système dont les solutions forment un plan}
+% [R65]
+\renvoiexemple{R65}{Un système à cinq inconnues, rédaction complète}
+% [R66]
+\renvoiexemple{R66}{$\R$ et $i\R$ dans le $\R$-espace vectoriel $\C$}
+% [R67]
+\renvoiexemple{R67}{Trois parties de $\R^2$ qui ne sont pas des sous-espaces vectoriels}
+% [R68]
+\renvoiexemple{R68}{$\R$ dans le $\C$-espace vectoriel $\C$}
+
+\subsubsection{Espaces de fonctions et de suites}
+
+% [R69]
+\renvoiexemple{R69}{Fonctions paires, fonctions impaires}
+% [R70]
+\renvoiexemple{R70}{Fonctions nulles en un point}
+% [R71]
+\renvoiexemple{R71}{Fonctions continues, fonctions dérivables}
+% [R72]
+\renvoiexemple{R72}{Fonctions de classe $\mathcal{C}^n$ sur un intervalle}
+% [R73]
+\renvoiexemple{R73}{Fonctions en escalier, fonctions continues par morceaux}
+% [R74]
+\renvoiexemple{R74}{Solutions de $y'+a(x)y=0$}
+% [R75]
+\renvoiexemple{R75}{Suites réelles convergentes}
+
+\subsubsection{Polynômes et matrices}
+
+% [R76]
+\begin{prop}{\texorpdfstring{$\K_n[X]$}{Kn[X]} est un sous-espace vectoriel de \texorpdfstring{$\K[X]$}{K[X]}}{R76}
+Soit $n\in\N$. L'ensemble $\K_n[X]$ des polynômes à coefficients dans $\K$ de degré inférieur ou égal à $n$ est un sous-espace vectoriel de $\K[X]$. C'est donc un $\K$-espace vectoriel.
+\end{prop}
+\principe{Le polynôme nul appartient à $\K_n[X]$, et le degré d'une combinaison linéaire de deux polynômes de $\K_n[X]$ reste inférieur ou égal à $n$.}
+\renvoipreuve{R76}
+
+% [R77]
+\renvoiexemple{R77}{Matrices symétriques, antisymétriques, triangulaires}
+
+\subsection{Intersection et réunion}
+
+\subsubsection{Intersection}
+
+% [R78]
+\begin{prop}{Intersection de deux sous-espaces vectoriels}{R78}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Alors $F\cap G$ est un sous-espace vectoriel de $E$.
+\end{prop}
+\principe{Vérifier que $0_E\in F\cap G$, puis la stabilité de $F\cap G$, en utilisant celle de $F$ et celle de $G$.}
+\renvoipreuve{R78}
+
+% [R79]
+\begin{prop}{Intersection d'une famille de sous-espaces vectoriels}{R79}
+Soient $E$ un $\K$-espace vectoriel et $(F_i)_{i\in I}$ une famille quelconque (finie ou non) de sous-espaces vectoriels de $E$. Alors $\displaystyle\bigcap_{i\in I}F_i$ est un sous-espace vectoriel de $E$.
+\end{prop}
+\principe{Le vecteur nul appartient à chaque $F_i$. Si $x$ et $y$ sont dans tous les $F_i$ et $\lambda\in\K$, alors $\lambda x+y$ est dans tous les $F_i$.}
+\renvoipreuve{R79}
+
+% [R79]
+\begin{encadre}{Remarque}
+Si $I$ est l'ensemble vide, alors $\displaystyle\bigcap_{i\in I}F_i=\bigcap_{i\in\varnothing}F_i=E$.
+\end{encadre}
+
+% [R80]
+\renvoiexemple{R80}{Une droite de $\R^3$, intersection de deux plans}
+
+\subsubsection{Réunion et complémentaire}
+
+% [R81]
+\begin{encadre}{Mise en garde}
+La réunion de deux sous-espaces vectoriels de $E$ n'est pas, en général, un sous-espace vectoriel de $E$.
+\end{encadre}
+
+% [R81,R84]
+\begin{encadre}{Erreur à éviter}
+Il est faux de dire qu'« il n'y a aucun théorème sur la réunion de deux sous-espaces vectoriels » : la proposition~\ref{e:R84} dit exactement quand cette réunion est un sous-espace vectoriel. Par exemple, dans le $\R$-espace vectoriel $\C$, les sous-espaces $\R$ et $i\R$ ne sont pas inclus l'un dans l'autre, et $\R\cup i\R$ n'est pas un sous-espace vectoriel.
+\end{encadre}
+
+% [R82]
+\renvoiexemple{R82}{Réunion de $\R$ et $i\R$ dans $\C$}
+% [R83]
+\renvoiexemple{R83}{Réunion des deux axes de $\R^2$}
+
+% [R84]
+\begin{prop}{Quand la réunion est-elle un sous-espace vectoriel ?}{R84}
+Soient $E$ un $\K$-espace vectoriel et $F$, $G$ deux sous-espaces vectoriels de $E$. Alors $F\cup G$ est un sous-espace vectoriel de $E$ si et seulement si $F\subset G$ ou $G\subset F$.
+\end{prop}
+\principe{Si l'un est inclus dans l'autre, la réunion est le plus grand des deux. Sinon, prendre $x\in F\setminus G$ et $y\in G\setminus F$, puis montrer que $x+y$ n'est ni dans $F$ ni dans $G$.}
+\renvoipreuve{R84}
+
+% [R84]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-p8-1.jpg}
+
+\textit{Deux droites $F$ et $G$ : $x\in F$, $y\in G$ et $x+y$ hors de la réunion.}\end{center}
+
+% [R85]
+\begin{encadre}{Mise en garde}
+Le complémentaire d'un sous-espace vectoriel n'est jamais un sous-espace vectoriel, car il ne contient pas le vecteur nul.
+\end{encadre}
+
+\subsection{Sous-espace vectoriel engendré}
+
+\subsubsection{Sous-espace engendré par une famille finie}
+
+% [R86]
+\begin{prop}{Sous-espace vectoriel engendré par une famille finie}{R86}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $(x_1,\dots,x_n)\in E^n$. L'ensemble des vecteurs de $E$ qui sont combinaisons linéaires de la famille $(x_1,\dots,x_n)$ est un sous-espace vectoriel de $E$. On l'appelle le \textbf{sous-espace vectoriel engendré} par la famille $(x_1,\dots,x_n)$ et on le note $\operatorname{Vect}(x_1,\dots,x_n)$.
+\end{prop}
+\principe{Vérifier que le vecteur nul est combinaison linéaire de $(x_1,\dots,x_n)$, puis que l'ensemble de ces combinaisons linéaires est stable par addition et multiplication par un scalaire.}
+\renvoipreuve{R86}
+
+% [R87]
+\begin{propriete}{Écriture de Vect et caractérisation de ses éléments}{R87}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $(x_1,\dots,x_n)\in E^n$. Alors
+\[\begin{aligned}
+\operatorname{Vect}(x_1,\dots,x_n)&=\Bigl\{\sum_{i=1}^n\lambda_ix_i \Bigm| (\lambda_1,\dots,\lambda_n)\in\K^n\Bigr\}\\
+&=\Bigl\{x\in E\Bigm|\exists(\lambda_1,\dots,\lambda_n)\in\K^n,\ x=\sum_{i=1}^n\lambda_ix_i\Bigr\}.
+\end{aligned}\]
+Autrement dit, pour tout $x\in E$ :
+\[x\in\operatorname{Vect}(x_1,\dots,x_n)\iff\exists(\lambda_1,\dots,\lambda_n)\in\K^n,\ x=\lambda_1x_1+\dots+\lambda_nx_n.\]
+\end{propriete}
+
+% [R86,R87]
+\begin{encadre}{Vocabulaire}
+La famille $(x_1,\dots,x_n)$ est appelée \textbf{famille génératrice} de $\operatorname{Vect}(x_1,\dots,x_n)$. On peut aussi donner un nom à la famille de vecteurs, par exemple $\mathcal{A}$, et définir ainsi $\operatorname{Vect}(\mathcal{A})$. Il faut alors faire très attention à bien former ses lettres en écrivant par exemple $F=\operatorname{Vect}(\mathcal{A})$.
+\end{encadre}
+
+% [R88]
+\begin{encadre}{Remarque}
+Il est immédiat que, pour tout $i\in\intn{1}{n}$, on a $x_i\in\operatorname{Vect}(x_1,\dots,x_n)$.
+\end{encadre}
+
+% [R89]
+\begin{encadre}{Remarque}
+Le sous-espace vectoriel engendré par la famille vide est le sous-espace vectoriel trivial $\{0_E\}$.
+\end{encadre}
+\renvoipreuve{R89}
+
+% [R90]
+\begin{encadre}{Notation}
+Plus généralement, étant donné un ensemble fini $I$ et une famille $(x_i)_{i\in I}$ de vecteurs de $E$, on appelle sous-espace vectoriel engendré par la famille $(x_i)_{i\in I}$, et l'on note $\operatorname{Vect}(x_i)_{i\in I}$, l'ensemble des combinaisons linéaires de la famille $(x_i)_{i\in I}$.
+\end{encadre}
+
+% [R91]
+\begin{prop}{Vect est le plus petit sous-espace contenant la famille}{R91}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N$ et $(x_1,\dots,x_n)\in E^n$. Tout sous-espace vectoriel $F$ de $E$ contenant les vecteurs $x_1,\dots,x_n$ contient $\operatorname{Vect}(x_1,\dots,x_n)$.
+\end{prop}
+\principe{Un sous-espace vectoriel est stable par combinaison linéaire.}
+\renvoipreuve{R91}
+
+% [R91]
+\begin{encadre}{Vocabulaire}
+De manière informelle, on dit que $\operatorname{Vect}(x_1,\dots,x_n)$ est, au sens de l'inclusion, le plus petit sous-espace vectoriel de $E$ contenant $x_1,\dots,x_n$.
+\end{encadre}
+
+\subsubsection{Droites et plans vectoriels}
+
+Dans la suite de ce paragraphe, on note $u$ et $v$ des vecteurs de $E$, comme sur les figures.
+
+% [R92]
+\renvoiexemple{R92}{Sous-espace engendré par un seul vecteur}
+
+% [R93]
+\begin{defn}{Droite vectorielle}{R93}
+Soit $E$ un $\K$-espace vectoriel. On appelle \textbf{droite vectorielle} de $E$ tout ensemble de vecteurs engendré par un seul vecteur non nul de $E$. Si $u\in E$ est non nul, $\operatorname{Vect}(u)$ est la droite vectorielle engendrée par $u$ ; on la note aussi $\K u$.
+\end{defn}
+
+% [R93]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p33-1.jpg}
+
+\textit{La droite $\K u=\operatorname{Vect}(u)$, dirigée par $u$ et passant par $0$.}\end{center}
+
+% [R94]
+\begin{defn}{Plan vectoriel}{R94}
+Soit $E$ un $\K$-espace vectoriel. On appelle \textbf{plan vectoriel} de $E$ tout ensemble de vecteurs engendré par deux vecteurs de $E$ n'appartenant pas à la même droite vectorielle. Ainsi, si $u$ et $v$ sont deux vecteurs non colinéaires de $E$, alors
+\[\operatorname{Vect}(u,v)=\{\lambda u+\mu v\mid(\lambda,\mu)\in\K^2\}\]
+est un plan vectoriel.
+\end{defn}
+
+% [R94]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p33-2.jpg}
+
+\textit{Le plan $\operatorname{Vect}(u,v)$, contenant $0$ et les vecteurs $u$ et $v$ non colinéaires.}\end{center}
+
+\subsubsection{Exemples et méthode}
+
+% [R95]
+\renvoimethode{R95}{Montrer qu'un ensemble est un sous-espace vectoriel en l'écrivant comme un Vect}
+% [R96]
+\renvoiexemple{R96}{Une partie de $\R^3$ paramétrée par deux réels}
+% [R97]
+\renvoiexemple{R97}{Le plan $x-y-z=0$ écrit comme un Vect}
+% [R98]
+\renvoiexemple{R98}{Équation du plan engendré par deux vecteurs}
+% [R99]
+\renvoiexemple{R99}{Trois sous-espaces du $\R$-espace vectoriel $\C$}
+% [R100]
+\renvoiexemple{R100}{$\K_n[X]$ engendré par $(1,X,\dots,X^n)$}
+% [R101]
+\renvoiexemple{R101}{Fonctions polynomiales de degré au plus $2$}
+
+\subsubsection{Sous-espace engendré par une partie}
+
+% [R102]
+\begin{defn}{Combinaison linéaire de vecteurs d'une partie}{R102}
+Soient $E$ un $\K$-espace vectoriel et $A$ une partie de $E$. On appelle \textbf{combinaison linéaire de vecteurs de $A$} toute combinaison linéaire d'une famille finie de vecteurs de $A$.
+\end{defn}
+
+% [R102]
+\begin{encadre}{Remarque}
+Une combinaison linéaire d'une famille de vecteurs est toujours une somme finie.
+\end{encadre}
+
+% [R103]
+\begin{prop}{Sous-espace vectoriel engendré par une partie}{R103}
+Soient $E$ un $\K$-espace vectoriel et $A$ une partie de $E$. Il existe un plus petit (au sens de l'inclusion) sous-espace vectoriel de $E$ contenant $A$. On l'appelle le \textbf{sous-espace vectoriel engendré par $A$} et on le note $\operatorname{Vect}A$.
+\end{prop}
+\principe{Considérer l'intersection de tous les sous-espaces vectoriels de $E$ contenant $A$.}
+\renvoipreuve{R103}
+
+% [R103]
+\begin{encadre}{Remarque}
+Par définition, $A\subset\operatorname{Vect}A$ et tout sous-espace vectoriel de $E$ contenant $A$ contient $\operatorname{Vect}A$. Le sous-espace vectoriel engendré par $\varnothing$ est $\{0_E\}$.
+\end{encadre}
+
+% [R104]
+\begin{prop}{Description du sous-espace engendré par une partie}{R104}
+Soient $E$ un $\K$-espace vectoriel et $A$ une partie de $E$. Alors $\operatorname{Vect}A$ est l'ensemble des vecteurs de $E$ qui sont combinaisons linéaires d'éléments de $A$.
+\end{prop}
+\principe{Montrer que l'ensemble $F$ des combinaisons linéaires d'éléments de $A$ est un sous-espace vectoriel de $E$ contenant $A$, puis que tout sous-espace vectoriel de $E$ contenant $A$ contient $F$.}
+\renvoipreuve{R104}
+
+% [R104]
+\begin{encadre}{Remarque}
+Si $A$ est non vide, on a
+\[\operatorname{Vect}A=\Bigl\{\sum_{k=1}^n\lambda_ka_k\Bigm| n\in\N^*,\ (\lambda_1,\dots,\lambda_n)\in\K^n,\ (a_1,\dots,a_n)\in A^n\Bigr\}.\]
+\end{encadre}
