@@ -22,7 +22,8 @@ def arg(s,i):
 def tex(t):
     while "\\texorpdfstring" in t:
         i=t.index("\\texorpdfstring");a,j=arg(t,i+15);_,j=arg(t,j);t=t[:i]+a+t[j:]
-    return t
+    # une suite de calculs alignés écrite dans la ligne déborde sur téléphone : on la met à part (elle défile)
+    return re.sub(r"\$\\begin\{aligned\}\[t\](.*?)\\end\{aligned\}\$",lambda m:"\\[\\begin{aligned}"+m[1]+"\\end{aligned}\\]",t,flags=re.S)
 def macros(L):
     t=(L/"main.tex").read_text();o={}
     for m in re.finditer(r"^\\(?:re|provide)?(?:new)?command\{\\(\w+)\}(?:\[\d\])?(?=\{)",t,re.M):
@@ -104,7 +105,7 @@ def lire(nom):
             ms=list(re.finditer(pat,s,re.M))
             for a,m in enumerate(ms):
                 t,i=arg(s,m.end());r,i=arg(s,i);e=s.index("\\end{methode}",i) if cmd=="methode" else (ms[a+1].start() if a+1<len(ms) else len(s))
-                add(d,r,p,t=tex(t),x=figs(s[i:e].strip()))
+                add(d,r,p,t=tex(t),x=figs(tex(s[i:e].strip())))
     D["cards"]=cards;D["compte"]=dict(Counter(q["d"] for q in cards))
     par={d:{q["r"] for q in cards if q["d"]==d} for d in ("Preuves","Exemples","Méthodes")}
     liens=[tuple(l) for q in seq.values() for o in q for l in o.get("l",[])]
