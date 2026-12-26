@@ -1,10 +1,10 @@
 # Où ranger le PDF de chaque cours : dossier du cours | matière (sans le numéro) | titre du livre
 # Un cours absent de cette liste va dans « Nouveaux cours ».
-arithmétique | Algèbre | Arithmetique
-systèmes_linéaires_et_calcul_matriciel | Algèbre | Systèmes linéaires et calcul matriciel
-géométrie_plane_et_de_l'espace | Géométrie et courbes | Géométrie plane et de l'espace
-polynômes | Algèbre | Polynômes
-espaces_vectoriels | Algèbre | Espaces vectoriels
-applications_linéaires | Algèbre | Applications linéaires
-dimension_finie | Algèbre | Dimension finie
-matrices_d'applications_linéaires | Algèbre | Matrices d'applications linéaires
+arithmétique | Algèbre | 34. Arithmetique
+systèmes_linéaires_et_calcul_matriciel | Algèbre | 36. Systèmes linéaires et calcul matriciel
+géométrie_plane_et_de_l'espace | Géométrie et courbes | 30. Géométrie plane et de l'espace
+polynômes | Algèbre | 35. Polynômes
+espaces_vectoriels | Algèbre | 37. Espaces vectoriels
+applications_linéaires | Algèbre | 38. Applications linéaires
+dimension_finie | Algèbre | 39. Dimension finie
+matrices_d'applications_linéaires | Algèbre | 40. Matrices d'applications linéaires
