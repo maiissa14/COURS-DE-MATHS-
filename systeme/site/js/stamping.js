@@ -805,8 +805,8 @@ export function coverArt(meta, look, W, H, aniso, res = 72) {
 }
 
 // ------------------------------------------------------------------ la boîte des révisions
-/** Une face de la boîte (W × H cm). style : 'filets' | 'metal' | 'cuir'. */
-export function boiteArt(part, look, W, H, aniso, style, res = 72) {
+/** Une face de la boîte (W × H cm) : un cadre fin, doublé d'un filet pressé à froid ; deux filets sur le couvercle. */
+export function boiteArt(part, look, W, H, aniso, res = 72) {
   const x = sheet(W, H, Math.min(res, 1024 / W));
   const cadre = (d, w, c) => {
     coat(x, c);
@@ -814,42 +814,12 @@ export function boiteArt(part, look, W, H, aniso, style, res = 72) {
     x.lineJoin = 'miter';
     x.strokeRect(d, d, W - 2 * d, H - 2 * d);
   };
-  const bande = part === 'couvercle';
-  if (style === 'filets') {
-    if (bande) {
-      coat(x, FOIL);
-      for (const y of [0.5, H - 0.5]) x.fillRect(0, y - 0.022, W, 0.045);
-    } else {
-      cadre(0.6, 0.045, FOIL);
-      cadre(0.82, 0.05, BLIND);
-    }
-  } else if (style === 'metal') {
-    if (bande) {
-      coat(x, FOIL);
-      x.fillRect(0, H - 0.5, W, 0.045);
-    } else cadre(0.5, 0.06, BLIND);
+  if (part === 'couvercle') {
+    coat(x, FOIL);
+    for (const y of [0.5, H - 0.5]) x.fillRect(0, y - 0.022, W, 0.045);
   } else {
-    // demi-reliure : des coins de cuir, bordés d'un filet
-    const c = bande ? 1.5 : 2.9;
-    for (const [ox, oy, a, b] of [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]]) {
-      if (bande && oy === H) continue;
-      coat(x, LABEL);
-      x.beginPath();
-      x.moveTo(ox, oy);
-      x.lineTo(ox + a * c, oy);
-      x.lineTo(ox, oy + b * c);
-      x.fill();
-      coat(x, FOIL);
-      x.lineWidth = 0.05;
-      x.beginPath();
-      x.moveTo(ox + a * c, oy);
-      x.lineTo(ox, oy + b * c);
-      x.stroke();
-    }
-    if (bande) {
-      coat(x, FOIL);
-      x.fillRect(0, H - 0.5, W, 0.045);
-    }
+    cadre(0.6, 0.045, FOIL);
+    cadre(0.82, 0.05, BLIND);
   }
-  return stamped(x, { cloth: look.cloth, foil: BLANC, label: '#3a3a3f' }, aniso);
+  return stamped(x, { cloth: look.cloth, foil: BLANC }, aniso);
 }
