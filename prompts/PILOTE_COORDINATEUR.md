@@ -16,7 +16,7 @@ Le lancement donne C (dossier du chapitre), le titre, N (1 = PTSI, 2 = PT ou L2,
 |---|---|---|
 | `2b_lecteur.md` | Opus 5.6, moyen | titre, note de l'utilisatrice |
 | `3_redaction.md` | Sonnet 5.6, moyen (élevé si le dossier dépasse 120 Ko) | Partie P |
-| `3c_dessinateur.md` | Haiku 5.5, bas | rien |
+| `3c_dessinateur.md` | Sonnet 5.6, bas | rien |
 | `3b_correction.md` | Sonnet 5.6, moyen | rien |
 | `4_depannage.md` | Sonnet 5.6, bas | lignes en cause |
 | `1_conversion.md` (secours) | Sonnet 5.6, moyen | clé, PDF, titre, pages |
