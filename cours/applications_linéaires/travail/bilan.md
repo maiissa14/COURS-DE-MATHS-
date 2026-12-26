@@ -118,3 +118,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/4 - Algèbre/Applications linéaires.pdf
