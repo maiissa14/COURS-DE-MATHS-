@@ -25,6 +25,7 @@ const NOMBRE = 11;
 const OUVRIR = 2.15; // secondes, de la main posée sur la boîte à la page
 const FERMER = 1.35;
 const LOOK = { cloth: '#0f0f11', accent: '#f3f5ff', ink: '#f3f5ff', material: 'cloth' };
+const STYLE = new URLSearchParams(location.search).get('boite') || 'filets';
 const PAPIER = '#ffffff';
 const S = SHELF_SCALE * 0.76; // un coffret plus petit que les livres
 const nu = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -158,7 +159,7 @@ export class Boite {
     this.corps = new THREE.Group(); // tourne autour de son pied
     g.add(this.corps);
 
-    const peau = (part, w, h) => makeSkin({ binding: 'cloth', face: [w, h], map: boiteArt(part, LOOK, w, h, an), stamped: true, wear: true });
+    const peau = (part, w, h) => makeSkin({ binding: 'cloth', face: [w, h], map: boiteArt(part, LOOK, w, h, an, STYLE), stamped: true, wear: true });
     const nue = (w, h) => makeSkin({ binding: 'cloth', color: LOOK.cloth, face: [w, h] });
     const pose = (geo, mat, x, y, z, dans = this.corps) => {
       const m = new THREE.Mesh(geo, mat);
@@ -201,11 +202,26 @@ export class Boite {
     pose(pave(E, HC, P + f), [dedans, peau('couvercle', P, HC), bord, bord, bord, bord], -L / 2 + E / 2 - f / 2, HC / 2, z0, c);
     pose(pave(L + f, E, P + f), [bord, bord, peau('dessus', L, P), papier(false), bord, bord], 0, HC - E / 2, z0, c);
 
-    // une étiquette et un petit fermoir, rien d'autre
-    const metal = makeSkin({ color: 0xeef2fb, rough: 0.4, gloss: 0.9, metal: 0.25 });
+    // le porte-étiquette, le fermoir et, pour une boîte ferrée, les coins
+    const metal = makeSkin({ color: 0xe6eaf2, rough: 0.36, gloss: 1, metal: 0.4 });
     const [ew, eh] = [7.4, 2.1];
     const devant = P / 2 + 0.02;
-    this.fermoir = pose(pave(1.3, 0.62, 0.24, 0.1), metal, 0, 0.1, z0 + P / 2 + f / 2 + 0.1, c);
+    for (const s of [-1, 1]) {
+      pose(pave(ew + 0.34, 0.17, 0.2, 0.06), metal, 0, HB / 2 + (s * eh) / 2, devant + 0.05);
+      pose(pave(0.17, eh + 0.17, 0.2, 0.06), metal, (s * ew) / 2, HB / 2, devant + 0.05);
+    }
+    this.fermoir = pose(pave(1.5, 1.25, 0.2, 0.09), metal, 0, 0.2, z0 + P / 2 + f / 2 + 0.09, c);
+    pose(new THREE.SphereGeometry(0.2, 18, 12), metal, 0, -0.08, z0 + P / 2 + f / 2 + 0.22, c);
+    if (STYLE === 'metal') {
+      const m = 0.09;
+      const a = 1.5;
+      for (const s of [-1, 1])
+        for (const [y, z, dans, l, p] of [[a / 2 - 0.06, 0, this.corps, L, P], [HC - a / 2 + 0.08, z0, c, L + f, P + f]]) {
+          pose(pave(a, a, m, 0.04), metal, s * (l / 2 - a / 2 + 0.08), y, z + p / 2 + 0.05, dans);
+          pose(pave(m, a, a, 0.04), metal, s * (l / 2 + 0.05), y, z + p / 2 - a / 2 + 0.08, dans);
+          if (dans === c) pose(pave(a, m, a, 0.04), metal, s * (l / 2 - a / 2 + 0.08), HC + 0.05, z + p / 2 - a / 2 + 0.08, dans);
+        }
+    }
     this.etiquette = makeSkin({ rough: 0.9, gloss: 0.25 });
     const et = pose(new THREE.PlaneGeometry(ew, eh), this.etiquette, 0, HB / 2, devant + 0.02);
     et.renderOrder = 1;

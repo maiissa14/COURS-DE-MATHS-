@@ -261,8 +261,8 @@ export class Lighting {
     const lit = this.active;
     // from the shelf to the table with the book, and back
     const goal = app.reader.isOpen && app.reader.phase !== 'closing' ? 1 : 0;
-    if (!lit.length) this.at = goal; // (the next light lit starts where it belongs, no glide)
-    else if (this.at !== goal) this.at = clamp(this.at + (goal ? dt : -dt) / 1.1, 0, 1);
+    if (this.at !== goal) // (la bougie éteinte passe elle aussi de l'étagère à la table)
+      this.at = clamp(this.at + (goal ? dt : -dt) / 1.1, 0, 1);
     let fps = 0;
     for (const s of lit) if (s.update(dt)) fps = Math.max(fps, s.fps);
     if (this.at !== goal) fps = 30;

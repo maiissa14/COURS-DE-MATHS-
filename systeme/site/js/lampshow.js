@@ -421,6 +421,16 @@ export class LampShow {
     return this.cards[k];
   }
 
+  /** Ce qui est posé près des livres : les lampes allumées, et la bougie même éteinte. */
+  posees() {
+    const { lighting } = this.app;
+    const { active, candle } = lighting;
+    if (active.includes(candle)) return active;
+    lighting.place([candle]);
+    this.eteinte ||= Object.create(candle, { fire: { value: 0 }, smoke: { value: -1 }, shine: { value: 0 } });
+    return [...active, this.eteinte];
+  }
+
   /** Every frame, after the lights have been placed (lighting.js). */
   update() {
     const { lighting } = this.app;
@@ -428,9 +438,9 @@ export class LampShow {
     const { dome, key } = roomLight;
     _day.set(1, 1, 1).multiply(dome.value).divide(_v.fromArray(DAY.dome)).multiplyScalar(0.5);
     _day.add(_v.copy(key.value).divide(_c2.fromArray(DAY.key)).multiplyScalar(0.5));
-    for (const l of lighting.active) {
+    for (const l of this.posees()) {
       if (!BOXES[l.id] || !l.stands) continue;
-      const here = l.there;
+      const here = l.id === 'candle' ? 1 : l.there;
       ['front', 'table'].forEach((view, i) => {
         const show = here * (i ? smoothstep(0.66, 1, lighting.at) : 1 - smoothstep(0, 0.34, lighting.at));
         if (show <= 0.003) return;
@@ -449,8 +459,8 @@ export class LampShow {
     const out = [];
     const { lighting } = this.app;
     if (lighting.at > 0.3) return out;
-    for (const l of lighting.active) {
-      if (!BOXES[l.id] || !l.feet || !l.placed || l.there < 0.4) continue;
+    for (const l of this.posees()) {
+      if (!BOXES[l.id] || !l.feet || !l.placed || (l.id !== 'candle' && l.there < 0.4)) continue;
       const p = l.feet[0];
       const s = l.scale;
       for (const [w, y0, y1, color] of BOXES[l.id](l)) out.push({ x: p.x, z: p.z, yaw: 0, w: w * s, t: -1, y0: p.y + y0 * s, y1: p.y + y1 * s, color });
