@@ -24,6 +24,15 @@ shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'systeme' / 'site', OUT)
 (OUT / 'cours').mkdir()
 
+# La liste des cours à réviser vient des réglages de chacun : plusieurs cours peuvent être ajoutés en même temps sans que
+# l'un efface l'autre.
+pages = {}
+for f in sorted((ROOT / 'systeme' / 'outils' / 'revisions' / 'cours').glob('*/cours.json')):
+    c = json.loads(f.read_text(encoding='utf-8'))
+    if c.get('publie') and (OUT / 'revisions' / f.parent.name / 'index.html').exists():
+        pages[c['livre']] = f.parent.name
+(OUT / 'revisions' / 'cours.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf-8')
+
 # Un navigateur garde les fichiers dix minutes ou plus : js/ et css/ portent donc l'empreinte de leur contenu
 # (js-1a2b3c4d/), et une nouvelle version n'est jamais mélangée à l'ancienne. version.txt permet à une page restée
 # ouverte de voir qu'elle a changé (js/version.js).
