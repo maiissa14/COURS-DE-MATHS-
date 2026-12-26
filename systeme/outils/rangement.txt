@@ -8,3 +8,4 @@ espaces_vectoriels | Algèbre | 37. Espaces vectoriels
 applications_linéaires | Algèbre | 38. Applications linéaires
 dimension_finie | Algèbre | 39. Dimension finie
 matrices_d'applications_linéaires | Algèbre | 40. Matrices d'applications linéaires
+déterminants | Algèbre | 42. Déterminants
