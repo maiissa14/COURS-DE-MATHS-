@@ -8,7 +8,3 @@ espaces_vectoriels | Algèbre | Espaces vectoriels
 applications_linéaires | Algèbre | Applications linéaires
 dimension_finie | Algèbre | Dimension finie
 matrices_d'applications_linéaires | Algèbre | Matrices d'applications linéaires
-espaces_vectoriels | Algèbre | Espaces vectoriels
-applications_linéaires | Algèbre | Applications linéaires
-dimension_finie | Algèbre | Dimension finie
-matrices_d'applications_linéaires | Algèbre | Matrices d'applications linéaires
