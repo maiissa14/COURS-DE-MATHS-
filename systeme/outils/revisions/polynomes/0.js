@@ -153,7 +153,7 @@ m41:[
 pR16:[
 {v:tl([["$a_k$","$b_k$"],["$\\lambda$","$\\mu$"]]),t:R`L'idée : un polynôme est entièrement décrit par ses coefficients, et les coefficients sont des nombres. Chaque règle à vérifier devient donc une règle sur des nombres.`},
 {v:fa([ok("\\lambda(a_k+b_k)=\\lambda a_k+\\lambda b_k")]),t:R`Par exemple, dans $\K$, on a le droit de distribuer. C'est vrai pour chaque $k$, donc dans chaque colonne.`},
-{v:fa([ok("\\lambda(P+Q)=\\lambda P+\\lambda Q")]),t:R`Tous les coefficients sont égaux, donc les polynômes sont égaux (propriété 2). On recommence pour les trois autres règles.`}],
+{v:fa([ok("\\lambda(P+Q)=\\lambda P+\\lambda Q")]),t:R`Tous les coefficients sont égaux, donc les polynômes sont égaux (propriété~\ref{e:R4}). On recommence pour les trois autres règles.`}],
 pR36:[
 {v:tl([["$P$","$a_0$","$a_1X$","$\\dots$","$a_nX^n$"],["$Q$","$b_0$","$b_1X$","$\\dots$","$b_nX^n$"]]),t:R`On appelle $n$ le plus grand des deux degrés. On peut alors écrire $P$ et $Q$ sur la même longueur, avec des zéros si besoin.`},
 {v:tl([["$P$","$a_0$","$a_1X$","$\\dots$","$a_nX^n$",ok("$0$","no new")],["$Q$","$b_0$","$b_1X$","$\\dots$","$b_nX^n$",ok("$0$","no new")]]),t:R`Après le rang $n$, il n'y a que des zéros des deux côtés. La somme n'a donc rien après $X^n$ : $\deg(P+Q)\leqslant n$.`},
@@ -231,7 +231,7 @@ R36:[
 [R`\deg(P+Q)=n=\max(\deg P,\deg Q)`,R`Le degré est au plus $n$, et le coefficient de $X^n$ est non nul : c'est exactement $n$. Si c'est $\deg Q<\deg P$, on échange les rôles de $P$ et $Q$.`]],
 R37:[
 [R`m=\deg P,\qquad n=\deg Q`,R`On suppose $P$ et $Q$ non nuls. Leurs coefficients dominants sont $a_m\neq0$ et $b_n\neq0$. De plus $a_i=0$ dès que $i>m$, et $b_j=0$ dès que $j>n$. Tout va reposer sur ces zéros.`],
-[R`c_k=\sum_{i=0}^{k}a_ib_{k-i}`,R`C'est le coefficient de $X^k$ dans $PQ$ (définition 7). On veut montrer deux choses : $c_k=0$ si $k>m+n$, et $c_{m+n}\neq0$.`],
+[R`c_k=\sum_{i=0}^{k}a_ib_{k-i}`,R`C'est le coefficient de $X^k$ dans $PQ$ (définition~\ref{e:R12}). On veut montrer deux choses : $c_k=0$ si $k>m+n$, et $c_{m+n}\neq0$.`],
 [R`c_k=\z{\sum_{i=0}^{m}}a_ib_{k-i}+\z{\sum_{i=m+1}^{k}}a_ib_{k-i}`,R`Prenons $k>m+n$. On coupe la somme en deux au rang $m$, là où les coefficients de $P$ s'arrêtent. Couper une somme ne change pas sa valeur.`],
 [R`i\leqslant m\implies k-i\geqslant k-m>n`,R`Dans le premier morceau, $i\leqslant m$. Comme $k>m+n$, on a $k-m>n$, donc l'indice $k-i$ dépasse $n$. Alors $b_{k-i}=0$ : tout le premier morceau est nul.`],
 [R`i\geqslant m+1\implies a_i=0`,R`Dans le second morceau, $i$ dépasse le degré de $P$, donc $a_i=0$ : tout le second morceau est nul aussi.`],
@@ -241,20 +241,20 @@ R37:[
 [R`c_{m+n}=a_mb_n\neq0`,R`Un seul terme a survécu. C'est un produit de deux nombres non nuls de $\K$, donc il est non nul.`],
 [R`\deg(PQ)=m+n`,R`Rien au-delà de $m+n$, et un coefficient non nul au rang $m+n$ : le degré est exactement $m+n$. Si $P$ ou $Q$ est nul, $PQ=0$ et les deux membres valent $-\infty$.`]],
 R40e:[
-[R`\deg(P_1P_2)=\deg(P_1)+\deg(P_2)`,R`Avec deux polynômes, c'est exactement le théorème 23.`],
-[R`\deg(\z{(P_1P_2)}P_3)=\deg(P_1P_2)+\deg(P_3)`,R`Avec trois polynômes, on considère $P_1P_2$ comme un seul polynôme et on applique encore le théorème 23.`],
+[R`\deg(P_1P_2)=\deg(P_1)+\deg(P_2)`,R`Avec deux polynômes, c'est exactement le théorème~\ref{e:R37}.`],
+[R`\deg(\z{(P_1P_2)}P_3)=\deg(P_1P_2)+\deg(P_3)`,R`Avec trois polynômes, on considère $P_1P_2$ comme un seul polynôme et on applique encore le théorème~\ref{e:R37}.`],
 [R`=\deg(P_1)+\deg(P_2)+\deg(P_3)`,R`On remplace $\deg(P_1P_2)$ grâce à la première ligne. On continue ainsi, un facteur de plus à chaque fois : c'est cela, « par récurrence ».`],
 [R`\deg\Bigl(\prod_{k=1}^{p}(X-\alpha_k)\Bigr)=\sum_{k=1}^{p}1=p`,R`Chaque facteur $X-\alpha_k$ est de degré $1$. On additionne $p$ fois le nombre $1$, ce qui fait $p$.`]],
 R46:[
 [R`PQ=0\implies\deg(PQ)=-\infty`,R`On suppose $PQ=0$. Le degré du polynôme nul est $-\infty$ par convention.`],
-[R`\deg(P)+\deg(Q)=-\infty`,R`On remplace $\deg(PQ)$ par $\deg(P)+\deg(Q)$ grâce au théorème 23.`],
+[R`\deg(P)+\deg(Q)=-\infty`,R`On remplace $\deg(PQ)$ par $\deg(P)+\deg(Q)$ grâce au théorème~\ref{e:R37}.`],
 [R`\deg(P)=-\infty\ \text{ou}\ \deg(Q)=-\infty`,R`Si les deux degrés étaient des entiers, leur somme serait un entier, pas $-\infty$. L'un des deux n'est donc pas un entier.`],
 [R`P=0\ \text{ou}\ Q=0`,R`Le seul polynôme de degré $-\infty$ est le polynôme nul. Dans l'autre sens, si $P=0$ ou $Q=0$, le produit est évidemment nul.`]],
 R48:[
 [R`PR=QR`,R`C'est l'hypothèse, avec $R\neq0$. Attention : on ne « divise » pas par $R$, car la division n'est pas toujours possible dans $\K[X]$.`],
 [R`PR\z{-QR}=0`,R`On soustrait $QR$ des deux côtés.`],
 [R`\z{(P-Q)}R=0`,R`On met $R$ en facteur : c'est la distributivité, lue de droite à gauche.`],
-[R`P-Q=0\ \text{ou}\ R=0`,R`Un produit est nul, donc l'un des facteurs est nul : c'est l'intégrité de $\K[X]$ (théorème 28).`],
+[R`P-Q=0\ \text{ou}\ R=0`,R`Un produit est nul, donc l'un des facteurs est nul : c'est l'intégrité de $\K[X]$ (théorème~\ref{e:R46}).`],
 [R`P=Q`,R`$R=0$ est exclu par l'hypothèse. Il reste $P-Q=0$, c'est-à-dire $P=Q$.`]],
 R111:[
 [R`P=\sum_{i=1}^{n}y_iL_i`,R`**Existence.** On propose ce polynôme et on vérifie qu'il convient.`],
@@ -286,7 +286,6 @@ R140:[
 [R`a_{n-k}=a_n(-1)^k\sigma_k`,R`Dans la forme développée de $P$, le coefficient de $X^{n-k}$ s'appelle $a_{n-k}$. On identifie, sans oublier le $a_n$ placé devant.`],
 [R`\sigma_k=(-1)^k\frac{a_{n-k}}{a_n}`,R`On divise par $a_n\neq0$ et on multiplie par $(-1)^k$, puisque $(-1)^k\times(-1)^k=1$.`]]
 };
-for(const r in G)AN["g"+r]=G[r].map((_,i)=>({v:`<ol class="calc">${G[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:G[r][i][1]}));
 
 // Énoncés lus morceau par morceau : ce que veut dire chaque symbole
 const LE={
@@ -341,7 +340,6 @@ R140:[
 [R`\sigma_n=\alpha_1\alpha_2\cdots\alpha_n`,R`Pour $k=n$, on les prend toutes : il n'y a qu'un seul choix, c'est leur produit.`],
 [R`\sigma_k=(-1)^k\,\frac{a_{n-k}}{a_n}`,R`Les numéros se complètent : $\sigma_k$ va avec le coefficient $a_{n-k}$. La somme $\sigma_1$ se lit donc juste après le terme dominant, et le produit $\sigma_n$ se lit sur $a_0$.`]]
 };
-for(const r in LE)AN["l"+r]=LE[r].map((_,i)=>({v:`<ol class="calc">${LE[r].slice(0,i+1).map((l,k)=>`<li class="${k==i?"now new":""}">${km(l[0],true)}</li>`).join("")}</ol>`,t:LE[r][i][1]}));
 // Là où une phrase suffit, pas d'animation
 const TX={
 R7:R`On compte seulement les termes **non nuls**. $5X^3$ en a un : monôme. $5X^3-2X$ en a deux : binôme. $5X^3-2X+1$ en a trois : trinôme. Le nombre de termes n'a rien à voir avec le degré : $X^{100}$ est un monôme de degré $100$, et $1+X$ est un binôme de degré $1$.<p>Dans la définition, $\lambda\in\K^*$ veut dire $\lambda\neq0$ : le polynôme nul n'est donc pas un monôme.`,
@@ -357,23 +355,27 @@ for(const k in TX)delete AN[k];
 for(const k of["pR16","pR36","R46","R16","R40e"])delete AN[k];
 AN.R37=AN.R37.slice(0,3);AN.R135=AN.R135.slice(0,6);AN.R111=AN.R111.slice(0,-1);AN.R38=AN.R38.slice(0,3);AN.R140=[...AN.R140.slice(0,6),AN.R140.at(-1)];AN.R6=null;delete AN.R6;delete AN.R33e;delete AN.R28;delete AN.R4;
 for(const k of Object.keys(W))if(!["R36","R135"].includes(k))delete W[k];
-const has=(r,a)=>TX[a]||LE[r]||G[r]||AN[a];
-const deux=(r,a)=>{const l=a==r&&LE[r];return(TX[a]?`<p>${T(TX[a])}</p>`:"")+(l?anim("l"+r,"L'énoncé, morceau par morceau"):"")+(G[r]?anim("g"+r,X[r]?.k=="Définition"?"D'où ça vient":"Le raisonnement en détail"):"")+(AN[a]?anim(a,G[r]||l?"Sur un exemple":"Pas à pas"):"")};
-// ---- Figures redessinées : mêmes courbes, mêmes points que dans le cours ----
-const Lg=i=>x=>{let p=1;for(let k=0;k<5;k++)if(k!=i)p*=(x-k)/(i-k);return p},dif=x=>x*(x-2)*(x-4)/3,sn=x=>Math.sin(x*Math.PI/2);
-const VI="light-dark(#6b4a8c,#c9a8ee)",BL="light-dark(#2f6596,#8fc1ee)",VE="light-dark(#a4551e,#ffb07a)";
-function graph(cs,pts,lab,{y0=-1.5,y1=1.6,w=420,h=230}={}){const x0=-.5,x1=4.7,X=x=>(x-x0)/(x1-x0)*w,Y=y=>h-(y-y0)/(y1-y0)*h,id="c"+(graph.n=(graph.n||0)+1);
-return`<svg class="fg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab||"Courbe"}"><defs><clipPath id="${id}"><rect width="${w}" height="${h}"/></clipPath></defs><g stroke="var(--ink)" stroke-width="1.6" fill="var(--ink)"><path fill="none" d="M4 ${Y(0)}H${w-6}M${X(0)} ${h-3}V8${[1,2,3,4].map(k=>`M${X(k)} ${Y(0)-4}v8`).join("")}M${X(0)-4} ${Y(1)}h8M${X(0)-4} ${Y(-1)}h8"/><path d="M${w-2} ${Y(0)}l-11 -5v10zM${X(0)} 2l-5 11h10z"/></g><g class="ax">${[1,2,3,4].map(k=>`<text x="${X(k)+5}" y="${Y(0)+19}">${k}</text>`).join("")}<text x="${X(0)-15}" y="${Y(1)+5}">1</text></g><g clip-path="url(#${id})">${cs.map(({f,c=VI,d,k=0,o})=>{let p="";for(let x=x0;x<=x1+.001;x+=.04)p+=(p?"L":"M")+X(x).toFixed(1)+" "+Math.max(-300,Math.min(600,Y(f(x)))).toFixed(1);return`<path class="${d?"fd":"tr1"}" ${d?'stroke-dasharray="7 6"':'pathLength="1"'} style="animation-delay:${k}s;${o?`opacity:${o}`:""}" d="${p}" fill="none" stroke="${c}" stroke-width="2.6"/>`}).join("")}</g>${pts.map(([x,y],i)=>`<circle class="pt" style="animation-delay:${.15*i}s" cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="#b3282d" stroke="var(--bg)" stroke-width="1.5"/>`).join("")}</svg>`}
-const Lp=i=>[0,1,2,3,4].map(x=>[x,x==i?1:0]),Sp=[[0,0],[1,1],[2,0],[3,-1],[4,0]],leg=(c,t)=>`<div class="lg" style="color:${c}">${km(t)}</div>`;
-const FG={};for(let i=0;i<5;i++)FG["Polynomes-et-racines-p12-"+(i+1)]=()=>graph([{f:Lg(i)}],Lp(i),`Courbe de L${i}`)+leg(VI,`y=L_${i}(x)`);
-FG["Polynomes-et-racines-p12-6"]=()=>`<div class="fg2"><div>${graph([{f:sn,d:1,c:BL}],Sp,"Courbe du sinus")}${leg(BL,"y=\\sin\\dfrac{x\\pi}{2}")}</div><div>${graph([{f:dif}],Sp,"Courbe de L1 moins L3")}${leg(VI,"y=L_1(x)-L_3(x)")}</div></div>`;
-AN.x112=[
-{v:graph([{f:sn,d:1,c:BL}],Sp)+leg(BL,"y=\\sin\\dfrac{x\\pi}{2}"),t:R`On part de la fonction $f(x)=\sin\dfrac{x\pi}{2}$. On ne garde que cinq points de sa courbe, aux abscisses $0,1,2,3,4$. Leurs hauteurs sont $0,1,0,-1,0$. But : trouver le polynôme de degré au plus $4$ qui passe par ces cinq points.`},
-{v:graph([],Lp(1)),t:R`On commence par un problème plus simple : un polynôme qui vaut $1$ en $1$, et $0$ aux quatre autres points. C'est lui qu'on appelle $L_1$.`},
-{v:graph([{f:x=>-6*Lg(1)(x),c:VE}],[[0,0],[2,0],[3,0],[4,0]],"",{y0:-9,y1:9})+leg(VE,"X(X-2)(X-3)(X-4)"),t:R`Pour s'annuler en $0,2,3,4$, il doit contenir les facteurs $X$, $X-2$, $X-3$ et $X-4$. On les multiplie : les quatre zéros sont là. Mais en $1$, on trouve\[1\times(-1)\times(-2)\times(-3)=-6\]et pas $1$. (Ici, l'échelle verticale est plus petite.)`},
-{v:graph([{f:Lg(1)}],Lp(1))+leg(VI,"y=L_1(x)"),t:R`On divise donc par $-6$. Les zéros restent des zéros, et la valeur en $1$ devient $\frac{-6}{-6}=1$ :\[L_1=-\frac16X(X-2)(X-3)(X-4)\]C'est toute l'idée des dénominateurs dans la formule de Lagrange : ils règlent la hauteur à $1$.`},
-{v:graph([{f:Lg(3)}],Lp(3))+leg(VI,"y=L_3(x)"),t:R`Même chose pour $L_3$, qui vaut $1$ en $3$. Le produit $X(X-1)(X-2)(X-4)$ vaut en $3$ :\[3\times2\times1\times(-1)=-6\]Donc $L_3=-\frac16X(X-1)(X-2)(X-4)$.`},
-{v:graph([{f:Lg(1),o:.9},{f:x=>-Lg(3)(x),c:VE,k:.8}],[])+leg(VI,"y=L_1(x)")+leg(VE,"y=-L_3(x)"),t:R`On multiplie chaque $L_i$ par la hauteur voulue au point $i$ :\[0L_0+1L_1+0L_2+(-1)L_3+0L_4\]Trois termes disparaissent : il reste $L_1-L_3$. C'est pour cela qu'on n'a pas eu besoin de calculer $L_0$, $L_2$ et $L_4$.`},
-{v:graph([{f:Lg(1),o:.3},{f:x=>-Lg(3)(x),c:VE,o:.3},{f:dif,k:.5}],Sp)+leg(VI,"y=L_1(x)-L_3(x)"),t:R`On additionne les deux courbes, hauteur par hauteur. En $1$ : $1+0=1$. En $3$ : $0-1=-1$. En $0$, $2$ et $4$ : $0+0=0$. La somme passe bien par les cinq points.`},
-{v:`<ol class="calc"><li class="now">${km("\\begin{aligned}&L_1-L_3\\\\&=-\\tfrac16X(X-2)(X-4)\\bigl[\\z{(X-3)-(X-1)}\\bigr]\\\\&=-\\tfrac16X(X-2)(X-4)\\times\\z{(-2)}\\\\&=\\tfrac13X(X-2)(X-4)\\end{aligned}",true)}</li></ol>`,t:R`On simplifie. $X$, $X-2$ et $X-4$ sont dans les deux polynômes : on les met en facteur avec $-\frac16$. Dans le crochet, $X-3-X+1=-2$. Enfin, $-\frac16\times(-2)=\frac26=\frac13$.`},
-{v:graph([{f:sn,d:1,c:BL},{f:dif,k:.3}],Sp)+leg(BL,"y=\\sin\\dfrac{x\\pi}{2}")+leg(VI,"y=\\tfrac13x(x-2)(x-4)"),t:R`On compare les deux courbes. Elles passent toutes les deux par les cinq points, mais elles ne sont pas confondues entre ces points : l'interpolation garantit les valeurs **aux points choisis**, et rien ailleurs. On remarque aussi que le degré est $3$ : « au plus $4$ » n'oblige pas à atteindre $4$.`}];
+// ---- Écriture des parties 1.js à 8.js ----
+// t : texte ; l : énoncé morceau par morceau ; g : raisonnement ligne par ligne ; v : images animées ; h : indice ; p : indice de la preuve
+const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=o.v};
+const COURS=o=>{for(const r in o){pose(r,o[r]);if(o[r].h)H[r]=o[r].h;if(o[r].p)HP[r]=o[r].p}};
+const EXEMPLES=o=>{for(const r in o){pose("x"+r.slice(1),o[r]);if(o[r].q)EXQ[r]=o[r].q;if(o[r].h)HX[r]=o[r].h}};
+const METHODES=o=>{for(const r in o){pose("m"+r.slice(1),o[r]);if(o[r].ex)ML[r]=o[r].ex;if(o[r].h)HM[r]=o[r].h}};
+const mono=(c,k)=>{const a=Array(k+1).fill(0);a[k]=c;return pf(a)};
+// Division posée, terme par terme (coefficients par degré croissant, diviseur unitaire)
+function divi(a,b){const n=dg(a),m=dg(b),F=[],q=Array(n-m+1).fill(0),L=(t,p,k)=>[t,...p.slice(0,n+1).reverse().map((c,i)=>c?[`$${mono(c,n-i)}$`,k||""]:["$0$","h"])];
+let r=[...a],R=[L("$A$",r)];F.push({v:tl(R),t:`On range les termes par puissances décroissantes, avec un $0$ quand une puissance manque. On divise par $B=${pf(b)}$, dont le terme dominant est $${mono(1,m)}$.`});
+while(dg(r)>=m){const d=dg(r),c=r[d],s=Array(n+1).fill(0);b.forEach((x,i)=>s[i+d-m]=x*c);q[d-m]=c;const r2=r.map((x,i)=>x-s[i]);
+R=[L("",r).map((c,i)=>i==n-d+1?[c[0],"on"]:c),L("$-$",s,"new was"),L("$=$",r2,"new")];
+F.push({v:tl(R)+`<p>Quotient pour l'instant : ${km(pf(q))}</p>`,t:`Le terme dominant est $${mono(c,d)}$. Par quoi multiplier $${mono(1,m)}$ pour l'obtenir ? Par $${mono(c,d-m)}$. On multiplie **tout** $B$ par $${mono(c,d-m)}$, puis on soustrait : le terme en $${mono(1,d)}$ disparaît.`});r=r2}
+F.push({v:fa([["Q="+pf(q),"on new"],["R="+pf(r),"on new"]]),t:(dg(r)<0?"Il ne reste rien : le reste est nul.":`Il reste $${pf(r)}$, de degré ${dg(r)}, plus petit que ${m} : on s'arrête.`)+`\\[${pf(a)}=(${pf(b)})(${pf(q)})${dg(r)<0?"":`+(${pf(r)})`}\\]`});return F}
+// Tableau de Horner, colonne par colonne (coefficients par degré décroissant)
+function horner(a,x){const n=a.length,F=[],s=[a[0]],c=k=>Array(n).fill("").map((_,i)=>k[i]===undefined||k[i]===""?"":`$${k[i]}$`);const px=par(x);
+F.push({v:tl([["$P$",...c(a)],["",...c([])],["",[`$${a[0]}$`,"on new"],...c([]).slice(1)]]),t:`Première ligne : les coefficients, du plus haut degré au plus petit, sans oublier les $0$. On descend le premier, $${a[0]}$, tel quel.`});const p=[""];
+for(let i=1;i<n;i++){const y=s[i-1]*x;p.push(y);s.push(a[i]+y);F.push({v:tl([["$P$",...c(a)],[`$\\times ${px}$`,...c(p).map((z,k)=>k==i?[z,"on new"]:k?z:"")],["",...c(s).map((z,k)=>k==i?[z,"on new"]:[z,k<i?"was":""])]]),t:`On multiplie le dernier résultat par $${x}$ : $${par(s[i-1])}\\times${px}=${y}$. On l'écrit sous $${a[i]}$, puis on additionne : $${a[i]}+${par(y)}=${s[i]}$.`})}
+const q=s.slice(0,-1).reverse();F.push({v:tl([["$P$",...c(a)],[`$\\times ${px}$`,...c(p)],["",...s.map((z,k)=>[`$${z}$`,k==n-1?"on new":"was"])]]),t:`Le dernier nombre est la valeur cherchée : $P(${x})=${s[n-1]}$. Les autres sont les coefficients du quotient par $X${x<0?"+":"-"}${Math.abs(x)}$ : \\[P=(X${x<0?"+":"-"}${Math.abs(x)})(${pf(q)})${s[n-1]?(s[n-1]<0?"":"+")+s[n-1]:""}\\]`});return F}
+// Courbes avec points marqués : cb([[f,couleur]],[[x,y,nom]],{x:[a,b],y:[c,d]})
+function cb(fs,pts=[],{x:[a,b]=[-3,3],y:[c,d]=[-4,4],lab="Courbe"}={}){const X0=x=>(x-a)/(b-a)*560,Y0=y=>(d-y)/(d-c)*250;let g="";for(let i=Math.ceil(a);i<=b;i++)g+=`M${X0(i)} ${Y0(0)-4}v8`;
+return`<svg class="gr" viewBox="0 0 560 250" role="img" aria-label="${lab}"><path d="M0 ${Y0(0)}H560${a<0&&b>0?`M${X0(0)} 0V250`:""}${g}" stroke="var(--mut)" fill="none"/>${fs.map(([f,k="var(--red)",e])=>{let p="",on=0;for(let i=0;i<=280;i++){const x=a+(b-a)*i/280,y=f(x);if(!isFinite(y)||y>d+3*(d-c)||y<c-3*(d-c)){on=0;continue}p+=(on?"L":"M")+X0(x).toFixed(1)+" "+Y0(y).toFixed(1);on=1}return`<path d="${p}" fill="none" stroke="${k}" stroke-width="3" ${e?'stroke-dasharray="7 6"':""}/>`}).join("")}${pts.map(([x,y,n])=>`<g class="new"><circle cx="${X0(x)}" cy="${Y0(y)}" r="8" fill="#e08a00" stroke="var(--bg)" stroke-width="2"/>${n?`<text x="${Math.min(X0(x)+12,470)}" y="${Y0(y)-12}">${n}</text>`:""}</g>`).join("")}</svg>`}
+// Plan complexe : plan([[re,im,nom,classe]],{cercle:1})
+function plan(pts,{cercle=1,axe=0,e=1.6}={}){const X0=x=>160+x*100/e*1.5,Y0=y=>150-y*100/e*1.5;return`<svg class="gr" style="max-width:320px" viewBox="0 0 320 300" role="img" aria-label="Plan complexe"><path d="M0 150H320M160 0V300" stroke="var(--mut)"/>${cercle?`<circle cx="160" cy="150" r="${150/e*cercle}" fill="none" stroke="var(--line)" stroke-width="2"/>`:""}${pts.map(([x,y,n,k])=>`<g class="${k?"new":""}">${axe&&k&&y?`<path d="M${X0(x)} ${Y0(y)}V${Y0(-y)}" stroke="var(--red)" stroke-dasharray="5 5"/>`:""}<circle cx="${X0(x)}" cy="${Y0(y)}" r="8" fill="${k?"#e08a00":"var(--mut)"}" stroke="var(--bg)" stroke-width="2"/><text style="font-size:19px" x="${X0(x)+(x<-.3?-14:12)}" y="${Y0(y)+(y<0?24:-11)}" text-anchor="${x<-.3?"end":"start"}">${n.replace(/\^\((.*?)\)/,'<tspan dy="-8" style="font-size:14px">$1</tspan>')}</text></g>`).join("")}</svg>`}

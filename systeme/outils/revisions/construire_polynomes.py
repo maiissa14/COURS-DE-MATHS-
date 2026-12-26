@@ -1,5 +1,5 @@
 """Fabrique systeme/site/revisions/polynomes/index.html : le LaTeX du cours (lu, jamais modifié) + modele.html (la page)
-+ polynomes.js (explications et animations). À relancer après chaque changement : python3 systeme/outils/revisions/construire_polynomes.py"""
++ polynomes/*.js (explications et animations, une partie par fichier). À relancer après chaque changement : python3 systeme/outils/revisions/construire_polynomes.py"""
 import re,json,pathlib
 ICI=pathlib.Path(__file__).resolve().parent
 RACINE=ICI.parents[2]
@@ -30,45 +30,38 @@ for p in P:
         e=s.index("\\end{%s}"%m[1],i)
         box[r]=dict(k=kinds[m[1]],n=n,t=tex(t),x=s[i:e].strip(),p=p)
     part["c"]=k;toc.append(part)
-def bl(f,cmd,r,p="I"):
-    s=re.sub(r"^%.*\n","",(L/f"{f}/{p}.tex").read_text(),flags=re.M)
-    for m in re.finditer(r"\\%s\{"%cmd,s):
-        t,i=arg(s,m.end()-1);q,i=arg(s,i)
-        if q==r:
-            e=re.search(r"\n\\%s\{"%cmd,s[i:]);return dict(t=tex(t),x=s[i:i+e.start() if e else None].strip())
-
-c=re.sub(r"^%.*\n","",(L/"corps/I.tex").read_text(),flags=re.M)
-def seq(a,b):
-    s=c[c.index(a):c.index(b)] ;out=[]
-    for m in re.finditer(r"\\subsubsection\{|\\begin\{(defn|thm|prop|propriete|corol|encadre)\}|\\principe\{|\\renvoi(preuve|exemple|methode)\{",s):
-        w=m[0]
-        if w.startswith("\\sub"): out.append(dict(h=tex(arg(s,m.end()-1)[0])))
-        elif m[1]=="encadre":
-            t,i=arg(s,m.end()); out.append(dict(e=t,x=s[i:s.index("\\end{encadre}",i)].strip(),l=[]))
-        elif m[1]:
-            t,i=arg(s,m.end());out.append(dict(r=arg(s,i)[0],l=[]))
-        elif w.startswith("\\principe"): out[-1]["p"]=arg(s,m.end()-1)[0]
-        else: out[-1]["l"].append([m[2],arg(s,m.end()-1)[0]])
-    return out
-sq={"IA":seq("\\subsubsection{Polynômes, coeff","\\subsubsection{Règles de calcul}"),"IB":seq("\\subsubsection{Degré et coeff","\\subsubsection{Polynômes de degré au plus")}
-# identifiants des encadrés, lus dans les commentaires % [Rn] du fichier source
-raw=(L/"corps/I.tex").read_text()
-for q in sq.values():
-    for o in q:
-        if "e" in o: o["r"]=re.findall(r"% \[(R\d+)\]\n",raw[:raw.index(o["x"][:60])])[-1]+"e"
-use=[o["r"] for q in sq.values() for o in q if "r" in o and "e" not in o]+["R46","R48","R129","R135","R140","R111"]
-assert len({o["r"] for q in sq.values() for o in q if "r" in o})==sum("r" in o for q in sq.values() for o in q)
-m=(L/"methodes/I.tex").read_text();j=m.index("\\Pour");meth=m[j:m.index("\\end{methode}")].strip()
-warn=[o["x"] for o in sq["IB"] if o.get("r")=="R39e"][0]
-import base64
+def rd(f,p): return (L/f"{f}/{p}.tex").read_text()
 def fig(m): return "\\FIG{%s}{%s}"%(re.search(r"([\w-]+)\.jpg",m[1])[1].split("Cours-")[1],m[2])
-D=dict(toc=toc,refs={r:b["n"] for r,b in box.items()},seq=sq,box=box,
- pr={r:bl("preuves","preuve",r) for r in "R16 R36 R37 R46 R48".split()}|{r:bl("preuves","preuve",r,"IV") for r in ("R135","R140")}|{"R111":bl("preuves","preuve","R111","III")},
- ex={r:bl("exemples","exemple",r) for r in "R14 R31 R39".split()}|{"R112":bl("exemples","exemple","R112","III")},warn=warn,meth=meth)
-e=D["ex"]["R112"];n0=e["x"].count("includegraphics")
-e["x"]=re.sub(r"\\begin\{center\}\\includegraphics\[[^\]]*\]\{(.*?)\}\\\\\\textit\{(.*?)\}\\end\{center\}",fig,e["x"])
-assert e["x"].count("\\FIG{")==n0==6 and "includegraphics" not in e["x"]
-D["seq"]["IIIC"]=[dict(r="R111",l=[["preuve","R111"],["exemple","R112"]],p=re.search(r"Existence : .*?distinctes\.",(L/"corps/III.tex").read_text())[0])]
+# Le corps du cours, dans l'ordre : titres, énoncés, encadrés, phrases libres, principes et renvois
+seq={}
+for part in toc:
+    p=part["n"];s=rd("corps",p);cid="";cle=None;i=0;libre=""
+    pat=re.compile(r"^% \[(R\d+)[^\]]*\]$|\\(section|subsection|subsubsection|principe|renvoipreuve|renvoiexemple|renvoimethode)\{|\\begin\{(defn|thm|prop|propriete|corol|lemme|encadre)\}",re.M)
+    while True:
+        m=pat.search(s,i);t=(s[i:m.start()] if m else s[i:]).strip()
+        if t:
+            if cle: seq[cle].append(dict(tx=t,l=[]))
+            else: part["i"]=t
+        if not m: break
+        i=m.end();a=m[2]
+        if m[1]: cid=m[1];continue
+        if a:
+            t,i=arg(s,m.end()-1)
+            if a=="subsection": cle=p+"ABCDEF"[sum(k[:-1]==p for k in seq)];seq[cle]=[]
+            elif a=="subsubsection": seq[cle].append(dict(h=tex(t)))
+            elif a=="principe": seq[cle][-1]["p"]=t
+            elif a.startswith("renvoi"):
+                if a!="renvoipreuve": _,i=arg(s,i)
+                if "l" not in seq[cle][-1]: seq[cle].append(dict(l=[]))
+                seq[cle][-1]["l"].append([a[6:],t])
+        else:
+            t,i=arg(s,i);e=s.index("\\end{%s}"%m[3],i)
+            if m[3]=="encadre": seq[cle].append(dict(e=t,r=cid+"e",x=s[i:e].strip(),l=[]))
+            else: seq[cle].append(dict(r=arg(s,i)[0],l=[]))
+            i=e+len("\\end{%s}"%m[3])
+ids=[o["r"] for q in seq.values() for o in q if "r" in o];assert len(ids)==len(set(ids))
+assert all(len(part["s"])==sum(k[:-1]==part["n"] for k in seq) for part in toc)
+D=dict(toc=toc,refs={r:b["n"] for r,b in box.items()},seq=seq,box=box)
 
 # ---- toutes les cartes du chapitre ----
 IMG=r"\\begin\{center\}\\includegraphics\[[^\]]*\]\{(.*?)\}\\\\\\textit\{(.*?)\}\\end\{center\}"
@@ -76,7 +69,6 @@ cards=[];seen={}
 def add(d,r,p,**k):
     key=d+r;seen[key]=seen.get(key,0)+1
     cards.append(dict(d=d,r=r+("-%d"%seen[key] if seen[key]>1 else ""),p=p,**k))
-def rd(f,p): return (L/f"{f}/{p}.tex").read_text()
 for p in P:
     s=rd("corps",p);sec="";sb=ss=0;last=None;cid=""
     for m in re.finditer(r"^% \[(R\d+)\]$|\\(section|subsection|subsubsection)\{|\\begin\{(defn|thm|prop|propriete|corol|lemme|encadre)\}",s,re.M):
@@ -98,5 +90,9 @@ from collections import Counter
 print(Counter(q["d"] for q in cards),len(cards))
 assert all("includegraphics" not in q.get("x","") for q in cards)
 D["cards"]=cards
-h=(ICI/"modele.html").read_text().replace("/*ANIMS*/",(ICI/"polynomes.js").read_text()).replace("/*DATA*/",json.dumps(D,ensure_ascii=False).replace("<","\\u003c"))
+par={d:{q["r"] for q in cards if q["d"]==d} for d in ("Preuves","Exemples","Méthodes")}
+liens=[tuple(l) for q in seq.values() for o in q for l in o.get("l",[])]
+for k,d in (("preuve","Preuves"),("exemple","Exemples"),("methode","Méthodes")):
+    v={r for a,r in liens if a==k};print(d,"sans lien depuis le cours :",sorted(par[d]-v),"| liens cassés :",sorted(v-par[d]))
+h=(ICI/"modele.html").read_text().replace("/*ANIMS*/","".join(f.read_text() for f in sorted((ICI/"polynomes").glob("*.js")))).replace("/*DATA*/",json.dumps(D,ensure_ascii=False).replace("<","\\u003c"))
 (RACINE/"systeme/site/revisions/polynomes/index.html").write_text(h)

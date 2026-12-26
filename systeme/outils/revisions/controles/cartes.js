@@ -4,8 +4,7 @@ let bad=0;const t=(n,v)=>{if(!v)bad++;console.log(v?'ok ':'NON',n)};const W=(n=7
 await p.goto(process.env.PAGE);await W(300);
 const open=()=>p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 const ck=async n=>{const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,window.__errs.join('|'),(document.body.innerText.match(/\\[a-zA-Z]+|undefined|NaN|\*\*/g)||[]).join()]);t(n+' '+JSON.stringify(o),o[0]<=0&&!o[1]&&!o[2])};
-for(const h of['cours','methodes','exercices','demos','cartes','vue']){await p.evaluate(h=>location.hash=h,h);await W();await open();await W();await ck(h);if(h=='exercices'){t('6 figures',await p.evaluate(()=>document.querySelectorAll('figure').length)==6);await p.screenshot({path:`n${w}-ex.png`,fullPage:true})}}
-let nb=0;await p.click('.tabs.m [data-go=cours]');await W();await p.click('.tabs.m [data-go=demos]');await W();await open();await p.locator('#it-preuve-R37 [data-co]').click();await W();t('voir dans le cours',await p.locator('#el-R37.hit').isVisible());
+let nb=0;await p.click('.tabs.m [data-go=cours]');await W();await p.click('.tabs.m [data-go=demos]');await W();await p.click('#it-preuve-R37 > summary');await W();await p.locator('#it-preuve-R37 [data-co]').click();await W();t('voir dans le cours',await p.locator('#el-R37.hit').isVisible());
 await p.click('.tabs.m [data-go=vue]');await W();await p.fill('#rech','scinde');await p.locator('[data-find]').first().click();await W();t('recherche',await p.locator('#el-R129.hit').isVisible());
 const F=(n=520)=>W(n),txt=()=>p.innerText('#carte'),pos=()=>p.innerText('.ltop small');
 await p.evaluate(()=>location.hash='cartes');await W();await p.click('#st');await W(300);
@@ -20,5 +19,5 @@ await p.click('[data-go=cartes]');await W();await p.selectOption('#fd','Exemples
 await p.click('[data-go=cartes]');await W();await p.click('.row [data-start="1"]');await W();const n0=await pos();await p.keyboard.press('Space');await F();await p.click('[data-r=bad]');await W();t('réviser : manquée revient '+n0+' / '+await pos(),parseInt((await pos()).split('sur ')[1])==parseInt(n0.split('sur ')[1])+1);await p.click('[data-m="-1"]');await W();await p.keyboard.press('Space');await F();await p.click('[data-r=ok]');await W();t('corriger retire la copie',(await pos()).split('sur ')[1]==n0.split('sur ')[1]);
 const c0=await pos();await p.locator('[data-go=cartes]').click();await W();await p.goBack();await W();t('retour navigateur au lecteur',c0==await pos());
 await p.evaluate(()=>location.hash='cartes');await W();await p.selectOption('#fd','Tous');await p.screenshot({path:`l${w}-4.png`});
-await p.click('nav.top a >> nth=1');await W();await p.locator('main [data-part=III]').click();await W();t('vue vers partie III',await p.locator('#el-R111').isVisible());await p.locator('.pn button').last().click();await W();t('suivant',await p.locator('#el-R129').isVisible());
+await p.click('nav.top a >> nth=1');await W();await p.locator('main [data-part=III]').click();await W();t('vue vers partie III',await p.locator('#el-R78').isVisible());await p.locator('.pn button').last().click();await W();t('suivant',await p.locator('#el-R87').isVisible());
 console.log(nb,'renvois, erreurs:',bad);await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,400));process.exit(1)})

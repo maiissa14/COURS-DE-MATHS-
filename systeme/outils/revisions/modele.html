@@ -50,8 +50,8 @@ details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;pa
 .dots{height:5px;border-radius:3px;background:var(--line);margin:12px 0}.dots i{display:block;height:5px;border-radius:3px;background:var(--red);transition:width .35s}
 .tl{display:grid;gap:5px;margin:10px 0;max-width:560px}.tl div{padding:9px 2px;text-align:center;border-radius:8px;background:var(--soft)}.tl .on{background:var(--band);color:#fff}.tl .was{background:var(--blueb);color:var(--blue)}.tl .no{opacity:.45;text-decoration:line-through}.tl .h{background:none;font-weight:600;font-size:15px}.tl .katex{font-size:1em}
 .fa{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.fa>span{padding:7px 10px;border-radius:8px;background:var(--blueb);color:var(--blue)}.fa>.on{background:var(--band);color:#fff}
-.gr{width:100%;max-width:560px;height:auto;display:block}.gr text{font:700 24px "Source Sans 3",sans-serif;fill:var(--ink)}
-.el{margin-bottom:46px}
+.gr{width:100%;max-width:560px;height:auto;display:block}.gr text{font:700 24px "Source Sans 3",sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}.tl.fin .katex{font-size:.8em}.tl.fin div{padding:9px 0}
+.el{margin-bottom:46px}.ssec{color:var(--red);font-size:23px;margin:34px 0 26px}#corps>.ssec:first-child,.parts+.ssec{margin-top:8px}.libre{margin:0 0 30px}.box .katex-display,.warn .katex-display{max-width:100%}.met table,.exo table{font-size:.95em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border-radius:99px;padding:6px 18px;font-weight:600;border-width:2px}
 .chips .exemple{color:var(--blue);border-color:var(--blue)}.chips .methode{color:var(--green);border-color:var(--green)}.chips .preuve{color:var(--red);border-color:var(--red)}
 .prin{color:var(--mut);font-style:italic;font-size:16px}
@@ -116,10 +116,10 @@ return`<div class="katex-display"><table class="dv">${rows.map(({c},i)=>{const n
 // Petit convertisseur LaTeX vers HTML
 function T(s){s=s.replace(/^%.*$/gm,'').replace(/\\resizebox\{\\linewidth\}\{!\}\{(\$[^$]*\$)\}/g,(_,m)=>'\\['+m.slice(1,-1)+'\\]').replace(/\$[^$]+\$|\\\[[\s\S]*?\\\]/g,m=>m.replace(/~?\\ref\{e:(\w+)\}/g,(_,r)=>' '+D.refs[r])).replace(/\\seraccrocheA\{([^{}]*)\}/g,'\\textit{Se rattache à : $1}\n\n').replace(/\\(medskip|bigskip|smallskip|noindent)\b/g,'').replace(/\\rubrique\{([^{}]*)\}/g,'\n\n\\textit{$1} ').replace(/\\og\b\s*/g,'« ').replace(/\\fg(\{\})?/g,' »');const M=[],keep=h=>"\u0001"+(M.push(h)-1)+"\u0002";
  s=s.replace(/\\\[([\s\S]*?)\\\]/g,(_,m)=>keep(m.includes('\\cline')?dv(m):km(m,true))).replace(/\$([^$]+)\$/g,(_,m)=>keep(km(m,false)));
- s=s.replace(/\\FIG\{([^}]*)\}\{([^{}]*)\}/g,(_,u,l)=>keep(`<figure>${FG[u]()}<figcaption>${l.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}</figcaption></figure>`)).replace(/&/g,"&amp;").replace(/<(?!p>)/g,"&lt;").replace(/\\ref\{e:(\w+)\}/g,(_,r)=>D.box[r]?`<a class="rf" role="button" tabindex="0" data-ref="${r}">${D.refs[r]}</a>`:D.refs[r]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\\Pour/g,"<b>Pour</b>")
+ s=s.replace(/\\FIG\{([^}]*)\}\{([^{}]*)\}/g,(_,u,l)=>keep(`<figure>${FG[u]()}<figcaption>${l.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}</figcaption></figure>`)).replace(/&/g,"&amp;").replace(/<(?!p>)/g,"&lt;").replace(/\\ref\{e:(\w+)\}/g,(_,r)=>D.box[r]?`<a class="rf" role="button" tabindex="0" data-ref="${r}">${D.refs[r]}</a>`:D.refs[r]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\\Pour\{([^{}]*)\}/g,"<b>Pour</b> $1").replace(/\\Pour/g,"<b>Pour</b>")
  .replace(/\\textbf\{([^{}]*)\}/g,"<b>$1</b>").replace(/\\(emph|textit)\{([^{}]*)\}/g,"<i>$2</i>")
  .replace(/\\etapeajoutee(\{\})?/g,'<span class="add">(étape ajoutée)</span>').replace(/\\corrsource(\{\})?/g,'<span class="add">(corrigé par rapport à la source)</span>').replace(/\\finpreuve/g,'<div class="sq">□</div>')
- .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\dots/g,'…').replace(/~/g,"\u00a0").replace(/\n\s*\n/g,"<p>");
+ .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\dots/g,'…').replace(/~/g,"\u00a0").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/\n\s*\n/g,"<p>");
  return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}
 const X=D.box,nom=r=>X[r].k+" "+X[r].n;
 // Explications simples et indices : textes ajoutés, à part du cours
@@ -139,11 +139,18 @@ const H={R12:R`Quelles puissances de $X$ faut-il multiplier pour obtenir $X^k$ ?
 const HP={R36:R`Pose $n=\max(\deg P,\deg Q)$ et regarde le coefficient de $X^n$.`,R46:"Utilise la formule du degré d'un produit.",R48:"Fais tout passer du même côté et factorise."};
 const HX={R31:R`Repère d'abord la plus grande puissance de $X$.`,R39:R`Additionne d'abord les deux termes en $X^3$.`};
 let nM=0;
+// Une preuve se révèle paragraphe par paragraphe, sans couper une liste en deux
+const etapes=x=>{const o=[];let n=0;for(const p of x.split(/\n\s*\n/)){if(n>0)o[o.length-1]+="\n\n"+p;else o.push(p);n+=(p.match(/\\begin\{(itemize|enumerate|aligned)\}/g)||[]).length-(p.match(/\\end\{(itemize|enumerate|aligned)\}/g)||[]).length}return o};
+const ED=q=>Object.fromEntries(D.cards.filter(c=>c.d==q).map(c=>[c.r,c]));
+D.ex=ED("Exemples");D.pr=ED("Preuves");D.me=ED("Méthodes");Object.keys(D.me).forEach((r,i)=>D.me[r].m=i+1);
+const ML={};
+const EXQ={R31:R`Donner le degré et le coefficient dominant de $7X^3+2X^2-X+5$. Le polynôme $X^2+3X-1$ est-il unitaire ?`,R39:R`Soient $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Que dire du degré de $P+Q$ ?`};
+
 const C=D.cards.map(o=>{const c={id:`polynomes:${{Cours:"cours",Preuves:"preuve",Exemples:"exemple",Remarques:"remarque",Méthodes:"methode"}[o.d]}:${o.r}`,d:o.d,r:o.r,p:o.p,s:o.s,o};
-if(o.d=="Cours")Object.assign(c,{t:X[o.r].t,h:H[o.r],b:()=>box(o.r)+(S[o.r]?exp(o.r):""),pr:D.cards.some(q=>q.d=="Preuves"&&q.r==o.r)});
+if(o.d=="Cours")Object.assign(c,{t:X[o.r].t,h:H[o.r],b:()=>box(o.r),pr:D.cards.some(q=>q.d=="Preuves"&&q.r==o.r)});
 if(o.d=="Remarques")Object.assign(c,{t:o.k+(o.on?" : "+nom(o.on):" : "+o.h),b:()=>`<div class="warn"><b><i>${o.k}</i></b> — ${T(o.x)}</div>`});
-if(o.d=="Preuves")Object.assign(c,{t:"Démontrer : "+(X[o.r]?.t||o.t),h:HP[o.r],f:()=>X[o.r]?box(o.r):T(o.t),steps:o.x.split(/\n\s*\n/)});
-if(o.d=="Exemples")Object.assign(c,{t:o.t,h:HX[o.r],f:()=>EXQ[o.r]?T(EXQ[o.r]):"",b:()=>`<div class="te">${T(o.x)}</div>`+(o.r=="R39"?ex39():"")});
+if(o.d=="Preuves")Object.assign(c,{t:"Démontrer : "+(X[o.r]?.t||o.t),h:HP[o.r],f:()=>X[o.r]?box(o.r):T(o.t),steps:etapes(o.x)});
+if(o.d=="Exemples")Object.assign(c,{t:o.t,h:HX[o.r],f:()=>EXQ[o.r]?T(EXQ[o.r]):"",b:()=>`<div class="te">${T(o.x)}</div>`});
 if(o.d=="Méthodes")Object.assign(c,{m:++nM,t:o.t,b:()=>`<div class="met">${T(o.x)}</div>`});
 return c});
 let st={};try{st=JSON.parse(localStorage.getItem("revisions.cartes.v1")||"{}")}catch(e){}
@@ -154,19 +161,14 @@ const cnt=a=>{const n={v:0,o:0,r:0,g:0};a.forEach(c=>n[lv(c)]++);return n};
 const bar=a=>{const n=cnt(a);return`<div class="bar" role="img" aria-label="Progression">${["v","o","r","g"].map(k=>`<i style="width:${100*n[k]/a.length}%;background:var(--${k})"></i>`).join("")}</div><small>${n.v} vertes, ${n.o} orange, ${n.r} rouges, ${n.g} jamais vues</small>`};
 const box=r=>{const b=X[r];return`<div class="box long ${b.k=="Définition"?"def":""}"><strong>${nom(r)} (${T(b.t)})</strong>${T(b.x)}</div>`};
 const exp=r=>`<div class="exp">${T(S[r])}</div>`;
-const ex39=()=>`<div class="exp"><b>Calcul détaillé.</b> ${T(R`On regroupe les termes de même degré :
-\[P+Q=(3-3)X^3+X^2+3X-2\]
-Comme $3-3=0$, le terme en $X^3$ disparaît :
-\[P+Q=X^2+3X-2\]
-Le coefficient de $X^2$ est $1\neq0$, donc $\deg(P+Q)=2<3$.`)}</div>`;
 const go=(h,f)=>`<button data-go="${h}">${f}</button>`;
 // Navigation
-let nbv=24,fpt="Toutes",part="I",sub="B",tab="vue",ses=null,deck="Tous",col="toutes",timer=null;
+let nbv=24,fpt="Toutes",part="I",sub="A",tab="vue",ses=null,deck="Tous",col="toutes",timer=null;
 const TB=[["vue","Vue d'ensemble"],["cours","Cours"],["methodes","Méthodes"],["exercices","Exercices"],["demos","Démonstrations"],["cartes","Flashcards"]];
 const encours=()=>ses&&ses.i<ses.q.length&&ses.seen.size;
 const later=t=>`<p class="mut">${t}</p>`;
 // Animations : chaque étape = {v: dessin, t: texte}
-const tl=(rows)=>`<div class="tl" style="grid-template-columns:repeat(${rows[0].length},minmax(0,1fr))">${rows.flat().map(c=>{const[x,k=""]=[].concat(c);return`<div class="${k}">${T(x)}</div>`}).join("")}</div>`;
+const tl=(rows)=>`<div class="tl${rows[0].length>6?" fin":""}" style="grid-template-columns:repeat(${rows[0].length},minmax(0,1fr))">${rows.flat().map(c=>{const[x,k=""]=[].concat(c);return`<div class="${k}">${T(x)}</div>`}).join("")}</div>`;
 const fa=l=>`<div class="fa">${l.map(c=>{const[x,k=""]=[].concat(c);return`<span class="${k}">${km(x)}</span>`}).join("")}</div>`;
 const RT=[-2,-1,1,3];
 function gr(n,f=x=>(x+2)*(x+1)*(x-1)*(x-3),k=9){const X0=x=>(x+3)/7*560,Y=y=>120-y*k,p=[];for(let i=0;i<=140;i++){const x=-3+i/20;p.push(X0(x).toFixed(1)+","+Math.max(-40,Math.min(300,Y(f(x)))).toFixed(1))}
@@ -231,33 +233,41 @@ const anim=(r,ti='Pas à pas')=>{const a=AN[r],p=pos[r]||0;return`<div class="an
 const halt=()=>{clearInterval(timer);timer=null;play=null;document.querySelectorAll('[data-a="0"]').forEach(b=>b.textContent="Lecture")};
 function show(r,p){const n=AN[r].length,b=Z().querySelector(`[data-an=${r}]`);if(!b)return halt();pos[r]=p;[...b.querySelector(".st").children].forEach((e,i)=>e.classList.toggle("on",i==p));b.querySelector(".ct").textContent=p+1+"/"+n;b.querySelector(".dots i").style.width=100*(p+1)/n+"%";b.querySelector('[data-a="-1"]').disabled=!p;b.querySelector('[data-a="1"]').disabled=p==n-1}
 function ctl(r,d){const n=AN[r].length,p=pos[r]||0;if(d)return halt(),show(r,Math.max(0,Math.min(n-1,p+d)));if(play==r)return halt();halt();if(p==n-1)show(r,0);play=r;Z().querySelector(`[data-an=${r}] [data-a="0"]`).textContent="Pause";timer=setInterval(()=>{const q=pos[r]||0;if(q<n-1)show(r,q+1);if(q>=n-2)halt()},4500)}
-const ouv=new Set(),op=k=>`data-x="${k}" ${ouv.has(k)?"open":""}`;document.addEventListener("toggle",e=>{const r=e.target.dataset?.x;if(r&&e.target.isConnected)ouv[e.target.open?"add":"delete"](r)},true);
-const chip=(k,r)=>`<button class="${k}" data-to="${k}:${r}">${{exemple:"Exemple",methode:"Méthode",preuve:"Preuve"}[k]}</button>`;
-const el=o=>{if(o.h)return`<h3 style="color:var(--red);font-size:23px;margin-bottom:26px">${T(o.h)}</h3>`;const r=o.r;return`<article class="el" id="el-${r}">${o.e?`<div class="warn"><b><i>${o.e}</i></b> — ${T(o.x)}</div>`:box(r)}${o.p?`<p class="prin">Principe de démonstration : ${T(o.p)}</p>`:""}${o.l.length?`<div class="chips">${o.l.map(l=>chip(...l)).join("")}</div>`:""}<details class="expl" ${op(r)}><summary>Explication</summary>${S[r]&&X[r]?`<p>${T(S[r])}</p>`:""}${deux(r,r)}${wid(r)}</details></article>`};
-const L={...D.seq,IVB:[{r:"R129",l:[]},{r:"R135",l:[["preuve","R135"]]},{r:"R140",l:[["preuve","R140"]]}]};
+const ouv=new Set(),op=k=>`data-x="${k}" ${ouv.has(k)?"open":""}`;document.addEventListener("toggle",e=>{const r=e.target.dataset?.x;if(r&&e.target.isConnected){ouv[e.target.open?"add":"delete"](r);if(e.target.open)remplir(e.target)}},true);
+const chip=(k,r,n)=>`<button class="${k}" data-to="${k}:${r}">${{exemple:"Exemple",methode:"Méthode",preuve:"Preuve"}[k]}${n?" "+n:""}</button>`;
+// Les explications et les solutions ne se construisent qu'à l'ouverture
+const plein=(r,a)=>(a==r&&S[r]&&X[r]?`<p>${T(S[r])}</p>`:"")+deux(r,a)+(a==r?wid(r):"");
+const expl=(cle,r,a)=>has(r,a)||a==r&&W[r]?`<details class="expl" ${op(cle)} data-lz="ex:${r}:${a}"><summary>Explication</summary>${ouv.has(cle)?plein(r,a):""}</details>`:"";
+function remplir(d){const z=d.dataset?.lz;if(!z)return;delete d.dataset.lz;if(d.children.length>1)return;const[t,x,y]=z.split(":");d.insertAdjacentHTML("beforeend",t=="ex"?plein(x,y):FI[x](y)+`<p>${co(x,y)}</p>`)}
+const chips=l=>l?.length?`<div class="chips">${l.map(([k,r],i)=>chip(k,r,l.filter(x=>x[0]==k).length>1?k=="methode"?"M"+D.me[r].m:l.slice(0,i+1).filter(x=>x[0]==k).length:"")).join("")}</div>`:"";
+const el=o=>{if(o.h)return`<h3 class="ssec">${T(o.h)}</h3>`;if(o.tx)return`<p class="libre">${T(o.tx)}</p>`+chips(o.l);const r=o.r;if(!r)return chips(o.l);return`<article class="el" id="el-${r}">${o.e?`<div class="warn"><b><i>${o.e}</i></b> — ${T(o.x)}</div>`:box(r)}${o.p?`<p class="prin">Principe de démonstration : ${T(o.p)}</p>`:""}${chips(o.l)}${expl(r,r,r)}</article>`};
+const L=D.seq;
 const Lk=Object.keys(L),K2=k=>[k.slice(0,-1),k.slice(-1)];
 const where=(k,r)=>{for(const q of Lk)for(const o of L[q])if(k=="ref"?o.r==r:o.l?.some(l=>l[0]==k&&l[1]==r))return[q,o.r]};
-const co=(k,r)=>{const w=where(k,r);return w?`<button class="co" data-co="${w[1]}">Voir dans le cours (${K2(w[0]).join(".")})</button>`:""};
+const co=(k,r)=>{const w=where(k,r);return w&&w[1]?`<button class="co" data-co="${w[1]}">Voir dans le cours (${K2(w[0]).join(".")})</button>`:""};
 // Contenu des fiches, partagé entre les onglets et le panneau ouvert depuis le cours
-const EXQ={R31:R`Donner le degré et le coefficient dominant de $7X^3+2X^2-X+5$. Le polynôme $X^2+3X-1$ est-il unitaire ?`,R39:R`Soient $P=3X^3+3X-2$ et $Q=-3X^3+X^2$. Que dire du degré de $P+Q$ ?`};
-const FI={exemple:r=>{const a="x"+r.slice(1);return(EXQ[r]?`<div class="exo">${T(EXQ[r])}</div><details class="it" ${op("sol"+r)}><summary>Voir la solution</summary>${T(D.ex[r].x)}</details>`:`<div class="exo">${T(D.ex[r].x)}</div>`)+(AN[a]||TX[a]?`<details class="expl" ${op(a)}><summary>Explication</summary>${deux("",a)}</details>`:"")},
-methode:()=>`<div class="met">${T(D.meth)}</div><details class="expl" ${op("m41")}><summary>Explication</summary>${anim("m41")}</details><div class="exo"><b>Exemple.</b> ${T(D.ex.R39.x)}</div><div class="warn"><b><i>Piège</i></b> — ${T(D.warn)}</div>`,
-preuve:r=>`<details class="it" ${op("en"+r)}><summary>Revoir l'énoncé</summary>${box(r)}</details>${T((D.pr[r]||D.cards.find(q=>q.d=="Preuves"&&q.r==r)).x)}${has(G[r]?r:"","p"+r)?`<details class="expl" ${op("p"+r)}><summary>Explication</summary>${deux(r,"p"+r)}</details>`:""}`,
-ref:r=>box(r)+(has(r,r)?`<details class="expl" ${op(r)}><summary>Explication</summary>${S[r]?`<p>${T(S[r])}</p>`:""}${deux(r,r)}</details>`:"")};
-const FT={exemple:r=>"Exemple : "+T(D.ex[r].t),methode:()=>"Méthode M1 : Déterminer le degré d'un polynôme",preuve:r=>`Preuve : ${nom(r)} (${T(X[r].t)})`,ref:r=>nom(r)};
-const item=(k,r)=>`<details class="it" id="it-${k}-${r}" ${op(k+r)}><summary>${FT[k](r)}</summary>${FI[k](r)}<p>${co(k,r)}</p></details>`;
+const lies=r=>Object.keys(ML).filter(m=>ML[m].includes(r));
+const FI={exemple:r=>{const a="x"+r.slice(1);return(EXQ[r]?`<div class="exo">${T(EXQ[r])}</div><details class="it" ${op("sol"+r)}><summary>Voir la solution</summary>${T(D.ex[r].x)}</details>`:`<div class="exo">${T(D.ex[r].x)}</div>`)+expl(a,"",a)+chips(lies(r).map(m=>["methode",m]))},
+methode:r=>{const a="m"+r.slice(1);return`<div class="met">${T(D.me[r].x)}</div>`+expl(a,"",a)+chips((ML[r]||[]).map(x=>["exemple",x]))},
+preuve:r=>`${X[r]?`<details class="it" ${op("en"+r)}><summary>Revoir l'énoncé</summary>${box(r)}</details>`:""}${T(D.pr[r].x)}${expl("p"+r,G[r]?r:"","p"+r)}`,
+ref:r=>box(r)+expl(r,r,r)+chips(where("ref",r)&&L[where("ref",r)[0]].find(o=>o.r==r).l)};
+const FT={exemple:r=>"Exemple : "+T(D.ex[r].t),methode:r=>`Méthode M${D.me[r].m} : ${T(D.me[r].t)}`,preuve:r=>X[r]?`Preuve : ${nom(r)} (${T(X[r].t)})`:"Preuve : "+T(D.pr[r].t),ref:r=>nom(r)};
+const item=(k,r)=>{const o=ouv.has(k+r);return`<details class="it" id="it-${k}-${r}" ${op(k+r)} data-lz="it:${k}:${r}"><summary>${FT[k](r)}</summary>${o?FI[k](r)+`<p>${co(k,r)}</p>`:""}</details>`};
+// Listes rangées par partie, avec un filtre
+let lp="Toutes";
+const pills=(at,v,tout)=>`<div class="parts" role="group" aria-label="Partie">${["Toutes",...D.toc.map(p=>p.n)].map(x=>`<button data-${at}="${x}" aria-pressed="${x==v}">${x=="Toutes"?tout:x}</button>`).join("")}</div>`;
+const liste=(k,o)=>{const a=Object.values(o);return pills("lp",lp,"Tout le cours")+D.toc.filter(p=>lp=="Toutes"||p.n==lp).map(p=>{const q=a.filter(c=>c.p==p.n);return`<h3 class="ssec">${p.n}. ${T(p.t)}</h3>`+(q.map(c=>item(k,c.r)).join("")||later("Rien dans cette partie."))}).join("")};
 function cours(){const P=D.toc.find(p=>p.n==part);
-const tabs=`<div class="tabs s" data-g="s">${D.toc.map(p=>`<button data-part="${p.n}" aria-current="${p.n==part}">${p.n}</button>`).join("")}</div><div id="part"><h2>${part}. ${T(P.t)}</h2>`;
-if(!Lk.some(k=>K2(k)[0]==part))return tabs+P.s.map((s,i)=>`<div class="off"><span>${"ABC"[i]}. ${T(s)}</span><small>à venir</small></div>`).join("")+"</div>";
-const body=L[part+sub]?L[part+sub].map(el).join("")+later("La suite de cette sous-section n'est pas encore faite."):later("Cette sous-section n'est pas encore faite.");
-return tabs+`<div class="tabs" data-g="p${part}">${P.s.map((s,i)=>`<button data-sub="${"ABC"[i]}" aria-current="${"ABC"[i]==sub}">${"ABC"[i]}. ${T(s)}</button>`).join("")}</div><div id="corps">`+body+pn()+"</div></div>"}
+const tabs=`<div class="tabs s" data-g="s">${D.toc.map(p=>`<button data-part="${p.n}" aria-current="${p.n==part}">${p.n}</button>`).join("")}</div><div id="part"><h2>${part}. ${T(P.t)}</h2>${P.i?`<p class="libre">${T(P.i)}</p>`:""}`;
+const body=(L[part+sub]||[]).map(el).join("");
+return tabs+`<div class="tabs" data-g="p${part}">${P.s.map((s,i)=>`<button data-sub="${"ABCDEF"[i]}" aria-current="${"ABCDEF"[i]==sub}">${"ABCDEF"[i]}. ${T(s)}</button>`).join("")}</div><div id="corps">`+body+pn()+"</div></div>"}
 const pn=()=>{const i=Lk.indexOf(part+sub),b=(k,t)=>k?`<button data-pg="${k}">${t.replace("%",K2(k).join("."))}</button>`:"<span></span>";return i<0?"":`<div class="pn">${b(Lk[i-1],"← %")}${b(Lk[i+1],"% →")}</div>`}
 const deckv=()=>ordre(pick()).slice(0,nbv).map(c=>`<div class="mini tex"><div class="row" style="justify-content:space-between"><small>${c.d}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>${face(c)}<button data-one="${c.id}">Ouvrir cette carte</button></div>`).join("")+(pick().length>nbv?`<button id="plus">Voir plus de cartes</button>`:"");
-const V={vue:()=>`<label for="rech"><b>Rechercher dans le cours</b></label><input id="rech" type="search" placeholder="degré, intégrité, produit…" style="width:100%;margin:6px 0 4px"><div id="res" style="margin-bottom:22px"></div>${D.toc.map(p=>`<button class="course" data-part="${p.n}" style="padding:11px 16px"><b>${p.n}.</b> ${T(p.t)} <small>(${p.c} énoncés)</small></button>`).join("")}<p class="mut">Au total : 129 énoncés, 86 preuves, 68 exemples et 23 méthodes.</p>`,cours,
-methodes:()=>`<h2>Méthodes</h2>${item("methode","R41")}${later("M2 à M23 seront ajoutées avec leur partie.")}`,
-exercices:()=>`<h2>Exemples corrigés</h2>${Object.keys(D.ex).map(r=>item("exemple",r)).join("")}<h2>Mes exercices</h2>${later("Vide pour l'instant : envoie-moi une photo, un PDF ou un fichier LaTeX et je les ajouterai ici.")}`,
-demos:()=>`<h2>Démonstrations</h2>${Object.keys(D.pr).map(r=>item("preuve",r)).join("")}`,
-cartes:()=>`<h2>Flashcards</h2><div class="parts" role="group" aria-label="Que veux-tu revoir ?">${["Toutes",...D.toc.map(p=>p.n)].map(x=>`<button data-fp="${x}" aria-pressed="${x==fpt}">${x=="Toutes"?"Tout le cours":x}</button>`).join("")}</div><div class="row"><label>Paquet<br><select id="fd">${["Tous","Cours","Remarques","Preuves","Exemples","Méthodes","Exercices"].map(x=>`<option ${x==deck?"selected":""}>${x}</option>`).join("")}</select></label><label>Couleur<br><select id="fc">${[["toutes","Toutes"],["r","Rouges"],["o","Orange"],["v","Vertes"],["g","Jamais vues"],["h","Avec indice"]].map(([k,t])=>`<option value="${k}" ${k==col?"selected":""}>${t}</option>`).join("")}</select></label></div>
+const V={vue:()=>`<label for="rech"><b>Rechercher dans le cours</b></label><input id="rech" type="search" placeholder="degré, intégrité, produit…" style="width:100%;margin:6px 0 4px"><div id="res" style="margin-bottom:22px"></div>${D.toc.map(p=>`<button class="course" data-part="${p.n}" style="padding:11px 16px"><b>${p.n}.</b> ${T(p.t)} <small>(${p.c} énoncés)</small>${bar(C.filter(c=>c.p==p.n))}</button>`).join("")}<p class="mut">Au total : 129 énoncés, 86 preuves, 68 exemples et 23 méthodes.</p>`,cours,
+methodes:()=>`<h2>Méthodes</h2>${liste("methode",D.me)}`,
+exercices:()=>`<h2>Exemples corrigés</h2>${liste("exemple",D.ex)}<h2>Mes exercices</h2>${later("Vide pour l'instant : envoie-moi une photo, un PDF ou un fichier LaTeX et je les ajouterai ici.")}`,
+demos:()=>`<h2>Démonstrations</h2>${liste("preuve",D.pr)}`,
+cartes:()=>`<h2>Flashcards</h2>${pills("fp",fpt,"Tout le cours")}<div class="row"><label>Paquet<br><select id="fd">${["Tous","Cours","Remarques","Preuves","Exemples","Méthodes","Exercices"].map(x=>`<option ${x==deck?"selected":""}>${x}</option>`).join("")}</select></label><label>Couleur<br><select id="fc">${[["toutes","Toutes"],["r","Rouges"],["o","Orange"],["v","Vertes"],["g","Jamais vues"],["h","Avec indice"]].map(([k,t])=>`<option value="${k}" ${k==col?"selected":""}>${t}</option>`).join("")}</select></label></div>
 <p id="nb"></p><div class="row"><button class="p" data-start="0" id="st">Ouvrir le paquet</button><button data-start="1">Réviser maintenant</button></div><p class="mut">« Ouvrir le paquet » fait défiler ces cartes dans l'ordre du cours. « Réviser maintenant » choisit celles à revoir aujourd'hui.</p><details class="it" ${op("liste")}><summary>Choisir une carte dans la liste</summary><div class="deck" id="deck">${deckv()}</div></details><section style="margin-top:30px"><h3>Ma progression</h3>${bar(C)}<p>Elle s'enregistre toute seule dans ce navigateur. Pour la passer du téléphone à l'iPad : Exporter ici, puis Importer là-bas.</p><div class="row"><button id="exp">Exporter</button><button id="imp">Importer</button><input type="file" id="impf" accept="application/json,.json" hidden><span id="sauv" role="status"></span></div></section>`};
 const pick=()=>C.filter(c=>(fpt=="Toutes"||c.p==fpt)&&(deck=="Tous"||c.d==deck)&&(col=="toutes"||(col=="h"?st[c.id]?.h:lv(c)==col)));
 // Ordre du cours : l'énoncé, ses remarques, sa preuve, ses exemples, ses méthodes
@@ -281,7 +291,7 @@ if(ses.i>=ses.q.length){const a=[...ses.seen.keys()],n=cnt(a),w=a.filter(c=>lv(c
 return`<main class="in"><h2>${a.length?"Bilan de la séance":"Rien à revoir aujourd'hui"}</h2>${a.length?`<div class="kpi">${["v","o","r"].map(k=>`<div style="border-color:var(--${k})"><b>${n[k]}</b>${LN[k]}</div>`).join("")}</div><h3>À retravailler</h3>${w.map(c=>`<div class="off" style="color:inherit"><span>${T(c.t)} <small>${c.d}</small></span><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>`).join("")||"<p>Aucun point faible.</p>"}`:"<p>Tu peux lancer une séance libre depuis l'onglet Flashcards.</p>"}<p class="row">${go("vue","Vue d'ensemble")}${go("cartes","Flashcards")}</p></main>`}
 const c=ses.q[ses.i],s=c.steps,all=!s||ses.s>=s.length,n=lv(c)=="v"?st[c.id].n:0;
 const dn=ses.done[ses.i];
-const verso=()=>`${s?`<p class="tp"><b>Preuve</b></p>`+s.slice(0,ses.s).map(x=>`<div>${T(x)}</div>`).join("<br>")+(all?"":`<p><button id="more" class="p">Étape suivante (${ses.s} sur ${s.length})</button></p>`):c.b()}<div class="row vl">${c.d=="Cours"&&c.pr?`<button id="topr">Voir la preuve</button>`:""}${(()=>{const[u,a]=c.d=="Preuves"?[c.r,"p"+c.r]:c.d=="Cours"?[c.r,c.r]:c.d=="Remarques"?[c.r+"e",c.r+"e"]:c.d=="Exemples"?["","x"+c.r.slice(1)]:["","m"+c.r.slice(1)];return all&&(c.d=="Preuves"?G[u]:has(u,a))?`<details class="expl" ${op("k"+c.id)}><summary>Explication</summary>${deux(u,a)}</details>`:""})()}${c.d!="Cours"&&(X[c.r]||c.o.on)?`<button data-to="ref:${X[c.r]?c.r:c.o.on}">Voir la notion</button>`:""}</div>`;
+const verso=()=>`${s?`<p class="tp"><b>Preuve</b></p>`+s.slice(0,ses.s).map(x=>`<div>${T(x)}</div>`).join("<br>")+(all?"":`<p><button id="more" class="p">Étape suivante (${ses.s} sur ${s.length})</button></p>`):c.b()}<div class="row vl">${c.d=="Cours"&&c.pr?`<button id="topr">Voir la preuve</button>`:""}${(()=>{const[u,a]=c.d=="Preuves"?[c.r,"p"+c.r]:c.d=="Cours"?[c.r,c.r]:c.d=="Remarques"?[c.r+"e",c.r+"e"]:c.d=="Exemples"?["","x"+c.r.slice(1)]:["","m"+c.r.slice(1)];return all?expl("k"+c.id,c.d=="Preuves"&&!G[u]?"":u,a):""})()}${c.d!="Cours"&&(X[c.r]||c.o.on)?`<button data-to="ref:${X[c.r]?c.r:c.o.on}">Voir la notion</button>`:""}</div>`;
 return`<main class="in lect"><div class="row ltop"><button data-go="cartes" aria-label="Fermer le lecteur">✕ Fermer</button><small>${ses.i+1} sur ${ses.q.length}, partie ${c.p}</small><span class="pill ${lv(c)}">${LN[lv(c)]}</span></div>
 <div class="dots"><i style="width:${100*(ses.i+1)/ses.q.length}%"></i></div>
 <div class="scene"><button data-m="-1" aria-label="Carte précédente" ${ses.i?"":"disabled"}><span>${FL("M15 5l-7 7 7 7")}</span></button><div class="pose"><div class="card tex" id="carte" tabindex="0" role="button" aria-label="Carte, appuyer pour la retourner">${ses.flip?verso():face(c)+(ses.h?`<p class="ind1 ${ses.neuf?"new":""}"><i>Indice.</i> ${T(c.h)}</p>`:c.h?'<button id="hint">Un indice</button>':"")}</div></div><button data-m="1" aria-label="Carte suivante"><span>${FL("M9 5l7 7-7 7")}</span></button></div>
@@ -360,7 +370,7 @@ const net=()=>Object.values(G1.g||{}).forEach(g=>g.remove());if(calme()||!dx)ret
 document.addEventListener("touchend",()=>lacher(1),{passive:true});document.addEventListener("touchcancel",()=>lacher(0),{passive:true});
 // ---- Tout ce qui se déplie s'ouvre et se referme en douceur ----
 document.addEventListener("click",e=>{const s=e.target.closest("summary"),t=s?.parentNode;if(!s||calme()||e.defaultPrevented)return;e.preventDefault();
-const h0=t.getBoundingClientRect().height,ouvre=!t.open||t.classList.contains("ferme");t.__a?.cancel();t.classList.remove("ferme");
+remplir(t);const h0=t.getBoundingClientRect().height,ouvre=!t.open||t.classList.contains("ferme");t.__a?.cancel();t.classList.remove("ferme");
 t.open=false;const hf=t.getBoundingClientRect().height;t.open=true;const ho=t.getBoundingClientRect().height,h1=ouvre?ho:hf;if(!ouvre)t.classList.add("ferme");
 const ms=Math.min(460,Math.max(240,200+Math.abs(h1-h0)*.35));t.style.overflow="clip";
 const an=t.__a=t.animate([{height:h0+"px"},{height:h1+"px"}],{duration:ms,easing:DOUX});
@@ -380,8 +390,8 @@ function drawF(){const d=$("#fiche"),[k,r,y]=FS[FS.length-1],h=back0.slice(1);d.
 function closeF(keep){const d=$("#fiche");if(!ouverte())return;halt();FS.length=0;if(calme())finF();else{d.classList.add("ferme");clearTimeout(finF.t);finF.t=setTimeout(finF,280)}document.querySelectorAll("#app [data-an]").forEach(b=>show(b.dataset.an,pos[b.dataset.an]||0));if(location.hash=="#fiche"){if(keep)history.replaceState(null,"",back0||"#vue");else history.back()}}
 function count(){const n=$("#nb");if(n){const k=pick().length;n.textContent=k?k+" cartes dans cette sélection":"Aucune carte dans cette sélection";$("#st").disabled=!k;const li=lu[setk()],ix=ordre(pick()).findIndex(c=>c.id==li);$("#st").textContent=ix>0?`Reprendre à la carte ${ix+1}`:"Ouvrir le paquet";$("#deck").innerHTML=deckv()}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.go){if(location.hash=="#"+d.go)scrollTo(0,0);else open(d.go)}else if(d.co)toCo(d.co);else if(d.pg){[part,sub]=K2(d.pg);mem[key("cours")]=0;open("cours")}else if(b.id=="fx")closeF();else if(b.id=="fp"){FS.pop();sensF=-1;drawF()}else if(d.start)start(d.start=="1");else if(d.one)start(0,d.one);else if(d.a)ctl(b.closest("[data-an]").dataset.an,+d.a);else if(d.w||d.to){}else if(d.part){part=d.part;const k=Lk.filter(k=>K2(k)[0]==part);if(!k.includes(part+sub))sub=k[0]?.slice(-1)||"A";open("cours")}else if(d.sub){sub=d.sub;draw()}else if(d.r)rate(d.r);
-else if(b.id=="hint"){ses.h=ses.neuf=true;ses.dir=0;draw();ses.neuf=false}else if(d.fp){fpt=d.fp;document.querySelectorAll("[data-fp]").forEach(x=>x.setAttribute("aria-pressed",x==b));count()}else if(d.m)move(+d.m);else if(b.id=="more"){ses.s++;ses.dir=0;draw()}
+if(d.go){if(location.hash=="#"+d.go)scrollTo(0,0);else open(d.go)}else if(d.co)toCo(d.co);else if(d.pg){[part,sub]=K2(d.pg);mem[key("cours")]=0;open("cours")}else if(b.id=="fx")closeF();else if(b.id=="fp"){FS.pop();sensF=-1;drawF()}else if(d.start)start(d.start=="1");else if(d.one)start(0,d.one);else if(d.a)ctl(b.closest("[data-an]").dataset.an,+d.a);else if(d.w||d.to){}else if(d.part){if(d.part!=part)sub="A";part=d.part;open("cours")}else if(d.sub){sub=d.sub;draw()}else if(d.r)rate(d.r);
+else if(b.id=="hint"){ses.h=ses.neuf=true;ses.dir=0;draw();ses.neuf=false}else if(d.lp){lp=d.lp;draw()}else if(d.fp){fpt=d.fp;document.querySelectorAll("[data-fp]").forEach(x=>x.setAttribute("aria-pressed",x==b));count()}else if(d.m)move(+d.m);else if(b.id=="more"){ses.s++;ses.dir=0;draw()}
 else if(b.id=="topr")fiche("preuve",ses.q[ses.i].r)
 else if(b.id=="plus"){nbv+=24;count()}else if(b.id=="exp")exporter();else if(b.id=="imp")$("#impf").click()
 });

@@ -57,11 +57,12 @@ Elle envoie une photo, un PDF ou du LaTeX : range-le dans `cours/<dossier>/mes-e
 Sobre. Pas de jaune, pas de dorure, pas de bandeau « En construction » (une petite phrase grise à l'endroit qui manque suffit). Mode clair ou sombre selon l'appareil. Tout s'ouvre, se ferme et se succède avec une transition douce. Pensé pour le téléphone et l'iPad.
 
 ## Technique
-- Modèle : `systeme/outils/revisions/`. `modele.html` (la page), `polynomes.js` (explications et animations), `construire_polynomes.py` (lit le LaTeX et écrit `systeme/site/revisions/polynomes/index.html`). Ne modifie jamais ce dernier à la main.
-- Ces fichiers sont encore propres à Polynômes. **Au premier autre cours**, sépare le commun (page, lecteur, transitions, lecture du LaTeX) de ce qui est propre au cours (un dossier par cours, un fichier par partie). Polynômes doit garder le même rendu et les mêmes identifiants de cartes.
+- Modèle : `systeme/outils/revisions/`. `modele.html` (la page), `polynomes/0.js` (outils d'animation : `divi` division posée, `horner`, `cb` courbes, `plan` plan complexe, `tl` tableaux, `fa` étapes en ligne ; et les fonctions `COURS`, `EXEMPLES`, `METHODES`), `polynomes/1.js` à `8.js` (les explications, une partie par fichier), `polynomes/9.js` (figures), `construire_polynomes.py` (lit tout le LaTeX et écrit `systeme/site/revisions/polynomes/index.html`). Ne modifie jamais ce dernier à la main.
+- Énoncés, remarques, preuves, exemples, méthodes et renvois viennent tout seuls du LaTeX : on n'écrit que les explications, indices et questions. Pour citer un énoncé, écris `théorème~\ref{e:R37}`, jamais un numéro à la main.
+- **Au premier autre cours**, rends commun ce qui l'est (`modele.html`, `0.js`, le script) sans changer le rendu ni les identifiants de cartes de Polynômes, et donne au nouveau cours son dossier, avec un fichier par partie.
 - Un cours apparaît dans la boîte quand son titre est dans `systeme/site/revisions/cours.json` : `"Titre du livre": "dossier"`. Le livre lui-même arrive tout seul avec son PDF dans `bibliotheque/`.
 - Site statique, chemins relatifs, aucune étape pour elle. `python3 systeme/outils/construire_catalogue.py _site` fabrique le site ; GitHub le publie à chaque envoi sur `main`.
-- Contrôles (Playwright), à lancer sur le site fabriqué : `controles/navigation.js 390`, `cartes.js 390` et `gestes.js`, avec `PAGE=<adresse de la page>`. Ils visent Polynômes : adapte-les au cours.
+- Contrôles (Playwright), à lancer sur le site fabriqué : `controles/contenu.js` (formules en erreur, et liste de ce qui n'a pas encore d'explication, d'indice ou de question), `navigation.js 390`, `cartes.js 390` et `gestes.js`, avec `PAGE=<adresse de la page>`. Ils visent Polynômes : adapte-les au cours.
 
 ## Où en est Polynômes
-La page, les flashcards (375, tout le chapitre) et les transitions sont faites. Le contenu ne l'est pas : seulement le début de I.A et de I.B, et des extraits de III.C et IV.B. La plupart des cartes n'ont encore ni indice ni explication. Mets ces lignes à jour à chaque partie finie.
+Complet : 8 parties, 129 énoncés, 69 remarques, 86 preuves, 68 exemples, 23 méthodes, tous expliqués, et 375 cartes. C'est le modèle à suivre pour les autres cours. Il n'y a pas encore d'exercices à elle.
