@@ -13,7 +13,7 @@ Rien à installer, et le site est en lecture seule.
 | **En ligne** | 8 cours (792 pages) : 7 d'algèbre et 1 de géométrie ; les autres chapitres suivront |
 | **Sources** | Mes cours, complétés par des recherches en bibliothèque et sur internet |
 | **Outils** | LaTeX, Python, GitHub, Claude (projets et Claude Code) |
-| **Niveau** | Programme PTSI-PT, avec des compléments utiles en L1, L2 et L3 |
+| **Niveau** | Programme PTSI-PT et MPSI-MP, avec des compléments utiles en L1, L2 et L3 |
 
 ## Ma démarche
 
