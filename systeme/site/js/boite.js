@@ -200,18 +200,11 @@ export class Boite {
     pose(pave(E, HC, P + f), [dedans, peau('couvercle', P, HC), bord, bord, bord, bord], -L / 2 + E / 2 - f / 2, HC / 2, z0, c);
     pose(pave(L + f, E, P + f), [bord, bord, peau('dessus', L, P), papier(false), bord, bord], 0, HC - E / 2, z0, c);
 
-    // le laiton : porte-étiquette, fermoir, coins
-    const laiton = makeSkin({ color: 0xeef2fb, rough: 0.4, gloss: 0.9, metal: 0.25 });
-    const [ew, eh] = [8.6, 2.7];
+    // une étiquette et un petit fermoir, rien d'autre
+    const metal = makeSkin({ color: 0xeef2fb, rough: 0.4, gloss: 0.9, metal: 0.25 });
+    const [ew, eh] = [7.4, 2.1];
     const devant = P / 2 + 0.02;
-    for (const s of [-1, 1]) {
-      pose(pave(ew + 0.5, 0.3, 0.26, 0.09), laiton, 0, HB / 2 + (s * eh) / 2, devant + 0.06);
-      pose(pave(0.3, eh + 0.3, 0.26, 0.09), laiton, (s * ew) / 2, HB / 2, devant + 0.06);
-      const vis = pose(new THREE.SphereGeometry(0.2, 14, 10), laiton, s * (ew / 2 + 0.42), HB / 2, devant + 0.04);
-      vis.scale.z = 0.6;
-    }
-    this.fermoir = pose(pave(1.5, 1.5, 0.3, 0.12), laiton, 0, 0.35, z0 + P / 2 + f / 2 + 0.12, c);
-    pose(new THREE.SphereGeometry(0.34, 18, 12), laiton, 0, -0.1, z0 + P / 2 + f / 2 + 0.32, c);
+    this.fermoir = pose(pave(1.3, 0.62, 0.24, 0.1), metal, 0, 0.1, z0 + P / 2 + f / 2 + 0.1, c);
     this.etiquette = makeSkin({ rough: 0.9, gloss: 0.25 });
     const et = pose(new THREE.PlaneGeometry(ew, eh), this.etiquette, 0, HB / 2, devant + 0.02);
     et.renderOrder = 1;
@@ -262,13 +255,13 @@ export class Boite {
 
   async ecrire() {
     await document.fonts.load('400 40px "Folio Caps"').catch(() => {});
-    this.etiquette.uniforms.art.value = toile(860, 270, (x, w, h) => {
+    this.etiquette.uniforms.art.value = toile(860, 244, (x, w, h) => {
       x.fillStyle = '#ffffff';
       x.fillRect(0, 0, w, h);
       x.fillStyle = '#1d1b1a';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
-      x.font = '400 122px "Folio Caps", "Folio Serif", serif';
+      x.font = '400 112px "Folio Caps", "Folio Serif", serif';
       if ('letterSpacing' in x) x.letterSpacing = '9px';
       x.fillText('RÉVISIONS', w / 2 + 4, h / 2 + 6);
     });

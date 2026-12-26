@@ -805,53 +805,12 @@ export function coverArt(meta, look, W, H, aniso, res = 72) {
 }
 
 // ------------------------------------------------------------------ la boîte des révisions
-/** Une face de la boîte (W × H cm), dorée comme les livres. part : 'devant' | 'couvercle' | 'dessus' | 'cote'. */
+/** Une face de la boîte (W × H cm) : la toile nue, et un seul filet blanc au bas du couvercle. */
 export function boiteArt(part, look, W, H, aniso, res = 72) {
   const x = sheet(W, H, Math.min(res, 1024 / W));
-  const cadre = (d, w) => {
-    x.lineWidth = w;
-    x.lineJoin = 'miter';
-    x.strokeRect(d, d, W - 2 * d, H - 2 * d);
-  };
-  coat(x, BLIND);
-  if (part !== 'couvercle') cadre(0.42, 0.06);
-  coat(x, FOIL);
   if (part === 'couvercle') {
-    // deux filets courent le long du bord, une frise de losanges entre eux
-    for (const y of [0.6, H - 0.55]) x.fillRect(0, y, W, 0.05);
-    const n = Math.round(W / 0.8);
-    for (let i = 0; i < n; i++) {
-      const px = ((i + 0.5) * W) / n;
-      const r = 0.2;
-      x.beginPath();
-      for (const [a, b] of [[0, -r], [r, 0], [0, r], [-r, 0]]) x.lineTo(px + a, H / 2 + b);
-      x.closePath();
-      x.fill();
-    }
-  } else {
-    cadre(0.72, 0.045);
-    cadre(0.88, 0.02);
-    for (const cx of [0.72, W - 0.72])
-      for (const cy of [0.72, H - 0.72]) {
-        x.save();
-        x.translate(cx, cy);
-        rosette(x, 0.34, false);
-        x.restore();
-      }
+    coat(x, FOIL);
+    x.fillRect(0, H - 0.5, W, 0.045);
   }
-  if (part === 'dessus') {
-    x.save();
-    x.translate(W / 2, H / 2);
-    dieOf(look).draw(x, Math.min(W, H) * 0.3, true);
-    x.restore();
-  }
-  if (part === 'devant')
-    // (le porte-étiquette de laiton est posé au milieu)
-    for (const s of [-1, 1]) {
-      x.save();
-      x.translate(W / 2 + s * W * 0.375, H / 2);
-      dieOf(look).draw(x, 0.95, false);
-      x.restore();
-    }
   return stamped(x, { cloth: look.cloth, foil: BLANC }, aniso);
 }

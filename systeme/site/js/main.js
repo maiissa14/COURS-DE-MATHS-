@@ -105,12 +105,14 @@ class App {
     this.livingWear = loadLivingWear(); // books wear as you read them (an option in Settings)
     this.strongThrough = loadStrongThrough(); // the other side's print shows more than it would (another)
     this.handledCache = new WeakMap();
-    this.mur = WALLS.some((w) => w.key === pref('theme', 'auto')) ? pref('theme', 'auto') : 'auto';
+    // (sous l'ancienne clé « theme » restaient des choix d'avant le mode automatique : on n'en tient pas compte)
+    this.mur = WALLS.some((w) => w.key === pref('mur', 'auto')) ? pref('mur', 'auto') : 'auto';
     this.theme = murDe(this.mur);
-    quandAppareilChange(() => {
-      if (this.mur !== 'auto') return;
-      this.setWall('auto');
-    });
+    // l'appareil passe en clair ou en sombre : le site suit, même si le changement a eu lieu pendant qu'on était ailleurs
+    const suivre = () => this.lighting && this.mur === 'auto' && murDe('auto') !== this.theme && this.setWall('auto');
+    quandAppareilChange(suivre);
+    for (const quand of ['focus', 'pageshow']) window.addEventListener(quand, suivre);
+    document.addEventListener('visibilitychange', suivre);
     this.lumiereChoisie = pref('lumiere', '0') === '1';
     this.dirty = 3;
     this.lastT = performance.now() / 1000;
@@ -823,9 +825,15 @@ class App {
 
   /** The wall: plaster ('light'), black ('dark'), or the colour of the book you are at ('color'). */
   setWall(theme) {
+    const avant = this.theme;
     this.mur = theme;
     this.theme = murDe(theme);
-    setPref('theme', theme);
+    setPref('mur', theme);
+    if (this.theme !== avant) {
+      // une lampe choisie vaut pour le fond d'alors, pas pour le suivant
+      this.lumiereChoisie = false;
+      setPref('lumiere', '0');
+    }
     const e = this.shelf.entries[this.shelf.selected];
     this.setTheme(this.reader.isOpen ? this.reader.entry.look : e && e.look);
     this.shelf.setPlank(this.plank, this.theme === 'dark');
