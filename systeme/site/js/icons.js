@@ -10,6 +10,7 @@ const BOOK = 'M12 20c-2.3-1.4-5-1.7-8.2-1.2v-8.6c3.2-.5 5.9-.2 8.2 1.2 2.3-1.4 5
 export const ICON = {
   // the library
   index: svg(`<path d="M9.2 6.4h11M9.2 12h11M9.2 17.6h11"/>${dot(4.8, 6.4)}${dot(4.8, 12)}${dot(4.8, 17.6)}`),
+  boite: svg('<path d="M4 10.4h16v9H4zM5.4 10.2V6.6h13.2v3.6M7.6 6.4V4h8.8v2.4M9.6 13.6h4.8v2.4H9.6z"/>'),
   arrange: svg('<path d="M8 19.2V5M4.2 8.8 8 5l3.8 3.8M16 4.8V19M12.2 15.2 16 19l3.8-3.8"/>'),
   plus: svg('<path d="M12 4.8v14.4M4.8 12h14.4"/>'),
   file: svg('<path d="M6.3 3.6h7.4L18 7.9v12.5H6.3zM13.5 3.8V8.2h4.3"/>'),
