@@ -76,6 +76,8 @@ Tous les éléments ont une explication, mais son contenu dépend de ce qui aide
 ## Ce que l'utilisatrice a déjà refusé
 Ne le réintroduis pas : flashcards dans le cours ; explications voyantes, jaunes ou encadrées ; doré ; bandeau « En construction » ; « Pourquoi ? » à chaque ligne ; explication réduite à un exemple chiffré ; interactif sans intérêt ; question au recto d'une carte de cours (seulement le numéro et le nom) ; boutons en bas du lecteur autres que Bon, Bof, Mauvais ; changements sans transition ; vérification du cours à sa place.
 
+La page commune contient déjà tout ça pour chaque cours, sans rien faire : lecteur, clavier, Exporter, Importer et « Réinitialiser la progression » (le cours ou une partie). Ne le recode pas.
+
 Ce qu'elle demande : revenir en un coup à l'endroit où elle était, beaucoup de détail dans les calculs, des animations utiles, tout utilisable au doigt et au clavier, clair et sombre selon l'appareil.
 
 ## Ses exercices
