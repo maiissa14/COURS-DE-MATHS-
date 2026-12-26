@@ -1902,14 +1902,14 @@ const voulu=k=>{const z=seuil(),m=mem[k]||0;return z&&scrollY>=z-1?Math.max(m,z)
 const onglets=h=>`<h1>${D.titre}</h1><div class="tabs m" data-g="m">${TB.map(([k,t])=>`<button data-go="${k}" aria-current="${k==h}">${t}</button>`).join("")}</div>`;
 function draw(){let h=location.hash.slice(1)||"vue",a=$("#app");if(h=="fiche"||(!V[h]&&h!="seance"))h="vue";halt();
 if(V[h])tab=h;
-const A=avant,N={h,part,sub,c:h=="seance"&&ses?ses.i:-1,q:ses},s0=scrollY,x=elan,sy=V[h]?voulu(key(h)):mem[key(h)]||0,foc=document.activeElement?.matches(":focus-visible")&&document.activeElement.dataset.m;elan=0;avant=N;
+const A=avant,N={h,part,sub,c:h=="seance"&&ses?ses.i:-1,q:ses},s0=scrollY,x=elan,sy=V[h]?voulu(key(h)):mem[key(h)]||0,foc=repere();elan=0;avant=N;
 // qu'est-ce qui change, et de quel côté ?
 let qui=null,d=0;if(A){if(V[h]&&V[A.h]){if(h!=A.h){qui=".pan";d=Math.sign(rang(h)-rang(A.h))}else if(h=="cours"){const r=k=>PN.indexOf(k);if(part!=A.part){qui="#part";d=Math.sign(r(part)-r(A.part))}else if(sub!=A.sub){qui="#corps";d=sub>A.sub?1:-1}}}
 else if(h=="seance"&&A.h=="seance"&&A.q==ses&&ses&&N.c!=A.c&&$("#carte")){qui="#carte";d=Math.sign(N.c-A.c)}else if(h!=A.h)qui="page"}
 const old=qui&&!calme()?qui=="page"?a.firstElementChild:$(qui):null;const bo=qui=="#carte"&&old?old.getBoundingClientRect():null;old?.remove();
 a.innerHTML=h=="seance"?seance():V[h]?`<main class="in glis">${onglets(tab)}<div class="pan">${V[tab]()}</div></main>`:"";count();trait();
 cur=key(h);scrollTo(0,sy);if(aim){const e=document.getElementById(aim);aim=null;if(e){e.scrollIntoView();e.classList.add("hit")}}
-if(foc)$(`[data-m="${foc}"]`)?.focus({preventScroll:true});
+reprendre(foc);
 if(!A&&!calme())a.animate([{opacity:0},{opacity:1}],{duration:260});
 if(!old)return;
 if(qui=="#carte")carteVole(old,bo,d,x);
@@ -1968,10 +1968,29 @@ document.addEventListener("change",e=>{if(e.target.id=="fd")deck=e.target.value;
 document.addEventListener("click",e=>{if(e.target.id=="fiche")return closeF();const t=e.target.closest("[data-to],[data-ref],[data-w]");if(!t)return;const d=t.dataset;
 if(d.ref)fiche("ref",d.ref);else if(d.to)fiche(...d.to.split(":"));
 else if(d.d){const o=t.parentNode.querySelector("output"),w=W[d.w].v[d.k];wset(d.w,d.k,+d.i,w[d.i]+ +d.d);o.textContent=w[d.i]}});
-document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset?.ref)fiche('ref',e.target.dataset.ref)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches?.("a.rf")){e.preventDefault();e.target.click()}});
 document.addEventListener("input",e=>{const d=e.target.dataset;if(d.w){wset(d.w,"x",+d.i,+e.target.value);e.target.parentNode.querySelector("b").textContent=e.target.value}});
 document.addEventListener("click",e=>{if(e.target.closest("#carte")&&!e.target.closest("button,a,summary,input,.expl")&&!String(getSelection()))flip()});
 // ---- Au clavier ----
+// ↑ ↓ passent d'une rangée à l'autre, ← → se déplacent dans la rangée, Entrée appuie
+const zone=()=>ouverte()?$("#fiche"):document;
+const montre=e=>{if(!e.offsetParent&&!e.closest("dialog"))return false;if(e.closest(".voile,.scene>button,dialog:not([open])")||e.closest(".st>div:not(.on)"))return false;for(let d=e.closest("details");d;d=d.parentElement?.closest("details"))if(!d.open&&!(e.tagName=="SUMMARY"&&e.parentNode==d))return false;return true};
+const cibles=()=>[...zone().querySelectorAll("button:not(:disabled),summary,a[href],a.rf,select,input:not([type=file])")].filter(montre);
+const rangee=e=>e.closest(".tabs,.chips,.parts,.an>.row,.pn,.row,.ltop,#fiche>header")||e;
+const active=()=>{const a=document.activeElement;return a&&a!=document.body&&a.matches("button,summary,a,select,input")&&montre(a)?a:null};
+const doux=y=>scrollBoite().scrollBy({top:y,behavior:calme()?"auto":"smooth"}),scrollBoite=()=>ouverte()?$("#fiche"):window;
+function viser(e){e.focus({preventScroll:true});const b=e.getBoundingClientRect(),h=innerHeight-(ses&&location.hash=="#seance"?110:60);if(e.closest(".tabs.m,.lbar,.ltop,#fiche>header"))return;if(b.top<90)doux(b.top-140);else if(b.bottom>h)doux(b.bottom-h+60)}
+function verticale(d){const l=cibles(),a=active(),b=a?.getBoundingClientRect(),vue=a&&(a.closest(".tabs.m,.lbar,.ltop")||b.bottom>0&&b.top<innerHeight),R=vue?rangee(a):null;
+let c;if(vue){const i=l.indexOf(a);c=(d>0?l.slice(i+1):l.slice(0,i).reverse()).find(e=>rangee(e)!=R)}else c=d>0?l.find(e=>!e.closest(".tabs.m,nav.top,#fiche>header")&&e.getBoundingClientRect().top>60):[...l].reverse().find(e=>e.getBoundingClientRect().bottom<innerHeight-40);
+if(!c)return doux(d*innerHeight*.45);
+const g=rangee(c),x=g==c?c:g.querySelector("[aria-current=true],[aria-pressed=true]")||l.find(e=>rangee(e)==g),t=x.getBoundingClientRect(),fixe=x.closest(".tabs.m,.lbar,.ltop,#fiche>header");
+// trop loin : on fait d'abord défiler le texte, pour pouvoir le lire
+if(!fixe&&(d>0?t.top>innerHeight*1.15:t.bottom<-innerHeight*.15))return doux(d*innerHeight*.45);
+viser(x)}
+function horizontale(d){const a=active();if(!a)return false;const g=rangee(a);if(g==a)return false;const l=cibles().filter(e=>rangee(e)==g);if(l.length<2)return false;const n=l[l.indexOf(a)+d];if(n){viser(n);n.scrollIntoView({block:"nearest",inline:"center"})}return true}
+// Après un changement de page, le clavier reste sur le même bouton
+function repere(){const a=active();if(!a||!a.matches(":focus-visible")||!a.closest("#app"))return null;if(a.closest(".tabs.m"))return{q:".tabs.m [aria-current=true]",i:0};let q;if(a.id)q="#"+a.id;else if(a.tagName=="SUMMARY"&&a.parentNode.dataset.x)q=`[data-x="${a.parentNode.dataset.x}"]>summary`;else{const k=["m","go","part","sub","fp","lp","start","to","a","r"].find(k=>a.dataset[k]!==undefined);if(!k)return{q:".tabs [data-sub][aria-current=true],.tabs.m [aria-current=true]",i:0};q=`[data-${k}="${a.dataset[k]}"]`}return{q,i:[...$("#app").querySelectorAll(q)].indexOf(a)}}
+function reprendre(f){if(!f)return;const l=[...$("#app").querySelectorAll(f.q)].filter(montre);(l[f.i]||l[0]||$(".tabs.m [aria-current=true]"))?.focus({preventScroll:true})}
 const visible=e=>{const r=e.getBoundingClientRect();return r.bottom>120&&r.top<innerHeight-60};
 const lignes=()=>[...$("#app").querySelectorAll(".el,.it[id]")];
 const ici=()=>ouverte()?$("#fiche"):$("#carte")||lignes().find(e=>e.getBoundingClientRect().bottom>130);
@@ -1979,12 +1998,15 @@ function explique(){const e=ici();if(!e)return;const s=e.matches(".it")&&!e.open
 function etape(k){const m=$("#more");if(k=="1"&&m&&!ouverte())return m.click();const a=[...(ouverte()?$("#fiche"):$("#app")).querySelectorAll(".an")].filter(e=>e.offsetParent&&visible(e)),b=a[0]?.querySelector(`[data-a="${k}"]`);if(b&&!b.disabled)b.click()}
 function voisin(d){const l=lignes();if(!l.length)return;let i=l.findIndex(e=>e.getBoundingClientRect().top>75+(d>0?8:-8));i=d>0?i<0?l.length-1:i:(i<0?l.length:i)-1;const e=l[Math.max(0,i)];scrollTo({top:e.getBoundingClientRect().top+scrollY-72,behavior:calme()?"auto":"smooth"})}
 function sousPartie(d){if(tab!="cours")return;const k=Lk[Lk.indexOf(part+sub)+d];if(k){[part,sub]=K2(k);draw()}}
-const TOUCHES=[["Partout",[["← →","onglet précédent, suivant (ou carte)"],["1 à 6","aller à un onglet"],["/","rechercher"],["Échap","fermer, revenir en arrière"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","élément suivant, précédent"],["Maj + → ←","sous-partie suivante, précédente"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"],["Tab, Entrée","atteindre un bouton, appuyer"]]],["Flashcards",[["Entrée","ouvrir le paquet"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
+const TOUCHES=[["Se déplacer",[["↓ ↑","élément suivant, précédent (la page suit)"],["→ ←","dans une rangée : onglets, sous-onglets, boutons"],["Entrée","ouvrir, appuyer"],["Échap","fermer, revenir en arrière"],["1 à 6","aller à un onglet"],["/","rechercher"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","énoncé suivant, précédent"],["Maj + → ←","sous-partie suivante, précédente"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"]]],["Flashcards",[["→ ←","carte suivante, précédente"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
 function aide(){const d=$("#aide");d.innerHTML=`<h2>Au clavier</h2>${TOUCHES.map(([t,l])=>`<h3>${t}</h3><dl>${l.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>`).join("")}<button id="aidex" class="p">Fermer</button>`;d.showModal()}
 document.addEventListener("click",e=>{if(e.target.id=="clavier")aide();if(e.target.id=="aidex"||e.target.id=="aide")$("#aide").close()});
 document.addEventListener("keydown",e=>{const k=e.key,c=k.length==1?k.toLowerCase():k;if(e.ctrlKey||e.metaKey||e.altKey||$("#aide").open)return;
-if(e.target.closest("input,select")){if(k=="Escape")e.target.blur();return}
-const fait=f=>{e.preventDefault();f()},bouton=e.target.closest("button,a,summary");
+const fait=f=>{e.preventDefault();f()},champ=e.target.closest("input,select");
+if(champ){if(k=="Escape")champ.blur();else if(champ.type!="range"&&(k=="ArrowDown"||k=="ArrowUp"))fait(()=>verticale(k=="ArrowDown"?1:-1));else if(champ.tagName=="SELECT"&&(k=="ArrowRight"||k=="ArrowLeft"))fait(()=>{const n=champ.selectedIndex+(k=="ArrowRight"?1:-1);if(champ.options[n]){champ.selectedIndex=n;champ.dispatchEvent(new Event("change",{bubbles:true}))}});return}
+if(!e.shiftKey&&(k=="ArrowDown"||k=="ArrowUp"))return fait(()=>verticale(k=="ArrowDown"?1:-1));
+if(!e.shiftKey&&(k=="ArrowRight"||k=="ArrowLeft")&&(ouverte()||!active()?.closest(".tabs.m"))&&horizontale(k=="ArrowRight"?1:-1))return e.preventDefault();
+const bouton=e.target.closest("button,a,summary");
 if(c=="e")return fait(explique);if(c=="s")return fait(()=>etape("1"));if(c=="p")return fait(()=>etape("-1"));if(c=="l")return fait(()=>etape("0"));if(k=="?")return fait(aide);
 if(ouverte())return;
 if(location.hash=="#seance"&&ses){const fin=ses.i>=ses.q.length;
@@ -1993,7 +2015,7 @@ if(k=="ArrowRight"||k=="ArrowLeft"){const d=k=="ArrowRight"?1:-1;fait(()=>e.shif
 else if(e.shiftKey&&(k=="ArrowDown"||k=="ArrowUp"))fait(()=>voisin(k=="ArrowDown"?1:-1));
 else if(/^[1-6]$/.test(k))fait(()=>open(TB[k-1][0]));
 else if(k=="/")fait(()=>{open("vue");setTimeout(()=>$("#rech")?.focus(),60)});
-else if(k=="Enter"&&tab=="cartes"&&!bouton)fait(()=>$("#st").click());
+else if(k=="Enter"&&!bouton)fait(()=>tab=="cartes"?$("#st").click():tab=="vue"?open("cours"):ici()?.querySelector("summary")?.click());
 else if(k=="Escape"&&parent!==window)fait(()=>$("#sortir").click())});
 // une figure se trace quand elle arrive à l'écran
 const oeil=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");oeil.unobserve(e.target)}}),{threshold:.35});

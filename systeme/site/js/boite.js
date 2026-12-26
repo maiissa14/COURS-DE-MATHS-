@@ -397,13 +397,19 @@ export class Boite {
     addEventListener('keydown', (e) => {
       if (this.cadre || !this.page) return;
       if (e.key === 'Escape') this.refermer();
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        // la liste des cours se parcourt aux flèches
-        const l = [...this.page.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
-        const i = l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+      const l = [...this.page.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
+      const i = l.indexOf(document.activeElement);
+      const pas = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (pas) {
+        // la liste des cours se parcourt aux flèches, en commençant par le premier cours prêt
         e.preventDefault();
-        l[(i + l.length) % l.length]?.focus();
+        (i < 0 ? this.page.querySelector('button.fr-cours') : l[(i + pas + l.length) % l.length])?.focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        (l[i] || this.page.querySelector('button.fr-cours'))?.click();
       }
+      // (la bibliothèque, derrière, ne doit rien attraper)
+      if (e.key !== 'Tab') e.stopImmediatePropagation();
     }, true);
     addEventListener('message', (e) => e.origin === location.origin && e.data === 'revisions:fermer' && this.fermerCours());
     addEventListener('popstate', () => {
