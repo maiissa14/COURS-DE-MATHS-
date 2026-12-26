@@ -127,4 +127,4 @@ Contrôle réussi.
 
 ## Publication
 
-PDF publié : bibliotheque/Nouveaux cours/systèmes_linéaires_et_calcul_matriciel.pdf
+PDF publié : bibliotheque/Algèbre linéaire/Systèmes linéaires et calcul matriciel.pdf

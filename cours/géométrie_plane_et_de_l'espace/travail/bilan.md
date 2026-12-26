@@ -155,4 +155,4 @@ Contrôle réussi.
 
 ## Publication
 
-PDF publié : bibliotheque/Nouveaux cours/géométrie_plane_et_de_l'espace.pdf
+PDF publié : bibliotheque/Géométrie/Géométrie plane et de l'espace.pdf
