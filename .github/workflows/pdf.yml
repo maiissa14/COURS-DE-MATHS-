@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 50
+          # la dernière version de la branche, même si ce lancement a attendu son tour
+          ref: ${{ github.ref_name }}
       - run: docker pull -q texlive/texlive:latest
       - name: Compiler
         id: compiler
@@ -52,7 +54,8 @@ jobs:
           else git commit -m "Bilan du contrôle : PDF non publié"; fi
           # Une autre automatisation peut pousser en même temps : on réessaie.
           for essai in 1 2 3 4 5; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            # en cas de conflit (PDF binaire), la fabrication la plus récente l'emporte
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && break
             git rebase --abort 2>/dev/null || true
             if [ $essai = 5 ]; then echo "Envoi impossible après 5 essais"; exit 1; fi
             sleep $((essai * 10))
