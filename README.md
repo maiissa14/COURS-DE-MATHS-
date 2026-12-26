@@ -31,8 +31,8 @@ flowchart TD
 ### 1. Chercher au-delà de mes cours
 
 Je voulais comprendre les notions en profondeur, pas seulement retenir des résultats. Pour chaque chapitre, j'ai
-cherché en bibliothèque et sur internet les meilleurs cours en plus de ceux que j'avais déjà : certains avaient plus
-de figures, d'autres des démonstrations en plus ou une présentation plus claire. Ce travail m'a appris à chercher,
+cherché en bibliothèque et sur internet d'autres cours en plus de ceux que j'avais déjà : certains avaient plus
+de figures, d'autres des démonstrations en plus. Ce travail m'a appris à chercher,
 à comparer et à trier des sources.
 
 ### 2. Organiser le travail de l'IA
