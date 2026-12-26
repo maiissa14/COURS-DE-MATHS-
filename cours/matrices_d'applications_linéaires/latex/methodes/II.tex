@@ -1,0 +1,34 @@
+\partieannexe{II}{Calcul matriciel et applications linéaires}
+
+% [R65]
+\begin{methode}{Utiliser la matrice d'une application linéaire}{R65}
+\seraccrocheA{II.A.1}
+\Pour{exploiter une application linéaire $u$ dont la matrice est connue.}
+Lorsque la matrice d'une application linéaire est connue, le calcul vectoriel se ramène à du calcul matriciel. Par ce biais, on pourra :
+\begin{itemize}
+\item calculer l'image d'un vecteur par $u$ ;
+\item vérifier une relation polynomiale ;
+\item déterminer si $u$ est un isomorphisme et déterminer son isomorphisme réciproque.
+\end{itemize}
+\end{methode}
+
+% [R74]
+\begin{methode}{Déterminer la matrice d'une composée}{R74}
+\seraccrocheA{II.B.1}
+\Pour{obtenir la matrice de $v\circ u$, où $u:E\to F$ et $v:F\to G$ sont linéaires et $E$, $F$, $G$ sont munis de bases $\mathcal{B}$, $\mathcal{C}$, $\mathcal{D}$.}
+\begin{enumerate}
+\item Déterminer $A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ et $B=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)$.
+\item On a $\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)=B\times A$.
+\end{enumerate}
+En particulier, si $u\in\mathcal{L}(E)$ est un endomorphisme de $E$, la matrice de $u^k=u\circ u\circ\cdots\circ u$ dans une base de $E$ est la puissance $k$-ième $A^k$ de la matrice $A$ de $u$ dans cette base.
+\end{methode}
+
+% [R97]
+\begin{methode}{Démontrer qu'une famille est une base}{R97}
+\seraccrocheA{II.C.3}
+\Pour{montrer qu'une famille $(x_1,\ldots,x_n)$ de $n$ vecteurs d'un espace vectoriel $E$ de dimension $n$ est une base de $E$.}
+\begin{enumerate}
+\item On construit la matrice $A=\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_n)$ de la famille dans une base $\mathcal{B}$ de $E$.
+\item On montre que $A$ est inversible et on conclut à l'aide du théorème~\ref{e:R96}.
+\end{enumerate}
+\end{methode}

@@ -1,0 +1,90 @@
+\partieannexe{I}{Matrice d'une application linéaire}
+
+% [R6]
+\preuve{Théorème~\ref{e:R6}}{R6}
+Notons $\mathcal{B}=(e_1,\ldots,e_n)$.
+
+\textbf{Linéarité.} Soit $(x,y,\lambda)\in E^2\times\K$. Écrivons $x=\displaystyle\sum_{k=1}^{n}x_ke_k$ et $y=\displaystyle\sum_{k=1}^{n}y_ke_k$. On a alors
+\[
+\lambda x+y=\lambda\sum_{k=1}^{n}x_ke_k+\sum_{k=1}^{n}y_ke_k=\sum_{k=1}^{n}(\lambda x_k+y_k)e_k.
+\]
+On en déduit que
+\[
+\operatorname{Mat}_{\mathcal{B}}(\lambda x+y)=\begin{pmatrix}\lambda x_1+y_1\\ \vdots\\ \lambda x_n+y_n\end{pmatrix}=\lambda\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}+\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix}=\lambda\operatorname{Mat}_{\mathcal{B}}(x)+\operatorname{Mat}_{\mathcal{B}}(y),
+\]
+autrement dit $\Phi(\lambda x+y)=\lambda\Phi(x)+\Phi(y)$, d'où la linéarité de $\Phi$.
+
+\textbf{Bijectivité.} Comme $\mathcal{B}$ est une base, l'application $(x_1,\ldots,x_n)\longmapsto\displaystyle\sum_{k=1}^{n}x_ke_k$ est une bijection de $\K^n$ sur $E$. L'application $\Phi$, qui est sa réciproque, est donc également bijective.
+\finpreuve
+
+% [R33]
+\preuve{Théorème~\ref{e:R33}}{R33}
+Notons $\mathcal{B}=(e_1,\ldots,e_p)$ et $\mathcal{C}=(f_1,\ldots,f_n)$.
+
+\textbf{Linéarité.} Étant donné $(u,v)\in\mathcal{L}(E,F)^2$ ainsi que $\lambda\in\K$, posons
+\[
+\begin{aligned}
+A&=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}},\\
+B&=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(v)=(b_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}},\\
+C&=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(\lambda u+v)=(c_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}.
+\end{aligned}
+\]
+Il s'agit de montrer que $\lambda A+B=C$. Soit $j\in\intn{1}{p}$. On a d'une part
+\[
+(\lambda u+v)(e_j)=\sum_{i=1}^{n}c_{i,j}f_i,
+\]
+et d'autre part
+\[
+\begin{aligned}
+(\lambda u+v)(e_j)&=\lambda u(e_j)+v(e_j)=\lambda\sum_{i=1}^{n}a_{i,j}f_i+\sum_{i=1}^{n}b_{i,j}f_i\\
+&=\sum_{i=1}^{n}(\lambda a_{i,j}+b_{i,j})f_i.
+\end{aligned}
+\]
+Par unicité de la décomposition dans une base, on en déduit
+\[
+\forall(i,j)\in\intn{1}{n}\times\intn{1}{p},\quad c_{i,j}=\lambda a_{i,j}+b_{i,j}.
+\]
+Il en résulte que $\lambda A+B=C$, ce qui prouve que $\Phi$ est une application linéaire.
+
+\textbf{Bijectivité.} Soit $A=(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}\in\mathcal{M}_{n,p}(\K)$. Une application linéaire étant entièrement déterminée par son comportement sur une base, il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ vérifiant
+\[
+\forall j\in\intn{1}{p},\quad u(e_j)=\sum_{i=1}^{n}a_{i,j}f_i,
+\]
+autrement dit, il existe un unique antécédent $u$ de $A$ par $\Phi$. D'où la bijectivité de $\Phi$.
+\finpreuve
+
+% [R35]
+\preuve{Corollaire~\ref{e:R35}}{R35}
+En notant $p=\dim E$ et $n=\dim F$, les espaces $\mathcal{L}(E,F)$ et $\mathcal{M}_{n,p}(\K)$ sont isomorphes (théorème~\ref{e:R33}) ; l'un étant de dimension finie, l'autre l'est aussi et ils ont même dimension. De plus on sait que $\dim\mathcal{M}_{n,p}(\K)=np=\dim E\times\dim F$.
+\finpreuve
+
+% [R38]
+\preuve{Théorème~\ref{e:R38}}{R38}
+Il suffit d'appliquer la définition~\ref{e:R11}. Notons $(E_1,\ldots,E_p)=\mathcal{B}_0$. Pour tout $j\in\intn{1}{p}$, on a $u_A(E_j)=AE_j$, qui est la $j$-ème colonne de $A$ (propriété~\ref{e:R39}). Les coordonnées d'un vecteur de $\K^n$ dans la base canonique $\mathcal{C}_0$ sont ses composantes : la $j$-ème colonne de $\operatorname{Mat}_{\mathcal{B}_0,\mathcal{C}_0}(u_A)$ est donc la $j$-ème colonne de $A$. Ainsi $\operatorname{Mat}_{\mathcal{B}_0,\mathcal{C}_0}(u_A)=A$. \etapeajoutee
+\finpreuve
+
+% [R46]
+\preuve{Théorème~\ref{e:R46}}{R46}
+Supposons qu'il existe $A\in\mathcal{M}_{n,p}(\R)$ telle que $u(X)=AX$ pour tout $X\in\R^p$. Pour tous $X,X'\in\R^p$ et $\lambda\in\R$, on a
+\[
+u(X+X')=A(X+X')=AX+AX'=u(X)+u(X')
+\]
+et $u(\lambda X)=A(\lambda X)=\lambda AX=\lambda u(X)$. Donc $u$ est linéaire.
+
+Réciproquement, soit $u:\R^p\longrightarrow\R^n$ une application linéaire. Nous devons construire une matrice $A$ telle que $u(X)=AX$. Notons d'abord que l'additivité de $u$ implique que
+\[
+u(v_1+v_2+\cdots+v_r)=u(v_1)+u(v_2)+\cdots+u(v_r).
+\]
+Notons $(e_1,\ldots,e_p)$ les vecteurs de la base canonique de $\R^p$. Soit $A$ la matrice de taille $(n,p)$ dont les colonnes sont $u(e_1),u(e_2),\ldots,u(e_p)$. Pour $X=\begin{pmatrix}x_1\\x_2\\ \vdots\\x_p\end{pmatrix}\in\R^p$, on a $X=x_1e_1+x_2e_2+\cdots+x_pe_p$, et donc
+\[
+\begin{aligned}
+AX&=A(x_1e_1+x_2e_2+\cdots+x_pe_p)\\
+&=Ax_1e_1+Ax_2e_2+\cdots+Ax_pe_p\\
+&=x_1Ae_1+x_2Ae_2+\cdots+x_pAe_p\\
+&=x_1u(e_1)+x_2u(e_2)+\cdots+x_pu(e_p)\\
+&=u(x_1e_1)+u(x_2e_2)+\cdots+u(x_pe_p)\\
+&=u(x_1e_1+x_2e_2+\cdots+x_pe_p)=u(X).
+\end{aligned}
+\]
+On a alors $u(X)=AX$ : $u$ est bien de la forme annoncée, de matrice $A$.
+\finpreuve

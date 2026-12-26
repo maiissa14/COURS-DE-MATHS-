@@ -1,0 +1,134 @@
+\partieannexe{III}{Noyau, image et rang d'une matrice}
+
+% [R110]
+\preuve{Théorème~\ref{e:R110}}{R110}
+Notons $u$ l'application linéaire canoniquement associée à $A$ et $(e_1,\ldots,e_p)$ la base canonique de $\K^p$. Alors
+\[ \operatorname{Im}A=\operatorname{Im}u=\operatorname{Vect}\bigl(u(e_1),\ldots,u(e_p)\bigr)=\operatorname{Vect}(Ae_1,\ldots,Ae_p)=\operatorname{Vect}(C_1,\ldots,C_p). \]
+Cela donne le résultat, car $u(e_1),\ldots,u(e_p)$ ne sont rien d'autre que les colonnes de $A$.
+\finpreuve
+
+% [R118]
+\preuve{Théorème~\ref{e:R118}}{R118}
+Il suffit d'appliquer le théorème du rang à l'application linéaire $u:\K^p\to\K^n$ canoniquement associée à $A$.
+\finpreuve
+
+% [R122]
+\preuve{Définition~\ref{e:R122}}{R122}
+Il s'agit de vérifier que les deux rangs sont égaux. D'après le théorème~\ref{e:R110}, $\operatorname{Im}A=\operatorname{Vect}(C_1,\ldots,C_p)$, d'où le résultat.
+\finpreuve
+
+% [R123]
+\preuve{Propriété~\ref{e:R123}}{R123}
+$\operatorname{Im}A$ est engendrée par les $p$ colonnes de $A$, donc $\operatorname{rg}(A)\leqslant p$ ; c'est un sous-espace vectoriel de $\K^n$, donc $\operatorname{rg}(A)\leqslant n$. Ainsi $\operatorname{rg}(A)\leqslant\min(n,p)$. \etapeajoutee
+\finpreuve
+
+% [R125]
+\preuve{Théorème~\ref{e:R125}}{R125}
+Introduisons les vecteurs de $\mathcal{B}$ : $\mathcal{B}=(e_1,\ldots,e_n)$, ainsi que les colonnes $C_1,\ldots,C_p$ de $\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)$ et $\varphi$ l'isomorphisme $(\lambda_1,\ldots,\lambda_n)\mapsto\lambda_1e_1+\cdots+\lambda_ne_n$ de $\K^n$ sur $E$. Pour tout $j\in\intn{1}{p}$, $\varphi(C_j)=x_j$, donc la restriction de $\varphi$ à $\operatorname{Vect}(C_1,\ldots,C_p)$ est un isomorphisme de $\operatorname{Vect}(C_1,\ldots,C_p)$ sur $\operatorname{Vect}(x_1,\ldots,x_p)$, donc
+\[ \begin{aligned}
+\operatorname{rg}(x_1,\ldots,x_p)&=\dim\operatorname{Vect}(x_1,\ldots,x_p)=\dim\operatorname{Vect}(C_1,\ldots,C_p)\\
+&=\operatorname{rg}(C_1,\ldots,C_p)=\operatorname{rg}\bigl(\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)\bigr).
+\end{aligned} \]
+\finpreuve
+
+% [R126]
+\preuve{Théorème~\ref{e:R126}}{R126}
+\textbf{Première preuve.}
+Notons $p=\dim E$ et considérons l'isomorphisme
+\[ \varphi:E\to\K^p,\qquad x\mapsto\operatorname{Mat}_{\mathcal{B}}(x). \]
+Pour $x\in E$, on a, en notant $X=\operatorname{Mat}_{\mathcal{B}}(x)$ (théorème~\ref{e:R63}) :
+\[ x\in\operatorname{Ker}u\iff u(x)=0\iff AX=0\iff X\in\operatorname{Ker}A. \]
+On a donc $\varphi(\operatorname{Ker}u)=\operatorname{Ker}A$. On en déduit $\dim(\operatorname{Ker}A)=\dim(\operatorname{Ker}u)$, puis, par le théorème du rang, $\operatorname{rg}A=\operatorname{rg}u$.
+
+% [R127]
+\textbf{Deuxième preuve.}
+On peut se passer du théorème du rang. Notons $p=\dim E$, $n=\dim F$, $\mathcal{B}=(e_1,\ldots,e_p)$, ainsi que $C_1,\ldots,C_p$ les colonnes de la matrice $A$. Introduisons l'isomorphisme
+\[ \psi:F\to\K^n,\qquad y\mapsto\operatorname{Mat}_{\mathcal{C}}(y). \]
+Alors on a
+\[ \forall j\in\intn{1}{p}\qquad\psi\bigl(u(e_j)\bigr)=C_j. \]
+Étant un isomorphisme, $\psi$ est en particulier injectif, ce qui offre
+\[ \dim\operatorname{Vect}\bigl(u(e_1),\ldots,u(e_p)\bigr)=\dim\operatorname{Vect}(C_1,\ldots,C_p), \]
+c'est-à-dire $\dim\operatorname{Im}u=\dim\operatorname{Im}A$, ou encore $\operatorname{rg}u=\operatorname{rg}A$.
+
+% [R128]
+\textbf{Troisième preuve.}
+D'après le théorème~\ref{e:R125} sur les familles de vecteurs :
+\[ \begin{aligned}
+\operatorname{rg}\bigl(\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\bigr)&=\operatorname{rg}\bigl(\operatorname{Mat}_{\mathcal{C}}(u(\mathcal{B}))\bigr)=\operatorname{rg}\bigl(u(\mathcal{B})\bigr)\\
+&=\dim\operatorname{Vect}\bigl(u(\mathcal{B})\bigr)=\dim\operatorname{Im}u=\operatorname{rg}(u).
+\end{aligned} \]
+\finpreuve
+
+% [R132]
+\preuve{Proposition~\ref{e:R132}}{R132}
+En notant $u$ et $v$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement, on a $\operatorname{rg}A=\operatorname{rg}u$, $\operatorname{rg}B=\operatorname{rg}v$ et $\operatorname{rg}(AB)=\operatorname{rg}(u\circ v)$. Cela fournit bien la relation $\operatorname{rg}(AB)\leqslant\min(\operatorname{rg}A,\operatorname{rg}B)$ souhaitée, car
+\[ \operatorname{rg}(u\circ v)\leqslant\min(\operatorname{rg}u,\operatorname{rg}v). \]
+\finpreuve
+
+% [R133]
+\preuve{Théorème~\ref{e:R133}}{R133}
+\textbf{Première preuve.}
+Si $u\in\mathcal{L}(\K^n)$ désigne l'endomorphisme canoniquement associé à $A$, on sait que $u$ est bijectif si, et seulement si, $\operatorname{rg}(u)=n$. Cela donne le résultat puisque $\operatorname{rg}(A)=\operatorname{rg}(u)$ par définition, et car $A$ est inversible si, et seulement si, $u$ est bijectif.
+
+% [R134]
+\textbf{Deuxième preuve.}
+Soit $u$ l'endomorphisme de $\K^n$ dont la matrice dans la base canonique est $A$. On a les équivalences suivantes :
+\[ A\text{ de rang }n\iff u\text{ de rang }n\iff u\text{ surjective}\iff u\text{ bijective}\iff A\text{ inversible}. \]
+On a utilisé le fait qu'un endomorphisme d'un espace vectoriel de dimension finie est bijectif si, et seulement si, il est surjectif, et la caractérisation de la matrice d'un isomorphisme (corollaire~\ref{e:R86}).
+
+% [R135]
+\textbf{Troisième preuve.}
+La matrice $A$ est inversible si, et seulement si, la famille $(C_1,\ldots,C_n)$ de ses colonnes est libre, c'est-à-dire si, et seulement si, $\operatorname{rg}(C_1,\ldots,C_n)=n$.
+\finpreuve
+
+% [R136]
+\preuve{Corollaire~\ref{e:R136}}{R136}
+D'après le théorème~\ref{e:R133}, $A$ est inversible si, et seulement si, $\operatorname{rg}(A)=n$, c'est-à-dire si la famille de ses colonnes est de rang $n$, donc génératrice de $\K^n$. Cela équivaut à sa liberté puisqu'il s'agit d'une famille à $n$ éléments d'un espace de dimension $n$.
+\finpreuve
+
+% [R137]
+\preuve{Théorème~\ref{e:R137}}{R137}
+Soit $A\in\mathcal{M}_n(\K)$. En notant $u\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé, la propriété
+\[ \forall X\in\K^n\qquad AX=0\implies X=0 \]
+traduit l'injectivité de $u$, et donc sa bijectivité puisqu'il s'agit d'un endomorphisme en dimension finie. Cela donne le résultat, puisque la bijectivité de $u$ équivaut à l'inversibilité de $A$.
+\finpreuve
+
+% [R144]
+\preuve{Théorème~\ref{e:R144}}{R144}
+\textbf{Première preuve.}
+Désignons par $u$ et $v$ les endomorphismes de $\K^n$ canoniquement associés à $A$ et $B$ respectivement. Alors l'hypothèse $AB=I_n$ entraîne $u\circ v=\operatorname{Id}_{\K^n}$. L'endomorphisme $u$ est donc surjectif et, comme c'est un endomorphisme d'un espace vectoriel de dimension finie, on en déduit qu'il est bijectif. Par suite, $A$ est inversible. En multipliant alors la relation $AB=I_n$ par $A^{-1}$ à gauche, on obtient $B=A^{-1}$. On en déduit donc que $B$ est inversible et, en passant à l'inverse dans la relation précédente, on a $B^{-1}=A$.
+
+% [R145]
+\textbf{Deuxième preuve.}
+On suppose $AB=I_n$. Considérons l'endomorphisme $\varphi$ de $\mathcal{M}_n(\K)$ défini par $\varphi(X)=XA$. Il est injectif, car si $XA=0$, alors $X=XAB=0$. \etapeajoutee{}
+
+Comme $\varphi$ est un endomorphisme injectif d'un espace de dimension finie, $\varphi$ est donc aussi surjectif. En particulier, la matrice identité est dans l'image de $\varphi$ : il existe $C\in\mathcal{M}_n(\K)$ tel que $\varphi(C)=I_n$, ce qui est exactement dire que $C$ est un inverse à gauche de $A$ : $CA=I_n$.
+
+Nous avons $AB=I_n$ et $CA=I_n$. Montrons que $B=C$, en calculant $CAB$ de deux façons :
+\[ (CA)B=I_nB=B\qquad\text{et}\qquad C(AB)=CI_n=C, \]
+donc $B=C$.
+\finpreuve
+
+% [R146]
+\preuve{Théorème~\ref{e:R146}}{R146}
+Quitte à transposer, donnons-nous une matrice triangulaire supérieure
+\[ A=\begin{pmatrix}\lambda_1&&(\star)\\ &\ddots&\\ (0)&&\lambda_n\end{pmatrix}. \]
+\begin{itemize}
+\item Le système $(\mathcal{S})$ : $AX=0$ est un système triangulaire homogène. Si les $\lambda_i$ sont tous non nuls, alors on voit, en résolvant $(\mathcal{S})$ du bas vers le haut, qu'il admet comme unique solution la solution nulle. Dans ce cas, $A$ est inversible d'après le théorème~\ref{e:R137}.
+\item S'il existe $i_0\in\intn{1}{n}$ tel que $\lambda_{i_0}=0$, alors la famille des $i_0$ premières colonnes de $A$ est liée, car il s'agit d'une famille de $i_0$ vecteurs de $\K^n$ appartenant au sous-espace de dimension $i_0-1$ engendré par les $i_0-1$ premiers vecteurs de la base canonique. Dans ce cas, $A$ n'est pas inversible.
+\end{itemize}
+\finpreuve
+
+% [R147]
+\preuve{Théorème~\ref{e:R147}}{R147}
+Quitte à transposer, donnons-nous $A\in\mathcal{M}_n(\K)$ une matrice triangulaire supérieure inversible. Notons $u\in\mathcal{L}(\K^n)$ canoniquement associé à $A$, $\mathcal{B}_0=(e_1,\ldots,e_n)$ la base canonique de $\K^n$ et, pour tout $k\in\intn{1}{n}$, posons
+\[ E_k=\operatorname{Vect}(e_1,\ldots,e_k). \]
+Une matrice $M=(m_{i,j})\in\mathcal{M}_n(\K)$ est triangulaire supérieure si, et seulement si, l'endomorphisme $w$ canoniquement associé laisse stable chaque $E_k$. En effet, $\displaystyle w(e_j)=\sum_{i=1}^{n}m_{i,j}e_i$. Si $M$ est triangulaire supérieure, alors, pour tout $j\leqslant k$, $\displaystyle w(e_j)=\sum_{i=1}^{j}m_{i,j}e_i\in E_k$, donc $w(E_k)\subset E_k$. Réciproquement, si chaque $E_k$ est stable par $w$, alors, pour tout $j\in\intn{1}{n}$, $w(e_j)\in E_j$, donc $m_{i,j}=0$ pour tout $i>j$. \etapeajoutee{}
+
+Pour prouver que $A^{-1}$ est encore triangulaire supérieure, prouvons que $u^{-1}$ (qui est canoniquement associé à $A^{-1}$) laisse stable chaque sous-espace $E_k$. Fixons $k\in\intn{1}{n}$. Soit $x\in E_k$. Par stabilité de $E_k$ par $u$, on a
+\[ \forall i\in\intn{1}{k}\qquad u(e_i)\in E_k. \]
+Par injectivité de $u$, la famille $(u(e_1),\ldots,u(e_k))$ est libre ; comme son cardinal vaut la dimension de $E_k$, c'en est une base. Par suite, $x$ peut s'écrire comme combinaison linéaire des vecteurs $u(e_1),\ldots,u(e_k)$ :
+\[ x=\sum_{i=1}^{k}\lambda_iu(e_i). \]
+Par linéarité de $u$, cela donne $\displaystyle x=u\Bigl(\sum_{i=1}^{k}\lambda_ie_i\Bigr)$. Cette dernière relation nous explicite l'antécédent de $x$ par $u$, ou encore son image par $u^{-1}$, et offre le résultat souhaité :
+\[ u^{-1}(x)=\sum_{i=1}^{k}\lambda_ie_i\in E_k. \]
+\finpreuve

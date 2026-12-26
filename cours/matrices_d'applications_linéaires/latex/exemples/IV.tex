@@ -1,0 +1,116 @@
+\partieannexe{IV}{Calcul du rang et systèmes linéaires}
+
+% [R162,R163]
+\exemple{Une matrice échelonnée par colonnes}{R163}
+Voici un exemple de matrice échelonnée par colonnes ; les $*$ désignent des coefficients quelconques, les $+$ des coefficients non nuls :
+\[\begin{pmatrix}+&0&0&0&0&0\\ *&0&0&0&0&0\\ *&+&0&0&0&0\\ *&*&+&0&0&0\\ *&*&*&0&0&0\\ *&*&*&+&0&0\end{pmatrix}.\]
+Dans cette matrice, $4$ colonnes sur $6$ sont non nulles, donc son rang est $4$.
+
+% [R171]
+\exemple{Rang d'une matrice $4\times4$ par opérations sur les lignes}{R171}
+Déterminons le rang de $A=\begin{pmatrix}1&2&-1&3\\ 2&1&0&4\\ 4&5&-2&10\\ 3&0&1&5\end{pmatrix}$ en la transformant en une matrice dont le rang est plus simple à calculer. Les opérations élémentaires
+\[L_2\leftarrow L_2-2L_1,\quad L_3\leftarrow L_3-4L_1\quad\text{et}\quad L_4\leftarrow L_4-3L_1\]
+transforment $A$ en la matrice suivante (qui a même rang que $A$) :
+\[\begin{pmatrix}1&2&-1&3\\ 0&-3&2&-2\\ 0&-3&2&-2\\ 0&-6&4&-4\end{pmatrix}.\]
+Les opérations élémentaires $L_3\leftarrow L_3-L_2$ et $L_4\leftarrow L_4-2L_2$ donnent alors la matrice :
+\[\begin{pmatrix}1&2&-1&3\\ 0&-3&2&-2\\ 0&0&0&0\\ 0&0&0&0\end{pmatrix}.\]
+Cette matrice étant de rang $2$ (les deux premières lignes ne sont pas proportionnelles, et les deux dernières sont nulles), on a donc $\operatorname{rg}A=2$.
+
+% [R172]
+\exemple{Rang d'une matrice à paramètres}{R172}
+Soit $(a,b,c)\in\R^3$. Déterminons le rang de la matrice $A=\begin{pmatrix}1&2&3&4\\ 2&3&4&5\\ 3&4&5&6\\ a&b&a&c\end{pmatrix}$. Les opérations élémentaires
+\[L_2\leftarrow L_2-2L_1,\quad L_3\leftarrow L_3-3L_1\quad\text{et}\quad L_4\leftarrow L_4-aL_1\]
+transforment $A$ en la matrice (qui a même rang que $A$) :
+\[\begin{pmatrix}1&2&3&4\\ 0&-1&-2&-3\\ 0&-2&-4&-6\\ 0&b-2a&-2a&c-4a\end{pmatrix}.\]
+La proposition~\ref{e:R169} offre alors $\operatorname{rg}A=1+\operatorname{rg}A_1$ avec
+\[A_1=\begin{pmatrix}-1&-2&-3\\ -2&-4&-6\\ b-2a&-2a&c-4a\end{pmatrix}.\]
+Les opérations $L_2\leftarrow L_2-2L_1$ et $L_3\leftarrow L_3+(b-2a)L_1$ transforment alors $A_1$ en la matrice :
+\[\begin{pmatrix}-1&-2&-3\\ 0&0&0\\ 0&2(a-b)&2a-3b+c\end{pmatrix}.\]
+On en déduit que $\operatorname{rg}A_1=1+\operatorname{rg}A_2$ avec $A_2=\begin{pmatrix}0&0\\ 2(a-b)&2a-3b+c\end{pmatrix}$. On obtient finalement :
+\begin{itemize}
+\item si $a=b$ et $2a-3b+c=0$, i.e. si $a=b=c$, alors $\operatorname{rg}A_2=0$ puis $\operatorname{rg}A=2$ ;
+\item sinon, on a $\operatorname{rg}A_2=1$ et donc $\operatorname{rg}A=3$.
+\end{itemize}
+
+% [R173]
+\exemple{Rang d'une matrice $4\times3$}{R173}
+\[\begin{aligned}
+\operatorname{rg}\begin{pmatrix}2&-3&-4\\ 3&1&5\\ -1&0&-1\\ 0&2&4\end{pmatrix}
+&=\operatorname{rg}\begin{pmatrix}1&0&1\\ 2&-3&-4\\ 3&1&5\\ 0&2&4\end{pmatrix}
+=\operatorname{rg}\begin{pmatrix}1&0&1\\ 0&-3&-6\\ 0&1&2\\ 0&2&4\end{pmatrix}\\
+&=\operatorname{rg}\begin{pmatrix}1&0&1\\ 0&1&2\\ 0&0&0\\ 0&0&0\end{pmatrix}=2.
+\end{aligned}\]
+
+% [R174]
+\exemple{Cinq vecteurs de $\R^4$}{R174}
+Quel est le rang de la famille des $5$ vecteurs suivants de $\R^4$ ?
+\[x_1=\begin{pmatrix}1\\1\\1\\1\end{pmatrix}\quad x_2=\begin{pmatrix}-1\\2\\0\\1\end{pmatrix}\quad x_3=\begin{pmatrix}3\\2\\-1\\-3\end{pmatrix}\quad x_4=\begin{pmatrix}3\\5\\0\\-1\end{pmatrix}\quad x_5=\begin{pmatrix}3\\8\\1\\1\end{pmatrix}\]
+On est ramené à calculer le rang de la matrice :
+\[\begin{pmatrix}1&-1&3&3&3\\ 1&2&2&5&8\\ 1&0&-1&0&1\\ 1&1&-3&-1&1\end{pmatrix}.\]
+En faisant les opérations $C_2\leftarrow C_2+C_1$, $C_3\leftarrow C_3-3C_1$, $C_4\leftarrow C_4-3C_1$, $C_5\leftarrow C_5-3C_1$, on obtient des zéros sur la première ligne à droite du premier pivot :
+\[\begin{pmatrix}1&-1&3&3&3\\ 1&2&2&5&8\\ 1&0&-1&0&1\\ 1&1&-3&-1&1\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\ 1&3&-1&2&5\\ 1&1&-4&-3&-2\\ 1&2&-6&-4&-2\end{pmatrix}.\]
+On échange $C_2$ et $C_3$ par l'opération $C_2\leftrightarrow C_3$ pour avoir le coefficient $-1$ en position de pivot et ainsi éviter d'introduire des fractions :
+\[\begin{pmatrix}1&0&0&0&0\\ 1&3&-1&2&5\\ 1&1&-4&-3&-2\\ 1&2&-6&-4&-2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\ 1&-1&3&2&5\\ 1&-4&1&-3&-2\\ 1&-6&2&-4&-2\end{pmatrix}.\]
+En faisant les opérations $C_3\leftarrow C_3+3C_2$, $C_4\leftarrow C_4+2C_2$ et $C_5\leftarrow C_5+5C_2$, on obtient des zéros à droite de ce deuxième pivot :
+\[\begin{pmatrix}1&0&0&0&0\\ 1&-1&3&2&5\\ 1&-4&1&-3&-2\\ 1&-6&2&-4&-2\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\ 1&-1&0&0&0\\ 1&-4&-11&-11&-22\\ 1&-6&-16&-16&-32\end{pmatrix}.\]
+Enfin, en faisant les opérations $C_4\leftarrow C_4-C_3$ et $C_5\leftarrow C_5-2C_3$, on obtient une matrice échelonnée par colonnes :
+\[\begin{pmatrix}1&0&0&0&0\\ 1&-1&0&0&0\\ 1&-4&-11&-11&-22\\ 1&-6&-16&-16&-32\end{pmatrix}\sim\begin{pmatrix}1&0&0&0&0\\ 1&-1&0&0&0\\ 1&-4&-11&0&0\\ 1&-6&-16&0&0\end{pmatrix}.\]
+Il y a $3$ colonnes non nulles : on en déduit que le rang de la famille $(x_1,x_2,x_3,x_4,x_5)$ est $3$. En fait, nous avons même démontré que
+\[\operatorname{Vect}(x_1,x_2,x_3,x_4,x_5)=\operatorname{Vect}\left(\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\begin{pmatrix}0\\-1\\-4\\-6\end{pmatrix},\begin{pmatrix}0\\0\\-11\\-16\end{pmatrix}\right).\]
+
+% [R175]
+\exemple{Trois vecteurs libres de $\R^5$}{R175}
+Considérons les trois vecteurs suivants de $\R^5$ : $x_1=(1,2,1,2,0)$, $x_2=(1,0,1,4,4)$ et $x_3=(1,1,1,0,0)$. Montrons que la famille $(x_1,x_2,x_3)$ est libre dans $\R^5$. Pour cela, calculons le rang de cette famille de vecteurs ou, ce qui revient au même, celui de la matrice suivante :
+\[\begin{pmatrix}1&1&1\\ 2&0&1\\ 1&1&1\\ 2&4&0\\ 0&4&0\end{pmatrix}.\]
+Par des opérations élémentaires sur les colonnes, on obtient :
+\[\begin{pmatrix}1&1&1\\ 2&0&1\\ 1&1&1\\ 2&4&0\\ 0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\ 2&-2&-1\\ 1&0&0\\ 2&2&-2\\ 0&4&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\ 2&-1&-1\\ 1&0&0\\ 2&1&-2\\ 0&2&0\end{pmatrix}\sim\begin{pmatrix}1&0&0\\ 2&-1&0\\ 1&0&0\\ 2&1&-3\\ 0&2&-2\end{pmatrix}.\]
+Comme la dernière matrice est échelonnée par colonnes et que ses $3$ colonnes sont non nulles, on en déduit que la famille $(x_1,x_2,x_3)$, constituée de $3$ vecteurs, est de rang $3$, et donc qu'elle est libre dans $\R^5$.
+
+% [R176]
+\exemple{Quatre vecteurs engendrant $\R^3$}{R176}
+Considérons les quatre vecteurs suivants de $\R^3$ : $x_1=(1,2,3)$, $x_2=(2,0,6)$, $x_3=(3,2,1)$ et $x_4=(-1,2,2)$. Montrons que la famille $(x_1,x_2,x_3,x_4)$ engendre $\R^3$. Pour cela, calculons le rang de cette famille de vecteurs ou, ce qui revient au même, celui de la matrice suivante :
+\[\begin{pmatrix}1&2&3&-1\\ 2&0&2&2\\ 3&6&1&2\end{pmatrix}.\]
+Par des opérations élémentaires sur les colonnes, on obtient :
+\[\begin{aligned}
+\begin{pmatrix}1&2&3&-1\\ 2&0&2&2\\ 3&6&1&2\end{pmatrix}
+&\sim\begin{pmatrix}1&0&0&0\\ 2&-4&-4&4\\ 3&0&-8&5\end{pmatrix}
+\sim\begin{pmatrix}1&0&0&0\\ 2&-4&0&0\\ 3&0&-8&5\end{pmatrix}\\
+&\sim\begin{pmatrix}1&0&0&0\\ 2&-4&0&0\\ 3&0&-8&0\end{pmatrix}.
+\end{aligned}\]
+La famille $(x_1,x_2,x_3,x_4)$ est donc de rang $3$. Cela signifie que $\operatorname{Vect}(x_1,x_2,x_3,x_4)$ est un sous-espace vectoriel de dimension $3$ de $\R^3$. On a donc $\operatorname{Vect}(x_1,x_2,x_3,x_4)=\R^3$. Autrement dit, la famille $(x_1,x_2,x_3,x_4)$ engendre $\R^3$.
+
+% [R177]
+\exemple{Dimension d'un sous-espace de polynômes}{R177}
+\[\begin{aligned}
+\operatorname{rg}\begin{pmatrix}0&0&1&3\\ 1&0&-1&2\\ 0&0&1&2\\ -2&4&-4&1\\ -1&0&3&0\end{pmatrix}
+&=\operatorname{rg}\begin{pmatrix}0&0&1&3\\ 0&1&-1&2\\ 0&0&1&2\\ 4&-2&-4&1\\ 0&-1&3&0\end{pmatrix}&&(C_1\leftrightarrow C_2)\\
+&=\operatorname{rg}\begin{pmatrix}4&-2&-4&1\\ 0&1&-1&2\\ 0&0&1&2\\ 0&0&1&3\\ 0&-1&3&0\end{pmatrix}&&(L_1\leftrightarrow L_4)\\
+&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\ 0&1&2\\ 0&1&3\\ -1&3&0\end{pmatrix}\\
+&=1+\operatorname{rg}\begin{pmatrix}1&-1&2\\ 0&1&2\\ 0&1&3\\ 0&1&1\end{pmatrix}&&\Bigl(L_4\leftarrow\tfrac12L_1+\tfrac12L_4\Bigr)\\
+&=2+\operatorname{rg}\begin{pmatrix}1&2\\ 1&3\\ 1&1\end{pmatrix}=2+2=4.
+\end{aligned}\]
+Il découle par exemple de ce calcul que
+\[\dim\operatorname{Vect}\bigl(-X^4-2X^3+X,\;X^3,\;3X^4-4X^3+X^2-X+1,\;X^3+2X^2+2X+3\bigr)=4\]
+après écriture matricielle dans la base canonique $(1,X,X^2,X^3,X^4)$ ; la deuxième colonne de la matrice est celle de $4X^3$, proportionnel à $X^3$, ce qui ne change pas le rang. Jusqu'ici, nous aurions plutôt utilisé l'algorithme de la base incomplète pour calculer cette dimension.
+
+% [R179]
+\exemple{Une matrice extraite}{R179}
+La matrice $\begin{pmatrix}4&10\\ 5&11\end{pmatrix}$ est extraite de $\begin{pmatrix}1&4&7&10\\ 2&5&8&11\\ 3&6&9&12\end{pmatrix}$ : on a retenu les lignes $1$ et $2$ et les colonnes $2$ et $4$.
+
+% [R184]
+\exemple{Minorer un rang}{R184}
+\[\operatorname{rg}\begin{pmatrix}1&1&2&0\\ 2&3&1&0\\ 1&0&3&1\\ 3&0&0&2\end{pmatrix}\geq3\]
+car la matrice extraite $\begin{pmatrix}3&1&0\\ 0&3&1\\ 0&0&2\end{pmatrix}$ est inversible.
+
+En effet, elle est triangulaire supérieure à coefficients diagonaux non nuls (\ref{e:R146}). \etapeajoutee
+
+% [R190]
+\exemple{Équation de l'image d'une matrice de rang $2$}{R190}
+Soit $A=\begin{pmatrix}1&2&3\\ 3&2&5\\ -1&2&1\end{pmatrix}\in\mathcal{M}_3(\R)$. Les deux premières colonnes étant non proportionnelles, mais la troisième étant somme des deux premières, on a $\operatorname{rg}A=2$. Déterminons une équation de l'hyperplan $\operatorname{Im}A$. Pour $Y\in\R^3$, on a $Y\in\operatorname{Im}A$ si, et seulement si, le système $(\mathcal{S}):AX=Y$ est compatible. En notant $X=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$ et $Y=\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}$, on a :
+\[(\mathcal{S})\Longleftrightarrow\left\{\begin{array}{rcl}x_1+2x_2+3x_3&=&y_1\\ 3x_1+2x_2+5x_3&=&y_2\\ -x_1+2x_2+x_3&=&y_3.\end{array}\right.\]
+Les opérations élémentaires $L_2\leftarrow L_2-3L_1$ et $L_3\leftarrow L_3+L_1$ dans un premier temps, puis $L_3\leftarrow L_3+L_2$ dans un second temps, donnent :
+\[\begin{aligned}
+(\mathcal{S})&\Longleftrightarrow\left\{\begin{array}{rcl}x_1+2x_2+3x_3&=&y_1\\ -4x_2-4x_3&=&-3y_1+y_2\\ 4x_2+4x_3&=&y_1+y_3\end{array}\right.\\
+&\Longleftrightarrow\left\{\begin{array}{rcl}x_1+2x_2+3x_3&=&y_1\\ -4x_2-4x_3&=&-3y_1+y_2\\ 0&=&-2y_1+y_2+y_3.\end{array}\right.
+\end{aligned}\]
+Le système est compatible si, et seulement si, $-2y_1+y_2+y_3=0$. Autrement dit, pour tout $Y\in\R^3$, on a $Y\in\operatorname{Im}A\Longleftrightarrow-2y_1+y_2+y_3=0$. Une équation de $\operatorname{Im}A$ est donc $-2y_1+y_2+y_3=0$.

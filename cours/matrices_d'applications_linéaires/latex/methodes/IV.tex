@@ -1,0 +1,54 @@
+\partieannexe{IV}{Calcul du rang et systèmes linéaires}
+
+% [R165]
+\begin{methode}{Calculer un rang par opérations élémentaires}{R165}
+\seraccrocheA{IV.B.2}
+\Pour calculer le rang d'une matrice, on cherche à la transformer, par opérations élémentaires (corollaire~\ref{e:R153}), en une matrice dont le rang est plus simple à déterminer.
+
+On ajoute par exemple à une colonne un multiple d'une autre colonne pour faire apparaître des zéros. L'objectif est de se ramener à une matrice échelonnée.
+\end{methode}
+
+% [R166]
+\begin{methode}{Pivot de Gauss sur les colonnes}{R166}
+\seraccrocheA{IV.B.2}
+\Pour calculer le rang d'une matrice ou d'un système de vecteurs, on applique la méthode de Gauss sur les colonnes de la matrice $A$, considérée comme une juxtaposition de vecteurs colonnes.
+
+Par les opérations élémentaires $C_i\leftarrow\lambda C_i$ (avec $\lambda\neq0$), $C_i\leftarrow C_i+\lambda C_j$ (avec $j\neq i$) et $C_i\leftrightarrow C_j$, on transforme la matrice $A$ en une matrice échelonnée par rapport aux colonnes. Le rang de la matrice est alors le nombre de colonnes non nulles (proposition~\ref{e:R163}).
+\end{methode}
+
+% [R168]
+\begin{methode}{Pivot de Gauss sur les lignes ou les colonnes}{R168}
+\seraccrocheA{IV.B.2}
+\Pour calculer le rang de $A\in\mathcal{M}_{n,p}(\K)$ par la méthode de Gauss : l'utilisation répétée du corollaire~\ref{e:R153} sur les lignes et/ou sur les colonnes permet d'échelonner une matrice de proche en proche en conservant le rang à chaque étape. Le rang de $A$ est alors égal au rang de sa réduite de Gauss $E$.
+\begin{enumerate}
+\item À l'aide d'opérations élémentaires sur les lignes (ou sur les colonnes), on échelonne $A$ de proche en proche jusqu'à obtenir sa réduite de Gauss. Il s'agit d'une matrice échelonnée $E$ de la forme
+\[E=\begin{pmatrix}a_{1,1}&a_{1,2}&\cdots&a_{1,r}&\cdots&a_{1,p}\\ 0&a_{2,2}&\cdots&a_{2,r}&\cdots&a_{2,p}\\ \vdots&\ddots&\ddots&\vdots&&\vdots\\ 0&\cdots&0&a_{r,r}&\cdots&a_{r,p}\\ 0&\cdots&\cdots&0&\cdots&0\\ \vdots&&&\vdots&&\vdots\\ 0&\cdots&\cdots&0&\cdots&0\end{pmatrix}\]
+ou
+\[E=\begin{pmatrix}a_{1,1}&0&\cdots&0&0&\cdots&0\\ a_{2,1}&a_{2,2}&\ddots&\vdots&\vdots&&\vdots\\ \vdots&\vdots&\ddots&0&\vdots&&\vdots\\ a_{r,1}&a_{r,2}&\cdots&a_{r,r}&0&\cdots&0\\ \vdots&\vdots&&\vdots&\vdots&&\vdots\\ a_{n,1}&a_{n,2}&\cdots&a_{n,r}&0&\cdots&0\end{pmatrix}\]
+où les coefficients diagonaux $a_{i,i}$, pour $1\leq i\leq r$, sont non nuls.
+
+Pour obtenir ces formes avec $r$ pivots sur la diagonale, il faut aussi, avec des opérations sur les lignes, s'autoriser des échanges de colonnes (et, avec des opérations sur les colonnes, des échanges de lignes), qui conservent le rang. Sans ces échanges, on obtient une matrice échelonnée, et le rang est le nombre de ses lignes (ou de ses colonnes) non nulles. \etapeajoutee
+\item Comme le rang est préservé, on conclut $\operatorname{rg}(A)=\operatorname{rg}(E)=r$.
+\end{enumerate}
+\end{methode}
+
+% [R170]
+\begin{methode}{Algorithme du pivot pour le rang}{R170}
+\seraccrocheA{IV.B.2}
+\Pour calculer le rang de $A\in\mathcal{M}_{n,p}(\K)$, on utilise une adaptation de l'algorithme du pivot qui ramène tout rang de matrice au rang d'une matrice plus petite. Le procédé est répété à l'identique jusqu'à obtention du résultat.
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item Si $A=0$, $\operatorname{rg}(A)=0$ et on sort de l'algorithme.
+\item Dans le cas contraire, au moins un coefficient de $A$ est non nul, disons $a$, et va pouvoir nous servir de pivot. On le place en position $(1,1)$ par une éventuelle permutation de lignes et de colonnes.
+\item À l'aide du pivot $a$, on annule par des opérations élémentaires sur les lignes tous les termes de la première colonne situés sous $a$. Ensuite, toujours à l'aide du pivot $a$, on annule par des opérations élémentaires sur les colonnes tous les termes de la première ligne situés à droite de $a$. Cette deuxième série d'opérations est en réalité cachée en pratique : elle est utile à l'explication mais on ne l'écrit jamais.
+\item À ce stade, la première colonne de la matrice obtenue n'est pas combinaison linéaire des autres colonnes, donc la sous-matrice $A'$ obtenue par oubli des première ligne et colonne est de rang $\operatorname{rg}(A')=\operatorname{rg}(A)-1$.
+\end{enumerate}
+L'algorithme ainsi décrit se termine avec certitude car $A'$ est strictement plus petite en taille que $A$. En notant $\times$ des coefficients quelconques :
+\[\begin{aligned}
+\operatorname{rg}(A)&=\operatorname{rg}\begin{pmatrix}a&\times&\cdots&\times\\ \times&\times&\cdots&\times\\ \vdots&\vdots&&\vdots\\ \times&\times&\cdots&\times\end{pmatrix}
+=\operatorname{rg}\left(\begin{array}{c|ccc}a&\times&\cdots&\times\\ \hline 0&&&\\ \vdots&&A'&\\ 0&&&\end{array}\right)\\
+&=\operatorname{rg}\left(\begin{array}{c|ccc}a&0&\cdots&0\\ \hline 0&&&\\ \vdots&&A'&\\ 0&&&\end{array}\right)
+=\operatorname{rg}(A')+1.
+\end{aligned}\]
+Alors qu'on doit choisir de travailler sur les lignes ou (exclusivement) sur les colonnes pour inverser une matrice, on peut ici mélanger librement les opérations sur les lignes et celles sur les colonnes.
+\end{methode}

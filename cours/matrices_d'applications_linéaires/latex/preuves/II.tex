@@ -1,0 +1,148 @@
+\partieannexe{II}{Calcul matriciel et applications linéaires}
+
+% [R63]
+\preuve{Théorème~\ref{e:R63}}{R63}
+Notons $\mathcal{B}=(e_1,\ldots,e_p)$, $\mathcal{C}=(f_1,\ldots,f_n)$, $A=(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}$, $X=(x_i)_{1\leqslant i\leqslant p}$ et $Y=(y_i)_{1\leqslant i\leqslant n}$. On a
+\[ \begin{aligned}
+u(x)&=u\Bigl(\sum_{j=1}^{p}x_je_j\Bigr)=\sum_{j=1}^{p}x_ju(e_j)=\sum_{j=1}^{p}x_j\Bigl(\sum_{i=1}^{n}a_{i,j}f_i\Bigr)\\
+&=\sum_{j=1}^{p}\sum_{i=1}^{n}x_ja_{i,j}f_i=\sum_{i=1}^{n}\Bigl(\sum_{j=1}^{p}x_ja_{i,j}\Bigr)f_i.
+\end{aligned} \]
+Il apparaît alors que $\operatorname{Mat}_{\mathcal{C}}(u(x))=AX$, et donc
+\[ Y=AX\iff\operatorname{Mat}_{\mathcal{C}}(y)=\operatorname{Mat}_{\mathcal{C}}(u(x))\iff y=u(x). \]
+\finpreuve
+
+% [R70]
+\preuve{Théorème~\ref{e:R70}}{R70}
+\textbf{Première preuve.}
+Notons $\mathcal{B}=(e_1,\ldots,e_p)$, $\mathcal{C}=(f_1,\ldots,f_n)$ et $\mathcal{D}=(g_1,\ldots,g_q)$. Posons
+\[ A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u),\qquad B=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\qquad\text{et}\qquad C=\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u). \]
+Notons $a_{i,j}$, $b_{i,j}$ et $c_{i,j}$ les coefficients d'indice $(i,j)$ des matrices $A$, $B$ et $C$ respectivement. Soit $k\in\intn{1}{p}$. On a, par définition des matrices $A$ et $B$, et par linéarité de $v$ :
+\[ \begin{aligned}
+(v\circ u)(e_k)&=v\bigl(u(e_k)\bigr)=v\Bigl(\sum_{j=1}^{n}a_{j,k}f_j\Bigr)=\sum_{j=1}^{n}a_{j,k}v(f_j)\\
+&=\sum_{j=1}^{n}a_{j,k}\Bigl(\sum_{i=1}^{q}b_{i,j}g_i\Bigr)\\
+&=\sum_{j=1}^{n}\sum_{i=1}^{q}a_{j,k}b_{i,j}g_i=\sum_{i=1}^{q}\Bigl(\sum_{j=1}^{n}b_{i,j}a_{j,k}\Bigr)g_i.
+\end{aligned} \]
+Ainsi, le coefficient d'indice $(i,k)$ de la matrice $C$ vaut $\displaystyle\sum_{j=1}^{n}b_{i,j}a_{j,k}$. Par définition du produit matriciel, cela prouve que $C=BA$.
+
+% [R71]
+\textbf{Deuxième preuve.}
+Introduisons les vecteurs de $\mathcal{B}$ : $\mathcal{B}=(e_1,\ldots,e_p)$. Pour tout $j\in\intn{1}{p}$, d'après le théorème~\ref{e:R63} :
+\[ \begin{aligned}
+\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)\times\operatorname{Mat}_{\mathcal{B}}(e_j)
+&=\operatorname{Mat}_{\mathcal{D}}\bigl(v\circ u(e_j)\bigr)=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\times\operatorname{Mat}_{\mathcal{C}}\bigl(u(e_j)\bigr)\\
+&=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\times\operatorname{Mat}_{\mathcal{B}}(e_j).
+\end{aligned} \]
+Or $\operatorname{Mat}_{\mathcal{B}}(e_j)$ est le $j$-ème vecteur de la base canonique de $\K^p$ :
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/matrices-dappli-4-p3-1.jpg}\end{center}
+\begin{center}\textit{La colonne $\operatorname{Mat}_{\mathcal{B}}(e_j)$.}\end{center}
+Donc $\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)$ et $\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ ont les mêmes $j$-èmes colonnes, et ce pour tout $j\in\intn{1}{p}$. Bref :
+\[ \operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u). \]
+\finpreuve
+
+% [R72]
+\preuve{Proposition~\ref{e:R72}}{R72}
+\textbf{Première preuve.}
+Pour tout $X\in\K^q$ :
+\[ u_{AB}(X)=(AB)X=A(BX)=u_A(BX)=u_A\circ u_B(X). \]
+
+% [R72]
+\textbf{Deuxième preuve.}
+Notons $C$ la matrice de $u_A\circ u_B$ dans les bases canoniques. Pour tout $X\in\K^q$ :
+\[ (u_A\circ u_B)(X)=u_A\bigl(u_B(X)\bigr)=u_A(BX)=A(BX)=(AB)X. \]
+Donc la matrice associée à $u_A\circ u_B$ est $C=AB$.
+\finpreuve
+
+% [R76]
+\preuve{Corollaire~\ref{e:R76}}{R76}
+On sait déjà que $\varphi$ est un isomorphisme d'espaces vectoriels (voir~\ref{e:R33}). D'après le corollaire~\ref{e:R75}, il vérifie également
+\[ \forall(u,v)\in\mathcal{L}(E)^2,\qquad\varphi(v\circ u)=\varphi(v)\varphi(u). \]
+Comme de plus $\varphi(\operatorname{Id}_E)=\operatorname{Mat}_{\mathcal{B}}(\operatorname{Id}_E)=I_n$, $\varphi$ est un isomorphisme d'anneaux.
+\finpreuve
+
+% [R77]
+\preuve{Corollaire~\ref{e:R77}}{R77}
+On raisonne par récurrence sur $k$, en utilisant le corollaire~\ref{e:R75}. Notons $A=\operatorname{Mat}_{\mathcal{B}}(u)$ et $n=\dim E$.
+
+Pour $k=0$, $\operatorname{Mat}_{\mathcal{B}}(u^0)=\operatorname{Mat}_{\mathcal{B}}(\operatorname{Id}_E)=I_n=A^0$.
+
+Soit $k\in\N$ tel que $\operatorname{Mat}_{\mathcal{B}}(u^k)=A^k$. Alors
+\[ \operatorname{Mat}_{\mathcal{B}}(u^{k+1})=\operatorname{Mat}_{\mathcal{B}}(u^k\circ u)=\operatorname{Mat}_{\mathcal{B}}(u^k)\operatorname{Mat}_{\mathcal{B}}(u)=A^kA=A^{k+1}. \]
+\etapeajoutee
+\finpreuve
+
+% [R85]
+\preuve{Théorème~\ref{e:R85}}{R85}
+\begin{itemize}
+\item Si $u$ est bijective, alors on a les deux relations suivantes :
+\[ \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(u^{-1})=\operatorname{Mat}_{\mathcal{C},\mathcal{C}}(u\circ u^{-1})=\operatorname{Mat}_{\mathcal{C},\mathcal{C}}(\operatorname{Id}_F)=I_n, \]
+\[ \operatorname{Mat}_{\mathcal{C},\mathcal{B}}(u^{-1})\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=\operatorname{Mat}_{\mathcal{B},\mathcal{B}}(u^{-1}\circ u)=\operatorname{Mat}_{\mathcal{B},\mathcal{B}}(\operatorname{Id}_E)=I_n, \]
+ce qui prouve que $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ est inversible et que sa matrice inverse est $\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(u^{-1})$.
+\item Réciproquement, supposons $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ inversible. Considérons $v\in\mathcal{L}(F,E)$ dont la matrice dans les bases $\mathcal{C}$ et $\mathcal{B}$ est $\bigl(\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\bigr)^{-1}$. Alors les deux calculs
+\[ \operatorname{Mat}_{\mathcal{C},\mathcal{C}}(u\circ v)=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(v)=I_n=\operatorname{Mat}_{\mathcal{C},\mathcal{C}}(\operatorname{Id}_F), \]
+\[ \operatorname{Mat}_{\mathcal{B},\mathcal{B}}(v\circ u)=\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(v)\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=I_n=\operatorname{Mat}_{\mathcal{B},\mathcal{B}}(\operatorname{Id}_E), \]
+offrent respectivement $u\circ v=\operatorname{Id}_F$ et $v\circ u=\operatorname{Id}_E$. Conclusion : $u$ est bijective et $u^{-1}=v$.
+\end{itemize}
+\finpreuve
+
+% [R89]
+\preuve{Théorème~\ref{e:R89}}{R89}
+\textbf{Première preuve.}
+D'après la caractérisation de l'inversibilité en termes de systèmes linéaires (théorème~\ref{e:R90}) :
+\[ \begin{aligned}
+A \text{ est inversible}&\iff\forall Y\in\K^n,\ \exists!\,X\in\K^n,\ Y=AX\\
+&\iff\forall Y\in\K^n,\ \exists!\,X\in\K^n,\ Y=u_A(X)\\
+&\iff u_A \text{ est un automorphisme de } \K^n.
+\end{aligned} \]
+Dans ce cas, d'après la proposition~\ref{e:R72}, $u_A\circ u_{A^{-1}}=u_{AA^{-1}}=u_{I_n}=\operatorname{Id}_{\K^n}$, et de même $u_{A^{-1}}\circ u_A=\operatorname{Id}_{\K^n}$, donc $u_A^{-1}=u_{A^{-1}}$.
+
+% [R91]
+\textbf{Deuxième preuve.}
+\begin{itemize}
+\item Si $A$ est inversible, alors pour tout vecteur $Y$ le système $AX=Y$ a une unique solution $X$ (théorème~\ref{e:R90}), autrement dit pour tout $Y$, il existe un unique $X$ tel que $u_A(X)=AX=Y$. Donc $u_A$ est bijective.
+\item Si $A$ n'est pas inversible, alors il existe un vecteur $X$ non nul tel que $AX=0$. En conséquence on a $X\neq0$ mais $u_A(X)=u_A(0)=0$. Donc $u_A$ n'est pas injective, donc pas bijective.
+\end{itemize}
+\finpreuve
+
+% [R92]
+\preuve{Corollaire~\ref{e:R92}}{R92}
+Notons $A=\operatorname{Mat}(u)$. L'application $u$ est définie par $u(X)=AX$. Donc si $u$ est bijective, alors d'une part $u(X)=Y\iff X=u^{-1}(Y)$, mais d'autre part $AX=Y\iff X=A^{-1}Y$. Conséquence : la matrice de $u^{-1}$ est $A^{-1}$.
+\finpreuve
+
+% [R96]
+\preuve{Théorème~\ref{e:R96}}{R96}
+La matrice $\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_n)$ est la matrice dans la base $\mathcal{B}$ de l'endomorphisme $u\in\mathcal{L}(E)$ qui transforme la base $\mathcal{B}$ en $(x_1,\ldots,x_n)$. La famille $(x_1,\ldots,x_n)$ est donc une base de $E$ si, et seulement si, l'endomorphisme $u$ est bijectif, ce qui, d'après le corollaire~\ref{e:R86}, équivaut à dire que la matrice $\operatorname{Mat}_{\mathcal{B}}(u)$, autrement dit $\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_n)$, est inversible.
+\finpreuve
+
+% [R101]
+\preuve{Théorème~\ref{e:R101}}{R101}
+\begin{itemize}
+\item Si deux des scalaires $x_1,\ldots,x_n$ sont égaux, leur matrice de Vandermonde possède deux lignes égales, donc n'est pas inversible.
+\item Réciproquement, supposons $x_1,\ldots,x_n$ distincts et notons $\varphi$ l'application linéaire $P\longmapsto(P(x_1),\ldots,P(x_n))$ de $\K_{n-1}[X]$ dans $\K^n$. Cette application est injective car pour tout $P\in\operatorname{Ker}\varphi$, $P$ admet $x_1,\ldots,x_n$ pour racines distinctes alors qu'il est de degré au plus $n-1$, donc $P=0$. Comme $\dim\K_{n-1}[X]=n=\dim\K^n$, cette injectivité fait de $\varphi$ un isomorphisme de $\K_{n-1}[X]$ sur $\K^n$.
+
+En particulier, la matrice de $\varphi$ dans la base canonique de $\K_{n-1}[X]$ au départ et la base canonique de $\K^n$ à l'arrivée est inversible d'après le théorème~\ref{e:R85}, et on conclut en observant que cette matrice est exactement la matrice de Vandermonde de $x_1,\ldots,x_n$.
+\end{itemize}
+\finpreuve
+
+% [R102]
+\preuve{Proposition~\ref{e:R102}}{R102}
+\[ \begin{aligned}
+A=0 \text{ et } B=0&\iff\forall j\in\intn{1}{p},\ u(e_j)=0_E\\
+&\iff\forall j\in\intn{1}{p},\ e_j\in\operatorname{Ker}u\iff E_1\subset\operatorname{Ker}u.
+\end{aligned} \]
+\finpreuve
+
+% [R103]
+\preuve{Proposition~\ref{e:R103}}{R103}
+\[ B=0 \text{ et } D=0\iff\forall j\in\intn{1}{p+q},\ u(e_j)\in E_1\iff\operatorname{Im}u\subset E_1. \]
+\finpreuve
+
+% [R104]
+\preuve{Proposition~\ref{e:R104}}{R104}
+\[ B=0\iff\forall j\in\intn{1}{p},\ u(e_j)\in E_1\iff\forall x\in E_1,\ u(x)\in E_1\iff E_1 \text{ est stable par } u. \]
+Dans ces conditions, $u_{|E_1}$ est un endomorphisme de $E_1$ et $A=\operatorname{Mat}_{(e_1,\ldots,e_p)}(u_{|E_1})$.
+\finpreuve
+
+% [R105]
+\preuve{Proposition~\ref{e:R105}}{R105}
+Clairement, $E_1$ et $E_2$ sont stables par $\pi$ et $s$, et plus précisément : $\pi_{|E_1}=\operatorname{Id}_{E_1}$, $\pi_{|E_2}=0_{\mathcal{L}(E_2)}$, $s_{|E_1}=\operatorname{Id}_{E_1}$ et $s_{|E_2}=-\operatorname{Id}_{E_2}$. Le résultat en découle.
+\finpreuve

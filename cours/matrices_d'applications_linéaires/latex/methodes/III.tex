@@ -1,0 +1,59 @@
+\partieannexe{III}{Noyau, image et rang d'une matrice}
+
+% [R111]
+\begin{methode}{Calculer une image par opérations sur les colonnes}{R111}
+\seraccrocheA{III.A.2}
+\Pour{calculer l'image d'une matrice $A$.}
+Les $\operatorname{Vect}$ tolèrent très bien qu'on y permute les vecteurs et qu'on y remplace un vecteur $x$ par une combinaison linéaire des autres, à condition de ne pas faire disparaître $x$ complètement. Pour ces raisons, l'image d'une matrice peut être calculée rapidement par des opérations élémentaires sur les colonnes.
+\end{methode}
+
+% [R114]
+\begin{methode}{Calculer le noyau d'une matrice}{R114}
+\seraccrocheA{III.A.3}
+\Pour{déterminer le noyau d'une matrice $A$.}
+Déterminer le noyau de $A$ revient à résoudre le système linéaire homogène $AX=0$, ce qui se fait naturellement par des opérations élémentaires sur les équations. Matriciellement, il est équivalent d'effectuer les mêmes opérations sur les lignes de $A$, et on peut préférer procéder ainsi à condition de bien comprendre ce que ces calculs désincarnés cachent.
+\end{methode}
+
+% [R119]
+\begin{methode}{Déterminer image, noyau et rang d'un endomorphisme de $\K^n$}{R119}
+\seraccrocheA{III.A.4}
+\Pour{étudier l'endomorphisme $u$ de $\K^n$ canoniquement associé à $A\in\mathcal{M}_n(\K)$.}
+\begin{enumerate}
+\item On commence par l'étude du noyau. $\operatorname{Ker}u$ est l'ensemble des solutions du système d'équations linéaires homogène $AX=0_{n,1}$, d'inconnue $X\in\mathcal{M}_{n,1}(\K)$. On résout ce système à l'aide de l'algorithme de Gauss-Jordan. On en déduit une base de $\operatorname{Ker}u$, et donc sa dimension.
+\item À l'aide de la formule du rang, on en déduit le rang de $u$ : $\operatorname{rg}(u)=n-\dim(\operatorname{Ker}u)$.
+\item On sait que les vecteurs de $\K^n$ canoniquement associés aux colonnes de la matrice $A$ forment une famille génératrice de $\operatorname{Im}u$. Connaissant en outre $\operatorname{rg}(u)=\dim\operatorname{Im}u$, on peut aisément extraire une base de $\operatorname{Im}u$ de cette famille génératrice.
+\end{enumerate}
+\end{methode}
+
+% [R129]
+\begin{methode}{Calculer le rang d'une famille de vecteurs}{R129}
+\seraccrocheA{III.B.2}
+\Pour{calculer le rang d'une famille $\mathcal{A}=(x_1,\ldots,x_p)$ de $p$ vecteurs d'un espace $E$ de dimension $n$.}
+Tout calcul de rang se ramène à celui d'une matrice.
+\begin{enumerate}
+\item Déterminer la matrice $A$ représentative de $\mathcal{A}$ dans une base $\mathcal{B}$ de $E$.
+\item Calculer le rang $r$ de $A$ par la méthode du pivot de Gauss (voir la partie IV).
+\item Conclure : $\operatorname{rg}(\mathcal{A})=\operatorname{rg}(A)=r$.
+\end{enumerate}
+\end{methode}
+
+% [R130]
+\begin{methode}{Calculer le rang d'une application linéaire}{R130}
+\seraccrocheA{III.B.2}
+\Pour{calculer le rang d'une application linéaire $u\in\mathcal{L}(E,F)$, où $\dim E=p$ et $\dim F=n$.}
+\begin{enumerate}
+\item Déterminer la matrice $A$ représentative de $u$ relativement à des bases $\mathcal{B}$ et $\mathcal{C}$ de $E$ et $F$.
+\item Calculer le rang $r$ de $A$ par la méthode du pivot de Gauss (voir la partie IV).
+\item Conclure : $\operatorname{rg}(u)=\operatorname{rg}(A)=r$.
+\end{enumerate}
+\end{methode}
+
+% [R142]
+\begin{methode}{Étudier l'inversibilité par les colonnes ou les lignes}{R142}
+\seraccrocheA{III.C.1}
+\Pour{étudier l'inversibilité d'une matrice $A\in\mathcal{M}_n(\K)$.}
+\begin{itemize}
+\item La matrice $A$ est inversible si, et seulement si, ses vecteurs colonnes forment une base de $\K^n$ ; comme il y en a $n$, cela équivaut à dire qu'ils forment une famille libre.
+\item Comme $A$ est inversible si, et seulement si, sa transposée l'est, on en déduit que $A$ est inversible si, et seulement si, ses vecteurs lignes forment une famille libre.
+\end{itemize}
+\end{methode}

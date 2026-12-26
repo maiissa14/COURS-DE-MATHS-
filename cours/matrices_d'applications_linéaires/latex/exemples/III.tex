@@ -1,0 +1,74 @@
+\partieannexe{III}{Noyau, image et rang d'une matrice}
+
+% [R112]
+\exemple{Image d'une matrice de taille $(3,4)$}{R112}
+On a, en effectuant $C_2\leftarrow 2C_1-C_2$ (et $C_3\leftarrow 4C_1-C_3$ \etapeajoutee) :
+\[ \operatorname{Im}\begin{pmatrix}1&2&4&0\\1&-1&0&1\\2&1&4&1\end{pmatrix}=\operatorname{Im}\begin{pmatrix}1&0&0&0\\1&3&4&1\\2&3&4&1\end{pmatrix}=\operatorname{Im}\begin{pmatrix}1&0\\1&1\\2&1\end{pmatrix}. \]
+Puis, avec $C_1\leftarrow C_1-C_2$ :
+\[ \operatorname{Im}\begin{pmatrix}1&0\\1&1\\2&1\end{pmatrix}=\operatorname{Im}\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}=\operatorname{Vect}\bigl((1,0,1),(0,1,1)\bigr). \]
+
+% [R115]
+\exemple{Noyau d'une matrice de taille $(3,3)$}{R115}
+Considérons $A=\begin{pmatrix}1&4&3\\-1&4&2\\3&-4&-1\end{pmatrix}\in\mathcal{M}_3(\R)$. Pour $X=\begin{pmatrix}x\\y\\z\end{pmatrix}\in\R^3$, on a
+\[ X\in\operatorname{Ker}A\iff AX=0\iff\left\{\begin{array}{rcl}x+4y+3z&=&0\\-x+4y+2z&=&0\\3x-4y-z&=&0.\end{array}\right. \]
+Les opérations $L_2\leftarrow L_2+L_1$ et $L_3\leftarrow L_3-3L_1$ donnent $8y+5z=0$ et $-16y-10z=0$, deux équations équivalentes. Le système équivaut donc à $y=-\dfrac{5}{8}z$ et $x=-4y-3z=-\dfrac{z}{2}$ ; en posant $z=-8t$, avec $t\in\R$, on obtient $(x,y,z)=t\,(4,5,-8)$. \etapeajoutee{} Ainsi
+\[ \operatorname{Ker}A=\operatorname{Vect}\begin{pmatrix}4\\5\\-8\end{pmatrix}. \]
+
+% [R116]
+\exemple{Noyau d'une matrice de taille $(3,4)$ par opérations sur les lignes}{R116}
+En effectuant $L_2\leftarrow L_3-L_2$ :
+\[ \operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&-1&0&1\\2&1&1&1\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&2&1&0\\2&1&1&1\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\2&1&1&1\end{pmatrix}. \]
+Puis, avec $L_2\leftarrow L_2-L_1$ :
+\[ \begin{aligned}
+\operatorname{Ker}\begin{pmatrix}1&2&1&0\\2&1&1&1\end{pmatrix}&=\operatorname{Ker}\begin{pmatrix}1&2&1&0\\1&-1&0&1\end{pmatrix}\\
+&=\bigl\{(x,y,z,t)\in\R^4\mid z=-x-2y\text{ et }t=-x+y\bigr\}\\
+&=\bigl\{(x,y,-x-2y,-x+y)\mid x,y\in\R\bigr\}\\
+&=\operatorname{Vect}\bigl((1,0,-1,-1),(0,1,-2,1)\bigr).
+\end{aligned} \]
+
+% [R117]
+\exemple{Lire des vecteurs du noyau sur les colonnes}{R117}
+Notons $A=\begin{pmatrix}1&2&3&-6\\0&1&1&-2\\1&1&2&-4\end{pmatrix}$ et $C_1,C_2,C_3,C_4$ ses colonnes.
+\begin{itemize}
+\item Tout d'abord, $C_3=C_1+C_2$, donc $C_1+C_2-C_3=0$, donc $(1,1,-1,0)\in\operatorname{Ker}A$, car $A\begin{pmatrix}1\\1\\-1\\0\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}$.
+\item De même, $C_1+C_2+C_3+C_4=0$, donc $(1,1,1,1)\in\operatorname{Ker}A$.
+\end{itemize}
+
+% [R120]
+\exemple{Noyau, rang et image d'un endomorphisme de $\R^3$}{R120}
+Soit $u$ l'endomorphisme de $\R^3$ canoniquement associé à la matrice $A=\begin{pmatrix}-1&1&1\\3&-2&-4\\-2&1&3\end{pmatrix}$. Déterminons le rang, l'image et le noyau de $u$.
+
+\textbf{1. Noyau.} Soit $(x,y,z)\in\R^3$. On a
+\[ \begin{aligned}
+(x,y,z)\in\operatorname{Ker}u&\iff\left\{\begin{array}{rcl}-x+y+z&=&0\\3x-2y-4z&=&0\\-2x+y+3z&=&0\end{array}\right.\iff\left\{\begin{array}{rcl}-x+y+z&=&0\\y-z&=&0\\-y+z&=&0\end{array}\right.\\
+&\iff\left\{\begin{array}{rcl}-x+y+z&=&0\\y-z&=&0\\0&=&0\end{array}\right.\iff\left\{\begin{array}{rcl}x&=&2z\\y&=&z.\end{array}\right.
+\end{aligned} \]
+Ainsi $\operatorname{Ker}u=\{(2z,z,z)\mid z\in\R\}=\operatorname{Vect}\bigl((2,1,1)\bigr)$. Comme le vecteur $(2,1,1)$ est non nul, il forme une base de $\operatorname{Ker}u$.
+
+\textbf{2. Rang.} D'après la formule du rang, il s'ensuit que $\operatorname{rg}u=2$.
+
+\textbf{3. Image.} On sait que $\operatorname{Im}u=\operatorname{Vect}\bigl((-1,3,-2),(1,-2,1),(1,-4,3)\bigr)$. En particulier, $w_1=(-1,3,-2)$ et $w_2=(1,-2,1)$ forment une famille libre de $\operatorname{Im}u$ (car ces deux vecteurs sont visiblement non colinéaires). Il s'agit donc d'une base de $\operatorname{Im}u$.
+
+% [R121]
+\exemple{Rang, image et noyau d'une matrice de taille $(2,3)$}{R121}
+Donnons le rang de la matrice $A=\begin{pmatrix}1&2&5\\1&2&5\end{pmatrix}$ ainsi que des bases de $\operatorname{Im}A$ et $\operatorname{Ker}A$.
+\begin{itemize}
+\item L'image de $A$ étant engendrée par ses vecteurs colonnes, tous proportionnels au vecteur non nul $e=\begin{pmatrix}1\\1\end{pmatrix}$, on a $\operatorname{rg}(A)=1$, et la famille $(e)$ est une base de $\operatorname{Im}A$.
+\item La matrice $A$ ayant $3$ colonnes, le théorème du rang donne $\dim\operatorname{Ker}A=3-\operatorname{rg}A$, donc $\dim\operatorname{Ker}A=2$. En notant $C_1$, $C_2$ et $C_3$ les colonnes de $A$, on constate que
+\[ 2C_1-C_2=0\qquad\text{et}\qquad 5C_1-C_3=0. \]
+On en déduit que les deux vecteurs $\begin{pmatrix}2\\-1\\0\end{pmatrix}$ et $\begin{pmatrix}5\\0\\-1\end{pmatrix}$ appartiennent à $\operatorname{Ker}A$. Ces deux vecteurs étant non colinéaires, ils forment une base de $\operatorname{Ker}A$.
+\end{itemize}
+
+% [R124]
+\exemple{Matrice de taille $(2,4)$ de rang $1$}{R124}
+Le rang de la matrice
+\[ A=\begin{pmatrix}1&2&-\frac12&0\\2&4&-1&0\end{pmatrix}\in\mathcal{M}_{2,4}(\K) \]
+est par définition le rang de la famille de ses colonnes, vecteurs de $\K^2$ :
+\[ C_1=\begin{pmatrix}1\\2\end{pmatrix},\quad C_2=\begin{pmatrix}2\\4\end{pmatrix},\quad C_3=\begin{pmatrix}-\frac12\\-1\end{pmatrix},\quad C_4=\begin{pmatrix}0\\0\end{pmatrix}. \]
+Tous ces vecteurs sont colinéaires à $C_1$, donc le rang de la famille $(C_1,C_2,C_3,C_4)$ est $1$ et ainsi $\operatorname{rg}A=1$.
+
+% [R143]
+\exemple{Inversibilité d'une matrice $3\times3$ par le système $AX=0$}{R143}
+Prouvons que la matrice $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$ est inversible, en montrant que le système linéaire $AX=0$ admet comme unique solution la solution nulle. Prenons $(x,y,z)\in\R^3$ une solution du système linéaire
+\[ (\mathcal{S}):\left\{\begin{array}{rcl}2x+y+z&=&0\\x+2y+z&=&0\\x+y+2z&=&0\end{array}\right. \]
+et montrons que $(x,y,z)=(0,0,0)$. En faisant la somme des trois équations, puis en divisant par $4$, on obtient $x+y+z=0$. En retranchant alors cette nouvelle équation aux trois équations initiales du système, on obtient immédiatement $x=y=z=0$.

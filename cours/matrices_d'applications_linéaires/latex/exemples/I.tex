@@ -1,0 +1,320 @@
+\partieannexe{I}{Matrice d'une application linéaire}
+
+% [R2]
+\exemple{Un vecteur dans deux bases}{R2}
+Plaçons-nous dans $\R^2$. Les vecteurs $u_1=(1,1)$ et $u_2=(1,-1)$ étant non colinéaires, la famille $\mathcal{B}=(u_1,u_2)$ est libre. Puisqu'elle est de cardinal $2$, c'est une base de $\R^2$. Notons $\mathcal{B}_0=(e_1,e_2)$ la base canonique de $\R^2$. Le vecteur $x=(5,1)$ s'écrivant $x=5e_1+e_2$ et $x=3u_1+2u_2$, on a
+\[
+\operatorname{Mat}_{\mathcal{B}_0}(x)=\begin{pmatrix}5\\1\end{pmatrix}\qquad\text{et}\qquad\operatorname{Mat}_{\mathcal{B}}(x)=\begin{pmatrix}3\\2\end{pmatrix}.
+\]
+
+% [R4]
+\exemple{Vecteur de $\K^n$ dans la base canonique}{R4}
+Plaçons-nous dans $\K^n$ muni de sa base canonique $\mathcal{B}_0=(e_1,\ldots,e_n)$. Soit $x\in\K^n$ ; notons $X$ la matrice de $x$ dans la base $\mathcal{B}_0$. Si l'on écrit $x=(x_1,\ldots,x_n)\in\K^n$, alors on a $x=\displaystyle\sum_{k=1}^{n}x_ke_k$, et donc on a simplement $X=\begin{pmatrix}x_1\\ \vdots\\x_n\end{pmatrix}$.
+
+% [R16]
+\exemple{Retrouver une application à partir de sa matrice}{R16}
+On note $u$ l'endomorphisme de $\R_2[X]$ de matrice
+\[
+\begin{pmatrix}1&0&2\\3&1&4\\0&4&5\end{pmatrix}
+\]
+dans la base canonique $(1,X,X^2)$. \etapeajoutee\ Il faut comprendre, en lisant les colonnes, que
+\[
+u(1)=3X+1,\qquad u(X)=4X^2+X,\qquad u(X^2)=5X^2+4X+2.
+\]
+On connaît en effet tout d'une application linéaire quand on connaît l'image d'une base, donc quand on connaît sa matrice dans deux bases données.
+
+% [R17]
+\exemple{Une application de $\K^3$ dans $\K^2$}{R17}
+Notons $\mathcal{B}_0=(e_1,e_2,e_3)$ et $\mathcal{C}_0$ les bases canoniques de $\K^3$ et $\K^2$ respectivement. Considérons l'application $u\in\mathcal{L}(\K^3,\K^2)$ définie par
+\[
+u:\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\longmapsto\begin{pmatrix}x_1+x_2+x_3\\x_1+2x_2+3x_3\end{pmatrix}.
+\]
+Alors $u(e_1)=\begin{pmatrix}1\\1\end{pmatrix}$, $u(e_2)=\begin{pmatrix}1\\2\end{pmatrix}$ et $u(e_3)=\begin{pmatrix}1\\3\end{pmatrix}$, donc
+\[
+\operatorname{Mat}_{\mathcal{B}_0,\mathcal{C}_0}(u)=\begin{pmatrix}1&1&1\\1&2&3\end{pmatrix}.
+\]
+
+% [R18]
+\exemple{Valeurs d'un polynôme et de ses dérivées}{R18}
+Soit $a\in\K$. L'application linéaire
+\[
+u:\K_2[X]\longrightarrow\K^3,\qquad P\longmapsto\bigl(P(a),P'(a),P''(a)\bigr)
+\]
+vérifie $u(1)=(1,0,0)$, $u(X)=(a,1,0)$ et $u(X^2)=(a^2,2a,2)$. Par suite, la matrice de $u$ dans les bases canoniques de $\K_2[X]$ et $\K^3$ est
+\[
+\begin{pmatrix}1&a&a^2\\0&1&2a\\0&0&2\end{pmatrix}.
+\]
+
+% [R19]
+\exemple{Une application de $\R^3$ dans $\R^2$, bases canoniques}{R19}
+Soit $u$ l'application linéaire de $\R^3$ dans $\R^2$ définie par
+\[
+u:(x_1,x_2,x_3)\longmapsto(x_1+x_2-x_3,\ x_1-2x_2+3x_3).
+\]
+Il est utile d'identifier vecteurs lignes et vecteurs colonnes ; ainsi $u$ peut être vue comme l'application $\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\longmapsto\begin{pmatrix}x_1+x_2-x_3\\x_1-2x_2+3x_3\end{pmatrix}$. Soient $\mathcal{B}_0=(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $\mathcal{C}_0=(f_1,f_2)$ la base canonique de $\R^2$, c'est-à-dire
+\[
+e_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\ e_2=\begin{pmatrix}0\\1\\0\end{pmatrix},\ e_3=\begin{pmatrix}0\\0\\1\end{pmatrix},\qquad f_1=\begin{pmatrix}1\\0\end{pmatrix},\ f_2=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Quelle est la matrice de $u$ dans les bases $\mathcal{B}_0$ et $\mathcal{C}_0$ ?
+\begin{itemize}
+\item On a $u(e_1)=u(1,0,0)=(1,1)=f_1+f_2$. La première colonne de la matrice est donc $\begin{pmatrix}1\\1\end{pmatrix}$.
+\item De même $u(e_2)=u(0,1,0)=(1,-2)=f_1-2f_2$. La deuxième colonne est donc $\begin{pmatrix}1\\-2\end{pmatrix}$.
+\item Enfin $u(e_3)=u(0,0,1)=(-1,3)=-f_1+3f_2$. La troisième colonne est donc $\begin{pmatrix}-1\\3\end{pmatrix}$.
+\end{itemize}
+Ainsi
+\[
+\operatorname{Mat}_{\mathcal{B}_0,\mathcal{C}_0}(u)=\begin{pmatrix}1&1&-1\\1&-2&3\end{pmatrix}.
+\]
+
+% [R20]
+\exemple{La même application dans d'autres bases}{R20}
+On reprend l'application $u:(x_1,x_2,x_3)\longmapsto(x_1+x_2-x_3,\ x_1-2x_2+3x_3)$ de l'exemple précédent et l'on change la base de l'espace de départ et celle de l'espace d'arrivée. Soient les vecteurs
+\[
+\varepsilon_1=\begin{pmatrix}1\\1\\0\end{pmatrix},\ \varepsilon_2=\begin{pmatrix}1\\0\\1\end{pmatrix},\ \varepsilon_3=\begin{pmatrix}0\\1\\1\end{pmatrix},\qquad\varphi_1=\begin{pmatrix}1\\0\end{pmatrix},\ \varphi_2=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+On montre que $\mathcal{B}=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $\R^3$ et $\mathcal{C}=(\varphi_1,\varphi_2)$ une base de $\R^2$. En effet, $\varphi_1$ et $\varphi_2$ sont non colinéaires. Et si $\alpha\varepsilon_1+\beta\varepsilon_2+\gamma\varepsilon_3=0$, alors $\alpha+\beta=0$, $\alpha+\gamma=0$ et $\beta+\gamma=0$, donc $\beta=\gamma=-\alpha$ puis $-2\alpha=0$ : $\alpha=\beta=\gamma=0$. La famille $\mathcal{B}$ est libre et de cardinal $3$, c'est une base de $\R^3$. \etapeajoutee
+
+Quelle est la matrice de $u$ dans les bases $\mathcal{B}$ et $\mathcal{C}$ ? On a
+\[
+\begin{aligned}
+u(\varepsilon_1)&=u(1,1,0)=(2,-1)=3\varphi_1-\varphi_2,\\
+u(\varepsilon_2)&=u(1,0,1)=(0,4)=-4\varphi_1+4\varphi_2,\\
+u(\varepsilon_3)&=u(0,1,1)=(0,1)=-\varphi_1+\varphi_2,
+\end{aligned}
+\]
+donc
+\[
+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=\begin{pmatrix}3&-4&-1\\-1&4&1\end{pmatrix}.
+\]
+Cet exemple illustre bien le fait que la matrice dépend du choix des bases.
+
+% [R24]
+\exemple{Matrice de l'identité}{R24}
+Pour tout $\K$-espace vectoriel $E$ de dimension finie $n\in\N^*$ et pour toute base $\mathcal{B}$ de $E$, on a $\operatorname{Mat}_{\mathcal{B}}(\operatorname{Id}_E)=I_n$. Attention ! Ce n'est plus vrai si la base d'arrivée est différente de la base de départ.
+
+% [R25]
+\exemple{Homothétie et symétrie centrale}{R25}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}$ une base de $E$.
+\begin{itemize}
+\item Pour l'homothétie $h_\lambda:E\to E$, $x\mapsto\lambda x$, de rapport $\lambda\in\K$ : $\operatorname{Mat}_{\mathcal{B}}(h_\lambda)=\lambda I_n$.
+\item Pour la symétrie centrale $s:E\to E$, $x\mapsto-x$ : $\operatorname{Mat}_{\mathcal{B}}(s)=-I_n$.
+\end{itemize}
+
+% [R26]
+\exemple{Un endomorphisme de $\K^2$}{R26}
+Notons $\mathcal{B}_0=(e_1,e_2)$ la base canonique de $\K^2$. Soit $u$ l'endomorphisme de $\K^2$ défini par $u:\begin{pmatrix}x_1\\x_2\end{pmatrix}\longmapsto\begin{pmatrix}x_1+x_2\\x_1-x_2\end{pmatrix}$. On a $u(e_1)=\begin{pmatrix}1\\1\end{pmatrix}$ et $u(e_2)=\begin{pmatrix}1\\-1\end{pmatrix}$, donc
+\[
+\operatorname{Mat}_{\mathcal{B}_0}(u)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+
+% [R27]
+\exemple{Rotation d'angle $\theta$}{R27}
+Dans $\R^2$ muni de sa base canonique $\mathcal{B}_0=(e_1,e_2)$, on appelle rotation d'angle $\theta\in\R$, centrée à l'origine, l'endomorphisme $r_\theta$ défini par
+\[
+r_\theta(e_1)=\cos(\theta)\,e_1+\sin(\theta)\,e_2\quad\text{et}\quad r_\theta(e_2)=-\sin(\theta)\,e_1+\cos(\theta)\,e_2,
+\]
+c'est-à-dire $r_\theta(x,y)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$. Autrement dit, $r_\theta$ a pour matrice dans la base $\mathcal{B}_0$
+\[
+R_\theta=\operatorname{Mat}_{\mathcal{B}_0}(r_\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+\]
+De même, dans le plan vectoriel usuel rapporté à une base orthonormée directe $\mathcal{B}=(\vec{\imath},\vec{\jmath})$, la rotation $r_\theta$ d'angle $\theta$ vérifie
+\[
+r_\theta(\vec{\imath})=\cos(\theta)\,\vec{\imath}+\sin(\theta)\,\vec{\jmath},\qquad r_\theta(\vec{\jmath})=-\sin(\theta)\,\vec{\imath}+\cos(\theta)\,\vec{\jmath},
+\]
+et sa matrice dans la base $\mathcal{B}$ est $R_\theta$.
+
+% [R28]
+\exemple{Multiplication par $a+ib$ dans $\C$}{R28}
+Plaçons-nous dans $\C$ vu comme un $\R$-espace vectoriel de dimension $2$, muni de la base $(1,i)$. Pour $(a,b)\in\R^2$, la similitude directe $u:\C\longrightarrow\C$, $z\longmapsto(a+ib)z$, est un endomorphisme de $\C$. Puisque
+\[
+u(1)=a+bi\quad\text{et}\quad u(i)=-b+ai,
+\]
+la matrice de $u$ dans la base $(1,i)$ est $\operatorname{Mat}_{(1,i)}(u)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$.
+
+% [R29]
+\exemple{Dérivation sur $\K_3[X]$}{R29}
+Notons $\mathcal{B}_0=(1,X,X^2,X^3)$ la base canonique de $\K_3[X]$. L'endomorphisme $u$ de $\K_3[X]$ défini par $u:P\longmapsto P'$ vérifie
+\[
+u(1)=0,\qquad u(X)=1,\qquad u(X^2)=2X\qquad\text{et}\qquad u(X^3)=3X^2,
+\]
+donc
+\[
+\operatorname{Mat}_{\mathcal{B}_0}(u)=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\\0&0&0&0\end{pmatrix}.
+\]
+
+% [R30]
+\exemple{L'endomorphisme $P\mapsto XP'+P(1)$}{R30}
+En notant $u$ l'endomorphisme $P\longmapsto XP'+P(1)$ de $\R_2[X]$, on a
+\[
+\operatorname{Mat}_{(1,X,X^2)}(u)=\begin{pmatrix}1&1&1\\0&1&0\\0&0&2\end{pmatrix}
+\]
+car $u(1)=1$, $u(X)=X+1$ et $u(X^2)=2X^2+1$.
+
+% [R31]
+\exemple{L'endomorphisme $P\mapsto(2X+1)P+(1-X^2)P'$}{R31}
+Soient $E=\R_2[X]$ et $u$ l'application définie par $u(P)=(2X+1)P+(1-X^2)P'$ pour tout $P\in E$. On vérifie que $u$ est un endomorphisme de $E$ : $u$ est linéaire car la dérivation et la multiplication par un polynôme fixé le sont ; et si $P=aX^2+bX+c$, alors
+\[
+u(P)=(2X+1)(aX^2+bX+c)+(1-X^2)(2aX+b)=(a+b)X^2+(2a+b+2c)X+(b+c),
+\]
+donc $u(P)\in E$. \etapeajoutee
+
+Pour déterminer la matrice de $u$ dans la base canonique $\mathcal{B}_0=(P_0,P_1,P_2)=(1,X,X^2)$ de $\R_2[X]$, on calcule les images de ces vecteurs :
+\[
+\begin{aligned}
+u(1)&=2X+1&&=1\cdot P_0+2\cdot P_1+0\cdot P_2,\\
+u(X)&=X^2+X+1&&=1\cdot P_0+1\cdot P_1+1\cdot P_2,\\
+u(X^2)&=X^2+2X&&=0\cdot P_0+2\cdot P_1+1\cdot P_2.
+\end{aligned}
+\]
+En rangeant en colonnes les coordonnées, il vient
+\[
+\operatorname{Mat}_{\mathcal{B}_0}(u)=\begin{pmatrix}1&1&0\\2&1&2\\0&1&1\end{pmatrix}.
+\]
+
+% [R41]
+\exemple{Application associée à une matrice de taille $(2,3)$}{R41}
+L'application linéaire canoniquement associée à $\begin{pmatrix}0&1&2\\3&4&5\end{pmatrix}$ est l'application $(x,y,z)\longmapsto(y+2z,\ 3x+4y+5z)$ de $\R^3$ dans $\R^2$.
+
+% [R42]
+\exemple{Matrice de l'application associée dans d'autres bases}{R42}
+On note $u_A$ l'application linéaire canoniquement associée à la matrice $A=\begin{pmatrix}1&0\\1&1\\-1&1\end{pmatrix}$, $\mathcal{B}$ la famille $\bigl((0,1),(1,0)\bigr)$ et $\mathcal{C}$ la famille $\bigl((1,1,1),(1,1,0),(1,0,0)\bigr)$. Ces familles $\mathcal{B}$ et $\mathcal{C}$ sont respectivement des bases de $\R^2$ et $\R^3$, et
+\[
+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u_A)=\begin{pmatrix}1&-1\\0&2\\-1&0\end{pmatrix}.
+\]
+En résumé, si on change les bases, on change la matrice !
+
+\textbf{Démonstration.}
+\begin{itemize}
+\item La famille $\mathcal{B}$ est une base de $\R^2$ car sa matrice $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ dans la base canonique est inversible, d'inverse elle-même (résultat~\ref{e:R96}). On procède de la même manière avec $\mathcal{C}$, de matrice $\begin{pmatrix}1&1&1\\1&1&0\\1&0&0\end{pmatrix}$, inversible car triangulaire à coefficients diagonaux non nuls après échange des première et troisième colonnes.
+\item Ensuite :
+\[
+u_A(0,1)=\begin{pmatrix}1&0\\1&1\\-1&1\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=(0,1,1)=(1,1,1)-(1,0,0).
+\]
+De même $u_A(1,0)=(1,1,-1)=-(1,1,1)+2(1,1,0)$. Les coordonnées de $u_A(0,1)$ dans $\mathcal{C}$ sont donc $(1,0,-1)$ et celles de $u_A(1,0)$ sont $(-1,2,0)$. C'est le résultat voulu.
+\end{itemize}
+
+% [R49]
+\exemple{Une application de $\R^4$ dans $\R^3$}{R49}
+La fonction $u:\R^4\longrightarrow\R^3$ définie par
+\[
+\left\{\begin{aligned}y_1&=-2x_1+5x_2+2x_3-7x_4\\ y_2&=4x_1+2x_2-3x_3+3x_4\\ y_3&=7x_1-3x_2+9x_3\end{aligned}\right.
+\]
+s'exprime sous forme matricielle comme suit :
+\[
+\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}=\begin{pmatrix}-2&5&2&-7\\4&2&-3&3\\7&-3&9&0\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}.
+\]
+
+% [R50]
+\exemple{Identité et application nulle}{R50}
+\begin{itemize}
+\item Pour l'application linéaire identité $\R^n\to\R^n$, $(x_1,\ldots,x_n)\mapsto(x_1,\ldots,x_n)$, la matrice associée est l'identité $I_n$ (car $I_nX=X$).
+\item Pour l'application linéaire nulle $\R^p\to\R^n$, $(x_1,\ldots,x_p)\mapsto(0,\ldots,0)$, la matrice associée est la matrice nulle $0_{n,p}$ (car $0_{n,p}X=0$).
+\end{itemize}
+
+% [R51]
+\exemple{Une application de $\R^3$ dans $\R^4$}{R51}
+Considérons l'application linéaire $u:\R^3\to\R^4$ définie par
+\[
+\left\{\begin{aligned}y_1&=2x_1+x_2-x_3\\ y_2&=-x_1-4x_2\\ y_3&=5x_1+x_2+x_3\\ y_4&=3x_2+2x_3.\end{aligned}\right.
+\]
+Calculons les images des vecteurs de la base canonique :
+\[
+u\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}2\\-1\\5\\0\end{pmatrix},\qquad u\begin{pmatrix}0\\1\\0\end{pmatrix}=\begin{pmatrix}1\\-4\\1\\3\end{pmatrix},\qquad u\begin{pmatrix}0\\0\\1\end{pmatrix}=\begin{pmatrix}-1\\0\\1\\2\end{pmatrix}.
+\]
+Donc la matrice de $u$ est
+\[
+\operatorname{Mat}(u)=\begin{pmatrix}2&1&-1\\-1&-4&0\\5&1&1\\0&3&2\end{pmatrix}.
+\]
+
+% [R52]
+\exemple{Réflexion par rapport à l'axe $(Oy)$}{R52}
+La fonction
+\[
+u:\R^2\longrightarrow\R^2,\qquad\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}-x\\y\end{pmatrix}
+\]
+est la réflexion par rapport à l'axe des ordonnées $(Oy)$, et sa matrice est $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ car
+\[
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-x\\y\end{pmatrix}.
+\]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-1.jpg}\\ \textit{Réflexion d'axe $(Oy)$.}\end{center}
+
+% [R53]
+\exemple{Réflexion par rapport à l'axe $(Ox)$}{R53}
+La réflexion par rapport à l'axe des abscisses $(Ox)$ est donnée par la matrice $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-2.jpg}\\ \textit{Réflexion d'axe $(Ox)$.}\end{center}
+
+% [R54]
+\exemple{Réflexion par rapport à la droite $y=x$}{R54}
+La réflexion par rapport à la droite $(y=x)$ est donnée par
+\[
+u:\R^2\longrightarrow\R^2,\qquad\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}y\\x\end{pmatrix}
+\]
+et sa matrice est $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-3.jpg}\\ \textit{Réflexion par rapport à la droite $y=x$.}\end{center}
+
+% [R55]
+\exemple{Homothétie de rapport $\lambda$ du plan}{R55}
+L'homothétie de rapport $\lambda$ centrée à l'origine est
+\[
+u:\R^2\longrightarrow\R^2,\qquad\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}\lambda x\\\lambda y\end{pmatrix}.
+\]
+On peut donc écrire $u\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$. La matrice de l'homothétie est donc $\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p7-1.jpg}\\ \textit{Homothétie de rapport $\lambda$.}\end{center}
+
+% [R57]
+\exemple{Rotation d'angle $\theta$, par la trigonométrie}{R57}
+Soit $r_\theta:\R^2\longrightarrow\R^2$ la rotation d'angle $\theta$, centrée à l'origine.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p7-2.jpg}\\ \textit{Rotation d'angle $\theta$.}\end{center}
+Si le vecteur $\begin{pmatrix}x\\y\end{pmatrix}$ fait un angle $\alpha$ avec l'horizontale et que le point $\begin{pmatrix}x\\y\end{pmatrix}$ est à une distance $r$ de l'origine, alors
+\[
+\left\{\begin{aligned}x&=r\cos\alpha\\ y&=r\sin\alpha.\end{aligned}\right.
+\]
+Si $\begin{pmatrix}x'\\y'\end{pmatrix}$ désigne l'image de $\begin{pmatrix}x\\y\end{pmatrix}$ par la rotation d'angle $\theta$, on obtient
+\[
+\left\{\begin{aligned}x'&=r\cos(\alpha+\theta)\\ y'&=r\sin(\alpha+\theta)\end{aligned}\right.\quad\text{donc}\quad\left\{\begin{aligned}x'&=r\cos\alpha\cos\theta-r\sin\alpha\sin\theta\\ y'&=r\cos\alpha\sin\theta+r\sin\alpha\cos\theta\end{aligned}\right.
+\]
+(on a appliqué les formules de trigonométrie pour $\cos(\alpha+\theta)$ et $\sin(\alpha+\theta)$). On aboutit à
+\[
+\left\{\begin{aligned}x'&=x\cos\theta-y\sin\theta\\ y'&=x\sin\theta+y\cos\theta\end{aligned}\right.\quad\text{donc}\quad\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.
+\]
+Autrement dit, la rotation d'angle $\theta$ est donnée par la matrice $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.
+
+% [R58]
+\exemple{Projection orthogonale du plan sur $(Ox)$}{R58}
+L'application
+\[
+u:\R^2\longrightarrow\R^2,\qquad\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}x\\0\end{pmatrix}
+\]
+est la projection orthogonale sur l'axe $(Ox)$. C'est une application linéaire donnée par la matrice $\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p8-1.jpg}\\ \textit{Projection orthogonale sur $(Ox)$.}\end{center}
+
+% [R59]
+\exemple{Projection orthogonale de l'espace sur $(Oxy)$}{R59}
+L'application linéaire
+\[
+u:\R^3\longrightarrow\R^3,\qquad\begin{pmatrix}x\\y\\z\end{pmatrix}\longmapsto\begin{pmatrix}x\\y\\0\end{pmatrix}
+\]
+est la projection orthogonale sur le plan $(Oxy)$ et sa matrice est $\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p9-1.jpg}\\ \textit{Projection orthogonale sur le plan $(Oxy)$.}\end{center}
+
+% [R60]
+\exemple{Projections orthogonales sur $(Oxz)$ et $(Oyz)$}{R60}
+De même, la projection orthogonale sur le plan $(Oxz)$ est donnée par la matrice de gauche, la projection orthogonale sur le plan $(Oyz)$ par la matrice de droite :
+\[
+\begin{pmatrix}1&0&0\\0&0&0\\0&0&1\end{pmatrix},\qquad\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+
+% [R61]
+\exemple{Réflexion par rapport au plan $(Oxy)$}{R61}
+L'application
+\[
+u:\R^3\longrightarrow\R^3,\qquad\begin{pmatrix}x\\y\\z\end{pmatrix}\longmapsto\begin{pmatrix}x\\y\\-z\end{pmatrix}
+\]
+est la réflexion par rapport au plan $(Oxy)$. C'est une application linéaire et sa matrice est $\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}$.
+
+% [R62]
+\exemple{Réflexions par rapport aux plans $(Oxz)$ et $(Oyz)$}{R62}
+De même, les réflexions par rapport aux plans $(Oxz)$ (à gauche) et $(Oyz)$ (à droite) sont données par les matrices
+\[
+\begin{pmatrix}1&0&0\\0&-1&0\\0&0&1\end{pmatrix},\qquad\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]

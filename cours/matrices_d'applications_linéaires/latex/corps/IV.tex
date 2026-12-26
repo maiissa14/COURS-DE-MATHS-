@@ -1,0 +1,244 @@
+\section{Calcul du rang et systèmes linéaires}
+
+Cette partie donne les opérations qui conservent le rang, des méthodes pour le calculer, puis le lien avec les systèmes linéaires.
+
+\subsection{Opérations conservant le rang}
+
+\subsubsection{Opérations élémentaires}
+
+% [R148]
+\begin{thm}{Multiplication à droite par une matrice inversible}{R148}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathrm{GL}_p(\K)$. Alors $\operatorname{Im}(AB)=\operatorname{Im}(A)$ et donc $\operatorname{rg}(AB)=\operatorname{rg}(A)$.
+\end{thm}
+\renvoipreuve{R148}
+
+% [R149,R150]
+\begin{corol}{Opérations élémentaires sur les colonnes}{R149}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $C_1,\ldots,C_p$ ses colonnes. Les opérations élémentaires suivantes sur les colonnes de $A$ conservent son image, donc son rang :
+\begin{enumerate}
+\item $C_i\leftarrow\lambda C_i$ avec $\lambda\in\K$, $\lambda\neq0$ (multiplier une colonne par un scalaire non nul) ;
+\item $C_i\leftarrow C_i+\lambda C_j$ avec $\lambda\in\K$ et $j\neq i$ (ajouter à une colonne un multiple d'une autre colonne) ;
+\item $C_i\leftrightarrow C_j$ (échanger deux colonnes).
+\end{enumerate}
+Plus généralement, l'opération $C_i\leftarrow C_i+\sum\limits_{\substack{j=1\\ j\neq i}}^{p}\lambda_jC_j$, avec les $\lambda_j$ dans $\K$, conserve le rang de la matrice.
+\end{corol}
+\renvoipreuve{R149}
+
+% [R151]
+\begin{thm}{Multiplication à gauche par une matrice inversible}{R151}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathrm{GL}_n(\K)$. Alors $\operatorname{Ker}(BA)=\operatorname{Ker}(A)$ et donc $\operatorname{rg}(BA)=\operatorname{rg}(A)$.
+\end{thm}
+\renvoipreuve{R151}
+
+% [R152]
+\begin{corol}{Opérations élémentaires sur les lignes}{R152}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Effectuer une opération élémentaire sur les lignes de $A$ conserve son noyau, et donc son rang.
+\end{corol}
+\renvoipreuve{R152}
+
+% [R153,R154]
+\begin{corol}{Les opérations élémentaires conservent le rang}{R153}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. On ne change pas le rang de $A$ lorsqu'on effectue une opération élémentaire :
+\begin{itemize}
+\item échanger deux lignes (resp. deux colonnes) de $A$ ;
+\item remplacer une ligne (resp. colonne) de $A$ par un multiple non nul de cette ligne (resp. colonne) ;
+\item ajouter à une ligne (resp. colonne) un multiple d'une autre ligne (resp. colonne).
+\end{itemize}
+\end{corol}
+\renvoipreuve{R153}
+
+% [R155]
+\begin{encadre}{Remarque}
+La conservation du rang par multiplication par une matrice inversible (théorèmes~\ref{e:R148} et~\ref{e:R151}) est la traduction matricielle de l'invariance du rang par composition par un isomorphisme.
+\end{encadre}
+
+% [R156]
+\begin{propriete}{Retrait d'une colonne inutile}{R156}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. On ne change pas le rang de $A$ en enlevant de la matrice une colonne de zéros, ou une colonne qui est combinaison linéaire des autres.
+\end{propriete}
+\renvoipreuve{R156}
+
+% [R157]
+\begin{encadre}{Notation}
+On note $A\sim B$ lorsque $B$ se déduit de $A$ par opérations élémentaires, sur les lignes ou les colonnes.
+\end{encadre}
+
+\subsubsection{Transposition}
+
+% [R158]
+\begin{thm}{Rang de la transposée}{R158}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Alors $\operatorname{rg}(A^{\mathsf{T}})=\operatorname{rg}(A)$.
+\end{thm}
+\renvoipreuve{R158}
+
+% [R159]
+\begin{corol}{Rang et famille des lignes}{R159}
+Le rang d'une matrice $A\in\mathcal{M}_{n,p}(\K)$, qui est le rang de la famille de ses colonnes, est aussi égal au rang de la famille de ses lignes $L_1,\ldots,L_n$ :
+\[\operatorname{rg}A=\dim\operatorname{Vect}(L_1,\ldots,L_n).\]
+\end{corol}
+\renvoipreuve{R159}
+
+% [R160]
+\begin{encadre}{Mise en garde}
+Les dimensions de $\operatorname{Vect}(C_1,\ldots,C_p)$ et de $\operatorname{Vect}(L_1,\ldots,L_n)$ sont égales, mais ces deux espaces vectoriels ne sont pas les mêmes.
+\end{encadre}
+
+% [R161]
+\begin{encadre}{Remarque}
+Pour récapituler, le rang d'une matrice $A\in\mathcal{M}_{n,p}(\K)$ est égal :
+\begin{itemize}
+\item au rang de la famille de ses colonnes ;
+\item au rang de la famille de ses lignes ;
+\item au rang de toute application linéaire représentée par $A$ ;
+\item au rang de toute famille de vecteurs dont $A$ est la matrice dans une base.
+\end{itemize}
+\end{encadre}
+
+\subsection{Calcul du rang}
+
+\subsubsection{Matrices échelonnées}
+
+% [R162]
+\begin{defn}{Matrice échelonnée par colonnes}{R162}
+On dit qu'une matrice est \textbf{échelonnée par rapport aux colonnes} lorsque le nombre de zéros commençant une colonne croît strictement colonne après colonne, jusqu'à ce qu'il ne reste plus que des zéros. Autrement dit, la matrice transposée est échelonnée par rapport aux lignes.
+\end{defn}
+
+% [R163]
+\begin{prop}{Rang d'une matrice échelonnée par colonnes}{R163}
+Le rang d'une matrice échelonnée par colonnes est égal au nombre de ses colonnes non nulles.
+\end{prop}
+\principe{Les colonnes non nulles sont linéairement indépendantes, ce qui se voit sur la forme échelonnée.}
+\renvoipreuve{R163}
+\renvoiexemple{R163}{Une matrice échelonnée par colonnes}
+
+% [R164]
+\begin{prop}{Matrice à coefficients diagonaux non nuls}{R164}
+Soit $A=(a_{i,j})\in\mathcal{M}_{n,p}(\K)$ avec $n\geq p$. On suppose que tous les coefficients situés au-dessous de la diagonale principale sont nuls, et que $a_{i,i}\neq0$ pour tout $i\in\intn{1}{p}$. Alors $\operatorname{rg}(A)=p$.
+\end{prop}
+\renvoipreuve{R164}
+
+% [R164]
+\begin{encadre}{Remarque}
+Lorsque $n=p$, une matrice dont tous les coefficients situés au-dessous de la diagonale principale sont nuls est une matrice triangulaire supérieure.
+\end{encadre}
+
+\subsubsection{Méthodes}
+
+% [R165]
+Pour calculer le rang d'une matrice, on la transforme, par opérations élémentaires, en une matrice dont le rang est plus simple à déterminer.
+\renvoimethode{R165}{Calculer un rang par opérations élémentaires}
+
+% [R166]
+\renvoimethode{R166}{Pivot de Gauss sur les colonnes}
+
+% [R167]
+\begin{encadre}{Remarque}
+La méthode de Gauss classique concerne les opérations sur les lignes et aboutit à une matrice échelonnée par rapport aux lignes. Les opérations sur les colonnes de $A$ correspondent aux opérations sur les lignes de la matrice transposée $A^{\mathsf{T}}$.
+\end{encadre}
+
+% [R168]
+\renvoimethode{R168}{Pivot de Gauss sur les lignes ou les colonnes}
+
+% [R169]
+\begin{prop}{Réduction de la taille à l'aide d'un pivot}{R169}
+Soit $A=(a_{i,j})_{\substack{1\leq i\leq n\\ 1\leq j\leq p}}\in\mathcal{M}_{n,p}(\K)$ vérifiant $a_{1,1}\neq0$ et $\forall i\in\intn{2}{n}$, $a_{i,1}=0$ :
+\[A=\left(\begin{array}{c|c}a_{1,1}&(\star)\\ \hline \begin{matrix}0\\ \vdots\\ 0\end{matrix}&\widetilde{A}\end{array}\right).\]
+Alors $\operatorname{rg}(A)=1+\operatorname{rg}(\widetilde{A})$, où $\widetilde{A}$ est la sous-matrice $\widetilde{A}=(a_{i,j})_{\substack{2\leq i\leq n\\ 2\leq j\leq p}}$.
+\end{prop}
+\renvoipreuve{R169}
+
+% [R170]
+\renvoimethode{R170}{Algorithme du pivot pour le rang}
+
+\subsubsection{Exemples}
+
+% [R171]
+\renvoiexemple{R171}{Rang d'une matrice $4\times4$ par opérations sur les lignes}
+% [R172]
+\renvoiexemple{R172}{Rang d'une matrice à paramètres}
+% [R173]
+\renvoiexemple{R173}{Rang d'une matrice $4\times3$}
+% [R174]
+\renvoiexemple{R174}{Cinq vecteurs de $\R^4$}
+% [R175]
+\renvoiexemple{R175}{Trois vecteurs libres de $\R^5$}
+% [R176]
+\renvoiexemple{R176}{Quatre vecteurs engendrant $\R^3$}
+% [R177]
+\renvoiexemple{R177}{Dimension d'un sous-espace de polynômes}
+
+\subsection{Matrices extraites}
+
+\subsubsection{Définition}
+
+% [R178]
+\begin{defn}{Matrice extraite}{R178}
+Soit $A=(a_{i,j})\in\mathcal{M}_{n,p}(\K)$. On appelle \textbf{matrice extraite} de $A$, ou \textbf{sous-matrice} de $A$, toute matrice de la forme
+\[\widetilde{A}=\begin{pmatrix}a_{i_1j_1}&\cdots&a_{i_1j_{p'}}\\ \vdots&&\vdots\\ a_{i_{n'}j_1}&\cdots&a_{i_{n'}j_{p'}}\end{pmatrix}\]
+où $i_1,\ldots,i_{n'},j_1,\ldots,j_{p'}$ satisfont les inégalités $1\leq i_1<\ldots<i_{n'}\leq n$ et $1\leq j_1<\ldots<j_{p'}\leq p$.
+\end{defn}
+% [R179]
+\renvoiexemple{R179}{Une matrice extraite}
+
+\subsubsection{Rang et matrices extraites}
+
+% [R180,R181]
+\begin{thm}{Rang d'une matrice extraite}{R180}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Pour toute matrice $\widetilde{A}$ extraite de $A$, $\operatorname{rg}(\widetilde{A})\leq\operatorname{rg}(A)$.
+\end{thm}
+\renvoipreuve{R180}
+
+% [R182,R183]
+\begin{thm}{Rang et matrices inversibles extraites}{R182}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Le rang de $A$ est la taille maximale des matrices carrées inversibles que l'on peut extraire de $A$.
+\end{thm}
+\principe{En notant $r=\operatorname{rg}(A)$ :
+\begin{itemize}
+\item on prouve qu'il existe une sous-matrice de $A$ carrée, inversible et de taille $r$ ;
+\item on montre que, parmi les sous-matrices carrées de $A$ de taille strictement supérieure à $r$, aucune n'est inversible.
+\end{itemize}}
+\renvoipreuve{R182}
+
+% [R184]
+\renvoiexemple{R184}{Minorer un rang}
+
+\subsection{Systèmes linéaires}
+
+\subsubsection{Rang et ensemble des solutions}
+
+Dans la suite, on considère le système linéaire $(\mathcal{S}):AX=B$, avec $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\K^n$, et le système homogène associé $(\mathcal{S}_0):AX=0$.
+
+% [R185]
+\begin{defn}{Rang d'un système linéaire}{R185}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\K^n$. On appelle \textbf{rang} du système linéaire $(\mathcal{S}):AX=B$ le rang de sa matrice associée $A$ ; on le note $\operatorname{rg}\mathcal{S}$.
+\end{defn}
+
+% [R186]
+\begin{propriete}{Solutions du système homogène}{R186}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Le système homogène $(\mathcal{S}_0):AX=0$ a pour ensemble de solutions $S_0=\operatorname{Ker}(A)$. C'est donc un sous-espace vectoriel de $\K^p$, de dimension $p-\operatorname{rg}A$, c'est-à-dire $p-\operatorname{rg}\mathcal{S}$.
+\end{propriete}
+\renvoipreuve{R186}
+
+% [R187]
+\begin{propriete}{Compatibilité}{R187}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\K^n$. Le système $AX=B$ est compatible si, et seulement si, $B\in\operatorname{Im}A$.
+\end{propriete}
+\renvoipreuve{R187}
+
+% [R188]
+\begin{propriete}{Ensemble des solutions}{R188}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\K^n$. Si $X_1$ est une solution de $(\mathcal{S}):AX=B$, alors l'ensemble $S$ des solutions de $(\mathcal{S})$ est
+\[S=\{X_1+X_0\mid X_0\in S_0\}=X_1+S_0,\]
+où $S_0=\operatorname{Ker}(A)$. Autrement dit, $S$ est le sous-espace affine passant par $X_1$ et dirigé par $S_0$.
+\end{propriete}
+\renvoipreuve{R188}
+
+% [R189]
+\begin{defn}{Système de Cramer}{R189}
+Soient $A\in\mathcal{M}_{n}(\K)$ et $B\in\K^n$. Si $A$ est inversible, alors le système $(\mathcal{S}):AX=B$ possède une unique solution, donnée par $A^{-1}B$ ; dans ce cas, on dit que le système linéaire $(\mathcal{S})$ est un \textbf{système de Cramer}.
+\end{defn}
+
+\subsubsection{Équation de l'image d'une matrice}
+
+% [R190]
+\renvoiexemple{R190}{Équation de l'image d'une matrice de rang $2$}

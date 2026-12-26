@@ -1,0 +1,220 @@
+\section{Noyau, image et rang d'une matrice}
+
+Cette partie attache à une matrice un noyau, une image et un rang, puis en déduit des critères d'inversibilité ; $\K$ désigne $\R$ ou $\C$, $n,p\in\N^*$ et les espaces vectoriels considérés sont de dimension finie.
+
+\subsection{Noyau et image d'une matrice}
+
+\subsubsection{Définitions}
+
+% [R109]
+\begin{defn}{Noyau et image d'une matrice}{R109}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $u_A\in\mathcal{L}(\K^p,\K^n)$ l'application linéaire canoniquement associée à $A$, définie par $X\mapsto AX$.
+
+On appelle \textbf{noyau} de $A$, et on note $\operatorname{Ker}A$, le noyau de $u_A$ ; c'est un sous-espace vectoriel de $\K^p$.
+
+On appelle \textbf{image} de $A$, et on note $\operatorname{Im}A$, l'image de $u_A$ ; c'est un sous-espace vectoriel de $\K^n$.
+\end{defn}
+
+\subsubsection{Image et colonnes}
+
+% [R110]
+\begin{thm}{L'image est engendrée par les colonnes}{R110}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $C_1,\ldots,C_p$ ses colonnes. Alors $\operatorname{Im}A$ est le sous-espace vectoriel de $\K^n$ engendré par les colonnes de $A$ :
+\[ \operatorname{Im}A=\operatorname{Vect}(C_1,\ldots,C_p). \]
+\end{thm}
+\principe{Écrire $\operatorname{Im}u_A$ comme le sous-espace engendré par les images des vecteurs de la base canonique de $\K^p$, qui sont les colonnes de $A$.}
+\renvoipreuve{R110}
+
+% [R111]
+\renvoimethode{R111}{Calculer une image par opérations sur les colonnes}
+% [R112]
+\renvoiexemple{R112}{Image d'une matrice de taille $(3,4)$}
+
+\subsubsection{Noyau et lignes}
+
+% [R113]
+\begin{propriete}{Équations du noyau}{R113}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Un vecteur $X\in\K^p$ appartient à $\operatorname{Ker}A$ si, et seulement si, $AX=0$. Ainsi, $\operatorname{Ker}A$ est le sous-espace vectoriel de $\K^p$ des solutions du système linéaire homogène $AX=0$ : les lignes de $A$ fournissent un système d'équations de son noyau.
+\end{propriete}
+
+% [R114]
+\renvoimethode{R114}{Calculer le noyau d'une matrice}
+% [R115]
+\renvoiexemple{R115}{Noyau d'une matrice de taille $(3,3)$}
+% [R116]
+\renvoiexemple{R116}{Noyau d'une matrice de taille $(3,4)$ par opérations sur les lignes}
+
+% [R117]
+\begin{encadre}{Remarque}
+Le noyau d'une matrice se lit parfois bien sur ses coefficients : une relation linéaire entre les colonnes de $A$ fournit un vecteur de $\operatorname{Ker}A$.
+\end{encadre}
+\renvoiexemple{R117}{Lire des vecteurs du noyau sur les colonnes}
+
+\subsubsection{Théorème du rang}
+
+% [R118]
+\begin{thm}{Théorème du rang pour une matrice}{R118}
+Pour toute matrice $A\in\mathcal{M}_{n,p}(\K)$, on a
+\[ p=\dim(\operatorname{Ker}A)+\dim(\operatorname{Im}A), \]
+c'est-à-dire $\dim(\operatorname{Ker}A)+\operatorname{rg}(A)=p$.
+\end{thm}
+\principe{Appliquer le théorème du rang à l'application linéaire $u_A:\K^p\to\K^n$.}
+\renvoipreuve{R118}
+
+% [R119]
+\renvoimethode{R119}{Déterminer image, noyau et rang d'un endomorphisme de $\K^n$}
+% [R120]
+\renvoiexemple{R120}{Noyau, rang et image d'un endomorphisme de $\R^3$}
+% [R121]
+\renvoiexemple{R121}{Rang, image et noyau d'une matrice de taille $(2,3)$}
+
+\subsection{Rang d'une matrice}
+
+\subsubsection{Définition}
+
+% [R122]
+\begin{defn}{Rang d'une matrice}{R122}
+Soient $A\in\mathcal{M}_{n,p}(\K)$, de colonnes $C_1,\ldots,C_p$ vues comme des vecteurs de $\K^n$, et $u_A$ l'application linéaire canoniquement associée à $A$. Le rang de $u_A$ est égal au rang de la famille des colonnes de $A$. On appelle \textbf{rang} de $A$, et on note $\operatorname{rg}(A)$, la valeur commune de ces deux rangs :
+\[ \operatorname{rg}(A)=\operatorname{rg}(u_A)=\operatorname{rg}(C_1,\ldots,C_p). \]
+\end{defn}
+\renvoipreuve{R122}
+
+% [R123]
+\begin{propriete}{Majoration du rang}{R123}
+Pour toute matrice $A\in\mathcal{M}_{n,p}(\K)$, on a $\operatorname{rg}(A)\leqslant\min(n,p)$.
+\end{propriete}
+\principe{Encadrer la dimension de $\operatorname{Im}A$, engendrée par $p$ vecteurs de $\K^n$.}
+\renvoipreuve{R123}
+
+% [R124]
+\renvoiexemple{R124}{Matrice de taille $(2,4)$ de rang $1$}
+
+\subsubsection{Rang d'une famille, d'une application linéaire}
+
+% [R125]
+\begin{thm}{Rang d'une famille de vecteurs et rang de sa matrice}{R125}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $\mathcal{B}$ une base de $E$ et $(x_1,\ldots,x_p)$ une famille finie de vecteurs de $E$. Alors
+\[ \operatorname{rg}(x_1,\ldots,x_p)=\operatorname{rg}\bigl(\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)\bigr). \]
+Autrement dit, si l'on juxtapose les colonnes des coordonnées des vecteurs $x_j$ dans la base $\mathcal{B}$, on obtient une matrice de même rang que la famille.
+\end{thm}
+\principe{Utiliser l'isomorphisme de $\K^n$ sur $E$ défini par la base $\mathcal{B}$, qui envoie la $j$-ème colonne de la matrice sur $x_j$.}
+\renvoipreuve{R125}
+
+% [R126]
+\begin{thm}{Rang d'une application linéaire et d'une matrice associée}{R126}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension finie, munis respectivement de bases $\mathcal{B}$ et $\mathcal{C}$, et $u\in\mathcal{L}(E,F)$. Si $A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$, alors
+\[ \operatorname{rg}(A)=\operatorname{rg}(u). \]
+Tout rang d'application linéaire peut donc être calculé comme le rang d'une matrice grâce à l'algorithme du pivot.
+\end{thm}
+\principe{Montrer que l'isomorphisme $x\mapsto\operatorname{Mat}_{\mathcal{B}}(x)$ envoie $\operatorname{Ker}u$ sur $\operatorname{Ker}A$ ; en déduire $\dim(\operatorname{Ker}A)=\dim(\operatorname{Ker}u)$ ; appliquer le théorème du rang.}
+\renvoipreuve{R126}
+
+% [R129]
+\renvoimethode{R129}{Calculer le rang d'une famille de vecteurs}
+% [R130]
+\renvoimethode{R130}{Calculer le rang d'une application linéaire}
+
+% [R131]
+\begin{encadre}{Vocabulaire}
+On a rencontré plusieurs notions de rang.
+\begin{itemize}
+\item Soit $\mathcal{A}=(x_1,\ldots,x_p)$ une famille de $p$ vecteurs d'un espace $E$ de dimension $n$. Le rang de $\mathcal{A}$, noté $\operatorname{rg}(\mathcal{A})$, est la dimension du sous-espace vectoriel de $E$ engendré par $\mathcal{A}$ : $\operatorname{rg}(\mathcal{A})=\dim\operatorname{Vect}(x_1,\ldots,x_p)$.
+\item Soit $u\in\mathcal{L}(E,F)$ une application linéaire. Le rang de $u$, noté $\operatorname{rg}(u)$, est la dimension de l'image de $u$ : $\operatorname{rg}(u)=\dim\operatorname{Im}(u)$.
+\item Une matrice $A\in\mathcal{M}_{n,p}(\K)$ est canoniquement associée à une application linéaire $u_A\in\mathcal{L}(\K^p,\K^n)$ et également à la famille $\mathcal{A}$ de ses $p$ colonnes, vecteurs de $\K^n$. On a alors $\operatorname{rg}(A)=\operatorname{rg}(u_A)=\operatorname{rg}(\mathcal{A})$.
+\item Enfin, si $(S)$ est un système de $n$ équations linéaires à $p$ inconnues, $(S)$ : $AX=B$, alors le rang du système $(S)$ est celui de la matrice $A$.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Rang d'un produit}
+
+% [R132]
+\begin{prop}{Rang d'un produit}{R132}
+Soit $q\in\N^*$. Pour toutes matrices $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$, on a
+\[ \operatorname{rg}(AB)\leqslant\min(\operatorname{rg}A,\operatorname{rg}B). \]
+\end{prop}
+\principe{Traduire sur les applications canoniquement associées, puis utiliser le rang d'une composée.}
+\renvoipreuve{R132}
+
+\subsection{Matrices inversibles}
+
+\subsubsection{Caractérisations par le noyau, l'image et le rang}
+
+% [R133]
+\begin{thm}{Inversibilité et rang}{R133}
+Soit $A\in\mathcal{M}_n(\K)$. La matrice $A$ est inversible si, et seulement si, $\operatorname{rg}(A)=n$.
+\end{thm}
+\principe{Passer à l'endomorphisme $u_A$ de $\K^n$ : il est bijectif si, et seulement si, il est de rang $n$.}
+\renvoipreuve{R133}
+
+% [R136]
+\begin{corol}{Inversibilité et colonnes}{R136}
+Une matrice $A\in\mathcal{M}_n(\K)$ est inversible si, et seulement si, la famille de ses colonnes est génératrice de $\K^n$, ce qui équivaut à sa liberté puisqu'il s'agit d'une famille à $n$ éléments d'un espace de dimension $n$.
+\end{corol}
+\principe{Traduire $\operatorname{rg}(A)=n$ sur la famille des colonnes.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{thm}{Inversibilité et système homogène}{R137}
+Une matrice carrée $A\in\mathcal{M}_n(\K)$ est inversible si, et seulement si,
+\[ \forall X\in\K^n\qquad AX=0\implies X=0. \]
+\end{thm}
+\principe{Cette propriété traduit l'injectivité de $u_A$, donc sa bijectivité en dimension finie.}
+\renvoipreuve{R137}
+
+% [R138]
+\begin{corol}{Reformulation avec le noyau}{R138}
+Une matrice $A\in\mathcal{M}_n(\K)$ est inversible si, et seulement si, $\operatorname{Ker}A\subset\{0\}$, ce qui revient à $\operatorname{Ker}A=\{0\}$, puisque l'inclusion $\supset$ est vraie par linéarité.
+\end{corol}
+
+% [R139]
+\begin{encadre}{Remarque}
+Soit $A\in\mathcal{M}_n(\K)$. L'équation $AX=0$ est l'écriture matricielle du système linéaire homogène dont la matrice associée est $A$. Ainsi, la matrice $A$ est inversible si, et seulement si, le système linéaire $AX=0$ admet comme unique solution la solution nulle.
+\end{encadre}
+
+% [R140]
+\begin{encadre}{Remarque}
+En notant $C_1,\ldots,C_n$ les colonnes de $A\in\mathcal{M}_n(\K)$ et $X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$, on a $\displaystyle AX=\sum_{k=1}^{n}x_kC_k$. Par conséquent, la propriété
+\[ \forall X\in\mathcal{M}_{n,1}(\K)\qquad AX=0\implies X=0 \]
+équivaut à la liberté de la famille des colonnes de $A$, ce qui rejoint le corollaire~\ref{e:R136}.
+\end{encadre}
+
+% [R141]
+\begin{thm}{Caractérisations des matrices inversibles}{R141}
+Soit $A\in\mathcal{M}_n(\K)$ une matrice carrée d'ordre $n$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item $A$ est inversible ;
+\item $\operatorname{Ker}A$ est réduit au sous-espace nul : $\operatorname{Ker}A=\{0_{\K^n}\}$ ;
+\item les colonnes de $A$ engendrent $\K^n$ : $\operatorname{Im}A=\K^n$ ;
+\item $A$ est de rang maximal $n$ : $\operatorname{rg}A=n$.
+\end{enumerate}
+\end{thm}
+
+% [R142]
+\renvoimethode{R142}{Étudier l'inversibilité par les colonnes ou les lignes}
+% [R143]
+\renvoiexemple{R143}{Inversibilité d'une matrice $3\times3$ par le système $AX=0$}
+
+\subsubsection{Inversibilité à gauche ou à droite}
+
+% [R144]
+\begin{thm}{Un seul produit suffit}{R144}
+Soient $A,B\in\mathcal{M}_n(\K)$. Si $AB=I_n$, alors $A$ et $B$ sont inversibles et inverses l'une de l'autre.
+\end{thm}
+\principe{Considérer les endomorphismes $u$ et $v$ de $\K^n$ canoniquement associés à $A$ et $B$ ; montrer, au choix, que $u$ est surjectif ou que $v$ est injectif ; en déduire la bijectivité en dimension finie.}
+\renvoipreuve{R144}
+
+\subsubsection{Matrices triangulaires}
+
+% [R146]
+\begin{thm}{Inversibilité d'une matrice triangulaire}{R146}
+Une matrice triangulaire de $\mathcal{M}_n(\K)$ est inversible si, et seulement si, tous ses coefficients diagonaux sont non nuls.
+\end{thm}
+\principe{Si les coefficients diagonaux sont non nuls, résoudre le système triangulaire $AX=0$ du bas vers le haut ; si $\lambda_{i_0}=0$, montrer que les $i_0$ premières colonnes sont liées.}
+\renvoipreuve{R146}
+
+% [R147]
+\begin{thm}{Inverse d'une matrice triangulaire}{R147}
+L'inverse d'une matrice triangulaire supérieure (respectivement inférieure) inversible est triangulaire supérieure (respectivement inférieure).
+\end{thm}
+\principe{Traduire \og triangulaire supérieure\fg{} par la stabilité des sous-espaces $E_k=\operatorname{Vect}(e_1,\ldots,e_k)$ ; montrer que $u_A^{-1}$ les laisse stables ; transposer pour le cas inférieur.}
+\renvoipreuve{R147}

@@ -1,0 +1,131 @@
+\partieannexe{V}{Changements de bases}
+
+% [R200]
+\exemple{Matrices de passage dans $\R^2$, avec la base canonique}{R200}
+Dans $\R^2$, notons $\mathcal{B}_0=(e_1,e_2)$ la base canonique et $\mathcal{B}=(u_1,u_2)$ avec $u_1=\begin{pmatrix}3\\2\end{pmatrix}$ et $u_2=\begin{pmatrix}1\\-1\end{pmatrix}$. Les vecteurs $u_1$ et $u_2$ n'étant pas colinéaires, $\mathcal{B}$ est bien une base de $\R^2$.
+\begin{itemize}
+\item La matrice de passage $P_{\mathcal{B}_0\to\mathcal{B}}$ s'écrit immédiatement :
+\[ P_{\mathcal{B}_0\to\mathcal{B}}=\begin{pmatrix}3&1\\2&-1\end{pmatrix}. \]
+\item Pour déterminer la matrice de passage $P_{\mathcal{B}\to\mathcal{B}_0}$, décomposons $e_1$ et $e_2$ dans la base $\mathcal{B}$ :
+\[ e_1=\frac15(u_1+2u_2)\qquad\text{et}\qquad e_2=\frac15(u_1-3u_2). \]
+Par suite,
+\[ P_{\mathcal{B}\to\mathcal{B}_0}=\frac15\begin{pmatrix}1&1\\2&-3\end{pmatrix}. \]
+\end{itemize}
+
+% [R201]
+\exemple{Deux bases quelconques de $\R^2$}{R201}
+Soit l'espace vectoriel réel $\R^2$. On considère
+\[ e_1=\begin{pmatrix}1\\0\end{pmatrix},\quad e_2=\begin{pmatrix}1\\1\end{pmatrix},\quad\varepsilon_1=\begin{pmatrix}1\\2\end{pmatrix},\quad\varepsilon_2=\begin{pmatrix}5\\4\end{pmatrix}, \]
+la base $\mathcal{B}=(e_1,e_2)$ et la base $\mathcal{B}'=(\varepsilon_1,\varepsilon_2)$. Quelle est la matrice de passage de la base $\mathcal{B}$ à la base $\mathcal{B}'$ ?
+
+Il faut exprimer $\varepsilon_1$ et $\varepsilon_2$ en fonction de $(e_1,e_2)$. On calcule que
+\[ \varepsilon_1=-e_1+2e_2=\begin{pmatrix}-1\\2\end{pmatrix}_{\mathcal{B}},\qquad\varepsilon_2=e_1+4e_2=\begin{pmatrix}1\\4\end{pmatrix}_{\mathcal{B}}. \]
+La matrice de passage est donc
+\[ P_{\mathcal{B}\to\mathcal{B}'}=\begin{pmatrix}-1&1\\2&4\end{pmatrix}. \]
+
+% [R202]
+\exemple{Passage entre deux bases de $\R^3$ par la base canonique}{R202}
+Soit $E=\R^3$ muni de sa base canonique $\mathcal{B}_0$. Définissons
+\[ \mathcal{B}_1=\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\-1\\0\end{pmatrix},\begin{pmatrix}3\\2\\-1\end{pmatrix}\right)\quad\text{et}\quad\mathcal{B}_2=\left(\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\-1\end{pmatrix}\right). \]
+Quelle est la matrice de passage de $\mathcal{B}_1$ à $\mathcal{B}_2$ ? On a d'abord
+\[ P_{\mathcal{B}_0\to\mathcal{B}_1}=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}\quad\text{et}\quad P_{\mathcal{B}_0\to\mathcal{B}_2}=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}. \]
+Le théorème~\ref{e:R197} implique que $P_{\mathcal{B}_0\to\mathcal{B}_2}=P_{\mathcal{B}_0\to\mathcal{B}_1}\times P_{\mathcal{B}_1\to\mathcal{B}_2}$. Donc $P_{\mathcal{B}_1\to\mathcal{B}_2}=P_{\mathcal{B}_0\to\mathcal{B}_1}^{-1}\times P_{\mathcal{B}_0\to\mathcal{B}_2}$. En appliquant la méthode de Gauss pour calculer $P_{\mathcal{B}_0\to\mathcal{B}_1}^{-1}$, on trouve alors
+\[ \begin{aligned}
+P_{\mathcal{B}_1\to\mathcal{B}_2}&=\begin{pmatrix}1&0&3\\1&-1&2\\0&0&-1\end{pmatrix}^{-1}\times\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}\\
+&=\begin{pmatrix}1&0&3\\1&-1&1\\0&0&-1\end{pmatrix}\times\begin{pmatrix}1&0&0\\-1&1&0\\0&0&-1\end{pmatrix}=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}.
+\end{aligned} \]
+
+% [R206]
+\exemple{Coordonnées dans une base tournée d'un angle $\theta$}{R206}
+Soit $\theta\in\R$ fixé. Notons $\mathcal{B}_0=(\vec\imath,\vec\jmath)$ la base canonique de $\R^2$ et posons
+\[ \left\{\begin{aligned}\vec{u_\theta}&=\cos\theta\,\vec\imath+\sin\theta\,\vec\jmath\\\vec{v_\theta}&=-\sin\theta\,\vec\imath+\cos\theta\,\vec\jmath.\end{aligned}\right. \]
+On définit ainsi une base $\mathcal{B}_\theta=(\vec{u_\theta},\vec{v_\theta})$ de $\R^2$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/matrices-dappli-4-p5-3.jpg}\\ \textit{La base $(\vec\imath,\vec\jmath)$ et la base $(\vec{u_\theta},\vec{v_\theta})$ obtenue en la tournant de l'angle $\theta$.}\end{center}
+Soit $\vec u=(x,y)\in\R^2$. Les coordonnées de $\vec u$ dans $\mathcal{B}_0$ sont $X=\begin{pmatrix}x\\y\end{pmatrix}$. Si nous notons $X_\theta=\begin{pmatrix}x_\theta\\y_\theta\end{pmatrix}$ les coordonnées de $\vec u$ dans la base $\mathcal{B}_\theta$, alors
+\[ \left\{\begin{aligned}x&=x_\theta\cos\theta-y_\theta\sin\theta\\y&=x_\theta\sin\theta+y_\theta\cos\theta\end{aligned}\right.\qquad\text{et}\qquad\left\{\begin{aligned}x_\theta&=x\cos\theta+y\sin\theta\\y_\theta&=-x\sin\theta+y\cos\theta.\end{aligned}\right. \]
+En effet, d'abord
+\[ \operatorname{Mat}_{\mathcal{B}_0}(\mathcal{B}_\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}, \]
+et cette matrice est inversible, car
+\[ \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\cos^2\theta+\sin^2\theta&0\\0&\sin^2\theta+\cos^2\theta\end{pmatrix}=I_2 \]
+(théorème~\ref{e:R144}). \etapeajoutee\ Comme voulu, $\mathcal{B}_\theta$ est une base de $\R^2$. Ensuite,
+\[ X=P_{\mathcal{B}_0\to\mathcal{B}_\theta}X_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}X_\theta. \]
+Pour l'autre formule, on calcule l'inverse de $P_{\mathcal{B}_0\to\mathcal{B}_\theta}$ :
+\[ P_{\mathcal{B}_\theta\to\mathcal{B}_0}=\bigl(P_{\mathcal{B}_0\to\mathcal{B}_\theta}\bigr)^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}. \]
+
+% [R212]
+\exemple{Un endomorphisme de $\R^3$ dans une base où sa matrice est simple}{R212}
+Reprenons les deux bases de $\R^3$ de l'exemple de la page~\pageref{ex:R202} :
+\[ \mathcal{B}_1=\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\-1\\0\end{pmatrix},\begin{pmatrix}3\\2\\-1\end{pmatrix}\right)\quad\text{et}\quad\mathcal{B}_2=\left(\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\-1\end{pmatrix}\right). \]
+Soit $u:\R^3\to\R^3$ l'application linéaire dont la matrice dans la base $\mathcal{B}_1$ est
+\[ A=\operatorname{Mat}_{\mathcal{B}_1}(u)=\begin{pmatrix}1&0&-6\\-2&2&-7\\0&0&3\end{pmatrix}. \]
+Que vaut la matrice $A'=\operatorname{Mat}_{\mathcal{B}_2}(u)$ de $u$ dans la base $\mathcal{B}_2$ ?
+\begin{enumerate}
+\item Nous avions calculé que la matrice de passage de $\mathcal{B}_1$ à $\mathcal{B}_2$ était
+\[ P=P_{\mathcal{B}_1\to\mathcal{B}_2}=\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}. \]
+\item On calcule aussi
+\[ P^{-1}=\begin{pmatrix}1&0&3\\2&-1&5\\0&0&1\end{pmatrix}. \]
+\item On applique la formule du changement de base pour un endomorphisme (corollaire~\ref{e:R211}) :
+\[ \begin{aligned}
+A'=P^{-1}AP&=\begin{pmatrix}1&0&3\\2&-1&5\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&-6\\-2&2&-7\\0&0&3\end{pmatrix}\begin{pmatrix}1&0&-3\\2&-1&-1\\0&0&1\end{pmatrix}\\
+&=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}.
+\end{aligned} \]
+\end{enumerate}
+Ici, il est facile de calculer les puissances $A'^k$, pour en déduire les $A^k$.
+
+% [R214]
+\exemple{Endomorphisme nilpotent d'indice $2$ en dimension $2$}{R214}
+Soient $E$ un $\K$-espace vectoriel de dimension $2$ et $u\in\mathcal{L}(E)$. Si $u$ est nilpotent d'indice $2$, alors $u$ a pour matrice $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dans une certaine base de $E$.
+
+On cherche une base $(e_1,e_2)$ de $E$ pour laquelle $u(e_1)=0_E$ et $u(e_2)=e_1$. Si une telle base existe, on peut aussi l'écrire $(u(e_2),e_2)$ où $e_2$ est un vecteur de $E$ pour lequel $u(e_2)=e_1\neq0_E$, c'est-à-dire n'appartenant pas à $\operatorname{Ker}u$. Un tel choix de vecteur $e_2$ est-il cependant possible ? Oui : $u\neq0_{\mathcal{L}(E)}$ car $u$ est nilpotent d'indice $2$, donc $\operatorname{Ker}u\neq E$. Donnons-nous donc un vecteur $e_2$ de $E\smallsetminus\operatorname{Ker}u$ et posons $e_1=u(e_2)$. Dans ces conditions, si $(e_1,e_2)$ est une base de $E$ :
+\[ \operatorname{Mat}_{(e_1,e_2)}(u)=\begin{pmatrix}0&1\\0&0\end{pmatrix}, \]
+car $u(e_1)=u^2(e_2)=0_E$ et $u(e_2)=e_1$ par construction.
+
+Pour une raison de dimension, il ne reste plus qu'à montrer la liberté de la famille $(e_1,e_2)$. Soient $\lambda,\mu\in\K$. Supposons que $\lambda e_1+\mu e_2=0_E$. Alors $\mu e_1=0_E$ après composition par $u$, or $e_1\neq0_E$, donc $\mu=0$. En retour, $\lambda e_1=0_E$, donc $\lambda=0$.
+
+% [R216]
+\exemple{La matrice $J_2$ en plusieurs tailles}{R216}
+\[ J_2^{(2,3)}=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},\quad J_2^{(3,3)}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}\quad\text{et}\quad J_2^{(3,4)}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&0\end{pmatrix}. \]
+
+% [R217]
+\exemple{Les cas extrêmes}{R217}
+Pour tout $(n,p)\in(\N^*)^2$, la matrice $J_0^{(n,p)}$ est la matrice nulle. Pour tout $n\in\N^*$, on a $J_n^{(n,n)}=I_n$.
+
+% [R221]
+\exemple{Opérations élémentaires et matrices équivalentes}{R221}
+Si $B$ a été obtenue à partir de $A$ après une série d'opérations élémentaires, alors $B$ est équivalente à $A$. En effet, les opérations élémentaires peuvent être vues comme des multiplications par des matrices inversibles.
+
+% [R222]
+\exemple{Deux matrices d'une même application linéaire}{R222}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies non nulles, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$, $\mathcal{C}$ et $\mathcal{C}'$ deux bases de $F$ et $u\in\mathcal{L}(E,F)$. La matrice $\operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u)$ est équivalente à la matrice $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ : ce n'est qu'une reformulation du théorème~\ref{e:R207} de changement de bases pour une application linéaire.
+
+% [R233] écarté : sans correction
+
+% [R237]
+\exemple{Matrices vérifiant $A^2=A$}{R237}
+Soit $A\in\mathcal{M}_n(\K)$ vérifiant $A^2=A$. En notant $p\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé à $A$, on a $p^2=p$, autrement dit $p$ est un projecteur. Par suite, les deux sous-espaces vectoriels $\operatorname{Ker}(p-\operatorname{Id}_{\K^n})$ et $\operatorname{Ker}(p)$ sont supplémentaires dans $\K^n$.
+
+En notant $r=\operatorname{rg}(A)=\operatorname{rg}(p)$, si $\mathcal{B}=(e_1,\ldots,e_r,e_{r+1},\ldots,e_n)$ est une base de $\K^n$ adaptée à la décomposition $\K^n=\operatorname{Ker}(p-\operatorname{Id}_{\K^n})\oplus\operatorname{Ker}(p)$, on a alors
+\[ \operatorname{Mat}_{\mathcal{B}}(p)=\operatorname{Diag}(\underbrace{1,\ldots,1}_{r\text{ termes}},0,\ldots,0),\qquad\text{c'est-à-dire}\qquad\operatorname{Mat}_{\mathcal{B}}(p)=J_r. \]
+La matrice $A$ est donc semblable à $J_r$.
+
+% [R238]
+\exemple{Matrices vérifiant $A^2=I_n$}{R238}
+Sur le même principe, si $A\in\mathcal{M}_n(\K)$ vérifie $A^2=I_n$, alors l'endomorphisme $s$ canoniquement associé à $A$ vérifie $s^2=\operatorname{Id}_{\K^n}$, donc est une symétrie. Par suite,
+\[ \K^n=\operatorname{Ker}(s-\operatorname{Id}_{\K^n})\oplus\operatorname{Ker}(s+\operatorname{Id}_{\K^n}). \]
+Si $\mathcal{B}$ est une base adaptée à cette décomposition, alors
+\[ \operatorname{Mat}_{\mathcal{B}}(s)=D\quad\text{où}\quad D=\operatorname{Diag}(\underbrace{1,\ldots,1}_{r\text{ termes}},-1,\ldots,-1)\quad\text{avec}\quad r=\dim\operatorname{Ker}(s-\operatorname{Id}_{\K^n}). \]
+Ainsi, les deux matrices $A$ et $D$ sont semblables.
+
+% [R239]
+\exemple{Trois matrices semblables}{R239}
+Les matrices
+\[ \begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix},\qquad\begin{pmatrix}1&0&0\\1&0&1\\0&0&0\end{pmatrix}\qquad\text{et}\qquad\begin{pmatrix}0&4&2\\0&0&0\\0&0&1\end{pmatrix} \]
+sont semblables.
+
+Notons $(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $u$ l'endomorphisme de $\R^3$ canoniquement associé à la première matrice. Comme $u(e_1)=(0,0,0)$, $u(e_2)=e_1$ et $u(e_3)=e_1+e_3$, la matrice de $u$ dans la base $(e_3,e_1,e_2)$ est la deuxième matrice, donc la première et la deuxième matrice sont semblables.
+
+De la même manière, $u(e_1)=(0,0,0)$, $u(4e_2)=4e_1$ et $u(2e_3)=2e_1+2e_3$, donc la matrice de $u$ dans la base $(e_1,4e_2,2e_3)$ est la troisième matrice ; la première et la troisième matrice sont donc semblables.
+
+% [R245]
+\exemple{Matrices équivalentes mais non semblables}{R245}
+Les matrices $\begin{pmatrix}1&2&3\\1&1&3\\2&2&0\end{pmatrix}$ et $\begin{pmatrix}1&2&3\\2&2&0\\1&1&3\end{pmatrix}$ ne sont pas semblables car elles n'ont pas la même trace, mais elles sont équivalentes car on peut passer de l'une à l'autre par une opération élémentaire très simple.

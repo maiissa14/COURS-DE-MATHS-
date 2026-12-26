@@ -1,0 +1,274 @@
+\section{Calcul matriciel et applications linéaires}
+
+Cette partie traduit en calculs matriciels l'évaluation, la composition et la bijectivité des applications linéaires ; $\K$ désigne $\R$ ou $\C$, $n,p,q\in\N^*$ et les espaces vectoriels considérés sont de dimension finie.
+
+\subsection{Image d'un vecteur}
+
+\subsubsection{Traduction matricielle}
+
+% [R63]
+\begin{thm}{Image d'un vecteur}{R63}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions respectives $p$ et $n$, munis respectivement de bases $\mathcal{B}$ et $\mathcal{C}$, et $u\in\mathcal{L}(E,F)$. Soient $x\in E$ et $y\in F$. On note $A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$, $X=\operatorname{Mat}_{\mathcal{B}}(x)$ et $Y=\operatorname{Mat}_{\mathcal{C}}(y)$. Alors
+\[ \operatorname{Mat}_{\mathcal{C}}(u(x))=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\times\operatorname{Mat}_{\mathcal{B}}(x) \]
+et
+\[ Y=AX \iff y=u(x). \]
+En d'autres termes, l'évaluation par une application linéaire se traduit matriciellement en termes de produit.
+\end{thm}
+\renvoipreuve{R63}
+
+% [R64]
+\begin{encadre}{Remarque}
+De nombreuses questions d'algèbre linéaire dans $\K^n$ se traduisent par des systèmes d'équations linéaires, qui peuvent s'écrire sous la forme d'une équation matricielle. L'existence de bases en dimension finie permet de généraliser ces constructions et on retrouve trois points de vue : équation vectorielle, équation matricielle et système d'équations linéaires.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/matrices-dappli-1-p4-1.jpg}\end{center}
+\begin{center}\textit{Les trois points de vue.}\end{center}
+\end{encadre}
+
+% [R65]
+\renvoimethode{R65}{Utiliser la matrice d'une application linéaire}
+
+\subsubsection{Calculs de noyaux et d'images}
+
+% [R66]
+\renvoiexemple{R66}{Noyau et image d'un endomorphisme donné dans une base}
+% [R67]
+\renvoiexemple{R67}{Image et noyau d'un endomorphisme de $\R_2[X]$}
+
+% [R68]
+\begin{encadre}{Mise en garde}
+\begin{itemize}
+\item Les coordonnées de $aX^2+bX+c$ dans la base canonique $(1,X,X^2)$ de $\R_2[X]$ sont $(c,b,a)$, dans cet ordre, et non pas $(a,b,c)$.
+\item On raisonne matriciellement sur un squelette numérique, mais il ne faut pas oublier à la fin de réincarner le résultat dans le monde vectoriel. Dans l'exemple de $\R_2[X]$ ci-dessus, la réponse $\operatorname{Ker}u=\operatorname{Vect}\bigl((0,-2,1)\bigr)$ n'est pas correcte.
+\end{itemize}
+\end{encadre}
+
+\subsection{Composée et produit matriciel}
+
+\subsubsection{Matrice d'une composée}
+
+% [R69]
+\begin{encadre}{Remarque}
+Soient $A=(a_{i,k})\in\mathcal{M}_{n,p}(\R)$ et $B=(b_{k,j})\in\mathcal{M}_{p,q}(\R)$. Le coefficient d'indice $(i,j)$ de $AB$ est $\displaystyle\sum_{k=1}^{p}a_{i,k}b_{k,j}$. \etapeajoutee{} C'est aussi le produit matriciel
+\[ \begin{pmatrix} a_{i1} & a_{i2} & \dots & a_{ip}\end{pmatrix}\times\begin{pmatrix} b_{1j}\\ b_{2j}\\ \vdots\\ b_{pj}\end{pmatrix}. \]
+Autrement dit, c'est le produit scalaire du $i$-ème vecteur ligne de $A$ avec le $j$-ème vecteur colonne de $B$. En notant $L_1,\ldots,L_n$ les lignes de $A$ et $C_1,\ldots,C_q$ les colonnes de $B$, on a
+\[ AB=\begin{pmatrix}
+\langle L_1\mid C_1\rangle & \langle L_1\mid C_2\rangle & \dots & \langle L_1\mid C_q\rangle\\
+\langle L_2\mid C_1\rangle & \langle L_2\mid C_2\rangle & \dots & \langle L_2\mid C_q\rangle\\
+\vdots & \vdots & & \vdots\\
+\langle L_n\mid C_1\rangle & \langle L_n\mid C_2\rangle & \dots & \langle L_n\mid C_q\rangle
+\end{pmatrix}. \]
+\end{encadre}
+
+% [R70]
+\begin{thm}{Matrice d'une composée}{R70}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels de dimensions respectives $p$, $n$ et $q$, munis respectivement de bases $\mathcal{B}$, $\mathcal{C}$ et $\mathcal{D}$. Pour tous $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$,
+\[ \operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u). \]
+\end{thm}
+\principe{Calculer $(v\circ u)(e_k)=v(u(e_k))$ en décomposant $u(e_k)$ dans $\mathcal{C}$, puis chaque $v(f_j)$ dans $\mathcal{D}$ ; reconnaître dans le coefficient obtenu celui du produit matriciel.}
+\renvoipreuve{R70}
+
+% [R72]
+\begin{prop}{Application associée à un produit}{R72}
+Soient $A\in\mathcal{M}_{n,p}(\K)$ et $B\in\mathcal{M}_{p,q}(\K)$, et $u_A$, $u_B$ les applications linéaires canoniquement associées. Alors
+\[ u_{AB}=u_A\circ u_B. \]
+Autrement dit, la matrice de $u_A\circ u_B$ dans les bases canoniques est $AB$.
+\end{prop}
+\renvoipreuve{R72}
+
+% [R73]
+\begin{encadre}{Remarque}
+Le produit matriciel, qui au premier abord peut sembler compliqué et artificiel, est défini exactement pour correspondre à la composition des applications linéaires : à condition de bien choisir les bases, la matrice d'une composée est le produit des matrices, dans le même ordre. Le produit est aux matrices ce que la composition est aux applications linéaires.
+\end{encadre}
+
+% [R74]
+\renvoimethode{R74}{Déterminer la matrice d'une composée}
+
+\subsubsection{Cas des endomorphismes}
+
+% [R75]
+\begin{corol}{Composée de deux endomorphismes}{R75}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. Pour tout $(u,v)\in\mathcal{L}(E)^2$,
+\[ \operatorname{Mat}_{\mathcal{B}}(v\circ u)=\operatorname{Mat}_{\mathcal{B}}(v)\operatorname{Mat}_{\mathcal{B}}(u). \]
+\end{corol}
+
+% [R76]
+\begin{corol}{Isomorphisme d'anneaux}{R76}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. L'application
+\[ \varphi:\mathcal{L}(E)\longrightarrow\mathcal{M}_n(\K),\qquad u\longmapsto\operatorname{Mat}_{\mathcal{B}}(u) \]
+est un \textbf{isomorphisme d'anneaux}, c'est-à-dire une bijection linéaire qui respecte le produit et envoie $\operatorname{Id}_E$ sur $I_n$.
+\end{corol}
+\renvoipreuve{R76}
+
+% [R77]
+\begin{corol}{Matrice d'une puissance}{R77}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. Pour tout $k\in\N$,
+\[ \operatorname{Mat}_{\mathcal{B}}(u^k)=\bigl(\operatorname{Mat}_{\mathcal{B}}(u)\bigr)^k. \]
+\end{corol}
+\renvoipreuve{R77}
+
+\subsubsection{Exemples}
+
+% [R78]
+\renvoiexemple{R78}{Une composée calculée de deux façons}
+% [R79]
+\renvoiexemple{R79}{Composée de deux rotations}
+% [R80]
+\renvoiexemple{R80}{Puissances d'une rotation}
+% [R81]
+\renvoiexemple{R81}{Réflexion et rotation d'angle $\pi/3$}
+
+% [R82]
+\begin{encadre}{Remarque}
+La composition des applications linéaires, comme la multiplication des matrices, n'est pas commutative en général.
+\end{encadre}
+
+% [R83]
+\renvoiexemple{R83}{Composée calculée par les images de la base canonique}
+% [R84]
+\renvoiexemple{R84}{Puissances d'une matrice carrée de taille $4$}
+
+\subsection{Isomorphismes et matrices inversibles}
+
+\subsubsection{Matrice d'un isomorphisme}
+
+% [R85]
+\begin{thm}{Matrice d'un isomorphisme}{R85}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de même dimension $n$, munis respectivement de bases $\mathcal{B}$ et $\mathcal{C}$. Une application linéaire $u\in\mathcal{L}(E,F)$ est bijective si, et seulement si, la matrice $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ est inversible, et l'on a alors
+\[ \bigl(\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\bigr)^{-1}=\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(u^{-1}). \]
+\end{thm}
+\principe{Si $u$ est bijective, traduire matriciellement les relations $u\circ u^{-1}=\operatorname{Id}_F$ et $u^{-1}\circ u=\operatorname{Id}_E$. Si $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ est inversible, considérer $v\in\mathcal{L}(F,E)$ telle que $\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(v)$ soit $\bigl(\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\bigr)^{-1}$.}
+\renvoipreuve{R85}
+
+% [R86]
+\begin{corol}{Cas d'un endomorphisme}{R86}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. Un endomorphisme $u\in\mathcal{L}(E)$ est bijectif si, et seulement si, la matrice $\operatorname{Mat}_{\mathcal{B}}(u)$ est inversible, et alors
+\[ \bigl(\operatorname{Mat}_{\mathcal{B}}(u)\bigr)^{-1}=\operatorname{Mat}_{\mathcal{B}}(u^{-1}). \]
+\end{corol}
+
+% [R87]
+\renvoiexemple{R87}{Réciproque d'un automorphisme de $\R_2[X]$}
+% [R88]
+\renvoiexemple{R88}{Réciproque de la composée d'une réflexion et d'une rotation}
+
+\subsubsection{Automorphismes de \texorpdfstring{$\K^n$}{Kn}}
+
+% [R89]
+\begin{thm}{Inversibilité et application canoniquement associée}{R89}
+Une matrice $A\in\mathcal{M}_n(\K)$ est inversible si et seulement si l'application linéaire $u_A$ canoniquement associée à $A$ est un automorphisme de $\K^n$. Dans ce cas, $u_A^{-1}=u_{A^{-1}}$.
+\end{thm}
+\renvoipreuve{R89}
+
+% [R90]
+\begin{thm}{Inversibilité et systèmes linéaires}{R90}
+Soit $A\in\mathcal{M}_n(\K)$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] la matrice $A$ est inversible ;
+\item[(ii)] le système linéaire $AX=0$ a pour unique solution $X=0$ ;
+\item[(iii)] pour tout second membre $Y\in\K^n$, le système linéaire $AX=Y$ a une unique solution $X$.
+\end{enumerate}
+\end{thm}
+
+% [R92]
+\begin{corol}{Matrice de la réciproque dans la base canonique}{R92}
+Si $u:\K^n\to\K^n$ est une application linéaire bijective, alors, les matrices étant prises dans la base canonique,
+\[ \operatorname{Mat}(u^{-1})=\bigl(\operatorname{Mat}(u)\bigr)^{-1}. \]
+\end{corol}
+\renvoipreuve{R92}
+
+% [R93]
+\renvoiexemple{R93}{Un automorphisme de $\R^2$ et sa réciproque}
+% [R94]
+\renvoiexemple{R94}{Réciproque d'une rotation}
+% [R95]
+\renvoiexemple{R95}{Une projection n'est pas bijective}
+
+\subsubsection{Bases et matrices inversibles}
+
+% [R96]
+\begin{thm}{Caractérisation matricielle des bases}{R96}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. Une famille $(x_1,\ldots,x_n)$ de $n$ vecteurs de $E$ est une base de $E$ si, et seulement si, la matrice $\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_n)$ est inversible.
+\end{thm}
+\renvoipreuve{R96}
+
+% [R97]
+\renvoimethode{R97}{Démontrer qu'une famille est une base}
+% [R98]
+\renvoiexemple{R98}{Trois vecteurs formant une base en dimension $3$}
+% [R99]
+\renvoiexemple{R99}{Les sommes des $e_j$ pour $j\neq i$}
+
+% [R100]
+\begin{encadre}{Remarque}
+Plus généralement, l'étude du système $AX=0$ (ou $AX=Y$), où $A\in\mathcal{M}_{n,p}(\K)$ est la matrice d'une famille de $p$ vecteurs d'un espace $E$ de dimension $n$, permet de savoir si cette famille est libre (ou génératrice).
+\end{encadre}
+
+% [R101]
+\begin{thm}{Matrice de Vandermonde}{R101}
+Soient $x_1,\ldots,x_n\in\K$. On appelle \textbf{matrice de Vandermonde} de $x_1,\ldots,x_n$ la matrice carrée
+\[ V(x_1,\ldots,x_n)=\bigl(x_i^{j-1}\bigr)_{1\leqslant i,j\leqslant n}=\begin{pmatrix}
+1 & x_1 & x_1^2 & \dots & x_1^{n-1}\\
+1 & x_2 & x_2^2 & \dots & x_2^{n-1}\\
+\vdots & \vdots & \vdots & & \vdots\\
+1 & x_n & x_n^2 & \dots & x_n^{n-1}
+\end{pmatrix}. \]
+Elle est inversible si et seulement si les scalaires $x_1,\ldots,x_n$ sont deux à deux distincts.
+\end{thm}
+\renvoipreuve{R101}
+
+\subsection{Matrices par blocs et sous-espaces stables}
+
+\subsubsection{Interprétation des blocs}
+
+Dans la suite, $E$ est un $\K$-espace vectoriel, $E_1$ et $E_2$ sont deux sous-espaces vectoriels supplémentaires de $E$, de dimensions respectives $p$ et $q$, et $\mathcal{B}=(e_1,\ldots,e_{p+q})$ est une base de $E$ adaptée à la décomposition $E=E_1\oplus E_2$ : $(e_1,\ldots,e_p)$ est une base de $E_1$ et $(e_{p+1},\ldots,e_{p+q})$ une base de $E_2$. Pour $u\in\mathcal{L}(E)$, on écrit
+\[ \operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix} A & C\\ B & D\end{pmatrix} \]
+avec $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_{q,p}(\K)$, $C\in\mathcal{M}_{p,q}(\K)$ et $D\in\mathcal{M}_q(\K)$.
+
+% [R102]
+\begin{prop}{Blocs $A$ et $B$ nuls}{R102}
+Sous les hypothèses et notations ci-dessus,
+\[ A=0 \text{ et } B=0 \iff E_1\subset\operatorname{Ker}u. \]
+\end{prop}
+\renvoipreuve{R102}
+
+% [R103]
+\begin{prop}{Blocs $B$ et $D$ nuls}{R103}
+Sous les hypothèses et notations ci-dessus,
+\[ B=0 \text{ et } D=0 \iff \operatorname{Im}u\subset E_1. \]
+\end{prop}
+\renvoipreuve{R103}
+
+% [R104]
+\begin{prop}{Bloc $B$ nul}{R104}
+Sous les hypothèses et notations ci-dessus,
+\[ B=0 \iff E_1 \text{ est stable par } u. \]
+Dans ces conditions, $u_{|E_1}$ est un endomorphisme de $E_1$ et $A=\operatorname{Mat}_{(e_1,\ldots,e_p)}(u_{|E_1})$.
+\end{prop}
+\renvoipreuve{R104}
+
+\subsubsection{Projecteurs et symétries}
+
+% [R105]
+\begin{prop}{Matrices d'une projection et d'une symétrie}{R105}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $E_1$ et $E_2$ deux sous-espaces vectoriels supplémentaires de $E$, de dimensions respectives $p$ et $q$, et $\mathcal{B}$ une base de $E$ adaptée à la décomposition $E=E_1\oplus E_2$. On note $\pi$ la projection sur $E_1$ parallèlement à $E_2$ et $s$ la symétrie par rapport à $E_1$ parallèlement à $E_2$. Alors
+\[ \operatorname{Mat}_{\mathcal{B}}(\pi)=\begin{pmatrix} I_p & 0\\ 0 & 0_q\end{pmatrix}\qquad\text{et}\qquad\operatorname{Mat}_{\mathcal{B}}(s)=\begin{pmatrix} I_p & 0\\ 0 & -I_q\end{pmatrix}. \]
+\end{prop}
+\renvoipreuve{R105}
+
+% [R106]
+\renvoiexemple{R106}{Une symétrie de $\R_3[X]$ reconnue par sa matrice}
+
+\subsubsection{Sous-espaces stables}
+
+% [R107]
+\begin{encadre}{Remarque}
+Soient $E$ un $\K$-espace vectoriel et $u,v\in\mathcal{L}(E)$. Si $u$ et $v$ commutent, alors $\operatorname{Im}v$ et $\operatorname{Ker}v$ sont stables par $u$ (résultat vu au chapitre « Applications linéaires »).
+
+Plus généralement, un sous-espace stable peut ressembler à beaucoup de choses, mais les plus courants sont de deux sortes :
+\begin{itemize}
+\item pour tout $P\in\K[X]$, $\operatorname{Ker}P(u)$ et $\operatorname{Im}P(u)$ sont stables par $u$, car $u$ et $P(u)$ commutent ;
+\item pour tout $x\in E$, $\operatorname{Vect}\bigl(u^i(x)\bigr)_{i\in\N}$ est stable par $u$.
+\end{itemize}
+L'intérêt est le suivant : si un sous-espace vectoriel $H$ de $E$ est stable par $u$, alors $u_{|H}$ est encore un endomorphisme, mais de $H$. De nombreux résultats d'algèbre linéaire sont ainsi démontrés par récurrence sur la dimension.
+\end{encadre}
+
+% [R108]
+\renvoiexemple{R108}{Polynôme annulateur et matrice par blocs (hors programme PTSI et PT)}

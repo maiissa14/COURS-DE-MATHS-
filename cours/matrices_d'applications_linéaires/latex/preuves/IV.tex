@@ -1,0 +1,156 @@
+\partieannexe{IV}{Calcul du rang et systèmes linéaires}
+
+% [R148]
+\preuve{Théorème~\ref{e:R148}}{R148}
+Notons $u\in\mathcal{L}(\K^p,\K^n)$ et $v\in\mathcal{L}(\K^p)$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement. Alors la matrice $AB$ est la matrice de $u\circ v$ dans les bases canoniques de $\K^p$ et $\K^n$ ; on a donc $\operatorname{Im}(AB)=\operatorname{Im}(u\circ v)$. De plus, $B$ est inversible, donc $v$ est un automorphisme ; en particulier, la surjectivité de $v$ donne $\operatorname{Im}v=\K^p$, d'où :
+\[\operatorname{Im}(AB)=\operatorname{Im}(u\circ v)=u(\operatorname{Im}v)=u(\K^p)=\operatorname{Im}u=\operatorname{Im}A.\]
+\finpreuve
+
+\preuve{Corollaire~\ref{e:R149}}{R149}
+% [R149]
+\textbf{Première preuve.} Effectuer une opération élémentaire sur les colonnes de $A$ revient à la multiplier à droite par la matrice d'opération élémentaire associée, qui est inversible. D'après le théorème~\ref{e:R148}, cela conserve son image, et donc son rang.
+
+L'opération $C_i\leftarrow C_i+\sum_{j\neq i}\lambda_jC_j$ s'obtient en effectuant successivement les opérations $C_i\leftarrow C_i+\lambda_jC_j$, pour $j\neq i$ : elle conserve donc aussi le rang. \etapeajoutee
+
+% [R150]
+\textbf{Deuxième preuve.} On montre que l'espace vectoriel engendré par les colonnes est conservé.
+
+Pour l'opération $C_i\leftarrow\lambda C_i$ avec $\lambda\neq0$, chaque nouvelle colonne est combinaison linéaire des anciennes et, comme $C_i=\lambda^{-1}(\lambda C_i)$, chaque ancienne colonne est combinaison linéaire des nouvelles. Pour l'opération $C_i\leftrightarrow C_j$, la famille des colonnes est seulement réordonnée. Dans les deux cas, l'espace engendré est inchangé. \etapeajoutee
+
+Pour l'opération de la forme $C_i\leftarrow C_i+\lambda C_j$, montrons que l'opération $C_1\leftarrow C_1+\lambda C_2$ ne change pas le rang. L'opération $C_1\leftarrow C_1+\lambda C_2$ change la matrice $A$ en une matrice $A'$ dont les colonnes sont $C_1+\lambda C_2,C_2,C_3,\ldots,C_p$. Il s'agit de montrer que les sous-espaces
+\[V=\operatorname{Vect}(C_1,C_2,\ldots,C_p)\quad\text{et}\quad W=\operatorname{Vect}(C_1+\lambda C_2,C_2,C_3,\ldots,C_p)\]
+ont la même dimension. Nous allons montrer qu'ils sont égaux.
+\begin{itemize}
+\item Tout générateur de $W$ est une combinaison linéaire des $C_k$, donc $W\subset V$.
+\item Pour montrer que $V\subset W$, il suffit de montrer que $C_1$ est combinaison linéaire des générateurs de $W$, ce qui s'écrit : $C_1=(C_1+\lambda C_2)-\lambda C_2$.
+\end{itemize}
+Conclusion : $V=W$ et donc $\dim V=\dim W$.
+
+Le cas général $C_i\leftarrow C_i+\lambda C_j$ avec $j\neq i$ se traite par la même égalité $C_i=(C_i+\lambda C_j)-\lambda C_j$, la colonne $C_j$ restant parmi les générateurs. \etapeajoutee
+\finpreuve
+
+% [R151]
+\preuve{Théorème~\ref{e:R151}}{R151}
+\begin{itemize}
+\item Montrons que $\operatorname{Ker}(BA)=\operatorname{Ker}(A)$. Notons $u\in\mathcal{L}(\K^p,\K^n)$ et $v\in\mathcal{L}(\K^n)$ les applications linéaires canoniquement associées à $A$ et $B$ respectivement. Alors $BA$ est la matrice de $v\circ u$ dans les bases canoniques de $\K^p$ et $\K^n$ ; on a donc :
+\[\operatorname{Ker}(BA)=\operatorname{Ker}(v\circ u).\]
+Comme $B$ est inversible, $v$ est un automorphisme, donc en particulier injectif. Pour $x\in\K^p$, on a alors, en utilisant le fait que $\operatorname{Ker}v=\{0\}$ :
+\[(v\circ u)(x)=0\Longleftrightarrow u(x)\in\operatorname{Ker}v\Longleftrightarrow u(x)=0.\]
+Cela prouve que $\operatorname{Ker}(v\circ u)=\operatorname{Ker}(u)$, i.e. $\operatorname{Ker}(BA)=\operatorname{Ker}(A)$.
+\item Le fait que $BA$ et $A$ aient même rang provient alors du théorème du rang (\ref{e:R118}) puisque, ces deux matrices ayant $p$ colonnes, on a :
+\[\operatorname{rg}A=p-\dim\operatorname{Ker}(A)\quad\text{et}\quad\operatorname{rg}(BA)=p-\dim\operatorname{Ker}(BA).\]
+\end{itemize}
+\finpreuve
+
+% [R152]
+\preuve{Corollaire~\ref{e:R152}}{R152}
+Effectuer une opération élémentaire sur les lignes d'une matrice revient à la multiplier à gauche par la matrice d'opération élémentaire associée, qui est inversible. D'après le théorème~\ref{e:R151}, cela conserve son noyau, et donc son rang.
+\finpreuve
+
+\preuve{Corollaire~\ref{e:R153}}{R153}
+% [R153]
+\textbf{Première preuve.} C'est la conséquence du corollaire~\ref{e:R149} pour les colonnes et du corollaire~\ref{e:R152} pour les lignes.
+
+% [R154]
+\textbf{Deuxième preuve.} Toute opération élémentaire sur les lignes de $A$ peut être obtenue par multiplication à gauche par une certaine matrice inversible. Soit donc $P\in\mathrm{GL}_n(\K)$. Parce que $P$ est inversible, son application linéaire canoniquement associée $u_P$ est un automorphisme de $\K^n$, donc
+\[\operatorname{rg}(PA)=\operatorname{rg}(u_{PA})=\operatorname{rg}(u_P\circ u_A)=\operatorname{rg}(u_A)=\operatorname{rg}(A).\]
+Pour les colonnes, l'opération revient à multiplier à droite par une matrice $Q\in\mathrm{GL}_p(\K)$. L'application $u_Q$ est un automorphisme de $\K^p$, donc
+\[\operatorname{rg}(AQ)=\operatorname{rg}(u_{AQ})=\operatorname{rg}(u_A\circ u_Q)=\operatorname{rg}(u_A)=\operatorname{rg}(A).\]
+\etapeajoutee
+\finpreuve
+
+% [R156]
+\preuve{Propriété~\ref{e:R156}}{R156}
+Une colonne nulle, ou combinaison linéaire des autres colonnes, appartient au sous-espace engendré par les autres colonnes : en la retirant, on ne change pas le sous-espace engendré par les colonnes, donc on ne change pas sa dimension, qui est le rang. \etapeajoutee
+\finpreuve
+
+% [R158]
+\preuve{Théorème~\ref{e:R158} \textit{(démonstration hors programme)}}{R158}
+Si $A=0$, alors $A^{\mathsf{T}}=0$ et les deux rangs sont nuls. \etapeajoutee
+
+Supposons $A\neq0$. Notons $r$ le rang de $A$ et $C_1,\ldots,C_p$ ses colonnes. Grâce à l'algorithme de la base incomplète, nous pouvons noter $B$ une matrice de $\mathcal{M}_{n,r}(\K)$ dont les colonnes $B_1,\ldots,B_r$ forment une base de $\operatorname{Im}A$. Pour tout $j\in\intn{1}{p}$, $C_j$ est combinaison linéaire de $B_1,\ldots,B_r$, donc $C_j=m_{1j}B_1+\ldots+m_{rj}B_r$ pour certains $m_{1j},\ldots,m_{rj}\in\K$, donc $C_j=BM_j$ si on pose $M_j=\begin{pmatrix}m_{1j}\\ \vdots\\ m_{rj}\end{pmatrix}$. A fortiori, $A=BM$ si on note $M$ la matrice de $\mathcal{M}_{r,p}(\K)$ de colonnes $M_1,\ldots,M_p$. Donc
+\[\operatorname{rg}(A^{\mathsf{T}})=\operatorname{rg}(M^{\mathsf{T}}B^{\mathsf{T}})\leq\operatorname{rg}(M^{\mathsf{T}})\leq r=\operatorname{rg}(A)\]
+car $M^{\mathsf{T}}\in\mathcal{M}_{p,r}(\K)$ (on utilise~\ref{e:R132} et~\ref{e:R123}). Remplaçons enfin $A$ par $A^{\mathsf{T}}$ dans ce résultat : $\operatorname{rg}(A)=\operatorname{rg}\bigl((A^{\mathsf{T}})^{\mathsf{T}}\bigr)\leq\operatorname{rg}(A^{\mathsf{T}})$, d'où l'égalité des rangs.
+\finpreuve
+
+% [R159]
+\preuve{Corollaire~\ref{e:R159}}{R159}
+Puisque les vecteurs colonnes de $A^{\mathsf{T}}$ sont les transposés des vecteurs lignes de $A$, l'invariance du rang par transposition (théorème~\ref{e:R158}) nous dit que le rang de $A$, dont on sait déjà qu'il vaut le rang de la famille de ses colonnes, est aussi égal au rang de la famille de ses lignes.
+\finpreuve
+
+% [R163]
+\preuve{Proposition~\ref{e:R163}}{R163}
+Les vecteurs colonnes non nuls sont linéairement indépendants, ce qui se voit sur la forme échelonnée de la matrice.
+
+Notons $C_1,\ldots,C_r$ les colonnes non nulles, qui sont les premières colonnes de la matrice, et, pour $j\in\intn{1}{r}$, notons $k_j$ l'indice de la ligne du premier coefficient non nul de $C_j$. Le nombre de zéros commençant une colonne croissant strictement, on a $k_1<k_2<\ldots<k_r$. Soient $\lambda_1,\ldots,\lambda_r\in\K$ tels que $\sum_{j=1}^{r}\lambda_jC_j=0$, et supposons les $\lambda_j$ non tous nuls. Soit $s$ le plus petit indice tel que $\lambda_s\neq0$. Sur la ligne $k_s$, les colonnes $C_j$ avec $j>s$ ont un coefficient nul puisque $k_j>k_s$ : la ligne $k_s$ de l'égalité s'écrit donc $\lambda_s\alpha=0$, où $\alpha\neq0$ est le coefficient de $C_s$ sur cette ligne. C'est absurde. La famille $(C_1,\ldots,C_r)$ est donc libre ; comme les autres colonnes sont nulles, le rang de la matrice est $r$. \etapeajoutee
+\finpreuve
+
+% [R164]
+\preuve{Proposition~\ref{e:R164}}{R164}
+Notons $T$ la matrice carrée formée des $p$ premières lignes de $A$. Elle est triangulaire supérieure à coefficients diagonaux non nuls, donc inversible (\ref{e:R146}). Soit $X\in\K^p$ tel que $AX=0$. Les $p$ premières lignes de cette égalité donnent $TX=0$, donc $X=0$. Les $p$ colonnes de $A$ forment donc une famille libre, et $\operatorname{rg}(A)=p$. \etapeajoutee
+\finpreuve
+
+% [R169]
+\preuve{Proposition~\ref{e:R169}}{R169}
+Notons $(L_1,\ldots,L_n)$ la famille des lignes de $A$. Le fait que $a_{1,1}\neq0$ assure que $L_1\notin\operatorname{Vect}(L_2,\ldots,L_n)$. On a donc :
+\[\operatorname{rg}(L_1,\ldots,L_n)=1+\dim\operatorname{Vect}(L_2,\ldots,L_n),\quad\text{c'est-à-dire}\quad\operatorname{rg}A=1+\operatorname{rg}(L_2,\ldots,L_n)\]
+(corollaire~\ref{e:R159}). Or, la matrice de taille $(n-1,p)$ dont les lignes sont $L_2,\ldots,L_n$ est aussi la matrice dont la première colonne est nulle, et les autres celles de $\widetilde{A}$. On a donc $\operatorname{rg}(L_2,\ldots,L_n)=\operatorname{rg}\widetilde{A}$, puis :
+\[\operatorname{rg}A=1+\operatorname{rg}\widetilde{A}.\]
+\finpreuve
+
+\preuve{Théorème~\ref{e:R180}}{R180}
+% [R180]
+\textbf{Première preuve.} Toute sous-matrice de $A$ est obtenue, à partir de $A$, en supprimant certaines colonnes et lignes. Par récurrence finie, il suffit de traiter le cas où $\widetilde{A}$ est obtenue, à partir de $A$, par suppression d'une colonne ou d'une ligne.
+\begin{itemize}
+\item Dans le cas de la suppression d'une colonne, la famille des colonnes de $\widetilde{A}$ est une sous-famille de celle des colonnes de $A$. On a donc $\operatorname{rg}(\widetilde{A})\leq\operatorname{rg}(A)$.
+\item Dans le cas de la suppression d'une ligne, c'est la famille des lignes de $\widetilde{A}$ qui est une sous-famille de celle des lignes de $A$, avec la même conséquence (corollaire~\ref{e:R159}) : $\operatorname{rg}(\widetilde{A})\leq\operatorname{rg}(A)$.
+\end{itemize}
+
+% [R181]
+\textbf{Deuxième preuve.} Soit $\widetilde{A}$ une matrice extraite de $A$, avec les notations de la définition~\ref{e:R178}. Notons $(E_1,\ldots,E_p)$ la base canonique de $\mathcal{M}_{p,1}(\K)$ et $(E'_1,\ldots,E'_n)$ celle de $\mathcal{M}_{n,1}(\K)$, et posons enfin $U=(E_{j_1}\cdots E_{j_{p'}})$ et $U'=(E'_{i_1}\cdots E'_{i_{n'}})$. Aussitôt, $AU=(C_{j_1}\cdots C_{j_{p'}})$, où $C_j$ désigne la $j$-ième colonne de $A$, donc :
+\[U'^{\mathsf{T}}AU=\begin{pmatrix}a_{i_1j_1}&\cdots&a_{i_1j_{p'}}\\ \vdots&&\vdots\\ a_{i_{n'}j_1}&\cdots&a_{i_{n'}j_{p'}}\end{pmatrix}=\widetilde{A},\]
+donc
+\[\operatorname{rg}(\widetilde{A})=\operatorname{rg}(u_{\widetilde{A}})=\operatorname{rg}\bigl(u_{U'^{\mathsf{T}}}\circ u_A\circ u_U\bigr)\leq\operatorname{rg}(u_A)=\operatorname{rg}(A).\]
+\finpreuve
+
+\preuve{Théorème~\ref{e:R182}}{R182}
+% [R182]
+\textbf{Première preuve.} Notons $r=\operatorname{rg}(A)$.
+\begin{itemize}
+\item Prouvons qu'il existe une sous-matrice de $A$, carrée inversible et de taille $r$.
+
+Puisque $\operatorname{rg}(A)=r$, on peut trouver une famille libre constituée de $r$ colonnes de $A$. Par suite, il existe une sous-matrice $A_1$ extraite de $A$, de taille $n\times r$, et dont les colonnes forment une famille libre. On a alors $\operatorname{rg}A_1=r$.
+
+Comme $r$ est aussi le rang de la famille des lignes de $A_1$ (corollaire~\ref{e:R159}), on peut trouver $r$ lignes de $A_1$ formant une famille libre. En extrayant la sous-matrice $r\times r$ correspondante, on obtient une matrice carrée de taille $r$ et de rang $r$, qui est donc inversible (\ref{e:R133}).
+\item Il reste à prouver que si $\widetilde{A}\in\mathrm{GL}_k(\K)$ est une sous-matrice carrée et inversible de $A$, alors $k\leq r$. Soit $\widetilde{A}\in\mathrm{GL}_k(\K)$ une telle sous-matrice. Alors :
+\begin{itemize}
+\item d'une part, par inversibilité de $\widetilde{A}$, on a $k=\operatorname{rg}(\widetilde{A})$ ;
+\item d'autre part, d'après le théorème~\ref{e:R180}, on a $\operatorname{rg}(\widetilde{A})\leq\operatorname{rg}(A)$.
+\end{itemize}
+\end{itemize}
+
+% [R183]
+\textbf{Deuxième preuve.} Il nous suffit d'établir l'équivalence suivante pour tout $r\in\N^*$ :
+\[\operatorname{rg}(A)\geq r\quad\Longleftrightarrow\quad\text{on peut extraire de }A\text{ une matrice inversible de taille }r.\]
+\begin{itemize}
+\item Si on peut extraire de $A$ une matrice inversible de taille $r$, alors $\operatorname{rg}(A)\geq r$ d'après le théorème~\ref{e:R180}.
+\item Réciproquement, supposons $\operatorname{rg}(A)\geq r$. On peut donc extraire de la famille des colonnes de $A$ une famille libre de $r$ vecteurs, i.e. matriciellement extraire de $A$ une matrice $B\in\mathcal{M}_{n,r}(\K)$ de rang $r$ par suppression de certaines colonnes. En raisonnant de même, puisque $\operatorname{rg}(B^{\mathsf{T}})=\operatorname{rg}(B)=r$ (théorème~\ref{e:R158}), nous pouvons extraire de $B^{\mathsf{T}}$ une matrice $C\in\mathcal{M}_r(\K)$ de rang $r$ par suppression de certaines colonnes, i.e. par suppression de certaines lignes de $B$. La matrice carrée $C^{\mathsf{T}}$ est finalement extraite de $A$ et inversible de taille $r$.
+\end{itemize}
+\finpreuve
+
+% [R186]
+\preuve{Propriété~\ref{e:R186}}{R186}
+Les solutions de $AX=0$ sont exactement les éléments de $\operatorname{Ker}(A)$ : $S_0=\operatorname{Ker}(A)$. C'est donc un sous-espace vectoriel de $\K^p$, de dimension $p-\operatorname{rg}A$ (\ref{e:R118}), i.e. $p-\operatorname{rg}\mathcal{S}$.
+\finpreuve
+
+% [R187]
+\preuve{Propriété~\ref{e:R187}}{R187}
+L'ensemble $\{AX\mid X\in\K^p\}$ n'est rien d'autre que $\operatorname{Im}(A)$ ; ainsi, le système $AX=B$ est compatible si, et seulement si, $B\in\operatorname{Im}A$.
+\finpreuve
+
+% [R188]
+\preuve{Propriété~\ref{e:R188}}{R188}
+Comme $AX_1=B$, pour tout $X\in\K^p$ :
+\[AX=B\Longleftrightarrow AX=AX_1\Longleftrightarrow A(X-X_1)=0\Longleftrightarrow X-X_1\in S_0.\]
+\etapeajoutee
+\finpreuve

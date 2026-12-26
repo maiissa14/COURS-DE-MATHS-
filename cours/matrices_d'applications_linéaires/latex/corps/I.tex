@@ -1,0 +1,382 @@
+\section{Matrice d'une application linéaire}
+
+Dans toute cette partie, $\K$ désigne $\R$ ou $\C$ ; on explique comment représenter des vecteurs et des applications linéaires par des matrices, une fois des bases choisies.
+
+\subsection{Matrice d'un vecteur, d'une famille de vecteurs}
+
+\subsubsection{Matrice d'un vecteur dans une base}
+
+% [R1]
+\begin{defn}{Matrice d'un vecteur dans une base}{R1}
+Soient $n\in\N^*$, $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$ et $x\in E$, qui s'écrit $x=\displaystyle\sum_{k=1}^{n}x_ke_k$. On appelle \textbf{matrice de $x$ dans la base $\mathcal{B}$}, et l'on note $\operatorname{Mat}_{\mathcal{B}}(x)$, la matrice colonne
+\[
+\operatorname{Mat}_{\mathcal{B}}(x)=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\in\mathcal{M}_{n,1}(\K).
+\]
+C'est la matrice colonne constituée des coordonnées de $x$ dans la base $\mathcal{B}$.
+\end{defn}
+
+% [R2]
+\renvoiexemple{R2}{un vecteur dans deux bases}
+
+% [R3]
+\begin{encadre}{Remarque}
+La matrice d'un vecteur dans une base n'est pas intrinsèque à ce vecteur : elle dépend de la base dans laquelle on se place.
+\end{encadre}
+
+% [R4]
+\renvoiexemple{R4}{base canonique de $\K^n$}
+
+% [R5]
+\begin{encadre}{Notation}
+Dans la pratique, on \textbf{identifie} $\mathcal{M}_{n,1}(\K)$ et $\K^n$, ce qui explique l'écriture en colonne d'un élément de $\K^n$ parfois utilisée. Cette identification sert en particulier pour l'application linéaire canoniquement associée à une matrice.
+\end{encadre}
+
+% [R6]
+\begin{thm}{Isomorphisme de \texorpdfstring{$E$}{E} sur \texorpdfstring{$\K^n$}{Kn}}{R6}
+Soient $n\in\N^*$, $E$ un $\K$-espace vectoriel de dimension $n$ et $\mathcal{B}$ une base de $E$. L'application
+\[
+\Phi:E\longrightarrow\K^n,\qquad x\longmapsto\operatorname{Mat}_{\mathcal{B}}(x)
+\]
+est un isomorphisme de $\K$-espaces vectoriels.
+\end{thm}
+\principe{vérifier la linéarité en décomposant $\lambda x+y$ dans $\mathcal{B}$ ; obtenir la bijectivité en remarquant que $\Phi$ est la réciproque de $(x_1,\ldots,x_n)\mapsto\sum_{k=1}^n x_ke_k$.}
+\renvoipreuve{R6}
+
+\subsubsection{Matrice d'une famille de vecteurs dans une base}
+
+% [R7]
+\begin{defn}{Matrice d'une famille de vecteurs}{R7}
+Soient $n,p\in\N^*$, $E$ un $\K$-espace vectoriel de dimension $n$, $\mathcal{B}$ une base de $E$ et $(x_1,\ldots,x_p)$ une famille de vecteurs de $E$. On appelle \textbf{matrice de la famille $(x_1,\ldots,x_p)$ dans la base $\mathcal{B}$}, et l'on note $\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)$, la matrice de taille $(n,p)$ dont, pour tout $j\in\intn{1}{p}$, la $j$-ème colonne vaut $\operatorname{Mat}_{\mathcal{B}}(x_j)$.
+\end{defn}
+
+% [R8]
+\renvoimethode{R8}{construire la matrice d'une famille}
+
+% [R9]
+\begin{encadre}{Remarque}
+Inversement, pour interpréter une matrice $(a_{i,j})\in\mathcal{M}_{n,p}(\K)$ comme la matrice d'une famille $(x_1,\ldots,x_p)$ de vecteurs de $E$ dans une base $\mathcal{B}=(e_1,\ldots,e_n)$, on peut retenir le schéma :
+\[
+\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)=
+\begin{array}{c@{\;}c}
+\begin{array}{cccc}x_1 & x_2 & \cdots & x_p\\ \downarrow & \downarrow & & \downarrow\end{array} & \\
+\left(\begin{array}{cccc}
+a_{1,1}&a_{1,2}&\cdots&a_{1,p}\\
+a_{2,1}&a_{2,2}&\cdots&a_{2,p}\\
+\vdots&\vdots&&\vdots\\
+a_{n,1}&a_{n,2}&\cdots&a_{n,p}
+\end{array}\right)
+&
+\begin{array}{l}e_1\\ e_2\\ \vdots\\ e_n\end{array}
+\end{array}
+\]
+Dans la première colonne se trouvent les coordonnées de $x_1$ dans la base $\mathcal{B}$, dans la deuxième celles de $x_2$, etc.
+\end{encadre}
+
+\subsection{Matrice d'une application linéaire dans des bases}
+
+\subsubsection{Définition et lecture}
+
+% [R10]
+\begin{encadre}{Remarque}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies non nulles $p$ et $n$, $\mathcal{B}=(e_1,\ldots,e_p)$ une base de $E$, $\mathcal{C}=(f_1,\ldots,f_n)$ une base de $F$ et $u\in\mathcal{L}(E,F)$. L'application $u$ est déterminée de façon unique par les vecteurs $u(e_1),\ldots,u(e_p)$. Pour tout $j\in\intn{1}{p}$, il existe $n$ scalaires uniques $a_{1,j},\ldots,a_{n,j}$ (parfois notés $a_{1j},\ldots,a_{nj}$) tels que
+\[
+u(e_j)=a_{1,j}f_1+a_{2,j}f_2+\cdots+a_{n,j}f_n.
+\]
+Ainsi $u$ est entièrement déterminée par les $np$ coefficients $(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}$.
+\end{encadre}
+
+% [R11]
+\begin{defn}{Matrice d'une application linéaire dans des bases}{R11}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies non nulles $p$ et $n$, $\mathcal{B}=(e_1,\ldots,e_p)$ une base de $E$, $\mathcal{C}=(f_1,\ldots,f_n)$ une base de $F$ et $u\in\mathcal{L}(E,F)$. On appelle \textbf{matrice de $u$ dans les bases $\mathcal{B}$ et $\mathcal{C}$}, et l'on note $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$, la matrice de la famille $(u(e_1),\ldots,u(e_p))$ dans la base $\mathcal{C}$ :
+\[
+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=\operatorname{Mat}_{\mathcal{C}}\bigl(u(e_1),\ldots,u(e_p)\bigr).
+\]
+\end{defn}
+
+% [R12]
+\begin{encadre}{Remarque}
+Avec les notations de la définition~\ref{e:R11}, la matrice $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ :
+\begin{itemize}
+\item appartient à $\mathcal{M}_{n,p}(\K)$ ;
+\item permet de lire, colonne par colonne, les coordonnées, dans la base $\mathcal{C}$ de l'espace d'arrivée, des images par $u$ des vecteurs de la base $\mathcal{B}$ de l'espace de départ. Si l'on note $(a_{i,j})_{1\le i\le n,\,1\le j\le p}$ cette matrice, alors
+\[
+\forall j\in\intn{1}{p},\quad u(e_j)=\sum_{i=1}^{n}a_{i,j}f_i.
+\]
+\end{itemize}
+La $j$-ème colonne est donc constituée des coordonnées de $u(e_j)$ dans la base $\mathcal{C}$.
+\end{encadre}
+
+% [R13]
+\begin{encadre}{Remarque}
+La taille de la matrice $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ dépend uniquement des dimensions de $E$ et de $F$. Par contre, les coefficients de la matrice dépendent du choix de la base $\mathcal{B}$ de $E$ et de la base $\mathcal{C}$ de $F$.
+\end{encadre}
+
+% [R14]
+\renvoimethode{R14}{construire la matrice d'une application linéaire}
+
+% [R15]
+\begin{encadre}{Remarque}
+Il faut savoir construire la matrice d'une application linéaire dans des bases $\mathcal{B}$ et $\mathcal{C}$ et, inversement, interpréter une matrice $(a_{i,j})\in\mathcal{M}_{n,p}(\K)$ comme la matrice d'une telle application $u$, grâce au schéma :
+\[
+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=
+\begin{array}{c@{\;}c}
+\begin{array}{cccc}u(e_1) & u(e_2) & \cdots & u(e_p)\\ \downarrow & \downarrow & & \downarrow\end{array} & \\
+\left(\begin{array}{cccc}
+a_{1,1}&a_{1,2}&\cdots&a_{1,p}\\
+a_{2,1}&a_{2,2}&\cdots&a_{2,p}\\
+\vdots&\vdots&&\vdots\\
+a_{n,1}&a_{n,2}&\cdots&a_{n,p}
+\end{array}\right)
+&
+\begin{array}{l}f_1\\ f_2\\ \vdots\\ f_n\end{array}
+\end{array}
+\]
+\end{encadre}
+
+% [R16]
+\renvoiexemple{R16}{retrouver l'application à partir de sa matrice}
+
+\subsubsection{Exemples}
+
+% [R17]
+\renvoiexemple{R17}{de $\K^3$ dans $\K^2$}
+% [R18]
+\renvoiexemple{R18}{de $\K_2[X]$ dans $\K^3$}
+% [R19]
+\renvoiexemple{R19}{de $\R^3$ dans $\R^2$, bases canoniques}
+% [R20]
+\renvoiexemple{R20}{la même application dans d'autres bases}
+
+\subsubsection{Matrice d'un endomorphisme dans une base}
+
+% [R21]
+\begin{defn}{Matrice d'un endomorphisme dans une base}{R21}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $\mathcal{B}$ une base de $E$ et $u\in\mathcal{L}(E)$. On appelle \textbf{matrice de $u$ dans la base $\mathcal{B}$}, et l'on note $\operatorname{Mat}_{\mathcal{B}}(u)$, la matrice de $u$ dans les bases $\mathcal{B}$ et $\mathcal{B}$ :
+\[
+\operatorname{Mat}_{\mathcal{B}}(u)=\operatorname{Mat}_{\mathcal{B},\mathcal{B}}(u).
+\]
+\end{defn}
+
+% [R22]
+\begin{encadre}{Remarque}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$, $\mathcal{B}=(e_1,\ldots,e_n)$ une base de $E$ et $u\in\mathcal{L}(E)$.
+\begin{itemize}
+\item On a $\operatorname{Mat}_{\mathcal{B}}(u)\in\mathcal{M}_n(\K)$.
+\item Considérer la matrice de $u$ dans la base $\mathcal{B}$ signifie que l'on prend $\mathcal{B}$ comme base de $E$, vu à la fois comme espace de départ et comme espace d'arrivée de $u$. C'est ce que l'on fait presque toujours lorsque l'on écrit la matrice d'un endomorphisme. On peut aussi choisir deux bases distinctes $\mathcal{B}$ et $\mathcal{B}'$ de $E$ ; on note alors $\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(u)$.
+\item $\operatorname{Mat}_{\mathcal{B}}(u)$ est la matrice dans la base $\mathcal{B}$ de la famille $(u(e_1),\ldots,u(e_n))$. Autrement dit, la $j$-ème colonne de $\operatorname{Mat}_{\mathcal{B}}(u)$ est constituée des coordonnées dans la base $\mathcal{B}$ du vecteur $u(e_j)$.
+\end{itemize}
+\end{encadre}
+
+% [R23]
+\begin{defn}{Matrice représentant un endomorphisme}{R23}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. Si $\mathcal{B}$ est une base de $E$, on dit que \textbf{$A$ représente l'endomorphisme $u$ dans la base $\mathcal{B}$} lorsque $A=\operatorname{Mat}_{\mathcal{B}}(u)$. On dit que \textbf{$A$ représente $u$} lorsqu'il existe une base $\mathcal{B}$ de $E$ telle que $A=\operatorname{Mat}_{\mathcal{B}}(u)$.
+\end{defn}
+
+% [R24]
+\renvoiexemple{R24}{matrice de l'identité}
+% [R25]
+\renvoiexemple{R25}{homothétie et symétrie centrale}
+% [R26]
+\renvoiexemple{R26}{un endomorphisme de $\K^2$}
+% [R27]
+\renvoiexemple{R27}{rotation d'angle $\theta$}
+% [R28]
+\renvoiexemple{R28}{multiplication par $a+ib$ dans $\C$}
+% [R29]
+\renvoiexemple{R29}{dérivation sur $\K_3[X]$}
+% [R30]
+\renvoiexemple{R30}{$P\mapsto XP'+P(1)$}
+% [R31]
+\renvoiexemple{R31}{$P\mapsto(2X+1)P+(1-X^2)P'$}
+
+\subsection{Isomorphisme entre applications linéaires et matrices}
+
+\subsubsection{Linéarité et bijectivité}
+
+% [R32]
+\begin{prop}{Matrice d'une combinaison linéaire}{R32}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies non nulles, $\mathcal{B}$ une base de $E$, $\mathcal{C}$ une base de $F$, $u,v\in\mathcal{L}(E,F)$ et $\lambda,\mu\in\K$. Alors
+\[
+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(\lambda u+\mu v)=\lambda\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)+\mu\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(v).
+\]
+En particulier, $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u+v)=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)+\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(v)$ et $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(\lambda u)=\lambda\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$.
+\end{prop}
+Il faut considérer la même base au départ pour les deux applications et la même base à l'arrivée.
+
+% [R33]
+\begin{thm}{Isomorphisme de \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)} sur \texorpdfstring{$\mathcal{M}_{n,p}(\K)$}{Mnp(K)}}{R33}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies non nulles $p$ et $n$, $\mathcal{B}$ une base de $E$ et $\mathcal{C}$ une base de $F$. L'application
+\[
+\Phi:\mathcal{L}(E,F)\longrightarrow\mathcal{M}_{n,p}(\K),\qquad u\longmapsto\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)
+\]
+est un isomorphisme d'espaces vectoriels.
+\end{thm}
+\principe{montrer la linéarité en comparant les coordonnées des images des vecteurs de $\mathcal{B}$ ; puis la bijectivité, car une application linéaire est entièrement déterminée par son comportement sur une base.}
+\renvoipreuve{R33}
+
+% [R34]
+\begin{encadre}{Remarque}
+Avec les notations du théorème~\ref{e:R33} :
+\begin{itemize}
+\item la surjectivité de $\Phi$ exprime que, pour toute matrice $A\in\mathcal{M}_{n,p}(\K)$, il existe une application linéaire $u\in\mathcal{L}(E,F)$ dont $A$ est la matrice dans les bases $\mathcal{B}$ et $\mathcal{C}$ ;
+\item l'injectivité de $\Phi$ assure que si $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(E,F)$ ont la même matrice dans les bases $\mathcal{B}$ et $\mathcal{C}$, alors $u=v$.
+\end{itemize}
+Ainsi, toute matrice $A\in\mathcal{M}_{n,p}(\K)$ représente dans les bases $\mathcal{B}$ et $\mathcal{C}$ une unique application linéaire, et l'on connaît entièrement $u$ quand on connaît $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$.
+\end{encadre}
+
+\subsubsection{Dimension de l'espace des applications linéaires}
+
+% [R35]
+\begin{corol}{Dimension de \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}{R35}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimensions finies. Alors $\mathcal{L}(E,F)$ est de dimension finie et
+\[
+\dim\mathcal{L}(E,F)=\dim E\times\dim F.
+\]
+\end{corol}
+\principe{$\mathcal{L}(E,F)$ est isomorphe à $\mathcal{M}_{n,p}(\K)$, de dimension $np$.}
+\renvoipreuve{R35}
+
+% [R36]
+\begin{corol}{Cas des endomorphismes}{R36}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$ et $\mathcal{B}$ une base de $E$. L'application
+\[
+\Phi:\mathcal{L}(E)\longrightarrow\mathcal{M}_n(\K),\qquad u\longmapsto\operatorname{Mat}_{\mathcal{B}}(u)
+\]
+est un isomorphisme, et par conséquent $\dim\mathcal{L}(E)=(\dim E)^2$.
+\end{corol}
+
+\subsection{Application linéaire canoniquement associée à une matrice}
+
+\subsubsection{Définition}
+
+% [R37]
+\begin{defn}{Application linéaire canoniquement associée à une matrice}{R37}
+Soient $n,p\in\N^*$ et $A\in\mathcal{M}_{n,p}(\K)$. L'application
+\[
+u_A:\K^p\longrightarrow\K^n,\qquad X\longmapsto AX
+\]
+est linéaire ; on l'appelle l'\textbf{application linéaire canoniquement associée à $A$}. Autrement dit, $u_A(x_1,\ldots,x_p)=(y_1,\ldots,y_n)$, où
+\[
+\begin{pmatrix}a_{1,1}&\cdots&a_{1,p}\\ \vdots&&\vdots\\ a_{n,1}&\cdots&a_{n,p}\end{pmatrix}\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}=\begin{pmatrix}y_1\\ \vdots\\ y_n\end{pmatrix}.
+\]
+\end{defn}
+L'application $X\longmapsto AX$ va de $\K^p$ dans $\K^n$, et non l'inverse, pour une simple raison de compatibilité des formats.
+
+% [R38]
+\begin{thm}{Matrice de \texorpdfstring{$u_A$}{uA} dans les bases canoniques}{R38}
+Soient $n,p\in\N^*$, $A\in\mathcal{M}_{n,p}(\K)$, $\mathcal{B}_0$ la base canonique de $\K^p$ et $\mathcal{C}_0$ la base canonique de $\K^n$. Alors
+\[
+A=\operatorname{Mat}_{\mathcal{B}_0,\mathcal{C}_0}(u_A).
+\]
+Ainsi $u_A$ est l'application linéaire de $\K^p$ dans $\K^n$ dont $A$ est la matrice dans les bases canoniques.
+\end{thm}
+\principe{appliquer la définition : la $j$-ème colonne de la matrice de $u_A$ est formée des coordonnées de l'image du $j$-ème vecteur canonique.}
+\renvoipreuve{R38}
+
+% [R39]
+\begin{propriete}{Produit par un vecteur de la base canonique}{R39}
+Soient $n,p\in\N^*$, $A\in\mathcal{M}_{n,p}(\K)$ et $(E_1,\ldots,E_p)$ la base canonique de $\K^p$. Pour tout $j\in\intn{1}{p}$, le produit matriciel $AE_j$ est la $j$-ème colonne de $A$.
+\end{propriete}
+
+% [R40]
+\begin{defn}{Endomorphisme canoniquement associé}{R40}
+Soient $n\in\N^*$ et $A\in\mathcal{M}_n(\K)$. L'application linéaire canoniquement associée à $A$ est un endomorphisme de $\K^n$ ; on parle alors de l'\textbf{endomorphisme canoniquement associé à $A$}.
+\end{defn}
+
+% [R41]
+\renvoiexemple{R41}{matrice de taille $(2,3)$}
+% [R42]
+\renvoiexemple{R42}{matrice de $u_A$ dans d'autres bases}
+
+\subsubsection{Applications linéaires de \texorpdfstring{$\R^p$}{Rp} dans \texorpdfstring{$\R^n$}{Rn}}
+
+% [R43]
+\begin{encadre}{Remarque}
+Soient $n,p\in\N^*$ et $u_1,\ldots,u_n$ des fonctions de $\R^p$ dans $\R$ (fonctions de $p$ variables réelles à valeurs réelles). On construit une application $u:\R^p\longrightarrow\R^n$ définie par
+\[
+u(x_1,\ldots,x_p)=\bigl(u_1(x_1,\ldots,x_p),\ldots,u_n(x_1,\ldots,x_p)\bigr).
+\]
+\end{encadre}
+
+% [R44]
+\begin{propriete}{Écriture matricielle}{R44}
+Soient $n,p\in\N^*$ et $u:\R^p\longrightarrow\R^n$, $(x_1,\ldots,x_p)\longmapsto(y_1,\ldots,y_n)$, donnée par $n$ expressions linéaires :
+\[
+\forall i\in\intn{1}{n},\quad y_i=a_{i,1}x_1+a_{i,2}x_2+\cdots+a_{i,p}x_p.
+\]
+En posant $X=\begin{pmatrix}x_1\\ \vdots\\ x_p\end{pmatrix}$ et $A=(a_{i,j})\in\mathcal{M}_{n,p}(\R)$, on a $u(X)=AX$. L'application $u$ est linéaire (théorème~\ref{e:R46}) et $A$ est appelée la \textbf{matrice de $u$}. Son nom complet est : la matrice de $u$ de la base canonique de $\R^p$ vers la base canonique de $\R^n$.
+\end{propriete}
+
+% [R45]
+\begin{defn}{Base canonique de \texorpdfstring{$\R^p$}{Rp}}{R45}
+Soit $p\in\N^*$. Les vecteurs
+\[
+e_1=\begin{pmatrix}1\\0\\ \vdots\\0\end{pmatrix},\quad e_2=\begin{pmatrix}0\\1\\0\\ \vdots\\0\end{pmatrix},\quad\ldots,\quad e_p=\begin{pmatrix}0\\ \vdots\\0\\1\end{pmatrix}
+\]
+sont appelés les \textbf{vecteurs de la base canonique} de $\R^p$.
+\end{defn}
+
+% [R46]
+\begin{thm}{Caractérisation des applications linéaires de \texorpdfstring{$\R^p$}{Rp} dans \texorpdfstring{$\R^n$}{Rn}}{R46}
+Soient $n,p\in\N^*$. Une application $u:\R^p\longrightarrow\R^n$ est linéaire si et seulement s'il existe $A\in\mathcal{M}_{n,p}(\R)$ telle que
+\[
+\forall X\in\R^p,\quad u(X)=AX.
+\]
+\end{thm}
+\principe{si $u(X)=AX$, utiliser les règles du calcul matriciel ; réciproquement, prendre pour $A$ la matrice de colonnes $u(e_1),\ldots,u(e_p)$ et décomposer $X$ dans la base canonique.}
+\renvoipreuve{R46}
+
+% [R47]
+\begin{corol}{Les colonnes de la matrice}{R47}
+Soient $n,p\in\N^*$, $u:\R^p\longrightarrow\R^n$ une application linéaire et $e_1,\ldots,e_p$ les vecteurs de la base canonique de $\R^p$. Alors la matrice de $u$ dans les bases canoniques de $\R^p$ et $\R^n$ est donnée par
+\[
+\operatorname{Mat}(u)=\begin{pmatrix}u(e_1)&u(e_2)&\cdots&u(e_p)\end{pmatrix};
+\]
+autrement dit, les vecteurs colonnes de $\operatorname{Mat}(u)$ sont les images par $u$ des vecteurs de la base canonique.
+\end{corol}
+Ce résultat découle de la démonstration du théorème~\ref{e:R46}.
+
+% [R48]
+\begin{encadre}{Remarque}
+Si $u:\R^p\longrightarrow\R^n$ est linéaire, on a toujours $u(0,\ldots,0)=(0,\ldots,0)$. En notant $0$ le vecteur nul dans $\R^p$ et aussi dans $\R^n$, on a donc $u(0)=0$.
+\end{encadre}
+
+% [R49]
+\renvoiexemple{R49}{de $\R^4$ dans $\R^3$}
+% [R50]
+\renvoiexemple{R50}{identité et application nulle}
+% [R51]
+\renvoiexemple{R51}{de $\R^3$ dans $\R^4$}
+
+\subsubsection{Transformations du plan et de l'espace}
+
+% [R52]
+\renvoiexemple{R52}{réflexion d'axe $(Oy)$}
+% [R53]
+\renvoiexemple{R53}{réflexion d'axe $(Ox)$}
+% [R54]
+\renvoiexemple{R54}{réflexion par rapport à la droite $y=x$}
+% [R55]
+\renvoiexemple{R55}{homothétie du plan}
+
+% [R56]
+\begin{encadre}{Mise en garde}
+La translation de vecteur $\begin{pmatrix}u_0\\ v_0\end{pmatrix}$ est l'application
+\[
+t:\R^2\longrightarrow\R^2,\qquad\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}u_0\\v_0\end{pmatrix}=\begin{pmatrix}x+u_0\\y+v_0\end{pmatrix}.
+\]
+Si c'est une translation de vecteur non nul, alors ce n'est pas une application linéaire, car $t\begin{pmatrix}0\\0\end{pmatrix}\neq\begin{pmatrix}0\\0\end{pmatrix}$.
+\end{encadre}
+
+% [R57]
+\renvoiexemple{R57}{rotation, par la trigonométrie}
+% [R58]
+\renvoiexemple{R58}{projection orthogonale sur $(Ox)$}
+% [R59]
+\renvoiexemple{R59}{projection orthogonale sur $(Oxy)$}
+% [R60]
+\renvoiexemple{R60}{projections orthogonales sur $(Oxz)$ et $(Oyz)$}
+% [R61]
+\renvoiexemple{R61}{réflexion par rapport au plan $(Oxy)$}
+% [R62]
+\renvoiexemple{R62}{réflexions par rapport aux plans $(Oxz)$ et $(Oyz)$}

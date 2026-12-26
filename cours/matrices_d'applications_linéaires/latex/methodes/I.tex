@@ -1,0 +1,33 @@
+\partieannexe{I}{Matrice d'une application linéaire}
+
+% [R8]
+\begin{methode}{Construire la matrice d'une famille de vecteurs}{R8}
+\seraccrocheA{I.A.2}
+\Pour déterminer la matrice $A=\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)$ d'une famille de $p$ vecteurs d'un espace $E$ de dimension $n$ dans une base $\mathcal{B}=(e_1,\ldots,e_n)$ de $E$.
+\begin{enumerate}
+\item On décompose $x_1,\ldots,x_p$ dans la base $\mathcal{B}$ :
+\[
+\left\{\begin{aligned}x_1&=a_{1,1}e_1+\cdots+a_{n,1}e_n\\ &\ \,\vdots\\ x_p&=a_{1,p}e_1+\cdots+a_{n,p}e_n\end{aligned}\right.
+\]
+\item On range les coordonnées de ces vecteurs en colonnes pour obtenir la matrice
+\[
+A=\operatorname{Mat}_{\mathcal{B}}(x_1,\ldots,x_p)=\begin{pmatrix}a_{1,1}&a_{1,2}&\ldots&a_{1,p}\\a_{2,1}&a_{2,2}&\ldots&a_{2,p}\\ \vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\ldots&a_{n,p}\end{pmatrix}.
+\]
+\end{enumerate}
+\end{methode}
+
+% [R14]
+\begin{methode}{Construire la matrice d'une application linéaire}{R14}
+\seraccrocheA{I.B.1}
+\Pour déterminer la matrice $A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ d'une application $u\in\mathcal{L}(E,F)$ dans une base $\mathcal{B}=(e_1,\ldots,e_p)$ de $E$ et une base $\mathcal{C}=(f_1,\ldots,f_n)$ de $F$, connaissant les images des vecteurs de la base $\mathcal{B}$.
+\begin{enumerate}
+\item On décompose $u(e_1),\ldots,u(e_p)$ dans la base $\mathcal{C}$ :
+\[
+\left\{\begin{aligned}u(e_1)&=a_{1,1}f_1+a_{2,1}f_2+\cdots+a_{n,1}f_n\\ u(e_2)&=a_{1,2}f_1+a_{2,2}f_2+\cdots+a_{n,2}f_n\\ &\ \,\vdots\\ u(e_p)&=a_{1,p}f_1+a_{2,p}f_2+\cdots+a_{n,p}f_n\end{aligned}\right.
+\]
+\item On range les coordonnées de ces $p$ vecteurs de $F$ en colonnes :
+\[
+A=\operatorname{Mat}_{\mathcal{C}}\bigl(u(e_1),\ldots,u(e_p)\bigr)=\begin{pmatrix}a_{1,1}&a_{1,2}&\ldots&a_{1,p}\\a_{2,1}&a_{2,2}&\ldots&a_{2,p}\\ \vdots&\vdots&&\vdots\\a_{n,1}&a_{n,2}&\ldots&a_{n,p}\end{pmatrix}.
+\]
+\end{enumerate}
+\end{methode}

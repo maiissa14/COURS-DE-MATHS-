@@ -1,0 +1,247 @@
+\partieannexe{V}{Changements de bases}
+
+% [R193]
+\preuve{Proposition~\ref{e:R193}}{R193}
+On pose $\mathcal{B}=(e_1,e_2,\ldots,e_n)$ et $\mathcal{B}'=(e'_1,e'_2,\ldots,e'_n)$. On considère
+\[ \begin{array}{rcl}\operatorname{Id}_E:(E,\mathcal{B}')&\longrightarrow&(E,\mathcal{B})\\ x&\longmapsto&\operatorname{Id}_E(x)=x.\end{array} \]
+Pour tout $j\in\intn{1}{n}$, on a $\operatorname{Id}_E(e'_j)=e'_j=\sum\limits_{i=1}^{n}a_{i,j}e_i$, et $\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)$ est la matrice dont la $j$-ième colonne est formée des coordonnées de $e'_j$ par rapport à $\mathcal{B}$, soit
+\[ \begin{pmatrix}a_{1,j}\\a_{2,j}\\\vdots\\a_{n,j}\end{pmatrix}. \]
+Cette colonne est la $j$-ième colonne de $P_{\mathcal{B}\to\mathcal{B}'}$.
+\finpreuve
+
+% [R195]
+\preuve{Théorème~\ref{e:R195}}{R195}
+\textbf{Première preuve.}
+On a $P_{\mathcal{B}\to\mathcal{B}'}=\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)$ (proposition~\ref{e:R193}). Donc, d'après le théorème~\ref{e:R85} sur la matrice d'un isomorphisme, $P_{\mathcal{B}\to\mathcal{B}'}$ est inversible et
+\[ P_{\mathcal{B}\to\mathcal{B}'}^{-1}=\bigl(\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)\bigr)^{-1}=\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(\operatorname{Id}_E^{-1}). \]
+Or $\operatorname{Id}_E^{-1}=\operatorname{Id}_E$, donc
+\[ P_{\mathcal{B}\to\mathcal{B}'}^{-1}=\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(\operatorname{Id}_E)=P_{\mathcal{B}'\to\mathcal{B}}. \]
+
+% [R196]
+\textbf{Deuxième preuve.}
+On a $P_{\mathcal{B}\to\mathcal{B}'}=\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)$ et $P_{\mathcal{B}'\to\mathcal{B}}=\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(\operatorname{Id}_E)$. Ainsi, d'après le théorème~\ref{e:R70} :
+\[ \begin{aligned}
+P_{\mathcal{B}'\to\mathcal{B}}\,P_{\mathcal{B}\to\mathcal{B}'}&=\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(\operatorname{Id}_E)\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)\\
+&=\operatorname{Mat}_{\mathcal{B}',\mathcal{B}'}(\operatorname{Id}_E\circ\operatorname{Id}_E)=\operatorname{Mat}_{\mathcal{B}'}(\operatorname{Id}_E)=I_n.
+\end{aligned} \]
+D'où le résultat, d'après le théorème~\ref{e:R144}.
+\finpreuve
+
+% [R197]
+\preuve{Théorème~\ref{e:R197}}{R197}
+L'application $\operatorname{Id}_E:(E,\mathcal{B}'')\to(E,\mathcal{B})$ se factorise de la façon suivante :
+\[ (E,\mathcal{B}'')\xrightarrow{\ \operatorname{Id}_E\ }(E,\mathcal{B}')\xrightarrow{\ \operatorname{Id}_E\ }(E,\mathcal{B}). \]
+Autrement dit, on écrit $\operatorname{Id}_E=\operatorname{Id}_E\circ\operatorname{Id}_E$. Cette factorisation permet d'écrire l'égalité
+\[ \operatorname{Mat}_{\mathcal{B}'',\mathcal{B}}(\operatorname{Id}_E)=\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)\times\operatorname{Mat}_{\mathcal{B}'',\mathcal{B}'}(\operatorname{Id}_E), \]
+soit $P_{\mathcal{B}\to\mathcal{B}''}=P_{\mathcal{B}\to\mathcal{B}'}\times P_{\mathcal{B}'\to\mathcal{B}''}$.
+\finpreuve
+
+% [R198]
+\preuve{Théorème~\ref{e:R198}}{R198}
+\textbf{Première preuve.}
+Considérons la famille $\mathcal{B}'$ dont la matrice dans la base $\mathcal{B}$ est $P$, c'est-à-dire la famille dont le $j$-ième vecteur a pour coordonnées dans $\mathcal{B}$ la $j$-ième colonne de $P$. Alors $\mathcal{B}'$ est une base de $E$ car $P$ est inversible (théorème~\ref{e:R96}), et l'on a $P=P_{\mathcal{B}\to\mathcal{B}'}$.
+
+Unicité : soit $\mathcal{B}''$ une base de $E$ telle que $P_{\mathcal{B}\to\mathcal{B}''}=P$. Pour tout $j\in\intn{1}{n}$, les coordonnées dans $\mathcal{B}$ du $j$-ième vecteur de $\mathcal{B}''$ forment la $j$-ième colonne de $P$ : ce vecteur est donc égal au $j$-ième vecteur de $\mathcal{B}'$. Ainsi $\mathcal{B}''=\mathcal{B}'$. \etapeajoutee
+
+Pour le second point : d'après le premier, il existe une base $\mathcal{B}'$ de $E$ telle que $P^{-1}=P_{\mathcal{B}\to\mathcal{B}'}$. D'après le théorème~\ref{e:R195}, on a alors $P=P_{\mathcal{B}'\to\mathcal{B}}$.
+
+% [R199]
+\textbf{Deuxième preuve} (du premier point, pour l'existence).
+L'application $\operatorname{Mat}_{\mathcal{B}}$ est un isomorphisme de $\mathcal{L}(E)$ sur $\mathcal{M}_n(\K)$, donc nous pouvons noter $u$ l'unique endomorphisme de $E$ pour lequel $\operatorname{Mat}_{\mathcal{B}}(u)=P$. Par inversibilité de $P$, $u$ est un automorphisme de $E$ (corollaire~\ref{e:R86}), donc $u(\mathcal{B})$ est une base de $E$ et
+\[ P_{\mathcal{B}\to u(\mathcal{B})}=\operatorname{Mat}_{\mathcal{B}}\bigl(u(\mathcal{B})\bigr)=\operatorname{Mat}_{\mathcal{B}}(u)=P. \]
+\finpreuve
+
+% [R203]
+\preuve{Théorème~\ref{e:R203}}{R203}
+\textbf{Première preuve.}
+Notons $\mathcal{B}=(e_1,\ldots,e_n)$, $\mathcal{B}'=(e'_1,\ldots,e'_n)$,
+\[ X=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix},\quad X'=\begin{pmatrix}x'_1\\\vdots\\x'_n\end{pmatrix}\quad\text{et}\quad P=(p_{i,j})_{1\leqslant i,j\leqslant n}. \]
+On a
+\[ x=\sum_{j=1}^{n}x'_je'_j=\sum_{j=1}^{n}x'_j\Bigl(\sum_{i=1}^{n}p_{i,j}e_i\Bigr)=\sum_{i=1}^{n}\Bigl(\sum_{j=1}^{n}p_{i,j}x'_j\Bigr)e_i, \]
+ce qui, par unicité de la décomposition dans la base $\mathcal{B}$, donne
+\[ \forall i\in\intn{1}{n},\qquad x_i=\sum_{j=1}^{n}p_{i,j}x'_j,\qquad\text{c'est-à-dire}\qquad X=PX'. \]
+
+% [R204]
+\textbf{Deuxième preuve.}
+$P_{\mathcal{B}\to\mathcal{B}'}$ est la matrice de $\operatorname{Id}_E:(E,\mathcal{B}')\to(E,\mathcal{B})$. On utilise que $x=\operatorname{Id}_E(x)$ et le théorème~\ref{e:R63} :
+\[ X=\operatorname{Mat}_{\mathcal{B}}(x)=\operatorname{Mat}_{\mathcal{B}}\bigl(\operatorname{Id}_E(x)\bigr)=\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)\times\operatorname{Mat}_{\mathcal{B}'}(x)=P_{\mathcal{B}\to\mathcal{B}'}\times X'. \]
+\finpreuve
+
+% [R207]
+\preuve{Théorème~\ref{e:R207}}{R207}
+\textbf{Première preuve.}
+Soit $x\in E$. Notons
+\[ X=\operatorname{Mat}_{\mathcal{B}}(x),\quad X'=\operatorname{Mat}_{\mathcal{B}'}(x),\quad Y=\operatorname{Mat}_{\mathcal{C}}\bigl(u(x)\bigr)\quad\text{et}\quad Y'=\operatorname{Mat}_{\mathcal{C}'}\bigl(u(x)\bigr). \]
+\begin{itemize}
+\item Par définition de la matrice $A$, on a $Y=AX$ (théorème~\ref{e:R63}). D'autre part, par définition des matrices $P$ et $Q$ (théorème~\ref{e:R203}), on a $X=PX'$ et $Y=QY'$. La relation $Y=AX$ s'écrit donc $QY'=APX'$, ou encore $Y'=Q^{-1}APX'$.
+\item D'autre part, par définition de la matrice $A'$, on a $Y'=A'X'$. On obtient donc $A'X'=Q^{-1}APX'$.
+\end{itemize}
+Le vecteur $x$ ayant été pris quelconque dans $E$, cette relation est vraie pour toute matrice $X'\in\mathcal{M}_{p,1}(\K)$ (en notant $p=\dim E$). On en déduit l'égalité des applications linéaires canoniquement associées aux matrices $A'$ et $Q^{-1}AP$, donc des matrices elles-mêmes : $A'=Q^{-1}AP$.
+
+% [R208]
+\textbf{Deuxième preuve.}
+L'application $u:(E,\mathcal{B}')\to(F,\mathcal{C}')$ se factorise de la façon suivante :
+\[ (E,\mathcal{B}')\xrightarrow{\ \operatorname{Id}_E\ }(E,\mathcal{B})\xrightarrow{\ u\ }(F,\mathcal{C})\xrightarrow{\ \operatorname{Id}_F\ }(F,\mathcal{C}'), \]
+c'est-à-dire que $u=\operatorname{Id}_F\circ u\circ\operatorname{Id}_E$. On a donc l'égalité de matrices
+\[ \begin{aligned}
+A'&=\operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u)\\
+&=\operatorname{Mat}_{\mathcal{C},\mathcal{C}'}(\operatorname{Id}_F)\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\times\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)\\
+&=P_{\mathcal{C}'\to\mathcal{C}}\times\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)\times P_{\mathcal{B}\to\mathcal{B}'}\\
+&=Q^{-1}AP.
+\end{aligned} \]
+
+% [R208]
+\textbf{Troisième preuve.}
+L'égalité $u\circ\operatorname{Id}_E=\operatorname{Id}_F\circ u$ s'écrit matriciellement $AP=QA'$, c'est-à-dire $A'=Q^{-1}AP$.
+\finpreuve
+
+% [R211]
+\preuve{Corollaire~\ref{e:R211}}{R211}
+C'est un cas particulier du théorème~\ref{e:R207}, avec $F=E$, $\mathcal{C}=\mathcal{B}$ et $\mathcal{C}'=\mathcal{B}'$, donc $Q=P$.
+\finpreuve
+
+% [R218]
+\preuve{Théorème~\ref{e:R218}}{R218}
+Soient $\mathcal{B}=(e_j)_{1\leqslant j\leqslant p}$ une base de $E$ et $\mathcal{C}=(f_i)_{1\leqslant i\leqslant n}$ une base de $F$. Est-il possible d'imposer à ces bases que la matrice de $u$ y soit $J_r$ ?
+\begin{itemize}
+\item Pour que les $p-r$ dernières colonnes de $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ soient nulles, il faut et il suffit que les vecteurs $e_{r+1},\ldots,e_p$ soient éléments de $\operatorname{Ker}u$ et linéairement indépendants. Comme $\operatorname{Ker}u$ est de dimension $p-r$ d'après le théorème du rang, nous n'avons qu'à choisir pour famille $(e_j)_{r+1\leqslant j\leqslant p}$ une base de $\operatorname{Ker}u$ et la compléter en une base $\mathcal{B}$ de $E$.
+\item Pour que les $r$ premières colonnes de $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ soient ce qu'on veut, on peut poser $f_j=u(e_j)$ pour tout $j\in\intn{1}{r}$, puis compléter en une base $\mathcal{C}$ de $F$, mais ce n'est possible que si la famille $(f_j)_{1\leqslant j\leqslant r}$ est libre. Or la famille $(e_j)_{1\leqslant j\leqslant r}$ engendre par construction un supplémentaire $I$ de $\operatorname{Ker}u$ dans $E$, donc $u|_I$ est un isomorphisme de $I$ sur $\operatorname{Im}u$. La famille $(f_j)_{1\leqslant j\leqslant r}=\bigl(u(e_j)\bigr)_{1\leqslant j\leqslant r}$ est ainsi libre.
+\end{itemize}
+Ces deux points garantissent bien l'existence de deux bases $\mathcal{B}$ et $\mathcal{C}$ pour lesquelles $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=J_r$.
+\finpreuve
+
+% [R220]
+\preuve{Proposition~\ref{e:R220}}{R220}
+Soient $A,B,C\in\mathcal{M}_{n,p}(\K)$.
+
+\textbf{Réflexivité} : $A$ est équivalente à $A$ car $I_p$ et $I_n$ sont inversibles et $A=I_n^{-1}AI_p$.
+
+\textbf{Symétrie} : si $B$ est équivalente à $A$, c'est-à-dire $B=Q^{-1}AP$ pour certaines matrices $P\in\mathrm{GL}_p(\K)$ et $Q\in\mathrm{GL}_n(\K)$, alors $P^{-1}$ et $Q^{-1}$ sont inversibles et $A=(Q^{-1})^{-1}BP^{-1}$, donc $A$ est équivalente à $B$.
+
+\textbf{Transitivité} : si $B$ est équivalente à $A$ et $C$ équivalente à $B$, c'est-à-dire $B=Q^{-1}AP$ et $C=Q'^{-1}BP'$ pour certaines matrices $P,P'\in\mathrm{GL}_p(\K)$ et $Q,Q'\in\mathrm{GL}_n(\K)$, alors $PP'$ et $QQ'$ sont inversibles et
+\[ C=Q'^{-1}BP'=Q'^{-1}Q^{-1}APP'=(QQ')^{-1}A(PP'), \]
+donc $C$ est équivalente à $A$.
+\finpreuve
+
+% [R224]
+\preuve{Théorème~\ref{e:R224}}{R224}
+Soit $A\in\mathcal{M}_{n,p}(\K)$ ; notons $u\in\mathcal{L}(\K^p,\K^n)$ son application linéaire canoniquement associée.
+\begin{itemize}
+\item Supposons $\operatorname{rg}A=r$. On a alors $\operatorname{rg}u=r$. D'après le théorème~\ref{e:R218}, il existe deux bases $\mathcal{B}$ et $\mathcal{C}$, de $\K^p$ et $\K^n$ respectivement, telles que $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=J_r$. La formule de changement de bases pour les applications linéaires (théorème~\ref{e:R207}) donne alors le résultat : en notant $P$ la matrice de passage de la base canonique de $\K^p$ à $\mathcal{B}$, et $Q$ la matrice de passage de la base canonique de $\K^n$ à $\mathcal{C}$, on a $J_r=Q^{-1}AP$.
+\item Réciproquement, si $A$ et $J_r$ sont équivalentes, alors il existe $(P,Q)\in\mathrm{GL}_p(\K)\times\mathrm{GL}_n(\K)$ tel que $A=Q^{-1}J_rP$. On a alors $\operatorname{rg}(A)=\operatorname{rg}(J_r)=r$, car la multiplication par une matrice inversible ne modifie pas le rang (théorèmes~\ref{e:R148} et~\ref{e:R151}).
+\end{itemize}
+\finpreuve
+
+% [R225]
+\preuve{Corollaire~\ref{e:R225}}{R225}
+Soit $(A,B)\in\mathcal{M}_{n,p}(\K)^2$.
+\begin{itemize}
+\item Si $\operatorname{rg}(A)=\operatorname{rg}(B)=r$, alors $A$ et $B$ sont équivalentes à $J_r$ (théorème~\ref{e:R224}). Par transitivité (et symétrie) de la relation « être équivalente à » (proposition~\ref{e:R220}), $A$ et $B$ sont alors équivalentes.
+\item Réciproquement, si $A$ et $B$ sont équivalentes, il existe $(P,Q)\in\mathrm{GL}_p(\K)\times\mathrm{GL}_n(\K)$ tel que $B=Q^{-1}AP$. Alors $\operatorname{rg}(A)=\operatorname{rg}(B)$ par invariance du rang par multiplication par une matrice inversible (théorèmes~\ref{e:R148} et~\ref{e:R151}).
+\end{itemize}
+\finpreuve
+
+% [R226]
+\preuve{Théorème~\ref{e:R158}, par l'équivalence à $J_r$}{R226}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Notons $r=\operatorname{rg}(A)$. On sait alors que la matrice $A$ est équivalente à $J_r^{(n,p)}$ (théorème~\ref{e:R224}). Soit $(P,Q)\in\mathrm{GL}_p(\K)\times\mathrm{GL}_n(\K)$ tel que $A=Q^{-1}J_r^{(n,p)}P$. Transposons :
+\[ A^{\mathsf{T}}=P^{\mathsf{T}}\bigl(J_r^{(n,p)}\bigr)^{\mathsf{T}}(Q^{-1})^{\mathsf{T}},\qquad\text{c'est-à-dire}\qquad A^{\mathsf{T}}=P^{\mathsf{T}}J_r^{(p,n)}(Q^{-1})^{\mathsf{T}}. \]
+Puisque les matrices $P^{\mathsf{T}}$ et $(Q^{-1})^{\mathsf{T}}$ sont inversibles (car la transposition préserve l'inversibilité), les matrices $A^{\mathsf{T}}$ et $J_r^{(p,n)}$ sont équivalentes, autrement dit $\operatorname{rg}(A^{\mathsf{T}})=r$.
+\finpreuve
+
+% [R228]
+\preuve{Proposition~\ref{e:R228}}{R228}
+Soient $A,B,C\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item Réflexivité : toute matrice $A$ est semblable à elle-même, puisque $A=I_n^{-1}AI_n$.
+\item Symétrie : si $B=P^{-1}AP$ avec $P\in\mathrm{GL}_n(\K)$, alors $A=Q^{-1}BQ$ avec $Q=P^{-1}$.
+\item Transitivité : si $B=P^{-1}AP$ et $C=Q^{-1}BQ$ avec $P,Q\in\mathrm{GL}_n(\K)$, alors $C=R^{-1}AR$ avec $R=PQ$.
+\end{itemize}
+\finpreuve
+
+% [R229]
+\preuve{Propriété~\ref{e:R229}}{R229}
+Soient $A,B\in\mathcal{M}_n(\K)$. Si $A$ et $B$ sont semblables, disons $B=P^{-1}AP$ avec $P\in\mathrm{GL}_n(\K)$, elles sont équivalentes, donc de même rang (corollaire~\ref{e:R225}).
+\finpreuve
+
+% [R231]
+\preuve{Propriété~\ref{e:R231}}{R231}
+Si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$ telles que $A=\operatorname{Mat}_{\mathcal{B}}(u)$ et $B=\operatorname{Mat}_{\mathcal{B}'}(u)$, alors on a $B=P^{-1}AP$ avec $P=P_{\mathcal{B}\to\mathcal{B}'}$ (corollaire~\ref{e:R211}).
+\finpreuve
+
+% [R232]
+\preuve{Théorème~\ref{e:R232}}{R232}
+Les matrices $A$ et $B$ étant semblables, on peut considérer $P\in\mathrm{GL}_n(\K)$ telle que $B=P^{-1}AP$. Soit alors $\mathcal{B}'$ la base de $E$ telle que $P_{\mathcal{B}\to\mathcal{B}'}=P$ (théorème~\ref{e:R198}). D'après la formule de changement de base pour les endomorphismes (corollaire~\ref{e:R211}), on a
+\[ \operatorname{Mat}_{\mathcal{B}'}(u)=P^{-1}AP\qquad\text{et donc}\qquad B=\operatorname{Mat}_{\mathcal{B}'}(u). \]
+\finpreuve
+
+% [R235]
+\preuve{Propriété~\ref{e:R235}}{R235}
+\textbf{Première preuve.}
+L'associativité du produit matriciel donne, pour tout $k\in\N^*$ :
+\[ \begin{aligned}
+A^k&=(PBP^{-1})^k=\underbrace{(PBP^{-1})\cdots(PBP^{-1})}_{k\text{ facteurs}}\\
+&=PB\underbrace{(P^{-1}P)}_{=I_n}B\cdots B\underbrace{(P^{-1}P)}_{=I_n}BP^{-1}=PB^kP^{-1}.
+\end{aligned} \]
+Une récurrence permet de l'établir rigoureusement pour tout $k\in\N$. Pour $k=0$, on a $A^0=I_n=PP^{-1}=PB^0P^{-1}$. Si $A^k=PB^kP^{-1}$ pour un $k\in\N$, alors
+\[ A^{k+1}=A^kA=PB^kP^{-1}PBP^{-1}=PB^kI_nBP^{-1}=PB^{k+1}P^{-1}. \]
+\etapeajoutee
+
+% [R236]
+\textbf{Deuxième preuve.}
+Notons $u\in\mathcal{L}(\K^n)$ l'endomorphisme canoniquement associé à $A$. Si $\mathcal{B}$ est la base de $\K^n$ telle que $P=P_{\mathcal{B}_0\to\mathcal{B}}$ ($\mathcal{B}_0$ désignant la base canonique), alors on a $B=\operatorname{Mat}_{\mathcal{B}}(u)$. Pour $k\in\N$, on a alors $A^k=\operatorname{Mat}_{\mathcal{B}_0}(u^k)$ et $B^k=\operatorname{Mat}_{\mathcal{B}}(u^k)$ (corollaire~\ref{e:R77}). Par suite, la formule de changement de base pour les endomorphismes donne $A^k=PB^kP^{-1}$.
+\finpreuve
+
+% [R241]
+\preuve{Proposition~\ref{e:R241}}{R241}
+Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ dans $\mathcal{M}_n(\K)$ et $(\lambda,\mu)\in\K^2$. Les coefficients diagonaux de $\lambda A+\mu B$ sont les $\lambda a_{i,i}+\mu b_{i,i}$, donc
+\[ \operatorname{tr}(\lambda A+\mu B)=\sum_{i=1}^{n}(\lambda a_{i,i}+\mu b_{i,i})=\lambda\sum_{i=1}^{n}a_{i,i}+\mu\sum_{i=1}^{n}b_{i,i}=\lambda\operatorname{tr}(A)+\mu\operatorname{tr}(B). \]
+De plus, $\operatorname{tr}$ est à valeurs dans $\K$. \etapeajoutee
+\finpreuve
+
+% [R242]
+\preuve{Théorème~\ref{e:R242}}{R242}
+Notons $A=(a_{i,j})_{(i,j)\in\intn{1}{n}\times\intn{1}{p}}$ et $B=(b_{i,j})_{(i,j)\in\intn{1}{p}\times\intn{1}{n}}$. Pour tout $i\in\intn{1}{n}$, on a $[AB]_{i,i}=\sum\limits_{j=1}^{p}a_{i,j}b_{j,i}$, donc
+\[ \operatorname{tr}(AB)=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{i,j}b_{j,i}=\sum_{\substack{1\leqslant i\leqslant n\\1\leqslant j\leqslant p}}a_{i,j}b_{j,i}. \]
+De même, pour tout $j\in\intn{1}{p}$, on a $[BA]_{j,j}=\sum\limits_{i=1}^{n}b_{j,i}a_{i,j}$, donc
+\[ \operatorname{tr}(BA)=\sum_{j=1}^{p}\sum_{i=1}^{n}b_{j,i}a_{i,j}=\sum_{\substack{1\leqslant i\leqslant n\\1\leqslant j\leqslant p}}a_{i,j}b_{j,i}. \]
+On a donc obtenu $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+\finpreuve
+
+% [R244]
+\preuve{Corollaire~\ref{e:R244}}{R244}
+Soit $(A,B)\in\mathcal{M}_n(\K)^2$. Supposons $A$ et $B$ semblables. Soit $P\in\mathrm{GL}_n(\K)$ telle que $B=P^{-1}AP$. Par associativité du produit matriciel et en utilisant le théorème~\ref{e:R242} :
+\[ \begin{aligned}
+\operatorname{tr}(B)&=\operatorname{tr}(P^{-1}AP)=\operatorname{tr}\bigl((P^{-1})(AP)\bigr)\\
+&=\operatorname{tr}\bigl((AP)(P^{-1})\bigr)=\operatorname{tr}\bigl(A(PP^{-1})\bigr)=\operatorname{tr}(AI_n)=\operatorname{tr}(A).
+\end{aligned} \]
+\finpreuve
+
+% [R246]
+\preuve{Définition~\ref{e:R246} (validité)}{R246}
+La validité de cette définition vient du fait que si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$, alors pour tout $u\in\mathcal{L}(E)$, les matrices $\operatorname{Mat}_{\mathcal{B}}(u)$ et $\operatorname{Mat}_{\mathcal{B}'}(u)$ sont semblables, d'après la formule de changement de base pour les endomorphismes ; elles ont donc même trace d'après le corollaire~\ref{e:R244}.
+\finpreuve
+
+% [R247]
+\preuve{Théorème~\ref{e:R247}}{R247}
+Soit $\mathcal{B}$ une base de $E$, et $n=\dim E$. L'application $\operatorname{tr}:\mathcal{L}(E)\to\K$ vérifie
+\[ \forall u\in\mathcal{L}(E),\qquad\operatorname{tr}(u)=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(u)\bigr). \]
+Elle est donc linéaire, comme composée des deux applications linéaires
+\[ \begin{array}{ccc}\mathcal{L}(E)&\longrightarrow&\mathcal{M}_n(\K)\\u&\longmapsto&\operatorname{Mat}_{\mathcal{B}}(u)\end{array}\qquad\text{et}\qquad\begin{array}{ccc}\mathcal{M}_n(\K)&\longrightarrow&\K\\A&\longmapsto&\operatorname{tr}(A).\end{array} \]
+D'autre part, pour $(u,v)\in\mathcal{L}(E)^2$, on a
+\[ \begin{aligned}
+\operatorname{tr}(u\circ v)&=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(u\circ v)\bigr)\\
+&=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(u)\operatorname{Mat}_{\mathcal{B}}(v)\bigr)&&\text{(matrice d'une composée)}\\
+&=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(v)\operatorname{Mat}_{\mathcal{B}}(u)\bigr)&&\text{(propriété de la trace)}\\
+&=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(v\circ u)\bigr)=\operatorname{tr}(v\circ u).
+\end{aligned} \]
+Enfin, pour $u\in\mathcal{L}(E)$ et $v\in\mathrm{GL}(E)$, la propriété précédente appliquée aux endomorphismes $v$ et $u\circ v^{-1}$ donne
+\[ \operatorname{tr}(v\circ u\circ v^{-1})=\operatorname{tr}\bigl(u\circ v^{-1}\circ v\bigr)=\operatorname{tr}(u). \]
+\etapeajoutee
+\finpreuve
+
+% [R248]
+\preuve{Théorème~\ref{e:R248}}{R248}
+Soit $p$ un projecteur d'un $\K$-espace vectoriel $E$ de dimension $n$. Puisque $p$ est un projecteur, $\operatorname{Ker}p$ et $\operatorname{Im}p$ sont supplémentaires dans $E$. Par suite, si l'on note $r=\dim\operatorname{Im}p=\operatorname{rg}p$, et si l'on considère une base $\mathcal{B}=(e_1,\ldots,e_n)$ adaptée à la décomposition $E=\operatorname{Im}p\oplus\operatorname{Ker}p$, alors on a
+\[ \operatorname{Mat}_{\mathcal{B}}(p)=\operatorname{Diag}(\underbrace{1,\ldots,1}_{r\text{ termes}},0,\ldots,0)=J_r. \]
+Il est alors immédiat que $\operatorname{tr}(p)=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(p)\bigr)=r$, c'est-à-dire $\operatorname{tr}(p)=\operatorname{rg}(p)$.
+\finpreuve

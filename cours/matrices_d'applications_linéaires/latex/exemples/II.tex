@@ -1,0 +1,235 @@
+\partieannexe{II}{Calcul matriciel et applications linéaires}
+
+% [R66]
+\exemple{Noyau et image d'un endomorphisme donné dans une base}{R66}
+Soient $E$ un $\K$-espace vectoriel de dimension $3$ et $\mathcal{B}=(e_1,e_2,e_3)$ une base de $E$. Soit $u$ l'endomorphisme de $E$ dont la matrice dans la base $\mathcal{B}$ est égale à
+\[ A=\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&2&1\\2&3&1\\1&1&0\end{pmatrix}. \]
+On se propose de déterminer le noyau et l'image de $u$. Les éléments $x$ de $E$ sont des combinaisons linéaires de $e_1$, $e_2$ et $e_3$ : $x=x_1e_1+x_2e_2+x_3e_3$. On a
+\[ \begin{aligned}
+x\in\operatorname{Ker}u&\iff u(x)=0_E\iff\operatorname{Mat}_{\mathcal{B}}\bigl(u(x)\bigr)=\begin{pmatrix}0\\0\\0\end{pmatrix}\\
+&\iff A\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}
+\iff\left\{\begin{aligned}x_1+2x_2+x_3&=0\\2x_1+3x_2+x_3&=0\\x_1+x_2\phantom{{}+x_3}&=0\end{aligned}\right.
+\end{aligned} \]
+On résout ce système par la méthode du pivot de Gauss. On trouve
+\[ \operatorname{Ker}u=\{x_1e_1+x_2e_2+x_3e_3\in E\mid x_1+2x_2+x_3=0 \text{ et } x_2+x_3=0\}. \]
+Ces deux équations donnent, en posant $x_3=t$ : $x_2=-t$ et $x_1=-2x_2-x_3=t$. Donc
+\[ \operatorname{Ker}u=\left\{\begin{pmatrix}t\\-t\\t\end{pmatrix}_{\mathcal{B}}\ \Big|\ t\in\K\right\}=\operatorname{Vect}(e_1-e_2+e_3). \]
+\etapeajoutee
+
+Le noyau est donc de dimension $1$. Par le théorème du rang, l'image $\operatorname{Im}u$ est de dimension $2$. Les deux premiers vecteurs colonnes de la matrice $A$ étant linéairement indépendants, ils engendrent $\operatorname{Im}u$ :
+\[ \operatorname{Im}u=\operatorname{Vect}\left(\begin{pmatrix}1\\2\\1\end{pmatrix}_{\mathcal{B}},\begin{pmatrix}2\\3\\1\end{pmatrix}_{\mathcal{B}}\right). \]
+
+% [R67]
+\exemple{Image et noyau d'un endomorphisme de $\R_2[X]$}{R67}
+On note $u$ l'endomorphisme de $\R_2[X]$ de matrice $A=\begin{pmatrix}3&3&6\\0&1&2\\0&2&4\end{pmatrix}$ dans la base canonique. Alors $\operatorname{Im}u=\operatorname{Vect}(1,2X^2+X)$ et $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+Pour commencer :
+\[ \begin{aligned}
+\operatorname{Im}u&=\operatorname{Vect}\bigl(u(1),u(X),u(X^2)\bigr)=\operatorname{Vect}(3,\,2X^2+X+3,\,4X^2+2X+6)\\
+&=\operatorname{Vect}(1,\,2X^2+X+3)=\operatorname{Vect}(1,\,2X^2+X).
+\end{aligned} \]
+Ensuite, pour tout $P=aX^2+bX+c\in\R_2[X]$ :
+\[ P\in\operatorname{Ker}u\iff u(P)=0\iff\begin{pmatrix}3&3&6\\0&1&2\\0&2&4\end{pmatrix}\begin{pmatrix}c\\b\\a\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix} \]
+\[ \iff\left\{\begin{aligned}3c+3b+6a&=0\\b+2a&=0\\2b+4a&=0\end{aligned}\right.\ \overset{L_1\leftarrow L_1-3L_2}{\iff}\ c=0 \text{ et } b=-2a\iff P=aX^2-2aX. \]
+Conclusion : $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+On pouvait aussi commencer par calculer $\operatorname{Ker}A$, qui habite dans $\R^3$, puis le transporter dans $\R_2[X]$ pour obtenir $\operatorname{Ker}u$. Concrètement, avec les opérations $L_1\leftarrow L_1-3L_2$ et $L_3\leftarrow L_3-2L_2$ :
+\[ \operatorname{Ker}A=\operatorname{Ker}\begin{pmatrix}3&0&0\\0&1&2\\0&0&0\end{pmatrix}=\bigl\{(x,y,z)\in\R^3\mid 3x=0 \text{ et } y+2z=0\bigr\}=\operatorname{Vect}\bigl((0,-2,1)\bigr), \]
+donc de nouveau, $\operatorname{Ker}u=\operatorname{Vect}(X^2-2X)$.
+
+% [R78]
+\exemple{Une composée calculée de deux façons}{R78}
+On considère deux applications linéaires $u:E\to F$ et $v:F\to G$, où $E=\R^2$, $F=\R^3$ et $G=\R^2$. On se donne $\mathcal{B}=(e_1,e_2)$ une base de $E$, $\mathcal{C}=(f_1,f_2,f_3)$ une base de $F$ et $\mathcal{D}=(g_1,g_2)$ une base de $G$. On suppose connues les matrices de $u$ et $v$ :
+\[ A=\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)=\begin{pmatrix}1&0\\1&1\\0&2\end{pmatrix}\in\mathcal{M}_{3,2}(\R),\qquad B=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)=\begin{pmatrix}2&-1&0\\3&1&2\end{pmatrix}\in\mathcal{M}_{2,3}(\R). \]
+Calculons la matrice $C=\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v\circ u)$ de deux façons différentes.
+
+\textbf{Première méthode.} Revenons à la définition de la matrice de $v\circ u$ : il faut exprimer $v\circ u(e_j)$ dans la base $(g_1,g_2)$.
+\begin{itemize}
+\item Calcul des $u(e_j)$. Par définition de la matrice $A$, $u(e_1)$ correspond au premier vecteur colonne :
+\[ u(e_1)=\begin{pmatrix}1\\1\\0\end{pmatrix}_{\mathcal{C}}=1f_1+1f_2+0f_3=f_1+f_2. \]
+De même,
+\[ u(e_2)=\begin{pmatrix}0\\1\\2\end{pmatrix}_{\mathcal{C}}=0f_1+1f_2+2f_3=f_2+2f_3. \]
+\item Calcul des $v(f_j)$. Par définition, $v(f_j)$ correspond à la $j$-ème colonne de la matrice $B$ :
+\[ v(f_1)=\binom{2}{3}_{\mathcal{D}}=2g_1+3g_2,\quad v(f_2)=\binom{-1}{1}_{\mathcal{D}}=-g_1+g_2,\quad v(f_3)=\binom{0}{2}_{\mathcal{D}}=2g_2. \]
+\item Calcul des $v\circ u(e_j)$, en combinant les deux séries de calculs précédents :
+\[ v\circ u(e_1)=v(f_1+f_2)=v(f_1)+v(f_2)=(2g_1+3g_2)+(-g_1+g_2)=g_1+4g_2, \]
+\[ v\circ u(e_2)=v(f_2+2f_3)=v(f_2)+2v(f_3)=(-g_1+g_2)+2(2g_2)=-g_1+5g_2. \]
+\item La matrice $C$ est composée des vecteurs $v\circ u(e_j)$ exprimés dans la base $\mathcal{D}$. Comme
+\[ v\circ u(e_1)=g_1+4g_2=\binom{1}{4}_{\mathcal{D}},\qquad v\circ u(e_2)=-g_1+5g_2=\binom{-1}{5}_{\mathcal{D}}, \]
+alors
+\[ C=\begin{pmatrix}1&-1\\4&5\end{pmatrix}. \]
+\end{itemize}
+On trouve bien une matrice de taille $2\times2$ (car l'espace de départ et l'espace d'arrivée de $v\circ u$ sont $\R^2$).
+
+\textbf{Deuxième méthode.} Utilisons le produit de matrices : on sait que $C=BA$. Donc
+\[ C=B\times A=\begin{pmatrix}2&-1&0\\3&1&2\end{pmatrix}\times\begin{pmatrix}1&0\\1&1\\0&2\end{pmatrix}=\begin{pmatrix}1&-1\\4&5\end{pmatrix}. \]
+Cet exemple met bien en évidence le gain, en quantité de calculs, réalisé en passant par les matrices.
+
+% [R79]
+\exemple{Composée de deux rotations}{R79}
+On se place dans le plan vectoriel usuel, rapporté à une base orthonormée directe $\mathcal{B}=(\vec{\imath},\vec{\jmath})$. Pour $\theta\in\R$, on note $r_\theta$ la rotation d'angle $\theta$.
+
+Déterminons la matrice $R_\theta$ de $r_\theta$ dans la base $\mathcal{B}$. On a
+\[ r_\theta(\vec{\imath})=\cos(\theta)\,\vec{\imath}+\sin(\theta)\,\vec{\jmath},\qquad r_\theta(\vec{\jmath})=-\sin(\theta)\,\vec{\imath}+\cos(\theta)\,\vec{\jmath}. \]
+On en déduit que
+\[ R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}. \]
+Déterminons la matrice de la composée de deux rotations d'angles $\theta$ et $\varphi$. Pour cela, effectuons le produit matriciel $R_\theta\times R_\varphi$. En utilisant les formules d'addition pour $\cos$ et $\sin$, il vient
+\[ R_\theta\times R_\varphi=\begin{pmatrix}\cos(\theta+\varphi)&-\sin(\theta+\varphi)\\\sin(\theta+\varphi)&\cos(\theta+\varphi)\end{pmatrix}=R_{\theta+\varphi}. \]
+Ainsi, la composée de deux rotations vectorielles est une rotation vectorielle.
+
+% [R80]
+\exemple{Puissances d'une rotation}{R80}
+Soit $r_\theta$ la rotation d'angle $\theta$ dans $\R^2$, muni de sa base canonique $\mathcal{B}$, et soit $k\in\N$. D'après le corollaire~\ref{e:R77}, la matrice de $r_\theta^k$ est
+\[ \operatorname{Mat}_{\mathcal{B}}(r_\theta^k)=\bigl(\operatorname{Mat}_{\mathcal{B}}(r_\theta)\bigr)^k=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}^k. \]
+Montrons par récurrence sur $k$ que $R_\theta^k=R_{k\theta}$. Pour $k=0$, $R_\theta^0=I_2=R_0$. Si $R_\theta^k=R_{k\theta}$, alors, d'après la composée de deux rotations,
+\[ R_\theta^{k+1}=R_\theta^kR_\theta=R_{k\theta}R_\theta=R_{(k+1)\theta}. \]
+\etapeajoutee
+
+Ainsi
+\[ \operatorname{Mat}_{\mathcal{B}}(r_\theta^k)=\begin{pmatrix}\cos(k\theta)&-\sin(k\theta)\\\sin(k\theta)&\cos(k\theta)\end{pmatrix}, \]
+ce qui est bien la matrice de la rotation d'angle $k\theta$ : composer $k$ fois la rotation d'angle $\theta$ revient à effectuer une rotation d'angle $k\theta$.
+
+% [R81]
+\exemple{Réflexion et rotation d'angle $\pi/3$}{R81}
+Soit $u:\R^2\to\R^2$ la réflexion par rapport à la droite $(y=x)$ et soit $v:\R^2\to\R^2$ la rotation d'angle $\theta=\frac{\pi}{3}$, centrée à l'origine. Les matrices dans la base canonique sont
+\[ A=\operatorname{Mat}(u)=\begin{pmatrix}0&1\\1&0\end{pmatrix}\qquad\text{et}\qquad B=\operatorname{Mat}(v)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}. \]
+Voici, pour $X=\binom{1}{0}$, les images $u(X)$, $v(X)$, $u\circ v(X)$ et $v\circ u(X)$ :
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p10-2.jpg}\end{center}
+\begin{center}\textit{Sur la figure, $f$ et $g$ désignent $u$ et $v$.}\end{center}
+Alors
+\[ C=\operatorname{Mat}(u\circ v)=\operatorname{Mat}(u)\times\operatorname{Mat}(v)=\begin{pmatrix}0&1\\1&0\end{pmatrix}\times\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}{2}&\frac12\\\frac12&-\frac{\sqrt3}{2}\end{pmatrix}. \]
+Si l'on considère la composée $v\circ u$, alors
+\[ D=\operatorname{Mat}(v\circ u)=\operatorname{Mat}(v)\times\operatorname{Mat}(u)=\begin{pmatrix}\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}\times\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}-\frac{\sqrt3}{2}&\frac12\\\frac12&\frac{\sqrt3}{2}\end{pmatrix}. \]
+Les matrices $C=AB$ et $D=BA$ sont distinctes, ce qui montre que la composition n'est pas commutative en général.
+
+% [R83]
+\exemple{Composée calculée par les images de la base canonique}{R83}
+Soit $u:\R^2\to\R^2$ la réflexion par rapport à la droite $(y=x)$ et soit $v$ la rotation du plan d'angle $\frac{\pi}{6}$, centrée à l'origine. Calculons la matrice de l'application $u\circ v$. La base canonique de $\R^2$ est formée des vecteurs $\binom10$ et $\binom01$.
+\[ u\circ v\binom10=u\binom{\frac{\sqrt3}{2}}{\frac12}=\binom{\frac12}{\frac{\sqrt3}{2}},\qquad u\circ v\binom01=u\binom{-\frac12}{\frac{\sqrt3}{2}}=\binom{\frac{\sqrt3}{2}}{-\frac12}. \]
+Donc la matrice de $u\circ v$ est
+\[ \operatorname{Mat}(u\circ v)=\begin{pmatrix}\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}. \]
+
+% [R84]
+\exemple{Puissances d'une matrice carrée de taille $4$}{R84}
+En considérant son endomorphisme canoniquement associé, calculons les puissances positives de la matrice
+\[ J=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}. \]
+Représentons de manière informelle la manière dont l'endomorphisme $u$ canoniquement associé à $J$ et ses itérés transforment la base canonique $(e_1,e_2,e_3,e_4)$ de $\R^4$ :
+\[ \begin{array}{ccccccccc}
+ & \overset{u}{} & & \overset{u}{} & & \overset{u}{} & & \overset{u}{} & \\
+e_1&\mapsto&0&\mapsto&0&\mapsto&0&\mapsto&0\\
+e_2&\mapsto&e_1&\mapsto&0&\mapsto&0&\mapsto&0\\
+e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0&\mapsto&0\\
+e_4&\mapsto&e_3&\mapsto&e_2&\mapsto&e_1&\mapsto&0.
+\end{array} \]
+Cela se traduit matriciellement par
+\[ J^2=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad J^3=\begin{pmatrix}0&0&0&1\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad\text{puis}\quad\forall k\geqslant4,\ J^k=0. \]
+
+% [R87]
+\exemple{Réciproque d'un automorphisme de $\R_2[X]$}{R87}
+Soit $u$ l'endomorphisme de $E=\R_2[X]$ défini par : $\forall P\in E$, $u(P)=(2X+1)P+(1-X^2)P'$. Montrons que $u$ est un automorphisme de $E$ et déterminons son isomorphisme réciproque.
+
+Dans la base canonique $\mathcal{B}=(1,X,X^2)$, on a $u(1)=2X+1$, $u(X)=X^2+X+1$ et $u(X^2)=X^2+2X$, d'où
+\[ M=\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}1&1&0\\2&1&2\\0&1&1\end{pmatrix}. \]
+La matrice $M$ est inversible. Résolvons en effet le système $MX=Y$, avec $X=(x,y,z)$ et $Y=(\alpha,\beta,\gamma)$ :
+\[ \left\{\begin{aligned}x+y&=\alpha\\2x+y+2z&=\beta\\y+z&=\gamma\end{aligned}\right.
+\iff\left\{\begin{aligned}x+y&=\alpha\\-y+2z&=\beta-2\alpha&&(L_2\leftarrow L_2-2L_1)\\3z&=-2\alpha+\beta+\gamma&&(L_3\leftarrow L_3+L_2)\end{aligned}\right. \]
+On obtient une unique solution : $z=\frac13(-2\alpha+\beta+\gamma)$, puis $y=\gamma-z=\frac13(2\alpha-\beta+2\gamma)$, puis $x=\alpha-y=\frac13(\alpha+\beta-2\gamma)$. \etapeajoutee{} Donc
+\[ M^{-1}=\operatorname{Mat}_{\mathcal{B}}(u^{-1})=\frac13\begin{pmatrix}1&1&-2\\2&-1&2\\-2&1&1\end{pmatrix}. \]
+En conséquence, $u\in\mathrm{GL}(E)$ est un automorphisme de $E$ et la matrice de $u^{-1}$ dans la base canonique de $\R_2[X]$ est $M^{-1}$.
+
+On en déduit l'image d'un polynôme $P=aX^2+bX+c$ par $u^{-1}$ en effectuant le produit matriciel $M^{-1}\times\begin{pmatrix}c\\b\\a\end{pmatrix}$. Il en résulte que
+\[ u^{-1}(aX^2+bX+c)=\frac13\bigl[(a+b-2c)X^2+(2a-b+2c)X+(-2a+b+c)\bigr]. \]
+\etapeajoutee
+
+% [R88]
+\exemple{Réciproque de la composée d'une réflexion et d'une rotation}{R88}
+Soient $r:\R^2\to\R^2$ la rotation d'angle $\frac{\pi}{6}$, centrée à l'origine, et $s$ la réflexion par rapport à la droite $(y=x)$. Quelle est la matrice de $(s\circ r)^{-1}$ dans la base canonique $\mathcal{B}$ ?
+\begin{itemize}
+\item Pour $\theta=\frac{\pi}{6}$, on trouve
+\[ A=\operatorname{Mat}_{\mathcal{B}}(r)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}{2}&-\frac12\\\frac12&\frac{\sqrt3}{2}\end{pmatrix}. \]
+\item La matrice de la réflexion est $B=\operatorname{Mat}_{\mathcal{B}}(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+\item La matrice de $s\circ r$ est $B\times A=\begin{pmatrix}\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}$.
+\item La matrice de $(s\circ r)^{-1}$ est
+\[ (BA)^{-1}=\begin{pmatrix}\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}^{-1}=\begin{pmatrix}\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}. \]
+On peut aussi calculer ainsi : $(BA)^{-1}=A^{-1}B^{-1}$, où $A^{-1}$ est la matrice de la rotation d'angle $-\frac{\pi}{6}$ et $B^{-1}=B$, donc
+\[ (BA)^{-1}=\begin{pmatrix}\frac{\sqrt3}{2}&\frac12\\-\frac12&\frac{\sqrt3}{2}\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}. \]
+\etapeajoutee
+\item On note que $(BA)^{-1}=BA$ ce qui, en termes d'applications linéaires, signifie que $(s\circ r)^{-1}=s\circ r$. Autrement dit, $s\circ r$ est son propre inverse.
+\end{itemize}
+
+% [R93]
+\exemple{Un automorphisme de $\R^2$ et sa réciproque}{R93}
+L'application $(x,y)\longmapsto(3x+y,5x+2y)$ est un automorphisme de $\R^2$. Sa réciproque est l'application $(x,y)\longmapsto(2x-y,-5x+3y)$, car $\begin{pmatrix}3&1\\5&2\end{pmatrix}$ est inversible d'inverse $\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$.
+
+% [R94]
+\exemple{Réciproque d'une rotation}{R94}
+Soit $u:\R^2\to\R^2$ la rotation d'angle $\theta$. Alors $u^{-1}:\R^2\to\R^2$ est la rotation d'angle $-\theta$. On a
+\[ \operatorname{Mat}(u)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}, \]
+\[ \operatorname{Mat}(u^{-1})=\bigl(\operatorname{Mat}(u)\bigr)^{-1}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\cos(-\theta)&-\sin(-\theta)\\\sin(-\theta)&\cos(-\theta)\end{pmatrix}. \]
+
+% [R95]
+\exemple{Une projection n'est pas bijective}{R95}
+Soit $u:\R^2\to\R^2$ la projection sur l'axe $(Ox)$. Alors $u$ n'est pas injective. En effet, pour $x$ fixé et tout $y\in\R$, $u\binom{x}{y}=\binom{x}{0}$. L'application $u$ n'est pas non plus surjective : aucun point en dehors de l'axe $(Ox)$ n'est dans l'image de $u$.
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p11-1.jpg}\end{center}
+\begin{center}\textit{Des points de même abscisse ont la même image.}\end{center}
+La matrice de $u$ est $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ; elle n'est pas inversible.
+
+% [R98]
+\exemple{Trois vecteurs formant une base en dimension $3$}{R98}
+Soient $E$ un $\K$-espace vectoriel de dimension $3$ et $\mathcal{B}=(e_1,e_2,e_3)$ une base de $E$. On pose
+\[ \varepsilon_1=e_1+e_2+e_3,\qquad\varepsilon_2=2e_1-e_2-e_3\qquad\text{et}\qquad\varepsilon_3=-e_1+2e_2-e_3. \]
+Montrons que $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $E$ en utilisant le calcul matriciel. La matrice de cette famille dans la base $\mathcal{B}$ est
+\[ M=\begin{pmatrix}1&2&-1\\1&-1&2\\1&-1&-1\end{pmatrix}. \]
+Par le pivot de Gauss, avec $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$, puis $L_3\leftarrow L_3-L_2$ :
+\[ \operatorname{rg}M=\operatorname{rg}\begin{pmatrix}1&2&-1\\0&-3&3\\0&-3&0\end{pmatrix}=\operatorname{rg}\begin{pmatrix}1&2&-1\\0&-3&3\\0&0&-3\end{pmatrix}=3. \]
+\etapeajoutee
+
+Par conséquent $M$ est inversible. D'après la caractérisation matricielle des bases (théorème~\ref{e:R96}), ceci prouve que $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $E$.
+
+% [R99]
+\exemple{Les sommes des $e_j$ pour $j\neq i$}{R99}
+On se place dans $\K^n$, avec $n\geqslant2$, \etapeajoutee{} et on note $\mathcal{B}_0=(e_1,\ldots,e_n)$ la base canonique. Justifions que la famille $\mathcal{F}=\Bigl(\displaystyle\sum_{j\neq i}e_j\Bigr)_{1\leqslant i\leqslant n}$ est une base de $\K^n$. En notant $J\in\mathcal{M}_n(\K)$ la matrice dont tous les coefficients valent $1$, la matrice de $\mathcal{F}$ dans la base $\mathcal{B}_0$ est
+\[ \operatorname{Mat}_{\mathcal{B}_0}(\mathcal{F})=J-I_n. \]
+Montrons que cette matrice est inversible. Chaque coefficient de $J^2$ est la somme de $n$ termes égaux à $1$, donc $J^2=nJ$. Par suite,
+\[ (J-I_n)\bigl(J-(n-1)I_n\bigr)=J^2-(n-1)J-J+(n-1)I_n=(n-1)I_n. \]
+Comme $n-1\neq0$, la matrice $J-I_n$ est inversible (voir~\ref{e:R144}) et
+\[ (J-I_n)^{-1}=\frac{1}{n-1}J-I_n. \]
+\etapeajoutee
+
+Donc $\mathcal{F}$ est une base de $\K^n$.
+
+% [R106]
+\exemple{Une symétrie de $\R_3[X]$ reconnue par sa matrice}{R106}
+L'endomorphisme $u$ de $\R_3[X]$ dont la matrice dans la base canonique de $\R_3[X]$ est
+\[ A=\begin{pmatrix}0&0&1&-1\\-1&1&1&-1\\0&2&1&-2\\-1&2&1&-2\end{pmatrix} \]
+est la symétrie par rapport à $\operatorname{Vect}(X^3+X^2+X,\,X^2+1)$ parallèlement à $\operatorname{Vect}(X^3+X+1,\,X^3+X^2)$.
+\begin{itemize}
+\item Par définition, $u$ est linéaire. Montrer que c'est une symétrie revient donc à montrer que $u^2=\operatorname{Id}_{\R_3[X]}$, ou encore matriciellement que $A^2=I_4$. Le calcul donne bien
+\[ A^2=\begin{pmatrix}0&0&1&-1\\-1&1&1&-1\\0&2&1&-2\\-1&2&1&-2\end{pmatrix}\begin{pmatrix}0&0&1&-1\\-1&1&1&-1\\0&2&1&-2\\-1&2&1&-2\end{pmatrix}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}=I_4. \]
+\etapeajoutee
+\item Étudions le sous-espace vectoriel $\operatorname{Ker}\bigl(u-\operatorname{Id}_{\R_3[X]}\bigr)$ de $\R_3[X]$ par rapport auquel $u$ est une symétrie. Pour commencer, avec $L_4\leftarrow L_4-L_3$ :
+\[ \begin{aligned}
+\operatorname{Ker}(A-I_4)&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&2&1&-3\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\-1&0&1&-1\\0&2&0&-2\\-1&0&1&-1\end{pmatrix}\\
+&=\operatorname{Ker}\begin{pmatrix}-1&0&1&-1\\0&2&0&-2\end{pmatrix}=\bigl\{(x,y,z,t)\in\R^4\mid x=z-t \text{ et } y=t\bigr\}\\
+&=\bigl\{(z-t,t,z,t)\mid z,t\in\R\bigr\}=\operatorname{Vect}\bigl((1,0,1,0),(-1,1,0,1)\bigr),
+\end{aligned} \]
+donc $\operatorname{Ker}\bigl(u-\operatorname{Id}_{\R_3[X]}\bigr)=\operatorname{Vect}(X^2+1,\,X^3+X-1)$ après réincarnation dans $\R_3[X]$ (attention à l'ordre des vecteurs de la base canonique). Comme $(X^3+X-1)+(X^2+1)=X^3+X^2+X$, c'est aussi $\operatorname{Vect}(X^3+X^2+X,\,X^2+1)$. \etapeajoutee
+\item De même,
+\[ A+I_4=\begin{pmatrix}1&0&1&-1\\-1&2&1&-1\\0&2&2&-2\\-1&2&1&-1\end{pmatrix}. \]
+Les lignes $L_2$ et $L_4$ sont égales et $L_2+L_1=L_3$, donc
+\[ \operatorname{Ker}(A+I_4)=\bigl\{(x,y,z,t)\in\R^4\mid x=t-z \text{ et } y=t-z\bigr\}=\operatorname{Vect}\bigl((-1,-1,1,0),(1,1,0,1)\bigr). \]
+Ainsi $\operatorname{Ker}\bigl(u+\operatorname{Id}_{\R_3[X]}\bigr)=\operatorname{Vect}(X^2-X-1,\,X^3+X+1)$. Comme $(X^3+X+1)+(X^2-X-1)=X^3+X^2$, on obtient
+\[ \operatorname{Ker}\bigl(u+\operatorname{Id}_{\R_3[X]}\bigr)=\operatorname{Vect}(X^3+X+1,\,X^3+X^2). \]
+\etapeajoutee
+\end{itemize}
+
+% [R108]
+\exemple{Polynôme annulateur et matrice par blocs (hors programme PTSI et PT)}{R108}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $u\in\mathcal{L}(E)$ et $P_1,P_2\in\K[X]$ premiers entre eux. Faisons l'hypothèse que $P_1P_2$ annule $u$.
+\begin{itemize}
+\item D'après le lemme de décomposition des noyaux : $E=\operatorname{Ker}P_1(u)\oplus\operatorname{Ker}P_2(u)$. Donnons-nous une base $\mathcal{B}_1$ de $\operatorname{Ker}P_1(u)$ et une base $\mathcal{B}_2$ de $\operatorname{Ker}P_2(u)$, puis notons $\mathcal{B}$ leur concaténation. Ensuite, $u$ commute à $P_1(u)$ et $P_2(u)$, donc $\operatorname{Ker}P_1(u)$ et $\operatorname{Ker}P_2(u)$ sont stables par $u$, ce qui nous permet de poser $A_1=\operatorname{Mat}_{\mathcal{B}_1}\bigl(u_{|\operatorname{Ker}P_1(u)}\bigr)$ et $A_2=\operatorname{Mat}_{\mathcal{B}_2}\bigl(u_{|\operatorname{Ker}P_2(u)}\bigr)$. Avec ces notations :
+\[ \operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}A_1&0\\0&A_2\end{pmatrix}. \]
+Si on sait couper un polynôme annulateur de $u$ en morceaux, on sait couper $u$ lui-même en morceaux.
+\item Faisons l'hypothèse supplémentaire que $P_1=X-\lambda_1$ et $P_2=X-\lambda_2$ avec $\lambda_1\neq\lambda_2$, et posons $n_1=\dim\operatorname{Ker}(u-\lambda_1\operatorname{Id}_E)$ et $n_2=\dim\operatorname{Ker}(u-\lambda_2\operatorname{Id}_E)$. Pour tout $x\in\operatorname{Ker}(u-\lambda_1\operatorname{Id}_E)$ : $u(x)=\lambda_1x$, donc $A_1=\lambda_1I_{n_1}$, et de même $A_2=\lambda_2I_{n_2}$. A fortiori :
+\[ \operatorname{Mat}_{\mathcal{B}}(u)=\operatorname{diag}(\lambda_1,\ldots,\lambda_1,\lambda_2,\ldots,\lambda_2). \]
+\end{itemize}
