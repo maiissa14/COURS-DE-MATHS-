@@ -71,7 +71,7 @@ Soit $\sigma$ une permutation de $\intn{1}{n}$ autre que l'identité.
 \begin{itemize}
 \item Soit $j\in\intn{1}{r}$. Notons $A_j$ le support de $c_j$ et prenons $x\in A_j$. On a alors $c_i(x)=x$ si $i\neq j$, donc
 \[\sigma(x)=\Big(\prod_{i\in\intn{1}{r}}c_i\Big)(x)=c_j\bigg(\Big(\prod_{i\in\intn{1}{r}\setminus\{j\}}c_i\Big)(x)\bigg)=c_j(x),\]
-ce qui démontre que $A_j$ est stable par $\sigma$, que $\sigma|_{A_j}=c_j|_{A_i}$ et que $A_j$ est une orbite non triviale.
+ce qui démontre que $A_j$ est stable par $\sigma$, que $\sigma|_{A_j}=c_j|_{A_j}$ \corrsource{} et que $A_j$ est une orbite non triviale.
 \item Maintenant, soit $x\in\intn{1}{n}$ dont on note $\omega(x)$ l'orbite. Si $x$ est un point fixe de $\sigma$, alors $\omega(x)=\{x\}$. Sinon, il existe un unique $j\in\intn{1}{r}$ tel que $c_j(x)\neq x$. Alors $x\in A_j$ et comme précédemment, $\omega(x)=A_j$.
 \item On conclut que $r$ est précisément le nombre d'orbites non réduites à un point et que, à l'ordre près, $c_1,\ldots,c_r$ sont les cycles induits par les restrictions de $\sigma$ à ses orbites non triviales.
 \end{itemize}
@@ -130,7 +130,7 @@ Donc $\sigma$ est bien un produit de transpositions.
 \textbf{Existence.} Soit $\sigma$ une permutation. Notons $nb(\sigma)$ le nombre d'orbites de $\sigma$. En posant $\varepsilon(\sigma)=(-1)^{n-nb(\sigma)}$, on définit une application $\varepsilon$ de $S_n$ dans $\{-1,+1\}$.
 \begin{itemize}
 \item Toute transposition $\tau$ admet $n-1$ orbites. Donc $\varepsilon(\tau)=(-1)^{n-nb(\tau)}=-1$.
-\item Soient $\tau=(a\,b)$ une transposition et $\sigma$ une permutation de $S_n$ dont la décomposition en produit de cycles à supports disjoints est $\displaystyle\sigma=\prod_{i\in\intn{1}{x}}c_i$.
+\item Soient $\tau=(a\,b)$ une transposition et $\sigma$ une permutation de $S_n$ dont la décomposition en produit de cycles à supports disjoints est $\displaystyle\sigma=\prod_{i\in\intn{1}{r}}c_i$ \corrsource.
 
 Remarquons qu'alors $nb(\sigma)=r+k$, où $k$ est le nombre de points fixes de $\sigma$.
 \begin{itemize}

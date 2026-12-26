@@ -1,4 +1,4 @@
-Notions : 264 ; traitées : 0 ; hors programme : 89 ; figures : 0
-BLOQUANT : NOTIONS MANQUANTES : toutes (rien n'est encore rédigé)
-BLOQUANT : cours/déterminants/latex/attendus.tex est vide
-RÉSULTAT : À CORRIGER
+Notions : 264 ; traitées : 264 ; hors programme : 89 ; figures : 27
+Avis : cours/déterminants/latex/corps/VI.tex:134 formule dans un titre sans \texorpdfstring
+Avis : cours/déterminants/latex/corps/VI.tex:174 formule dans un titre sans \texorpdfstring
+RÉSULTAT : OK
