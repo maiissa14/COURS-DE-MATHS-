@@ -10,9 +10,9 @@ Rien à installer, et le site est en lecture seule.
 | | |
 |---|---|
 | **Objectif** | Pouvoir approfondir chaque notion : définitions, démonstrations, figures, exemples et méthodes au même endroit |
-| **En ligne** | 1 cours d'arithmétique ; les autres chapitres sont en cours de refonte |
+| **En ligne** | 8 cours (792 pages) : 7 d'algèbre et 1 de géométrie ; les autres chapitres suivront |
 | **Sources** | Mes cours, complétés par des recherches en bibliothèque et sur internet |
-| **Outils** | LaTeX, TikZ, Python, GitHub, Claude (projets et Claude Code) |
+| **Outils** | LaTeX, Python, GitHub, Claude (projets et Claude Code) |
 | **Niveau** | Programme PTSI-PT, avec des compléments utiles en L1, L2 et L3 |
 
 ## Ma démarche
@@ -42,23 +42,36 @@ et découpé le travail entre plusieurs agents, chacun avec un rôle précis.
 
 ```mermaid
 flowchart LR
-    S["Sources PDF"] --> A1["Conversion en texte"]
+    S["Sources en texte et images"] --> A1["Rangement et taille (scripts)"]
     A1 --> A2["Lecture croisée et plan"]
     A2 --> A3["Rédaction par partie"]
-    A3 --> A4["Correction des erreurs"]
-    A4 --> A5["Contrôle, PDF et bilan (scripts)"]
+    A3 --> A4["Contrôle (scripts)"]
+    A4 --> A5["Correction des erreurs"]
+    A5 --> A6["PDF et bilan (GitHub Actions)"]
 ```
 
 | Étape | Ce qu'elle fait | Modèle et effort demandés |
 |---|---|---|
-| Conversion | Transforme chaque PDF en texte, formules et figures comprises | Sonnet, moyen |
-| Lecture croisée | Compare les sources, fixe le plan et les notations | Opus, moyen |
-| Rédaction | Rédige une partie à la fois en LaTeX | Sonnet, moyen ou élevé |
-| Correction | Corrige les erreurs signalées, en gardant une trace | Sonnet, moyen |
-| Contrôle et bilan | Vérifie que chaque notion, preuve et exemple est bien là, compile et rend compte | Scripts, sans agent |
+| Rangement et taille | Range les sources déposées et signale un chapitre trop long, à découper | Scripts, sans agent |
+| Lecture croisée | Liste tout ce que contiennent les sources, les recoupe, fixe le plan et les notations | Opus, moyen |
+| Rédaction | Rédige une partie à la fois en LaTeX, à partir des seuls passages utiles | Sonnet, moyen (élevé pour une grosse partie) |
+| Contrôle | Vérifie que chaque notion, preuve, exemple, méthode et figure est bien là | Scripts, sans agent |
+| Correction | Corrige les erreurs de maths signalées, en gardant une trace | Sonnet, moyen |
+| PDF et bilan | Refait le contrôle, compile, range le PDF dans la bibliothèque et rend compte | GitHub Actions, sans agent |
+
+Un chef de chapitre ([`PILOTE_COORDINATEUR.md`](prompts/PILOTE_COORDINATEUR.md)) lance les agents un par un, sans
+lire les sources ni écrire le cours. Deux agents ne servent qu'en secours : la conversion d'un PDF qui n'a pas encore
+de version texte (Sonnet, moyen) et le dépannage de la compilation ou des renvois (Sonnet, bas).
 
 L'étape la plus décisive, la lecture croisée, reçoit le modèle le plus puissant. Les tâches plus mécaniques
 reçoivent des réglages plus légers.
+
+Les consignes imposent aussi la fidélité aux sources :
+
+- le rédacteur n'ajoute ni notion, ni théorème, ni exemple absent des sources ;
+- s'il comble un trou dans une démonstration, le cours l'indique par « (étape ajoutée) » ;
+- une erreur de maths est signalée, puis corrigée par un autre agent, avec une mention dans le cours ;
+- chaque chapitre a un bilan (`cours/<chapitre>/travail/bilan.md`) : corrections, étapes ajoutées et questions restantes.
 
 ### 3. Économiser les tokens sans perdre en qualité
 
@@ -86,13 +99,20 @@ Plutôt qu'une liste de fichiers, j'ai voulu une bibliothèque interactive. Ajou
 - des remarques sur les points délicats ;
 - des démonstrations détaillées, en annexe ;
 - des exemples corrigés et des fiches de méthodes ;
-- des figures et des renvois entre le cours, les preuves et les exemples.
+- des figures reprises des sources, et des renvois entre le cours, les preuves et les exemples.
 
 ## Les cours
 
-| Cours en ligne | Pages |
-|---|---|
-| Arithmétique | 65 |
+| Matière | Cours en ligne | Pages |
+|---|---|---|
+| Géométrie et courbes | Géométrie plane et de l'espace | 138 |
+| Algèbre | Arithmétique | 65 |
+| Algèbre | Polynômes | 110 |
+| Algèbre | Systèmes linéaires et calcul matriciel | 128 |
+| Algèbre | Espaces vectoriels | 90 |
+| Algèbre | Applications linéaires | 90 |
+| Algèbre | Dimension finie | 76 |
+| Algèbre | Matrices d'applications linéaires | 95 |
 
 Les prochains chapitres sont suivis dans la [liste d'avancement](systeme/suivi%20chapitres%20faits%20et%20manquants).
 
