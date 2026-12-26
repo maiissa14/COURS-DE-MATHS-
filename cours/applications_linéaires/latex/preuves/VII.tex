@@ -1,0 +1,96 @@
+\partieannexe{VII}{Formes linéaires et hyperplans}
+
+% [R247]
+\preuve{Propriété~\ref{e:R247}}{R247}
+Une forme linéaire $\varphi$ est nulle ou surjective. En effet, si $\varphi\neq 0$, on peut trouver $x\in E$ tel que $\varphi(x)\neq 0$. Si l'on pose alors $a=\varphi(x)$, alors pour tout $\lambda\in\K$, on a $\lambda=\varphi\left(\dfrac{\lambda}{a}x\right)$, ce qui prouve que $\varphi$ est surjective.
+\finpreuve
+
+% [R250]
+\preuve{Proposition~\ref{e:R250}}{R250}
+\textbf{Première preuve.} Soient $x$ un vecteur de $E$ et $(\lambda_i)_{i\in I}$ la famille (presque nulle) de ses coordonnées dans la base $\mathcal{B}$. Alors, pour tout $i\in I$, on a :
+\[ e_i^*(x)=e_i^*\Big(\sum_{j\in I}\lambda_je_j\Big)=\sum_{j\in I}\lambda_j\,e_i^*(e_j)=\lambda_i \]
+puisque $e_i^*(e_j)=0$ si $j\neq i$, et $e_i^*(e_i)=1$. Ainsi, l'application linéaire $e_i^*$ associe au vecteur $x$ sa coordonnée d'indice $i$ dans la base $\mathcal{B}$.
+
+% [R249]
+\textbf{Deuxième preuve} (linéarité de l'application coordonnée, par le calcul). Soient $x,y\in E$ de coordonnées respectives $(x_i)_{i\in I}$, $(y_i)_{i\in I}$ dans $\mathcal{B}$ et $\lambda\in\K$. Le vecteur $\lambda x+y$ admet $(\lambda x_i+y_i)_{i\in I}$ pour coordonnées dans $\mathcal{B}$ car :
+\[ \lambda x+y=\lambda\sum_{i\in I}x_ie_i+\sum_{i\in I}y_ie_i=\sum_{i\in I}(\lambda x_i+y_i)e_i. \]
+En particulier, pour tout $i\in I$, la coordonnée selon $e_i$ de $\lambda x+y$ est $\lambda x_i+y_i$. C'est la linéarité souhaitée.
+\finpreuve
+
+% [R255]
+\preuve{Théorème~\ref{e:R255}}{R255}
+Pour le caractère générateur, soit $\varphi\in E^*$. Pour tout $x\in E$ :
+\[ x=\sum_{i=1}^n \overbrace{e_i^*(x)}^{\in\K}\,e_i, \]
+donc $\varphi(x)=\displaystyle\sum_{i=1}^n\varphi(e_i)\,e_i^*(x)$ par linéarité de $\varphi$, donc $\varphi=\displaystyle\sum_{i=1}^n\underbrace{\varphi(e_i)}_{\in\K}\,e_i^*$.
+
+Pour la liberté, soient $\lambda_1,\dots,\lambda_n\in\K$. Si $\displaystyle\sum_{i=1}^n\lambda_ie_i^*=0_{E^*}$, alors $\lambda_j=\displaystyle\sum_{i=1}^n\lambda_ie_i^*(e_j)=0$ pour tout $j\in\intn{1}{n}$.
+\finpreuve
+
+% [R263]
+\preuve{Théorème~\ref{e:R263}}{R263}
+\textbf{Sens direct.} Supposons que $H$ soit un hyperplan de $E$.
+
+Soit $\varphi$ une forme linéaire non nulle telle que $H=\operatorname{Ker}\varphi$. Comme $\varphi$ n'est pas l'application nulle, on peut trouver un vecteur $a$ de $E$ tel que $\varphi(a)\neq 0$. Posons $D=\operatorname{Vect}(a)$. Le sous-espace vectoriel $D$ est bien une droite vectorielle puisque $a\neq 0_E$ (car $\varphi(a)\neq 0$). Montrons que $E=H\oplus D$.
+
+Montrons $H\cap D=\{0_E\}$ ou, en fait, $H\cap D\subset\{0_E\}$. Soit donc $x\in H\cap D$.
+\begin{itemize}
+\item Étant donné que $x\in H$, on a $\varphi(x)=0$.
+\item Vu que $x\in\operatorname{Vect}(a)$, il existe $\lambda\in\K$ tel que $x=\lambda a$ et alors $\varphi(x)=\lambda\varphi(a)$.
+\end{itemize}
+Comme $\varphi(a)\neq 0$, l'égalité $\varphi(x)=0$ entraîne $\lambda=0$ et donc $x=0_E$.
+
+Montrons $E=H+D$ ou, en fait, $E\subset H+D$. Soit donc $x\in E$. Posons $\lambda=\dfrac{\varphi(x)}{\varphi(a)}$ et $h=x-\lambda a$. On a alors $x=h+\lambda a$, et la linéarité de $\varphi$ donne $\varphi(h)=0$, ce qui termine la démonstration.
+
+\textbf{Réciproque.} Supposons qu'il existe une droite vectorielle $D$ telle que $E=H\oplus D$.
+
+Puisque $D$ est une droite vectorielle, il existe $a\in E\setminus\{0_E\}$ tel que $D=\operatorname{Vect}(a)$.
+\begin{itemize}
+\item Soit $v$ l'application nulle de $H$ dans $\K$.
+\item Soit $w$ l'application linéaire de $D$ dans $\K$ telle que $w(a)=1$ ; cette application est bien définie puisque la famille $(a)$ est une base du sous-espace vectoriel $D$.
+\end{itemize}
+Comme $D$ et $H$ sont supplémentaires, il existe une unique application $\varphi\in\mathcal{L}(E,\K)$ telle que (voir~\ref{e:R151}) :
+\[ \varphi_{\vert H}=v \qquad\text{et}\qquad \varphi_{\vert D}=w. \]
+La forme linéaire $\varphi$ est non nulle puisque $\varphi(a)=1$. \etapeajoutee
+\begin{itemize}
+\item Par construction, on a $H\subset\operatorname{Ker}\varphi$.
+\item Réciproquement, soit $x\in\operatorname{Ker}\varphi$. Comme $E=H\oplus\operatorname{Vect}(a)$, il existe $h\in H$ et $\lambda\in\K$ tels que $x=h+\lambda a$. On a alors :
+\[ 0=\varphi(x)=\varphi(h)+\lambda\varphi(a)=\lambda. \]
+Ainsi $x=h$ donc $x\in H$, ce qui prouve l'inclusion réciproque.
+\end{itemize}
+\finpreuve
+
+% [R265]
+\preuve{Proposition~\ref{e:R265}}{R265}
+C'est une conséquence de la démonstration du théorème~\ref{e:R263}, puisque (en utilisant les mêmes notations) $D\subset H$ équivaut à $a\in H$.
+
+Soit $\varphi$ une forme linéaire non nulle telle que $H=\operatorname{Ker}\varphi$. Puisque $D$ est une droite vectorielle, il existe $a\in E\setminus\{0_E\}$ tel que $D=\operatorname{Vect}(a)$. Si $a$ appartenait à $H$, alors $D=\operatorname{Vect}(a)$ serait incluse dans $H$ ; donc $a\notin H$, c'est-à-dire $\varphi(a)\neq 0$. \etapeajoutee
+
+Soit $x\in H\cap D$. Il existe $\lambda\in\K$ tel que $x=\lambda a$, et $0=\varphi(x)=\lambda\varphi(a)$, donc $\lambda=0$ et $x=0_E$. \etapeajoutee
+
+Soit $x\in E$. Posons $\lambda=\dfrac{\varphi(x)}{\varphi(a)}$ et $h=x-\lambda a$. Alors $\varphi(h)=\varphi(x)-\lambda\varphi(a)=0$, donc $h\in H$ et $x=h+\lambda a\in H+D$. Ainsi $E=H\oplus D$. \etapeajoutee
+\finpreuve
+
+% [R270]
+\preuve{Théorème~\ref{e:R270}}{R270}
+\textbf{Première preuve.} Comme $\varphi\neq 0$, le sous-espace vectoriel $H=\operatorname{Ker}\varphi$ est un hyperplan et, si l'on prend $x_0\in E\setminus H$, alors $D=\operatorname{Vect}(x_0)$ est un supplémentaire de $H$ (voir~\ref{e:R263}).
+
+Puisque $x_0\notin\operatorname{Ker}\varphi$ et $\operatorname{Ker}\varphi=\operatorname{Ker}\psi$, on a aussi $\psi(x_0)\neq 0$. Posons alors $\lambda=\dfrac{\psi(x_0)}{\varphi(x_0)}\neq 0$. Par suite, les applications linéaires $\psi$ et $\lambda\varphi$ :
+\begin{itemize}
+\item coïncident sur $H$, puisque leurs restrictions à $H$ sont nulles ;
+\item coïncident sur $D$, par définition de $\lambda$ ; en effet, pour tout $x\in D$, il existe $\mu\in\K$ tel que $x=\mu x_0$ et l'on a :
+\[ \lambda\varphi(x)=\lambda\varphi(\mu x_0)=\mu\lambda\varphi(x_0)=\mu\psi(x_0)=\psi(\mu x_0)=\psi(x). \]
+\end{itemize}
+Par conséquent, les applications linéaires $\psi$ et $\lambda\varphi$, qui coïncident sur deux sous-espaces vectoriels supplémentaires de $E$, sont égales.
+
+% [R271]
+\textbf{Deuxième preuve.} Posons $H=\operatorname{Ker}\varphi=\operatorname{Ker}\psi$. Grâce au théorème~\ref{e:R263}, $E=H\oplus\operatorname{Vect}(a)$ pour un certain $a\in E$. La forme linéaire $\varphi(a)\psi-\psi(a)\varphi$ est alors nulle sur $H$ par définition de $\varphi$ et $\psi$, mais également nulle en $a$, donc nulle sur $E$ tout entier par linéarité. Or $\varphi(a)\neq 0$ (sans quoi $\varphi$ serait nulle sur $E$ tout entier), donc $\psi=\lambda\varphi$ avec $\lambda=\dfrac{\psi(a)}{\varphi(a)}$.
+\finpreuve
+
+% [R273]
+\preuve{Propriété~\ref{e:R273}}{R273}
+Supposons que $H$ soit un hyperplan de $E$, et soit $\varphi$ une forme linéaire non nulle telle que $H=\operatorname{Ker}\varphi$. Posons $a_i=\varphi(e_i)$ pour tout $i\in\intn{1}{n}$. Pour tout $x=\displaystyle\sum_{i=1}^n x_ie_i\in E$, on a par linéarité :
+\[ \varphi(x)=\sum_{i=1}^n x_i\varphi(e_i)=a_1x_1+\dots+a_nx_n, \]
+donc $x\in H$ si, et seulement si, $a_1x_1+\dots+a_nx_n=0$. De plus, les $a_i$ ne sont pas tous nuls, sinon $\varphi$ serait nulle sur la base, donc nulle (voir~\ref{e:R145}). \etapeajoutee
+
+Réciproquement, supposons $H$ décrit par l'équation $a_1x_1+\dots+a_nx_n=0$ avec $(a_1,\dots,a_n)\neq(0,\dots,0)$. La forme linéaire $\varphi=\displaystyle\sum_{i=1}^n a_ie_i^*$ vérifie $\varphi(e_i)=a_i$ pour tout $i\in\intn{1}{n}$, donc elle est non nulle, et $H=\operatorname{Ker}\varphi$ : $H$ est un hyperplan de $E$. \etapeajoutee
+\finpreuve

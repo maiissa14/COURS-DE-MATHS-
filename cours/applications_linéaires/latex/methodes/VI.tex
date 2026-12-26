@@ -1,0 +1,29 @@
+\partieannexe{VI}{Projecteurs et symétries}
+
+% [R204]
+\begin{methode}{Caractériser un projecteur}{R204}
+\seraccrocheA{VI.A.3}
+\Pour montrer qu'un endomorphisme $u\in\mathcal{L}(E)$ est un projecteur et déterminer ses éléments caractéristiques (base et direction) :
+\begin{enumerate}
+  \item Vérifier que $u\circ u = u$ : on prend un vecteur $x$ arbitraire dans $E$ et on montre que $u(u(x)) = u(x)$.
+  \item Déterminer le noyau $\operatorname{Ker} u$, puis l'image $\operatorname{Im} u = \operatorname{Ker}(u - \mathrm{Id}_E)$.
+  \item Conclure que $u$ est la projection de $E$ sur $\operatorname{Im} u$ parallèlement à $\operatorname{Ker} u$ (avec $\operatorname{Ker} u\oplus\operatorname{Im} u = E$).
+\end{enumerate}
+\end{methode}
+
+% [R226]
+\begin{methode}{Caractériser une symétrie}{R226}
+\seraccrocheA{VI.B.3}
+\Pour montrer qu'un endomorphisme $u\in\mathcal{L}(E)$ est une symétrie et déterminer ses éléments caractéristiques (base et direction) :
+\begin{enumerate}
+  \item Vérifier que $u\circ u = \mathrm{Id}_E$ : on prend un vecteur $x$ arbitraire dans $E$ et on montre que $u(u(x)) = x$.
+  \item Déterminer l'ensemble $F_1$ des vecteurs $x$ de $E$ tels que $u(x) = x$, puis l'ensemble $F_2$ des vecteurs $x$ de $E$ tels que $u(x) = -x$.
+  \item Conclure que $u$ est la symétrie de $E$ par rapport à $F_1$ parallèlement à $F_2$ (avec $F_1\oplus F_2 = E$).
+\end{enumerate}
+\end{methode}
+
+% [R227]
+\begin{methode}{Montrer que deux sous-espaces sont supplémentaires}{R227}
+\seraccrocheA{VI.B.3}
+\Pour montrer que deux sous-espaces vectoriels sont supplémentaires, il peut être efficace de montrer que ce sont le noyau et l'image d'un projecteur, ou bien les noyaux de $s - \mathrm{Id}_E$ et de $s + \mathrm{Id}_E$, où $s$ est une symétrie.
+\end{methode}

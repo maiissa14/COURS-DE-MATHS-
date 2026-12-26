@@ -1,0 +1,145 @@
+\partieannexe{VI}{Projecteurs et symétries}
+
+% [R200]
+\exemple{Projecteurs et symétries définis par leurs restrictions}{R200}
+La définition d'une application linéaire sur deux sous-espaces supplémentaires (résultat~\ref{e:R151}) permet de donner une caractérisation des projecteurs et des symétries (qui aurait pu en être la définition). En effet, étant donné $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$, le projecteur sur $F_1$ parallèlement à $F_2$ est l'unique endomorphisme $p$ de $E$ tel que
+\[\forall x\in F_1,\ p(x) = x \qquad\text{et}\qquad \forall x\in F_2,\ p(x) = 0_E,\]
+et la symétrie par rapport à $F_1$ parallèlement à $F_2$ est l'unique endomorphisme $s$ de $E$ tel que
+\[\forall x\in F_1,\ s(x) = x \qquad\text{et}\qquad \forall x\in F_2,\ s(x) = -x.\]
+
+% [R205]
+\exemple{Projection de $\R^3$ sur $\operatorname{Vect}((1,0,0))$}{R205}
+Dans $\R^3$, les sous-espaces vectoriels
+\[F_1 = \operatorname{Vect}((1,0,0)) \qquad\text{et}\qquad F_2 = \operatorname{Vect}((0,1,0),(0,0,1))\]
+sont supplémentaires et tout vecteur $(x,y,z)\in\R^3$ s'écrit de manière unique
+\[(x,y,z) = \underbrace{(x,0,0)}_{\in F_1} + \underbrace{(0,y,z)}_{\in F_2}.\]
+Ainsi, la projection sur $F_1$ parallèlement à $F_2$ est l'application
+\[\begin{array}{rcl}\R^3 & \longrightarrow & \R^3\\ (x,y,z) & \longmapsto & (x,0,0).\end{array}\]
+
+% [R206]
+\exemple{Partie réelle et partie imaginaire}{R206}
+Dans le $\R$-espace vectoriel $\C$, les applications
+\[\begin{array}{rcl}\C & \longrightarrow & \C\\ z & \longmapsto & \operatorname{Re} z\end{array} \qquad\text{et}\qquad \begin{array}{rcl}\C & \longrightarrow & \C\\ z & \longmapsto & i\operatorname{Im} z\end{array}\]
+sont respectivement la projection sur le sous-espace $\R$ parallèlement au sous-espace $i\R$ et la projection sur le sous-espace $i\R$ parallèlement au sous-espace $\R$. Ces deux projecteurs sont associés.
+
+% [R207]
+\exemple{Projections sur les fonctions paires et sur les fonctions impaires}{R207}
+Dans $E = \R^{\R}$, l'ensemble $\mathcal{P}$ des fonctions paires et l'ensemble $\mathcal{I}$ des fonctions impaires sont deux sous-espaces vectoriels supplémentaires. Alors la projection $p$ sur $\mathcal{P}$ parallèlement à $\mathcal{I}$ et la projection $q$ sur $\mathcal{I}$ parallèlement à $\mathcal{P}$ sont respectivement données par
+\[\begin{array}{rrcl} p : & E & \longrightarrow & E\\ & f & \longmapsto & \Big(x\mapsto\dfrac{f(x) + f(-x)}{2}\Big)\end{array} \qquad\text{et}\qquad \begin{array}{rrcl} q : & E & \longrightarrow & E\\ & f & \longmapsto & \Big(x\mapsto\dfrac{f(x) - f(-x)}{2}\Big).\end{array}\]
+
+% [R208]
+\exemple{Projection sur le plan $x+y+z=0$ parallèlement à $\operatorname{Vect}((1,1,1))$}{R208}
+Soient $F_1 = \{(x,y,z)\in\R^3 \mid x + y + z = 0\}$ et $F_2 = \operatorname{Vect}((1,1,1))$. La projection de $\R^3$ sur $F_1$ parallèlement à $F_2$ est l'application linéaire
+\[(x,y,z)\longmapsto\Big(\frac{2x - y - z}{3},\ \frac{-x + 2y - z}{3},\ \frac{-x - y + 2z}{3}\Big).\]
+
+Montrons d'abord que $F_1$ et $F_2$ sont supplémentaires dans $\R^3$, le reste en découlera. Soit $(x,y,z)\in\R^3$. Pour tous $(a,b,c)\in\R^3$ et $\lambda\in\R$ :
+\[\begin{aligned}
+\begin{cases}(x,y,z) = (a,b,c) + \lambda(1,1,1)\\ (a,b,c)\in F_1\end{cases}
+&\iff \begin{cases} a + \lambda = x\\ b + \lambda = y\\ c + \lambda = z\\ a + b + c = 0\end{cases}\\
+&\iff \begin{cases} a + \lambda = x\\ b + \lambda = y\\ c + \lambda = z\\ \lambda = \dfrac{x + y + z}{3} \qquad L_4\leftarrow\dfrac13(L_1 + L_2 + L_3 - L_4)\end{cases}\\
+&\iff (a,b,c) = \Big(\frac{2x - y - z}{3},\ \frac{-x + 2y - z}{3},\ \frac{-x - y + 2z}{3}\Big) \text{ et } \lambda = \frac{x + y + z}{3}.
+\end{aligned}\]
+La supplémentarité de $F_1$ et $F_2$ dans $\R^3$ est ainsi démontrée, et comme le projeté de $(x,y,z)$ sur $F_1$ parallèlement à $F_2$ est par définition le vecteur $(a,b,c)$, la projection cherchée est bien l'application annoncée.
+
+% [R209]
+\exemple{Projection sur le plan $x-y-z=0$}{R209}
+Les sous-espaces vectoriels $F_1$ et $F_2$ de $\R^3$ définis par
+\[F_1 = \{(x,y,z)\in\R^3 \mid x - y - z = 0\} \qquad\text{et}\qquad F_2 = \{(x,y,z)\in\R^3 \mid y = z = 0\}\]
+sont supplémentaires dans $\R^3$ : $\R^3 = F_1\oplus F_2$. La décomposition s'écrit
+\[(x,y,z) = (y + z,\,y,\,z) + (x - y - z,\,0,\,0).\]
+Si $p$ est la projection sur $F_1$ parallèlement à $F_2$, alors on a $p(x,y,z) = (y + z, y, z)$.
+
+% [R210]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p38-1.jpg}\end{center}
+\begin{center}\textit{Projection sur un plan de $\R^3$ parallèlement à une droite (le plan $F$ et la droite $G$ du dessin sont $F_1$ et $F_2$).}\end{center}
+
+% [R211]
+\exemple{Un projecteur de $\R[X]$ sur $\R_2[X]$}{R211}
+Pour tout $P = \sum_{k=0}^{+\infty} a_kX^k\in\R[X]$, on pose $p(P) = a_2X^2 + a_1X + a_0$. L'application $p$ ainsi définie est le projecteur de $\R[X]$ sur $\R_2[X]$ de direction $X^3\R[X]$. Par exemple : $p(X^4 - 4X^3 + X^2 + 1) = X^2 + 1$.
+
+En effet, d'après le théorème de la division euclidienne par $X^3$, on a $\R[X] = X^3\R[X]\oplus\R_2[X]$, donc $p$ est l'unique endomorphisme de $\R[X]$ pour lequel $p_{\vert\R_2[X]} = \mathrm{Id}_{\R_2[X]}$ et $p_{\vert X^3\R[X]} = 0_{\mathcal{L}(X^3\R[X],\R[X])}$. À ce titre, c'est un projecteur.
+
+% [R212]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p18-1.jpg}\end{center}
+\begin{center}\textit{Le polynôme $2X^3 + X^2 - 4$ est projeté sur $X^2 - 4$.}\end{center}
+
+% [R211]
+Les points fixes de $p$ sont exactement les polynômes de degré au plus $2$, donc $\operatorname{Im} p = \R_2[X]$. Enfin, $\operatorname{Ker} p$ est constitué des polynômes dont les trois premiers coefficients sont nuls, c'est-à-dire qu'on peut factoriser par $X^3$, donc $\operatorname{Ker} p = X^3\R[X]$.
+
+% [R213]
+\exemple{Reste dans la division euclidienne}{R213}
+Soit $Q\in\K[X]$ un polynôme non nul. On définit l'application $u$ qui à tout polynôme $P$ associe le polynôme $u(P)$ égal au reste dans la division euclidienne de $P$ par le polynôme $Q$. Montrons que $u$ est un endomorphisme de $\K[X]$ et caractérisons-le.
+
+L'application $u$ est bien définie de $\K[X]$ dans lui-même. Montrons qu'elle est linéaire. Soient $P_1$ et $P_2$ deux polynômes de $\K[X]$ et $\lambda$ un scalaire. On peut écrire les divisions euclidiennes
+\[P_1 = R_1Q + u(P_1) \qquad\text{et}\qquad P_2 = R_2Q + u(P_2),\]
+avec deux polynômes $R_1$ et $R_2$. On en déduit
+\[P_1 + \lambda P_2 = (R_1 + \lambda R_2)Q + \big(u(P_1) + \lambda u(P_2)\big).\]
+Le polynôme $u(P_1) + \lambda u(P_2)$ est de degré strictement inférieur à celui de $Q$. L'écriture précédente est exactement la division euclidienne du polynôme $P_1 + \lambda P_2$ par $Q$. Le reste est égal par définition à $u(P_1 + \lambda P_2)$, d'où $u(P_1 + \lambda P_2) = u(P_1) + \lambda u(P_2)$ : l'application $u$ est linéaire.
+
+Pour tout polynôme $P\in\K[X]$, on a $\deg(u(P)) < \deg Q$, et donc $u(u(P)) = u(P)$, car le quotient de $u(P)$ par $Q$ est nul. L'application $u$ est un projecteur.
+
+Déterminons le noyau et l'image du projecteur $u$.
+\begin{itemize}
+  \item Soit $P\in\operatorname{Ker} u$. Alors $u(P) = 0$, ce qui signifie que le reste dans la division euclidienne de $P$ par $Q$ est nul : le polynôme $P$ est multiple de $Q$. Réciproquement, si $Q$ divise $P$, alors $u(P) = 0$ et $P$ appartient à $\operatorname{Ker} u$. Finalement, le noyau de $u$ est formé exactement des multiples de $Q$ : $\operatorname{Ker} u = Q\cdot\K[X]$.
+  \item L'image $\operatorname{Im} u$ est formée des polynômes de degré strictement inférieur à $\deg Q$ : cet espace est noté $\K_{\deg Q - 1}[X]$. Si $Q$ est constant, l'image est $\{0\}$. \etapeajoutee
+\end{itemize}
+En conclusion, l'application $u$ est le projecteur de $\K[X]$ sur $\K_{\deg Q - 1}[X]$ (sur $\{0\}$ si $Q$ est constant) parallèlement à $Q\cdot\K[X]$.
+
+% [R228]
+\exemple{Symétrie de $\R^3$ par rapport à $\operatorname{Vect}((1,0,0))$}{R228}
+Dans $\R^3$, la symétrie par rapport à $F_1 = \operatorname{Vect}((1,0,0))$ parallèlement à $F_2 = \operatorname{Vect}((0,1,0),(0,0,1))$ est l'application
+\[\begin{array}{rcl}\R^3 & \longrightarrow & \R^3\\ (x,y,z) & \longmapsto & (x,-y,-z).\end{array}\]
+
+% [R229]
+\exemple{Conjugaison dans $\C$}{R229}
+Dans le $\R$-espace vectoriel $\C$, la conjugaison est la symétrie par rapport à $\R$ parallèlement à $i\R$.
+
+% [R230]
+\exemple{La symétrie $f\mapsto(x\mapsto f(-x))$}{R230}
+L'application $s$ qui associe à toute fonction $f : \R\to\R$ la fonction $x\mapsto f(-x)$ est une symétrie de $\R^{\R}$, en l'occurrence par rapport à l'ensemble $\mathcal{P}$ des fonctions paires parallèlement à l'ensemble $\mathcal{I}$ des fonctions impaires. En particulier :
+\[\R^{\R} = \mathcal{P}\oplus\mathcal{I}.\]
+En effet, la linéarité de $s$ est claire, de même que la relation $s^2 = \mathrm{Id}_{\R^{\R}}$, donc $s$ est une symétrie, et les égalités $\operatorname{Ker}(s - \mathrm{Id}_{\R^{\R}}) = \mathcal{P}$ et $\operatorname{Ker}(s + \mathrm{Id}_{\R^{\R}}) = \mathcal{I}$ découlent aisément de la définition de $s$.
+
+% [R231]
+\exemple{Échange des coordonnées dans $\K^2$}{R231}
+L'endomorphisme
+\[\begin{array}{rrcl} s : & \K^2 & \longrightarrow & \K^2\\ & (x,y) & \longmapsto & (y,x)\end{array}\]
+vérifie $s\circ s = \mathrm{Id}_{\K^2}$, donc $s$ est une symétrie de $\K^2$.
+
+De plus, $s(x,y) = (x,y)$ si, et seulement si, $y = x$, et $s(x,y) = -(x,y)$ si, et seulement si, $y = -x$. Ainsi
+\[\operatorname{Ker}(s - \mathrm{Id}_{\K^2}) = \operatorname{Vect}((1,1)) \qquad\text{et}\qquad \operatorname{Ker}(s + \mathrm{Id}_{\K^2}) = \operatorname{Vect}((1,-1)) :\]
+$s$ est la symétrie par rapport à $\operatorname{Vect}((1,1))$ parallèlement à $\operatorname{Vect}((1,-1))$. \etapeajoutee
+
+% [R232]
+\exemple{La transposition}{R232}
+La transposition
+\[\begin{array}{rrcl} \tau : & \mathcal{M}_n(\K) & \longrightarrow & \mathcal{M}_n(\K)\\ & M & \longmapsto & M^{\mathsf{T}}\end{array}\]
+est linéaire et vérifie $\tau\circ\tau = \mathrm{Id}_{\mathcal{M}_n(\K)}$, donc $\tau$ est une symétrie de $\mathcal{M}_n(\K)$. De plus, on a :
+\begin{itemize}
+  \item $\operatorname{Ker}(\tau - \mathrm{Id}_{\mathcal{M}_n(\K)}) = \{M\in\mathcal{M}_n(\K) : M^{\mathsf{T}} = M\} = \mathcal{S}_n(\K)$ ;
+  \item $\operatorname{Ker}(\tau + \mathrm{Id}_{\mathcal{M}_n(\K)}) = \{M\in\mathcal{M}_n(\K) : M^{\mathsf{T}} = -M\} = \mathcal{A}_n(\K)$.
+\end{itemize}
+On retrouve ainsi que $\mathcal{S}_n(\K)$ et $\mathcal{A}_n(\K)$ sont supplémentaires dans $\mathcal{M}_n(\K)$.
+
+% [R233]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p19-1.jpg}\end{center}
+\begin{center}\textit{La transposition envoie $M = S + A$ sur $S - A$.}\end{center}
+
+% [R237]
+\exemple{Polynômes annulateurs des projecteurs et des symétries}{R237}
+Les projecteurs sont annulés par $X^2 - X = X(X-1)$ et les symétries par $X^2 - 1 = (X-1)(X+1)$. Cette factorisation fait étrangement écho aux décompositions $E = \operatorname{Ker} p\oplus\operatorname{Ker}(p - \mathrm{Id}_E)$ et $E = \operatorname{Ker}(s - \mathrm{Id}_E)\oplus\operatorname{Ker}(s + \mathrm{Id}_E)$. Ce n'est pas un hasard : le lemme de décomposition des noyaux offre un cadre général à ce type de résultat.
+
+% [R240]
+\exemple{L'équation $y''-3y'+2y=0$ par le lemme des noyaux (hors programme PTSI et PT)}{R240}
+Intéressons-nous à l'équation différentielle $y'' - 3y' + 2y = 0$, d'inconnue $y : \R\to\R$ deux fois dérivable. La relation $y'' = 3y' - 2y$ montre que toute solution est mieux que deux fois dérivable. En effet, si $y$ est solution, $3y' - 2y$ est dérivable, donc $y'' = 3y' - 2y$ aussi, donc $y$ est trois fois dérivable, donc $3y' - 2y$ est deux fois dérivable, donc $y'' = 3y' - 2y$ aussi, donc $y$ est quatre fois dérivable\dots{} Par récurrence, $y$ est de classe $\mathcal{C}^{\infty}$ sur $\R$.
+
+Notons à présent $E$ le $\R$-espace vectoriel $\mathcal{C}^{\infty}(\R,\R)$ et $D$ l'endomorphisme $y\mapsto y'$ de $E$. L'application $y\mapsto y'' - 3y' + 2y$ n'est alors rien d'autre qu'un polynôme en $D$, à savoir
+\[D^2 - 3D + 2\,\mathrm{Id}_E = (D - \mathrm{Id}_E)\circ(D - 2\,\mathrm{Id}_E),\]
+et son noyau est l'ensemble des solutions de l'équation différentielle étudiée. Les polynômes $X - 1$ et $X - 2$ étant premiers entre eux, le lemme de décomposition des noyaux (lemme~\ref{e:R238}) montre que
+\[\operatorname{Ker}(D^2 - 3D + 2\,\mathrm{Id}_E) = \operatorname{Ker}(D - \mathrm{Id}_E)\oplus\operatorname{Ker}(D - 2\,\mathrm{Id}_E),\]
+c'est-à-dire que
+\[\{y\in E \mid y'' - 3y' + 2y = 0\} = \{y\in E \mid y' - y = 0\}\oplus\{y\in E \mid y' - 2y = 0\}.\]
+En d'autres termes, pour résoudre l'équation différentielle $y'' - 3y' + 2y = 0$ d'ordre $2$, il suffit de savoir résoudre deux équations différentielles d'ordre $1$, en l'occurrence $y' - y = 0$ et $y' - 2y = 0$. Or on sait que
+\[\operatorname{Ker}(D - \mathrm{Id}_E) = \operatorname{Vect}(x\mapsto\mathrm{e}^{x}), \qquad \operatorname{Ker}(D - 2\,\mathrm{Id}_E) = \operatorname{Vect}(x\mapsto\mathrm{e}^{2x}),\]
+et donc
+\[\operatorname{Ker}(D^2 - 3D + 2\,\mathrm{Id}_E) = \operatorname{Vect}(x\mapsto\mathrm{e}^{x},\ x\mapsto\mathrm{e}^{2x}).\]

@@ -1,0 +1,98 @@
+\partieannexe{I}{Applications linéaires : définition et exemples}
+
+\preuve{Proposition~\ref{e:R5}}{R5}
+% [R5]
+\textbf{Première preuve} (image de $0_E$). Par définition, si $u$ est une application linéaire de $E$ dans $F$, on a :
+\[
+u(0_E)=u(0_E+0_E)=u(0_E)+u(0_E)=2u(0_E),
+\]
+donc $u(0_E)=0_F$.
+
+% [R6]
+\textbf{Deuxième preuve.} Il suffit d'appliquer la définition de la linéarité avec $\lambda=0$, puis avec $\lambda=-1$.
+\finpreuve
+
+% [R8]
+\preuve{Propriété~\ref{e:R8}}{R8}
+On raisonne par récurrence sur $n\in\N^*$.
+
+Pour $n=1$ : pour tous $x_1\in E$ et $\lambda_1\in\K$, $u(\lambda_1x_1)=\lambda_1u(x_1)$ par définition.
+
+Supposons la propriété vraie au rang $n$. Soient $(x_1,\dots,x_{n+1})\in E^{n+1}$ et $(\lambda_1,\dots,\lambda_{n+1})\in\K^{n+1}$. Alors
+\[
+\begin{aligned}
+u\left(\sum_{i=1}^{n+1}\lambda_ix_i\right)
+&=u\left(\sum_{i=1}^{n}\lambda_ix_i+\lambda_{n+1}x_{n+1}\right)
+=u\left(\sum_{i=1}^{n}\lambda_ix_i\right)+u(\lambda_{n+1}x_{n+1})\\
+&=\sum_{i=1}^{n}\lambda_iu(x_i)+\lambda_{n+1}u(x_{n+1})
+=\sum_{i=1}^{n+1}\lambda_iu(x_i).
+\end{aligned}
+\]
+La propriété est donc vraie au rang $n+1$. \etapeajoutee
+\finpreuve
+
+% [R9]
+\preuve{Propriété~\ref{e:R9}}{R9}
+S'il est vrai que $u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)$ pour tous $x,y\in E$ et $\lambda,\mu\in\K$ (proposition~\ref{e:R12}), c'est a fortiori vrai pour tous $x,y\in E'$.
+\finpreuve
+
+\preuve{Proposition~\ref{e:R10}}{R10}
+% [R10]
+\textbf{Première preuve.}
+
+Sens direct : il est immédiat. En effet, si $u$ est linéaire, alors, pour tous $x,y\in E$ et $\lambda\in\K$, $u(\lambda x+y)=u(\lambda x)+u(y)=\lambda u(x)+u(y)$. \etapeajoutee
+
+Sens réciproque : supposons que
+\[
+\forall(x,y)\in E^2,\ \forall\lambda\in\K,\quad u(\lambda x+y)=\lambda u(x)+u(y).
+\]
+\begin{itemize}
+\item En prenant le scalaire $\lambda=1$, on obtient : $\forall(x,y)\in E^2$, $u(x+y)=u(x)+u(y)$.
+\item De plus, pour $x\in E$ et $\lambda\in\K$, on a :
+\[
+u(\lambda x)=u\bigl((\lambda-1)x+x\bigr)=(\lambda-1)u(x)+u(x)=\lambda u(x).
+\]
+\end{itemize}
+Ainsi, $u$ est linéaire.
+
+% [R11]
+\textbf{Deuxième preuve} (sens réciproque). En prenant $\lambda=1$ et $x=y=0_E$, on obtient $u(0_E)=u(0_E)+u(0_E)$, donc $u(0_E)=0_F$. \etapeajoutee
+
+Alors, pour tous $x\in E$ et $\lambda\in\K$ :
+\[
+u(\lambda x)=u(\lambda x+0_E)=\lambda u(x)+u(0_E)=\lambda u(x)+0_F=\lambda u(x).
+\]
+Donc, pour tous $x,y\in E$ et $\lambda,\mu\in\K$ :
+\[
+u(\lambda x+\mu y)=u(\lambda x)+u(\mu y)=\lambda u(x)+\mu u(y).
+\]
+\finpreuve
+
+% [R12]
+\preuve{Proposition~\ref{e:R12}}{R12}
+\begin{itemize}
+\item Soit $u$ une application linéaire de $E$ dans $F$. Soient $x,y\in E$ et $\lambda,\mu\in\K$. En utilisant les deux conditions de la définition, on a
+\[
+u(\lambda x+\mu y)=u(\lambda x)+u(\mu y)=\lambda u(x)+\mu u(y).
+\]
+\item Montrons la réciproque. Soit $u:E\to F$ une application telle que $u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)$ pour tous $x,y\in E$ et $\lambda,\mu\in\K$. Alors, d'une part $u(x+y)=u(x)+u(y)$ (en considérant le cas particulier où $\lambda=\mu=1$), et d'autre part $u(\lambda x)=\lambda u(x)$ (cas particulier où $\mu=0$).
+\end{itemize}
+\finpreuve
+
+% [R22]
+\preuve{Propriété~\ref{e:R22}}{R22}
+\begin{itemize}
+\item Supposons que $u$ soit donnée par les formules de l'énoncé. Soient $x=(x_1,\dots,x_p)$ et $x'=(x'_1,\dots,x'_p)$ dans $\R^p$ et $\lambda\in\R$. Pour tout $i\in\intn{1}{n}$,
+\[
+\sum_{j=1}^{p}a_{ij}(x_j+x'_j)=\sum_{j=1}^{p}a_{ij}x_j+\sum_{j=1}^{p}a_{ij}x'_j
+\quad\text{et}\quad
+\sum_{j=1}^{p}a_{ij}(\lambda x_j)=\lambda\sum_{j=1}^{p}a_{ij}x_j.
+\]
+Donc $u(x+x')=u(x)+u(x')$ et $u(\lambda x)=\lambda u(x)$ : l'application $u$ est linéaire.
+\item Réciproquement, supposons $u$ linéaire. Notons $(e_1,\dots,e_p)$ la base canonique de $\R^p$ et, pour tout $j\in\intn{1}{p}$, $u(e_j)=(a_{1j},\dots,a_{nj})$. Soit $x=(x_1,\dots,x_p)\in\R^p$. Alors $x=\sum_{j=1}^{p}x_je_j$, donc, d'après la propriété~\ref{e:R8},
+\[
+u(x)=\sum_{j=1}^{p}x_ju(e_j)=\left(\sum_{j=1}^{p}a_{1j}x_j,\dots,\sum_{j=1}^{p}a_{nj}x_j\right).
+\]
+\end{itemize}
+\etapeajoutee
+\finpreuve

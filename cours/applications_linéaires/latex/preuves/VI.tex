@@ -1,0 +1,191 @@
+\partieannexe{VI}{Projecteurs et symétries}
+
+% [R194]
+\preuve{Proposition~\ref{e:R194}}{R194}
+% [R194]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Soient $(x,y)\in E^2$ et $\lambda\in\K$. Écrivons $x = x_1 + x_2$ et $y = y_1 + y_2$ avec $\big((x_1,x_2),(y_1,y_2)\big)\in(F_1\times F_2)^2$. On a alors
+\[\lambda x + y = \underbrace{\lambda x_1 + y_1}_{\in F_1} + \underbrace{\lambda x_2 + y_2}_{\in F_2},\]
+donc
+\[p(\lambda x + y) = \lambda x_1 + y_1 = \lambda p(x) + p(y),\]
+et ainsi $p$ est linéaire.
+\item Soit $x\in F_1$. Alors la décomposition $x = x + 0_E$ avec $(x,0_E)\in F_1\times F_2$ montre que $x = p(x)$ ; on en déduit $F_1\subset\{x\in E : p(x) = x\}$.
+
+L'inclusion $\{x\in E : p(x) = x\}\subset\operatorname{Im} p$ étant évidente, on a $F_1\subset\operatorname{Im} p$.
+
+Or, par définition, on a $\operatorname{Im} p\subset F_1$, donc
+\[F_1 = \operatorname{Im} p = \{x\in E : p(x) = x\}.\]
+Remarquons enfin que, pour $x\in E$, on a
+\[x\in\operatorname{Ker}(p - \mathrm{Id}_E) \iff (p - \mathrm{Id}_E)(x) = 0_E \iff p(x) - x = 0_E \iff p(x) = x,\]
+donc $\operatorname{Ker}(p - \mathrm{Id}_E) = \{x\in E : p(x) = x\}$.
+\item Soit $x\in F_2$ ; on a $x = 0_E + x$ avec $(0_E,x)\in F_1\times F_2$, donc $p(x) = 0_E$, et ainsi $x\in\operatorname{Ker} p$. Réciproquement, soit $x\in\operatorname{Ker} p$. Écrivons $x = x_1 + x_2$ avec $(x_1,x_2)\in F_1\times F_2$. On a $p(x) = 0_E$ ; or $p(x) = x_1$, donc $x_1 = 0_E$, et ainsi $x = x_2$, ce qui montre $x\in F_2$. Par suite, on a prouvé $F_2 = \operatorname{Ker} p$.
+\end{itemize}
+
+% [R195]
+\textbf{Deuxième preuve.} Par construction, $p$ est l'unique endomorphisme de $E$ pour lequel $p_{\vert F_1} = \mathrm{Id}_{F_1}$ et $p_{\vert F_2} = 0_{\mathcal{L}(F_2,E)}$.
+
+Par définition de $p$, on a
+\[\operatorname{Im} p\subset F_1\subset\{x\in E : p(x) = x\}\subset\operatorname{Im} p,\]
+donc les trois ensembles mentionnés sont égaux ; et $\{x\in E : p(x) = x\} = \operatorname{Ker}(p - \mathrm{Id}_E)$.
+
+Montrons que $F_2 = \operatorname{Ker} p$. Pour $x = x_1 + x_2\in E$ avec $x_1\in F_1$ et $x_2\in F_2$, on a $p(x) = x_1$, donc
+\[p(x) = 0_E \iff x_1 = 0_E \iff x = x_2 \iff x\in F_2.\]
+\etapeajoutee
+\finpreuve
+
+% [R196]
+\preuve{Propriété~\ref{e:R196}}{R196}
+On note $p$ le projecteur sur $F_1$ parallèlement à $F_2$. Il s'agit de montrer que, pour tout $x\in E$, $p(p(x)) = p(x)$.
+
+% [R196]
+\textbf{Première preuve.} Remarquons que si $x_1\in F_1$, alors $p(x_1) = x_1$ (car $x_1 = x_1 + 0_E$ avec $x_1\in F_1$ et $0_E\in F_2$). Maintenant, pour $x\in E$, on a $x = x_1 + x_2$ avec $x_1\in F_1$ et $x_2\in F_2$. Par définition, $p(x) = x_1$. Mais alors $p(p(x)) = p(x_1) = x_1$. Bilan : $p\circ p(x) = x_1 = p(x)$. Donc $p\circ p = p$.
+
+% [R196]
+\textbf{Deuxième preuve.} Soit $x = x_1 + x_2\in E$ avec $x_1\in F_1$ et $x_2\in F_2$. Aussitôt, $p(x) = x_1 = x_1 + 0_E$ avec $x_1\in F_1$ et $0_E\in F_2$, donc
+\[p^2(x) = p(p(x)) = x_1 = p(x).\]
+\finpreuve
+
+% [R197]
+\preuve{Propriété~\ref{e:R197}}{R197}
+Soit $x\in E$, que l'on écrit $x = x_1 + x_2$ avec $(x_1,x_2)\in F_1\times F_2$. On a
+\[q(x) = x - p(x) = x - x_1 = x_2.\]
+Comme $E = F_2\oplus F_1$ et $x = x_2 + x_1$, l'application $q$ est donc le projecteur sur $F_2$ parallèlement à $F_1$.
+
+D'après la proposition~\ref{e:R194} appliquée à $p$, on a $F_1 = \operatorname{Im} p$ et $F_2 = \operatorname{Ker} p$ ; appliquée à $q$, elle donne $F_2 = \operatorname{Im} q$ et $F_1 = \operatorname{Ker} q$. \etapeajoutee
+\finpreuve
+
+% [R198]
+\preuve{Propriété~\ref{e:R198}}{R198}
+Soit $x = x_1 + x_2\in E$ avec $(x_1,x_2)\in F_1\times F_2$. On a $p(x) = x_1$ et $q(x) = x_2$.
+\begin{itemize}
+  \item $p(x) + q(x) = x_1 + x_2 = x$, donc $p + q = \mathrm{Id}_E$.
+  \item Comme $q(x) = x_2\in F_2 = \operatorname{Ker} p$, on a $p(q(x)) = 0_E$.
+  \item Comme $p(x) = x_1\in F_1 = \operatorname{Ker} q$, on a $q(p(x)) = 0_E$.
+\end{itemize}
+Ainsi $p\circ q = q\circ p = 0_{\mathcal{L}(E)}$. \etapeajoutee
+\finpreuve
+
+% [R201]
+\preuve{Théorème~\ref{e:R201}}{R201}
+% [R201]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Supposons que $p$ soit un projecteur. On a prouvé (proposition~\ref{e:R194}) que $p$ était linéaire. De plus, pour $x\in E$, on a $p(x)\in\operatorname{Im} p = \{y\in E : p(y) = y\}$, donc $p(p(x)) = p(x)$, et ainsi $p\circ p = p$.
+\item Supposons que $p$ soit linéaire et vérifie $p\circ p = p$.
+\begin{itemize}
+  \item Les ensembles $\operatorname{Im} p$ et $\operatorname{Ker} p$ sont des sous-espaces vectoriels de $E$.
+  \item Soit $y\in\operatorname{Ker} p\cap\operatorname{Im} p$. Comme $y\in\operatorname{Im} p$, il existe $x\in E$ tel que $y = p(x)$. De plus, comme $p\circ p = p$ et $y\in\operatorname{Ker} p$, on a
+  \[y = p(x) = (p\circ p)(x) = p(y) = 0_E,\]
+  donc $\operatorname{Ker} p\cap\operatorname{Im} p = \{0_E\}$.
+  \item Soit $x\in E$. On a alors
+  \[x = p(x) + \big(x - p(x)\big). \qquad (\ast)\]
+  Or $p(x)\in\operatorname{Im} p$ et l'on a $p\big(x - p(x)\big) = p(x) - (p\circ p)(x) = 0_E$, donc $x - p(x)\in\operatorname{Ker} p$. Ainsi, on a $x\in\operatorname{Im} p + \operatorname{Ker} p$, donc $E = \operatorname{Im} p + \operatorname{Ker} p$.
+\end{itemize}
+On en déduit que $E = \operatorname{Im} p\oplus\operatorname{Ker} p$, et la relation $(\ast)$ montre alors que l'application $x\mapsto p(x)$ est la projection sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$. Donc $p$ est un projecteur.
+\end{itemize}
+
+% [R202]
+\textbf{Deuxième preuve.} Nous n'avons plus qu'une implication à prouver. Faisons l'hypothèse que $p$ est linéaire et que $p^2 = p$, et montrons d'abord par analyse-synthèse que $E = \operatorname{Im} p\oplus\operatorname{Ker} p$. Soit $x\in E$.
+\begin{itemize}
+  \item \textit{Analyse.} Soient $x_1\in\operatorname{Im} p$ et $x_2\in\operatorname{Ker} p$ pour lesquels $x = x_1 + x_2$. Aussitôt, $p(x_2) = 0_E$ et $x_1 = p(t)$ pour un certain $t\in E$, donc $p(x) = p(x_1)$ par linéarité, puis $x_1 = p(t) = p^2(t) = p(x_1) = p(x)$, et enfin $x_2 = x - x_1 = x - p(x)$.
+  \item \textit{Synthèse.} Posons $x_1 = p(x)$ et $x_2 = x - p(x)$. Clairement, $x = x_1 + x_2$ et $x_1\in\operatorname{Im} p$. En outre, $x - p(x)\in\operatorname{Ker} p$, car $p\big(x - p(x)\big) = p(x) - p^2(x) = p(x) - p(x) = 0_E$.
+\end{itemize}
+Conclusion : $E = \operatorname{Im} p\oplus\operatorname{Ker} p$, et la décomposition de $x$ cherchée est $x = p(x) + \big(x - p(x)\big)$ ; donc, en effet, $p(x)$ est le projeté de $x$ sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$ par définition des projections.
+\finpreuve
+
+% [R216]
+\preuve{Propriété~\ref{e:R216}}{R216}
+Pour $x = x_1 + x_2\in E$ avec $(x_1,x_2)\in F_1\times F_2$, on a
+\[x_1 - x_2 = 2x_1 - (x_1 + x_2) = 2p(x) - x.\]
+Ainsi, une application $s : E\to E$ est la symétrie par rapport à $F_1$ parallèlement à $F_2$ si, et seulement si, $s = 2p - \mathrm{Id}_E$, ce qui s'écrit aussi $p = \frac12(s + \mathrm{Id}_E)$.
+\finpreuve
+
+% [R220]
+\preuve{Proposition~\ref{e:R220}}{R220}
+% [R220]
+\textbf{Première preuve.} Notons $p$ le projecteur sur $F_1$ parallèlement à $F_2$. D'après la propriété~\ref{e:R216}, on a $s = 2p - \mathrm{Id}_E$. Par conséquent :
+\begin{itemize}
+  \item $s$ est linéaire en tant que combinaison linéaire d'applications linéaires ;
+  \item on a $p = \frac12(s + \mathrm{Id}_E)$, et ainsi, en utilisant la proposition~\ref{e:R194} :
+  \[F_1 = \operatorname{Ker}(p - \mathrm{Id}_E) = \operatorname{Ker}\Big(\frac12(s - \mathrm{Id}_E)\Big) = \operatorname{Ker}(s - \mathrm{Id}_E)\,;\]
+  \item de même :
+  \[F_2 = \operatorname{Ker} p = \operatorname{Ker}\Big(\frac12(s + \mathrm{Id}_E)\Big) = \operatorname{Ker}(s + \mathrm{Id}_E).\]
+\end{itemize}
+
+% [R221]
+\textbf{Deuxième preuve.} Par construction, $s$ est l'unique endomorphisme de $E$ pour lequel $s_{\vert F_1} = \mathrm{Id}_{F_1}$ et $s_{\vert F_2} = -\mathrm{Id}_{F_2}$.
+
+Soit $x = x_1 + x_2\in E$ avec $(x_1,x_2)\in F_1\times F_2$, de sorte que $s(x) = x_1 - x_2$. Alors
+\[s(x) = x \iff x_1 - x_2 = x_1 + x_2 \iff x_2 = 0_E \iff x\in F_1,\]
+\[s(x) = -x \iff x_1 - x_2 = -x_1 - x_2 \iff x_1 = 0_E \iff x\in F_2.\]
+Ainsi $F_1 = \operatorname{Ker}(s - \mathrm{Id}_E)$ et $F_2 = \operatorname{Ker}(s + \mathrm{Id}_E)$. Enfin, comme $x_1\in F_1$ et $-x_2\in F_2$,
+\[s(s(x)) = s\big(x_1 + (-x_2)\big) = x_1 + x_2 = x,\]
+donc $s^2 = \mathrm{Id}_E$ : $s$ est un automorphisme de $E$ et $s^{-1} = s$. \etapeajoutee
+\finpreuve
+
+% [R222]
+\preuve{Corollaire~\ref{e:R222}}{R222}
+Immédiat, puisqu'une symétrie est linéaire et que l'on a $s\circ s = \mathrm{Id}_E$ (théorème~\ref{e:R223}).
+\finpreuve
+
+% [R223]
+\preuve{Théorème~\ref{e:R223}}{R223}
+% [R223]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Supposons que $s$ soit une symétrie. On a déjà prouvé que $s$ était linéaire (proposition~\ref{e:R220}). Montrons que l'on a $s\circ s = \mathrm{Id}_E$. Pour cela, considérons l'application $p = \frac12(s + \mathrm{Id}_E)$. D'après la propriété~\ref{e:R216}, $p$ est un projecteur, donc $p\circ p = p$, et ainsi
+\[s\circ s = (2p - \mathrm{Id}_E)\circ(2p - \mathrm{Id}_E) = 4(p\circ p) - 4p + \mathrm{Id}_E = \mathrm{Id}_E.\]
+\item Réciproquement, supposons que $s$ soit linéaire et vérifie $s\circ s = \mathrm{Id}_E$. Posons $p = \frac12(s + \mathrm{Id}_E)$. Alors $p$ est une application linéaire en tant que combinaison linéaire d'applications linéaires. De plus, on a
+\[p\circ p = \frac12(s + \mathrm{Id}_E)\circ\frac12(s + \mathrm{Id}_E) = \frac14(s\circ s + 2s + \mathrm{Id}_E) = \frac12(s + \mathrm{Id}_E) = p,\]
+donc $p$ est un projecteur (théorème~\ref{e:R201}). Or $s = 2p - \mathrm{Id}_E$, donc, toujours d'après la propriété~\ref{e:R216}, on peut affirmer que $s$ est une symétrie.
+\end{itemize}
+
+% [R224]
+\textbf{Deuxième preuve.} Nous n'avons plus qu'une implication à prouver. Faisons l'hypothèse que $s$ est linéaire et que $s^2 = \mathrm{Id}_E$, et montrons d'abord par analyse-synthèse que $E = \operatorname{Ker}(s - \mathrm{Id}_E)\oplus\operatorname{Ker}(s + \mathrm{Id}_E)$. Soit $x\in E$.
+\begin{itemize}
+  \item \textit{Analyse.} Soient $x_1\in\operatorname{Ker}(s - \mathrm{Id}_E)$ et $x_2\in\operatorname{Ker}(s + \mathrm{Id}_E)$ pour lesquels $x = x_1 + x_2$. Aussitôt, $s(x_1) = x_1$ et $s(x_2) = -x_2$, donc $s(x) = x_1 - x_2$, donc
+  \[x_1 = \frac{x + s(x)}{2} \qquad\text{et}\qquad x_2 = \frac{x - s(x)}{2}.\]
+  \item \textit{Synthèse.} Posons $x_1 = \dfrac{x + s(x)}{2}$ et $x_2 = \dfrac{x - s(x)}{2}$. Ainsi $x = x_1 + x_2$, et $x_1\in\operatorname{Ker}(s - \mathrm{Id}_E)$, car
+  \[s(x_1) = s\Big(\frac{x + s(x)}{2}\Big) = \frac{s(x) + s^2(x)}{2} = \frac{x + s(x)}{2} = x_1.\]
+  De plus, $x_2\in\operatorname{Ker}(s + \mathrm{Id}_E)$, car
+  \[s(x_2) = s\Big(\frac{x - s(x)}{2}\Big) = \frac{s(x) - s^2(x)}{2} = \frac{s(x) - x}{2} = -x_2.\]
+  \etapeajoutee
+\end{itemize}
+Conclusion : $E = \operatorname{Ker}(s - \mathrm{Id}_E)\oplus\operatorname{Ker}(s + \mathrm{Id}_E)$, et la décomposition de $x$ cherchée est $x = \dfrac{x + s(x)}{2} + \dfrac{x - s(x)}{2}$ ; donc, en effet, $\dfrac{x + s(x)}{2} - \dfrac{x - s(x)}{2} = s(x)$ est le symétrique de $x$ par rapport à $\operatorname{Ker}(s - \mathrm{Id}_E)$ parallèlement à $\operatorname{Ker}(s + \mathrm{Id}_E)$.
+\finpreuve
+
+% [R238]
+\preuve{Lemme~\ref{e:R238}}{R238}
+% [R238]
+\textbf{Cas de deux polynômes.} Par hypothèse, $P_1\wedge P_2 = 1$, donc $U_1P_1 + U_2P_2 = 1$ pour certains $U_1, U_2\in\K[X]$. Le théorème est entièrement dans cette relation de Bézout.
+
+Montrons que $\operatorname{Ker} P_1(u) + \operatorname{Ker} P_2(u)\subset\operatorname{Ker}(P_1P_2)(u)$. Par symétrie des rôles de $P_1$ et $P_2$, il nous suffit d'ailleurs de montrer que $\operatorname{Ker} P_1(u)\subset\operatorname{Ker}(P_1P_2)(u)$. Or, pour tout $x\in\operatorname{Ker} P_1(u)$ :
+\[(P_1P_2)(u)(x) = (P_2P_1)(u)(x) = P_2(u)\circ P_1(u)(x) = P_2(u)(0_E) = 0_E.\]
+
+Pour l'inclusion réciproque, soit $x\in\operatorname{Ker}(P_1P_2)(u)$. Après évaluation en $u$, la relation $U_1P_1 + U_2P_2 = 1$ devient $(U_1P_1)(u) + (U_2P_2)(u) = \mathrm{Id}_E$, puis, après évaluation en $x$ :
+\[x = (U_1P_1)(u)(x) + (U_2P_2)(u)(x).\]
+Or
+\[P_1(u)\big((U_2P_2)(u)(x)\big) = U_2(u)\circ(P_1P_2)(u)(x) = U_2(u)(0_E) = 0_E,\]
+donc $(U_2P_2)(u)(x)\in\operatorname{Ker} P_1(u)$. De même,
+\[P_2(u)\big((U_1P_1)(u)(x)\big) = U_1(u)\circ(P_1P_2)(u)(x) = U_1(u)(0_E) = 0_E,\]
+donc $(U_1P_1)(u)(x)\in\operatorname{Ker} P_2(u)$. \etapeajoutee
+
+Montrons enfin que $\operatorname{Ker} P_1(u)$ et $\operatorname{Ker} P_2(u)$ sont en somme directe. Pour tout $x\in\operatorname{Ker} P_1(u)\cap\operatorname{Ker} P_2(u)$, comme à l'instant :
+\[x = (U_1P_1)(u)(x) + (U_2P_2)(u)(x) = U_1(u)(0_E) + U_2(u)(0_E) = 0_E.\]
+
+% [R239]
+\textbf{Cas général.} Posons $Q_i = P_1\cdots P_{i-1}P_{i+1}\cdots P_r$ pour tout $i\in\intn{1}{r}$. Comme nous allons le voir, $Q_1,\dots,Q_r$ sont premiers entre eux \emph{dans leur ensemble}, donc $V_1Q_1 + \dots + V_rQ_r = 1$ pour certains $V_1,\dots,V_r\in\K[X]$.
+
+Pour montrer que $Q_1\wedge\dots\wedge Q_r = 1$, observons d'abord que, pour tout $i\in\intn{1}{r}$, $P_i$ est premier avec $P_1,\dots,P_{i-1},P_{i+1},\dots,P_r$, donc avec leur produit $Q_i$. Supposons par l'absurde que $Q_1\wedge\dots\wedge Q_r\neq 1$. Nous pouvons ainsi nous donner un diviseur irréductible $D$ de ce PGCD. En particulier, $D$ divise $Q_1$, donc $D$ divise $P_i$ pour un certain $i\in\intn{2}{r}$. Cela dit, $D$ divise $Q_i$ et $P_i\wedge Q_i = 1$, donc $D$ divise $1$, mais cela contredit l'irréductibilité de $D$.
+
+Le lemme se démontre alors avec $r$ polynômes comme avec deux. Posons $P = P_1\cdots P_r$, de sorte que $P = Q_iP_i$ pour tout $i\in\intn{1}{r}$.
+\begin{itemize}
+  \item Soient $i\in\intn{1}{r}$ et $x\in\operatorname{Ker} P_i(u)$. Alors $P(u)(x) = Q_i(u)\big(P_i(u)(x)\big) = 0_E$. Ainsi $\displaystyle\sum_{i=1}^{r}\operatorname{Ker} P_i(u)\subset\operatorname{Ker} P(u)$.
+  \item Soit $x\in\operatorname{Ker} P(u)$. La relation de Bézout, évaluée en $u$ puis en $x$, donne $x = \sum_{i=1}^{r}(V_iQ_i)(u)(x)$. Or, pour tout $i\in\intn{1}{r}$,
+  \[P_i(u)\big((V_iQ_i)(u)(x)\big) = V_i(u)\big(P(u)(x)\big) = 0_E.\]
+  Ainsi $\operatorname{Ker} P(u)\subset\sum_{i=1}^{r}\operatorname{Ker} P_i(u)$.
+  \item Montrons que la somme est directe. Soit $(x_1,\dots,x_r)$, avec $x_j\in\operatorname{Ker} P_j(u)$ pour tout $j\in\intn{1}{r}$, tel que $x_1 + \dots + x_r = 0_E$. Si $i\neq j$, le polynôme $P_j$ divise $Q_i$, donc $(V_iQ_i)(u)(x_j) = 0_E$. On en déduit $x_j = \sum_{i=1}^{r}(V_iQ_i)(u)(x_j) = (V_jQ_j)(u)(x_j)$. En appliquant $(V_jQ_j)(u)$ à l'égalité $x_1 + \dots + x_r = 0_E$, on obtient donc $x_j = 0_E$.
+\end{itemize}
+\etapeajoutee
+\finpreuve

@@ -1,0 +1,152 @@
+\section{Opérations et isomorphismes}
+
+On étudie dans cette partie les opérations que l'on peut effectuer sur les applications linéaires, puis les applications linéaires bijectives.
+
+\subsection{Opérations}
+
+\subsubsection{L'espace vectoriel \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}
+
+% [R63]
+\begin{defn}{Somme et produit par un scalaire d'applications}{R63}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. L'ensemble $F^{E}$ des applications de $E$ dans $F$ est muni d'une loi de composition interne $+$ et d'une loi de composition externe, définies de la façon suivante : pour tous $u,v\in F^{E}$, tout $\lambda\in\K$ et tout $x\in E$,
+\[
+(u+v)(x)=u(x)+v(x)\qquad\text{et}\qquad(\lambda u)(x)=\lambda u(x).
+\]
+\end{defn}
+
+% [R64]
+\begin{prop}{L'espace vectoriel \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)}}{R64}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. L'ensemble $\mathcal{L}(E,F)$, muni des lois usuelles, est un $\K$-espace vectoriel. En particulier, $\mathcal{L}(E)$ est un $\K$-espace vectoriel.
+\end{prop}
+\principe{Montrer que $\mathcal{L}(E,F)$ est un sous-espace vectoriel de $F^{E}$ : il est inclus dans $F^{E}$, il contient l'application nulle, et $\lambda u+v$ est linéaire lorsque $u$ et $v$ le sont.}
+\renvoipreuve{R64}
+
+On en déduit immédiatement le corollaire suivant.
+
+% [R65]
+\begin{corol}{Combinaison linéaire d'applications linéaires}{R65}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. Toute combinaison linéaire d'applications linéaires de $E$ dans $F$ est une application linéaire de $E$ dans $F$.
+\end{corol}
+
+\subsubsection{Composition}
+
+% [R66]
+\begin{prop}{Composée de deux applications linéaires}{R66}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels. Si $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$, alors $v\circ u\in\mathcal{L}(E,G)$.
+\end{prop}
+\principe{Calculer $(v\circ u)(\alpha x+y)$ en utilisant la linéarité de $u$, puis celle de $v$.}
+\renvoipreuve{R66}
+
+% [R66]
+\begin{encadre}{Remarque}
+En particulier, la composée de deux endomorphismes de $E$ est un endomorphisme de $E$. Autrement dit, $\circ$ est une loi de composition interne sur $\mathcal{L}(E)$.
+\end{encadre}
+
+% [R67]
+\begin{prop}{Bilinéarité de la composition}{R67}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Les applications
+\[
+\begin{array}{ccc} \mathcal{L}(F,G) & \longrightarrow & \mathcal{L}(E,G) \\ w & \longmapsto & w\circ u \end{array}
+\qquad\text{et}\qquad
+\begin{array}{ccc} \mathcal{L}(E,F) & \longrightarrow & \mathcal{L}(E,G) \\ w & \longmapsto & v\circ w \end{array}
+\]
+sont linéaires.
+
+En particulier, pour tous $u,u_1,u_2\in\mathcal{L}(E,F)$, tous $v,v_1,v_2\in\mathcal{L}(F,G)$ et tout $\lambda\in\K$ :
+\[
+\begin{aligned}
+v\circ(u_1+u_2)&=v\circ u_1+v\circ u_2,\\
+(v_1+v_2)\circ u&=v_1\circ u+v_2\circ u,\\
+(\lambda v)\circ u&=v\circ(\lambda u)=\lambda(v\circ u).
+\end{aligned}
+\]
+\end{prop}
+\principe{La linéarité de la première application découle de la définition de $\lambda w_1+w_2$ ; celle de la seconde découle de la linéarité de $v$.}
+\renvoipreuve{R67}
+
+% [R68]
+\begin{defn}{Application bilinéaire}{R68}
+On dit que l'application
+\[
+\begin{array}{ccc} \mathcal{L}(F,G)\times\mathcal{L}(E,F) & \longrightarrow & \mathcal{L}(E,G) \\ (v,u) & \longmapsto & v\circ u \end{array}
+\]
+est \textbf{bilinéaire}.
+\end{defn}
+
+% [R69]
+\begin{encadre}{Mise en garde}
+La relation $(v_1+v_2)\circ u=v_1\circ u+v_2\circ u$ est vraie en toute généralité, sans linéarité : pour tout $x\in E$, les deux membres valent $v_1(u(x))+v_2(u(x))$. En revanche, la relation $v\circ(u_1+u_2)=v\circ u_1+v\circ u_2$ requiert à tout prix la linéarité de $v$. \etapeajoutee
+
+Par exemple, avec $v:\R\to\R$, $t\mapsto t^2$ (non linéaire) et $u_1=u_2=\mathrm{Id}_{\R}$, on a $\bigl(v\circ(u_1+u_2)\bigr)(1)=v(2)=4$, alors que $(v\circ u_1+v\circ u_2)(1)=v(1)+v(1)=2$. \etapeajoutee
+\end{encadre}
+
+\subsubsection{Exemples}
+
+Les résultats précédents permettent de justifier la linéarité d'une application sans revenir à la définition.
+
+% [R70]
+\renvoiexemple{R70}{intégrale de $f(t^2)$}
+% [R71]
+\renvoiexemple{R71}{l'endomorphisme $P\mapsto P(X^2)+2P'(1)$}
+% [R72]
+\renvoiexemple{R72}{l'application $f\mapsto af''+bf'+cf$}
+
+\subsection{Isomorphismes}
+
+\subsubsection{Réciproque et composée}
+
+% [R73]
+\begin{prop}{Réciproque d'un isomorphisme}{R73}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. Si $u$ est un isomorphisme de $E$ sur $F$, alors sa bijection réciproque $u^{-1}$ est linéaire : c'est un isomorphisme de $F$ sur $E$, appelé \textbf{isomorphisme réciproque} de $u$.
+\end{prop}
+\principe{Poser $x_1=u^{-1}(y_1)$ et $x_2=u^{-1}(y_2)$, écrire $\lambda y_1+y_2$ comme une image par $u$ grâce à la linéarité, puis utiliser $u^{-1}\circ u=\mathrm{Id}_E$.}
+\renvoipreuve{R73}
+
+% [R74]
+\begin{propriete}{Composée de deux isomorphismes}{R74}
+Soient $E$, $F$ et $G$ trois $\K$-espaces vectoriels. Si $u$ est un isomorphisme de $E$ sur $F$ et $v$ un isomorphisme de $F$ sur $G$, alors $v\circ u$ est un isomorphisme de $E$ sur $G$, et
+\[
+(v\circ u)^{-1}=u^{-1}\circ v^{-1}.\quad\text{\etapeajoutee}
+\]
+\end{propriete}
+\principe{La composée de deux applications linéaires est linéaire, celle de deux bijections est bijective ; on vérifie ensuite que $u^{-1}\circ v^{-1}$ est la réciproque de $v\circ u$.}
+\renvoipreuve{R74}
+
+\subsubsection{Espaces vectoriels isomorphes}
+
+% [R75]
+\begin{defn}{Espaces vectoriels isomorphes}{R75}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. On dit que $F$ est \textbf{isomorphe} à $E$ lorsqu'il existe un isomorphisme de $E$ sur $F$. On dit alors que les espaces vectoriels $E$ et $F$ sont \textbf{isomorphes} ; le caractère symétrique de cette terminologie est justifié par la proposition~\ref{e:R73}.
+\end{defn}
+
+% [R76]
+\begin{propriete}{Relation d'équivalence}{R76}
+La relation \og être isomorphe à \fg{} entre $\K$-espaces vectoriels est une relation d'équivalence.
+\end{propriete}
+\principe{Réflexivité : $\mathrm{Id}_E$ est un automorphisme de $E$. Symétrie : réciproque d'un isomorphisme. Transitivité : composée de deux isomorphismes.}
+\renvoipreuve{R76}
+
+% [R77]
+\begin{encadre}{Remarque}
+Le fait que deux espaces vectoriels soient isomorphes signifie qu'à défaut d'être identiques au sens propre, ils le sont d'un point de vue vectoriel. Tout isomorphisme entre eux est comme un dictionnaire parfait pour passer de l'un à l'autre. Toute propriété vectorielle (c'est-à-dire que l'on peut exprimer en termes de combinaisons linéaires) de l'un des espaces a son analogue dans l'autre espace.
+\end{encadre}
+
+% [R78]
+\renvoiexemple{R78}{isomorphisme de $\R^3$ sur $\R_2[X]$}
+
+\subsubsection{Méthode et exemples}
+
+On dispose de plusieurs moyens pour montrer qu'une application est un isomorphisme et pour calculer une réciproque.
+
+% [R80]
+\renvoimethode{R80}{montrer qu'une application est un isomorphisme}
+% [R81]
+\renvoiexemple{R81}{l'isomorphisme $f\mapsto(f',f(0))$}
+% [R82]
+\renvoiexemple{R82}{réciproque de $(x,y)\mapsto(2x+3y,x+y)$}
+% [R83]
+\renvoiexemple{R83}{réciproque de $(x,y)\mapsto(3x+y,5x+2y)$}
+% [R84]
+\renvoiexemple{R84}{réciproque de $X\mapsto AX$}
+% [R85]
+\renvoiexemple{R85}{réciproque d'une rotation du plan}

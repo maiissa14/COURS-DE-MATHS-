@@ -1,0 +1,160 @@
+\partieannexe{IV}{Applications linéaires et familles de vecteurs}
+
+% [R132]
+\preuve{Proposition~\ref{e:R132}}{R132}
+% [R132]
+\textbf{Première preuve.} Soit $E'$ le sous-espace vectoriel engendré par la famille $(e_i)_{i\in I}$. C'est l'ensemble des combinaisons linéaires de la famille $(e_i)_{i\in I}$. Ainsi, par linéarité de $u$, $u(E')$ est l'ensemble des combinaisons linéaires de la famille $\bigl(u(e_i)\bigr)_{i\in I}$, c'est-à-dire le sous-espace vectoriel engendré par la famille $\bigl(u(e_i)\bigr)_{i\in I}$.
+
+% [R133]
+\textbf{Deuxième preuve.} Notons $X=\{e_i\mid i\in I\}$, de sorte que $u(X)=\{u(e_i)\mid i\in I\}$.
+
+$u(\operatorname{Vect}(X))$ est un sous-espace vectoriel de $F$ (résultat~\ref{e:R86}) contenant $u(X)$, donc $\operatorname{Vect}(u(X))\subset u(\operatorname{Vect}(X))$.
+
+Inversement, pour tout $y\in u(\operatorname{Vect}(X))$, on a $y=u\Bigl(\displaystyle\sum_{i\in I}\lambda_ie_i\Bigr)$ pour certains scalaires $\lambda_i\in\K$, donc $y=\displaystyle\sum_{i\in I}\lambda_iu(e_i)\in\operatorname{Vect}(u(X))$ par linéarité de $u$.
+\finpreuve
+
+% [R134]
+\preuve{Corollaire~\ref{e:R134}}{R134}
+Il s'agit d'une conséquence immédiate de la proposition~\ref{e:R132}, puisque si $E=\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)$, alors
+\[\operatorname{Im}u=u(E)=u\Bigl(\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)\Bigr)=\operatorname{Vect}\bigl((u(e_i))_{i\in I}\bigr).\]
+Ceci s'applique en particulier lorsque $(e_i)_{i\in I}$ est une base de $E$.
+\finpreuve
+
+% [R135]
+\preuve{Corollaire~\ref{e:R135}}{R135}
+La surjectivité de $u$ se traduit par $\operatorname{Im}u=F$.
+
+Soit $(e_i)_{i\in I}$ une famille génératrice de $E$ dont l'image est génératrice de $F$. D'après le corollaire~\ref{e:R134}, on a $\operatorname{Im}u=\operatorname{Vect}\bigl((u(e_i))_{i\in I}\bigr)=F$, donc $u$ est surjective. \etapeajoutee
+
+Réciproquement, supposons $u$ surjective et soit $(e_i)_{i\in I}$ une famille génératrice de $E$. D'après le corollaire~\ref{e:R134}, la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est génératrice de $\operatorname{Im}u=F$. \etapeajoutee
+\finpreuve
+
+% [R136]
+\preuve{Proposition~\ref{e:R136}}{R136}
+Supposons $u$ injective. Soit $(e_i)_{i\in I}$ une famille libre ; montrons que $\bigl(u(e_i)\bigr)_{i\in I}$ est libre. Soit $(\lambda_i)_{i\in I}\in\K^I$ tel que $\displaystyle\sum_{i\in I}\lambda_iu(e_i)=0_F$. Puisque $u$ est linéaire, on a :
+\[u\Bigl(\sum_{i\in I}\lambda_ie_i\Bigr)=0_F\qquad\text{donc}\qquad\sum_{i\in I}\lambda_ie_i\in\operatorname{Ker}u.\]
+L'application $u$ étant injective, on a $\operatorname{Ker}u=\{0_E\}$ (résultat~\ref{e:R94}), ce qui entraîne $\displaystyle\sum_{i\in I}\lambda_ie_i=0_E$. La famille $(e_i)_{i\in I}$ étant libre, on en déduit que la famille $(\lambda_i)_{i\in I}$ est nulle, ce qui prouve que la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est libre.
+\finpreuve
+
+% [R137]
+\preuve{Théorème~\ref{e:R137}}{R137}
+% [R137]
+\textbf{Première preuve.}
+
+(i) Une base étant une famille libre, la proposition~\ref{e:R136} assure le sens direct.
+
+Réciproquement, supposons que la famille $\bigl(u(e_i)\bigr)_{i\in I}$ soit libre et montrons que $u$ est injective. Soit $x\in\operatorname{Ker}u$. La famille $(e_i)_{i\in I}$ étant une base, il existe $(\lambda_i)_{i\in I}\in\K^I$ telle que $x=\displaystyle\sum_{i\in I}\lambda_ie_i$. On a alors :
+\[0_F=u(x)=\sum_{i\in I}\lambda_iu(e_i).\]
+Comme la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est libre, on en déduit que la famille $(\lambda_i)_{i\in I}$ est nulle, et ainsi $x=0_E$. Par suite, l'application linéaire $u$ est injective.
+
+(ii) Une base étant une famille génératrice, le corollaire~\ref{e:R134} assure que la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est génératrice de $\operatorname{Im}u$, et l'équivalence est alors immédiate.
+
+(iii) Ce dernier point est une conséquence immédiate des deux premiers.
+
+% [R137]
+\textbf{Deuxième preuve.}
+
+\emph{Surjectivité.} On a $\operatorname{Im}u=\operatorname{Vect}\bigl((u(e_i))_{i\in I}\bigr)$, donc $\operatorname{Im}u=F$ si, et seulement si, $\bigl(u(e_i)\bigr)_{i\in I}$ engendre $F$ : c'est le point (ii) de l'énoncé.
+
+\emph{Injectivité.} Supposons $u$ injective et montrons que $\bigl(u(e_i)\bigr)_{i\in I}$ est libre. Soit $(\lambda_i)_{i\in I}\in\K^I$. Si $\displaystyle\sum_{i\in I}\lambda_iu(e_i)=0_F$, alors $u\Bigl(\displaystyle\sum_{i\in I}\lambda_ie_i\Bigr)=0_F$ par linéarité, c'est-à-dire $\displaystyle\sum_{i\in I}\lambda_ie_i\in\operatorname{Ker}u$, donc $\displaystyle\sum_{i\in I}\lambda_ie_i=0_E$ par injectivité de $u$, et enfin $\lambda_i=0$ pour tout $i\in I$ par liberté de $(e_i)_{i\in I}$.
+
+Réciproquement, supposons $\bigl(u(e_i)\bigr)_{i\in I}$ libre et montrons que $u$ est injective. Soit $x\in\operatorname{Ker}u$, de coordonnées $(\lambda_i)_{i\in I}$ dans $(e_i)_{i\in I}$. Ainsi :
+\[0_F=u(x)=u\Bigl(\sum_{i\in I}\lambda_ie_i\Bigr)=\sum_{i\in I}\lambda_iu(e_i),\]
+donc $\lambda_i=0$ pour tout $i\in I$ par liberté de $\bigl(u(e_i)\bigr)_{i\in I}$. A fortiori, $x=0_E$. C'est le point (i) de l'énoncé.
+\finpreuve
+
+% [R138]
+\preuve{Propriété~\ref{e:R138}}{R138}
+D'abord, $\varphi$ est surjective si, et seulement si :
+\[\forall x\in E,\quad\exists(x_1,\dots,x_n)\in\K^n,\quad x=x_1e_1+\dots+x_ne_n,\]
+c'est-à-dire si, et seulement si, la famille $(e_1,\dots,e_n)$ engendre $E$.
+
+Ensuite, $\varphi$ est injective si, et seulement si, $\operatorname{Ker}\varphi=\{(0,\dots,0)\}$, c'est-à-dire si, et seulement si :
+\[\forall(x_1,\dots,x_n)\in\K^n,\quad x_1e_1+\dots+x_ne_n=0_E\implies x_1=\dots=x_n=0,\]
+c'est-à-dire si, et seulement si, la famille $(e_1,\dots,e_n)$ est libre.
+\finpreuve
+
+% [R142]
+\preuve{Théorème~\ref{e:R142}}{R142}
+% [R142]
+\textbf{Première preuve.} Procédons par analyse-synthèse.
+
+\emph{Analyse (unicité).} Soit $u$ une telle application linéaire. Considérons $x\in E$, dont la décomposition dans la base $\mathcal{B}$ est $x=\displaystyle\sum_{i\in I}\lambda_ie_i$. La linéarité de $u$ nous donne
+\[u(x)=\sum_{i\in I}\lambda_iu(e_i)=\sum_{i\in I}\lambda_if_i.\]
+On en déduit l'unicité d'une telle application linéaire $u$.
+
+\emph{Synthèse (existence).} Soit $x\in E$. En utilisant sa décomposition (unique) dans la base $\mathcal{B}$, que nous notons $x=\displaystyle\sum_{i\in I}\lambda_ie_i$, posons $u(x)=\displaystyle\sum_{i\in I}\lambda_if_i$. On définit ainsi une application $u$ de $E$ dans $F$.
+
+Montrons qu'elle est linéaire. Soient $(x,y)\in E^2$ et $\alpha\in\K$. En décomposant $x$ et $y$ dans la base $\mathcal{B}$ sous la forme $x=\displaystyle\sum_{i\in I}\lambda_ie_i$ et $y=\displaystyle\sum_{i\in I}\mu_ie_i$, on a la décomposition $\alpha x+y=\displaystyle\sum_{i\in I}(\alpha\lambda_i+\mu_i)e_i$, et ainsi :
+\[\begin{aligned}
+u(\alpha x+y)&=\sum_{i\in I}(\alpha\lambda_i+\mu_i)f_i\\
+&=\alpha\Bigl(\sum_{i\in I}\lambda_if_i\Bigr)+\Bigl(\sum_{i\in I}\mu_if_i\Bigr)=\alpha u(x)+u(y),
+\end{aligned}\]
+ce qui prouve la linéarité de $u$.
+
+De plus, pour tout $i\in I$, on a $u(e_i)=f_i$, puisque les coordonnées de $e_i$ dans la base $\mathcal{B}$ sont toutes nulles, hormis celle d'indice $i$, qui vaut $1$. On en déduit l'existence d'une telle application linéaire $u$.
+
+% [R143]
+\textbf{Deuxième preuve.} Pour tout $j\in I$ et tout $x\in E$, notons $e_j^*(x)$ la coordonnée de $x$ selon $e_j$ dans la base $(e_i)_{i\in I}$. L'application $x\mapsto e_j^*(x)$ est linéaire : c'est la forme coordonnée selon $e_j$.
+
+\emph{Analyse.} Soit $u\in\mathcal{L}(E,F)$. Si $u(e_i)=f_i$ pour tout $i\in I$, alors pour tout $x\in E$ :
+\[u(x)=u\Bigl(\sum_{i\in I}e_i^*(x)e_i\Bigr)=\sum_{i\in I}e_i^*(x)u(e_i)=\sum_{i\in I}e_i^*(x)f_i.\]
+
+\emph{Synthèse.} Notons $u$ l'application $x\longmapsto\displaystyle\sum_{i\in I}e_i^*(x)f_i$ de $E$ dans $F$. Cette application est linéaire car les formes coordonnées le sont, mais détaillons. Pour tous $x,x'\in E$ et $\lambda\in\K$ :
+\[\begin{aligned}
+u(\lambda x+x')&=\sum_{i\in I}e_i^*(\lambda x+x')f_i=\sum_{i\in I}\bigl(\lambda e_i^*(x)+e_i^*(x')\bigr)f_i\\
+&=\lambda\sum_{i\in I}e_i^*(x)f_i+\sum_{i\in I}e_i^*(x')f_i=\lambda u(x)+u(x').
+\end{aligned}\]
+Enfin, pour tout $j\in I$, en notant $\delta_{ij}$ le nombre qui vaut $1$ si $i=j$ et $0$ sinon :
+\[u(e_j)=\sum_{i\in I}e_i^*(e_j)f_i=\sum_{i\in I}\delta_{ij}f_i=f_j.\]
+\finpreuve
+
+% [R151]
+\preuve{Théorème~\ref{e:R151}}{R151}
+\emph{Analyse (unicité).} Soit $u$ une application linéaire telle que $u_{\vert E_1}=v$ et $u_{\vert E_2}=w$. Pour tout $x\in E$, il existe $x_1\in E_1$ et $x_2\in E_2$ tels que $x=x_1+x_2$, et alors :
+\[u(x)=u(x_1+x_2)=u(x_1)+u(x_2)=v(x_1)+w(x_2).\]
+Cela prouve l'unicité d'une telle application linéaire $u$.
+
+\emph{Synthèse (existence).} Pour tout $x\in E$, désignons par $(x_1,x_2)$ l'unique couple de $E_1\times E_2$ tel que $x=x_1+x_2$ ; on peut alors poser
+\[u(x)=v(x_1)+w(x_2),\]
+ce qui définit une application $u$ de $E$ dans $F$.
+
+Montrons que $u$ est linéaire. Soient $(x,y)\in E^2$ et $\lambda\in\K$. Prenons $(x_1,x_2)\in E_1\times E_2$ ainsi que $(y_1,y_2)\in E_1\times E_2$ tels que $x=x_1+x_2$ et $y=y_1+y_2$. On a alors
+\[\lambda x+y=(\lambda x_1+y_1)+(\lambda x_2+y_2),\]
+et, comme $\lambda x_1+y_1\in E_1$ et $\lambda x_2+y_2\in E_2$, on a :
+\[\begin{aligned}
+u(\lambda x+y)&=v(\lambda x_1+y_1)+w(\lambda x_2+y_2)\\
+&=\bigl(\lambda v(x_1)+v(y_1)\bigr)+\bigl(\lambda w(x_2)+w(y_2)\bigr)\\
+&=\lambda\bigl(v(x_1)+w(x_2)\bigr)+\bigl(v(y_1)+w(y_2)\bigr)=\lambda u(x)+u(y).
+\end{aligned}\]
+
+Pour $x\in E_1$, la décomposition $x=x+0_E$, avec $0_E\in E_2$, montre que $u(x)=v(x)$. Par suite, on a $u_{\vert E_1}=v$.
+
+Pour $x\in E_2$, la décomposition $x=0_E+x$, avec $0_E\in E_1$, donne $u(x)=v(0_E)+w(x)=w(x)$. Par suite, on a $u_{\vert E_2}=w$. \etapeajoutee
+
+Ainsi, l'application $u$ répond bien au problème, ce qui prouve l'existence.
+\finpreuve
+
+% [R154]
+\preuve{Théorème~\ref{e:R154}}{R154}
+Par hypothèse, tout vecteur de $E$ est la somme, d'une et une seule manière, d'un vecteur de $E_1$, \dots\ et d'un vecteur de $E_p$.
+
+\emph{Analyse.} Soit $u\in\mathcal{L}(E,F)$. Supposons que $u_{\vert E_i}=u_i$ pour tout $i\in\intn{1}{p}$. Pour tout $x=x_1+\dots+x_p\in E$ avec $x_1\in E_1,\dots,x_p\in E_p$ :
+\[u(x)=u(x_1+\dots+x_p)=u(x_1)+\dots+u(x_p)=u_1(x_1)+\dots+u_p(x_p).\]
+Cette expression, qui ne dépend que de $u_1,\dots,u_p$ et de $x$, montre l'unicité cherchée.
+
+\emph{Synthèse.} Pour tout $x=x_1+\dots+x_p\in E$ avec $x_1\in E_1,\dots,x_p\in E_p$, posons $u(x)=u_1(x_1)+\dots+u_p(x_p)$. On définit ainsi une application de $E$ dans $F$.
+
+Soit $i\in\intn{1}{p}$. Montrons que $u_{\vert E_i}=u_i$. Pour tout $x_i\in E_i$ :
+\[\begin{aligned}
+u(x_i)&=u(0_E+\dots+0_E+x_i+0_E+\dots+0_E)\\
+&=u_1(0_E)+\dots+u_{i-1}(0_E)+u_i(x_i)+u_{i+1}(0_E)+\dots+u_p(0_E)=u_i(x_i).
+\end{aligned}\]
+
+Pour la linéarité de $u$, soient $\lambda\in\K$ et $x=x_1+\dots+x_p$, $y=y_1+\dots+y_p\in E$ avec $x_i,y_i\in E_i$ pour tout $i\in\intn{1}{p}$. Aussitôt, $\lambda x+y=(\lambda x_1+y_1)+\dots+(\lambda x_p+y_p)$ avec $\lambda x_i+y_i\in E_i$ pour tout $i\in\intn{1}{p}$, donc :
+\[\begin{aligned}
+u(\lambda x+y)&=u_1(\lambda x_1+y_1)+\dots+u_p(\lambda x_p+y_p)\\
+&=\bigl(\lambda u_1(x_1)+u_1(y_1)\bigr)+\dots+\bigl(\lambda u_p(x_p)+u_p(y_p)\bigr)\\
+&=\lambda u(x)+u(y).
+\end{aligned}\]
+\finpreuve

@@ -1,0 +1,49 @@
+\begin{programme}{Attendus du programme officiel (PTSI)}
+\textbf{Espaces vectoriels et applications linéaires}
+
+Les objectifs de cette section sont les suivants :
+\begin{itemize}
+\item acquérir les notions de base relatives aux espaces vectoriels et à l'indépendance linéaire ;
+\item reconnaître les problèmes linéaires et les traduire à l'aide des notions d'espace vectoriel et d'application linéaire ;
+\item définir la notion de dimension, qui décrit le nombre de degrés de liberté d'un problème linéaire ; on insistera sur les méthodes de calcul de dimension et on fera apparaître que ces méthodes reposent sur deux types de représentation : paramétrisation linéaire d'un sous-espace, description d'un sous-espace par équations linéaires.
+\end{itemize}
+En petite dimension, l'intuition géométrique permet d'interpréter les notions de l'algèbre linéaire, ce qui facilite leur extension au cas général : on en tirera parti par de nombreuses figures. $\K$ désigne $\R$ ou $\C$. Tout développement théorique sur les espaces de dimension infinie est hors programme.
+
+\medskip
+\textbf{C -- Applications linéaires}
+
+\smallskip
+\textbf{a) Généralités}
+\begin{itemize}
+\item Application linéaire.
+\item Opérations sur les applications linéaires : combinaison linéaire, composition. Isomorphisme, réciproque. \emph{Espace vectoriel $\mathcal{L}(E,F)$ des applications linéaires de $E$ dans $F$. Bilinéarité de la composition.}
+\item Image directe et image réciproque d'un sous-espace par une application linéaire.
+\item Image d'une application linéaire. \emph{Notation $\operatorname{Im}u$.}
+\item Noyau d'une application linéaire. \emph{Notation $\operatorname{Ker}u$. Caractérisation de l'injectivité.}
+\item Si $(x_i)_{i\in I}$ est une famille finie génératrice de $E$ et si $u\in\mathcal{L}(E,F)$, alors $\operatorname{Im}u=\operatorname{Vect}\bigl(u(x_i)\bigr)_{i\in I}$.
+\item Application linéaire de rang fini. \emph{Notation $\mathrm{rg}(u)$.}
+\item Le rang de $v\circ u$ est majoré par $\min(\mathrm{rg}(u),\mathrm{rg}(v))$. Invariance du rang par composition par un isomorphisme.
+\end{itemize}
+
+\textbf{b) Endomorphismes}
+\begin{itemize}
+\item Identité, homothéties. \emph{Notations $\mathrm{Id}_E$, $\mathrm{Id}$.}
+\item Opérations sur les endomorphismes : combinaison linéaire, composition. \emph{Notation $u^k$ pour $u\in\mathcal{L}(E)$ et $k\in\N$.}
+\item Projection ou projecteur, symétrie : définition géométrique, caractérisation par $p^2=p$, par $s^2=\mathrm{Id}$. \emph{On incite les étudiants à se représenter géométriquement ces notions par des figures en dimension 2 et 3.}
+\item Automorphismes. Groupe linéaire. \emph{Notation $\mathrm{GL}(E)$. On vérifie les propriétés lui conférant une structure de groupe, mais la définition axiomatique des groupes est hors programme. Notation $u^k$ pour $u\in\mathrm{GL}(E)$ et $k\in\Z$.}
+\end{itemize}
+
+\textbf{c) Détermination d'une application linéaire lorsque $E$ est de dimension finie}
+\begin{itemize}
+\item Si $(e_i)_{i\in I}$ est une base de $E$ et $(f_i)_{i\in I}$ une famille de vecteurs de $F$, alors il existe une unique application $u\in\mathcal{L}(E,F)$ telle que, pour tout $i\in I$, $u(e_i)=f_i$. \emph{Caractérisation de l'injectivité, de la surjectivité, de la bijectivité de $u$.}
+\item Espaces vectoriels isomorphes, caractérisation par la dimension.
+\item Pour une application linéaire entre deux espaces de même dimension finie, équivalence entre injectivité, surjectivité [\dots]
+\item {}[\dots] dimension de $\mathcal{M}_{n,p}(\K)$.
+\item Si $E_1$ et $E_2$ sont des sous-espaces de $E$ tels que $E=E_1\oplus E_2$, si $u_1\in\mathcal{L}(E_1,F)$, $u_2\in\mathcal{L}(E_2,F)$, il existe une unique application $u\in\mathcal{L}(E,F)$ coïncidant avec $u_1$ sur $E_1$ et avec $u_2$ sur $E_2$.
+\end{itemize}
+
+\textbf{d) Théorème du rang}
+\begin{itemize}
+\item Forme géométrique du théorème du rang : si $u\in\mathcal{L}(E,F)$ et si $S$ est un supplémentaire de $\operatorname{Ker}u$ dans $E$, alors $u$ induit un isomorphisme de $S$ sur $\operatorname{Im}u$.
+\end{itemize}
+\end{programme}

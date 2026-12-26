@@ -1,0 +1,186 @@
+\section{Endomorphismes}
+On étudie dans cette partie les applications linéaires d'un $\K$-espace vectoriel $E$ dans lui-même, c'est-à-dire les endomorphismes de $E$, dont l'ensemble est noté $\mathcal{L}(E)$.
+
+\subsection{L'ensemble des endomorphismes}
+
+\subsubsection{Opérations}
+
+% [R155]
+\begin{prop}{Combinaisons linéaires et composées d'endomorphismes}{R155}
+Soit $E$ un $\K$-espace vectoriel.
+\begin{itemize}
+\item Toute combinaison linéaire d'endomorphismes de $E$ est un endomorphisme de $E$.
+\item La composée de deux endomorphismes de $E$ est un endomorphisme de $E$ : $\circ$ est une loi de composition interne sur $\mathcal{L}(E)$.
+\end{itemize}
+En particulier, $\mathcal{L}(E)$ est un sous-espace vectoriel de $E^{E}$.
+\end{prop}
+\renvoipreuve{R155}
+
+% [R156]
+\begin{propriete}{L'identité est élément neutre pour la composition}{R156}
+Soit $E$ un $\K$-espace vectoriel. L'application $\mathrm{Id}_E$ est un endomorphisme de $E$ et
+\[\forall u\in\mathcal{L}(E),\quad u\circ\mathrm{Id}_E=\mathrm{Id}_E\circ u=u.\]
+On dit que $\mathrm{Id}_E$ est \textbf{élément neutre} de $\mathcal{L}(E)$ pour la composition.
+\end{propriete}
+
+% [R157]
+\begin{encadre}{Mise en garde}
+La composée de deux endomorphismes $u$ et $v$ de $E$ est un endomorphisme de $E$, mais, en général, $u\circ v\neq v\circ u$ : la composition n'est pas commutative.
+\end{encadre}
+
+% [R158]
+\begin{defn}{Endomorphismes qui commutent}{R158}
+Soit $(u,v)\in\mathcal{L}(E)^2$. On dit que $u$ et $v$ \textbf{commutent} lorsque $u\circ v=v\circ u$.
+\end{defn}
+% [R159]
+\renvoiexemple{R159}{Deux endomorphismes de $\R^2$ qui ne commutent pas}
+% [R160]
+\renvoiexemple{R160}{Une réflexion et une rotation}
+% [R162]
+\renvoiexemple{R162}{Dérivation et multiplication par $X$}
+
+% [R163]
+\begin{encadre}{Notation}
+On omet souvent le symbole $\circ$ de la composition : pour tous $u,v\in\mathcal{L}(E)$, on note $vu$ à la place de $v\circ u$.
+\end{encadre}
+
+% [R164]
+\begin{prop}{Anneau et algèbre des endomorphismes (hors programme PTSI et PT)}{R164}
+Soit $E$ un $\K$-espace vectoriel. Alors $(\mathcal{L}(E),+,\circ)$ est un anneau et $(\mathcal{L}(E),+,\cdot,\circ)$ est une $\K$-algèbre, d'élément neutre multiplicatif $\mathrm{Id}_E$, non commutative en général.
+\end{prop}
+\renvoipreuve{R164}
+
+\subsubsection{Itérés}
+
+% [R165]
+\begin{defn}{Itérés d'un endomorphisme}{R165}
+Soit $u\in\mathcal{L}(E)$ et $k\in\N$. L'\textbf{itéré $k$-ième} de $u$ pour la composition, noté $u^k$, est l'endomorphisme
+\[u^k=\underbrace{u\circ\cdots\circ u}_{k\text{ fois}}\quad\text{si }k\geqslant1,\]
+avec la convention $u^0=\mathrm{Id}_E$.
+\end{defn}
+\begin{encadre}{Remarque}
+On définit ensuite les polynômes en $u$ de la même manière que les polynômes en $A$ pour une matrice carrée $A$. L'ensemble des polynômes en $u$ est noté $\K[u]$.
+\end{encadre}
+
+% [R166]
+\begin{propriete}{Règles de calcul sur les itérés}{R166}
+Soit $u\in\mathcal{L}(E)$. Alors
+\[\forall(p,q)\in\N^2,\quad u^{p+q}=u^p\circ u^q\qquad\text{et}\qquad(u^p)^q=u^{pq}.\]
+\end{propriete}
+
+De façon analogue aux puissances de matrices, on dispose de deux formules pour des endomorphismes qui commutent.
+
+% [R167]
+\begin{prop}{Formule du binôme}{R167}
+Soit $(u,v)\in\mathcal{L}(E)^2$. On suppose que $u\circ v=v\circ u$. Alors, pour tout $n\in\N$,
+\[(u+v)^n=\sum_{k=0}^{n}\binom{n}{k}u^k\circ v^{n-k}.\]
+\end{prop}
+\principe{On montre que $v$ commute avec $u^k$ pour tout $k\in\N$ ; on raisonne par récurrence sur $n$ en développant $(u+v)\circ(u+v)^n$ par bilinéarité de la composition ; on change d'indice et on utilise la formule de Pascal.}
+\renvoipreuve{R167}
+
+% [R168]
+\begin{prop}{Factorisation de $u^n-v^n$}{R168}
+Soit $(u,v)\in\mathcal{L}(E)^2$. On suppose que $u\circ v=v\circ u$. Alors, pour tout $n\in\N^*$,
+\[u^n-v^n=(u-v)\circ\sum_{k=0}^{n-1}u^k\circ v^{n-1-k}.\]
+\end{prop}
+\principe{On développe le membre de droite par bilinéarité de la composition ; on utilise la commutation de $v$ avec $u^k$ ; la somme obtenue est télescopique.}
+\renvoipreuve{R168}
+
+% [R169]
+\begin{encadre}{Mise en garde}
+La composition n'étant pas commutative, il est indispensable, avant d'appliquer la formule du binôme ou la factorisation de $u^n-v^n$, de vérifier que $u$ et $v$ commutent. Par exemple, pour montrer que $(u+v)\circ(u-v)=u^2-v^2$, il faut pouvoir simplifier $u\circ v$ avec $v\circ u$.
+\end{encadre}
+
+\subsubsection{Endomorphismes nilpotents}
+
+% [R170]
+\begin{defn}{Endomorphisme nilpotent}{R170}
+Soit $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. On dit que $u$ est \textbf{nilpotent} lorsqu'il existe $p\in\N^*$ tel que $u^p=0_{\mathcal{L}(E)}$. Le plus petit entier $p\in\N^*$ pour lequel cette relation est vraie est appelé l'\textbf{indice de nilpotence} de $u$.
+\end{defn}
+% [R171]
+\renvoiexemple{R171}{La dérivation sur $\K_n[X]$}
+
+\subsection{Groupe linéaire}
+
+\subsubsection{Automorphismes}
+
+% [R172]
+\begin{defn}{Groupe linéaire}{R172}
+Soit $E$ un $\K$-espace vectoriel. On appelle \textbf{automorphisme} de $E$ tout endomorphisme bijectif de $E$. On appelle \textbf{groupe linéaire} de $E$, et l'on note $\mathrm{GL}(E)$, l'ensemble des automorphismes de $E$.
+\end{defn}
+% [R173]
+\renvoiexemple{R173}{L'identité est un automorphisme}
+
+% [R174]
+\begin{prop}{Réciproque d'un automorphisme}{R174}
+Si $u\in\mathrm{GL}(E)$, alors $u^{-1}\in\mathrm{GL}(E)$.
+\end{prop}
+\renvoipreuve{R174}
+
+% [R175]
+\begin{prop}{Composée de deux automorphismes}{R175}
+Si $(u,v)\in\mathrm{GL}(E)^2$, alors $u\circ v\in\mathrm{GL}(E)$ et $(u\circ v)^{-1}=v^{-1}\circ u^{-1}$.
+\end{prop}
+\renvoipreuve{R175}
+
+% [R176]
+\begin{prop}{Groupe des inversibles de $\mathcal{L}(E)$ (hors programme PTSI et PT)}{R176}
+L'ensemble $\mathrm{GL}(E)$ est le groupe des inversibles de l'anneau $\mathcal{L}(E)$. En particulier, muni de la composition, $\mathrm{GL}(E)$ est un groupe.
+\end{prop}
+\renvoipreuve{R176}
+
+\subsubsection{Puissances}
+
+% [R177]
+\begin{prop}{Puissances d'un automorphisme}{R177}
+Si $u\in\mathrm{GL}(E)$, alors, pour tout $k\in\N$, $u^k\in\mathrm{GL}(E)$ et $(u^k)^{-1}=(u^{-1})^k$.
+\end{prop}
+\renvoipreuve{R177}
+
+% [R178]
+\begin{defn}{Puissances négatives d'un automorphisme}{R178}
+Soit $u\in\mathrm{GL}(E)$ et $k\in\N$. L'automorphisme $(u^k)^{-1}$ est noté $u^{-k}$.
+
+Les règles de calcul sur les itérés s'étendent alors aux entiers relatifs :
+\[\forall(p,q)\in\Z^2,\quad u^{p+q}=u^p\circ u^q\qquad\text{et}\qquad(u^p)^q=u^{pq}.\]
+\end{defn}
+
+\subsection{Homothéties}
+
+\subsubsection{Définition et propriétés}
+
+% [R179]
+\begin{defn}{Homothétie}{R179}
+Soit $E$ un $\K$-espace vectoriel et $\lambda\in\K$. L'endomorphisme $\lambda\,\mathrm{Id}_E$ de $E$, c'est-à-dire l'application
+\[E\to E,\quad x\mapsto\lambda x,\]
+est appelé l'\textbf{homothétie} de $E$ de \textbf{rapport} $\lambda$.
+\end{defn}
+% [R180]
+\renvoipreuve{R180}
+
+% [R181]
+\begin{encadre}{Remarque}
+Trois cas particuliers : pour $\lambda=1$, l'homothétie est l'application identité ; pour $\lambda=0$, c'est l'application nulle ; pour $\lambda=-1$, on retrouve la symétrie centrale.
+\end{encadre}
+% [R182]
+\renvoiexemple{R182}{La symétrie centrale par rapport à $0_E$}
+
+% [R184]
+\begin{propriete}{Commutation d'une homothétie}{R184}
+Une homothétie de $E$ commute avec tout endomorphisme de $E$.
+\end{propriete}
+\renvoipreuve{R184}
+
+% [R185]
+\begin{propriete}{Réciproque d'une homothétie}{R185}
+Soit $\lambda\in\K$ tel que $\lambda\neq0$. Alors l'homothétie de rapport $\lambda$ est un automorphisme de $E$, dont la réciproque est l'homothétie de rapport $\dfrac{1}{\lambda}$.
+\end{propriete}
+
+\subsubsection{Reconnaître une homothétie}
+
+% [R186]
+\begin{propriete}{Caractérisation des homothéties}{R186}
+Soit $u\in\mathcal{L}(E)$. On suppose que, pour tout $x\in E$, le vecteur $u(x)$ est colinéaire à $x$, c'est-à-dire qu'il existe $\lambda_x\in\K$ tel que $u(x)=\lambda_x x$. Alors $u$ est une homothétie : il existe $\lambda\in\K$ tel que, pour tout $x\in E$, $u(x)=\lambda x$.
+\end{propriete}
+\principe{On fixe $x_0\neq0_E$ et on note $\lambda$ son rapport ; si $(x_0,y)$ est libre, on calcule $u(x_0+y)$ de deux façons ; si $(x_0,y)$ est liée, on utilise la linéarité de $u$.}
+\renvoipreuve{R186}

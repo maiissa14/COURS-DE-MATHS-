@@ -1,0 +1,73 @@
+\partieannexe{IV}{Applications linéaires et familles de vecteurs}
+
+% [R139]
+\exemple{Base de l'image de $(x,y)\mapsto(2x+y,3x+5y,y)$}{R139}
+On note $u$ l'application linéaire $(x,y)\longmapsto(2x+y,3x+5y,y)$ de $\R^2$ dans $\R^3$. Alors $\bigl((2,3,0),(1,5,1)\bigr)$ est une base de $\operatorname{Im}u$.
+
+En effet, la famille $\bigl((1,0),(0,1)\bigr)$ est une base de $\R^2$, donc $\bigl(u(1,0),u(0,1)\bigr)=\bigl((2,3,0),(1,5,1)\bigr)$ engendre $\operatorname{Im}u$ (corollaire~\ref{e:R134}), et cette famille est évidemment libre.
+
+% [R140]
+\exemple{Image de la dérivation sur $\K_n[X]$}{R140}
+Pour tout $n\in\N^*$, l'image de la dérivation $D:P\mapsto P'$ des polynômes sur $\K_n[X]$ est $\K_{n-1}[X]$.
+
+En effet, comme $(1,X,\dots,X^n)$ est une base de $\K_n[X]$ :
+\[\begin{aligned}
+\operatorname{Im}D&=\operatorname{Vect}\bigl(D(1),D(X),\dots,D(X^n)\bigr)=\operatorname{Vect}\bigl(0,1,2X,\dots,nX^{n-1}\bigr)\\
+&=\operatorname{Vect}\bigl(1,X,\dots,X^{n-1}\bigr)=\K_{n-1}[X].
+\end{aligned}\]
+
+% [R141]
+\exemple{Évaluation en $n$ points}{R141}
+Soient $n\in\N^*$ et $x_1,\dots,x_n$ des éléments deux à deux distincts de $\K$. Considérons l'application linéaire
+\[\begin{aligned}\varphi_n:\K_{n-1}[X]&\longrightarrow\K^n\\ P&\longmapsto\bigl(P(x_1),P(x_2),\dots,P(x_n)\bigr).\end{aligned}\]
+Notons $(L_1,\dots,L_n)$ la famille des polynômes de Lagrange associés à la famille $(x_1,\dots,x_n)$. La famille $(L_1,\dots,L_n)$ est une base de $\K_{n-1}[X]$. L'image de la base $(L_1,\dots,L_n)$ par $\varphi_n$ est la base canonique de $\K^n$, car $L_i(x_j)=\delta_{ij}$ (qui vaut $1$ si $i=j$ et $0$ sinon) pour tous $i,j\in\intn{1}{n}$. On déduit du théorème~\ref{e:R137} que $\varphi_n$ est un isomorphisme.
+
+% [R147]
+\exemple{Une application de $\R^3$ dans $\R^2$ retrouvée avec trois valeurs}{R147}
+On connaît parfaitement l'application $u:(x,y,z)\longmapsto(2x+y+z,3x-z)$ de $\R^3$ dans $\R^2$ si on sait qu'elle est linéaire et si on sait que $u(1,0,0)=(2,3)$, $u(0,1,0)=(1,0)$ et $u(0,0,1)=(1,-1)$. En effet, pour tout $(x,y,z)\in\R^3$ :
+\[\begin{aligned}
+u(x,y,z)&=u\bigl(x(1,0,0)+y(0,1,0)+z(0,0,1)\bigr)\\
+&=xu(1,0,0)+yu(0,1,0)+zu(0,0,1)\\
+&=x(2,3)+y(1,0)+z(1,-1)=(2x+y+z,3x-z).
+\end{aligned}\]
+
+% [R148]
+\exemple{Un endomorphisme défini sur une base}{R148}
+Un exercice peut commencer de la façon suivante : « Soit $E$ un $\R$-espace vectoriel possédant une base $(e_1,e_2)$. On note $u$ l'unique endomorphisme de $E$ défini par $u(e_1)=e_2$ et $u(e_2)=e_1+e_2$. »
+
+% [R149]
+\exemple{Formule de Taylor polynomiale dans $\K_n[X]$}{R149}
+Soient $n\in\N$ et $a\in\K$. Démontrons à nouveau la formule de Taylor polynomiale :
+\[\forall P\in\K_n[X],\quad P(a+X)=\sum_{k=0}^{n}\frac{P^{(k)}(a)}{k!}X^k,\]
+en utilisant les applications
+\[u:\left\{\begin{array}{ccl}\K_n[X]&\longrightarrow&\K_n[X]\\P&\longmapsto&P(a+X)\end{array}\right.
+\qquad\text{et}\qquad
+v:\left\{\begin{array}{ccl}\K_n[X]&\longrightarrow&\K_n[X]\\P&\longmapsto&\displaystyle\sum_{k=0}^{n}\frac{P^{(k)}(a)}{k!}X^k.\end{array}\right.\]
+L'application $u$ est clairement linéaire. L'application $v$ est linéaire par linéarité de la dérivation. La formule du binôme permet de vérifier que, pour tout $p\in\intn{0}{n}$ :
+\[\begin{aligned}
+u(X^p)&=(a+X)^p=\sum_{k=0}^{p}\binom{p}{k}a^{p-k}X^k=\sum_{k=0}^{p}\frac{p(p-1)\cdots(p-k+1)}{k!}a^{p-k}X^k\\
+&=\sum_{k=0}^{n}\frac{(X^p)^{(k)}(a)}{k!}X^k=v(X^p).
+\end{aligned}\]
+Ainsi $u$ et $v$ coïncident sur la base canonique $(X^p)_{p\in\intn{0}{n}}$ de $\K_n[X]$, donc sont égales, ce qui prouve la formule.
+
+% [R150]
+\exemple{Formule de Taylor polynomiale dans $\K[X]$ (hors programme PTSI et PT)}{R150}
+Soit $a\in\K$. Démontrons à nouveau la formule de Taylor polynomiale :
+\[\forall P\in\K[X],\quad P(a+X)=\sum_{k=0}^{+\infty}\frac{P^{(k)}(a)}{k!}X^k,\]
+en utilisant les applications
+\[u:\left\{\begin{array}{ccl}\K[X]&\longrightarrow&\K[X]\\P&\longmapsto&P(a+X)\end{array}\right.
+\qquad\text{et}\qquad
+v:\left\{\begin{array}{ccl}\K[X]&\longrightarrow&\K[X]\\P&\longmapsto&\displaystyle\sum_{k=0}^{+\infty}\frac{P^{(k)}(a)}{k!}X^k.\end{array}\right.\]
+L'application $u$ est linéaire par linéarité à gauche de la composition. L'application $v$ est bien définie puisque, pour tout $P\in\K[X]$, il n'y a qu'un nombre fini de $P^{(k)}$ non nuls, et elle est linéaire par linéarité de la dérivation. La formule du binôme permet de vérifier que, pour tout $n\in\N$ :
+\[\begin{aligned}
+u(X^n)&=(a+X)^n=\sum_{k=0}^{n}\binom{n}{k}a^{n-k}X^k=\sum_{k=0}^{n}\frac{n(n-1)\cdots(n-k+1)}{k!}a^{n-k}X^k\\
+&=\sum_{k=0}^{+\infty}\frac{(X^n)^{(k)}(a)}{k!}X^k=v(X^n).
+\end{aligned}\]
+Ainsi $u$ et $v$ coïncident sur la base canonique $(X^n)_{n\in\N}$ de $\K[X]$, donc sont égales, ce qui prouve la formule.
+
+% [R153]
+\exemple{Une application de $\R_4[X]$ dans $\R_2[X]$ définie par ses restrictions}{R153}
+On sait que $\R_4[X]=\R_3[X]\oplus\operatorname{Vect}(X^4)$. D'après le théorème~\ref{e:R151}, il existe donc une et une seule application linéaire $\varphi$ de $\R_4[X]$ dans $\R_2[X]$ telle que $\varphi(P)=P'$ pour tout $P\in\R_3[X]$ et $\varphi(X^4)=X$. Cette application est obtenue à partir de l'application linéaire $P\longmapsto P'$ de $\R_3[X]$ dans $\R_2[X]$ et de l'unique application linéaire de $\operatorname{Vect}(X^4)$ dans $\operatorname{Vect}(X)$ qui envoie $X^4$ sur $X$.
+
+Concrètement, pour tout $P=aX^4+bX^3+cX^2+dX+e\in\R_4[X]$ :
+\[\varphi(P)=aX+(3bX^2+2cX+d)=3bX^2+(a+2c)X+d.\]

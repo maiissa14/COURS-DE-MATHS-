@@ -1,0 +1,248 @@
+\section{Applications linéaires : définition et exemples}
+
+On étudie dans ce chapitre les applications entre espaces vectoriels qui respectent la structure d'espace vectoriel, c'est-à-dire qui sont « compatibles » avec les lois interne et externe.
+
+\subsection{Définition et premières propriétés}
+
+\subsubsection{Définition et vocabulaire}
+
+% [R1]
+\begin{defn}{Application linéaire}{R1}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. On dit qu'une application $u:E\longrightarrow F$ est une \textbf{application linéaire} lorsqu'elle vérifie les deux conditions suivantes :
+\[
+\forall (x,y)\in E^2,\quad u(x+y)=u(x)+u(y),
+\]
+\[
+\forall \lambda\in\K,\ \forall x\in E,\quad u(\lambda x)=\lambda u(x).
+\]
+Autrement dit, une application est linéaire si elle « respecte » les deux lois d'un espace vectoriel.
+\end{defn}
+
+% [R2]
+\begin{defn}{Morphisme, endomorphisme, isomorphisme, automorphisme}{R2}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels.
+\begin{itemize}
+\item Une application linéaire de $E$ dans $F$ est aussi appelée \textbf{morphisme}, ou \textbf{homomorphisme}, d'espaces vectoriels.
+\item On dit qu'une application linéaire de $E$ dans $E$ est un \textbf{endomorphisme} de $E$.
+\item On appelle \textbf{isomorphisme} de $E$ sur $F$ toute application linéaire bijective de $E$ sur $F$. Les espaces $E$ et $F$ sont alors dits \textbf{isomorphes}.
+\item On appelle \textbf{automorphisme} de $E$ tout endomorphisme bijectif de $E$. L'ensemble des automorphismes de $E$ est noté $\mathrm{GL}(E)$ et appelé le \textbf{groupe linéaire} de $E$.
+\end{itemize}
+Quand on parle d'endomorphisme d'un espace vectoriel sans autre précision, il est toujours sous-entendu qu'il s'agit d'un endomorphisme linéaire.
+\end{defn}
+
+% [R3]
+\begin{defn}{Ensembles \texorpdfstring{$\mathcal{L}(E,F)$}{L(E,F)} et \texorpdfstring{$\mathcal{L}(E)$}{L(E)}}{R3}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. On note :
+\begin{itemize}
+\item $\mathcal{L}(E,F)$ l'ensemble des applications linéaires de $E$ dans $F$ ;
+\item $\mathcal{L}(E)=\mathcal{L}(E,E)$ l'ensemble des endomorphismes de $E$.
+\end{itemize}
+\end{defn}
+
+% [R4]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. Une application linéaire $u\in\mathcal{L}(E,F)$ est en particulier un morphisme de groupes additifs entre $(E,+)$ et $(F,+)$.
+\end{encadre}
+
+\subsubsection{Propriétés}
+
+% [R5,R6]
+\begin{prop}{Images de \texorpdfstring{$0_E$}{0} et de \texorpdfstring{$-x$}{-x}}{R5}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Alors $u(0_E)=0_F$ et, pour tout $x\in E$, $u(-x)=-u(x)$.
+\end{prop}
+\principe{Écrire $0_E=0_E+0_E$ et utiliser l'additivité ; ou bien appliquer $u(\lambda x)=\lambda u(x)$ avec $\lambda=0$, puis avec $\lambda=-1$.}
+\renvoipreuve{R5}
+
+% [R7]
+\begin{encadre}{Remarque}
+La plupart du temps, on note de la même façon les vecteurs nuls $0_E$ et $0_F$ : une application linéaire vérifie alors toujours $u(0)=0$.
+\end{encadre}
+
+% [R8]
+\begin{propriete}{Image d'une combinaison linéaire}{R8}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Pour tout $n\in\N^*$, pour tout $(x_1,\dots,x_n)\in E^n$ et pour tout $(\lambda_1,\dots,\lambda_n)\in\K^n$ :
+\[
+u\left(\sum_{i=1}^{n}\lambda_i x_i\right)=\sum_{i=1}^{n}\lambda_i u(x_i).
+\]
+Autrement dit, l'image d'une combinaison linéaire par une application linéaire est la combinaison linéaire des images.
+\end{propriete}
+\principe{Raisonner par récurrence sur le nombre $n$ de vecteurs, à l'aide des deux conditions de la définition.}
+\renvoipreuve{R8}
+
+% [R9]
+\begin{propriete}{Restriction à un sous-espace vectoriel}{R9}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $E'$ un sous-espace vectoriel de $E$. Alors la restriction $u_{\vert E'}$ est une application linéaire de $E'$ dans $F$.
+\end{propriete}
+\principe{La relation de linéarité, vraie pour tous les vecteurs de $E$, l'est a fortiori pour tous les vecteurs de $E'$.}
+\renvoipreuve{R9}
+
+\subsubsection{Caractérisations}
+
+% [R10,R11]
+\begin{prop}{Caractérisation avec un seul scalaire}{R10}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. Une application $u:E\longrightarrow F$ est linéaire si, et seulement si :
+\[
+\forall (x,y)\in E^2,\ \forall\lambda\in\K,\quad u(\lambda x+y)=\lambda u(x)+u(y).
+\]
+\end{prop}
+\principe{Pour la réciproque : prendre $\lambda=1$ pour obtenir l'additivité, puis écrire $\lambda x=(\lambda-1)x+x$, ou $\lambda x=\lambda x+0_E$.}
+\renvoipreuve{R10}
+
+% [R12]
+\begin{prop}{Caractérisation avec deux scalaires}{R12}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u$ une application de $E$ dans $F$. L'application $u$ est linéaire si, et seulement si :
+\[
+\forall (x,y)\in E^2,\ \forall(\lambda,\mu)\in\K^2,\quad u(\lambda x+\mu y)=\lambda u(x)+\mu u(y).
+\]
+\end{prop}
+\principe{Sens direct : additivité, puis homogénéité. Réciproque : cas particuliers $\lambda=\mu=1$, puis $\mu=0$.}
+\renvoipreuve{R12}
+
+\subsubsection{Méthodes}
+
+% [R13]
+\renvoimethode{R13}{Montrer qu'une application est linéaire}
+% [R14]
+\renvoimethode{R14}{Linéarité par les théorèmes d'opérations}
+% [R15]
+\renvoimethode{R15}{Montrer qu'une application est un endomorphisme}
+
+\subsection{Exemples}
+
+\subsubsection{Exemples de référence}
+
+Bon nombre de propriétés établies dans les chapitres précédents peuvent se traduire en termes de linéarité.
+
+% [R16]
+\renvoiexemple{R16}{Application nulle}
+% [R17]
+\renvoiexemple{R17}{Application identité}
+% [R18]
+\renvoiexemple{R18}{Applications linéaires de \texorpdfstring{$\K$}{K} dans \texorpdfstring{$\K$}{K}}
+% [R19]
+\renvoiexemple{R19}{Endomorphismes d'une droite vectorielle}
+% [R20]
+\renvoiexemple{R20}{L'application \texorpdfstring{$X\mapsto AX$}{X -> AX}}
+
+\subsubsection{Dans \texorpdfstring{$\R^n$}{Rn} et \texorpdfstring{$\K^n$}{Kn}}
+
+% [R21]
+\begin{defn}{Application de \texorpdfstring{$\R^p$}{Rp} dans \texorpdfstring{$\R^n$}{Rn} et fonctions composantes}{R21}
+Soient $n,p\in\N^*$ et $u_1,\dots,u_n$ des fonctions de $p$ variables réelles à valeurs réelles : pour tout $i\in\intn{1}{n}$,
+\[
+u_i:\R^p\longrightarrow\R,\quad (x_1,\dots,x_p)\longmapsto u_i(x_1,\dots,x_p).
+\]
+On construit une application $u:\R^p\longrightarrow\R^n$ définie, pour tout $(x_1,\dots,x_p)\in\R^p$, par
+\[
+u(x_1,\dots,x_p)=\bigl(u_1(x_1,\dots,x_p),\dots,u_n(x_1,\dots,x_p)\bigr).
+\]
+\end{defn}
+
+% [R22]
+\begin{propriete}{Forme générale des applications linéaires de \texorpdfstring{$\R^p$}{Rp} dans \texorpdfstring{$\R^n$}{Rn}}{R22}
+Soient $n,p\in\N^*$ et $u:\R^p\longrightarrow\R^n$. L'application $u$ est linéaire si, et seulement si, il existe des réels $a_{ij}$, pour $i\in\intn{1}{n}$ et $j\in\intn{1}{p}$, tels que, pour tout $(x_1,\dots,x_p)\in\R^p$, $u(x_1,\dots,x_p)=(y_1,\dots,y_n)$ avec
+\[
+\left\{\begin{aligned}
+y_1&=a_{11}x_1+a_{12}x_2+\dots+a_{1p}x_p\\
+y_2&=a_{21}x_1+a_{22}x_2+\dots+a_{2p}x_p\\
+&\ \,\vdots\\
+y_n&=a_{n1}x_1+a_{n2}x_2+\dots+a_{np}x_p.
+\end{aligned}\right.
+\]
+\end{propriete}
+\principe{Si $u$ a cette forme, vérifier les deux conditions composante par composante. Si $u$ est linéaire, décomposer $x=x_1e_1+\dots+x_pe_p$, puis appliquer la linéarité.}
+\renvoipreuve{R22}
+
+% [R23]
+\begin{defn}{Base canonique de \texorpdfstring{$\R^p$}{Rp}}{R23}
+Soit $p\in\N^*$. Les vecteurs
+\[
+e_1=(1,0,\dots,0),\quad e_2=(0,1,0,\dots,0),\quad\dots,\quad e_p=(0,\dots,0,1)
+\]
+sont appelés les vecteurs de la \textbf{base canonique} de $\R^p$.
+\end{defn}
+
+% [R24]
+\renvoiexemple{R24}{Une application de \texorpdfstring{$\R^4$}{R4} dans \texorpdfstring{$\R^3$}{R3} donnée par ses équations}
+% [R25]
+\renvoiexemple{R25}{Une application de \texorpdfstring{$\R^2$}{R2} dans \texorpdfstring{$\R^3$}{R3}}
+% [R26]
+\renvoiexemple{R26}{Une application de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}
+% [R27]
+\renvoiexemple{R27}{Une autre application de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}
+% [R28]
+\renvoiexemple{R28}{Échange des coordonnées dans \texorpdfstring{$\K^2$}{K2}}
+
+\subsubsection{Transformations du plan et de l'espace}
+
+% [R29]
+\renvoiexemple{R29}{Réflexion du plan par rapport à \texorpdfstring{$(Oy)$}{(Oy)}}
+% [R31]
+\renvoiexemple{R31}{Réflexion du plan par rapport à \texorpdfstring{$(Ox)$}{(Ox)}}
+% [R33]
+\renvoiexemple{R33}{Réflexion du plan par rapport à la droite \texorpdfstring{$y=x$}{y = x}}
+% [R35]
+\renvoiexemple{R35}{Homothétie du plan de centre l'origine}
+% [R37]
+\renvoiexemple{R37}{Rotation du plan autour de l'origine}
+% [R39]
+\renvoiexemple{R39}{Projection orthogonale du plan sur \texorpdfstring{$(Ox)$}{(Ox)}}
+% [R41]
+\renvoiexemple{R41}{Projection orthogonale de l'espace sur \texorpdfstring{$(Oxy)$}{(Oxy)}}
+% [R43]
+\renvoiexemple{R43}{Projections orthogonales de l'espace sur \texorpdfstring{$(Oxz)$}{(Oxz)} et \texorpdfstring{$(Oyz)$}{(Oyz)}}
+% [R44]
+\renvoiexemple{R44}{Réflexions de l'espace par rapport aux plans de coordonnées}
+
+\subsubsection{Fonctions et suites}
+
+% [R45]
+\renvoiexemple{R45}{Dérivation des fonctions}
+% [R46]
+\renvoiexemple{R46}{Intégration sur un segment}
+% [R47]
+\renvoiexemple{R47}{Primitive nulle en zéro}
+% [R48]
+\renvoiexemple{R48}{Évaluation d'une fonction en un point}
+% [R49]
+\renvoiexemple{R49}{Limite des suites convergentes}
+% [R50]
+\renvoiexemple{R50}{Espérance des variables aléatoires}
+
+\subsubsection{Polynômes et matrices}
+
+% [R51]
+\renvoiexemple{R51}{Dérivation des polynômes}
+% [R52]
+\renvoiexemple{R52}{Évaluation d'un polynôme en un point}
+% [R53]
+\renvoiexemple{R53}{Composition à droite par un polynôme}
+% [R54]
+\renvoiexemple{R54}{Multiplication par un polynôme}
+% [R55]
+\renvoiexemple{R55}{Transposition}
+% [R56]
+\renvoiexemple{R56}{Trace d'une matrice carrée}
+
+% [R57]
+\begin{defn}{Morphisme d'algèbres (hors programme PTSI et PT)}{R57}
+Soient $A$ et $B$ deux $\K$-algèbres. On appelle \textbf{morphisme d'algèbres} de $A$ dans $B$ toute application de $A$ dans $B$ qui est à la fois un morphisme d'anneaux et linéaire.
+\end{defn}
+
+% [R58]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Pour tout $x\in\K$, l'application $P\longmapsto P(x)$ d'évaluation en $x$ est un morphisme d'algèbres de $\K[X]$ dans $\K$. Plus généralement, pour toute $\K$-algèbre $A$ et tout $a\in A$, l'application $P\longmapsto P(a)$ d'évaluation en $a$ est un morphisme d'algèbres de $\K[X]$ dans $A$.
+\end{encadre}
+
+\subsubsection{Applications non linéaires}
+
+Toutes les applications ne sont pas des applications linéaires !
+
+% [R59]
+\renvoiexemple{R59}{L'application \texorpdfstring{$(x,y)\mapsto x+y+1$}{(x,y) -> x+y+1}}
+% [R60]
+\renvoiexemple{R60}{L'application \texorpdfstring{$(x,y)\mapsto x^2+y^2$}{(x,y) -> x2+y2}}
+% [R61]
+\renvoiexemple{R61}{L'application \texorpdfstring{$x\mapsto x^2$}{x -> x2}}
+% [R62]
+\renvoiexemple{R62}{Les translations de vecteur non nul}

@@ -1,0 +1,43 @@
+\partieannexe{III}{Noyau, image et équations linéaires}
+
+% [R96]
+\begin{methode}{Montrer qu'une application linéaire est injective ou surjective}{R96}
+\seraccrocheA{III.B.1}
+\Pour montrer qu'une application linéaire $u\in\mathcal{L}(E,F)$ est injective, on utilise systématiquement la caractérisation à l'aide du noyau (théorème~\ref{e:R94}). Puisque $\{0_E\}\subset\operatorname{Ker} u$, il suffit de montrer l'inclusion $\operatorname{Ker} u\subset\{0_E\}$, c'est-à-dire
+\[\forall x\in E,\quad u(x)=0_F\implies x=0_E.\]
+Pour cela :
+\begin{enumerate}
+\item soit $x\in E$ ; on suppose que $x\in\operatorname{Ker} u$, c'est-à-dire que $u(x)=0_F$ ;
+\item on montre que $x=0_E$.
+\end{enumerate}
+\Pour montrer que $u$ est surjective, on peut montrer que $\operatorname{Im} u=F$ (proposition~\ref{e:R93}).
+\end{methode}
+
+% [R101]
+\begin{methode}{Déterminer le noyau d'une application linéaire}{R101}
+\seraccrocheA{III.C.1}
+\Pour déterminer le noyau de $u\in\mathcal{L}(E,F)$ : un vecteur $x\in E$ appartient à $\operatorname{Ker} u$ si et seulement si $x$ est solution de l'équation vectorielle
+\[(E_0)\qquad u(x)=0_F.\]
+Ainsi, $\operatorname{Ker} u$ est simplement l'ensemble des solutions de l'équation vectorielle $(E_0)$.
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système d'équations linéaires homogène.
+\item On résout ce système grâce à la méthode du pivot de Gauss : on obtient ainsi une famille génératrice de $\operatorname{Ker} u$.
+\end{enumerate}
+\end{methode}
+
+% [R102]
+\begin{methode}{Déterminer l'image d'une application linéaire}{R102}
+\seraccrocheA{III.C.1}
+\Pour déterminer l'image de $u\in\mathcal{L}(E,F)$ : un vecteur $y\in F$ appartient à $\operatorname{Im} u$ si et seulement s'il existe $x\in E$ solution de l'équation vectorielle
+\[(E)\qquad u(x)=y.\]
+\begin{enumerate}
+\item En traduisant cette équation, on obtient souvent un système d'équations linéaires. On l'échelonne à l'aide de la méthode du pivot de Gauss.
+\item Le vecteur $y$ appartient à $\operatorname{Im} u$ si le système obtenu est compatible. C'est le cas lorsque toutes les équations auxiliaires sont vérifiées.
+\end{enumerate}
+\end{methode}
+
+% [R121]
+\begin{methode}{Reconnaître un sous-espace vectoriel}{R121}
+\seraccrocheA{III.C.4}
+\Pour montrer qu'une partie est un sous-espace vectoriel, il peut être efficace de montrer que c'est le noyau ou l'image d'une application linéaire.
+\end{methode}

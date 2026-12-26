@@ -1,0 +1,83 @@
+\partieannexe{III}{Noyau, image et équations linéaires}
+
+% [R86]
+\preuve{Théorème~\ref{e:R86}}{R86}
+Soit $E'$ un sous-espace vectoriel de $E$ ; par définition, on a $u(E')=\{u(x)\mid x\in E'\}$.
+\begin{itemize}
+\item On a bien $u(E')\subset F$.
+\item Puisque $0_E\in E'$, on a $0_F=u(0_E)\in u(E')$.
+\item Soient $\lambda,\mu\in\K$ et $(y_1,y_2)\in u(E')^2$. Il existe donc $(x_1,x_2)\in E'^2$ tel que $y_1=u(x_1)$ et $y_2=u(x_2)$, et alors, par linéarité de $u$ :
+\[\lambda y_1+\mu y_2=\lambda u(x_1)+\mu u(x_2)=u(\lambda x_1+\mu x_2).\]
+Comme $E'$ est un sous-espace vectoriel de $E$, on a $\lambda x_1+\mu x_2\in E'$, donc $\lambda y_1+\mu y_2\in u(E')$.
+\end{itemize}
+Par suite, $u(E')$ est un sous-espace vectoriel de $F$.
+\finpreuve
+
+% [R87]
+\preuve{Théorème~\ref{e:R87}}{R87}
+Soit $F'$ un sous-espace vectoriel de $F$ ; par définition, on a $u^{-1}(F')=\{x\in E\mid u(x)\in F'\}$.
+\begin{itemize}
+\item On a bien $u^{-1}(F')\subset E$.
+\item Comme $u$ est linéaire, on a $u(0_E)=0_F\in F'$, donc $0_E\in u^{-1}(F')$.
+\item Soient $(x_1,x_2)\in u^{-1}(F')^2$ et $\lambda\in\K$. On a alors $u(\lambda x_1+x_2)=\lambda u(x_1)+u(x_2)$. Étant donné que $u(x_1)\in F'$ et $u(x_2)\in F'$, et que $F'$ est un sous-espace vectoriel, on en déduit que $u(\lambda x_1+x_2)\in F'$, c'est-à-dire $\lambda x_1+x_2\in u^{-1}(F')$.
+\end{itemize}
+Par suite, $u^{-1}(F')$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R90]
+\preuve{Corollaire~\ref{e:R90}}{R90}
+% [R90]
+\textbf{Première preuve.} Le noyau $\operatorname{Ker} u=u^{-1}(\{0_F\})$ est l'image réciproque du sous-espace vectoriel $\{0_F\}$ de $F$ : c'est un sous-espace vectoriel de $E$ d'après le théorème~\ref{e:R87}. L'image $\operatorname{Im} u=u(E)$ est l'image directe du sous-espace vectoriel $E$ par l'application linéaire $u$ : c'est un sous-espace vectoriel de $F$ d'après le théorème~\ref{e:R86}.
+
+% [R91]
+\textbf{Deuxième preuve} (pour le noyau). $\operatorname{Ker} u$ est non vide car $u(0_E)=0_F$, donc $0_E\in\operatorname{Ker} u$. Soient $x_1,x_2\in\operatorname{Ker} u$ et $\lambda,\mu\in\K$. Montrons que $\lambda x_1+\mu x_2$ est un élément de $\operatorname{Ker} u$. On a, en utilisant la linéarité de $u$ et le fait que $x_1$ et $x_2$ sont des éléments de $\operatorname{Ker} u$ :
+\[u(\lambda x_1+\mu x_2)=\lambda u(x_1)+\mu u(x_2)=\lambda 0_F+\mu 0_F=0_F.\]
+\finpreuve
+
+% [R94]
+\preuve{Théorème~\ref{e:R94}}{R94}
+% [R94]
+\textbf{Première preuve.}
+\begin{itemize}
+\item Supposons $u$ injective et considérons $x\in\operatorname{Ker} u$. On a alors $u(x)=0_F=u(0_E)$. Comme $u$ est injective, il s'ensuit que $x=0_E$ ; par suite $\operatorname{Ker} u\subset\{0_E\}$. Or $\operatorname{Ker} u$, qui est un sous-espace vectoriel, contient $0_E$. Donc $\operatorname{Ker} u=\{0_E\}$.
+\item Supposons $\operatorname{Ker} u=\{0_E\}$. Soit $(x,y)\in E^2$ vérifiant $u(x)=u(y)$. On a alors, par linéarité :
+\[u(x-y)=u(x)-u(y)=0_F,\]
+donc $x-y\in\operatorname{Ker} u$. Comme $\operatorname{Ker} u=\{0_E\}$, on en déduit $x-y=0_E$ et ainsi $x=y$, ce qui prouve que $u$ est injective.
+\end{itemize}
+
+% [R95]
+\textbf{Deuxième preuve} (hors programme PTSI et PT). C'est une conséquence du fait que $u$ est en particulier un morphisme de groupes : un morphisme de groupes est injectif si et seulement si son noyau est réduit à l'élément neutre.
+\finpreuve
+
+% [R97]
+\preuve{Proposition~\ref{e:R97}}{R97}
+\begin{itemize}
+\item Si $x\in\operatorname{Ker} u$, on a $u(x)=0_F$, donc $v(u(x))=0_G$ par linéarité de $v$, c'est-à-dire $x\in\operatorname{Ker}(v\circ u)$.
+\item Si $y\in\operatorname{Im}(v\circ u)$, il existe $x\in E$ tel que $y=(v\circ u)(x)=v(u(x))$, donc $y\in\operatorname{Im} v$.
+\end{itemize}
+\finpreuve
+
+% [R98]
+\preuve{Proposition~\ref{e:R98}}{R98}
+On a :
+\[\begin{aligned}
+v\circ u=0&\iff\forall x\in E,\quad v(u(x))=0_G\\
+&\iff\forall x\in E,\quad u(x)\in\operatorname{Ker} v\\
+&\iff\operatorname{Im} u\subset\operatorname{Ker} v.
+\end{aligned}\]
+\finpreuve
+
+% [R99]
+\preuve{Proposition~\ref{e:R99}}{R99}
+Pour tout $x$, on a $x\in\operatorname{Ker} u_{\vert E'}$ si et seulement si $x\in E'$ et $u(x)=0_F$, c'est-à-dire $x\in E'\cap\operatorname{Ker} u$. \etapeajoutee
+\finpreuve
+
+% [R124]
+\preuve{Théorème~\ref{e:R124}}{R124}
+Si $b\notin\operatorname{Im} u$, aucun $x\in E$ ne vérifie $u(x)=b$. Supposons l'ensemble $\mathcal{F}_b$ non vide ; soit alors $x_0$ une solution de l'équation $u(x)=b$. Pour $x\in E$, on a, par linéarité de $u$ :
+\[\begin{aligned}
+x\in\mathcal{F}_b&\iff u(x)=b\iff u(x)=u(x_0)\iff u(x-x_0)=0_F\\
+&\iff x-x_0\in\operatorname{Ker} u\iff x\in x_0+\operatorname{Ker} u.
+\end{aligned}\]
+On a donc $\mathcal{F}_b=x_0+\operatorname{Ker} u$.
+\finpreuve

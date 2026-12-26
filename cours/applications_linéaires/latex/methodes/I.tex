@@ -1,0 +1,38 @@
+\partieannexe{I}{Applications linéaires : définition et exemples}
+
+% [R13]
+\begin{methode}{Montrer qu'une application est linéaire}{R13}
+\seraccrocheA{I.A.4}
+\Pour démontrer qu'une application $u:E\to F$ entre $\K$-espaces vectoriels est linéaire.
+
+En règle générale, on le montre directement à partir de la définition, en vérifiant que $u$ préserve les combinaisons linéaires (proposition~\ref{e:R12}) :
+\begin{enumerate}
+\item Soient $(x,y)\in E^2$ et $(\lambda,\mu)\in\K^2$.
+\item On montre que $u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)$.
+\end{enumerate}
+On peut également montrer que, pour tout couple $(x,y)$ d'éléments de $E$ et pour tout scalaire $\lambda\in\K$, $u(\lambda x+y)=\lambda u(x)+u(y)$ (proposition~\ref{e:R10}).
+\end{methode}
+
+% [R14]
+\begin{methode}{Linéarité par les théorèmes d'opérations}{R14}
+\seraccrocheA{I.A.4}
+\Pour montrer qu'une application $u:E\to F$ entre $\K$-espaces vectoriels est linéaire sans revenir à la définition.
+
+On peut parfois utiliser les théorèmes d'opérations :
+\begin{itemize}
+\item $u$ est-elle construite comme combinaison linéaire d'applications linéaires ? (résultat~\ref{e:R65})
+\item $u$ est-elle une composée d'applications linéaires ? (résultat~\ref{e:R66})
+\item $u$ est-elle la réciproque d'un isomorphisme ? (résultat~\ref{e:R73})
+\end{itemize}
+En ces cas, un théorème du cours permet de conclure.
+\end{methode}
+
+% [R15]
+\begin{methode}{Montrer qu'une application est un endomorphisme}{R15}
+\seraccrocheA{I.A.4}
+\Pour démontrer qu'une application $u:E\to E$ est un endomorphisme de $E$.
+\begin{enumerate}
+\item Vérifier que $u$ est bien définie de $E$ dans lui-même, c'est-à-dire que, pour tout vecteur $x$ de $E$, $u(x)$ appartient aussi à $E$.
+\item Vérifier que $u:E\to E$ est linéaire, comme ci-dessus.
+\end{enumerate}
+\end{methode}

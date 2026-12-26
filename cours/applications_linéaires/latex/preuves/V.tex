@@ -1,0 +1,102 @@
+\partieannexe{V}{Endomorphismes}
+
+% [R155]
+\preuve{Proposition~\ref{e:R155}}{R155}
+C'est une conséquence immédiate des résultats sur les applications linéaires de $E$ dans $F$, appliqués avec $F=G=E$ : $\mathcal{L}(E)$ est un sous-espace vectoriel de $E^{E}$ (résultat~\ref{e:R64}) et la composée de deux applications linéaires est linéaire (résultat~\ref{e:R66}).
+\finpreuve
+
+% [R164]
+\preuve{Proposition~\ref{e:R164}}{R164}
+\textbf{Première preuve.}
+\begin{itemize}
+\item L'ensemble $\mathcal{L}(E)$ est un espace vectoriel (résultat~\ref{e:R64}), donc un groupe commutatif pour l'addition.
+\item Il est stable pour la composition des applications (résultat~\ref{e:R66}).
+\item Il contient l'application $\mathrm{Id}_E$, qui est élément neutre pour la loi $\circ$.
+\item La composition des applications est associative, donc celle des applications linéaires l'est a fortiori.
+\item La distributivité de $\circ$ par rapport à $+$ provient de la bilinéarité de la composition dans $\mathcal{L}(E)$ (résultat~\ref{e:R67}).
+\end{itemize}
+
+% [R164]
+\textbf{Deuxième preuve.} Pour commencer, $\mathcal{L}(E)$ est un $\K$-espace vectoriel. Ensuite, la composition est une loi interne sur $\mathcal{L}(E)$ car $\mathcal{L}(E)$ est stable par composition. Cette loi est associative et admet $\mathrm{Id}_E$, qui est linéaire, pour élément neutre. Pour finir, la composition est distributive sur l'addition, et
+\[(\lambda\cdot v)\circ u=v\circ(\lambda\cdot u)=\lambda\cdot(v\circ u)\]
+pour tous $u,v\in\mathcal{L}(E)$ et $\lambda\in\K$.
+\finpreuve
+
+% [R167]
+\preuve{Proposition~\ref{e:R167}}{R167}
+Soit $(u,v)\in\mathcal{L}(E)^2$ tel que $u\circ v=v\circ u$.
+
+Montrons d'abord par récurrence sur $k\in\N$ que $v\circ u^k=u^k\circ v$. C'est vrai pour $k=0$ car $u^0=\mathrm{Id}_E$. Si c'est vrai au rang $k$, alors
+\[v\circ u^{k+1}=(v\circ u^k)\circ u=u^k\circ v\circ u=u^k\circ u\circ v=u^{k+1}\circ v.\]
+
+Montrons maintenant la formule par récurrence sur $n\in\N$. Pour $n=0$, les deux membres valent $\mathrm{Id}_E$. Supposons la formule vraie au rang $n$. Par bilinéarité de la composition (résultat~\ref{e:R67}) et d'après la commutation précédente,
+\[\begin{aligned}
+(u+v)^{n+1}&=(u+v)\circ\sum_{k=0}^{n}\binom{n}{k}u^k\circ v^{n-k}\\
+&=\sum_{k=0}^{n}\binom{n}{k}u^{k+1}\circ v^{n-k}+\sum_{k=0}^{n}\binom{n}{k}u^{k}\circ v^{n+1-k}\\
+&=\sum_{k=1}^{n+1}\binom{n}{k-1}u^{k}\circ v^{n+1-k}+\sum_{k=0}^{n}\binom{n}{k}u^{k}\circ v^{n+1-k}\\
+&=u^{n+1}+v^{n+1}+\sum_{k=1}^{n}\left(\binom{n}{k-1}+\binom{n}{k}\right)u^{k}\circ v^{n+1-k}\\
+&=\sum_{k=0}^{n+1}\binom{n+1}{k}u^{k}\circ v^{n+1-k}.
+\end{aligned}\]
+La formule est donc vraie au rang $n+1$. \etapeajoutee
+\finpreuve
+
+% [R168]
+\preuve{Proposition~\ref{e:R168}}{R168}
+Soit $(u,v)\in\mathcal{L}(E)^2$ tel que $u\circ v=v\circ u$, et soit $n\in\N^*$. Pour tout $k\in\N$, on a $v\circ u^k=u^k\circ v$ (voir la preuve de la proposition~\ref{e:R167}). Par bilinéarité de la composition (résultat~\ref{e:R67}),
+\[\begin{aligned}
+(u-v)\circ\sum_{k=0}^{n-1}u^k\circ v^{n-1-k}&=\sum_{k=0}^{n-1}u^{k+1}\circ v^{n-1-k}-\sum_{k=0}^{n-1}v\circ u^{k}\circ v^{n-1-k}\\
+&=\sum_{k=0}^{n-1}u^{k+1}\circ v^{n-(k+1)}-\sum_{k=0}^{n-1}u^{k}\circ v^{n-k}\\
+&=u^n\circ v^0-u^0\circ v^n\qquad\text{(somme télescopique)}\\
+&=u^n-v^n.
+\end{aligned}\]
+\etapeajoutee
+\finpreuve
+
+% [R174]
+\preuve{Proposition~\ref{e:R174}}{R174}
+C'est une conséquence immédiate du résultat sur la réciproque d'un isomorphisme (résultat~\ref{e:R73}), appliqué avec $F=E$.
+\finpreuve
+
+% [R175]
+\preuve{Proposition~\ref{e:R175}}{R175}
+La composée de deux endomorphismes est un endomorphisme et la composée de deux bijections est une bijection. Donc $u\circ v\in\mathrm{GL}(E)$. De plus,
+\[(u\circ v)\circ(v^{-1}\circ u^{-1})=u\circ(v\circ v^{-1})\circ u^{-1}=u\circ u^{-1}=\mathrm{Id}_E\]
+et
+\[(v^{-1}\circ u^{-1})\circ(u\circ v)=v^{-1}\circ(u^{-1}\circ u)\circ v=v^{-1}\circ v=\mathrm{Id}_E.\]
+Ainsi $(u\circ v)^{-1}=v^{-1}\circ u^{-1}$. \etapeajoutee
+\finpreuve
+
+% [R176]
+\preuve{Proposition~\ref{e:R176}}{R176}
+C'est le groupe des unités de l'anneau $\mathcal{L}(E)$. En effet, si $u\in\mathcal{L}(E)$ est inversible dans cet anneau, il existe $v\in\mathcal{L}(E)$ tel que $u\circ v=v\circ u=\mathrm{Id}_E$, donc $u$ est bijectif. Réciproquement, si $u\in\mathrm{GL}(E)$, alors $u^{-1}\in\mathcal{L}(E)$ d'après la proposition~\ref{e:R174}, donc $u$ est inversible dans l'anneau $\mathcal{L}(E)$. \etapeajoutee
+\finpreuve
+
+% [R177]
+\preuve{Proposition~\ref{e:R177}}{R177}
+Soit $u\in\mathrm{GL}(E)$. On raisonne par récurrence sur $k\in\N$. Pour $k=0$, $u^0=\mathrm{Id}_E\in\mathrm{GL}(E)$ et $(u^0)^{-1}=\mathrm{Id}_E=(u^{-1})^0$. Supposons la propriété vraie au rang $k$. Alors $u^{k+1}=u^k\circ u$ est la composée de deux automorphismes, donc $u^{k+1}\in\mathrm{GL}(E)$ et, d'après la proposition~\ref{e:R175},
+\[(u^{k+1})^{-1}=u^{-1}\circ(u^k)^{-1}=u^{-1}\circ(u^{-1})^k=(u^{-1})^{k+1}.\]
+\etapeajoutee
+\finpreuve
+
+% [R180]
+\preuve{Définition~\ref{e:R179}}{R180}
+Montrons que $\lambda\,\mathrm{Id}_E$ est linéaire. Pour tous $x,y\in E$ et $\alpha,\mu\in\K$,
+\[(\lambda\,\mathrm{Id}_E)(\alpha x+\mu y)=\lambda(\alpha x+\mu y)=\alpha(\lambda x)+\mu(\lambda y)=\alpha(\lambda\,\mathrm{Id}_E)(x)+\mu(\lambda\,\mathrm{Id}_E)(y).\]
+\finpreuve
+
+% [R184]
+\preuve{Propriété~\ref{e:R184}}{R184}
+Soit $\lambda\in\K$ et $u\in\mathcal{L}(E)$. Pour tout $x\in E$, par linéarité de $u$,
+\[u\bigl((\lambda\,\mathrm{Id}_E)(x)\bigr)=u(\lambda x)=\lambda u(x)=(\lambda\,\mathrm{Id}_E)\bigl(u(x)\bigr).\]
+Donc $u\circ(\lambda\,\mathrm{Id}_E)=(\lambda\,\mathrm{Id}_E)\circ u$. \etapeajoutee
+\finpreuve
+
+% [R186]
+\preuve{Propriété~\ref{e:R186}}{R186}
+Si $E=\{0_E\}$, le résultat est vrai pour tout $\lambda\in\K$. On suppose $E\neq\{0_E\}$. On fixe $x_0\in E$ tel que $x_0\neq0_E$ et on note $\lambda\in\K$ le scalaire tel que $u(x_0)=\lambda x_0$. Soit $y\in E$.
+\begin{itemize}
+\item Si la famille $(x_0,y)$ est libre : il existe $\mu,\alpha\in\K$ tels que $u(y)=\mu y$ et $u(x_0+y)=\alpha(x_0+y)$. Par linéarité de $u$, $u(x_0+y)=u(x_0)+u(y)$, donc $\alpha x_0+\alpha y=\lambda x_0+\mu y$. La famille $(x_0,y)$ étant libre, $\alpha=\lambda$ et $\alpha=\mu$. Donc $\mu=\lambda$ et $u(y)=\lambda y$.
+\item Si la famille $(x_0,y)$ est liée : comme $x_0\neq0_E$, il existe $\alpha\in\K$ tel que $y=\alpha x_0$. Alors $u(y)=\alpha u(x_0)=\alpha\lambda x_0=\lambda y$.
+\end{itemize}
+Ainsi, pour tout $y\in E$, $u(y)=\lambda y$, c'est-à-dire $u=\lambda\,\mathrm{Id}_E$. \etapeajoutee
+\finpreuve

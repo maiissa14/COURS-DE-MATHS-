@@ -1,0 +1,276 @@
+\section{Projecteurs et symétries}
+
+Parmi les endomorphismes de $E$, certains sont de nature plus géométrique : les projecteurs et les symétries, qui sont attachés à deux sous-espaces vectoriels supplémentaires de $E$.
+
+\subsection{Projecteurs}
+
+\subsubsection{Définition}
+
+% [R187]
+\begin{defn}{Projection sur $F_1$ parallèlement à $F_2$}{R187}
+Soient $E$ un $\K$-espace vectoriel et $F_1$, $F_2$ deux sous-espaces vectoriels supplémentaires de $E$. On appelle \textbf{projection} (ou \textbf{projecteur}) sur $F_1$ parallèlement à $F_2$ l'application
+\[\begin{array}{rcl} E = F_1\oplus F_2 & \longrightarrow & E\\ x = x_1 + x_2 & \longmapsto & x_1. \end{array}\]
+\end{defn}
+
+% [R188]
+\begin{encadre}{Remarque}
+Une telle application est bien définie, car tout vecteur $x\in E$ s'écrit de manière unique $x = x_1 + x_2$ avec $(x_1,x_2)\in F_1\times F_2$.
+\end{encadre}
+
+% [R189]
+\begin{encadre}{Vocabulaire}
+Pour la projection (ou la symétrie) associée à $F_1$ et $F_2$, le sous-espace $F_1$ est appelé la \textbf{base} et $F_2$ la \textbf{direction}.
+\end{encadre}
+
+% [R190]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-1-p11-2.jpg}\end{center}
+\begin{center}\textit{Dans le plan : $x = x_1 + x_2$ et $x_1 = p(x)$ est sur $F_1$.}\end{center}
+
+% [R191]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p17-1.jpg}\end{center}
+\begin{center}\textit{Dans l'espace : la projection $p$ et la symétrie $s$ (sur le dessin, $F$, $G$, $f$, $g$ désignent $F_1$, $F_2$, $x_1$, $x_2$).}\end{center}
+
+% [R191]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-appli-2-p5-2.jpg}\end{center}
+\begin{center}\textit{$p(x)$ et $s(x)$ sur un même dessin (les sous-espaces $F$ et $G$ du dessin sont $F_1$ et $F_2$).}\end{center}
+
+% [R192]
+\begin{defn}{Projecteur}{R192}
+On dit qu'une application $p : E\to E$ est une \textbf{projection}, ou un \textbf{projecteur}, lorsqu'il existe deux sous-espaces vectoriels $F_1$ et $F_2$ supplémentaires dans $E$ tels que $p$ soit la projection sur $F_1$ parallèlement à $F_2$.
+\end{defn}
+
+% [R193]
+\begin{encadre}{Remarque}
+La projection sur $E$ parallèlement à $\{0_E\}$ est $\mathrm{Id}_E$. La projection sur $\{0_E\}$ parallèlement à $E$ est l'endomorphisme nul.
+\end{encadre}
+
+\subsubsection{Propriétés}
+
+% [R194]
+\begin{prop}{Linéarité, image, noyau et vecteurs invariants d'un projecteur}{R194}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires dans $E$ et $p$ le projecteur sur $F_1$ parallèlement à $F_2$. Alors :
+\begin{itemize}
+  \item $p$ est linéaire (autrement dit, $p$ est un endomorphisme de $E$) ;
+  \item $F_1 = \operatorname{Im} p = \operatorname{Ker}(p - \mathrm{Id}_E) = \{x\in E : p(x) = x\}$ ;
+  \item $F_2 = \operatorname{Ker} p$.
+\end{itemize}
+\end{prop}
+\principe{Décomposer les vecteurs selon $E = F_1\oplus F_2$. Pour la linéarité, décomposer $\lambda x + y$. Pour l'image et les invariants, écrire $x = x + 0_E$ lorsque $x\in F_1$. Pour le noyau, utiliser $p(x) = x_1$.}
+\renvoipreuve{R194}
+
+% [R196]
+\begin{propriete}{Un projecteur vérifie $p\circ p = p$}{R196}
+Soient $E$ un $\K$-espace vectoriel et $p$ un projecteur de $E$. Alors $p\circ p = p$, ce que l'on note aussi $p^2 = p$.
+\end{propriete}
+\principe{Remarquer que $p(x_1) = x_1$ pour $x_1\in F_1$, puis appliquer $p$ à $p(x) = x_1$.}
+\renvoipreuve{R196}
+
+% [R197]
+\begin{propriete}{Projecteurs associés}{R197}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires dans $E$. Si $p$ est le projecteur sur $F_1$ parallèlement à $F_2$, alors $q = \mathrm{Id}_E - p$ est le projecteur sur $F_2$ parallèlement à $F_1$. On dit que les projecteurs $p$ et $q$ sont \textbf{associés}, et l'on a
+\[F_1 = \operatorname{Im} p = \operatorname{Ker} q \qquad\text{et}\qquad F_2 = \operatorname{Ker} p = \operatorname{Im} q.\]
+\end{propriete}
+\principe{Calculer $q(x)$ à partir de la décomposition $x = x_1 + x_2$, puis appliquer la proposition~\ref{e:R194} à $p$.}
+\renvoipreuve{R197}
+
+% [R198]
+\begin{propriete}{Relations entre deux projecteurs associés}{R198}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires dans $E$, $p$ le projecteur sur $F_1$ parallèlement à $F_2$ et $q$ le projecteur sur $F_2$ parallèlement à $F_1$. Alors
+\[p + q = \mathrm{Id}_E \qquad\text{et}\qquad p\circ q = q\circ p = 0_{\mathcal{L}(E)}.\]
+\end{propriete}
+\principe{Évaluer en $x = x_1 + x_2$ et utiliser les noyaux de $p$ et de $q$.}
+\renvoipreuve{R198}
+
+% [R199]
+\begin{encadre}{Remarque}
+Pour tous $u\in\mathcal{L}(E)$ et $\lambda\in\K$ :
+\[\operatorname{Ker}(u - \lambda\,\mathrm{Id}_E) = \{x\in E : (u - \lambda\,\mathrm{Id}_E)(x) = 0_E\} = \{x\in E : u(x) = \lambda x\}.\]
+\end{encadre}
+
+% [R200]
+\renvoiexemple{R200}{Projecteurs et symétries définis par leurs restrictions}
+
+\subsubsection{Caractérisation}
+
+% [R201]
+\begin{thm}{Caractérisation des projecteurs}{R201}
+Soient $E$ un $\K$-espace vectoriel et $p : E\to E$ une application. Alors les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item[(i)] $p$ est un projecteur ;
+  \item[(ii)] $p$ est linéaire et $p\circ p = p$.
+\end{enumerate}
+\end{thm}
+\principe{Le sens (i)$\Rightarrow$(ii) résulte des propriétés des projecteurs. Pour (ii)$\Rightarrow$(i), il s'agit essentiellement de prouver que $E = \operatorname{Im} p\oplus\operatorname{Ker} p$, puis de lire la décomposition de $x$ dans cette somme directe.}
+\renvoipreuve{R201}
+
+% [R203]
+\begin{encadre}{Remarque}
+Si $p\in\mathcal{L}(E)$ vérifie $p\circ p = p$, alors $E = \operatorname{Im} p\oplus\operatorname{Ker} p$ et $p$ est le projecteur sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$. De plus, la décomposition de tout vecteur $x\in E$ selon cette somme directe est
+\[x = \underbrace{p(x)}_{\in\operatorname{Im} p} + \underbrace{(x - p(x))}_{\in\operatorname{Ker} p}.\]
+\end{encadre}
+
+% [R204]
+\renvoimethode{R204}{Caractériser un projecteur}
+
+\subsubsection{Exemples}
+
+% [R205]
+\renvoiexemple{R205}{Projection de $\R^3$ sur $\operatorname{Vect}((1,0,0))$}
+% [R206]
+\renvoiexemple{R206}{Partie réelle et partie imaginaire}
+% [R207]
+\renvoiexemple{R207}{Projections sur les fonctions paires et impaires}
+% [R208]
+\renvoiexemple{R208}{Projection sur le plan $x+y+z=0$}
+% [R209]
+\renvoiexemple{R209}{Projection sur le plan $x-y-z=0$}
+% [R211]
+\renvoiexemple{R211}{Un projecteur de $\R[X]$ sur $\R_2[X]$}
+% [R213]
+\renvoiexemple{R213}{Reste dans la division euclidienne}
+
+\subsection{Symétries}
+
+\subsubsection{Définition}
+
+% [R214]
+\begin{defn}{Symétrie par rapport à $F_1$ parallèlement à $F_2$}{R214}
+Soient $E$ un $\K$-espace vectoriel et $F_1$, $F_2$ deux sous-espaces vectoriels supplémentaires de $E$. On appelle \textbf{symétrie} par rapport à $F_1$ parallèlement à $F_2$ l'application
+\[\begin{array}{rcl} E = F_1\oplus F_2 & \longrightarrow & E\\ x = x_1 + x_2 & \longmapsto & x_1 - x_2. \end{array}\]
+\end{defn}
+
+% [R215]
+\begin{encadre}{Remarque}
+Comme pour les projecteurs, une telle application est bien définie, car tout vecteur $x\in E$ s'écrit de manière unique $x = x_1 + x_2$ avec $(x_1,x_2)\in F_1\times F_2$.
+\end{encadre}
+
+% [R216]
+\begin{propriete}{Lien entre symétrie et projecteur}{R216}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires de $E$, $p$ la projection sur $F_1$ parallèlement à $F_2$ et $s : E\to E$ une application. Alors $s$ est la symétrie par rapport à $F_1$ parallèlement à $F_2$ si, et seulement si, $s = 2p - \mathrm{Id}_E$, ce qui s'écrit aussi $p = \dfrac12(s + \mathrm{Id}_E)$.
+\end{propriete}
+\principe{Écrire $x_1 - x_2$ en fonction de $x_1 = p(x)$ et de $x$.}
+\renvoipreuve{R216}
+
+% [R217]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-1-p13-2.jpg}\end{center}
+\begin{center}\textit{Dans le plan : $x_1 = p(x)$ et $s(x) = x_1 - x_2$.}\end{center}
+
+% [R218]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p19-3.jpg}\end{center}
+\begin{center}\textit{Projections associées et symétrie dans l'espace (sur le dessin, $F$, $G$, $p'$ désignent $F_1$, $F_2$, $q$).}\end{center}
+
+% [R219]
+\begin{defn}{Symétrie}{R219}
+On dit qu'une application $s : E\to E$ est une \textbf{symétrie} lorsqu'il existe deux sous-espaces vectoriels $F_1$ et $F_2$ supplémentaires dans $E$ tels que $s$ soit la symétrie par rapport à $F_1$ parallèlement à $F_2$.
+\end{defn}
+
+\subsubsection{Propriétés}
+
+% [R220]
+\begin{prop}{Linéarité, vecteurs invariants et vecteurs changés en leur opposé}{R220}
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels supplémentaires dans $E$ et $s$ la symétrie par rapport à $F_1$ parallèlement à $F_2$. Alors :
+\begin{itemize}
+  \item $s$ est linéaire ;
+  \item $F_1 = \operatorname{Ker}(s - \mathrm{Id}_E) = \{x\in E : s(x) = x\}$ ;
+  \item $F_2 = \operatorname{Ker}(s + \mathrm{Id}_E) = \{x\in E : s(x) = -x\}$.
+\end{itemize}
+\end{prop}
+\principe{Utiliser la relation $s = 2p - \mathrm{Id}_E$ entre $s$ et le projecteur $p$ sur $F_1$ parallèlement à $F_2$, puis les propriétés de $p$.}
+\renvoipreuve{R220}
+
+% [R222]
+\begin{corol}{Une symétrie est un automorphisme}{R222}
+Soient $E$ un $\K$-espace vectoriel et $s$ une symétrie de $E$. Alors $s$ est un automorphisme de $E$ et $s^{-1} = s$.
+\end{corol}
+\principe{Une symétrie est linéaire et vérifie $s\circ s = \mathrm{Id}_E$.}
+\renvoipreuve{R222}
+
+\subsubsection{Caractérisation}
+
+% [R223]
+\begin{thm}{Caractérisation des symétries}{R223}
+Soient $E$ un $\K$-espace vectoriel et $s : E\to E$ une application. Alors les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item[(i)] $s$ est une symétrie ;
+  \item[(ii)] $s$ est linéaire et $s\circ s = \mathrm{Id}_E$.
+\end{enumerate}
+\end{thm}
+\principe{Se déduit de la caractérisation des projecteurs : poser $p = \frac12(s + \mathrm{Id}_E)$, c'est-à-dire $s = 2p - \mathrm{Id}_E$, et comparer les relations $p\circ p = p$ et $s\circ s = \mathrm{Id}_E$.}
+\renvoipreuve{R223}
+
+% [R225]
+\begin{encadre}{Remarque}
+Si $s\in\mathcal{L}(E)$ vérifie $s\circ s = \mathrm{Id}_E$, alors
+\[E = \operatorname{Ker}(s - \mathrm{Id}_E)\oplus\operatorname{Ker}(s + \mathrm{Id}_E)\]
+et $s$ est la symétrie par rapport à $\operatorname{Ker}(s - \mathrm{Id}_E)$ parallèlement à $\operatorname{Ker}(s + \mathrm{Id}_E)$.
+\end{encadre}
+
+% [R226]
+\renvoimethode{R226}{Caractériser une symétrie}
+% [R227]
+\renvoimethode{R227}{Montrer que deux sous-espaces sont supplémentaires}
+
+\subsubsection{Exemples}
+
+% [R228]
+\renvoiexemple{R228}{Symétrie de $\R^3$ par rapport à $\operatorname{Vect}((1,0,0))$}
+% [R229]
+\renvoiexemple{R229}{Conjugaison dans $\C$}
+% [R230]
+\renvoiexemple{R230}{La symétrie $f\mapsto(x\mapsto f(-x))$}
+% [R231]
+\renvoiexemple{R231}{Échange des coordonnées dans $\K^2$}
+% [R232]
+\renvoiexemple{R232}{La transposition}
+
+\subsection{Polynômes d'un endomorphisme (hors programme PTSI et PT)}
+
+\subsubsection{Définition et règles de calcul}
+
+% [R234]
+\begin{defn}{Polynôme en un endomorphisme (hors programme PTSI et PT)}{R234}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. Pour tout $n\in\N$, on rappelle que $u^n$ désigne $\mathrm{Id}_E$ si $n = 0$ et $u\circ\cdots\circ u$ ($n$ termes) si $n\geqslant 1$. On définit les \textbf{polynômes en $u$} de la même manière qu'on définit les polynômes en $A$ pour une matrice carrée $A$ : pour tout $P = \sum_{k=0}^{n} a_kX^k\in\K[X]$, on pose
+\[P(u) = \sum_{k=0}^{n} a_k u^k.\]
+\etapeajoutee
+
+L'ensemble des polynômes en $u$ est noté $\K[u]$.
+\end{defn}
+
+% [R235]
+\begin{propriete}{Règles de calcul sur $P(u)$ (hors programme PTSI et PT)}{R235}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$, $x\in E$ et $P, Q\in\K[X]$.
+\begin{itemize}
+  \item $u$ est un endomorphisme de $E$, donc $P(u)$ en est un aussi.
+  \item $P(u)(x)$ est l'image du vecteur $x$ par l'endomorphisme $P(u)$ : c'est donc un vecteur de $E$.
+  \item L'application $P\mapsto P(u)$ est un morphisme d'algèbres de $\K[X]$ dans $\K[u]\subset\mathcal{L}(E)$. En particulier, $(PQ)(u) = P(u)\circ Q(u)$ : produit de polynômes d'un côté, composition de l'autre.
+  \item Les endomorphismes $P(u)$ et $Q(u)$ commutent, car $P$ et $Q$ commutent dans $\K[X]$.
+\end{itemize}
+\end{propriete}
+
+% [R235]
+\begin{encadre}{Mise en garde}
+La notation $P(u(x))$ n'a aucun sens : $u(x)$ est un vecteur de $E$, et on ne sait pas le multiplier par lui-même pour calculer ses puissances dans un espace vectoriel abstrait.
+\end{encadre}
+
+% [R236]
+\begin{defn}{Polynôme annulateur (hors programme PTSI et PT)}{R236}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. On appelle \textbf{polynôme annulateur} de $u$ tout polynôme $P\in\K[X]$ pour lequel $P(u) = 0_{\mathcal{L}(E)}$.
+\end{defn}
+
+% [R237]
+\renvoiexemple{R237}{Polynômes annulateurs des projecteurs et des symétries}
+
+\subsubsection{Décomposition des noyaux}
+
+% [R238]
+\begin{lemme}{Lemme de décomposition des noyaux (hors programme PTSI et PT)}{R238}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $P_1,\dots,P_r\in\K[X]$ des polynômes premiers entre eux deux à deux. Alors
+\[\operatorname{Ker}(P_1\cdots P_r)(u) = \bigoplus_{i=1}^{r}\operatorname{Ker} P_i(u).\]
+En particulier, si $P_1\cdots P_r$ annule $u$, c'est $E$ lui-même qui se trouve décomposé :
+\[E = \operatorname{Ker} P_1(u)\oplus\dots\oplus\operatorname{Ker} P_r(u).\]
+\end{lemme}
+\principe{Pour deux polynômes, tout est dans une relation de Bézout $U_1P_1 + U_2P_2 = 1$, évaluée en $u$ puis en $x$ : elle donne la somme et le caractère direct. Pour $r$ polynômes, on considère les $Q_i = \prod_{j\neq i}P_j$, premiers entre eux dans leur ensemble, et une relation de Bézout $V_1Q_1 + \dots + V_rQ_r = 1$.}
+\renvoipreuve{R238}
+
+% [R240]
+\renvoiexemple{R240}{L'équation $y''-3y'+2y=0$}

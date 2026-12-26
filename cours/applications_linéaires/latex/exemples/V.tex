@@ -1,0 +1,52 @@
+\partieannexe{V}{Endomorphismes}
+
+% [R159]
+\exemple{Deux endomorphismes de $\R^2$ qui ne commutent pas}{R159}
+Soit $r$ et $s$ les deux applications de $\R^2$ dans $\R^2$ définies par
+\[\forall(x,y)\in\R^2,\quad s(x,y)=(y,x)\qquad\text{et}\qquad r(x,y)=(-y,x).\]
+Les applications $s$ et $r$ appartiennent à $\mathcal{L}(\R^2)$. En effet, pour tous $(x,y),(x',y')\in\R^2$ et $\lambda\in\R$,
+\[s(\lambda x+x',\lambda y+y')=(\lambda y+y',\lambda x+x')=\lambda s(x,y)+s(x',y')\]
+et
+\[r(\lambda x+x',\lambda y+y')=(-\lambda y-y',\lambda x+x')=\lambda r(x,y)+r(x',y').\]
+\etapeajoutee
+
+De plus, pour tout $(x,y)\in\R^2$,
+\[(r\circ s)(x,y)=r(s(x,y))=r(y,x)=(-x,y),\]
+\[(s\circ r)(x,y)=s(r(x,y))=s(-y,x)=(x,-y).\]
+On a donc $(r\circ s)(1,1)\neq(s\circ r)(1,1)$, et ainsi $r\circ s\neq s\circ r$.
+
+% [R160]
+\exemple{Une réflexion et une rotation}{R160}
+Dans cet exemple, comme sur la figure, on note $f:\R^2\to\R^2$ la réflexion par rapport à la droite d'équation $y=x$, et $g:\R^2\to\R^2$ la rotation d'angle $\dfrac{\pi}{3}$ centrée à l'origine :
+\[f(x,y)=(y,x)\qquad\text{et}\qquad g(x,y)=\left(\frac12x-\frac{\sqrt3}{2}y,\ \frac{\sqrt3}{2}x+\frac12y\right).\]
+Pour $X=(1,0)$, on a $f(X)=(0,1)$ et $g(X)=\left(\dfrac12,\dfrac{\sqrt3}{2}\right)$, puis
+\[(f\circ g)(X)=f\left(\frac12,\frac{\sqrt3}{2}\right)=\left(\frac{\sqrt3}{2},\frac12\right)\quad\text{et}\quad(g\circ f)(X)=g(0,1)=\left(-\frac{\sqrt3}{2},\frac12\right).\]
+\etapeajoutee
+
+Les vecteurs $(f\circ g)(X)$ et $(g\circ f)(X)$ sont distincts : $f\circ g\neq g\circ f$. La composition des applications linéaires n'est pas commutative en général.
+% [R161]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p10-2.jpg}\end{center}
+\begin{center}\textit{Les images de $X=(1,0)$ par $f$, $g$, $f\circ g$ et $g\circ f$.}\end{center}
+
+% [R162]
+\exemple{Dérivation et multiplication par $X$}{R162}
+Les endomorphismes $D:P\mapsto P'$ et $M:P\mapsto XP$ de $\K[X]$ ne commutent pas, donc l'anneau $\mathcal{L}(\K[X])$ n'est pas commutatif. Par exemple, $(D\circ M)(X)=2X$ alors que $(M\circ D)(X)=X$.
+
+% [R171]
+\exemple{La dérivation sur $\K_n[X]$}{R171}
+Pour tout $n\in\N$, l'endomorphisme $D:P\mapsto P'$ de $\K_n[X]$ est nilpotent d'indice $n+1$.
+
+En effet, pour tout $P\in\K_n[X]$, $P^{(n+1)}=0$, donc $D^{n+1}=0_{\mathcal{L}(\K_n[X])}$ : $D$ est nilpotent d'indice au plus $n+1$. L'égalité $(X^n)^{(n)}=n!$ montre cependant que $D^n\neq0_{\mathcal{L}(\K_n[X])}$, donc $D$ est d'indice $n+1$ exactement.
+
+% [R173]
+\exemple{L'identité est un automorphisme}{R173}
+On a $\mathrm{Id}_E\in\mathrm{GL}(E)$.
+
+% [R182]
+\exemple{La symétrie centrale par rapport à $0_E$}{R182}
+Soit $E$ un $\K$-espace vectoriel. L'application
+\[E\to E,\quad x\mapsto-x\]
+est linéaire et s'appelle la \textbf{symétrie centrale} par rapport à l'origine $0_E$.
+% [R183]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p37-1.jpg}\end{center}
+\begin{center}\textit{Symétrie centrale et homothétie : sur les dessins, le vecteur $u$ et ses images $-u$ et $\lambda u$.}\end{center}

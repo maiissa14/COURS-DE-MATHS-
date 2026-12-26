@@ -1,0 +1,161 @@
+\section{Applications linéaires et familles de vecteurs}
+
+On étudie ce qu'une application linéaire fait des familles de vecteurs, puis comment la définir à partir de peu de valeurs.
+
+\subsection{Image d'une famille de vecteurs}
+
+\subsubsection{Image d'un sous-espace engendré}
+
+% [R131]
+\begin{defn}{Image d'une famille de vecteurs}{R131}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$, $I$ un ensemble fini et $(e_i)_{i\in I}$ une famille de vecteurs de $E$. On appelle \textbf{image par $u$ de la famille} $(e_i)_{i\in I}$ la famille $\bigl(u(e_i)\bigr)_{i\in I}$.
+\end{defn}
+
+% [R132]
+\begin{prop}{Image d'un sous-espace engendré}{R132}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$, $I$ un ensemble fini et $(e_i)_{i\in I}$ une famille de vecteurs de $E$. Alors l'image par $u$ de $\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)$ est le sous-espace vectoriel de $F$ engendré par $\bigl(u(e_i)\bigr)_{i\in I}$ :
+\[u\Bigl(\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)\Bigr)=\operatorname{Vect}\bigl((u(e_i))_{i\in I}\bigr).\]
+\end{prop}
+\principe{Décrire $\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)$ comme l'ensemble des combinaisons linéaires de la famille, puis utiliser la linéarité de $u$. Autre voie : procéder par double inclusion.}
+\renvoipreuve{R132}
+
+% [R134]
+\begin{corol}{Image d'une famille génératrice}{R134}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Alors l'image par $u$ de toute famille génératrice (finie) de $E$ est génératrice de $\operatorname{Im}u$.
+
+En particulier, si $(e_i)_{i\in I}$ est une base finie de $E$, alors $\operatorname{Im}u=\operatorname{Vect}\bigl((u(e_i))_{i\in I}\bigr)$.
+\end{corol}
+\principe{Écrire $\operatorname{Im}u=u(E)$ avec $E=\operatorname{Vect}\bigl((e_i)_{i\in I}\bigr)$, puis appliquer la proposition sur l'image d'un sous-espace engendré.}
+\renvoipreuve{R134}
+
+\subsubsection{Injectivité, surjectivité et familles}
+
+% [R135]
+\begin{corol}{Surjectivité et familles génératrices}{R135}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$.
+\begin{itemize}
+\item Si l'image d'une famille génératrice (finie) de $E$ est génératrice de $F$, alors $u$ est surjective.
+\item Si $u$ est surjective, alors l'image de toute famille génératrice (finie) de $E$ est génératrice de $F$.
+\end{itemize}
+\end{corol}
+\principe{Traduire la surjectivité de $u$ par $\operatorname{Im}u=F$.}
+\renvoipreuve{R135}
+
+% [R136]
+\begin{prop}{Image d'une famille libre par une application injective}{R136}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Si $u$ est injective, alors l'image par $u$ de toute famille libre (finie) de $E$ est libre.
+\end{prop}
+\principe{Partir d'une combinaison linéaire nulle des $u(e_i)$, la ramener dans $\operatorname{Ker}u$ par linéarité, puis utiliser $\operatorname{Ker}u=\{0_E\}$ et la liberté de $(e_i)_{i\in I}$.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{thm}{Injectivité, surjectivité, bijectivité et image d'une base}{R137}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $(e_i)_{i\in I}$ une base finie de $E$ et $u\in\mathcal{L}(E,F)$. Alors :
+\begin{itemize}
+\item[(i)] $u$ est injective si, et seulement si, la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est libre ;
+\item[(ii)] $u$ est surjective si, et seulement si, la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est génératrice de $F$ ;
+\item[(iii)] $u$ est bijective (c'est un isomorphisme de $E$ sur $F$) si, et seulement si, la famille $\bigl(u(e_i)\bigr)_{i\in I}$ est une base de $F$.
+\end{itemize}
+\end{thm}
+\principe{(i) Sens direct : une base est libre. Réciproque : décomposer $x\in\operatorname{Ker}u$ dans la base et montrer que $x=0_E$. (ii) Utiliser que $\bigl(u(e_i)\bigr)_{i\in I}$ engendre $\operatorname{Im}u$. (iii) Réunir (i) et (ii).}
+\renvoipreuve{R137}
+
+% [R138]
+\begin{propriete}{L'application associée à une famille de vecteurs}{R138}
+Soient $E$ un $\K$-espace vectoriel, $n\in\N^*$ et $e_1,\dots,e_n\in E$. Notons $\varphi$ l'application
+\[\varphi:\K^n\longrightarrow E,\qquad (x_1,\dots,x_n)\longmapsto x_1e_1+\dots+x_ne_n.\]
+Alors $\varphi$ est l'unique application linéaire de $\K^n$ dans $E$ qui envoie la base canonique de $\K^n$ sur la famille $(e_1,\dots,e_n)$ (voir le théorème~\ref{e:R142}). De plus :
+\begin{itemize}
+\item $\varphi$ est surjective si, et seulement si, la famille $(e_1,\dots,e_n)$ engendre $E$ ;
+\item $\varphi$ est injective si, et seulement si, la famille $(e_1,\dots,e_n)$ est libre.
+\end{itemize}
+\end{propriete}
+\principe{Traduire la surjectivité par l'existence d'une écriture $x=x_1e_1+\dots+x_ne_n$ pour tout $x\in E$, et l'injectivité par $\operatorname{Ker}\varphi=\{(0,\dots,0)\}$.}
+\renvoipreuve{R138}
+
+\subsubsection{Exemples}
+
+% [R139]
+\renvoiexemple{R139}{Base de l'image de $(x,y)\mapsto(2x+y,3x+5y,y)$}
+
+% [R140]
+\renvoiexemple{R140}{Image de la dérivation sur $\K_n[X]$}
+
+% [R141]
+\renvoiexemple{R141}{Évaluation en $n$ points}
+
+\subsection{Application linéaire définie par l'image d'une base}
+
+\subsubsection{Théorème}
+
+% [R142]
+\begin{thm}{Existence et unicité d'une application linéaire donnée sur une base}{R142}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $\mathcal{B}=(e_i)_{i\in I}$ une base finie de $E$ et $(f_i)_{i\in I}$ une famille de vecteurs de $F$. Alors il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[\forall i\in I,\quad u(e_i)=f_i.\]
+\end{thm}
+\principe{Raisonner par analyse-synthèse : la linéarité impose la valeur de $u(x)$ à partir des coordonnées de $x$ dans $\mathcal{B}$ ; on vérifie ensuite que la formule obtenue définit une application linéaire qui convient.}
+\renvoipreuve{R142}
+
+% [R144]
+\begin{encadre}{Remarque}
+On dit souvent qu'une application linéaire est \textbf{caractérisée par l'image d'une base}. Pour connaître une application en général, il faut connaître l'ensemble de ses valeurs point par point. Pour une application linéaire, pour la connaître ou la définir complètement, il suffit de connaître ou de définir les valeurs qu'elle prend sur une base de l'espace de départ.
+\end{encadre}
+
+% [R145]
+\begin{propriete}{Application nulle}{R145}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $(e_i)_{i\in I}$ une base finie de $E$ et $u\in\mathcal{L}(E,F)$. Alors $u=0$ si, et seulement si,
+\[\forall i\in I,\quad u(e_i)=0_F.\]
+\end{propriete}
+
+\subsubsection{Méthode et exemples}
+
+% [R146]
+\renvoimethode{R146}{Définir une application linéaire ou montrer une égalité sur une base}
+
+% [R147]
+\renvoiexemple{R147}{Une application de $\R^3$ dans $\R^2$ retrouvée avec trois valeurs}
+
+% [R148]
+\renvoiexemple{R148}{Un endomorphisme défini sur une base}
+
+% [R149]
+\renvoiexemple{R149}{Formule de Taylor polynomiale dans $\K_n[X]$}
+
+% [R150]
+\renvoiexemple{R150}{Formule de Taylor polynomiale dans $\K[X]$ (hors programme PTSI et PT)}
+
+\subsection{Application linéaire définie par des restrictions}
+
+De même que l'on peut définir une application linéaire par l'image d'une base de l'espace de départ, il est possible de la définir par ses restrictions à des sous-espaces vectoriels.
+
+\subsubsection{Deux sous-espaces supplémentaires}
+
+% [R151]
+\begin{thm}{Application linéaire définie sur deux sous-espaces supplémentaires}{R151}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $E_1$, $E_2$ deux sous-espaces vectoriels supplémentaires de $E$. Alors, pour tout $v\in\mathcal{L}(E_1,F)$ et tout $w\in\mathcal{L}(E_2,F)$, il existe une unique application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[u_{\vert E_1}=v\qquad\text{et}\qquad u_{\vert E_2}=w.\]
+\end{thm}
+\principe{Raisonner par analyse-synthèse à partir de la décomposition $x=x_1+x_2$ d'un vecteur, avec $(x_1,x_2)\in E_1\times E_2$.}
+\renvoipreuve{R151}
+
+% [R152]
+\renvoimethode{R152}{Définir ou comparer sur deux sous-espaces supplémentaires}
+
+% [R153]
+\renvoiexemple{R153}{Une application de $\R_4[X]$ dans $\R_2[X]$ définie par ses restrictions}
+
+\subsubsection{Plusieurs sous-espaces en somme directe}
+
+% [R154]
+\begin{thm}{Application linéaire définie sur une somme directe}{R154}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $p\in\N^*$, $E_1,\dots,E_p$ des sous-espaces vectoriels de $E$ tels que $E=E_1\oplus\dots\oplus E_p$, et $u_1\in\mathcal{L}(E_1,F)$, \dots, $u_p\in\mathcal{L}(E_p,F)$. Alors il existe une et une seule application linéaire $u\in\mathcal{L}(E,F)$ telle que :
+\[\forall i\in\intn{1}{p},\quad u_{\vert E_i}=u_i.\]
+\end{thm}
+% [R154]
+\begin{encadre}{Remarque}
+Dire que $E=E_1\oplus\dots\oplus E_p$, c'est dire que tout vecteur $x$ de $E$ s'écrit de façon unique $x=x_1+\dots+x_p$ avec $x_i\in E_i$ pour tout $i\in\intn{1}{p}$.
+
+En résumé, tout élément de $\mathcal{L}(E,F)$ est une sorte de recollement d'éléments de $\mathcal{L}(E_1,F),\dots,\mathcal{L}(E_p,F)$.
+\end{encadre}
+\principe{Raisonner par analyse-synthèse avec la décomposition $x=x_1+\dots+x_p$ : la linéarité impose $u(x)=u_1(x_1)+\dots+u_p(x_p)$ ; on vérifie que cette formule prolonge chaque $u_i$ et qu'elle est linéaire.}
+\renvoipreuve{R154}

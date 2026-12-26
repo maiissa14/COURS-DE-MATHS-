@@ -1,0 +1,230 @@
+\section{Noyau, image et équations linéaires}
+
+On étudie les images et les images réciproques de sous-espaces vectoriels par une application linéaire, ce qu'elles disent de l'injectivité et de la surjectivité, et la résolution des équations linéaires.
+
+\subsection{Images de sous-espaces vectoriels}
+
+\subsubsection{Image directe et image réciproque}
+
+% [R86]
+\begin{thm}{Image directe d'un sous-espace vectoriel}{R86}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Si $E'$ est un sous-espace vectoriel de $E$, alors
+\[u(E')=\{u(x)\mid x\in E'\}\]
+est un sous-espace vectoriel de $F$.
+\end{thm}
+\principe{On utilise la caractérisation d'un sous-espace vectoriel : $0_F=u(0_E)$ appartient à $u(E')$ ; deux éléments de $u(E')$ s'écrivent $u(x_1)$ et $u(x_2)$ avec $x_1,x_2\in E'$ ; la linéarité de $u$ montre qu'une combinaison linéaire de ces éléments est l'image d'un élément de $E'$.}
+\renvoipreuve{R86}
+
+% [R87]
+\begin{thm}{Image réciproque d'un sous-espace vectoriel}{R87}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Si $F'$ est un sous-espace vectoriel de $F$, alors
+\[u^{-1}(F')=\{x\in E\mid u(x)\in F'\}\]
+est un sous-espace vectoriel de $E$.
+\end{thm}
+\principe{On utilise la caractérisation d'un sous-espace vectoriel : $0_E$ appartient à $u^{-1}(F')$ car $u(0_E)=0_F\in F'$ ; si $u(x_1)$ et $u(x_2)$ sont dans $F'$, la linéarité de $u$ montre que $u(\lambda x_1+x_2)$ y est aussi.}
+\renvoipreuve{R87}
+
+\subsubsection{Noyau et image}
+
+% [R88]
+\begin{defn}{Noyau d'une application linéaire}{R88}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. On appelle \textbf{noyau} de $u$, et l'on note $\operatorname{Ker} u$, l'ensemble des éléments de $E$ dont l'image est $0_F$ :
+\[\operatorname{Ker} u=u^{-1}(\{0_F\})=\{x\in E\mid u(x)=0_F\}.\]
+\end{defn}
+
+% [R89]
+\begin{defn}{Image d'une application linéaire}{R89}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. On appelle \textbf{image} de $u$, et l'on note $\operatorname{Im} u$, l'ensemble
+\[\operatorname{Im} u=u(E)=\{u(x)\mid x\in E\}=\{y\in F\mid \exists x\in E,\ u(x)=y\}.\]
+\end{defn}
+
+% [R90]
+\begin{corol}{Le noyau et l'image sont des sous-espaces vectoriels}{R90}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. Alors $\operatorname{Ker} u$ est un sous-espace vectoriel de $E$ et $\operatorname{Im} u$ est un sous-espace vectoriel de $F$.
+\end{corol}
+\principe{Le noyau est l'image réciproque du sous-espace vectoriel $\{0_F\}$ de $F$ ; l'image est l'image directe du sous-espace vectoriel $E$.}
+\renvoipreuve{R90}
+
+% [R92]
+\begin{encadre}{Remarque}
+Le noyau de $u$ est l'ensemble des solutions de l'équation linéaire homogène $u(x)=0_F$, d'inconnue $x\in E$. On peut dire aussi que $\operatorname{Ker} u$ est l'ensemble des éléments de $E$ qui ne comptent pas aux yeux de $u$, qu'elle ne voit pas, car pour tous $x\in E$ et $k\in\operatorname{Ker} u$ :
+\[u(x+k)=u(x).\]
+\end{encadre}
+
+\subsection{Injectivité et surjectivité}
+
+\subsubsection{Caractérisations}
+
+% [R93]
+\begin{prop}{Surjectivité et image}{R93}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. L'application $u$ est surjective si et seulement si $\operatorname{Im} u=F$ (par définition de l'image directe $u(E)$).
+\end{prop}
+
+% [R94]
+\begin{thm}{Injectivité et noyau}{R94}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels et $u\in\mathcal{L}(E,F)$. L'application $u$ est injective si et seulement si $\operatorname{Ker} u=\{0_E\}$.
+\end{thm}
+\principe{Si $u$ est injective et $x\in\operatorname{Ker} u$, alors $u(x)=u(0_E)$, donc $x=0_E$. Réciproquement, si $\operatorname{Ker} u=\{0_E\}$ et $u(x)=u(y)$, la linéarité donne $x-y\in\operatorname{Ker} u$.}
+\renvoipreuve{R94}
+
+% [R96]
+\renvoimethode{R96}{montrer qu'une application linéaire est injective ou surjective}
+
+\subsubsection{Noyau, image et composition}
+
+% [R97]
+\begin{prop}{Inclusions entre noyaux et entre images d'une composée}{R97}
+Soient $E$, $F$ et $G$ des $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. Alors
+\[\operatorname{Ker} u\subset\operatorname{Ker}(v\circ u)\qquad\text{et}\qquad\operatorname{Im}(v\circ u)\subset\operatorname{Im} v.\]
+\end{prop}
+\principe{On montre chaque inclusion en prenant un élément : $u(x)=0_F$ entraîne $v(u(x))=0_G$ ; un élément $(v\circ u)(x)$ s'écrit $v(u(x))$.}
+\renvoipreuve{R97}
+
+% [R98]
+\begin{prop}{Composée nulle}{R98}
+Soient $E$, $F$ et $G$ des $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $v\in\mathcal{L}(F,G)$. L'application $v\circ u$ est nulle si et seulement si $\operatorname{Im} u\subset\operatorname{Ker} v$.
+\end{prop}
+\principe{Dire que $v\circ u=0$, c'est dire que pour tout $x\in E$, $v(u(x))=0_G$, c'est-à-dire $u(x)\in\operatorname{Ker} v$.}
+\renvoipreuve{R98}
+
+\subsubsection{Noyau et image d'une restriction}
+
+% [R99]
+\begin{prop}{Noyau d'une restriction}{R99}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $E'$ un sous-espace vectoriel de $E$. Alors
+\[\operatorname{Ker} u_{\vert E'}=E'\cap\operatorname{Ker} u.\]
+\end{prop}
+\renvoipreuve{R99}
+
+% [R100]
+\begin{encadre}{Mise en garde}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $E'$ un sous-espace vectoriel de $E$. Alors $\operatorname{Im} u_{\vert E'}=u(E')$, qui est en général différent de $E'\cap\operatorname{Im} u$, ne serait-ce que parce que $\operatorname{Im} u\subset F$ alors que $E'\subset E$.
+\end{encadre}
+
+\subsection{Calculs de noyaux et d'images}
+
+\subsubsection{Méthodes}
+
+La détermination d'un noyau ou d'une image revient à étudier une équation d'inconnue $x\in E$.
+
+% [R101]
+\renvoimethode{R101}{déterminer un noyau}
+
+% [R102]
+\renvoimethode{R102}{déterminer une image}
+
+\subsubsection{Dans \texorpdfstring{$\R^n$}{Rn}}
+
+Voici des calculs de noyaux et d'images pour des applications linéaires entre espaces $\R^n$.
+
+% [R103]
+\renvoiexemple{R103}{noyau et image de $(x-y+z,z)$}
+
+% [R104]
+\renvoiexemple{R104}{noyau de $(3x_1+x_2-x_3,x_1+x_2+x_3)$}
+
+% [R105]
+\renvoiexemple{R105}{image de $(3x_1+x_2-x_3,x_1+x_2+x_3)$}
+
+% [R106]
+\renvoiexemple{R106}{une application surjective et non injective}
+
+% [R107]
+\renvoiexemple{R107}{noyau et image de $(-2x,y+3z)$}
+
+% [R108]
+\renvoiexemple{R108}{noyau de $(2x+y-z,x-y)$}
+
+% [R109]
+\renvoiexemple{R109}{image de $(x+2y+z,2x+y-z,x+2y+z)$}
+
+% [R110]
+\renvoiexemple{R110}{la projection sur l'axe $(Ox)$}
+
+% [R112]
+\renvoiexemple{R112}{noyau de $X\mapsto AX$}
+
+\subsubsection{Fonctions, polynômes et matrices}
+
+Les mêmes notions s'étudient dans des espaces de fonctions, de polynômes ou de matrices.
+
+% [R113]
+\renvoiexemple{R113}{noyau et image de $P\mapsto XP$}
+
+% [R114]
+\renvoiexemple{R114}{$P\mapsto XP$ de $\R_n[X]$ dans $\R_{n+1}[X]$}
+
+% [R115]
+\renvoiexemple{R115}{la dérivation des fonctions}
+
+% [R116]
+\renvoiexemple{R116}{noyau de la dérivation des polynômes}
+
+% [R117]
+\renvoiexemple{R117}{$f\mapsto af''+bf'+cf$}
+
+% [R118]
+\renvoiexemple{R118}{évaluation en $n$ points distincts}
+
+% [R119]
+\renvoiexemple{R119}{$M\mapsto AM-\operatorname{tr}(M)A$}
+
+% [R120]
+\renvoiexemple{R120}{multiplication par la fonction sinus}
+
+\subsubsection{Reconnaître un sous-espace vectoriel}
+
+Le noyau et l'image fournissent une nouvelle façon d'obtenir des sous-espaces vectoriels.
+
+% [R121]
+\renvoimethode{R121}{reconnaître un sous-espace vectoriel}
+
+% [R122]
+\renvoiexemple{R122}{deux équations dans $\K^3$}
+
+% [R123]
+\renvoiexemple{R123}{plan passant par l'origine}
+
+\subsection{Équations linéaires}
+
+\subsubsection{Ensemble des solutions}
+
+% [R124]
+\begin{thm}{Ensemble des solutions d'une équation linéaire}{R124}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels, $u\in\mathcal{L}(E,F)$ et $b\in F$. On note $\mathcal{F}_b$ l'ensemble des solutions de l'équation linéaire $u(x)=b$, d'inconnue $x\in E$.
+\begin{itemize}
+\item Si $b\notin\operatorname{Im} u$, alors l'équation n'a pas de solution.
+\item Si $b\in\operatorname{Im} u$, c'est-à-dire si $\mathcal{F}_b$ est non vide, et si $x_0$ est une solution (quelconque) de l'équation, alors
+\[\mathcal{F}_b=x_0+\operatorname{Ker} u=\{x_0+x\mid x\in\operatorname{Ker} u\}.\]
+Ainsi, $\mathcal{F}_b$ est un sous-espace affine de $E$ de direction $\operatorname{Ker} u$.
+\end{itemize}
+\end{thm}
+\principe{Lorsque $\mathcal{F}_b$ est non vide, on en choisit un élément $x_0$ ; par linéarité, $u(x)=b$ équivaut à $u(x-x_0)=0_F$, c'est-à-dire $x-x_0\in\operatorname{Ker} u$.}
+\renvoipreuve{R124}
+
+% [R125]
+\begin{encadre}{Remarque}
+Pour obtenir toutes les solutions de l'équation linéaire $u(x)=b$, il suffit d'en connaître une (appelée \textbf{solution particulière}) et de lui ajouter toutes les solutions (ou encore la \textbf{solution générale}) de l'équation homogène associée $u(x)=0_F$ :
+\begin{center}
+solution générale de l'équation complète $=$ solution particulière $+$ solution générale de l'équation homogène.
+\end{center}
+\end{encadre}
+
+\subsubsection{Exemples}
+
+Le théorème précédent s'applique dans des contextes variés.
+
+% [R126]
+\renvoiexemple{R126}{équation différentielle linéaire d'ordre 1}
+
+% [R127]
+\renvoiexemple{R127}{équation différentielle linéaire d'ordre 2}
+
+% [R128]
+\renvoiexemple{R128}{système linéaire}
+
+% [R129]
+\renvoiexemple{R129}{suites arithmético-géométriques}
+
+% [R130]
+\renvoiexemple{R130}{la suite $u_{n+2}=u_{n+1}+2u_n-4$}

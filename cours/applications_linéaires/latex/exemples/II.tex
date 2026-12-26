@@ -1,0 +1,101 @@
+\partieannexe{II}{Opérations et isomorphismes}
+
+% [R70]
+\exemple{Intégrale de $f(t^2)$}{R70}
+L'application $f\longmapsto\int_0^1 f(t^2)\,\mathrm{d}t$ est linéaire de $\mathcal{C}^0([0,1],\R)$ dans $\R$.
+
+En effet, notons $u$ l'application $f\longmapsto f\circ(t\longmapsto t^2)$ et $v$ l'application $f\longmapsto\int_0^1 f(x)\,\mathrm{d}x$. Les applications $u$ et $v$ sont linéaires, donc $v\circ u$ aussi (proposition~\ref{e:R66}).
+
+% [R71]
+\exemple{L'endomorphisme $P\mapsto P(X^2)+2P'(1)$}{R71}
+L'application $P\longmapsto P(X^2)+2P'(1)$ est un endomorphisme de $\K[X]$.
+
+En effet, l'application $u:P\longmapsto P(X^2)$ est linéaire. Ensuite, les applications $d:P\longmapsto P'$ et $e:P\longmapsto P(1)$ sont linéaires, donc $e\circ d=(P\longmapsto P'(1))$ aussi (proposition~\ref{e:R66}). Comme voulu, $u+2(e\circ d)$ est linéaire par combinaison linéaire (corollaire~\ref{e:R65}).
+
+% [R72]
+\exemple{L'application $f\mapsto af''+bf'+cf$}{R72}
+Soit $(a,b,c)\in\C^3$ tel que $a\neq0$. On pose
+\[
+\begin{array}{rccl}\varphi: & \mathcal{C}^2(\R,\C) & \longrightarrow & \mathcal{C}^0(\R,\C)\\ & f & \longmapsto & af''+bf'+cf.\end{array}
+\]
+L'application $\varphi$ est linéaire en tant que combinaison linéaire des applications linéaires $f\mapsto f$, $f\mapsto f'$ et $f\mapsto f''$.
+
+% [R78]
+\exemple{Isomorphisme de $\R^3$ sur $\R_2[X]$}{R78}
+L'application linéaire $\varphi:(a,b,c)\longmapsto a+bX+cX^2$ est un isomorphisme de $\R^3$ sur $\R_2[X]$. Cet isomorphisme \og géométrise \fg{} $\R_2[X]$ en en faisant une sorte de copie parfaite de $\R^3$. La coplanarité des vecteurs $(0,1,0)$, $(0,0,1)$ et $\left(0,1,\frac12\right)$ se traduit dans $\R_2[X]$ par celle des vecteurs $X$, $X^2$ et $X+\frac{X^2}{2}$.
+
+% [R79]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p3-1.jpg}\end{center}
+\begin{center}\textit{L'isomorphisme $\varphi$ envoie $\left(0,1,\frac12\right)$ sur $X+\frac{X^2}{2}$.}\end{center}
+
+% [R81]
+\exemple{L'isomorphisme $f\mapsto(f',f(0))$}{R81}
+L'application $S:f\longmapsto(f',f(0))$ est un isomorphisme de $\mathcal{C}^1(\R,\R)$ sur $\mathcal{C}^0(\R,\R)\times\R$. Cet isomorphisme est un peu surprenant, car $\mathcal{C}^1(\R,\R)$ est à la fois beaucoup plus petit que $\mathcal{C}^0(\R,\R)$ et isomorphe à $\mathcal{C}^0(\R,\R)\times\R$, donc plus gros que $\mathcal{C}^0(\R,\R)$ !
+
+L'application $S$ est linéaire car, pour tous $f,g\in\mathcal{C}^1(\R,\R)$ et $\lambda\in\R$ :
+\[
+\begin{aligned}
+S(\lambda f+g)&=\bigl((\lambda f+g)',(\lambda f+g)(0)\bigr)=\bigl(\lambda f'+g',\lambda f(0)+g(0)\bigr)\\
+&=\lambda\bigl(f',f(0)\bigr)+\bigl(g',g(0)\bigr)=\lambda S(f)+S(g).
+\end{aligned}
+\]
+Ensuite, notons $T$ l'application qui associe à tout couple $(g,a)\in\mathcal{C}^0(\R,\R)\times\R$ la fonction $x\longmapsto a+\int_0^x g(t)\,\mathrm{d}t$, de classe $\mathcal{C}^1$. L'application $T$ est la réciproque de $S$.
+
+En effet, pour tout $f\in\mathcal{C}^1(\R,\R)$ et tout $x\in\R$ :
+\[
+T\bigl(S(f)\bigr)(x)=f(0)+\int_0^x f'(t)\,\mathrm{d}t=f(0)+f(x)-f(0)=f(x),
+\]
+donc $T\circ S=\mathrm{Id}_{\mathcal{C}^1(\R,\R)}$. \etapeajoutee
+
+Soient $(g,a)\in\mathcal{C}^0(\R,\R)\times\R$ et $h=T(g,a)$. Comme $g$ est continue, $h$ est de classe $\mathcal{C}^1$ avec $h'=g$, et $h(0)=a$. Ainsi $S\bigl(T(g,a)\bigr)=(h',h(0))=(g,a)$, donc $S\circ T=\mathrm{Id}_{\mathcal{C}^0(\R,\R)\times\R}$. \etapeajoutee
+
+% [R82]
+\exemple{Réciproque de $(x,y)\mapsto(2x+3y,x+y)$}{R82}
+Soit $u:\R^2\to\R^2$ définie par $u(x,y)=(2x+3y,x+y)$. Il est facile de prouver que $u$ est linéaire. Pour prouver que $u$ est bijective, on pourrait calculer son noyau et son image. Mais ici nous allons calculer directement sa réciproque : on cherche à résoudre $u(x,y)=(x',y')$. Cela correspond à l'équation $(2x+3y,x+y)=(x',y')$, qui est un système linéaire à deux équations et deux inconnues. On trouve $(x,y)=(-x'+3y',x'-2y')$. On pose donc $u^{-1}(x',y')=(-x'+3y',x'-2y')$. On vérifie aisément que $u^{-1}$ est la réciproque de $u$, et on remarque que $u^{-1}$ est une application linéaire.
+
+% [R83]
+\exemple{Réciproque de $(x,y)\mapsto(3x+y,5x+2y)$}{R83}
+L'application $(x,y)\longmapsto(3x+y,5x+2y)$ est un automorphisme de $\R^2$.
+
+Sa réciproque est l'application $(x,y)\longmapsto(2x-y,-5x+3y)$, car la matrice $\begin{pmatrix}3&1\\5&2\end{pmatrix}$ est inversible, d'inverse $\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$.
+
+Vérification par le système : pour $(x,y),(a,b)\in\R^2$,
+\[
+\left\{\begin{aligned}3x+y&=a\\5x+2y&=b\end{aligned}\right.
+\iff
+\left\{\begin{aligned}y&=a-3x\\5x+2(a-3x)&=b\end{aligned}\right.
+\iff
+\left\{\begin{aligned}x&=2a-b\\y&=-5a+3b.\end{aligned}\right.
+\]
+Le système admet donc une unique solution, ce qui redonne la réciproque annoncée. \etapeajoutee
+
+% [R84]
+\exemple{Réciproque de $X\mapsto AX$}{R84}
+Plus généralement, soit $u:\R^n\to\R^n$ l'application linéaire définie par $u(X)=AX$, où $A$ est une matrice de $\mathcal{M}_n(\R)$. Si la matrice $A$ est inversible, alors $u^{-1}$ est une application linéaire bijective et elle est définie par $u^{-1}(X)=A^{-1}X$.
+
+Dans l'exemple de l'application $(x,y)\mapsto(2x+3y,x+y)$,
+\[
+X=\begin{pmatrix}x\\y\end{pmatrix},\qquad A=\begin{pmatrix}2&3\\1&1\end{pmatrix},\qquad A^{-1}=\begin{pmatrix}-1&3\\1&-2\end{pmatrix}.
+\]
+
+% [R85]
+\exemple{Réciproque d'une rotation du plan}{R85}
+Soit $u:\R^2\longrightarrow\R^2$ la rotation d'angle $\theta$, donnée par
+\[
+u(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).\quad\text{\etapeajoutee}
+\]
+Alors $u^{-1}:\R^2\longrightarrow\R^2$ est la rotation d'angle $-\theta$ :
+\[
+\begin{aligned}
+u^{-1}(x,y)&=(x\cos\theta+y\sin\theta,\;-x\sin\theta+y\cos\theta)\\
+&=\bigl(x\cos(-\theta)-y\sin(-\theta),\;x\sin(-\theta)+y\cos(-\theta)\bigr).
+\end{aligned}
+\]
+En effet, si $(x',y')=u(x,y)$, alors
+\[
+\begin{aligned}
+x'\cos\theta+y'\sin\theta&=x(\cos^2\theta+\sin^2\theta)=x,\\
+-x'\sin\theta+y'\cos\theta&=y(\sin^2\theta+\cos^2\theta)=y.
+\end{aligned}
+\]
+\etapeajoutee

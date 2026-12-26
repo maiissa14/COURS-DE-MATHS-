@@ -1,0 +1,172 @@
+\section{Formes linéaires et hyperplans}
+Cette partie étudie les applications linéaires à valeurs dans le corps des scalaires et leurs noyaux, les hyperplans.
+
+\subsection{Formes linéaires}
+\subsubsection{Définition et exemples}
+
+% [R241]
+\begin{defn}{Forme linéaire}{R241}
+On appelle \textbf{forme linéaire} sur $E$ toute application linéaire de $E$ dans $\K$.
+\end{defn}
+
+% [R242]
+\renvoiexemple{R242}{Formes linéaires de $\K^2$ et de $\K^n$}
+
+% [R243]
+\renvoiexemple{R243}{Intégrale sur un segment}
+
+% [R244]
+\renvoiexemple{R244}{Évaluation en un point}
+
+% [R245]
+\renvoiexemple{R245}{Limite d'une suite convergente}
+
+% [R246]
+\renvoiexemple{R246}{Formes linéaires de $\K_n[X]$}
+
+% [R247]
+\begin{propriete}{Une forme linéaire est nulle ou surjective}{R247}
+Soit $\varphi$ une forme linéaire sur $E$. Alors $\varphi$ est nulle ou surjective.
+\end{propriete}
+\renvoipreuve{R247}
+
+\subsubsection{Formes coordonnées}
+
+% [R248]
+\begin{defn}{Forme linéaire coordonnée}{R248}
+Soit $\mathcal{B}=(e_j)_{j\in I}$ une base de $E$. Pour tout $i\in I$, on appelle \textbf{forme linéaire coordonnée} d'indice $i$ relative à la base $(e_j)_{j\in I}$, et l'on note $e_i^*$, l'unique forme linéaire sur $E$ telle que :
+\[ e_i^*(e_i)=1 \qquad\text{et}\qquad \forall j\in I\setminus\{i\},\quad e_i^*(e_j)=0. \]
+C'est la $i^{\text{ème}}$ forme coordonnée de $E$ dans $\mathcal{B}$.
+\end{defn}
+\begin{encadre}{Remarque}
+Pour chaque $i\in I$, il y a bien existence et unicité de l'application linéaire $e_i^*$ : elle est définie par les images des vecteurs de la base $\mathcal{B}$ (voir~\ref{e:R142}).
+\end{encadre}
+
+% [R250,R249]
+\begin{prop}{Coordonnées et formes coordonnées}{R250}
+Soit $\mathcal{B}=(e_i)_{i\in I}$ une base de $E$. Pour tout $i\in I$, la forme linéaire $e_i^*$ associe à tout vecteur de $E$ sa coordonnée d'indice $i$ dans la base $\mathcal{B}$. Ainsi :
+\[ \forall x\in E,\qquad x=\sum_{i\in I} e_i^*(x)\,e_i. \]
+\end{prop}
+\renvoipreuve{R250}
+
+% [R251]
+\renvoiexemple{R251}{Base canonique de $\R^n$}
+
+% [R252]
+\renvoiexemple{R252}{Base canonique de $\R_n[X]$}
+
+% [R253]
+\renvoiexemple{R253}{Base canonique de $\K[X]$ (hors programme PTSI et PT)}
+
+\subsubsection{Dual et base duale}
+
+% [R254]
+\begin{defn}{Dual d'un espace vectoriel}{R254}
+Le $\K$-espace vectoriel $\mathcal{L}(E,\K)$ des formes linéaires sur $E$ (voir~\ref{e:R64}) est appelé le \textbf{dual} de $E$ et noté $E^*$.
+\end{defn}
+
+% [R255]
+\begin{thm}{Base duale}{R255}
+Soit $(e_1,\dots,e_n)$ une base de $E$. Alors la famille $(e_1^*,\dots,e_n^*)$ des formes coordonnées associées est une base de $E^*$, appelée la \textbf{base duale} de $(e_1,\dots,e_n)$.
+\end{thm}
+\principe{Pour le caractère générateur, appliquer une forme linéaire $\varphi$ à la décomposition de $x$ dans la base. Pour la liberté, évaluer une combinaison linéaire nulle des $e_i^*$ en chaque $e_j$.}
+\renvoipreuve{R255}
+\begin{encadre}{Remarque}
+En résumé, lorsque $E$ possède une base finie, les formes linéaires ne sont rien de plus que les combinaisons linéaires des formes coordonnées dans une base fixée.
+\end{encadre}
+
+\subsection{Hyperplans}
+\subsubsection{Définition et exemples}
+
+% [R256]
+\begin{defn}{Hyperplan}{R256}
+On appelle \textbf{hyperplan} (vectoriel) de $E$ tout sous-espace vectoriel de $E$ qui est le noyau d'une forme linéaire \textbf{non nulle} de $E$.
+\end{defn}
+\begin{encadre}{Remarque}
+Le noyau de la forme linéaire nulle $x\longmapsto 0_E$ est $E$ tout entier. On précise donc « non nulle » dans la définition pour éviter que $E$ lui-même soit un hyperplan de $E$.
+\end{encadre}
+
+% [R257]
+\renvoiexemple{R257}{Deux plans de $\R^3$}
+
+% [R258]
+\renvoiexemple{R258}{Polynômes dont $\alpha$ est racine}
+
+% [R259]
+\renvoiexemple{R259}{Un hyperplan de $\R_3[X]$}
+
+% [R260]
+\renvoiexemple{R260}{Un hyperplan de fonctions}
+
+% [R261]
+\renvoiexemple{R261}{Un hyperplan de $\R^4$}
+
+% [R262]
+\renvoiexemple{R262}{Un hyperplan de $\R_4[X]$}
+
+\subsubsection{Droite supplémentaire}
+
+% [R263]
+\begin{thm}{Caractérisation des hyperplans}{R263}
+Soit $H$ un sous-espace vectoriel de $E$. Alors $H$ est un hyperplan de $E$ si, et seulement si, il existe une droite vectorielle $D$ telle que $E=H\oplus D$.
+\end{thm}
+\principe{Pour le sens direct, montrer que si $a\notin H$, alors la droite engendrée par $a$ convient. Pour le sens réciproque, construire une forme linéaire $\varphi$ adéquate par ses restrictions aux sous-espaces vectoriels supplémentaires $H$ et $D$.}
+\renvoipreuve{R263}
+\begin{encadre}{Remarque}
+Le programme de PT définit un hyperplan comme un sous-espace vectoriel qui a une droite pour supplémentaire. D'après le théorème~\ref{e:R263}, c'est équivalent à la définition~\ref{e:R256}.
+\end{encadre}
+
+% [R264]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/appli-5-p21-1.jpg}\end{center}
+\begin{center}\itshape L'hyperplan $H=\operatorname{Ker}\varphi$ et une droite supplémentaire (notée $\operatorname{Vect}(v)$ sur la figure) : $E=H\oplus\operatorname{Vect}(v)$.\end{center}
+
+% [R265]
+\begin{prop}{Droite non incluse dans un hyperplan}{R265}
+Soient $H$ un hyperplan de $E$ et $D$ une droite vectorielle qui n'est pas incluse dans $H$. Alors $E=H\oplus D$.
+\end{prop}
+\renvoipreuve{R265}
+
+% [R266]
+\renvoiexemple{R266}{L'hyperplan $\R$ de $\C$}
+
+% [R267]
+\renvoiexemple{R267}{Supplémentaire du plan $x+y+z=0$}
+
+% [R268]
+\renvoiexemple{R268}{Supplémentaires de l'hyperplan $P(\alpha)=0$}
+
+% [R269]
+\renvoiexemple{R269}{Les hyperplans $\K_n[X]$ et $\K^n\times\{0\}$}
+
+\subsubsection{Équations d'un hyperplan}
+
+% [R270,R271]
+\begin{thm}{Comparaison des équations d'un hyperplan}{R270}
+Soient $\varphi$ et $\psi$ deux formes linéaires non nulles sur $E$. Si $\operatorname{Ker}\varphi=\operatorname{Ker}\psi$, alors il existe $\lambda\in\K^*$ tel que $\psi=\lambda\varphi$.
+\end{thm}
+\principe{Fixer $x_0$ tel que $\varphi(x_0)\neq 0$, puis poser $D=\operatorname{Vect}(x_0)$ et $\lambda=\dfrac{\psi(x_0)}{\varphi(x_0)}$. Montrer alors que $\psi$ et $\lambda\varphi$ coïncident sur les deux sous-espaces vectoriels supplémentaires $\operatorname{Ker}\varphi$ et $D$.}
+\renvoipreuve{R270}
+
+% [R272]
+\begin{encadre}{Remarque}
+Si $H$ est un hyperplan de $E$, alors les formes linéaires (non nulles) dont $H$ est le noyau sont toutes colinéaires (théorème~\ref{e:R270}). En résumé, tout hyperplan possède une et une seule « vraie » équation, toutes ses équations sont multiples les unes des autres.
+
+En géométrie analytique plane, le plan d'équation $x+y+2z=0$ et le plan d'équation $2x+2y+4z=0$ sont un seul et même plan et ce plan n'a pas d'autre équation réellement différente.
+\end{encadre}
+
+% [R273]
+\begin{propriete}{Équation d'un hyperplan dans une base}{R273}
+Soient $(e_1,\dots,e_n)$ une base de $E$ et $H$ une partie de $E$. Alors $H$ est un hyperplan de $E$ si, et seulement si, $H$ est décrit par une équation linéaire non nulle sur les coordonnées dans cette base, c'est-à-dire s'il existe $(a_1,\dots,a_n)\in\K^n\setminus\{(0,\dots,0)\}$ tel que :
+\[ H=\Big\{\,\sum_{i=1}^n x_ie_i \ \Big|\ (x_1,\dots,x_n)\in\K^n,\ a_1x_1+\dots+a_nx_n=0\Big\}. \]
+\end{propriete}
+\renvoipreuve{R273}
+
+\subsubsection{Hyperplans affines}
+
+% [R274]
+\begin{defn}{Hyperplan affine}{R274}
+Un sous-espace affine de direction $F$ est appelé \textbf{hyperplan affine} lorsque sa direction $F$ est un hyperplan vectoriel.
+\end{defn}
+
+% [R275]
+\renvoiexemple{R275}{Un plan affine de $\R^3$}

@@ -1,0 +1,99 @@
+\partieannexe{VII}{Formes linéaires et hyperplans}
+
+% [R242]
+\exemple{Formes linéaires de \texorpdfstring{$\K^2$}{K2} et de \texorpdfstring{$\K^n$}{Kn}}{R242}
+Si $(a,b)\in\K^2$, l'application
+\[ \K^2\longrightarrow\K,\qquad (x,y)\longmapsto ax+by \]
+est une forme linéaire sur $\K^2$.
+
+Soit $\varphi$ une forme linéaire sur $\K^n$. Notons $(e_1,\dots,e_n)$ la base canonique de $\K^n$ et posons $a_i=\varphi(e_i)$ pour tout $i\in\intn{1}{n}$. Pour tout $(x_1,\dots,x_n)\in\K^n$ :
+\[ \begin{aligned} \varphi(x_1,\dots,x_n)&=\varphi(x_1e_1+\dots+x_ne_n)=x_1\varphi(e_1)+\dots+x_n\varphi(e_n)\\ &=a_1x_1+\dots+a_nx_n, \end{aligned} \]
+donc $\varphi$ est l'application $(x_1,\dots,x_n)\longmapsto a_1x_1+\dots+a_nx_n$. C'est la forme générale de toutes les formes linéaires de $\K^n$. Les applications $(x_1,\dots,x_n)\longmapsto x_1$, \dots, $(x_1,\dots,x_n)\longmapsto x_n$ sont les formes coordonnées de la base canonique de $\K^n$.
+
+% [R243]
+\exemple{Intégrale sur un segment}{R243}
+L'intégrale sur le segment $[a,b]$ est une forme linéaire sur $\mathcal{CM}([a,b],\R)$ :
+\[ \mathcal{CM}([a,b],\R)\longrightarrow\R,\qquad f\longmapsto\int_a^b f(t)\,\mathrm{d}t. \]
+Par exemple, l'application $f\longmapsto\displaystyle\int_0^1 f$ est une forme linéaire de $\mathcal{C}([0,1],\R)$.
+
+% [R244]
+\exemple{Évaluation en un point}{R244}
+Pour $\alpha\in\K$, l'application $P\longmapsto P(\alpha)$ d'évaluation en $\alpha$ est une forme linéaire sur $\K[X]$. C'est même un morphisme d'algèbres de $\K[X]$ dans $\K$.
+
+% [R245]
+\exemple{Limite d'une suite convergente}{R245}
+L'application $u\longmapsto\displaystyle\lim_{n\to+\infty}u_n$ est une forme linéaire du $\R$-espace vectoriel des suites réelles convergentes.
+
+% [R246]
+\exemple{Formes linéaires de \texorpdfstring{$\K_n[X]$}{Kn[X]}}{R246}
+Soit $\varphi$ une forme linéaire de $\K_n[X]$. Posons $\varphi_k=\varphi(X^k)$ pour tout $k\in\intn{0}{n}$. Pour tout $P=\displaystyle\sum_{k=0}^n a_kX^k\in\K_n[X]$ :
+\[ \varphi(P)=\sum_{k=0}^n a_k\varphi(X^k)=\sum_{k=0}^n\varphi_ka_k, \]
+donc $\varphi$ est l'application $P\longmapsto\displaystyle\sum_{k=0}^n\varphi_ka_k$.
+
+Par exemple, la forme linéaire $P\longmapsto P(2)$ de $\R_3[X]$ envoie tout polynôme $P=a_3X^3+a_2X^2+a_1X+a_0$ sur la combinaison linéaire suivante de $a_0$, $a_1$, $a_2$ et $a_3$ : $P(2)=a_0+2a_1+4a_2+8a_3$.
+
+% [R251]
+\exemple{Formes coordonnées de la base canonique de \texorpdfstring{$\R^n$}{Rn}}{R251}
+Les formes coordonnées de $\R^n$ pour sa base canonique sont, dans cet ordre, les applications $(x_1,\dots,x_n)\longmapsto x_1$, $(x_1,\dots,x_n)\longmapsto x_2$, \dots, $(x_1,\dots,x_n)\longmapsto x_n$.
+
+% [R252]
+\exemple{Formes coordonnées de la base canonique de \texorpdfstring{$\R_n[X]$}{Rn[X]}}{R252}
+Les formes coordonnées de $\R_n[X]$ pour sa base canonique sont, dans cet ordre, les applications $P\longmapsto a_0$, $P\longmapsto a_1$, \dots, $P\longmapsto a_n$ si on note $a_0,\dots,a_n$ les coefficients de $P$ : $P=a_nX^n+\dots+a_1X+a_0$.
+
+% [R253]
+\exemple{Formes coordonnées de \texorpdfstring{$\K[X]$}{K[X]} (hors programme PTSI et PT)}{R253}
+Si l'on munit l'espace vectoriel $\K[X]$ de sa base canonique $\mathcal{B}=(X^k)_{k\in\N}$, alors, pour tout $i\in\N$ et pour tout polynôme $P=\displaystyle\sum_{k=0}^n\lambda_kX^k$, on a $(X^i)^*(P)=\lambda_i$.
+
+% [R257]
+\exemple{Deux plans de \texorpdfstring{$\R^3$}{R3}}{R257}
+Dans $\R^3$, le noyau de la forme linéaire non nulle $(x,y,z)\longmapsto x+y+z$ est l'hyperplan
+\[ H=\{(x,y,z)\in\R^3 : x+y+z=0\}. \]
+De même, le plan d'équation $2x+y-z=0$ est un hyperplan de $\R^3$, noyau de la forme linéaire non nulle $(x,y,z)\longmapsto 2x+y-z$.
+
+% [R258]
+\exemple{Polynômes dont \texorpdfstring{$\alpha$}{alpha} est racine}{R258}
+Soit $\alpha\in\K$. L'ensemble des polynômes dont $\alpha$ est racine est un hyperplan de $\K[X]$ puisque c'est le noyau de la forme linéaire non nulle $\varphi:P\longmapsto P(\alpha)$.
+
+% [R259]
+\exemple{L'hyperplan \texorpdfstring{$P'(1)+P(0)=0$}{P'(1)+P(0)=0} de \texorpdfstring{$\R_3[X]$}{R3[X]}}{R259}
+L'ensemble $H=\{P\in\R_3[X]\mid P'(1)+P(0)=0\}$ est un hyperplan de $\R_3[X]$, noyau de la forme linéaire non nulle $P\longmapsto P'(1)+P(0)$. On voit moins bien ici que $H$ est décrit par une équation linéaire sur les coordonnées, mais si on introduit les coefficients $a$, $b$, $c$, $d$ de $P$ : $P=aX^3+bX^2+cX+d$, $H$ est décrit par l'équation $3a+2b+c+d=0$.
+
+% [R260]
+\exemple{L'hyperplan \texorpdfstring{$f'(0)=f(0)$}{f'(0)=f(0)}}{R260}
+L'ensemble $\{f\in\mathcal{C}^\infty(\R,\R)\mid f'(0)=f(0)\}$ est un hyperplan de $\mathcal{C}^\infty(\R,\R)$, noyau de la forme linéaire non nulle $f\longmapsto f(0)-f'(0)$.
+
+% [R261]
+\exemple{L'hyperplan \texorpdfstring{$2x+y=z+t$}{2x+y=z+t} de \texorpdfstring{$\R^4$}{R4}}{R261}
+L'ensemble $\{(x,y,z,t)\in\R^4\mid 2x+y=z+t\}$ est un hyperplan de $\R^4$ en tant que noyau de la forme linéaire non nulle $(x,y,z,t)\longmapsto 2x+y-z-t$.
+
+% [R262]
+\exemple{L'hyperplan \texorpdfstring{$P(0)=P(1)$}{P(0)=P(1)} de \texorpdfstring{$\R_4[X]$}{R4[X]}}{R262}
+L'ensemble $\{P\in\R_4[X]\mid P(0)=P(1)\}$ est un hyperplan de $\R_4[X]$ en tant que noyau de la forme linéaire non nulle $P\longmapsto P(1)-P(0)$.
+
+% [R266]
+\exemple{L'hyperplan \texorpdfstring{$\R$}{R} de \texorpdfstring{$\C$}{C}}{R266}
+L'ensemble $\R$ est un hyperplan du $\R$-espace vectoriel $\C$, puisque $\R\oplus i\R=\C$. On aurait pu aussi le justifier en remarquant que c'est le noyau de la forme linéaire partie imaginaire $\operatorname{Im}$.
+
+Pour tout complexe non réel $\omega$, on a donc $\R\oplus\omega\R=\C$.
+
+% [R267]
+\exemple{Supplémentaire du plan \texorpdfstring{$x+y+z=0$}{x+y+z=0}}{R267}
+Dans $\R^3$, considérons à nouveau l'hyperplan $H=\{(x,y,z)\in\R^3 : x+y+z=0\}$. On a alors $H\oplus\operatorname{Vect}\big((1,0,0)\big)=\R^3$ puisque $(1,0,0)$ n'appartient pas à $H$.
+
+% [R268]
+\exemple{Supplémentaires de l'hyperplan \texorpdfstring{$P(\alpha)=0$}{P(alpha)=0}}{R268}
+Soit $\alpha\in\K$. Dans $\K[X]$, l'hyperplan $H=\{P\in\K[X] : P(\alpha)=0\}$ a pour supplémentaire $\operatorname{Vect}(1)$ et, plus généralement, tout sous-espace vectoriel de la forme $\operatorname{Vect}(A)$ où $A$ est un polynôme dont $\alpha$ n'est pas racine.
+
+% [R269]
+\exemple{Les hyperplans \texorpdfstring{$\K_n[X]$}{Kn[X]} et \texorpdfstring{$\K^n\times\{0\}$}{Kn x {0}}}{R269}
+Pour tout $n\in\N$, $\K_n[X]$ est un hyperplan de $\K_{n+1}[X]$ et $\K^n\times\{0\}$ un hyperplan de $\K^{n+1}$.
+
+En effet, $\K_n[X]$ est le noyau de la forme linéaire non nulle de $\K_{n+1}[X]$ qui à $P$ associe son coefficient de degré $n+1$, et la droite $\operatorname{Vect}(X^{n+1})$ en est un supplémentaire. \etapeajoutee
+
+De même, $\K^n\times\{0\}$ est le noyau de la forme linéaire non nulle $(x_1,\dots,x_{n+1})\longmapsto x_{n+1}$, et la droite $\operatorname{Vect}\big((0,\dots,0,1)\big)$ en est un supplémentaire. \etapeajoutee
+
+% [R275]
+\exemple{Un hyperplan affine de \texorpdfstring{$\R^3$}{R3}}{R275}
+Dans $\R^3$, considérons l'ensemble $\mathcal{H}=\{(x,y,z)\in\R^3 : x+y+z=1\}$. C'est un sous-espace affine de $\R^3$ dirigé par l'hyperplan vectoriel
+\[ H=\{(x,y,z)\in\R^3 : x+y+z=0\} \]
+et passant par le point $(1,0,0)$. L'ensemble $H$ est donc un hyperplan affine de $\R^3$.

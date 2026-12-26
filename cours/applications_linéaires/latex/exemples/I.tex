@@ -1,0 +1,336 @@
+\partieannexe{I}{Applications linéaires : définition et exemples}
+
+% [R16]
+\exemple{Application nulle}{R16}
+Soient $E$ et $F$ deux $\K$-espaces vectoriels. L'application nulle, notée $0_{\mathcal{L}(E,F)}$ :
+\[
+u:E\longrightarrow F,\qquad u(x)=0_F\quad\text{pour tout }x\in E,
+\]
+est une application linéaire.
+
+% [R17]
+\exemple{Application identité}{R17}
+Soit $E$ un $\K$-espace vectoriel. L'application identité $\mathrm{Id}_E$ :
+\[
+\mathrm{Id}_E:E\longrightarrow E,\qquad \mathrm{Id}_E(x)=x\quad\text{pour tout }x\in E,
+\]
+est un endomorphisme qui, de plus, est bijectif : $\mathrm{Id}_E$ est donc un automorphisme de $E$.
+
+% [R18]
+\exemple{Applications linéaires de \texorpdfstring{$\K$}{K} dans \texorpdfstring{$\K$}{K}}{R18}
+Déterminons les applications linéaires de $\K$ dans $\K$. Si $u\in\mathcal{L}(\K)$, alors :
+\[
+\forall x\in\K,\quad u(x)=u(x\,1)=x\,u(1).
+\]
+Par conséquent, si l'on pose $\lambda=u(1)$, on a : $\forall x\in E$, $u(x)=\lambda x$.
+
+Réciproquement, on vérifie aisément que, pour tout $\lambda\in\K$, l'application $\K\longrightarrow\K$, $x\longmapsto\lambda x$, est linéaire : pour tous $x,y,\alpha\in\K$, $\lambda(\alpha x+y)=\alpha(\lambda x)+\lambda y$. \etapeajoutee
+
+% [R19]
+\exemple{Endomorphismes d'une droite vectorielle}{R19}
+Soit $E$ une droite vectorielle sur $\K$. Alors $\mathcal{L}(E)$ est l'ensemble des homothéties $\lambda\,\mathrm{Id}_E$, $\lambda$ décrivant $\K$. En particulier, les endomorphismes du $\R$-espace vectoriel $\R$ sont exactement les fonctions qu'on appelait linéaires au lycée !
+
+Les homothéties sont des endomorphismes de $E$. Réciproquement, soit $u\in\mathcal{L}(E)$. Fixons $e\in E$ non nul. Par hypothèse, $E=\operatorname{Vect}(e)$. En particulier, $u(e)=\lambda e$ pour un certain $\lambda\in\K$. Pour tout $x\in E$, $x=\alpha e$ pour un certain $\alpha\in\K$, donc
+\[
+u(x)=\alpha u(e)=\lambda\alpha e=\lambda x,
+\]
+ce qui montre bien que $u=\lambda\,\mathrm{Id}_E$.
+
+% [R20]
+\exemple{L'application \texorpdfstring{$X\mapsto AX$}{X -> AX}}{R20}
+Soit $A\in\mathcal{M}_{n,p}(\K)$. Les propriétés du produit matriciel assurent que l'application
+\[
+\mathcal{M}_{p,1}(\K)\longrightarrow\mathcal{M}_{n,1}(\K),\qquad X\longmapsto AX,
+\]
+est une application linéaire. Vue de $\K^p$ dans $\K^n$, elle est appelée l'\textbf{application linéaire canoniquement associée} à $A$ ; on la note parfois $\widehat{A}$ (notation personnelle à l'une des sources). Elle est définie de $\K^p$ dans $\K^n$, et non l'inverse, pour une simple raison de compatibilité des formats.
+
+% [R24]
+\exemple{Une application de \texorpdfstring{$\R^4$}{R4} dans \texorpdfstring{$\R^3$}{R3} donnée par ses équations}{R24}
+La fonction $u:\R^4\longrightarrow\R^3$ définie par $u(x_1,x_2,x_3,x_4)=(y_1,y_2,y_3)$ avec
+\[
+\left\{\begin{aligned}
+y_1&=-2x_1+5x_2+2x_3-7x_4\\
+y_2&=4x_1+2x_2-3x_3+3x_4\\
+y_3&=7x_1-3x_2+9x_3
+\end{aligned}\right.
+\]
+est linéaire : elle est de la forme donnée par la propriété~\ref{e:R22}.
+
+% [R25]
+\exemple{Une application de \texorpdfstring{$\R^2$}{R2} dans \texorpdfstring{$\R^3$}{R3}}{R25}
+L'application $u:(x,y)\longmapsto(x,x+y,x-2y)$ est linéaire de $\R^2$ dans $\R^3$. En effet, pour tous $(x,y),(x',y')\in\R^2$ et $\lambda\in\R$ :
+\[
+\begin{aligned}
+u\bigl(\lambda(x,y)+(x',y')\bigr)&=u(\lambda x+x',\lambda y+y')\\
+&=\bigl(\lambda x+x',(\lambda x+x')+(\lambda y+y'),\lambda x+x'-(2\lambda y+2y')\bigr)\\
+&=\lambda(x,x+y,x-2y)+(x',x'+y',x'-2y')\\
+&=\lambda u(x,y)+u(x',y').
+\end{aligned}
+\]
+
+% [R26]
+\exemple{Une application de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}{R26}
+L'application $u:\R^3\longrightarrow\R^2$, $(x,y,z)\longmapsto(-2x,y+3z)$, est linéaire. En effet, soient $X=(x,y,z)$ et $Y=(x',y',z')$ deux éléments de $\R^3$ et $\lambda$ un réel.
+\[
+\begin{aligned}
+u(X+Y)&=u(x+x',y+y',z+z')\\
+&=\bigl(-2(x+x'),y+y'+3(z+z')\bigr)\\
+&=(-2x,y+3z)+(-2x',y'+3z')\\
+&=u(X)+u(Y)
+\end{aligned}
+\]
+et
+\[
+\begin{aligned}
+u(\lambda X)&=u(\lambda x,\lambda y,\lambda z)\\
+&=(-2\lambda x,\lambda y+3\lambda z)\\
+&=\lambda(-2x,y+3z)\\
+&=\lambda u(X).
+\end{aligned}
+\]
+
+% [R27]
+\exemple{Une autre application de \texorpdfstring{$\R^3$}{R3} dans \texorpdfstring{$\R^2$}{R2}}{R27}
+Soit $u:\R^3\to\R^2$ l'application définie par :
+\[
+\forall(x_1,x_2,x_3)\in\R^3,\quad u(x_1,x_2,x_3)=(3x_1+x_2-x_3,\ x_1+x_2+x_3).
+\]
+Montrons que $u$ est linéaire. Soient $x=(x_1,x_2,x_3)$ et $y=(y_1,y_2,y_3)$ deux vecteurs de $\R^3$ et $(\lambda,\mu)\in\R^2$ un couple de scalaires. Notons tout d'abord que
+\[
+\lambda x+\mu y=(\lambda x_1+\mu y_1,\lambda x_2+\mu y_2,\lambda x_3+\mu y_3).
+\]
+Par suite,
+\[
+\begin{aligned}
+u(\lambda x+\mu y)
+&=\bigl(3(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)-(\lambda x_3+\mu y_3),\\
+&\qquad(\lambda x_1+\mu y_1)+(\lambda x_2+\mu y_2)+(\lambda x_3+\mu y_3)\bigr)\\
+&=\bigl((3\lambda x_1+\lambda x_2-\lambda x_3)+(3\mu y_1+\mu y_2-\mu y_3),\\
+&\qquad(\lambda x_1+\lambda x_2+\lambda x_3)+(\mu y_1+\mu y_2+\mu y_3)\bigr)\quad\text{\etapeajoutee}\\
+&=\lambda(3x_1+x_2-x_3,\ x_1+x_2+x_3)+\mu(3y_1+y_2-y_3,\ y_1+y_2+y_3)\\
+&=\lambda u(x)+\mu u(y).
+\end{aligned}
+\]
+Ceci étant vrai pour tout $(x,y)\in\R^3\times\R^3$ et tout $(\lambda,\mu)\in\R^2$, on a bien établi que $u:\R^3\to\R^2$ est linéaire.
+
+% [R28]
+\exemple{Échange des coordonnées dans \texorpdfstring{$\K^2$}{K2}}{R28}
+L'application $s:\K^2\longrightarrow\K^2$, $(x,y)\longmapsto(y,x)$, est linéaire. En effet, étant donné $\lambda\in\K$ et $\bigl((x_1,y_1),(x_2,y_2)\bigr)\in(\K^2)^2$, on a :
+\[
+\begin{aligned}
+s\bigl(\lambda(x_1,y_1)+(x_2,y_2)\bigr)&=s(\lambda x_1+x_2,\lambda y_1+y_2)\\
+&=(\lambda y_1+y_2,\lambda x_1+x_2)\\
+&=\lambda(y_1,x_1)+(y_2,x_2)\\
+&=\lambda s(x_1,y_1)+s(x_2,y_2).
+\end{aligned}
+\]
+
+% [R29]
+\exemple{Réflexion du plan par rapport à \texorpdfstring{$(Oy)$}{(Oy)}}{R29}
+La fonction
+\[
+u:\R^2\longrightarrow\R^2,\qquad(x,y)\longmapsto(-x,y),
+\]
+est la réflexion par rapport à l'axe des ordonnées $(Oy)$. C'est une application linéaire (propriété~\ref{e:R22}).
+% [R30]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-1.jpg}\\ \textit{Symétrie par rapport à $(Oy)$.}\end{center}
+
+% [R31]
+\exemple{Réflexion du plan par rapport à \texorpdfstring{$(Ox)$}{(Ox)}}{R31}
+La réflexion par rapport à l'axe des abscisses $(Ox)$ est donnée par
+\[
+u:\R^2\longrightarrow\R^2,\qquad(x,y)\longmapsto(x,-y).
+\]
+C'est une application linéaire (propriété~\ref{e:R22}).
+% [R32]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-2.jpg}\\ \textit{Symétrie par rapport à $(Ox)$.}\end{center}
+
+% [R33]
+\exemple{Réflexion du plan par rapport à la droite \texorpdfstring{$y=x$}{y = x}}{R33}
+La réflexion par rapport à la droite d'équation $y=x$ est donnée par
+\[
+u:\R^2\longrightarrow\R^2,\qquad(x,y)\longmapsto(y,x).
+\]
+C'est une application linéaire (propriété~\ref{e:R22}).
+% [R34]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p6-3.jpg}\\ \textit{Symétrie par rapport à la droite $y=x$.}\end{center}
+
+% [R35]
+\exemple{Homothétie du plan de centre l'origine}{R35}
+L'homothétie de rapport $\lambda\in\R$ centrée à l'origine est :
+\[
+u:\R^2\longrightarrow\R^2,\qquad(x,y)\longmapsto(\lambda x,\lambda y).
+\]
+C'est une application linéaire (propriété~\ref{e:R22}).
+% [R36]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p7-1.jpg}\\ \textit{Un point et son image par l'homothétie.}\end{center}
+
+% [R37]
+\exemple{Rotation du plan autour de l'origine}{R37}
+Soit $u:\R^2\longrightarrow\R^2$ la rotation d'angle $\theta$, centrée à l'origine. Si le vecteur $(x,y)$ fait un angle $\alpha$ avec l'horizontale et que le point $(x,y)$ est à une distance $r$ de l'origine, alors
+\[
+\left\{\begin{aligned}x&=r\cos\alpha\\y&=r\sin\alpha.\end{aligned}\right.
+\]
+Si $(x',y')$ désigne l'image de $(x,y)$ par la rotation d'angle $\theta$, on obtient :
+\[
+\left\{\begin{aligned}x'&=r\cos(\alpha+\theta)\\y'&=r\sin(\alpha+\theta)\end{aligned}\right.
+\qquad\text{donc}\qquad
+\left\{\begin{aligned}x'&=r\cos\alpha\cos\theta-r\sin\alpha\sin\theta\\y'&=r\cos\alpha\sin\theta+r\sin\alpha\cos\theta\end{aligned}\right.
+\]
+(où l'on a appliqué les formules de trigonométrie pour $\cos(\alpha+\theta)$ et $\sin(\alpha+\theta)$). On aboutit à
+\[
+\left\{\begin{aligned}x'&=x\cos\theta-y\sin\theta\\y'&=x\sin\theta+y\cos\theta.\end{aligned}\right.
+\]
+Autrement dit, $u(x,y)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ ; c'est une application linéaire (propriété~\ref{e:R22}).
+% [R38]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p7-2.jpg}\\ \textit{Rotation d'angle $\theta$.}\end{center}
+
+% [R39]
+\exemple{Projection orthogonale du plan sur \texorpdfstring{$(Ox)$}{(Ox)}}{R39}
+L'application
+\[
+u:\R^2\longrightarrow\R^2,\qquad(x,y)\longmapsto(x,0),
+\]
+est la projection orthogonale sur l'axe $(Ox)$. C'est une application linéaire (propriété~\ref{e:R22}).
+% [R40]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p8-1.jpg}\\ \textit{Projeté orthogonal sur l'axe des abscisses.}\end{center}
+
+% [R41]
+\exemple{Projection orthogonale de l'espace sur \texorpdfstring{$(Oxy)$}{(Oxy)}}{R41}
+L'application linéaire
+\[
+u:\R^3\longrightarrow\R^3,\qquad(x,y,z)\longmapsto(x,y,0),
+\]
+est la projection orthogonale sur le plan $(Oxy)$.
+% [R42]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p9-1.jpg}\\ \textit{Projeté orthogonal sur le plan $(Oxy)$.}\end{center}
+
+% [R43]
+\exemple{Projections orthogonales de l'espace sur \texorpdfstring{$(Oxz)$}{(Oxz)} et \texorpdfstring{$(Oyz)$}{(Oyz)}}{R43}
+De même, la projection orthogonale sur le plan $(Oxz)$ est donnée par $(x,y,z)\longmapsto(x,0,z)$ ; la projection orthogonale sur le plan $(Oyz)$ par $(x,y,z)\longmapsto(0,y,z)$. \etapeajoutee
+
+% [R44]
+\exemple{Réflexions de l'espace par rapport aux plans de coordonnées}{R44}
+L'application
+\[
+u:\R^3\longrightarrow\R^3,\qquad(x,y,z)\longmapsto(x,y,-z),
+\]
+est la réflexion par rapport au plan $(Oxy)$. C'est une application linéaire.
+
+De même, les réflexions par rapport aux plans $(Oxz)$ et $(Oyz)$ sont données respectivement par $(x,y,z)\longmapsto(x,-y,z)$ et $(x,y,z)\longmapsto(-x,y,z)$. \etapeajoutee
+
+% [R45]
+\exemple{Dérivation des fonctions}{R45}
+La dérivation $f\mapsto f'$ permet de définir :
+\begin{itemize}
+\item une application linéaire de $\mathcal{C}^1(\R,\K)$ dans $\mathcal{C}^0(\R,\K)$ ;
+\item un endomorphisme de $\mathcal{C}^\infty(\R,\K)$.
+\end{itemize}
+Plus généralement, pour tout intervalle $I$, l'application $f\longmapsto f'$ est linéaire de $\mathcal{D}(I,\R)$ dans $\R^{\R}$, ou de $\mathcal{C}^1(I,\R)$ dans $\mathcal{C}^0(I,\R)$. Comme elle envoie $\mathcal{C}^\infty(I,\R)$ dans lui-même, c'est également un endomorphisme de $\mathcal{C}^\infty(I,\R)$.
+
+En effet, $(\lambda f+\mu g)'=\lambda f'+\mu g'$.
+
+% [R46]
+\exemple{Intégration sur un segment}{R46}
+Soit $[a,b]$ un segment. L'application
+\[
+\mathcal{CM}([a,b],\K)\longrightarrow\K,\qquad f\longmapsto\int_a^bf(t)\,\mathrm{d}t,
+\]
+définie sur l'espace des fonctions continues par morceaux, est linéaire ; il en est ainsi en particulier sur $\mathcal{C}([a,b],\K)$.
+
+% [R47]
+\exemple{Primitive nulle en zéro}{R47}
+Soit
+\[
+u:\mathcal{C}^0(\R,\R)\longrightarrow\mathcal{C}^1(\R,\R),\qquad f(x)\longmapsto\int_0^xf(t)\,\mathrm{d}t.
+\]
+L'application $u$ est linéaire, car
+\[
+\int_0^x\bigl(\lambda f(t)+\mu g(t)\bigr)\mathrm{d}t=\lambda\int_0^xf(t)\,\mathrm{d}t+\mu\int_0^xg(t)\,\mathrm{d}t
+\]
+pour toutes fonctions $f$ et $g$ et pour tous $\lambda,\mu\in\R$.
+
+% [R48]
+\exemple{Évaluation d'une fonction en un point}{R48}
+Soient $\Omega$ un ensemble non vide, $E$ un $\K$-espace vectoriel et $a\in\Omega$. L'application
+\[
+E^{\Omega}\longrightarrow E,\qquad f\longmapsto f(a),
+\]
+est linéaire.
+
+% [R49]
+\exemple{Limite des suites convergentes}{R49}
+Par théorème d'opérations sur les suites, l'ensemble $E$ des suites convergentes à termes dans $\K$ est un sous-espace vectoriel de $\K^{\N}$, et l'application
+\[
+E\longrightarrow\K,\qquad(u_n)_{n\in\N}\longmapsto\lim_{n\to+\infty}u_n,
+\]
+est linéaire.
+
+% [R50]
+\exemple{Espérance des variables aléatoires}{R50}
+L'ensemble des variables aléatoires réelles définies sur un univers fini non vide est un $\R$-espace vectoriel. L'espérance est une application linéaire de cet espace vectoriel dans $\R$ (on le verra dans le chapitre de probabilités).
+
+% [R51]
+\exemple{Dérivation des polynômes}{R51}
+La dérivation polynomiale $\K[X]\longrightarrow\K[X]$, $P\longmapsto P'$, est un endomorphisme de $\K[X]$.
+
+% [R52]
+\exemple{Évaluation d'un polynôme en un point}{R52}
+Pour $a\in\K$, l'application $\K[X]\longrightarrow\K$, $P\longmapsto P(a)$, est linéaire. On peut aussi dire que c'est une \emph{forme} linéaire de $\K[X]$.
+
+% [R53]
+\exemple{Composition à droite par un polynôme}{R53}
+Pour tout $Q\in\K[X]$, l'application $P\longmapsto P\circ Q$ de composition à \emph{droite} par $Q$ est un endomorphisme de $\K[X]$. Le polynôme $P\circ Q$ n'est autre que l'évaluation du polynôme $P$ en $Q$ dans la $\K$-algèbre $\K[X]$.
+
+En effet, soient $P,R\in\K[X]$ et $\lambda\in\K$. On écrit $P=\sum_{k=0}^{n}a_kX^k$ et $R=\sum_{k=0}^{n}b_kX^k$. Alors $\lambda P+R=\sum_{k=0}^{n}(\lambda a_k+b_k)X^k$, donc
+\[
+(\lambda P+R)\circ Q=\sum_{k=0}^{n}(\lambda a_k+b_k)Q^k=\lambda\sum_{k=0}^{n}a_kQ^k+\sum_{k=0}^{n}b_kQ^k=\lambda\,(P\circ Q)+R\circ Q.
+\]
+\etapeajoutee
+
+% [R54]
+\exemple{Multiplication par un polynôme}{R54}
+\begin{itemize}
+\item Pour tout $A\in\K[X]$, l'application $P\longmapsto AP$ de multiplication par $A$ est un endomorphisme de $\K[X]$.
+\item Soient $E=\R_n[X]$ l'espace vectoriel des polynômes de degré au plus $n$, $F=\R_{n+1}[X]$ et
+\[
+u:E\longrightarrow F,\qquad P\longmapsto XP.
+\]
+Autrement dit, si $P=a_nX^n+\dots+a_1X+a_0$, alors $u(P)=a_nX^{n+1}+\dots+a_1X^2+a_0X$. C'est une application linéaire :
+\[
+u(\lambda P+\mu Q)=\lambda XP+\mu XQ=\lambda u(P)+\mu u(Q).
+\]
+\end{itemize}
+
+% [R55]
+\exemple{Transposition}{R55}
+La transposition $\mathcal{M}_{n,p}(\K)\longrightarrow\mathcal{M}_{p,n}(\K)$, $M\longmapsto M^{\mathsf{T}}$, est linéaire.
+
+Par exemple, $u:\mathcal{M}_n(\K)\longrightarrow\mathcal{M}_n(\K)$, $A\longmapsto A^{\mathsf{T}}$, est linéaire, car on sait que, pour toutes matrices $A,B\in\mathcal{M}_n(\K)$ et tous scalaires $\lambda,\mu\in\K$ :
+\[
+(\lambda A+\mu B)^{\mathsf{T}}=(\lambda A)^{\mathsf{T}}+(\mu B)^{\mathsf{T}}=\lambda A^{\mathsf{T}}+\mu B^{\mathsf{T}}.
+\]
+
+% [R56]
+\exemple{Trace d'une matrice carrée}{R56}
+L'application $\operatorname{tr}:\mathcal{M}_n(\K)\longrightarrow\K$, $A\longmapsto\operatorname{tr}A$, est linéaire, car $\operatorname{tr}(\lambda A+\mu B)=\lambda\operatorname{tr}A+\mu\operatorname{tr}B$.
+
+% [R59]
+\exemple{L'application \texorpdfstring{$(x,y)\mapsto x+y+1$}{(x,y) -> x+y+1}}{R59}
+L'application $\varphi:(x,y)\longmapsto x+y+1$ n'est pas linéaire de $\R^2$ dans $\R$, car $\varphi(0,0)=1\neq0$.
+
+% [R60]
+\exemple{L'application \texorpdfstring{$(x,y)\mapsto x^2+y^2$}{(x,y) -> x2+y2}}{R60}
+L'application $\psi:(x,y)\longmapsto x^2+y^2$ n'est pas linéaire de $\R^2$ dans $\R$, car $\psi\bigl(2(1,1)\bigr)=\psi(2,2)=8\neq4=2\psi(1,1)$.
+
+% [R61]
+\exemple{L'application \texorpdfstring{$x\mapsto x^2$}{x -> x2}}{R61}
+Soit $f:\R\to\R$ l'application définie par $f(x)=x^2$. On a $f(1)=1$ et $f(2)=4$. Donc $f(2)\neq2f(1)$. Ce qui fait que l'on n'a pas l'égalité $f(\lambda x)=\lambda f(x)$ pour un certain choix de $\lambda,x$. Donc $f$ n'est pas linéaire. Notez que l'on n'a pas non plus $f(x+x')=f(x)+f(x')$ dès que $xx'\neq0$.
+
+% [R62]
+\exemple{Les translations de vecteur non nul}{R62}
+La translation de vecteur $(a,b)$ est l'application
+\[
+t:\R^2\to\R^2,\qquad(x,y)\longmapsto(x,y)+(a,b)=(x+a,y+b).
+\]
+Si c'est une translation de vecteur non nul, c'est-à-dire $(a,b)\neq(0,0)$, alors ce n'est pas une application linéaire, car $t(0,0)\neq(0,0)$.

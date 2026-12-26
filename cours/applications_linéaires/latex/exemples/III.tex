@@ -1,0 +1,200 @@
+\partieannexe{III}{Noyau, image et équations linéaires}
+
+% [R103]
+\exemple{Noyau et image de $(x-y+z,z)$}{R103}
+Considérons l'application linéaire $u:\R^3\to\R^2$, $(x,y,z)\mapsto(x-y+z,z)$.
+\begin{itemize}
+\item Déterminons le noyau de $u$. Soit $(x,y,z)\in\R^3$. On a :
+\[u(x,y,z)=(0,0)\iff(x-y+z=0\ \text{et}\ z=0)\iff(x=y\ \text{et}\ z=0).\]
+Par conséquent :
+\[\operatorname{Ker} u=\{(x,y,z)\in\R^3\mid x=y\ \text{et}\ z=0\}=\{(x,x,0)\mid x\in\R\}=\operatorname{Vect}((1,1,0)).\]
+\item Déterminons l'image de $u$. Pour $(a,b)\in\R^2$, on a $u(a,b,b)=(a,b)$, donc tout vecteur de $\R^2$ appartient à l'image de $u$ et ainsi $\operatorname{Im} u=\R^2$.
+\end{itemize}
+
+% [R104]
+\exemple{Noyau de $(3x_1+x_2-x_3,x_1+x_2+x_3)$}{R104}
+Soit $u\in\mathcal{L}(\R^3,\R^2)$ définie par $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,x_1+x_2+x_3)$. Il s'agit de résoudre dans $\R^3$ l'équation vectorielle
+\[(E_0)\qquad u(x)=0\iff(3x_1+x_2-x_3,x_1+x_2+x_3)=(0,0).\]
+Cette équation vectorielle se traduit par un système d'équations linéaires homogène :
+\[(E_0)\iff\left\{\begin{array}{rcl}3x_1+x_2-x_3&=&0\\x_1+x_2+x_3&=&0\end{array}\right.\iff\left\{\begin{array}{rcl}3x_1+x_2-x_3&=&0\\2x_2+4x_3&=&0.\end{array}\right.\]
+Ce système est échelonné et admet une variable libre. On résout par remontée : il en résulte $x_1=x_3$ et $x_2=-2x_3$. Ainsi,
+\[\begin{aligned}
+\operatorname{Ker} u&=\{(x_1,x_2,x_3)\in\R^3\mid x_1=x_3,\ x_2=-2x_3\}\\
+&=\{(x_3,-2x_3,x_3)\mid x_3\in\R\}=\operatorname{Vect}((1,-2,1)).
+\end{aligned}\]
+En conclusion, $\operatorname{Ker} u$ est le sous-espace vectoriel de $\R^3$ engendré par le vecteur $(1,-2,1)$.
+
+% [R105]
+\exemple{Image de $(3x_1+x_2-x_3,x_1+x_2+x_3)$}{R105}
+On reprend l'application $u\in\mathcal{L}(\R^3,\R^2)$ définie par $u(x_1,x_2,x_3)=(3x_1+x_2-x_3,x_1+x_2+x_3)$. Soit $y=(y_1,y_2)\in\R^2$. Le vecteur $y$ appartient à $\operatorname{Im} u$ si et seulement si l'équation vectorielle $(E)$ est compatible, où
+\[(E)\qquad u(x)=y\iff(3x_1+x_2-x_3,x_1+x_2+x_3)=(y_1,y_2).\]
+Cette équation vectorielle se traduit par le système :
+\[(E)\iff\left\{\begin{array}{rcl}3x_1+x_2-x_3&=&y_1\\x_1+x_2+x_3&=&y_2\end{array}\right.\iff\left\{\begin{array}{rcl}3x_1+x_2-x_3&=&y_1\\2x_2+4x_3&=&3y_2-y_1.\end{array}\right.\]
+Ce système est échelonné. Il n'admet aucune équation de compatibilité : il est donc compatible quel que soit le second membre $y=(y_1,y_2)\in\R^2$. Ainsi, $\operatorname{Im} u=\R^2$.
+
+% [R106]
+\exemple{Une application surjective et non injective}{R106}
+Pour l'application $u:\R^3\to\R^2$, $(x_1,x_2,x_3)\mapsto(3x_1+x_2-x_3,x_1+x_2+x_3)$ :
+\begin{itemize}
+\item $\operatorname{Ker} u=\operatorname{Vect}((1,-2,1))\neq\{0_{\R^3}\}$, donc $u$ n'est pas injective ;
+\item $\operatorname{Im} u=\R^2$, donc $u$ est surjective.
+\end{itemize}
+
+% [R107]
+\exemple{Noyau et image de $(-2x,y+3z)$}{R107}
+Soit $u:\R^3\to\R^2$, $(x,y,z)\mapsto(-2x,y+3z)$.
+\begin{itemize}
+\item Calculons le noyau $\operatorname{Ker} u$.
+\[\begin{aligned}
+(x,y,z)\in\operatorname{Ker} u&\iff u(x,y,z)=(0,0)\\
+&\iff(-2x,y+3z)=(0,0)\\
+&\iff\left\{\begin{array}{rcl}-2x&=&0\\y+3z&=&0\end{array}\right.\\
+&\iff(x,y,z)=(0,-3z,z),\quad z\in\R.
+\end{aligned}\]
+Donc $\operatorname{Ker} u=\{(0,-3z,z)\mid z\in\R\}$. Autrement dit, $\operatorname{Ker} u=\operatorname{Vect}((0,-3,1))$ : c'est une droite vectorielle.
+\item Calculons l'image de $u$. Fixons $(x',y')\in\R^2$.
+\[\begin{aligned}
+(x',y')=u(x,y,z)&\iff(-2x,y+3z)=(x',y')\\
+&\iff\left\{\begin{array}{rcl}-2x&=&x'\\y+3z&=&y'.\end{array}\right.
+\end{aligned}\]
+On peut prendre par exemple $x=-\dfrac{x'}{2}$, $y'=y$, $z=0$. Conclusion : pour n'importe quel $(x',y')\in\R^2$, on a $u\left(-\dfrac{x'}{2},y',0\right)=(x',y')$. Donc $\operatorname{Im} u=\R^2$, et $u$ est surjective.
+\end{itemize}
+
+% [R108]
+\exemple{Noyau de $(2x+y-z,x-y)$}{R108}
+Notons $u$ l'application linéaire $(x,y,z)\mapsto(2x+y-z,x-y)$ de $\R^3$ dans $\R^2$. Alors $\operatorname{Ker} u=\operatorname{Vect}((1,1,3))$. En effet, pour tout $(x,y,z)\in\R^3$ :
+\[\begin{aligned}
+(x,y,z)\in\operatorname{Ker} u&\iff u(x,y,z)=(0,0)\\
+&\iff\left\{\begin{array}{rcl}2x+y-z&=&0\\x-y&=&0\end{array}\right.\iff\left\{\begin{array}{rcl}y&=&x\\z&=&3x,\end{array}\right.
+\end{aligned}\]
+donc $\operatorname{Ker} u=\{(x,x,3x)\mid x\in\R\}=\operatorname{Vect}((1,1,3))$.
+
+% [R109]
+\exemple{Image de $(x+2y+z,2x+y-z,x+2y+z)$}{R109}
+L'image de l'endomorphisme $u:(x,y,z)\mapsto(x+2y+z,2x+y-z,x+2y+z)$ de $\R^3$ est le plan d'équation $z=x$. En effet, pour tout $(x,y,z)\in\R^3$ :
+\[\begin{aligned}
+(x,y,z)\in\operatorname{Im} u&\iff\exists(a,b,c)\in\R^3,\quad(x,y,z)=u(a,b,c)\\
+&\iff\exists(a,b,c)\in\R^3,\quad\left\{\begin{array}{rcl}a+2b+c&=&x\\2a+b-c&=&y\\a+2b+c&=&z\end{array}\right.\\
+&\iff\exists(a,b,c)\in\R^3,\quad\left\{\begin{array}{rcl}a+2b+c&=&x\\3b+3c&=&2x-y\\0&=&z-x\end{array}\right.\\
+&\iff z=x.
+\end{aligned}\]
+La dernière équivalence, dans laquelle le système disparaît, n'est pas un tour de passe-passe à reproduire bêtement. Le système final possède une solution (existence) si et seulement si $z=x$. Il est clair qu'il n'a pas de solution si $z\neq x$, et on en obtient si $z=x$ en utilisant $c$ comme paramètre.
+
+% [R110]
+\exemple{La projection sur l'axe $(Ox)$}{R110}
+Soit $u:\R^2\to\R^2$ la projection sur l'axe $(Ox)$. Alors $u$ n'est pas injective. En effet, pour $x$ fixé et tout $y\in\R$, $u(x,y)=(x,0)$. L'application $u$ n'est pas non plus surjective : ceci se vérifie aisément, car aucun point en dehors de l'axe $(Ox)$ n'est dans l'image de $u$.
+
+% [R111]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/ev-dim-finie-appli-3-p11-1.jpg}\end{center}
+\begin{center}\textit{Trois vecteurs de même abscisse $x$, tous projetés sur $(x,0)$.}\end{center}
+
+% [R112]
+\exemple{Noyau de $X\mapsto AX$}{R112}
+Soit $A\in\mathcal{M}_{n,p}(\R)$. Soit $u:\R^p\to\R^n$ l'application linéaire définie par $u(X)=AX$. Alors $\operatorname{Ker} u=\{X\in\R^p\mid AX=0\}$ : c'est donc l'ensemble des $X\in\R^p$ solutions du système linéaire homogène $AX=0$.
+
+% [R113]
+\exemple{Noyau et image de $P\mapsto XP$}{R113}
+Considérons l'endomorphisme $u:\K[X]\to\K[X]$, $P\mapsto XP$.
+\begin{itemize}
+\item Déterminons le noyau de $u$. Soit $P\in\K[X]$. Par intégrité de $\K[X]$, on a $u(P)=0$ si et seulement si $P=0$. Ainsi $\operatorname{Ker} u=\{0\}$.
+\item Déterminons l'image de $u$. Soit $Q\in\K[X]$.
+\begin{itemize}
+\item Si $Q\in\operatorname{Im} u$, alors il existe $P\in\K[X]$ tel que $Q=XP$ et ainsi $Q(0)=0$, ce qui signifie que $0$ est racine de $Q$.
+\item Réciproquement, si $0$ est racine de $Q$, alors $Q$ est divisible par $X$, donc il existe $P\in\K[X]$ tel que $Q=XP=u(P)$ ; ainsi, $Q\in\operatorname{Im} u$.
+\end{itemize}
+On en déduit $\operatorname{Im} u=\{Q\in\K[X]\mid Q(0)=0\}$.
+\end{itemize}
+
+% [R114]
+\exemple{$P\mapsto XP$ de $\R_n[X]$ dans $\R_{n+1}[X]$}{R114}
+Considérons, pour $n\geqslant 1$, l'application linéaire $u:\R_n[X]\to\R_{n+1}[X]$, $P(X)\mapsto X\cdot P(X)$. Étudions d'abord le noyau de $u$ : soit $P(X)=a_nX^n+\dots+a_1X+a_0\in\R_n[X]$ tel que $X\cdot P(X)=0$. Alors
+\[a_nX^{n+1}+\dots+a_1X^2+a_0X=0.\]
+Ainsi, $a_i=0$ pour tout $i\in\{0,\dots,n\}$ et donc $P(X)=0$. Le noyau de $u$ est donc nul : $\operatorname{Ker} u=\{0\}$. L'espace $\operatorname{Im} u$ est l'ensemble des polynômes de $\R_{n+1}[X]$ sans terme constant : $\operatorname{Im} u=\operatorname{Vect}(X,X^2,\dots,X^{n+1})$. Conclusion : $u$ est injective, mais n'est pas surjective.
+
+% [R115]
+\exemple{La dérivation des fonctions n'est pas injective}{R115}
+La dérivation $D:\mathcal{C}^1(\R,\R)\to\mathcal{C}^0(\R,\R)$, $f\mapsto f'$, est une application linéaire non injective puisque son noyau, l'ensemble des applications constantes, n'est pas réduit à $\{0\}$.
+
+% [R116]
+\exemple{Noyau de la dérivation des polynômes}{R116}
+La dérivation polynomiale $P\mapsto P'$ sur $\K[X]$ a pour noyau $\K_0[X]$.
+
+% [R117]
+\exemple{$f\mapsto af''+bf'+cf$ n'est pas injective}{R117}
+Soit $(a,b,c)\in\C^3$ tel que $a\neq 0$. On pose $u:\mathcal{C}^2(\R,\C)\to\mathcal{C}^0(\R,\C)$, $f\mapsto af''+bf'+cf$. L'application $u$ est linéaire en tant que combinaison linéaire des applications linéaires $f\mapsto f$, $f\mapsto f'$ et $f\mapsto f''$. D'après les résultats sur les équations différentielles, l'équation différentielle linéaire à coefficients constants $ay''+by'+cy=0$ admet (au moins) une solution non nulle. Ainsi le noyau de $u$ n'est pas réduit au vecteur nul et $u$ n'est pas injective.
+
+% [R118]
+\exemple{Noyau de l'évaluation en $n$ points distincts}{R118}
+Soient $n\in\N^*$ et $x_1,\dots,x_n$ des éléments deux à deux distincts de $\K$. On pose
+\[u:\K[X]\to\K^n,\qquad P\mapsto\big(P(x_1),\dots,P(x_n)\big),\]
+et l'on note $v$ sa restriction à $\K_{n-1}[X]$. Étant donné $a\in\K$, l'application $P\mapsto P(a)$ est linéaire ; par conséquent, les applications $u$ et $v$ sont linéaires. Déterminons leurs noyaux.
+\begin{itemize}
+\item Soit $P\in\K_{n-1}[X]$ un élément de $\operatorname{Ker} v$. Chacun des $x_i$ est alors racine de $P$ ; ces nombres étant deux à deux distincts, le polynôme $P$ possède (au moins) $n$ racines. Or $\deg P\leqslant n-1$, donc $P=0$ et ainsi $\operatorname{Ker} v=\{0\}$. Donc $v$ est injective.
+\item Un polynôme $P$ appartient au noyau de $u$ si et seulement s'il admet chaque $x_i$ pour racine. Comme ce sont des scalaires distincts deux à deux, cela revient à dire que $P$ est divisible par $A=\prod_{i=1}^n(X-x_i)$. Ainsi $\operatorname{Ker} u=\{AQ\mid Q\in\K[X]\}$.
+\end{itemize}
+
+% [R119]
+\exemple{Un endomorphisme injectif de $\mathcal{M}_2(\R)$}{R119}
+On pose $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$. L'endomorphisme $u:M\mapsto AM-\operatorname{tr}(M)A$ de $\mathcal{M}_2(\R)$ est injectif. En effet, l'inclusion $\operatorname{Ker} u\subset\{0\}$ suffira. Pour tout $M=\begin{pmatrix}a&c\\b&d\end{pmatrix}\in\operatorname{Ker} u$ :
+\[u(M)=\begin{pmatrix}2b-d&c-2a\\b-2d&2c-a\end{pmatrix}=0,\]
+donc $2b-d=b-2d=c-2a=2c-a=0$. On a alors $d=2b$, donc $b-4b=0$, d'où $b=0$ et $d=0$ ; de même $c=2a$, donc $4a-a=0$, d'où $a=0$ et $c=0$. \etapeajoutee\ Ainsi $a=b=c=d=0$, autrement dit $M=0$.
+
+% [R120]
+\exemple{Multiplication par la fonction sinus}{R120}
+L'endomorphisme $S:f\mapsto f\times\sin$ de $\R^{\R}$ n'est pas injectif, mais sa restriction $S_{\vert\mathcal{C}^0(\R,\R)}$ l'est.
+\begin{itemize}
+\item Le noyau $\operatorname{Ker} S$ est l'ensemble des fonctions $f$ pour lesquelles $f(x)\sin x=0$ pour tout $x\in\R$, c'est-à-dire l'ensemble des fonctions de $\R$ dans $\R$ qui sont nulles sur $\R\smallsetminus\pi\Z$, et qui prennent des valeurs quelconques sur $\pi\Z$. En particulier, $\operatorname{Ker} S\neq\{0_{\R^{\R}}\}$, donc $S$ n'est pas injective.
+\item Ensuite :
+\[\operatorname{Ker} S_{\vert\mathcal{C}^0(\R,\R)}=\{f\in\mathcal{C}^0(\R,\R)\mid S(f)=0_{\R^{\R}}\}=\mathcal{C}^0(\R,\R)\cap\operatorname{Ker} S.\]
+Or dans $\operatorname{Ker} S$, seule la fonction nulle est continue : si $f\in\operatorname{Ker} S$ est continue et si $k\in\Z$, alors $f$ est nulle au voisinage de $k\pi$ privé de $k\pi$, donc par continuité $f(k\pi)=\lim\limits_{x\to k\pi,\,x\neq k\pi}f(x)=0$. \etapeajoutee\ Donc $\operatorname{Ker} S_{\vert\mathcal{C}^0(\R,\R)}=\{0_{\R^{\R}}\}$, ce qui montre bien que $S_{\vert\mathcal{C}^0(\R,\R)}$ est injective.
+\end{itemize}
+
+% [R122]
+\exemple{Deux équations dans $\K^3$}{R122}
+L'ensemble $\{(x,y,z)\in\K^3\mid x+2y+3z=0\ \text{et}\ x+y=0\}$ est un sous-espace vectoriel de $\K^3$ puisque c'est le noyau de l'application linéaire $\K^3\to\K^2$, $(x,y,z)\mapsto(x+2y+3z,x+y)$.
+
+% [R123]
+\exemple{Un plan de $\R^3$ passant par l'origine}{R123}
+Un plan $\Pi$ passant par l'origine, d'équation $ax+by+cz=0$, est un sous-espace vectoriel de $\R^3$. En effet, soit $u:\R^3\to\R$ l'application définie par $u(x,y,z)=ax+by+cz$. Il est facile de vérifier que $u$ est linéaire, de sorte que $\operatorname{Ker} u=\{(x,y,z)\in\R^3\mid ax+by+cz=0\}=\Pi$ est un sous-espace vectoriel.
+
+% [R126]
+\exemple{Équation différentielle linéaire d'ordre 1}{R126}
+Soient deux fonctions $a$ et $b$ continues sur un intervalle $I$ de $\R$ d'intérieur non vide, et l'équation différentielle linéaire du premier ordre
+\[(*)\qquad y'+a(x)y=b(x).\]
+On sait que l'équation $(*)$ possède (au moins) une solution $f_0$, et que $f_0$ est de classe $\mathcal{C}^1$ puisque $f_0'=b-af_0$ est continue, par continuité de $a$ et $b$. On utilise l'application linéaire
+\[u:\mathcal{C}^1(I,\R)\to\mathcal{C}^0(I,\R),\qquad f\mapsto\big(x\mapsto f'(x)+a(x)f(x)\big).\]
+Le théorème~\ref{e:R124} nous dit que l'ensemble des fonctions solutions de $(*)$ est
+\[f_0+\operatorname{Ker} u=\{f_0+f\mid f\in\operatorname{Ker} u\},\]
+c'est-à-dire un sous-espace affine de $\mathcal{C}^1(I,\R)$, passant par $f_0$ et de direction $\operatorname{Ker} u$, ensemble des solutions de l'équation homogène associée. Ce sous-espace vectoriel $\operatorname{Ker} u$ est ici une droite vectorielle, engendrée par une solution non nulle : l'ensemble des solutions de $(*)$ est donc une droite affine.
+
+% [R127]
+\exemple{Équation différentielle linéaire d'ordre 2 à coefficients constants}{R127}
+On dispose d'un résultat analogue pour les solutions d'une équation différentielle linéaire du second ordre à coefficients constants ; le sous-espace vectoriel des solutions de l'équation homogène est, cette fois, engendré par deux fonctions.
+
+% [R128]
+\exemple{Système linéaire}{R128}
+Soit le système linéaire
+\[(\mathcal{S})\ :\ \left\{\begin{array}{c}a_{1,1}x_1+\dots+a_{1,j}x_j+\dots+a_{1,p}x_p=b_1\\\vdots\\a_{i,1}x_1+\dots+a_{i,j}x_j+\dots+a_{i,p}x_p=b_i\\\vdots\\a_{n,1}x_1+\dots+a_{n,j}x_j+\dots+a_{n,p}x_p=b_n\end{array}\right.\]
+avec $n\in\N^*$, $p\in\N^*$, $A=(a_{i,j})_{1\leqslant i\leqslant n,\,1\leqslant j\leqslant p}\in\mathcal{M}_{n,p}(\K)$ et $(b_1,\dots,b_n)\in\K^n$. On utilise l'application linéaire
+\[u:\K^p\to\K^n,\qquad X\mapsto AX.\]
+Le théorème~\ref{e:R124} nous dit que, si le système est compatible, l'ensemble de ses solutions est
+\[X_0+\operatorname{Ker} u=\{X_0+X\mid X\in\operatorname{Ker} u\},\]
+où $X_0$ est une solution particulière : c'est un sous-espace affine de $\K^p$ passant par $X_0$ et dirigé par $\operatorname{Ker} u$, ensemble des solutions du système homogène associé.
+
+% [R129]
+\exemple{Suites arithmético-géométriques}{R129}
+Soit $(a,b)\in\K^2$. Considérons l'application
+\[\Delta:\K^{\N}\to\K^{\N},\qquad(u_n)_{n\in\N}\mapsto(u_{n+1}-au_n)_{n\in\N}.\]
+On vérifie aisément que $\Delta$ est linéaire et que son noyau est constitué des suites géométriques de raison $a$, c'est-à-dire $\operatorname{Ker}\Delta=\operatorname{Vect}\big((a^n)_{n\in\N}\big)$. L'ensemble des suites solutions de l'équation linéaire $\Delta\big((u_n)_{n\in\N}\big)=(b)_{n\in\N}$ est l'ensemble des suites arithmético-géométriques vérifiant
+\[(\star)\qquad\forall n\in\N,\quad u_{n+1}=au_n+b.\]
+Si $a\neq 1$, la suite constante $\left(\dfrac{b}{1-a}\right)_{n\in\N}$ vérifie $(\star)$, donc le théorème~\ref{e:R124} affirme que l'ensemble des suites vérifiant $(\star)$ est
+\[\begin{aligned}
+\left(\frac{b}{1-a}\right)_{n\in\N}+\operatorname{Ker}\Delta&=\left(\frac{b}{1-a}\right)_{n\in\N}+\operatorname{Vect}\big((a^n)_{n\in\N}\big)\\
+&=\left\{\left(\frac{b}{1-a}+\lambda a^n\right)_{n\in\N}\ \middle|\ \lambda\in\K\right\}.
+\end{aligned}\]
+
+% [R130]
+\exemple{La suite $u_{n+2}=u_{n+1}+2u_n-4$}{R130}
+On note $(u_n)_{n\in\N}$ la suite définie par $u_0=1$, $u_1=0$ et $u_{n+2}=u_{n+1}+2u_n-4$ pour tout $n\in\N$. Alors, pour tout $n\in\N$ : $u_n=2-2^n$. En effet, l'application
+\[T:(x_n)_{n\in\N}\mapsto(x_{n+2}-x_{n+1}-2x_n)_{n\in\N}\]
+est linéaire de $\R^{\N}$ dans $\R^{\N}$, donc $(u_n)_{n\in\N}$ est solution de l'équation linéaire $T\big((x_n)_{n\in\N}\big)=(-4)_{n\in\N}$, d'inconnue $(x_n)_{n\in\N}\in\R^{\N}$. Or les solutions de l'équation homogène associée sont les suites récurrentes linéaires de polynôme caractéristique $X^2-X-2=(X+1)(X-2)$, c'est-à-dire les suites $\big(2^n\lambda+(-1)^n\mu\big)_{n\in\N}$, $\lambda$ et $\mu$ décrivant $\R$ ; d'autre part, il est facile de vérifier que la suite constante $(2)_{n\in\N}$ est solution de l'équation complète. La suite $(u_n)_{n\in\N}$ étudiée est ainsi de la forme $\big(2^n\lambda+(-1)^n\mu+2\big)_{n\in\N}$ pour certains $\lambda,\mu\in\R$. Les égalités $u_0=1$ et $u_1=0$ montrent enfin que $\lambda=-1$ et $\mu=0$.
