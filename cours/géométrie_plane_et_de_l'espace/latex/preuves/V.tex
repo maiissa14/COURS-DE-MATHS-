@@ -12,7 +12,21 @@ Donc tout vecteur $\vec{u}$ de l'espace s'écrit comme combinaison linéaire des
 \finpreuve
 
 % [R183]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p9-5.jpg}\\
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p9-5.jpg}
+\begin{tikzpicture}[x=0.01034cm,y=-0.01034cm,>=stealth,font=\footnotesize]
+% O, i, j, k : parallélépipède
+\coordinate (O) at (10,322); \coordinate (I) at (188,322); \coordinate (J) at (156,249); \coordinate (K) at (102,88);
+\coordinate (IJ) at ($(I)+(J)-(O)$); \coordinate (IK) at ($(I)+(K)-(O)$); \coordinate (JK) at ($(J)+(K)-(O)$);
+\coordinate (U) at ($(IJ)+(K)-(O)$);
+\draw (O) -- (I) -- (IJ) -- (U) -- (JK) -- (K) -- (O);
+\draw[dashed] (O) -- (J) -- (IJ) (J) -- (JK);
+\draw[->,very thick] (O) -- (U);
+\draw[->,very thick] (O) -- ($(O)!0.6!(I)$);
+\draw[->,very thick] (O) -- ($(O)!0.6!(J)$);
+\draw[->,very thick] (O) -- ($(O)!0.52!(K)$);
+\node at (68,345) {$\vec{\imath}$}; \node at (90,301) {$\vec{\jmath}$}; \node at (26,241) {$\vec{k}$}; \node at (325,60) {$\vec{u}$};
+\end{tikzpicture}\\
 \textit{Parallélépipède de diagonale $\vec{u}$ construit sur la base $(\vec{\imath},\vec{\jmath},\vec{k})$.}\end{center}
 
 % [R210]
@@ -55,7 +69,25 @@ On a finalement
 \finpreuve
 
 % [R213]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p20-2.jpg}\\
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p20-2.jpg}
+\begin{tikzpicture}[x=0.00850cm,y=-0.00850cm,>=stealth,font=\footnotesize]
+\draw (207,18) -- (459,120) -- (459,459) -- (207,358);
+\draw[->] (207,358) -- (207,18);
+\draw[->] (207,358) -- (142,423);
+\draw (207,358) -- (451,358); \draw[->] (465,358) -- (550,358);
+\draw[->] (207,358) -- (207,154);
+\draw[->] (207,358) -- (346,414);
+\coordinate (V) at (275,240); \coordinate (Z) at ($(207,18)!(V)!(207,358)$);
+\draw (V) -- (207,212);
+\draw (207,231) -- (225,238) -- (225,219);
+\draw[->,thick] (207,358) -- (207,256);
+\draw[->,thick] (207,358) -- (V);
+\draw (207,308) .. controls (215,308) and (223,311) .. (230,317);
+\node at (178,18) {$z$}; \node at (174,160) {$\vec{k}$}; \node at (99,213) {$z=\lVert\vec{v}\rVert\cos\theta$};
+\node at (176,258) {$\vec{u}$}; \node at (301,216) {$\vec{v}$}; \node at (222,292) {$\theta$}; \node at (172,346) {$O$};
+\node at (542,328) {$y$}; \node at (112,440) {$x$}; \node at (336,444) {$\vec{w}$};
+\end{tikzpicture}\\
 \textit{Décomposition de $\vec{v}$ selon $\vec{k}$ et $\vec{w}$ : $z=\lVert\vec{v}\rVert\cos\theta$.}\end{center}
 
 % [R214]

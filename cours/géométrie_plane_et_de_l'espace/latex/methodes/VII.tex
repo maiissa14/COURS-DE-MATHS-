@@ -30,7 +30,28 @@ On calcule le produit mixte $[\overrightarrow{AB},\overrightarrow{AC},\overright
 \item \textbf{Trois points non alignés $A$, $B$ et $C$} : $\mathcal{P}:[\overrightarrow{AM},\overrightarrow{AB},\overrightarrow{AC}]=0$ ; on reprend le point précédent avec $\vec{u}=\overrightarrow{AB}$ et $\vec{v}=\overrightarrow{AC}$.
 \end{itemize}
 Il faut savoir déterminer une représentation paramétrique aussi bien qu'une équation cartésienne d'un plan de l'espace, connaissant un point et deux vecteurs directeurs, ou un point et un vecteur normal.
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p7-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-2-p7-1.jpg}
+\begin{tikzpicture}[x=0.00450cm,y=-0.00450cm,>=stealth,font=\tiny]
+\draw (10,167) -- (126,59) -- (393,59);
+\draw[very thick] (393,59) -- (277,167) -- (10,167);
+\node at (279,131) {$\mathcal{P}$};
+\draw (367,167) -- (483,59) -- (750,59);
+\draw[very thick] (750,59) -- (634,167) -- (367,167);
+\node at (636,131) {$\mathcal{P}$};
+\draw (723,167) -- (839,59) -- (1106,59);
+\draw[very thick] (1106,59) -- (990,167) -- (723,167);
+\node at (992,131) {$\mathcal{P}$};
+\draw[->] (215,113) -- (215,14);
+\draw (215,96) -- (233,96) -- (233,113);
+\node[right] at (243,20) {$\vec{n}=(a,b,c)$};
+\fill (99,140) circle (1.3pt); \node at (119,109) {$A$};
+\draw[->] (536,113) -- (607,87); \draw[->] (536,113) -- (590,131);
+\fill (536,113) circle (1.3pt); \node at (493,93) {$A$}; \node at (556,82) {$\vec{v}$}; \node at (543,146) {$\vec{u}$};
+\filldraw[fill=black!50] (892,113) -- (964,86) -- (946,132) -- cycle;
+\fill (892,113) circle (1.3pt) (964,86) circle (1.3pt) (946,132) circle (1.3pt);
+\node at (850,93) {$A$}; \node at (992,92) {$C$}; \node at (922,146) {$B$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Trois façons de définir un plan.}\end{center}
 \end{methode}
 

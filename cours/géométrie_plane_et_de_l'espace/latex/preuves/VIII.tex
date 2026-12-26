@@ -23,7 +23,20 @@ Notons $H$ le projeté orthogonal du point $M_0$ sur la droite $\mathcal{D}$. En
 \[ \lVert\vec{u}\wedge\overrightarrow{AM_0}\rVert=\lVert\vec{u}\rVert\,M_0H \]
 (voir~\ref{e:R237}). On en déduit que la distance de $M_0$ à $\mathcal{D}$ est donnée par
 \[ d(M_0,\mathcal{D})=\frac{\lVert\vec{u}\wedge\overrightarrow{AM_0}\rVert}{\lVert\vec{u}\rVert}. \]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p16-2.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p16-2.jpg}
+\begin{tikzpicture}[x=0.00881cm,y=-0.00881cm,>=stealth,font=\footnotesize]
+\coordinate (A) at (106,262); \coordinate (U) at (380,161); \coordinate (M) at (255,103);
+\coordinate (H) at ($(A)!(M)!(U)$);
+\draw ($(A)!-0.33!(U)$) -- ($(A)!1.33!(U)$);
+\draw (A) -- (M) -- ($(M)+(U)-(A)$) -- (U);
+\draw (M) -- (H);
+\coordinate (a) at ($(H)!0.2cm!(A)$); \coordinate (m) at ($(H)!0.2cm!(M)$);
+\draw (a) -- ($(a)+(m)-(H)$) -- (m);
+\draw[->,thick] (A) -- (U);
+\fill (A) circle (1.3pt) (M) circle (1.3pt);
+\node at (115,285) {$A$}; \node at (246,81) {$M$}; \node at (296,218) {$H$}; \node at (389,187) {$\vec{u}$}; \node at (24,262) {$\mathcal{D}$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Le parallélogramme construit sur $A$, $\vec{u}$ et $M$, de hauteur $MH$.}\end{center}
 
 \textbf{Deuxième preuve.}
@@ -33,7 +46,20 @@ Notons $H$ le projeté orthogonal de $M_0$ sur $\mathcal{D}$. On a, puisque $\ov
 \[ \begin{aligned} \overrightarrow{AM_0}\wedge\vec{u}&=(\overrightarrow{AH}+\overrightarrow{HM_0})\wedge\vec{u}=\underbrace{\overrightarrow{AH}\wedge\vec{u}}_{\vec{0}}+\overrightarrow{HM_0}\wedge\vec{u}\\ &=\overrightarrow{HM_0}\wedge\vec{u}. \end{aligned} \]
 Comme $\overrightarrow{HM_0}\perp\vec{u}$, on a $\lVert\overrightarrow{HM_0}\wedge\vec{u}\rVert=\lVert\overrightarrow{HM_0}\rVert\times\lVert\vec{u}\rVert$ (voir~\ref{e:R230}). Il vient donc
 \[ d(M_0,\mathcal{D})=\lVert\overrightarrow{HM_0}\rVert=\frac{\lVert\overrightarrow{HM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}=\frac{\lVert\overrightarrow{AM_0}\wedge\vec{u}\rVert}{\lVert\vec{u}\rVert}. \]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p11-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p11-1.jpg}
+\begin{tikzpicture}[x=0.00980cm,y=-0.00980cm,>=stealth,font=\footnotesize]
+\coordinate (S) at (11,10); \coordinate (E) at (481,254);
+\coordinate (M) at (184,314);
+\coordinate (H) at ($(S)!(M)!(E)$);
+\draw (S) -- (E);
+\draw[dashed] (M) -- (H);
+\coordinate (e) at ($(H)!0.24cm!(E)$); \coordinate (m) at ($(H)!0.3cm!(M)$);
+\draw (e) -- ($(e)+(m)-(H)$) -- (m);
+\draw[->] (377,142) -- (458,184);
+\fill (113,63) circle (1.3pt) (H) circle (1.3pt) (M) circle (1.3pt);
+\node at (25,38) {$\mathcal{D}$}; \node at (143,43) {$A$}; \node at (289,108) {$H$}; \node at (146,299) {$M_0$}; \node at (448,126) {$\overrightarrow{u}$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Le projeté $H$ de $M_0$ sur la droite $\mathcal{D}$ passant par $A$.}\end{center}
 \finpreuve
 

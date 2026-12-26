@@ -41,6 +41,19 @@
 \item si $d(\Omega,\mathcal{D})>R$, alors $\mathcal{D}$ ne coupe pas $\mathcal{C}$.
 \end{itemize}
 \end{enumerate}
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p16-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p16-1.jpg}
+\begin{tikzpicture}[x=0.00899cm,y=-0.00899cm,>=stealth,font=\footnotesize]
+\draw (13,69.5) -- (444,397);
+\draw (13,243) -- (180,397);
+\coordinate (O) at (286.5,227);
+\draw (O) circle (1.318 cm);
+\coordinate (T) at (406,142);
+\draw ($(T)!-1.55!90:(O)$) -- ($(T)!1.95!90:(O)$);
+\fill (149.9,173.5) circle (1.8pt);
+\fill (374.6,344.3) circle (1.8pt);
+\fill (T) circle (1.8pt); \fill (O) circle (1.8pt);
+\node at (297,201) {$\Omega$}; \node at (394,50) {$\mathcal{D}_1$}; \node at (105,88) {$\mathcal{D}_2$}; \node at (50,225) {$\mathcal{D}_3$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Droites tangente, sécante et extérieure à un cercle.}\end{center}
 \end{methode}

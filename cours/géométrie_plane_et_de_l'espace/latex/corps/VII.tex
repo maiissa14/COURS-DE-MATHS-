@@ -41,9 +41,43 @@ Soient $A$ un point de l'espace et $\vec{n}$ un vecteur non nul. L'ensemble des 
 \end{prop}
 \principe{On choisit deux vecteurs non colinéaires $\vec{u}$ et $\vec{v}$ orthogonaux à $\vec{n}$ ; la condition $\overrightarrow{AM}\cdot\vec{n}=0$ équivaut à la coplanarité de $\vec{u}$, $\vec{v}$ et $\overrightarrow{AM}$.}
 \renvoipreuve{R276}
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p11-1.jpg}\end{center}
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p11-1.jpg}
+\begin{tikzpicture}[x=0.00786cm,y=-0.00786cm,font=\scriptsize]
+\draw[] (860.0,967.0) -- (831.0,967.0) -- (613.0,1185.0) -- (976.0,1185.0) -- (1194.0,967.0) -- (874.0,967.0);
+\draw[] (867.0,931.0) -- (867.0,1149.0);
+\draw[dotted] (867.0,1158.0) -- (867.0,1176.0);
+\draw[] (867.0,1185.0) -- (867.0,1222.0);
+\draw[->,>=stealth,thick] (867.0,1149.0) -- (867.0,1003.0);
+\draw[->,>=stealth,thick] (867.0,1149.0) -- (799.0,1125.0);
+\draw[->,>=stealth,thick] (867.0,1149.0) -- (1008.0,1111.0);
+\draw[] (867.0,1131.0) -- (850.0,1125.0) -- (850.0,1143.0);
+\draw[] (867.0,1131.0) -- (884.4,1126.3) -- (884.4,1144.3);
+\draw[] (867.0,1149.0) -- (1006.0,1032.0);
+\fill (1006.0,1032.0) circle[radius=0.28mm];
+\draw[] (867.0,1112.0) -- (894.5,1088.8) -- (894.5,1125.8);
+\node[inner sep=1pt] at (897.0,1049.0) {$\vec{n}$};
+\node[inner sep=1pt] at (808.0,1163.0) {$\vec{u}$};
+\node[inner sep=1pt] at (973.0,1154.0) {$\vec{v}$};
+\node[inner sep=1pt] at (893.0,1170.0) {$A$};
+\node[inner sep=1pt] at (1035.0,1033.0) {M};
+\node[inner sep=1pt] at (1050.0,989.0) {$A+\mathrm{Vect}(\vec u,\vec v)$};
+\node[inner sep=1pt] at (964.0,1220.0) {$A+\mathrm{Vect}(\vec n)$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Le plan $A+\mathrm{Vect}(\vec{u},\vec{v})$, un point $M$ et un vecteur normal $\vec{n}$.}\end{center}
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p22-1.jpg}\end{center}
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p22-1.jpg}
+\begin{tikzpicture}[x=0.01533cm,y=-0.01533cm,font=\scriptsize]
+\draw[thick] (15.0,215.0) -- (224.0,215.0) -- (308.0,132.0) -- (99.0,132.0) -- cycle;
+\draw[->,>=stealth,thick,darkgray] (141.0,90.0) -- (141.0,31.0);
+\draw[thick] (94.0,189.0) -- (102.0,197.0);
+\draw[thick] (94.0,197.0) -- (102.0,189.0);
+\draw[thick] (192.0,151.0) -- (200.0,159.0);
+\draw[thick] (192.0,159.0) -- (200.0,151.0);
+\node[inner sep=1pt] at (127.0,64.0) {$\vec{n}$};
+\node[inner sep=1pt] at (105.0,185.0) {A};
+\node[inner sep=1pt] at (204.0,146.0) {M};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Plan contenant $A$ et $M$, de vecteur normal $\vec{n}$.}\end{center}
 
 % [R277]
@@ -137,7 +171,20 @@ L'espace est rapporté à un repère orthonormé. Soit $\mathcal{P}$ le plan pas
 \begin{encadre}{Remarque}
 Soient $A$, $B$ et $C$ trois points non alignés. Le vecteur $\overrightarrow{AB}\wedge\overrightarrow{AC}$ est un vecteur normal au plan $(ABC)$. De plus, un point $M$ appartient au plan $(ABC)$ si, et seulement si, les vecteurs $\overrightarrow{AB}$, $\overrightarrow{AC}$ et $\overrightarrow{AM}$ sont coplanaires, c'est-à-dire si, et seulement si, $[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AM}]=0$.
 \end{encadre}
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p12-2.jpg}\end{center}
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p12-2.jpg}
+\begin{tikzpicture}[x=0.00793cm,y=-0.00793cm,font=\scriptsize]
+\draw[] (13.0,704.0) -- (373.0,704.0) -- (589.0,487.0) -- (229.0,487.0) -- cycle;
+\draw[->,>=stealth,thick] (264.0,668.0) -- (264.0,523.0);
+\draw[->,>=stealth] (264.0,668.0) -- (404.0,630.0);
+\draw[->,>=stealth] (264.0,668.0) -- (197.0,643.0);
+\draw[] (264.0,649.0) -- (282.3,644.0) -- (282.3,663.0);
+\draw[] (264.0,649.0) -- (246.2,642.4) -- (246.2,661.4);
+\node[inner sep=1pt] at (265.0,685.0) {$A$};
+\node[inner sep=1pt] at (430.0,610.0) {$B$};
+\node[inner sep=1pt] at (166.0,630.0) {$C$};
+\node[inner sep=1pt] at (349.0,553.0) {$\overrightarrow{AB}\wedge\overrightarrow{AC}$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Le plan $(ABC)$ et son vecteur normal $\overrightarrow{AB}\wedge\overrightarrow{AC}$.}\end{center}
 
 % [R289]
@@ -179,7 +226,20 @@ L'espace est rapporté à un repère orthonormé direct. Soient $\mathcal{P}$ le
 \item $\mathcal{P}\perp\mathcal{P}'\iff\vec{n}\cdot\vec{n}'=0$ (les vecteurs normaux sont orthogonaux).
 \end{itemize}
 \end{prop}
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p25-1.jpg}\end{center}
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p25-1.jpg}
+\begin{tikzpicture}[x=0.01229cm,y=-0.01229cm,font=\scriptsize]
+\draw[very thick,darkgray] (613.0,625.0) -- (844.0,625.0) -- (960.0,567.0) -- (729.0,567.0) -- cycle;
+\draw[very thick,darkgray] (613.0,741.0) -- (844.0,741.0) -- (960.0,683.0) -- (729.0,683.0) -- cycle;
+\draw[->,>=stealth,very thick,darkgray] (786.0,596.0) -- (786.0,482.0);
+\draw[->,>=stealth,very thick,darkgray] (821.0,711.0) -- (821.0,640.0);
+\draw[thick] (786.0,578.0) -- (804.0,578.0) -- (804.0,595.0);
+\draw[thick] (821.0,692.0) -- (836.0,692.0) -- (836.0,709.0);
+\node[inner sep=1pt] at (799.0,535.0) {$\vec{n}$};
+\node[inner sep=1pt] at (843.0,669.0) {$\vec n\,'$};
+\node[inner sep=1pt] at (676.0,608.0) {$\mathcal P$};
+\node[inner sep=1pt] at (681.0,728.0) {$\mathcal P'$};
+\end{tikzpicture}\end{center}
 \begin{center}\textit{Plans parallèles et vecteurs normaux colinéaires.}\end{center}
 
 % [R299]

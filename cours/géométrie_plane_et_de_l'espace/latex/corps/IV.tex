@@ -13,7 +13,14 @@ Soient $\Omega$ un point du plan et $R$ un réel strictement positif. On appelle
 \end{defn}
 
 % [R137]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-1.jpg}
+\begin{tikzpicture}[x=0.00792cm,y=-0.00792cm,>=stealth,font=\small]
+\coordinate (O) at (255,263);\coordinate (M) at (413,88);
+\node[circle,inner sep=0pt] at (O) {};\draw[thick,black!70] (O) circle[radius=235];\draw[thick,black!70] (O)--(M);\draw[thick] (O) ++(-9,-9)--++(18,18) (O) ++(-9,9)--++(18,-18);\draw[thick] (M) ++(-9,-9)--++(18,18) (M) ++(-9,9)--++(18,-18);
+\node[font=\scriptsize] at (233,223){$\Omega$};\node at (298,149){$R$};\node[font=\scriptsize\sffamily] at (433,56){M};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Cercle de centre $\Omega$ et de rayon $R$.}\end{center}
 
 % [R137]
@@ -27,7 +34,14 @@ On appelle \textbf{diamètre} du cercle $\mathcal{C}(\Omega,R)$ tout segment d'e
 \end{defn}
 
 % [R137,R138]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-4.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p13-4.jpg}
+\begin{tikzpicture}[x=0.00776cm,y=-0.00776cm,>=stealth,font=\small]
+\coordinate (O) at (877,253);\coordinate (B) at ($(O)+(203,-74)$);\coordinate (A) at ($(O)-(203,-74)$);
+\draw[thick] (O) circle[radius=216];\draw (A)--(B) (O)--(915,40.4);\foreach \p in {O,A,B} \fill (\p) circle[radius=9];
+\node at (630,342){$A$};\node at (1125,166){$B$};\node at (893,292){$\Omega$};\node at (852,141){$R$};\node at (1122,440){$\mathcal C(\Omega,R)$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Le cercle $\mathcal{C}(\Omega,R)$ et un diamètre $[AB]$.}\end{center}
 
 % [R139]
@@ -49,7 +63,19 @@ Par trois points non alignés $A$, $B$, $C$ passe un et un seul cercle, appelé 
 \end{prop}
 
 % [R141]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p14-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p14-1.jpg}
+\begin{tikzpicture}[x=0.00849cm,y=-0.00849cm,>=stealth,font=\small]
+\coordinate (A) at (482,854);\coordinate (B) at (210,582);\coordinate (C) at (74,854);
+\coordinate (I) at ($(C)!0.5!(A)$);\coordinate (J) at ($(A)!0.5!(B)$);
+% centre : médiatrice de [CA] (x=278) et de [AB]
+\coordinate (O) at (278,786);
+\draw (O) circle[radius=215];\draw[thick] (A)--(B)--(C)--cycle;
+\draw (278,583)--(I);\draw ($(J)!3!(O)$)--(J);\coordinate (ra1) at ($(I)!0.187cm!(A)$);\coordinate (ra2) at ($(I)!0.187cm!(O)$);\draw (ra1)--($(ra1)+(ra2)-(I)$)--(ra2);\coordinate (ra1) at ($(J)!0.187cm!(B)$);\coordinate (ra2) at ($(J)!0.187cm!(O)$);\draw (ra1)--($(ra1)+(ra2)-(J)$)--(ra2);
+\foreach \p in {A,B,C,O} \fill (\p) circle[radius=8];
+\node at (526,896){$A$};\node at (209,532){$B$};\node at (27,896){$C$};\node at (232,746){$\Omega$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Le cercle circonscrit et les médiatrices de deux côtés.}\end{center}
 
 % [R141]
@@ -71,11 +97,29 @@ Soient $A$ et $B$ deux points distincts du plan. Il existe un unique cercle $\ma
 \end{thm}
 
 % [R143]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-1.jpg}
+\begin{tikzpicture}[x=0.00737cm,y=-0.00737cm,>=stealth,font=\small]
+\coordinate (O) at (877,808);\coordinate (A) at (695,808);\coordinate (B) at (1059,808);\coordinate (M) at ($(O)+(91,-157.6)$);
+\draw[very thick] (O) circle[radius=182];\draw (A)--(B)--(M)--cycle;\coordinate (ra1) at ($(M)!0.295cm!(A)$);\coordinate (ra2) at ($(M)!0.295cm!(B)$);\draw (ra1)--($(ra1)+(ra2)-(M)$)--(ra2);
+\foreach \p in {O,A,B,M} \fill (\p) circle[radius=7];
+\node at (630,810){$A$};\node at (1127,810){$B$};\node at (1013,595){$M$};\node at (877,866){$\Omega$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Cercle de diamètre $[AB]$ : angle droit en $M$.}\end{center}
 
 % [R143]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-2.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p18-2.jpg}
+\begin{tikzpicture}[x=0.00833cm,y=-0.00833cm,>=stealth,font=\small]
+\coordinate (O) at (241,279);\coordinate (A) at (34,355);\coordinate (B) at ($(O)!-1!(A)$);\coordinate (M) at ($(O)+(71:220.5)$);
+\coordinate (M) at (314,71);
+\draw[thick,black!70] (O) circle[radius=220.5];\draw[thick,black!70] (A)--(B) (A)--(M)--(B);\draw (M)--(O);
+\filldraw[fill=green!10,draw=green!50!black,thick] (M)--($(M)!45*0.00833cm!(A)$)--($($(M)!45*0.00833cm!(A)$)+($(M)!45*0.00833cm!(B)$)-(M)$)--($(M)!45*0.00833cm!(B)$)--cycle;
+\draw[thick] (M) ++(-9,-9)--++(18,18) (M) ++(-9,9)--++(18,-18);\filldraw[fill=black!70] (A) circle[radius=9] (B) circle[radius=9];
+\node[font=\scriptsize\sffamily] at (22,393){A};\node[font=\scriptsize\sffamily] at (485,225){B};\node[font=\scriptsize\sffamily] at (333,42){M};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Un point $M$ du cercle de diamètre $[AB]$.}\end{center}
 
 % [R143]
@@ -144,7 +188,17 @@ On dit que ce système est un \textbf{paramétrage} (une représentation paramé
 \end{prop}
 
 % [R150]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-2.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-2-p4-2.jpg}
+\begin{tikzpicture}[x=0.00763cm,y=-0.00763cm,>=stealth,font=\small]
+\coordinate (C) at (999,193);\coordinate (M) at ($(C)+(128,-74)$);
+\fill[black!10] (605,18) rectangle (1195,480);
+\draw[thick,-stealth] (628,400)--(1148,400);\draw[thick,-stealth] (703,474)--(703,105);
+\draw (C) circle[radius=148];\draw[dashed] (703,193)--(C)--(999,400);\draw (C)--(1163,193);\draw[dashed] (C)--(M);
+\draw[-stealth] (1074,193) to[bend right=15] (1064,156);\fill (M) circle[radius=10];
+\node at (658,440){$O$};\node at (998,445){$x_A$};\node at (651,190){$y_A$};\node at (957,145){$A$};\node at (1083,127){$B$};\node at (1108,160){$\theta$};\node at (1160,80){$M$};\node at (849,297){$\mathcal C$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Paramétrage d'un cercle par l'angle.}\end{center}
 
 % [R150]
@@ -170,15 +224,36 @@ Soient $\mathcal{C}$ le cercle de centre $\Omega$ et de rayon $R>0$, et $\mathca
 \end{thm}
 
 % [R153]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-3.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-3.jpg}
+\begin{tikzpicture}[x=0.00865cm,y=-0.00865cm,>=stealth,font=\small]
+\coordinate (O) at (214,766);\coordinate (H) at (467,766);
+\draw[thick] (O) circle[radius=195];\draw[thick] (467,533)--(467,998);\draw (O)--(H);\draw (O)--($(O)+(117,-156)$);\coordinate (ra1) at ($(H)!0.225cm!(O)$);\coordinate (ra2) at ($(H)!0.225cm!(467,533)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
+\node at (177,798){$\Omega$};\node at (236,660){$R$};\node at (509,768){$H$};\node at (40,933){$\mathcal C$};\node at (423,981){$\mathcal D$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Droite extérieure au cercle : $d(\Omega,\mathcal{D})>R$.}\end{center}
 
 % [R153]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-4.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-4.jpg}
+\begin{tikzpicture}[x=0.00905cm,y=-0.00905cm,>=stealth,font=\small]
+\coordinate (O) at (813,765);\coordinate (H) at (929,765);
+\draw[thick] (O) circle[radius=194];\draw[thick] (929,533)--(929,996);\draw (O)--(H);\draw (O)--($(O)+(116,-155.5)$);\coordinate (ra1) at ($(H)!0.235cm!(O)$);\coordinate (ra2) at ($(H)!0.235cm!(929,533)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
+\node at (776,795){$\Omega$};\node at (835,659){$R$};\node at (965,767){$H$};\node at (641,931){$\mathcal C$};\node at (884,977){$\mathcal D$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Droite sécante au cercle : $d(\Omega,\mathcal{D})<R$.}\end{center}
 
 % [R153,R154]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-5.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p15-5.jpg}
+\begin{tikzpicture}[x=0.00889cm,y=-0.00889cm,>=stealth,font=\small]
+\coordinate (O) at (218,766);\coordinate (H) at (413,766);
+\draw[thick] (O) circle[radius=195];\draw[thick] (413,533)--(413,998);\draw (O)--(H);\draw (O)--($(O)+(117,-156)$);\coordinate (ra1) at ($(H)!0.231cm!(O)$);\coordinate (ra2) at ($(H)!0.231cm!(413,533)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
+\node at (181,798){$\Omega$};\node at (240,660){$R$};\node at (453,768){$H$};\node at (45,933){$\mathcal C$};\node at (368,981){$\mathcal D$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Droite tangente au cercle : $d(\Omega,\mathcal{D})=R$.}\end{center}
 
 % [R153]
@@ -234,7 +309,16 @@ Dans le cas où $\mathcal{C}_1$ et $\mathcal{C}_2$ ont deux points d'intersectio
 \end{encadre}
 
 % [R158,R159]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p16-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p16-1.jpg}
+\begin{tikzpicture}[x=0.00862cm,y=-0.00862cm,>=stealth,font=\small]
+\coordinate (P) at (843,757);\coordinate (Q) at (1008,757);\coordinate (A) at (1036,649.5);\coordinate (B) at (1036,864.5);
+\draw[thick] (P) circle[radius=220.5];\draw[thick] (Q) circle[radius=110.5];
+% A et B : sur la corde commune
+\draw (1036,538)--(1036,977);
+\node at (996,681){$A$};\node at (993,833){$B$};\node at (640,950){$\mathcal C_1$};\node at (1168,757){$\mathcal C_2$};\node at (1082,977){$\mathcal D$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Deux cercles sécants en $A$ et $B$, et la droite $\mathcal{D}=(AB)$.}\end{center}
 
 % [R160]
@@ -271,7 +355,15 @@ et qui au vecteur nul associe le vecteur nul : $r(\vec{0})=\vec{0}$ \etapeajoute
 \end{defn}
 
 % [R163]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p8-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p8-1.jpg}
+\begin{tikzpicture}[x=0.00724cm,y=-0.00724cm,>=stealth,font=\small]
+\coordinate (O) at (174,906);
+\draw[thick,-stealth] (O)--(590,912);\draw[thick,-stealth] (O)--(363,538);
+\draw[-stealth] (303,908) to[bend right=30] (233,792);
+\node at (398,950){$\overrightarrow{u}$};\node at (355,777){$\theta$};\node at (138,666){$\vec v=r(\overrightarrow{u})$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Rotation vectorielle d'angle $\theta$ : $\vec{u}$ et $r(\vec{u})$.}\end{center}
 
 % [R164]
@@ -310,7 +402,15 @@ et qui au vecteur nul associe le vecteur nul : $s(\vec{0})=\vec{0}$ \etapeajoute
 \end{defn}
 
 % [R168]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p9-1.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-4-p9-1.jpg}
+\begin{tikzpicture}[x=0.00862cm,y=-0.00862cm,>=stealth,font=\small]
+\coordinate (O) at (718,766);\coordinate (U) at (952,535);\coordinate (V) at (952,997);\coordinate (H) at ($(U)!0.5!(V)$);
+\draw (610,766)--(1177,766);\draw[thick,-stealth] (O)--(1125,766);\draw[thick,-stealth] (O)--(U);\draw[thick,-stealth] (O)--(V);\draw[dashed] (U)--(V);\coordinate (ra1) at ($(H)!0.164cm!(O)$);\coordinate (ra2) at ($(H)!0.164cm!(U)$);\draw (ra1)--($(ra1)+(ra2)-(H)$)--(ra2);
+\draw[-stealth] (765,720) to[bend left=25] (784,766);\draw[-stealth] (784,766) to[bend left=25] (766,812);
+\node at (668,736){$\mathcal D$};\node at (813,618){$\vec u$};\node at (827,730){$\alpha$};\node at (822,794){$\alpha$};\node at (1067,803){$\overrightarrow{k}$};\node at (756,915){$\vec v=s(\overrightarrow{u})$};
+\end{tikzpicture}
+\end{center}
 \begin{center}\textit{Symétrie d'axe $\mathcal{D}$ dirigé par $\vec{k}$ : $\vec{u}$ et $s(\vec{u})$.}\end{center}
 
 % [R169]

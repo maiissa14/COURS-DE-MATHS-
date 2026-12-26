@@ -17,7 +17,18 @@ Lorsque $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, on a ainsi $\vec{u}\wed
 \end{defn}
 
 % [R224]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p4-1.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-4-p4-1.jpg}
+\begin{tikzpicture}[x=0.02000cm,y=-0.02000cm,font=\scriptsize]
+\draw[->,>=stealth] (80.0,602.0) -- (80.0,482.0);
+\draw[->,>=stealth] (80.0,602.0) -- (181.0,602.0);
+\draw[->,>=stealth] (80.0,602.0) -- (23.0,664.0);
+\draw[] (106.0,602.0) -- (106.0,576.0) -- (80.0,576.0);
+\draw[] (62.4,621.1) -- (62.4,595.1) -- (80.0,576.0);
+\node[inner sep=1pt] at (170.0,509.0) {$\vec w=\vec u\wedge\vec v$};
+\node[inner sep=1pt] at (189.0,589.0) {$\vec{v}$};
+\node[inner sep=1pt] at (25.0,633.0) {$\vec{u}$};
+\end{tikzpicture}\\
 \textit{La base $(\vec{u},\vec{v},\vec{u}\wedge\vec{v})$ est directe.}\end{center}
 
 % [R224]
@@ -34,7 +45,17 @@ Lorsque $\vec{u}$ et $\vec{v}$ sont non nuls et non colinéaires :
 \end{encadre}
 
 % [R224]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p13-4.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p13-4.jpg}
+\begin{tikzpicture}[x=0.01243cm,y=-0.01243cm,font=\scriptsize]
+\draw[thick] (617.0,671.0) -- (891.0,671.0) -- (983.0,574.0) -- (708.0,574.0) -- cycle;
+\draw[->,>=stealth,very thick] (743.0,635.0) -- (743.0,485.0);
+\draw[->,>=stealth,very thick] (743.0,635.0) -- (893.0,635.0);
+\draw[->,>=stealth,very thick] (743.0,635.0) -- (843.0,585.0);
+\node[inner sep=1pt] at (701.0,541.0) {$\vec u\wedge\vec v$};
+\node[inner sep=1pt] at (779.0,603.0) {$\vec{v}$};
+\node[inner sep=1pt] at (803.0,653.0) {$\vec{u}$};
+\end{tikzpicture}\\
 \textit{Le vecteur $\vec{u}\wedge\vec{v}$ est orthogonal au plan de $\vec{u}$ et $\vec{v}$.}\end{center}
 
 % [R224]
@@ -101,7 +122,19 @@ Soient $\vec{\imath}$ et $\vec{\jmath}$ deux vecteurs unitaires et orthogonaux d
 \end{propriete}
 
 % [R233]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-1.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-1.jpg}
+\begin{tikzpicture}[x=0.01652cm,y=-0.01652cm,font=\scriptsize]
+\draw[->,>=stealth] (707.0,1084.0) -- (707.0,949.0);
+\draw[->,>=stealth] (707.0,1084.0) -- (824.0,1084.0);
+\draw[->,>=stealth] (707.0,1084.0) -- (630.0,1161.0);
+\draw[] (726.0,1084.0) -- (726.0,1065.0) -- (707.0,1065.0);
+\draw[] (726.0,1084.0) -- (716.8,1093.2) -- (697.8,1093.2);
+\draw[] (707.0,1065.0) -- (697.8,1074.2) -- (697.8,1093.2);
+\node[inner sep=1pt] at (647.0,945.0) {$\vec\imath\wedge\vec\jmath$};
+\node[inner sep=1pt] at (822.0,1055.0) {$\vec\jmath$};
+\node[inner sep=1pt] at (626.0,1132.0) {$\vec\imath$};
+\end{tikzpicture}\\
 \textit{Le trièdre orthonormé direct $(\vec{\imath},\vec{\jmath},\vec{\imath}\wedge\vec{\jmath})$.}\end{center}
 
 % [R234]
@@ -133,7 +166,22 @@ En particulier, l'aire d'un parallélogramme $(ABDC)$ est $\lVert\overrightarrow
 \renvoipreuve{R237}
 
 % [R237]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-2.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-de-l-espace-1-p7-2.jpg}
+\begin{tikzpicture}[x=0.01095cm,y=-0.01095cm,font=\scriptsize]
+\draw[->,>=stealth,thick] (22.0,234.0) -- (333.0,234.0);
+\draw[->,>=stealth,thick] (22.0,234.0) -- (100.0,78.0);
+\draw[thick] (100.0,78.0) -- (411.0,78.0) -- (333.0,234.0);
+\draw[] (100.0,78.0) -- (100.0,234.0);
+\draw[] (119.0,234.0) -- (119.0,215.0) -- (100.0,215.0);
+\draw (70,234) arc[start angle=0,end angle=63.4,x radius=0.5257cm,y radius=0.5257cm];
+\node[inner sep=1pt] at (22.0,262.0) {$A$};
+\node[inner sep=1pt] at (333.0,262.0) {$B$};
+\node[inner sep=1pt] at (99.0,50.0) {$C$};
+\node[inner sep=1pt] at (411.0,50.0) {$D$};
+\node[inner sep=1pt] at (82.0,200.0) {$\theta$};
+\node[inner sep=1pt] at (186.0,154.0) {$AC\,|\sin\theta|$};
+\end{tikzpicture}\\
 \textit{Le parallélogramme $(ABDC)$ et sa hauteur $AC\sin\theta$.}\end{center}
 
 % [R238]
@@ -145,7 +193,17 @@ Soient $A$, $B$ et $C$ trois points de l'espace. L'aire du triangle $ABC$ est
 \end{corol}
 
 % [R238]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-1.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-1.jpg}
+\begin{tikzpicture}[x=0.01179cm,y=-0.01179cm,font=\scriptsize]
+\draw[->,>=stealth,very thick] (645.0,147.0) -- (789.0,147.0);
+\draw[->,>=stealth,very thick] (645.0,147.0) -- (856.0,65.0);
+\draw[very thick] (789.0,147.0) -- (856.0,65.0);
+\draw[thick] (856.0,65.0) -- (998.0,65.0) -- (789.0,147.0);
+\node[inner sep=1pt] at (621.0,158.0) {$A$};
+\node[inner sep=1pt] at (784.0,175.0) {$B$};
+\node[inner sep=1pt] at (853.0,46.0) {$C$};
+\end{tikzpicture}\\
 \textit{Le triangle $ABC$, moitié d'un parallélogramme.}\end{center}
 
 % [R238]
@@ -168,7 +226,30 @@ On a ainsi deux façons de calculer l'aire d'un parallélogramme (ou d'un triang
 \end{encadre}
 
 % [R239]
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-2.jpg}\\
+\begin{center}%
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p17-2.jpg}
+\begin{tikzpicture}[x=0.01045cm,y=-0.01045cm,font=\scriptsize]
+\draw[very thick,darkgray] (89.0,552.0) -- (452.0,552.0) -- (380.0,697.0) -- (16.0,697.0) -- cycle;
+\draw[->,>=stealth,very thick,darkgray] (125.0,624.0) -- (125.0,480.0);
+\draw[->,>=stealth,very thick,darkgray] (125.0,624.0) -- (270.0,624.0);
+\draw[->,>=stealth,very thick,darkgray] (125.0,624.0) -- (238.0,573.0);
+\draw[very thick,darkgray] (350.0,572.0) -- (356.0,649.0) -- (250.0,587.0) -- cycle;
+\draw[thick] (120.0,619.0) -- (130.0,629.0);
+\draw[thick] (120.0,629.0) -- (130.0,619.0);
+\draw[thick] (345.0,567.0) -- (355.0,577.0);
+\draw[thick] (345.0,577.0) -- (355.0,567.0);
+\draw[thick] (351.0,644.0) -- (361.0,654.0);
+\draw[thick] (351.0,654.0) -- (361.0,644.0);
+\draw[thick] (245.0,582.0) -- (255.0,592.0);
+\draw[thick] (245.0,592.0) -- (255.0,582.0);
+\node[inner sep=1pt] at (137.0,529.0) {$\vec{k}$};
+\node[inner sep=1pt] at (167.0,589.0) {$\vec{j}$};
+\node[inner sep=1pt] at (193.0,643.0) {$\vec{i}$};
+\node[inner sep=1pt] at (117.0,646.0) {$O$};
+\node[inner sep=1pt] at (377.0,568.0) {$A$};
+\node[inner sep=1pt] at (346.0,671.0) {$B$};
+\node[inner sep=1pt] at (231.0,594.0) {$C$};
+\end{tikzpicture}\\
 \textit{Un triangle du plan $(O,\vec{\imath},\vec{\jmath})$ plongé dans l'espace.}\end{center}
 
 \subsubsection{Propriétés algébriques}

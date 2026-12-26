@@ -18,7 +18,21 @@ Conséquence immédiate de la propriété de parité de la fonction $\cos$.
 % [R42]
 \preuve{Lemme~\ref{e:R42}}{R42}
 C'est immédiat si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$. Supposons donc $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$ et notons $\theta$ l'angle $(\vec{u},\vec{v})$. Alors, en posant $\vec{u}_\theta=\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath}$, on a $\vec{v}=\lVert\vec{v}\rVert\,\vec{u}_\theta$, donc $x=\lVert\vec{v}\rVert\cos\theta$. La définition du produit scalaire permet ainsi de prouver l'égalité $\vec{u}\cdot\vec{v}=\lVert\vec{u}\rVert\,x$.
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-1.jpg}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-1.jpg}
+\begin{tikzpicture}[x=0.00960cm,y=-0.00960cm,>=stealth,font=\footnotesize]
+\draw[->] (50,272) -- (400,272); \draw[->] (50,272) -- (50,14);
+\draw[dashed] (50,47) -- (319,47) -- (319,272);
+\draw (319,267) -- (319,277); \draw (45,47) -- (55,47);
+\draw[->] (50,272) -- (319,47);
+\draw[->] (50,272) -- (269,272);
+\draw[->,very thick] (50,272) -- (138,272);
+\draw[->,very thick] (50,272) -- (50,185);
+\draw[->,very thick] (50,272) -- (117,216);
+\draw[->] (100,272) arc[start angle=0,end angle=39.9,radius=0.480cm];
+\node at (21,228) {$\vec{\jmath}$}; \node at (94,303) {$\vec{\imath}$}; \node at (86,192) {$\vec{u}_\theta$}; \node at (123,247) {$\theta$}; \node at (268,244) {$\vec{u}$}; \node at (342,28) {$\vec{v}$};
+\node at (22,47) {$y$}; \node[right] at (307,304) {$x\,=\lVert\vec{v}\rVert\cos\theta$};
+\end{tikzpicture}
 
 \textit{Abscisse de $\vec{v}$ dans la base $(\vec{\imath},\vec{\jmath})$, avec $\vec{u}$ porté par $\vec{\imath}$.}\end{center}
 \finpreuve
@@ -147,7 +161,23 @@ C'est évident si l'un des deux vecteurs est nul. Sinon, en notant $\theta$ l'an
 % [R69]
 \preuve{Lemme~\ref{e:R69}}{R69}
 C'est immédiat si $\vec{u}=\vec{0}$ ou $\vec{v}=\vec{0}$. Supposons donc $\vec{u}\neq\vec{0}$ et $\vec{v}\neq\vec{0}$ et notons $\theta$ l'angle orienté $(\vec{u},\vec{v})$. Alors, en posant $\vec{u}_\theta=\cos\theta\,\vec{\imath}+\sin\theta\,\vec{\jmath}$, on a $\vec{v}=\lVert\vec{v}\rVert\,\vec{u}_\theta$, donc $y=\lVert\vec{v}\rVert\sin\theta$. La définition du produit mixte permet ainsi de prouver l'égalité $[\vec{u},\vec{v}]=\lVert\vec{u}\rVert\,y$.
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-2.jpg}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-1-p17-2.jpg}
+\begin{tikzpicture}[x=0.00952cm,y=-0.00952cm,>=stealth,font=\footnotesize]
+\draw[->] (50,272) -- (400,272); \draw[->] (50,272) -- (50,14);
+\draw[dashed] (50,47) -- (319,47) -- (319,272);
+\draw (319,267) -- (319,277); \draw (45,47) -- (55,47);
+\draw[->] (50,272) -- (319,47);
+\draw[->] (50,272) -- (269,272);
+\draw[->,very thick] (50,272) -- (138,272);
+\draw[->,very thick] (50,272) -- (50,185);
+\draw[->,very thick] (50,272) -- (117,216);
+\draw[->] (100,272) arc[start angle=0,end angle=39.9,radius=0.476cm];
+\node at (21,228) {$\vec{\jmath}$}; \node at (94,303) {$\vec{\imath}$}; \node at (86,192) {$\vec{u}_\theta$}; \node at (123,247) {$\theta$}; \node at (268,244) {$\vec{u}$}; \node at (342,28) {$\vec{v}$};
+\node at (319,303) {$x$};
+\draw[line width=1pt,line cap=round,dash pattern=on 0pt off 4pt] (52,45) -- (75,24);
+\node[right] at (76,22) {$y=\lVert\vec{v}\rVert\sin\theta$};
+\end{tikzpicture}
 
 \textit{Ordonnée de $\vec{v}$ dans la base $(\vec{\imath},\vec{\jmath})$, avec $\vec{u}$ porté par $\vec{\imath}$.}\end{center}
 \finpreuve

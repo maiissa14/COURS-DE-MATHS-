@@ -5,7 +5,17 @@
 Dans la suite, on note $(\vec{\imath},\vec{\jmath})$ deux vecteurs non colinéaires du plan (non nécessairement orthonormés) et $\vec{u}$ un vecteur quelconque du plan.
 
 Les deux vecteurs $\vec{\imath}$ et $\vec{\jmath}$ forment un parallélogramme. On construit le parallélogramme dont les côtés sont portés par $\vec{\imath}$ et $\vec{\jmath}$ et dont la diagonale est $\vec{u}$.
-\begin{center}\includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p9-4.jpg}\end{center}
+\begin{center}
+% \includegraphics[width=0.28\linewidth,height=0.15\textheight,keepaspectratio]{figures/geometrie-du-plan-et-de-l-espace-3-p9-4.jpg}
+\begin{tikzpicture}[x=0.01273cm,y=-0.01273cm,>=stealth,font=\footnotesize]
+\coordinate (O) at (60,300); \coordinate (U) at (159,13);
+\coordinate (P) at (10,208); \coordinate (Q) at ($(U)-(P)+(O)$);
+\draw (O) -- (P) -- (U) -- (Q) -- cycle;
+\draw[->,thick] (O) -- (U);
+\draw[->,thick] (O) -- ($(O)!0.66!(P)$);
+\draw[->,thick] (O) -- ($(O)!0.66!(Q)$);
+\node at (31,281) {$\vec{\imath}$}; \node at (106,267) {$\vec{\jmath}$}; \node at (87,172) {$\vec{u}$};
+\end{tikzpicture}\end{center}
 \begin{center}\itshape Parallélogramme de diagonale $\vec{u}$ sur la base $(\vec{\imath},\vec{\jmath})$.\end{center}
 Alors $\vec{u}$ s'exprime comme la somme d'un vecteur colinéaire à $\vec{\imath}$ (donc de la forme $x\vec{\imath}$, avec $x\in\R$) et d'un vecteur colinéaire à $\vec{\jmath}$ (donc de la forme $y\vec{\jmath}$, avec $y\in\R$).
 
