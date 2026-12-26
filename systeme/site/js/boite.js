@@ -12,6 +12,7 @@ import { boiteArt } from './stamping.js';
 import { matiereDe } from './matieres.js';
 import { SHELF_SCALE } from './book3d.js';
 import { BASE_Y } from './shelf.js';
+import { VERSION } from './version.js';
 
 // en centimètres, comme les livres
 const L = 18; // largeur
@@ -137,7 +138,7 @@ export class Boite {
     this.page = null;
     this.cadre = null;
     this.cours = {};
-    fetch('revisions/cours.json')
+    fetch(`revisions/cours.json?v=${VERSION}`)
       .then((r) => (r.ok ? r.json() : {}))
       .then((v) => (this.cours = Object.fromEntries(Object.entries(v).map(([k, d]) => [nu(k), d]))))
       .catch(() => {});
@@ -517,7 +518,7 @@ export class Boite {
     const f = document.createElement('iframe');
     f.id = 'revision';
     f.title = `Révisions : ${titre}`;
-    f.src = `revisions/${dossier}/`;
+    f.src = `revisions/${dossier}/?v=${VERSION}`;
     document.body.append(f);
     this.cadre = f;
     history.pushState({ revisions: 2 }, '');

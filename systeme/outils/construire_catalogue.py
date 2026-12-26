@@ -24,6 +24,21 @@ shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'systeme' / 'site', OUT)
 (OUT / 'cours').mkdir()
 
+# Un navigateur garde les fichiers dix minutes ou plus : js/ et css/ portent donc l'empreinte de leur contenu
+# (js-1a2b3c4d/), et une nouvelle version n'est jamais mélangée à l'ancienne. version.txt permet à une page restée
+# ouverte de voir qu'elle a changé (js/version.js).
+empreinte = hashlib.sha256()
+for f in sorted(p for d in ('js', 'css', 'revisions') for p in (OUT / d).rglob('*') if p.is_file()) + [OUT / 'index.html']:
+    empreinte.update(f.relative_to(OUT).as_posix().encode() + f.read_bytes())
+version = empreinte.hexdigest()[:10]
+page = (OUT / 'index.html').read_text(encoding='utf-8')
+for d in ('js', 'css'):
+    assert f'"{d}/' in page, f'index.html ne charge plus rien de {d}/'
+    (OUT / d).rename(OUT / f'{d}-{version}')
+    page = page.replace(f'"{d}/', f'"{d}-{version}/')
+(OUT / 'index.html').write_text(page, encoding='utf-8')
+(OUT / 'version.txt').write_text(version, encoding='utf-8')
+
 shelves = []
 for folder in sorted((p for p in SRC.iterdir() if p.is_dir() and not p.name.startswith('.')), key=order):
     books = []

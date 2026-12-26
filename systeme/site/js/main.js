@@ -14,6 +14,7 @@ import { restyleBookMaterials } from './book3d.js';
 import { UI } from './ui.js';
 import { syncCatalogue, finChargement } from './bibliotheque.js';
 import { Boite } from './boite.js';
+import { suivreVersion } from './version.js';
 import { Loupe } from './loupe.js';
 import * as store from './store.js';
 import { makeBackup, openBackup, restoreBackup } from './backup.js';
@@ -160,6 +161,7 @@ class App {
         if (e && !this.reader.isOpen) this.setTheme(e.look);
         this.invalidate();
         finChargement();
+        suivreVersion(() => !this.reader.isOpen && !this.boite.page);
       });
     requestAnimationFrame((t) => this.frame(t));
     setTimeout(() => this.reader.warm(), 1500); // the open book's parts and shaders, before the first one opens
