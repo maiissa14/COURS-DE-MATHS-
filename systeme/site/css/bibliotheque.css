@@ -34,3 +34,21 @@ body[data-mode="shelf"] #bar-name { font-size: 20px; color: var(--fg); }
   body[data-mode="shelf"] #bar-name { position: fixed; top: calc(var(--t) + 62px); left: 0; right: 0; width: fit-content; max-width: 100vw; margin: 0 auto; padding: 0 10px; }
 }
 @media (max-width: 600px) { body[data-mode="shelf"] #bar-name { font-size: min(18px, 4.6vw); } }
+
+/* Les deux espaces : le bouton du bas, et la page de révision par-dessus la bibliothèque. */
+#espaces { position: fixed; left: 50%; bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px)); transform: translateX(-50%); z-index: 20; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 99px; background: rgb(20 14 11 / .82); border: 1px solid rgb(217 169 91 / .4); }
+#espaces i { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 99px; background: #d9a95b; transition: transform .7s cubic-bezier(.4, 0, .15, 1); }
+body[data-espace="revisions"] #espaces i { transform: translateX(100%); }
+#espaces button { position: relative; min-height: 44px; padding: 0 20px; border: 0; background: none; color: #e8c98c; font: 17px "Folio Serif", Georgia, serif; cursor: pointer; transition: color .5s; }
+#espaces button[aria-pressed="true"] { color: #1b120c; }
+#espaces button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 99px; }
+body[data-mode="reading"] #espaces, body[data-cours] #espaces { display: none; }
+#espaces-dit { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 21; width: max-content; max-width: min(440px, calc(100% - 32px)); margin: 0; padding: 12px 18px; border-radius: 12px; background: #fffaf0; color: #2a1812; font: 16px/1.4 "Folio Serif", Georgia, serif; box-shadow: 0 8px 30px rgb(0 0 0 / .5); }
+#espaces-dit[hidden] { display: none; }
+#revision { position: fixed; inset: 0; z-index: 500; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transform: translateY(26px); transition: opacity .32s ease, transform .32s ease; }
+#revision.la { opacity: 1; transform: none; }
+body[data-espace="revisions"] #sort-btn, body[data-espace="revisions"] #lp-board { display: none; }
+#signature { transition: opacity .5s; }
+body[data-espace="revisions"] #signature { opacity: 0; pointer-events: none; }
+@media (max-width: 900px) { #signature { bottom: calc(max(22px, env(safe-area-inset-bottom) + 10px) + 62px); } }
+@media (prefers-reduced-motion: reduce) { #espaces i, #revision { transition: none; } }

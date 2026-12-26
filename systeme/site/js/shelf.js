@@ -519,7 +519,11 @@ export class Shelf {
       const out = this.standing ? 11 : 12;
       const half = (Math.tan((camera.fov * Math.PI) / 360) * (cameraBase.z - z - out * S)) / S;
       const x = Math.min(8.3 + 1.6 * l.foot, (half * width) / height - l.foot - 0.6);
-      return F.at.set(side * x, this.standing ? 0 : (cameraBase.y - BASE_Y) / S - half - 0.7, out);
+      const table = (cameraBase.y - BASE_Y) / S - half - 0.7;
+      // (vers le meuble des révisions et au retour, la lampe descend ou remonte doucement)
+      const k = this.app.revisions ? this.app.revisions.recul : 0;
+      const pose = this.plankStyle === 'none' || k > 0 ? table * k : table;
+      return F.at.set(side * x, this.standing && !k ? 0 : pose, out);
     };
     return F;
   }
@@ -752,10 +756,12 @@ export class Shelf {
     // arranged books glide in from where they stood
     for (const e of this.all.values())
       if (e.off) {
-        e.off.multiplyScalar(dt > 0 ? Math.exp(-dt * 5.5) : 1);
+        e.off.multiplyScalar(dt > 0 ? Math.exp(-dt * (this.glide || 5.5)) : 1);
         if (e.off.lengthSq() < 1e-4) e.off = null;
         else {
           e.slot.position.add(e.off);
+          // en changeant d'étagère, un livre passe devant les planches, pas à travers
+          if (this.glide) e.slot.position.z += 11 * smoothstep(0.05, 2.5, Math.abs(e.off.y));
           moving = true;
         }
       }
@@ -834,7 +840,7 @@ export class Shelf {
     const planks = this.rows.filter((r) => r.deco && r.deco.plank && r.deco.plank.visible).map((r) => r.deco.plank);
     const board = (y1, thick) => all.unshift({ x: 0, z: (BACK_Z + FRONT_Z) / 2, yaw: 0, w: 300, t: (FRONT_Z - BACK_Z) / 2, y0: y1 - thick, y1, color: BLACK });
     for (const p of planks) board(p.position.y, p.userData.thickness);
-    const rows = this.rows.map((r, i) => (this.rowPos - i) * this.rowSpacing + BASE_Y).filter((y, i) => Math.abs(i - this.rowPos) < 1.75);
+    const rows = this.rows.map((r, i) => (this.rowPos - i) * this.rowSpacing + BASE_Y).filter((y, i) => Math.abs(i - this.rowPos) < (this.app.revisions && this.app.revisions.actif ? 3 : 1.75));
     const sweep = this.standing;
     const ledge = sweep || planks.length ? 0 : PLANK_T; // (a bookcase without planks: its boards come out of the wall)
     if (ledge) for (const y of rows) board(y, ledge);
@@ -854,7 +860,9 @@ export class Shelf {
     const app = this.app;
     const caseMoving = this.rowDragging || Math.abs(this.rowPos - this.r) > 0.02;
     const below = app.reader && app.reader.isOpen ? 0.55 : caseMoving || app.width > app.height ? 1.7 : 0.55;
-    const visible = rel > -0.55 && rel < below;
+    // devant le meuble des révisions, on voit toutes les étagères
+    const meuble = app.revisions && app.revisions.actif;
+    const visible = meuble ? Math.abs(rel) < 3 : rel > -0.55 && rel < below;
     this.updateDeco(row, rowY, visible);
     if (!n) return false;
     let moving = false;
@@ -992,6 +1000,10 @@ export class Shelf {
     if (d.plank) {
       d.plank.position.y = rowY + BASE_Y;
       d.plank.visible = visible;
+      // les planches du meuble sortent du mur
+      const s = this.app.revisions ? this.app.revisions.planches : 1;
+      d.plank.scale.z = s;
+      d.plank.position.z = BACK_Z * (1 - s);
     }
     if (d.plate) {
       const app = this.app;

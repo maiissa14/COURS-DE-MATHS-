@@ -13,6 +13,7 @@ import { loadBindings, setDefaultBinding } from './binding.js';
 import { restyleBookMaterials } from './book3d.js';
 import { UI } from './ui.js';
 import { syncCatalogue, finChargement } from './bibliotheque.js';
+import { Revisions } from './revisions.js';
 import { Loupe } from './loupe.js';
 import * as store from './store.js';
 import { makeBackup, openBackup, restoreBackup } from './backup.js';
@@ -130,12 +131,13 @@ class App {
     this.shelf = new Shelf(this);
     this.reader = new Reader(this);
     this.lighting = new Lighting(this);
+    this.revisions = new Revisions(this); // l'autre espace : le meuble des révisions
     this.magnifier = new Loupe();
     this.shelf.onSelect = (e) => this.onSelect(e);
     this.setTheme(null, true);
     this.ui.setSortLabel(this.arrangeLabel());
     this.shelf.onRowChange = (row) => this.onRowChange(row);
-    this.shelf.setPlank(this.plank, this.theme === 'dark');
+    this.shelf.setPlank(this.revisions.actif ? 'oak' : this.plank, this.theme === 'dark');
     this.resize();
     this.bindInput();
     await this.loadLibrary();
@@ -220,6 +222,19 @@ class App {
     if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
+    this.cadrer();
+    if (this.stage) this.stage.stale = true;
+    this.magnifier && this.magnifier.setSize(w, h, this.renderer.getPixelRatio(), this.renderer.capabilities.maxTextureSize);
+    this.titles.layout();
+    if (this.reader) this.reader.resize();
+    if (this.ui) this.ui.placePop();
+    this.invalidate();
+  }
+
+  /** Place la caméra devant la rangée, ou plus loin devant le meuble des révisions. */
+  cadrer() {
+    const w = this.width;
+    const h = this.height;
     // framing: books ≈ 64 % of the height, but always show a few volumes either side
     const tanH = Math.tan((FOV * DEG) / 2);
     const bookH = 24.3 * 0.8;
@@ -230,15 +245,11 @@ class App {
     const dist = Math.max(dH, dW);
     const centerPx = h * 0.515;
     const yOff = ((centerPx - h / 2) / h) * 2 * tanH * dist;
-    this.cameraBase.set(0, yOff, SHELF_Z + dist);
+    const place = this.revisions ? this.revisions.camera(yOff, dist, tanH, aspect) : { y: yOff, dist };
+    this.cameraBase.set(0, place.y, SHELF_Z + place.dist);
     this.camera.position.copy(this.cameraBase);
     this.camera.updateProjectionMatrix();
     if (this.stage) this.stage.stale = true;
-    this.magnifier && this.magnifier.setSize(w, h, this.renderer.getPixelRatio(), this.renderer.capabilities.maxTextureSize);
-    this.titles.layout();
-    if (this.reader) this.reader.resize();
-    if (this.ui) this.ui.placePop();
-    this.invalidate();
   }
 
   worldPerPx(z) {
@@ -463,7 +474,7 @@ class App {
 
   /** Stand the books on the shelf as the current grouping and order say. */
   arrange(selectId = null, { animate = false } = {}) {
-    const L = arrangeLayout(this.metas, { group: this.group, order: this.sort, reverse: this.reverse, shelves: this.shelves, marks: this.marks });
+    const L = this.revisions && this.revisions.actif ? this.revisions.rangement() : arrangeLayout(this.metas, { group: this.group, order: this.sort, reverse: this.reverse, shelves: this.shelves, marks: this.marks });
     this.shelf.setLayout(L, selectId, { animate });
     this.titles.set(this.shelf.entries.map((e) => e.meta));
     this.ui.setSortLabel(this.arrangeLabel());
@@ -793,7 +804,7 @@ class App {
     setPref('theme', theme);
     const e = this.shelf.entries[this.shelf.selected];
     this.setTheme(this.reader.isOpen ? this.reader.entry.look : e && e.look);
-    this.shelf.setPlank(this.plank, this.theme === 'dark');
+    this.shelf.setPlank(this.revisions.actif ? 'oak' : this.plank, this.theme === 'dark');
   }
 
   selectBook(id) {
@@ -806,6 +817,7 @@ class App {
     const e = this.shelf.entries[this.shelf.selected];
     if (!e) return;
     this.ui.closePanel();
+    if (this.revisions.actif) return void this.revisions.ouvrir(e.meta);
     if (Math.abs(this.shelf.p - this.shelf.selected) > 0.02 || Math.abs(e.yaw) > 0.05) {
       // let the book finish turning face-out first
       this.pending = { id: e.meta.id };
@@ -1551,6 +1563,9 @@ class App {
       const dt = sec / n;
       this.clock += dt;
       this.shelf.update(dt);
+      this.revisions.update(dt);
+      if (this.revisions.actif) this.cadrer();
+      this.titles.update(dt, this.shelf.p);
       this.reader.update(dt, this.clock);
       this.lighting.update(dt);
       this.palette.update(dt, this.lighting.evening);
@@ -1573,7 +1588,13 @@ class App {
     this.clock += dt;
 
     let busy = false;
+    if (document.body.dataset.cours) return; // (une page de révision couvre tout)
     if (this.shelf.update(dt)) busy = true;
+    if (this.revisions.update(dt)) busy = true;
+    if (this.revisions.actif && this.shelf.rowPos !== this.rowVue) {
+      this.rowVue = this.shelf.rowPos;
+      this.cadrer(); // le meuble reste en place quand on change d'étagère
+    }
     if (this.reader.update(dt, this.clock)) busy = true;
     if (this.magnifier.enabled && this.magnifier.update(dt)) busy = true;
     const lightFps = this.lighting.update(dt);
