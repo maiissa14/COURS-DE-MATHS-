@@ -7,7 +7,12 @@
 - R218 — corps/V.tex — L11 p.20 — la source cite la « proposition 17 » : renvoi mis vers R145, est-ce bien elle ?
 - R223 — corps/V.tex — L11 p.21 — la définition d'une base pour une famille quelconque n'est pas dans le dossier (R223 utilise base = libre et génératrice) : faut-il l'énoncer en V.C.4 ?
 
-Contrôle réussi.
+**À régler avant publication :**
+- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p48-1.jpg (L10:l1443)
+- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p48-2.jpg (L10:l1445)
+- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p51-1.jpg (L10:l1605)
+- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p52-2.jpg (L10:l1658)
+- FIGURE OUBLIÉE par le lecteur : ev-dim-finie-appli-3-p52-3.jpg (L10:l1660)
 
 ## Erreurs de maths corrigées : 3
 
@@ -112,4 +117,4 @@ Contrôle réussi.
 
 ## Publication
 
-PDF publié : bibliotheque/4 - Algèbre/Espaces vectoriels.pdf
+PDF non publié : le contrôle a trouvé les points à régler listés en haut.
